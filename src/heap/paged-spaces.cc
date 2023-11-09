@@ -14,6 +14,7 @@
 #include "src/execution/vm-state-inl.h"
 #include "src/flags/flags.h"
 #include "src/heap/allocation-observer.h"
+#include "src/heap/allocation-result.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/free-list-inl.h"
 #include "src/heap/gc-tracer-inl.h"
@@ -65,11 +66,9 @@ bool PagedSpaceObjectIterator::AdvanceToNextPage() {
 
 PagedSpaceBase::PagedSpaceBase(Heap* heap, AllocationSpace space,
                                Executability executable,
-                               std::unique_ptr<FreeList> free_list,
-                               CompactionSpaceKind compaction_space_kind)
+                               std::unique_ptr<FreeList> free_list)
     : SpaceWithLinearArea(heap, space, std::move(free_list)),
-      executable_(executable),
-      compaction_space_kind_(compaction_space_kind) {
+      executable_(executable) {
   area_size_ = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(space);
   accounting_stats_.Clear();
 }
@@ -98,42 +97,6 @@ void PagedSpaceBase::TearDown() {
                                      chunk);
   }
   accounting_stats_.Clear();
-}
-
-void PagedSpaceBase::MergeCompactionSpace(CompactionSpace* other) {
-  base::MutexGuard guard(mutex());
-
-  DCHECK_NE(NEW_SPACE, identity());
-  DCHECK_NE(NEW_SPACE, other->identity());
-
-  // Move over pages.
-  for (auto it = other->begin(); it != other->end();) {
-    Page* p = *(it++);
-
-    // Ensure that pages are initialized before objects on it are discovered by
-    // concurrent markers.
-    p->InitializationMemoryFence();
-
-    // Relinking requires the category to be unlinked.
-    other->RemovePage(p);
-    AddPage(p);
-    DCHECK_IMPLIES(
-        !p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE),
-        p->AvailableInFreeList() == p->AvailableInFreeListFromAllocatedBytes());
-
-    // TODO(leszeks): Here we should allocation step, but:
-    //   1. Allocation groups are currently not handled properly by the sampling
-    //      allocation profiler, and
-    //   2. Observers might try to take the space lock, which isn't reentrant.
-    // We'll have to come up with a better solution for allocation stepping
-    // before shipping, which will likely be using LocalHeap.
-  }
-  for (auto p : other->GetNewPages()) {
-    heap()->NotifyOldGenerationExpansion(identity(), p);
-  }
-
-  DCHECK_EQ(0u, other->Size());
-  DCHECK_EQ(0u, other->Capacity());
 }
 
 size_t PagedSpaceBase::CommittedPhysicalMemory() const {
@@ -287,11 +250,11 @@ void PagedSpaceBase::ShrinkImmortalImmovablePages() {
 }
 
 Page* PagedSpaceBase::TryExpandImpl(
-    MemoryAllocator::AllocationMode allocation_mode) {
+    AllocationOrigin origin, MemoryAllocator::AllocationMode allocation_mode) {
   base::MutexGuard expansion_guard(heap_->heap_expansion_mutex());
   const size_t accounted_size =
       MemoryChunkLayout::AllocatableMemoryInMemoryChunk(identity());
-  if (identity() != NEW_SPACE && !is_compaction_space() &&
+  if (identity() != NEW_SPACE && origin != AllocationOrigin::kGC &&
       !heap()->IsOldGenerationExpansionAllowed(accounted_size,
                                                expansion_guard)) {
     return nullptr;
@@ -534,9 +497,9 @@ bool PagedSpaceBase::TryExpand(int size_in_bytes, AllocationOrigin origin) {
   if (identity() == CODE_SPACE) {
     optional_scope.emplace("TryExpand writes to the page header.");
   }
-  Page* page = TryExpandImpl(MemoryAllocator::AllocationMode::kRegular);
+  Page* page = TryExpandImpl(origin, MemoryAllocator::AllocationMode::kRegular);
   if (!page) return false;
-  if (!is_compaction_space() && identity() != NEW_SPACE) {
+  if (origin != AllocationOrigin::kGC && identity() != NEW_SPACE) {
     heap()->NotifyOldGenerationExpansion(identity(), page);
   }
   return true;
@@ -609,7 +572,6 @@ void PagedSpaceBase::RefillFreeList() {
       identity() == NEW_SPACE,
       heap_->IsMainThread() || (heap_->IsSharedMainThread() &&
                                 !heap_->isolate()->is_shared_space_isolate()));
-  DCHECK(!is_compaction_space());
 
   for (Page* p : heap()->sweeper()->GetAllSweptPagesSafe(this)) {
     // We regularly sweep NEVER_ALLOCATE_ON_PAGE pages. We drop the freelist
@@ -628,55 +590,6 @@ void PagedSpaceBase::RefillFreeList() {
 AllocatorPolicy* PagedSpace::CreateAllocatorPolicy(MainAllocator* allocator) {
   return new PagedSpaceAllocatorPolicy(this, allocator);
 }
-
-// -----------------------------------------------------------------------------
-// CompactionSpace implementation
-
-Page* CompactionSpace::TryExpandImpl(
-    MemoryAllocator::AllocationMode allocation_mode) {
-  DCHECK_NE(NEW_SPACE, identity());
-  Page* page = PagedSpaceBase::TryExpandImpl(allocation_mode);
-  new_pages_.push_back(page);
-  return page;
-}
-
-void CompactionSpace::RefillFreeList() {
-  DCHECK_NE(NEW_SPACE, identity());
-
-  Sweeper* sweeper = heap()->sweeper();
-  size_t added = 0;
-  Page* p = nullptr;
-  while ((added <= kCompactionMemoryWanted) &&
-         (p = sweeper->GetSweptPageSafe(this))) {
-    // We regularly sweep NEVER_ALLOCATE_ON_PAGE pages. We drop the freelist
-    // entries here to make them unavailable for allocations.
-    if (p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE)) {
-      DropFreeListCategories(p, free_list());
-    }
-
-    // Only during compaction pages can actually change ownership. This is
-    // safe because there exists no other competing action on the page links
-    // during compaction.
-    DCHECK_NE(this, p->owner());
-    PagedSpace* owner = static_cast<PagedSpace*>(p->owner());
-    base::MutexGuard guard(owner->mutex());
-    owner->RefineAllocatedBytesAfterSweeping(p);
-    owner->RemovePage(p);
-    added += AddPage(p);
-    added += p->wasted_memory();
-  }
-}
-
-CompactionSpaceCollection::CompactionSpaceCollection(
-    Heap* heap, CompactionSpaceKind compaction_space_kind)
-    : old_space_(heap, OLD_SPACE, Executability::NOT_EXECUTABLE,
-                 compaction_space_kind),
-      code_space_(heap, CODE_SPACE, Executability::EXECUTABLE,
-                  compaction_space_kind),
-      shared_space_(heap, SHARED_SPACE, Executability::NOT_EXECUTABLE,
-                    compaction_space_kind),
-      trusted_space_(heap, TRUSTED_SPACE, Executability::NOT_EXECUTABLE,
-                     compaction_space_kind) {}
 
 // -----------------------------------------------------------------------------
 // OldSpace implementation

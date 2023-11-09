@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/execution/isolate.h"
+#include "src/heap/allocation-result.h"
 #include "src/heap/factory.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/mark-compact.h"
@@ -65,6 +66,7 @@ HEAP_TEST(CompactionFullAbortedPage) {
     {
       HandleScope scope2(isolate);
       CHECK(heap->old_space()->TryExpandImpl(
+          AllocationOrigin::kRuntime,
           MemoryAllocator::AllocationMode::kRegular));
       auto compaction_page_handles = heap::CreatePadding(
           heap,
@@ -137,6 +139,7 @@ HEAP_TEST(CompactionPartiallyAbortedPage) {
       // Fill another page with objects of size {object_size} (last one is
       // properly adjusted).
       CHECK(heap->old_space()->TryExpandImpl(
+          AllocationOrigin::kRuntime,
           MemoryAllocator::AllocationMode::kRegular));
       auto compaction_page_handles = heap::CreatePadding(
           heap,
@@ -153,6 +156,7 @@ HEAP_TEST(CompactionPartiallyAbortedPage) {
         // {object_size}.
         HandleScope scope3(isolate);
         CHECK(heap->old_space()->TryExpandImpl(
+            AllocationOrigin::kRuntime,
             MemoryAllocator::AllocationMode::kRegular));
         const int num_objects = 3;
         std::vector<Handle<FixedArray>> page_to_fill_handles =
@@ -226,6 +230,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
       // Fill a fresh page with objects of size {object_size} (last one is
       // properly adjusted).
       CHECK(heap->old_space()->TryExpandImpl(
+          AllocationOrigin::kRuntime,
           MemoryAllocator::AllocationMode::kRegular));
       std::vector<Handle<FixedArray>> compaction_page_handles =
           heap::CreatePadding(
@@ -248,6 +253,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
       // {object_size}.
       HandleScope scope3(isolate);
       CHECK(heap->old_space()->TryExpandImpl(
+          AllocationOrigin::kRuntime,
           MemoryAllocator::AllocationMode::kRegular));
       const int num_objects = 2;
       int used_memory = object_size * num_objects;
@@ -329,6 +335,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithRememberedSetEntries) {
       // Fill another page with objects of size {object_size} (last one is
       // properly adjusted).
       CHECK(heap->old_space()->TryExpandImpl(
+          AllocationOrigin::kRuntime,
           MemoryAllocator::AllocationMode::kRegular));
       auto compaction_page_handles = heap::CreatePadding(
           heap,
@@ -357,6 +364,7 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithRememberedSetEntries) {
       // {object_size}.
       HandleScope scope3(isolate);
       CHECK(heap->old_space()->TryExpandImpl(
+          AllocationOrigin::kRuntime,
           MemoryAllocator::AllocationMode::kRegular));
       const int num_objects = 2;
       int used_memory = object_size * num_objects;

@@ -14,6 +14,7 @@
 #include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
+#include "src/heap/allocation-result.h"
 #include "src/heap/heap-verifier.h"
 #include "src/heap/heap.h"
 #include "src/heap/paged-spaces.h"
@@ -542,7 +543,7 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   // Returns false if this isn't possible or reasonable (i.e., there
   // are no pages, or the current page is already empty), or true
   // if successful.
-  bool AddFreshPage();
+  bool AddFreshPage(AllocationOrigin origin = AllocationOrigin::kRuntime);
 
   bool EnsureCurrentCapacity() { return true; }
 
@@ -585,7 +586,7 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   }
 
  private:
-  bool AllocatePage();
+  bool AllocatePage(AllocationOrigin origin);
 
   const size_t initial_capacity_;
   const size_t max_capacity_;
