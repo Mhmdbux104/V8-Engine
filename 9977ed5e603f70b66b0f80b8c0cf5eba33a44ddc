@@ -280,6 +280,24 @@
       "parentUuid": "b92538ee_1f428f7e",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f79d720_5120188d",
+        "filename": "test/mjsunit/wasm/exnref-rethrow-turboshaft.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T13:22:12Z",
+      "side": 1,
+      "message": "If the tests pass on all bots then we are probably fine. Maybe numfuzz will combine flags and run into UNIMPLEMENTED then? But that could also happen if we add explicit tests for the supported compilers.\nRegarding variants: Doesn\u0027t the \"stress\" variant disable Liftoff and lazy compilation, so everything will be compiled with TurboFan upfront? Why doesn\u0027t that fail?",
+      "parentUuid": "dafbcdce_57e12afd",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
