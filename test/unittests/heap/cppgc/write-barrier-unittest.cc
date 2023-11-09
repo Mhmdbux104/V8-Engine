@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "include/cppgc/heap-consistency.h"
+#include "include/cppgc/internal/member-storage.h"
 #include "include/cppgc/internal/pointer-policies.h"
 #include "src/base/logging.h"
 #include "src/heap/cppgc/heap-object-header.h"
@@ -361,35 +362,68 @@ TEST_F(NoWriteBarrierTest, WriteBarrierBailoutWhenMarkingIsOff) {
   }
 }
 
-TEST_F(WriteBarrierTest, DijkstraWriteBarrierTriggersWhenMarkingIsOn) {
-  auto* object1 = MakeGarbageCollected<GCed>(GetAllocationHandle());
-  auto* object2 = MakeGarbageCollected<GCed>(GetAllocationHandle(), object1);
+namespace {
+template <WriteBarrierValueAddressMode AddressMode>
+void DijkstraWriteBarrierTriggersWhenMarkingIsOn(WriteBarrierTest* test) {
+  auto* object1 = MakeGarbageCollected<GCed>(test->GetAllocationHandle());
+  auto* object2 =
+      MakeGarbageCollected<GCed>(test->GetAllocationHandle(), object1);
   {
-    ExpectWriteBarrierFires scope(marker(), {object1});
+    ExpectWriteBarrierFires scope(test->marker(), {object1});
     EXPECT_FALSE(object1->IsMarked());
     WriteBarrierParams params;
     EXPECT_EQ(WriteBarrierType::kMarking,
               HeapConsistency::GetWriteBarrierType(
                   object2->next_ref().GetSlotForTesting(),
                   object2->next_ref().Get(), params));
-    HeapConsistency::DijkstraWriteBarrier(params, object2->next_ref().Get());
+    HeapConsistency::DijkstraWriteBarrier<AddressMode>(
+        params, object2->next_ref().Get());
     EXPECT_TRUE(object1->IsMarked());
   }
 }
+}  // namespace
 
-TEST_F(WriteBarrierTest, DijkstraWriteBarrierBailoutIfMarked) {
-  auto* object1 = MakeGarbageCollected<GCed>(GetAllocationHandle());
-  auto* object2 = MakeGarbageCollected<GCed>(GetAllocationHandle(), object1);
+TEST_F(WriteBarrierTest,
+       DijkstraWriteBarrierTriggersWhenMarkingIsOnObjectStart) {
+  DijkstraWriteBarrierTriggersWhenMarkingIsOn<
+      WriteBarrierValueAddressMode::kObjectStart>(this);
+}
+
+TEST_F(WriteBarrierTest,
+       DijkstraWriteBarrierTriggersWhenMarkingIsOnInnderAddress) {
+  DijkstraWriteBarrierTriggersWhenMarkingIsOn<
+      WriteBarrierValueAddressMode::kInnerAddress>(this);
+}
+
+namespace {
+template <WriteBarrierValueAddressMode AddressMode>
+void DijkstraWriteBarrierBailoutIfMarked(WriteBarrierTest* test) {
+  auto* object1 = MakeGarbageCollected<GCed>(test->GetAllocationHandle());
+  auto* object2 =
+      MakeGarbageCollected<GCed>(test->GetAllocationHandle(), object1);
   EXPECT_TRUE(HeapObjectHeader::FromObject(object1).TryMarkAtomic());
   {
-    ExpectNoWriteBarrierFires scope(marker(), {object1});
+    ExpectNoWriteBarrierFires scope(test->marker(), {object1});
     WriteBarrierParams params;
     EXPECT_EQ(WriteBarrierType::kMarking,
               HeapConsistency::GetWriteBarrierType(
                   object2->next_ref().GetSlotForTesting(),
                   object2->next_ref().Get(), params));
-    HeapConsistency::DijkstraWriteBarrier(params, object2->next_ref().Get());
+    HeapConsistency::DijkstraWriteBarrier<
+        WriteBarrierValueAddressMode::kObjectStart>(params,
+                                                    object2->next_ref().Get());
   }
+}
+}  // namespace
+
+TEST_F(WriteBarrierTest, DijkstraWriteBarrierBailoutIfMarkedObjectStart) {
+  DijkstraWriteBarrierBailoutIfMarked<
+      WriteBarrierValueAddressMode::kObjectStart>(this);
+}
+
+TEST_F(WriteBarrierTest, DijkstraWriteBarrierBailoutIfMarkedInnderAddress) {
+  DijkstraWriteBarrierBailoutIfMarked<
+      WriteBarrierValueAddressMode::kInnerAddress>(this);
 }
 
 namespace {
@@ -458,31 +492,62 @@ TEST_F(WriteBarrierTest, DijkstraWriteBarrierRangeBailoutIfMarked) {
   }
 }
 
-TEST_F(WriteBarrierTest, SteeleWriteBarrierTriggersWhenMarkingIsOn) {
-  auto* object1 = MakeGarbageCollected<GCed>(GetAllocationHandle());
-  auto* object2 = MakeGarbageCollected<GCed>(GetAllocationHandle(), object1);
+namespace {
+template <WriteBarrierValueAddressMode AddressMode>
+void SteeleWriteBarrierTriggersWhenMarkingIsOn(WriteBarrierTest* test) {
+  auto* object1 = MakeGarbageCollected<GCed>(test->GetAllocationHandle());
+  auto* object2 =
+      MakeGarbageCollected<GCed>(test->GetAllocationHandle(), object1);
   {
-    ExpectWriteBarrierFires scope(marker(), {object1});
+    ExpectWriteBarrierFires scope(test->marker(), {object1});
     EXPECT_TRUE(HeapObjectHeader::FromObject(object1).TryMarkAtomic());
     WriteBarrierParams params;
     EXPECT_EQ(WriteBarrierType::kMarking,
               HeapConsistency::GetWriteBarrierType(
                   &object2->next_ref(), object2->next_ref().Get(), params));
-    HeapConsistency::SteeleWriteBarrier(params, object2->next_ref().Get());
+    HeapConsistency::SteeleWriteBarrier<AddressMode>(params,
+                                                     object2->next_ref().Get());
   }
 }
+}  // namespace
 
-TEST_F(WriteBarrierTest, SteeleWriteBarrierBailoutIfNotMarked) {
-  auto* object1 = MakeGarbageCollected<GCed>(GetAllocationHandle());
-  auto* object2 = MakeGarbageCollected<GCed>(GetAllocationHandle(), object1);
+TEST_F(WriteBarrierTest,
+       SteeleWriteBarrierTriggersWhenMarkingIsOnInnerAddress) {
+  SteeleWriteBarrierTriggersWhenMarkingIsOn<
+      WriteBarrierValueAddressMode::kInnerAddress>(this);
+}
+
+TEST_F(WriteBarrierTest, SteeleWriteBarrierTriggersWhenMarkingIsOnObjectStart) {
+  SteeleWriteBarrierTriggersWhenMarkingIsOn<
+      WriteBarrierValueAddressMode::kObjectStart>(this);
+}
+
+namespace {
+template <WriteBarrierValueAddressMode AddressMode>
+void SteeleWriteBarrierBailoutIfNotMarked(WriteBarrierTest* test) {
+  auto* object1 = MakeGarbageCollected<GCed>(test->GetAllocationHandle());
+  auto* object2 =
+      MakeGarbageCollected<GCed>(test->GetAllocationHandle(), object1);
   {
-    ExpectNoWriteBarrierFires scope(marker(), {object1});
+    ExpectNoWriteBarrierFires scope(test->marker(), {object1});
     WriteBarrierParams params;
     EXPECT_EQ(WriteBarrierType::kMarking,
               HeapConsistency::GetWriteBarrierType(
                   &object2->next_ref(), object2->next_ref().Get(), params));
-    HeapConsistency::SteeleWriteBarrier(params, object2->next_ref().Get());
+    HeapConsistency::SteeleWriteBarrier<AddressMode>(params,
+                                                     object2->next_ref().Get());
   }
+}
+}  // namespace
+
+TEST_F(WriteBarrierTest, SteeleWriteBarrierBailoutIfNotMarkedInnerAddress) {
+  SteeleWriteBarrierBailoutIfNotMarked<
+      WriteBarrierValueAddressMode::kInnerAddress>(this);
+}
+
+TEST_F(WriteBarrierTest, SteeleWriteBarrierBailoutIfNotMarkedObjectStart) {
+  SteeleWriteBarrierBailoutIfNotMarked<
+      WriteBarrierValueAddressMode::kObjectStart>(this);
 }
 
 }  // namespace internal
