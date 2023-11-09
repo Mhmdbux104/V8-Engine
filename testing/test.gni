@@ -1,0 +1,96 @@
+# Copyright 2015 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# ==============================================================================
+# TEST SETUP
+# ==============================================================================
+
+import("//build/config/chromeos/args.gni")
+import("//build/config/chromeos/ui_mode.gni")
+import("//build/config/devtools.gni")
+import("//build/config/gclient_args.gni")
+import("//build/rust/rust_static_library.gni")
+import("//build_overrides/build.gni")
+
+
+import("//build/config/sanitizers/sanitizers.gni")
+import("//build/util/generate_wrapper.gni")
+
+# This template generates the test target (of type `target_type`) but also
+# generates a rust library that includes all .rs files found in sources and
+# depends on that from the test target.
+template("mixed_test") {
+  assert(defined(invoker.target_type) && invoker.target_type != "")
+
+  _rs_vars = [
+    "sources",  # We split this list into two.
+  ]
+
+  target(invoker.target_type, target_name) {
+    forward_variables_from(invoker, "*", TESTONLY_AND_VISIBILITY + _rs_vars)
+    forward_variables_from(invoker, TESTONLY_AND_VISIBILITY)
+    sources = filter_exclude(invoker.sources, [ "*.rs" ])
+    if (!defined(deps)) {
+      deps = []
+    }
+    if (!defined(ldflags)) {
+      ldflags = []
+    }
+  }
+}
+
+template("test") {
+  testonly = true
+
+  _fuzztest_deps = []
+  if (defined(invoker.enable_fuzztest) && invoker.enable_fuzztest) {
+    _output_name = invoker.target_name
+    _fuzzer_options_target = "${_output_name}__fuzzer_options"
+    _fuzztest_deps = [
+      ":${_fuzzer_options_target}",
+      "//third_party/fuzztest",
+    ]
+
+    # Generate minimal .options file so that ClusterFuzz knows to pass the
+    # -fuzz= argument. It's possible that in future we would want more
+    # fuzzing parameters to be configurable for FUZZ_TESTS, in which case
+    # perhaps we would want to abstract more of the logic from
+    # //testing/libfuzzer/fuzzer_test.gni.
+    config_file_name = _output_name + ".options"
+    action(_fuzzer_options_target) {
+      script = "//testing/libfuzzer/gen_fuzzer_config.py"
+      args = [
+        "--config",
+        rebase_path("$root_build_dir/" + config_file_name, root_build_dir),
+        "--libfuzzer_options",
+        "fuzz=",
+      ]
+      outputs = [ "$root_build_dir/$config_file_name" ]
+    }
+  }
+
+  mixed_test(target_name) {
+    target_type = "executable"
+    forward_variables_from(invoker,
+                           "*",
+                           TESTONLY_AND_VISIBILITY + [ "use_xvfb" ])
+    forward_variables_from(invoker, [ "visibility" ])
+    if (!defined(deps)) {
+      deps = []
+    }
+
+    deps += [
+      # Give tests the default manifest on Windows (a no-op elsewhere).
+      "//build/win:default_exe_manifest",
+    ]
+
+    deps += _fuzztest_deps
+
+    if (!defined(data_deps)) {
+      data_deps = []
+    }
+
+    #data_deps += [ "//testing:test_scripts_shared" ]
+  }
+}
