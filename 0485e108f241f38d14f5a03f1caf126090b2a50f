@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfa9a72_d8d5ae06",
+        "filename": "testing/test.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-09T21:53:21Z",
+      "side": 1,
+      "message": "Now it\u0027s reduced but also not used any longer.",
+      "parentUuid": "dd4c0b36_034b3c3d",
+      "revId": "0485e108f241f38d14f5a03f1caf126090b2a50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5dd8421_b7c516c4",
@@ -71,6 +89,30 @@
       "writtenOn": "2023-11-03T13:00:21Z",
       "side": 1,
       "message": "Removed the wrapping using test_env.py here.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 18
+      },
+      "revId": "0485e108f241f38d14f5a03f1caf126090b2a50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225aa1ae_d7123573",
+        "filename": "testing/test.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-09T21:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5dd8421_b7c516c4",
       "range": {
         "startLine": 206,
         "startChar": 0,
