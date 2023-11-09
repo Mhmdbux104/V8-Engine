@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc6c66c_67824d19",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T11:38:21Z",
+      "side": 1,
+      "message": "For labels this probably works, but generally it\u0027s unsafe to you re-construct an object in-place. At least you would have to deconstruct the old object to run it\u0027s destructors (`block-\u003etry_info-\u003ecatch_label-\u003e~Label()`).\nI think in this case the best option would be to just reset the label by assigning a freshly generated label over it: `block-\u003etry_info-\u003ecatch_label \u003d Label{};`.",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6dad1c1_db753441",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T11:38:21Z",
+      "side": 1,
+      "message": "What do we drop here? The exnref? Why is it even on the stack?\n-\u003e A comment would help.",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2b3067_d1a26eea",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T11:38:21Z",
+      "side": 1,
+      "message": "I would suggest:\n1. A newline before this line.\n2. Another `CODE_COMMENT(\"handle matched exception\")` or similar.\n3. Resetting the `pinned` set and using this in `GetUnusedRegister` below.",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcff95c_def76cea",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T11:38:21Z",
+      "side": 1,
+      "message": "Why `kRefNull` and not `kRef`?",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939788b8_5241b279",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T11:38:21Z",
+      "side": 1,
+      "message": "Why do we first create a stack slot, and then make it a register? Can\u0027t we just push the register slot here directly, via `__ PushRegister(kRef, reg);` and skipping all the manual stuff above (`emplace_back`, `RecordUsedSpillOffset`, `inc_used`, `MakeRegister`)?",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca82f693_88570210",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T11:38:21Z",
+      "side": 1,
+      "message": "two nits:\n1) Can be const,\n2) should we DCHECK the block kind?",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f07dd9_8cf379dd",
+        "filename": "test/mjsunit/wasm/exnref-rethrow-turboshaft.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T11:38:21Z",
+      "side": 1,
+      "message": "We already have a `turboshaft` variant which covers this. Should we remove all compiler-specific flags from the test files (`--liftoff-only`, `--no-liftoff` and all turboshaft flags) and let the variants do their job?",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

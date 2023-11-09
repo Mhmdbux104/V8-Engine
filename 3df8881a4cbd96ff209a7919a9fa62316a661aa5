@@ -16,6 +16,24 @@
       "message": "This was accidentally duplicated (l.566).",
       "revId": "3df8881a4cbd96ff209a7919a9fa62316a661aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3cedda7_70f60041",
+        "filename": "test/mjsunit/wasm/exnref.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T11:38:21Z",
+      "side": 0,
+      "message": "The first one uses `kTry`, the second one `kTryTable`. Is that a reason to keep both?",
+      "parentUuid": "7726e7ba_56c1f43a",
+      "revId": "3df8881a4cbd96ff209a7919a9fa62316a661aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
