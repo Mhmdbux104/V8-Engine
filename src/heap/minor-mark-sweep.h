@@ -152,7 +152,7 @@ class MinorMarkSweepCollector final {
 
   void TearDown();
   void CollectGarbage();
-  void StartMarking();
+  void StartMarking(bool in_atomic_pause);
 
   void RequestGC();
 
