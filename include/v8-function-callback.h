@@ -154,6 +154,8 @@ class FunctionCallbackInfo {
   internal::Address* implicit_args_;
   internal::Address* values_;
   int length_;
+
+  friend class ReceiverCheckedFunctionCallbackInfo;
 };
 
 /**
@@ -267,6 +269,54 @@ class PropertyCallbackInfo {
       : args_(args) {}
 
   internal::Address* args_;
+
+  friend class ReceiverCheckedFunctionCallbackInfo;
+};
+
+class ReceiverCheckedFunctionCallbackInfo final {
+ public:
+  template <typename T>
+  static const ReceiverCheckedFunctionCallbackInfo From(
+      const FunctionCallbackInfo<T>& fci) {
+    return ReceiverCheckedFunctionCallbackInfo(
+        fci.GetIsolate(), reinterpret_cast<internal::Address*>(
+                              fci.values_ + fci.kThisValuesIndex));
+  }
+
+  template <typename T>
+  static const ReceiverCheckedFunctionCallbackInfo From(
+      const PropertyCallbackInfo<T>& pci) {
+    return ReceiverCheckedFunctionCallbackInfo(
+        pci.GetIsolate(),
+        reinterpret_cast<internal::Address*>(&pci.args_[pci.kThisIndex]));
+  }
+
+  // TODO: The index should ideally come from the template and only be available
+  // if the receiver was checked.
+  template <typename U>
+  U* UnwrapReceiver(int index) const {
+    using A = internal::Address;
+    using I = internal::Internals;
+    // We know the receiver was checked against a template. We now assume that
+    // the cast to `ReceiverCheckedFunctionCallbackInfo` was only done for
+    // callbacks where the receiver was checked.
+    A obj = *receiver_slot_;
+    int offset = I::kJSObjectHeaderSize + (I::kEmbedderDataSlotSize * index) +
+                 I::kEmbedderDataSlotExternalPointerOffset;
+    Isolate* isolate = isolate_;
+    A value =
+        I::ReadExternalPointerField<internal::kEmbedderDataSlotPayloadTag>(
+            isolate, obj, offset);
+    return reinterpret_cast<U*>(value);
+  }
+
+ private:
+  ReceiverCheckedFunctionCallbackInfo(v8::Isolate* isolate,
+                                      internal::Address* receiver_slot)
+      : isolate_(isolate), receiver_slot_(receiver_slot) {}
+
+  v8::Isolate* isolate_;
+  internal::Address* receiver_slot_;
 };
 
 using FunctionCallback = void (*)(const FunctionCallbackInfo<Value>& info);
