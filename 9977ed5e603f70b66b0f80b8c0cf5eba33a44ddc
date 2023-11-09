@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30ab7b5_f47d1393",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T12:40:55Z",
+      "side": 1,
+      "message": "Ah, good point, done (also in CatchException).",
+      "parentUuid": "8fc6c66c_67824d19",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6dad1c1_db753441",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f0e207_d1008d1f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T12:40:55Z",
+      "side": 1,
+      "message": "Done. Just a bit more context fyi: the landing pad pushes the exception for the purposes of the legacy exception handling proposal, for the lexical rethrow.\nWe also happen to need it on the stack here, but only with the catch-all-ref kind, so I just drop it for the regular catch-all.",
+      "parentUuid": "b6dad1c1_db753441",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2b3067_d1a26eea",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-11-09T11:38:21Z",
       "side": 1,
       "message": "I would suggest:\n1. A newline before this line.\n2. Another `CODE_COMMENT(\"handle matched exception\")` or similar.\n3. Resetting the `pinned` set and using this in `GetUnusedRegister` below.",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f75f76_e3d56c18",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T12:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2b3067_d1a26eea",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9699ad86_5e693dfd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T12:40:55Z",
+      "side": 1,
+      "message": "This is not yet formalized in the spec (the EH spec does not include the GC proposal yet). But by analogy with externref and other ref types, I think exnref is meant to be nullable, i.e. it\u0027s an abbreviation for `ref null exn`.",
+      "parentUuid": "2dcff95c_def76cea",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "939788b8_5241b279",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 6
@@ -82,6 +154,24 @@
       "writtenOn": "2023-11-09T11:38:21Z",
       "side": 1,
       "message": "Why do we first create a stack slot, and then make it a register? Can\u0027t we just push the register slot here directly, via `__ PushRegister(kRef, reg);` and skipping all the manual stuff above (`emplace_back`, `RecordUsedSpillOffset`, `inc_used`, `MakeRegister`)?",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5725c520_ee756ca5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T12:40:55Z",
+      "side": 1,
+      "message": "Oh, yes, that works too :D",
+      "parentUuid": "939788b8_5241b279",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efcde7b_47726ada",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T12:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca82f693_88570210",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72f07dd9_8cf379dd",
@@ -116,6 +224,24 @@
       "writtenOn": "2023-11-09T11:38:21Z",
       "side": 1,
       "message": "We already have a `turboshaft` variant which covers this. Should we remove all compiler-specific flags from the test files (`--liftoff-only`, `--no-liftoff` and all turboshaft flags) and let the variants do their job?",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2f0828_1b8ad599",
+        "filename": "test/mjsunit/wasm/exnref-rethrow-turboshaft.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T12:40:55Z",
+      "side": 1,
+      "message": "Done. If we are confident that this runs with Liftoff in the default configuration, that\u0027s fine with me.",
+      "parentUuid": "72f07dd9_8cf379dd",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

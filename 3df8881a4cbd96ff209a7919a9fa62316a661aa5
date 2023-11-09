@@ -34,6 +34,24 @@
       "parentUuid": "7726e7ba_56c1f43a",
       "revId": "3df8881a4cbd96ff209a7919a9fa62316a661aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2b4624_79041e58",
+        "filename": "test/mjsunit/wasm/exnref.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T12:40:55Z",
+      "side": 0,
+      "message": "The `kTry` version already lives in `test/mjsunit/exceptions.js`. `exnref.js` is mostly a translation of that other test using the new proposal.",
+      "parentUuid": "b3cedda7_70f60041",
+      "revId": "3df8881a4cbd96ff209a7919a9fa62316a661aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
