@@ -7,6 +7,7 @@
 
 #include <cstddef>
 
+#include "cppgc/internal/member-storage.h"
 #include "cppgc/internal/write-barrier.h"
 #include "cppgc/macros.h"
 #include "cppgc/member.h"
@@ -117,9 +118,11 @@ class HeapConsistency final {
    * \param object The pointer to the object. May be an interior pointer to a
    *   an interface of the actual object.
    */
+  template <internal::WriteBarrierValueAddressMode AddressMode =
+                internal::WriteBarrierValueAddressMode::kInnerAddress>
   static V8_INLINE void DijkstraWriteBarrier(const WriteBarrierParams& params,
                                              const void* object) {
-    internal::WriteBarrier::DijkstraMarkingBarrier(params, object);
+    internal::WriteBarrier::DijkstraMarkingBarrier<AddressMode>(params, object);
   }
 
   /**
@@ -154,9 +157,11 @@ class HeapConsistency final {
    *   has been allocated using `MakeGarbageCollected()`. Interior pointers are
    *   not supported.
    */
+  template <internal::WriteBarrierValueAddressMode AddressMode =
+                internal::WriteBarrierValueAddressMode::kInnerAddress>
   static V8_INLINE void SteeleWriteBarrier(const WriteBarrierParams& params,
                                            const void* object) {
-    internal::WriteBarrier::SteeleMarkingBarrier(params, object);
+    internal::WriteBarrier::SteeleMarkingBarrier<AddressMode>(params, object);
   }
 
   /**
@@ -168,11 +173,13 @@ class HeapConsistency final {
    *   must reside in an object that has been allocated using
    *   `MakeGarbageCollected()`.
    */
+  template <internal::WriteBarrierValueAddressMode AddressMode =
+                internal::WriteBarrierValueAddressMode::kInnerAddress>
   static V8_INLINE void GenerationalBarrier(const WriteBarrierParams& params,
                                             const void* slot) {
     internal::WriteBarrier::GenerationalBarrier<
-        internal::WriteBarrier::GenerationalBarrierType::kPreciseSlot>(params,
-                                                                       slot);
+        internal::WriteBarrier::GenerationalBarrierType::kPreciseSlot,
+        AddressMode>(params, slot);
   }
 
   /**
@@ -184,11 +191,14 @@ class HeapConsistency final {
    * The slot itself must reside in an object that has been allocated using
    *   `MakeGarbageCollected()`.
    */
+  template <internal::WriteBarrierValueAddressMode AddressMode =
+                internal::WriteBarrierValueAddressMode::kInnerAddress>
   static V8_INLINE void GenerationalBarrierForUncompressedSlot(
       const WriteBarrierParams& params, const void* uncompressed_slot) {
     internal::WriteBarrier::GenerationalBarrier<
         internal::WriteBarrier::GenerationalBarrierType::
-            kPreciseUncompressedSlot>(params, uncompressed_slot);
+            kPreciseUncompressedSlot,
+        AddressMode>(params, uncompressed_slot);
   }
 
   /**
@@ -198,11 +208,13 @@ class HeapConsistency final {
    * \param params The parameters retrieved from `GetWriteBarrierType()`.
    * \param inner_pointer Pointer to the source object.
    */
+  template <internal::WriteBarrierValueAddressMode AddressMode =
+                internal::WriteBarrierValueAddressMode::kInnerAddress>
   static V8_INLINE void GenerationalBarrierForSourceObject(
       const WriteBarrierParams& params, const void* inner_pointer) {
     internal::WriteBarrier::GenerationalBarrier<
-        internal::WriteBarrier::GenerationalBarrierType::kImpreciseSlot>(
-        params, inner_pointer);
+        internal::WriteBarrier::GenerationalBarrierType::kImpreciseSlot,
+        AddressMode>(params, inner_pointer);
   }
 
  private:
