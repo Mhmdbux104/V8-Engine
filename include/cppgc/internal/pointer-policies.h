@@ -28,42 +28,46 @@ class WeakMemberTag;
 class UntracedMemberTag;
 
 struct DijkstraWriteBarrierPolicy {
+  template <WriteBarrierValueAddressMode>
   V8_INLINE static void InitializingBarrier(const void*, const void*) {
     // Since in initializing writes the source object is always white, having no
     // barrier doesn't break the tri-color invariant.
   }
 
-  template <WriteBarrierSlotType SlotType>
+  template <WriteBarrierSlotType SlotType,
+            WriteBarrierValueAddressMode AddressMode>
   V8_INLINE static void AssigningBarrier(const void* slot, const void* value) {
 #ifdef CPPGC_SLIM_WRITE_BARRIER
     if (V8_UNLIKELY(WriteBarrier::IsEnabled()))
-      WriteBarrier::CombinedWriteBarrierSlow<SlotType>(slot);
+      WriteBarrier::CombinedWriteBarrierSlow<SlotType, AddressMode>(slot);
 #else   // !CPPGC_SLIM_WRITE_BARRIER
     WriteBarrier::Params params;
     const WriteBarrier::Type type =
         WriteBarrier::GetWriteBarrierType(slot, value, params);
-    WriteBarrier(type, params, slot, value);
+    WriteBarrier<ValueMode>(type, params, slot, value);
 #endif  // !CPPGC_SLIM_WRITE_BARRIER
   }
 
-  template <WriteBarrierSlotType SlotType>
+  template <WriteBarrierSlotType SlotType,
+            WriteBarrierValueAddressMode AddressMode>
   V8_INLINE static void AssigningBarrier(const void* slot, RawPointer storage) {
     static_assert(
         SlotType == WriteBarrierSlotType::kUncompressed,
         "Assigning storages of Member and UncompressedMember is not supported");
 #ifdef CPPGC_SLIM_WRITE_BARRIER
     if (V8_UNLIKELY(WriteBarrier::IsEnabled()))
-      WriteBarrier::CombinedWriteBarrierSlow<SlotType>(slot);
+      WriteBarrier::CombinedWriteBarrierSlow<SlotType, AddressMode>(slot);
 #else   // !CPPGC_SLIM_WRITE_BARRIER
     WriteBarrier::Params params;
     const WriteBarrier::Type type =
         WriteBarrier::GetWriteBarrierType(slot, storage, params);
-    WriteBarrier(type, params, slot, storage.Load());
+    WriteBarrier<ValueMode>(type, params, slot, storage.Load());
 #endif  // !CPPGC_SLIM_WRITE_BARRIER
   }
 
 #if defined(CPPGC_POINTER_COMPRESSION)
-  template <WriteBarrierSlotType SlotType>
+  template <WriteBarrierSlotType SlotType,
+            WriteBarrierValueAddressMode AddressMode>
   V8_INLINE static void AssigningBarrier(const void* slot,
                                          CompressedPointer storage) {
     static_assert(
@@ -71,27 +75,29 @@ struct DijkstraWriteBarrierPolicy {
         "Assigning storages of Member and UncompressedMember is not supported");
 #ifdef CPPGC_SLIM_WRITE_BARRIER
     if (V8_UNLIKELY(WriteBarrier::IsEnabled()))
-      WriteBarrier::CombinedWriteBarrierSlow<SlotType>(slot);
+      WriteBarrier::CombinedWriteBarrierSlow<SlotType, AddressMode>(slot);
 #else   // !CPPGC_SLIM_WRITE_BARRIER
     WriteBarrier::Params params;
     const WriteBarrier::Type type =
         WriteBarrier::GetWriteBarrierType(slot, storage, params);
-    WriteBarrier(type, params, slot, storage.Load());
+    WriteBarrier<ValueMode>(type, params, slot, storage.Load());
 #endif  // !CPPGC_SLIM_WRITE_BARRIER
   }
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
  private:
+  template <WriteBarrierValueAddressMode AddressMode>
   V8_INLINE static void WriteBarrier(WriteBarrier::Type type,
                                      const WriteBarrier::Params& params,
                                      const void* slot, const void* value) {
     switch (type) {
       case WriteBarrier::Type::kGenerational:
         WriteBarrier::GenerationalBarrier<
-            WriteBarrier::GenerationalBarrierType::kPreciseSlot>(params, slot);
+            WriteBarrier::GenerationalBarrierType::kPreciseSlot, AddressMode>(
+            params, slot);
         break;
       case WriteBarrier::Type::kMarking:
-        WriteBarrier::DijkstraMarkingBarrier(params, value);
+        WriteBarrier::DijkstraMarkingBarrier<AddressMode>(params, value);
         break;
       case WriteBarrier::Type::kNone:
         break;
@@ -100,10 +106,12 @@ struct DijkstraWriteBarrierPolicy {
 };
 
 struct NoWriteBarrierPolicy {
+  template <WriteBarrierValueAddressMode>
   V8_INLINE static void InitializingBarrier(const void*, const void*) {}
-  template <WriteBarrierSlotType>
+  template <WriteBarrierSlotType, WriteBarrierValueAddressMode>
   V8_INLINE static void AssigningBarrier(const void*, const void*) {}
-  template <WriteBarrierSlotType, typename MemberStorage>
+  template <WriteBarrierSlotType, WriteBarrierValueAddressMode,
+            typename MemberStorage>
   V8_INLINE static void AssigningBarrier(const void*, MemberStorage) {}
 };
 
