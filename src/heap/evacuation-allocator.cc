@@ -9,24 +9,22 @@
 namespace v8 {
 namespace internal {
 
-EvacuationAllocator::EvacuationAllocator(
-    Heap* heap, CompactionSpaceKind compaction_space_kind)
-    : heap_(heap),
-      new_space_(heap->new_space()),
-      compaction_spaces_(heap, compaction_space_kind),
-      lab_allocation_will_fail_(false) {
+EvacuationAllocator::EvacuationAllocator(Heap* heap)
+    : heap_(heap), new_space_(heap->new_space()) {
   if (new_space_) {
     DCHECK(!heap_->allocator()->new_space_allocator()->IsLabValid());
     new_space_allocator_.emplace(heap, new_space_, MainAllocator::Context::kGC);
   }
 
-  old_space_allocator_.emplace(heap, compaction_spaces_.Get(OLD_SPACE),
+  old_space_allocator_.emplace(heap, heap_->old_space(),
                                MainAllocator::Context::kGC);
-  code_space_allocator_.emplace(heap, compaction_spaces_.Get(CODE_SPACE),
+  code_space_allocator_.emplace(heap, heap_->code_space(),
                                 MainAllocator::Context::kGC);
-  shared_space_allocator_.emplace(heap, compaction_spaces_.Get(SHARED_SPACE),
-                                  MainAllocator::Context::kGC);
-  trusted_space_allocator_.emplace(heap, compaction_spaces_.Get(TRUSTED_SPACE),
+  if (heap_->shared_space()) {
+    shared_space_allocator_.emplace(heap, heap_->shared_space(),
+                                    MainAllocator::Context::kGC);
+  }
+  trusted_space_allocator_.emplace(heap, heap_->trusted_space(),
                                    MainAllocator::Context::kGC);
 }
 
@@ -64,20 +62,11 @@ void EvacuationAllocator::Finalize() {
   }
 
   old_space_allocator()->FreeLinearAllocationArea();
-  heap_->old_space()->MergeCompactionSpace(compaction_spaces_.Get(OLD_SPACE));
-
   code_space_allocator()->FreeLinearAllocationArea();
-  heap_->code_space()->MergeCompactionSpace(compaction_spaces_.Get(CODE_SPACE));
-
   if (heap_->shared_space()) {
     shared_space_allocator()->FreeLinearAllocationArea();
-    heap_->shared_space()->MergeCompactionSpace(
-        compaction_spaces_.Get(SHARED_SPACE));
   }
-
   trusted_space_allocator()->FreeLinearAllocationArea();
-  heap_->trusted_space()->MergeCompactionSpace(
-      compaction_spaces_.Get(TRUSTED_SPACE));
 }
 
 }  // namespace internal
