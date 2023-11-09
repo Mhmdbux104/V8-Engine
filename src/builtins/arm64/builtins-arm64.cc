@@ -424,10 +424,16 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
 
   Register data = bytecode;
   GetSharedFunctionInfoData(masm, data, sfi);
-  __ LoadMap(scratch1, data);
+  if (!V8_STATIC_ROOTS_BOOL) {
+    __ LoadMap(scratch1, data);
+  }
 
 #ifndef V8_JITLESS
-  __ CompareInstanceType(scratch1, scratch1, CODE_TYPE);
+  if (V8_STATIC_ROOTS_BOOL) {
+    __ IsObjectType(data, scratch1, scratch1, CODE_TYPE);
+  } else {
+    __ CompareInstanceType(scratch1, scratch1, CODE_TYPE);
+  }
   if (v8_flags.debug_code) {
     Label not_baseline;
     __ B(ne, &not_baseline);
@@ -437,9 +443,17 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
   } else {
     __ B(eq, is_baseline);
   }
-  __ Cmp(scratch1, INTERPRETER_DATA_TYPE);
+  if (V8_STATIC_ROOTS_BOOL) {
+    __ IsObjectType(data, scratch1, scratch1, INTERPRETER_DATA_TYPE);
+  } else {
+    __ Cmp(scratch1, INTERPRETER_DATA_TYPE);
+  }
 #else
-  __ CompareInstanceType(scratch1, scratch1, INTERPRETER_DATA_TYPE);
+  if (V8_STATIC_ROOTS_BOOL) {
+    __ IsObjectType(data, scratch1, scratch1, INTERPRETER_DATA_TYPE);
+  } else {
+    __ CompareInstanceType(scratch1, scratch1, INTERPRETER_DATA_TYPE);
+  }
 #endif  // !V8_JITLESS
 
   __ B(ne, &done);
