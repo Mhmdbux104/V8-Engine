@@ -199,9 +199,10 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
 
-  builder.addFunction("isString", makeSig([kWasmAnyRef], [kWasmI32]))
+  builder.addFunction("isString", makeSig([kWasmExternRef], [kWasmI32]))
   .addBody([
     kExprLocalGet, 0,
+    kGCPrefix, kExprAnyConvertExtern,
     kGCPrefix, kExprRefTest, kStringRefCode,
   ])
   .exportFunc();
