@@ -8,6 +8,7 @@
 #include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/execution/vm-state.h"
+#include "src/heap/allocation-result.h"
 #include "src/heap/free-list-inl.h"
 #include "src/heap/gc-tracer-inl.h"
 #include "src/heap/heap.h"
@@ -305,6 +306,7 @@ bool MainAllocator::EnsureAllocation(int size_in_bytes,
                       RuntimeCallCounterId::kGC_Custom_SlowAllocateRaw);
   }
 #endif  // V8_RUNTIME_CALL_STATS
+  DCHECK_EQ(in_gc(), origin == AllocationOrigin::kGC);
   return allocator_policy_->EnsureAllocation(size_in_bytes, alignment, origin);
 }
 

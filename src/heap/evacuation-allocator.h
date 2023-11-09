@@ -21,7 +21,7 @@ class EvacuationAllocator {
   static const int kLabSize = 32 * KB;
   static const int kMaxLabObjectSize = 8 * KB;
 
-  EvacuationAllocator(Heap* heap, CompactionSpaceKind compaction_space_kind);
+  explicit EvacuationAllocator(Heap* heap);
 
   // Needs to be called from the main thread to finalize this
   // EvacuationAllocator.
@@ -50,13 +50,11 @@ class EvacuationAllocator {
 
   Heap* const heap_;
   NewSpace* const new_space_;
-  CompactionSpaceCollection compaction_spaces_;
   base::Optional<MainAllocator> new_space_allocator_;
   base::Optional<MainAllocator> old_space_allocator_;
   base::Optional<MainAllocator> code_space_allocator_;
   base::Optional<MainAllocator> shared_space_allocator_;
   base::Optional<MainAllocator> trusted_space_allocator_;
-  bool lab_allocation_will_fail_;
 };
 
 }  // namespace internal

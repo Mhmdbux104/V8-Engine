@@ -8,6 +8,7 @@
 
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
+#include "src/heap/allocation-result.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/free-list-inl.h"
@@ -845,8 +846,7 @@ PagedSpaceForNewSpace::PagedSpaceForNewSpace(Heap* heap,
                                              size_t initial_capacity,
                                              size_t max_capacity)
     : PagedSpaceBase(heap, NEW_SPACE, NOT_EXECUTABLE,
-                     FreeList::CreateFreeListForNewSpace(),
-                     CompactionSpaceKind::kNone),
+                     FreeList::CreateFreeListForNewSpace()),
       initial_capacity_(RoundDown(initial_capacity, Page::kPageSize)),
       max_capacity_(RoundDown(max_capacity, Page::kPageSize)),
       target_capacity_(initial_capacity_) {
@@ -928,9 +928,9 @@ void PagedSpaceForNewSpace::ReleasePage(Page* page) {
       page, MemoryAllocator::FreeMode::kConcurrentlyAndPool);
 }
 
-bool PagedSpaceForNewSpace::AddFreshPage() {
+bool PagedSpaceForNewSpace::AddFreshPage(AllocationOrigin origin) {
   if (current_capacity_ >= target_capacity_) return false;
-  return AllocatePage();
+  return AllocatePage(origin);
 }
 
 bool PagedSpaceForNewSpace::ShouldReleaseEmptyPage() const {
@@ -955,17 +955,17 @@ bool PagedSpaceForNewSpace::AddPageBeyondCapacity(int size_in_bytes,
       // will exceed the available size of old space.
       return false;
     }
-    return AllocatePage();
+    return AllocatePage(origin);
   }
   return false;
 }
 
-bool PagedSpaceForNewSpace::AllocatePage() {
+bool PagedSpaceForNewSpace::AllocatePage(AllocationOrigin origin) {
   // Verify that the free space map is already initialized. Otherwise, new free
   // list entries will be invalid.
   DCHECK_NE(kNullAddress,
             heap()->isolate()->root(RootIndex::kFreeSpaceMap).ptr());
-  return TryExpandImpl(MemoryAllocator::AllocationMode::kUsePool);
+  return TryExpandImpl(origin, MemoryAllocator::AllocationMode::kUsePool);
 }
 
 bool PagedSpaceForNewSpace::IsPromotionCandidate(
