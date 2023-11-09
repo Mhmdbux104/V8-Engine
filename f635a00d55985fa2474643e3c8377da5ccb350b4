@@ -50,6 +50,24 @@
       "message": "It seems I\u0027ll still need someone with owner permissions of include/v8-script.h, src/api/api.cc and src/snapshot/code-serializer.h to land this?",
       "revId": "f635a00d55985fa2474643e3c8377da5ccb350b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65a3e3f_b0ca0d7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-11-09T11:39:33Z",
+      "side": 1,
+      "message": "oops, this was a stale comment, thanks for the review!",
+      "parentUuid": "2f543607_ea3647e3",
+      "revId": "f635a00d55985fa2474643e3c8377da5ccb350b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
