@@ -262,6 +262,24 @@
       "parentUuid": "5c2f0828_1b8ad599",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafbcdce_57e12afd",
+        "filename": "test/mjsunit/wasm/exnref-rethrow-turboshaft.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T13:18:20Z",
+      "side": 1,
+      "message": "Ack, sgtm for liftoff and turboshaft coverage then.\nI am still concerned about TurboFan, the proposal is not implemented there yet, and the plan was to keep it unimplemented and hope that we deprecate TF before we need to ship exnref.\nSo if there is a risk that the default configuration uses TF (or if a variant enforces it, but I don\u0027t see such a variant in variants.py?) then this is a problem.",
+      "parentUuid": "b92538ee_1f428f7e",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

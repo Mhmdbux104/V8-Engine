@@ -50,6 +50,24 @@
       "message": "This is redundant (already done in `PushRegister`). This should actually be caught by `LiftoffAssembler::ValidateCacheState) (if slow DCHECKs are enabled).",
       "revId": "1210dcaa6d0663f4633541f054056bce007592b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cffd50b9_fe754646",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T13:18:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29f120fc_2e46b120",
+      "revId": "1210dcaa6d0663f4633541f054056bce007592b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
