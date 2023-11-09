@@ -16,6 +16,40 @@
       "message": "Thanks for the review! Comments addressed, PTAL again.",
       "revId": "1210dcaa6d0663f4633541f054056bce007592b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c100324_7a09daaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T12:51:10Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "1210dcaa6d0663f4633541f054056bce007592b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f120fc_2e46b120",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-09T12:51:10Z",
+      "side": 1,
+      "message": "This is redundant (already done in `PushRegister`). This should actually be caught by `LiftoffAssembler::ValidateCacheState) (if slow DCHECKs are enabled).",
+      "revId": "1210dcaa6d0663f4633541f054056bce007592b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
