@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36edc47_f7e08a8d",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 3092,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-09T07:37:53Z",
+      "side": 0,
+      "message": "Should this be kept?",
+      "range": {
+        "startLine": 3092,
+        "startChar": 0,
+        "endLine": 3092,
+        "endChar": 34
+      },
+      "revId": "207b5f553aafb8e8b37c30568daaf09f750b708e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

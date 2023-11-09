@@ -70,6 +70,24 @@
       "parentUuid": "ece72bdc_07f578b4",
       "revId": "ab8d88d861089a1fea791c772a59e4ec72d2f19e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4929b17_2332ef86",
+        "filename": "gni/v8.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-09T07:37:53Z",
+      "side": 1,
+      "message": "Thank you for your great advice! It seems working.",
+      "parentUuid": "85d11415_4cc0f9de",
+      "revId": "ab8d88d861089a1fea791c772a59e4ec72d2f19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
