@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "95ac1da96de892dc43e3b0d8d4ee667244791e57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ada5be_e5ce7795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-11-09T10:44:45Z",
+      "side": 1,
+      "message": "Nice cleanup / simplification / robustification",
+      "revId": "95ac1da96de892dc43e3b0d8d4ee667244791e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
