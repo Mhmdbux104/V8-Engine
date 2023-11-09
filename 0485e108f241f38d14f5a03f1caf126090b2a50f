@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0ec0007_2d2a83a5",
+        "filename": "test/fuzztests/my_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-09T21:54:08Z",
+      "side": 1,
+      "message": "Calling it with:\nPATH\u003d$PATH:/home/machenbach/v8/v8/v8/third_party/llvm-build/Release+Asserts/bin ASAN_OPTIONS\u003ddetect_odr_violation\u003d0 out/asan/centipede -exit_on_crash\u003d1 --workdir\u003d/home/machenbach/v8/v8/v8/workdir --binary\u003d/home/machenbach/v8/v8/v8/out/asan/my_fuzztests -corpus_dir\u003dcorpus --telemetry_frequency\u003d10",
+      "parentUuid": "abb1dc60_9f5248a2",
+      "revId": "0485e108f241f38d14f5a03f1caf126090b2a50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd4c0b36_034b3c3d",
         "filename": "testing/test.gni",
         "patchSetId": 1
