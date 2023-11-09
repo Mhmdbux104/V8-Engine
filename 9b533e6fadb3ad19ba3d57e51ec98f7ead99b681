@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3df7404_4c70f717",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-09T08:24:18Z",
+      "side": 1,
+      "message": "`gen/v8/include` is better as this CL actually has `$target_gen_dir/../../include`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 38,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "9b533e6fadb3ad19ba3d57e51ec98f7ead99b681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "84b9bcc3_da110110",
@@ -14,6 +37,24 @@
       "writtenOn": "2023-11-09T08:21:33Z",
       "side": 1,
       "message": "I think this CL is in a good shape, now.\nI\u0027m asking review from OWNERS if Takuto is fine.",
+      "revId": "9b533e6fadb3ad19ba3d57e51ec98f7ead99b681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f655ba_5addffb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-09T08:24:18Z",
+      "side": 1,
+      "message": "Yes, LGTM but no permission for CR+1.",
+      "parentUuid": "84b9bcc3_da110110",
       "revId": "9b533e6fadb3ad19ba3d57e51ec98f7ead99b681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
