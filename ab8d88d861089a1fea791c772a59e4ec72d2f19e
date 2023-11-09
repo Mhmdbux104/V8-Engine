@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e58cb2b_d0d4a2d2",
+        "filename": "gni/v8.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-09T02:38:31Z",
+      "side": 1,
+      "message": "I think this should be removed from here per\nhttps://gn.googlesource.com/gn/+/refs/heads/main/docs/reference.md#func_forward_variables_from\n?\n\nThis makes having public_config no-op?",
+      "revId": "ab8d88d861089a1fea791c772a59e4ec72d2f19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
