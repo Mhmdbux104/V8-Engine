@@ -52,6 +52,24 @@
       "parentUuid": "afb66738_f077c309",
       "revId": "ab8d88d861089a1fea791c772a59e4ec72d2f19e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d11415_4cc0f9de",
+        "filename": "gni/v8.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-09T06:31:41Z",
+      "side": 1,
+      "message": "It seems that\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d759;drc\u003d3df8881a4cbd96ff209a7919a9fa62316a661aa5\nand\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d833;drc\u003d3df8881a4cbd96ff209a7919a9fa62316a661aa5\nare used for the compile.\n\nThen I would rename inspector_config to inspector_internal_config which has internal_config as nested config and make new inspector_config for include dir like\n```\nconfig(\"inspector_config\") {\n  # Only targets in this file and v8_internal_headers can depend on this.\n  visibility \u003d [\n    \":*\",\n    \"../..:v8_internal_headers\",\n  ]\n  include_dirs \u003d [\n    \"$target_gen_dir/../../include\",\n  ]\n}\n```\nand make\n* `inspector` have `inspector_config` in public_configs and \u0027inspector_internal_config` in configs\n* `v8_internal_headers` have `inspector_config` in public_configs",
+      "parentUuid": "ece72bdc_07f578b4",
+      "revId": "ab8d88d861089a1fea791c772a59e4ec72d2f19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
