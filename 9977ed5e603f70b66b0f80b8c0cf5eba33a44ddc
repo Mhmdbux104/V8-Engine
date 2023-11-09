@@ -334,6 +334,24 @@
       "parentUuid": "11ce5fda_886f7d8b",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b744f378_744f04df",
+        "filename": "test/mjsunit/wasm/exnref-rethrow-turboshaft.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T13:53:19Z",
+      "side": 1,
+      "message": "(I\u0027ll need your +1 again if this still LGTY, I lost it by updating mjsunit.status)",
+      "parentUuid": "b184837c_ad8d9d77",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
