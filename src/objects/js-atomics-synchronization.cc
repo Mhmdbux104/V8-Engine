@@ -272,6 +272,8 @@ class V8_NODISCARD WaiterQueueNode final {
     return count;
   }
 
+  WaiterQueueNode* next() { return next_; }
+
   bool should_wait = false;
 
  private:
@@ -318,8 +320,6 @@ bool JSAtomicsMutex::TryLockExplicit(std::atomic<StateT>* state,
 // static
 bool JSAtomicsMutex::TryLockWaiterQueueExplicit(std::atomic<StateT>* state,
                                                 StateT& expected) {
-  // The queue lock can only be acquired on a locked mutex.
-  DCHECK(expected & kIsLockedBit);
   // Try to acquire the queue lock.
   expected &= ~kIsWaiterQueueLockedBit;
   return state->compare_exchange_weak(
@@ -328,9 +328,94 @@ bool JSAtomicsMutex::TryLockWaiterQueueExplicit(std::atomic<StateT>* state,
 }
 
 // static
-void JSAtomicsMutex::LockSlowPath(Isolate* requester,
+void JSAtomicsMutex::UnlockWaiterQueueWithNewState(std::atomic<StateT>* state,
+                                                   StateT new_state) {
+  // Set the new state without changing the `kIsLockedBit` bit.
+  DCHECK_EQ(new_state & kIsWaiterQueueLockedBit, 0);
+  StateT expected = state->load(std::memory_order_acquire);
+  StateT desired;
+  do {
+    desired = (new_state & kQueueMask) | (expected & kIsLockedBit);
+  } while (!state->compare_exchange_weak(
+      expected, desired, std::memory_order_release, std::memory_order_relaxed));
+}
+
+// static
+bool JSAtomicsMutex::LockJSMutexOrDequeueTimedOutWaiter(
+    Isolate* requester, std::atomic<StateT>* state,
+    WaiterQueueNode* timed_out_waiter) {
+  // First acquire the queue lock, which is itself a spinlock.
+  StateT current_state = state->load(std::memory_order_relaxed);
+  // There are no waiters, but the js mutex lock may be held by another thread.
+  if (!(current_state & kQueueMask)) return false;
+
+  while (!TryLockWaiterQueueExplicit(state, current_state)) {
+    YIELD_PROCESSOR;
+  }
+
+  // At this point this thread holds the queue lock, there are 3 cases.
+  // a) The timed out waiter is in the queue.
+  // b) The timed out waiter is not in the queue and the waiter queue head is
+  //    not the successor of the timed out waiter.
+  // c) The timed out waiter is not in the queue and the waiter queue head is
+  //    the successor of the timed out waiter.
+  //
+  // (b) and (c) can happen if the timed out waiter is notified by another
+  // thread between the time this thread woke up and the time it acquired the
+  // queue lock. If we are in (c) and we don't take action, there is a risk
+  // that the next queue node is never notified.
+
+  // Get the waiter queue head.
+  WaiterQueueNode* waiter_head =
+      WaiterQueueNode::DestructivelyDecodeHead<JSAtomicsCondition>(
+          requester, current_state);
+
+  if (waiter_head == nullptr) {
+    // The queue is empty but the js mutex lock may be held by another thread,
+    // release the waiter queue bit without changing `kIsLockedBit`.
+    DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
+    UnlockWaiterQueueWithNewState(state, kUnlocked);
+    return false;
+  }
+
+  WaiterQueueNode* dequeued_node = WaiterQueueNode::DequeueMatching(
+      &waiter_head,
+      [&](WaiterQueueNode* node) { return node == timed_out_waiter; });
+
+  // Release the queue lock and install the new waiter queue head by creating a
+  // new state.
+  DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
+  StateT new_state =
+      WaiterQueueNode::EncodeHead<JSAtomicsCondition>(requester, waiter_head);
+  DCHECK_EQ(new_state & kLockBitsMask, 0);
+
+  if (!dequeued_node && timed_out_waiter->next() == waiter_head) {
+    // We are in case (c). Try to take the JSMutexLock; if we fail, there
+    // is another thread holding the lock and it will notify the head
+    // when unlocking.
+    current_state = state->load(std::memory_order_relaxed);
+    if (TryLockExplicit(state, current_state)) {
+      // Release the waiter queue lock.
+      state->store(new_state | kIsLockedBit, std::memory_order_release);
+      return true;
+    }
+    // Release the waiter queue lock.
+    // The js mutex lock is held by another thread, and it can't be unlocked
+    // through the fast path, so we can use a regular store.
+    state->store(new_state | kIsLockedBit, std::memory_order_release);
+    return false;
+  }
+  // The queue is empty but the js mutex lock may be held by another thread,
+  // release the waiter queue bit without changing `kIsLockedBit`.
+  UnlockWaiterQueueWithNewState(state, new_state);
+  return false;
+}
+
+// static
+bool JSAtomicsMutex::LockSlowPath(Isolate* requester,
                                   Handle<JSAtomicsMutex> mutex,
-                                  std::atomic<StateT>* state) {
+                                  std::atomic<StateT>* state,
+                                  base::Optional<base::TimeDelta> timeout) {
   for (;;) {
     // Spin for a little bit to try to acquire the lock, so as to be fast under
     // microcontention.
@@ -343,7 +428,7 @@ void JSAtomicsMutex::LockSlowPath(Isolate* requester,
     int backoff = 1;
     StateT current_state = state->load(std::memory_order_relaxed);
     do {
-      if (TryLockExplicit(state, current_state)) return;
+      if (TryLockExplicit(state, current_state)) return true;
 
       for (int yields = 0; yields < backoff; yields++) {
         YIELD_PROCESSOR;
@@ -370,7 +455,7 @@ void JSAtomicsMutex::LockSlowPath(Isolate* requester,
         }
         // Also check for the lock having been released by another thread during
         // attempts to acquire the queue lock.
-        if (TryLockExplicit(state, current_state)) return;
+        if (TryLockExplicit(state, current_state)) return true;
         YIELD_PROCESSOR;
       }
 
@@ -394,12 +479,25 @@ void JSAtomicsMutex::LockSlowPath(Isolate* requester,
       state->store(new_state, std::memory_order_release);
     }
 
+    bool rv;
     // Wait for another thread to release the lock and wake us up.
-    this_waiter.Wait();
-
-    // Reload the state pointer after wake up in case of shared GC while
-    // blocked.
-    state = mutex->AtomicStatePtr();
+    if (timeout) {
+      rv = this_waiter.WaitFor(*timeout);
+      // Reload the state pointer after wake up in case of shared GC while
+      // blocked.
+      state = mutex->AtomicStatePtr();
+      if (!rv) {
+        // If timed out, remove ourself from the waiter list, which is usually
+        // done by the thread performing the notifying.
+        rv = LockJSMutexOrDequeueTimedOutWaiter(requester, state, &this_waiter);
+        return rv;
+      }
+    } else {
+      this_waiter.Wait();
+      // Reload the state pointer after wake up in case of shared GC while
+      // blocked.
+      state = mutex->AtomicStatePtr();
+    }
 
     // After wake up we try to acquire the lock again by spinning, as the
     // contention at the point of going to sleep should not be correlated with
@@ -504,7 +602,7 @@ bool JSAtomicsCondition::WaitFor(Isolate* requester,
     this_waiter.Wait();
     rv = true;
   }
-  JSAtomicsMutex::Lock(requester, mutex);
+  JSAtomicsMutex::Lock(requester, mutex, base::nullopt);
   return rv;
 }
 
