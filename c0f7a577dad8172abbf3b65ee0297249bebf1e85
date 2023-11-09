@@ -16,6 +16,23 @@
       "message": "Thanks, LGTM",
       "revId": "c0f7a577dad8172abbf3b65ee0297249bebf1e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a5f455_b0b1776d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2023-11-09T12:55:45Z",
+      "side": 1,
+      "message": "Hi Darius, PTAL as the owner.",
+      "revId": "c0f7a577dad8172abbf3b65ee0297249bebf1e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
