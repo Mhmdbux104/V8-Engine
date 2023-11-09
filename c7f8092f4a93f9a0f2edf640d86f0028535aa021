@@ -46,6 +46,30 @@
       },
       "revId": "c7f8092f4a93f9a0f2edf640d86f0028535aa021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf06582_86eb634a",
+        "filename": "src/inspector/BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-11-09T07:58:13Z",
+      "side": 1,
+      "message": "Sorry, you are correct.\nI missunderstood the behaviro of `$target_gen_dir`.",
+      "parentUuid": "123c0069_71b792fc",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 49
+      },
+      "revId": "c7f8092f4a93f9a0f2edf640d86f0028535aa021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
