@@ -16,6 +16,24 @@
       "message": "I think this should be removed from here per\nhttps://gn.googlesource.com/gn/+/refs/heads/main/docs/reference.md#func_forward_variables_from\n?\n\nThis makes having public_config no-op?",
       "revId": "ab8d88d861089a1fea791c772a59e4ec72d2f19e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb66738_f077c309",
+        "filename": "gni/v8.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-09T04:23:05Z",
+      "side": 1,
+      "message": "Hmm, something gets broken.\n\n```\nFAILED: obj/test/cctest/cctest_sources/print-extension.o\n../../buildtools/reclient/rewrapper -cfg\u003d../../buildtools/reclient_cfgs/chromium-browser-clang/rewrapper_linux.cfg -exec_root\u003d/usr/local/google/home/jwata/v8/v8/ ../../third_party/llvm-build/Release+Asserts/bin/clang++ (omit) -I../.. -Igen -I../../buildtools/third_party/libc++ -I../../include -I../../third_party/abseil-cpp -Igen/include -I../../third_party/\nicu/source/common -I../../third_party/icu/source/i18n (omit) -c ../../test/cctest/print-extension.cc -o obj/test/cctest/cctest_sources/print-extension.o\nIn file included from ../../test/cctest/print-extension.cc:28:\nIn file included from ../../test/cctest/print-extension.h:31:\nIn file included from ../../include/v8-extension.h:10:\nIn file included from ../../include/v8-local-handle.h:13:\nIn file included from ../../include/v8-handle-base.h:8:\nIn file included from ../../include/v8-internal.h:17:\n../../include/v8config.h:702:2: error: Inconsistent build configuration: To build the V8 shared library set BUILDING_V8_SHARED, to include its headers for linking against the V8 shared library set USING_V8_SHARED.\n  702 | #error Inconsistent build configuration: To build the V8 shared library \\\n      |  ^\n1 error generated.\n```\nhttp://gpaste/6108655949709312",
+      "parentUuid": "3e58cb2b_d0d4a2d2",
+      "revId": "ab8d88d861089a1fea791c772a59e4ec72d2f19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
