@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a41312_8b71a56d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T09:42:59Z",
+      "side": 1,
+      "message": "I just noticed that this was not needed, this is already taken care of by the FallThrough, removed.",
+      "range": {
+        "startLine": 1478,
+        "startChar": 0,
+        "endLine": 1483,
+        "endChar": 0
+      },
+      "revId": "623b430d8e342503d4ddfae4d6cbdcc1562b29d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
