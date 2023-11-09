@@ -51,6 +51,24 @@
       "parentUuid": "ad761f75_fa452476",
       "revId": "e3124a0e6f413bdb3f4cad17e7076f4114e195f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4098513e_67b675cf",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-09T14:22:34Z",
+      "side": 1,
+      "message": "I know this would be possible (even for the above case). However, this would introduce an additional branch and code to walk the map tree to all allocation sites. Hence, I would like to avoid it.",
+      "parentUuid": "c7b16e5b_12548eeb",
+      "revId": "e3124a0e6f413bdb3f4cad17e7076f4114e195f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
