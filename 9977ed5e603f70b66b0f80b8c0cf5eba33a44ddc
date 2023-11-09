@@ -388,6 +388,24 @@
       "parentUuid": "3ee14839_c326dc24",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c497b1_db41ff0b",
+        "filename": "test/mjsunit/wasm/exnref-rethrow-turboshaft.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-09T15:05:52Z",
+      "side": 1,
+      "message": "Last time trybots ran on patchset5, and the test results tab indicates that stress tests where executed.\nhttps://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_dbg/b8764958025220581553/test-results?sortby\u003d\u0026groupby\u003d\u0026q\u003dTag%3Avariant%3Dstress+",
+      "parentUuid": "d1c1c0b0_3e815cd9",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
