@@ -298,6 +298,24 @@
       "parentUuid": "dafbcdce_57e12afd",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ce5fda_886f7d8b",
+        "filename": "test/mjsunit/wasm/exnref-rethrow-turboshaft.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-09T13:31:55Z",
+      "side": 1,
+      "message": "Huh, it does fail with the stress variant locally. It must be that the bots don\u0027t run this variant then.",
+      "parentUuid": "0f79d720_5120188d",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
