@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87239331_791fc31b",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-09T11:28:44Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org: How do I store a constant in a temp register? Is there some helper? I couldn\u0027t find any usage of temp registers where the temp register was used to store a constant without having a node for the constant...",
+      "range": {
+        "startLine": 1089,
+        "startChar": 21,
+        "endLine": 1089,
+        "endChar": 43
+      },
+      "revId": "3df3a36e2594185254715ce40b78cf82c79bc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
