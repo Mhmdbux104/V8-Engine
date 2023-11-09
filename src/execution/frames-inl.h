@@ -47,6 +47,34 @@ class InnerPointerToCodeCache final {
   InnerPointerToCodeCacheEntry cache_[kInnerPointerToCodeCacheSize];
 };
 
+#if V8_ENABLE_WEBASSEMBLY
+class InnerPointerToWasmCodeCache final {
+ public:
+  struct InnerPointerToWasmCodeCacheEntry {
+    Address inner_pointer;
+    wasm::WasmCode* code;
+    SafepointEntry safepoint_entry;
+    InnerPointerToWasmCodeCacheEntry() : safepoint_entry() {}
+  };
+
+  InnerPointerToWasmCodeCache() { Flush(); }
+
+  InnerPointerToWasmCodeCache(const InnerPointerToWasmCodeCache&) = delete;
+  InnerPointerToWasmCodeCache& operator=(const InnerPointerToWasmCodeCache&) =
+      delete;
+
+  void Flush() { memset(static_cast<void*>(&cache_[0]), 0, sizeof(cache_)); }
+
+  InnerPointerToWasmCodeCacheEntry* GetCacheEntry(Address inner_pointer);
+
+ private:
+  InnerPointerToWasmCodeCacheEntry* cache(int index) { return &cache_[index]; }
+
+  static const int kInnerPointerToWasmCodeCacheSize = 1024;
+  InnerPointerToWasmCodeCacheEntry cache_[kInnerPointerToWasmCodeCacheSize];
+};
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 inline Address StackHandler::address() const {
   return reinterpret_cast<Address>(const_cast<StackHandler*>(this));
 }

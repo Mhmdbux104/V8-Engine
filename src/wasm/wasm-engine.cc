@@ -12,6 +12,7 @@
 #include "src/debug/debug.h"
 #include "src/diagnostics/code-tracer.h"
 #include "src/diagnostics/compilation-statistics.h"
+#include "src/execution/frames-inl.h"
 #include "src/execution/frames.h"
 #include "src/execution/v8threads.h"
 #include "src/handles/global-handles-inl.h"
@@ -1524,6 +1525,10 @@ void WasmEngine::ReportLiveCodeFromStackForGC(Isolate* isolate) {
   }
 
   CheckNoArchivedThreads(isolate);
+
+  // Flush the inner_pointer_to_wasm_code_cache, since it may refer to
+  // some code we are going to release.
+  isolate->inner_pointer_to_wasm_code_cache()->Flush();
 
   ReportLiveCodeForGC(
       isolate, base::OwnedVector<WasmCode*>::Of(live_wasm_code).as_vector());

@@ -600,6 +600,12 @@ base::Optional<Tagged<GcSafeCode>> GetContainingCode(Isolate* isolate,
   return isolate->inner_pointer_to_code_cache()->GetCacheEntry(pc)->code;
 }
 
+#if V8_ENABLE_WEBASSEMBLY
+wasm::WasmCode* GetContainingWasmCode(Isolate* isolate, Address pc) {
+  return isolate->inner_pointer_to_wasm_code_cache()->GetCacheEntry(pc)->code;
+}
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 }  // namespace
 
 Tagged<GcSafeCode> StackFrame::GcSafeLookupCode() const {
@@ -749,8 +755,7 @@ StackFrame::Type StackFrameIterator::ComputeStackFrameType(
 #if V8_ENABLE_WEBASSEMBLY
   // If the {pc} does not point into WebAssembly code we can rely on the
   // returned {wasm_code} to be null and fall back to {GetContainingCode}.
-  wasm::WasmCodeRefScope code_ref_scope;
-  if (wasm::WasmCode* wasm_code = wasm::GetWasmCodeManager()->LookupCode(pc)) {
+  if (wasm::WasmCode* wasm_code = GetContainingWasmCode(isolate(), pc)) {
     switch (wasm_code->kind()) {
       case wasm::WasmCode::kWasmFunction:
         return StackFrame::WASM;
@@ -1402,6 +1407,31 @@ SafepointEntry GetSafepointEntryFromCodeCache(
   return entry->safepoint_entry;
 }
 
+#if V8_ENABLE_WEBASSEMBLY
+SafepointEntry GetSafepointEntryFromWasmCodeCache(
+    Address inner_pointer,
+    InnerPointerToWasmCodeCache::InnerPointerToWasmCodeCacheEntry* entry) {
+  DCHECK(entry->code);
+  if (!entry->safepoint_entry.is_initialized()) {
+    SafepointTable table(entry->code);
+    entry->safepoint_entry = table.TryFindEntry(inner_pointer);
+    if (!entry->safepoint_entry.is_initialized()) {
+      // Only for protected instructions the safepoint entry is not mandatory.
+      // This is rare, so we don't bother caching the result in this case.
+      CHECK(entry->code->IsProtectedInstruction(
+          inner_pointer -
+          WasmFrameConstants::kProtectedInstructionReturnAddressOffset));
+    }
+  } else {
+#ifdef DEBUG
+    SafepointTable table(entry->code);
+    DCHECK_EQ(entry->safepoint_entry, table.TryFindEntry(inner_pointer));
+#endif  // DEBUG
+  }
+  return entry->safepoint_entry;
+}
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 MaglevSafepointEntry GetMaglevSafepointEntryFromCodeCache(
     Isolate* isolate, Address inner_pointer,
     InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry) {
@@ -1452,15 +1482,13 @@ void WasmFrame::Iterate(RootVisitor* v) const {
   //
   // (*) Only if compiled by Liftoff and with --experimental-wasm-inlining.
 
-  auto* wasm_code = wasm::GetWasmCodeManager()->LookupCode(pc());
-  DCHECK(wasm_code);
-  SafepointTable table(wasm_code);
-  SafepointEntry safepoint_entry = table.TryFindEntry(pc());
-  if (!safepoint_entry.is_initialized()) {
-    // Only for protected instructions the safepoint entry is not mandatory.
-    CHECK(wasm_code->IsProtectedInstruction(
-        pc() - WasmFrameConstants::kProtectedInstructionReturnAddressOffset));
-  }
+  Address inner_pointer = pc();
+  InnerPointerToWasmCodeCache::InnerPointerToWasmCodeCacheEntry* entry =
+      isolate()->inner_pointer_to_wasm_code_cache()->GetCacheEntry(
+          inner_pointer);
+  auto* wasm_code = entry->code;
+  SafepointEntry safepoint_entry =
+      GetSafepointEntryFromWasmCodeCache(inner_pointer, entry);
 
 #ifdef DEBUG
   intptr_t marker =
@@ -3130,7 +3158,7 @@ bool WasmFrame::at_to_number_conversion() const {
 }
 
 int WasmFrame::LookupExceptionHandlerInTable() {
-  wasm::WasmCode* code = wasm::GetWasmCodeManager()->LookupCode(pc());
+  wasm::WasmCode* code = GetContainingWasmCode(isolate(), pc());
   if (!code->IsAnonymous() && code->handler_table_size() > 0) {
     HandlerTable table(code);
     int pc_offset = static_cast<int>(pc() - code->instruction_start());
@@ -3521,6 +3549,41 @@ InnerPointerToCodeCache::GetCacheEntry(Address inner_pointer) {
   }
   return entry;
 }
+
+#if V8_ENABLE_WEBASSEMBLY
+InnerPointerToWasmCodeCache::InnerPointerToWasmCodeCacheEntry*
+InnerPointerToWasmCodeCache::GetCacheEntry(Address inner_pointer) {
+  static_assert(base::bits::IsPowerOfTwo(kInnerPointerToWasmCodeCacheSize));
+  uint32_t hash = ComputeAddressHash(inner_pointer);
+  uint32_t index = hash & (kInnerPointerToWasmCodeCacheSize - 1);
+  InnerPointerToWasmCodeCacheEntry* entry = cache(index);
+  if (entry->inner_pointer == inner_pointer) {
+    // The cache is cleared when the isolate reports the set of code
+    // referenced from its stacks. So, if the code is the cache, its
+    // because it was live at some point and has not yet been reported
+    // as no longer in use. It thus cannot have been released yet.
+#ifdef DEBUG
+    wasm::WasmCodeRefScope code_ref_scope;
+    DCHECK_EQ(entry->code,
+              wasm::GetWasmCodeManager()->LookupCode(inner_pointer));
+#endif  // DEBUG
+  } else {
+    // For WebAssembly frames we perform a lookup in the handler table.
+    // This code ref scope is here to avoid a check failure when looking up
+    // the code. It's not actually necessary to keep the code alive as it's
+    // currently being executed.
+    wasm::WasmCodeRefScope code_ref_scope;
+    // Because this code may be interrupted by a profiling signal that
+    // also queries the cache, we cannot update inner_pointer before the code
+    // has been set. Otherwise, we risk trying to use a cache entry before
+    // the code has been computed.
+    entry->code = wasm::GetWasmCodeManager()->LookupCode(inner_pointer);
+    entry->safepoint_entry.Reset();
+    entry->inner_pointer = inner_pointer;
+  }
+  return entry;
+}
+#endif  // V8_ENABLE_WEBASSEMBLY
 
 // Frame layout helper class implementation.
 // -------------------------------------------------------------------------

@@ -67,6 +67,7 @@ class AbstractCode;
 class Debug;
 class ExternalCallbackScope;
 class InnerPointerToCodeCache;
+class InnerPointerToWasmCodeCache;
 class Isolate;
 class ObjectVisitor;
 class Register;
