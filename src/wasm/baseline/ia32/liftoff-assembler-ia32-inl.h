@@ -4805,10 +4805,10 @@ void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
 
   // GetNextOperand returns the operand for the next stack slot on each
   // invocation.
-  auto GetNextOperand = [arg_offset = 0, num_lowered_args]() mutable {
+  auto GetNextOperand = [arg_offset = 0,
+                         [[maybe_unused]] num_lowered_args]() mutable {
     // Check that we don't exceed the pre-computed {num_stack_slots}.
     DCHECK_GE(num_lowered_args, arg_offset);
-    USE(num_lowered_args);
     return Operand{esp, arg_offset++ * kSystemPointerSize};
   };
   for (const VarState& arg : args) {
