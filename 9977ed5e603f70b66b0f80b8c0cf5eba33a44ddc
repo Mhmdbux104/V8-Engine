@@ -370,6 +370,24 @@
       "parentUuid": "b744f378_744f04df",
       "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c1c0b0_3e815cd9",
+        "filename": "test/mjsunit/wasm/exnref-rethrow-turboshaft.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-09T15:01:40Z",
+      "side": 1,
+      "message": "No, stress variant should be run also in CQ on all bots. There\u0027s either a serious bug by it being not executed, or the local cmd line has some other difference. How was this exactly compiled and tested locally? We can try the same with one of the builds from the bots after downloading that locally.",
+      "parentUuid": "3ee14839_c326dc24",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
