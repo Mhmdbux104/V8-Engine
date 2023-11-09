@@ -34,6 +34,24 @@
       "parentUuid": "3e58cb2b_d0d4a2d2",
       "revId": "ab8d88d861089a1fea791c772a59e4ec72d2f19e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece72bdc_07f578b4",
+        "filename": "gni/v8.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2023-11-09T04:24:48Z",
+      "side": 1,
+      "message": "\u003e This makes having public_config no-op?\n\nYou are correct. linux-rel failed for the missing include.\nhttps://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket/8764947097975158833/+/u/compile__with_patch_/raw_io.output_text_failure_summary_",
+      "parentUuid": "afb66738_f077c309",
+      "revId": "ab8d88d861089a1fea791c772a59e4ec72d2f19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
