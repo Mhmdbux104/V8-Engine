@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8368a501_c8fdb983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-10T00:59:40Z",
+      "side": 1,
+      "message": "PTAL. The main change is that the registry is now weak instead of strong, which means the registry key is kept inside the Map as a data constant instead of in the registry hash table. (Otherwise we\u0027d have ephemeron semantics of the liveness of the map implying the liveness of the key in the hash table, which makes the weakness significantly more troublesome.)",
+      "revId": "4f518e3d60e55c717f447ffe96695456b705e6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
