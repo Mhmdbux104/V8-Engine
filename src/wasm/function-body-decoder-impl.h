@@ -3247,7 +3247,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         Push(kWasmExnRef);
       }
       Control* target = control_at(catch_case.br_imm.depth);
-      TypeCheckBranch<true>(target);
+      if (!VALIDATE(TypeCheckCatchCase(target))) return 0;
       stack_.shrink_to(stack_size);
       DCHECK_LT(i, try_table_imm.table_count);
       try_block->catch_cases[i] = catch_case;
@@ -6305,6 +6305,11 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   bool TypeCheckBranch(Control* c) {
     return TypeCheckStackAgainstMerge<kNonStrictCounting, push_branch_values,
                                       kBranchMerge>(c->br_merge());
+  }
+
+  bool TypeCheckCatchCase(Control* c) {
+    return TypeCheckStackAgainstMerge<kStrictCounting, true, kBranchMerge>(
+        c->br_merge());
   }
 
   void onFirstError() override {
