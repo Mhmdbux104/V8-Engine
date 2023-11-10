@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f221b506_da0f3257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-10T13:01:54Z",
+      "side": 1,
+      "message": "`quit()` is surprisingly complex :(\n\nI kinda like your suggestion because it really looks like we could handle it in exactly this code path here in d8.cc (Maybe we would need some ClearAllCallbacks method on LocalHeap but at least no additional field).\n\nI believe it is safe even in the case of GCs happening somewhere in Isolate::Dispose (e.g. for shared heaps). This is because whatever code registered that callback isn\u0027t going to run again. GCs might happen but will not see those \"inner pointers\" as roots, so the GC should be safe. Of course removing those callbacks also prevents updating of those \"inner pointers\". But that should be fine as well because that code doesn\u0027t run again and therefore doesn\u0027t dereference them anymore. Wdyt?",
+      "parentUuid": "a496132e_86b1bf4c",
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d74737_d2be8671",
