@@ -33,6 +33,29 @@
       "message": "This is a bit unfortunate, but I\u0027m not sure we can avoid that. Since we now use the code pointer table, we will always get the up-to-date pointer from GcSafeFindCodeForInnerPointer.",
       "revId": "6708e178898d955a1bbfb665f71388ca17018ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb96aff8_0c7b6eec",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-11-10T10:08:20Z",
+      "side": 1,
+      "message": "This write should go through the writable_allocation. You can add a TODO for me if you like.",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 12
+      },
+      "revId": "6708e178898d955a1bbfb665f71388ca17018ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
