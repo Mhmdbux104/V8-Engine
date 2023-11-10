@@ -304,6 +304,7 @@ Page* PagedSpaceBase::TryExpandImpl(
   AddPage(page);
   Free(page->area_start(), page->area_size(),
        SpaceAccountingMode::kSpaceAccounted);
+  RegisterNewPage(page);
   return page;
 }
 
@@ -632,12 +633,8 @@ AllocatorPolicy* PagedSpace::CreateAllocatorPolicy(MainAllocator* allocator) {
 // -----------------------------------------------------------------------------
 // CompactionSpace implementation
 
-Page* CompactionSpace::TryExpandImpl(
-    MemoryAllocator::AllocationMode allocation_mode) {
-  DCHECK_NE(NEW_SPACE, identity());
-  Page* page = PagedSpaceBase::TryExpandImpl(allocation_mode);
+void CompactionSpace::RegisterNewPage(Page* page) {
   new_pages_.push_back(page);
-  return page;
 }
 
 void CompactionSpace::RefillFreeList() {
