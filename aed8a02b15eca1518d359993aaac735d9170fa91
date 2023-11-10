@@ -70,6 +70,24 @@
       "parentUuid": "40dfa1ec_b57513bc",
       "revId": "aed8a02b15eca1518d359993aaac735d9170fa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b74ad3_e6b83a1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-10T09:15:29Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll submit the change then, but I still need your LGTM :)",
+      "parentUuid": "32505453_69144b76",
+      "revId": "aed8a02b15eca1518d359993aaac735d9170fa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
