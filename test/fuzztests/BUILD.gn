@@ -1,0 +1,25 @@
+import("//build/config/sanitizers/sanitizers.gni")
+import("../../gni/v8.gni")
+
+if (fuzztest_supported) {
+  v8_executable("my_fuzztests") {
+    testonly = true
+
+    configs = [
+      #"../..:external_config",
+      #"../..:internal_config_base",
+    ]
+
+    sources = [ "my_fuzzer.cc" ]
+
+    deps = [ "//third_party/fuzztest:fuzztest_gtest_main" ]
+  }
+}
+
+group("v8_fuzztests") {
+  testonly = true
+  deps = []
+  if (fuzztest_supported) {
+    deps += [ ":my_fuzztests" ]
+  }
+}
