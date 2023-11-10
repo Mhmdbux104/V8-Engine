@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f44cdd_e9305bea",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2023-11-10T09:26:25Z",
+      "side": 1,
+      "message": "The assumption would fail when the script contains `eval` calls and indirectly calls dynamic import.\n\nFor instance, the host-defined of `(0, eval)(\u0027import(\"index.js\")\u0027)` should be the one of the script in which the eval is been called. However, since the script has no direct dynamic import calls, the host-defined would be an empty array.",
+      "revId": "18595d06e46899d9d6da3a54492ee9027f398eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
