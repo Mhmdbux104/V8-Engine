@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b4ac7c_7986917a",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-10T11:49:45Z",
+      "side": 1,
+      "message": "Ah yeah, that makes sense.",
+      "parentUuid": "128f1dd2_eecadd75",
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93d9380e_d6cfdda8",
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "That\u0027s a great point! It should be exactly analogous to the string table. I\u0027ll make this weak.",
       "parentUuid": "86a1769f_73d2b125",
+      "revId": "3534c3ccd21a0465667562117651c76a179d4017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0e0683_18860ad7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4801,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-10T11:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a11f215_271fbecd",
       "revId": "3534c3ccd21a0465667562117651c76a179d4017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

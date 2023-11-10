@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb15fce_87812349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-10T11:49:45Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "fa7fda415c60d8d259bff086960faa4cb879c0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb40391_d724b245",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4575,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-10T11:49:45Z",
+      "side": 1,
+      "message": "Nit: Same as my comment below. Isn\u0027t checking for is_shared_space_isolate() enough?",
+      "revId": "fa7fda415c60d8d259bff086960faa4cb879c0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69eff2ad_f6cfccdb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2823,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-10T11:49:45Z",
+      "side": 1,
+      "message": "Nit: Isn\u0027t checking `is_shared_space_isolate()` enough already? That flag should only be true if a shared heap is enabled and this is the main isolate. And then we should always have a shared_struct_type_registry.",
+      "revId": "fa7fda415c60d8d259bff086960faa4cb879c0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
