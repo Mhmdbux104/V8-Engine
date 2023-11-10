@@ -220,6 +220,7 @@ v8_remove_configs = []
 v8_add_configs = [
   v8_path_prefix + ":features",
   v8_path_prefix + ":toolchain",
+  v8_path_prefix + ":strict_warnings",
 ]
 
 if (is_debug && !v8_optimized_debug) {
@@ -406,5 +407,32 @@ template("v8_static_library") {
     configs -= [ "//build/config/compiler:thin_archive" ]
     configs += v8_add_configs
     configs += invoker.configs
+  }
+}
+
+template("v8_fuzztest") {
+  v8_executable(target_name) {
+    forward_variables_from(invoker,
+                           "*",
+                           [
+                             "configs",
+                             "sources",
+                           ])
+    testonly = true
+
+    configs = [
+      #"..:external_config",
+      #"..:internal_config_base",
+    ]
+
+    if (defined(invoker.configs)) {
+      configs += invoker.configs
+    }
+
+    remove_configs = [ v8_path_prefix + ":strict_warnings" ]
+
+    sources = invoker.sources
+
+    deps = [ "//third_party/fuzztest:fuzztest_gtest_main" ]
   }
 }

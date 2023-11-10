@@ -742,7 +742,7 @@ def find_build_directory(base_path, arch):
     # Location developer wrapper scripts is using.
     '%s.release' % arch,
     # Current build location on bots.
-    'build',
+    'asan',
     # Legacy build location on bots.
     'Release',
   ]
