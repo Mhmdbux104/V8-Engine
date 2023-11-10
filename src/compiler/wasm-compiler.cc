@@ -4204,7 +4204,8 @@ Node* WasmGraphBuilder::S128Zero() {
   return graph()->NewNode(mcgraph()->machine()->S128Zero());
 }
 
-Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
+Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs,
+                               wasm::WasmCodePosition position) {
   has_simd_ = true;
   switch (opcode) {
     case wasm::kExprF64x2Splat:
@@ -4292,9 +4293,13 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprF64x2ConvertLowI32x4U:
       return graph()->NewNode(mcgraph()->machine()->F64x2ConvertLowI32x4U(),
                               inputs[0]);
-    case wasm::kExprF64x2PromoteLowF32x4:
-      return graph()->NewNode(mcgraph()->machine()->F64x2PromoteLowF32x4(),
-                              inputs[0]);
+    case wasm::kExprF64x2PromoteLowF32x4: {
+      Node* result = graph()->NewNode(
+          mcgraph()->machine()->F64x2PromoteLowF32x4(), inputs[0]);
+
+      SetSourcePosition(result, position);
+      return result;
+    }
     case wasm::kExprF32x4Splat:
       return graph()->NewNode(mcgraph()->machine()->F32x4Splat(), inputs[0]);
     case wasm::kExprF32x4SConvertI32x4:
