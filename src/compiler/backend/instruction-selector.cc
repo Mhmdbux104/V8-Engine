@@ -1584,6 +1584,7 @@ bool InstructionSelectorT<Adapter>::IsSourcePositionUsed(node_t node) {
       case IrOpcode::kLoad:
       case IrOpcode::kStore:
       case IrOpcode::kStoreLane:
+      case IrOpcode::kF64x2PromoteLowF32x4:
       case IrOpcode::kWord32AtomicLoad:
       case IrOpcode::kWord32AtomicStore:
       case IrOpcode::kWord32AtomicAdd:

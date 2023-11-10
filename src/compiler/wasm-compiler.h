@@ -408,7 +408,8 @@ class WasmGraphBuilder {
   Node* S1x8Zero();
   Node* S1x16Zero();
 
-  Node* SimdOp(wasm::WasmOpcode opcode, Node* const* inputs);
+  Node* SimdOp(wasm::WasmOpcode opcode, Node* const* inputs,
+               wasm::WasmCodePosition position);
 
   Node* SimdLaneOp(wasm::WasmOpcode opcode, uint8_t lane, Node* const* inputs);
 

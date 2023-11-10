@@ -146,7 +146,9 @@ constexpr bool WasmOpcodes::IsMemoryAccessOpcode(WasmOpcode opcode) {
     FOREACH_ATOMIC_OPCODE(MEM_OPCODE)
     FOREACH_SIMD_MEM_OPCODE(MEM_OPCODE)
     FOREACH_SIMD_MEM_1_OPERAND_OPCODE(MEM_OPCODE)
-    return true;
+    // On x64, F64x2PromoteLowF32x4 and S128Load64Zero can be folded together.
+    case kExprF64x2PromoteLowF32x4:
+      return true;
     default:
       return false;
   }

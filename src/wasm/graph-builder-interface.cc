@@ -1159,7 +1159,8 @@ class WasmGraphBuildingInterface {
     size_t num_inputs = WasmOpcodes::Signature(opcode)->parameter_count();
     NodeVector inputs(num_inputs);
     GetNodes(inputs.begin(), args, num_inputs);
-    TFNode* node = builder_->SimdOp(opcode, inputs.begin());
+    TFNode* node =
+        builder_->SimdOp(opcode, inputs.begin(), decoder->position());
     if (result) SetAndTypeNode(result, node);
   }
 
