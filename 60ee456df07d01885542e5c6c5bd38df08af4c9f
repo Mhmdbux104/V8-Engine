@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6acf446b_13c273d2",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-10T11:16:16Z",
+      "side": 1,
+      "message": "This syntax is new to me. Should this be `[\u0027pointer_compression\u0027, SKIP]` to skip the test in pointer-compression-enabled builds?",
+      "revId": "60ee456df07d01885542e5c6c5bd38df08af4c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
