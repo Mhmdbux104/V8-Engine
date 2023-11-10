@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9028a10_1d01bc89",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-10T08:48:56Z",
+      "side": 1,
+      "message": "Apparently we don\u0027t use the arguments atm. I thought about removing them but I believe we will need them again when merging this method with TryExpandBackground, so I just kept them for now.",
+      "revId": "12c2ca041b9efb8fd575d1609ffb6593964e29a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
