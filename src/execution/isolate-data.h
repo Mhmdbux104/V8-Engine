@@ -57,6 +57,7 @@ class Isolate;
   ISOLATE_DATA_FIELDS_POINTER_COMPRESSION(V)                                  \
   V(kApiCallbackThunkArgumentOffset, kSystemPointerSize,                      \
     api_callback_thunk_argument)                                              \
+  V(kWasm64OOBOffset, kInt64Size, wasm64_oob_offset)                          \
   /* Full tables (arbitrary size, potentially slower access). */              \
   V(kRootsTableOffset, RootsTable::kEntriesCount* kSystemPointerSize,         \
     roots_table)                                                              \
@@ -269,6 +270,9 @@ class IsolateData final {
   // This is a storage for an additional argument for the Api callback thunk
   // functions, see InvokeAccessorGetterCallback and InvokeFunctionCallback.
   Address api_callback_thunk_argument_ = kNullAddress;
+
+  // An invalid offset used to force an out-of-bounds access on Wasm memory64.
+  int64_t wasm64_oob_offset_ = 0xf000000000000000;
 
   RootsTable roots_table_;
   ExternalReferenceTable external_reference_table_;
