@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03e58ba_577ab753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T15:04:08Z",
+      "side": 1,
+      "message": "When reviewing, probably it\u0027s worth it to take a look at [this document first](https://docs.google.com/document/d/1gMB7TJx-EOSRjLqwK7w7CM5eku0FZAmsXpKfxue-tng/edit?usp\u003dsharing).\n\nI explain some things there, I have the specs code there, and pseudo code based on it that I followed in this CL",
+      "revId": "549302cde380883e9dd0c43d8d5be1321106f7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

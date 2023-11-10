@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ec008a_2c27e1cd",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T15:04:08Z",
+      "side": 1,
+      "message": "In the specs they have a `TypeError` for an out of bounds case. This was very confusing, so I renamed this Check to RangeCheck because it throws a `RangeError`.\n\nThe `RangeError` is thrown in cases related to the offset (i.e. for the getter/setters).\n\n\nBelow, I added the `DataViewBoundsCheck()`. This throws the weird `TypeError` for the out of bounds case. The error message is the same as for the detachedness.\n\n**Possible future improvement**: change the error message for the TypeError detachedness\u0026oob to something similar as in Safari:\n```\nTypeError: Underlying ArrayBuffer has been detached from the view or out-of-bounds\n```\n\nfrom:\n```\nTypeError: Cannot perform DataView.prototype.byteLength on a detached ArrayBuffer\n```\n\nor create separate error message for detachedness and oob.",
+      "range": {
+        "startLine": 1146,
+        "startChar": 7,
+        "endLine": 1146,
+        "endChar": 25
+      },
+      "revId": "56b4155727f6c1d0e45792a3b9418ea6e83c65f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b39c709_6e7b076d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T15:04:08Z",
+      "side": 1,
+      "message": "As the DCHECK suggests, this case is for the `ByteLength` operation. \n\nI want to use the same body, because it\u0027s the same, just for the getters and setters we do an additional bounds check on the offset. That\u0027s why I pass an artificial offset when calling the function, but the checks are ignored in the `ByteLength` case.",
+      "range": {
+        "startLine": 1179,
+        "startChar": 13,
+        "endLine": 1179,
+        "endChar": 34
+      },
+      "revId": "56b4155727f6c1d0e45792a3b9418ea6e83c65f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bfefd8_98fd9690",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T15:04:08Z",
+      "side": 1,
+      "message": "This special handling is used for the DataViews with length-tracking on growable SharedArrayBuffers, as we load the bytelength differently.",
+      "range": {
+        "startLine": 1186,
+        "startChar": 13,
+        "endLine": 1186,
+        "endChar": 39
+      },
+      "revId": "56b4155727f6c1d0e45792a3b9418ea6e83c65f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "889a7481_2b796750",
+        "filename": "test/mjsunit/wasm/imported-dataview-bytelength.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T15:04:08Z",
+      "side": 1,
+      "message": "For length-tracking dataviews with GSAB we use a special load for the length. This length can be a non-Smi, so I added a test to see the conversion from a HeapNumber is handled properly.",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 60
+      },
+      "revId": "56b4155727f6c1d0e45792a3b9418ea6e83c65f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108c3be9_90172962",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T15:04:08Z",
+      "side": 1,
+      "message": "SharedArrayBuffers cannot become detached, but I would like to reuse this function for them too.",
+      "range": {
+        "startLine": 228,
+        "startChar": 56,
+        "endLine": 228,
+        "endChar": 68
+      },
+      "revId": "56b4155727f6c1d0e45792a3b9418ea6e83c65f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea694ae_f0011351",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T15:04:08Z",
+      "side": 1,
+      "message": "I forgot that in JS I should use this comparison",
+      "range": {
+        "startLine": 233,
+        "startChar": 19,
+        "endLine": 233,
+        "endChar": 22
+      },
+      "revId": "56b4155727f6c1d0e45792a3b9418ea6e83c65f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0a8d6d_2be585eb",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T15:04:08Z",
+      "side": 1,
+      "message": "All these tests below are for resizable/growable {Shared,}ArrayBuffers, with length-trackig or without and with specified/not specified byteoffset for the DataView.\n\nI also used different types of ints or floats, I don\u0027t know if it\u0027s good/bad practice.",
+      "range": {
+        "startLine": 605,
+        "startChar": 0,
+        "endLine": 605,
+        "endChar": 2
+      },
+      "revId": "56b4155727f6c1d0e45792a3b9418ea6e83c65f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400846f9_06784fde",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T15:04:08Z",
+      "side": 1,
+      "message": "Once I misunderstood the specs and this case was not handled properly, so I just added it to the tests",
+      "range": {
+        "startLine": 624,
+        "startChar": 2,
+        "endLine": 624,
+        "endChar": 19
+      },
+      "revId": "56b4155727f6c1d0e45792a3b9418ea6e83c65f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5dc1a4f_7af07de3",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T15:04:08Z",
+      "side": 1,
+      "message": "I again misunderstood the specs and thought that if the dataview\u0027s length is 0, we just should not throw TypeError for out of bounds...",
+      "range": {
+        "startLine": 708,
+        "startChar": 10,
+        "endLine": 708,
+        "endChar": 35
+      },
+      "revId": "56b4155727f6c1d0e45792a3b9418ea6e83c65f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
