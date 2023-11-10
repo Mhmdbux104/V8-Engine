@@ -33,7 +33,7 @@ void OffHeapHashTableBase<Derived>::RehashInto(PtrComprCageBase cage_base,
   for (InternalIndex i : InternalIndex::Range(capacity())) {
     Tagged<Object> key = derived_this->GetKey(cage_base, i);
     if (!IsKey(key)) continue;
-    uint32_t hash = Derived::Hash(key);
+    uint32_t hash = Derived::Hash(cage_base, key);
     InternalIndex insertion_index =
         new_table->FindInsertionEntry(cage_base, hash);
     new_table->SetKey(insertion_index, key);

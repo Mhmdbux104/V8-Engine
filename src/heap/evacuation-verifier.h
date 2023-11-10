@@ -30,6 +30,10 @@ class EvacuationVerifier final : public ObjectVisitorWithCageBases,
                                      InstructionStreamSlot slot) final;
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) final;
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start, OffHeapObjectSlot end) final {
+    UNREACHABLE();
+  }
   void VisitMapPointer(Tagged<HeapObject> object) final;
   void VisitCodeTarget(Tagged<InstructionStream> host, RelocInfo* rinfo) final;
   void VisitEmbeddedPointer(Tagged<InstructionStream> host,

@@ -131,6 +131,12 @@ class YoungGenerationRootMarkingVisitor final : public RootVisitor {
                                    FullObjectSlot start,
                                    FullObjectSlot end) final;
 
+  V8_INLINE void VisitRootPointers(Root root, const char* description,
+                                   OffHeapObjectSlot start,
+                                   OffHeapObjectSlot end) final {
+    UNREACHABLE();
+  }
+
   GarbageCollector collector() const override {
     return GarbageCollector::MINOR_MARK_SWEEPER;
   }
