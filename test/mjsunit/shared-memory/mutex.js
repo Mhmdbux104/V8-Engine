@@ -51,3 +51,14 @@ assertEquals(locked_count, 6);
   const box = new Box;
   box.payload = mutex;
 })();
+
+// Timeout must be a number.
+assertThrows(() => {
+  Atomics.Mutex.lockWithTimeout(mutex, () => {}, '42');
+})
+assertThrows(() => {
+  Atomics.Mutex.lockWithTimeout(mutex, () => {}, {});
+})
+assertThrows(() => {
+  Atomics.Mutex.lockWithTimeout(mutex, () => {});
+})

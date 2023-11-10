@@ -7,6 +7,18 @@
 
 namespace v8 {
 namespace internal {
+namespace {
+base::Optional<base::TimeDelta> GetTimeoutDelta(Handle<Object> timeout_obj) {
+  double ms = Object::Number(*timeout_obj);
+  if (!std::isnan(ms)) {
+    if (ms < 0) ms = 0;
+    if (ms <= static_cast<double>(std::numeric_limits<int64_t>::max())) {
+      return base::TimeDelta::FromMilliseconds(static_cast<int64_t>(ms));
+    }
+  }
+  return base::nullopt;
+}
+}  // namespace
 
 BUILTIN(AtomicsMutexConstructor) {
   DCHECK(v8_flags.harmony_struct);
@@ -88,6 +100,58 @@ BUILTIN(AtomicsMutexTryLock) {
   return ReadOnlyRoots(isolate).false_value();
 }
 
+BUILTIN(AtomicsMutexLockWithTimeout) {
+  DCHECK(v8_flags.harmony_struct);
+  constexpr char method_name[] = "Atomics.Mutex.lockWithTimeout";
+  HandleScope scope(isolate);
+
+  Handle<Object> js_mutex_obj = args.atOrUndefined(isolate, 1);
+  if (!IsJSAtomicsMutex(*js_mutex_obj)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kMethodInvokedOnWrongType,
+                              isolate->factory()->NewStringFromAsciiChecked(
+                                  method_name)));
+  }
+  Handle<JSAtomicsMutex> js_mutex = Handle<JSAtomicsMutex>::cast(js_mutex_obj);
+  Handle<Object> run_under_lock = args.atOrUndefined(isolate, 2);
+  if (!IsCallable(*run_under_lock)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kNotCallable, run_under_lock));
+  }
+
+  Handle<Object> timeout_obj = args.atOrUndefined(isolate, 3);
+  base::Optional<base::TimeDelta> timeout;
+  if (!IsNumber(*timeout_obj)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kIsNotNumber, timeout_obj,
+                              Object::TypeOf(isolate, timeout_obj)));
+  }
+  timeout = GetTimeoutDelta(timeout_obj);
+
+  // Like Atomics.wait, synchronous locking may block, and so is disallowed on
+  // the main thread.
+  //
+  // This is not a recursive lock, so also throw if recursively locking.
+  if (!isolate->allow_atomics_wait() || js_mutex->IsCurrentThreadOwner()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kAtomicsOperationNotAllowed,
+                              isolate->factory()->NewStringFromAsciiChecked(
+                                  method_name)));
+  }
+
+  JSAtomicsMutex::LockGuard lock_guard(isolate, js_mutex, timeout);
+  if (lock_guard.locked()) {
+    Handle<Object> result;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, result,
+        Execution::Call(isolate, run_under_lock,
+                        isolate->factory()->undefined_value(), 0, nullptr));
+    return ReadOnlyRoots(isolate).true_value();
+  }
+
+  return ReadOnlyRoots(isolate).false_value();
+}
+
 BUILTIN(AtomicsConditionConstructor) {
   DCHECK(v8_flags.harmony_struct);
   HandleScope scope(isolate);
@@ -117,13 +181,7 @@ BUILTIN(AtomicsConditionWait) {
           isolate, NewTypeError(MessageTemplate::kIsNotNumber, timeout_obj,
                                 Object::TypeOf(isolate, timeout_obj)));
     }
-    double ms = Object::Number(*timeout_obj);
-    if (!std::isnan(ms)) {
-      if (ms < 0) ms = 0;
-      if (ms <= static_cast<double>(std::numeric_limits<int64_t>::max())) {
-        timeout = base::TimeDelta::FromMilliseconds(static_cast<int64_t>(ms));
-      }
-    }
+    timeout = GetTimeoutDelta(timeout_obj);
   }
 
   if (!isolate->allow_atomics_wait()) {
