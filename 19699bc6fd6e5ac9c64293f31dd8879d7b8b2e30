@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc36d882_b2b5ee7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-11-10T21:24:01Z",
+      "side": 1,
+      "message": "Thanks everyone! I\u0027ve uploaded a new version that uses a list of things requiring cleanup rather than a flag on the LocalHeap. What do you think of this implementation? To me, I like that it\u0027s more generic: the cleanup code isn\u0027t about LocalHeaps or GC callbacks, it\u0027s just about stack-allocated things that need a chance to destroy themselves.",
+      "parentUuid": "f221b506_da0f3257",
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d74737_d2be8671",
@@ -224,6 +242,30 @@
       "writtenOn": "2023-11-03T16:23:45Z",
       "side": 1,
       "message": "`DCHECK_IMPLIES()`",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 4
+      },
+      "revId": "19699bc6fd6e5ac9c64293f31dd8879d7b8b2e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b38020_02c366ac",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-11-10T21:24:01Z",
+      "side": 1,
+      "message": "Marking this as resolved since the CL no longer contains this bit",
+      "parentUuid": "77c31d27_18201979",
       "range": {
         "startLine": 106,
         "startChar": 2,
