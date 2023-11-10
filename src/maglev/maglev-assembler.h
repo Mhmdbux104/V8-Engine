@@ -598,6 +598,11 @@ class MaglevAssembler : public MacroAssembler {
                                   size_t lazy_deopt_count,
                                   Label* lazy_deopt_entry);
 
+  void GenerateCheckConstTrackingLetCellHeader(Register context, Register map,
+                                               Label* done);
+  void GenerateCheckConstTrackingLetCellFooter(Register context, Register data,
+                                               int index, Label* done);
+
   compiler::NativeContextRef native_context() const {
     return code_gen_state()->broker()->target_native_context();
   }
