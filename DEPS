@@ -117,6 +117,10 @@ vars = {
   # the commit queue can handle CLs rolling android_sdk_tools-lint_version
   # and whatever else without interference from each other.
   'android_sdk_cmdline-tools_version': 'Sy00LuyBIUJdRGYKwg0zjWH8eAIUvgnnNiPkI8etaZYC',
+  # Three lines of non-changing comments so that
+  # the commit queue can handle CLs rolling fuzztest
+  # and whatever else without interference from each other.
+  'fuzztest_revision': 'b2220493586a1b96ff043cf27aaa6c24f0da8fb3',
 }
 
 deps = {
@@ -256,6 +260,8 @@ deps = {
       'condition': 'checkout_fuchsia_no_hooks',
       'dep_type': 'cipd',
   },
+  'third_party/fuzztest/src':
+    Var('chromium_url') + '/external/github.com/google/fuzztest.git' + '@' + Var('fuzztest_revision'),
   'third_party/google_benchmark/src': {
     'url': Var('chromium_url') + '/external/github.com/google/benchmark.git' + '@' + 'b177433f3ee2513b1075140c723d73ab8901790f',
   },
