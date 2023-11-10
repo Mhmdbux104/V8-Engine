@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "f058714bd01981d5d1ff760b23d332ccd1cd2774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb18497_853cef73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-10T11:09:26Z",
+      "side": 1,
+      "message": "Rubber-stamp LGTM (riscv only).",
+      "revId": "f058714bd01981d5d1ff760b23d332ccd1cd2774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
