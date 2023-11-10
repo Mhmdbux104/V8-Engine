@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a1905e6_920487bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-10T17:12:03Z",
+      "side": 1,
+      "message": "Because (I think) they belong better there. :-)\nThey are both in `v8::internal` and that\u0027s the file defining internal stuff that embedder code should not use directly.\nI\u0027m not sure why they were put initially in `v8-handle-base.h`, probably a bad choice.",
+      "parentUuid": "fe1f0d36_49c9357f",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6700a2f5_7df0d7cd",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f7debb1_aa0b9360",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-10T17:12:03Z",
+      "side": 1,
+      "message": "Primarily because we don\u0027t have a heap or isolate pointer.\nThis is called from the constructor of `DirectHandle\u003cT\u003e`.\nFrom there, at best we have the address to be stored in the handle, which can be null.",
+      "parentUuid": "84c9b970_c110a39c",
+      "range": {
+        "startLine": 765,
+        "startChar": 14,
+        "endLine": 765,
+        "endChar": 34
+      },
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cf3fc99_27c016ae",
         "filename": "src/handles/maybe-handles-inl.h",
         "patchSetId": 1
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e7b4a7c_5ffbdf11",
+        "filename": "src/handles/maybe-handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-10T17:12:03Z",
+      "side": 1,
+      "message": "There\u0027s already a `MaybeDirectHandle\u003cT\u003e::ToHandle(DirectHandle\u003cS\u003e* out)`.\nI think it would not be consistent to rename this one, unless we rename that one too. And that would have as a side-effect more substitutions when migrating from Handle to DirectHandle.",
+      "parentUuid": "1cf3fc99_27c016ae",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65355539_303c0d24",
         "filename": "src/handles/maybe-handles.h",
         "patchSetId": 1
@@ -100,6 +172,30 @@
       "writtenOn": "2023-11-10T16:34:21Z",
       "side": 1,
       "message": "I think this was intentional. It was converting from a `Handle` to a `DirectHandle` of the same type and delegating to the ctor in line 149.\nWhy do you need to change it?",
+      "range": {
+        "startLine": 157,
+        "startChar": 38,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb758ecf_70573de4",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-10T17:12:03Z",
+      "side": 1,
+      "message": "It was: H\u003cS\u003e -\u003e DH\u003cS\u003e -\u003e MDH\u003cT\u003e\nIt became: H\u003cS\u003e -\u003e DH\u003cT\u003e -\u003e MDH\u003cT\u003e\n\nI think at some point I tried to have just the homogeneous DH -\u003e MDH conversion, but then I had to change it back because the heterogeneous one was required elsewhere.\n\nI\u0027ll revert it to what it was; it doesn\u0027t need to change.",
+      "parentUuid": "65355539_303c0d24",
       "range": {
         "startLine": 157,
         "startChar": 38,
