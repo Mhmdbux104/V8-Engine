@@ -284,6 +284,10 @@ class GlobalHandlesWeakRootsUpdatingVisitor final : public RootVisitor {
       UpdatePointer(p);
     }
   }
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start, OffHeapObjectSlot end) final {
+    UNREACHABLE();
+  }
 
  private:
   void UpdatePointer(FullObjectSlot p) {
