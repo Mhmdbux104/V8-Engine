@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07dedae_b7167878",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T13:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d769d2cb_866119c8",
+      "range": {
+        "startLine": 1110,
+        "startChar": 7,
+        "endLine": 1110,
+        "endChar": 36
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10a6329a_92b05383",
@@ -88,6 +112,30 @@
       "writtenOn": "2023-11-06T16:30:08Z",
       "side": 1,
       "message": "It seems that `GOTO_IF{,_NOT}` supports `{UN,}LIKELY` annotations, so let\u0027s use them here and in lines 1284, 1657, 1660.",
+      "range": {
+        "startLine": 1281,
+        "startChar": 4,
+        "endLine": 1281,
+        "endChar": 11
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985fcd78_69259cf2",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T13:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a6329a_92b05383",
       "range": {
         "startLine": 1281,
         "startChar": 4,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0f9cfb_5e19615f",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T13:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abab9bc5_b23d8b0c",
+      "range": {
+        "startLine": 1292,
+        "startChar": 9,
+        "endLine": 1292,
+        "endChar": 23
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd84c69_2cd62836",
@@ -134,6 +206,30 @@
       "writtenOn": "2023-11-06T16:30:08Z",
       "side": 1,
       "message": "I think these two lines (along with 1278) belong in your next CL.",
+      "range": {
+        "startLine": 1292,
+        "startChar": 4,
+        "endLine": 1293,
+        "endChar": 27
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6335b6_a8ec7d9f",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T13:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd84c69_2cd62836",
       "range": {
         "startLine": 1292,
         "startChar": 4,
@@ -167,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5b120a_7ed9fd80",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T13:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736da49a_1446d53d",
+      "range": {
+        "startLine": 1654,
+        "startChar": 16,
+        "endLine": 1654,
+        "endChar": 30
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa997a2c_cf4b547c",
@@ -180,6 +300,30 @@
       "writtenOn": "2023-11-06T16:24:04Z",
       "side": 1,
       "message": "This comment causes more confusions than it helps, could you clarify it?\nAt this point in time we don\u0027t know if it is a non-resizable array buffer and the condition for the goto checks for `JS_DATA_VIEW_TYPE`, so the naming is also quite different there.\n\nIf `JS_DATA_VIEW_TYPE` implies \"Non-resizable ArrayBuffer or non-growable SharedArrayBuffer\", then maybe that is what the comment should express.",
+      "range": {
+        "startLine": 1659,
+        "startChar": 8,
+        "endLine": 1659,
+        "endChar": 71
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5a7e90_0c04070f",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T13:39:28Z",
+      "side": 1,
+      "message": "I removed it and added a nicer comment in the next CL",
+      "parentUuid": "fa997a2c_cf4b547c",
       "range": {
         "startLine": 1659,
         "startChar": 8,
@@ -213,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5e38d6_eacbf2ca",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T13:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d05087_7789e9f6",
+      "range": {
+        "startLine": 1673,
+        "startChar": 8,
+        "endLine": 1675,
+        "endChar": 0
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea1380d6_149b3941",
@@ -226,6 +394,30 @@
       "writtenOn": "2023-11-06T16:24:04Z",
       "side": 1,
       "message": "Can we add the `byte` here as well? It\u0027s always confusing when `length` might be size in elements or size in bytes. 😊",
+      "range": {
+        "startLine": 1681,
+        "startChar": 25,
+        "endLine": 1681,
+        "endChar": 36
+      },
+      "revId": "e5f5b29d7619d48432a9801a0bb6c511d27973db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e627ac1b_b0daf919",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-10T13:39:28Z",
+      "side": 1,
+      "message": "Done, and also above.",
+      "parentUuid": "ea1380d6_149b3941",
       "range": {
         "startLine": 1681,
         "startChar": 25,
