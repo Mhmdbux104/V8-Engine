@@ -259,6 +259,7 @@ bool RootToBoolean(RootIndex index) {
     case RootIndex::kempty_string:
 #ifdef V8_ENABLE_WEBASSEMBLY
     case RootIndex::kWasmNull:
+    case RootIndex::kWasmNullPadding:
 #endif
       return false;
     default:
