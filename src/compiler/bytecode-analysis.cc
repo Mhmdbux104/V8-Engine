@@ -596,6 +596,16 @@ void BytecodeAnalysis::Analyze() {
           ResumeJumpTarget::Leaf(suspend_id, resume_offset));
     }
 
+    if (Bytecodes::IsConditionalJump(bytecode)) {
+      if (loop_stack_.size() > 1) {
+        auto& loop = loop_stack_.top();
+        int target = iterator.GetJumpTargetOffset();
+        if (target < loop.loop_info->loop_end()) {
+          loop.loop_info->mark_non_trivial();
+        }
+      }
+    }
+
     if (analyze_liveness_) {
       BytecodeLiveness& liveness =
           liveness_map().InsertNewLiveness(current_offset);
