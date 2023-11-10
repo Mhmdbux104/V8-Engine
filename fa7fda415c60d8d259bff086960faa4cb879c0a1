@@ -50,6 +50,24 @@
       "message": "Nit: Isn\u0027t checking `is_shared_space_isolate()` enough already? That flag should only be true if a shared heap is enabled and this is the main isolate. And then we should always have a shared_struct_type_registry.",
       "revId": "fa7fda415c60d8d259bff086960faa4cb879c0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d2968e_13adb9b1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2823,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-10T17:00:50Z",
+      "side": 1,
+      "message": "I thought it\u0027s possible to test the shared string table without shared structs, in which case we\u0027d have a shared space isolate with no registry.",
+      "parentUuid": "69eff2ad_f6cfccdb",
+      "revId": "fa7fda415c60d8d259bff086960faa4cb879c0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
