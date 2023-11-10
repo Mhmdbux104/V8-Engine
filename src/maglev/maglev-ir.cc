@@ -259,6 +259,9 @@ bool RootToBoolean(RootIndex index) {
     case RootIndex::kempty_string:
 #ifdef V8_ENABLE_WEBASSEMBLY
     case RootIndex::kWasmNull:
+#if !V8_STATIC_ROOTS_BOOL
+    case RootIndex::kWasmNullPadding:
+#endif  // V8_STATIC_ROOTS_BOOL
 #endif
       return false;
     default:
@@ -266,7 +269,7 @@ bool RootToBoolean(RootIndex index) {
   }
 }
 
-#ifdef DEBUG
+#ifdef DEBUG-
 // For all RO roots, check that RootToBoolean returns the same value as
 // BooleanValue on that root.
 bool CheckToBooleanOnAllRoots(LocalIsolate* local_isolate) {
