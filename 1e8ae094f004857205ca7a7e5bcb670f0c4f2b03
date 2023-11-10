@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588f6015_bb96b18c",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-10T10:03:35Z",
+      "side": 1,
+      "message": "nit: We don\u0027t need the array here.",
+      "range": {
+        "startLine": 1047,
+        "startChar": 2,
+        "endLine": 1047,
+        "endChar": 32
+      },
+      "revId": "1e8ae094f004857205ca7a7e5bcb670f0c4f2b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad7bf7d_f3a4a30a",
+        "filename": "src/compiler/turboshaft/load-lowering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-10T10:03:35Z",
+      "side": 1,
+      "message": "nit: I think we should name this slightly differently. What about `LoadSimplificationReducer` or something along those lines that makes it more obvious what this thing does.",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "1e8ae094f004857205ca7a7e5bcb670f0c4f2b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e2eb83_1b41a820",
+        "filename": "src/compiler/turboshaft/load-lowering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-10T10:03:35Z",
+      "side": 1,
+      "message": "nit: You can also add `DCHECK_IMPLIES(offset !\u003d 0, !index.has_value())`",
+      "revId": "1e8ae094f004857205ca7a7e5bcb670f0c4f2b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
