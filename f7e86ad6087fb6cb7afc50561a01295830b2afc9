@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6700a2f5_7df0d7cd",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-10T16:13:36Z",
+      "side": 1,
+      "message": "This piece of code is moved here from `v8-handle-base.h`, with the exception of line 1335.",
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
