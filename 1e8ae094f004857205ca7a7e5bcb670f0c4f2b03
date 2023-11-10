@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe1d1e2_6d359691",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-10T10:24:08Z",
+      "side": 1,
+      "message": "Done, this was taken over from the Turbofan implementation, switched to regular variable.",
+      "parentUuid": "588f6015_bb96b18c",
+      "range": {
+        "startLine": 1047,
+        "startChar": 2,
+        "endLine": 1047,
+        "endChar": 32
+      },
+      "revId": "1e8ae094f004857205ca7a7e5bcb670f0c4f2b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fad7bf7d_f3a4a30a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bfb9f5e_ef3e14c3",
+        "filename": "src/compiler/turboshaft/load-lowering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-10T10:24:08Z",
+      "side": 1,
+      "message": "Done, I wasn\u0027t very happy with the name either, your suggestion sounds good. 😊",
+      "parentUuid": "fad7bf7d_f3a4a30a",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "1e8ae094f004857205ca7a7e5bcb670f0c4f2b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12e2eb83_1b41a820",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-11-10T10:03:35Z",
       "side": 1,
       "message": "nit: You can also add `DCHECK_IMPLIES(offset !\u003d 0, !index.has_value())`",
+      "revId": "1e8ae094f004857205ca7a7e5bcb670f0c4f2b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83f1588_1ec919aa",
+        "filename": "src/compiler/turboshaft/load-lowering-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-10T10:24:08Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaken, this doesn\u0027t cover anything the previous DCHECK doesn\u0027t cover already.",
+      "parentUuid": "12e2eb83_1b41a820",
       "revId": "1e8ae094f004857205ca7a7e5bcb670f0c4f2b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
