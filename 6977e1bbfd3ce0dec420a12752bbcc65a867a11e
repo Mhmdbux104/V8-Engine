@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1fff88_f5c33121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-10T09:22:20Z",
+      "side": 1,
+      "message": "I added the `--turboshaft-wasm` flags to the tests now as discussed over chat, to prevent them from using turbofan which does not implement exnref yet.",
+      "revId": "6977e1bbfd3ce0dec420a12752bbcc65a867a11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
