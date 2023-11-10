@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1f0d36_49c9357f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-11-10T16:34:21Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6700a2f5_7df0d7cd",
@@ -14,6 +37,75 @@
       "writtenOn": "2023-11-10T16:13:36Z",
       "side": 1,
       "message": "This piece of code is moved here from `v8-handle-base.h`, with the exception of line 1335.",
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c9b970_c110a39c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-11-10T16:34:21Z",
+      "side": 1,
+      "message": "Why not use `Heap::IsMainThread()`?",
+      "range": {
+        "startLine": 765,
+        "startChar": 14,
+        "endLine": 765,
+        "endChar": 34
+      },
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf3fc99_27c016ae",
+        "filename": "src/handles/maybe-handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-11-10T16:34:21Z",
+      "side": 1,
+      "message": "nit: Can this be renamed to `ToDirectHandle`?",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65355539_303c0d24",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-11-10T16:34:21Z",
+      "side": 1,
+      "message": "I think this was intentional. It was converting from a `Handle` to a `DirectHandle` of the same type and delegating to the ctor in line 149.\nWhy do you need to change it?",
+      "range": {
+        "startLine": 157,
+        "startChar": 38,
+        "endLine": 157,
+        "endChar": 39
+      },
       "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
