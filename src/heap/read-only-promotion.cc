@@ -116,6 +116,7 @@ class Committee final {
   V(AccessorInfo)                    \
   V(CallHandlerInfo)                 \
   V(Code)                            \
+  V(CodeWrapper)                     \
   V(InterceptorInfo)                 \
   V(ScopeInfo)                       \
   V(SharedFunctionInfo)              \
@@ -149,6 +150,10 @@ class Committee final {
   DEF_PROMO_CANDIDATE(CallHandlerInfo)
   static bool IsPromoCandidateCode(Isolate* isolate, Tagged<Code> o) {
     return Builtins::kCodeObjectsAreInROSpace && o->is_builtin();
+  }
+  static bool IsPromoCandidateCodeWrapper(Isolate* isolate,
+                                          Tagged<CodeWrapper> o) {
+    return IsPromoCandidateCode(isolate, o->code(isolate));
   }
   DEF_PROMO_CANDIDATE(InterceptorInfo)
   DEF_PROMO_CANDIDATE(ScopeInfo)
