@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caaab4ca_3d487d89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-10T09:43:53Z",
+      "side": 1,
+      "message": "Stephen, please take a first look at instruction-stream-inl.h where I\u0027m changing some things related to code memory access. We might have to add routines for handling code pointers in there, but let me know what you think would be best.",
+      "revId": "6708e178898d955a1bbfb665f71388ca17018ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549c4703_f7e994be",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-10T09:43:53Z",
+      "side": 1,
+      "message": "This is a bit unfortunate, but I\u0027m not sure we can avoid that. Since we now use the code pointer table, we will always get the up-to-date pointer from GcSafeFindCodeForInnerPointer.",
+      "revId": "6708e178898d955a1bbfb665f71388ca17018ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
