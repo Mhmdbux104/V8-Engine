@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86a89d4_b2923c64",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-10T11:08:04Z",
+      "side": 1,
+      "message": "Ah, right, on arm64 we cannot assign labels. `Unuse` and `UnuseNear` should work equally well.",
+      "parentUuid": "c66ec799_a7a0ed45",
+      "revId": "9977ed5e603f70b66b0f80b8c0cf5eba33a44ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6dad1c1_db753441",
