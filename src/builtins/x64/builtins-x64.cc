@@ -698,10 +698,16 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
 
   Register data = bytecode;
   GetSharedFunctionInfoData(masm, data, sfi);
+#if V8_STATIC_ROOTS_BOOL
   __ LoadMap(scratch1, data);
+#endif  // V8_STATIC_ROOTS_BOOL
 
 #ifndef V8_JITLESS
+#if V8_STATIC_ROOTS_BOOL
+  __ IsObjectTypeFast(data, CODE_TYPE, scratch1);
+#else
   __ CmpInstanceType(scratch1, CODE_TYPE);
+#endif  // V8_STATIC_ROOTS_BOOL
   if (v8_flags.debug_code) {
     Label not_baseline;
     __ j(not_equal, &not_baseline);
@@ -713,7 +719,13 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
   }
 #endif  // !V8_JITLESS
 
+#if V8_STATIC_ROOTS_BOOL
+  // Scratch1 already contains the compressed map.
+  __ CompareInstanceTypeWithUniqueCompressedMap(scratch1,
+                                                INTERPRETER_DATA_TYPE);
+#else
   __ CmpInstanceType(scratch1, INTERPRETER_DATA_TYPE);
+#endif  // V8_STATIC_ROOTS_BOOL
   __ j(not_equal, &done, Label::kNear);
 
   __ LoadTrustedPointerField(
