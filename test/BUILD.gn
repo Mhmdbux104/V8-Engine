@@ -20,6 +20,7 @@ group("gn_all") {
 
   deps = [
     "bigint:bigint_shell",
+    "fuzztests:v8_fuzztests",
     "inspector:inspector-test",
     "mkgrokdump:mkgrokdump",
   ]
