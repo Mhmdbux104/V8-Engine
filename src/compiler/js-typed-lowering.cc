@@ -2033,8 +2033,10 @@ Reduction JSTypedLowering::ReduceJSForInPrepare(Node* node) {
     case ForInMode::kUseEnumCacheKeysAndIndices: {
       // Check that the {enumerator} is a Map.
       effect = graph()->NewNode(
-          simplified()->CheckMaps(CheckMapsFlag::kNone,
-                                  ZoneRefSet<Map>(broker()->meta_map())),
+          simplified()->CheckMaps(
+              CheckMapsFlag::kNone,
+              ZoneRefSet<Map>(
+                  broker()->target_native_context().meta_map(broker()))),
           enumerator, effect, control);
 
       // Load the enum cache from the {enumerator} map.
@@ -2061,7 +2063,8 @@ Reduction JSTypedLowering::ReduceJSForInPrepare(Node* node) {
     case ForInMode::kGeneric: {
       // Check if the {enumerator} is a Map or a FixedArray.
       Node* check = effect = graph()->NewNode(
-          simplified()->CompareMaps(ZoneRefSet<Map>(broker()->meta_map())),
+          simplified()->CompareMaps(ZoneRefSet<Map>(
+              broker()->target_native_context().meta_map(broker()))),
           enumerator, effect, control);
       Node* branch =
           graph()->NewNode(common()->Branch(BranchHint::kTrue), check, control);
