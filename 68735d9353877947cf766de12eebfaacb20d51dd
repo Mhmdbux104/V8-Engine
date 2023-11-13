@@ -16,6 +16,57 @@
       "message": "Adam, mind stamping for src/snapshot/ and src/execution/?",
       "revId": "68735d9353877947cf766de12eebfaacb20d51dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c44c734_7902fa84",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3973,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-11-13T19:41:25Z",
+      "side": 1,
+      "message": "Is it worth guarding this? I worry about this logic getting out of date.",
+      "revId": "68735d9353877947cf766de12eebfaacb20d51dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4735118_bda94f79",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-11-13T19:41:25Z",
+      "side": 1,
+      "message": "This is afaict the first shared_ptr in Isolate. It strikes me that conceptually this is really owned by the shared isolate. Did you consider only storing it there, and accessing it through the shared_space_isolate_ member?",
+      "revId": "68735d9353877947cf766de12eebfaacb20d51dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41af64f0_f4ea63fa",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-11-13T19:41:25Z",
+      "side": 1,
+      "message": "Seems like many overrides of this are still UNREACHABLE(). Is there something that could be put in this comment to explain when that\u0027s the right approach vs actually visiting?",
+      "revId": "68735d9353877947cf766de12eebfaacb20d51dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
