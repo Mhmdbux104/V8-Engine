@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100de292_bd2d6df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-13T12:47:51Z",
+      "side": 1,
+      "message": "Hi Leszek, PTAL, this should fix the currently broken tree",
+      "revId": "142b2c4a0ba7cca8b85484702692961e62b7df75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
