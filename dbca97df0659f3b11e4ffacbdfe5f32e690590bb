@@ -39,6 +39,30 @@
       },
       "revId": "dbca97df0659f3b11e4ffacbdfe5f32e690590bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428491b9_90049861",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-11-13T10:03:43Z",
+      "side": 1,
+      "message": "Thanks for your review! \nI understanded that you mean the expected behavior of `%HaveSameMap(0x1234, 0x1234)` should be throwing a exception instead of `return true`, the semantic of this runtime method means there is no map for SMI, so the arguments shouldn\u0027t contain a SMI. Is my understand correct?",
+      "parentUuid": "e1be9336_5b151909",
+      "range": {
+        "startLine": 1588,
+        "startChar": 6,
+        "endLine": 1588,
+        "endChar": 11
+      },
+      "revId": "dbca97df0659f3b11e4ffacbdfe5f32e690590bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
