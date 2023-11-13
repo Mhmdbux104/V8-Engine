@@ -33,6 +33,29 @@
       "message": "Still LGTM",
       "revId": "ce9ba4f881d56faff5ed2d6397ba79b15a165466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb04b46_412f465b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-13T13:45:54Z",
+      "side": 1,
+      "message": "To be fair, I think it isn\u0027t just the abbreviation that makes it hard to understand but also the fact that \"length-tracking\" sounds like the dataview keeps track of the length, while it seems to mean \"the length of the dataview is the length (or remaining length if offset !\u003d 0) of the underlying array buffer.\nSo from an interface perspective it makes sense that \"this dataview\u0027s size changes when the underlying arraybuffer\u0027s size changes, so it tracks its buffer\u0027s length\" but from an implementation perspective, the term confuses me.",
+      "range": {
+        "startLine": 1219,
+        "startChar": 65,
+        "endLine": 1220,
+        "endChar": 72
+      },
+      "revId": "ce9ba4f881d56faff5ed2d6397ba79b15a165466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
