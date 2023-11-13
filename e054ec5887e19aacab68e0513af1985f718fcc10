@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e46b2e5_95bf47ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-13T09:44:05Z",
+      "side": 1,
+      "message": "Can you give an overview where this is used on the API level types?",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59f7d173_b330f17e",
@@ -14,6 +37,52 @@
       "writtenOn": "2023-11-13T09:35:09Z",
       "side": 1,
       "message": "lgtm",
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f75861_07d4ae53",
+        "filename": "src/handles/handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-13T09:44:05Z",
+      "side": 1,
+      "message": "Is that not part of `AllowHandleDereference` above? (L104)",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 38
+      },
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c36270_90ec837e",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-13T09:44:05Z",
+      "side": 1,
+      "message": "What does address here mean? It\u0027s object address in this case, right?",
+      "range": {
+        "startLine": 464,
+        "startChar": 5,
+        "endLine": 464,
+        "endChar": 12
+      },
       "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
