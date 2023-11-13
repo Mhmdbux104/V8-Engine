@@ -237,6 +237,7 @@
   V(_, done_string, "done")                                                   \
   V(_, dot_brand_string, ".brand")                                            \
   V(_, dot_catch_string, ".catch")                                            \
+  V(_, dot_const_string, ".const")                                            \
   V(_, dot_default_string, ".default")                                        \
   V(_, dot_for_string, ".for")                                                \
   V(_, dot_generator_object_string, ".generator_object")                      \
@@ -535,7 +536,8 @@
   V(_, match_symbol, Symbol.match)                        \
   V(_, search_symbol, Symbol.search)                      \
   V(_, to_primitive_symbol, Symbol.toPrimitive)           \
-  V(_, unscopables_symbol, Symbol.unscopables)
+  V(_, unscopables_symbol, Symbol.unscopables)            \
+  V(_, dispose_symbol, Symbol.dispose)
 
 // Well-Known Symbols are "Public" symbols, which have a bit set which causes
 // them to produce an undefined value when a load results in a failed access
