@@ -51,6 +51,24 @@
       "parentUuid": "eb524d40_a91a33b7",
       "revId": "d93504b660495af70270e17056fed64be1dca38c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86d5346_f067a694",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7183,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-13T14:59:00Z",
+      "side": 1,
+      "message": "And note that the `HasInstanceType` does a `LoadMap` internally.",
+      "parentUuid": "61740b32_8bab10a4",
+      "revId": "d93504b660495af70270e17056fed64be1dca38c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
