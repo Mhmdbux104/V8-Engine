@@ -32,6 +32,7 @@
 #include "src/tasks/cancelable-task.h"
 #include "src/tasks/task-utils.h"
 #include "src/utils/utils.h"
+#include "src/wasm/wasm-engine.h"
 
 namespace v8 {
 namespace internal {
@@ -747,6 +748,11 @@ void GlobalHandles::InvokeSecondPassPhantomCallbacks() {
   DCHECK(AllowGarbageCollection::IsAllowed());
 
   if (second_pass_callbacks_.empty()) return;
+
+  // Flush the Wasm code lookup cache, since it may refer to some code
+  // within native modules that we are going to release (if a
+  // Managed<wasm::NativeModule> object is no longer referenced).
+  wasm::GetWasmCodeManager()->FlushCodeLookupCache(isolate());
 
   // The callbacks may execute JS, which in turn may lead to another GC run.
   // If we are already processing the callbacks, we do not want to start over
