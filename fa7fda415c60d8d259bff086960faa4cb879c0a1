@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b942cd3d_09334fd0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4575,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-13T22:29:35Z",
+      "side": 1,
+      "message": "Same reply as below: `--shared-string-table` without `--harmony-struct` also makes a shared space.",
+      "parentUuid": "3fb40391_d724b245",
+      "revId": "fa7fda415c60d8d259bff086960faa4cb879c0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69eff2ad_f6cfccdb",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I thought it\u0027s possible to test the shared string table without shared structs, in which case we\u0027d have a shared space isolate with no registry.",
       "parentUuid": "69eff2ad_f6cfccdb",
+      "revId": "fa7fda415c60d8d259bff086960faa4cb879c0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "803c38a6_13d04907",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2823,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-13T22:29:35Z",
+      "side": 1,
+      "message": "Confirmed that `--shared-string-table` without `--harmony-struct` will also make a shared space, a configuration for which we don\u0027t need the type registry.",
+      "parentUuid": "32d2968e_13adb9b1",
       "revId": "fa7fda415c60d8d259bff086960faa4cb879c0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
