@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aaa5961_7ff47082",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6333,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-13T10:04:06Z",
+      "side": 1,
+      "message": "Drive-by cleanup.",
+      "revId": "3e01e87e276868700e1d2193d87c48425a3d92c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
