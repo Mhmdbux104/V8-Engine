@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4b7ed5_264dcb80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-13T09:49:57Z",
+      "side": 1,
+      "message": "Hi Clemens, PTAL.\nI decided to implement this in TurboFan in the end because it\u0027s not such a big change, and this will make it much easier to support exnref in the wasm-compile fuzzer. We can also enable the mjsunit tests under the stress variant now.",
+      "revId": "03e23793f952090811612d59cc2d36ca3d6859f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
