@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ff8ddc_a952579d",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-11-13T22:08:01Z",
+      "side": 1,
+      "message": "I missed that the string tables were shared_ptrs, sorry. This is fine for now, in the name of consistency.\n\nI do have a slight preference for avoiding shared ownership if there\u0027s actually a single owner in practice, but I\u0027m not an active-enough owner ATM to feel like my personal preference should drive stylistic stuff like this if shared_ptr is working without problems.",
+      "parentUuid": "ce223922_1fd09cdf",
+      "revId": "68735d9353877947cf766de12eebfaacb20d51dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41af64f0_f4ea63fa",
