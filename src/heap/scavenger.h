@@ -237,6 +237,10 @@ class RootScavengeVisitor final : public RootVisitor {
                         FullObjectSlot p) final;
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) final;
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start, OffHeapObjectSlot end) final {
+    UNREACHABLE();
+  }
 
  private:
   void ScavengePointer(FullObjectSlot p);

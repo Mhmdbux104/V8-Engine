@@ -3109,6 +3109,12 @@ void Heap::VisitExternalResources(v8::ExternalResourceVisitor* visitor) {
       }
     }
 
+    void VisitRootPointers(Root root, const char* description,
+                           OffHeapObjectSlot start,
+                           OffHeapObjectSlot end) final {
+      UNREACHABLE();
+    }
+
    private:
     Isolate* isolate_;
     v8::ExternalResourceVisitor* visitor_;
@@ -4563,6 +4569,13 @@ void Heap::IterateWeakRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
     external_string_table_.IterateAll(v);
   }
   v->Synchronize(VisitorSynchronization::kExternalStringsTable);
+  if (!options.contains(SkipRoot::kOldGeneration) &&
+      !options.contains(SkipRoot::kUnserializable) &&
+      isolate()->is_shared_space_isolate() &&
+      isolate()->shared_struct_type_registry()) {
+    isolate()->shared_struct_type_registry()->IterateElements(isolate(), v);
+  }
+  v->Synchronize(VisitorSynchronization::kSharedStructTypeRegistry);
 }
 
 void Heap::IterateSmiRoots(RootVisitor* v) {
@@ -4600,6 +4613,12 @@ class ClearStaleLeftTrimmedHandlesVisitor : public RootVisitor {
     for (FullObjectSlot p = start; p < end; ++p) {
       FixHandle(p);
     }
+  }
+
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
   }
 
   // The pointer compression cage base value used for decompression of all
@@ -6176,6 +6195,11 @@ class PrintHandleVisitor : public RootVisitor {
       PrintF("  handle %p to %p\n", p.ToVoidPtr(),
              reinterpret_cast<void*>((*p).ptr()));
   }
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
+  }
 };
 
 void Heap::PrintHandles() {
@@ -6195,6 +6219,11 @@ class CheckHandleCountVisitor : public RootVisitor {
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override {
     handle_count_ += end - start;
+  }
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
   }
 
  private:
