@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b6cbf09_d638b78a",
+        "filename": "src/handles/handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-11-13T09:49:42Z",
+      "side": 1,
+      "message": "if it is, then we should update `HandleBase::IsDereferenceAllowed()` as well.",
+      "parentUuid": "d9f75861_07d4ae53",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 38
+      },
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42c36270_90ec837e",
         "filename": "src/handles/handles.h",
         "patchSetId": 2
