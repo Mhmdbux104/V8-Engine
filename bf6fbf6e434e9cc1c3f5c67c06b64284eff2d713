@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec495f8f_ad55ab97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-13T17:02:01Z",
+      "side": 1,
+      "message": "It turned out that both issues did indeed reproduce on any module, so PS3 now uses the module builder to construct the module bytes. I also moved the test to the proper `wasm` directory, which of course dropped the LGTM.\nPTAL.",
+      "revId": "bf6fbf6e434e9cc1c3f5c67c06b64284eff2d713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
