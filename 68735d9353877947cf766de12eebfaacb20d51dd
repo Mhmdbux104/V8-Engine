@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbe7daf_be2f6f52",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3973,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-13T20:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c44c734_7902fa84",
+      "revId": "68735d9353877947cf766de12eebfaacb20d51dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4735118_bda94f79",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce223922_1fd09cdf",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-13T20:45:42Z",
+      "side": 1,
+      "message": "Actually Isolate has `shared_ptr`s for other shared tables, notably the string tables, which this table intends to be exactly analogous to.\n\nI don\u0027t have a very strong opinion on using `shared_ptr`s here beyond consistency in style for all the shared tables. The tradeoff seems to be an ergonomic one, between making lifetime ownership more explicit by not using `shared_ptr`, and making accesses go through a getter that checks if the Isolate is the shared space isolate.\n\n(History sidebar: the shared space isolate used to be its own Isolate that _could_ outlive the main isolate in theory, so using `shared_ptr` was the right choice. Now that the main isolate always owns the shared space and must outlive all client isolates, it is much less the right choice.)\n\nIf you feel strongly about getting rid of `shared_ptr`s here I\u0027d prefer we do it for all the tables in a follow-up CL.",
+      "parentUuid": "b4735118_bda94f79",
+      "revId": "68735d9353877947cf766de12eebfaacb20d51dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41af64f0_f4ea63fa",
         "filename": "src/objects/visitors.h",
         "patchSetId": 10
@@ -65,6 +101,24 @@
       "writtenOn": "2023-11-13T19:41:25Z",
       "side": 1,
       "message": "Seems like many overrides of this are still UNREACHABLE(). Is there something that could be put in this comment to explain when that\u0027s the right approach vs actually visiting?",
+      "revId": "68735d9353877947cf766de12eebfaacb20d51dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "303502ab_19a574a0",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-13T20:45:42Z",
+      "side": 1,
+      "message": "I\u0027ve reverted the overrides (which is a nice simplification of this CL), since owing to a previous review comment from Dominik, the off-heap root visitors are now very locally scoped, and we don\u0027t visit any off-heap slots as roots. I\u0027ve also restored the old comment about what to do if we do introduce off-heap slots that should be visited as roots.",
+      "parentUuid": "41af64f0_f4ea63fa",
       "revId": "68735d9353877947cf766de12eebfaacb20d51dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
