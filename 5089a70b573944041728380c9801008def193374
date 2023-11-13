@@ -33,6 +33,24 @@
       "message": "I\u0027ve switched these consistency checks to be in the wrappee, not the wrapper. The main reason is that they don\u0027t necessarily hold in the wrapper after RO-promotion: there we create a copy of a CodeWrapper in RO space, which means the original CodeWrapper in writable space now fails that consistency check. However, here it should be the same and will always hold (in case of `Code` because we already invalidate the old `Code` object in writable space).",
       "revId": "5089a70b573944041728380c9801008def193374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a653ad_38c43ff9",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-13T11:11:07Z",
+      "side": 1,
+      "message": "Nevermind, that only works for the sandbox-enabled configuration. I now made some changes to read-only-promotion.cc to always delete the original/dead objects. Now these invariants should always hold in both directions.",
+      "parentUuid": "8a19a977_bacd9776",
+      "revId": "5089a70b573944041728380c9801008def193374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
