@@ -22,6 +22,30 @@
       },
       "revId": "2716b82528b59c4151ea6363ebb60aeef91d013f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d56052f_5094f711",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-13T23:26:39Z",
+      "side": 1,
+      "message": "I don\u0027t think you need any of these checks after `flags().is_module()` for two reasons. One, scopes (especially block scopes) may be created that don\u0027t have anything to do with actual block statement productions `{ }`. Two, `using` declarations already shouldn\u0027t parse outside of those productions listed in the above list (recall the StatementListItem discussion).\n\nI\u0027m pretty sure the \"if the goal symbol is Script and UsingDeclaration is not contained in ...\" language is the formal, spec way of saying \"disallowed at script top levels\". Looking through it, I think the right way to check for being at the script top-level is `GetDeclarationScope()-\u003escope_type() \u003d\u003d SCRIPT_SCOPE`.",
+      "parentUuid": "bbac75db_0cfffa73",
+      "range": {
+        "startLine": 1095,
+        "startChar": 13,
+        "endLine": 1097,
+        "endChar": 57
+      },
+      "revId": "2716b82528b59c4151ea6363ebb60aeef91d013f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
