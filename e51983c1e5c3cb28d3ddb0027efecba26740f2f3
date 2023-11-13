@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8761492_61e5f933",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-11-13T09:43:42Z",
+      "side": 1,
+      "message": "PTAL! Could you please double check if these were the intended behaviour?\nI am just re-routing the g3 automatic change.",
+      "revId": "e51983c1e5c3cb28d3ddb0027efecba26740f2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
