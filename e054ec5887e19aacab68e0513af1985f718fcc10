@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "907becc2_e8da924b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-13T13:05:32Z",
+      "side": 1,
+      "message": "`is_identical_to` (object equality, using physical equality as optimization) is used in ~80 places in object API implementation and in the compiler, and another ~20 in tests. It is (indirectly) exposed in the API as it is used in `Object::Equals`. Unless we rewrite all these, I think that `DirectHandle\u003cT\u003e::is_identical_to` should be introduced, of course with the same semantics.\n\n`equals` (physical equality for the indirect handle) is used in ~10 places in the compiler, and another ~10 in tests. I don\u0027t think that `equals` is exposed in the API; from what I see it\u0027s an internal thing used either for optimization or where we assume that handles are indirect.\n\nIn the immediate H-\u003eDH conversion that follows, `DirectHandle\u003cT\u003e::equals` is only used once in a `DCHECK` (see comment below [1]). If for some reason we don\u0027t want to introduce\n`DirectHandle\u003cT\u003e::equals` (with similar semantics: physical equality for the direct handle, i.e., object pointer equality), we could probably get rid of this one and introduce it later, if necessary.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/5016850/comment/42c36270_90ec837e/",
+      "parentUuid": "6e46b2e5_95bf47ca",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59f7d173_b330f17e",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Right.",
       "parentUuid": "42c36270_90ec837e",
+      "range": {
+        "startLine": 464,
+        "startChar": 5,
+        "endLine": 464,
+        "endChar": 12
+      },
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33aae3ab_53e15ece",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-13T13:05:32Z",
+      "side": 1,
+      "message": "In fact, this is only used in a `DCHECK` here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/swiss-name-dictionary-inl.h;drc\u003d0170bee679a82ce9ed2485a36fc63f3897ff1ee5;l\u003d606",
+      "parentUuid": "97c0eb4d_93607fcc",
       "range": {
         "startLine": 464,
         "startChar": 5,
