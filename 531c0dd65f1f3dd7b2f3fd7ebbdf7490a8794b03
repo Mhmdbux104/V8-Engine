@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca4f3be_01b883ef",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-13T09:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d5a0739_8d2c2e32",
+      "range": {
+        "startLine": 97,
+        "startChar": 19,
+        "endLine": 97,
+        "endChar": 20
+      },
+      "revId": "531c0dd65f1f3dd7b2f3fd7ebbdf7490a8794b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5357cf2_0ecb4ca6",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-11-10T09:22:38Z",
       "side": 1,
       "message": "What if we just remove this and make a `default` label in that switch. I think since we are not actively extending and maintaining the typer currently, there is no need to have this explicit hint that something has to be added there.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 30
+      },
+      "revId": "531c0dd65f1f3dd7b2f3fd7ebbdf7490a8794b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c45f4a1_49d1845e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-13T09:17:29Z",
+      "side": 1,
+      "message": "Good idea. I\u0027ve also removed the explicit cases for opcodes not handle and put a \"default\" instead so that we have a more consistent state when new opcodes are added.",
+      "parentUuid": "d5357cf2_0ecb4ca6",
       "range": {
         "startLine": 101,
         "startChar": 0,
