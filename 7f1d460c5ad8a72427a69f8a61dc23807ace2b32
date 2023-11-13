@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "587778f6_a0860618",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 8460,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-13T15:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d578aad_1bb999ad",
+      "revId": "7f1d460c5ad8a72427a69f8a61dc23807ace2b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "615d6016_e67807a6",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-10T09:34:32Z",
       "side": 1,
       "message": "Would it be simplier to keep track of this during bytecode analysis? Whenever we set a merge_state we could check whether we\u0027re in a loop. If so we could mark the loop header as non-trivial?",
+      "revId": "7f1d460c5ad8a72427a69f8a61dc23807ace2b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99ea603_94ff2cfa",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1943,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-13T15:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "615d6016_e67807a6",
       "revId": "7f1d460c5ad8a72427a69f8a61dc23807ace2b32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
