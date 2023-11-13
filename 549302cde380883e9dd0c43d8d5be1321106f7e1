@@ -16,6 +16,92 @@
       "message": "When reviewing, probably it\u0027s worth it to take a look at [this document first](https://docs.google.com/document/d/1gMB7TJx-EOSRjLqwK7w7CM5eku0FZAmsXpKfxue-tng/edit?usp\u003dsharing).\n\nI explain some things there, I have the specs code there, and pseudo code based on it that I followed in this CL",
       "revId": "549302cde380883e9dd0c43d8d5be1321106f7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "899d0436_bb5eee36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-13T10:43:35Z",
+      "side": 1,
+      "message": "LGTM modulo comments, great work!",
+      "revId": "549302cde380883e9dd0c43d8d5be1321106f7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0b9afe_4ef3d77a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-13T10:43:35Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s unlikely that the length is a smi, it might be even worthwhile to tag it as `LIKELY`?",
+      "range": {
+        "startLine": 1189,
+        "startChar": 12,
+        "endLine": 1189,
+        "endChar": 20
+      },
+      "revId": "549302cde380883e9dd0c43d8d5be1321106f7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfd97cd_a785cd7d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-13T10:43:35Z",
+      "side": 1,
+      "message": "Maybe add a documenting comment to the function like\n`// Converts a SMI or HeapNumber to an intptr. The input is not validated.`\nor sth. similar because it would be unsafe to use this with tagged values that might not be HeapNumbers.",
+      "range": {
+        "startLine": 1192,
+        "startChar": 4,
+        "endLine": 1193,
+        "endChar": 53
+      },
+      "revId": "549302cde380883e9dd0c43d8d5be1321106f7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07422b5_087a82d1",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-13T10:43:35Z",
+      "side": 1,
+      "message": "What\u0027s `LT`? It seems to mean \"length tracking\", could you update the comment to explain what that exactly means? 😊",
+      "range": {
+        "startLine": 1220,
+        "startChar": 43,
+        "endLine": 1220,
+        "endChar": 45
+      },
+      "revId": "549302cde380883e9dd0c43d8d5be1321106f7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

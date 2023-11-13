@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26b0994_0ca5856b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-13T10:43:35Z",
+      "side": 1,
+      "message": "Looking at the code, it seems the two cases have different throw locations, so we could just call two different builtins and don\u0027t need further code to differentiate detached and out of bounds?\nIs the same true for the JS side?\n\nIf so, feel free to just implement it, be aware though that this might require updating chromium test cases, so it should be done separately of any other changes.\n(I\u0027ve run into this issue myself for [JSON.parse](https://chromium-review.googlesource.com/c/chromium/src/+/4660292)...)",
+      "parentUuid": "f3ec008a_2c27e1cd",
+      "range": {
+        "startLine": 1146,
+        "startChar": 7,
+        "endLine": 1146,
+        "endChar": 25
+      },
+      "revId": "56b4155727f6c1d0e45792a3b9418ea6e83c65f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2b39c709_6e7b076d",
