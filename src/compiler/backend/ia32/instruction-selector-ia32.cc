@@ -2448,20 +2448,25 @@ void InstructionSelectorT<Adapter>::VisitMemoryBarrier(node_t node) {
 }
 
 template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitWord32AtomicLoad(Node* node) {
-  AtomicLoadParameters atomic_load_params = AtomicLoadParametersOf(node->op());
-  LoadRepresentation load_rep = atomic_load_params.representation();
-  DCHECK(load_rep.representation() == MachineRepresentation::kWord8 ||
-         load_rep.representation() == MachineRepresentation::kWord16 ||
-         load_rep.representation() == MachineRepresentation::kWord32 ||
-         load_rep.representation() == MachineRepresentation::kTaggedSigned ||
-         load_rep.representation() == MachineRepresentation::kTaggedPointer ||
-         load_rep.representation() == MachineRepresentation::kTagged);
-  USE(load_rep);
-  // The memory order is ignored as both acquire and sequentially consistent
-  // loads can emit MOV.
-  // https://www.cl.cam.ac.uk/~pes20/cpp/cpp0xmappings.html
-  VisitLoad(node, node, GetLoadOpcode(load_rep));
+void InstructionSelectorT<Adapter>::VisitWord32AtomicLoad(node_t node) {
+  if constexpr (Adapter::IsTurboshaft) {
+    UNIMPLEMENTED();
+  } else {
+    AtomicLoadParameters atomic_load_params =
+        AtomicLoadParametersOf(node->op());
+    LoadRepresentation load_rep = atomic_load_params.representation();
+    DCHECK(load_rep.representation() == MachineRepresentation::kWord8 ||
+           load_rep.representation() == MachineRepresentation::kWord16 ||
+           load_rep.representation() == MachineRepresentation::kWord32 ||
+           load_rep.representation() == MachineRepresentation::kTaggedSigned ||
+           load_rep.representation() == MachineRepresentation::kTaggedPointer ||
+           load_rep.representation() == MachineRepresentation::kTagged);
+    USE(load_rep);
+    // The memory order is ignored as both acquire and sequentially consistent
+    // loads can emit MOV.
+    // https://www.cl.cam.ac.uk/~pes20/cpp/cpp0xmappings.html
+    VisitLoad(node, node, GetLoadOpcode(load_rep));
+  }
 }
 
 template <typename Adapter>
