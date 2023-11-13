@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4df602_a9ed3aa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-13T11:22:18Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "549302cde380883e9dd0c43d8d5be1321106f7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e0b9afe_4ef3d77a",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-11-13T10:43:35Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027s unlikely that the length is a smi, it might be even worthwhile to tag it as `LIKELY`?",
+      "range": {
+        "startLine": 1189,
+        "startChar": 12,
+        "endLine": 1189,
+        "endChar": 20
+      },
+      "revId": "549302cde380883e9dd0c43d8d5be1321106f7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b9dbb6_107f5846",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-13T11:22:18Z",
+      "side": 1,
+      "message": "Oh yes, thanks for noticing!",
+      "parentUuid": "1e0b9afe_4ef3d77a",
       "range": {
         "startLine": 1189,
         "startChar": 12,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4393c5_39f255b0",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-13T11:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acfd97cd_a785cd7d",
+      "range": {
+        "startLine": 1192,
+        "startChar": 4,
+        "endLine": 1193,
+        "endChar": 53
+      },
+      "revId": "549302cde380883e9dd0c43d8d5be1321106f7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e07422b5_087a82d1",
@@ -94,6 +159,30 @@
       "writtenOn": "2023-11-13T10:43:35Z",
       "side": 1,
       "message": "What\u0027s `LT`? It seems to mean \"length tracking\", could you update the comment to explain what that exactly means? 😊",
+      "range": {
+        "startLine": 1220,
+        "startChar": 43,
+        "endLine": 1220,
+        "endChar": 45
+      },
+      "revId": "549302cde380883e9dd0c43d8d5be1321106f7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74007a9_fa4249e4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-13T11:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e07422b5_087a82d1",
       "range": {
         "startLine": 1220,
         "startChar": 43,
