@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e31b57_c8ec37f5",
+        "filename": "test/mjsunit/regress/regress-crbug-1501467.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-13T12:02:16Z",
+      "side": 1,
+      "message": "Is there a way to avoid the large loop? There should be some % functions in V8 that enable us to shortcut this? Like %OptimizeOsr()? Large loops often make fuzzers unhappy when they modify such test cases further on...",
+      "range": {
+        "startLine": 8,
+        "startChar": 34,
+        "endLine": 8,
+        "endChar": 40
+      },
+      "revId": "c96738991a528253d7a8392bd170c8bb1ea5d14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
