@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daf2e01_93877e72",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-13T13:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5f0f7a0_d6975131",
+      "range": {
+        "startLine": 1191,
+        "startChar": 12,
+        "endLine": 1191,
+        "endChar": 55
+      },
+      "revId": "ff08d65749c0f35572dccecf48bf2455121c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00ef25b7_7a0ed1b5",
@@ -107,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b81c49b_9c6b01db",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-13T13:36:19Z",
+      "side": 1,
+      "message": "Oopsie, I added a big comment and it was not included somehow in the patchset, sorry. What do you think about the big comment at the beginning of the function?",
+      "parentUuid": "00ef25b7_7a0ed1b5",
+      "range": {
+        "startLine": 1219,
+        "startChar": 38,
+        "endLine": 1219,
+        "endChar": 40
+      },
+      "revId": "ff08d65749c0f35572dccecf48bf2455121c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42f67789_ed92bed5",
         "filename": "test/mjsunit/wasm/imported-dataview.js",
         "patchSetId": 13
@@ -118,6 +166,30 @@
       "writtenOn": "2023-11-13T12:17:14Z",
       "side": 1,
       "message": "nit: 80col",
+      "range": {
+        "startLine": 228,
+        "startChar": 80,
+        "endLine": 228,
+        "endChar": 85
+      },
+      "revId": "ff08d65749c0f35572dccecf48bf2455121c4fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c048d5_d429e766",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-13T13:36:19Z",
+      "side": 1,
+      "message": "Sometimes I always manage to not format everything, sorry.",
+      "parentUuid": "42f67789_ed92bed5",
       "range": {
         "startLine": 228,
         "startChar": 80,
