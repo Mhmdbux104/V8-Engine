@@ -61,6 +61,11 @@ class CounterDummyVisitor : public RootVisitor {
                          FullObjectSlot start, FullObjectSlot end) override {
     counter += end - start;
   }
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
+  }
   size_t counter = 0;
 };
 

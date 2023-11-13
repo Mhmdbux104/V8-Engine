@@ -39,6 +39,12 @@ class RecordingVisitor final : public RootVisitor {
     }
   }
 
+  void VisitRootPointers(Root root, const char* description,
+                         OffHeapObjectSlot start,
+                         OffHeapObjectSlot end) override {
+    UNREACHABLE();
+  }
+
   void Reset() { found_ = false; }
   bool found() const { return found_; }
 
