@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50bd2aa5_288c6d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-13T17:25:15Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "de5bb187565cec554997158d91a21416ddc8899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21a3cb07_cde83d3b",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-11-13T15:57:03Z",
       "side": 1,
       "message": "`in_gc_ \u003d\u003d (local_heap_ !\u003d nullptr)` ? We can save ourselves the bool and avoid getting out of sync.",
+      "range": {
+        "startLine": 310,
+        "startChar": 30,
+        "endLine": 310,
+        "endChar": 36
+      },
+      "revId": "de5bb187565cec554997158d91a21416ddc8899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85727042_cad680a1",
+        "filename": "src/heap/main-allocator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-13T17:25:15Z",
+      "side": 1,
+      "message": "Good point, will update.",
+      "parentUuid": "21a3cb07_cde83d3b",
       "range": {
         "startLine": 310,
         "startChar": 30,
