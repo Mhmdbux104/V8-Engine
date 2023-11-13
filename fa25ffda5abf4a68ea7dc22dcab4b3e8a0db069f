@@ -39,6 +39,30 @@
       },
       "revId": "fa25ffda5abf4a68ea7dc22dcab4b3e8a0db069f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c854aaa9_2d12f41e",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2023-11-13T22:59:50Z",
+      "side": 1,
+      "message": "\u003e I guess you\u0027d be setting the JS wrapper of a ScriptWrappable in Blink?\n\nYes, although long-term it would be great if we didn\u0027t need the context at all. The object is only a ScriptWrappable so we can store it in JS and get memory management correctness, but it isn\u0027t actually exposed to JS. (Some discussion on crbug.com/1351643; thoughts welcome!)\n\n\u003e I guess this means we leak the context for the duration of the task tracking as the embedder data is essentially a root. Is this working as intended?\n\nWe do, but the isolate\u0027s CPED should is cleared ~after every task, so it shouldn\u0027t result in lengthy leaks if it\u0027s is WAI. Typical flow:\n 1. Create a task-scope (set CPED, store previous scope\u0027s data (null if no task scipe))\n 2. Run some JS...\n 3. [some_promise.then(...) --\u003e Store isolate\u0027s CPED on the promise reaction]\n 4. Task-scope destroyed --\u003e Clear CPED (set to empty Local)\n\nOnce we return to the event loop (~nested event loops, e.g. printing), the CPED should be cleared. Lifetime is tied to the lifetime of the promise reaction though, which this isn\u0027t changing.\n\nNOTE: I was just digging into the linux-rel error, which is failing because of leak detection. What I described above is broken because there\u0027s an early return setting the CPED if the context is detached [1]. This prevents clearing the CPED, which is causing the context to leak. This would be fixed if we use a utility context (like the regex one) or main world context (or no context).\n\n[1]https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/scheduler/script_wrappable_task_state.cc;l\u003d67-69;drc\u003d8dce2ad67958bab00733626883ad2a8045f04ac0;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "106c55e3_dffd4718",
+      "range": {
+        "startLine": 789,
+        "startChar": 7,
+        "endLine": 789,
+        "endChar": 43
+      },
+      "revId": "fa25ffda5abf4a68ea7dc22dcab4b3e8a0db069f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
