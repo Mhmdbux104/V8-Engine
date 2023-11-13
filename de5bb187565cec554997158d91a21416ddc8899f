@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2b69b0_33869a22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-13T15:57:03Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "de5bb187565cec554997158d91a21416ddc8899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a3cb07_cde83d3b",
+        "filename": "src/heap/main-allocator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-13T15:57:03Z",
+      "side": 1,
+      "message": "`in_gc_ \u003d\u003d (local_heap_ !\u003d nullptr)` ? We can save ourselves the bool and avoid getting out of sync.",
+      "range": {
+        "startLine": 310,
+        "startChar": 30,
+        "endLine": 310,
+        "endChar": 36
+      },
+      "revId": "de5bb187565cec554997158d91a21416ddc8899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
