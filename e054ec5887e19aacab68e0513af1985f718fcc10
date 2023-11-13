@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0523bf6e_65507bda",
+        "filename": "src/handles/handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-13T09:56:00Z",
+      "side": 1,
+      "message": "I don\u0027t think so, at least this is a different enumeration element.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/common/assert-scope.h;drc\u003d903cd05b772e5868c14f57ec3766b6192fc0104a;l\u003d23\n\nThis is the exact code that exists in `HandleBase::IsDereferenceAllowed` (excluding what\u0027s not relevant for direct handles). I added it here too because it was missing from the original version of `DirectHandleBase::IsDereferencedAllowed`. It could have been added there later.",
+      "parentUuid": "d9f75861_07d4ae53",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 38
+      },
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42c36270_90ec837e",
         "filename": "src/handles/handles.h",
         "patchSetId": 2
@@ -101,6 +125,30 @@
       "writtenOn": "2023-11-13T09:44:05Z",
       "side": 1,
       "message": "What does address here mean? It\u0027s object address in this case, right?",
+      "range": {
+        "startLine": 464,
+        "startChar": 5,
+        "endLine": 464,
+        "endChar": 12
+      },
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c0eb4d_93607fcc",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-13T09:56:00Z",
+      "side": 1,
+      "message": "Right.",
+      "parentUuid": "42c36270_90ec837e",
       "range": {
         "startLine": 464,
         "startChar": 5,
