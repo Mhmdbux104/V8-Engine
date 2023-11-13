@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29a84f3_6fc11dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-13T19:21:15Z",
+      "side": 1,
+      "message": "Adam, mind stamping for src/snapshot/ and src/execution/?",
+      "revId": "68735d9353877947cf766de12eebfaacb20d51dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
