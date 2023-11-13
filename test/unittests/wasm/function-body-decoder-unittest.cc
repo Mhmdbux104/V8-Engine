@@ -3029,6 +3029,12 @@ TEST_F(FunctionBodyDecoderTest, TryTable) {
                  ex, U32V_1(0), kExprEnd, kExprUnreachable, kExprEnd},
                 kAppendEnd,
                 "expected 1 elements on the stack for branch, found 0");
+  // Branching to a void block with catch-ref.
+  ExpectFailure(sigs.v_v(),
+                {kExprBlock, kVoidCode, WASM_TRY_TABLE_OP, U32V_1(1), kCatchRef,
+                 ex, U32V_1(0), kExprEnd, kExprUnreachable, kExprEnd},
+                kAppendEnd,
+                "expected 0 elements on the stack for branch, found 1");
 }
 
 TEST_F(FunctionBodyDecoderTest, MultiValBlock1) {
