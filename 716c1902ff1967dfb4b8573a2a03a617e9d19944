@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3405e584_7cf1e643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-13T13:06:47Z",
+      "side": 1,
+      "message": "Rubber stamp if the case still repros like this. Preferred would be if it also were a bit more human readable. The test as it is now has a lot of fuzzer vibes.",
+      "revId": "716c1902ff1967dfb4b8573a2a03a617e9d19944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
