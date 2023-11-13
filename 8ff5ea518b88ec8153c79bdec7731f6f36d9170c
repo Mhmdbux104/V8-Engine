@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3bbc349_6b76ac6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-13T14:05:47Z",
+      "side": 1,
+      "message": "Hi Igor, PTAL again. This just disables the stack-switching test for single-generation. Hopefully it sticks this time.",
+      "revId": "8ff5ea518b88ec8153c79bdec7731f6f36d9170c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
