@@ -1242,11 +1242,17 @@ DEFINE_WEAK_IMPLICATION(turboshaft_wasm, turboshaft_wasm_load_elimination)
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
                             "enable an additional Turboshaft phase that "
                             "performs optimizations based on type information")
+#ifdef V8_TARGET_ARCH_X64
+DEFINE_BOOL(turboshaft_instruction_selection, true,
+            "run instruction selection on Turboshaft IR directly")
+DEFINE_BOOL(turboshaft_wasm_instruction_selection, true,
+            "run instruction selection on Turboshaft IR directly for wasm")
+#else
 DEFINE_BOOL(turboshaft_instruction_selection, false,
             "run instruction selection on Turboshaft IR directly")
-DEFINE_EXPERIMENTAL_FEATURE(
-    turboshaft_wasm_instruction_selection,
-    "run instruction selection on Turboshaft IR directly for wasm")
+DEFINE_BOOL(turboshaft_wasm_instruction_selection, false,
+            "run instruction selection on Turboshaft IR directly for wasm")
+#endif
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_load_elimination,
                             "enable Turboshaft's low-level load elimination")
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_machine_lowering_opt,
