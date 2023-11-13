@@ -257,6 +257,7 @@ using AstRawStringMap =
   F(dot_static_home_object, ".static_home_object") \
   F(dot_switch_tag, ".switch_tag")                 \
   F(dot_catch, ".catch")                           \
+  F(dot_const, ".const")                           \
   F(empty, "")                                     \
   F(eval, "eval")                                  \
   F(from, "from")                                  \

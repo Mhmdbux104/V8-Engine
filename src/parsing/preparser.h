@@ -440,9 +440,11 @@ class PreParserStatement {
   // "use strict".
   static PreParserStatement ExpressionStatement(
       const PreParserExpression& expression) {
+    printf("Location 12\n");
     if (expression.IsStringLiteral()) {
       return PreParserStatement(kStringLiteralExpressionStatement);
     }
+    printf("Location 13\n");
     return Default();
   }
 
@@ -1136,6 +1138,11 @@ class PreParser : public ParserBase<PreParser> {
       int pos, FunctionKind kind, PreParserScopedStatementList* body) {
     ParseStatementList(body, Token::RBRACE);
   }
+
+  V8_INLINE PreParserStatement ParseAndRewriteUsingLexicalDeclaration() {
+    return Statement::Default();
+  }
+
   V8_INLINE void DeclareFunctionNameVar(const AstRawString* function_name,
                                         FunctionSyntaxKind function_syntax_kind,
                                         DeclarationScope* function_scope) {
