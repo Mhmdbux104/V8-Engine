@@ -9515,8 +9515,11 @@ void MaglevGraphBuilder::VisitForInPrepare() {
     case ForInHint::kNone:
     case ForInHint::kEnumCacheKeysAndIndices:
     case ForInHint::kEnumCacheKeys: {
-      RETURN_VOID_IF_ABORT(
-          BuildCheckMaps(enumerator, base::VectorOf({broker()->meta_map()})));
+      // TODO(ishell): the enumerator object can be either Map or FixedArray,
+      // so we could have checked for not fixed array map here which is one
+      // load cheaper.
+      AddNewNode<CheckInstanceType>({enumerator}, CheckType::kCheckHeapObject,
+                                    MAP_TYPE);
 
       auto* descriptor_array = AddNewNode<LoadTaggedField>(
           {enumerator}, Map::kInstanceDescriptorsOffset);
@@ -9535,7 +9538,7 @@ void MaglevGraphBuilder::VisitForInPrepare() {
       break;
     }
     case ForInHint::kAny: {
-      // The result of the  bytecode is output in registers |cache_info_triple|
+      // The result of the bytecode is output in registers |cache_info_triple|
       // to |cache_info_triple + 2|, with the registers holding cache_type,
       // cache_array, and cache_length respectively.
       //
