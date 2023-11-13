@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e97773ac_cdc6822a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-13T14:33:20Z",
+      "side": 1,
+      "message": "Thanks for adding that comment 👍 This indeed confused me.",
+      "parentUuid": "e56c5cdd_9ae347a1",
+      "revId": "21ec4e5dec89d87a956a0c73904b5b82a9804922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "054fb8f6_e2e6d628",
         "filename": "src/heap/page.h",
         "patchSetId": 6

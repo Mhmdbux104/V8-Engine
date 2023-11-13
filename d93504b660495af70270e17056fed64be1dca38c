@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6066a72_b84f4670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-13T14:33:20Z",
+      "side": 1,
+      "message": "Cool! src/heap LGTM",
+      "revId": "d93504b660495af70270e17056fed64be1dca38c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb524d40_a91a33b7",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7183,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-13T14:33:20Z",
+      "side": 1,
+      "message": "Nit: Isn\u0027t that name a bit confusing because afaiu it returns false for non-meta maps? Would IsMetaMap be better?",
+      "revId": "d93504b660495af70270e17056fed64be1dca38c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
