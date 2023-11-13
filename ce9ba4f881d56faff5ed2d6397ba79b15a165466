@@ -56,6 +56,30 @@
       },
       "revId": "ce9ba4f881d56faff5ed2d6397ba79b15a165466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50337e3f_93ae411f",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-13T14:02:22Z",
+      "side": 1,
+      "message": "The term confused me too, I also thought the opposite. \nHowever, they used the term in the [Turbofan implementation](https://source.chromium.org/chromium/chromium/src/+/2254720454c30b2c5ef7143850d47d9b64b9c6a4:v8/src/compiler/graph-assembler.cc;l\u003d752) and also in [tests](https://source.chromium.org/chromium/chromium/src/+/8e8ed82bb587725d2cc3276f78b0f6f2579db180:v8/test/mjsunit/dataview-resizablearraybuffer.js;l\u003d39) so I wanted to keep it \"the same\". \n\nShould I rather change the sentence to:\n*A length-tracking `DataView` is tracking the length of the underlying buffer, i.e. it doesn\u0027t have a `byteLength` specified, which means that the length of the dataview is the length (or remaining length if offset !\u003d 0) of the underlying array buffer.*",
+      "parentUuid": "5cb04b46_412f465b",
+      "range": {
+        "startLine": 1219,
+        "startChar": 65,
+        "endLine": 1220,
+        "endChar": 72
+      },
+      "revId": "ce9ba4f881d56faff5ed2d6397ba79b15a165466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
