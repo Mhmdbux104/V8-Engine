@@ -16,6 +16,29 @@
       "message": "Hi Stephen, this CL fix the bug mentioned in this [issue](https://bugs.chromium.org/p/v8/issues/detail?id\u003d14438), PTAL, thanks!",
       "revId": "dbca97df0659f3b11e4ffacbdfe5f32e690590bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1be9336_5b151909",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-11-13T09:34:30Z",
+      "side": 1,
+      "message": "Does this only happen when you call %HaveSameMap()?\nI wonder if this could be:\n```\nif (IsSmi(args[0]) || IsSmi(args[1])) {\n  return CrashUnlessFuzzing(isolate);\n}\n```",
+      "range": {
+        "startLine": 1588,
+        "startChar": 6,
+        "endLine": 1588,
+        "endChar": 11
+      },
+      "revId": "dbca97df0659f3b11e4ffacbdfe5f32e690590bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
