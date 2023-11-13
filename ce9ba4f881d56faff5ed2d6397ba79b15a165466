@@ -16,6 +16,23 @@
       "message": "Could you take another quick look?",
       "revId": "ce9ba4f881d56faff5ed2d6397ba79b15a165466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6c3709_7b80e21f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-13T13:42:10Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "ce9ba4f881d56faff5ed2d6397ba79b15a165466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
