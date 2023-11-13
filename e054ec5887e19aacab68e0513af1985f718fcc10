@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87a6b262_c9c6d8ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-13T13:08:47Z",
+      "side": 1,
+      "message": "Sorry, I mixed up the directories. It\u0027s only internal usage so that\u0027s totally fine.",
+      "parentUuid": "907becc2_e8da924b",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "59f7d173_b330f17e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -136,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "375b05ad_eb91f83b",
+        "filename": "src/handles/handles.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-13T13:08:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0523bf6e_65507bda",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 38
+      },
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42c36270_90ec837e",
@@ -197,6 +245,30 @@
       "side": 1,
       "message": "In fact, this is only used in a `DCHECK` here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/swiss-name-dictionary-inl.h;drc\u003d0170bee679a82ce9ed2485a36fc63f3897ff1ee5;l\u003d606",
       "parentUuid": "97c0eb4d_93607fcc",
+      "range": {
+        "startLine": 464,
+        "startChar": 5,
+        "endLine": 464,
+        "endChar": 12
+      },
+      "revId": "e054ec5887e19aacab68e0513af1985f718fcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "398970cb_1b14e47e",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-13T13:08:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "33aae3ab_53e15ece",
       "range": {
         "startLine": 464,
         "startChar": 5,
