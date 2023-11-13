@@ -16,6 +16,46 @@
       "message": "Jakob, PTAL as Andreas is OOO.\nPS2 increased the timeouts, which made the flakes less likely, and PS3 fixes it properly (by handling delayed tasks in the test platform correctly - we would otherwise never finish running tasks...).",
       "revId": "cac6f9e84b1aa7a914c0f4bb408ea1fc144ce00b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1939549e_c1654ba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-13T19:12:48Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "cac6f9e84b1aa7a914c0f4bb408ea1fc144ce00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0df79e_96e22f24",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-13T19:12:48Z",
+      "side": 1,
+      "message": "IIUC, when `tasks` is empty, but `delayed_tasks_` is not, we rely on `ExecuteTasks` to get called again later. Maybe mention this in a comment around line 101? Roughly:\n```\n    // Client code must call this repeatedly if delayed tasks were\n    // posted, until all such tasks have been executed.\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 33
+      },
+      "revId": "cac6f9e84b1aa7a914c0f4bb408ea1fc144ce00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
