@@ -1480,6 +1480,7 @@ class LiftoffCompiler {
     // next catch block, and jump there if the tag does not match.
     __ bind(&block->try_info->catch_label);
     if (!block->try_info->catch_reached) {
+      decoder->SetSucceedingCodeDynamicallyUnreachable();
       return;
     }
     block->try_info->catch_label.Unuse();
