@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a9f7528d_d4cb42af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-13T13:40:43Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "9a1905e6_920487bf",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6700a2f5_7df0d7cd",
         "filename": "include/v8-internal.h",
         "patchSetId": 1
@@ -112,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1526ea_8e275f77",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-13T13:40:43Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "4f7debb1_aa0b9360",
+      "range": {
+        "startLine": 765,
+        "startChar": 14,
+        "endLine": 765,
+        "endChar": 34
+      },
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf3fc99_27c016ae",
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "There\u0027s already a `MaybeDirectHandle\u003cT\u003e::ToHandle(DirectHandle\u003cS\u003e* out)`.\nI think it would not be consistent to rename this one, unless we rename that one too. And that would have as a side-effect more substitutions when migrating from Handle to DirectHandle.",
       "parentUuid": "1cf3fc99_27c016ae",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "f7e86ad6087fb6cb7afc50561a01295830b2afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd0b11bf_bc0a3740",
+        "filename": "src/handles/maybe-handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-13T13:40:43Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "7e7b4a7c_5ffbdf11",
       "range": {
         "startLine": 27,
         "startChar": 21,
