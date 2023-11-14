@@ -26,6 +26,7 @@
 #include "src/objects/scope-info.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/rewriter.h"
+#include "src/parsing/token.h"
 #include "src/runtime/runtime.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-stream.h"
@@ -1873,12 +1874,14 @@ void Parser::Declare(Declaration* declaration, const AstRawString* name,
 
 Statement* Parser::BuildInitializationBlock(
     DeclarationParsingResult* parsing_result) {
+  printf("Location 6\n");
   ScopedPtrList<Statement> statements(pointer_buffer());
   for (const auto& declaration : parsing_result->declarations) {
     if (!declaration.initializer) continue;
     InitializeVariables(&statements, parsing_result->descriptor.kind,
                         &declaration);
   }
+  printf("Location 7\n");
   return factory()->NewBlock(true, statements);
 }
 
@@ -2191,6 +2194,95 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
 
   body->Add(factory()->NewTryFinallyStatement(try_block, finally_block,
                                               kNoSourcePosition));
+}
+
+Statement* Parser::ParseAndRewriteUsingLexicalDeclaration(
+    ScopedPtrList<Statement>* body) {
+  // Rewrite
+  // {
+  //   using a = 42;
+  // }
+  // to
+  // Try {
+  //   Const x;
+  // } catch {
+  //   ThrowError;
+  // } finally {
+  //   Call @disposes;
+  // }
+  printf("Location 3\n");
+  // DCHECK_NOT_NULL(parsing_result);
+  // DCHECK(parsing_result->descriptor.mode == VariableMode::kUsing);
+
+  // DeclarationParsingResult::Declaration& decl =
+  //    parsing_result->declarations[0];
+
+  // const AstRawString* name = decl.pattern->AsVariableProxy()->raw_name();
+
+  // Variable* temp = NewTemporary(ast_value_factory()->dot_const_string());
+  // decl.initializer = factory()->NewVariableProxy(temp, decl.value_beg_pos);
+
+  // VariableProxy* const_proxy = DeclareBoundVariable(
+  //      ast_value_factory()->dot_const_string(), VariableMode::kConst,
+  //      kNoSourcePosition);
+
+  // decl.initializer = const_proxy;
+
+  // ScopedPtrList<Statement> statements(pointer_buffer());
+
+  // statements.Add(
+  //      factory()->NewExpressionStatement(factory()->NewAssignment(Token::ASSIGN,
+  //      const_proxy, decl.initializer,  decl.value_beg_pos),
+  //      kNoSourcePosition));
+
+  // InitializeVariables(&statements, NORMAL_VARIABLE, &decl);
+
+  // int decl_pos = peek_position();
+  // IdentifierT name = ParseAndClassifyIdentifier(Next());
+
+  // // Replace using decl with const decl
+
+  // ScopedPtrList<Statement> statements(pointer_buffer());
+  // statements.Add(
+  //     factory()->NewExpressionStatement(const_proxy, kNoSourcePosition));
+
+  // Variable* temp = NewTemporary(ast_value_factory()->dot_const());
+  // decl.initializer = factory()->NewVariableProxy(temp, for_info->position);
+  // InitializeVariables(&each_initialization_statements, NORMAL_VARIABLE,
+  // &decl);
+
+  Block* try_block;
+  {
+    ScopedPtrList<Statement> statements(pointer_buffer());
+    statements.AddAll(body->ToConstVector());
+    // for(StatementT stat: body->ToConstVector()) {
+    //   statements.Add(stat);
+    // }
+    // ParseStatementList(&statements, Token::RBRACE);
+    // for each using declaration, add the variable to a avector;
+    try_block = factory()->NewBlock(false, statements);
+  }
+
+  // Scope* catch_scope = NewHiddenCatchScope();
+
+  // Block* catch_block;
+  // {
+  //    Expression* suppressed_error = factory()->NewCallRuntime(
+  //       );
+  //   catch_block = IgnoreCompletion(factory()->NewReturnStatement(
+  //       suppressed_error, kNoSourcePosition, kNoSourcePosition));
+  // }
+
+  Block* finally_block;
+  {
+    ScopedPtrList<Statement> statements(pointer_buffer());
+    // for each using variable in the avector, call the dispose
+    finally_block = factory()->NewBlock(false, statements);
+  }
+
+  printf("Location 20\n");
+  return factory()->NewTryFinallyStatement(try_block, finally_block,
+                                           kNoSourcePosition);
 }
 
 void Parser::DeclareFunctionNameVar(const AstRawString* function_name,
