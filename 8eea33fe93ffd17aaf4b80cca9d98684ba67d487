@@ -16,6 +16,23 @@
       "message": "Toon: as discussed offline, PTAL.\n\nMike: please correct me if I\u0027m misunderstanding anything here. Happy to discuss offline too.",
       "revId": "8eea33fe93ffd17aaf4b80cca9d98684ba67d487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ae9128_3f9ad7c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1211509
+      },
+      "writtenOn": "2023-11-14T07:44:16Z",
+      "side": 1,
+      "message": "Copy/pasting from chat:\n\n\"\"\"\nI think this is probably fine, but let me test my understanding: I think you\u0027re pointing to the behavior we have for cross origin scripts, wherein we set the \"muted errors\" flag (https://html.spec.whatwg.org/multipage/webappapis.html#muted-errors) unless it\u0027s been loaded via CORS.\n\nYou\u0027re suggesting that this doesn\u0027t make sense conceptually for WASM, as WASM modules aren\u0027t generally loaded as scripts, but are instead fetched and compiled (which similarly requires CORS)? If that\u0027s the case (and assuming there\u0027s not a mechanism that would load the WASM module directly from a no-cors fetch? I don\u0027t think there is.), then this change seems fine to me.\n\nI would expect it to have tests, though. Since this is web-exposed, it\u0027s likely something you\u0027d want to lock in via a web platform test on the blink side (as it\u0027s not clear to me how much of the embedder\u0027s behavior is visible within V8\u0027s test framework).\n\"\"\"",
+      "revId": "8eea33fe93ffd17aaf4b80cca9d98684ba67d487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
