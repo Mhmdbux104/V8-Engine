@@ -46,6 +46,18 @@ MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space)
   linear_area_original_data_.emplace();
 }
 
+MainAllocator::MainAllocator(LocalHeap* local_heap, SpaceWithLinearArea* space)
+    : local_heap_(local_heap),
+      heap_(local_heap->heap()),
+      space_(space),
+      allocation_info_(owned_allocation_info_),
+      allocator_policy_(space->CreateAllocatorPolicy(this)),
+      supports_extending_lab_(allocator_policy_->SupportsExtendingLAB()) {
+  CHECK_NOT_NULL(local_heap_);
+  allocation_counter_.emplace();
+  linear_area_original_data_.emplace();
+}
+
 MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space, InGCTag)
     : local_heap_(nullptr),
       heap_(heap),
@@ -296,11 +308,15 @@ bool MainAllocator::EnsureAllocation(int size_in_bytes,
                                      AllocationOrigin origin) {
 #ifdef V8_RUNTIME_CALL_STATS
   base::Optional<RuntimeCallTimerScope> rcs_scope;
-  if (!in_gc() && local_heap()->is_main_thread()) {
+  if (is_main_thread()) {
     rcs_scope.emplace(heap()->isolate(),
                       RuntimeCallCounterId::kGC_Custom_SlowAllocateRaw);
   }
 #endif  // V8_RUNTIME_CALL_STATS
+  base::Optional<VMState<GC>> vmstate;
+  if (is_main_thread()) {
+    vmstate.emplace(heap()->isolate());
+  }
   return allocator_policy_->EnsureAllocation(size_in_bytes, alignment, origin);
 }
 
@@ -325,8 +341,8 @@ Address MainAllocator::ComputeLimit(Address start, Address end,
                                     size_t min_size) const {
   DCHECK_GE(end - start, min_size);
 
-  // During GCs we always use the full LAB.
-  if (heap()->IsInGC()) return end;
+  // Use the full LAB when allocation observers aren't enabled.
+  if (!allocation_counter_.has_value()) return end;
 
   if (!heap()->IsInlineAllocationEnabled()) {
     // LABs are disabled, so we fit the requested area exactly.
@@ -403,6 +419,10 @@ int MainAllocator::ObjectAlignment() const {
 }
 
 AllocationSpace MainAllocator::identity() const { return space_->identity(); }
+
+bool MainAllocator::is_main_thread() const {
+  return !in_gc() && local_heap()->is_main_thread();
+}
 
 AllocatorPolicy::AllocatorPolicy(MainAllocator* allocator)
     : allocator_(allocator), heap_(allocator->heap()) {}
@@ -565,17 +585,22 @@ void PagedNewSpaceAllocatorPolicy::FreeLinearAllocationArea() {
 bool PagedSpaceAllocatorPolicy::EnsureAllocation(int size_in_bytes,
                                                  AllocationAlignment alignment,
                                                  AllocationOrigin origin) {
-  if (!allocator_->in_gc() && !((allocator_->identity() == NEW_SPACE) &&
-                                heap_->ShouldOptimizeForLoadTime())) {
+  if (!allocator_->in_gc() && allocator_->identity() != NEW_SPACE &&
+      heap_->ShouldOptimizeForLoadTime()) {
     // Start incremental marking before the actual allocation, this allows the
     // allocation function to mark the object black when incremental marking is
     // running.
-    heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
-        heap()->GCFlagsForIncrementalMarking(),
-        kGCCallbackScheduleIdleGarbageCollection);
+    if (allocator_->local_heap()->is_main_thread()) {
+      heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
+          heap()->GCFlagsForIncrementalMarking(),
+          kGCCallbackScheduleIdleGarbageCollection);
+    } else {
+      heap()->StartIncrementalMarkingIfAllocationLimitIsReachedBackground();
+    }
   }
   if (allocator_->identity() == NEW_SPACE &&
       heap()->incremental_marking()->IsStopped()) {
+    DCHECK(allocator_->local_heap()->is_main_thread());
     heap()->StartMinorMSIncrementalMarkingIfNeeded();
   }
 
@@ -591,15 +616,6 @@ bool PagedSpaceAllocatorPolicy::EnsureAllocation(int size_in_bytes,
 
 bool PagedSpaceAllocatorPolicy::RefillLabMain(int size_in_bytes,
                                               AllocationOrigin origin) {
-  base::Optional<VMState<GC>> vmstate;
-  if (!allocator_->in_gc()) {
-    vmstate.emplace(heap()->isolate());
-  }
-  return RawRefillLabMain(size_in_bytes, origin);
-}
-
-bool PagedSpaceAllocatorPolicy::RawRefillLabMain(int size_in_bytes,
-                                                 AllocationOrigin origin) {
   // Allocation in this space has failed.
   DCHECK_GE(size_in_bytes, 0);
 
@@ -609,8 +625,7 @@ bool PagedSpaceAllocatorPolicy::RawRefillLabMain(int size_in_bytes,
 
   if (TryAllocationFromFreeListMain(size_in_bytes, origin)) return true;
 
-  const bool is_main_thread =
-      heap()->IsMainThread() || heap()->IsSharedMainThread();
+  const bool is_main_thread = allocator_->is_main_thread();
   const auto sweeping_scope_kind =
       is_main_thread ? ThreadKind::kMain : ThreadKind::kBackground;
   const auto sweeping_scope_id = heap()->sweeper()->GetTracingScope(
@@ -810,7 +825,7 @@ bool PagedSpaceAllocatorPolicy::TryAllocationFromFreeListMain(
       space_->Free(limit, end - limit, SpaceAccountingMode::kSpaceAccounted);
       end = limit;
     } else {
-      DCHECK(heap()->IsMainThread());
+      DCHECK(allocator_->is_main_thread());
       heap()->CreateFillerObjectAt(limit, static_cast<int>(end - limit));
     }
   }
@@ -833,7 +848,7 @@ bool PagedSpaceAllocatorPolicy::TryExtendLAB(int size_in_bytes) {
   Address new_limit =
       allocator_->ComputeLimit(current_top, max_limit, size_in_bytes);
   allocator_->ExtendLAB(new_limit);
-  DCHECK(heap()->IsMainThread());
+  DCHECK(allocator_->is_main_thread());
   heap()->CreateFillerObjectAt(new_limit,
                                static_cast<int>(max_limit - new_limit));
   Page* page = Page::FromAddress(current_top);
