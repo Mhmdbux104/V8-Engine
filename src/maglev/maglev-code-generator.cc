@@ -1695,6 +1695,8 @@ Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
                                          ->toplevel_compilation_unit()
                                          ->shared_function_info()
                                          .object());
+    raw_data->SetDispatchCell(
+        code_gen_state_.compilation_info()->toplevel_function()->raw_code());
   }
 
   int inlined_functions_size =

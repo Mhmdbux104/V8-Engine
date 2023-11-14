@@ -32,6 +32,8 @@ class EvacuationVerifier final : public ObjectVisitorWithCageBases,
                          FullObjectSlot start, FullObjectSlot end) final;
   void VisitMapPointer(Tagged<HeapObject> object) final;
   void VisitCodeTarget(Tagged<InstructionStream> host, RelocInfo* rinfo) final;
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* rinfo) final;
   void VisitEmbeddedPointer(Tagged<InstructionStream> host,
                             RelocInfo* rinfo) final;
 

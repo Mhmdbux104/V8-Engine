@@ -70,6 +70,7 @@ class InstructionStream : public HeapObject {
   //
   // Set to Smi::zero() during initialization. Heap iterators may see
   // InstructionStream objects in this state.
+  inline Tagged<Code> code() const;
   inline Tagged<Code> code(AcquireLoadTag tag) const;
   inline void set_code(Tagged<Code> value, ReleaseStoreTag tag);
   inline Tagged<Object> raw_code(AcquireLoadTag tag) const;
