@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c08440b_4ff2cdc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-11-14T22:14:58Z",
+      "side": 1,
+      "message": "LGTM but I can\u0027t +1 in this repo. Thanks for the drive by fixes!",
+      "revId": "4ffffde0417b604c210ef0e93e0a502f622affd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
