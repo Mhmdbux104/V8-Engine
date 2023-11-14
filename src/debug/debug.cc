@@ -1847,7 +1847,7 @@ void Debug::InstallDebugBreakTrampoline() {
 
             needs_instantiate.emplace_back(
                 handle(accessor_pair, isolate_),
-                object->GetCreationContext().ToHandleChecked());
+                object->GetCreationContext(isolate_).ToHandleChecked());
             recorded.insert(accessor_pair);
           }
         }

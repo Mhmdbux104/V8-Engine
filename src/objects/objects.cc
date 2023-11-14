@@ -1493,8 +1493,7 @@ MaybeHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
   // Regular accessor.
   Handle<Object> getter(accessor_pair->getter(), isolate);
   if (IsFunctionTemplateInfo(*getter)) {
-    SaveAndSwitchContext save(isolate,
-                              *holder->GetCreationContext().ToHandleChecked());
+    SaveAndSwitchContext save(isolate, holder->GetCreationContext().value());
     return Builtins::InvokeApiFunction(
         isolate, false, Handle<FunctionTemplateInfo>::cast(getter), receiver, 0,
         nullptr, isolate->factory()->undefined_value());
@@ -1565,8 +1564,7 @@ Maybe<bool> Object::SetPropertyWithAccessor(
   // Regular accessor.
   Handle<Object> setter(AccessorPair::cast(*structure)->setter(), isolate);
   if (IsFunctionTemplateInfo(*setter)) {
-    SaveAndSwitchContext save(isolate,
-                              *holder->GetCreationContext().ToHandleChecked());
+    SaveAndSwitchContext save(isolate, holder->GetCreationContext().value());
     Handle<Object> argv[] = {value};
     RETURN_ON_EXCEPTION_VALUE(
         isolate,
@@ -1699,11 +1697,9 @@ MaybeHandle<Object> Object::ArraySpeciesConstructor(
                             isolate->factory()->constructor_string()),
         Object);
     if (IsConstructor(*constructor)) {
-      Handle<Context> constructor_context;
-      ASSIGN_RETURN_ON_EXCEPTION(
-          isolate, constructor_context,
-          JSReceiver::GetFunctionRealm(Handle<JSReceiver>::cast(constructor)),
-          Object);
+      Handle<NativeContext> constructor_context(
+          Handle<JSReceiver>::cast(constructor)->GetCreationContext().value(),
+          isolate);
       if (*constructor_context != *isolate->native_context() &&
           *constructor == constructor_context->array_function()) {
         constructor = isolate->factory()->undefined_value();
@@ -1780,8 +1776,7 @@ bool Object::IterationHasObservableEffects(Tagged<Object> obj) {
 
   // Check that we have the original ArrayPrototype.
   i::HandleScope handle_scope(isolate);
-  i::Handle<i::Context> context;
-  if (!array->GetCreationContext().ToHandle(&context)) return false;
+  i::Handle<i::Context> context(array->GetCreationContext().value(), isolate);
   if (!IsJSObject(array->map()->prototype())) return true;
   Tagged<JSObject> array_proto = JSObject::cast(array->map()->prototype());
   auto initial_array_prototype =
