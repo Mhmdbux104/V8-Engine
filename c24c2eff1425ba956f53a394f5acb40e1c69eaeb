@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "579ddc59_7ffdeee5",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-14T12:48:00Z",
+      "side": 1,
+      "message": "Ah good catch I forgot about it. It\u0027s probably the reason for all the failing Wasm tests..",
+      "parentUuid": "6e54bc01_d1c1b04b",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 49
+      },
+      "revId": "c24c2eff1425ba956f53a394f5acb40e1c69eaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5285e93e_108cf978",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-11-14T11:04:49Z",
       "side": 1,
       "message": "Nit: `current_generation_`. 😊",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "c24c2eff1425ba956f53a394f5acb40e1c69eaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed62e8e_82089257",
+        "filename": "src/compiler/turboshaft/analyzer-iterator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-14T12:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5285e93e_108cf978",
       "range": {
         "startLine": 115,
         "startChar": 11,
