@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0310139c_a5d6a4db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-14T13:21:17Z",
+      "side": 1,
+      "message": "Nice, just one suggestion",
+      "revId": "8841f39c6b14c47f24c33336145754c289e198f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd5a328_f3c6894e",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-14T13:21:17Z",
+      "side": 1,
+      "message": "The frames contain a marker to represent the frame type. It would be nice to DCHECK that this is a wasm frame before accessing it, something like this:\n\n    DCHECK_EQ(StackFrame::WASM, StackFrame::MarkerToType(Memory\u003cintptr_t\u003e(fp + TypedFrameConstants::kFrameTypeOffset)));",
+      "revId": "8841f39c6b14c47f24c33336145754c289e198f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
