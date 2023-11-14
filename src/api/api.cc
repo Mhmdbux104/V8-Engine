@@ -5317,8 +5317,9 @@ Local<v8::Object> v8::Object::Clone() {
 
 MaybeLocal<v8::Context> v8::Object::GetCreationContext() {
   auto self = Utils::OpenDirectHandle(this);
+  auto i_isolate = self->GetIsolate();
   i::Handle<i::NativeContext> context;
-  if (self->GetCreationContext().ToHandle(&context)) {
+  if (self->GetCreationContext(i_isolate).ToHandle(&context)) {
     return Utils::ToLocal(context);
   }
   return MaybeLocal<v8::Context>();
