@@ -196,6 +196,8 @@ function MakeInstance() {
   return builder.instantiate(kImports);
 }
 
+let instance = MakeInstance();
+
 function CheckStackTrace(thrower, reference, topmost_wasm_func) {
   let reference_exception;
   let actual_exception;
@@ -266,8 +268,6 @@ function CheckDataViewErrorMessages(
       () => instance.exports[dataview_op](...params),
       () => DataView.prototype[dataview_op].call(...params), dataview_op);
 }
-
-let instance = MakeInstance();
 
 (function TestDataViewOutOfBounds() {
   print(arguments.callee.name);
