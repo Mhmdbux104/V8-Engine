@@ -76,7 +76,6 @@ class PagedSpaceAllocatorPolicy final : public AllocatorPolicy {
 
  private:
   bool RefillLabMain(int size_in_bytes, AllocationOrigin origin);
-  bool RawRefillLabMain(int size_in_bytes, AllocationOrigin origin);
 
   bool ContributeToSweepingMain(int required_freed_bytes, int max_pages,
                                 int size_in_bytes, AllocationOrigin origin,
@@ -155,13 +154,18 @@ class MainAllocator {
   // Use this constructor on the main thread.
   V8_EXPORT_PRIVATE MainAllocator(Heap* heap, SpaceWithLinearArea* space);
 
-  // This constructor allows to pass in the address of a LinearAllocationArea.
+  // Use this constructor on the main thread for spaces that have allocation
+  // support in generated code (currently new and old space).
   V8_EXPORT_PRIVATE MainAllocator(Heap* heap, SpaceWithLinearArea* space,
                                   LinearAllocationArea& allocation_info);
 
   // Use this constructor for GC LABs/allocations.
   V8_EXPORT_PRIVATE MainAllocator(Heap* heap, SpaceWithLinearArea* space,
                                   InGCTag);
+
+  // Use this constructor on background threads.
+  V8_EXPORT_PRIVATE MainAllocator(LocalHeap* local_heap,
+                                  SpaceWithLinearArea* space);
 
   // Returns the allocation pointer in this space.
   Address start() const { return allocation_info_.start(); }
@@ -311,6 +315,8 @@ class MainAllocator {
   bool in_gc() const { return local_heap_ == nullptr; }
 
   bool supports_extending_lab() const { return supports_extending_lab_; }
+
+  bool is_main_thread() const;
 
   LocalHeap* local_heap() const { return local_heap_; }
 
