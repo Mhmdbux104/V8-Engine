@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7776ee_e4e6e2e5",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-14T15:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f700fc91_314a9030",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 792,
+        "endChar": 66
+      },
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26029a2e_d1a22419",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-11-14T13:33:42Z",
       "side": 1,
       "message": "DCHECK(!tagged) as well.",
+      "range": {
+        "startLine": 835,
+        "startChar": 12,
+        "endLine": 835,
+        "endChar": 50
+      },
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0789a88_1580543b",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-14T15:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26029a2e_d1a22419",
       "range": {
         "startLine": 835,
         "startChar": 12,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea13b288_e3d592ab",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4949,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-14T15:35:44Z",
+      "side": 1,
+      "message": "Yes, that\u0027s slightly confusing. The `stored_rep` resp. `loaded_rep` refer to the memory being written/read. The input\u0027s representation resp. the `result_rep` reflects the input/output register used to hold the value. The implementation here is consistent with the recreate-schedule\u0027s implementation.",
+      "parentUuid": "5287c356_037aa057",
+      "range": {
+        "startLine": 4949,
+        "startChar": 17,
+        "endLine": 4949,
+        "endChar": 39
+      },
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60d821f3_a89b75b1",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 12
@@ -117,6 +189,30 @@
       "writtenOn": "2023-11-14T13:33:42Z",
       "side": 1,
       "message": "DCHECK(!tagged)",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 45
+      },
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5f63af_578e31a8",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-14T15:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d821f3_a89b75b1",
       "range": {
         "startLine": 304,
         "startChar": 8,
