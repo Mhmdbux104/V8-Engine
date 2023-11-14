@@ -52,6 +52,24 @@
       "parentUuid": "27a261ab_f4f0bf32",
       "revId": "e038c7d85ad274404f9425aa7226c09cedcee5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3028d4f0_1574e3b3",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-11-14T23:39:55Z",
+      "side": 1,
+      "message": "Fine with doing this in a followup given the open bug. Add a TODO to the class?",
+      "parentUuid": "85d15436_2cfc68bf",
+      "revId": "e038c7d85ad274404f9425aa7226c09cedcee5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
