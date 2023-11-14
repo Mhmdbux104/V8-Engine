@@ -16,6 +16,40 @@
       "message": "@syg@chromium.org PTAL, thanks.",
       "revId": "ba18293be82ff5a7d5ee6790b5a284c3c443244d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a4bd9d_a60dbf1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-14T23:40:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ba18293be82ff5a7d5ee6790b5a284c3c443244d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d220c8f5_c42cee63",
+        "filename": "test/unittests/js-atomics/js-atomics-synchronization-primitive-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-14T23:40:52Z",
+      "side": 1,
+      "message": "Naively I would expect this assignment to be protected by `mutex_for_cv_` as well.",
+      "revId": "ba18293be82ff5a7d5ee6790b5a284c3c443244d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
