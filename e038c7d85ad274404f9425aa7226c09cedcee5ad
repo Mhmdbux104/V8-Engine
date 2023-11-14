@@ -16,6 +16,24 @@
       "message": "Very stupid bug. `next \u003d\u003d original_head` meant that whenever we dequeued the _end_ of the list, it cleared the entire queue. Somehow we didn\u0027t hit this edge case before in tests.",
       "revId": "e038c7d85ad274404f9425aa7226c09cedcee5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a261ab_f4f0bf32",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-11-14T22:30:15Z",
+      "side": 1,
+      "message": "Is this not testable directly? Honest question, I don\u0027t know this code...but it also makes me wonder if this should be extracted somewhere so it can be unittested.",
+      "parentUuid": "e7224c23_e8dabc0a",
+      "revId": "e038c7d85ad274404f9425aa7226c09cedcee5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,29 @@
       "message": "Adam, PTAL. You probably don\u0027t have the full context here but hopefully the main bug in linked list manipulation is self-contained for review.",
       "revId": "4ffffde0417b604c210ef0e93e0a502f622affd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b510b33_74566b8c",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-11-14T22:30:15Z",
+      "side": 1,
+      "message": "Is this a separate drive-by fix not mentioned in the CL description? Not knowing the code, the switch from Condition to Mutex seems notable.",
+      "range": {
+        "startLine": 362,
+        "startChar": 47,
+        "endLine": 362,
+        "endChar": 61
+      },
+      "revId": "4ffffde0417b604c210ef0e93e0a502f622affd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
