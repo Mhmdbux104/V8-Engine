@@ -650,7 +650,6 @@ TEST_F(MergeDeserializedCodeTest, MergeWithNoFollowUpWork) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate());
   i::DisableConservativeStackScanningScopeForTesting no_stack_scanning(
       i_isolate->heap());
-
   ScriptOrigin default_origin(NewString(""));
 
   constexpr char kSourceCode[] = "function f() {}";
