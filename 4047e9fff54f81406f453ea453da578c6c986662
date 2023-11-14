@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "542e377d_eae543cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-14T13:33:56Z",
+      "side": 1,
+      "message": "PTAL (no idea why this bisected to my CL, but the fix is simple enough so I just did it)",
+      "revId": "4047e9fff54f81406f453ea453da578c6c986662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
