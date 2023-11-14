@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1805abf2_62e7d369",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4949,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-14T15:41:09Z",
+      "side": 1,
+      "message": "OK, thanks for the clarification!",
+      "parentUuid": "ea13b288_e3d592ab",
+      "range": {
+        "startLine": 4949,
+        "startChar": 17,
+        "endLine": 4949,
+        "endChar": 39
+      },
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60d821f3_a89b75b1",
