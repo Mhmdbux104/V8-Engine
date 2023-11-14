@@ -3574,7 +3574,11 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
     maybe_result = lookup_result.toplevel_sfi();
     is_compiled_scope = lookup_result.is_compiled_scope();
     if (!maybe_result.is_null()) {
+      DCHECK(maybe_script.is_null());
       compile_timer.set_hit_isolate_cache();
+      if (v8_flags.profile_deserialization) {
+        PrintF("[compilation_cache lookup failed]\n");
+      }
     } else if (can_consume_code_cache) {
       compile_timer.set_consuming_code_cache();
       // Then check cached code provided by embedder.
@@ -3629,7 +3633,10 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
   }
 
   if (maybe_result.is_null()) {
-    // No cache entry found compile the script.
+    if (use_compilation_cache && v8_flags.profile_deserialization) {
+      PrintF("[No cache entry found, compile the script. source=%p]\n",
+             reinterpret_cast<void*>(source->ptr()));
+    }
     if (v8_flags.stress_background_compile &&
         CanBackgroundCompile(script_details, extension, compile_options,
                              natives)) {

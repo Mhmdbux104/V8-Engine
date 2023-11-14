@@ -151,6 +151,8 @@ void Script::set_produce_compile_hints(bool produce_compile_hints) {
 bool Script::deserialized() const { return DeserializedBit::decode(flags()); }
 
 void Script::set_deserialized(bool value) {
+  DCHECK_EQ(host_defined_options(),
+            ReadOnlyRoots(GetHeap()).empty_fixed_array());
   set_flags(DeserializedBit::update(flags(), value));
 }
 

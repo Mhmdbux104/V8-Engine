@@ -5008,7 +5008,7 @@ bool Shell::SetOptions(int argc, char* argv[]) {
         options.code_cache_options =
             ShellOptions::CodeCacheOptions::kProduceCache;
       } else {
-        printf("Unknown option to --cache.\n");
+        printf("d8: Unknown --cache argument: %s.\n", &value[1]);
         return false;
       }
       argv[i] = nullptr;
