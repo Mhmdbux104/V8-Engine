@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <iostream>
+
 #include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
 #include "src/heap/parked-scope-inl.h"
@@ -84,7 +86,25 @@ class BlockingLockingThread final : public LockingThread {
     Isolate* isolate = isolate_wrapper.isolate();
     EXPECT_TRUE(LockJSMutexAndSignal(isolate));
     sema_execute_complete_->Signal();
+    should_wait_ = true;
+    base::MutexGuard guard(&mutex_for_cv_);
+    while (should_wait_) {
+      cv_.ParkedWait(isolate->main_thread_local_isolate(), &mutex_for_cv_);
+    }
+    mutex_->Unlock(isolate);
+    sema_execute_complete_->Signal();
   }
+
+  void NotifyCV() {
+    base::MutexGuard guard(&mutex_for_cv_);
+    should_wait_ = false;
+    cv_.NotifyOne();
+  }
+
+ private:
+  base::Mutex mutex_for_cv_;
+  ParkingConditionVariable cv_;
+  bool should_wait_;
 };
 
 }  // namespace
@@ -161,6 +181,9 @@ TEST_F(JSAtomicsMutexTest, Timeout) {
   ParkingThread::ParkedJoinAll(local_isolate, threads);
 
   EXPECT_TRUE(contended_mutex->IsHeld());
+  blocking_thread->NotifyCV();
+  sema_execute_complete.ParkedWait(local_isolate);
+  EXPECT_FALSE(contended_mutex->IsHeld());
 }
 
 namespace {

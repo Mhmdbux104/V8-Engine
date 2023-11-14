@@ -352,8 +352,8 @@ bool JSAtomicsMutex::LockJSMutexOrDequeueTimedOutWaiter(
 
   // Get the waiter queue head.
   WaiterQueueNode* waiter_head =
-      WaiterQueueNode::DestructivelyDecodeHead<JSAtomicsCondition>(
-          requester, current_state);
+      WaiterQueueNode::DestructivelyDecodeHead<JSAtomicsMutex>(requester,
+                                                               current_state);
 
   if (waiter_head == nullptr) {
     // The queue is empty but the js mutex lock may be held by another thread,
@@ -371,7 +371,7 @@ bool JSAtomicsMutex::LockJSMutexOrDequeueTimedOutWaiter(
   // new state.
   DCHECK_EQ(state->load(), current_state | kIsWaiterQueueLockedBit);
   StateT new_state =
-      WaiterQueueNode::EncodeHead<JSAtomicsCondition>(requester, waiter_head);
+      WaiterQueueNode::EncodeHead<JSAtomicsMutex>(requester, waiter_head);
 
   if (!dequeued_node) {
     // The timed out waiter was not in the queue, so it must have been dequeued
