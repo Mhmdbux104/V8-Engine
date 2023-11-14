@@ -46,6 +46,18 @@ MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space)
   linear_area_original_data_.emplace();
 }
 
+MainAllocator::MainAllocator(LocalHeap* local_heap, SpaceWithLinearArea* space)
+    : local_heap_(local_heap),
+      heap_(local_heap->heap()),
+      space_(space),
+      allocation_info_(owned_allocation_info_),
+      allocator_policy_(space->CreateAllocatorPolicy(this)),
+      supports_extending_lab_(allocator_policy_->SupportsExtendingLAB()) {
+  CHECK_NOT_NULL(local_heap_);
+  allocation_counter_.emplace();
+  linear_area_original_data_.emplace();
+}
+
 MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space, InGCTag)
     : local_heap_(nullptr),
       heap_(heap),
@@ -565,17 +577,22 @@ void PagedNewSpaceAllocatorPolicy::FreeLinearAllocationArea() {
 bool PagedSpaceAllocatorPolicy::EnsureAllocation(int size_in_bytes,
                                                  AllocationAlignment alignment,
                                                  AllocationOrigin origin) {
-  if (!allocator_->in_gc() && !((allocator_->identity() == NEW_SPACE) &&
-                                heap_->ShouldOptimizeForLoadTime())) {
+  if (!allocator_->in_gc() && allocator_->identity() != NEW_SPACE &&
+      heap_->ShouldOptimizeForLoadTime()) {
     // Start incremental marking before the actual allocation, this allows the
     // allocation function to mark the object black when incremental marking is
     // running.
-    heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
-        heap()->GCFlagsForIncrementalMarking(),
-        kGCCallbackScheduleIdleGarbageCollection);
+    if (allocator_->local_heap()->is_main_thread()) {
+      heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
+          heap()->GCFlagsForIncrementalMarking(),
+          kGCCallbackScheduleIdleGarbageCollection);
+    } else {
+      heap()->StartIncrementalMarkingIfAllocationLimitIsReachedBackground();
+    }
   }
   if (allocator_->identity() == NEW_SPACE &&
       heap()->incremental_marking()->IsStopped()) {
+    DCHECK(allocator_->local_heap()->is_main_thread());
     heap()->StartMinorMSIncrementalMarkingIfNeeded();
   }
 
