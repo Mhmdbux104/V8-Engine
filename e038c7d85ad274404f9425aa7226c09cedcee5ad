@@ -34,6 +34,24 @@
       "parentUuid": "e7224c23_e8dabc0a",
       "revId": "e038c7d85ad274404f9425aa7226c09cedcee5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d15436_2cfc68bf",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-14T22:35:13Z",
+      "side": 1,
+      "message": "It probably should be extracted, but given the templates I\u0027m not sure if it\u0027s easy. Will give it a try, but I\u0027d like to land this first to fix the flake.",
+      "parentUuid": "27a261ab_f4f0bf32",
+      "revId": "e038c7d85ad274404f9425aa7226c09cedcee5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

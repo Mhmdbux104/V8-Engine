@@ -56,6 +56,30 @@
       },
       "revId": "4ffffde0417b604c210ef0e93e0a502f622affd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c73f0b2_448b8db1",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-14T22:35:13Z",
+      "side": 1,
+      "message": "This is the \" - Fix WaiterQueueNode encoding typo in the timeout case.\" mentioned in the CL description.\n\nIf you expand the context, you\u0027ll see this is inside a `JSAtomicsMutex` method. The `T` in the `Encode/DecodeHead\u003cT\u003e` methods use constants inside `T` to determine the bits to mask when encoding the state. This was a recently introduced copy/paste typo from https://chromium-review.googlesource.com/c/v8/v8/+/4956060",
+      "parentUuid": "9b510b33_74566b8c",
+      "range": {
+        "startLine": 362,
+        "startChar": 47,
+        "endLine": 362,
+        "endChar": 61
+      },
+      "revId": "4ffffde0417b604c210ef0e93e0a502f622affd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
