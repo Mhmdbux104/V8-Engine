@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23243236_9cdd5b20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-14T15:23:55Z",
+      "side": 1,
+      "message": "There is a subtle difference on how modules work, they embed the host-defined-options directly, so they don\u0027t need it at evaluation time.\n\nThe VerifyHostDefinedOptions should definitely go away, since I want free-form host-defined options purely defined by the embedder.",
+      "parentUuid": "5471d9a5_9ca190d4",
+      "revId": "885cef9433bdd1eaac5a7ccfb8cb8d47fb110b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6b542ac_5e9b4723",

@@ -34,6 +34,24 @@
       "parentUuid": "23f44cdd_e9305bea",
       "revId": "18595d06e46899d9d6da3a54492ee9027f398eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827bf32a_5a7b883c",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-14T15:23:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa18f3e3_c7c4f13c",
+      "revId": "18595d06e46899d9d6da3a54492ee9027f398eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
