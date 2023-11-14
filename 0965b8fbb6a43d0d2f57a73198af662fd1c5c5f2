@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da35eba0_874c7ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-14T09:25:29Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: PTAL. While the runtime flag in each REDUCE() is ugly, it saves us from having an extra phase and spending binary size on this.",
+      "revId": "0965b8fbb6a43d0d2f57a73198af662fd1c5c5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b016460_2d8a52bd",
+        "filename": "src/compiler/turboshaft/load-simplification-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-14T09:25:29Z",
+      "side": 1,
+      "message": "I am a bit afraid this might actually cause some issues. We don\u0027t seem to see it but there is a difference what we generate for protected non-tagged loads vs. protected tagged loads. I am already unsure if this is a reason not to remove the tagged bit but independently of that I\u0027d like to only worry about all these changes for the turboshaft instruction selection but not for the effects on recreate-schedule.",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "0965b8fbb6a43d0d2f57a73198af662fd1c5c5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
