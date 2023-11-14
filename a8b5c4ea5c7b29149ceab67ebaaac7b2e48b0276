@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6e07b4_16cea973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-11-14T11:59:17Z",
+      "side": 1,
+      "message": "Hi @Thibaud, this CL removes the `total_block_count` parameter in the `TransitionRangeToSpillAtDefinition` and `TransitionRangeToDeferredSpill` functions. The `total_block_count` parameter was used to create the `BitVector` \n object inside these functions. Since we have changed the `BitVector` into `SparseBitVector`, there is no need to pass the `total_block_count` parameter into these functions. Please take a look, thanks!",
+      "revId": "a8b5c4ea5c7b29149ceab67ebaaac7b2e48b0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
