@@ -1126,6 +1126,10 @@ void Serializer::ObjectSerializer::VisitIndirectPointer(
     Tagged<HeapObject> host, IndirectPointerSlot slot,
     IndirectPointerMode mode) {
 #ifdef V8_ENABLE_SANDBOX
+  // If the slot is empty (i.e. contains a null handle), then we can just skip
+  // it since in that case the correct action is to encode the null handle as
+  // raw data, which will automatically  happen if the slot is skipped here.
+  if (slot.IsEmpty()) return;
 
   // If necessary, output any raw data preceeding this slot.
   OutputRawData(slot.address());
