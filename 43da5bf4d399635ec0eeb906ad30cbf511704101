@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d734c52d_988e367f",
+        "filename": "test/message/wasm-dataview-imports.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-14T09:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b558f820_bd203340",
+      "range": {
+        "startLine": 6,
+        "startChar": 10,
+        "endLine": 6,
+        "endChar": 31
+      },
+      "revId": "43da5bf4d399635ec0eeb906ad30cbf511704101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a97812c9_b4af0df6",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f55c43_b492d22b",
+        "filename": "test/message/wasm-dataview-imports.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-14T09:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a97812c9_b4af0df6",
+      "range": {
+        "startLine": 123,
+        "startChar": 10,
+        "endLine": 123,
+        "endChar": 21
+      },
+      "revId": "43da5bf4d399635ec0eeb906ad30cbf511704101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaca6528_ef534945",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-11-13T19:29:14Z",
       "side": 1,
       "message": "No, let\u0027s not have this kind of inter-dependency between different test suites. Please leave this file as it was.",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "43da5bf4d399635ec0eeb906ad30cbf511704101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1df26e_21287a00",
+        "filename": "test/mjsunit/wasm/imported-dataview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-14T09:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaca6528_ef534945",
       "range": {
         "startLine": 7,
         "startChar": 22,
