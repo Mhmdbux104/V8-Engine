@@ -16,6 +16,24 @@
       "message": "The assumption would fail when the script contains `eval` calls and indirectly calls dynamic import.\n\nFor instance, the host-defined of `(0, eval)(\u0027import(\"index.js\")\u0027)` should be the one of the script in which the eval is been called. However, since the script has no direct dynamic import calls, the host-defined would be an empty array.",
       "revId": "18595d06e46899d9d6da3a54492ee9027f398eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa18f3e3_c7c4f13c",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-14T08:31:19Z",
+      "side": 1,
+      "message": "Yes, correct. We\u0027ve been discussing this and we\u0027ll not support this in the first step due to the the inherent overhead of having to add a script-context in all cases. Which we generally don\u0027t want (especially for inline scripts).\n\nIt should be trivial to always allocate a context for the host-defined options later and measure the memory overhead.",
+      "parentUuid": "23f44cdd_e9305bea",
+      "revId": "18595d06e46899d9d6da3a54492ee9027f398eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
