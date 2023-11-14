@@ -118,6 +118,7 @@ class FreeListCategory {
 
   friend class FreeList;
   friend class FreeListManyCached;
+  friend class FreeListManyCachedFastPathForNewSpace;
   friend class PagedSpace;
   friend class MapSpace;
 };
@@ -485,11 +486,19 @@ class FreeListManyCachedFastPath : public FreeListManyCachedFastPathBase {
       : FreeListManyCachedFastPathBase(SmallBlocksMode::kAllow) {}
 };
 
-class FreeListManyCachedFastPathForNewSpace
+class FreeListManyCachedFastPathForNewSpace final
     : public FreeListManyCachedFastPathBase {
  public:
   FreeListManyCachedFastPathForNewSpace()
       : FreeListManyCachedFastPathBase(SmallBlocksMode::kProhibit) {}
+
+  V8_WARN_UNUSED_RESULT Tagged<FreeSpace> Allocate(
+      size_t size_in_bytes, size_t* node_size, AllocationOrigin origin) final;
+
+  void Reset() final;
+
+ private:
+  const Page* most_recent_page_ = nullptr;
 };
 
 // Uses FreeListManyCached if in the GC; FreeListManyCachedFastPath otherwise.

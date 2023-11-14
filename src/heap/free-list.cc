@@ -11,6 +11,7 @@
 #include "src/heap/memory-chunk-inl.h"
 #include "src/heap/page-inl.h"
 #include "src/objects/free-space-inl.h"
+#include "src/objects/free-space.h"
 
 namespace v8 {
 namespace internal {
@@ -428,6 +429,51 @@ Tagged<FreeSpace> FreeListManyCachedOrigin::Allocate(size_t size_in_bytes,
   }
 }
 
+// ----------------------------------------------------------------------------
+// FreeListManyCachedFastPathForNewSpace implementation
+
+Tagged<FreeSpace> FreeListManyCachedFastPathForNewSpace::Allocate(
+    size_t size_in_bytes, size_t* node_size, AllocationOrigin origin) {
+  Tagged<FreeSpace> node = FreeListManyCachedFastPathBase::Allocate(
+      size_in_bytes, node_size, origin);
+  if (!node.is_null()) {
+    Page* current_page = Page::FromHeapObject(node);
+    if (current_page != most_recent_page_) {
+      // Move categories from current_page to the top of the free list.
+      current_page->ForAllFreeListCategories(
+          [this](FreeListCategory* category) {
+            if (category->is_empty()) return;
+            FreeListCategoryType type = category->type_;
+            FreeListCategory* top = categories_[type];
+            DCHECK_NOT_NULL(top);
+            // Skip if category is alredy at the top.
+            if (top == category) return;
+            FreeListCategory* prev = category->prev();
+            FreeListCategory* next = category->next();
+            DCHECK_NOT_NULL(prev);
+            prev->set_next(next);
+            if (next) next->set_prev(prev);
+            top->set_prev(category);
+            category->set_next(top);
+            category->set_prev(nullptr);
+            categories_[type] = category;
+          });
+      most_recent_page_ = current_page;
+    }
+  }
+
+#ifdef DEBUG
+  CheckCacheIntegrity();
+#endif
+
+  return node;
+}
+
+void FreeListManyCachedFastPathForNewSpace::Reset() {
+  FreeListManyCachedFastPathBase::Reset();
+  most_recent_page_ = nullptr;
+}
+
 // ------------------------------------------------
 // Generic FreeList methods (non alloc/free related)
 
@@ -496,17 +542,6 @@ void FreeList::RemoveCategory(FreeListCategory* category) {
   }
   category->set_next(nullptr);
   category->set_prev(nullptr);
-}
-
-void FreeList::PrintCategories(FreeListCategoryType type) {
-  FreeListCategoryIterator it(this, type);
-  PrintF("FreeList[%p, top=%p, %d] ", static_cast<void*>(this),
-         static_cast<void*>(categories_[type]), type);
-  while (it.HasNext()) {
-    FreeListCategory* current = it.Next();
-    PrintF("%p -> ", static_cast<void*>(current));
-  }
-  PrintF("null\n");
 }
 
 size_t FreeListCategory::SumFreeList() {
