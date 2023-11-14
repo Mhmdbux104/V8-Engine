@@ -32,6 +32,8 @@ class LoadSimplificationReducer : public Next {
                        uint8_t element_size_log2) {
     if (lowering_enabled_) {
       if (kind.tagged_base) {
+        // TODO(mliedtke): It looks like we can't do this as this is used to
+        // decide whether we need "traps_on_null" for a given load / store...
         kind.tagged_base = false;
         offset -= kHeapObjectTag;
         base = __ BitcastTaggedToWord(base);
@@ -57,6 +59,44 @@ class LoadSimplificationReducer : public Next {
 
     return Next::ReduceLoad(base, index, kind, loaded_rep, result_rep, offset,
                             element_size_log2);
+  }
+
+  OpIndex REDUCE(Store)(OpIndex base, OptionalOpIndex index, OpIndex value,
+                        StoreOp::Kind kind, MemoryRepresentation stored_rep,
+                        WriteBarrierKind write_barrier, int32_t offset,
+                        uint8_t element_size_log2,
+                        bool maybe_initializing_or_transitioning,
+                        IndirectPointerTag maybe_indirect_pointer_tag) {
+    // TODO(mliedtke): Is it actually exactly the same logic? If it is, we
+    // should just share it...
+    if (lowering_enabled_) {
+      if (kind.tagged_base) {
+        kind.tagged_base = false;
+        offset -= kHeapObjectTag;
+        base = __ BitcastTaggedToWord(base);
+      }
+      if (index.has_value()) {
+        if (element_size_log2 != 0) {
+          index = __ WordPtrShiftLeft(index.value(), element_size_log2);
+          element_size_log2 = 0;
+        }
+        if (offset != 0) {
+          index = __ WordPtrAdd(index.value(), offset);
+          offset = 0;
+        }
+      }
+      // A lowered load can have either an index or an offset != 0.
+      DCHECK_IMPLIES(index.has_value(), offset == 0);
+      // If it has an index, the "element size" has to be 1 Byte.
+      // Note that the element size does not encode the size of the loaded value
+      // as that is encoded by the MemoryRepresentation, it only specifies a
+      // factor as a power of 2 to multiply the index with.
+      DCHECK_IMPLIES(index.has_value(), element_size_log2 == 0);
+    }
+    return Next::ReduceStore(base, index, value, kind, stored_rep,
+                             write_barrier, offset, element_size_log2,
+                             maybe_initializing_or_transitioning,
+                             maybe_indirect_pointer_tag);
   }
 
  private:
