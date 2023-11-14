@@ -16,6 +16,23 @@
       "message": "Added a test, PTAL, thanks",
       "revId": "624a6926ba5b0654e3bd4a0d80e644e94f9ae922",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0451507_33b69688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-11-14T06:09:46Z",
+      "side": 1,
+      "message": "src/debug and src/inspector still lgtm",
+      "revId": "624a6926ba5b0654e3bd4a0d80e644e94f9ae922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
