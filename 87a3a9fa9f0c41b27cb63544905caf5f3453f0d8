@@ -16,6 +16,138 @@
       "message": "PTAL, thanks",
       "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca33d1bb_d749cc25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-14T13:33:42Z",
+      "side": 1,
+      "message": "LGTM modulo comments.",
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f700fc91_314a9030",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-14T13:33:42Z",
+      "side": 1,
+      "message": "This will never be true, see [Simd128LoadTransformOp::Validate](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/operations.h;l\u003d7227.).\n```\n          DCHECK(!load_transform_-\u003eload_kind.tagged_base);\n          *traps_on_null \u003d false;\n```",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 792,
+        "endChar": 66
+      },
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26029a2e_d1a22419",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-14T13:33:42Z",
+      "side": 1,
+      "message": "DCHECK(!tagged) as well.",
+      "range": {
+        "startLine": 835,
+        "startChar": 12,
+        "endLine": 835,
+        "endChar": 50
+      },
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5287c356_037aa057",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4949,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-14T13:33:42Z",
+      "side": 1,
+      "message": "What about 8 and 16 byte atomic store operations?\n(It\u0027s a bit confusing, for the `LoadOp` I agree that there are only two kinds of `result_rep`: 32 and 64 bit, similarly the `StoreOp` only has two possible input representations but the `stored_rep` could be 8, 16, 32 or 64 bit, so something is off here.\n\nMaybe for both loads and stores we should find a name that clarifies what the `Word32` specifies. Is it the memory representation or the register representation?",
+      "range": {
+        "startLine": 4949,
+        "startChar": 17,
+        "endLine": 4949,
+        "endChar": 39
+      },
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d821f3_a89b75b1",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-14T13:33:42Z",
+      "side": 1,
+      "message": "DCHECK(!tagged)",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 45
+      },
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10255f04_645419b5",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-14T13:33:42Z",
+      "side": 1,
+      "message": "I have the same change in my current WIP CL. 😊",
+      "range": {
+        "startLine": 573,
+        "startChar": 4,
+        "endLine": 573,
+        "endChar": 22
+      },
+      "revId": "87a3a9fa9f0c41b27cb63544905caf5f3453f0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
