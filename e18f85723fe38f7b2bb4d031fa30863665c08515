@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fe983ef_7eda15d7",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-14T12:40:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we have an optimization that convertes constant indices into offsets. I wouldn\u0027t rely on this but handle it here.",
+      "parentUuid": "a50635a5_cdb0a020",
+      "range": {
+        "startLine": 364,
+        "startChar": 11,
+        "endLine": 364,
+        "endChar": 25
+      },
+      "revId": "e18f85723fe38f7b2bb4d031fa30863665c08515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "395c5620_82f4ccfa",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-10T09:53:30Z",
       "side": 1,
       "message": "As mentioned in chat, I am not a huge fan of this. So I\u0027d be interested if there is a good reason not to merge the two operations.",
+      "range": {
+        "startLine": 3785,
+        "startChar": 2,
+        "endLine": 3788,
+        "endChar": 33
+      },
+      "revId": "e18f85723fe38f7b2bb4d031fa30863665c08515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb31be35_f070a3e6",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3788,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-14T12:40:09Z",
+      "side": 1,
+      "message": "I don\u0027t see an obvious reason. Let\u0027s discuss this in the Turboshaft meeting.",
+      "parentUuid": "395c5620_82f4ccfa",
       "range": {
         "startLine": 3785,
         "startChar": 2,
