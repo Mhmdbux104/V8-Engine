@@ -566,18 +566,19 @@ void PagedSpaceBase::ReduceActiveSystemPages(
 
 void PagedSpaceBase::UnlinkFreeListCategories(Page* page) {
   DCHECK_EQ(this, page->owner());
-  page->ForAllFreeListCategories([this](FreeListCategory* category) {
-    free_list()->RemoveCategory(category);
+  page->ForAllFreeListCategories([this, page](FreeListCategory* category) {
+    free_list()->RemoveCategory(page, category);
   });
 }
 
 size_t PagedSpaceBase::RelinkFreeListCategories(Page* page) {
   DCHECK_EQ(this, page->owner());
   size_t added = 0;
-  page->ForAllFreeListCategories([this, &added](FreeListCategory* category) {
-    added += category->available();
-    category->Relink(free_list());
-  });
+  page->ForAllFreeListCategories(
+      [this, page, &added](FreeListCategory* category) {
+        added += category->available();
+        category->Relink(page, free_list());
+      });
   free_list()->increase_wasted_bytes(page->wasted_memory());
 
   DCHECK_IMPLIES(!page->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE),
