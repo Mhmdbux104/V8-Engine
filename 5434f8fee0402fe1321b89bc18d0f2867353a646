@@ -33,6 +33,23 @@
       "message": "I guess the alternative would be to only resolve the pending object after it has been fully serialized, but I\u0027m not sure about the implications of doing that, it seems like a much more invasive change to me.",
       "revId": "5434f8fee0402fe1321b89bc18d0f2867353a646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ee8b28_8f87c307",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-15T10:41:00Z",
+      "side": 1,
+      "message": "I think supporting them would really just mean turning the CHECK into an `if (serializer_-\u003eSerializePendingObject(*slot_value)) return`, but since I can\u0027t currently test that this works correctly, I decided against making this change as well.",
+      "revId": "5434f8fee0402fe1321b89bc18d0f2867353a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
