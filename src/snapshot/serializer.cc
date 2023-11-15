@@ -163,7 +163,17 @@ void Serializer::SerializeObject(Handle<HeapObject> obj, SlotType slot_type) {
       // For now just serialize the BytecodeArray instead of baseline code.
       // TODO(v8:11429,pthier): Handle Baseline code in cases we want to
       // serialize it.
+      static_assert(!kCodeObjectLiveInTrustedSpace);
       obj = handle(code->bytecode_or_interpreter_data(isolate()), isolate());
+      // TODO(saelo): We cannot directly serialize the BytecodeArray here as it
+      // lives in trusted space and must be referenced through an indirect
+      // pointer. Instead, we can serialize the BytecodeArray's wrapper object,
+      // then fix up the host during deserialization. However, once we move
+      // Code objects into trusted space and also reference them through
+      // indirect pointers, we should be able to undo this workaround.
+      if (IsBytecodeArray(*obj)) {
+        obj = handle(BytecodeArray::cast(*obj)->wrapper(), isolate());
+      }
     }
   }
   SerializeObjectImpl(obj, slot_type);
