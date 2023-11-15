@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "528afda4_a25ec46d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-15T14:44:17Z",
+      "side": 1,
+      "message": "Could it make sense to split all the logic that handles the `kStorePair` into a separate function and (with a bit of code duplication) have two clean implementations rather than this - slightly hard to follow - situation?",
+      "range": {
+        "startLine": 1474,
+        "startChar": 36,
+        "endLine": 1474,
+        "endChar": 46
+      },
+      "revId": "db2624c5554ba34a6be1a02d1cc4186538ca8d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46b318e_3e5a5bf5",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-15T14:44:17Z",
+      "side": 1,
+      "message": "I think the above logic might not initialize the `store_view` so you could end up here with `base::nullopt`.",
+      "range": {
+        "startLine": 1509,
+        "startChar": 47,
+        "endLine": 1509,
+        "endChar": 67
+      },
+      "revId": "db2624c5554ba34a6be1a02d1cc4186538ca8d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
