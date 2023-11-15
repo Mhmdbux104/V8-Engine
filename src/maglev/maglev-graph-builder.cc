@@ -5439,7 +5439,8 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
   compiler::BytecodeArrayRef bytecode = shared.GetBytecodeArray(broker());
   graph()->inlined_functions().push_back(
       OptimizedCompilationInfo::InlinedFunctionHolder(
-          shared.object(), bytecode.object(), current_source_position_));
+          shared.object(), bytecode.object(), current_source_position_,
+          UINT16_MAX));
   int inlining_id = static_cast<int>(graph()->inlined_functions().size() - 1);
 
   // Create a new compilation unit and graph builder for the inlined

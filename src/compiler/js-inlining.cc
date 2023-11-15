@@ -452,9 +452,9 @@ JSInliner::WasmInlineResult JSInliner::TryWasmInlining(
   bool can_inline_body =
       builder.TryWasmInlining(fct_index, native_module, inlining_id);
   if (can_inline_body) {
-    int actual_id =
-        info_->AddInlinedFunction(wasm_call_params.shared_fct_info().object(),
-                                  Handle<BytecodeArray>(), call_pos);
+    int actual_id = info_->AddInlinedFunction(
+        wasm_call_params.shared_fct_info().object(), Handle<BytecodeArray>(),
+        call_pos, UINT16_MAX);
     CHECK_EQ(inlining_id, actual_id);
   }
   return {can_inline_body, graph()->start(), graph()->end()};
@@ -756,9 +756,11 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   BytecodeArrayRef bytecode_array = shared_info->GetBytecodeArray(broker());
 
   // Remember that we inlined this function.
-  int inlining_id =
-      info_->AddInlinedFunction(shared_info->object(), bytecode_array.object(),
-                                source_positions_->GetSourcePosition(node));
+  int inlining_id = info_->AddInlinedFunction(
+      shared_info->object(), bytecode_array.object(),
+      source_positions_->GetSourcePosition(node),
+      FeedbackVector::cast(feedback_cell.object()->value())
+          ->interrupt_budget_before_stable());
 
   // Create the subgraph for the inlinee.
   Node* start_node;

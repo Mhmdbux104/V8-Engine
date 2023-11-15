@@ -707,6 +707,15 @@ inline bool Code::is_baseline_leave_frame_builtin() const {
   return builtin_id() == Builtin::kBaselineLeaveFrame;
 }
 
+unsigned Code::compilation_time_us() const {
+  return RELAXED_READ_UINT_FIELD(*this, kCompilationTimeUsOffset);
+}
+
+void Code::set_compilation_time_us(unsigned compilation_time_us) {
+  RELAXED_WRITE_UINT_FIELD(*this, kCompilationTimeUsOffset,
+                           compilation_time_us);
+}
+
 }  // namespace internal
 }  // namespace v8
 

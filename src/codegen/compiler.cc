@@ -536,8 +536,9 @@ CompilationJob::Status TurbofanCompilationJob::AbortOptimization(
 void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
                                                     Isolate* isolate) const {
   DCHECK(compilation_info()->IsOptimizing());
+  Handle<JSFunction> function = compilation_info()->closure();
+  Handle<SharedFunctionInfo> shared(function->shared(), isolate);
   if (v8_flags.trace_opt || v8_flags.trace_opt_stats) {
-    Handle<JSFunction> function = compilation_info()->closure();
     double ms_creategraph = time_taken_to_prepare_.InMillisecondsF();
     double ms_optimize = time_taken_to_execute_.InMillisecondsF();
     double ms_codegen = time_taken_to_finalize_.InMillisecondsF();
@@ -552,7 +553,7 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
 
       compilation_time += (ms_creategraph + ms_optimize + ms_codegen);
       compiled_functions++;
-      code_size += function->shared()->SourceSize();
+      code_size += shared->SourceSize();
       PrintF(
           "[turbofan] Compiled: %d functions with %d byte source size in "
           "%fms.\n",
@@ -609,6 +610,32 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
       static_cast<int>(time_background.InMicroseconds()));
   counters->turbofan_optimize_total_foreground()->AddSample(
       static_cast<int>(time_foreground.InMicroseconds()));
+
+  if (shared->cached_tiering_decision() ==
+      CachedTieringDecision::kEarlyMaglev) {
+    OptimizedCompilationInfo::InlinedFunctionList inlined_functions =
+        compilation_info()->inlined_functions();
+    size_t i = 0, size = inlined_functions.size();
+    for (; i < size; i++) {
+      if (inlined_functions[i].interrupt_budget_before_stable /
+              inlined_functions[i].bytecode_array->length() >=
+          v8_flags.interrupt_budget_for_early_optimization) {
+        break;
+      }
+    }
+    if (i == size) {
+      if (inlined_functions.size() > 32) return;
+      if (elapsed_microseconds > 200 &&
+          function->code()->compilation_time_us() &&
+          elapsed_microseconds / function->code()->compilation_time_us() > 8) {
+        shared->set_cached_tiering_decision(
+            CachedTieringDecision::kEarlyTurbofan);
+      } else {
+        shared->set_cached_tiering_decision(
+            CachedTieringDecision::kEarlyTurbofanSkipMaglev);
+      }
+    }
+  }
 }
 
 void TurbofanCompilationJob::RecordFunctionCompilation(
@@ -4099,6 +4126,20 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     RecordMaglevFunctionCompilation(isolate, function,
                                     Handle<AbstractCode>::cast(code));
     job->RecordCompilationStats(isolate);
+    code->set_compilation_time_us(
+        static_cast<unsigned>(job->ElapsedTime().InMicroseconds()));
+    if (shared->cached_tiering_decision() == CachedTieringDecision::kPending) {
+      if (function->feedback_vector()->interrupt_budget_before_stable() /
+              shared->GetBytecodeArray(isolate)->length() <
+          v8_flags.interrupt_budget_for_early_optimization) {
+        shared->set_cached_tiering_decision(
+            CachedTieringDecision::kEarlyMaglev);
+      }
+    } else if (shared->cached_tiering_decision() ==
+               CachedTieringDecision::kEarlyTurbofan) {
+      function->MarkForOptimization(isolate, CodeKind::TURBOFAN,
+                                    ConcurrencyMode::kConcurrent);
+    }
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),
         job->execute_in_ms(), job->finalize_in_ms());
