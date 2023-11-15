@@ -58,6 +58,7 @@ void LateLoadEliminationAnalyzer::ProcessBlock(const Block& block,
       case Opcode::kGlobalSet:
       case Opcode::kArraySet:
       case Opcode::kStructSet:
+      case Opcode::kDebugBreak:
 #endif  // V8_ENABLE_WEBASSEMBLY
         // We explicitely break for those operations that have can_write effects
         // but don't actually write, or cannot interfere with load elimination.

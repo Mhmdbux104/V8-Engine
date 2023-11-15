@@ -1045,6 +1045,26 @@ builtin ThrowIndexOfCalledOnNull(): JSAny {
   runtime::WasmThrowTypeError(context, SmiConstant(error), name);
 }
 
+// builtin NEWThrowDataViewTypeError(value: JSAny): JSAny {
+//   const context = LoadContextFromFrame();
+//   const error = MessageTemplate::kIncompatibleMethodReceiver;
+//   runtime::WasmThrowTypeErrorTwoArgs(context, SmiConstant(error), name,
+//   value);
+// }
+
+// builtin NEWThrowDataViewDetachedError(): JSAny {
+//   const context = LoadContextFromFrame();
+//   const error = MessageTemplate::kDetachedOperation;
+//   const name = StringConstant('DataView.prototype.getBigInt64');
+//   runtime::WasmThrowTypeError(context, SmiConstant(error), name);
+// }
+
+// macro NEWThrowDataViewOutOfBounds(): never {
+//   const context = LoadContextFromFrame();
+//   const error = MessageTemplate::kInvalidDataViewAccessorOffset;
+//   runtime::WasmThrowRangeError(context, SmiConstant(error));
+// }
+
 // For DataView related import check fails, we need to throw a specific error
 // message containing the import's type.
 // TODO(evih): Pass the import's type as a parameter.

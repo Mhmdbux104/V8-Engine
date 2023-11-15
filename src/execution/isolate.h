@@ -1315,6 +1315,23 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
         isolate_root_bias());
   }
 
+  static uint32_t error_message_param_offset() {
+    // int a = OFFSET_OF(Isolate, isolate_data_);
+    // printf(" a = %d\n", a);
+    // int b = OFFSET_OF(IsolateData, error_message_param_);
+    // printf("b = %d\n", b);
+    // printf("c = %zu\n", isolate_root_bias());
+    // int x = OFFSET_OF(IsolateData, stack_guard_);
+    // printf("x = %d\n", x);
+    // int y = OFFSET_OF(IsolateData, is_marking_flag_);
+    // printf("y = %d\n", y);
+    return static_cast<uint32_t>(OFFSET_OF(Isolate, isolate_data_) +
+                                 OFFSET_OF(IsolateData, error_message_param_) -
+                                 isolate_root_bias());
+  }
+
+  uint8_t error_message_param() { return isolate_data_.error_message_param_; }
+
   THREAD_LOCAL_TOP_ADDRESS(Address, thread_in_wasm_flag_address)
 
   THREAD_LOCAL_TOP_ADDRESS(bool, is_on_central_stack_flag)

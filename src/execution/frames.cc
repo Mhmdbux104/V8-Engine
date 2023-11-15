@@ -2077,7 +2077,14 @@ void StubFrame::Summarize(std::vector<FrameSummary>* frames) const {
     case Builtin::kThrowDataViewSetUint32OutOfBounds:
     case Builtin::kThrowDataViewSetUint32TypeError:
     case Builtin::kThrowDataViewByteLengthDetachedError:
-    case Builtin::kThrowDataViewByteLengthTypeError:
+    case Builtin::kThrowDataViewByteLengthTypeError: {
+      DCHECK_NE(nullptr, Builtins::NameForStackTraceDataViewOps(
+                             code->builtin_id(),
+                             DataViewOp(isolate()->error_message_param())));
+      FrameSummary::BuiltinFrameSummary summary(isolate(), code->builtin_id());
+      frames->push_back(summary);
+      break;
+    }
     case Builtin::kThrowIndexOfCalledOnNull:
     case Builtin::kThrowToLowerCaseCalledOnNull:
     case Builtin::kWasmIntToString: {

@@ -73,25 +73,6 @@ using compiler::turboshaft::WordPtr;
 
 namespace {
 
-#define DATAVIEW_OP_LIST(V) \
-  V(BigInt64)               \
-  V(BigUint64)              \
-  V(Float32)                \
-  V(Float64)                \
-  V(Int8)                   \
-  V(Int16)                  \
-  V(Int32)                  \
-  V(Uint8)                  \
-  V(Uint16)                 \
-  V(Uint32)
-
-enum class DataViewOp {
-#define V(Name) kGet##Name, kSet##Name,
-  DATAVIEW_OP_LIST(V)
-#undef V
-      kByteLength
-};
-
 ExternalArrayType GetExternalArrayType(DataViewOp op_type) {
   switch (op_type) {
 #define V(Name)                \
@@ -1070,8 +1051,17 @@ class TurboshaftGraphBuildingInterface {
     BuildModifyThreadInWasmFlagHelper(thread_in_wasm_flag_address, new_value);
   }
 
+  void SetDataViewOpForErrorMessage(DataViewOp op_type) {
+    OpIndex isolate_root = __ LoadRootRegister();
+    __ Store(isolate_root, __ Word32Constant(op_type),
+             StoreOp::Kind::RawAligned(), MemoryRepresentation::Uint8(),
+             compiler::kNoWriteBarrier, Isolate::error_message_param_offset());
+  }
+
   void ThrowDataViewTypeError(FullDecoder* decoder, V<Tagged> dataview,
                               DataViewOp op_type) {
+    SetDataViewOpForErrorMessage(op_type);
+
     Builtin builtin_to_call;
     switch (op_type) {
 #define GET(Name)                                                  \
@@ -1097,6 +1087,7 @@ class TurboshaftGraphBuildingInterface {
   }
 
   void ThrowDataViewOutOfBoundsError(FullDecoder* decoder, DataViewOp op_type) {
+    SetDataViewOpForErrorMessage(op_type);
     Builtin builtin_to_call;
     switch (op_type) {
 #define GET(Name)                                                    \
@@ -1119,6 +1110,7 @@ class TurboshaftGraphBuildingInterface {
   }
 
   void ThrowDataViewDetachedError(FullDecoder* decoder, DataViewOp op_type) {
+    SetDataViewOpForErrorMessage(op_type);
     Builtin builtin_to_call;
     switch (op_type) {
 #define GET(Name)                                                      \

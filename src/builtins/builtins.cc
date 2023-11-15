@@ -247,7 +247,8 @@ const char* Builtins::name(Builtin builtin) {
 }
 
 // static
-const char* Builtins::NameForStackTrace(Builtin builtin) {
+const char* Builtins::NameForStackTraceDataViewOps(Builtin builtin,
+                                                   DataViewOp op) {
 #if V8_ENABLE_WEBASSEMBLY
   // Most builtins are never shown in stack traces. Those that are exposed
   // to JavaScript get their name from the object referring to them. Here
@@ -256,6 +257,7 @@ const char* Builtins::NameForStackTrace(Builtin builtin) {
   // - builtins that are allowlisted in {StubFrame::Summarize}.
   // - builtins that throw the same error as one of those above, but would
   //   lose information and e.g. print "indexOf" instead of "String.indexOf".
+  printf("THIS IS IT: %d\n", op);
   switch (builtin) {
     case Builtin::kStringPrototypeToLocaleLowerCase:
       return "String.toLocaleLowerCase";
