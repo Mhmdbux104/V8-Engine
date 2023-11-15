@@ -265,7 +265,7 @@ class SnapshotTable {
   }
 
   // Returns true if {current_snapshot_} is sealed.
-  bool IsSealed() { return current_snapshot_->IsSealed(); }
+  bool IsSealed() const { return current_snapshot_->IsSealed(); }
 
  private:
   Zone* zone_;
