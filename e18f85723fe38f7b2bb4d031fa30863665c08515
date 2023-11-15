@@ -117,6 +117,30 @@
       },
       "revId": "e18f85723fe38f7b2bb4d031fa30863665c08515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d99bcf_7d4452bb",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3788,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-15T09:04:05Z",
+      "side": 1,
+      "message": "For documentation purposes: We didn\u0027t find a good reason why this split is really advantageous other than the set of supported representations differ slightly between equality and ordered comparison (\u003c, \u003c\u003d).\nIf it turns out to invoke further \"pain\", it\u0027ll be a good time to merge them.",
+      "parentUuid": "cb31be35_f070a3e6",
+      "range": {
+        "startLine": 3785,
+        "startChar": 2,
+        "endLine": 3788,
+        "endChar": 33
+      },
+      "revId": "e18f85723fe38f7b2bb4d031fa30863665c08515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
