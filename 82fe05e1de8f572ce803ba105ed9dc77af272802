@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf8c87f_99da97c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-15T00:18:26Z",
+      "side": 1,
+      "message": "Nit: this should be `chromium:`",
+      "revId": "82fe05e1de8f572ce803ba105ed9dc77af272802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "19fdd309_b65d1ad6",
