@@ -50,6 +50,24 @@
       "message": "Naively I would expect this assignment to be protected by `mutex_for_cv_` as well.",
       "revId": "ba18293be82ff5a7d5ee6790b5a284c3c443244d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00129511_322164b2",
+        "filename": "test/unittests/js-atomics/js-atomics-synchronization-primitive-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-11-15T00:18:09Z",
+      "side": 1,
+      "message": "Done. I put `sema_execute_complete_-\u003eSignal()` under lock too because a very unlikely theoretical failure due to races was possible.",
+      "parentUuid": "d220c8f5_c42cee63",
+      "revId": "ba18293be82ff5a7d5ee6790b5a284c3c443244d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
