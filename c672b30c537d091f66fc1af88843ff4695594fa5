@@ -50,6 +50,23 @@
       "message": "lgtm",
       "revId": "c672b30c537d091f66fc1af88843ff4695594fa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1568c4_bf4124eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144684
+      },
+      "writtenOn": "2023-11-15T17:47:51Z",
+      "side": 1,
+      "message": "I was wondering why I couldn\u0027t find it on gerrit... :-)",
+      "revId": "c672b30c537d091f66fc1af88843ff4695594fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
