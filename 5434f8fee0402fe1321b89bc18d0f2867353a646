@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ae9e67_b914c37d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-15T10:38:38Z",
+      "side": 1,
+      "message": "Hi Leszek, please take a look. These are basically the src/snapshot changes from https://chromium-review.googlesource.com/c/v8/v8/+/4932248 factored out into their own CL.",
+      "revId": "5434f8fee0402fe1321b89bc18d0f2867353a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a435d2ee_77dd652d",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-15T10:38:38Z",
+      "side": 1,
+      "message": "I guess the alternative would be to only resolve the pending object after it has been fully serialized, but I\u0027m not sure about the implications of doing that, it seems like a much more invasive change to me.",
+      "revId": "5434f8fee0402fe1321b89bc18d0f2867353a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
