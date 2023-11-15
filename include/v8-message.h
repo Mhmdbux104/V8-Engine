@@ -78,19 +78,15 @@ class V8_EXPORT ScriptOrigin {
                  is_module),
         script_id_(script_id),
         source_map_url_(source_map_url),
-        host_defined_options_(host_defined_options) {
-    VerifyHostDefinedOptions();
-  }
+        host_defined_options_(host_defined_options) {}
 
-  V8_INLINE ScriptOrigin(Local<Value> resource_name,
-                         int resource_line_offset = 0,
-                         int resource_column_offset = 0,
-                         bool resource_is_shared_cross_origin = false,
-                         int script_id = -1,
-                         Local<Value> source_map_url = Local<Value>(),
-                         bool resource_is_opaque = false, bool is_wasm = false,
-                         bool is_module = false,
-                         Local<Data> host_defined_options = Local<Data>())
+  V8_INLINE explicit ScriptOrigin(
+      Local<Value> resource_name, int resource_line_offset = 0,
+      int resource_column_offset = 0,
+      bool resource_is_shared_cross_origin = false, int script_id = -1,
+      Local<Value> source_map_url = Local<Value>(),
+      bool resource_is_opaque = false, bool is_wasm = false,
+      bool is_module = false, Local<Data> host_defined_options = Local<Data>())
       : resource_name_(resource_name),
         resource_line_offset_(resource_line_offset),
         resource_column_offset_(resource_column_offset),
@@ -98,9 +94,7 @@ class V8_EXPORT ScriptOrigin {
                  is_module),
         script_id_(script_id),
         source_map_url_(source_map_url),
-        host_defined_options_(host_defined_options) {
-    VerifyHostDefinedOptions();
-  }
+        host_defined_options_(host_defined_options) {}
 
   V8_INLINE Local<Value> ResourceName() const;
   V8_INLINE int LineOffset() const;
@@ -111,7 +105,6 @@ class V8_EXPORT ScriptOrigin {
   V8_INLINE ScriptOriginOptions Options() const { return options_; }
 
  private:
-  void VerifyHostDefinedOptions() const;
   Local<Value> resource_name_;
   int resource_line_offset_;
   int resource_column_offset_;

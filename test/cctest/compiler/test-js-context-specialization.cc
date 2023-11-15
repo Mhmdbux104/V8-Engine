@@ -392,6 +392,10 @@ TEST(ReduceJSLoadContext3) {
       canonical_handles.Create(factory->NewNativeContext());
   Handle<Context> context_object1 =
       canonical_handles.Create(NewContextForTesting(isolate, context_object0));
+  CHECK(IsNativeContext(*context_object0));
+  CHECK(!IsNativeContext(*context_object1));
+  CHECK(!context_object0->IsWithContext());
+  CHECK(context_object1->IsWithContext());
   context_object0->set_extension(*slot_value0);
   context_object1->set_extension(*slot_value1);
 

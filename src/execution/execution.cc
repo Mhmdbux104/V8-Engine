@@ -113,7 +113,6 @@ InvokeParams InvokeParams::SetUpForCall(Isolate* isolate,
   params.receiver = NormalizeReceiver(isolate, receiver);
   // Check for host-defined options argument for scripts.
   DCHECK_IMPLIES(params.IsScript(), argc == 1);
-  DCHECK_IMPLIES(params.IsScript(), IsFixedArray(*argv[0]));
   params.argc = argc;
   params.argv = argv;
   params.new_target = isolate->factory()->undefined_value();
@@ -186,7 +185,6 @@ Handle<Code> JSEntry(Isolate* isolate, Execution::Target execution_target,
 MaybeHandle<Context> NewScriptContext(Isolate* isolate,
                                       Handle<JSFunction> function,
                                       Handle<FixedArray> host_defined_options) {
-  // TODO(cbruni, 1244145): Use passed in host_defined_options.
   // Creating a script context is a side effect, so abort if that's not
   // allowed.
   if (isolate->should_check_side_effects()) {
@@ -258,8 +256,8 @@ MaybeHandle<Context> NewScriptContext(Isolate* isolate,
     }
   }
 
-  Handle<Context> result =
-      isolate->factory()->NewScriptContext(native_context, scope_info);
+  Handle<Context> result = isolate->factory()->NewScriptContext(
+      native_context, scope_info, host_defined_options);
 
   result->Initialize(isolate);
   // In REPL mode, we are allowed to add/modify let/const variables.
@@ -469,6 +467,7 @@ MaybeHandle<Object> InvokeWithTryCatch(Isolate* isolate,
                                        const InvokeParams& params) {
   DCHECK_IMPLIES(v8_flags.strict_termination_checks,
                  !isolate->is_execution_terminating());
+  // DCHECK(!params.IsScript());
   bool is_termination = false;
   MaybeHandle<Object> maybe_result;
   if (params.exception_out != nullptr) {
