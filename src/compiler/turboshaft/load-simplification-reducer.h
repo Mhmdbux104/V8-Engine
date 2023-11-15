@@ -30,8 +30,35 @@ class LoadSimplificationReducer : public Next {
                        MemoryRepresentation loaded_rep,
                        RegisterRepresentation result_rep, int32_t offset,
                        uint8_t element_size_log2) {
+    SimplifyLoadStore(base, index, kind, offset, element_size_log2);
+    return Next::ReduceLoad(base, index, kind, loaded_rep, result_rep, offset,
+                            element_size_log2);
+  }
+
+  OpIndex REDUCE(Store)(OpIndex base, OptionalOpIndex index, OpIndex value,
+                        StoreOp::Kind kind, MemoryRepresentation stored_rep,
+                        WriteBarrierKind write_barrier, int32_t offset,
+                        uint8_t element_size_log2,
+                        bool maybe_initializing_or_transitioning,
+                        IndirectPointerTag maybe_indirect_pointer_tag) {
+    SimplifyLoadStore(base, index, kind, offset, element_size_log2);
+    return Next::ReduceStore(base, index, value, kind, stored_rep,
+                             write_barrier, offset, element_size_log2,
+                             maybe_initializing_or_transitioning,
+                             maybe_indirect_pointer_tag);
+  }
+
+ private:
+  void SimplifyLoadStore(OpIndex& base, OptionalOpIndex& index,
+                         LoadOp::Kind& kind, int32_t& offset,
+                         uint8_t& element_size_log2) {
     if (lowering_enabled_) {
       if (kind.tagged_base) {
+        // TODO(mliedtke): Depending on the tagged_base bit we decide whether a
+        // protected memory acces is either encoded as
+        // kMemoryAccessProtectedNullDereference or
+        // kMemoryAccessProtectedMemOutOfBounds. So it is likely, that this
+        // transformation will cause some issues.
         kind.tagged_base = false;
         offset -= kHeapObjectTag;
         base = __ BitcastTaggedToWord(base);
@@ -54,12 +81,8 @@ class LoadSimplificationReducer : public Next {
       // factor as a power of 2 to multiply the index with.
       DCHECK_IMPLIES(index.has_value(), element_size_log2 == 0);
     }
-
-    return Next::ReduceLoad(base, index, kind, loaded_rep, result_rep, offset,
-                            element_size_log2);
   }
 
- private:
   bool is_wasm_ = PipelineData::Get().is_wasm();
   // TODO(12783): Remove this flag once the Turbofan instruction selection has
   // been replaced.
