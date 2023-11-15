@@ -33,6 +33,24 @@
       "message": "The frames contain a marker to represent the frame type. It would be nice to DCHECK that this is a wasm frame before accessing it, something like this:\n\n    DCHECK_EQ(StackFrame::WASM, StackFrame::MarkerToType(Memory\u003cintptr_t\u003e(fp + TypedFrameConstants::kFrameTypeOffset)));",
       "revId": "8841f39c6b14c47f24c33336145754c289e198f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df1623c_2f0a1693",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-11-15T08:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd5a328_f3c6894e",
+      "revId": "8841f39c6b14c47f24c33336145754c289e198f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
