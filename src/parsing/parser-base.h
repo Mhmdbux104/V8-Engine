@@ -1357,6 +1357,10 @@ class ParserBase {
   StatementT ParseVariableStatement(VariableDeclarationContext var_context,
                                     ZonePtrList<const AstRawString>* names);
 
+  StatementT ParseUsingVariableStatement(
+      VariableDeclarationContext var_context,
+      ZonePtrList<const AstRawString>* names);
+
   // Magical syntax support.
   ExpressionT ParseV8Intrinsic();
 
@@ -4045,6 +4049,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       parsing_result->descriptor.mode = VariableMode::kLet;
       break;
     case Token::USING:
+      if (!v8_flags.js_explicit_resource_management) break;
       Consume(Token::USING);
       DCHECK_NE(var_context, kStatement);
       DCHECK(v8_flags.js_explicit_resource_management);
@@ -5300,6 +5305,7 @@ ParserBase<Impl>::ParseStatementListItem() {
       }
       break;
     case Token::USING:
+      printf("Location 1\n");
       if (!v8_flags.js_explicit_resource_management) break;
       if (!is_using_allowed()) break;
       if (!(scanner()->HasLineTerminatorAfterNext()) &&
@@ -5318,6 +5324,7 @@ ParserBase<Impl>::ParseStatementListItem() {
     default:
       break;
   }
+  printf("Location 15\n");
   return ParseStatement(nullptr, nullptr, kAllowLabelledFunctionStatement);
 }
 
@@ -5342,7 +5349,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatement(
   //   ThrowStatement
   //   TryStatement
   //   DebuggerStatement
-
+  printf("Location 8\n");
   // {own_labels} is always a subset of {labels}.
   DCHECK_IMPLIES(labels == nullptr, own_labels == nullptr);
 
@@ -5433,6 +5440,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
     ZonePtrList<const AstRawString>* labels, Scope* block_scope) {
   // Block ::
   //   '{' StatementList '}'
+  printf("Location 100\n");
 
   // Parse the statements and collect escaping labels.
   BlockT body = factory()->NewBlock(false, labels != nullptr);
@@ -5449,8 +5457,9 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
 
     while (peek() != Token::RBRACE) {
       StatementT stat = ParseStatementListItem();
-      if (impl()->IsNull(stat)) return body;
+      if (impl()->IsNull(stat)) return body;  // may need to check here as well.
       if (stat->IsEmptyStatement()) continue;
+      printf("Location 102\n");
       statements.Add(stat);
     }
 
@@ -5463,8 +5472,20 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
     body->set_scope(scope()->FinalizeBlockScope());
   }
 
-  body->InitializeStatements(statements, zone());
-  return body;
+  if (scope()->has_using_declaration_) {
+    StatementT state =
+        impl()->ParseAndRewriteUsingLexicalDeclaration(&statements);
+    StatementListT statementsNew(pointer_buffer());
+    statementsNew.Add(state);
+    printf("Location 103\n");
+
+    body->InitializeStatements(statementsNew, zone());
+    return body;
+  } else {
+    body->InitializeStatements(statements, zone());
+    printf("Location 101\n");
+    return body;
+  }
 }
 
 template <typename Impl>
@@ -5544,7 +5565,7 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
   //
   // ExpressionStatement[Yield] :
   //   [lookahead notin {{, function, class, let [}] Expression[In, ?Yield] ;
-
+  printf("Location 9\n");
   int pos = peek_position();
 
   switch (peek()) {
@@ -5614,10 +5635,14 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
       !scanner()->literal_contains_escapes()) {
     return ParseNativeDeclaration();
   }
-
+  printf("Location 10\n");
   // Parsed expression statement, followed by semicolon.
   ExpectSemicolon();
-  if (expr->IsFailureExpression()) return impl()->NullStatement();
+  printf("Location 11\n");
+  if (expr->IsFailureExpression()) {
+    printf("Location 14\n");
+    return impl()->NullStatement();
+  }
   return factory()->NewExpressionStatement(expr, pos);
 }
 
@@ -6149,6 +6174,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     Scope* inner_block_scope = NewScope(BLOCK_SCOPE);
     {
       BlockState inner_state(&scope_, inner_block_scope);
+      // first location would be here. To translate using to const in
+      // try-finally block;
       ParseVariableDeclarations(kForStatement, &for_info.parsing_result,
                                 &for_info.bound_names);
     }
@@ -6161,6 +6188,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
         impl()->ReportMessageAt(scanner()->location(),
                                 MessageTemplate::kInvalidUsingInForInLoop);
       }
+      // second location would be here. To translate using to const in
+      // try-finally in for statements;
       return ParseForEachStatementWithDeclarations(
           stmt_pos, &for_info, labels, own_labels, inner_block_scope);
     }
