@@ -33,6 +33,24 @@
       "message": "LGTM, looks like we have all requirements according to https://v8.dev/docs/wasm-shipping-checklist. We should still try to land the wasm-compile fuzzer coverage as soon as possible to find issues before external parties find them.",
       "revId": "ca489e1bc42ceda97bac229daf226d9b49b8a30e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045a6e98_e1212377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-15T13:48:25Z",
+      "side": 1,
+      "message": "Definitely. This should land very soon:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5024194",
+      "parentUuid": "ccab559f_ee1f66a4",
+      "revId": "ca489e1bc42ceda97bac229daf226d9b49b8a30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
