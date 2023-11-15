@@ -718,7 +718,7 @@ void ScopeIterator::DebugPrint() {
       if (NeedsContext()) {
         Print(*context_, os);
         if (context_->has_extension()) {
-          Handle<HeapObject> extension(context_->extension(), isolate_);
+          Handle<Object> extension(context_->extension(), isolate_);
           DCHECK(IsJSContextExtensionObject(*extension));
           Print(*extension, os);
         }
@@ -741,7 +741,7 @@ void ScopeIterator::DebugPrint() {
       os << "Closure:\n";
       Print(*context_, os);
       if (context_->has_extension()) {
-        Handle<HeapObject> extension(context_->extension(), isolate_);
+        Handle<Object> extension(context_->extension(), isolate_);
         DCHECK(IsJSContextExtensionObject(*extension));
         Print(*extension, os);
       }

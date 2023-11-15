@@ -62,6 +62,7 @@
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-utils.h"
 #include "test/cctest/setup-isolate-for-tests.h"
+#include "v8-message.h"
 
 namespace v8 {
 namespace internal {
@@ -1841,17 +1842,7 @@ TEST(CodeSerializerPromotedToCompilationCache) {
   Handle<String> src = isolate->factory()->NewStringFromAsciiChecked(source);
   AlignedCachedData* cache = nullptr;
 
-  Handle<FixedArray> default_host_defined_options =
-      isolate->factory()->NewFixedArray(2);
-  default_host_defined_options->set(0, Smi::FromInt(0));
-  const char* default_host_defined_option_1_string = "custom string";
-  Handle<String> default_host_defined_option_1 =
-      isolate->factory()->NewStringFromAsciiChecked(
-          default_host_defined_option_1_string);
-  default_host_defined_options->set(1, *default_host_defined_option_1);
-
   ScriptDetails default_script_details(src);
-  default_script_details.host_defined_options = default_host_defined_options;
   CompileScriptAndProduceCache(isolate, src, default_script_details, &cache,
                                v8::ScriptCompiler::kNoCompileOptions);
 
@@ -1864,8 +1855,6 @@ TEST(CodeSerializerPromotedToCompilationCache) {
 
   {
     ScriptDetails script_details(src);
-    script_details.host_defined_options =
-        default_script_details.host_defined_options;
     auto lookup_result = isolate->compilation_cache()->LookupScript(
         src, script_details, LanguageMode::kSloppy);
     CHECK_EQ(*lookup_result.toplevel_sfi().ToHandleChecked(), *copy);
@@ -1874,14 +1863,6 @@ TEST(CodeSerializerPromotedToCompilationCache) {
   {
     // Lookup with strictly equal host_defined_options should succeed:
     ScriptDetails script_details(src);
-    Handle<FixedArray> host_defined_options =
-        isolate->factory()->NewFixedArray(2);
-    host_defined_options->set(0, default_host_defined_options->get(0));
-    Handle<String> host_defined_option_1 =
-        isolate->factory()->NewStringFromAsciiChecked(
-            default_host_defined_option_1_string);
-    host_defined_options->set(1, *host_defined_option_1);
-    script_details.host_defined_options = host_defined_options;
     auto lookup_result = isolate->compilation_cache()->LookupScript(
         src, script_details, LanguageMode::kSloppy);
     CHECK_EQ(*lookup_result.toplevel_sfi().ToHandleChecked(), *copy);
@@ -1891,8 +1872,6 @@ TEST(CodeSerializerPromotedToCompilationCache) {
     // Lookup with different string with same contents should succeed:
     ScriptDetails script_details(
         isolate->factory()->NewStringFromAsciiChecked(source));
-    script_details.host_defined_options =
-        default_script_details.host_defined_options;
     auto lookup_result = isolate->compilation_cache()->LookupScript(
         src, script_details, LanguageMode::kSloppy);
     CHECK_EQ(*lookup_result.toplevel_sfi().ToHandleChecked(), *copy);
@@ -1946,45 +1925,6 @@ TEST(CodeSerializerPromotedToCompilationCache) {
         src, script_details, LanguageMode::kSloppy);
     CHECK(lookup_result.script().is_null() &&
           lookup_result.toplevel_sfi().is_null());
-  }
-
-  {
-    // Lookup with different host_defined_options should fail:
-    ScriptDetails script_details(src);
-    script_details.host_defined_options = isolate->factory()->NewFixedArray(5);
-    auto lookup_result = isolate->compilation_cache()->LookupScript(
-        src, script_details, LanguageMode::kSloppy);
-    CHECK(lookup_result.script().is_null() &&
-          lookup_result.toplevel_sfi().is_null());
-  }
-
-  // Compile the script again with different options.
-  ScriptDetails alternative_script_details(src);
-  Handle<SharedFunctionInfo> alternative_toplevel_sfi =
-      Compiler::GetSharedFunctionInfoForScript(
-          isolate, src, alternative_script_details,
-          ScriptCompiler::kNoCompileOptions, ScriptCompiler::kNoCacheNoReason,
-          NOT_NATIVES_CODE)
-          .ToHandleChecked();
-  CHECK_NE(*copy, *alternative_toplevel_sfi);
-
-  {
-    // The original script can still be found.
-    ScriptDetails script_details(src);
-    script_details.host_defined_options =
-        default_script_details.host_defined_options;
-    auto lookup_result = isolate->compilation_cache()->LookupScript(
-        src, script_details, LanguageMode::kSloppy);
-    CHECK_EQ(*lookup_result.toplevel_sfi().ToHandleChecked(), *copy);
-  }
-
-  {
-    // The new script can also be found.
-    ScriptDetails script_details(src);
-    auto lookup_result = isolate->compilation_cache()->LookupScript(
-        src, script_details, LanguageMode::kSloppy);
-    CHECK_EQ(*lookup_result.toplevel_sfi().ToHandleChecked(),
-             *alternative_toplevel_sfi);
   }
 
   delete cache;
@@ -2830,7 +2770,8 @@ TEST(CachedDataCompatibilityCheck) {
       v8::HandleScope scope(isolate);
       v8::Local<v8::Context> context = v8::Context::New(isolate);
       v8::Context::Scope context_scope(context);
-      v8::ScriptCompiler::Source source(v8_str(js_source), {v8_str("test")});
+      v8::ScriptCompiler::Source source(v8_str(js_source),
+                                        v8::ScriptOrigin(v8_str("test")));
       v8::Local<v8::UnboundScript> script =
           v8::ScriptCompiler::CompileUnboundScript(
               isolate, &source, v8::ScriptCompiler::kEagerCompile)

@@ -8,7 +8,9 @@
 #include "src/debug/debug.h"
 #include "src/execution/isolate-inl.h"
 #include "src/init/bootstrapper.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/module-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/string-set-inl.h"
 
 namespace v8 {
@@ -154,7 +156,7 @@ Tagged<Context> Context::closure_context() const {
 Tagged<JSObject> Context::extension_object() const {
   DCHECK(IsNativeContext(*this) || IsFunctionContext() || IsBlockContext() ||
          IsEvalContext() || IsCatchContext());
-  Tagged<HeapObject> object = extension();
+  Tagged<Object> object = extension();
   if (IsUndefined(object)) return JSObject();
   DCHECK(IsJSContextExtensionObject(object) ||
          (IsNativeContext(*this) && IsJSGlobalObject(object)));
@@ -173,6 +175,30 @@ Tagged<SourceTextModule> Context::module() const {
     current = current->previous();
   }
   return SourceTextModule::cast(current->extension());
+}
+
+Tagged<Object> Context::host_defined_options() const {
+  Tagged<Context> current = *this;
+  DisallowGarbageCollection no_gc;
+  while (true) {
+    if (current->IsModuleContext()) {
+      return SourceTextModule::cast(current->extension())
+          ->host_defined_options();
+    } else if (current->IsScriptContext()) {
+      if (current->has_extension()) {
+        return current->extension();
+      } else {
+        // TODO(cbruni): decide to go all or nothing on context extension
+        // allocated host-defined options.
+        return ReadOnlyRoots(GetIsolate()).empty_fixed_array();
+      }
+    } else if (IsNativeContext(current)) {
+      // TODO(cbruni): decide to go all or nothing on context extension
+      // allocated host-defined options.
+      return ReadOnlyRoots(GetIsolate()).empty_fixed_array();
+    }
+    current = current->previous();
+  }
 }
 
 Tagged<JSGlobalObject> Context::global_object() const {
@@ -521,15 +547,15 @@ namespace {
 // TODO(v8:12298): Fix js-context-specialization cctests to set up full
 // native contexts instead of using dummy internalized strings as
 // extensions.
-bool IsContexExtensionTestObject(Tagged<HeapObject> extension) {
+bool IsContexExtensionTestObject(Tagged<Object> extension) {
   return IsInternalizedString(extension) &&
          String::cast(extension)->length() == 1;
 }
 }  // namespace
 
-void Context::VerifyExtensionSlot(Tagged<HeapObject> extension) {
+void Context::VerifyExtensionSlot(Tagged<Object> extension) {
   CHECK(scope_info()->HasContextExtensionSlot());
-  // Early exit for potentially uninitialized contexfts.
+  // Early exit for potentially uninitialized contexts.
   if (IsUndefined(extension)) return;
   if (IsJSContextExtensionObject(extension)) {
     CHECK((IsBlockContext() && scope_info()->is_declaration_scope()) ||
@@ -549,7 +575,7 @@ void Context::VerifyExtensionSlot(Tagged<HeapObject> extension) {
 }
 #endif  // VERIFY_HEAP
 
-void Context::set_extension(Tagged<HeapObject> object, WriteBarrierMode mode) {
+void Context::set_extension(Tagged<Object> object, WriteBarrierMode mode) {
   DCHECK(scope_info()->HasContextExtensionSlot());
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) VerifyExtensionSlot(object);

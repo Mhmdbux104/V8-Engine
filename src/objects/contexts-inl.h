@@ -120,9 +120,9 @@ bool Context::has_extension() const {
   return scope_info()->HasContextExtensionSlot() && !IsUndefined(extension());
 }
 
-Tagged<HeapObject> Context::extension() const {
+Tagged<Object> Context::extension() const {
   DCHECK(scope_info()->HasContextExtensionSlot());
-  return HeapObject::cast(get(EXTENSION_INDEX));
+  return Object::cast(get(EXTENSION_INDEX));
 }
 
 Tagged<NativeContext> Context::native_context() const {

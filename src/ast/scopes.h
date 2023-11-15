@@ -10,6 +10,7 @@
 #include "src/ast/ast.h"
 #include "src/base/compiler-specific.h"
 #include "src/base/hashmap.h"
+#include "src/base/logging.h"
 #include "src/base/pointer-with-payload.h"
 #include "src/base/threaded-list.h"
 #include "src/common/globals.h"
@@ -268,13 +269,37 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // eval call.
   inline void RecordEvalCall();
 
-  void RecordInnerScopeEvalCall() {
+  void RecordInnerScopeCallsEval() {
+    DisallowGarbageCollection no_gc;
+    if (inner_scope_calls_eval_) return;
     inner_scope_calls_eval_ = true;
     for (Scope* scope = outer_scope(); scope != nullptr;
          scope = scope->outer_scope()) {
       if (scope->inner_scope_calls_eval_) return;
       scope->inner_scope_calls_eval_ = true;
     }
+  }
+
+  void RecordInnerScopeCallsDynamicImport() {
+    DisallowGarbageCollection no_gc;
+    if (inner_scope_calls_dynamic_import_) return;
+    set_inner_scope_calls_dynamic_import();
+    for (Scope* scope = outer_scope(); scope != nullptr;
+         scope = scope->outer_scope()) {
+      if (scope->inner_scope_calls_dynamic_import_) return;
+      scope->set_inner_scope_calls_dynamic_import();
+    }
+  }
+
+  void set_inner_scope_calls_dynamic_import() {
+    if (inner_scope_calls_dynamic_import_) return;
+    inner_scope_calls_dynamic_import_ = true;
+    if (!has_context_extension_slot_) {
+      has_context_extension_slot_ = HasContextExtensionSlot();
+      DCHECK_EQ(num_heap_slots_, Context::MIN_CONTEXT_SLOTS);
+      num_heap_slots_ = ContextHeaderLength();
+    }
+    DCHECK_GE(num_heap_slots_, ContextHeaderLength());
   }
 
   // Set the language mode flag (unless disabled by a global flag).
@@ -376,6 +401,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   }
 
   bool inner_scope_calls_eval() const { return inner_scope_calls_eval_; }
+  bool inner_scope_calls_dynamic_import() const {
+    return inner_scope_calls_dynamic_import_;
+  }
   bool private_name_lookup_skips_outer_class() const {
     return private_name_lookup_skips_outer_class_;
   }
@@ -409,6 +437,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     DCHECK_IMPLIES(is_catch_scope(), num_heap_slots() > 0);
     DCHECK_IMPLIES(is_with_scope(), num_heap_slots() > 0);
     DCHECK_IMPLIES(ForceContextForLanguageMode(), num_heap_slots() > 0);
+    DCHECK_IMPLIES(HasContextExtensionSlot(), has_context_extension_slot_);
+    DCHECK_IMPLIES(has_context_extension_slot_,
+                   num_heap_slots() >= Context::MIN_CONTEXT_EXTENDED_SLOTS);
     return num_heap_slots() > 0;
   }
 
@@ -482,12 +513,25 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   int num_stack_slots() const { return num_stack_slots_; }
   int num_heap_slots() const { return num_heap_slots_; }
 
+  bool NeedsHostDefinedOptions() const {
+    // For dynamic imports we need to provide host-defined options.
+    return inner_scope_calls_dynamic_import_;
+  }
+
   bool HasContextExtensionSlot() const {
     switch (scope_type_) {
       case MODULE_SCOPE:
       case WITH_SCOPE:  // DebugEvaluateContext as well
         return true;
-      default:
+      case CATCH_SCOPE:
+      case CLASS_SCOPE:
+        return false;
+      case SHADOW_REALM_SCOPE:
+      case SCRIPT_SCOPE:
+        return NeedsHostDefinedOptions();
+      case FUNCTION_SCOPE:
+      case EVAL_SCOPE:
+      case BLOCK_SCOPE:
         DCHECK_IMPLIES(sloppy_eval_can_extend_vars_,
                        scope_type_ == FUNCTION_SCOPE ||
                            scope_type_ == EVAL_SCOPE ||
@@ -497,6 +541,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     }
     UNREACHABLE();
   }
+
   int ContextHeaderLength() const {
     return HasContextExtensionSlot() ? Context::MIN_CONTEXT_EXTENDED_SLOTS
                                      : Context::MIN_CONTEXT_SLOTS;
@@ -812,6 +857,11 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   // True if one of the inner scopes or the scope itself calls eval.
   bool inner_scope_calls_eval_ : 1;
+  // True if the scope or any inner scope calls dynamic import.
+  bool inner_scope_calls_dynamic_import_ : 1;
+
+  bool has_context_extension_slot_ : 1;
+
   bool force_context_allocation_for_parameters_ : 1;
 
   // True if it holds 'var' declarations.
@@ -906,7 +956,10 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
       //      isn't extendable anyway, or
       //   3. This is a debug evaluate and all bets are off.
       DeclarationScope* outer_decl_scope = outer_scope()->GetDeclarationScope();
-      while (outer_decl_scope->is_eval_scope()) {
+      while (outer_decl_scope->is_eval_scope() &&
+             !outer_decl_scope->is_declaration_scope()) {
+        DeclarationScope* next = outer_decl_scope->GetDeclarationScope();
+        DCHECK_NE(outer_decl_scope, next);
         outer_decl_scope = outer_decl_scope->GetDeclarationScope();
       }
       if (outer_decl_scope->is_debug_evaluate_scope()) {
@@ -922,6 +975,10 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
     }
 
     sloppy_eval_can_extend_vars_ = true;
+    has_context_extension_slot_ = true;
+    num_heap_slots_ = Context::MIN_CONTEXT_EXTENDED_SLOTS;
+    DCHECK(HasContextExtensionSlot());
+    DCHECK_EQ(num_heap_slots_, ContextHeaderLength());
   }
 
   bool sloppy_eval_can_extend_vars() const {
@@ -1346,7 +1403,7 @@ void Scope::RecordEvalCall() {
   if (is_sloppy(language_mode())) {
     GetDeclarationScope()->RecordDeclarationScopeEvalCall();
   }
-  RecordInnerScopeEvalCall();
+  RecordInnerScopeCallsEval();
   // The eval contents might access "super" (if it's inside a function that
   // binds super).
   DeclarationScope* receiver_scope = GetReceiverScope();
@@ -1366,10 +1423,11 @@ Scope::Snapshot::Snapshot(Scope* scope)
       calls_eval_(outer_scope_->calls_eval_),
       sloppy_eval_can_extend_vars_(
           declaration_scope_->sloppy_eval_can_extend_vars_) {
-  // Reset in order to record (sloppy) eval calls during this Snapshot's
-  // lifetime.
+  // Reset in order to record eval calls during this Snapshot's lifetime.
   outer_scope_->calls_eval_ = false;
   declaration_scope_->sloppy_eval_can_extend_vars_ = false;
+  outer_scope_->has_context_extension_slot_ =
+      outer_scope_->HasContextExtensionSlot();
 }
 
 class ModuleScope final : public DeclarationScope {

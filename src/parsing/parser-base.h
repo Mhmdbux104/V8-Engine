@@ -3780,6 +3780,8 @@ ParserBase<Impl>::ParseImportExpressions() {
   AcceptINScope scope(this, true);
   ExpressionT specifier = ParseAssignmentExpressionCoverGrammar();
 
+  impl()->scope()->RecordInnerScopeCallsDynamicImport();
+
   if ((v8_flags.harmony_import_assertions ||
        v8_flags.harmony_import_attributes) &&
       Check(Token::COMMA)) {
