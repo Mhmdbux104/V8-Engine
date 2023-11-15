@@ -618,8 +618,7 @@ bool PagedSpaceAllocatorPolicy::RefillLabMain(int size_in_bytes,
 
   if (TryAllocationFromFreeListMain(size_in_bytes, origin)) return true;
 
-  const bool is_main_thread =
-      heap()->IsMainThread() || heap()->IsSharedMainThread();
+  const bool is_main_thread = heap()->IsMainThread();
   const auto sweeping_scope_kind =
       is_main_thread ? ThreadKind::kMain : ThreadKind::kBackground;
   const auto sweeping_scope_id = heap()->sweeper()->GetTracingScope(
