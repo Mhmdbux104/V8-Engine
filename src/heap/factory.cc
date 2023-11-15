@@ -184,6 +184,7 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
         /*bytecode_or_deoptimization_data=*/kind_ == CodeKind::BASELINE
             ? interpreter_data_
             : deoptimization_data_,
+        dispatch_cell_,
         /*bytecode_offsets_or_source_position_table=*/position_table_,
         istream,
         /*instruction_start=*/kNullAddress,
@@ -1926,25 +1927,37 @@ Handle<Cell> Factory::NewCell() {
   return handle(result, isolate());
 }
 
-Handle<FeedbackCell> Factory::NewNoClosuresCell(Handle<HeapObject> value) {
+Handle<FeedbackCell> Factory::NewNoClosuresCell(Handle<HeapObject> value,
+                                                Handle<Code> dispatch_cell) {
   Tagged<FeedbackCell> result =
       Tagged<FeedbackCell>::cast(AllocateRawWithImmortalMap(
           FeedbackCell::kAlignedSize, AllocationType::kOld,
           *no_closures_cell_map()));
   DisallowGarbageCollection no_gc;
   result->set_value(*value);
+  if (dispatch_cell.is_null()) {
+    result->clear_dispatch_cell();
+  } else {
+    result->set_dispatch_cell(*dispatch_cell);
+  }
   result->clear_interrupt_budget();
   result->clear_padding();
   return handle(result, isolate());
 }
 
-Handle<FeedbackCell> Factory::NewOneClosureCell(Handle<HeapObject> value) {
+Handle<FeedbackCell> Factory::NewOneClosureCell(Handle<HeapObject> value,
+                                                Handle<Code> dispatch_cell) {
   Tagged<FeedbackCell> result =
       Tagged<FeedbackCell>::cast(AllocateRawWithImmortalMap(
           FeedbackCell::kAlignedSize, AllocationType::kOld,
           *one_closure_cell_map()));
   DisallowGarbageCollection no_gc;
   result->set_value(*value);
+  if (dispatch_cell.is_null()) {
+    result->clear_dispatch_cell();
+  } else {
+    result->set_dispatch_cell(*dispatch_cell);
+  }
   result->clear_interrupt_budget();
   result->clear_padding();
   return handle(result, isolate());
@@ -1957,6 +1970,7 @@ Handle<FeedbackCell> Factory::NewManyClosuresCell(Handle<HeapObject> value) {
           *many_closures_cell_map()));
   DisallowGarbageCollection no_gc;
   result->set_value(*value);
+  result->clear_dispatch_cell();
   result->clear_interrupt_budget();
   result->clear_padding();
   return handle(result, isolate());
@@ -2527,6 +2541,7 @@ Handle<Code> Factory::NewCodeObjectForEmbeddedBuiltin(Handle<Code> code,
       code->unwinding_info_offset(),
       handle(code->raw_deoptimization_data_or_interpreter_data(isolate()),
              isolate()),
+      Handle<Object>(),
       /*bytecode_offsets_or_source_position_table=*/empty_byte_array(),
       /*instruction_stream=*/MaybeHandle<InstructionStream>{},
       off_heap_entry,
@@ -4078,15 +4093,42 @@ Factory::JSFunctionBuilder::JSFunctionBuilder(Isolate* isolate,
 
 Handle<JSFunction> Factory::JSFunctionBuilder::Build() {
   PrepareMap();
-  PrepareFeedbackCell();
 
   Handle<Code> code = handle(sfi_->GetCode(isolate_), isolate_);
+
+  Handle<FeedbackCell> feedback_cell;
+  Handle<Code> trampoline;
+  if (maybe_feedback_cell_.ToHandle(&feedback_cell)) {
+#ifdef V8_ENABLE_LEAPTIERING
+    if (feedback_cell->map() ==
+        ReadOnlyRoots(isolate_).no_closures_cell_map()) {
+      if (!v8_flags.jitless) {
+        trampoline = Compiler::CreateTieredDispatchCell(isolate_, code);
+        feedback_cell->set_dispatch_cell(*trampoline);
+      } else {
+        feedback_cell->set_dispatch_cell(*BUILTIN_CODE(isolate_, CompileLazy));
+      }
+    } else {
+      if (!v8_flags.jitless) {
+        trampoline = handle(feedback_cell->dispatch_cell(), isolate_);
+        DCHECK_EQ(trampoline->kind(), CodeKind::JMP_TABLE_ENTRY);
+      }
+    }
+#endif  // V8_ENABLE_LEAPTIERING
+    // Track the newly-created closure.
+    feedback_cell->IncrementClosureCount(isolate_);
+  } else {
+    // Fall back to the many_closures_cell.
+    maybe_feedback_cell_ = isolate_->factory()->many_closures_cell();
+  }
+
   // Retain the code across the call to BuildRaw, because it allocates and can
   // trigger code to be flushed. Otherwise the SFI's compiled state and the
   // function's compiled state can diverge, and the call to PostInstantiation
   // below can fail to initialize the feedback vector.
   IsCompiledScope is_compiled_scope(sfi_->is_compiled_scope(isolate_));
-  Handle<JSFunction> result = BuildRaw(code);
+
+  Handle<JSFunction> result = BuildRaw(code, trampoline);
 
   if (code->kind() == CodeKind::BASELINE) {
     JSFunction::EnsureFeedbackVector(isolate_, result, &is_compiled_scope);
@@ -4096,7 +4138,8 @@ Handle<JSFunction> Factory::JSFunctionBuilder::Build() {
   return result;
 }
 
-Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(Handle<Code> code) {
+Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
+    Handle<Code> code, Handle<Code> trampoline) {
   Isolate* isolate = isolate_;
   Factory* factory = isolate_->factory();
 
@@ -4119,7 +4162,11 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(Handle<Code> code) {
   function->set_shared(*sfi_, mode);
   function->set_context(*context_, kReleaseStore, mode);
   function->set_raw_feedback_cell(*feedback_cell, mode);
-  function->set_code(*code, kReleaseStore, mode);
+  if (trampoline.is_null()) {
+    function->set_code_raw(*code, kReleaseStore, mode);
+  } else {
+    function->set_code(*trampoline, kReleaseStore, mode);
+  }
   if (function->has_prototype_slot()) {
     function->set_prototype_or_initial_map(
         ReadOnlyRoots(isolate).the_hole_value(), kReleaseStore,

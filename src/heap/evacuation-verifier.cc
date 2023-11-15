@@ -62,6 +62,14 @@ void EvacuationVerifier::VisitCodeTarget(Tagged<InstructionStream> host,
   VerifyHeapObjectImpl(target);
 }
 
+void EvacuationVerifier::VisitCodeOrBuiltinTarget(
+    Tagged<InstructionStream> host, RelocInfo* rinfo) {
+  if (heap_->IsInBuiltinRange(rinfo->target_address())) {
+    return;
+  }
+  VisitCodeTarget(host, rinfo);
+}
+
 void EvacuationVerifier::VisitEmbeddedPointer(Tagged<InstructionStream> host,
                                               RelocInfo* rinfo) {
   VerifyHeapObjectImpl(rinfo->target_object(cage_base()));

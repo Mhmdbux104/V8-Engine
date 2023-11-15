@@ -448,8 +448,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       AllocationType allocation = AllocationType::kOld);
   Handle<PropertyCell> NewProtector();
 
-  Handle<FeedbackCell> NewNoClosuresCell(Handle<HeapObject> value);
-  Handle<FeedbackCell> NewOneClosureCell(Handle<HeapObject> value);
+  Handle<FeedbackCell> NewNoClosuresCell(Handle<HeapObject> value,
+                                         Handle<Code> dispatch_cell);
+  Handle<FeedbackCell> NewOneClosureCell(Handle<HeapObject> value,
+                                         Handle<Code> dispatch_cell);
   Handle<FeedbackCell> NewManyClosuresCell(Handle<HeapObject> value);
 
   Handle<TransitionArray> NewTransitionArray(int number_of_transitions,
@@ -957,7 +959,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     void PrepareMap();
     void PrepareFeedbackCell();
 
-    V8_WARN_UNUSED_RESULT Handle<JSFunction> BuildRaw(Handle<Code> code);
+    V8_WARN_UNUSED_RESULT Handle<JSFunction> BuildRaw(Handle<Code> code,
+                                                      Handle<Code> trampoline);
 
     Isolate* const isolate_;
     Handle<SharedFunctionInfo> sfi_;
@@ -1037,6 +1040,13 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       return *this;
     }
 
+    CodeBuilder& set_dispatch_cell(Handle<Code> dispatch_cell) {
+      DCHECK_NE(kind_, CodeKind::BASELINE);
+      DCHECK(!dispatch_cell.is_null());
+      dispatch_cell_ = dispatch_cell;
+      return *this;
+    }
+
     inline CodeBuilder& set_interpreter_data(
         Handle<HeapObject> interpreter_data);
 
@@ -1079,6 +1089,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     // bytecode_offset_table for baseline code.
     Handle<ByteArray> position_table_;
     Handle<DeoptimizationData> deoptimization_data_;
+    Handle<Code> dispatch_cell_;
     Handle<HeapObject> interpreter_data_;
     BasicBlockProfilerData* profiler_data_ = nullptr;
     bool is_turbofanned_ = false;

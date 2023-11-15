@@ -4,5 +4,8 @@
 
 extern class FeedbackCell extends Struct {
   value: Undefined|FeedbackVector|ClosureFeedbackCellArray;
+  @if(V8_ENABLE_LEAPTIERING_WITH_SANDBOX) dispatch_cell:
+      IndirectPointer<Code>;
+  @if(V8_ENABLE_LEAPTIERING_WITHOUT_SANDBOX) dispatch_cell: Code;
   interrupt_budget: int32;
 }

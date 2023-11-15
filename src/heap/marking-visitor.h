@@ -129,6 +129,8 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
                                       RelocInfo* rinfo) final;
   V8_INLINE void VisitCodeTarget(Tagged<InstructionStream> host,
                                  RelocInfo* rinfo) final;
+  V8_INLINE void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                          RelocInfo* rinfo) final;
   void VisitCustomWeakPointers(Tagged<HeapObject> host, ObjectSlot start,
                                ObjectSlot end) final {
     // Weak list pointers should be ignored during marking. The lists are

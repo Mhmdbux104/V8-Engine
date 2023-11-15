@@ -161,7 +161,8 @@ class InterpreterTester {
       source += "){})";
       function = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
           *v8::Local<v8::Function>::Cast(CompileRun(source.c_str()))));
-      function->set_code(*BUILTIN_CODE(isolate_, InterpreterEntryTrampoline));
+      function->UpdateCode(function->GetIsolate(),
+                           *BUILTIN_CODE(isolate_, InterpreterEntryTrampoline));
       is_compiled_scope = function->shared()->is_compiled_scope(isolate_);
     }
 

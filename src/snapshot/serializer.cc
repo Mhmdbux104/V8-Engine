@@ -164,6 +164,10 @@ void Serializer::SerializeObject(Handle<HeapObject> obj, SlotType slot_type) {
       // TODO(v8:11429,pthier): Handle Baseline code in cases we want to
       // serialize it.
       obj = handle(code->bytecode_or_interpreter_data(isolate()), isolate());
+    } else if (code->kind() == CodeKind::JMP_TABLE_ENTRY) {
+      // TODO(olivf): Is that what we want?
+      obj = handle(Tagged<Code>::cast(*obj)->GetDispatchCellTarget(isolate()),
+                   isolate());
     }
   }
   SerializeObjectImpl(obj, slot_type);
@@ -1018,6 +1022,11 @@ void Serializer::ObjectSerializer::VisitOffHeapTarget(
   UNREACHABLE();
 }
 
+void Serializer::ObjectSerializer::VisitCodeOrBuiltinTarget(
+    Tagged<InstructionStream> host, RelocInfo* rinfo) {
+  UNREACHABLE();
+}
+
 void Serializer::ObjectSerializer::VisitCodeTarget(
     Tagged<InstructionStream> host, RelocInfo* rinfo) {
   UNREACHABLE();
@@ -1122,7 +1131,6 @@ void Serializer::ObjectSerializer::VisitIndirectPointer(
     Tagged<HeapObject> host, IndirectPointerSlot slot,
     IndirectPointerMode mode) {
 #ifdef V8_ENABLE_SANDBOX
-
   // If necessary, output any raw data preceeding this slot.
   OutputRawData(slot.address());
 
@@ -1137,6 +1145,7 @@ void Serializer::ObjectSerializer::VisitIndirectPointer(
   // them here and in the deserializer in the future.
   CHECK(!serializer_->SerializePendingObject(*slot_value));
   sink_->Put(kIndirectPointerPrefix, "IndirectPointer");
+
   serializer_->SerializeObject(slot_value, SlotType::kAnySlot);
 #else
   UNREACHABLE();

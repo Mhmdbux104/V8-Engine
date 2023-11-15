@@ -57,7 +57,7 @@ MaglevCompilationInfo::MaglevCompilationInfo(Isolate* isolate,
 #undef V
       ,
       specialize_to_function_context_(
-          osr_offset == BytecodeOffset::None() &&
+          !V8_ENABLE_LEAPTIERING_BOOL && osr_offset == BytecodeOffset::None() &&
           v8_flags.maglev_function_context_specialization &&
           function->raw_feedback_cell()->map() ==
               ReadOnlyRoots(isolate).one_closure_cell_map()) {

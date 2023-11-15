@@ -1574,10 +1574,11 @@ void Assembler::jmp(Label* L, Label::Distance distance) {
 }
 
 void Assembler::jmp(Handle<Code> target, RelocInfo::Mode rmode) {
-  DCHECK(RelocInfo::IsCodeTarget(rmode));
+  DCHECK(RelocInfo::IsCodeTarget(rmode) ||
+         RelocInfo::IsCodeOrBuiltinTarget(rmode));
   EnsureSpace ensure_space(this);
   // 1110 1001 #32-bit disp.
-  emit(0xE9);
+  emit(kRelativeJmpPrefix);
   RecordRelocInfo(rmode);
   int code_target_index = AddCodeTarget(target);
   emitl(code_target_index);
@@ -4593,6 +4594,7 @@ void Assembler::RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data) {
 
 const int RelocInfo::kApplyMask =
     RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+    RelocInfo::ModeMask(RelocInfo::CODE_OR_BUILTIN_TARGET) |
     RelocInfo::ModeMask(RelocInfo::NEAR_BUILTIN_ENTRY) |
     RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
     RelocInfo::ModeMask(RelocInfo::WASM_CALL) |

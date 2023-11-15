@@ -168,6 +168,8 @@ class ObjectVisitor {
 
   virtual void VisitCodeTarget(Tagged<InstructionStream> host,
                                RelocInfo* rinfo) {}
+  virtual void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                        RelocInfo* rinfo) {}
   virtual void VisitEmbeddedPointer(Tagged<InstructionStream> host,
                                     RelocInfo* rinfo) {}
   virtual void VisitExternalReference(Tagged<InstructionStream> host,
@@ -322,6 +324,8 @@ class ClientObjectVisitor final : public ObjectVisitorWithCageBases {
 
   inline void VisitCodeTarget(Tagged<InstructionStream> host,
                               RelocInfo* rinfo) final;
+  inline void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                       RelocInfo* rinfo) final;
 
   inline void VisitEmbeddedPointer(Tagged<InstructionStream> host,
                                    RelocInfo* rinfo) final;

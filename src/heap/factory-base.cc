@@ -94,6 +94,11 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
   code->set_constant_pool_offset(options.constant_pool_offset);
   code->set_code_comments_offset(options.code_comments_offset);
   code->set_unwinding_info_offset(options.unwinding_info_offset);
+  if (options.dispatch_cell.is_null()) {
+    code->set_dispatch_cell(Smi::zero());
+  } else {
+    code->set_dispatch_cell(*options.dispatch_cell);
+  }
 
   if (options.kind == CodeKind::BASELINE) {
     code->set_bytecode_or_interpreter_data(

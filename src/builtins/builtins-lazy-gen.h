@@ -26,8 +26,10 @@ class LazyBuiltinsAssembler : public CodeStubAssembler {
                                     Runtime::FunctionId function_id,
                                     TNode<JSFunction> function);
 
+#ifndef V8_ENABLE_LEAPTIERING
   void MaybeTailCallOptimizedCodeSlot(TNode<JSFunction> function,
                                       TNode<FeedbackVector> feedback_vector);
+#endif
   void CompileLazy(TNode<JSFunction> function);
 };
 

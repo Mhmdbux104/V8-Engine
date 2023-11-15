@@ -1639,6 +1639,10 @@ MaybeHandle<Code> MaglevCodeGenerator::BuildCodeObject(
   return Factory::CodeBuilder{local_isolate, desc, CodeKind::MAGLEV}
       .set_stack_slots(stack_slot_count_with_fixed_frame())
       .set_deoptimization_data(deopt_data)
+      .set_dispatch_cell(handle(code_gen_state_.compilation_info()
+                                    ->toplevel_function()
+                                    ->dispatch_cell(),
+                                local_isolate))
       .set_osr_offset(code_gen_state_.compilation_info()->toplevel_osr_offset())
       .TryBuild();
 }

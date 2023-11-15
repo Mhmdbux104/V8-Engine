@@ -124,6 +124,10 @@ void Code::set_bytecode_or_interpreter_data(Tagged<HeapObject> value,
                             value, mode);
 }
 
+#ifdef V8_ENABLE_LEAPTIERING
+ACCESSORS(Code, dispatch_cell, Tagged<Object>, kDispatchCellOffset)
+#endif
+
 ACCESSORS_CHECKED2(Code, source_position_table, Tagged<ByteArray>,
                    kPositionTableOffset, kind() != CodeKind::BASELINE,
                    kind() != CodeKind::BASELINE &&
@@ -336,6 +340,7 @@ uintptr_t Code::GetBaselinePCForNextExecutedBytecode(
 
 inline bool Code::checks_tiering_state() const {
   bool checks_state = (builtin_id() == Builtin::kCompileLazy ||
+                       builtin_id() == Builtin::kLeapTierUp ||
                        builtin_id() == Builtin::kInterpreterEntryTrampoline ||
                        CodeKindCanTierUp(kind()));
   return checks_state ||
@@ -400,6 +405,9 @@ void Code::set_marked_for_deoptimization(bool flag) {
                            GetIsolateFromWritableObject(*this)));
   int32_t previous = flags(kRelaxedLoad);
   int32_t updated = MarkedForDeoptimizationField::update(previous, flag);
+#ifdef V8_ENABLE_LEAPTIERING
+  DCHECK_NE(kind(), CodeKind::JMP_TABLE_ENTRY);
+#endif
   set_flags(updated, kRelaxedStore);
 }
 

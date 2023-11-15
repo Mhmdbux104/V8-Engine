@@ -1265,6 +1265,9 @@ void FeedbackCell::FeedbackCellPrint(std::ostream& os) {
     os << "\n - Invalid FeedbackCell map";
   }
   os << "\n - value: " << Brief(value());
+  if (has_dispatch_cell()) {
+    os << "\n - dispatch_cell: " << Brief(dispatch_cell());
+  }
   os << "\n - interrupt_budget: " << interrupt_budget();
   os << "\n";
 }
@@ -1870,6 +1873,9 @@ void JSFunction::JSFunctionPrint(std::ostream& os) {
      << shared()->internal_formal_parameter_count_without_receiver();
   os << "\n - kind: " << shared()->kind();
   os << "\n - context: " << Brief(context());
+  if (V8_ENABLE_LEAPTIERING_BOOL) {
+    os << "\n - raw_code: " << Brief(raw_code());
+  }
   os << "\n - code: " << Brief(code());
   if (code()->kind() == CodeKind::FOR_TESTING) {
     os << "\n - FOR_TESTING";

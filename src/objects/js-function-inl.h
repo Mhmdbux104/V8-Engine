@@ -78,10 +78,16 @@ Tagged<Code> JSFunction::code() const {
   return JSFunction::code(cage_base);
 }
 Tagged<Code> JSFunction::code(PtrComprCageBase cage_base) const {
-  return Code::cast(raw_code());
+  auto target = Code::cast(raw_code());
+#if V8_ENABLE_LEAPTIERING_BOOL
+  if (target->kind() == CodeKind::JMP_TABLE_ENTRY) {
+    return target->GetDispatchCellTarget(GetIsolate());
+  }
+#endif  // V8_ENABLE_LEAPTIERING_BOOL
+  return target;
 }
 
-void JSFunction::set_code(Tagged<Code> value, WriteBarrierMode mode) {
+void JSFunction::set_code_raw(Tagged<Code> value, WriteBarrierMode mode) {
 #ifdef V8_ENABLE_SANDBOX
   RawIndirectPointerField(kCodeOffset, kCodeIndirectPointerTag)
       .Relaxed_Store(value);
@@ -93,12 +99,50 @@ void JSFunction::set_code(Tagged<Code> value, WriteBarrierMode mode) {
 #endif  // V8_ENABLE_SANDBOX
 }
 
-Tagged<Code> JSFunction::code(AcquireLoadTag tag) const {
-  return Code::cast(raw_code(tag));
+bool JSFunction::is_valid_raw_code_target(Tagged<Code> target) {
+#ifdef V8_ENABLE_LEAPTIERING
+  if (v8_flags.jitless) return true;
+  if (CodeKindIsJSFunction(target->kind())) return false;
+  if (!target->is_builtin()) return true;
+  auto builtin = target->builtin_id();
+  if (builtin == Builtin::kLeapTierUp ||
+      builtin == Builtin::kInterpreterEntryTrampoline ||
+      builtin == Builtin::kCompileLazy) {
+    return false;
+  }
+  return true;
+#else
+  return true;
+#endif
 }
 
-void JSFunction::set_code(Tagged<Code> value, ReleaseStoreTag,
+void JSFunction::set_code(Tagged<Code> value, WriteBarrierMode mode) {
+#if V8_ENABLE_LEAPTIERING_BOOL
+  DCHECK(is_valid_raw_code_target(value));
+#endif  // V8_ENABLE_LEAPTIERING_BOOL
+  set_code_raw(value, mode);
+}
+
+Tagged<Code> JSFunction::code(AcquireLoadTag tag) const {
+  auto target = Code::cast(raw_code(tag));
+#if V8_ENABLE_LEAPTIERING_BOOL
+  if (target->kind() == CodeKind::JMP_TABLE_ENTRY) {
+    return target->GetDispatchCellTarget(GetIsolate(), tag);
+  }
+#endif  // V8_ENABLE_LEAPTIERING_BOOL
+  return target;
+}
+
+void JSFunction::set_code(Tagged<Code> value, ReleaseStoreTag tag,
                           WriteBarrierMode mode) {
+#if V8_ENABLE_LEAPTIERING_BOOL
+  DCHECK(is_valid_raw_code_target(value));
+#endif  // V8_ENABLE_LEAPTIERING_BOOL
+  set_code_raw(value, tag, mode);
+}
+
+void JSFunction::set_code_raw(Tagged<Code> value, ReleaseStoreTag,
+                              WriteBarrierMode mode) {
 #ifdef V8_ENABLE_SANDBOX
   RawIndirectPointerField(kCodeOffset, kCodeIndirectPointerTag)
       .Release_Store(value);
@@ -121,6 +165,14 @@ Tagged<Object> JSFunction::raw_code() const {
   return RELAXED_READ_FIELD(*this, JSFunction::kCodeOffset);
 #endif  // V8_ENABLE_SANDBOX
 }
+
+#ifdef V8_ENABLE_LEAPTIERING
+Tagged<Code> JSFunction::dispatch_cell() const {
+  auto cell = Tagged<Code>::cast(raw_code());
+  CHECK_EQ(cell->kind(), CodeKind::JMP_TABLE_ENTRY);
+  return cell;
+}
+#endif
 
 Tagged<Object> JSFunction::raw_code(AcquireLoadTag tag) const {
 #ifdef V8_ENABLE_SANDBOX
@@ -288,6 +340,12 @@ bool JSFunction::NeedsResetDueToFlushedBytecode() {
   Tagged<Object> maybe_code = raw_code(kAcquireLoad);
   if (!IsCode(maybe_code)) return false;
   Tagged<Code> code = Code::cast(maybe_code);
+#ifdef V8_ENABLE_LEAPTIERING
+  // Called during mksnapshot where we don't have trampolines yet
+  if (code->kind() == CodeKind::JMP_TABLE_ENTRY) {
+    code = code->GetDispatchCellTarget(GetIsolate());
+  }
+#endif
 
   Tagged<SharedFunctionInfo> shared = SharedFunctionInfo::cast(maybe_shared);
   return !shared->is_compiled() && code->builtin_id() != Builtin::kCompileLazy;
@@ -311,7 +369,7 @@ void JSFunction::ResetIfCodeFlushed(
   if (kBytecodeCanFlush && NeedsResetDueToFlushedBytecode()) {
     // Bytecode was flushed and function is now uncompiled, reset JSFunction
     // by setting code to CompileLazy and clearing the feedback vector.
-    set_code(*BUILTIN_CODE(GetIsolate(), CompileLazy));
+    UpdateCode(GetIsolate(), *BUILTIN_CODE(GetIsolate(), CompileLazy));
     raw_feedback_cell()->reset_feedback_vector(gc_notify_updated_slot);
     return;
   }
@@ -319,7 +377,8 @@ void JSFunction::ResetIfCodeFlushed(
   DCHECK_IMPLIES(NeedsResetDueToFlushedBaselineCode(), kBaselineCodeCanFlush);
   if (kBaselineCodeCanFlush && NeedsResetDueToFlushedBaselineCode()) {
     // Flush baseline code from the closure if required
-    set_code(*BUILTIN_CODE(GetIsolate(), InterpreterEntryTrampoline));
+    UpdateCode(GetIsolate(),
+               *BUILTIN_CODE(GetIsolate(), InterpreterEntryTrampoline));
   }
 }
 

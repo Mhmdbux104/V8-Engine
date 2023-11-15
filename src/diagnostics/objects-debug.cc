@@ -1058,6 +1058,19 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   CHECK(IsFeedbackCell(raw_feedback_cell(isolate)));
   Object::VerifyPointer(isolate, code(isolate));
   CHECK(IsCode(code(isolate)));
+#ifdef V8_ENABLE_LEAPTIERING
+  if (!v8_flags.jitless) {
+    if (raw_feedback_cell() != *isolate->factory()->many_closures_cell()) {
+      auto c = Tagged<Code>::cast(raw_code());
+      // This is true for deserialized functions.
+      if (!(c == *BUILTIN_CODE(isolate, CompileLazy) &&
+            IsFeedbackCell(raw_feedback_cell()) &&
+            raw_feedback_cell()->dispatch_cell() == c)) {
+        CHECK(is_valid_raw_code_target(c));
+      }
+    }
+  }
+#endif
   CHECK(map(isolate)->is_callable());
   Handle<JSFunction> function(*this, isolate);
   LookupIterator it(isolate, function, isolate->factory()->prototype_string(),
