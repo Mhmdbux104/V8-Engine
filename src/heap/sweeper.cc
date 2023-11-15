@@ -235,8 +235,7 @@ class Sweeper::MinorSweeperJob final : public JobTask {
 
 namespace {
 void AssertMainThreadOrSharedMainThread(Heap* heap) {
-  DCHECK(heap->IsMainThread() || (heap->IsSharedMainThread() &&
-                                  !heap->isolate()->is_shared_space_isolate()));
+  DCHECK(heap->IsMainThread());
 }
 }  // namespace
 
@@ -1303,9 +1302,7 @@ void Sweeper::SweepEmptyNewSpacePage(Page* page) {
   DCHECK_EQ(NEW_SPACE, page->owner_identity());
   DCHECK_EQ(0, page->live_bytes());
   DCHECK(page->marking_bitmap()->IsClean());
-  DCHECK(heap_->IsMainThread() ||
-         (heap_->IsSharedMainThread() &&
-          !heap_->isolate()->is_shared_space_isolate()));
+  DCHECK(heap_->IsMainThread());
   DCHECK(heap_->tracer()->IsInAtomicPause());
   DCHECK_EQ(Page::ConcurrentSweepingState::kDone,
             page->concurrent_sweeping_state());
