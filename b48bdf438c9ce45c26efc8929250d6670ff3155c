@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513f5633_7968d906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-15T20:22:22Z",
+      "side": 1,
+      "message": "ptal, the change is in PS2.",
+      "revId": "b48bdf438c9ce45c26efc8929250d6670ff3155c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b81eb8a_f0d8da7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-15T20:22:22Z",
+      "side": 1,
+      "message": "ptal, the fix is in PS2.",
+      "revId": "b48bdf438c9ce45c26efc8929250d6670ff3155c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
