@@ -16,6 +16,29 @@
       "message": "Matthias, PTAL.",
       "revId": "8a8d3119d568762e8d6b8ed4ca8937e5b1a1f4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09a2c79_40052a87",
+        "filename": "src/compiler/turboshaft/wasm-optimize-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-15T14:11:17Z",
+      "side": 1,
+      "message": "I think we should stop supporting `--no-wasm-opt` without a build time flag.\nThis change will cost us more than 50 KB of binary size in Chromium for an unused feature that nobody cares about in their browser.\nSo I\u0027d propose to either introduce a build time flag (something similar to `ENABLE_DISASSEMBLER`) and compile this extra phase only if the flag is enabled (plus still checking the runtime flag, so one doesn\u0027t have to rebuild to compare both versions)) or drop the feature of `--no-wasm-opt` completely.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "8a8d3119d568762e8d6b8ed4ca8937e5b1a1f4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
