@@ -391,10 +391,11 @@ MaybeHandle<Map> SharedStructTypeRegistry::Register(
     // The entry is empty, so create a new instance map as the canonical one.
     Handle<Map> map = JSSharedStruct::CreateInstanceMap(isolate, field_names,
                                                         element_names, key);
-    EnsureCapacity(isolate, 1);
 
     // Disallow GC from here to ensure the hash table doesn't resize.
     DisallowGarbageCollection no_gc;
+
+    EnsureCapacity(isolate, 1);
     entry = data_->FindInsertionEntry(isolate, key->hash());
     Tagged<Object> existing_key = data_->GetKey(isolate, entry);
     if (existing_key == Data::empty_element()) {
@@ -404,6 +405,9 @@ MaybeHandle<Map> SharedStructTypeRegistry::Register(
     }
     return map;
   }
+
+  // Disallow GC from here. No allocation takes place as it's a registry hit.
+  DisallowGarbageCollection no_gc;
 
   // There is an existing map, which is considered a match iff all of the
   // following hold:
@@ -468,9 +472,14 @@ MaybeHandle<Map> SharedStructTypeRegistry::Register(
 
 void SharedStructTypeRegistry::IterateElements(Isolate* isolate,
                                                RootVisitor* visitor) {
-  // This should only happen during a global safepoint, when all workers and
-  // background threads are paused, so no need to take the data mutex.
-  isolate->global_safepoint()->AssertActive();
+  // Ideally this should only happen during a global safepoint, when all workers
+  // and background threads are paused, so there would be no need to take the
+  // data mutex. However, the array left trimming has a verifier visitor that
+  // visits all roots (including weak ones), thus we take the mutex.
+  //
+  // TODO(v8:12547): Figure out how to do
+  // isolate->global_safepoint()->AssertActive() instead.
+  base::MutexGuard data_guard(&data_mutex_);
   data_->IterateElements(Root::kSharedStructTypeRegistry, visitor);
 }
 
