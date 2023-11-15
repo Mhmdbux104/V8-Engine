@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09886cdf_116fded3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-15T14:23:44Z",
+      "side": 1,
+      "message": "TODO(nico): Remove this before landing",
+      "range": {
+        "startLine": 1258,
+        "startChar": 0,
+        "endLine": 1261,
+        "endChar": 75
+      },
+      "revId": "cf58b66c9a8681f3e50d892bb51c14502ad30ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
