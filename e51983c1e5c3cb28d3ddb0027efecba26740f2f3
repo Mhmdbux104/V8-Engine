@@ -16,6 +16,23 @@
       "message": "PTAL! Could you please double check if these were the intended behaviour?\nI am just re-routing the g3 automatic change.",
       "revId": "e51983c1e5c3cb28d3ddb0027efecba26740f2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209b97ee_9d518cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-15T10:40:01Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "e51983c1e5c3cb28d3ddb0027efecba26740f2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
