@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d80976_6a285fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-15T15:07:33Z",
+      "side": 1,
+      "message": "LGTM, I\u0027ll wait with the +1 until the flag flip is undone as an extra safety net. 😊",
+      "revId": "cf58b66c9a8681f3e50d892bb51c14502ad30ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd198ded_94ea2e79",
+        "filename": "src/compiler/turboshaft/load-store-simplification-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-15T15:07:33Z",
+      "side": 1,
+      "message": "Please check with https://chromium-review.googlesource.com/c/v8/v8/+/5024353 when landing. If that CL was already landed we should add riscv here, otherwise please add a comment to the CL that they should rebase and extend this ifdef.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "cf58b66c9a8681f3e50d892bb51c14502ad30ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09886cdf_116fded3",
