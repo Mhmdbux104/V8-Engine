@@ -33,6 +33,46 @@
       "message": "src/debug and src/inspector still lgtm",
       "revId": "624a6926ba5b0654e3bd4a0d80e644e94f9ae922",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d4c9e21_96734003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-15T10:08:53Z",
+      "side": 1,
+      "message": "LGTM with nit (thanks for adding the tests)",
+      "revId": "624a6926ba5b0654e3bd4a0d80e644e94f9ae922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a25b60_edd9f7b8",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4111,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-15T10:08:53Z",
+      "side": 1,
+      "message": "nit: could you maybe also add another predicate that doesn\u0027t filter and make sure it has more than the 10 elements?",
+      "range": {
+        "startLine": 4111,
+        "startChar": 0,
+        "endLine": 4111,
+        "endChar": 27
+      },
+      "revId": "624a6926ba5b0654e3bd4a0d80e644e94f9ae922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
