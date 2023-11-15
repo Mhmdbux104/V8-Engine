@@ -161,7 +161,18 @@ struct GraphBuilder {
         ProcessDeoptInput(builder, stack, MachineType::AnyTagged());
       }
     } else {
-      ProcessStateValues(builder, stack);
+      const Operation& accumulator_op = __ output_graph().Get(Map(stack));
+      const RegisterRepresentation accumulator_rep =
+          accumulator_op.outputs_rep()[0];
+      MachineType type;
+      switch (accumulator_rep.value()) {
+        case RegisterRepresentation::Tagged():
+          type = MachineType::AnyTagged();
+          break;
+        default:
+          UNIMPLEMENTED();
+      }
+      ProcessDeoptInput(builder, stack, type);
     }
   }
 
