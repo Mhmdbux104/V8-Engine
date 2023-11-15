@@ -238,3 +238,63 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   assertEquals(24, wasm.factorial(4));
   assertEquals(720, wasm.factorial(6));
 })();
+
+(function LoadsAndStores() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let arrayI32 = builder.addArray(kWasmI32, true);
+  let arrayI8 = builder.addArray(kWasmI8, true);
+
+  let tests = [
+    ["I32", arrayI32, kExprArrayGet],
+    ["I8", arrayI8, kExprArrayGetS],
+  ];
+
+  for (let [name, arrayIndex, arrayGetOp] of tests) {
+    let createSig = makeSig([kWasmI32], [kWasmAnyRef]);
+    let setSig = makeSig([kWasmAnyRef, kWasmI32, kWasmI32], []);
+    let getSig = makeSig([kWasmAnyRef, kWasmI32], [kWasmI32]);
+
+    builder.addFunction(`createArray${name}`, createSig)
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprArrayNewDefault, arrayIndex,
+    ])
+    .exportFunc();
+
+    builder.addFunction(`set${name}`, setSig)
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprRefCastNull, arrayIndex,
+      kExprLocalGet, 1,
+      kExprLocalGet, 2,
+      kGCPrefix, kExprArraySet, arrayIndex,
+    ])
+    .exportFunc();
+
+    builder.addFunction(`get${name}`, getSig)
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprRefCastNull, arrayIndex,
+      kExprLocalGet, 1,
+      kGCPrefix, arrayGetOp, arrayIndex,
+    ])
+    .exportFunc();
+  }
+
+  let wasm = builder.instantiate().exports;
+
+  for (let [name, arrayIndex, arrayGetOp] of tests) {
+    print(`- test array${name}`);
+    let size = 20;
+    let array = wasm[`createArray${name}`](size);
+    for (let i = 0; i < size; ++i) {
+      wasm[`set${name}`](array, i, i * 2);
+    }
+    for (let i = 0; i < size; ++i) {
+      assertEquals(i * 2, wasm[`get${name}`](array, i));
+    }
+    assertTraps(kTrapNullDereference, () => wasm[`get${name}`](null, 1, 1));
+    assertTraps(kTrapNullDereference, () => wasm[`set${name}`](null, 1));
+  }
+})();
