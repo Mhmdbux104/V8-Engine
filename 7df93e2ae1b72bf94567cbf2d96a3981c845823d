@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9dce6e_d9d3df84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-15T20:30:15Z",
+      "side": 1,
+      "message": "lgtm, sorry I forgot that nuance...",
+      "revId": "7df93e2ae1b72bf94567cbf2d96a3981c845823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
