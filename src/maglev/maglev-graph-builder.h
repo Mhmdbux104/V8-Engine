@@ -1789,6 +1789,11 @@ class MaglevGraphBuilder {
   ReduceResult BuildCheckValue(ValueNode* node, compiler::ObjectRef ref);
   ReduceResult BuildCheckValue(ValueNode* node, compiler::HeapObjectRef ref);
 
+  // Checks whether we're invalidating the constness of a const tracking let
+  // variable, and if yes, deopts.
+  void BuildCheckConstTrackingLetCell(ValueNode* context, ValueNode* value,
+                                      int index);
+
   bool CanElideWriteBarrier(ValueNode* object, ValueNode* value);
   void BuildStoreTaggedField(ValueNode* object, ValueNode* value, int offset);
   void BuildStoreTaggedFieldNoWriteBarrier(ValueNode* object, ValueNode* value,
