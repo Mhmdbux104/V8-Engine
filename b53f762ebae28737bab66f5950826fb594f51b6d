@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e1dbfe_3312a148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-16T11:25:06Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "b53f762ebae28737bab66f5950826fb594f51b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640cdfd7_9a8ac21e",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-16T11:25:06Z",
+      "side": 1,
+      "message": "Aligning the name with:\nV8 Linux64 - gc stress",
+      "revId": "b53f762ebae28737bab66f5950826fb594f51b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
