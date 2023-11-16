@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1748118d_79d56d6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-16T16:32:55Z",
+      "side": 1,
+      "message": "Igor, PTAL overall\nShu, PTAL commit message (i.e. spec correctness).",
+      "revId": "098ae8654c48f8feaa469f31de8fe31c8e277426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
