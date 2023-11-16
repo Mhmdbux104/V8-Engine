@@ -750,6 +750,8 @@ class FeedbackCellRef : public HeapObjectRef {
   Handle<FeedbackCell> object() const;
 
   ObjectRef value(JSHeapBroker* broker) const;
+  bool has_dispatch_cell(JSHeapBroker* broker) const;
+  ObjectRef dispatch_cell(JSHeapBroker* broker) const;
 
   // Convenience wrappers around {value()}:
   OptionalFeedbackVectorRef feedback_vector(JSHeapBroker* broker) const;

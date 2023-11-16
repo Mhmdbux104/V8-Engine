@@ -124,6 +124,10 @@ void Code::set_bytecode_or_interpreter_data(Tagged<HeapObject> value,
                             value, mode);
 }
 
+#ifdef V8_ENABLE_LEAPTIERING
+ACCESSORS(Code, dispatch_cell, Tagged<Object>, kDispatchCellOffset)
+#endif
+
 ACCESSORS_CHECKED2(Code, source_position_table, Tagged<ByteArray>,
                    kPositionTableOffset, kind() != CodeKind::BASELINE,
                    kind() != CodeKind::BASELINE &&
@@ -336,6 +340,7 @@ uintptr_t Code::GetBaselinePCForNextExecutedBytecode(
 
 inline bool Code::checks_tiering_state() const {
   bool checks_state = (builtin_id() == Builtin::kCompileLazy ||
+                       builtin_id() == Builtin::kLeapTierUp ||
                        builtin_id() == Builtin::kInterpreterEntryTrampoline ||
                        CodeKindCanTierUp(kind()));
   return checks_state ||
@@ -358,6 +363,10 @@ inline bool Code::has_tagged_outgoing_params() const {
 
 inline bool Code::is_turbofanned() const {
   return IsTurbofannedField::decode(flags(kRelaxedLoad));
+}
+
+inline bool Code::is_context_specialized() const {
+  return IsContextSpecializedField::decode(flags(kRelaxedLoad));
 }
 
 inline bool Code::is_maglevved() const { return kind() == CodeKind::MAGLEV; }
@@ -400,6 +409,9 @@ void Code::set_marked_for_deoptimization(bool flag) {
                            GetIsolateFromWritableObject(*this)));
   int32_t previous = flags(kRelaxedLoad);
   int32_t updated = MarkedForDeoptimizationField::update(previous, flag);
+#ifdef V8_ENABLE_LEAPTIERING
+  DCHECK_NE(kind(), CodeKind::JMP_TABLE_ENTRY);
+#endif
   set_flags(updated, kRelaxedStore);
 }
 
@@ -665,11 +677,12 @@ void Code::clear_padding() {
 RELAXED_UINT32_ACCESSORS(Code, flags, kFlagsOffset)
 
 void Code::initialize_flags(CodeKind kind, bool is_turbofanned,
-                            int stack_slots) {
+                            bool is_context_specialized, int stack_slots) {
   CHECK(0 <= stack_slots && stack_slots < StackSlotsField::kMax);
   DCHECK(!CodeKindIsInterpretedJSFunction(kind));
   uint32_t value = KindField::encode(kind) |
                    IsTurbofannedField::encode(is_turbofanned) |
+                   IsContextSpecializedField::encode(is_context_specialized) |
                    StackSlotsField::encode(stack_slots);
   static_assert(FIELD_SIZE(kFlagsOffset) == kInt32Size);
   set_flags(value, kRelaxedStore);

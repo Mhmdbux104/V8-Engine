@@ -245,6 +245,8 @@ enum class SlotType : uint8_t {
   // for accessing. Used when pointer is stored in the instruction stream.
   kCodeEntry,
 
+  kCodeOrBuiltinEntry,
+
   // Raw full pointer sized slot. Slot is accessed directly. Used when pointer
   // is stored in constant pool.
   kConstPoolEmbeddedObjectFull,
