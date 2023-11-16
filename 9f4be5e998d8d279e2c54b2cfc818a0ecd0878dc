@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2928c8c1_cc2bb529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-16T01:25:31Z",
+      "side": 1,
+      "message": "PatchSet 23 added state kEarlyTurbofanSkipMaglev, could you please have a review?",
+      "parentUuid": "4485e704_12ee39ef",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f03ab2_f9d4d252",
@@ -227,6 +245,24 @@
       "side": 1,
       "message": "no, I literally meant if any inlinee is unstable, then don\u0027t mark the caller.\n\ni.e. in pseudocode:\n\n```\nbool should_compile_early(function) {\n  return (function-\u003efeedback_vector()-\u003einterrupt_budget_before_stable() /\n          function.bytecode_length)\n           \u003c  v8_flags.interrupt_budget_for_early_optimization;\n}\n\nbool mark \u003d should_compile_early(function)\nfor (inlinee : comple_job-\u003einlinees) {\n  if (!should_compile_early(inlinee))\n    mark \u003d false;\n}\nif (mark) {\n  function-\u003eshared-\u003eset_profile_tiering_result(ProfileTieringResult::kEarlyMaglev);\n}\n```",
       "parentUuid": "85267500_ac59789a",
+      "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda8ce0f_a0e5396e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-16T01:25:31Z",
+      "side": 1,
+      "message": "Could you please have a review whether Patchset 24 match your suggestion?",
+      "parentUuid": "d759da26_dad56c72",
       "revId": "9f4be5e998d8d279e2c54b2cfc818a0ecd0878dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
