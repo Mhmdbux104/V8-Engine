@@ -598,6 +598,7 @@ constexpr int kCodePointerTableEntryCodeObjectOffset = 8;
 // Constants that can be used to mark places that should be modified once
 // certain types of objects are moved out of the sandbox and into trusted space.
 constexpr bool kCodeObjectLiveInTrustedSpace = false;
+constexpr bool kInterpreterDataObjectLiveInTrustedSpace = false;
 
 // {obj} must be the raw tagged pointer representation of a HeapObject
 // that's guaranteed to never be in ReadOnlySpace.
