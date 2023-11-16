@@ -33,6 +33,23 @@
       "message": "Hi Michael, what do you think of the updated implementation?",
       "revId": "0d07c35f8d063dce674d78c9836970a6355245c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88701ceb_68bf200a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-16T17:08:22Z",
+      "side": 1,
+      "message": "lgtm, thanks a lot for iterating on this one!",
+      "revId": "0d07c35f8d063dce674d78c9836970a6355245c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
