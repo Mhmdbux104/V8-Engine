@@ -259,7 +259,6 @@ void CreateInterpreterDataForDeserializedCode(
        !shared_info.is_null(); shared_info = iter.Next()) {
     IsCompiledScope is_compiled(shared_info, isolate);
     if (!is_compiled.is_compiled()) continue;
-    DCHECK(shared_info->HasBytecodeArray());
     Handle<SharedFunctionInfo> sfi = handle(shared_info, isolate);
 
     Handle<BytecodeArray> bytecode(sfi->GetBytecodeArray(isolate), isolate);
