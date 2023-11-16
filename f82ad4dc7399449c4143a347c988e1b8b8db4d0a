@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c07e1a_3b4d2d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "thanks, here are some more comments.",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84428778_6445a480",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "nit: only needed inside the if.",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ab7472_03cd4e1b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "nit: could we move this logic for when the function is stable into one centralized function for all the later uses?",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8197eca6_1a097cfc",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "can\u0027t we remove this now with the above check?",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2866dc63_22455ead",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "please move these constants into configurable flags",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba84d542_d7e61b9c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "dito",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc08c11_75b29122",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4131,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "here we are missing checking the inlined functions as in turbofan. I think the logic should be the same in both tf and ml.",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde0a2e8_8836b4f6",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4132,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "see comment about moving this logic into a separate function.",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2b119d_7c2cfce4",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "`|| ... \u003d\u003d CachedTieringDecision::kEarlyTurbofanSkipMaglev`",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c45017d_e11f0cbb",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "this is actually not correct given the increments in native code. they will overflow into the interrupt budget. see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/x64/builtins-x64.cc;l\u003d1105?q\u003dbuiltins-x64.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F using `incl` and many other places (grep for kInvocationCount).\n\nAlso I think we want 32 bits for invocation count...",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47507774_d1154c16",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "how about you grab the 8 bits from the `placeholder0` below and use a lower granularity. e.g. you could record 10/th of a ms which gives you a range from 0.1ms - 25.5ms.",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3565aa_3506c60c",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-16T09:49:09Z",
+      "side": 1,
+      "message": "can you add this also to `Deoptimizer::DeoptimizeFunction`",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
