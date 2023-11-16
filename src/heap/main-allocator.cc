@@ -30,6 +30,7 @@ MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space,
       allocator_policy_(space->CreateAllocatorPolicy(this)),
       supports_extending_lab_(allocator_policy_->SupportsExtendingLAB()) {
   CHECK_NOT_NULL(local_heap_);
+  DCHECK_EQ(heap, space->heap());
   allocation_counter_.emplace();
   linear_area_original_data_.emplace();
 }
@@ -42,8 +43,21 @@ MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space)
       allocator_policy_(space->CreateAllocatorPolicy(this)),
       supports_extending_lab_(allocator_policy_->SupportsExtendingLAB()) {
   CHECK_NOT_NULL(local_heap_);
+  DCHECK_EQ(heap, space->heap());
   allocation_counter_.emplace();
   linear_area_original_data_.emplace();
+}
+
+MainAllocator::MainAllocator(LocalHeap* local_heap, SpaceWithLinearArea* space)
+    : local_heap_(local_heap),
+      heap_(local_heap->heap()),
+      space_(space),
+      allocation_info_(owned_allocation_info_),
+      allocator_policy_(space->CreateAllocatorPolicy(this)),
+      supports_extending_lab_(false) {
+  CHECK_NOT_NULL(local_heap_);
+  DCHECK(!allocation_counter_.has_value());
+  DCHECK(!linear_area_original_data_.has_value());
 }
 
 MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space, InGCTag)
@@ -85,7 +99,7 @@ AllocationResult MainAllocator::AllocateRawForceAlignmentForTesting(
 
 bool MainAllocator::IsBlackAllocationEnabled() const {
   return identity() != NEW_SPACE &&
-         heap()->incremental_marking()->black_allocation();
+         space_->heap()->incremental_marking()->black_allocation();
 }
 
 void MainAllocator::AddAllocationObserver(AllocationObserver* observer) {
@@ -319,6 +333,11 @@ void MainAllocator::FreeLinearAllocationArea() {
 #if DEBUG
   Verify();
 #endif  // DEBUG
+
+  base::Optional<CodePageHeaderModificationScope> optional_scope;
+  if (identity() == CODE_SPACE) {
+    optional_scope.emplace("Freeing a LAB writes to the page header.");
+  }
 
   BasicMemoryChunk::UpdateHighWaterMark(top());
   allocator_policy_->FreeLinearAllocationArea();
@@ -875,12 +894,6 @@ void PagedSpaceAllocatorPolicy::FreeLinearAllocationAreaUnsynchronized() {
                  current_max_limit == current_limit);
 
   allocator_->AdvanceAllocationObservers();
-
-  base::Optional<CodePageHeaderModificationScope> optional_scope;
-  if (allocator_->identity() == CODE_SPACE) {
-    optional_scope.emplace(
-        "FreeLinearAllocationArea writes to the page header.");
-  }
 
   if (current_top != current_limit && allocator_->IsBlackAllocationEnabled()) {
     Page::FromAddress(current_top)
