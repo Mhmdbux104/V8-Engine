@@ -118,7 +118,7 @@ class OperationBuffer {
     return reinterpret_cast<OperationStorageSlot*>(
         reinterpret_cast<Address>(begin_) + idx.offset());
   }
-  uint16_t SlotCount(OpIndex idx) {
+  uint16_t SlotCount(OpIndex idx) const {
     DCHECK_LT(idx.offset() / sizeof(OperationStorageSlot), size());
     return operation_sizes_[idx.id()];
   }
@@ -219,6 +219,11 @@ class DominatorForwardTreeNode {
     return result;
   }
 
+  void ResetDominators() {
+    neighboring_child_ = nullptr;
+    last_child_ = nullptr;
+  }
+
  private:
 #ifdef DEBUG
   friend class RandomAccessStackDominatorNode<Derived>;
@@ -238,7 +243,10 @@ class RandomAccessStackDominatorNode
  public:
   void SetDominator(Derived* dominator);
   void SetAsDominatorRoot();
-  Derived* GetDominator() const { return nxt_; }
+  Derived* GetDominator() const {
+    DCHECK(HasDominatorComputed());
+    return nxt_;
+  }
 
   // Returns the lowest common dominator of {this} and {other}.
   Derived* GetCommonDominator(
@@ -252,7 +260,20 @@ class RandomAccessStackDominatorNode
 
   int Depth() const { return len_; }
 
+  void ResetDominators() {
+    jmp_len_ = 0;
+    len_ = 0;
+    nxt_ = nullptr;
+    jmp_ = nullptr;
+    DominatorForwardTreeNode<Derived>::ResetDominators();
+  }
+
+  bool HasDominatorComputed() const {
+    return jmp_ != nullptr;
+  }
+
  private:
+  friend class Graph;
   friend class DominatorForwardTreeNode<Derived>;
 #ifdef DEBUG
   friend class Block;
@@ -385,6 +406,23 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   bool HasPredecessors() const { return last_predecessor_ != nullptr; }
   void ResetLastPredecessor() { last_predecessor_ = nullptr; }
 
+  // BackedgePredecessor and ForwardEdgePredecessor are convenience functions,
+  // returning respectively the block of the backedge and the block of the
+  // forward edge. They should only be called if the block has already 2
+  // predecessors, that is, once the graph has been fully generated (ie, in a
+  // regular OptimizationPhase, these should probably be called on the input
+  // graph rather than the output graph).
+  Block* BackedgePredecessor() const {
+    DCHECK(IsLoop());
+    DCHECK_EQ(PredecessorCount(), 2);
+    return LastPredecessor();
+  }
+  Block* ForwardEdgePredecessor() const {
+    DCHECK(IsLoop());
+    DCHECK_EQ(PredecessorCount(), 2);
+    return LastPredecessor()->NeighboringPredecessor();
+  }
+
   // The block from the previous graph which produced the current block. This
   // has to be updated to be the last block that contributed operations to the
   // current block to ensure that phi nodes are created correctly.
@@ -426,6 +464,8 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     }
   }
 
+  void RepositionLastPredecessor(int new_index);
+
   bool HasPhis(const Graph& graph) const;
 
   bool HasBackedge(const Graph& graph) const {
@@ -451,10 +491,16 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   }
 #endif
 
+  enum class DominatorComputation {
+    kOnline,  // Dominators are computed while building the graph, and
+              // ComputeDominator is called when Binding a block.
+    kOffline  // Dominators are computed once the whole graph has been
+              // generated.
+  };
   // Computes the dominators of the this block, assuming that the dominators of
   // its predecessors are already computed. Returns the depth of the current
   // block in the dominator tree.
-  uint32_t ComputeDominator();
+  uint32_t ComputeDominator(DominatorComputation when);
 
   void PrintDominatorTree(
       std::vector<const char*> tree_symbols = std::vector<const char*>(),
@@ -487,17 +533,57 @@ class Block : public RandomAccessStackDominatorNode<Block> {
 #endif
   }
 
+  bool is_from_inplace_split() const {
+    return is_from_inplace_split_;
+  }
+
  private:
   // AddPredecessor should never be called directly except from Assembler's
   // AddPredecessor and SplitEdge methods, which takes care of maintaining
   // split-edge form.
-  void AddPredecessor(Block* predecessor) {
-    DCHECK(!IsBound() ||
-           (Predecessors().size() == 1 && kind_ == Kind::kLoopHeader));
+  void AddPredecessor(Block* predecessor, const Graph& graph) {
+#ifdef DEBUG
+    CheckAddPredecessorInvariants(graph);
+#endif
     DCHECK_EQ(predecessor->neighboring_predecessor_, nullptr);
     predecessor->neighboring_predecessor_ = last_predecessor_;
     last_predecessor_ = predecessor;
   }
+  // Removes {predecessor} from the predecessor of the current block, and return
+  // its index.
+  int RemovePredecessor(Block* predecessor,
+                        int* predecessor_count_before_ret = nullptr) {
+    DCHECK_NOT_NULL(predecessor);
+    int predecessor_count_before = PredecessorCount();
+    if (predecessor_count_before_ret) {
+      *predecessor_count_before_ret = predecessor_count_before;
+    }
+    if (last_predecessor_ == predecessor) {
+      last_predecessor_ = last_predecessor_->NeighboringPredecessor();
+      predecessor->neighboring_predecessor_ = nullptr;
+      if (IsBranchTarget()) {
+        // If an old Branch target has now no predecessors, we set its kind to
+        // kMerge, like it would be if it never had any predecessors.
+        kind_ = Kind::kMerge;
+      }
+      return predecessor_count_before - 1;
+    }
+    int i = 1;
+    for (Block *prev = last_predecessor_,
+               *curr = last_predecessor_->NeighboringPredecessor();
+         curr != nullptr; prev = curr, curr = curr->NeighboringPredecessor()) {
+      if (curr == predecessor) {
+        prev->neighboring_predecessor_ = curr->NeighboringPredecessor();
+        predecessor->neighboring_predecessor_ = nullptr;
+        return predecessor_count_before - i - 1;
+      }
+      i++;
+    }
+    UNREACHABLE();
+  }
+#ifdef DEBUG
+  void CheckAddPredecessorInvariants(const Graph& graph);
+#endif
 
   friend class Graph;
   template <class Reducers>
@@ -515,6 +601,10 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   // output graph and algorithms cannot rely on this field being properly reset
   // after previous uses.
   uint32_t custom_data_ = 0;
+  // Blocks that result from splitting a block for in-place editting are a bit
+  // special in that they are already bound when their predecessor is added,
+  // despite not beeing loops headers.
+  bool is_from_inplace_split_ = false;
 #ifdef DEBUG
   CustomDataKind custom_data_kind_for_debug_check_ = CustomDataKind::kUnset;
   size_t graph_generation_ = 0;
@@ -542,6 +632,7 @@ class Graph {
       : operations_(graph_zone, initial_capacity),
         bound_blocks_(graph_zone),
         all_blocks_(graph_zone),
+        op_to_block_(graph_zone, this),
         block_permutation_(graph_zone),
         graph_zone_(graph_zone),
         source_positions_(graph_zone, this),
@@ -558,6 +649,7 @@ class Graph {
   void Reset() {
     operations_.Reset();
     bound_blocks_.clear();
+    op_to_block_.Reset();
     block_permutation_.clear();
     source_positions_.Reset();
     operation_origins_.Reset();
@@ -568,6 +660,11 @@ class Graph {
     block_type_refinement_.Reset();
 #endif
   }
+
+  // If a dominator tree has already been generated for the current graph but
+  // needs to be recomputed because it has been broken (by in-place
+  // modifications for instance), then {needs_reset} should be set to true.
+  void GenerateDominatorTree(bool needs_reset);
 
   V8_INLINE const Operation& Get(OpIndex i) const {
     DCHECK(BelongsToThisGraph(i));
@@ -589,6 +686,7 @@ class Graph {
     DCHECK_LT(OpcodeIndex(ptr->opcode), kNumberOfOpcodes);
     return *ptr;
   }
+  uint16_t OpSlotSize(OpIndex idx) const { return operations_.SlotCount(idx); }
 
   void MarkAsUnused(OpIndex i) { Get(i).saturated_use_count.SetToZero(); }
 
@@ -628,6 +726,16 @@ class Graph {
     return (*it)->index();
   }
 
+  void SetBlockOf(BlockIndex block, OpIndex op) {
+    op_to_block_[op] = block;
+  }
+  BlockIndex BlockIndexOf(OpIndex op) {
+    return op_to_block_[op];
+  }
+  BlockIndex BlockIndexOf(const Operation& op) {
+    return op_to_block_[Index(op)];
+  }
+
   OpIndex NextIndex(const OpIndex idx) const {
     OpIndex next = operations_.Next(idx);
 #ifdef DEBUG
@@ -650,6 +758,40 @@ class Graph {
   void RemoveLast() {
     DecrementInputUses(*AllOperations().rbegin());
     operations_.RemoveLast();
+  }
+
+  OpIndex CopyInstructionToEnd(OpIndex idx_to_copy) {
+    // TODO(dmercadier): since {idx_to_copy} could have been overwritten by a
+    // shorter operation by an in-place replacement, instead of looking at
+    // OpSlotSize, we could recompute the size of {idx_to_copy} (in particular
+    // if it's static) to compact the graph a little bit.
+    uint16_t slot_count = OpSlotSize(idx_to_copy);
+    OperationStorageSlot* src = operations_.Get(idx_to_copy);
+    OperationStorageSlot* dst = Allocate(slot_count);
+    std::memcpy(dst, src, slot_count * sizeof(OperationStorageSlot));
+    Operation* op = std::launder(reinterpret_cast<Operation*>(dst));
+    PrintF("CopyInstructionToEnd(src=%p -- dst=%p)\n", src, dst);
+    IncrementInputUses(*op);
+    return Index(*op);
+  }
+
+  template <class Op, class... Args>
+  V8_INLINE Op& AddAt(OpIndex idx_to_overwrite, Args... args) {
+    // TODO(dmercadier): try to go through Operation::New rather than using
+    // placement-new (because it has better checking), and share the use-count
+    // logic with the regular Add method.
+    OperationStorageSlot* slot = operations_.Get(idx_to_overwrite);
+    Op* op = new (slot) Op(std::move(args)...);
+    IncrementInputUses(*op);
+    if (op->IsRequiredWhenUnused()) {
+      // Once the graph is built, an operation with a `saturated_use_count` of 0
+      // is guaranteed to be unused and can be removed. Thus, to avoid removing
+      // operations that never have uses (such as Goto or Branch), we set the
+      // `saturated_use_count` of Operations that are `IsRequiredWhenUnused()`
+      // to 1.
+      op->saturated_use_count.SetToOne();
+    }
+    return *op;
   }
 
   template <class Op, class... Args>
@@ -722,6 +864,28 @@ class Graph {
     return result;
   }
 
+  Block* SplitBlock(Block* start_block, OpIndex new_last_idx) {
+    std::cout << "Splitting block " << start_block->index() << " at offset "
+              << new_last_idx << "\n";
+    DCHECK(Get(new_last_idx).IsBlockTerminator());
+    OpIndex end = start_block->end();
+    start_block->end_ = NextIndex(new_last_idx);
+    Block* end_block = NewBlock();
+    end_block->begin_ = NextIndex(new_last_idx);
+    end_block->index_ = next_block_index();
+    end_block->end_ = end;
+    end_block->is_from_inplace_split_ = true;
+    bound_blocks_.push_back(end_block);
+    for (const Operation& op : operations(*end_block)) {
+      SetBlockOf(end_block->index(), Index(op));
+    }
+    for (Block* succ : SuccessorBlocks(*end_block, *this)) {
+      succ->RemovePredecessor(start_block);
+      succ->AddPredecessor(end_block, *this);
+    }
+    return end_block;
+  }
+
   V8_INLINE bool Add(Block* block) {
     DCHECK_EQ(block->graph_generation_, generation_);
     if (!bound_blocks_.empty() && !block->HasPredecessors()) return false;
@@ -731,8 +895,11 @@ class Graph {
     DCHECK_EQ(block->index_, BlockIndex::Invalid());
     block->index_ = next_block_index();
     bound_blocks_.push_back(block);
-    uint32_t depth = block->ComputeDominator();
-    dominator_tree_depth_ = std::max<uint32_t>(dominator_tree_depth_, depth);
+    if (!is_being_modified_inplace_) {
+      uint32_t depth =
+          block->ComputeDominator(Block::DominatorComputation::kOnline);
+      dominator_tree_depth_ = std::max<uint32_t>(dominator_tree_depth_, depth);
+    }
 
     return true;
   }
@@ -740,6 +907,10 @@ class Graph {
   void Finalize(Block* block) {
     DCHECK(!block->end_.valid());
     block->end_ = next_operation_index();
+    // Upading mapping from Operations to Blocks for the Operations in {block}.
+    for (const Operation& op : operations(*block)) {
+      SetBlockOf(block->index(), Index(op));
+    }
   }
 
   void TurnLoopIntoMerge(Block* loop) {
@@ -935,7 +1106,10 @@ class Graph {
     return operation_origins_;
   }
 
-  uint32_t DominatorTreeDepth() const { return dominator_tree_depth_; }
+  uint32_t DominatorTreeDepth() const {
+    DCHECK(!is_being_modified_inplace_);
+    return dominator_tree_depth_;
+  }
 
   const GrowingOpIndexSidetable<Type>& operation_types() const {
     return operation_types_;
@@ -987,6 +1161,7 @@ class Graph {
     std::swap(block_permutation_, companion.block_permutation_);
     std::swap(next_block_, companion.next_block_);
     std::swap(graph_zone_, companion.graph_zone_);
+    op_to_block_.SwapData(companion.op_to_block_);
     source_positions_.SwapData(companion.source_positions_);
     operation_origins_.SwapData(companion.operation_origins_);
     operation_types_.SwapData(companion.operation_types_);
@@ -1006,6 +1181,19 @@ class Graph {
     return idx.generation_mod2() == generation_mod2();
   }
 #endif  // DEBUG
+
+  void StartInPlaceModification() { is_being_modified_inplace_ = true; }
+
+  void EndInPlaceModification() {
+    DCHECK(is_being_modified_inplace_);
+    is_being_modified_inplace_ = false;
+    // In-place modification can break the existing dominator tree, and prevents
+    // computing the new dominator tree on-the-fly. So, once it's over, we
+    // recompute the whole dominator tree.
+    GenerateDominatorTree(/*needs_reset*/true);
+  }
+
+  bool is_being_modified_inplace() const { return is_being_modified_inplace_; }
 
  private:
   bool InputsValid(const Operation& op) const {
@@ -1032,6 +1220,7 @@ class Graph {
   OperationBuffer operations_;
   ZoneVector<Block*> bound_blocks_;
   ZoneVector<Block*> all_blocks_;
+  GrowingOpIndexSidetable<BlockIndex> op_to_block_;
   // When `ReorderBlocks` is called, `block_permutation_` contains the original
   // order of blocks in order to provide a proper OpIndex->Block mapping for
   // `BlockOf`. In non-reordered graphs, this vector is empty.
@@ -1042,6 +1231,7 @@ class Graph {
   GrowingOpIndexSidetable<OpIndex> operation_origins_;
   uint32_t dominator_tree_depth_ = 0;
   GrowingOpIndexSidetable<Type> operation_types_;
+  bool is_being_modified_inplace_ = false;
 #ifdef DEBUG
   GrowingBlockSidetable<TypeRefinements> block_type_refinement_;
 #endif
@@ -1098,24 +1288,34 @@ std::ostream& operator<<(std::ostream& os, PrintAsBlockHeader block);
 std::ostream& operator<<(std::ostream& os, const Graph& graph);
 std::ostream& operator<<(std::ostream& os, const Block::Kind& kind);
 
-inline uint32_t Block::ComputeDominator() {
+inline uint32_t Block::ComputeDominator(DominatorComputation when) {
   if (V8_UNLIKELY(LastPredecessor() == nullptr)) {
     // If the block has no predecessors, then it's the start block. We create a
     // jmp_ edge to itself, so that the SetDominator algorithm does not need a
     // special case for when the start block is reached.
     SetAsDominatorRoot();
+  } else if (IsLoop()) {
+    // The dominator of a loop is the block of its incoming forward edge.
+    if (when == DominatorComputation::kOnline) {
+      // When computing dominators online (ie, on the fly), the loop header has
+      // only one predecessor when it is bound: the block of its forward edge.
+      DCHECK_EQ(PredecessorCount(), 1);
+      SetDominator(LastPredecessor());
+    } else {
+      // When computing dominators offline (ie, once the whole graph has been
+      // generated), the loop header should have its final structure with 2
+      // predecessors.
+      DCHECK_EQ(when, DominatorComputation::kOffline);
+      DCHECK_EQ(PredecessorCount(), 2);
+      SetDominator(ForwardEdgePredecessor());
+    }
   } else {
-    // If the block has one or more predecessors, the dominator is the lowest
-    // common ancestor (LCA) of all of the predecessors.
+    // If a regular block has one or more predecessors, the dominator is the
+    // lowest common ancestor (LCA) of all of the predecessors.
 
     // Note that for BranchTarget, there is a single predecessor. This doesn't
     // change the logic: the loop won't be entered, and the first (and only)
     // predecessor is set as the dominator.
-    // Similarly, since we compute dominators on the fly, when we reach a
-    // kLoopHeader, we haven't visited its body yet, and it should only have one
-    // predecessor (the backedge is not here yet), which is its dominator.
-    DCHECK_IMPLIES(kind_ == Block::Kind::kLoopHeader, PredecessorCount() == 1);
-
     Block* dominator = LastPredecessor();
     for (Block* pred = dominator->NeighboringPredecessor(); pred != nullptr;
          pred = pred->NeighboringPredecessor()) {

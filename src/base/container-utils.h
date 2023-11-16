@@ -56,6 +56,17 @@ inline size_t erase_at(C& container, size_t index, size_t count = 1) {
   return count;
 }
 
+// Removes all elements from {container} that compare equal to {value}. Returns
+// the number of removed elements.
+// TODO(C++20): Replace with std::erase.
+template <typename C, typename U>
+inline size_t erase(C& container, const U& value) {
+  auto it = std::remove(std::begin(container), std::end(container), value);
+  auto count = std::distance(it, std::end(container));
+  container.erase(it, std::end(container));
+  return count;
+}
+
 // Removes all elements from {container} that satisfy {predicate}. Returns the
 // number of removed elements.
 // TODO(C++20): Replace with std::erase_if.

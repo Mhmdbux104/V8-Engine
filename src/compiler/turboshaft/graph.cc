@@ -11,6 +11,63 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+void Graph::GenerateDominatorTree(bool needs_reset) {
+  if (needs_reset) {
+    for (Block* block : bound_blocks_) {
+      block->ResetDominators();
+      DCHECK(block->IsBound());
+      DCHECK(block->IsComplete());
+    }
+  }
+  std::cout << *this << "\n";
+
+  // {is_ready} returns true if {block}'s dominator can be computed, ie, if the
+  // dominators of all of its predecessors have been computed. If {block} is a
+  // loop header, then return true if the dominator of its forward edge has been
+  // computed, but its backedge one hasn't been computed (this ensures that we
+  // visit loop headers only once).
+  auto is_ready = [](Block* block) {
+    if (block->IsLoop()) {
+      return block->ForwardEdgePredecessor()->HasDominatorComputed() &&
+             !block->BackedgePredecessor()->HasDominatorComputed();
+    }
+    if (block->PredecessorCount() == 1) {
+      // {is_ready} is only called on blocks that have at least one predecessor
+      // ready. So, if it has a single predecessor, we don't bother checking if
+      // it's ready or not: it should be.
+      DCHECK(block->LastPredecessor()->HasDominatorComputed());
+      return true;
+    }
+    for (Block* pred : block->PredecessorsIterable()) {
+      if (!pred->HasDominatorComputed()) {
+        std::cout << "Block B" << block->index().id()
+                  << " not ready because of pred B" << pred->index().id()
+                  << "\n";
+        return false;
+      }
+    }
+    return true;
+  };
+
+  base::SmallVector<Block*, 32> stack;
+  stack.push_back(&StartBlock());
+  while (!stack.empty()) {
+    Block* curr = stack.back();
+    std::cout << "Computing dominators for block B" << curr->index().id()
+              << "\n";
+    stack.pop_back();
+    DCHECK(is_ready(curr));
+    curr->ComputeDominator(Block::DominatorComputation::kOffline);
+    DCHECK(curr->HasDominatorComputed());
+
+    for (Block* next : SuccessorBlocks(*curr, *this)) {
+      if (is_ready(next)) {
+        stack.push_back(next);
+      }
+    }
+  }
+}
+
 // PrintDominatorTree prints the dominator tree in a format that looks like:
 //
 //    0
@@ -61,6 +118,29 @@ void Block::PrintDominatorTree(std::vector<const char*> tree_symbols,
   tree_symbols.pop_back();
 }
 
+void Block::RepositionLastPredecessor(int new_index) {
+  int pred_count = PredecessorCount();
+  DCHECK_LT(new_index, pred_count);
+  if (new_index == pred_count - 1) {
+    // Since predecessor are in reverse order, if {new_index} indicates the
+    // last predecessor, there is nothing to do.
+    return;
+  }
+  Block* new_block = last_predecessor_;
+
+  // Setting the 2nd block as the {last_predecessor_} and removing {new_block}
+  // from the predecessors altogether.
+  last_predecessor_ = new_block->neighboring_predecessor_;
+
+  // TODO: is this really correct?
+  Block* pred = last_predecessor_;
+  for (int i = 1; i < pred_count - new_index; i++) {
+    pred = pred->neighboring_predecessor_;
+  }
+  new_block->neighboring_predecessor_ = pred->neighboring_predecessor_;
+  pred->neighboring_predecessor_ = new_block;
+}
+
 std::ostream& operator<<(std::ostream& os, PrintAsBlockHeader block_header) {
   const Block& block = block_header.block;
   os << block.kind() << " " << block_header.block_id;
@@ -96,5 +176,14 @@ std::ostream& operator<<(std::ostream& os, const Block::Kind& kind) {
       return os << "BLOCK";
   }
 }
+
+#ifdef DEBUG
+void Block::CheckAddPredecessorInvariants(const Graph& graph) {
+  if (IsBound()) {
+    DCHECK(graph.is_being_modified_inplace() ||
+           (Predecessors().size() == 1 && kind_ == Kind::kLoopHeader));
+  }
+}
+#endif
 
 }  // namespace v8::internal::compiler::turboshaft
