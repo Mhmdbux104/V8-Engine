@@ -16,6 +16,23 @@
       "message": "Igor, PTAL overall\nShu, PTAL commit message (i.e. spec correctness).",
       "revId": "098ae8654c48f8feaa469f31de8fe31c8e277426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc7f6ed_a93a209f",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-16T20:02:12Z",
+      "side": 1,
+      "message": "The short answer is yes iff the property key is a canonical numeric index string, meaning the round-tripping the double representation of a string is the same. Notably this applies to *all* Numbers, not just indices! So like `42.1` is also a canonical numeric index string.\n\nLooking at the callers of this method, it is the case that we\u0027re only calling it when storing elements, or know the key is a valid index. So this seems correct.\n\nNit: more descriptive name that this is for use when storing elements? This would return the wrong answer, if for whatever reason, the caller wanted to know if there are RO elements on the proto chain.\n\n\n`-------`\n\n\nThe long reasoning is as follows. The spec as currently written says the following about the \"stops at TypedArrays during prototype walk\" property is true:\n\nFor [[Get]] (https://tc39.es/ecma262/#sec-integer-indexed-exotic-objects-get-p-receiver), this is true iff the property name is a CanonicalNumericIndexString [1].\n\nFor [[Set]] (https://tc39.es/ecma262/#sec-integer-indexed-exotic-objects-set-p-v-receiver), this is just like [[Get]], and is true iff the property name is a CanonicalNumericIndexString.\n\nHowever, there\u0027s additional logic. The prototype walk is simply stopped with no additional action if the index is invalid (i.e. out of bounds). If the index is valid, however, [[Set]] falls through to an OrdinarySet [3] which has the net effect of setting the valid index as an own property on the non-TA receiver.\n\n[1] https://tc39.es/ecma262/#sec-canonicalnumericindexstring\n[2] https://tc39.es/ecma262/#sec-isvalidintegerindex\n[3] https://tc39.es/ecma262/#sec-ordinaryset",
+      "revId": "098ae8654c48f8feaa469f31de8fe31c8e277426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
