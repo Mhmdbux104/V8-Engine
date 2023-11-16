@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae828dae_188c0ec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-16T10:08:10Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5434f8fee0402fe1321b89bc18d0f2867353a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a435d2ee_77dd652d",
@@ -84,6 +101,24 @@
       "side": 1,
       "message": "I\u0027m not sure -- we also need to make sure that the pending object resolution knows how to patch the pointer value with an indirect pointer.",
       "parentUuid": "e7ee8b28_8f87c307",
+      "revId": "5434f8fee0402fe1321b89bc18d0f2867353a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2f057b_585845a8",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-16T10:08:10Z",
+      "side": 1,
+      "message": "Ok yeah, so I\u0027ll leave it like this and then we\u0027ll immediate know when we actually need this, at which point we can properly test it.",
+      "parentUuid": "49d7d71a_7c5c5185",
       "revId": "5434f8fee0402fe1321b89bc18d0f2867353a646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
