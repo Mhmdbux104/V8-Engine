@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e5f5bbd_687e7523",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-16T10:00:23Z",
+      "side": 1,
+      "message": "I think this solution is good -- resolving pending objects only after full serialization could blow up the snapshot size when there are self-recursive references (since we\u0027d need to emit forward ref registration + resolution instead of back refs).",
+      "parentUuid": "a435d2ee_77dd652d",
+      "revId": "5434f8fee0402fe1321b89bc18d0f2867353a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ee8b28_8f87c307",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-15T10:41:00Z",
       "side": 1,
       "message": "I think supporting them would really just mean turning the CHECK into an `if (serializer_-\u003eSerializePendingObject(*slot_value)) return`, but since I can\u0027t currently test that this works correctly, I decided against making this change as well.",
+      "revId": "5434f8fee0402fe1321b89bc18d0f2867353a646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d7d71a_7c5c5185",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-16T10:00:23Z",
+      "side": 1,
+      "message": "I\u0027m not sure -- we also need to make sure that the pending object resolution knows how to patch the pointer value with an indirect pointer.",
+      "parentUuid": "e7ee8b28_8f87c307",
       "revId": "5434f8fee0402fe1321b89bc18d0f2867353a646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
