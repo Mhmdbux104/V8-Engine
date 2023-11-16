@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41947241_7dd6157c",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-16T09:55:23Z",
+      "side": 1,
+      "message": "FYI I investigated the revert and found that these few lines of code cause the SetupBuiltinsInternal function to reserve 12MB (!) of stack space for its frame in the asan arm build (vs 12 bytes without my change...), which of course explains the stack overflow in mksnapshot. Not sure how to fix this yet, I\u0027m trying to understand why this small change causes such a blow-up.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "be830f359c50f21db867f7e6f430124af314e0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
