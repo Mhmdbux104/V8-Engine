@@ -2419,6 +2419,36 @@ void Shell::SetPromiseHooks(const v8::FunctionCallbackInfo<v8::Value>& info) {
 #endif  // V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS
 }
 
+void Shell::SetCPED(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(i::ValidateCallbackInfo(info));
+  Isolate* isolate = info.GetIsolate();
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  Local<Context> context = isolate->GetCurrentContext();
+  HandleScope handle_scope(isolate);
+  context->SetContinuationPreservedEmbedderData(info[0]);
+#else   // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  ThrowError(isolate,
+             "d8.promise.setContinuationPreservedEmbedderData is disabled due "
+             "to missing build flag "
+             "v8_enable_continuation_preserved_embedder_data");
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+}
+
+void Shell::GetCPED(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(i::ValidateCallbackInfo(info));
+  Isolate* isolate = info.GetIsolate();
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  Local<Context> context = isolate->GetCurrentContext();
+  HandleScope handle_scope(isolate);
+  info.GetReturnValue().Set(context->GetContinuationPreservedEmbedderData());
+#else   // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  ThrowError(isolate,
+             "d8.promise.getContinuationPreservedEmbedderData is disabled due "
+             "to missing build flag "
+             "v8_enable_continuation_preserved_embedder_data");
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+}
+
 void Shell::SerializerSerialize(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   DCHECK(i::ValidateCallbackInfo(info));
@@ -3608,6 +3638,12 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
         isolate, "setHooks",
         FunctionTemplate::New(isolate, SetPromiseHooks, Local<Value>(),
                               Local<Signature>(), 4));
+    promise_template->Set(
+        isolate, "setContinuationPreservedEmbedderData",
+        FunctionTemplate::New(isolate, SetCPED, Local<Value>(),
+                              Local<Signature>(), 1));
+    promise_template->Set(isolate, "getContinuationPreservedEmbedderData",
+                          FunctionTemplate::New(isolate, GetCPED));
     d8_template->Set(isolate, "promise", promise_template);
   }
   {

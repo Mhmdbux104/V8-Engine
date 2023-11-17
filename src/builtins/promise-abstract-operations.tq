@@ -41,7 +41,6 @@ extern macro PromiseReactionMapConstant(): Map;
 extern macro PromiseFulfillReactionJobTaskMapConstant(): Map;
 extern macro PromiseRejectReactionJobTaskMapConstant(): Map;
 extern transitioning builtin ResolvePromise(Context, JSPromise, JSAny): JSAny;
-
 extern transitioning builtin EnqueueMicrotask(Context, Microtask): Undefined;
 
 macro ExtractHandlerContextInternal(

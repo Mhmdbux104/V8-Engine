@@ -581,6 +581,9 @@ class Shell : public i::AllStatic {
 
   static void SetPromiseHooks(const v8::FunctionCallbackInfo<v8::Value>& info);
 
+  static void SetCPED(const v8::FunctionCallbackInfo<v8::Value>& info);
+  static void GetCPED(const v8::FunctionCallbackInfo<v8::Value>& info);
+
   static void EnableDebugger(const v8::FunctionCallbackInfo<v8::Value>& info);
   static void DisableDebugger(const v8::FunctionCallbackInfo<v8::Value>& info);
 

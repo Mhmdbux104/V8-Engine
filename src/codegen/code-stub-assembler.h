@@ -4618,6 +4618,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                    TNode<Int32T> num_args,
                                    TNode<FixedArray> args);
 
+  TNode<Context> GetEnteredOrMicrotaskContext();
+
  private:
   friend class CodeStubArguments;
 
