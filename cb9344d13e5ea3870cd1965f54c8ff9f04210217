@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78124aaa_76a0c093",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-17T16:06:22Z",
+      "side": 1,
+      "message": "Jakob had a great idea: We could load from the WasmNull payload, which is memory-protected and accessible from the pointer compression cage (`r14 + IsolateData::root_slot_offset(RootIndex::kWasmNull) + WasmNull::kHeaderSize`), if the sandbox is enabled. Without sandbox, we would need to load it into a second scratch register first, or we just set the second scratch register to `0` and then load from that in the `cmov`.",
+      "parentUuid": "29dd7dd1_a227f8d5",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff93bfd1_4edd06d1",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 8
