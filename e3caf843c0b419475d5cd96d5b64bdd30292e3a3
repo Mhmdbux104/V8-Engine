@@ -33,6 +33,86 @@
       "message": "lgtm",
       "revId": "e3caf843c0b419475d5cd96d5b64bdd30292e3a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b8cfc9_f5bd646a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-17T11:54:25Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "e3caf843c0b419475d5cd96d5b64bdd30292e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5d0bb3_b5d7cda0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3414,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-17T11:54:25Z",
+      "side": 1,
+      "message": "Suggestion: `return Select\u003cObject\u003e(...`",
+      "revId": "e3caf843c0b419475d5cd96d5b64bdd30292e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63480623_b112bd56",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3074,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-17T11:54:25Z",
+      "side": 1,
+      "message": "Just `*slot` to keep things simple.",
+      "range": {
+        "startLine": 3074,
+        "startChar": 21,
+        "endLine": 3074,
+        "endChar": 48
+      },
+      "revId": "e3caf843c0b419475d5cd96d5b64bdd30292e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7dd61c_52dc9ba9",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-17T11:54:25Z",
+      "side": 1,
+      "message": "Here and below: maybe `isolate_for_sandbox` to make it clear how it\u0027s used?",
+      "range": {
+        "startLine": 352,
+        "startChar": 47,
+        "endLine": 352,
+        "endChar": 54
+      },
+      "revId": "e3caf843c0b419475d5cd96d5b64bdd30292e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
