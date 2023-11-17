@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29dd7dd1_a227f8d5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-17T15:36:52Z",
+      "side": 1,
+      "message": "We can still optimize TurboFan / Turboshaft code later. The Liftoff code looks pretty neat!\n\nI think the offset you used should work. We should add one or two sentences to its definition in `isolate-data.h` to document why this always generates an invalid address when added to any array buffer start.\n\nI was actually originally thinking about a slightly different approach, where the `cmovne` would already create a segfault. That would require loading from a known-inaccessible address that can easily be addressed, ideally from the root register. But I don\u0027t know how exactly :/ \nThe benefit would be that we don\u0027t create a data dependency from the `shr` to the `cmov` to the following load. Instead the `cmov` would just load to the scratch register, but the loaded value is never used. Does that make sense? Do you agree that it should be even faster?\n\nI\u0027ll ask around in the team, maybe someone has an idea. Otherwise we can just land what we have and still improve it later.",
+      "parentUuid": "28daf08b_e002ac8a",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff93bfd1_4edd06d1",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 8
