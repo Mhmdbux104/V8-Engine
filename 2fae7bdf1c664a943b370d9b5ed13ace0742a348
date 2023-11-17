@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d07a49_4b82cebc",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-17T14:44:40Z",
+      "side": 1,
+      "message": "@yahan@iscas.ac.cn: FYI: This was creating quite some pain on arm64 and I ended up merging index and offset together into the index input of any LoadOp (and StoreOp), see https://chromium-review.googlesource.com/c/v8/v8/+/5033416/1..5.\nThis should also simplify porting the instruction selection for other ports (including riscv) because the LoadOp is more similar to Turbofan now.",
+      "range": {
+        "startLine": 262,
+        "startChar": 6,
+        "endLine": 262,
+        "endChar": 19
+      },
+      "revId": "2fae7bdf1c664a943b370d9b5ed13ace0742a348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
