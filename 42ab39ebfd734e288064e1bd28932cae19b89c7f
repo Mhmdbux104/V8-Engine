@@ -16,6 +16,46 @@
       "message": "+Jakob for src/execution\n\nSorry again for the delay, Paolo. Let\u0027s rebase this and get it landed, and then we can still optimize the exact sequence later.",
       "revId": "42ab39ebfd734e288064e1bd28932cae19b89c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400b0a13_fc6e3680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T16:35:55Z",
+      "side": 1,
+      "message": "src/execution/ LGTM with a rather unimportant nit, didn\u0027t look at the rest.",
+      "revId": "42ab39ebfd734e288064e1bd28932cae19b89c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3818b49f_5afdd938",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T16:35:55Z",
+      "side": 1,
+      "message": "nit: this would be nicer to read as `0xf000\u00270000\u00270000\u00270000`.",
+      "range": {
+        "startLine": 275,
+        "startChar": 31,
+        "endLine": 275,
+        "endChar": 49
+      },
+      "revId": "42ab39ebfd734e288064e1bd28932cae19b89c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
