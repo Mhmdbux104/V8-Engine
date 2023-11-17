@@ -209,6 +209,7 @@ void TryFinallyBuilder::EndFinally() {
 }
 
 ConditionalControlFlowBuilder::~ConditionalControlFlowBuilder() {
+  BytecodeArrayBuilder::KeepTypeHintScope keep_type_hint_scope(builder());
   if (!else_labels_.is_bound()) else_labels_.Bind(builder());
   end_labels_.Bind(builder());
 
@@ -226,10 +227,12 @@ ConditionalControlFlowBuilder::~ConditionalControlFlowBuilder() {
 
 void ConditionalControlFlowBuilder::JumpToEnd() {
   DCHECK(end_labels_.empty());  // May only be called once.
+  BytecodeArrayBuilder::KeepTypeHintScope keep_type_hint_scope(builder());
   builder()->Jump(end_labels_.New());
 }
 
 void ConditionalControlFlowBuilder::Then() {
+  BytecodeArrayBuilder::KeepTypeHintScope keep_type_hint_scope(builder());
   then_labels()->Bind(builder());
   if (block_coverage_builder_ != nullptr) {
     block_coverage_builder_->IncrementBlockCounter(block_coverage_then_slot_);
@@ -237,6 +240,7 @@ void ConditionalControlFlowBuilder::Then() {
 }
 
 void ConditionalControlFlowBuilder::Else() {
+  BytecodeArrayBuilder::KeepTypeHintScope keep_type_hint_scope(builder());
   else_labels()->Bind(builder());
   if (block_coverage_builder_ != nullptr) {
     block_coverage_builder_->IncrementBlockCounter(block_coverage_else_slot_);

@@ -1124,32 +1124,75 @@ TEST_F(BytecodeGeneratorTest, CompareTypeOf) {
 
 TEST_F(BytecodeGeneratorTest, VariableWithHint) {
   printer().set_wrap(false);
-  printer().set_test_function_name("test");
+  printer().set_test_function_name("foo");
 
   std::string snippets[] = {
-      "var test;\n"
-      "(function () {\n"
-      "    function foo() {\n"
-      "        let a = typeof('str'); if (a === 'string') {}\n"
-      "        let b = typeof('str'); if (b === 1) {}\n"
-      "        let c = typeof('str'); c = 1; if (c === 'string') {}\n"
-      "        let d = typeof('str');\n"
-      "        if (d === 'string' || d === 'number') {}\n"
-      "        let e = 'hello world';\n"
-      "        if (e == 'string' || e == 'number') {}\n"
-      "        let f = 'hi';\n"
-      "        for (let i = 0; i < 2; ++i) {\n"
-      "            if (f === 'hi') {}\n"
-      "        }\n"
-      "        let g = true;\n"
-      "        if (g === 's') {}\n"
-      "        let j = true;\n"
-      "        let k = j || 's';\n"
-      "        if (k === 's') {}\n"
+      "function foo() {\n"
+      "  let a = typeof('str'); if (a === 'string') {}\n"
+      "  let b = typeof('str'); if (b === 1) {}\n"
+      "  let c = typeof('str'); c = 1; if (c === 'string') {}\n"
+      "  let d = true; if (d === 's') {}\n"
+      "}\n"
+      "foo();\n",
+
+      "function foo() {\n"
+      "  let a = typeof('str');\n"
+      "  if (a === 'string' || a === 'number') {}\n"
+      "  let b = 'hello world';\n"
+      "  if (b == 'string' || b == 'number' || b === 'hello') {}\n"
+      "}\n"
+      "foo();\n",
+
+      "function foo() {\n"
+      "  let a = 'hi';\n"
+      "  for (let i = 0; i < 2; ++i) {\n"
+      "    if (a === 'hi') {}\n"
+      "  }\n"
+      "}\n"
+      "foo();\n",
+
+      "function foo() {\n"
+      "  let a = true;\n"
+      "  let b = a || 's';\n"
+      "  if (b === 's') {}\n"
+      "}\n"
+      "foo();\n",
+
+      "function foo() {\n"
+      "  let a = 'string'; let b = 1;\n"
+      "  if (b > 0) {\n"
+      "    if (a == 'string') {}\n"
+      "    a = a + 'true';\n"
+      "  } else {\n"
+      "    a = true;\n"
+      "  }\n"
+      "  if (a == 'string') {}\n"
+      "};\n"
+      "foo();\n",
+
+      "function foo() {\n"
+      "  let a = 'string'; let b = 1;\n"
+      "  if (b > 0) {\n"
+      "    for (let i = 0;  i < 3; ++i) {\n"
+      "      if (a == 'string') {}\n"
       "    }\n"
-      "    foo();\n"
-      "    test = foo;\n"
-      "})();\n",
+      "    a = 'hello';\n"
+      "  } else {\n"
+      "    a = 'world';\n"
+      "  }\n"
+      "  if (a == 'hello') {}\n"
+      "};\n"
+      "foo();\n",
+
+      "function foo() {\n"
+      "  let a = 'string'; let b = 1;\n"
+      "  b == 1 ? a = 'bool' : a = true;\n"
+      "  if (a == 'true') {}\n"
+      "  let c = 'hi';\n"
+      "  b == 1 ? c = 'hello' : c = 'world';\n"
+      "  if (c == 'hello') {}\n"
+      "};\n"
+      "foo();\n",
   };
 
   CHECK(CompareTexts(BuildActual(printer(), snippets),
