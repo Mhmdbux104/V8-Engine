@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09f8f24_cfbd7c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-17T13:41:43Z",
+      "side": 1,
+      "message": "Thank you! Could you take another look, please?",
+      "revId": "b864a1d449e34e25943d30f4d316a0dcbb6b3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed364c28_25f6f701",
+        "filename": "BUILD.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-17T13:41:43Z",
+      "side": 1,
+      "message": "I hope this is the right one.",
+      "range": {
+        "startLine": 1144,
+        "startChar": 0,
+        "endLine": 1144,
+        "endChar": 9
+      },
+      "revId": "b864a1d449e34e25943d30f4d316a0dcbb6b3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0989cd_a2e94f80",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-17T13:41:43Z",
+      "side": 1,
+      "message": "I left these helpers in this file, because they are used only here.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "b864a1d449e34e25943d30f4d316a0dcbb6b3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
