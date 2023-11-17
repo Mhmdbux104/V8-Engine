@@ -1281,6 +1281,8 @@ DEFINE_WEAK_IMPLICATION(turboshaft_future, turboshaft_loop_peeling)
 DEFINE_WEAK_IMPLICATION(turboshaft_future, turboshaft_instruction_selection)
 #endif
 
+DEFINE_BOOL(turboshaft_trace_inplace, false, "REMOVE BEFORE LANDING")
+
 #ifdef DEBUG
 DEFINE_UINT64(turboshaft_opt_bisect_limit, std::numeric_limits<uint64_t>::max(),
               "stop applying optional optimizations after a specified number "

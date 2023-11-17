@@ -4836,7 +4836,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   if (v8_flags.trace_turbo || v8_flags.trace_turbo_graph ||
       v8_flags.turbo_profiling) {
-    PrintF("Concurrent recompilation has been disabled for tracing.\n");
+    //PrintF("Concurrent recompilation has been disabled for tracing.\n");
+    optimizing_compile_dispatcher_ = new OptimizingCompileDispatcher(this);
   } else if (OptimizingCompileDispatcher::Enabled()) {
     optimizing_compile_dispatcher_ = new OptimizingCompileDispatcher(this);
   }

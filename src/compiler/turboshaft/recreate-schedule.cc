@@ -190,7 +190,10 @@ void ScheduleBuilder::ProcessOperation(const Operation& op) {
 TURBOSHAFT_SIMPLIFIED_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)
 TURBOSHAFT_OTHER_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)
 TURBOSHAFT_WASM_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)
+SHOULD_HAVE_BEEN_LOWERED(Subgraph)
 #undef SHOULD_HAVE_BEEN_LOWERED
+
+Node* ScheduleBuilder::ProcessOperation(const NopOp&) { return nullptr; }
 
 Node* ScheduleBuilder::ProcessOperation(const WordBinopOp& op) {
   using Kind = WordBinopOp::Kind;
@@ -1443,7 +1446,7 @@ Node* ScheduleBuilder::ProcessOperation(const CallOp& op) {
   }
   if (op.HasFrameState()) {
     DCHECK(op.frame_state().valid());
-    inputs.push_back(GetNode(op.frame_state()));
+    inputs.push_back(GetNode(op.frame_state().value()));
   }
   return AddNode(common.Call(op.descriptor->descriptor),
                  base::VectorOf(inputs));
