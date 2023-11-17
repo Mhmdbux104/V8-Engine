@@ -30,6 +30,7 @@ MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space,
       allocator_policy_(space->CreateAllocatorPolicy(this)),
       supports_extending_lab_(allocator_policy_->SupportsExtendingLAB()) {
   CHECK_NOT_NULL(local_heap_);
+  DCHECK_EQ(heap, space->heap());
   allocation_counter_.emplace();
   linear_area_original_data_.emplace();
 }
@@ -42,8 +43,21 @@ MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space)
       allocator_policy_(space->CreateAllocatorPolicy(this)),
       supports_extending_lab_(allocator_policy_->SupportsExtendingLAB()) {
   CHECK_NOT_NULL(local_heap_);
+  DCHECK_EQ(heap, space->heap());
   allocation_counter_.emplace();
   linear_area_original_data_.emplace();
+}
+
+MainAllocator::MainAllocator(LocalHeap* local_heap, SpaceWithLinearArea* space)
+    : local_heap_(local_heap),
+      heap_(local_heap->heap()),
+      space_(space),
+      allocation_info_(owned_allocation_info_),
+      allocator_policy_(space->CreateAllocatorPolicy(this)),
+      supports_extending_lab_(false) {
+  CHECK_NOT_NULL(local_heap_);
+  DCHECK(!allocation_counter_.has_value());
+  DCHECK(!linear_area_original_data_.has_value());
 }
 
 MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space, InGCTag)
@@ -84,8 +98,10 @@ AllocationResult MainAllocator::AllocateRawForceAlignmentForTesting(
 }
 
 bool MainAllocator::IsBlackAllocationEnabled() const {
+  // Use the space heap to check whether black allocation is enabled. For shared
+  // space this might be different from the LocalHeap's heap.
   return identity() != NEW_SPACE &&
-         heap()->incremental_marking()->black_allocation();
+         space_->heap()->incremental_marking()->black_allocation();
 }
 
 void MainAllocator::AddAllocationObserver(AllocationObserver* observer) {
@@ -657,7 +673,7 @@ bool PagedSpaceAllocatorPolicy::RefillLabMain(int size_in_bytes,
       return true;
   }
 
-  if (allocator_->in_gc()) {
+  if (allocator_->in_gc() && heap() == space_->heap()) {
     DCHECK_NE(NEW_SPACE, allocator_->identity());
     // The main thread may have acquired all swept pages. Try to steal from
     // it. This can only happen during young generation evacuation.
