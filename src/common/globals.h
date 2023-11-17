@@ -1085,6 +1085,49 @@ using WeakSlotCallbackWithHeap = bool (*)(Heap* heap, FullObjectSlot pointer);
 // -----------------------------------------------------------------------------
 // Miscellaneous
 
+// DataView operations that are handled as well-known imports.
+#define DATAVIEW_OP_LIST(V) \
+  V(BigInt64)               \
+  V(BigUint64)              \
+  V(Float32)                \
+  V(Float64)                \
+  V(Int8)                   \
+  V(Int16)                  \
+  V(Int32)                  \
+  V(Uint8)                  \
+  V(Uint16)                 \
+  V(Uint32)
+
+enum DataViewOp : uint8_t {
+#define V(Name) kGet##Name, kSet##Name,
+  DATAVIEW_OP_LIST(V)
+#undef V
+      kByteLength
+};
+
+enum DataViewErrorType : uint8_t {
+  kTypeError = 0,
+  kRangeError = 1,
+  kDetachedError = 2
+};
+
+constexpr const char* ToString(DataViewOp op, bool add_prototype_str) {
+  switch (op) {
+#define V(Name)                                                   \
+  case DataViewOp::kGet##Name:                                    \
+    if (add_prototype_str) return "DataView.prototype.get" #Name; \
+    return "DataView.get" #Name;                                  \
+  case DataViewOp::kSet##Name:                                    \
+    if (add_prototype_str) return "DataView.prototype.set" #Name; \
+    return "DataView.set" #Name;
+    DATAVIEW_OP_LIST(V)
+#undef V
+    case DataViewOp::kByteLength:
+      if (add_prototype_str) return "DataView.prototype.byteLength";
+      return "DataView.byteLength";
+  }
+}
+
 // NOTE: SpaceIterator depends on AllocationSpace enumeration values being
 // consecutive.
 enum AllocationSpace {
