@@ -270,6 +270,8 @@ class RedundantStoreAnalysis {
       : graph_(graph), table_(graph, phase_zone) {}
 
   void Run(ZoneSet<OpIndex>& eliminable_stores) {
+    // TODO(dmercadier): We should not rely on Block ID ordering here but
+    // instead use a dominator/predecessor-based iterator.
     eliminable_stores_ = &eliminable_stores;
     for (uint32_t processed = graph_.block_count(); processed > 0;
          --processed) {
