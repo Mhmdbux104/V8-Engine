@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a249e5e_cbc64134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-11-17T14:44:18Z",
+      "side": 1,
+      "message": "Ping. I just simplify the implementation so now we don\u0027t need to change the for-in feedback. Could you please take a look?",
+      "revId": "0e560c7459c74f47142cb87daea77fce0dab9a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
