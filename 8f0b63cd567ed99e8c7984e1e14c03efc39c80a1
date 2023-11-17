@@ -16,6 +16,23 @@
       "message": "Ping :)",
       "revId": "8f0b63cd567ed99e8c7984e1e14c03efc39c80a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03015316_2a8b4926",
+        "filename": "src/heap/read-only-promotion.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-11-17T08:59:02Z",
+      "side": 1,
+      "message": "I had a hard time understanding this comment. What about something like:\n\nAfter moving a source object to a new destination, overwrite the source memory with a filler. This is needed for moved objects that are verified by the heap verifier to have a 1-1 relation with some other object (e.g., objects related to trusted space). The verifier won\u0027t compute liveness and instead just iterates linearly over pages. Without this change the verifier would fail on this now-dead object.",
+      "revId": "8f0b63cd567ed99e8c7984e1e14c03efc39c80a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
