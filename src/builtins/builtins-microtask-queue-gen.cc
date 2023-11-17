@@ -603,5 +603,21 @@ TF_BUILTIN(RunMicrotasks, MicrotaskQueueBuiltinsAssembler) {
   }
 }
 
+TF_BUILTIN(GetContinuationPreservedEmbedderData,
+           MicrotaskQueueBuiltinsAssembler) {
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  Return(GetContinuationPreservedEmbedderData());
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+}
+
+TF_BUILTIN(SetContinuationPreservedEmbedderData,
+           MicrotaskQueueBuiltinsAssembler) {
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  TNode<Object> value = Parameter<Object>(Descriptor::kArgument);
+  SetContinuationPreservedEmbedderData(value);
+  Return(UndefinedConstant());
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+}
+
 }  // namespace internal
 }  // namespace v8
