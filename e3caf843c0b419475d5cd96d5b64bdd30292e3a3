@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e95eabe_ede3740f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3414,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-17T14:47:10Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "ac5d0bb3_b5d7cda0",
+      "revId": "e3caf843c0b419475d5cd96d5b64bdd30292e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63480623_b112bd56",
@@ -92,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27394ac8_b651b8c5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3074,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-17T14:47:10Z",
+      "side": 1,
+      "message": "Ah nice, thanks!",
+      "parentUuid": "63480623_b112bd56",
+      "range": {
+        "startLine": 3074,
+        "startChar": 21,
+        "endLine": 3074,
+        "endChar": 48
+      },
+      "revId": "e3caf843c0b419475d5cd96d5b64bdd30292e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd7dd61c_52dc9ba9",
@@ -105,6 +147,30 @@
       "writtenOn": "2023-11-17T11:54:25Z",
       "side": 1,
       "message": "Here and below: maybe `isolate_for_sandbox` to make it clear how it\u0027s used?",
+      "range": {
+        "startLine": 352,
+        "startChar": 47,
+        "endLine": 352,
+        "endChar": 54
+      },
+      "revId": "e3caf843c0b419475d5cd96d5b64bdd30292e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87dc7fd2_fc5efe27",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-17T14:47:10Z",
+      "side": 1,
+      "message": "Changed it now. We might want to come up with a more coherent way though, sometimes we call it `isolate_for_sandbox`, sometimes just `isolate`. Maybe we could introduce a new `IsolateForSandbox` wrapper class similar to `LocalIsolate` or so that is implicitly constructable from both a `LocalIsolate` and an `Isolate`. I\u0027ll think about it a bit more.",
+      "parentUuid": "fd7dd61c_52dc9ba9",
       "range": {
         "startLine": 352,
         "startChar": 47,
