@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3a459f_7a25da8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-17T12:03:14Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "b4a2662693abdb2ac430b9d70e8d2314c03c22d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13a8229_8f02d7be",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2543,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-17T12:03:14Z",
+      "side": 1,
+      "message": "Maybe `static_assert(!kCodeObjectLiveInTrustedSpace);` too?",
+      "revId": "b4a2662693abdb2ac430b9d70e8d2314c03c22d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
