@@ -81,6 +81,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   Register Parameter(int parameter_index) const;
   Register Receiver() const;
 
+  void SetCurrentForInState(Variable* each, Register enum_index,
+                            Register cache_type);
+  void ResetCurrentForInState(Variable* each);
+
   // Constant loads to accumulator.
   BytecodeArrayBuilder& LoadConstantPoolEntry(size_t entry);
   BytecodeArrayBuilder& LoadLiteral(Tagged<Smi> value);
@@ -139,6 +143,13 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
 
   // Keyed load property. The key should be in the accumulator.
   BytecodeArrayBuilder& LoadKeyedProperty(Register object, int feedback_slot);
+  BytecodeArrayBuilder& MaybeLoadEnumeratedKeyedProperty(Register object,
+                                                         int feedback_slot);
+
+  BytecodeArrayBuilder& LoadEnumeratedKeyedProperty(Register object,
+                                                    Register enum_index,
+                                                    Register cache_type,
+                                                    int feedback_slot);
 
   // Named load property of the @@iterator symbol.
   BytecodeArrayBuilder& LoadIteratorProperty(Register object,
@@ -567,6 +578,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   uint32_t GetOutputRegisterOperand(Register reg);
   uint32_t GetInputRegisterListOperand(RegisterList reg_list);
   uint32_t GetOutputRegisterListOperand(RegisterList reg_list);
+  Register GetForInEachRegisterFromAccumulator();
 
   // Outputs raw register transfer bytecodes without going through the register
   // optimizer.
@@ -661,6 +673,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeRegisterOptimizer* register_optimizer_;
   BytecodeSourceInfo latest_source_info_;
   BytecodeSourceInfo deferred_source_info_;
+  // Record (each, <enum_index, cache_type>) pair of for-in statements.
+  SmallZoneMap<Register, std::pair<Register, Register>, 8> for_in_states_;
 };
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(
