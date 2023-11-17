@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e440e1fa_dd741b2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-17T11:59:49Z",
+      "side": 1,
+      "message": "This could be a separate change if you want.",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "1121511bf18cafe3838afd0334cf0ecfd611b32f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b453e9_57637d16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-17T11:59:49Z",
+      "side": 1,
+      "message": "This could also be a separate change on its own if you want.",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "1121511bf18cafe3838afd0334cf0ecfd611b32f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da8ee34_357fd6b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-17T11:59:49Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "1121511bf18cafe3838afd0334cf0ecfd611b32f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db85221_c5dfcd74",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-17T11:59:49Z",
+      "side": 1,
+      "message": "This could be landed separately and is in line with other recent changes: Flush caches on memory reducing GCs.",
+      "range": {
+        "startLine": 1149,
+        "startChar": 6,
+        "endLine": 1149,
+        "endChar": 14
+      },
+      "revId": "1121511bf18cafe3838afd0334cf0ecfd611b32f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
