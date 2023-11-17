@@ -87,7 +87,7 @@ class GraphVisitor {
         blocks_needing_variables_(phase_zone),
         old_opindex_to_variables(input_graph.op_id_count(), phase_zone,
                                  &input_graph) {
-    output_graph_.Reset();
+    //output_graph_.Reset();
   }
 
   // `trace_reduction` is a template parameter to avoid paying for tracing at
@@ -407,7 +407,7 @@ class GraphVisitor {
     const Operation& last_op = input_block->LastOperation(input_graph());
     if (auto* final_goto = last_op.TryCast<GotoOp>()) {
       if (final_goto->destination->IsLoop()) {
-        if (input_block->index() > final_goto->destination->index()) {
+        if (input_block != final_goto->destination->GetDominator()) {
           assembler().FinalizeLoop(MapToNewGraph(final_goto->destination));
         } else {
           // We have a forward jump to a loop, rather than a backedge. We
@@ -439,6 +439,7 @@ class GraphVisitor {
         assembler().output_graph().next_operation_index();
     USE(first_output_index);
     const Operation& op = input_graph().Get(index);
+    DCHECK_IMPLIES(op.IsBlockTerminator(), !op.saturated_use_count.IsZero());
     if constexpr (trace_reduction) TraceReductionStart(index);
     if (!ShouldSkipOptimizationStep() && ShouldSkipOperation(op)) {
       if constexpr (trace_reduction) TraceOperationSkipped();
@@ -528,6 +529,10 @@ class GraphVisitor {
   // These functions take an operation from the old graph and use the assembler
   // to emit a corresponding operation in the new graph, translating inputs and
   // blocks accordingly.
+  OpIndex AssembleOutputGraphSubgraph(const SubgraphOp& op) {
+    CloneAndInlineBlock(op.subgraph_start);
+    return OpIndex::Invalid();
+  }
   V8_INLINE OpIndex AssembleOutputGraphGoto(const GotoOp& op) {
     Block* destination = MapToNewGraph(op.destination);
     if (op.is_backedge) {
@@ -673,7 +678,7 @@ class GraphVisitor {
   }
   OpIndex AssembleOutputGraphCall(const CallOp& op) {
     OpIndex callee = MapToNewGraph(op.callee());
-    OpIndex frame_state = MapToNewGraphIfValid(op.frame_state());
+    OptionalOpIndex frame_state = MapToNewGraph(op.frame_state());
     auto arguments = MapToNewGraph<16>(op.arguments());
     return assembler().ReduceCall(callee, frame_state,
                                   base::VectorOf(arguments), op.descriptor,
@@ -936,6 +941,10 @@ class GraphVisitor {
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+  OpIndex AssembleOutputGraphNop(const NopOp& op) {
+    DCHECK(op.saturated_use_count.IsZero());
+    return OpIndex::Invalid();
+  }
   OpIndex AssembleOutputGraphTuple(const TupleOp& op) {
     return assembler().ReduceTuple(
         base::VectorOf(MapToNewGraph<4>(op.inputs())));
