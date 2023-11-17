@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2d000c_f37525c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-17T09:26:11Z",
+      "side": 1,
+      "message": "Hi, could you take a look please?",
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354160d4_19c7524e",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-17T09:26:11Z",
+      "side": 1,
+      "message": "Probably it should rather have a dataview specific name, right?",
+      "range": {
+        "startLine": 671,
+        "startChar": 19,
+        "endLine": 671,
+        "endChar": 43
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1a33a8_17889b56",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-17T09:26:11Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 28
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
