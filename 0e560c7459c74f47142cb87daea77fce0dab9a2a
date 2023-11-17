@@ -16,6 +16,24 @@
       "message": "Ping. I just simplify the implementation so now we don\u0027t need to change the for-in feedback. Could you please take a look?",
       "revId": "0e560c7459c74f47142cb87daea77fce0dab9a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b330b8_3210b5ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-17T14:47:48Z",
+      "side": 1,
+      "message": "Sure! Could you give me a quick summary of the simplification to help review?",
+      "parentUuid": "8a249e5e_cbc64134",
+      "revId": "0e560c7459c74f47142cb87daea77fce0dab9a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
