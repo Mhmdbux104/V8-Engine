@@ -647,6 +647,8 @@ constexpr static bool BuiltinMayDeopt(Builtin id) {
     case Builtin::kBaselineOutOfLinePrologue:
     case Builtin::kIncBlockCounter:
     case Builtin::kToObject:
+    case Builtin::kStoreScriptContextSlotBaseline:
+    case Builtin::kStoreCurrentScriptContextSlotBaseline:
     // This one explicitly skips the construct if the debugger is enabled.
     case Builtin::kFindNonDefaultConstructorOrConstruct:
       return false;
@@ -810,6 +812,29 @@ void BaselineCompiler::VisitStaCurrentContextSlot() {
   __ LoadContext(context);
   __ StoreTaggedFieldWithWriteBarrier(
       context, Context::OffsetOfElementAt(Index(0)), value);
+}
+
+// FIXME: add tests where we invalidate within a function.
+void BaselineCompiler::VisitStaScriptContextSlot() {
+  Register value = WriteBarrierDescriptor::ValueRegister();
+  Register context = WriteBarrierDescriptor::ObjectRegister();
+  // FIXME: this fails???
+  DCHECK(!AreAliased(value, context, kInterpreterAccumulatorRegister));
+  __ Move(value, kInterpreterAccumulatorRegister);
+  LoadRegister(context, 0);
+  SaveAccumulatorScope accumulator_scope(this, &basm_);
+  CallBuiltin<Builtin::kStoreScriptContextSlotBaseline>(
+      context,
+      kInterpreterAccumulatorRegister,  // value
+      IndexAsTagged(1),                 // slot
+      UintAsTagged(2));                 // depth
+}
+
+void BaselineCompiler::VisitStaCurrentScriptContextSlot() {
+  SaveAccumulatorScope accumulator_scope(this, &basm_);
+  CallBuiltin<Builtin::kStoreCurrentScriptContextSlotBaseline>(
+      kInterpreterAccumulatorRegister,  // value
+      IndexAsTagged(0));                // slot
 }
 
 void BaselineCompiler::VisitLdaLookupSlot() {

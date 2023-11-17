@@ -45,6 +45,7 @@ enum InstanceType : uint16_t;
   V(InstructionStream)                  \
   V(CallSiteInfo)                       \
   V(Code)                               \
+  V(ConstTrackingLetCell)               \
   V(DataHandler)                        \
   V(DebugInfo)                          \
   V(EmbedderDataArray)                  \
