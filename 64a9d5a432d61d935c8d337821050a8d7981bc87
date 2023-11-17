@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cea9a350_5361dce2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T11:23:22Z",
+      "side": 1,
+      "message": "Nice cleanup! I have some comments though.",
+      "revId": "64a9d5a432d61d935c8d337821050a8d7981bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b581401_8f3d7e41",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T11:23:22Z",
+      "side": 1,
+      "message": "This underscore is really surprising (and looks like a bug). You can see if fixing it is as easy as editing `data-view.tq:99`, or at least add a `TODO` to fix it later please.",
+      "range": {
+        "startLine": 311,
+        "startChar": 66,
+        "endLine": 311,
+        "endChar": 67
+      },
+      "revId": "64a9d5a432d61d935c8d337821050a8d7981bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "718ff239_f4df546c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T11:23:22Z",
+      "side": 1,
+      "message": "nit: the end result of the commit will be somewhat more pleasing if you manually break these lines after around 70 characters. (See `git log -3 37dd0f` for a recent counter-example.)",
+      "range": {
+        "startLine": 9,
+        "startChar": 73,
+        "endLine": 9,
+        "endChar": 80
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5c2d000c_f37525c5",
@@ -31,6 +54,53 @@
       "writtenOn": "2023-11-17T09:26:11Z",
       "side": 1,
       "message": "Probably it should rather have a dataview specific name, right?",
+      "range": {
+        "startLine": 671,
+        "startChar": 19,
+        "endLine": 671,
+        "endChar": 43
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "736652c9_763a4d35",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T11:23:22Z",
+      "side": 1,
+      "message": "No, a generic name is fine. In fact, we should eventually reuse this mechanism for other cases, such as the existing `ThrowToLowerCaseCalledOnNull` and `ThrowIndexOfCalledOnNull` builtins, and any future similar optimizations we might implement.",
+      "parentUuid": "354160d4_19c7524e",
+      "range": {
+        "startLine": 671,
+        "startChar": 19,
+        "endLine": 671,
+        "endChar": 43
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561a97a2_8402b138",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T11:23:22Z",
+      "side": 1,
+      "message": "Please add verification of this new field to `Isolate::CheckIsolateLayout` (grep for `kBuiltinTier0EntryTableOffset` there to see an example).",
       "range": {
         "startLine": 671,
         "startChar": 19,
@@ -83,6 +153,121 @@
         "startChar": 0,
         "endLine": 253,
         "endChar": 28
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8858cc_c5ad277c",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T11:23:22Z",
+      "side": 1,
+      "message": "Is the fact that we manually spell these out without `.prototype` here the only reason why we need the `add_prototype_str` parameter in `ToString`? If so, how about just fixing these constants? Including `.prototype` is more accurate anyway.",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 35
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab876e9c_662d8500",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T11:23:22Z",
+      "side": 1,
+      "message": "Huh, I hadn\u0027t noticed this bit before. Seems quite unnecessary, don\u0027t you think? Looks like we can get rid of it by slightly tuning `StringEndsWithMethodName(...)` in call-site-info.cc: allowing `\u0027 \u0027` in line 705 should be enough. And then we could merge these two builtins here.\n\nFine to look into that as a follow-up though; in that case please add at least a TODO `See if we can drop the useless \"[as byteLength]\"`.",
+      "range": {
+        "startLine": 315,
+        "startChar": 60,
+        "endLine": 315,
+        "endChar": 76
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5082f5d_59c85fd8",
+        "filename": "src/common/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T11:23:22Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be used anywhere.",
+      "range": {
+        "startLine": 1108,
+        "startChar": 0,
+        "endLine": 1112,
+        "endChar": 2
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0de163a_46de0cf0",
+        "filename": "src/common/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T11:23:22Z",
+      "side": 1,
+      "message": "This is definitely too much code to add to a place as global as `globals.h`, which is included in every single compilation unit. How about putting this entire block (lines 1088 through 1130) into a new header file of their own (perhaps `src/builtins/data-view-ops.h`), and including that only in the three (?) .cc files that need it?",
+      "range": {
+        "startLine": 1114,
+        "startChar": 22,
+        "endLine": 1114,
+        "endChar": 30
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd85312_623258e7",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T11:23:22Z",
+      "side": 1,
+      "message": "That\u0027s exactly what `ToString` would return, why the special case?",
+      "range": {
+        "startLine": 326,
+        "startChar": 38,
+        "endLine": 326,
+        "endChar": 69
       },
       "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
