@@ -27,6 +27,8 @@ GERRIT_HOST = 'chromium-review.googlesource.com'
 
 ROLLER_BOT_EMAIL = "v8-ci-autoroll-builder@chops-service-accounts.iam.gserviceaccount.com"
 
+VERSION_RE = re.compile(r"\d+(?:\.\d+){2,3}")
+
 
 def ExtractVersion(include_file_text):
   version = {}
@@ -44,6 +46,14 @@ def ExtractVersion(include_file_text):
                                  ("patch", "V8_PATCH_LEVEL")]:
       ReadAndPersist(var_name, def_name)
   return version
+
+
+def normalize_version(version):
+  """Returns an int tuple of the version with exactly 4 positions."""
+  version = tuple(version.split('.'))
+  assert 0 < len(version) <= 4
+  version = tuple(int(c) for c in version)
+  return (version + (0, ) * 3)[:4]
 
 
 def main():
@@ -195,6 +205,7 @@ def main():
   print("Submitting...")
   cherry_pick = gerrit_util.SubmitChange(GERRIT_HOST, cherry_pick_id)
   assert cherry_pick['status'] == 'MERGED'
+  url_escaped_project = urllib.parse.quote_plus(cherry_pick["project"])
 
   cherry_pick_commit = gerrit_util.GetChangeCommit(GERRIT_HOST, cherry_pick_id,
                                                    'current')
@@ -202,8 +213,51 @@ def main():
 
   print("Setting %s tag..." % version_string)
   gerrit_util.CreateGerritTag(GERRIT_HOST,
-                              urllib.parse.quote_plus(cherry_pick["project"]),
+                              url_escaped_project,
                               version_string, cherry_pick_commit['commit'])
+
+  print("Waiting until it's save to reopen rolling, might take 2-3 minutes...")
+
+  waiting_start_time = time.time()
+  while True:
+    # Print the waiting time so far
+    elapsed_time = time.time() - waiting_start_time
+    print(
+        "\r - waiting time: %s" %
+        datetime.timedelta(seconds=round(elapsed_time)),
+        end="",
+        flush=True)
+
+    ref_info = gerrit_util.CallGerritApi(
+        GERRIT_HOST,
+        f'projects/{url_escaped_project}/branches/roll',
+        reqtype='GET',
+        accept_statuses=[200, 404])
+    assert ref_info['ref'] == 'refs/heads/roll'
+    revision = ref_info['revision']
+
+    commit_info = gerrit_util.CallGerritApi(
+        GERRIT_HOST,
+        f'projects/{url_escaped_project}/commits/{revision}/in',
+        reqtype='GET',
+        accept_statuses=[200, 404])
+
+    version_tags = [
+        tag for tag in commit_info['tags'] if VERSION_RE.match(tag)]
+
+    assert len(version_tags) == 1, f'Need exactly one tag: {version_tags}'
+    roll_version = normalize_version(version_tags[0])
+    next_version = normalize_version(version_string)
+    current_version = next_version[:3] + (next_version[3] - 1,)
+
+    if roll_version == next_version or roll_version < current_version:
+      # New line after progress printing.
+      print("")
+      break
+
+    time.sleep(5)
+
+  print("It's safe now to reopen the auto roller.")
 
   print("Waiting for PGO profile tag (%s-pgo), this can take 15-20 minutes..." %
         version_string)
@@ -220,8 +274,7 @@ def main():
 
     pgo_tag = gerrit_util.CallGerritApi(
         GERRIT_HOST,
-        'projects/%s/tags/%s-pgo' %
-        (urllib.parse.quote_plus(cherry_pick["project"]), version_string),
+        f'projects/{url_escaped_project}/tags/{version_string}-pgo',
         reqtype='GET',
         accept_statuses=[200, 404])
     if pgo_tag is not None:
