@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e475c3_c2e324c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-17T10:40:12Z",
+      "side": 1,
+      "message": "Please wrap the comment to 72 chars.",
+      "revId": "c2ccfa44c17c55f65e3c71f7289284a321c4cb7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42f9b36_0490096d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-17T10:40:12Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "c2ccfa44c17c55f65e3c71f7289284a321c4cb7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfbde08_d3e7ed2c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-17T10:40:12Z",
+      "side": 1,
+      "message": "Suggestion: with `TNode\u003cT\u003e Select(TNode\u003cBoolT\u003e condition,` the code might look a bit nicer.",
+      "revId": "c2ccfa44c17c55f65e3c71f7289284a321c4cb7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc553702_e102b574",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-17T10:40:12Z",
+      "side": 1,
+      "message": "`jmp(\u0026done, Label::kNear);`",
+      "revId": "c2ccfa44c17c55f65e3c71f7289284a321c4cb7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
