@@ -160,6 +160,16 @@ TypeHint BytecodeRegisterOptimizer::GetTypeHint(Register reg) {
   return info->type_hint();
 }
 
+void BytecodeRegisterOptimizer::SetTypeHint(Register reg, TypeHint hint) {
+  RegisterInfo* info = GetRegisterInfo(reg);
+  info->set_type_hint(hint);
+}
+
+void BytecodeRegisterOptimizer::ResetTypeHint(Register reg) {
+  RegisterInfo* info = GetRegisterInfo(reg);
+  info->set_type_hint(TypeHint::kAny);
+}
+
 void BytecodeRegisterOptimizer::SetTypeHintForAccumulator(TypeHint hint) {
   DCHECK(BytecodeGenerator::IsSameOrSubTypeHint(accumulator_info_->type_hint(),
                                                 hint));
@@ -362,7 +372,7 @@ void BytecodeRegisterOptimizer::Flush() {
         equivalent->set_needs_flush(false);
       }
     } else {
-      // Equivalernce class containing only unallocated registers.
+      // Equivalence class containing only unallocated registers.
       DCHECK_NULL(reg_info->GetAllocatedEquivalent());
       reg_info->MoveToNewEquivalenceSet(NextEquivalenceId(), false);
     }
@@ -436,6 +446,18 @@ void BytecodeRegisterOptimizer::AddToEquivalenceSet(
   // Equivalence class is now of size >= 2, so we make sure it will be flushed.
   PushToRegistersNeedingFlush(non_set_member);
   non_set_member->AddToEquivalenceSetOf(set_member);
+}
+
+Register BytecodeRegisterOptimizer::GetForInEachRegisterFromAccumulator() {
+  DCHECK(v8_flags.enable_enumerated_keyed_access_bytecode);
+  RegisterInfo* visitor = accumulator_info_->GetEquivalent();
+  while (visitor != accumulator_info_) {
+    if (visitor->type_hint() == TypeHint::kForInEachVariable) {
+      return visitor->register_value();
+    }
+    visitor = visitor->GetEquivalent();
+  }
+  return Register::invalid_value();
 }
 
 void BytecodeRegisterOptimizer::RegisterTransfer(RegisterInfo* input_info,
