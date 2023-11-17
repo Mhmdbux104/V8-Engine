@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35712320_3c236f05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T15:01:45Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "b864a1d449e34e25943d30f4d316a0dcbb6b3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed364c28_25f6f701",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-11-17T13:41:43Z",
       "side": 1,
       "message": "I hope this is the right one.",
+      "range": {
+        "startLine": 1144,
+        "startChar": 0,
+        "endLine": 1144,
+        "endChar": 9
+      },
+      "revId": "b864a1d449e34e25943d30f4d316a0dcbb6b3927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6abc79_12b38504",
+        "filename": "BUILD.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-17T15:01:45Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "ed364c28_25f6f701",
       "range": {
         "startLine": 1144,
         "startChar": 0,
