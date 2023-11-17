@@ -12,6 +12,8 @@ import time
 import datetime
 import urllib.parse
 
+from contextlib import contextmanager
+
 # Add depot tools to the sys path, for gerrit_util
 sys.path.append(
     os.path.abspath(
@@ -26,6 +28,8 @@ from common_includes import VERSION_FILE
 GERRIT_HOST = 'chromium-review.googlesource.com'
 
 ROLLER_BOT_EMAIL = "v8-ci-autoroll-builder@chops-service-accounts.iam.gserviceaccount.com"
+
+VERSION_RE = re.compile(r"\d+(?:\.\d+){2,3}")
 
 
 def ExtractVersion(include_file_text):
@@ -44,6 +48,14 @@ def ExtractVersion(include_file_text):
                                  ("patch", "V8_PATCH_LEVEL")]:
       ReadAndPersist(var_name, def_name)
   return version
+
+
+def normalize_version(version):
+  """Returns an int tuple of the version with exactly 4 positions."""
+  version = tuple(version.split('.'))
+  assert 0 < len(version) <= 4
+  version = tuple(int(c) for c in version)
+  return (version + (0, ) * 3)[:4]
 
 
 def main():
@@ -205,37 +217,65 @@ def main():
                               urllib.parse.quote_plus(cherry_pick["project"]),
                               version_string, cherry_pick_commit['commit'])
 
-  print("Waiting for PGO profile tag (%s-pgo), this can take 15-20 minutes..." %
-        version_string)
-  pgo_tag = None
-  waiting_start_time = time.time()
-  while True:
-    # Print the waiting time so far
-    elapsed_time = time.time() - waiting_start_time
-    print(
-        "\r - waiting time: %s" %
-        datetime.timedelta(seconds=round(elapsed_time)),
-        end="",
-        flush=True)
-
-    pgo_tag = gerrit_util.CallGerritApi(
+  def gerrit_project_get(url)
+    project = urllib.parse.quote_plus(cherry_pick["project"])
+    return gerrit_util.CallGerritApi(
         GERRIT_HOST,
-        'projects/%s/tags/%s-pgo' %
-        (urllib.parse.quote_plus(cherry_pick["project"]), version_string),
+        f'projects/{project}/{url}',
         reqtype='GET',
         accept_statuses=[200, 404])
-    if pgo_tag is not None:
-      # New line after progress printing.
-      print("")
-      break
 
-    time.sleep(5)
+  @contextmanager
+  def repeat(fun):
+    waiting_start_time = time.time()
+    while True:
+      # Print the waiting time so far
+      elapsed_time = time.time() - waiting_start_time
+      elapsed_time = datetime.timedelta(seconds=round(elapsed_time))
+      print(f"\r - waiting time: {elapsed_time}", end="", flush=True)
+      if fun():
+        # New line after progress printing.
+        print("")
+        break
 
-  if pgo_tag['revision'] != cherry_pick_commit['commit']:
-    logging.fatal("PGO tagged revision %s does not match tagged cherry-pick %s",
-                  pgo_tag['revision'], cherry_pick_commit['commit'])
-    return 1
+      time.sleep(5)
 
+  def is_safe_to_open_roller():
+    ref_info = gerrit_project_get('branches/roll')
+    assert ref_info['ref'] == 'refs/heads/roll'
+    revision = ref_info['revision']
+
+    commit_info = gerrit_project_get(f'commits/{revision}/in')
+    version_tags = [
+        tag for tag in commit_info['tags'] if VERSION_RE.match(tag)]
+
+    assert len(version_tags) == 1, f'Need exactly one tag: {version_tags}'
+    roll_version = normalize_version(version_tags[0])
+    next_version = normalize_version(version_string)
+    current_version = next_version[:3] + (next_version[3] - 1,)
+
+    return roll_version == next_version or roll_version < current_version
+
+  print("Waiting until it's save to reopen rolling, might take 2-3 minutes...")
+  repeate_until_true(is_safe_to_open_roller)
+  print("It's safe now to reopen the auto roller.\n")
+
+  def is_pgo_tag_created():
+    pgo_tag = gerrit_util.CallGerritApi(
+        GERRIT_HOST,
+        f'projects/{url_escaped_project}/tags/{version_string}-pgo',
+        reqtype='GET',
+        accept_statuses=[200, 404])
+    if pgo_tag:
+      assert pgo_tag['revision'] == cherry_pick_commit['commit'], (
+          f"PGO tagged revision {pgo_tag['revision']} does not match tagged "
+          f"cherry-pick {cherry_pick_commit['commit']}"
+      )
+    return pgo_tag is not None
+
+  print("Waiting for PGO profile tag (%s-pgo), this can take 15-20 minutes..." %
+        version_string)
+  repeate_until_true(is_pgo_tag_created)
   print("Done.")
 
 
