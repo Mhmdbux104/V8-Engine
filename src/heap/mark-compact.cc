@@ -2172,7 +2172,11 @@ void MarkCompactCollector::PerformWrapperTracing() {
 
 namespace {
 
+#if defined(V8_OS_MACOS) && defined(V8_TARGET_ARCH_ARM64)
+constexpr size_t kDeadlineCheckInterval = 512u;
+#else
 constexpr size_t kDeadlineCheckInterval = 128u;
+#endif
 
 }  // namespace
 
