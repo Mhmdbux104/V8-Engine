@@ -4038,6 +4038,13 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
           function->set_code(*compilation_info->code());
         }
       }
+      if (function->shared()->profile_tiering_state() ==
+          ProfileTieringState::kProfileStarted) {
+        function->shared()->set_deoptimized(false);
+        function->feedback_vector()->Serialize(
+            isolate, function, compilation_info->inlined_functions(), true,
+            compilation_info->code()->instruction_size());
+      }
       return;
     }
   }
@@ -4095,6 +4102,14 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     RecordMaglevFunctionCompilation(isolate, function,
                                     Handle<AbstractCode>::cast(code));
     job->RecordCompilationStats(isolate);
+    if (function->shared()->profile_tiering_state() ==
+        ProfileTieringState::kProfileStarted) {
+      function->shared()->set_deoptimized(false);
+      OptimizedCompilationInfo::InlinedFunctionList inlined_functions;
+      function->feedback_vector()->Serialize(isolate, function,
+                                             inlined_functions, false,
+                                             code->instruction_size());
+    }
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),
         job->execute_in_ms(), job->finalize_in_ms());

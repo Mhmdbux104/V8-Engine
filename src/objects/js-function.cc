@@ -608,6 +608,8 @@ void JSFunction::InitializeFeedbackCell(
     Handle<JSFunction> function, IsCompiledScope* is_compiled_scope,
     bool reset_budget_for_feedback_allocation) {
   Isolate* const isolate = function->GetIsolate();
+  Handle<SharedFunctionInfo> shared =
+      Handle<SharedFunctionInfo>(function->shared(), isolate);
 #if V8_ENABLE_WEBASSEMBLY
   // The following checks ensure that the feedback vectors are compatible with
   // the feedback metadata. For Asm / Wasm functions we never allocate / use
@@ -624,18 +626,29 @@ void JSFunction::InitializeFeedbackCell(
   }
 
   if (function->has_closure_feedback_cell_array()) {
-    CHECK_EQ(
-        function->closure_feedback_cell_array()->length(),
-        function->shared()->feedback_metadata()->create_closure_slot_count());
+    CHECK_EQ(function->closure_feedback_cell_array()->length(),
+             shared->feedback_metadata()->create_closure_slot_count());
   }
 
+  if (shared->profile_tiering_state() != ProfileTieringState::kNone) {
+    shared->set_profile_tiering_state(
+        ProfileTieringState::kProfileGuideTiering);
+  } else {
+    shared->set_profile_tiering_state(ProfileTieringState::kProfileStarted);
+  }
+  bool early_optimization = false;
+  if (shared->profile_tiering_state() ==
+          ProfileTieringState::kProfileGuideTiering &&
+      shared->serializable()) {
+    early_optimization = true;
+  }
   const bool needs_feedback_vector =
       !v8_flags.lazy_feedback_allocation || v8_flags.always_turbofan ||
       // We also need a feedback vector for certain log events, collecting type
       // profile and more precise code coverage.
       v8_flags.log_function_events ||
       !isolate->is_best_effort_code_coverage() ||
-      function->shared()->sparkplug_compiled();
+      function->shared()->sparkplug_compiled() || early_optimization;
 
   if (needs_feedback_vector) {
     CreateAndAttachFeedbackVector(isolate, function, is_compiled_scope);
@@ -658,6 +671,9 @@ void JSFunction::InitializeFeedbackCell(
     }
   }
 #endif  // V8_ENABLE_SPARKPLUG
+  if (early_optimization) {
+    function->feedback_vector()->Deserialize(isolate, function);
+  }
 }
 
 namespace {

@@ -50,6 +50,9 @@ void SharedFunctionInfo::Init(ReadOnlyRoots ro_roots, int unique_id) {
   set_raw_outer_scope_info_or_feedback_metadata(ro_roots.the_hole_value(),
                                                 SKIP_WRITE_BARRIER);
   set_script(ro_roots.undefined_value(), kReleaseStore, SKIP_WRITE_BARRIER);
+  set_feedback_data(ro_roots.undefined_value(), kReleaseStore,
+                    SKIP_WRITE_BARRIER);
+  set_feedback_data(ro_roots.empty_string(), kReleaseStore, SKIP_WRITE_BARRIER);
   set_function_literal_id(kFunctionLiteralIdInvalid);
   set_unique_id(unique_id);
 
@@ -766,6 +769,14 @@ void SharedFunctionInfo::UpdateFromFunctionLiteralForLiveEdit(
   }
   SetFunctionTokenPosition(lit->function_token_position(),
                            lit->start_position());
+}
+
+ProfileTieringState SharedFunctionInfo::profile_tiering_state() {
+  return ProfileTieringStateBits::decode(flags2());
+}
+
+void SharedFunctionInfo::set_profile_tiering_state(ProfileTieringState state) {
+  set_flags2(ProfileTieringStateBits::update(flags2(), state));
 }
 
 // static

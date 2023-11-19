@@ -2184,6 +2184,13 @@ inline std::ostream& operator<<(std::ostream& os, TieringState marker) {
 
 #undef TIERING_STATE_LIST
 
+enum class ProfileTieringState : int32_t {
+  kNone,
+  kProfileStarted,
+  kProfileRestarted,
+  kProfileGuideTiering,
+};
+
 enum class SpeculationMode { kAllowSpeculation, kDisallowSpeculation };
 enum class CallFeedbackContent { kTarget, kReceiver };
 
