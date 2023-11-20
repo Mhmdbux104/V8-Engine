@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this function emit the code comment then?",
       "revId": "5601ea256b4b3a4fd0772adfd8b028bad5225e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90a2d37_1d25643c",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-11-20T13:31:55Z",
+      "side": 1,
+      "message": "Seems like code comment was never part of our codebase under CallCFunction, i\u0027ll add them to both ppc and s390 in a separate CL. Thanks for reviewing.",
+      "parentUuid": "de951a85_9ab732e3",
+      "revId": "5601ea256b4b3a4fd0772adfd8b028bad5225e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
