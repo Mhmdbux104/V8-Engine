@@ -83,7 +83,7 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
   Tagged<Code> code = Tagged<Code>::cast(
       AllocateRawWithImmortalMap(size, AllocationType::kOld, map));
   DisallowGarbageCollection no_gc;
-  code->init_self_indirect_pointer(isolate()->AsLocalIsolate());
+  code->init_self_indirect_pointer(isolate());
   code->initialize_flags(options.kind, options.is_turbofanned,
                          options.stack_slots);
   code->set_builtin_id(options.builtin);
@@ -295,7 +295,7 @@ Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
       size, AllocationType::kOld, read_only_roots().bytecode_array_map());
   DisallowGarbageCollection no_gc;
   Tagged<BytecodeArray> instance = BytecodeArray::cast(result);
-  instance->init_self_indirect_pointer(isolate()->AsLocalIsolate());
+  instance->init_self_indirect_pointer(isolate());
   instance->set_length(length);
   instance->set_frame_size(frame_size);
   instance->set_parameter_count(parameter_count);
