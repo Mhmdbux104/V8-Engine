@@ -295,8 +295,7 @@ transitioning macro NewJSPromise(
 }
 
 macro NewPromiseReaction(
-    implicit context: Context)(_handlerContext: Context,
-    next: Zero|PromiseReaction,
+    implicit context: Context)(next: Zero|PromiseReaction,
     promiseOrCapability: JSPromise|PromiseCapability|Undefined,
     fulfillHandler: Callable|Undefined,
     rejectHandler: Callable|Undefined): PromiseReaction {
