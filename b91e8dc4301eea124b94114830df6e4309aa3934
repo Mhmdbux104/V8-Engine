@@ -253,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847f6ec3_bf029dbf",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-20T09:31:06Z",
+      "side": 1,
+      "message": "Resolved in the [follow-up CL](https://crrev.com/c/5040515/6).",
+      "parentUuid": "be449663_0040a11f",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 35
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab876e9c_662d8500",
@@ -290,6 +314,30 @@
       "side": 1,
       "message": "I added a TODO, will do it in a follow-up change.\n\nLeaving this comment open.",
       "parentUuid": "ab876e9c_662d8500",
+      "range": {
+        "startLine": 315,
+        "startChar": 60,
+        "endLine": 315,
+        "endChar": 76
+      },
+      "revId": "b91e8dc4301eea124b94114830df6e4309aa3934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc74c2aa_a7af5ac6",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-20T09:31:06Z",
+      "side": 1,
+      "message": "Resolved in the [follow-up CL](https://crrev.com/c/5040515/6).",
+      "parentUuid": "1dab9a32_de193a1d",
       "range": {
         "startLine": 315,
         "startChar": 60,
