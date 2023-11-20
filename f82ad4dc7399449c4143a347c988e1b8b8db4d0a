@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9933ce_cb6dc70b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "Thanks for your comments!",
+      "parentUuid": "61c07e1a_3b4d2d9b",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84428778_6445a480",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-16T09:49:09Z",
       "side": 1,
       "message": "nit: only needed inside the if.",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50477058_c90e9a55",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "Line 614 also uses shared.",
+      "parentUuid": "84428778_6445a480",
       "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c943e8c_227a0fac",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ab7472_03cd4e1b",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8197eca6_1a097cfc",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-11-16T09:49:09Z",
       "side": 1,
       "message": "can\u0027t we remove this now with the above check?",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0e6106_31ac391d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "No.\nEarly optimizing (less feedback collection) may introduce and increase two kinds of side effect.\n1. With the maximum inline bytecode size threshold v8_flags.max_inlined_bytecode_size_cumulative (920), less call frequency callees are inlined, more call frequency callees are not inlined. e.g.\n```\nfunction caller(i) {\n  if (i \u003c 40) callee_a();\n  else if (i \u003c 10000) callee_b();\n}\nfor (let i \u003d 0; i \u003c 10000; i++) caller(i);\n```\nSuppose with the threshold v8_flags.max_inlined_bytecode_size_cumulative (920), only one of callee_a and callee_b can be inlined.\nIn profile phase, sufficiently feedback collection after first executing calling callee_b, call frequency of callee_b is higher than call frequency of callee_a, inline callee_b.\nIn early optimize phase, less feedback collection after first executing calling callee_b, call frequency of callee_a is higher than call frequency of callee_b, inline callee_a, but callee_b is more hot than callee_a when executing optimized code.\nIf not inlined too many functions (or bytecodes), no problem, both less call frequency and more call frequency functions are inlined. If inlined too many functions (or bytecodes), it\u0027s highly possible some callees (may be more call frequency) are not inlined with the threshold v8_flags.max_inlined_bytecode_size_cumulative (920).\nThe js function _evancz$elm_todomvc$Todo_Task$view of elm.js is unique instance of this kind of side effect introduced by early optimization when running Speedometer2.\nThis is actually side effect which is introduced by early optimization, not early optimize for the optimized function which inlined too many functions can decrease the side effect. \n2. Deoptimize by insufficient feedback collection inlinees, it\u0027s an existing potential problem, we don\u0027t evaluate whether the callee is stable before deciding inline the callee (btw, I guess the ``any_ic_changed`` in previous tiering framework is for this purpose). Using ShouldEarlyCompile(all callees) may decrease this kind of side effect, but the effect is limited, because it\u0027s not very accurate. e.g., when compiling caller, the last ic change of the callee doesn\u0027t exceed the threshold v8_flags.interrupt_budget_for_early_optimization, but the optimized code may be deoptimized by soon later next ic change of the callee.",
+      "parentUuid": "8197eca6_1a097cfc",
       "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0adf5f_b980c2fd",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2866dc63_22455ead",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba84d542_d7e61b9c",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-11-16T09:49:09Z",
       "side": 1,
       "message": "dito",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdd80cb_edc28971",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba84d542_d7e61b9c",
       "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5259feea_b4cb73fc",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4131,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "Unlike turbofan compilation stores inlined functions in OptimizedCompilationInfo* compilation_info() of TurbofanCompilationJob, maglev compilation doesn\u0027t stores inlined functions in compilation job. Should we add logic to make inlined functions in maglev compilation job visible? As a temporary mid tier, the possible side effects is limited.",
+      "parentUuid": "5fc08c11_75b29122",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bde0a2e8_8836b4f6",
@@ -133,6 +259,24 @@
       "writtenOn": "2023-11-16T09:49:09Z",
       "side": 1,
       "message": "see comment about moving this logic into a separate function.",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99d9d78_bc902856",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4132,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde0a2e8_8836b4f6",
       "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10888e0_872ece21",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf2b119d_7c2cfce4",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c45017d_e11f0cbb",
@@ -167,6 +329,24 @@
       "writtenOn": "2023-11-16T09:49:09Z",
       "side": 1,
       "message": "this is actually not correct given the increments in native code. they will overflow into the interrupt budget. see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/x64/builtins-x64.cc;l\u003d1105?q\u003dbuiltins-x64.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F using `incl` and many other places (grep for kInvocationCount).\n\nAlso I think we want 32 bits for invocation count...",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d470cfa_53c3a530",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "I removed modification of invocation_count.",
+      "parentUuid": "4c45017d_e11f0cbb",
       "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3931e129_db20b7e4",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "Thanks for suggesting ``placeholder0``! I grabbed these bits.\nI think execution time is not suitable, I used invocation_count_before_stable for less bits and lower granularity, like the invocation count for calculating initial interrupt budget, it\u0027s not real invocation count, what do you think?",
+      "parentUuid": "47507774_d1154c16",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de3565aa_3506c60c",
@@ -201,6 +399,24 @@
       "writtenOn": "2023-11-16T09:49:09Z",
       "side": 1,
       "message": "can you add this also to `Deoptimizer::DeoptimizeFunction`",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97806ceb_192c43ec",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T06:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3565aa_3506c60c",
       "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
