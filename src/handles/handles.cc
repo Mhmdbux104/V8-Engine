@@ -38,8 +38,11 @@ ASSERT_TRIVIALLY_COPYABLE(MaybeHandle<Object>);
 
 #ifdef V8_ENABLE_DIRECT_HANDLE
 
+// In debug builds, direct handles are not trivially copyable.
+#ifndef DEBUG
 ASSERT_TRIVIALLY_COPYABLE(DirectHandle<Object>);
 ASSERT_TRIVIALLY_COPYABLE(MaybeDirectHandle<Object>);
+#endif
 
 #endif  // V8_ENABLE_DIRECT_HANDLE
 

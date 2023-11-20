@@ -751,6 +751,7 @@ void DisposeTracedReference(internal::Address* location) {
   TracedHandles::Destroy(location);
 }
 
+#ifdef DEBUG
 // static
 void v8::internal::HandleHelper::VerifyOnStack(const void* ptr) {
   DCHECK_LE(v8::base::Stack::GetCurrentStackPosition(), ptr);
@@ -763,6 +764,7 @@ void v8::internal::HandleHelper::VerifyOnMainThread() {
   // LocalHeap::Current is not set in that case.
   DCHECK_NULL(LocalHeap::Current());
 }
+#endif  // DEBUG
 
 #if V8_STATIC_ROOTS_BOOL
 

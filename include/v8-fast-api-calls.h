@@ -437,6 +437,11 @@ struct FastApiCallbackOptions;
 // Provided for testing.
 struct AnyCType {
   AnyCType() : int64_value(0) {}
+#if 1  // !!! def V8_ENABLE_LOCAL_OFF_STACK_CHECK
+  // In this case, Local<T> is not trivially constructible and the implicit
+  // copy constructor for the union is deleted.
+  AnyCType(const AnyCType& other) : int64_value(other.int64_value) {}
+#endif
 
   union {
     bool bool_value;
