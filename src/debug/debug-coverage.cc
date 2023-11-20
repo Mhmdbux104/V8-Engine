@@ -4,6 +4,8 @@
 
 #include "src/debug/debug-coverage.h"
 
+#include <regex>
+
 #include "src/ast/ast-source-ranges.h"
 #include "src/base/hashmap.h"
 #include "src/common/assert-scope.h"
@@ -12,6 +14,7 @@
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
+#include "src/flags/flags.h"
 #include "src/objects/objects.h"
 
 namespace v8 {
@@ -639,6 +642,18 @@ std::unique_ptr<Coverage> Coverage::Collect(
   }
 
   for (Handle<Script> script : scripts) {
+    // Validate if the script should be included in the coverage report or not.
+    if (IsString(script->name()) &&
+        V8_LIKELY(v8_flags.coverage_file_filter[0] != '*' &&
+                  v8_flags.coverage_file_filter[1] != '\0')) {
+      bool match =
+          std::regex_search(String::cast(script->name())->ToCString().get(),
+                            std::regex(v8_flags.coverage_file_filter.value()));
+      // Skip the script in the report if it does not match the filter.
+      if (!match) {
+        continue;
+      }
+    }
     // Create and add new script data.
     result->emplace_back(script);
     std::vector<CoverageFunction>* functions = &result->back().functions;
