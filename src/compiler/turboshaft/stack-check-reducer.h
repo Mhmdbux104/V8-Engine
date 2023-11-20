@@ -29,8 +29,10 @@ class StackCheckReducer : public Next {
       return OpIndex::Invalid();
     }
 #endif  // V8_ENABLE_WEBASSEMBLY
+    // Loads of the stack limit should not be load-eliminated. Mark them as
+    // not-canonically-accessed
     V<WordPtr> limit = __ Load(
-        __ LoadRootRegister(), LoadOp::Kind::RawAligned(),
+        __ LoadRootRegister(), LoadOp::Kind::RawAligned().NotLoadEliminable(),
         MemoryRepresentation::PointerSized(), IsolateData::jslimit_offset());
     compiler::StackCheckKind check_kind =
         origin == StackCheckOp::CheckOrigin::kFromJS
@@ -63,7 +65,11 @@ class StackCheckReducer : public Next {
                 StubCallMode::kCallWasmRuntimeStub);  // stub call mode
         const TSCallDescriptor* ts_call_descriptor = TSCallDescriptor::Create(
             call_descriptor, compiler::CanThrow::kNo, __ graph_zone());
-        __ Call(builtin, {}, ts_call_descriptor);
+        __ Call(builtin, {}, ts_call_descriptor,
+                OpEffects()
+                    .CanReadMemory()
+                    .RequiredWhenUnused()
+                    .CanCreateIdentity());
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
     }
