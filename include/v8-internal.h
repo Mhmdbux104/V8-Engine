@@ -1339,8 +1339,13 @@ class HandleHelper final {
     return lhs.ptr() == rhs.ptr();
   }
 
+#ifdef DEBUG
   static V8_EXPORT void VerifyOnStack(const void* ptr);
   static V8_EXPORT void VerifyOnMainThread();
+#else
+  V8_INLINE static void VerifyOnStack(const void* ptr) {}
+  V8_INLINE static void VerifyOnMainThread() {}
+#endif
 };
 
 }  // namespace internal
