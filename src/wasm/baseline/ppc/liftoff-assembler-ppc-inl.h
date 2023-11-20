@@ -2661,18 +2661,67 @@ void LiftoffAssembler::CallCWithStackBuffer(
 
 void LiftoffAssembler::CallC(const std::initializer_list<VarState> args,
                              ExternalReference ext_ref) {
-  DCHECK_LE(args.size(), arraysize(kCArgRegs));
-  const Register* next_arg_reg = kCArgRegs;
+  // First, prepare the stack for the C call.
+  int num_args = static_cast<int>(args.size());
+  PrepareCallCFunction(num_args, r0);
+
+  // Then execute the parallel register move and also move values to parameter
+  // stack slots.
+  int reg_args = 0;
+  int stack_args = 0;
   ParallelMove parallel_move{this};
   for (const VarState& arg : args) {
-    parallel_move.LoadIntoRegister(LiftoffRegister{*next_arg_reg}, arg);
-    ++next_arg_reg;
+    if (reg_args < int{arraysize(kCArgRegs)}) {
+      parallel_move.LoadIntoRegister(LiftoffRegister{kCArgRegs[reg_args]}, arg);
+      ++reg_args;
+    } else {
+      MemOperand dst{sp, stack_args * kSystemPointerSize};
+
+      if (arg.is_reg()) {
+        switch (arg.kind()) {
+          case kI32:
+            StoreU32(arg.reg().gp(), dst, r0);
+            break;
+          case kI64:
+            StoreU64(arg.reg().gp(), dst, r0);
+            break;
+          case kF32:
+            StoreF32(arg.reg().fp(), dst, r0);
+            break;
+          case kF64:
+            StoreF64(arg.reg().fp(), dst, r0);
+            break;
+          case kS128:
+            StoreSimd128(arg.reg().fp().toSimd(), dst, r0);
+            break;
+          default:
+            UNREACHABLE();
+        }
+      } else if (arg.is_const()) {
+        if (arg.kind() == kI32) {
+          mov(ip, Operand(arg.i32_const()));
+          StoreU32(ip, dst, r0);
+        } else {
+          mov(ip, Operand(static_cast<int64_t>(arg.i32_const())));
+          StoreU64(ip, dst, r0);
+        }
+      } else if (value_kind_size(arg.kind()) == 4) {
+        MemOperand src = liftoff::GetStackSlot(arg.offset());
+        LoadU32(ip, src, r0);
+        StoreU32(ip, dst, r0);
+      } else {
+        DCHECK_EQ(8, value_kind_size(arg.kind()));
+        MemOperand src = liftoff::GetStackSlot(arg.offset());
+        LoadU64(ip, src, r0);
+        StoreU64(ip, dst, r0);
+      }
+
+      ++stack_args;
+    }
   }
   parallel_move.Execute();
 
   // Now call the C function.
-  int num_args = static_cast<int>(args.size());
-  PrepareCallCFunction(num_args, r0);
   CallCFunction(ext_ref, num_args);
 }
 
