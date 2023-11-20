@@ -23,6 +23,7 @@
 #include "src/objects/js-proxy.h"
 #include "src/objects/objects.h"
 #include "src/objects/shared-function-info.h"
+#include "src/objects/slots.h"
 #include "src/objects/source-text-module.h"
 #include "src/objects/templates.h"
 #include "src/utils/detachable-vector.h"
