@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a43ce14_1a7679dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-20T09:47:50Z",
+      "side": 1,
+      "message": "Instead of those two obviously confusing macros, can we use the `V8_OS_WIN` and `V8_HOST_ARCH_32_BIT` / `V8_HOST_ARCH_64_BIT` macros?",
+      "revId": "ca943203b29c1f8c826d461d9e134ec84c2df64e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
