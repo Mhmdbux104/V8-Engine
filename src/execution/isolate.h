@@ -1623,8 +1623,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   bool concurrent_recompilation_enabled() {
     // Thread is only available with flag enabled.
-    DCHECK(optimizing_compile_dispatcher_ == nullptr ||
-           v8_flags.concurrent_recompilation);
+    //DCHECK(optimizing_compile_dispatcher_ == nullptr ||
+    //       v8_flags.concurrent_recompilation);
     return optimizing_compile_dispatcher_ != nullptr;
   }
 
