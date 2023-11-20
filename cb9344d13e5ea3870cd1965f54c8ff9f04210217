@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "865fcab4_0706b3b3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-11-20T18:09:08Z",
+      "side": 1,
+      "message": "I tried this, with a \n```\n  cmovq(not_equal, index,\n        MemOperand(kPtrComprCageBaseRegister,\n                   StaticReadOnlyRoot::kWasmNull + WasmNull::kHeaderSize - 1));\n```\nand it does not work. If I have not done something wrong, it looks like on x64 `cmov` generates a page fault if either of its two operands is not accessible, no matter if it is the operand that will be used as result or not.\n(I don\u0027t know what happens on arm64, in this moment I cannot test on real hardware.)\nThis seems strange to me, but I checked carefully that the \u0027Z\u0027 flag changed as expected with the `shr` and in both cases I got an AV...",
+      "parentUuid": "de613232_8613646a",
+      "revId": "cb9344d13e5ea3870cd1965f54c8ff9f04210217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff93bfd1_4edd06d1",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 8
