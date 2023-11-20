@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37e2e67_f10ea6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-11-20T06:00:24Z",
+      "side": 1,
+      "message": "This is my proposal for adding filters to the coverage reporter :-) I\u0027m open to any suggestion in order to make this better",
+      "revId": "ec9bfd92b355e3eed8fc9e7b2eaf5047a85d81e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
