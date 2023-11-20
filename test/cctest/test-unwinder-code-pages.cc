@@ -296,7 +296,7 @@ TEST(Unwind_CodeObjectPCInMiddle_Success_CodePagesAPI) {
       Handle<JSFunction>::cast(v8::Utils::OpenHandle(*local_foo));
 
   // Put the current PC inside of the created code object.
-  Tagged<Code> code = foo->code();
+  Tagged<Code> code = foo->code(i_isolate);
   // We don't produce optimized code when run with --no-turbofan and
   // --no-maglev.
   if (!code->is_optimized_code()) return;
@@ -305,7 +305,7 @@ TEST(Unwind_CodeObjectPCInMiddle_Success_CodePagesAPI) {
   // instruction (which is not at the start of generated code, because the lazy
   // deopt check happens before frame setup).
   const uintptr_t offset = code->instruction_size() - 20;
-  CHECK_LT(offset, code->instruction_size());
+  CHECK_LT(offset, code->instruction_size(i_isolate));
   Address pc = code->instruction_start() + offset;
   register_state.pc = reinterpret_cast<void*>(pc);
 
