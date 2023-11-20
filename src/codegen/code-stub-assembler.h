@@ -2896,6 +2896,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsJSGlobalProxy(TNode<HeapObject> object);
   TNode<BoolT> IsJSObjectInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsJSObjectMap(TNode<Map> map);
+  TNode<BoolT> IsJSObjectPrototypeInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsJSObjectPrototypeMap(TNode<Map> map);
   TNode<BoolT> IsJSObject(TNode<HeapObject> object);
   TNode<BoolT> IsJSApiObjectInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsJSApiObjectMap(TNode<Map> map);
@@ -3614,6 +3616,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                        TVariable<HeapObject>* var_holder,
                                        TVariable<Map>* var_holder_map,
                                        TNode<Name> name, Label* if_not_found);
+  TNode<BoolT> HasInterestingPropertyAndInPrototypeChain(
+      TNode<Context> context, TNode<JSReceiver> receiver);
 
   TNode<Object> SetPropertyStrict(TNode<Context> context,
                                   TNode<Object> receiver, TNode<Object> key,

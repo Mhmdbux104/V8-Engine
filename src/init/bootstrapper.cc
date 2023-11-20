@@ -2386,6 +2386,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     SimpleInstallFunction(isolate_, isolate_->initial_object_prototype(),
                           "toLocaleString",
                           Builtin::kObjectPrototypeToLocaleString, 0, true);
+
+    // Set the interesting property bit as false for initial_object_prototype,
+    // because all its behaviour is by default, but we may set it as true by
+    // adding toString property.
+    isolate_->initial_object_prototype()
+        ->map()
+        ->set_may_have_interesting_properties(false);
   }
 
   Handle<JSObject> global(native_context()->global_object(), isolate());
@@ -6284,6 +6291,8 @@ bool Genesis::InstallABunchOfRandomThings() {
       Handle<Map> map(native_context()->sloppy_arguments_map(), isolate());
       Map::EnsureDescriptorSlack(isolate(), map, 1);
       map->AppendDescriptor(isolate(), &d);
+      // For toString method.
+      map->set_may_have_interesting_properties(true);
     }
     {
       Descriptor d = Descriptor::AccessorConstant(factory()->iterator_symbol(),
@@ -6292,6 +6301,8 @@ bool Genesis::InstallABunchOfRandomThings() {
                       isolate());
       Map::EnsureDescriptorSlack(isolate(), map, 1);
       map->AppendDescriptor(isolate(), &d);
+      // For toString method.
+      map->set_may_have_interesting_properties(true);
     }
     {
       Descriptor d = Descriptor::AccessorConstant(factory()->iterator_symbol(),
@@ -6300,6 +6311,8 @@ bool Genesis::InstallABunchOfRandomThings() {
                       isolate());
       Map::EnsureDescriptorSlack(isolate(), map, 1);
       map->AppendDescriptor(isolate(), &d);
+      // For toString method.
+      map->set_may_have_interesting_properties(true);
     }
     {
       Descriptor d = Descriptor::AccessorConstant(factory()->iterator_symbol(),
@@ -6307,6 +6320,8 @@ bool Genesis::InstallABunchOfRandomThings() {
       Handle<Map> map(native_context()->strict_arguments_map(), isolate());
       Map::EnsureDescriptorSlack(isolate(), map, 1);
       map->AppendDescriptor(isolate(), &d);
+      // For toString method.
+      map->set_may_have_interesting_properties(true);
     }
   }
   {

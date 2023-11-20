@@ -337,6 +337,15 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
         (IsJSPrimitiveWrapper(*receiver) || IsJSObjectPrototype(*receiver))) {
       Protectors::InvalidateNumberStringNotRegexpLike(isolate);
     }
+  } else if (*name == roots.toString_string()) {
+    // CreatePrivateSymbol will create a symbol object, it will fail when set
+    // interesting bit. Is a non JS receiver here meet expection?
+    // out/opt.release/d8 --test test/mjsunit/mjsunit.js
+    // test/mjsunit/harmony/private.js --random-seed=-1813633241 --nohard-abort
+    // --testing-d8-test-runner --expose-gc --allow-natives-syntax
+    if (IsJSReceiver(*receiver, isolate)) {
+      receiver->map()->set_may_have_interesting_properties(true);
+    }
   }
 }
 
