@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b1259e_91e88b9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-20T10:14:03Z",
+      "side": 1,
+      "message": "This patch used only several reserved bits of SFI to record limited profiling information. If we can add a new heap object to SFI specific for this profiling mechanism, we can further record more info (including the inline decision and even feedback vector info) during profiling phase to guide the optimizations for consequent executions. Currently, we only have some rough thoughts about it. Shall we realize it in some follow-up CLs? What do you think?",
+      "parentUuid": "cd9933ce_cb6dc70b",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84428778_6445a480",
