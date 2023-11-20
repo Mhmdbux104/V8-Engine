@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb8d811_db37fe5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-11-20T15:04:58Z",
+      "side": 1,
+      "message": "Hi Igor, this is a CL based on the solution 1 we discussed on issue, PTAL, thanks!",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bc8507_3b634661",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-11-20T15:04:58Z",
+      "side": 1,
+      "message": "I\u0027m not clear about whether a `Symbol` object pass to here meet expectation? because it seems if we call `set_may_have_interesting_properties` to a map of `Symbol` will crash.",
+      "range": {
+        "startLine": 341,
+        "startChar": 7,
+        "endLine": 341,
+        "endChar": 54
+      },
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
