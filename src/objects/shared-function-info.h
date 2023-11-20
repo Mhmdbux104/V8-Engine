@@ -349,7 +349,7 @@ class SharedFunctionInfo
   // what they are interested in. It would also mean that for code flushing,
   // we'd then only have to load the code field, but then had to check if we're
   // bytecode, baseline code, or builtin code (which is never flushed).
-  inline Tagged<Object> GetData(const Isolate* isolate_for_sandbox) const;
+  inline Tagged<Object> GetData(IsolateForSandbox isolate) const;
 
  private:
   // When the sandbox is enabled, the function's data is split across two
@@ -371,7 +371,7 @@ class SharedFunctionInfo
   // above, the trusted part would become the code field.
 #ifdef V8_ENABLE_SANDBOX
   inline Tagged<ExposedTrustedObject> trusted_function_data(
-      const Isolate* isolate_for_sandbox, AcquireLoadTag) const;
+      IsolateForSandbox isolate, AcquireLoadTag) const;
   inline void set_trusted_function_data(
       Tagged<ExposedTrustedObject> value, ReleaseStoreTag,
       WriteBarrierMode = UPDATE_WRITE_BARRIER);
@@ -412,21 +412,20 @@ class SharedFunctionInfo
   // Like set_bytecode_array but allows overwriting existing bytecode.
   inline void overwrite_bytecode_array(Tagged<BytecodeArray> bytecode);
 
-  inline Tagged<Code> InterpreterTrampoline(
-      const Isolate* isolate_for_sandbox) const;
-  inline bool HasInterpreterData(const Isolate* isolate_for_sandbox) const;
+  inline Tagged<Code> InterpreterTrampoline(IsolateForSandbox isolate) const;
+  inline bool HasInterpreterData(IsolateForSandbox isolate) const;
   inline Tagged<InterpreterData> interpreter_data(
-      const Isolate* isolate_for_sandbox) const;
+      IsolateForSandbox isolate) const;
   inline void set_interpreter_data(
       Tagged<InterpreterData> interpreter_data,
       WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   DECL_GETTER(HasBaselineCode, bool)
   DECL_RELEASE_ACQUIRE_ACCESSORS(baseline_code, Tagged<Code>)
-  inline void FlushBaselineCode(const Isolate* isolate_for_sandbox);
+  inline void FlushBaselineCode(IsolateForSandbox isolate);
   inline Tagged<BytecodeArray> GetActiveBytecodeArray(
-      const Isolate* isolate_for_sandbox) const;
+      IsolateForSandbox isolate) const;
   inline void SetActiveBytecodeArray(Tagged<BytecodeArray> bytecode,
-                                     const Isolate* isolate_for_sandbox);
+                                     IsolateForSandbox isolate);
 
 #if V8_ENABLE_WEBASSEMBLY
   inline bool HasAsmWasmData() const;

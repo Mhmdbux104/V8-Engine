@@ -7,38 +7,42 @@
 
 #include "include/v8-internal.h"
 #include "src/base/atomic-utils.h"
-#include "src/execution/isolate.h"
 #include "src/sandbox/external-pointer-table-inl.h"
 #include "src/sandbox/external-pointer.h"
+#include "src/sandbox/isolate-inl.h"
 
 namespace v8 {
 namespace internal {
 
 #ifdef V8_ENABLE_SANDBOX
+/*
 template <ExternalPointerTag tag>
-const ExternalPointerTable& GetExternalPointerTable(const Isolate* isolate) {
+const ExternalPointerTable& GetExternalPointerTable(IsolateForSandbox isolate) {
+return IsSharedExternalPointerType(tag)
+           ? isolate.shared_external_pointer_table()
+           : isolate.external_pointer_table();
+}
+
+*/
+template <ExternalPointerTag tag>
+ExternalPointerTable& GetExternalPointerTable(IsolateForSandbox isolate) {
   return IsSharedExternalPointerType(tag)
-             ? isolate->shared_external_pointer_table()
-             : isolate->external_pointer_table();
+             ? isolate.shared_external_pointer_table()
+             : isolate.external_pointer_table();
 }
 
 template <ExternalPointerTag tag>
-ExternalPointerTable& GetExternalPointerTable(Isolate* isolate) {
+ExternalPointerTable::Space* GetDefaultExternalPointerSpace(
+    IsolateForSandbox isolate) {
   return IsSharedExternalPointerType(tag)
-             ? isolate->shared_external_pointer_table()
-             : isolate->external_pointer_table();
-}
-
-template <ExternalPointerTag tag>
-ExternalPointerTable::Space* GetDefaultExternalPointerSpace(Isolate* isolate) {
-  return IsSharedExternalPointerType(tag)
-             ? isolate->shared_external_pointer_space()
-             : isolate->heap()->external_pointer_space();
+             ? isolate.shared_external_pointer_space()
+             : isolate.external_pointer_space();
 }
 #endif  // V8_ENABLE_SANDBOX
 
 template <ExternalPointerTag tag>
-V8_INLINE void InitExternalPointerField(Address field_address, Isolate* isolate,
+V8_INLINE void InitExternalPointerField(Address field_address,
+                                        IsolateForSandbox isolate,
                                         Address value) {
 #ifdef V8_ENABLE_SANDBOX
   static_assert(tag != kExternalPointerNullTag);
@@ -57,7 +61,7 @@ V8_INLINE void InitExternalPointerField(Address field_address, Isolate* isolate,
 
 template <ExternalPointerTag tag>
 V8_INLINE Address ReadExternalPointerField(Address field_address,
-                                           const Isolate* isolate) {
+                                           IsolateForSandbox isolate) {
 #ifdef V8_ENABLE_SANDBOX
   static_assert(tag != kExternalPointerNullTag);
   // Handles may be written to objects from other threads so the handle needs
@@ -75,7 +79,8 @@ V8_INLINE Address ReadExternalPointerField(Address field_address,
 
 template <ExternalPointerTag tag>
 V8_INLINE void WriteExternalPointerField(Address field_address,
-                                         Isolate* isolate, Address value) {
+                                         IsolateForSandbox isolate,
+                                         Address value) {
 #ifdef V8_ENABLE_SANDBOX
   static_assert(tag != kExternalPointerNullTag);
   // See comment above for why this is a Relaxed_Load.
@@ -88,9 +93,8 @@ V8_INLINE void WriteExternalPointerField(Address field_address,
 }
 
 template <ExternalPointerTag tag>
-V8_INLINE void WriteLazilyInitializedExternalPointerField(Address field_address,
-                                                          Isolate* isolate,
-                                                          Address value) {
+V8_INLINE void WriteLazilyInitializedExternalPointerField(
+    Address field_address, IsolateForSandbox isolate, Address value) {
 #ifdef V8_ENABLE_SANDBOX
   static_assert(tag != kExternalPointerNullTag);
   // See comment above for why this uses a Relaxed_Load and Release_Store.

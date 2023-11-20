@@ -101,7 +101,7 @@ ACCESSORS_CHECKED2(Code, deoptimization_data, Tagged<FixedArray>,
                        !ObjectInYoungGeneration(value))
 
 Tagged<HeapObject> Code::bytecode_or_interpreter_data(
-    const Isolate* isolate) const {
+    IsolateForSandbox isolate) const {
   DCHECK_EQ(kind(), CodeKind::BASELINE);
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   Tagged<HeapObject> value =
@@ -721,7 +721,7 @@ inline bool Code::is_baseline_leave_frame_builtin() const {
 
 CAST_ACCESSOR(CodeWrapper)
 OBJECT_CONSTRUCTORS_IMPL(CodeWrapper, Struct)
-CODE_POINTER_ACCESSORS(CodeWrapper, code, Code, kCodeOffset)
+CODE_POINTER_ACCESSORS(CodeWrapper, code, kCodeOffset)
 
 }  // namespace internal
 }  // namespace v8
