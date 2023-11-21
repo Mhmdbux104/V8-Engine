@@ -1683,6 +1683,15 @@ void InstructionSelectorT<Adapter>::VisitBlock(block_t block) {
     if constexpr (Adapter::IsTurboshaft) {
       source_position = (*source_positions_)[node];
     } else {
+      if (V8_UNLIKELY(node->opcode() == IrOpcode::kF64x2PromoteLowF32x4)) {
+        node_t input = node->InputAt(0);
+        LoadTransformMatcher m(input);
+
+        if (m.Is(LoadTransformation::kS128Load64Zero) &&
+            CanCover(node, input)) {
+          node = input;
+        }
+      }
       source_position = source_positions_->GetSourcePosition(node);
     }
     if (source_position.IsKnown() && IsSourcePositionUsed(node)) {
