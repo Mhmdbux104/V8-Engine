@@ -743,6 +743,7 @@ void CppHeap::InitializeMarking(CollectionType collection_type,
     compactor_.InitializeIfShouldCompact(marking_config.marking_type,
                                          marking_config.stack_state);
   }
+  CHECK_NULL(marker_.get());
   marker_ = std::make_unique<UnifiedHeapMarker>(
       isolate_ ? isolate()->heap() : nullptr, AsBase(), platform_.get(),
       marking_config);
@@ -889,6 +890,7 @@ void CppHeap::FinishMarkingAndStartSweeping() {
     marker_->LeaveAtomicPause();
   }
   marker_.reset();
+  CHECK_NULL(marker_.get());
   if (isolate_) {
     used_size_ = stats_collector_->marked_bytes();
     // Force a check next time increased memory is reported. This allows for
