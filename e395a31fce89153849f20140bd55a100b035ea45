@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b3102b_572a06fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-21T12:19:08Z",
+      "side": 1,
+      "message": "nit: Use a shortn link if the doc is internal.",
+      "range": {
+        "startLine": 9,
+        "startChar": 71,
+        "endLine": 9,
+        "endChar": 180
+      },
+      "revId": "e395a31fce89153849f20140bd55a100b035ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c46906a_4f051863",
+        "filename": "test/test262/tools/v8_importer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-21T12:19:08Z",
+      "side": 1,
+      "message": "nit: inline this? I.e. just return the right side?",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 17
+      },
+      "revId": "e395a31fce89153849f20140bd55a100b035ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1945173_ff215204",
+        "filename": "test/test262/tools/v8_importer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-21T12:19:08Z",
+      "side": 1,
+      "message": "So it works with FAIL now? I thought we might have problems with some tests failing in some configurations and not in others?",
+      "range": {
+        "startLine": 238,
+        "startChar": 27,
+        "endLine": 238,
+        "endChar": 31
+      },
+      "revId": "e395a31fce89153849f20140bd55a100b035ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
