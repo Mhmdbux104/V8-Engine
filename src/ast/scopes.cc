@@ -375,6 +375,8 @@ void Scope::SetDefaults() {
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
 
+  has_using_declaration_ = false;
+
   set_language_mode(LanguageMode::kSloppy);
 }
 
