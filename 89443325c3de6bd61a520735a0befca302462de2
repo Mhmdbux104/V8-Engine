@@ -22,6 +22,30 @@
       },
       "revId": "89443325c3de6bd61a520735a0befca302462de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77003e8a_a007891c",
+        "filename": "test/cctest/test-accessors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-21T17:15:22Z",
+      "side": 0,
+      "message": "In most cases, it can be done, requiring just a conversion from Local to Handle where the objects are constructed. In some cases, like [1], it may require the inverse conversion as well.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-api.cc;drc\u003d2282b3d3b4af1b38ba135e2c576ed3717406f268;l\u003d25510\n\nAfter some offline discussion, if you don\u0027t like the pointer solution I have here (with or without the macro), maybe it\u0027s better to wait on this for a bit. For independent reasons, it may handy to introduce an `IndirectLocal\u003cT\u003e` type, for locals that will remain indirect. I\u0027m now gathering a list of our out-of-stack violations and will come back to this. If that\u0027s the case, this CL will be much simplified.",
+      "parentUuid": "cfcec400_788ba798",
+      "range": {
+        "startLine": 190,
+        "startChar": 11,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "89443325c3de6bd61a520735a0befca302462de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
