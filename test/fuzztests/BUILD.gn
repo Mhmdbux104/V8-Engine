@@ -1,0 +1,20 @@
+# Copyright 2023 the V8 project authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/config/sanitizers/sanitizers.gni")
+import("../../gni/v8.gni")
+
+if (fuzztest_supported) {
+  v8_fuzztest("smoke") {
+    sources = [ "smoke-fuzztest.cc" ]
+  }
+}
+
+group("v8_fuzztests") {
+  testonly = true
+  deps = []
+  if (fuzztest_supported) {
+    deps += [ ":v8_smoke_fuzztest" ]
+  }
+}
