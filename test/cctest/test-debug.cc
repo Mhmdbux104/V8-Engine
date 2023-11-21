@@ -3364,8 +3364,12 @@ TEST(DebugScriptLineEndsAreAscending) {
   }
 }
 
-static v8::Local<v8::Context> expected_context;
-static v8::Local<v8::Value> expected_context_data;
+#define DEFINE_LOCAL_WITH_GLOBAL_POINTER(Type, var) \
+  v8::Local<Type> var;                              \
+  var##_ptr = &var
+
+static v8::Local<v8::Context>* expected_context_ptr;
+static v8::Local<v8::Value>* expected_context_data_ptr;
 
 class ContextCheckEventListener : public v8::debug::DebugDelegate {
  public:
@@ -3395,8 +3399,9 @@ class ContextCheckEventListener : public v8::debug::DebugDelegate {
  private:
   void CheckContext() {
     v8::Local<v8::Context> context = CcTest::isolate()->GetCurrentContext();
-    CHECK(context == expected_context);
-    CHECK(context->GetEmbedderData(0)->StrictEquals(expected_context_data));
+    CHECK_EQ(context, *expected_context_ptr);
+    CHECK(
+        context->GetEmbedderData(0)->StrictEquals(*expected_context_data_ptr));
     event_listener_hit_count++;
   }
 };
@@ -3405,6 +3410,9 @@ class ContextCheckEventListener : public v8::debug::DebugDelegate {
 // Checks that this data is set correctly and that when the debug event
 // listener is called the expected context is the one active.
 TEST(ContextData) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Context, expected_context);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Value, expected_context_data);
+
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
 
@@ -3467,6 +3475,9 @@ TEST(ContextData) {
 // break event in an eval statement the expected context is the one returned by
 // Message.GetEventContext.
 TEST(EvalContextData) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Context, expected_context);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Value, expected_context_data);
+
   v8::HandleScope scope(CcTest::isolate());
 
   v8::Local<v8::Context> context_1;

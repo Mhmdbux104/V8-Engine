@@ -34,8 +34,12 @@ ScriptOrigin ModuleOrigin(Local<v8::Value> resource_name, Isolate* isolate) {
   return origin;
 }
 
-static Local<Module> dep1;
-static Local<Module> dep2;
+#define DEFINE_LOCAL_WITH_GLOBAL_POINTER(Type, var) \
+  Local<Type> var;                                  \
+  var##_ptr = &var
+
+static Local<Module>* dep1_ptr;
+static Local<Module>* dep2_ptr;
 MaybeLocal<Module> ResolveCallback(Local<Context> context,
                                    Local<String> specifier,
                                    Local<FixedArray> import_assertions,
@@ -44,10 +48,10 @@ MaybeLocal<Module> ResolveCallback(Local<Context> context,
   Isolate* isolate = context->GetIsolate();
   if (specifier->StrictEquals(
           String::NewFromUtf8(isolate, "./dep1.js").ToLocalChecked())) {
-    return dep1;
+    return *dep1_ptr;
   } else if (specifier->StrictEquals(
                  String::NewFromUtf8(isolate, "./dep2.js").ToLocalChecked())) {
-    return dep2;
+    return *dep2_ptr;
   } else {
     isolate->ThrowException(
         String::NewFromUtf8(isolate, "boom").ToLocalChecked());
@@ -56,6 +60,9 @@ MaybeLocal<Module> ResolveCallback(Local<Context> context,
 }
 
 TEST_F(ModuleTest, ModuleInstantiationFailures1) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, dep1);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, dep2);
+
   HandleScope scope(isolate());
   v8::TryCatch try_catch(isolate());
 
@@ -132,8 +139,8 @@ TEST_F(ModuleTest, ModuleInstantiationFailures1) {
   CHECK(!try_catch.HasCaught());
 }
 
-static Local<Module> fooModule;
-static Local<Module> barModule;
+static Local<Module>* fooModule_ptr;
+static Local<Module>* barModule_ptr;
 MaybeLocal<Module> ResolveCallbackWithImportAssertions(
     Local<Context> context, Local<String> specifier,
     Local<FixedArray> import_assertions, Local<Module> referrer) {
@@ -142,7 +149,7 @@ MaybeLocal<Module> ResolveCallbackWithImportAssertions(
           String::NewFromUtf8(isolate, "./foo.js").ToLocalChecked())) {
     CHECK_EQ(0, import_assertions->Length());
 
-    return fooModule;
+    return *fooModule_ptr;
   } else if (specifier->StrictEquals(
                  String::NewFromUtf8(isolate, "./bar.js").ToLocalChecked())) {
     CHECK_EQ(3, import_assertions->Length());
@@ -168,7 +175,7 @@ MaybeLocal<Module> ResolveCallbackWithImportAssertions(
     CHECK_EQ(1, loc.GetLineNumber());
     CHECK_EQ(35, loc.GetColumnNumber());
 
-    return barModule;
+    return *barModule_ptr;
   } else {
     isolate->ThrowException(
         String::NewFromUtf8(isolate, "boom").ToLocalChecked());
@@ -177,6 +184,9 @@ MaybeLocal<Module> ResolveCallbackWithImportAssertions(
 }
 
 TEST_F(ModuleTest, ModuleInstantiationWithImportAssertions) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, fooModule);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, barModule);
+
   bool prev_import_assertions = i::v8_flags.harmony_import_assertions;
   i::v8_flags.harmony_import_assertions = true;
   HandleScope scope(isolate());
@@ -273,6 +283,9 @@ TEST_F(ModuleTest, ModuleInstantiationWithImportAssertions) {
 }
 
 TEST_F(ModuleTest, ModuleInstantiationFailures2) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, dep1);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, dep2);
+
   HandleScope scope(isolate());
   v8::TryCatch try_catch(isolate());
 
@@ -463,8 +476,8 @@ TEST_F(ModuleTest, ModuleEvaluationError1) {
   CHECK(!try_catch.HasCaught());
 }
 
-static Local<Module> failure_module;
-static Local<Module> dependent_module;
+static Local<Module>* failure_module_ptr;
+static Local<Module>* dependent_module_ptr;
 MaybeLocal<Module> ResolveCallbackForModuleEvaluationError2(
     Local<Context> context, Local<String> specifier,
     Local<FixedArray> import_assertions, Local<Module> referrer) {
@@ -472,15 +485,18 @@ MaybeLocal<Module> ResolveCallbackForModuleEvaluationError2(
   Isolate* isolate = context->GetIsolate();
   if (specifier->StrictEquals(
           String::NewFromUtf8(isolate, "./failure.js").ToLocalChecked())) {
-    return failure_module;
+    return *failure_module_ptr;
   } else {
     CHECK(specifier->StrictEquals(
         String::NewFromUtf8(isolate, "./dependent.js").ToLocalChecked()));
-    return dependent_module;
+    return *dependent_module_ptr;
   }
 }
 
 TEST_F(ModuleTest, ModuleEvaluationError2) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, failure_module);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, dependent_module);
+
   HandleScope scope(isolate());
   v8::TryCatch try_catch(isolate());
 
@@ -1048,11 +1064,11 @@ TEST_F(ModuleTest, TerminateExecutionTopLevelAwaitAsync) {
   CHECK_EQ(module->GetStatus(), Module::kEvaluated);
 }
 
-static Local<Module> async_leaf_module;
-static Local<Module> sync_leaf_module;
-static Local<Module> cycle_self_module;
-static Local<Module> cycle_one_module;
-static Local<Module> cycle_two_module;
+static Local<Module>* async_leaf_module_ptr;
+static Local<Module>* sync_leaf_module_ptr;
+static Local<Module>* cycle_self_module_ptr;
+static Local<Module>* cycle_one_module_ptr;
+static Local<Module>* cycle_two_module_ptr;
 MaybeLocal<Module> ResolveCallbackForIsGraphAsyncTopLevelAwait(
     Local<Context> context, Local<String> specifier,
     Local<FixedArray> import_assertions, Local<Module> referrer) {
@@ -1060,27 +1076,33 @@ MaybeLocal<Module> ResolveCallbackForIsGraphAsyncTopLevelAwait(
   Isolate* isolate = context->GetIsolate();
   if (specifier->StrictEquals(
           String::NewFromUtf8(isolate, "./async_leaf.js").ToLocalChecked())) {
-    return async_leaf_module;
+    return *async_leaf_module_ptr;
   } else if (specifier->StrictEquals(
                  String::NewFromUtf8(isolate, "./sync_leaf.js")
                      .ToLocalChecked())) {
-    return sync_leaf_module;
+    return *sync_leaf_module_ptr;
   } else if (specifier->StrictEquals(
                  String::NewFromUtf8(isolate, "./cycle_self.js")
                      .ToLocalChecked())) {
-    return cycle_self_module;
+    return *cycle_self_module_ptr;
   } else if (specifier->StrictEquals(
                  String::NewFromUtf8(isolate, "./cycle_one.js")
                      .ToLocalChecked())) {
-    return cycle_one_module;
+    return *cycle_one_module_ptr;
   } else {
     CHECK(specifier->StrictEquals(
         String::NewFromUtf8(isolate, "./cycle_two.js").ToLocalChecked()));
-    return cycle_two_module;
+    return *cycle_two_module_ptr;
   }
 }
 
 TEST_F(ModuleTest, IsGraphAsyncTopLevelAwait) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, async_leaf_module);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, sync_leaf_module);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, cycle_self_module);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, cycle_one_module);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Module, cycle_two_module);
+
   HandleScope scope(isolate());
 
   {

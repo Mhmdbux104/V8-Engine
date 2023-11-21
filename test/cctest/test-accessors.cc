@@ -185,34 +185,39 @@ THREADED_TEST(GlobalVariableAccess) {
   CHECK_EQ(7, foo);
 }
 
+#define DEFINE_LOCAL_WITH_GLOBAL_POINTER(Type, var) \
+  v8::Local<Type> var;                              \
+  var##_ptr = &var
 
 static int x_register[2] = {0, 0};
-static v8::Local<v8::Object> x_receiver;
-static v8::Local<v8::Object> x_holder;
+static v8::Local<v8::Object>* x_receiver_ptr;
+static v8::Local<v8::Object>* x_holder_ptr;
 
 template<class Info>
 static void XGetter(const Info& info, int offset) {
   ApiTestFuzzer::Fuzz();
   v8::Isolate* isolate = CcTest::isolate();
   CHECK_EQ(isolate, info.GetIsolate());
-  CHECK(
-      x_receiver->Equals(isolate->GetCurrentContext(), info.This()).FromJust());
+  CHECK((*x_receiver_ptr)
+            ->Equals(isolate->GetCurrentContext(), info.This())
+            .FromJust());
   info.GetReturnValue().Set(v8_num(x_register[offset]));
 }
 
 
 static void XGetter(Local<String> name,
                     const v8::PropertyCallbackInfo<v8::Value>& info) {
-  CHECK(x_holder->Equals(info.GetIsolate()->GetCurrentContext(), info.Holder())
+  CHECK((*x_holder_ptr)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), info.Holder())
             .FromJust());
   XGetter(info, 0);
 }
 
 
 static void XGetter(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  CHECK(
-      x_receiver->Equals(info.GetIsolate()->GetCurrentContext(), info.Holder())
-          .FromJust());
+  CHECK((*x_receiver_ptr)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), info.Holder())
+            .FromJust());
   XGetter(info, 1);
 }
 
@@ -221,9 +226,11 @@ template<class Info>
 static void XSetter(Local<Value> value, const Info& info, int offset) {
   v8::Isolate* isolate = CcTest::isolate();
   CHECK_EQ(isolate, info.GetIsolate());
-  CHECK(x_holder->Equals(info.GetIsolate()->GetCurrentContext(), info.This())
+  CHECK((*x_holder_ptr)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), info.This())
             .FromJust());
-  CHECK(x_holder->Equals(info.GetIsolate()->GetCurrentContext(), info.Holder())
+  CHECK((*x_holder_ptr)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), info.Holder())
             .FromJust());
   x_register[offset] =
       value->Int32Value(info.GetIsolate()->GetCurrentContext()).FromJust();
@@ -245,6 +252,9 @@ static void XSetter(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
 
 THREADED_TEST(AccessorIC) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Object, x_receiver);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Object, x_holder);
+
   LocalContext context;
   v8::Isolate* isolate = context->GetIsolate();
   v8::HandleScope scope(isolate);
@@ -630,17 +640,18 @@ THREADED_TEST(JSONStringifyNamedInterceptorObject) {
             .FromJust());
 }
 
-
-static v8::Local<v8::Context> expected_current_context;
-
+static v8::Local<v8::Context>* expected_current_context_ptr;
 
 static void check_contexts(const v8::FunctionCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
-  CHECK(expected_current_context == info.GetIsolate()->GetCurrentContext());
+  CHECK_EQ(*expected_current_context_ptr,
+           info.GetIsolate()->GetCurrentContext());
 }
 
 
 THREADED_TEST(AccessorPropertyCrossContext) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Context, expected_current_context);
+
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope scope(isolate);

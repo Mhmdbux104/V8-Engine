@@ -137,18 +137,21 @@ void RunWithProfiler(void (*test)()) {
   cpu_profiler->Dispose();
 }
 
+#define DEFINE_LOCAL_WITH_GLOBAL_POINTER(Type, var) \
+  Local<Type> var;                                  \
+  var##_ptr = &var
 
 static int signature_callback_count;
-static Local<Value> signature_expected_receiver;
+static Local<Value>* signature_expected_receiver_ptr;
 static void IncrementingSignatureCallback(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   CHECK(i::ValidateCallbackInfo(info));
   ApiTestFuzzer::Fuzz();
   signature_callback_count++;
-  CHECK(signature_expected_receiver
+  CHECK((*signature_expected_receiver_ptr)
             ->Equals(info.GetIsolate()->GetCurrentContext(), info.Holder())
             .FromJust());
-  CHECK(signature_expected_receiver
+  CHECK((*signature_expected_receiver_ptr)
             ->Equals(info.GetIsolate()->GetCurrentContext(), info.This())
             .FromJust());
   v8::Local<v8::Array> result =
@@ -213,7 +216,7 @@ static void TestSignatureLooped(const char* operation, Local<Value> receiver,
                      "}",
                      operation);
   signature_callback_count = 0;
-  signature_expected_receiver = receiver;
+  *signature_expected_receiver_ptr = receiver;
   bool expected_to_throw = receiver.IsEmpty();
   v8::TryCatch try_catch(isolate);
   CompileRun(source.begin());
@@ -244,7 +247,7 @@ static void TestSignatureOptimized(const char* operation, Local<Value> receiver,
                      "test()",
                      operation);
   signature_callback_count = 0;
-  signature_expected_receiver = receiver;
+  *signature_expected_receiver_ptr = receiver;
   bool expected_to_throw = receiver.IsEmpty();
   v8::TryCatch try_catch(isolate);
   CompileRun(source.begin());
@@ -268,6 +271,8 @@ static void TestSignature(const char* operation, Local<Value> receiver,
 }
 
 THREADED_TEST(ReceiverSignature) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Value, signature_expected_receiver);
+
   i::v8_flags.allow_natives_syntax = true;
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
@@ -2755,8 +2760,7 @@ THREADED_TEST(UndefinedIsNotEnumerable) {
   CHECK(result->IsFalse());
 }
 
-
-v8::Local<Script> call_recursively_script;
+v8::Local<Script>* call_recursively_script_ptr;
 static const int kTargetRecursionDepth = 100;  // near maximum
 
 static void CallScriptRecursivelyCall(
@@ -2775,7 +2779,7 @@ static void CallScriptRecursivelyCall(
                   v8::Integer::New(args.GetIsolate(), depth + 1))
             .FromJust());
   args.GetReturnValue().Set(
-      call_recursively_script->Run(context).ToLocalChecked());
+      (*call_recursively_script_ptr)->Run(context).ToLocalChecked());
 }
 
 
@@ -2808,6 +2812,8 @@ static void CallFunctionRecursivelyCall(
 
 
 THREADED_TEST(DeepCrossLanguageRecursion) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Script, call_recursively_script);
+
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::ObjectTemplate> global = ObjectTemplate::New(isolate);
@@ -8090,8 +8096,6 @@ THREADED_TEST(GCFromWeakCallbacks) {
   }
 }
 
-v8::Local<Function> args_fun;
-
 
 static void ArgumentsTestCallback(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
@@ -8115,10 +8119,6 @@ THREADED_TEST(Arguments) {
   global->Set(isolate, "f",
               v8::FunctionTemplate::New(isolate, ArgumentsTestCallback));
   LocalContext context(nullptr, global);
-  args_fun = context->Global()
-                 ->Get(context.local(), v8_str("f"))
-                 .ToLocalChecked()
-                 .As<Function>();
   v8_compile("f(1, 2, 3)")->Run(context.local()).ToLocalChecked();
 }
 
@@ -21398,18 +21398,18 @@ TEST(RequestInterruptSmallScripts) {
   CHECK(interrupt_was_called);
 }
 
-
-static Local<Value> function_new_expected_env;
+static Local<Value>* function_new_expected_env_ptr;
 static void FunctionNewCallback(const v8::FunctionCallbackInfo<Value>& info) {
-  CHECK(
-      function_new_expected_env->Equals(info.GetIsolate()->GetCurrentContext(),
-                                        info.Data())
-          .FromJust());
+  CHECK((*function_new_expected_env_ptr)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), info.Data())
+            .FromJust());
   info.GetReturnValue().Set(17);
 }
 
 
 THREADED_TEST(FunctionNew) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Value, function_new_expected_env);
+
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope scope(isolate);
@@ -21636,30 +21636,45 @@ TEST(Regress239669) {
 
 class ApiCallOptimizationChecker {
  private:
-  static Local<Object> data;
-  static Local<Object> receiver;
-  static Local<Object> holder;
-  static Local<Object> callee;
-  static int count;
+  static ApiCallOptimizationChecker* instance_;
+
+  Local<Object> data;
+  Local<Object> receiver;
+  Local<Object> holder;
+  Local<Object> callee;
+  int count = 0;
 
   static void OptimizationCallback(
       const v8::FunctionCallbackInfo<v8::Value>& info) {
     CHECK(i::ValidateCallbackInfo(info));
-    CHECK(data == info.Data());
-    CHECK(receiver == info.This());
+    CHECK(instance_->data == info.Data());
+    CHECK(instance_->receiver == info.This());
     if (info.Length() == 1) {
       CHECK(v8_num(1)
                 ->Equals(info.GetIsolate()->GetCurrentContext(), info[0])
                 .FromJust());
     }
-    CHECK(holder == info.Holder());
-    count++;
+    CHECK(instance_->holder == info.Holder());
+    instance_->count++;
     Local<Value> return_value = info.GetReturnValue().Get();
     CHECK(return_value->IsUndefined());
     info.GetReturnValue().Set(v8_str("returned"));
   }
 
  public:
+  // ApiCallOptimizationChecker is a singleton class.
+  ApiCallOptimizationChecker() {
+    CHECK_NULL(instance_);
+    instance_ = this;
+  }
+  ~ApiCallOptimizationChecker() {
+    CHECK_EQ(this, instance_);
+    instance_ = nullptr;
+  }
+  ApiCallOptimizationChecker(const ApiCallOptimizationChecker&) = delete;
+  ApiCallOptimizationChecker& operator=(const ApiCallOptimizationChecker&) =
+      delete;
+
   enum SignatureType {
     kNoSignature,
     kSignatureOnReceiver,
@@ -21811,13 +21826,7 @@ class ApiCallOptimizationChecker {
   }
 };
 
-
-Local<Object> ApiCallOptimizationChecker::data;
-Local<Object> ApiCallOptimizationChecker::receiver;
-Local<Object> ApiCallOptimizationChecker::holder;
-Local<Object> ApiCallOptimizationChecker::callee;
-int ApiCallOptimizationChecker::count = 0;
-
+ApiCallOptimizationChecker* ApiCallOptimizationChecker::instance_ = nullptr;
 
 TEST(FunctionCallOptimization) {
   i::v8_flags.allow_natives_syntax = true;
@@ -25500,18 +25509,22 @@ THREADED_TEST(ImmutableProto) {
             .FromJust());
 }
 
-Local<v8::Context> call_eval_context;
-Local<v8::Function> call_eval_bound_function;
+Local<v8::Context>* call_eval_context_ptr;
+Local<v8::Function>* call_eval_bound_function_ptr;
 
 static void CallEval(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  v8::Context::Scope scope(call_eval_context);
-  args.GetReturnValue().Set(
-      call_eval_bound_function
-          ->Call(call_eval_context, call_eval_context->Global(), 0, nullptr)
-          .ToLocalChecked());
+  v8::Context::Scope scope(*call_eval_context_ptr);
+  args.GetReturnValue().Set((*call_eval_bound_function_ptr)
+                                ->Call(*call_eval_context_ptr,
+                                       (*call_eval_context_ptr)->Global(), 0,
+                                       nullptr)
+                                .ToLocalChecked());
 }
 
 TEST(CrossActivationEval) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Context, call_eval_context);
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Function, call_eval_bound_function);
+
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope scope(isolate);

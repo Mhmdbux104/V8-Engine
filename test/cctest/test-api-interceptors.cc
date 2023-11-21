@@ -218,15 +218,18 @@ void AddInterceptor(Local<FunctionTemplate> templ,
       v8::NamedPropertyHandlerConfiguration(getter, setter));
 }
 
+#define DEFINE_LOCAL_WITH_GLOBAL_POINTER(Type, var) \
+  v8::Local<Type> var;                              \
+  var##_ptr = &var
 
-v8::Local<v8::Object> bottom;
+v8::Local<v8::Object>* bottom_ptr;
 
 void CheckThisIndexedPropertyHandler(
     uint32_t index, const v8::PropertyCallbackInfo<v8::Value>& info) {
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisIndexedPropertyHandler));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -235,7 +238,7 @@ void CheckThisNamedPropertyHandler(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyHandler));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -245,7 +248,7 @@ void CheckThisIndexedPropertyDefiner(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisIndexedPropertyDefiner));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -255,7 +258,7 @@ void CheckThisNamedPropertyDefiner(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyDefiner));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -265,7 +268,7 @@ void CheckThisIndexedPropertySetter(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisIndexedPropertySetter));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -274,7 +277,7 @@ void CheckThisIndexedPropertyDescriptor(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisIndexedPropertyDescriptor));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -283,7 +286,7 @@ void CheckThisNamedPropertyDescriptor(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyDescriptor));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -293,7 +296,7 @@ void CheckThisNamedPropertySetter(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertySetter));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -302,7 +305,7 @@ void CheckThisIndexedPropertyQuery(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisIndexedPropertyQuery));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -312,7 +315,7 @@ void CheckThisNamedPropertyQuery(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyQuery));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -322,7 +325,7 @@ void CheckThisIndexedPropertyDeleter(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisIndexedPropertyDeleter));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -332,7 +335,7 @@ void CheckThisNamedPropertyDeleter(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyDeleter));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -342,7 +345,7 @@ void CheckThisIndexedPropertyEnumerator(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisIndexedPropertyEnumerator));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -352,7 +355,7 @@ void CheckThisNamedPropertyEnumerator(
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyEnumerator));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
-            ->Equals(info.GetIsolate()->GetCurrentContext(), bottom)
+            ->Equals(info.GetIsolate()->GetCurrentContext(), *bottom_ptr)
             .FromJust());
 }
 
@@ -2695,6 +2698,8 @@ THREADED_TEST(IndexedPropertyHandlerGetter) {
 
 
 THREADED_TEST(PropertyHandlerInPrototype) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Object, bottom);
+
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope scope(isolate);
@@ -2748,6 +2753,8 @@ THREADED_TEST(PropertyHandlerInPrototype) {
 }
 
 TEST(PropertyHandlerInPrototypeWithDefine) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(v8::Object, bottom);
+
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope scope(isolate);
@@ -2803,7 +2810,6 @@ TEST(PropertyHandlerInPrototypeWithDefine) {
   CompileRun("Object.getOwnPropertyDescriptor(obj, 2);");
   CompileRun("Object.getOwnPropertyDescriptor(obj, 'z');");
 }
-
 
 bool is_bootstrapping = false;
 static void PrePropertyHandlerGet(
@@ -4201,10 +4207,9 @@ THREADED_TEST(Enumerators) {
             .FromJust());
 }
 
-
-v8::Local<Value> call_ic_function;
-v8::Local<Value> call_ic_function2;
-v8::Local<Value> call_ic_function3;
+v8::Local<Value>* call_ic_function_ptr;
+v8::Local<Value>* call_ic_function2_ptr;
+v8::Local<Value>* call_ic_function3_ptr;
 
 static void InterceptorCallICGetter(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -4212,12 +4217,14 @@ static void InterceptorCallICGetter(
   CHECK(v8_str("x")
             ->Equals(info.GetIsolate()->GetCurrentContext(), name)
             .FromJust());
-  info.GetReturnValue().Set(call_ic_function);
+  info.GetReturnValue().Set(*call_ic_function_ptr);
 }
 
 
 // This test should hit the call IC for the interceptor case.
 THREADED_TEST(InterceptorCallIC) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Value, call_ic_function);
+
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::ObjectTemplate> templ = ObjectTemplate::New(isolate);
@@ -4261,15 +4268,14 @@ THREADED_TEST(InterceptorCallICSeesOthers) {
   CHECK_EQ(42, value->Int32Value(context.local()).FromJust());
 }
 
-
-static v8::Local<Value> call_ic_function4;
+static v8::Local<Value>* call_ic_function4_ptr;
 static void InterceptorCallICGetter4(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
   CHECK(v8_str("x")
             ->Equals(info.GetIsolate()->GetCurrentContext(), name)
             .FromJust());
-  info.GetReturnValue().Set(call_ic_function4);
+  info.GetReturnValue().Set(*call_ic_function4_ptr);
 }
 
 
@@ -4277,6 +4283,8 @@ static void InterceptorCallICGetter4(
 // even if we cached shadowed variant, interceptor's function
 // is invoked
 THREADED_TEST(InterceptorCallICCacheableNotNeeded) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Value, call_ic_function4);
+
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::ObjectTemplate> templ = ObjectTemplate::New(isolate);
@@ -4354,15 +4362,14 @@ THREADED_TEST(InterceptorCallICConstantFunctionUsed) {
   CHECK_EQ(43, value->Int32Value(context.local()).FromJust());
 }
 
-
-static v8::Local<Value> call_ic_function5;
+static v8::Local<Value>* call_ic_function5_ptr;
 static void InterceptorCallICGetter5(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
   if (v8_str("x")
           ->Equals(info.GetIsolate()->GetCurrentContext(), name)
           .FromJust())
-    info.GetReturnValue().Set(call_ic_function5);
+    info.GetReturnValue().Set(*call_ic_function5_ptr);
 }
 
 
@@ -4370,6 +4377,8 @@ static void InterceptorCallICGetter5(
 // even if we cached constant function, interceptor's function
 // is invoked
 THREADED_TEST(InterceptorCallICConstantFunctionNotNeeded) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Value, call_ic_function5);
+
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::ObjectTemplate> templ = ObjectTemplate::New(isolate);
@@ -4394,21 +4403,22 @@ THREADED_TEST(InterceptorCallICConstantFunctionNotNeeded) {
   CHECK_EQ(41, value->Int32Value(context.local()).FromJust());
 }
 
-
-static v8::Local<Value> call_ic_function6;
+static v8::Local<Value>* call_ic_function6_ptr;
 static void InterceptorCallICGetter6(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
   if (v8_str("x")
           ->Equals(info.GetIsolate()->GetCurrentContext(), name)
           .FromJust())
-    info.GetReturnValue().Set(call_ic_function6);
+    info.GetReturnValue().Set(*call_ic_function6_ptr);
 }
 
 
 // Same test as above, except the code is wrapped in a function
 // to test the optimized compiler.
 THREADED_TEST(InterceptorCallICConstantFunctionNotNeededWrapped) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Value, call_ic_function6);
+
   i::v8_flags.allow_natives_syntax = true;
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
@@ -4540,8 +4550,7 @@ THREADED_TEST(InterceptorCallICCachedFromGlobal) {
   CHECK_EQ(239 * 10, value->Int32Value(context.local()).FromJust());
 }
 
-
-v8::Local<Value> keyed_call_ic_function;
+v8::Local<Value>* keyed_call_ic_function_ptr;
 
 static void InterceptorKeyedCallICGetter(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -4549,7 +4558,7 @@ static void InterceptorKeyedCallICGetter(
   if (v8_str("x")
           ->Equals(info.GetIsolate()->GetCurrentContext(), name)
           .FromJust()) {
-    info.GetReturnValue().Set(keyed_call_ic_function);
+    info.GetReturnValue().Set(*keyed_call_ic_function_ptr);
   }
 }
 
@@ -4589,6 +4598,8 @@ THREADED_TEST(InterceptorKeyedCallICKeyChange1) {
 // a stub, but the function name changed (and the new function is present
 // both before and after the interceptor in the prototype chain).
 THREADED_TEST(InterceptorKeyedCallICKeyChange2) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Value, keyed_call_ic_function);
+
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::ObjectTemplate> templ = ObjectTemplate::New(isolate);
@@ -4765,7 +4776,7 @@ static void InterceptorICRefErrorGetter(
       interceptor_call_count++ < 20) {
     // Side effects are allowed only when the property is present or throws.
     ApiTestFuzzer::Fuzz();
-    info.GetReturnValue().Set(call_ic_function2);
+    info.GetReturnValue().Set(*call_ic_function2_ptr);
   }
 }
 
@@ -4773,6 +4784,8 @@ static void InterceptorICRefErrorGetter(
 // Once in a while, the interceptor will reply that a property was not
 // found in which case we should get a reference error.
 THREADED_TEST(InterceptorICReferenceErrors) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Value, call_ic_function2);
+
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::ObjectTemplate> templ = ObjectTemplate::New(isolate);
@@ -4817,7 +4830,7 @@ static void InterceptorICExceptionGetter(
       ++interceptor_ic_exception_get_count < 20) {
     // Side effects are allowed only when the property is present or throws.
     ApiTestFuzzer::Fuzz();
-    info.GetReturnValue().Set(call_ic_function3);
+    info.GetReturnValue().Set(*call_ic_function3_ptr);
   }
   if (interceptor_ic_exception_get_count == 20) {
     // Side effects are allowed only when the property is present or throws.
@@ -4830,6 +4843,8 @@ static void InterceptorICExceptionGetter(
 // Test interceptor load/call IC where the interceptor throws an
 // exception once in a while.
 THREADED_TEST(InterceptorICGetterExceptions) {
+  DEFINE_LOCAL_WITH_GLOBAL_POINTER(Value, call_ic_function3);
+
   interceptor_ic_exception_get_count = 0;
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
