@@ -16,6 +16,24 @@
       "message": "Instead of those two obviously confusing macros, can we use the `V8_OS_WIN` and `V8_HOST_ARCH_32_BIT` / `V8_HOST_ARCH_64_BIT` macros?",
       "revId": "ca943203b29c1f8c826d461d9e134ec84c2df64e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb2781c_38fa1d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1255853
+      },
+      "writtenOn": "2023-11-21T02:36:18Z",
+      "side": 1,
+      "message": "I have replaced `_WIN32` with V8\u0027s macros.",
+      "parentUuid": "9a43ce14_1a7679dd",
+      "revId": "ca943203b29c1f8c826d461d9e134ec84c2df64e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
