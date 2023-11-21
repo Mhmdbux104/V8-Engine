@@ -122,6 +122,8 @@ var assertNotNull;
 // compared to the message of the thrown exception.
 var assertThrows;
 
+var checkException;
+
 // Assert that the passed function throws an exception.
 // The exception is checked against the second argument using assertEquals.
 var assertThrowsEquals;
@@ -583,7 +585,7 @@ var prettyPrinted;
         ': <' + prettyPrinted(code) + '>');
   }
 
-  function checkException(e, type_opt, cause_opt) {
+  checkException = function checkException(e, type_opt, cause_opt) {
     if (type_opt !== undefined) {
       assertEquals('function', typeof type_opt);
       assertInstanceof(e, type_opt);
