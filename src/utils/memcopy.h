@@ -15,6 +15,10 @@
 #include "src/base/macros.h"
 #include "src/utils/utils.h"
 
+#if defined(V8_TARGET_ARCH_ARM64) && (defined(__ARM_NEON) || defined(__ARM_NEON__))
+#include <arm_neon.h>
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -286,8 +290,6 @@ template <typename SrcType, typename DstType>
 void CopyChars(DstType* dst, const SrcType* src, size_t count) {
   static_assert(std::is_integral<SrcType>::value);
   static_assert(std::is_integral<DstType>::value);
-  using SrcTypeUnsigned = typename std::make_unsigned<SrcType>::type;
-  using DstTypeUnsigned = typename std::make_unsigned<DstType>::type;
 
 #ifdef DEBUG
   // Check for no overlap, otherwise {std::copy_n} cannot be used.
@@ -297,6 +299,9 @@ void CopyChars(DstType* dst, const SrcType* src, size_t count) {
   Address dst_end = dst_start + count * sizeof(DstType);
   DCHECK(src_end <= dst_start || dst_end <= src_start);
 #endif
+
+  using SrcTypeUnsigned = typename std::make_unsigned<SrcType>::type;
+  using DstTypeUnsigned = typename std::make_unsigned<DstType>::type;
 
   auto* dst_u = reinterpret_cast<DstTypeUnsigned*>(dst);
   auto* src_u = reinterpret_cast<const SrcTypeUnsigned*>(src);
@@ -330,6 +335,78 @@ void CopyChars(DstType* dst, const SrcType* src, size_t count) {
       std::copy_n(src_u, count, dst_u);
       return;
   }
+}
+
+template <typename CharType>
+  requires(sizeof(CharType) == 1)
+void CopyChars(CharType* dst, const CharType* src, size_t count) {
+  static_assert(std::is_integral<CharType>::value);
+
+#ifdef DEBUG
+  // Check for no overlap, otherwise {std::copy_n} cannot be used.
+  Address src_start = reinterpret_cast<Address>(src);
+  Address src_end = src_start + count * sizeof(SrcType);
+  Address dst_start = reinterpret_cast<Address>(dst);
+  Address dst_end = dst_start + count * sizeof(DstType);
+  DCHECK(src_end <= dst_start || dst_end <= src_start);
+#endif
+
+#if defined(V8_TARGET_ARCH_ARM64) && \
+    (defined(__ARM_NEON) || defined(__ARM_NEON__))
+  if (count == 0) {
+    return;
+  }
+  if (count == 1) {
+    *dst = *src;
+    return;
+  }
+  switch (sizeof(count) * CHAR_BIT - __builtin_clzll(count - 1)) {
+    case 0:
+      UNREACHABLE();
+      return;
+    case 1:  // [2, 2]
+      *reinterpret_cast<uint16_t*>(dst) =
+          *reinterpret_cast<const uint16_t*>(src);
+      return;
+    case 2:  // [3, 4]
+      *reinterpret_cast<uint16_t*>(dst) =
+          *reinterpret_cast<const uint16_t*>(src);
+      *reinterpret_cast<uint16_t*>(dst + count - sizeof(uint16_t)) =
+          *reinterpret_cast<const uint16_t*>(src + count - sizeof(uint16_t));
+      return;
+    case 3:  // [5, 8]
+      *reinterpret_cast<uint32_t*>(dst) =
+          *reinterpret_cast<const uint32_t*>(src);
+      *reinterpret_cast<uint32_t*>(dst + count - sizeof(uint32_t)) =
+          *reinterpret_cast<const uint32_t*>(src + count - sizeof(uint32_t));
+      return;
+    case 4:  // [9, 16]
+      *reinterpret_cast<uint64_t*>(dst) =
+          *reinterpret_cast<const uint64_t*>(src);
+      *reinterpret_cast<uint64_t*>(dst + count - sizeof(uint64_t)) =
+          *reinterpret_cast<const uint64_t*>(src + count - sizeof(uint64_t));
+      return;
+    case 5:  // [17, 32]
+      *reinterpret_cast<uint8x16_t*>(dst) =
+          *reinterpret_cast<const uint8x16_t*>(src);
+      *reinterpret_cast<uint8x16_t*>(dst + count - sizeof(uint8x16_t)) =
+          *reinterpret_cast<const uint8x16_t*>(src + count -
+                                               sizeof(uint8x16_t));
+      return;
+    default:
+      *reinterpret_cast<uint8x16_t*>(dst) =
+          *reinterpret_cast<const uint8x16_t*>(src);
+      for (size_t i = count % sizeof(uint8x16_t); i < count;
+           i += sizeof(uint8x16_t)) {
+        *reinterpret_cast<uint8x16_t*>(dst + i) =
+            *reinterpret_cast<const uint8x16_t*>(src + i);
+      }
+  }
+#else   // !(defined(V8_TARGET_ARCH_ARM64) && (defined(__ARM_NEON) ||
+        // defined(__ARM_NEON__)))
+  CopyChars<CharType, CharType>(dst, src, count);
+#endif  // !(defined(V8_TARGET_ARCH_ARM64) && (defined(__ARM_NEON) ||
+        // defined(__ARM_NEON__)))
 }
 
 }  // namespace internal
