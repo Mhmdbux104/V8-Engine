@@ -22,6 +22,29 @@
       },
       "revId": "b8d4cdebc0b8fc083472f1851ea6daf3d8bf771f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e6574b_ba68fba3",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-21T19:41:22Z",
+      "side": 0,
+      "message": "Why can we already remove this code here? I think the Context version must work for 2 more releases. That\u0027s unfortunately what we guarantee from the V8 side.",
+      "range": {
+        "startLine": 453,
+        "startChar": 8,
+        "endLine": 453,
+        "endChar": 22
+      },
+      "revId": "b8d4cdebc0b8fc083472f1851ea6daf3d8bf771f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
