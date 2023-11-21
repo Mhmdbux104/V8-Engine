@@ -245,9 +245,15 @@ class LocalBase : public IndirectHandleBase {
  * to these values as to their handles.
  */
 template <class T>
-class Local : public LocalBase<T> {
+class V8_TRIVIAL_ABI Local : public LocalBase<T> {
  public:
   V8_INLINE Local() : LocalBase<T>() { VerifyOnStack(); }
+
+#if defined(V8_ENABLE_LOCAL_OFF_STACK_CHECK) && V8_HAS_ATTRIBUTE_TRIVIAL_ABI
+  // In this case, Local<T> becomes not trivially constructible.
+  V8_INLINE Local(const Local& other) : LocalBase<T>(other) { VerifyOnStack(); }
+  Local& operator=(const Local&) = default;
+#endif
 
   template <class S>
   V8_INLINE Local(Local<S> that) : LocalBase<T>(that) {
@@ -419,7 +425,7 @@ class Local : public LocalBase<T> {
   }
 
   void VerifyOnStack() const {
-#ifdef V8_ENABLE_LOCAL_OFF_STACK_CHECK
+#if defined(V8_ENABLE_LOCAL_OFF_STACK_CHECK) && V8_HAS_ATTRIBUTE_TRIVIAL_ABI
     internal::HandleHelper::VerifyOnStack(this);
 #endif
   }
