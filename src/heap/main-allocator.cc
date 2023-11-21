@@ -673,7 +673,7 @@ bool PagedSpaceAllocatorPolicy::RefillLabMain(int size_in_bytes,
       return true;
   }
 
-  if (allocator_->in_gc()) {
+  if (allocator_->in_gc() && heap() == space_->heap()) {
     DCHECK_NE(NEW_SPACE, allocator_->identity());
     // The main thread may have acquired all swept pages. Try to steal from
     // it. This can only happen during young generation evacuation.
