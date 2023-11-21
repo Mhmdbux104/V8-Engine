@@ -15,7 +15,7 @@ from blinkpy.w3c.common import read_credentials
 from blinkpy.w3c.test_importer import TestImporter
 
 TEST_FILE_REFERENCE_IN_STATUS_FILE = re.compile("^\s*'(.*)':.*,$")
-TEST262_FAILURE_LINE = re.compile("^test262/(.*) default: FAIL")
+TEST262_FAILURE_LINE = re.compile("=== test262/(.*) ===")
 TEST262_REPO_URL = 'https://chromium.googlesource.com/external/github.com/tc39/test262'
 V8_TEST262_ROLLS_META_BUG = 'v8:7834'
 
@@ -26,7 +26,7 @@ class GitFileStatus(Enum):
   ADDED = 'A'
   DELETED = 'D'
   MODIFIED = 'M'
-  UNKOWN = 'X'
+  UNKNOWN = 'X'
 
 
 class V8TestImporter(TestImporter):
@@ -165,7 +165,7 @@ class V8TestImporter(TestImporter):
     ]).splitlines()
     assert len(status_line) < 2, f'Expected zero or one line, got {status_line}'
     if len(status_line) == 0:
-      return GitFileStatus.UNKOWN
+      return GitFileStatus.UNKNOWN
     return GitFileStatus(status_line[0][0])
 
   def update_file(self, local_file, status, source_file):
@@ -180,16 +180,11 @@ class V8TestImporter(TestImporter):
 
   def build_and_test(self):
     """Builds and run test262 tests V8."""
-    gn_gen = self.host.executive.run_command(['gn', 'gen', '-C', 'out/Default'],
-                                             cwd=self.project_root)
-    print(gn_gen)
     self.host.executive.run_command(
-        ['autoninja', '-C', 'out/Default'], cwd=self.project_root)
+        [sys.executable, 'tools/dev/gm.py', 'x64.release'], cwd=self.project_root)
     test_results = self.host.executive.run_command(
-        [
-            sys.executable, 'tools/run-tests.py', '--outdir=out/Default',
-            '--progress=verbose', '--exit-after-n-failures=0', 'test262'
-        ],
+        [ sys.executable, 'tools/run-tests.py', '--outdir=out/x64.release',
+            '--progress=verbose', '--exit-after-n-failures=0', 'test262'],
         error_handler=testing_error_handler,
         cwd=self.project_root).splitlines()
     failure_matches = [TEST262_FAILURE_LINE.match(l) for l in test_results]
@@ -210,10 +205,9 @@ class V8TestImporter(TestImporter):
     updated_status, removed_lines = self.remove_deleted_tests(
         v8_test262_revision, test262_revision)
 
-    added_lines = self.detected_skip_lines(failure_lines)
+    added_lines = self.detected_fail_lines(failure_lines)
     if removed_lines or added_lines:
       updated_status = self.rewrite_status_file_content(updated_status,
-                                                        removed_lines,
                                                         added_lines,
                                                         v8_test262_revision,
                                                         test262_revision)
@@ -236,10 +230,10 @@ class V8TestImporter(TestImporter):
           updated_status.append(line)
     return updated_status, removed_lines
 
-  def detected_skip_lines(self, failure_lines):
-    return [f"  '{test}': [SKIP],\n" for test in failure_lines]
+  def detected_fail_lines(self, failure_lines):
+    return [f"  '{test}': [FAIL],\n" for test in failure_lines]
 
-  def rewrite_status_file_content(self, updated_status, removed_lines,
+  def rewrite_status_file_content(self, updated_status,
                                   added_lines, v8_test262_revision,
                                   test262_revision):
     # TODO(liviurau): This is easy to unit test. Add unit tests.
@@ -249,18 +243,14 @@ class V8TestImporter(TestImporter):
         '\n', ']\n'
     ], f'Unexpected status file eof. {eof_status_lines}'
     import_header_lines = [
-        '\n####', f'# Import test262@{test262_revision[:8]}',
+        '\n####', f'# Import test262@{test262_revision[:8]}\n',
         f'# {TEST262_REPO_URL}/+log/{v8_test262_revision[:8]}..{test262_revision[:8]}\n'
-    ]
-    deleted_mentions_comment_lines = [
-        f'# Removed {removed}' for removed in removed_lines
     ]
     new_failing_tests_lines = ['[ALWAYS, {\n'] + added_lines + [
         '}],\n', f'# End import test262@{test262_revision[:8]}\n', '####\n'
     ]
     return (status_lines_before_eof + import_header_lines +
-            deleted_mentions_comment_lines + new_failing_tests_lines +
-            eof_status_lines)
+            new_failing_tests_lines + eof_status_lines)
 
   def get_updated_tests(self,
                         v8_test262_revision,
