@@ -271,7 +271,7 @@ TEST_F(HeapTest, GrowAndShrinkNewSpace) {
   }
   NewSpace* new_space = heap()->new_space();
 
-  if (heap()->MaxSemiSpaceSize() == heap()->InitialSemiSpaceSize()) {
+  if (heap()->MaxSemiSpaceSize() == heap()->MinSemiSpaceSize()) {
     return;
   }
 
@@ -329,13 +329,14 @@ TEST_F(HeapTest, GrowAndShrinkNewSpace) {
 TEST_F(HeapTest, CollectingAllAvailableGarbageShrinksNewSpace) {
   if (v8_flags.single_generation) return;
   v8_flags.stress_concurrent_allocation = false;  // For SimulateFullSpace.
-  if (heap()->MaxSemiSpaceSize() == heap()->InitialSemiSpaceSize()) {
+  if (heap()->MaxSemiSpaceSize() == heap()->MinSemiSpaceSize()) {
     return;
   }
 
   v8::Isolate* iso = reinterpret_cast<v8::Isolate*>(isolate());
   v8::HandleScope scope(iso);
   NewSpace* new_space = heap()->new_space();
+  InvokeMemoryReducingMajorGCs();
   size_t old_capacity, new_capacity;
   old_capacity = new_space->TotalCapacity();
   GrowNewSpace();

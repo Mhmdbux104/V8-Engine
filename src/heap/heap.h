@@ -328,6 +328,7 @@ class Heap final {
   static const int kMinObjectSizeInTaggedWords = 2;
 
   static size_t DefaultMinSemiSpaceSize();
+  static size_t DefaultInitialSemiSpaceSize();
   V8_EXPORT_PRIVATE static size_t DefaultMaxSemiSpaceSize();
   // Young generation size is the same for compressed heaps and 32-bit heaps.
   static size_t OldGenerationToSemiSpaceRatio();
@@ -1238,7 +1239,7 @@ class Heap final {
   // Returns the maximum amount of memory reserved for the heap.
   V8_EXPORT_PRIVATE size_t MaxReserved() const;
   size_t MaxSemiSpaceSize() { return max_semi_space_size_; }
-  size_t InitialSemiSpaceSize() { return initial_semispace_size_; }
+  size_t MinSemiSpaceSize() { return min_semi_space_size_; }
   size_t MaxOldGenerationSize() { return max_old_generation_size(); }
 
   // Limit on the max old generation size imposed by the underlying allocator.
@@ -2062,7 +2063,7 @@ class Heap final {
   // constraints and flags.
   size_t code_range_size_ = 0;
   size_t max_semi_space_size_ = 0;
-  size_t initial_semispace_size_ = 0;
+  size_t min_semi_space_size_ = 0;
   // Full garbage collections can be skipped if the old generation size
   // is below this threshold.
   size_t min_old_generation_size_ = 0;

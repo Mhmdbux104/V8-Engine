@@ -303,7 +303,7 @@ TEST(SemiSpaceNewSpace) {
   LinearAllocationArea allocation_info;
 
   auto new_space = std::make_unique<SemiSpaceNewSpace>(
-      heap, heap->InitialSemiSpaceSize(), heap->InitialSemiSpaceSize());
+      heap, heap->MinSemiSpaceSize(), heap->MinSemiSpaceSize());
   MainAllocator allocator(heap, new_space.get(), allocation_info);
   CHECK(new_space->MaximumCapacity());
 
@@ -333,7 +333,8 @@ TEST(PagedNewSpace) {
   LinearAllocationArea allocation_info;
 
   auto new_space = std::make_unique<PagedNewSpace>(
-      heap, heap->InitialSemiSpaceSize(), heap->InitialSemiSpaceSize());
+      heap, heap->MinSemiSpaceSize(), heap->MinSemiSpaceSize(),
+      heap->MinSemiSpaceSize());
   MainAllocator allocator(heap, new_space.get(), allocation_info);
   CHECK(new_space->MaximumCapacity());
   CHECK(new_space->EnsureCurrentCapacity());

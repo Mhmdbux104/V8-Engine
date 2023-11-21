@@ -841,16 +841,18 @@ AllocatorPolicy* SemiSpaceNewSpace::CreateAllocatorPolicy(
 // -----------------------------------------------------------------------------
 // PagedSpaceForNewSpace implementation
 
-PagedSpaceForNewSpace::PagedSpaceForNewSpace(Heap* heap,
+PagedSpaceForNewSpace::PagedSpaceForNewSpace(Heap* heap, size_t min_capacity,
                                              size_t initial_capacity,
                                              size_t max_capacity)
     : PagedSpaceBase(heap, NEW_SPACE, NOT_EXECUTABLE,
                      FreeList::CreateFreeListForNewSpace(),
                      CompactionSpaceKind::kNone),
-      initial_capacity_(RoundDown(initial_capacity, Page::kPageSize)),
+      min_capacity_(RoundDown(min_capacity, Page::kPageSize)),
       max_capacity_(RoundDown(max_capacity, Page::kPageSize)),
-      target_capacity_(initial_capacity_) {
-  DCHECK_LE(initial_capacity_, max_capacity_);
+      target_capacity_(RoundDown(initial_capacity, Page::kPageSize)) {
+  DCHECK_LE(min_capacity_, max_capacity_);
+  DCHECK_LE(target_capacity_, max_capacity_);
+  DCHECK_LE(min_capacity_, target_capacity_);
 }
 
 Page* PagedSpaceForNewSpace::InitializePage(MemoryChunk* chunk) {
@@ -886,7 +888,7 @@ void PagedSpaceForNewSpace::Grow() {
 bool PagedSpaceForNewSpace::StartShrinking() {
   DCHECK(heap()->tracer()->IsInAtomicPause());
   size_t new_target_capacity =
-      RoundUp(std::max(initial_capacity_, 2 * Size()), Page::kPageSize);
+      RoundUp(std::max(min_capacity_, 2 * Size()), Page::kPageSize);
   if (new_target_capacity > target_capacity_) return false;
   target_capacity_ = new_target_capacity;
   return true;
@@ -1005,9 +1007,10 @@ void PagedSpaceForNewSpace::Verify(Isolate* isolate,
 // -----------------------------------------------------------------------------
 // PagedNewSpace implementation
 
-PagedNewSpace::PagedNewSpace(Heap* heap, size_t initial_capacity,
-                             size_t max_capacity)
-    : NewSpace(heap), paged_space_(heap, initial_capacity, max_capacity) {}
+PagedNewSpace::PagedNewSpace(Heap* heap, size_t min_capacity,
+                             size_t initial_capacity, size_t max_capacity)
+    : NewSpace(heap),
+      paged_space_(heap, min_capacity, initial_capacity, max_capacity) {}
 
 PagedNewSpace::~PagedNewSpace() {
   paged_space_.TearDown();
