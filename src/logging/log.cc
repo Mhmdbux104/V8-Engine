@@ -2475,6 +2475,10 @@ void ExistingCodeLogger::LogCodeObject(Tagged<AbstractCode> object) {
       description = "A C to Wasm entry stub";
       tag = CodeTag::kStub;
       break;
+    case CodeKind::JMP_TABLE_ENTRY:
+      description = "Jmp table entry";
+      tag = CodeTag::kStub;
+      break;
   }
   CALL_CODE_EVENT_HANDLER(CodeCreateEvent(tag, abstract_code, description))
 }

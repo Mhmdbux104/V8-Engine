@@ -5,6 +5,7 @@
 #include "src/snapshot/startup-deserializer.h"
 
 #include "src/api/api.h"
+#include "src/codegen/compiler.h"
 #include "src/codegen/flush-instruction-cache.h"
 #include "src/execution/v8threads.h"
 #include "src/handles/handles-inl.h"
@@ -80,6 +81,10 @@ void StartupDeserializer::DeserializeIntoIsolate() {
     // Hash seed was initialized in ReadOnlyDeserializer.
     Rehash();
   }
+
+#ifdef V8_ENABLE_LEAPTIERING
+  CreateDispatchCells();
+#endif
 
   if (V8_UNLIKELY(v8_flags.profile_deserialization)) {
     // ATTENTION: The Memory.json benchmark greps for this exact output. Do not

@@ -122,14 +122,26 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // optimized code object, or when reading from the background thread.
   // Storing a builtin doesn't require release semantics because these objects
   // are fully initialized.
+  inline void set_code_raw(
+      Tagged<Code> builtin,
+      WriteBarrierMode mode = WriteBarrierMode::UPDATE_WRITE_BARRIER);
+  inline void set_code_raw(
+      Tagged<Code> builtin, ReleaseStoreTag tag,
+      WriteBarrierMode mode = WriteBarrierMode::UPDATE_WRITE_BARRIER);
   DECL_ACCESSORS(code, Tagged<Code>)
   DECL_RELEASE_ACQUIRE_ACCESSORS(code, Tagged<Code>)
+
+  inline bool is_valid_raw_code_target(Tagged<Code> target);
+  void UpdateCode(Isolate* isolate, Tagged<Code> target);
 
   // Returns the raw content of the Code field. When reading from a background
   // thread, the code field may still be uninitialized, in which case the field
   // contains Smi::zero().
   inline Tagged<Object> raw_code() const;
   inline Tagged<Object> raw_code(AcquireLoadTag) const;
+#ifdef V8_ENABLE_LEAPTIERING
+  inline Tagged<Code> dispatch_cell() const;
+#endif
 
   // Returns the address of the function code's instruction start.
   inline Address instruction_start() const;

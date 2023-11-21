@@ -167,6 +167,21 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitCodeTarget(
 }
 
 template <typename ConcreteVisitor>
+void MarkingVisitorBase<ConcreteVisitor>::VisitCodeOrBuiltinTarget(
+    Tagged<InstructionStream> host, RelocInfo* rinfo) {
+  if (heap_->IsInBuiltinRange(rinfo->target_address())) {
+    return;
+  }
+  Tagged<InstructionStream> target =
+      InstructionStream::FromTargetAddress(rinfo->target_address());
+  auto code = target->code(kAcquireLoad);
+  // For bytecode flushing. Custom weak pointer.
+  if (code->kind() != CodeKind::BASELINE) {
+    VisitCodeTarget(host, rinfo);
+  }
+}
+
+template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitExternalPointer(
     Tagged<HeapObject> host, ExternalPointerSlot slot) {
 #ifdef V8_ENABLE_SANDBOX
@@ -415,6 +430,12 @@ bool MarkingVisitorBase<ConcreteVisitor>::ShouldFlushBaselineCode(
 #endif
   if (!IsCode(maybe_code)) return false;
   Tagged<Code> code = Code::cast(maybe_code);
+
+#ifdef V8_ENABLE_LEAPTIERING
+  if (code->kind() == CodeKind::JMP_TABLE_ENTRY) {
+    code = code->GetDispatchCellTarget(js_function->GetIsolate());
+  }
+#endif
   if (code->kind() != CodeKind::BASELINE) return false;
 
   Tagged<SharedFunctionInfo> shared = SharedFunctionInfo::cast(maybe_shared);

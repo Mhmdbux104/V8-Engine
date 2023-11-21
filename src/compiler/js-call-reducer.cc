@@ -592,6 +592,7 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
     Callable const callable =
         Builtins::CallableFor(isolate(), shared.builtin_id());
     CodeRef code = MakeRef(broker(), *callable.code());
+    DCHECK(!feedback_cell->has_dispatch_cell());
     return AddNode<JSFunction>(graph()->NewNode(
         javascript()->CreateClosure(shared, code), HeapConstant(feedback_cell),
         context, effect(), control()));
