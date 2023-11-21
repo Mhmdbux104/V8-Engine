@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70a6e04f_a4baaa82",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-21T10:14:57Z",
+      "side": 1,
+      "message": "ok, I am convinced. Still a fixed limit of inlinees is too arbitrary.\n\nCan we find a clearer signal for this problem? Some condition that is more closely related to the observed problem. For instance we could remember if `max_inlined_bytecode_size_cumulative` was exhausted during compilation and only then not optimize early.",
+      "parentUuid": "af0e6106_31ac391d",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2866dc63_22455ead",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 24
@@ -260,6 +278,24 @@
       "side": 1,
       "message": "Unlike turbofan compilation stores inlined functions in OptimizedCompilationInfo* compilation_info() of TurbofanCompilationJob, maglev compilation doesn\u0027t stores inlined functions in compilation job. Should we add logic to make inlined functions in maglev compilation job visible? As a temporary mid tier, the possible side effects is limited.",
       "parentUuid": "5fc08c11_75b29122",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70dfe518_5fe4f138",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4131,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-21T10:14:57Z",
+      "side": 1,
+      "message": "I see. If it is not super difficult to add then it could be nice to have both cases consistent.",
+      "parentUuid": "5259feea_b4cb73fc",
       "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
