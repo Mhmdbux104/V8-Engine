@@ -4,6 +4,7 @@
 
 #include "src/heap/concurrent-allocator.h"
 
+#include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/handles/persistent-handles.h"
@@ -86,6 +87,7 @@ ConcurrentAllocator::ConcurrentAllocator(LocalHeap* local_heap,
       owning_heap_(space_->heap()),
       context_(context) {
   DCHECK_IMPLIES(!local_heap_, context_ == Context::kGC);
+  CHECK_WITH_MSG(false, "ConcurrentAllocator should not be used anymore.");
 }
 
 #if DEBUG
