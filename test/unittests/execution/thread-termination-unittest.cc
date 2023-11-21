@@ -859,6 +859,7 @@ TEST_F(ThreadTerminationTest, TerminateAndTryCall) {
     CHECK(value->IsFunction());
     // Any further executions in this TryCatch scope fail.
     CHECK(!isolate()->IsExecutionTerminating());
+    try_catch.Reset();
     CHECK(TryRunJS("1 + 1").IsEmpty());
     CHECK(isolate()->IsExecutionTerminating());
   }

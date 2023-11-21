@@ -46,7 +46,9 @@ TEST_F(GlobalObjectTest, StrictUndeclaredGlobalVariable) {
   global->SetPrototype(context(), proto).FromJust();
   CHECK(TryRunJS("\"use strict\"; x = 42;").IsEmpty());
   CHECK(try_catch.HasCaught());
-  String::Utf8Value exception(isolate(), try_catch.Exception());
+  Local<Value> exception_obj = try_catch.Exception();
+  try_catch.Reset();
+  String::Utf8Value exception(isolate(), exception_obj);
   CHECK_EQ(0, strcmp("ReferenceError: x is not defined", *exception));
 }
 
