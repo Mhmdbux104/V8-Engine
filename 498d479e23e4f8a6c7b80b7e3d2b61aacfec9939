@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06929a08_a8f68b32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-21T11:21:46Z",
+      "side": 1,
+      "message": "LGTM with comments. Thanks for fixing this!",
+      "revId": "498d479e23e4f8a6c7b80b7e3d2b61aacfec9939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62dc7a1_3dd83027",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-21T11:21:46Z",
+      "side": 1,
+      "message": "nit: `threads`",
+      "range": {
+        "startLine": 2392,
+        "startChar": 47,
+        "endLine": 2392,
+        "endChar": 53
+      },
+      "revId": "498d479e23e4f8a6c7b80b7e3d2b61aacfec9939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fc36325_fe7c9bd3",
@@ -53,6 +93,76 @@
         "startChar": 52,
         "endLine": 3667,
         "endChar": 72
+      },
+      "revId": "498d479e23e4f8a6c7b80b7e3d2b61aacfec9939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2af249_770135d4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3667,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-21T11:21:46Z",
+      "side": 1,
+      "message": "I think this part is not needed at all. It *would* depend on `memory_is_shared_ \u0026\u0026 memory_can_move()`, but shared memories never move, and non-shared memories can\u0027t have their start modified by other threads.",
+      "parentUuid": "4fc36325_fe7c9bd3",
+      "range": {
+        "startLine": 3667,
+        "startChar": 52,
+        "endLine": 3667,
+        "endChar": 72
+      },
+      "revId": "498d479e23e4f8a6c7b80b7e3d2b61aacfec9939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba164140_2dbd12f9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3675,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-21T11:21:46Z",
+      "side": 1,
+      "message": "nit: `size`, again at the end of the line.",
+      "range": {
+        "startLine": 3675,
+        "startChar": 16,
+        "endLine": 3675,
+        "endChar": 21
+      },
+      "revId": "498d479e23e4f8a6c7b80b7e3d2b61aacfec9939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194a5051_796283d1",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3677,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-21T11:21:46Z",
+      "side": 1,
+      "message": "This should depend on `memory_is_shared_ \u0026\u0026 memory_can_grow()` (similar to the next line).",
+      "range": {
+        "startLine": 3677,
+        "startChar": 53,
+        "endLine": 3677,
+        "endChar": 70
       },
       "revId": "498d479e23e4f8a6c7b80b7e3d2b61aacfec9939",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
