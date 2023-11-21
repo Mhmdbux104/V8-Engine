@@ -46,6 +46,30 @@
       },
       "revId": "89443325c3de6bd61a520735a0befca302462de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22a92f4_cbbf120f",
+        "filename": "test/cctest/test-accessors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-11-21T19:53:05Z",
+      "side": 0,
+      "message": "I looked into it a bit offline and I see now that replacing the Locals with Handles or Globals is not much cleaner.\n+1 to waiting in case we need some IndirectLocal type anyway.",
+      "parentUuid": "77003e8a_a007891c",
+      "range": {
+        "startLine": 190,
+        "startChar": 11,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "89443325c3de6bd61a520735a0befca302462de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
