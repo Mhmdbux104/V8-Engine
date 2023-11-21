@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967e0985_acf1d54b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-21T08:54:04Z",
+      "side": 1,
+      "message": "+Leszek for trivial changes in deserializer.cc\nAlso Igor, seems like your +1 got dropped when I undid some changes that are no longer necessary... :(",
+      "revId": "6e0a30ca8af247aafbc18a50423f8e36e6fc763d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
