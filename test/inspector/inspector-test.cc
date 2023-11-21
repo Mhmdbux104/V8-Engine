@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#if !defined(_WIN32) && !defined(_WIN64)
+#if !defined(V8_OS_WIN)
 #include <unistd.h>
-#endif  // !defined(_WIN32) && !defined(_WIN64)
+#endif  // !defined(V8_OS_WIN)
 
 #include <locale.h>
 
