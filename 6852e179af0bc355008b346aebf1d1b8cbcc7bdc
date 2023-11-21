@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4565c98b_61acaebc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-21T12:26:21Z",
+      "side": 1,
+      "message": "Please update comment and wrap it to 72 chars.",
+      "revId": "6852e179af0bc355008b346aebf1d1b8cbcc7bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d216654d_953f12bf",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-11-21T12:24:19Z",
       "side": 1,
       "message": "Nice, thanks! LGTM.",
+      "revId": "6852e179af0bc355008b346aebf1d1b8cbcc7bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c0aec4_beb69dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-21T12:26:21Z",
+      "side": 1,
+      "message": "Nice! lgtm with a nit",
       "revId": "6852e179af0bc355008b346aebf1d1b8cbcc7bdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
