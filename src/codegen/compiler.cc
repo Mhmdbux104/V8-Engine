@@ -1166,11 +1166,13 @@ enum class CompileResultBehavior {
   kDiscardForTesting,
 };
 
-bool ShouldOptimize(CodeKind code_kind, Handle<SharedFunctionInfo> shared) {
+bool ShouldOptimize(CodeKind code_kind, Handle<SharedFunctionInfo> shared,
+                    bool energy_efficiency_mode) {
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
   switch (code_kind) {
     case CodeKind::TURBOFAN:
-      return v8_flags.turbofan && shared->PassesFilter(v8_flags.turbo_filter);
+      return v8_flags.turbofan && !energy_efficiency_mode &&
+             shared->PassesFilter(v8_flags.turbo_filter);
     case CodeKind::MAGLEV:
       return maglev::IsMaglevEnabled() &&
              shared->PassesFilter(v8_flags.maglev_filter);
@@ -1348,7 +1350,9 @@ MaybeHandle<Code> GetOrCompileOptimized(
 
   // Do not optimize if optimization is disabled or function doesn't pass
   // turbo_filter.
-  if (!ShouldOptimize(code_kind, shared)) return {};
+  if (!ShouldOptimize(code_kind, shared,
+                      isolate->energy_efficiency_mode_enabled()))
+    return {};
 
   Handle<Code> cached_code;
   if (OptimizedCodeCache::Get(isolate, function, osr_offset, code_kind)
