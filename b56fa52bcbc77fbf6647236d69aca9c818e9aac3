@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c68b7f_17f3192d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-21T10:39:21Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: PTAL.\n@nicohartmann@chromium.org: FYI.",
+      "revId": "b56fa52bcbc77fbf6647236d69aca9c818e9aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7834a4_b6d1cd72",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-21T10:39:21Z",
+      "side": 1,
+      "message": "right now we have two bool flags. We could also unify them in an enum class with 2 bits if that was preferred. (e.g. `enum class TrapHandler { None, TrapOnNull, Oob }`)",
+      "range": {
+        "startLine": 2375,
+        "startChar": 4,
+        "endLine": 2375,
+        "endChar": 8
+      },
+      "revId": "b56fa52bcbc77fbf6647236d69aca9c818e9aac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
