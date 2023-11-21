@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d365fbe_999155e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-11-21T12:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8b3102b_572a06fe",
+      "range": {
+        "startLine": 9,
+        "startChar": 71,
+        "endLine": 9,
+        "endChar": 180
+      },
+      "revId": "e395a31fce89153849f20140bd55a100b035ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c46906a_4f051863",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b8769b_0f0d20e3",
+        "filename": "test/test262/tools/v8_importer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-11-21T12:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c46906a_4f051863",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 17
+      },
+      "revId": "e395a31fce89153849f20140bd55a100b035ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1945173_ff215204",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-21T12:19:08Z",
       "side": 1,
       "message": "So it works with FAIL now? I thought we might have problems with some tests failing in some configurations and not in others?",
+      "range": {
+        "startLine": 238,
+        "startChar": 27,
+        "endLine": 238,
+        "endChar": 31
+      },
+      "revId": "e395a31fce89153849f20140bd55a100b035ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d12a8d2_6aee98c7",
+        "filename": "test/test262/tools/v8_importer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-11-21T12:23:27Z",
+      "side": 1,
+      "message": "Ah! Yes, it seems that is the preffered exception format. Any other situations are to be resolve manually. See https://crrev.com/c/5017769 status updates.",
+      "parentUuid": "c1945173_ff215204",
       "range": {
         "startLine": 238,
         "startChar": 27,
