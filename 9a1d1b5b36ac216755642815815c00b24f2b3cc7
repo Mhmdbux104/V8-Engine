@@ -56,6 +56,30 @@
       },
       "revId": "9a1d1b5b36ac216755642815815c00b24f2b3cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e361788_686e234c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2579,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-21T08:21:18Z",
+      "side": 1,
+      "message": "+1 Named it `isolate` now as that seems to be in line with the rest of the file",
+      "parentUuid": "397deeaa_dba4a919",
+      "range": {
+        "startLine": 2579,
+        "startChar": 42,
+        "endLine": 2579,
+        "endChar": 61
+      },
+      "revId": "9a1d1b5b36ac216755642815815c00b24f2b3cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
