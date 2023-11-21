@@ -33,6 +33,24 @@
       "message": "Maybe `static_assert(!kCodeObjectLiveInTrustedSpace);` too?",
       "revId": "b4a2662693abdb2ac430b9d70e8d2314c03c22d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011ed4ef_ab1066b1",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2543,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-21T08:48:22Z",
+      "side": 1,
+      "message": "Ah yes, thanks!",
+      "parentUuid": "b13a8229_8f02d7be",
+      "revId": "b4a2662693abdb2ac430b9d70e8d2314c03c22d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
