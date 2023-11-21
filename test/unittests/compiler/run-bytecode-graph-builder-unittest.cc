@@ -109,11 +109,11 @@ class BytecodeGraphTester {
   Local<Message> CheckThrowsReturnMessage() {
     TryCatch try_catch(reinterpret_cast<v8::Isolate*>(isolate_));
     auto callable = GetCallable<>();
+    try_catch.Reset();
     MaybeHandle<Object> no_result = callable();
+    CHECK(no_result.is_null());
     CHECK(isolate_->has_pending_exception());
     CHECK(try_catch.HasCaught());
-    CHECK(no_result.is_null());
-    isolate_->OptionalRescheduleException(true);
     CHECK(!try_catch.Message().IsEmpty());
     return try_catch.Message();
   }
