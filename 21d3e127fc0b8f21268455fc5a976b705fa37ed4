@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84baffe0_fbd7112a",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-21T11:15:05Z",
+      "side": 0,
+      "message": "I understand why start-\u003estart can lead to a crasher. I don\u0027t understand why dropping `optimize_for_memory` here will help avoiding that case.\n\nIsn\u0027t everything here happening asynchronously?\n\nAlso, where would we add the `optimize_for_memory` again?",
+      "range": {
+        "startLine": 64,
+        "startChar": 58,
+        "endLine": 64,
+        "endChar": 77
+      },
+      "revId": "21d3e127fc0b8f21268455fc5a976b705fa37ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
