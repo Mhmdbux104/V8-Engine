@@ -22,6 +22,30 @@
       },
       "revId": "21d3e127fc0b8f21268455fc5a976b705fa37ed4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188e58b4_119fe6f5",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-21T11:33:30Z",
+      "side": 0,
+      "message": "I am not actually sure whether this fixes the linked crasher. At least I don\u0027t yet understand how it would. But I can imagine that this might lead to situations where we would start incremental marking e.g. during isolate deserialization.\n\nThat Event structure has a few fields. The two important ones here are `can_start_incremental_gc` and `should_start_incremental_gc`. `can_start_incremental_gc` on lines 63-64 and `should_start_incremental_gc` on line 62.\n\nI think it\u0027s an issue that we use `CanBeStarted() || optimize_for_memory` because `optimize_for_memory` can make `can_start_incremental_gc` true even if `CanBeStarted() \u003d\u003d false` and we should never invoke `StartIncrementalMarking()` unless `CanBeStarted()` is true (`IncrementalMarking::Start` even has a DCHECK for that which I could turn into a CHECK as well).\n\n`optimize_for_memory` is already used for `should_start_incremental_gc` in `low_allocation_rate || optimize_for_memory` on line 62. We use it again for `can_start_incremental_gc` but I don\u0027t think we should and this CL changes this.",
+      "parentUuid": "84baffe0_fbd7112a",
+      "range": {
+        "startLine": 64,
+        "startChar": 58,
+        "endLine": 64,
+        "endChar": 77
+      },
+      "revId": "21d3e127fc0b8f21268455fc5a976b705fa37ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
