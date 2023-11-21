@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffaf297_1806596c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-21T15:54:56Z",
+      "side": 1,
+      "message": "PTAL.\nDon\u0027t mind the msvc builds, it seems they fail (almost) consistently.",
+      "revId": "710defe1e4c0282d7abc51ec97bbf38e6637379c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9c2f6b_10e826a1",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-21T15:54:56Z",
+      "side": 1,
+      "message": "Actually, here we don\u0027t need `V8_HAS_ATTRIBUTE_TRIVIAL_ABI`.\nThis means that we could check for off-stack handles in some (not all) cases.\nThat\u0027s probably better than \"all or nothing\".\nwdyt?",
+      "revId": "710defe1e4c0282d7abc51ec97bbf38e6637379c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81df53d1_3874509c",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-21T15:54:56Z",
+      "side": 1,
+      "message": "Same as the comment above.",
+      "revId": "710defe1e4c0282d7abc51ec97bbf38e6637379c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
