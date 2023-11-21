@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "102e24b8_6e3c3a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2023-11-21T01:03:57Z",
+      "side": 1,
+      "message": "Hi Igor and Michael, can you PTAL? I converted the blink side, so I think we can remove this now.",
+      "revId": "0c83229c696becd0dcc823780f462063a7306936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
