@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8738d94_1bf62da4",
+        "filename": "include/v8-context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-21T07:54:39Z",
+      "side": 0,
+      "message": "We need to follow V8\u0027s API deprecation policy here: https://v8.dev/docs/api#how-to-change-v8%E2%80%99s-public-api",
+      "range": {
+        "startLine": 332,
+        "startChar": 5,
+        "endLine": 332,
+        "endChar": 12
+      },
+      "revId": "b8d4cdebc0b8fc083472f1851ea6daf3d8bf771f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
