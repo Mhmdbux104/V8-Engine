@@ -303,7 +303,9 @@ int InstructionScheduler::GetInstructionFlags(const Instruction* instr) const {
       return kIsLoadOperation;
 
     case kArchStackPointer:
+#if V8_ENABLE_WEBASSEMBLY
     case kArchSetStackPointer:
+#endif  // V8_ENABLE_WEBASSEMBLY
       // Instructions that load or set the stack pointer must not be reordered
       // with instructions with side effects or with each other.
       return kHasSideEffect;

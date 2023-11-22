@@ -980,6 +980,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       // we cannot use sp directly.
       __ mov(i.OutputRegister(), sp);
       break;
+#if V8_ENABLE_WEBASSEMBLY
     case kArchSetStackPointer: {
       DCHECK(instr->InputAt(0)->IsRegister());
 #if USE_SIMULATOR
@@ -1001,6 +1002,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                                               wasm::kEnterFPRelativeOnlyScope);
       break;
     }
+#endif
     case kArchStackPointerGreaterThan: {
       // Potentially apply an offset to the current stack pointer before the
       // comparison to consider the size difference of an optimized frame versus

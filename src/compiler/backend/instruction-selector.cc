@@ -3052,7 +3052,7 @@ void InstructionSelectorT<TurbofanAdapter>::VisitNode(Node* node) {
       return VisitTrapIf(node, TrapIdOf(node->op()));
     case IrOpcode::kTrapUnless:
       return VisitTrapUnless(node, TrapIdOf(node->op()));
-#endif
+#endif  // V8_ENABLE_WEBASSEMBLY
     case IrOpcode::kFrameState:
     case IrOpcode::kStateValues:
     case IrOpcode::kObjectState:
@@ -3458,8 +3458,10 @@ void InstructionSelectorT<TurbofanAdapter>::VisitNode(Node* node) {
       return VisitLoadFramePointer(node);
     case IrOpcode::kLoadStackPointer:
       return VisitLoadStackPointer(node);
+#if V8_ENABLE_WEBASSEMBLY
     case IrOpcode::kSetStackPointer:
       return VisitSetStackPointer(node);
+#endif  // V8_ENABLE_WEBASSEMBLY
     case IrOpcode::kLoadParentFramePointer:
       return VisitLoadParentFramePointer(node);
     case IrOpcode::kLoadRootRegister:
@@ -5002,7 +5004,7 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
       }
       return VisitTrapIf(node, trap_if.trap_id);
     }
-#endif
+#endif  // V8_ENABLE_WEBASSEMBLY
     case Opcode::kCatchBlockBegin:
       MarkAsTagged(node);
       return VisitIfException(node);
