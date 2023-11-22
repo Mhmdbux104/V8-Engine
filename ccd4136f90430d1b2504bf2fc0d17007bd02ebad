@@ -33,6 +33,23 @@
       "message": "Oh, this needs compiler owners\u0027 review. Nico?\n\nThis fixes this broken bot: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20arm64%20-%20no%20wasm%20-%20debug%20builder/1703/overview",
       "revId": "ccd4136f90430d1b2504bf2fc0d17007bd02ebad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97dd5b98_09808d32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-22T12:05:46Z",
+      "side": 1,
+      "message": "Don\u0027t you have to do this change also for other platforms? I think it\u0027s not a wasm-only instruction there as well...",
+      "revId": "ccd4136f90430d1b2504bf2fc0d17007bd02ebad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
