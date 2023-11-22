@@ -133,7 +133,10 @@ class HeapEntryVerifier {
     // are fine to skip.
     for (Tagged<HeapObject> obj : reference_summary_.strong_references()) {
       if (!BasicMemoryChunk::FromHeapObject(obj)->InReadOnlySpace()) {
-        CHECK_NE(checked_objects_.find(obj), checked_objects_.end());
+        if (!IsCode(obj) ||
+            Tagged<Code>::cast(obj)->kind() != CodeKind::JMP_TABLE_ENTRY) {
+          CHECK_NE(checked_objects_.find(obj), checked_objects_.end());
+        }
       }
     }
     for (Tagged<HeapObject> obj : reference_summary_.weak_references()) {

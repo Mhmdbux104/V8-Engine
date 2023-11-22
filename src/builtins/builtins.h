@@ -6,6 +6,7 @@
 #define V8_BUILTINS_BUILTINS_H_
 
 #include "src/base/flags.h"
+#include "src/base/optional.h"
 #include "src/builtins/builtins-definitions.h"
 #include "src/common/globals.h"
 
@@ -372,6 +373,15 @@ V8_INLINE constexpr bool IsBaselineTrampolineBuiltin(Builtin builtin_id) {
           builtin_id == Builtin::kBaselineOutOfLinePrologueDeopt ||
           builtin_id == Builtin::kBaselineOrInterpreterEnterAtBytecode ||
           builtin_id == Builtin::kBaselineOrInterpreterEnterAtNextBytecode);
+}
+
+V8_INLINE constexpr bool IsJSFunctionCodeTargetBuiltin(Builtin builtin_id) {
+  if (builtin_id == Builtin::kNoBuiltinId) return false;
+  return builtin_id == Builtin::kLeapTierUp ||
+         builtin_id == Builtin::kInterpreterEntryTrampoline ||
+         builtin_id == Builtin::kInterpreterEntryTrampolineForProfiling ||
+         builtin_id == Builtin::kCompileLazyDeoptimizedCode ||
+         builtin_id == Builtin::kCompileLazy;
 }
 
 Builtin ExampleBuiltinForTorqueFunctionPointerType(

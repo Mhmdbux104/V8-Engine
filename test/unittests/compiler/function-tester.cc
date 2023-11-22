@@ -58,7 +58,7 @@ FunctionTester::FunctionTester(Isolate* isolate, Handle<Code> code,
       flags_(0) {
   CHECK(!code.is_null());
   Compile(function);
-  function->set_code(*code, kReleaseStore);
+  function->UpdateCode(isolate, *code);
 }
 
 void FunctionTester::CheckThrows(Handle<Object> a) {
@@ -160,7 +160,7 @@ Handle<JSFunction> FunctionTester::CompileGraph(Graph* graph) {
       Pipeline::GenerateCodeForTesting(&info, isolate, call_descriptor, graph,
                                        AssemblerOptions::Default(isolate))
           .ToHandleChecked();
-  function->set_code(*code, kReleaseStore);
+  function->UpdateCode(isolate, *code);
   return function;
 }
 
@@ -187,7 +187,7 @@ Handle<JSFunction> FunctionTester::Optimize(Handle<JSFunction> function,
 
   Handle<Code> code = compiler::Pipeline::GenerateCodeForTesting(&info, isolate)
                           .ToHandleChecked();
-  function->set_code(*code, v8::kReleaseStore);
+  function->UpdateCode(isolate, *code);
   return function;
 }
 }  // namespace compiler

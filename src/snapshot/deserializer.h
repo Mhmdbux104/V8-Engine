@@ -112,6 +112,10 @@ class Deserializer : public SerializerDeserializer {
 
   Handle<HeapObject> ReadObject();
 
+#ifdef V8_ENABLE_LEAPTIERING
+  std::vector<Handle<JSFunction>> js_functions_;
+  void CreateDispatchCells();
+#endif
  private:
   // A circular queue of hot objects. This is added to in the same order as in
   // Serializer::HotObjectsList, but this stores the objects as a vector of

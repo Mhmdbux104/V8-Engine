@@ -99,6 +99,11 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
   static void CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
                                ConcurrencyMode mode, CodeKind code_kind);
 
+#ifdef V8_ENABLE_LEAPTIERING
+  static Handle<Code> CreateTieredDispatchCell(Isolate* isolate,
+                                               Handle<Code> code);
+#endif
+
   // Generate and return optimized code for OSR. The empty handle is returned
   // either on failure, or after spawning a concurrent OSR task (in which case
   // a future OSR request will pick up the resulting code object).

@@ -33,6 +33,15 @@ class FeedbackCell : public TorqueGeneratedFeedbackCell<FeedbackCell, Struct> {
 
   DECL_RELEASE_ACQUIRE_ACCESSORS(value, Tagged<HeapObject>)
 
+#ifdef V8_ENABLE_LEAPTIERING
+  DECL_ACCESSORS(dispatch_cell, Tagged<Code>)
+  DECL_RELEASE_ACQUIRE_ACCESSORS(dispatch_cell, Tagged<Code>)
+  inline void clear_dispatch_cell();
+  inline bool has_dispatch_cell() const;
+  static inline void EnsureNotContextSpecialized(
+      Tagged<FeedbackCell> cell, Tagged<SharedFunctionInfo> sfi);
+#endif  // V8_ENABLE_LEAPTIERING
+
   inline void clear_interrupt_budget();
 
   inline void clear_padding();
@@ -47,8 +56,12 @@ class FeedbackCell : public TorqueGeneratedFeedbackCell<FeedbackCell, Struct> {
   // creation by updating the map.
   inline void IncrementClosureCount(Isolate* isolate);
 
+#ifdef V8_ENABLE_LEAPTIERING
+  class BodyDescriptor;
+#else
   using BodyDescriptor =
       FixedBodyDescriptor<kValueOffset, kInterruptBudgetOffset, kAlignedSize>;
+#endif
 
   TQ_OBJECT_CONSTRUCTORS(FeedbackCell)
 };

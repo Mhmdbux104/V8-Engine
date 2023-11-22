@@ -146,6 +146,12 @@ namespace internal {
 #define ENABLE_CONTROL_FLOW_INTEGRITY_BOOL false
 #endif
 
+#ifdef V8_ENABLE_LEAPTIERING
+#define V8_ENABLE_LEAPTIERING_BOOL true
+#else
+#define V8_ENABLE_LEAPTIERING_BOOL false
+#endif
+
 #if V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_ARM64
 // Set stack limit lower for ARM and ARM64 than for other architectures because:
 //  - on Arm stack allocating MacroAssembler takes 120K bytes.
@@ -2166,6 +2172,10 @@ constexpr bool IsRequestMaglev(TieringState state) {
 constexpr bool IsRequestTurbofan(TieringState state) {
   return IsRequestTurbofan_Concurrent(state) ||
          IsRequestTurbofan_Synchronous(state);
+}
+constexpr bool IsRequestSynchronous(TieringState state) {
+  return IsRequestTurbofan_Synchronous(state) ||
+         IsRequestMaglev_Synchronous(state);
 }
 
 constexpr const char* ToString(TieringState marker) {

@@ -72,6 +72,52 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
   return function->code();
 }
 
+RUNTIME_FUNCTION(Runtime_LeapTierUp) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  StackLimitCheck check(isolate);
+  if (V8_UNLIKELY(
+          check.JsHasOverflowed(kStackSpaceRequiredForCompilation * KB))) {
+    return isolate->StackOverflow();
+  }
+
+  Handle<SharedFunctionInfo> sfi(function->shared(), isolate);
+#ifdef DEBUG
+  if (v8_flags.trace_lazy && sfi->is_compiled()) {
+    PrintF("[unoptimized: %s]\n", function->DebugNameCStr().get());
+  }
+#endif
+  if (!sfi->is_compiled()) {
+    IsCompiledScope is_compiled_scope;
+    if (!Compiler::Compile(isolate, function, Compiler::KEEP_EXCEPTION,
+                           &is_compiled_scope)) {
+      return ReadOnlyRoots(isolate).exception();
+    }
+    if (V8_UNLIKELY(v8_flags.log_function_events)) {
+      LogExecution(isolate, function);
+    }
+  }
+  DCHECK(function->is_compiled());
+
+  CodeKind requested = IsRequestMaglev(function->tiering_state())
+                           ? CodeKind::MAGLEV
+                           : CodeKind::TURBOFAN;
+#ifdef V8_ENABLE_LEAPTIERING
+  function->ResetTierupDispatchCellTarget();
+#endif
+  if (!v8_flags.concurrent_recompilation ||
+      IsRequestSynchronous(function->tiering_state())) {
+    Compiler::CompileOptimized(isolate, function, ConcurrencyMode::kSynchronous,
+                               requested);
+  } else {
+    Compiler::CompileOptimized(isolate, function, ConcurrencyMode::kConcurrent,
+                               requested);
+  }
+
+  return function->code();
+}
+
 RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -86,7 +132,7 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
   {
     DisallowGarbageCollection no_gc;
     Tagged<Code> baseline_code = sfi->baseline_code(kAcquireLoad);
-    function->set_code(baseline_code);
+    function->UpdateCode(isolate, baseline_code);
     if V8_LIKELY (!v8_flags.log_function_events) return baseline_code;
   }
   DCHECK(v8_flags.log_function_events);
@@ -212,7 +258,7 @@ RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
   shared->set_is_asm_wasm_broken(true);
 #endif
   DCHECK_EQ(function->code(), *BUILTIN_CODE(isolate, InstantiateAsmJs));
-  function->set_code(*BUILTIN_CODE(isolate, CompileLazy));
+  function->UpdateCode(isolate, *BUILTIN_CODE(isolate, CompileLazy));
   DCHECK(!isolate->has_pending_exception());
   return Smi::zero();
 }
@@ -466,9 +512,11 @@ Tagged<Object> CompileOptimizedOSR(Isolate* isolate,
     // 1) we've started a concurrent compilation job - everything is fine.
     // 2) synchronous compilation failed for some reason.
 
+#ifndef V8_ENABLE_LEAPTIERING
     if (!function->HasAttachedOptimizedCode()) {
-      function->set_code(function->shared()->GetCode(isolate));
+      function->UpdateCode(isolate, function->shared()->GetCode(isolate));
     }
+#endif
 
     return Smi::zero();
   }

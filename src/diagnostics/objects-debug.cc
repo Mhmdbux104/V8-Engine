@@ -1099,6 +1099,14 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   CHECK(IsFeedbackCell(raw_feedback_cell(isolate)));
   Object::VerifyPointer(isolate, code(isolate));
   CHECK(IsCode(code(isolate)));
+#ifdef V8_ENABLE_LEAPTIERING
+  if (!v8_flags.jitless) {
+    if (raw_feedback_cell() != *isolate->factory()->many_closures_cell()) {
+      auto c = Tagged<Code>::cast(raw_code());
+      CHECK(is_valid_raw_code_target(c));
+    }
+  }
+#endif
   CHECK(map(isolate)->is_callable());
   // Ensure that the function's meta map belongs to the same native context.
   CHECK_EQ(map()->map()->native_context_or_null(), native_context());
