@@ -69,6 +69,30 @@
       },
       "revId": "b8d4cdebc0b8fc083472f1851ea6daf3d8bf771f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2bef6a_09232550",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-22T10:24:29Z",
+      "side": 0,
+      "message": "Ugh... yeah, we usually support 2 release with old APIs and I missed that nuance in the other review.\n\n@cbruni@chromium.org: You were involved in more discussions here. Do you think we can just move ahead as a one-off here?",
+      "parentUuid": "e90deb6c_1f49e64a",
+      "range": {
+        "startLine": 453,
+        "startChar": 8,
+        "endLine": 453,
+        "endChar": 22
+      },
+      "revId": "b8d4cdebc0b8fc083472f1851ea6daf3d8bf771f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
