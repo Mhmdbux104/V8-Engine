@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4bb476_203cf43e",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-22T15:56:24Z",
+      "side": 1,
+      "message": "Most of this class came from Assembler.",
+      "range": {
+        "startLine": 677,
+        "startChar": 6,
+        "endLine": 677,
+        "endChar": 19
+      },
+      "revId": "0a4dbd4913f78fefb7fb7db3ff8c8954094b71e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0865dd_6d991444",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-22T15:56:24Z",
+      "side": 1,
+      "message": "This class is not quite generic yet, in particular because of ConditionWithHint, but making it generic requires making `V\u003c\u003e` OpIndices generic, which I\u0027ll do in a follow-up CL.\n\nThe functions in this class are copy-pasted from the old AssemblerOpInterface, with `Block` replaced by `block_t`.",
+      "range": {
+        "startLine": 946,
+        "startChar": 6,
+        "endLine": 946,
+        "endChar": 33
+      },
+      "revId": "0a4dbd4913f78fefb7fb7db3ff8c8954094b71e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ea26ec_97d2bc0b",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-22T15:56:24Z",
+      "side": 1,
+      "message": "Theses used to be in Assembler.",
+      "range": {
+        "startLine": 1080,
+        "startChar": 0,
+        "endLine": 1095,
+        "endChar": 3
+      },
+      "revId": "0a4dbd4913f78fefb7fb7db3ff8c8954094b71e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e646d9d_0383e8b4",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2755,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-22T15:56:24Z",
+      "side": 1,
+      "message": "I just moved these down a little bit so that they are next to GotoIf and GotoIfNot.",
+      "range": {
+        "startLine": 2742,
+        "startChar": 0,
+        "endLine": 2755,
+        "endChar": 3
+      },
+      "revId": "0a4dbd4913f78fefb7fb7db3ff8c8954094b71e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
