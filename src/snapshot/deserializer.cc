@@ -570,6 +570,12 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
     Handle<DescriptorArray> descriptors = Handle<DescriptorArray>::cast(obj);
     new_descriptor_arrays_.Push(*descriptors);
   } else if (InstanceTypeChecker::IsNativeContext(instance_type)) {
+    // Contextful meta maps are serialized with a cleared native_context field,
+    // restore it here.
+    Tagged<Map> meta_map = raw_map->map();
+    CHECK_EQ(meta_map, NativeContext::cast(raw_obj)->meta_map());
+    CHECK(IsNull(meta_map->native_context_or_null()));
+    meta_map->set_native_context_or_null(*obj);
     NativeContext::cast(raw_obj)->init_microtask_queue(main_thread_isolate(),
                                                        nullptr);
   } else if (InstanceTypeChecker::IsScript(instance_type)) {
