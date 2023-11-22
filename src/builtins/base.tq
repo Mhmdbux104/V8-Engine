@@ -540,6 +540,7 @@ type EmptyString extends String;
 type NumberOrUndefined = Number|Undefined;
 
 extern macro DefaultStringConstant(): String;
+extern macro DisposeSymbolConstant(): String;
 extern macro EmptyStringConstant(): EmptyString;
 extern macro ErrorStringConstant(): String;
 extern macro ErrorsStringConstant(): String;
