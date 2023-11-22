@@ -24,6 +24,7 @@ function CheckStackTrace(thrower, reference, topmost_wasm_func) {
   assertInstanceof(actual_exception, reference_exception.constructor);
   let actual_stack = actual_exception.stack.split('\n');
   let reference_stack = reference_exception.stack.split('\n');
+
   assertEquals(reference_stack[0], actual_stack[0]);
   assertEquals(reference_stack[1], actual_stack[1]);
   assertTrue(
@@ -151,6 +152,48 @@ assertEquals("abc", instance1.exports.call_tolower("ABC"));
   assertEquals(2, indexOf("xxfooxx", "foo", 0x8000_0000));  // Negative i32.
   // When first arg is null, throw; when second arg is null, convert.
   assertEquals(2, indexOf("xxnullxx", null, 0));
+  CheckStackTrace(
+      () => indexOf(null, 'null', 0),
+      () => String.prototype.indexOf.call(null, 'null', 0), 'call_indexof');
+})();
+
+(function TestIndexOfImportedStrings() {
+  console.log('Testing String.indexOf for imported strings');
+  let builder = new WasmModuleBuilder();
+  let sig_i_rri =
+      makeSig([kWasmExternRef, kWasmExternRef, kWasmI32], [kWasmI32]);
+  let indexOf = builder.addImport('m', 'indexOf', sig_i_rri);
+  let sig_w_r = makeSig([kWasmExternRef][kWasmStringRef]);
+  let wasm_type_cast = builder.addImport('m', 'wasmTypeCast', sig_w_r);
+  builder.addFunction('call_indexof', sig_i_rri).exportFunc().addBody([
+    kExprLocalGet, 0,
+    kExprCallFunction, wasm_type_cast,
+    kExprLocalGet, 1,
+    kExprCallFunction, wasm_type_cast,
+    kExprLocalGet, 2,
+    kExprCallFunction, indexOf,
+  ]);
+
+  indexOf =
+      builder
+          .instantiate({
+            m: {
+              indexOf: Function.prototype.call.bind(String.prototype.indexOf),
+              wasmTypeCast: WebAssembly.String.cast
+            }
+          })
+          .exports.call_indexof;
+  %WasmTierUpFunction(indexOf);
+  assertEquals(2, indexOf('xxfooxx', 'foo', 0));
+  assertEquals(2, indexOf('xxfooxx', 'foo', -2));
+  assertEquals(-1, indexOf('xxfooxx', 'foo', 100));
+  // Make sure we don't lose bits when Smi-tagging of the start position.
+  assertEquals(-1, indexOf('xxfooxx', 'foo', 0x4000_0000));
+  assertEquals(-1, indexOf('xxfooxx', 'foo', 0x2000_0000));
+  assertEquals(2, indexOf('xxfooxx', 'foo', 0x8000_0000));  // Negative i32.
+  // When first arg is null, throw; when second arg is null, convert.
+  assertEquals(2, indexOf('xxnullxx', null, 0));
+  assertEquals(1, indexOf(12345, 234, 0));
   CheckStackTrace(
       () => indexOf(null, 'null', 0),
       () => String.prototype.indexOf.call(null, 'null', 0), 'call_indexof');

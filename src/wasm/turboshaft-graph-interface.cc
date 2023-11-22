@@ -68,6 +68,7 @@ using TSBlock = compiler::turboshaft::Block;
 using compiler::turboshaft::TSCallDescriptor;
 using compiler::turboshaft::Uninitialized;
 using compiler::turboshaft::V;
+using compiler::turboshaft::WasmTypeCastOp;
 using compiler::turboshaft::Word32;
 using compiler::turboshaft::Word64;
 using compiler::turboshaft::WordPtr;
@@ -1019,6 +1020,37 @@ class TurboshaftGraphBuildingInterface {
     return __ WasmTypeCast(value.op, rtt, config);
   }
 
+  bool IsExplicitStringCast(const Value value) {
+    if (__ generating_unreachable_operations()) return false;
+    bool is_type_cast = __ output_graph().Get(value.op).Is<WasmTypeCastOp>();
+    return is_type_cast &&
+           (value.type == kWasmStringRef || value.type == kWasmRefString);
+  }
+
+  V<Word32> GetStringIndexOf(FullDecoder* decoder, V<Tagged> string,
+                             V<Tagged> search, V<Word32> start) {
+    // Clamp the start index.
+    Label<Word32> clamped_start_label(&asm_);
+    GOTO_IF(__ Int32LessThan(start, 0), clamped_start_label,
+            __ Word32Constant(0));
+    V<Word32> length = __ template LoadField<Word32>(
+        string, compiler::AccessBuilder::ForStringLength());
+    GOTO_IF(__ Int32LessThan(start, length), clamped_start_label, start);
+    GOTO(clamped_start_label, length);
+    BIND(clamped_start_label, clamped_start);
+    start = clamped_start;
+
+    // This can't overflow because we've clamped `start` above.
+    V<Smi> start_smi = __ TagSmi(start);
+    BuildModifyThreadInWasmFlag(false);
+    V<Smi> result_value = CallBuiltinThroughJumptable(
+        decoder, Builtin::kStringIndexOf, {string, search, start_smi},
+        Operator::kEliminatable);
+    BuildModifyThreadInWasmFlag(true);
+
+    return __ UntagSmi(result_value);
+  }
+
   void BuildModifyThreadInWasmFlagHelper(OpIndex thread_in_wasm_flag_address,
                                          bool new_value) {
     if (v8_flags.debug_code) {
@@ -1492,26 +1524,40 @@ class TurboshaftGraphBuildingInterface {
           search = search_value;
         }
 
-        // Clamp the start index.
-        Label<Word32> clamped_start_label(&asm_);
-        GOTO_IF(__ Int32LessThan(start, 0), clamped_start_label,
-                __ Word32Constant(0));
-        V<Word32> length = __ template LoadField<Word32>(
-            string, compiler::AccessBuilder::ForStringLength());
-        GOTO_IF(__ Int32LessThan(start, length), clamped_start_label, start);
-        GOTO(clamped_start_label, length);
-        BIND(clamped_start_label, clamped_start);
-        start = clamped_start;
-
-        // This can't overflow because we've clamped `start` above.
-        V<Smi> start_smi = __ TagSmi(start);
-        BuildModifyThreadInWasmFlag(false);
-        V<Smi> result_value = CallBuiltinThroughJumptable(
-            decoder, Builtin::kStringIndexOf, {string, search, start_smi},
-            Operator::kEliminatable);
-        BuildModifyThreadInWasmFlag(true);
-        result = __ UntagSmi(result_value);
+        result = GetStringIndexOf(decoder, string, search, start);
         decoder->detected_->Add(kFeature_stringref);
+        break;
+      }
+      case WKI::kStringIndexOfImported: {
+        // V<Tagged> string = ExternRefToString(args[0]);
+        // V<Tagged> search = ExternRefToString(args[1]);
+        // V<Word32> start = args[2].op;
+        if (!(IsExplicitStringCast(args[0]) && IsExplicitStringCast(args[1]))) {
+          return false;
+        }
+        result = __ Word32Constant(123);
+        V<Tagged> string = args[0].op;
+        V<Tagged> search = args[1].op;
+        V<Word32> start = args[2].op;
+
+        IF (__ IsNull(string, wasm::kWasmExternRef)) {
+          CallBuiltinThroughJumptable(decoder,
+                                      Builtin::kThrowIndexOfCalledOnNull, {},
+                                      Operator::kNoWrite);
+          __ Unreachable();
+        }
+        END_IF
+
+        Label<Tagged> search_done_label(&asm_);
+        GOTO_IF_NOT(__ IsNull(search, wasm::kWasmExternRef), search_done_label,
+                    search);
+        GOTO(search_done_label, LOAD_ROOT(null_string));
+        BIND(search_done_label, search_value);
+        search = search_value;
+
+        result = GetStringIndexOf(decoder, string, search, start);
+        decoder->detected_->Add(kFeature_imported_strings);
+        result = __ Word32Constant(123);
         break;
       }
       case WKI::kStringToLocaleLowerCaseStringref:
