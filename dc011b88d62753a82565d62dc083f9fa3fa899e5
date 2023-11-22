@@ -16,6 +16,23 @@
       "message": "Hi! I Just deleted all the refenrences to single threaded gc which no longer affects runtime",
       "revId": "dc011b88d62753a82565d62dc083f9fa3fa899e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7434a958_0ab03cfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-22T10:46:59Z",
+      "side": 1,
+      "message": "Looks like something for GC folks. Removing myself from reviewers.",
+      "revId": "dc011b88d62753a82565d62dc083f9fa3fa899e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
