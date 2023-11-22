@@ -2,13 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/baseline/baseline-compiler.h"
+
 #include <algorithm>
 #include <type_traits>
 
 #include "src/base/bits.h"
 #include "src/baseline/baseline-assembler-inl.h"
 #include "src/baseline/baseline-assembler.h"
-#include "src/baseline/baseline-compiler.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/builtins/builtins-descriptors.h"
 #include "src/builtins/builtins.h"
@@ -17,6 +18,8 @@
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/machine-type.h"
 #include "src/codegen/macro-assembler-inl.h"
+#include "src/codegen/x64/assembler-x64.h"
+#include "src/codegen/x64/register-x64.h"
 #include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
 #include "src/heap/local-factory-inl.h"
@@ -1002,13 +1005,25 @@ void BaselineCompiler::VisitDefineKeyedOwnPropertyInLiteral() {
 }
 
 void BaselineCompiler::VisitAdd() {
-  CallBuiltin<Builtin::kAdd_Baseline>(
-      RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
+  Label done;
+  using D = CallInterfaceDescriptorFor<Builtin::kAdd_Baseline>::type;
+  Register lhs = D::GetRegisterParameter(D::kLeft);
+  basm_.Move(lhs, RegisterOperand(0));
+  basm_.TrySmiAdd(lhs, kInterpreterAccumulatorRegister, Index(1), &done);
+  CallBuiltin<Builtin::kAdd_Baseline>(lhs, kInterpreterAccumulatorRegister,
+                                      Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitSub() {
-  CallBuiltin<Builtin::kSubtract_Baseline>(
-      RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
+  Label done;
+  using D = CallInterfaceDescriptorFor<Builtin::kSubtract_Baseline>::type;
+  Register lhs = D::GetRegisterParameter(D::kLeft);
+  basm_.Move(lhs, RegisterOperand(0));
+  basm_.TrySmiSub(lhs, kInterpreterAccumulatorRegister, Index(1), &done);
+  CallBuiltin<Builtin::kSubtract_Baseline>(lhs, kInterpreterAccumulatorRegister,
+                                           Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitMul() {
@@ -1032,53 +1047,125 @@ void BaselineCompiler::VisitExp() {
 }
 
 void BaselineCompiler::VisitBitwiseOr() {
+  Label done;
+  using D = CallInterfaceDescriptorFor<Builtin::kBitwiseOr_Baseline>::type;
+  Register lhs = D::GetRegisterParameter(D::kLeft);
+  basm_.Move(lhs, RegisterOperand(0));
+  basm_.TrySmiOr(lhs, kInterpreterAccumulatorRegister, Index(1), &done);
   CallBuiltin<Builtin::kBitwiseOr_Baseline>(
-      RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
+      lhs, kInterpreterAccumulatorRegister, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitBitwiseXor() {
+  Label done;
+  using D = CallInterfaceDescriptorFor<Builtin::kBitwiseXor_Baseline>::type;
+  Register lhs = D::GetRegisterParameter(D::kLeft);
+  basm_.Move(lhs, RegisterOperand(0));
+  basm_.TrySmiXor(lhs, kInterpreterAccumulatorRegister, Index(1), &done);
   CallBuiltin<Builtin::kBitwiseXor_Baseline>(
-      RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
+      lhs, kInterpreterAccumulatorRegister, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitBitwiseAnd() {
+  Label done;
+  using D = CallInterfaceDescriptorFor<Builtin::kBitwiseAnd_Baseline>::type;
+  Register lhs = D::GetRegisterParameter(D::kLeft);
+  basm_.Move(lhs, RegisterOperand(0));
+  basm_.TrySmiAnd(lhs, kInterpreterAccumulatorRegister, Index(1), &done);
   CallBuiltin<Builtin::kBitwiseAnd_Baseline>(
-      RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
+      lhs, kInterpreterAccumulatorRegister, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitShiftLeft() {
+  Label done;
+  using D = CallInterfaceDescriptorFor<Builtin::kShiftLeft_Baseline>::type;
+  Register lhs = D::GetRegisterParameter(D::kLeft);
+  basm_.Move(lhs, RegisterOperand(0));
+  basm_.TrySmiShiftLeft(lhs, kInterpreterAccumulatorRegister, Index(1), &done);
   CallBuiltin<Builtin::kShiftLeft_Baseline>(
-      RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
+      lhs, kInterpreterAccumulatorRegister, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitShiftRight() {
+  Label done;
+  using D = CallInterfaceDescriptorFor<Builtin::kShiftRight_Baseline>::type;
+  Register lhs = D::GetRegisterParameter(D::kLeft);
+  basm_.Move(lhs, RegisterOperand(0));
+  basm_.TrySmiShiftRight(lhs, kInterpreterAccumulatorRegister, Index(1), &done);
   CallBuiltin<Builtin::kShiftRight_Baseline>(
-      RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
+      lhs, kInterpreterAccumulatorRegister, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitShiftRightLogical() {
+  Label done;
+  using D =
+      CallInterfaceDescriptorFor<Builtin::kShiftRightLogical_Baseline>::type;
+  Register lhs = D::GetRegisterParameter(D::kLeft);
+  basm_.Move(lhs, RegisterOperand(0));
+  basm_.TrySmiShiftRightLogical(lhs, kInterpreterAccumulatorRegister, Index(1),
+                                &done);
   CallBuiltin<Builtin::kShiftRightLogical_Baseline>(
-      RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
+      lhs, kInterpreterAccumulatorRegister, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitAddSmi() {
+  using D = CallInterfaceDescriptorFor<Builtin::kAddSmi_Baseline>::type;
+  Tagged<Smi> imm = IntAsSmi(0);
+  Register imm_reg = D::GetRegisterParameter(D::kRight);
+  Label done;
+  if (imm == Smi::zero()) {
+    __ JumpIfSmi(kInterpreterAccumulatorRegister, &done, Label::kNear);
+  }
+  __ Move(imm_reg, imm);
+  if (imm != Smi::zero()) {
+    __ TrySmiAddImm(imm_reg, Index(1), &done);
+  }
   CallBuiltin<Builtin::kAddSmi_Baseline>(kInterpreterAccumulatorRegister,
-                                         IntAsSmi(0), Index(1));
+                                         imm_reg, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitSubSmi() {
+  using D = CallInterfaceDescriptorFor<Builtin::kSubtractSmi_Baseline>::type;
+  Tagged<Smi> imm = IntAsSmi(0);
+  Register imm_reg = D::GetRegisterParameter(D::kRight);
+  Label done;
+  if (imm == Smi::zero()) {
+    __ JumpIfSmi(kInterpreterAccumulatorRegister, &done, Label::kNear);
+  }
+  __ Move(imm_reg, imm);
+  if (imm != Smi::zero()) {
+    __ TrySmiSubImm(imm_reg, Index(1), &done);
+  }
   CallBuiltin<Builtin::kSubtractSmi_Baseline>(kInterpreterAccumulatorRegister,
-                                              IntAsSmi(0), Index(1));
+                                              imm_reg, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitMulSmi() {
+  Label done;
+  if (Int(0) == 1) {
+    __ JumpIfSmi(kInterpreterAccumulatorRegister, &done, Label::kNear);
+  }
   CallBuiltin<Builtin::kMultiplySmi_Baseline>(kInterpreterAccumulatorRegister,
                                               IntAsSmi(0), Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitDivSmi() {
+  Label done;
+  if (Int(0) == 1) {
+    __ JumpIfSmi(kInterpreterAccumulatorRegister, &done, Label::kNear);
+  }
   CallBuiltin<Builtin::kDivideSmi_Baseline>(kInterpreterAccumulatorRegister,
                                             IntAsSmi(0), Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitModSmi() {
@@ -1092,53 +1179,127 @@ void BaselineCompiler::VisitExpSmi() {
 }
 
 void BaselineCompiler::VisitBitwiseOrSmi() {
+  using D = CallInterfaceDescriptorFor<Builtin::kBitwiseOrSmi_Baseline>::type;
+  Tagged<Smi> imm = IntAsSmi(0);
+  Register imm_reg = D::GetRegisterParameter(D::kRight);
+  Label done;
+  if (imm == Smi::zero()) {
+    __ JumpIfSmi(kInterpreterAccumulatorRegister, &done, Label::kNear);
+  }
+  __ Move(imm_reg, imm);
+  if (imm != Smi::zero()) {
+    __ TrySmiBitwiseOrImm(imm_reg, Index(1), &done);
+  }
   CallBuiltin<Builtin::kBitwiseOrSmi_Baseline>(kInterpreterAccumulatorRegister,
-                                               IntAsSmi(0), Index(1));
+                                               imm_reg, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitBitwiseXorSmi() {
+  using D = CallInterfaceDescriptorFor<Builtin::kBitwiseXorSmi_Baseline>::type;
+  Tagged<Smi> imm = IntAsSmi(0);
+  Register imm_reg = D::GetRegisterParameter(D::kRight);
+  Label done;
+  __ Move(imm_reg, imm);
+  __ TrySmiBitwiseXorImm(imm_reg, Index(1), &done);
   CallBuiltin<Builtin::kBitwiseXorSmi_Baseline>(kInterpreterAccumulatorRegister,
-                                                IntAsSmi(0), Index(1));
+                                                imm_reg, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitBitwiseAndSmi() {
+  using D = CallInterfaceDescriptorFor<Builtin::kBitwiseAndSmi_Baseline>::type;
+  Tagged<Smi> imm = IntAsSmi(0);
+  Register imm_reg = D::GetRegisterParameter(D::kRight);
+  Label done;
+  if (imm == Smi::zero()) {
+    Label fail;
+    __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+    __ Move(kInterpreterAccumulatorRegister, 0);
+    __ Jump(&done, Label::kNear);
+    __ Bind(&fail);
+  }
+  __ Move(imm_reg, imm);
+  if (imm != Smi::zero()) {
+    __ TrySmiBitwiseAndImm(imm_reg, Index(1), &done);
+  }
   CallBuiltin<Builtin::kBitwiseAndSmi_Baseline>(kInterpreterAccumulatorRegister,
-                                                IntAsSmi(0), Index(1));
+                                                imm_reg, Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitShiftLeftSmi() {
+  Label done;
+  int32_t imm = Int(0);
+  if (imm == 0) {
+    __ JumpIfSmi(kInterpreterAccumulatorRegister, &done, Label::kNear);
+  } else {
+    __ TrySmiShiftLeftImm(imm, Index(1), &done);
+  }
   CallBuiltin<Builtin::kShiftLeftSmi_Baseline>(kInterpreterAccumulatorRegister,
                                                IntAsSmi(0), Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitShiftRightSmi() {
+  Label done;
+  int32_t imm = Int(0);
+  if (imm == 0) {
+    __ JumpIfSmi(kInterpreterAccumulatorRegister, &done, Label::kNear);
+  } else {
+    __ TrySmiShiftRightImm(imm, Index(1), &done);
+  }
   CallBuiltin<Builtin::kShiftRightSmi_Baseline>(kInterpreterAccumulatorRegister,
                                                 IntAsSmi(0), Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitShiftRightLogicalSmi() {
+  Label done, fail;
+  int32_t imm = Int(0);
+  if (imm == 0) {
+    __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+    __ JumpIfSmi(kGreaterThanEqual, kInterpreterAccumulatorRegister,
+                 Smi::zero(), &done, Label::kNear);
+  } else {
+    __ TrySmiShiftRightLogicalImm(imm, Index(1), &done);
+  }
+  __ Bind(&fail);
   CallBuiltin<Builtin::kShiftRightLogicalSmi_Baseline>(
       kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
+  basm_.Bind(&done);
 }
 
 void BaselineCompiler::VisitInc() {
+  Label done;
+  __ TrySmiInc(Index(0), &done);
   CallBuiltin<Builtin::kIncrement_Baseline>(kInterpreterAccumulatorRegister,
                                             Index(0));
+  __ Bind(&done);
 }
 
 void BaselineCompiler::VisitDec() {
+  Label done;
+  __ TrySmiDec(Index(0), &done);
   CallBuiltin<Builtin::kDecrement_Baseline>(kInterpreterAccumulatorRegister,
                                             Index(0));
+  __ Bind(&done);
 }
 
 void BaselineCompiler::VisitNegate() {
+  Label done;
+  __ TrySmiNegate(Index(0), &done);
   CallBuiltin<Builtin::kNegate_Baseline>(kInterpreterAccumulatorRegister,
                                          Index(0));
+  __ Bind(&done);
 }
 
 void BaselineCompiler::VisitBitwiseNot() {
+  Label done;
+  __ TrySmiBitwiseNot(Index(0), &done);
   CallBuiltin<Builtin::kBitwiseNot_Baseline>(kInterpreterAccumulatorRegister,
                                              Index(0));
+  __ Bind(&done);
 }
 
 void BaselineCompiler::VisitToBooleanLogicalNot() {

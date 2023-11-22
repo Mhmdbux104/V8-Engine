@@ -962,6 +962,14 @@ void Assembler::btsq(Register dst, Immediate imm8) {
   emit(imm8.value_);
 }
 
+void Assembler::btrl(Register dst, Immediate imm8) {
+  EnsureSpace ensure_space(this);
+  emit(0x0F);
+  emit(0xBA);
+  emit_modrm(0x6, dst);
+  emit(imm8.value_);
+}
+
 void Assembler::btrq(Register dst, Immediate imm8) {
   EnsureSpace ensure_space(this);
   emit_rex_64(dst);

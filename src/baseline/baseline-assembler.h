@@ -233,6 +233,40 @@ class BaselineAssembler {
 
   inline static void EmitReturn(MacroAssembler* masm);
 
+  inline void UpdateFeedback(Register scratch, uint32_t slot, int feedback);
+
+  template <typename Function>
+  inline void TrySmiOp(Function binop, Register lhs, Register rhs,
+                       uint32_t feedback_slot, Label* done,
+                       Label* fail_smi_check,
+                       Label::Distance distance = Label::kNear);
+  inline void TrySmiAdd(Register lhs, Register rhs, uint32_t slot, Label* done);
+  inline void TrySmiSub(Register lhs, Register rhs, uint32_t slot, Label* done);
+  inline void TrySmiAnd(Register lhs, Register rhs, uint32_t slot, Label* done);
+  inline void TrySmiOr(Register lhs, Register rhs, uint32_t slot, Label* done);
+  inline void TrySmiXor(Register lhs, Register rhs, uint32_t slot, Label* done);
+  inline void TrySmiShiftLeft(Register lhs, Register rhs, uint32_t slot,
+                              Label* done);
+  inline void TrySmiShiftRight(Register lhs, Register rhs, uint32_t slot,
+                               Label* done);
+  inline void TrySmiShiftRightLogical(Register lhs, Register rhs, uint32_t slot,
+                                      Label* done);
+
+  inline void TrySmiAddImm(Register imm, uint32_t slot, Label* done);
+  inline void TrySmiSubImm(Register imm, uint32_t slot, Label* done);
+  inline void TrySmiBitwiseOrImm(Register imm, uint32_t slot, Label* done);
+  inline void TrySmiBitwiseXorImm(Register imm, uint32_t slot, Label* done);
+  inline void TrySmiBitwiseAndImm(Register imm, uint32_t slot, Label* done);
+  inline void TrySmiShiftLeftImm(int32_t imm, uint32_t slot, Label* done);
+  inline void TrySmiShiftRightImm(int32_t imm, uint32_t slot, Label* done);
+  inline void TrySmiShiftRightLogicalImm(int32_t imm, uint32_t slot,
+                                         Label* done);
+
+  inline void TrySmiInc(uint32_t slot, Label* done);
+  inline void TrySmiDec(uint32_t slot, Label* done);
+  inline void TrySmiNegate(uint32_t slot, Label* done);
+  inline void TrySmiBitwiseNot(uint32_t slot, Label* done);
+
   MacroAssembler* masm() { return masm_; }
 
  private:
