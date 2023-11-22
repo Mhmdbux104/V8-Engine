@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71049355_2d77e0b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-11-22T22:11:51Z",
+      "side": 1,
+      "message": "Hi Leszek, is this approximately what you were looking to see in [1]? Also, do you have a bug number which I should add to the description?\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/4998430/comment/e4a31438_7a4996e0/",
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
