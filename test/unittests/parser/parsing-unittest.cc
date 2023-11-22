@@ -1938,7 +1938,9 @@ TEST_F(ParsingTest, StrictOctal) {
       "};                    \n";
   CHECK(v8::Script::Compile(v8_context(), NewString(script)).IsEmpty());
   CHECK(try_catch.HasCaught());
-  v8::String::Utf8Value exception(v8_isolate(), try_catch.Exception());
+  v8::Local<v8::Value> exception_obj = try_catch.Exception();
+  try_catch.Reset();
+  v8::String::Utf8Value exception(v8_isolate(), exception_obj);
   CHECK_EQ(0,
            strcmp("SyntaxError: Octal literals are not allowed in strict mode.",
                   *exception));

@@ -311,6 +311,7 @@ static void CheckSideEffectFreeAccesses(v8::Isolate* isolate,
               .IsEmpty());
 
     CHECK(try_catch.HasCaught());
+    try_catch.Reset();
 
     // Ensure that IC state progresses.
     CHECK(!func->Run(context).IsEmpty());
@@ -327,6 +328,7 @@ static void CheckSideEffectFreeAccesses(v8::Isolate* isolate,
               .IsEmpty());
 
     CHECK(try_catch.HasCaught());
+    try_catch.Reset();
 
     // Ensure that IC state progresses.
     CHECK(!func->Run(context).IsEmpty());
@@ -472,12 +474,14 @@ TEST_F(AccessorTest, AccessorSetHasNoSideEffect) {
       .ToLocalChecked();
 
   // Check that setter is not allowlisted.
-  v8::TryCatch try_catch(isolate());
-  CHECK(v8::debug::EvaluateGlobal(
-            isolate(), NewString("obj.foo = 1"),
-            v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
-            .IsEmpty());
-  CHECK(try_catch.HasCaught());
+  {
+    v8::TryCatch try_catch(isolate());
+    CHECK(v8::debug::EvaluateGlobal(
+              isolate(), NewString("obj.foo = 1"),
+              v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
+              .IsEmpty());
+    CHECK(try_catch.HasCaught());
+  }
   CHECK_NE(1, v8::debug::EvaluateGlobal(isolate(), NewString("obj.foo"),
                                         v8::debug::EvaluateGlobalMode::kDefault)
                   .ToLocalChecked()
@@ -581,12 +585,14 @@ TEST_F(AccessorTest, AccessorSetNativeDataPropertyHasNoSideEffect) {
       .ToLocalChecked();
 
   // Check that setter is not allowlisted.
-  v8::TryCatch try_catch(isolate());
-  CHECK(v8::debug::EvaluateGlobal(
-            isolate(), NewString("obj.foo = 1"),
-            v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
-            .IsEmpty());
-  CHECK(try_catch.HasCaught());
+  {
+    v8::TryCatch try_catch(isolate());
+    CHECK(v8::debug::EvaluateGlobal(
+              isolate(), NewString("obj.foo = 1"),
+              v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
+              .IsEmpty());
+    CHECK(try_catch.HasCaught());
+  }
   CHECK_NE(1, v8::debug::EvaluateGlobal(isolate(), NewString("obj.foo"),
                                         v8::debug::EvaluateGlobalMode::kDefault)
                   .ToLocalChecked()
@@ -621,12 +627,14 @@ TEST_F(AccessorTest, AccessorSetLazyDataPropertyHasNoSideEffect) {
       .ToLocalChecked();
 
   // Check that setter is not allowlisted.
-  v8::TryCatch try_catch(isolate());
-  CHECK(v8::debug::EvaluateGlobal(
-            isolate(), NewString("obj.foo = 1"),
-            v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
-            .IsEmpty());
-  CHECK(try_catch.HasCaught());
+  {
+    v8::TryCatch try_catch(isolate());
+    CHECK(v8::debug::EvaluateGlobal(
+              isolate(), NewString("obj.foo = 1"),
+              v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
+              .IsEmpty());
+    CHECK(try_catch.HasCaught());
+  }
   CHECK_NE(1, v8::debug::EvaluateGlobal(isolate(), NewString("obj.foo"),
                                         v8::debug::EvaluateGlobalMode::kDefault)
                   .ToLocalChecked()
@@ -659,12 +667,14 @@ TEST_F(AccessorTest, ObjectTemplateSetNativeDataPropertyHasNoSideEffect) {
       .ToLocalChecked();
 
   // Check that setter is not allowlisted.
-  v8::TryCatch try_catch(isolate());
-  CHECK(v8::debug::EvaluateGlobal(
-            isolate(), NewString("obj.foo2 = 1"),
-            v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
-            .IsEmpty());
-  CHECK(try_catch.HasCaught());
+  {
+    v8::TryCatch try_catch(isolate());
+    CHECK(v8::debug::EvaluateGlobal(
+              isolate(), NewString("obj.foo2 = 1"),
+              v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
+              .IsEmpty());
+    CHECK(try_catch.HasCaught());
+  }
   CHECK_NE(1, v8::debug::EvaluateGlobal(isolate(), NewString("obj.foo2"),
                                         v8::debug::EvaluateGlobalMode::kDefault)
                   .ToLocalChecked()
@@ -697,12 +707,14 @@ TEST_F(AccessorTest, ObjectTemplateSetNativePropertyHasNoSideEffect) {
       .ToLocalChecked();
 
   // Check that setter is not allowlisted.
-  v8::TryCatch try_catch(isolate());
-  CHECK(v8::debug::EvaluateGlobal(
-            isolate(), NewString("obj.foo2 = 1"),
-            v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
-            .IsEmpty());
-  CHECK(try_catch.HasCaught());
+  {
+    v8::TryCatch try_catch(isolate());
+    CHECK(v8::debug::EvaluateGlobal(
+              isolate(), NewString("obj.foo2 = 1"),
+              v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
+              .IsEmpty());
+    CHECK(try_catch.HasCaught());
+  }
   CHECK_NE(1, v8::debug::EvaluateGlobal(isolate(), NewString("obj.foo2"),
                                         v8::debug::EvaluateGlobalMode::kDefault)
                   .ToLocalChecked()
@@ -735,12 +747,14 @@ TEST_F(AccessorTest, ObjectTemplateSetLazyPropertyHasNoSideEffect) {
       .ToLocalChecked();
 
   // Check that setter is not allowlisted.
-  v8::TryCatch try_catch(isolate());
-  CHECK(v8::debug::EvaluateGlobal(
-            isolate(), NewString("obj.foo2 = 1"),
-            v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
-            .IsEmpty());
-  CHECK(try_catch.HasCaught());
+  {
+    v8::TryCatch try_catch(isolate());
+    CHECK(v8::debug::EvaluateGlobal(
+              isolate(), NewString("obj.foo2 = 1"),
+              v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect)
+              .IsEmpty());
+    CHECK(try_catch.HasCaught());
+  }
   CHECK_NE(1, v8::debug::EvaluateGlobal(isolate(), NewString("obj.foo2"),
                                         v8::debug::EvaluateGlobalMode::kDefault)
                   .ToLocalChecked()

@@ -240,7 +240,10 @@ class V8_NODISCARD CallDepthScope {
     thread_local_top->DecrementCallDepth(this);
     bool clear_exception = thread_local_top->CallDepthIsZero() &&
                            thread_local_top->try_catch_handler_ == nullptr;
-    isolate_->OptionalRescheduleException(clear_exception);
+    // TODO(verwaest): XXX clear exception?
+    if (clear_exception) {
+      isolate_->clear_pending_exception();
+    }
   }
 
  private:

@@ -949,8 +949,12 @@ Response InjectedScript::wrapEvaluateResult(
     Maybe<protocol::Runtime::ExceptionDetails>* exceptionDetails) {
   v8::Local<v8::Value> resultValue;
   if (!tryCatch.HasCaught()) {
-    if (!maybeResultValue.ToLocal(&resultValue))
+    if (!maybeResultValue.ToLocal(&resultValue)) {
+      if (!tryCatch.CanContinue()) {
+        return Response::ServerError("Execution was terminated");
+      }
       return Response::InternalError();
+    }
     Response response =
         wrapObject(resultValue, objectGroup, wrapOptions, result);
     if (!response.IsSuccess()) return response;
@@ -967,16 +971,25 @@ Response InjectedScript::wrapEvaluateResult(
       m_context->inspector()->client()->dispatchError(
           m_context->context(), tryCatch.Message(), exception);
     }
-    Response response = wrapObject(exception, objectGroup,
-                                   exception->IsNativeError()
-                                       ? WrapOptions({WrapMode::kIdOnly})
-                                       : WrapOptions({WrapMode::kPreview}),
-                                   result);
-    if (!response.IsSuccess()) return response;
+    {
+      v8::TryCatch::ExceptionScope expection_scope(m_context->isolate(),
+                                                   tryCatch);
+      Response response = wrapObject(exception, objectGroup,
+                                     exception->IsNativeError()
+                                         ? WrapOptions({WrapMode::kIdOnly})
+                                         : WrapOptions({WrapMode::kPreview}),
+                                     result);
+      if (!response.IsSuccess()) return response;
+    }
     // We send exception in result for compatibility reasons, even though it's
     // accessible through exceptionDetails.exception.
-    response = createExceptionDetails(tryCatch, objectGroup, exceptionDetails);
-    if (!response.IsSuccess()) return response;
+    {
+      v8::TryCatch::ExceptionScope expection_scope(m_context->isolate(),
+                                                   tryCatch);
+      Response response =
+          createExceptionDetails(tryCatch, objectGroup, exceptionDetails);
+      if (!response.IsSuccess()) return response;
+    }
   }
   return Response::Success();
 }
