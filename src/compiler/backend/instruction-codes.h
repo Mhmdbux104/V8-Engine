@@ -149,7 +149,7 @@ inline RecordWriteMode WriteBarrierKindToRecordWriteMode(
   V(ArchRet)                                                               \
   V(ArchFramePointer)                                                      \
   V(ArchStackPointer)                                                      \
-  V(ArchSetStackPointer)                                                   \
+  IF_WASM(V, ArchSetStackPointer)                                          \
   V(ArchParentFramePointer)                                                \
   V(ArchTruncateDoubleToI)                                                 \
   V(ArchStackSlot)                                                         \
