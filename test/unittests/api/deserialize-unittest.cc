@@ -59,11 +59,14 @@ class DeserializeTest : public TestWithPlatform {
   }
 
   Isolate* isolate() { return isolate_; }
-  v8::Local<v8::Context> context() { return context_.ToLocalChecked(); }
+  v8::Local<v8::Context> context() {
+    CHECK(!context_.IsEmpty());
+    return context_;
+  }
 
  private:
   Isolate* isolate_ = nullptr;
-  v8::MaybeLocal<v8::Context> context_;
+  v8::internal::LocalUnchecked<v8::Context> context_;
 };
 
 // Check that deserialization works.
