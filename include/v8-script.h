@@ -427,6 +427,11 @@ class V8_EXPORT ScriptCompiler {
   struct CompilationDetails {
     InMemoryCacheResult in_memory_cache_result =
         InMemoryCacheResult::kNotAttempted;
+
+    static constexpr int64_t kTimeNotMeasured =
+        std::numeric_limits<int64_t>::min();
+    int64_t foreground_time_in_microseconds = 0;
+    int64_t background_time_in_microseconds = 0;
   };
 
   /**
