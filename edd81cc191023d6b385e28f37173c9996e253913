@@ -16,6 +16,23 @@
       "message": "After Michael\u0027s offline suggestion, I replaced them all with `v8::Global`.\nNotice that it is necessary to explicitly reset them, before the test destroys the isolate.\nPTAL.",
       "revId": "edd81cc191023d6b385e28f37173c9996e253913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b7d3eb_b86b8303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-22T19:30:00Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "edd81cc191023d6b385e28f37173c9996e253913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
