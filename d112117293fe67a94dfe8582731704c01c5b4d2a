@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81786043_a93ea267",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-22T12:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3630c789_df2002f1",
+      "range": {
+        "startLine": 282,
+        "startChar": 34,
+        "endLine": 282,
+        "endChar": 60
+      },
+      "revId": "d112117293fe67a94dfe8582731704c01c5b4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "645fb437_31ed11af",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-22T11:41:13Z",
       "side": 1,
       "message": "On x64 it\u0027s possible that the index is not valid. Is this different here?",
+      "range": {
+        "startLine": 4681,
+        "startChar": 9,
+        "endLine": 4681,
+        "endChar": 14
+      },
+      "revId": "d112117293fe67a94dfe8582731704c01c5b4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b23b690_d4a47676",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-22T12:58:40Z",
+      "side": 1,
+      "message": "No, the `LoadStoreSimplificationReducer` merges offset and index into the index. Even if the index is constant, we were running into the issue that we need a node for it to materialize a constant into a register when it wasn\u0027t possible to encode it as an immediate for loads. So for arm64 all loads and stores always use base and index and never the offset. This also aligns well with the Turbofan loads and stores, so this also simplifies the migration process.",
+      "parentUuid": "645fb437_31ed11af",
       "range": {
         "startLine": 4681,
         "startChar": 9,
