@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92f8a06d_7297b8bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T18:10:29Z",
+      "side": 1,
+      "message": "We can say that we take the fast path without querying the `toString` property from `Object.prototype` _only_ if `Object.prototype.toString` wasn\u0027t modified. If the `Object.prototype` was modified in some way, we\u0027ll query the property and then either call it or do (2).\nI think it\u0027s a fair assumption for the fast path.\n\nRe second Q: how often do we hit `Array.prototype.toString` and `Function.prototype.toString` in Speedometer? Is it worth optimizing? Anyway, we can consider using the (2) trick for other common `toString` methods based on the last object in the prototype chain.",
+      "parentUuid": "e4c399ee_e1bd21c4",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffa244a8_2722b54f",
         "filename": "src/builtins/conversion.tq",
         "patchSetId": 2
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "In this CL, it will mark all the prototypes\u0027 interesting bit which have their own `toString` method  (like `Array`, `Function`, `Object`, [etc.](https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.prototype.tostring)) in mksnapshot by [`SimpleInstallFunction`](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/bootstrapper.cc;drc\u003db4eb7576daa76e0db83316946b3af3f691cd9540;l\u003d2599). throught the path of adding a new property which was monitered by interesting bit, except `Argument`, because V8 didn\u0027t add a `toString` method to it when running mksnapshot, hence I mark the interesting bit manually, it do be a little tricky, and you also leave a [comment](https://chromium-review.googlesource.com/c/v8/v8/+/5044652/comment/3b17e3c8_aa5ca2f5/) about it.\n\nAfter adding all these interesting bit, I manually set the interesting bit of `Object.prototype` as `false` at [here](https://chromium-review.googlesource.com/c/v8/v8/+/5044652/2/src/init/bootstrapper.cc#2393:~:text\u003d2393-,isolate_%2D%3Einitial_object_prototype(),-2394). \n\nAt that stage we could think all the `JSObject` type that will not return `[object Object]` after invoke `toString` are mark with a interesting bit, then if we lookup the prototype chain without interesting bit, we could return `[object Object]`.\n\nI suppose in this scenario, this CL could cover `[object Array]` and `[object Function]`, and I see your suggested implement to introduce validity cell, it\u0027s a great idea for mitigate the complex semantic for interesting bit for `Object.prototype`, I will have a try, thanks!",
       "parentUuid": "ffa244a8_2722b54f",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa6d30a_2d2218dc",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T18:10:29Z",
+      "side": 1,
+      "message": "Why to you have to set the `may_have_interesting_property` bit for `Argument` maps if they don\u0027t have interesting properties? Why only `Arguments` maps need this kind of workaround? \n\nMy point is that changing `may_have_interesting_property` bit as in this CL is fragile and error prone. We should not do that. That\u0027s why I suggested to consider alternative approaches which are definitely robust and might bring us comparable benefits without drawbacks.\n\nI\u0027d suggest to leave (3) for the follow-up CL.",
+      "parentUuid": "1077584c_af129c8a",
       "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
