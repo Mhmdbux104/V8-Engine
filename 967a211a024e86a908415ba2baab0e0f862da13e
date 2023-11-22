@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4c399ee_e1bd21c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-11-22T14:46:44Z",
+      "side": 1,
+      "message": "Thanks for you insightful suggestion!\n\nI read some code about validity cell these days, it should be a good tool for this CL, but I found it was just invalided when add/delete a property, if we didn\u0027t borrow the path of `UpdateProtectors` code, how did we monitor the modification of `Object.prototype`\u0027s `toString` method, could you share a case for that?\n\nI will follow your suggestion to Complementary this CL, but at current stage, I understand the validity cell just ensure the `toString` method was not modified in `Object.prototype`, please let me interpret the semantic of interesting bit in some other prototype like `Array` or `Function`, PTAL in another comment, plese let me know if it doesn\u0027t make sense for you.",
+      "parentUuid": "5b898b8f_bfd2d96f",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffa244a8_2722b54f",
         "filename": "src/builtins/conversion.tq",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "writtenOn": "2023-11-22T10:45:45Z",
       "side": 1,
       "message": "I\u0027m afraid that\u0027s not enough. Default `toString` might need to return other results too: `[object Array]`, `[object Function]`, etc.",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1077584c_af129c8a",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-11-22T14:46:44Z",
+      "side": 1,
+      "message": "In this CL, it will mark all the prototypes\u0027 interesting bit which have their own `toString` method  (like `Array`, `Function`, `Object`, [etc.](https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.prototype.tostring)) in mksnapshot by [`SimpleInstallFunction`](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/bootstrapper.cc;drc\u003db4eb7576daa76e0db83316946b3af3f691cd9540;l\u003d2599). throught the path of adding a new property which was monitered by interesting bit, except `Argument`, because V8 didn\u0027t add a `toString` method to it when running mksnapshot, hence I mark the interesting bit manually, it do be a little tricky, and you also leave a [comment](https://chromium-review.googlesource.com/c/v8/v8/+/5044652/comment/3b17e3c8_aa5ca2f5/) about it.\n\nAfter adding all these interesting bit, I manually set the interesting bit of `Object.prototype` as `false` at [here](https://chromium-review.googlesource.com/c/v8/v8/+/5044652/2/src/init/bootstrapper.cc#2393:~:text\u003d2393-,isolate_%2D%3Einitial_object_prototype(),-2394). \n\nAt that stage we could think all the `JSObject` type that will not return `[object Object]` after invoke `toString` are mark with a interesting bit, then if we lookup the prototype chain without interesting bit, we could return `[object Object]`.\n\nI suppose in this scenario, this CL could cover `[object Array]` and `[object Function]`, and I see your suggested implement to introduce validity cell, it\u0027s a great idea for mitigate the complex semantic for interesting bit for `Object.prototype`, I will have a try, thanks!",
+      "parentUuid": "ffa244a8_2722b54f",
       "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -129,6 +165,24 @@
       "writtenOn": "2023-11-22T10:45:45Z",
       "side": 1,
       "message": "Here and below: why is this necessary? `arguments` objects don\u0027t have `toString` property but its `__proto__` has one.\nIf it\u0027s really required then this approach looks too fragile.",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319f5dbc_e7de18e9",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6295,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-11-22T14:46:44Z",
+      "side": 1,
+      "message": "Please see this [comment](https://chromium-review.googlesource.com/c/v8/v8/+/5044652/comment/ffa244a8_2722b54f/).",
+      "parentUuid": "3b17e3c8_aa5ca2f5",
       "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
