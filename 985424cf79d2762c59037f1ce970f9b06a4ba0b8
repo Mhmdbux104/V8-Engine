@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15a5019f_a17e5525",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11140,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T10:45:45Z",
+      "side": 1,
+      "message": "Something to consider: if we make `valueOf` string an interesting property too then we could avoid the second lookup.",
+      "parentUuid": "2c85f6b7_19d296b9",
+      "range": {
+        "startLine": 11140,
+        "startChar": 4,
+        "endLine": 11140,
+        "endChar": 71
+      },
+      "revId": "985424cf79d2762c59037f1ce970f9b06a4ba0b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b184511e_8341a191",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2023-11-20T15:04:58Z",
       "side": 1,
       "message": "We use the path of protector to update interesting bit in `lookup.cc`, so we shouldn\u0027t check toString here (path of interesting bit), but it seems protector didn\u0027t work in mksnapshot (for adding interesting bit on some map with they own `toString` method, like `Date or Error`), so we should use the path of interesting bit here, shall we adding a flag like `is_mksanpshot` (just be true when in mksanpshot, but false when runing v8) to make this check more elegant, or is there any better way?",
+      "range": {
+        "startLine": 252,
+        "startChar": 9,
+        "endLine": 252,
+        "endChar": 56
+      },
+      "revId": "985424cf79d2762c59037f1ce970f9b06a4ba0b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ead04e_6cf74d5d",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T10:45:45Z",
+      "side": 1,
+      "message": "If we go with extending the meaning of the interesting bit then this is the right place to check for `toString` string.",
+      "parentUuid": "f2b285b7_27551468",
       "range": {
         "startLine": 252,
         "startChar": 9,

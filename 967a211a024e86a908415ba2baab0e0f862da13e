@@ -18,6 +18,103 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c012133c_6b9337d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T10:45:45Z",
+      "side": 1,
+      "message": "The existing approach feels too fragile to me. Here are some ideas:\n\nCould you please make a couple of experiments and measure the perf effect of just extending the `Interesting` names with `toString` without customizing logic for Object.prototype? What if we make `valueOf` an interesting property too and use `GetInterestingProperty` in `TryToPrimitiveMethod`?\n\nIf it\u0027s not too much then it will be more robust to\n1) use `GetInterestingProperty` in `TryToPrimitiveMethod` for loading `toString`/`valueOf` property,\n2) check if the loaded `toString` property is a canonical one by comparing the instance type against `JS_OBJECT_PROTOTYPE_TO_STRING_FUNCTION_TYPE` (yet to be introduced, see `JS_ARRAY_CONSTRUCTOR_TYPE` for example) and take the fast toString path instead of calling the resulting function,\n\nAnd on top of that \n3) `CanUseFastObjectToString` will do a prototype chain walk and if the last object is the `Object.prototype` and if it wasn\u0027t modified then we can use the fast path right away.\nThe \"is `Object.prototype` modified\" check can be implemented either via a) the respective per-NativeContext protector or via b) checking the `Object.prototype`\u0027s validity cell (we\u0027ll have to ensure that it\u0027s created by the bootstrapper and store it in the NativeContext). Approach (b) is simpler as it doesn\u0027t require modifications of \"UpdateProtectors\" code.\n\n4) in the \"slow\" case the `CanUseFastObjectToString` can also return a starting point for `GetInterestingProperty` lookups for (1).",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa244a8_2722b54f",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T10:45:45Z",
+      "side": 1,
+      "message": "I\u0027m afraid that\u0027s not enough. Default `toString` might need to return other results too: `[object Array]`, `[object Function]`, etc.",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a30cdf3_12d4f5ea",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T10:45:45Z",
+      "side": 1,
+      "message": "Given that `toString` is an interesting property now, we can use the `GetInterestingProperty` instead of `GetProperty` for this lookup.",
+      "range": {
+        "startLine": 268,
+        "startChar": 11,
+        "endLine": 268,
+        "endChar": 64
+      },
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebcc604_6c3b4f63",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11083,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T10:45:45Z",
+      "side": 1,
+      "message": "Given the customization, it should better be called `CanUseFastObjectToString` to avoid confusion.",
+      "range": {
+        "startLine": 11083,
+        "startChar": 32,
+        "endLine": 11083,
+        "endChar": 73
+      },
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b17e3c8_aa5ca2f5",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6295,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T10:45:45Z",
+      "side": 1,
+      "message": "Here and below: why is this necessary? `arguments` objects don\u0027t have `toString` property but its `__proto__` has one.\nIf it\u0027s really required then this approach looks too fragile.",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37bc8507_3b634661",
@@ -37,6 +134,47 @@
         "endLine": 341,
         "endChar": 54
       },
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78320fa7_5e164b05",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T10:45:45Z",
+      "side": 1,
+      "message": "Symbol and other primitive wrapper objects can\u0027t have properties. It crashes because Symbol objects have a read only map.",
+      "parentUuid": "37bc8507_3b634661",
+      "range": {
+        "startLine": 341,
+        "startChar": 7,
+        "endLine": 341,
+        "endChar": 54
+      },
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1635106_507a89d5",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-22T10:45:45Z",
+      "side": 1,
+      "message": "1) This should be done only for `JS_OBJECT_PROTOTYPE_TYPE` since for other fast objects `Map::AppendDescriptor` will take care for the rest.\n2) The object can be in dictionary mode, for them we store the bit in the dictionary backing store.\n\nAnyway, it\u0027s a wrong place for changing the receiver object.",
       "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
