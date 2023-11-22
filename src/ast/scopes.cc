@@ -9,6 +9,7 @@
 #include "src/ast/ast.h"
 #include "src/base/logging.h"
 #include "src/base/optional.h"
+#include "src/base/threaded-list.h"
 #include "src/builtins/accessors.h"
 #include "src/common/message-template.h"
 #include "src/heap/local-factory-inl.h"
@@ -374,6 +375,8 @@ void Scope::SetDefaults() {
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
+
+  has_using_declaration_ = false;
 
   set_language_mode(LanguageMode::kSloppy);
 }
@@ -905,6 +908,12 @@ void DeclarationScope::AddLocal(Variable* var) {
   locals_.Add(var);
 }
 
+void DeclarationScope::AddDisposeMethod(Variable* var) {
+  DCHECK(!already_resolved_);
+  DCHECK_EQ(GetClosureScope(), this);
+  disposes_.Add(var);
+}
+
 void Scope::Snapshot::Reparent(DeclarationScope* new_parent) {
   DCHECK_EQ(new_parent, outer_scope_->inner_scope_);
   DCHECK_EQ(new_parent->outer_scope_, outer_scope_);
@@ -1267,6 +1276,16 @@ Variable* Scope::NewTemporary(const AstRawString* name,
   Variable* var = zone()->New<Variable>(scope, name, VariableMode::kTemporary,
                                         NORMAL_VARIABLE, kCreatedInitialized);
   scope->AddLocal(var);
+  if (maybe_assigned == kMaybeAssigned) var->SetMaybeAssigned();
+  return var;
+}
+
+Variable* Scope::NewDisposeMethod(const AstRawString* name) {
+  DeclarationScope* scope = GetClosureScope();
+  Variable* var =
+      zone()->NewDisposeMethod<Variable>(scope, name, VariableMode::kTemporary,
+                                         NORMAL_VARIABLE, kCreatedInitialized);
+  scope->AddDisposeMethod(var);
   if (maybe_assigned == kMaybeAssigned) var->SetMaybeAssigned();
   return var;
 }

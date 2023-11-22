@@ -253,6 +253,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // TODO(verwaest): Move to DeclarationScope?
   Variable* NewTemporary(const AstRawString* name);
 
+  Variable* NewDisposeMethod(const AstRawString* name);
+
   // Find variable with (variable->mode() <= |mode_limit|) that was declared in
   // |scope|. This is used to catch patterns like `try{}catch(e){let e;}` and
   // function([e]) { let e }, which are errors even though the two 'e's are each
@@ -639,6 +641,12 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   void ForceDynamicLookup(VariableProxy* proxy);
 
+  // if declarations include any `using` declarations
+  bool has_using_declaration_ : 1;
+
+  // Variables list.
+  VariableMap* variables() { return &variables_; }
+
  protected:
   explicit Scope(Zone* zone);
 
@@ -654,6 +662,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     Variable* result = variables_.Declare(
         zone, this, name, mode, kind, initialization_flag, maybe_assigned_flag,
         IsStaticFlag::kNotStatic, was_added);
+    if (mode == VariableMode::kUsing) has_using_declaration_ = true;
     if (*was_added) locals_.Add(result);
     return result;
   }
@@ -767,6 +776,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   UnresolvedList unresolved_list_;
   // Declarations.
   base::ThreadedList<Declaration> decls_;
+  // Placeholder for dispose methods of `using` declarations.
+  base::ThreadedList<Variable> disposes_;
 
   // Serialized scope info support.
   Handle<ScopeInfo> scope_info_;
@@ -1127,6 +1138,8 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   // the scope of temporaries and do-expression vars when desugaring parameter
   // initializers.
   void AddLocal(Variable* var);
+
+  void AddDisposeMethod(Variable* var);
 
   void DeclareSloppyBlockFunction(
       SloppyBlockFunctionStatement* sloppy_block_function);
