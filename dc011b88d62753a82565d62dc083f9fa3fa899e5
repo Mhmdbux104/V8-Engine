@@ -50,6 +50,23 @@
       "message": "Adding Dominik as a GC guy. Removing myself...",
       "revId": "dc011b88d62753a82565d62dc083f9fa3fa899e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abcd2609_10529d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-22T11:46:16Z",
+      "side": 1,
+      "message": "Hey, --predictable requires --single-threaded-gc and we still use that flag from time to time for debugging/investigations.",
+      "revId": "dc011b88d62753a82565d62dc083f9fa3fa899e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
