@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93eadf75_bad5eb7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-22T11:41:13Z",
+      "side": 1,
+      "message": "LGTM, just 2 comments",
+      "revId": "d112117293fe67a94dfe8582731704c01c5b4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3630c789_df2002f1",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-22T11:41:13Z",
+      "side": 1,
+      "message": "nit: since you are writing Turboshaft specific code here anyway, you can replace this with `op.input(0)` and same below.",
+      "range": {
+        "startLine": 282,
+        "startChar": 34,
+        "endLine": 282,
+        "endChar": 60
+      },
+      "revId": "d112117293fe67a94dfe8582731704c01c5b4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645fb437_31ed11af",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-22T11:41:13Z",
+      "side": 1,
+      "message": "On x64 it\u0027s possible that the index is not valid. Is this different here?",
+      "range": {
+        "startLine": 4681,
+        "startChar": 9,
+        "endLine": 4681,
+        "endChar": 14
+      },
+      "revId": "d112117293fe67a94dfe8582731704c01c5b4d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
