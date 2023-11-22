@@ -4389,17 +4389,19 @@ class TurboshaftGraphBuildingInterface {
           return __ Word32CountTrailingZeros(arg);
         } else {
           // TODO(14108): Use reverse_bits if supported.
-          return CallCStackSlotToInt32(arg,
-                                       ExternalReference::wasm_word32_ctz(),
-                                       MemoryRepresentation::Int32());
+          auto sig =
+              FixedSizeSignature<MachineType>::Returns(MachineType::Uint32())
+                  .Params(MachineType::Uint32());
+          return CallC(&sig, ExternalReference::wasm_word32_ctz(), arg);
         }
       case kExprI32Popcnt:
         if (SupportedOperations::word32_popcnt()) {
           return __ Word32PopCount(arg);
         } else {
-          return CallCStackSlotToInt32(arg,
-                                       ExternalReference::wasm_word32_popcnt(),
-                                       MemoryRepresentation::Int32());
+          auto sig =
+              FixedSizeSignature<MachineType>::Returns(MachineType::Uint32())
+                  .Params(MachineType::Uint32());
+          return CallC(&sig, ExternalReference::wasm_word32_popcnt(), arg);
         }
       case kExprF32Floor:
         if (SupportedOperations::float32_round_down()) {
@@ -4503,18 +4505,22 @@ class TurboshaftGraphBuildingInterface {
           return __ Word64CountTrailingZeros(arg);
         } else {
           // TODO(14108): Use reverse_bits if supported.
+          auto sig =
+              FixedSizeSignature<MachineType>::Returns(MachineType::Uint32())
+                  .Params(MachineType::Uint64());
           return __ ChangeUint32ToUint64(
-              CallCStackSlotToInt32(arg, ExternalReference::wasm_word64_ctz(),
-                                    MemoryRepresentation::Int64()));
+              CallC(&sig, ExternalReference::wasm_word64_ctz(), arg));
         }
       case kExprI64Popcnt:
         if (SupportedOperations::word64_popcnt() ||
             (!Is64() && SupportedOperations::word32_popcnt())) {
           return __ Word64PopCount(arg);
         } else {
-          return __ ChangeUint32ToUint64(CallCStackSlotToInt32(
-              arg, ExternalReference::wasm_word64_popcnt(),
-              MemoryRepresentation::Int64()));
+          auto sig =
+              FixedSizeSignature<MachineType>::Returns(MachineType::Uint32())
+                  .Params(MachineType::Uint64());
+          return __ ChangeUint32ToUint64(
+              CallC(&sig, ExternalReference::wasm_word64_popcnt(), arg));
         }
       case kExprI64Eqz:
         return __ Word64Equal(arg, 0);

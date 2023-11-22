@@ -421,6 +421,8 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* IntPtrAdd(Node* a, Node* b);
   Node* IntPtrSub(Node* a, Node* b);
 
+  Node* SelectWord32(Node* condition, Node* true_value, Node* false_value);
+
   Node* DeoptimizeIf(DeoptimizeReason reason, FeedbackSource const& feedback,
                      Node* condition, Node* frame_state);
   Node* DeoptimizeIfNot(DeoptimizeReason reason, FeedbackSource const& feedback,

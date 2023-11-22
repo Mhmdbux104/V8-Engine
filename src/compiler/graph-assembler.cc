@@ -1085,6 +1085,13 @@ Node* GraphAssembler::IntPtrSub(Node* a, Node* b) {
       machine()->Is64() ? machine()->Int64Sub() : machine()->Int32Sub(), a, b));
 }
 
+Node* GraphAssembler::SelectWord32(Node* condition, Node* true_value,
+                                   Node* false_value) {
+  DCHECK(machine()->Word32Select().IsSupported());
+  return AddNode(graph()->NewNode(machine()->Word32Select().op(), condition,
+                                  true_value, false_value));
+}
+
 TNode<Number> JSGraphAssembler::PlainPrimitiveToNumber(TNode<Object> value) {
   return AddNode<Number>(graph()->NewNode(
       PlainPrimitiveToNumberOperator(), PlainPrimitiveToNumberBuiltinConstant(),
