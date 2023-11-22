@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d62d5cb_72ffd476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-22T14:32:21Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "3beaff781d2e0ae7f95138c2d893b3fd2a9cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebb222e_030f1cde",
+        "filename": "test/cctest/compiler/test-run-calls-to-external-references.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-22T14:32:21Z",
+      "side": 1,
+      "message": "Note: I changed all tests to allocate the `BufferedRawMachineAssemblerTester` themselves instead of allocating it the caller and passing it to this method.",
+      "revId": "3beaff781d2e0ae7f95138c2d893b3fd2a9cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
