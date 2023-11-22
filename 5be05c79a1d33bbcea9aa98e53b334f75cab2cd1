@@ -16,6 +16,24 @@
       "message": "If possible, can we get also a better test case that catches this in normal testing, i.e. not on the flag fuzzer?",
       "revId": "5be05c79a1d33bbcea9aa98e53b334f75cab2cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4908deb7_0339495e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-22T08:21:29Z",
+      "side": 1,
+      "message": "Though, I guess this has an effect only behind --maglev-future? Then nvm. we probably need to just at some point check if we should test this variant more in CQ.",
+      "parentUuid": "1d87f288_af4ff3cb",
+      "revId": "5be05c79a1d33bbcea9aa98e53b334f75cab2cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
