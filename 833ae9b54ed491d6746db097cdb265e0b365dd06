@@ -56,6 +56,30 @@
       },
       "revId": "833ae9b54ed491d6746db097cdb265e0b365dd06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f18e9ad_2d6d75e3",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-22T14:27:47Z",
+      "side": 1,
+      "message": "Maybe, but I\u0027d like to stay as close as possible to production, i.e. triggering background tiering instead of doing it on the main thread explicitly.",
+      "parentUuid": "03f658e6_e947008f",
+      "range": {
+        "startLine": 1670,
+        "startChar": 0,
+        "endLine": 1672,
+        "endChar": 3
+      },
+      "revId": "833ae9b54ed491d6746db097cdb265e0b365dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
