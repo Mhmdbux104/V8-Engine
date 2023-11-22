@@ -757,10 +757,6 @@ TEST_F(UnifiedHeapTest, CppgcSweepingDuringMinorV8Sweeping) {
   if (v8_flags.single_generation) return;
   // Heap verification finalizes sweeping in the atomic pause.
   if (v8_flags.verify_heap) return;
-  bool single_threaded_gc_flag = v8_flags.single_threaded_gc;
-  // Single threaded gc force non-concurrent sweeping in cppgc, which makes
-  // CppHeap bail out of `FinishSweepingIfOutOfWork`.
-  v8_flags.single_threaded_gc = true;
   ManualGCScope manual_gc(isolate());
   Heap* heap = isolate()->heap();
   CppHeap* cppheap = CppHeap::From(heap->cpp_heap());
@@ -786,7 +782,6 @@ TEST_F(UnifiedHeapTest, CppgcSweepingDuringMinorV8Sweeping) {
   CHECK(!cppheap->sweeper().IsSweepingInProgress());
   heap->EnsureSweepingCompleted(
       Heap::SweepingForcedFinalizationMode::kUnifiedHeap);
-  v8_flags.single_threaded_gc = single_threaded_gc_flag;
 }
 
 }  // namespace v8::internal

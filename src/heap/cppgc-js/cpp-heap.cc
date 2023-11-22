@@ -676,9 +676,7 @@ void CppHeap::UpdateGCCapabilitiesFromFlags() {
     marking_support_ = MarkingType::kAtomic;
   }
 
-  sweeping_support_ = v8_flags.single_threaded_gc
-                          ? CppHeap::SweepingType::kIncremental
-                          : CppHeap::SweepingType::kIncrementalAndConcurrent;
+  sweeping_support_ = CppHeap::SweepingType::kIncrementalAndConcurrent;
 }
 
 void CppHeap::InitializeMarking(CollectionType collection_type,

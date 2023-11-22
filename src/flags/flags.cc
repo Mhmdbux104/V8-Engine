@@ -601,8 +601,7 @@ uint32_t ComputeFlagListHash() {
         flag.PointsTo(&v8_flags.parallel_weak_ref_clearing) ||
         flag.PointsTo(&v8_flags.memory_reducer) ||
         flag.PointsTo(&v8_flags.cppheap_concurrent_marking) ||
-        flag.PointsTo(&v8_flags.cppheap_incremental_marking) ||
-        flag.PointsTo(&v8_flags.single_threaded_gc)) {
+        flag.PointsTo(&v8_flags.cppheap_incremental_marking)) {
 #ifdef DEBUG
       if (flag.ImpliedBy(&v8_flags.predictable)) {
         flags_ignored_because_of_predictable.insert(flag.name());

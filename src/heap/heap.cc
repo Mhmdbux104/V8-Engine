@@ -520,8 +520,7 @@ bool Heap::HasBeenSetUp() const {
 }
 
 bool Heap::ShouldUseBackgroundThreads() const {
-  return !v8_flags.single_threaded_gc_in_background ||
-         !isolate()->IsIsolateInBackground();
+  return !isolate()->IsIsolateInBackground();
 }
 
 GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,

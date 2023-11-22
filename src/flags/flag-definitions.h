@@ -2769,7 +2769,6 @@ DEFINE_BOOL(predictable, false, "enable predictable mode")
 DEFINE_NEG_IMPLICATION(predictable, memory_reducer)
 // TODO(v8:11848): These flags were recursively implied via --single-threaded
 // before. Audit them, and remove any unneeded implications.
-DEFINE_IMPLICATION(predictable, single_threaded_gc)
 DEFINE_NEG_IMPLICATION(predictable, concurrent_recompilation)
 DEFINE_NEG_IMPLICATION(predictable, stress_concurrent_inlining)
 DEFINE_NEG_IMPLICATION(predictable, lazy_compile_dispatcher)
@@ -2795,7 +2794,6 @@ DEFINE_NEG_IMPLICATION(predictable_gc_schedule, memory_reducer)
 //
 
 DEFINE_BOOL(single_threaded, false, "disable the use of background tasks")
-DEFINE_IMPLICATION(single_threaded, single_threaded_gc)
 DEFINE_NEG_IMPLICATION(single_threaded, concurrent_recompilation)
 DEFINE_NEG_IMPLICATION(single_threaded, stress_concurrent_inlining)
 DEFINE_NEG_IMPLICATION(single_threaded, lazy_compile_dispatcher)
@@ -2807,20 +2805,6 @@ DEFINE_NEG_IMPLICATION(single_threaded, maglev_deopt_data_on_background)
 DEFINE_NEG_IMPLICATION(single_threaded, maglev_build_code_on_background)
 #endif  // V8_ENABLE_MAGLEV
 
-//
-// Parallel and concurrent GC (Orinoco) related flags.
-//
-DEFINE_BOOL(single_threaded_gc, false, "disable the use of background gc tasks")
-DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_marking)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_sweeping)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_compaction)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_marking)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_pointer_update)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_weak_ref_clearing)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_scavenge)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_array_buffer_sweeping)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, stress_concurrent_allocation)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, cppheap_concurrent_marking)
 
 DEFINE_BOOL(single_threaded_gc_in_background, false,
             "disable the use of background gc tasks when in background")

@@ -642,10 +642,6 @@ TEST_F(RuntimeCallStatsTest, ApiGetter) {
 TEST_F(RuntimeCallStatsTest, GarbageCollection) {
   if (v8_flags.stress_incremental_marking) return;
   v8_flags.expose_gc = true;
-  // Disable concurrent GC threads because otherwise they may continue
-  // running after this test completes and race with is_runtime_stats_enabled()
-  // updates.
-  v8_flags.single_threaded_gc = true;
 
   FlagList::EnforceFlagImplications();
   v8::Isolate* isolate = v8_isolate();
