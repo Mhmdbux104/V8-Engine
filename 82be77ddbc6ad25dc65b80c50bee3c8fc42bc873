@@ -16,6 +16,23 @@
       "message": "Hi @cbruni@chromium.org can you take a look at the last test changes? Gerrit thinks that it\u0027s okay to land, but I just want to confirm that this is what you meant :)",
       "revId": "82be77ddbc6ad25dc65b80c50bee3c8fc42bc873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "810c02a7_48b41dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-11-22T16:57:06Z",
+      "side": 1,
+      "message": "still LGTM, thanks!",
+      "revId": "82be77ddbc6ad25dc65b80c50bee3c8fc42bc873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
