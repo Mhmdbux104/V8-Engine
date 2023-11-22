@@ -3364,8 +3364,8 @@ TEST(DebugScriptLineEndsAreAscending) {
   }
 }
 
-static v8::Local<v8::Context> expected_context;
-static v8::Local<v8::Value> expected_context_data;
+static v8::internal::LocalUnchecked<v8::Context> expected_context;
+static v8::internal::LocalUnchecked<v8::Value> expected_context_data;
 
 class ContextCheckEventListener : public v8::debug::DebugDelegate {
  public:

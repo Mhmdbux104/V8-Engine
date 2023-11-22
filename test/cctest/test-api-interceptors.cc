@@ -218,8 +218,7 @@ void AddInterceptor(Local<FunctionTemplate> templ,
       v8::NamedPropertyHandlerConfiguration(getter, setter));
 }
 
-
-v8::Local<v8::Object> bottom;
+v8::internal::LocalUnchecked<v8::Object> bottom;
 
 void CheckThisIndexedPropertyHandler(
     uint32_t index, const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -4201,10 +4200,9 @@ THREADED_TEST(Enumerators) {
             .FromJust());
 }
 
-
-v8::Local<Value> call_ic_function;
-v8::Local<Value> call_ic_function2;
-v8::Local<Value> call_ic_function3;
+v8::internal::LocalUnchecked<Value> call_ic_function;
+v8::internal::LocalUnchecked<Value> call_ic_function2;
+v8::internal::LocalUnchecked<Value> call_ic_function3;
 
 static void InterceptorCallICGetter(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -4261,8 +4259,7 @@ THREADED_TEST(InterceptorCallICSeesOthers) {
   CHECK_EQ(42, value->Int32Value(context.local()).FromJust());
 }
 
-
-static v8::Local<Value> call_ic_function4;
+static v8::internal::LocalUnchecked<Value> call_ic_function4;
 static void InterceptorCallICGetter4(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
@@ -4354,8 +4351,7 @@ THREADED_TEST(InterceptorCallICConstantFunctionUsed) {
   CHECK_EQ(43, value->Int32Value(context.local()).FromJust());
 }
 
-
-static v8::Local<Value> call_ic_function5;
+static v8::internal::LocalUnchecked<Value> call_ic_function5;
 static void InterceptorCallICGetter5(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
@@ -4394,8 +4390,7 @@ THREADED_TEST(InterceptorCallICConstantFunctionNotNeeded) {
   CHECK_EQ(41, value->Int32Value(context.local()).FromJust());
 }
 
-
-static v8::Local<Value> call_ic_function6;
+static v8::internal::LocalUnchecked<Value> call_ic_function6;
 static void InterceptorCallICGetter6(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
@@ -4540,8 +4535,7 @@ THREADED_TEST(InterceptorCallICCachedFromGlobal) {
   CHECK_EQ(239 * 10, value->Int32Value(context.local()).FromJust());
 }
 
-
-v8::Local<Value> keyed_call_ic_function;
+v8::internal::LocalUnchecked<Value> keyed_call_ic_function;
 
 static void InterceptorKeyedCallICGetter(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {

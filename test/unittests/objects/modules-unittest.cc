@@ -34,8 +34,8 @@ ScriptOrigin ModuleOrigin(Local<v8::Value> resource_name, Isolate* isolate) {
   return origin;
 }
 
-static Local<Module> dep1;
-static Local<Module> dep2;
+static v8::internal::LocalUnchecked<Module> dep1;
+static v8::internal::LocalUnchecked<Module> dep2;
 MaybeLocal<Module> ResolveCallback(Local<Context> context,
                                    Local<String> specifier,
                                    Local<FixedArray> import_assertions,
@@ -132,8 +132,8 @@ TEST_F(ModuleTest, ModuleInstantiationFailures1) {
   CHECK(!try_catch.HasCaught());
 }
 
-static Local<Module> fooModule;
-static Local<Module> barModule;
+static v8::internal::LocalUnchecked<Module> fooModule;
+static v8::internal::LocalUnchecked<Module> barModule;
 MaybeLocal<Module> ResolveCallbackWithImportAssertions(
     Local<Context> context, Local<String> specifier,
     Local<FixedArray> import_assertions, Local<Module> referrer) {
@@ -463,8 +463,8 @@ TEST_F(ModuleTest, ModuleEvaluationError1) {
   CHECK(!try_catch.HasCaught());
 }
 
-static Local<Module> failure_module;
-static Local<Module> dependent_module;
+static v8::internal::LocalUnchecked<Module> failure_module;
+static v8::internal::LocalUnchecked<Module> dependent_module;
 MaybeLocal<Module> ResolveCallbackForModuleEvaluationError2(
     Local<Context> context, Local<String> specifier,
     Local<FixedArray> import_assertions, Local<Module> referrer) {
@@ -1048,11 +1048,11 @@ TEST_F(ModuleTest, TerminateExecutionTopLevelAwaitAsync) {
   CHECK_EQ(module->GetStatus(), Module::kEvaluated);
 }
 
-static Local<Module> async_leaf_module;
-static Local<Module> sync_leaf_module;
-static Local<Module> cycle_self_module;
-static Local<Module> cycle_one_module;
-static Local<Module> cycle_two_module;
+static v8::internal::LocalUnchecked<Module> async_leaf_module;
+static v8::internal::LocalUnchecked<Module> sync_leaf_module;
+static v8::internal::LocalUnchecked<Module> cycle_self_module;
+static v8::internal::LocalUnchecked<Module> cycle_one_module;
+static v8::internal::LocalUnchecked<Module> cycle_two_module;
 MaybeLocal<Module> ResolveCallbackForIsGraphAsyncTopLevelAwait(
     Local<Context> context, Local<String> specifier,
     Local<FixedArray> import_assertions, Local<Module> referrer) {

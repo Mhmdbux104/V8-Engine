@@ -139,7 +139,7 @@ void RunWithProfiler(void (*test)()) {
 
 
 static int signature_callback_count;
-static Local<Value> signature_expected_receiver;
+static v8::internal::LocalUnchecked<Value> signature_expected_receiver;
 static void IncrementingSignatureCallback(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   CHECK(i::ValidateCallbackInfo(info));
@@ -2755,8 +2755,7 @@ THREADED_TEST(UndefinedIsNotEnumerable) {
   CHECK(result->IsFalse());
 }
 
-
-v8::Local<Script> call_recursively_script;
+v8::internal::LocalUnchecked<Script> call_recursively_script;
 static const int kTargetRecursionDepth = 100;  // near maximum
 
 static void CallScriptRecursivelyCall(
@@ -8090,9 +8089,6 @@ THREADED_TEST(GCFromWeakCallbacks) {
   }
 }
 
-v8::Local<Function> args_fun;
-
-
 static void ArgumentsTestCallback(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
@@ -8115,10 +8111,6 @@ THREADED_TEST(Arguments) {
   global->Set(isolate, "f",
               v8::FunctionTemplate::New(isolate, ArgumentsTestCallback));
   LocalContext context(nullptr, global);
-  args_fun = context->Global()
-                 ->Get(context.local(), v8_str("f"))
-                 .ToLocalChecked()
-                 .As<Function>();
   v8_compile("f(1, 2, 3)")->Run(context.local()).ToLocalChecked();
 }
 
@@ -21398,8 +21390,7 @@ TEST(RequestInterruptSmallScripts) {
   CHECK(interrupt_was_called);
 }
 
-
-static Local<Value> function_new_expected_env;
+static v8::internal::LocalUnchecked<Value> function_new_expected_env;
 static void FunctionNewCallback(const v8::FunctionCallbackInfo<Value>& info) {
   CHECK(
       function_new_expected_env->Equals(info.GetIsolate()->GetCurrentContext(),
@@ -21636,10 +21627,10 @@ TEST(Regress239669) {
 
 class ApiCallOptimizationChecker {
  private:
-  static Local<Object> data;
-  static Local<Object> receiver;
-  static Local<Object> holder;
-  static Local<Object> callee;
+  static v8::internal::LocalUnchecked<Object> data;
+  static v8::internal::LocalUnchecked<Object> receiver;
+  static v8::internal::LocalUnchecked<Object> holder;
+  static v8::internal::LocalUnchecked<Object> callee;
   static int count;
 
   static void OptimizationCallback(
@@ -21811,11 +21802,10 @@ class ApiCallOptimizationChecker {
   }
 };
 
-
-Local<Object> ApiCallOptimizationChecker::data;
-Local<Object> ApiCallOptimizationChecker::receiver;
-Local<Object> ApiCallOptimizationChecker::holder;
-Local<Object> ApiCallOptimizationChecker::callee;
+v8::internal::LocalUnchecked<Object> ApiCallOptimizationChecker::data;
+v8::internal::LocalUnchecked<Object> ApiCallOptimizationChecker::receiver;
+v8::internal::LocalUnchecked<Object> ApiCallOptimizationChecker::holder;
+v8::internal::LocalUnchecked<Object> ApiCallOptimizationChecker::callee;
 int ApiCallOptimizationChecker::count = 0;
 
 
@@ -25500,8 +25490,8 @@ THREADED_TEST(ImmutableProto) {
             .FromJust());
 }
 
-Local<v8::Context> call_eval_context;
-Local<v8::Function> call_eval_bound_function;
+v8::internal::LocalUnchecked<v8::Context> call_eval_context;
+v8::internal::LocalUnchecked<v8::Function> call_eval_bound_function;
 
 static void CallEval(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Context::Scope scope(call_eval_context);

@@ -442,8 +442,9 @@ class LocalUnchecked : public Local<T> {
   LocalUnchecked& operator=(const LocalUnchecked&) = default;
 
   // Implicit conversion from Local.
-  LocalUnchecked(const Local<T>& other)  // NOLINT(runtime/explicit)
-      : Local<T>(other, do_not_check) {}
+  template <typename S>
+  LocalUnchecked(Local<S> other)  // NOLINT(runtime/explicit)
+      : Local<T>(Local<T>(other), do_not_check) {}
 
  private:
   static constexpr typename Local<T>::no_checking_tag do_not_check{};
