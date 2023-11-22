@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "833ae9b54ed491d6746db097cdb265e0b365dd06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ed1838_c9eac76c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-22T14:14:07Z",
+      "side": 1,
+      "message": "lgtm with nit",
+      "revId": "833ae9b54ed491d6746db097cdb265e0b365dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f658e6_e947008f",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-22T14:14:07Z",
+      "side": 1,
+      "message": "I wonder if you could use `TierUpNowForTesting` instead of calling the function repeatedly.",
+      "range": {
+        "startLine": 1670,
+        "startChar": 0,
+        "endLine": 1672,
+        "endChar": 3
+      },
+      "revId": "833ae9b54ed491d6746db097cdb265e0b365dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
