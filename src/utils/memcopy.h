@@ -10,10 +10,17 @@
 #include <string.h>
 
 #include <algorithm>
+#include <bit>
 
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/utils/utils.h"
+
+
+#if defined(V8_TARGET_ARCH_ARM64) && (defined(__ARM_NEON) || defined(__ARM_NEON__))
+#define V8_OPTIMIZE_WITH_NEON
+#include <arm_neon.h>
+#endif
 
 namespace v8 {
 namespace internal {
@@ -330,6 +337,74 @@ void CopyChars(DstType* dst, const SrcType* src, size_t count) {
       std::copy_n(src_u, count, dst_u);
       return;
   }
+}
+
+#if defined(V8_OPTIMIZE_WITH_NEON)
+template <typename IntType, typename CharType>
+  requires(sizeof(CharType) == 1)
+V8_INLINE void OverlappingWrites(CharType* dst, const CharType* src,
+                                 size_t count) {
+  *reinterpret_cast<IntType*>(dst) = *reinterpret_cast<const IntType*>(src);
+  *reinterpret_cast<IntType*>(dst + count - sizeof(IntType)) =
+      *reinterpret_cast<const IntType*>(src + count - sizeof(IntType));
+}
+#endif  // defined(V8_OPTIMIZE_WITH_NEON)
+
+template <typename CharType>
+  requires(sizeof(CharType) == 1)
+void CopyChars(CharType* dst, const CharType* src, size_t count) {
+  static_assert(std::is_integral<CharType>::value);
+
+#ifdef DEBUG
+  // Check for no overlap, otherwise {std::copy_n} cannot be used.
+  Address src_start = reinterpret_cast<Address>(src);
+  Address src_end = src_start + count * sizeof(CharType);
+  Address dst_start = reinterpret_cast<Address>(dst);
+  Address dst_end = dst_start + count * sizeof(CharType);
+  DCHECK(src_end <= dst_start || dst_end <= src_start);
+#endif
+
+#if defined(V8_OPTIMIZE_WITH_NEON)
+  // Common cases. Handle before doing clz.
+  if (count == 0) {
+    return;
+  }
+  if (count == 1) {
+    *dst = *src;
+    return;
+  }
+
+  switch (sizeof(count) * CHAR_BIT - std::countl_zero(count - 1)) {
+    case 1:  // count: [2, 2]
+      *reinterpret_cast<uint16_t*>(dst) =
+          *reinterpret_cast<const uint16_t*>(src);
+      return;
+    case 2:  // count: [3, 4]
+      OverlappingWrites<uint16_t>(dst, src, count);
+      return;
+    case 3:  // count: [5, 8]
+      OverlappingWrites<uint32_t>(dst, src, count);
+      return;
+    case 4:  // count: [9, 16]
+      OverlappingWrites<uint64_t>(dst, src, count);
+      return;
+    case 5:  // count: [17, 32]
+      vst1q_u8(dst, vld1q_u8(src));
+      vst1q_u8(dst + count - sizeof(uint8x16_t),
+               vld1q_u8(src + count - sizeof(uint8x16_t)));
+      return;
+    default:  // count: [33, ...]
+      for (size_t i = 0; i < count - sizeof(uint8x16_t);
+           i += sizeof(uint8x16_t)) {
+        vst1q_u8(dst + i, vld1q_u8(src + i));
+      }
+      vst1q_u8(dst + count - sizeof(uint8x16_t),
+               vld1q_u8(src + count - sizeof(uint8x16_t)));
+      return;
+  }
+#else   // !defined(V8_OPTIMIZE_WITH_NEON)
+  CopyChars<CharType, CharType>(dst, src, count);
+#endif  // !defined(V8_OPTIMIZE_WITH_NEON)
 }
 
 }  // namespace internal

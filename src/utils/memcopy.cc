@@ -55,5 +55,11 @@ void init_memcopy_functions() {
 #endif
 }
 
+extern "C" __attribute__((used, retain)) void COPY_CHARS(uint8_t* a,
+                                                         const uint8_t* b,
+                                                         size_t length) {
+  CopyChars(a, b, length);
+}
+
 }  // namespace internal
 }  // namespace v8
