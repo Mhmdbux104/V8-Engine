@@ -35,14 +35,17 @@ struct PaddingSpace {
 std::ostream& operator<<(std::ostream& os, PaddingSpace padding);
 
 template <template <class> class... Reducers>
+class TSAssembler;
+
+template <template <class> class... Reducers>
 class OptimizationPhaseImpl {
  public:
   static void Run(Zone* phase_zone) {
     PipelineData& data = PipelineData::Get();
     Graph& input_graph = data.graph();
-    Assembler<reducer_list<Reducers...>> phase(
-        input_graph, input_graph.GetOrCreateCompanion(), phase_zone,
-        data.node_origins());
+    TSAssembler<Reducers...> phase(input_graph,
+                                   input_graph.GetOrCreateCompanion(),
+                                   phase_zone, data.node_origins());
 #ifdef DEBUG
     if (data.info()->turboshaft_trace_reduction()) {
       phase.template VisitGraph<true>();

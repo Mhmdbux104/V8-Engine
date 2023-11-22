@@ -30,12 +30,11 @@ namespace v8::internal::wasm {
 
 #include "src/compiler/turboshaft/define-assembler-macros.inc"
 
-using Assembler =
-    compiler::turboshaft::Assembler<compiler::turboshaft::reducer_list<
-        compiler::turboshaft::SelectLoweringReducer,
-        compiler::turboshaft::DataViewReducer,
-        compiler::turboshaft::VariableReducer,
-        compiler::turboshaft::RequiredOptimizationReducer>>;
+using Assembler = compiler::turboshaft::TSAssembler<
+    compiler::turboshaft::SelectLoweringReducer,
+    compiler::turboshaft::DataViewReducer,
+    compiler::turboshaft::VariableReducer,
+    compiler::turboshaft::RequiredOptimizationReducer>;
 using compiler::AccessBuilder;
 using compiler::CallDescriptor;
 using compiler::MemoryAccessKind;
