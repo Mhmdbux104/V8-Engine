@@ -302,7 +302,9 @@ class V8_EXPORT_PRIVATE LocalHeap {
       int object_size, AllocationType type, AllocationOrigin origin,
       AllocationAlignment alignment);
 
-  bool IsMainThreadOfClientIsolate() const;
+#ifdef DEBUG
+  bool IsSafeForConservativeStackScanning() const;
+#endif
 
   template <typename Callback>
   V8_INLINE void ExecuteWithStackMarker(Callback callback);
@@ -311,7 +313,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   void Park() {
     DCHECK(AllowSafepoints::IsAllowed());
-    DCHECK_IMPLIES(IsMainThreadOfClientIsolate(), is_in_trampoline());
+    DCHECK(IsSafeForConservativeStackScanning());
     ThreadState expected = ThreadState::Running();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Parked())) {
       ParkSlowPath();
@@ -369,6 +371,9 @@ class V8_EXPORT_PRIVATE LocalHeap {
   std::unique_ptr<MainAllocator> trusted_space_allocator_;
 
   MarkingBarrier* saved_marking_barrier_ = nullptr;
+
+  // Stack information for the thread using this local heap.
+  ::heap::base::Stack stack_;
 
   friend class CollectionBarrier;
   friend class ConcurrentAllocator;
