@@ -187,8 +187,8 @@ THREADED_TEST(GlobalVariableAccess) {
 
 
 static int x_register[2] = {0, 0};
-static v8::Local<v8::Object> x_receiver;
-static v8::Local<v8::Object> x_holder;
+static v8::internal::LocalUnchecked<v8::Object> x_receiver;
+static v8::internal::LocalUnchecked<v8::Object> x_holder;
 
 template<class Info>
 static void XGetter(const Info& info, int offset) {
@@ -630,9 +630,7 @@ THREADED_TEST(JSONStringifyNamedInterceptorObject) {
             .FromJust());
 }
 
-
-static v8::Local<v8::Context> expected_current_context;
-
+static v8::internal::LocalUnchecked<v8::Context> expected_current_context;
 
 static void check_contexts(const v8::FunctionCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
