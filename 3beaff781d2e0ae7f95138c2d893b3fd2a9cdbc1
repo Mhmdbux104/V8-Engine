@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bf74743b_d1384314",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-22T15:57:29Z",
+      "side": 1,
+      "message": "Done, but it only saves one line at the cost of more abstraction layers.",
+      "parentUuid": "2377147e_d267f4da",
+      "range": {
+        "startLine": 1947,
+        "startChar": 8,
+        "endLine": 1947,
+        "endChar": 20
+      },
+      "revId": "3beaff781d2e0ae7f95138c2d893b3fd2a9cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9ebb222e_030f1cde",
         "filename": "test/cctest/compiler/test-run-calls-to-external-references.cc",
         "patchSetId": 4
