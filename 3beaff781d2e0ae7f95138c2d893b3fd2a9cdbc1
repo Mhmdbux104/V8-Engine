@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2377147e_d267f4da",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-11-22T15:25:53Z",
+      "side": 1,
+      "message": "Could you not use `Diamond` here, instead of inlining it?",
+      "range": {
+        "startLine": 1947,
+        "startChar": 8,
+        "endLine": 1947,
+        "endChar": 20
+      },
+      "revId": "3beaff781d2e0ae7f95138c2d893b3fd2a9cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ebb222e_030f1cde",
