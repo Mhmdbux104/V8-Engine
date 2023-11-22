@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ede1eee_92a363d5",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-22T20:05:35Z",
+      "side": 1,
+      "message": "I removed the attribute from here, as discussed offline.",
+      "parentUuid": "9a9c2f6b_10e826a1",
+      "revId": "710defe1e4c0282d7abc51ec97bbf38e6637379c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81df53d1_3874509c",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-21T15:54:56Z",
       "side": 1,
       "message": "Same as the comment above.",
+      "revId": "710defe1e4c0282d7abc51ec97bbf38e6637379c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035e898b_a5e75f69",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-22T20:05:35Z",
+      "side": 1,
+      "message": "I removed the attribute from here, as discussed offline.",
+      "parentUuid": "81df53d1_3874509c",
       "revId": "710defe1e4c0282d7abc51ec97bbf38e6637379c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
