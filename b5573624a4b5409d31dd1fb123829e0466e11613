@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53393d61_bc0589a5",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-22T11:25:05Z",
+      "side": 0,
+      "message": "I think this change was wrong initially. I accidentally disabled too much.",
+      "range": {
+        "startLine": 1825,
+        "startChar": 0,
+        "endLine": 1825,
+        "endChar": 5
+      },
+      "revId": "b5573624a4b5409d31dd1fb123829e0466e11613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
