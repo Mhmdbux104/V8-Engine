@@ -225,6 +225,10 @@ RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+// RUNTIME_FUNCTION(Runtime_DisposeVariable) {
+
+// }
+
 namespace {
 
 Tagged<Object> DeclareEvalHelper(Isolate* isolate, Handle<String> name,

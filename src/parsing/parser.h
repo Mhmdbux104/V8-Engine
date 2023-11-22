@@ -218,6 +218,10 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return scope()->NewTemporary(name);
   }
 
+  Variable* NewDisposeMethod(const AstRawString* name) {
+    return scope()->NewDisposeMethod(name);
+  }
+
   void PrepareGeneratorVariables();
 
   // Sets the literal on |info| if parsing succeeded.
@@ -316,6 +320,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                             ScopedPtrList<Statement>* body);
   void ParseAndRewriteAsyncGeneratorFunctionBody(
       int pos, FunctionKind kind, ScopedPtrList<Statement>* body);
+  Block* ParseAndRewriteUsingLexicalDeclaration(Block* try_block);
   void DeclareFunctionNameVar(const AstRawString* function_name,
                               FunctionSyntaxKind function_syntax_kind,
                               DeclarationScope* function_scope);
