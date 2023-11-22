@@ -109,6 +109,10 @@ bool wrapEvaluateResultAsync(InjectedScript* injectedScript,
   Response response = injectedScript->wrapEvaluateResult(
       maybeResultValue, tryCatch, objectGroup, wrapOptions, throwOnSideEffect,
       &result, &exceptionDetails);
+  v8::base::Optional<v8::TryCatch::ExceptionScope> exception_scope;
+  if (tryCatch.HasCaught()) {
+    exception_scope.emplace(injectedScript->context()->isolate(), tryCatch);
+  }
   if (response.IsSuccess()) {
     callback->sendSuccess(std::move(result), std::move(exceptionDetails));
     return true;

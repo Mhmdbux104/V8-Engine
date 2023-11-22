@@ -936,7 +936,6 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
   // frames, the stack check in the called frame might be too late.
   if (i::StackLimitCheck{i_isolate}.HasOverflowed()) {
     i_isolate->StackOverflow();
-    i_isolate->OptionalRescheduleException(false);
     return false;
   }
 
@@ -1128,7 +1127,7 @@ MaybeLocal<Module> Shell::FetchModuleTree(Local<Module> referrer,
     source_text = ReadFile(isolate, fallback_file_name.c_str(), false);
     if (source_text.IsEmpty()) {
       fallback_file_name = file_name + ".mjs";
-      source_text = ReadFile(isolate, fallback_file_name.c_str());
+      source_text = ReadFile(isolate, fallback_file_name.c_str(), false);
     }
   }
 
@@ -1448,7 +1447,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
                   .ToLocal(&root_module)) {
     CHECK(try_catch.HasCaught());
     if (isolate->IsExecutionTerminating()) {
-      Shell::ReportException(isolate, &try_catch);
+      Shell::ReportException(isolate, try_catch);
     } else {
       resolver->Reject(realm, try_catch.Exception()).ToChecked();
     }
@@ -1514,7 +1513,7 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
                               ModuleType::kJavaScript)
                   .ToLocal(&root_module)) {
     CHECK(try_catch.HasCaught());
-    ReportException(isolate, &try_catch);
+    ReportException(isolate, try_catch);
     return false;
   }
 
@@ -1530,7 +1529,7 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
   Local<Value> result;
   if (!maybe_result.ToLocal(&result)) {
     DCHECK(try_catch.HasCaught());
-    ReportException(isolate, &try_catch);
+    ReportException(isolate, try_catch);
     return false;
   }
 
@@ -1554,7 +1553,7 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
     } else {
       DCHECK_EQ(try_catch.Exception(), result_promise->Result());
     }
-    ReportException(isolate, &try_catch);
+    ReportException(isolate, try_catch);
     return false;
   }
 
@@ -1598,7 +1597,7 @@ bool Shell::LoadJSON(Isolate* isolate, const char* file_name) {
       Local<Value> value;
       if (!maybe_value.ToLocal(&value)) {
         DCHECK(try_catch.HasCaught());
-        ReportException(isolate, &try_catch);
+        ReportException(isolate, try_catch);
         return false;
       }
     }
@@ -2740,6 +2739,7 @@ void Shell::ReadCodeTypeAndArguments(
     Local<Object> object = info[index].As<Object>();
     Local<Context> context = isolate->GetCurrentContext();
     Local<Value> value;
+    v8::TryCatch try_catch(isolate);
     if (!TryGetValue(isolate, context, object, "type").ToLocal(&value)) {
       *code_type = CodeType::kNone;
       return;
@@ -2779,7 +2779,6 @@ bool Shell::FunctionAndArgumentsToString(Local<Function> function,
       function->FunctionProtoToString(context);
   Local<String> function_string;
   if (!maybe_function_string.ToLocal(&function_string)) {
-    ThrowError(isolate, "Failed to convert function to string");
     return false;
   }
   *source = String::NewFromUtf8Literal(isolate, "(");
@@ -2788,7 +2787,6 @@ bool Shell::FunctionAndArgumentsToString(Local<Function> function,
   *source = String::Concat(isolate, *source, middle);
   if (!arguments.IsEmpty() && !arguments->IsUndefined()) {
     if (!arguments->IsArray()) {
-      ThrowError(isolate, "'arguments' must be an array");
       return false;
     }
     Local<String> comma = String::NewFromUtf8Literal(isolate, ",");
@@ -2797,15 +2795,14 @@ bool Shell::FunctionAndArgumentsToString(Local<Function> function,
       if (i > 0) {
         *source = String::Concat(isolate, *source, comma);
       }
+      v8::TryCatch try_catch(isolate);
       MaybeLocal<Value> maybe_argument = array->Get(context, i);
       Local<Value> argument;
       if (!maybe_argument.ToLocal(&argument)) {
-        ThrowError(isolate, "Failed to get argument");
         return false;
       }
       Local<String> argument_string;
       if (!JSON::Stringify(context, argument).ToLocal(&argument_string)) {
-        ThrowError(isolate, "Failed to convert argument to string");
         return false;
       }
       *source = String::Concat(isolate, *source, argument_string);
@@ -2847,7 +2844,7 @@ MaybeLocal<String> Shell::ReadSource(
         return MaybeLocal<String>();
       }
       String::Utf8Value filename(isolate, info[index]);
-      if (!Shell::ReadFile(isolate, *filename).ToLocal(&source)) {
+      if (!Shell::ReadFile(isolate, *filename, false).ToLocal(&source)) {
         return MaybeLocal<String>();
       }
       break;
@@ -3151,8 +3148,8 @@ void Shell::ReportException(Isolate* isolate, Local<v8::Message> message,
                             Local<v8::Value> exception_obj) {
   // Using ErrorPrototypeToString for converting the error to string will fail
   // if there's a pending exception.
-  CHECK(!reinterpret_cast<i::Isolate*>(isolate)->has_pending_exception());
   HandleScope handle_scope(isolate);
+
   Local<Context> context = isolate->GetCurrentContext();
   bool enter_context = context.IsEmpty();
   if (enter_context) {
@@ -3164,8 +3161,15 @@ void Shell::ReportException(Isolate* isolate, Local<v8::Message> message,
     return *value ? *value : "<string conversion failed>";
   };
 
+  const char* exception_string = "";
+  v8::TryCatch try_catch(isolate);
   v8::String::Utf8Value exception(isolate, exception_obj);
-  const char* exception_string = ToCString(exception);
+  if (try_catch.HasCaught()) {
+    try_catch.Reset();
+  } else {
+    exception_string = ToCString(exception);
+  }
+
   if (message.IsEmpty()) {
     // V8 didn't provide any extra information about this error; just
     // print the exception.
@@ -3212,11 +3216,13 @@ void Shell::ReportException(Isolate* isolate, Local<v8::Message> message,
   if (enter_context) context->Exit();
 }
 
-void Shell::ReportException(v8::Isolate* isolate, v8::TryCatch* try_catch) {
+void Shell::ReportException(v8::Isolate* isolate,
+                            const v8::TryCatch& try_catch) {
   if (isolate->IsExecutionTerminating()) {
     printf("Got Execution Termination Exception\n");
   } else {
-    ReportException(isolate, try_catch->Message(), try_catch->Exception());
+    v8::TryCatch::ExceptionScope exception_scope(isolate, try_catch);
+    ReportException(isolate, try_catch.Message(), try_catch.Exception());
   }
 }
 
@@ -5279,13 +5285,16 @@ bool Shell::RunMainIsolate(v8::Isolate* isolate, bool keep_context_alive) {
   }
   HandleScope scope(isolate);
   Local<Context> context;
-  if (!CreateEvaluationContext(isolate).ToLocal(&context)) {
-    DCHECK(isolate->IsExecutionTerminating());
-    // We must not exit early here in REPRL mode as that would cause the next
-    // testcase sent by Fuzzilli to be skipped, which will desynchronize the
-    // communication between d8 and Fuzzilli, leading to a crash.
-    DCHECK(!fuzzilli_reprl);
-    return false;
+  {
+    v8::TryCatch try_catch(isolate);
+    if (!CreateEvaluationContext(isolate).ToLocal(&context)) {
+      DCHECK(isolate->IsExecutionTerminating());
+      // We must not exit early here in REPRL mode as that would cause the next
+      // testcase sent by Fuzzilli to be skipped, which will desynchronize the
+      // communication between d8 and Fuzzilli, leading to a crash.
+      DCHECK(!fuzzilli_reprl);
+      return false;
+    }
   }
   if (keep_context_alive) {
     evaluation_context_.Reset(isolate, context);
