@@ -45,6 +45,8 @@
           } else {
             predicted = predictor_bit == -2 ? 0 : 1;
           }
+          print(history[0]);
+          print(random_bit);
           var bit = (history[0] >> random_bit) & 1;
           if (bit == predicted) m++;
         }

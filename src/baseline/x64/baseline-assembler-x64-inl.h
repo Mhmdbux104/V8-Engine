@@ -7,9 +7,12 @@
 
 #include "src/base/macros.h"
 #include "src/baseline/baseline-assembler.h"
+#include "src/codegen/macro-assembler.h"
+#include "src/codegen/x64/assembler-x64.h"
 #include "src/codegen/x64/register-x64.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/literal-objects-inl.h"
+#include "src/objects/smi.h"
 
 namespace v8 {
 namespace internal {
@@ -539,6 +542,276 @@ void BaselineAssembler::Switch(Register reg, int case_value_base,
   ASM_CODE_COMMENT(masm_);
   ScratchRegisterScope scope(this);
   __ Switch(scope.AcquireScratch(), reg, case_value_base, labels, num_labels);
+}
+
+void BaselineAssembler::UpdateFeedback(Register scratch, uint32_t slot,
+                                       int feedback) {
+  Tagged<Smi> binop_feedback = Smi::FromInt(feedback);
+  int slot_offset = FeedbackVector::OffsetOfElementAt(slot);
+  __ Move(scratch, FeedbackVectorOperand());
+  __ orl(FieldOperand(scratch, slot_offset),
+         Immediate(static_cast<uint32_t>(binop_feedback.ptr())));
+}
+
+template <typename Function>
+void BaselineAssembler::TrySmiOp(Function binop, Register lhs, Register rhs,
+                                 uint32_t feedback_slot, Label* done,
+                                 Label* fail_smi_check,
+                                 Label::Distance distance) {
+  DCHECK_EQ(rhs, kInterpreterAccumulatorRegister);
+  __ JumpIfNotSmi(lhs, fail_smi_check, distance);
+  __ JumpIfNotSmi(rhs, fail_smi_check, distance);
+  binop();
+  UpdateFeedback(rbx, feedback_slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+}
+
+void BaselineAssembler::TrySmiAdd(Register lhs, Register rhs,
+                                  uint32_t feedback_slot, Label* done) {
+  Label op_overflow;
+  Label fail_smi_check;
+  TrySmiOp(
+      [&]() {
+        __ addl(rhs, lhs);
+        __ j(overflow, &op_overflow, Label::kNear);
+      },
+      lhs, rhs, feedback_slot, done, &fail_smi_check, Label::kNear);
+  __ bind(&op_overflow);
+  __ subl(rhs, lhs);
+  __ bind(&fail_smi_check);
+}
+
+void BaselineAssembler::TrySmiSub(Register lhs, Register rhs,
+                                  uint32_t feedback_slot, Label* done) {
+  Label op_overflow;
+  Label fail_smi_check;
+  TrySmiOp(
+      [&]() {
+        __ xchgl(rhs, lhs);
+        __ subl(rhs, lhs);
+        __ j(overflow, &op_overflow, Label::kNear);
+      },
+      lhs, rhs, feedback_slot, done, &fail_smi_check, Label::kNear);
+  __ bind(&op_overflow);
+  __ addl(rhs, lhs);
+  __ xchgl(rhs, lhs);
+  __ bind(&fail_smi_check);
+}
+
+void BaselineAssembler::TrySmiAnd(Register lhs, Register rhs,
+                                  uint32_t feedback_slot, Label* done) {
+  Label fail;
+  TrySmiOp([&]() { __ andl(rhs, lhs); }, lhs, rhs, feedback_slot, done, &fail);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiOr(Register lhs, Register rhs,
+                                 uint32_t feedback_slot, Label* done) {
+  Label fail;
+  TrySmiOp([&]() { __ orl(rhs, lhs); }, lhs, rhs, feedback_slot, done, &fail);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiXor(Register lhs, Register rhs,
+                                  uint32_t feedback_slot, Label* done) {
+  Label fail;
+  TrySmiOp([&]() { __ xorl(rhs, lhs); }, lhs, rhs, feedback_slot, done, &fail);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiShiftLeft(Register lhs, Register rhs,
+                                        uint32_t feedback_slot, Label* done) {
+  DCHECK_NE(lhs, rcx);
+  Label fail;
+  TrySmiOp(
+      [&]() {
+        __ movl(kScratchRegister, lhs);
+        __ sarl(kScratchRegister, Immediate(1));
+        __ movl(rcx, rhs);
+        __ sarl(rcx, Immediate(1));
+        __ andl(rcx, Immediate(0x1f));
+        __ shll_cl(kScratchRegister);
+        __ addl(kScratchRegister, kScratchRegister);
+        __ j(overflow, &fail, Label::kNear);
+        __ xchgl(kInterpreterAccumulatorRegister, kScratchRegister);
+      },
+      lhs, rhs, feedback_slot, done, &fail, Label::kNear);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiShiftRight(Register lhs, Register rhs,
+                                         uint32_t feedback_slot, Label* done) {
+  DCHECK_NE(lhs, rcx);
+  Label fail;
+  TrySmiOp(
+      [&]() {
+        __ movl(rcx, rhs);
+        __ sarl(rcx, Immediate(1));
+        __ andl(rcx, Immediate(0x1f));
+        __ movl(kInterpreterAccumulatorRegister, lhs);
+        __ sarl_cl(kInterpreterAccumulatorRegister);
+        __ btrl(kInterpreterAccumulatorRegister, Immediate(0));
+      },
+      lhs, rhs, feedback_slot, done, &fail, Label::kNear);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiShiftRightLogical(Register lhs, Register rhs,
+                                                uint32_t feedback_slot,
+                                                Label* done) {
+  DCHECK_NE(lhs, rcx);
+  Label fail;
+  TrySmiOp(
+      [&]() {
+        JumpIfSmi(kLessThan, lhs, Smi::zero(), &fail, Label::kNear);
+        __ movl(rcx, rhs);
+        __ sarl(rcx, Immediate(1));
+        __ andl(rcx, Immediate(0x1f));
+        __ movl(kInterpreterAccumulatorRegister, lhs);
+        __ shrl_cl(kInterpreterAccumulatorRegister);
+        __ btrl(kInterpreterAccumulatorRegister, Immediate(0));
+      },
+      lhs, rhs, feedback_slot, done, &fail, Label::kNear);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiAddImm(Register rhs, uint32_t slot, Label* done) {
+  Label fail, op_overflow;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ addl(kInterpreterAccumulatorRegister, rhs);
+  __ j(overflow, &op_overflow, Label::kNear);
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&op_overflow);
+  __ subl(kInterpreterAccumulatorRegister, rhs);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiSubImm(Register rhs, uint32_t slot, Label* done) {
+  Label fail, op_overflow;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ subl(kInterpreterAccumulatorRegister, rhs);
+  __ j(overflow, &op_overflow, Label::kNear);
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&op_overflow);
+  __ addl(kInterpreterAccumulatorRegister, rhs);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiBitwiseOrImm(Register rhs, uint32_t slot,
+                                           Label* done) {
+  Label fail;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ orl(kInterpreterAccumulatorRegister, rhs);
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiBitwiseXorImm(Register rhs, uint32_t slot,
+                                            Label* done) {
+  Label fail;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ xorl(kInterpreterAccumulatorRegister, rhs);
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiBitwiseAndImm(Register rhs, uint32_t slot,
+                                            Label* done) {
+  Label fail;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ andl(kInterpreterAccumulatorRegister, rhs);
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiShiftLeftImm(int32_t imm, uint32_t slot,
+                                           Label* done) {
+  Label fail;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ movl(kScratchRegister, kInterpreterAccumulatorRegister);
+  __ shll(kScratchRegister, Immediate((imm & 0x1f) - 1));
+  __ addl(kScratchRegister, kScratchRegister);
+  __ j(overflow, &fail, Label::kNear);
+  __ xchgl(kInterpreterAccumulatorRegister, kScratchRegister);
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiShiftRightImm(int32_t imm, uint32_t slot,
+                                            Label* done) {
+  Label fail;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ sarl(kInterpreterAccumulatorRegister, Immediate(imm & 0x1f));
+  __ btrl(kInterpreterAccumulatorRegister, Immediate(0));
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiShiftRightLogicalImm(int32_t imm, uint32_t slot,
+                                                   Label* done) {
+  Label fail;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ SmiCompare(kInterpreterAccumulatorRegister, Smi::zero());
+  __ j(kLessThan, &fail, Label::kNear);
+  __ shrl(kInterpreterAccumulatorRegister, Immediate(imm & 0x1f));
+  __ btrl(kInterpreterAccumulatorRegister, Immediate(0));
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiInc(uint32_t slot, Label* done) {
+  Label fail, op_overflow;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ addl(kInterpreterAccumulatorRegister, Immediate(2));
+  __ j(overflow, &op_overflow, Label::kNear);
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&op_overflow);
+  __ subl(kInterpreterAccumulatorRegister, Immediate(2));
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiDec(uint32_t slot, Label* done) {
+  Label fail, op_overflow;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ subl(kInterpreterAccumulatorRegister, Immediate(2));
+  __ j(overflow, &op_overflow, Label::kNear);
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&op_overflow);
+  __ addl(kInterpreterAccumulatorRegister, Immediate(2));
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiNegate(uint32_t slot, Label* done) {
+  Label fail, op_overflow;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ negl(kInterpreterAccumulatorRegister);
+  __ j(zero, &fail, Label::kNear);
+  __ j(overflow, &op_overflow, Label::kNear);
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&op_overflow);
+  __ negl(kInterpreterAccumulatorRegister);
+  __ bind(&fail);
+}
+
+void BaselineAssembler::TrySmiBitwiseNot(uint32_t slot, Label* done) {
+  Label fail;
+  __ JumpIfNotSmi(kInterpreterAccumulatorRegister, &fail, Label::kNear);
+  __ notl(kInterpreterAccumulatorRegister);
+  __ btrl(kInterpreterAccumulatorRegister, Immediate(0));
+  UpdateFeedback(rbx, slot, BinaryOperationFeedback::kSignedSmall);
+  __ jmp(done, Label::kNear);
+  __ bind(&fail);
 }
 
 #undef __
