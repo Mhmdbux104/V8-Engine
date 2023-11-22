@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ede5c1f_599a118a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-22T08:20:58Z",
+      "side": 1,
+      "message": "This is the opposite of https://crrev.com/c/5041814. Andreas, PTAL at the discussion there for why the new sequence is better.",
+      "revId": "4411d372cf8b3cba803f8aa58dde44efc9c458d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
