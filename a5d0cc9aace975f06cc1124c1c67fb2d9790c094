@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64169234_07a679f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-22T17:06:15Z",
+      "side": 1,
+      "message": "Hey, could you take a look, please?",
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ceae5e4_d97cdcb0",
+        "filename": "src/compiler/turboshaft/wasm-gc-type-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-22T17:06:15Z",
+      "side": 1,
+      "message": "This is needed so I can cast from `externref` to `stringref`.\n(Matthias helped me to find this problem)",
+      "range": {
+        "startLine": 211,
+        "startChar": 10,
+        "endLine": 212,
+        "endChar": 52
+      },
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
