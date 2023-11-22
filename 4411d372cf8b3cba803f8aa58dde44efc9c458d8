@@ -16,6 +16,23 @@
       "message": "This is the opposite of https://crrev.com/c/5041814. Andreas, PTAL at the discussion there for why the new sequence is better.",
       "revId": "4411d372cf8b3cba803f8aa58dde44efc9c458d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf6b960_15936d0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-11-22T09:45:34Z",
+      "side": 1,
+      "message": "LGTM, I find the way it is written a little easier to read too, with the fixed frame pushed in a single place.",
+      "revId": "4411d372cf8b3cba803f8aa58dde44efc9c458d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
