@@ -2830,7 +2830,8 @@ TEST(CachedDataCompatibilityCheck) {
       v8::HandleScope scope(isolate);
       v8::Local<v8::Context> context = v8::Context::New(isolate);
       v8::Context::Scope context_scope(context);
-      v8::ScriptCompiler::Source source(v8_str(js_source), {v8_str("test")});
+      v8::ScriptCompiler::Source source(v8_str(js_source),
+                                        v8::ScriptOrigin(v8_str("test")));
       v8::Local<v8::UnboundScript> script =
           v8::ScriptCompiler::CompileUnboundScript(
               isolate, &source, v8::ScriptCompiler::kEagerCompile)

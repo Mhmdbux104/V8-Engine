@@ -117,6 +117,7 @@ TurbofanPipelineStatistics::~TurbofanPipelineStatistics() {
 void TurbofanPipelineStatistics::BeginPhaseKind(const char* name) {
   if (Base::InPhaseKind()) EndPhaseKind();
   Base::BeginPhaseKind(name);
+
   TRACE_EVENT_BEGIN1(kTraceCategory, name, "kind",
                      CodeKindToString(code_kind()));
 }
