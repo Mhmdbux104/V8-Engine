@@ -130,13 +130,16 @@ void InstructionStream::Finalize(Tagged<Code> code,
                                      code->constant_pool(), no_gc));
 
     // Publish the code pointer after the istream has been fully initialized.
-    writable_allocation.WriteHeaderSlot<Code, kCodeOffset>(code, kReleaseStore);
+    // TODO(sroettger): this write should go through writable_allocation. At
+    // this point, set_code could probably be removed entirely.
+    set_code(code, kReleaseStore);
   }
 
   // Trigger the write barriers after we dropped  the JIT write permissions.
   RelocateFromDescWriteBarriers(heap, desc, code->constant_pool(), *promise,
                                 no_gc);
-  CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, code, UPDATE_WRITE_BARRIER);
+  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, code,
+                                         UPDATE_WRITE_BARRIER);
 
   code->FlushICache();
 }
@@ -147,21 +150,47 @@ Address InstructionStream::body_end() const {
 }
 
 Tagged<Object> InstructionStream::raw_code(AcquireLoadTag tag) const {
+#ifdef V8_ENABLE_SANDBOX
+  // TODO(saelo): if we use a different tagging scheme for the code pointer
+  // table that returns Smi::zero() for the zeroth entry, then we could drop
+  // this special handling here.
+  IndirectPointerSlot slot =
+      RawIndirectPointerField(kCodeOffset, kCodeIndirectPointerTag);
+  IndirectPointerHandle handle = slot.Acquire_LoadHandle();
+  if (handle == kNullIndirectPointerHandle) {
+    return Smi::zero();
+  }
+  // We use a null Isolate here since we know we're resolving a code pointer
+  // handle, for which an Isolate is (currently) not required.
+  // TODO(saelo): once all Code objects live in trusted space, we should
+  // probably convert the field back to a compressed pointer with a different
+  // base. But if we keep it a code pointer, then we'll need to pass an Isolate
+  // into this function as we plan on making the code pointer table
+  // per-Isolate, too.
+  static_assert(!kCodeObjectLiveInTrustedSpace);
+  Isolate* null_isolate = nullptr;
+  Tagged<Object> value = slot.ResolveHandle(handle, null_isolate);
+#else
   PtrComprCageBase cage_base = main_cage_base();
   Tagged<Object> value =
       TaggedField<Object, kCodeOffset>::Acquire_Load(cage_base, *this);
+#endif
   DCHECK(!ObjectInYoungGeneration(value));
   return value;
 }
 
 Tagged<Code> InstructionStream::code(AcquireLoadTag tag) const {
-  return Code::cast(raw_code(tag));
+  // See comment in raw_code() above.
+  static_assert(!kCodeObjectLiveInTrustedSpace);
+  Isolate* null_isolate = nullptr;
+  return ReadCodePointerField(kCodeOffset, null_isolate);
 }
 
 void InstructionStream::set_code(Tagged<Code> value, ReleaseStoreTag) {
   DCHECK(!ObjectInYoungGeneration(value));
-  TaggedField<Code, kCodeOffset>::Release_Store(*this, value);
-  CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, UPDATE_WRITE_BARRIER);
+  WriteCodePointerField(kCodeOffset, value);
+  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value,
+                                         UPDATE_WRITE_BARRIER);
 }
 
 bool InstructionStream::TryGetCode(Tagged<Code>* code_out,
