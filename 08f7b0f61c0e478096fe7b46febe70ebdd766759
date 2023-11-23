@@ -16,6 +16,23 @@
       "message": "Please take a look, thanks!",
       "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd4d7ec_0a94244f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-23T06:05:58Z",
+      "side": 1,
+      "message": "Hi Igor, I noticed that turboshaft will replace turbofan totally in the feature. Will torque codes take effects at that time? If not, should we go on this CL?\n\nMy understanding is that CSA and torque are both frontend of turbofan, if turbofan is removed in the feature, does that mean all built-ins need to be re-implemented base on turboshaft?\n\nThanks!",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
