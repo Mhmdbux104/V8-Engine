@@ -51,6 +51,24 @@
       "parentUuid": "e5cf1f7a_5d15bb1f",
       "revId": "b0ccbbda620ec72d18c9e682e46cb909389490f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9559855_273df5b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-23T13:24:16Z",
+      "side": 1,
+      "message": "Even simpler. The defaults are already correct. Chrome sets the flag here http://shortn/_h1Fas9glVg and adds it to the executable defaults: http://shortn/_bPVNho2Bmg\n\nBuilt locally and checked with: `gn desc out/build :d8`\n\nI have:\n  -rdynamic\n...in the ld flags (twice even)\n\nI have:\n  //build/config/compiler:export_dynamic\n...in the configs.\n\nThe lines in V8\u0027s BUILD.gn are a no-op for executables (or just adding the flag yet another time). And for .so files where it had no effect earlier, now causes this warning.\n\nHence: This is just removed now.",
+      "parentUuid": "5c303476_8f4099d0",
+      "revId": "b0ccbbda620ec72d18c9e682e46cb909389490f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
