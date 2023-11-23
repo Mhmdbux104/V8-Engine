@@ -87,6 +87,30 @@
       },
       "revId": "40131334c6deae92d0c8e8cf338d207face4c14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8093a05_6ee71c14",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-23T13:40:13Z",
+      "side": 1,
+      "message": "The current approach in the CL lgtm. `__is_trivially_relocatable` is a not directly related side-effect, which is unstandardized (at least yet), so I wouldn\u0027t check for that.",
+      "parentUuid": "9455b5e8_ff8d3d1e",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "40131334c6deae92d0c8e8cf338d207face4c14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
