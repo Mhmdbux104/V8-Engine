@@ -66,7 +66,7 @@ class BaselineCompilerTask {
 
     shared_function_info_->set_baseline_code(*code, kReleaseStore);
     shared_function_info_->set_age(0);
-    if (v8_flags.trace_baseline_concurrent_compilation) {
+    if (v8_flags.trace_baseline) {
       CodeTracer::Scope scope(isolate->GetCodeTracer());
       std::stringstream ss;
       ss << "[Concurrent Sparkplug Off Thread] Function ";
@@ -112,7 +112,7 @@ class BaselineBatchCompilerJob {
       if (shared->is_sparkplug_compiling()) continue;
       tasks_.emplace_back(isolate, handles_.get(), shared);
     }
-    if (v8_flags.trace_baseline_concurrent_compilation) {
+    if (v8_flags.trace_baseline) {
       CodeTracer::Scope scope(isolate->GetCodeTracer());
       PrintF(scope.file(), "[Concurrent Sparkplug] compiling %zu functions\n",
              tasks_.size());
@@ -340,7 +340,7 @@ bool BaselineBatchCompiler::ShouldCompileBatch(
         shared->GetBytecodeArray(isolate_));
   }
   estimated_instruction_size_ += estimated_size;
-  if (v8_flags.trace_baseline_batch_compilation) {
+  if (v8_flags.trace_baseline) {
     CodeTracer::Scope trace_scope(isolate_->GetCodeTracer());
     PrintF(trace_scope.file(), "[Baseline batch compilation] Enqueued SFI %s",
            shared->DebugNameCStr().get());
@@ -351,7 +351,7 @@ bool BaselineBatchCompiler::ShouldCompileBatch(
   }
   if (estimated_instruction_size_ >=
       v8_flags.baseline_batch_compilation_threshold) {
-    if (v8_flags.trace_baseline_batch_compilation) {
+    if (v8_flags.trace_baseline) {
       CodeTracer::Scope trace_scope(isolate_->GetCodeTracer());
       PrintF(trace_scope.file(),
              "[Baseline batch compilation] Compiling current batch of %d "

@@ -937,10 +937,6 @@ DEFINE_BOOL(sparkplug_needs_short_builtins, false,
 DEFINE_INT(baseline_batch_compilation_threshold, 4 * KB,
            "the estimated instruction size of a batch to trigger compilation")
 DEFINE_BOOL(trace_baseline, false, "trace baseline compilation")
-DEFINE_BOOL(trace_baseline_batch_compilation, false,
-            "trace baseline batch compilation")
-DEFINE_BOOL(trace_baseline_concurrent_compilation, false,
-            "trace baseline concurrent compilation")
 #undef FLAG
 #define FLAG FLAG_FULL
 
