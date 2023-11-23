@@ -1469,6 +1469,9 @@ Reduction JSTypedLowering::ReduceJSLoadContext(Node* node) {
   return Changed(node);
 }
 
+// FIXME: might need to change this? Need to check the side data etc.
+// FIXME: do we check the side data and generate the eager deopt logic?
+// FIXME: how does the global var variable thing work here?
 Reduction JSTypedLowering::ReduceJSStoreContext(Node* node) {
   DCHECK_EQ(IrOpcode::kJSStoreContext, node->opcode());
   ContextAccess const& access = ContextAccessOf(node->op());
