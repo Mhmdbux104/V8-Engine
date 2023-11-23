@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86009afb_beb40a44",
+        "filename": "test/test262/tools/import.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2023-11-23T15:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09f0df85_167f4696",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "revId": "75b39761c175dad81e4b77c7c9627171fca18e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e93314c_d1c09f94",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-23T15:12:06Z",
       "side": 1,
       "message": "nit: overwritten or overridden",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "75b39761c175dad81e4b77c7c9627171fca18e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b2f465_1a427bca",
+        "filename": "test/test262/tools/import.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2023-11-23T15:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e93314c_d1c09f94",
       "range": {
         "startLine": 45,
         "startChar": 14,
