@@ -56,6 +56,30 @@
       },
       "revId": "aaed6f88f820afe0afef1214249ace53d2ab6825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf72891_ad007771",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7181,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-23T16:38:43Z",
+      "side": 1,
+      "message": "Same as for the x64 instruction selection: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/x64/instruction-selector-x64.cc;l\u003d6266\nBasically input0 could be `this-\u003einput_at(1)` instead of always using `this-\u003einput_at(0)` which is what `EmitIdentity` does.",
+      "parentUuid": "f10834b1_53aab906",
+      "range": {
+        "startLine": 7179,
+        "startChar": 5,
+        "endLine": 7181,
+        "endChar": 30
+      },
+      "revId": "aaed6f88f820afe0afef1214249ace53d2ab6825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
