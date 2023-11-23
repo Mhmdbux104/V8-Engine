@@ -39,6 +39,30 @@
       },
       "revId": "40131334c6deae92d0c8e8cf338d207face4c14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff189bcb_3f03d1c6",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-11-23T11:44:40Z",
+      "side": 1,
+      "message": "I agree with all the above and in no possible build do we violate the assumption that handles have trivial ABI.\n\nThe only difference in the current patchset is the following.\n\nIF the off-stack check is enabled AND there is a working `trivial_abi` attribute, THEN the copy constructor is defined and `Local` becomes not trivially copyable.\nSo, in this case, we have to disable this `static_assert`, otherwise it would fail.\n`Local` still has trivial ABI (because we used the attribute when defining it), but unfortunately there is no way (that I know of) to check that we actually did.\nIn clang there is `__is_trivially_relocatable`, which is implied when using the `trivial_abi` attribute, but I think it wouldn\u0027t be checking directly what we want.",
+      "parentUuid": "44bcbce2_a7a695ec",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "40131334c6deae92d0c8e8cf338d207face4c14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
