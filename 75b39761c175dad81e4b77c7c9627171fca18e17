@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f0df85_167f4696",
+        "filename": "test/test262/tools/import.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-23T15:12:06Z",
+      "side": 1,
+      "message": "nit: we usually say \"last\" not \"old\" - does that make sense here?",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "revId": "75b39761c175dad81e4b77c7c9627171fca18e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e93314c_d1c09f94",
+        "filename": "test/test262/tools/import.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-23T15:12:06Z",
+      "side": 1,
+      "message": "nit: overwritten or overridden",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "75b39761c175dad81e4b77c7c9627171fca18e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
