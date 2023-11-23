@@ -16,6 +16,29 @@
       "message": "1. Checks are performed (except in copy constructors), even without trivial ABI.\n2. internal::LocalUnchecked\u003cT\u003e should also be trivial ABI.\n\nPTAL.",
       "revId": "40131334c6deae92d0c8e8cf338d207face4c14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44bcbce2_a7a695ec",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-23T07:55:33Z",
+      "side": 1,
+      "message": "We pass Local through our TF trampoline assuming that it has trivial ABI, right?\n\nI think the right way is:\n1) always assert that it has trivial ABI as this is a requirement in our compiler;\n2) only add the DCHECK when we can also mark the handle with the attribute;",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "40131334c6deae92d0c8e8cf338d207face4c14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
