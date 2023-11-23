@@ -63,6 +63,30 @@
       },
       "revId": "40131334c6deae92d0c8e8cf338d207face4c14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9455b5e8_ff8d3d1e",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-23T13:02:46Z",
+      "side": 1,
+      "message": "Acknowledged (I see that we have no better way of checking trivial abi)",
+      "parentUuid": "ff189bcb_3f03d1c6",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "40131334c6deae92d0c8e8cf338d207face4c14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
