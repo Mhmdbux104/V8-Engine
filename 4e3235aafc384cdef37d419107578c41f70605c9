@@ -16,6 +16,23 @@
       "message": "Matthias, can you provide owner\u0027s review please?",
       "revId": "4e3235aafc384cdef37d419107578c41f70605c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ce3b9a_667ed5b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-23T08:38:31Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "4e3235aafc384cdef37d419107578c41f70605c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
