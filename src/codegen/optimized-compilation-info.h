@@ -218,10 +218,12 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
     Handle<SharedFunctionInfo> shared_info;
     Handle<BytecodeArray> bytecode_array;  // Explicit to prevent flushing.
     InliningPosition position;
+    uint8_t invocation_count_before_stable;
 
     InlinedFunctionHolder(Handle<SharedFunctionInfo> inlined_shared_info,
                           Handle<BytecodeArray> inlined_bytecode,
-                          SourcePosition pos);
+                          SourcePosition pos,
+                          uint8_t inlined_invocation_count_before_stable);
 
     void RegisterInlinedFunctionId(size_t inlined_function_id) {
       position.inlined_function_id = static_cast<int>(inlined_function_id);
@@ -234,7 +236,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   // Returns the inlining id for source position tracking.
   int AddInlinedFunction(Handle<SharedFunctionInfo> inlined_function,
                          Handle<BytecodeArray> inlined_bytecode,
-                         SourcePosition pos);
+                         SourcePosition pos,
+                         uint8_t inlined_invocation_count_before_stable);
 
   std::unique_ptr<char[]> GetDebugName() const;
 

@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "src/codegen/optimized-compilation-info.h"
 #include "src/handles/handles.h"
 #include "src/handles/maybe-handles.h"
 
@@ -105,6 +106,18 @@ class MaglevCompilationInfo final {
 
   bool is_detached();
 
+  std::vector<OptimizedCompilationInfo::InlinedFunctionHolder>&
+  inlined_functions() {
+    return inlined_functions_;
+  }
+
+  int total_inlined_bytecode_size() const {
+    return total_inlined_bytecode_size_;
+  }
+  void add_inlined_bytecode_size(int size) {
+    total_inlined_bytecode_size_ += size;
+  }
+
  private:
   MaglevCompilationInfo(Isolate* isolate, Handle<JSFunction> function,
                         BytecodeOffset osr_offset);
@@ -159,6 +172,9 @@ class MaglevCompilationInfo final {
   // handles above. The only difference is that is created in the
   // CanonicalHandleScope(i.e step 1) is different).
   std::unique_ptr<CanonicalHandlesMap> canonical_handles_;
+  std::vector<OptimizedCompilationInfo::InlinedFunctionHolder>
+      inlined_functions_;
+  int total_inlined_bytecode_size_ = 0;
 };
 
 }  // namespace maglev
