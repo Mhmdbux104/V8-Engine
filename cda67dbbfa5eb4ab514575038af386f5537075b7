@@ -16,6 +16,23 @@
       "message": "Hi Toon, PTAL.\nA further idea may be avoid Smi untag and tag",
       "revId": "cda67dbbfa5eb4ab514575038af386f5537075b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23efb6fe_7d30d6c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2023-11-23T08:14:28Z",
+      "side": 1,
+      "message": "Sorry for mis-send the incomplete comment. Continue here.\nFor \"return x+y\", generated code is like this.\n\n    test al,0x1\n    jnz 0x55e0b6304156  \u003c+0x116\u003e\n    sarl rax, 1\n    testb rcx,0x1\n    jnz 0x55e0b630415a  \u003c+0x11a\u003e\n    sarl rcx, 1\n    addl rax,rcx\n    jo 0x55e0b630415e  \u003c+0x11e\u003e\n    REX.W movq rcx,rax\n    addl rcx,rcx\n    jo 0x55e0b6304104  \u003c+0xc4\u003e\n\nThis patch will avoid the first \"jo\" instruction.\nFurther optimization can change it to\n\n    test al,0x1\n    jnz 0x55e0b6304156  \u003c+0x116\u003e\n    testb rcx,0x1\n    jnz 0x55e0b630415a  \u003c+0x11a\u003e\n    addl rax,rcx\n    jo \u003cslow path to do normal int32 add\u003e\n\nBut with careful code in \u003cslow path to do normal int32 add\u003e. What do you think of this?\nThanks a lot!",
+      "revId": "cda67dbbfa5eb4ab514575038af386f5537075b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
