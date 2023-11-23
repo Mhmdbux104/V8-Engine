@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b328f7_543a35e2",
+        "filename": "test/mjsunit/wasm/recognize-imports.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-23T17:50:22Z",
+      "side": 1,
+      "message": "The body of TestIndexOfImported is basically the same with the difference that for imported strings the wasm type cast does not work for nulls \u003d\u003d\u003e we throw runtime error for illegal cast.",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 23
+      },
+      "revId": "0492eec1761a35249bddf22443a9975bd4410960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
