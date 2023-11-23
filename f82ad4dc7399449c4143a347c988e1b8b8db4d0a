@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d436fa_5e0e3ef4",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-23T09:47:46Z",
+      "side": 1,
+      "message": "I used bit 31 of ``total_inlined_bytecode_size_`` to remember the instance that ``max_inlined_bytecode_size_cumulative`` was exhaused during compilation. What do you think?",
+      "parentUuid": "70a6e04f_a4baaa82",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2866dc63_22455ead",
@@ -296,6 +314,24 @@
       "side": 1,
       "message": "I see. If it is not super difficult to add then it could be nice to have both cases consistent.",
       "parentUuid": "5259feea_b4cb73fc",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09cee00_c8d64211",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4131,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-23T09:47:46Z",
+      "side": 1,
+      "message": "It\u0027s not very difficult, I moved ``inlined_functions`` and ``total_inlined_bytecode_size`` to ``MaglevCompilationInfo``, and do same inline check in both maglev and turbofan. What do you think?",
+      "parentUuid": "70dfe518_5fe4f138",
       "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
