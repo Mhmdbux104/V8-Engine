@@ -984,8 +984,9 @@ void LiveEdit::PatchScript(Isolate* isolate, Handle<Script> script,
     isolate->compilation_cache()->Remove(sfi);
     for (auto& js_function : data->js_functions) {
       js_function->set_shared(*new_sfi);
-      js_function->set_code(js_function->shared()->GetCode(isolate));
+      js_function->UpdateCode(isolate, js_function->shared()->GetCode(isolate));
 
+      // TODO(olivf): this might need fixin...
       js_function->set_raw_feedback_cell(
           *isolate->factory()->many_closures_cell());
       if (!js_function->is_compiled(isolate)) continue;

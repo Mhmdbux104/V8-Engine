@@ -249,6 +249,16 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
     Goto(&cell_done);
 
     BIND(&one_closure);
+    {
+#ifdef V8_ENABLE_LEAPTIERING
+      TNode<ExternalReference> drop_specialization = ExternalConstant(
+          ExternalReference::address_of_ensure_not_context_specialized());
+      CallCFunction(
+          drop_specialization, {},
+          std::make_pair(MachineType::AnyTagged(), feedback_cell),
+          std::make_pair(MachineType::AnyTagged(), shared_function_info));
+#endif
+    }
     StoreMapNoWriteBarrier(feedback_cell, RootIndex::kManyClosuresCellMap);
     Goto(&cell_done);
 
@@ -305,9 +315,14 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kSharedFunctionInfoOffset,
                                  shared_function_info);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kContextOffset, context);
-  TNode<Code> lazy_builtin =
+#ifdef V8_ENABLE_LEAPTIERING
+  TNode<Code> target_code = LoadCodePointerFromObject(
+      feedback_cell, FeedbackCell::kDispatchCellOffset);
+#else
+  TNode<Code> target_code =
       HeapConstantNoHole(BUILTIN_CODE(isolate(), CompileLazy));
-  StoreCodePointerField(result, JSFunction::kCodeOffset, lazy_builtin);
+#endif
+  StoreCodePointerField(result, JSFunction::kCodeOffset, target_code);
   Return(result);
 }
 

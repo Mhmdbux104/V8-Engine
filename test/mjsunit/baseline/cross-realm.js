@@ -71,7 +71,11 @@
   // vector
   assertEquals(0, f3(0));
   assertTrue(isBaseline(f3));
-  assertFalse(isBaseline(f2));
+  if (%IsLeaptieringEnabled()) {
+    assertTrue(isBaseline(f2));
+  } else {
+    assertFalse(isBaseline(f2));
+  }
 
   // Run f2, tiers up to baseline via interpreter entry.
   assertEquals(0, f2(0));
@@ -113,7 +117,11 @@
   // feedback vector
   assertEquals(0, f2(0));
   assertTrue(isBaseline(f2));
-  assertFalse(isBaseline(f3));
+  if (%IsLeaptieringEnabled()) {
+    assertTrue(isBaseline(f3));
+  } else {
+    assertFalse(isBaseline(f3));
+  }
 
   // Compile f3, tiers up to baseline via lazy compile.
   assertEquals(0, f3(0));

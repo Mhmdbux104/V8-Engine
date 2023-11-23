@@ -51,6 +51,17 @@ CodeKinds JSFunction::GetAvailableCodeKinds(IsolateForSandbox isolate) const {
     }
   }
 
+#ifdef V8_ENABLE_LEAPTIERING
+  // Check stashed optimized code while dispatch points to e.g. Builtin::TierUp.
+  if (has_dispatch_cell(isolate)) {
+    Tagged<Code> dispatch = dispatch_cell(isolate);
+    if (!dispatch->tiering_cell_empty() &&
+        dispatch->tiering_cell()->is_optimized_code()) {
+      result |= CodeKindToCodeKindFlag(
+          dispatch_cell(isolate)->tiering_cell()->kind());
+    }
+  }
+#else
   // Check the optimized code cache.
   if (has_feedback_vector() && feedback_vector()->has_optimized_code() &&
       !feedback_vector()->optimized_code()->marked_for_deoptimization()) {
@@ -58,6 +69,7 @@ CodeKinds JSFunction::GetAvailableCodeKinds(IsolateForSandbox isolate) const {
     DCHECK(CodeKindIsOptimizedJSFunction(code->kind()));
     result |= CodeKindToCodeKindFlag(code->kind());
   }
+#endif
 
   DCHECK_EQ((result & ~kJSFunctionCodeKindsMask), 0);
   return result;
@@ -144,6 +156,8 @@ base::Optional<CodeKind> JSFunction::GetActiveTier(
 
   if (highest_tier == CodeKind::INTERPRETED_FUNCTION) {
     CHECK(code(isolate)->is_interpreter_trampoline_builtin() ||
+          (code(isolate)->builtin_id() == Builtin::kLeapTierUp) ||
+          (code(isolate)->builtin_id() == Builtin::kLeapTierLogNextExecution) ||
           (CodeKindIsOptimizedJSFunction(code(isolate)->kind()) &&
            code(isolate)->marked_for_deoptimization()) ||
           (code(isolate)->builtin_id() == Builtin::kCompileLazy &&
@@ -233,6 +247,13 @@ void JSFunction::MarkForOptimization(Isolate* isolate, CodeKind target_kind,
   }
 
   set_tiering_state(isolate, TieringStateFor(target_kind, mode));
+
+#if V8_ENABLE_LEAPTIERING
+  if (target_kind > CodeKind::BASELINE) {
+    Code::PatchJSFunctionDispatchCellTarget(
+        *this, *BUILTIN_CODE(GetIsolate(), LeapTierUp));
+  }
+#endif
 }
 
 void JSFunction::SetInterruptBudget(
@@ -550,14 +571,83 @@ void JSFunction::EnsureClosureFeedbackCellArray(
   // many_closure_cell to indicate this because in regular cases, it should
   // already have a feedback_vector / feedback cell array allocated.
   if (function->raw_feedback_cell() == isolate->heap()->many_closures_cell()) {
-    Handle<FeedbackCell> feedback_cell =
-        isolate->factory()->NewOneClosureCell(feedback_cell_array);
+#ifdef V8_ENABLE_LEAPTIERING
+    Handle<FeedbackCell> feedback_cell;
+    Handle<Code> raw_code =
+        handle(Tagged<Code>::cast(function->raw_code(isolate)), isolate);
+    if (raw_code->kind() == CodeKind::JMP_TABLE_ENTRY) {
+      feedback_cell =
+          isolate->factory()->NewOneClosureCell(feedback_cell_array, raw_code);
+    } else {
+      if (v8_flags.jitless) {
+        feedback_cell = isolate->factory()->NewOneClosureCell(
+            feedback_cell_array, BUILTIN_CODE(isolate, CompileLazy));
+      } else {
+        auto cell = Compiler::CreateTieredDispatchCell(isolate, raw_code);
+        feedback_cell =
+            isolate->factory()->NewOneClosureCell(feedback_cell_array, cell);
+        function->set_code(*cell);
+      }
+    }
+#else
+    Handle<FeedbackCell> feedback_cell = isolate->factory()->NewOneClosureCell(
+        feedback_cell_array, Handle<Code>());
+#endif  // V8_ENABLE_LEAPTIERING
     function->set_raw_feedback_cell(*feedback_cell, kReleaseStore);
     function->SetInterruptBudget(isolate);
   } else {
     function->raw_feedback_cell()->set_value(*feedback_cell_array,
                                              kReleaseStore);
+#ifdef V8_ENABLE_LEAPTIERING
+    DCHECK(v8_flags.jitless ||
+           function->raw_feedback_cell()->has_dispatch_cell());
+    if (!v8_flags.jitless) {
+      DCHECK_EQ(function->dispatch_cell(isolate)->kind(),
+                CodeKind::JMP_TABLE_ENTRY);
+    }
+#endif  // V8_ENABLE_LEAPTIERING
   }
+}
+
+#ifdef V8_ENABLE_LEAPTIERING
+void JSFunction::ResetTierupDispatchCellTarget() {
+  Isolate* isolate = GetIsolate();
+  if (code(isolate)->builtin_id() != Builtin::kLeapTierUp) {
+    return;
+  }
+  Tagged<Code> code;
+  Tagged<Code> dispatch = dispatch_cell(isolate);
+  if (dispatch->tiering_cell_empty()) {
+    Handle<SharedFunctionInfo> sfi(shared(), isolate);
+    code = shared()->GetCode(isolate);
+  } else {
+    code = dispatch->tiering_cell(isolate);
+    DCHECK(code->is_optimized_code());
+    DCHECK(!code->marked_for_deoptimization());
+    dispatch->clear_tiering_cell();
+  }
+  DCHECK_NE(code->builtin_id(), Builtin::kLeapTierUp);
+  UpdateCode(isolate, code);
+}
+#endif  // V8_ENABLE_LEAPTIERING
+
+void JSFunction::UpdateCode(Isolate* isolate, Tagged<Code> target) {
+#ifdef V8_ENABLE_LEAPTIERING
+  DCHECK_NE(target->kind(), CodeKind::JMP_TABLE_ENTRY);
+  auto cell = Tagged<Code>::cast(raw_code(isolate));
+  if (cell->kind() == CodeKind::JMP_TABLE_ENTRY) {
+    if (V8_UNLIKELY(v8_flags.log_function_events)) {
+      cell->set_tiering_cell(target);
+      Code::PatchJSFunctionDispatchCellTarget(
+          *this, *BUILTIN_CODE(isolate, LeapTierLogNextExecution));
+    } else {
+      Code::PatchJSFunctionDispatchCellTarget(*this, target);
+    }
+    return;
+  }
+  DCHECK(is_valid_raw_code_target(target));
+#endif  // V8_ENABLE_LEAPTIERING
+  set_code(target, kReleaseStore);
 }
 
 // static
@@ -603,8 +693,10 @@ void JSFunction::CreateAndAttachFeedbackVector(
   DCHECK_EQ(function->raw_feedback_cell()->value(), *feedback_vector);
   function->SetInterruptBudget(isolate);
 
+#ifndef V8_ENABLE_LEAPTIERING
   DCHECK_EQ(v8_flags.log_function_events,
             feedback_vector->log_next_execution());
+#endif
 }
 
 // static
