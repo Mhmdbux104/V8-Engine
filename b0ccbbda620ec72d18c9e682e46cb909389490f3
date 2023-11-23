@@ -16,6 +16,23 @@
       "message": "Thanks",
       "revId": "b0ccbbda620ec72d18c9e682e46cb909389490f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5cf1f7a_5d15bb1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2023-11-23T12:44:06Z",
+      "side": 1,
+      "message": "See https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1502880 for background. \n\ntl;dr: -rdynamic doesn\u0027t do anything when linking .so\u0027s, and clang recently started warning about that.",
+      "revId": "b0ccbbda620ec72d18c9e682e46cb909389490f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
