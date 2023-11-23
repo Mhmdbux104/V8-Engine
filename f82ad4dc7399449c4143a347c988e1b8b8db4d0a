@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13cd5904_bf9640e8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-23T12:43:06Z",
+      "side": 1,
+      "message": "I am sure we can also afford a bool here.\n\nAlso, can we remove the 32 inlinees limit now?",
+      "parentUuid": "72d436fa_5e0e3ef4",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2866dc63_22455ead",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 24

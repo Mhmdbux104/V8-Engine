@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78455fb_1f05a8bb",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-23T12:43:06Z",
+      "side": 1,
+      "message": "this only checks the inlinees now. what about `ShouldCompileEarly(function)`? Shouldn\u0027t that be the main check?",
+      "revId": "0a67790972ed92106091be41aae9f17031325e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
