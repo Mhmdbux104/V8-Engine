@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16c038b_4326aafc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-23T14:42:59Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5fb3c4_6ed73023",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-23T14:42:59Z",
+      "side": 1,
+      "message": "Can you add a comment why we use overlapping writes? E.g., that this saves on instructions (example: writing 3 bytes)",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 32
+      },
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daaf9a2c_928aa008",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-23T14:42:59Z",
+      "side": 1,
+      "message": "Would this stuff even get called in the presence of `kBlockCopyLimit`?",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
