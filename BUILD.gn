@@ -1433,8 +1433,8 @@ config("toolchain") {
   # TODO(infra): Add support for compiling with simulators.
 
   if (v8_enable_debugging_features) {
-    if ((is_linux || is_chromeos) && v8_enable_backtrace) {
-      ldflags += [ "-rdynamic" ]
+    if (is_clang && (is_linux || is_chromeos) && v8_enable_backtrace) {
+      ldflags += [ "-Wl,--export-dynamic" ]
     }
   }
   if (v8_enable_debugging_features || dcheck_always_on) {
