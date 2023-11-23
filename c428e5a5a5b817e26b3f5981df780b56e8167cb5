@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29b43e1_16e9df0f",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-11-23T00:52:22Z",
+      "side": 1,
+      "message": "This is funny. It turns out message template warnings are deeply hardcoded to require exactly 1 argument (`JSMessageObject` takes a non-null `argument` handle and always formats the message string with it). This yak does not seem worth shaving for this CL so I added an arbitrary argument for the removal milestone.",
+      "revId": "c428e5a5a5b817e26b3f5981df780b56e8167cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
