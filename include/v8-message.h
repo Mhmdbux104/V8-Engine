@@ -82,15 +82,13 @@ class V8_EXPORT ScriptOrigin {
     VerifyHostDefinedOptions();
   }
 
-  V8_INLINE ScriptOrigin(Local<Value> resource_name,
-                         int resource_line_offset = 0,
-                         int resource_column_offset = 0,
-                         bool resource_is_shared_cross_origin = false,
-                         int script_id = -1,
-                         Local<Value> source_map_url = Local<Value>(),
-                         bool resource_is_opaque = false, bool is_wasm = false,
-                         bool is_module = false,
-                         Local<Data> host_defined_options = Local<Data>())
+  explicit V8_INLINE ScriptOrigin(
+      Local<Value> resource_name, int resource_line_offset = 0,
+      int resource_column_offset = 0,
+      bool resource_is_shared_cross_origin = false, int script_id = -1,
+      Local<Value> source_map_url = Local<Value>(),
+      bool resource_is_opaque = false, bool is_wasm = false,
+      bool is_module = false, Local<Data> host_defined_options)
       : resource_name_(resource_name),
         resource_line_offset_(resource_line_offset),
         resource_column_offset_(resource_column_offset),
@@ -100,6 +98,24 @@ class V8_EXPORT ScriptOrigin {
         source_map_url_(source_map_url),
         host_defined_options_(host_defined_options) {
     VerifyHostDefinedOptions();
+  }
+
+  explicit V8_INLINE ScriptOrigin(Local<Value> resource_name,
+                                  int resource_line_offset = 0,
+                                  int resource_column_offset = 0,
+                                  bool resource_is_shared_cross_origin = false,
+                                  int script_id = -1,
+                                  Local<Value> source_map_url = Local<Value>(),
+                                  bool resource_is_opaque = false,
+                                  bool is_wasm = false,
+                                  bool is_module = false) {
+      : resource_name_(resource_name),
+        resource_line_offset_(resource_line_offset),
+        resource_column_offset_(resource_column_offset),
+        options_(resource_is_shared_cross_origin, resource_is_opaque, is_wasm,
+                 is_module),
+        script_id_(script_id),
+        source_map_url_(source_map_url) {
   }
 
   V8_INLINE Local<Value> ResourceName() const;

@@ -17340,11 +17340,11 @@ THREADED_TEST(ScriptOrigin) {
   Local<v8::Symbol> symbol(v8::Symbol::New(isolate));
   array->Set(isolate, 0, symbol);
 
-  v8::ScriptOrigin origin = v8::ScriptOrigin(v8_str("test"), 1, 1, true, -1,
-                                             v8_str("http://sourceMapUrl"),
-                                             true, false, false, array);
+  v8::ScriptOrigin origin =
+      v8::ScriptOrigin(v8_str("test"), 1, 1, true, -1,
+                       v8_str("http://sourceMapUrl"), true, false, false);
   v8::Local<v8::String> script = v8_str("function f() {}\n\nfunction g() {}");
-  v8::Script::Compile(env.local(), script, &origin)
+  v8::Script::Compile(env.local(), script, &origin, array)
       .ToLocalChecked()
       ->Run(env.local())
       .ToLocalChecked();

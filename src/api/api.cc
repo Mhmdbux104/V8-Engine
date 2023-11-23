@@ -2679,6 +2679,12 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
 MaybeLocal<Module> ScriptCompiler::CompileModule(
     Isolate* v8_isolate, Source* source, CompileOptions options,
     NoCacheReason no_cache_reason) {
+  return CompileModule(v8_isolate, source, {}, options, no_cache_reason);
+}
+
+MaybeLocal<Module> ScriptCompiler::CompileModule(
+    Isolate* v8_isolate, Source* source, Local<Data> host_defined_option,
+    CompileOptions options, NoCacheReason no_cache_reason) {
   Utils::ApiCheck(
       options == kNoCompileOptions || options == kConsumeCodeCache ||
           options == kProduceCompileHints,
@@ -2686,6 +2692,9 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
   Utils::ApiCheck(source->GetResourceOptions().IsModule(),
                   "v8::ScriptCompiler::CompileModule",
                   "Invalid ScriptOrigin: is_module must be true");
+  if (!host_defined_option.IsEmpty()) {
+    CHECK_EQ(source->host_defined_options, host_defined_option);
+  }
   MaybeLocal<UnboundScript> maybe =
       CompileUnboundInternal(v8_isolate, source, options, no_cache_reason);
   Local<UnboundScript> unbound;
@@ -2919,10 +2928,20 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
 MaybeLocal<Module> ScriptCompiler::CompileModule(
     Local<Context> context, StreamedSource* v8_source,
     Local<String> full_source_string, const ScriptOrigin& origin) {
+  return CompileModule(context, v8_source, full_source_string, origin);
+}
+
+MaybeLocal<Module> ScriptCompiler::CompileModule(
+    Local<Context> context, StreamedSource* v8_source,
+    Local<String> full_source_string, const ScriptOrigin& origin,
+    Local<Data> host_defined_option) {
   PREPARE_FOR_EXECUTION(context, ScriptCompiler, Compile, Module);
   TRACE_EVENT_CALL_STATS_SCOPED(i_isolate, "v8", "V8.ScriptCompiler");
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompileStreamedModule");
+  if (!host_defined_option.IsEmpty()) {
+    CHECK_EQ(origin.GetHostDefinedOptions(), host_defined_option);
+  }
   i::Handle<i::SharedFunctionInfo> sfi;
   i::MaybeHandle<i::SharedFunctionInfo> maybe_sfi =
       CompileStreamedSource(i_isolate, v8_source, full_source_string, origin);
