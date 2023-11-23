@@ -35,6 +35,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "872c02c7_81bffc5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-23T08:29:41Z",
+      "side": 1,
+      "message": "LGTM modulo comments.",
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07455bc6_59d25524",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-23T08:29:41Z",
+      "side": 1,
+      "message": "Can this be `String` instead?",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7f2520_177f3e66",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-23T08:29:41Z",
+      "side": 1,
+      "message": "This should be `Smi`.",
+      "range": {
+        "startLine": 22,
+        "startChar": 49,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28afbd79_a10bda63",
@@ -76,6 +139,29 @@
         "startChar": 10,
         "endLine": 212,
         "endChar": 52
+      },
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83eb903f_023e360c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-23T08:29:41Z",
+      "side": 1,
+      "message": "Unused, please remove.",
+      "range": {
+        "startLine": 1014,
+        "startChar": 49,
+        "endLine": 1014,
+        "endChar": 75
       },
       "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
