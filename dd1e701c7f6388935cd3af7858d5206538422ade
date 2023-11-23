@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f50622b_91098383",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-23T09:57:43Z",
+      "side": 0,
+      "message": "The errors from e.g. https://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_css_compile_dbg/b8763649074656258545/overview are from the current clang roll. I could trace exactly what was the cause. https://crrev.com/291f4a00232b5742940d67e2ecf9168631251317 looks related.\n\nThe error was:\nargument unused during compilation: \u0027-rdynamic\u0027\n\nThat sounds like it can just be removed, which I try here.",
+      "range": {
+        "startLine": 1437,
+        "startChar": 20,
+        "endLine": 1437,
+        "endChar": 29
+      },
+      "revId": "dd1e701c7f6388935cd3af7858d5206538422ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
