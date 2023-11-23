@@ -249,11 +249,15 @@ void VisitRRI(InstructionSelectorT<Adapter>* selector, InstructionCode opcode,
               typename Adapter::node_t node) {
   Arm64OperandGeneratorT<Adapter> g(selector);
   if constexpr (Adapter::IsTurboshaft) {
+#if V8_ENABLE_WEBASSEMBLY
     using namespace turboshaft;  // NOLINT(build/namespaces)
     const Operation& op = selector->Get(node);
     int imm = op.template Cast<Simd128ExtractLaneOp>().lane;
     selector->Emit(opcode, g.DefineAsRegister(node), g.UseRegister(op.input(0)),
                    g.UseImmediate(imm));
+#else
+    UNIMPLEMENTED();
+#endif
   } else {
     Arm64OperandGeneratorT<Adapter> g(selector);
     int32_t imm = OpParameter<int32_t>(node->op());
@@ -275,11 +279,15 @@ template <typename Adapter>
 void VisitRRIR(InstructionSelectorT<Adapter>* selector, InstructionCode opcode,
                typename Adapter::node_t node) {
   if constexpr (Adapter::IsTurboshaft) {
+#if V8_ENABLE_WEBASSEMBLY
     const turboshaft::Simd128ReplaceLaneOp& op =
         selector->Get(node).template Cast<turboshaft::Simd128ReplaceLaneOp>();
     Arm64OperandGeneratorT<Adapter> g(selector);
     selector->Emit(opcode, g.DefineAsRegister(node), g.UseRegister(op.input(0)),
                    g.UseImmediate(op.lane), g.UseUniqueRegister(op.input(1)));
+#else
+    UNIMPLEMENTED();
+#endif
   } else {
     Arm64OperandGeneratorT<Adapter> g(selector);
     int32_t imm = OpParameter<int32_t>(node->op());
@@ -1289,6 +1297,7 @@ InstructionOperand EmitAddBeforeLoadOrStore(
 
 template <>
 void InstructionSelectorT<TurboshaftAdapter>::VisitLoadLane(node_t node) {
+#if V8_ENABLE_WEBASSEMBLY
   using namespace turboshaft;  // NOLINT(build/namespaces)
   const Simd128LaneMemoryOp& load = this->Get(node).Cast<Simd128LaneMemoryOp>();
   InstructionCode opcode = kArm64LoadLane;
@@ -1301,6 +1310,9 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitLoadLane(node_t node) {
   InstructionOperand addr = EmitAddBeforeLoadOrStore(this, node, &opcode);
   Emit(opcode, g.DefineSameAsFirst(node), g.UseRegister(input_at(node, 2)),
        g.UseImmediate(load.lane), addr, g.TempImmediate(0));
+#else
+  UNIMPLEMENTED();
+#endif
 }
 
 template <>
@@ -1324,6 +1336,7 @@ void InstructionSelectorT<TurbofanAdapter>::VisitLoadLane(Node* node) {
 
 template <>
 void InstructionSelectorT<TurboshaftAdapter>::VisitStoreLane(node_t node) {
+#if V8_ENABLE_WEBASSEMBLY
   using namespace turboshaft;  // NOLINT(build/namespaces)
   const Simd128LaneMemoryOp& store = Get(node).Cast<Simd128LaneMemoryOp>();
   InstructionCode opcode = kArm64StoreLane;
@@ -1342,6 +1355,9 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitStoreLane(node_t node) {
   };
 
   Emit(opcode, 0, nullptr, 4, inputs);
+#else
+  UNIMPLEMENTED();
+#endif
 }
 
 template <>
@@ -6815,10 +6831,12 @@ bool isSimdZero(InstructionSelectorT<Adapter>* selector,
 template <>
 bool isSimdZero(InstructionSelectorT<TurboshaftAdapter>* selector,
                 turboshaft::OpIndex node) {
+#if V8_ENABLE_WEBASSEMBLY
   const turboshaft::Operation& op = selector->Get(node);
   if (auto constant = op.TryCast<turboshaft::Simd128ConstantOp>()) {
     return constant->IsZero();
   }
+#endif
   return false;
 }
 
@@ -7273,11 +7291,15 @@ template class EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
 
 template <>
 void InstructionSelectorT<TurbofanAdapter>::VisitSetStackPointer(Node* node) {
+#if V8_ENABLE_WEBASSEMBLY
   OperandGenerator g(this);
   auto input = g.UseRegister(node->InputAt(0));
   auto fp_scope = OpParameter<wasm::FPRelativeScope>(node->op());
   Emit(kArchSetStackPointer | MiscField::encode(fp_scope), 0, nullptr, 1,
        &input);
+#else
+  UNIMPLEMENTED();
+#endif
 }
 
 }  // namespace compiler
