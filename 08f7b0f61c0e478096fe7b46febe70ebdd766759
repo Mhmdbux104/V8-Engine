@@ -33,6 +33,183 @@
       "message": "Hi Igor, I noticed that turboshaft will replace turbofan totally in the feature. Will torque codes take effects at that time? If not, should we go on this CL?\n\nMy understanding is that CSA and torque are both frontend of turbofan, if turbofan is removed in the feature, does that mean all built-ins need to be re-implemented base on turboshaft?\n\nThanks!",
       "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcf68e6_bb2de682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-23T11:48:19Z",
+      "side": 1,
+      "message": "looks good, just nits and suggestions",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670e52ee_b21ffd9c",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-23T11:48:19Z",
+      "side": 1,
+      "message": "Please add an empty line after namespace.",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea49c5d_65663d90",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-23T11:48:19Z",
+      "side": 1,
+      "message": "Please add spec comments as in the slow version.",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a72923_db8b99a8",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-23T11:48:19Z",
+      "side": 1,
+      "message": "Boolean",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f83c90_891e3851",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-23T11:48:19Z",
+      "side": 1,
+      "message": "Please introduce `ArrayIsArray_Inline` macro.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14642ffe_c63a0f3e",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-23T11:48:19Z",
+      "side": 1,
+      "message": "Suggestion: we might want to use `FlattenIntoArrayFast` version here if the element is a `JSArray`.",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9745afe_4ab219f7",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-23T11:48:19Z",
+      "side": 1,
+      "message": "Boolean",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0cb60f_7c262737",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-23T11:48:19Z",
+      "side": 1,
+      "message": "Please create an `ArrayIsArray_Inline` based on `ArrayIsArray` builtin and use it here.",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5b0dd9_1639d8c2",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-23T11:48:19Z",
+      "side": 1,
+      "message": "Suggestion for a follow-up CL: please consider implementing a fast path avoiding the runtime call to `Runtime::kArraySpeciesConstructor` (see the beginning of `Object::ArraySpeciesConstructor`).",
+      "range": {
+        "startLine": 174,
+        "startChar": 24,
+        "endLine": 174,
+        "endChar": 42
+      },
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
