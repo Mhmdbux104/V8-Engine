@@ -35,6 +35,21 @@ class Register;
 
 class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
  public:
+  // This class maintains the "keep_type_hint_" flag in BytecodeArrayBuilder,
+  // to avoid the long call chain from BytecodeGenerator to the
+  // BytecodeRegisterOptimizer::Flush function.
+  class V8_NODISCARD KeepTypeHintScope {
+   public:
+    KeepTypeHintScope(BytecodeArrayBuilder* builder) : builder_(builder) {
+      builder->set_keep_type_hint(true);
+    }
+
+    ~KeepTypeHintScope() { builder_->set_keep_type_hint(false); }
+
+   private:
+    BytecodeArrayBuilder* builder_;
+  };
+
   BytecodeArrayBuilder(
       Zone* zone, int parameter_count, int locals_count,
       FeedbackVectorSpec* feedback_vector_spec = nullptr,
@@ -579,6 +594,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   }
   Zone* zone() const { return zone_; }
 
+  bool keep_type_hint() const { return keep_type_hint_; }
+
  private:
   friend class BytecodeRegisterAllocator;
   template <Bytecode bytecode, ImplicitRegisterUse implicit_register_use,
@@ -643,9 +660,16 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
     return &handler_table_builder_;
   }
 
+  void set_keep_type_hint(bool keep_type_hint) {
+    keep_type_hint_ = keep_type_hint;
+  }
+
   Zone* zone_;
   FeedbackVectorSpec* feedback_vector_spec_;
   bool bytecode_generated_;
+  // The "keep_type_hint_" flag will be passed into the "Flush" function to
+  // determine whether to flush the type hints or not.
+  bool keep_type_hint_;
   ConstantArrayBuilder constant_array_builder_;
   HandlerTableBuilder handler_table_builder_;
   int parameter_count_;
