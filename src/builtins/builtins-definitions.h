@@ -220,6 +220,8 @@ namespace internal {
   TFC(CompileLazy, JSTrampoline)                                               \
   TFC(CompileLazyDeoptimizedCode, JSTrampoline)                                \
   TFC(InstantiateAsmJs, JSTrampoline)                                          \
+  ASM(LeapTierUp, JSTrampoline)                                                \
+  ASM(LeapTierLogNextExecution, JSTrampoline)                                  \
   ASM(NotifyDeoptimized, Void)                                                 \
                                                                                \
   /* Trampolines called when returning from a deoptimization that expects   */ \

@@ -1636,11 +1636,25 @@ MaybeHandle<Code> MaglevCodeGenerator::BuildCodeObject(
   CodeDesc desc;
   masm()->GetCode(local_isolate, &desc, &safepoint_table_builder_,
                   handler_table_offset_);
-  return Factory::CodeBuilder{local_isolate, desc, CodeKind::MAGLEV}
-      .set_stack_slots(stack_slot_count_with_fixed_frame())
-      .set_deoptimization_data(deopt_data)
-      .set_osr_offset(code_gen_state_.compilation_info()->toplevel_osr_offset())
-      .TryBuild();
+  auto builder =
+      Factory::CodeBuilder{local_isolate, desc, CodeKind::MAGLEV}
+          .set_stack_slots(stack_slot_count_with_fixed_frame())
+          .set_deoptimization_data(deopt_data)
+          .set_osr_offset(
+              code_gen_state_.compilation_info()->toplevel_osr_offset());
+
+  if (code_gen_state_.compilation_info()->specialize_to_function_context()) {
+    builder.set_is_context_specialized();
+  }
+
+#ifdef V8_ENABLE_LEAPTIERING
+  builder.set_dispatch_cell(handle(
+      code_gen_state_.compilation_info()->toplevel_function()->dispatch_cell(
+          local_isolate),
+      local_isolate));
+#endif
+
+  return builder.TryBuild();
 }
 
 GlobalHandleVector<Map> MaglevCodeGenerator::CollectRetainedMaps(
