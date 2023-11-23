@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c2f2ba_a01c39b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-23T11:56:56Z",
+      "side": 1,
+      "message": "Hi Jianxiao,\nThe CSA will definitely stay around and most likely Torque too. We might want to reimplement some builtins in C++ later once the JS-\u003eC++ boundary becomes cheap enough but even then porting Torque code to C++ should be simpler than porting a CSA code.",
+      "parentUuid": "fdd4d7ec_0a94244f",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670e52ee_b21ffd9c",
