@@ -16,6 +16,46 @@
       "message": "@nicohartmann@chromium.org:PTAL",
       "revId": "aaed6f88f820afe0afef1214249ace53d2ab6825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef07ea1_26e8206a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-23T16:29:15Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "aaed6f88f820afe0afef1214249ace53d2ab6825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10834b1_53aab906",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7181,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-23T16:29:15Z",
+      "side": 1,
+      "message": "Why do we need this here instead of `EmitIdentity`?",
+      "range": {
+        "startLine": 7179,
+        "startChar": 5,
+        "endLine": 7181,
+        "endChar": 30
+      },
+      "revId": "aaed6f88f820afe0afef1214249ace53d2ab6825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
