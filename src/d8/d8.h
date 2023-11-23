@@ -801,7 +801,8 @@ class Shell : public i::AllStatic {
   template <class T>
   static MaybeLocal<T> CompileString(Isolate* isolate, Local<Context> context,
                                      Local<String> source,
-                                     const ScriptOrigin& origin);
+                                     const ScriptOrigin& origin,
+                                     Local<Data> options = {});
 
   static ScriptCompiler::CachedData* LookupCodeCache(Isolate* isolate,
                                                      Local<Value> name);
