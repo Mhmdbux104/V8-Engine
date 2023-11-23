@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01312b39_fc2b5eeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-23T14:48:33Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f5fb3c4_6ed73023",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a4c490_cc924943",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-23T14:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5fb3c4_6ed73023",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 32
+      },
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daaf9a2c_928aa008",
@@ -54,6 +95,30 @@
       "writtenOn": "2023-11-23T14:42:59Z",
       "side": 1,
       "message": "Would this stuff even get called in the presence of `kBlockCopyLimit`?",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70bbf61_166b125f",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-23T14:48:33Z",
+      "side": 1,
+      "message": "with `kBlockCopyLimit` in `CopyImpl()` no, but the function also called from `CopyChars()` below, which doesn\u0027t have this logic.",
+      "parentUuid": "daaf9a2c_928aa008",
       "range": {
         "startLine": 89,
         "startChar": 9,
