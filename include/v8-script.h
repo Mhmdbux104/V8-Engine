@@ -738,6 +738,11 @@ class V8_EXPORT ScriptCompiler {
       CompileOptions options = kNoCompileOptions,
       NoCacheReason no_cache_reason = kNoCacheNoReason);
 
+  static V8_WARN_UNUSED_RESULT MaybeLocal<Module> CompileModule(
+      Isolate* isolate, Source* source, Local<Data> host_defined_options,
+      CompileOptions options = kNoCompileOptions,
+      NoCacheReason no_cache_reason = kNoCacheNoReason);
+
   /**
    * Compiles a streamed module script.
    *
@@ -748,6 +753,10 @@ class V8_EXPORT ScriptCompiler {
   static V8_WARN_UNUSED_RESULT MaybeLocal<Module> CompileModule(
       Local<Context> context, StreamedSource* v8_source,
       Local<String> full_source_string, const ScriptOrigin& origin);
+  static V8_WARN_UNUSED_RESULT MaybeLocal<Module> CompileModule(
+      Local<Context> context, StreamedSource* v8_source,
+      Local<String> full_source_string, const ScriptOrigin& origin,
+      Local<Data> host_defined_options);
 
   /**
    * Compile a function for a given context. This is equivalent to running

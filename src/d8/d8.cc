@@ -645,13 +645,15 @@ template <class T>
 MaybeLocal<T> CompileStreamed(Local<Context> context,
                               ScriptCompiler::StreamedSource* v8_source,
                               Local<String> full_source_string,
-                              const ScriptOrigin& origin) {}
+                              const ScriptOrigin& origin,
+                              Local<Data> host_defined_options = {}) {}
 
 template <>
 MaybeLocal<Script> CompileStreamed(Local<Context> context,
                                    ScriptCompiler::StreamedSource* v8_source,
                                    Local<String> full_source_string,
-                                   const ScriptOrigin& origin) {
+                                   const ScriptOrigin& origin,
+                                   Local<Data> host_defined_options) {
   return ScriptCompiler::Compile(context, v8_source, full_source_string,
                                  origin);
 }
@@ -660,26 +662,32 @@ template <>
 MaybeLocal<Module> CompileStreamed(Local<Context> context,
                                    ScriptCompiler::StreamedSource* v8_source,
                                    Local<String> full_source_string,
-                                   const ScriptOrigin& origin) {
+                                   const ScriptOrigin& origin,
+                                   Local<Data> host_defined_options) {
   return ScriptCompiler::CompileModule(context, v8_source, full_source_string,
-                                       origin);
+                                       origin, host_defined_options);
 }
 
 template <class T>
 MaybeLocal<T> Compile(Local<Context> context, ScriptCompiler::Source* source,
-                      ScriptCompiler::CompileOptions options) {}
+                      ScriptCompiler::CompileOptions options,
+
+                      Local<Data> host_defined_options = {}) {}
 template <>
 MaybeLocal<Script> Compile(Local<Context> context,
                            ScriptCompiler::Source* source,
-                           ScriptCompiler::CompileOptions options) {
+                           ScriptCompiler::CompileOptions options,
+                           Local<Data> host_defined_options) {
   return ScriptCompiler::Compile(context, source, options);
 }
 
 template <>
 MaybeLocal<Module> Compile(Local<Context> context,
                            ScriptCompiler::Source* source,
-                           ScriptCompiler::CompileOptions options) {
-  return ScriptCompiler::CompileModule(context->GetIsolate(), source, options);
+                           ScriptCompiler::CompileOptions options,
+                           Local<Data> host_defined_options) {
+  return ScriptCompiler::CompileModule(context->GetIsolate(), source,
+                                       host_defined_options, options);
 }
 
 }  // namespace
@@ -687,7 +695,8 @@ MaybeLocal<Module> Compile(Local<Context> context,
 template <class T>
 MaybeLocal<T> Shell::CompileString(Isolate* isolate, Local<Context> context,
                                    Local<String> source,
-                                   const ScriptOrigin& origin) {
+                                   const ScriptOrigin& origin,
+                                   Local<Data> host_defined_options) {
   if (options.streaming_compile) {
     v8::ScriptCompiler::StreamedSource streamed_source(
         std::make_unique<DummySourceStream>(source),
@@ -698,7 +707,8 @@ MaybeLocal<T> Shell::CompileString(Isolate* isolate, Local<Context> context,
                                        : v8::ScriptType::kClassic));
     // Pump the loop until the streaming task completes.
     Shell::CompleteMessageLoop(isolate);
-    return CompileStreamed<T>(context, &streamed_source, source, origin);
+    return CompileStreamed<T>(context, &streamed_source, source, origin,
+                              host_defined_options);
   }
 
   ScriptCompiler::CachedData* cached_code = nullptr;
@@ -709,7 +719,8 @@ MaybeLocal<T> Shell::CompileString(Isolate* isolate, Local<Context> context,
   MaybeLocal<T> result =
       Compile<T>(context, &script_source,
                  cached_code ? ScriptCompiler::kConsumeCodeCache
-                             : ScriptCompiler::kNoCompileOptions);
+                             : ScriptCompiler::kNoCompileOptions,
+                 host_defined_options);
   if (cached_code) CHECK(!cached_code->rejected);
   return result;
 }
@@ -813,15 +824,22 @@ std::shared_ptr<ModuleEmbedderData> GetModuleDataFromContext(
   return module_data_managed->get();
 }
 
-ScriptOrigin CreateScriptOrigin(Isolate* isolate, Local<String> resource_name,
-                                v8::ScriptType type) {
-  Local<PrimitiveArray> options =
+Local<PrimitiveArray> CreateHostDefinedOptions(Isolate* isolate,
+                                               Local<String> resource_name) {
+  Local<PrimitiveArray> host_defined_options =
       PrimitiveArray::New(isolate, kHostDefinedOptionsLength);
-  options->Set(isolate, 0,
-               v8::Uint32::New(isolate, kHostDefinedOptionsMagicConstant));
-  options->Set(isolate, 1, resource_name);
+  host_defined_options->Set(
+      isolate, 0, v8::Uint32::New(isolate, kHostDefinedOptionsMagicConstant));
+  host_defined_options->Set(isolate, 1, resource_name);
+  return host_defined_options;
+}
+
+ScriptOrigin CreateScriptOrigin(Isolate* isolate, Local<String> resource_name,
+                                v8::ScriptType type,
+                                Local<PrimitiveArray> host_defined_options) {
   return ScriptOrigin(resource_name, 0, 0, false, -1, Local<Value>(), false,
-                      false, type == v8::ScriptType::kModule, options);
+                      false, type == v8::ScriptType::kModule,
+                      host_defined_options);
 }
 
 bool IsValidHostDefinedOptions(Local<Context> context, Local<Data> options,
@@ -948,8 +966,10 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
         Local<Context>::New(isolate, data->realms_[data->realm_current_]);
     Context::Scope context_scope(realm);
     Local<Context> context(isolate->GetCurrentContext());
-    ScriptOrigin origin =
-        CreateScriptOrigin(isolate, name, ScriptType::kClassic);
+    Local<PrimitiveArray> host_defined_options =
+        CreateHostDefinedOptions(isolate, name);
+    ScriptOrigin origin = CreateScriptOrigin(
+        isolate, name, ScriptType::kClassic, host_defined_options);
 
     std::shared_ptr<ModuleEmbedderData> module_data =
         GetModuleDataFromContext(realm);
@@ -1149,14 +1169,16 @@ MaybeLocal<Module> Shell::FetchModuleTree(Local<Module> referrer,
 
   Local<String> resource_name =
       String::NewFromUtf8(isolate, file_name.c_str()).ToLocalChecked();
-  ScriptOrigin origin =
-      CreateScriptOrigin(isolate, resource_name, ScriptType::kModule);
+  Local<PrimitiveArray> host_defined_options =
+      CreateHostDefinedOptions(isolate, resource_name);
+  ScriptOrigin origin = CreateScriptOrigin(
+      isolate, resource_name, ScriptType::kModule, host_defined_options);
 
   Local<Module> module;
   if (module_type == ModuleType::kJavaScript) {
     ScriptCompiler::Source source(source_text.ToLocalChecked(), origin);
     if (!CompileString<Module>(isolate, context, source_text.ToLocalChecked(),
-                               origin)
+                               origin, host_defined_options)
              .ToLocal(&module)) {
       return MaybeLocal<Module>();
     }
@@ -2167,9 +2189,11 @@ void Shell::RealmEval(const v8::FunctionCallbackInfo<v8::Value>& info) {
     ThrowError(isolate, "Invalid argument");
     return;
   }
-  ScriptOrigin origin =
-      CreateScriptOrigin(isolate, String::NewFromUtf8Literal(isolate, "(d8)"),
-                         ScriptType::kClassic);
+  auto resource_name = String::NewFromUtf8Literal(isolate, "(d8)");
+  Local<PrimitiveArray> host_defined_options =
+      CreateHostDefinedOptions(isolate, resource_name);
+  ScriptOrigin origin = CreateScriptOrigin(
+      isolate, resource_name, ScriptType::kClassic, host_defined_options);
 
   ScriptCompiler::Source script_source(source, origin);
   Local<UnboundScript> script;
