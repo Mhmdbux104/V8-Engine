@@ -1434,7 +1434,11 @@ config("toolchain") {
 
   if (v8_enable_debugging_features) {
     if ((is_linux || is_chromeos) && v8_enable_backtrace) {
-      ldflags += [ "-rdynamic" ]
+      if (is_clang) {
+        ldflags += [ "-Wl,--export-dynamic" ]
+      } else {
+        ldflags += [ "-rdynamic" ]
+      }
     }
   }
   if (v8_enable_debugging_features || dcheck_always_on) {
