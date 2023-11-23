@@ -1779,9 +1779,14 @@ void MaglevGraphBuilder::BuildInt32BinaryOperationNode() {
     SetAccumulator(result);
     return;
   }
-  using OpNodeT = Int32NodeFor<kOperation>;
-
-  SetAccumulator(AddNewNode<OpNodeT>({left, right}));
+  if (kOperation == Operation::kAdd && SmiValuesAre31Bits() &&
+      (left->Is<UnsafeSmiUntag>() || left->Is<CheckedSmiUntag>()) &&
+      (right->Is<UnsafeSmiUntag>() || right->Is<CheckedSmiUntag>()))
+    SetAccumulator(AddNewNode<Int32Add>({left, right}));
+  else {
+    using OpNodeT = Int32NodeFor<kOperation>;
+    SetAccumulator(AddNewNode<OpNodeT>({left, right}));
+  }
 }
 
 template <Operation kOperation>
