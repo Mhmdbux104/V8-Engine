@@ -2593,7 +2593,13 @@ void LiftoffAssembler::emit_i32x4_uconvert_i16x8_high(LiftoffRegister dst,
 
 void LiftoffAssembler::set_trap_on_oob_mem64(Register index, int oob_shift,
                                              MemOperand oob_offset) {
-  UNREACHABLE();
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.Acquire();
+  ShiftRightU64(scratch, index, Operand(oob_shift));
+
+  Register scratch2 = temps.Acquire();
+  LoadU64(scratch2, oob_offset, r0);
+  isel(ne, index, scratch2, index);
 }
 
 void LiftoffAssembler::StackCheck(Label* ool_code) {
