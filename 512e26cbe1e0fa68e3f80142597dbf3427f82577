@@ -16,6 +16,138 @@
       "message": "Hi Leszek, is this approximately what you were looking to see in [1]? Also, do you have a bug number which I should add to the description?\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/4998430/comment/e4a31438_7a4996e0/",
       "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bdd462_14de4618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-23T11:34:41Z",
+      "side": 1,
+      "message": "General LGTM, some comments",
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00770a9d_0aa60fcb",
+        "filename": "include/v8-script.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-23T11:34:41Z",
+      "side": 1,
+      "message": "maybe just `-1`, we shouldn\u0027t have negative time in general (unless you have some very impressive followup work), so no need to go all the way to the end of the negative range.",
+      "range": {
+        "startLine": 431,
+        "startChar": 48,
+        "endLine": 431,
+        "endChar": 57
+      },
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad99abff_92cfd23e",
+        "filename": "include/v8-script.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-23T11:34:41Z",
+      "side": 1,
+      "message": "initialise to kTimeNotMeasured",
+      "range": {
+        "startLine": 432,
+        "startChar": 46,
+        "endLine": 432,
+        "endChar": 47
+      },
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b6601e_9924e349",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-23T11:34:41Z",
+      "side": 1,
+      "message": "probably eventually we want to move these histograms out of V8 and into Blink, but lgtm for now.",
+      "range": {
+        "startLine": 309,
+        "startChar": 5,
+        "endLine": 309,
+        "endChar": 37
+      },
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e277397_3cf35822",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-23T11:34:41Z",
+      "side": 1,
+      "message": "nit: `CompileScriptMicroSeconds.ConsumeCache.BackgroundThread` (for consistency with `CompileScriptMicroSeconds.ConsumeCache`)",
+      "range": {
+        "startLine": 310,
+        "startChar": 8,
+        "endLine": 310,
+        "endChar": 37
+      },
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07cf692_ed91c232",
+        "filename": "src/logging/counters-scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-23T11:34:41Z",
+      "side": 1,
+      "message": "maybe this should be an optional parameter on TimedHistogramScope? This one \nnow doesn\u0027t call LogStart/End",
+      "range": {
+        "startLine": 84,
+        "startChar": 41,
+        "endLine": 84,
+        "endChar": 63
+      },
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
