@@ -43,6 +43,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   BytecodeRegisterOptimizer(Zone* zone,
                             BytecodeRegisterAllocator* register_allocator,
                             int fixed_registers_count, int parameter_count,
+                            int local_register_count,
                             BytecodeWriter* bytecode_writer);
   ~BytecodeRegisterOptimizer() override = default;
   BytecodeRegisterOptimizer(const BytecodeRegisterOptimizer&) = delete;
@@ -67,7 +68,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   }
 
   // Materialize all live registers and flush equivalence sets.
-  void Flush();
+  void Flush(bool keep_type_hint = false);
   bool EnsureAllRegistersAreFlushed() const;
 
   // Prepares for |bytecode|.
@@ -85,7 +86,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
       // - a call to the debugger (as it can manipulate locals and parameters),
       // - a generator suspend (as this involves saving all registers).
       // - a generator register restore.
-      Flush();
+      Flush(Bytecodes::IsForwardJump(bytecode));
     }
 
     // Materialize the accumulator if it is read by the bytecode. The
@@ -129,6 +130,8 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   void SetTypeHintForAccumulator(TypeHint hint);
   void ResetTypeHintForAccumulator();
   bool IsAccumulatorReset();
+  void RestoreTypeHint(Register reg, TypeHint hint);
+  void CombineTypeHint(Register reg, TypeHint hint);
 
   int maxiumum_register_index() const { return max_register_index_; }
 
@@ -205,12 +208,17 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
 
   void AllocateRegister(RegisterInfo* info);
 
+  bool IsLocalRegisterInfo(RegisterInfo* info) const;
+
   Zone* zone() { return zone_; }
 
   const Register accumulator_;
   RegisterInfo* accumulator_info_;
   const Register temporary_base_;
   int max_register_index_;
+
+  // Same as the local_register_count_ in BytecodeArrayBuilder.
+  int local_register_count_;
 
   // Direct mapping to register info.
   ZoneVector<RegisterInfo*> register_info_table_;
@@ -223,6 +231,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
 
   BytecodeWriter* bytecode_writer_;
   bool flush_required_;
+  bool flush_type_hint_required_;
   Zone* zone_;
 };
 

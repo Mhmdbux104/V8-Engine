@@ -57,6 +57,10 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     return hint1 == (hint1 | hint2);
   }
 
+  static TypeHint CombineTypeHints(TypeHint hint1, TypeHint hint2) {
+    return static_cast<TypeHint>(hint1 | hint2);
+  }
+
   static bool IsStringTypeHint(TypeHint hint) {
     return IsSameOrSubTypeHint(TypeHint::kString, hint);
   }
@@ -99,6 +103,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class TestResultScope;
   class TopLevelDeclarationsBuilder;
   class ValueResultScope;
+  class TypeHintSavePoint;
 
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
