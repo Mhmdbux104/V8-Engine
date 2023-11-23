@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3217981e_877f5dbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2023-11-23T15:10:37Z",
+      "side": 1,
+      "message": "Hello, I had a quick look at the code, and I have a few comments; I haven\u0027t looked closely at the MemCopy() implementation though.",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f5fb3c4_6ed73023",
@@ -125,6 +142,74 @@
         "endLine": 89,
         "endChar": 10
       },
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66a0be1_62483d2c",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2023-11-23T15:10:37Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be applicable to larger types as well?",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f47581_a512c5f6",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2023-11-23T15:10:37Z",
+      "side": 1,
+      "message": "Have you thought about calling this function something different, e.g. SimdMemEqual()? People who are looking at this code might be confused by the fact that it is not an alternative implementation of the standard memcmp().",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356cb00c_763fd59d",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2023-11-23T15:10:37Z",
+      "side": 1,
+      "message": "Reductions like vminvq_u8() tend to be expensive - I think that you can achieve the same effect with veorq_u8(), vpmaxq_u8(), and vgetq_lane_u64().",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be336db_d0753d09",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2023-11-23T15:10:37Z",
+      "side": 1,
+      "message": "You are potentially penalizing all iterations by making them unaligned - have you considered the alternative where you start with i equal to 0, and then you do one final check at lhs/rhs + count - sizeof(uint8x16_t)?",
       "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
