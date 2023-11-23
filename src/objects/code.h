@@ -88,6 +88,10 @@ class Code : public ExposedTrustedObject {
   // builtin.
   DECL_GETTER(instruction_start, Address)
   DECL_PRIMITIVE_ACCESSORS(instruction_size, int)
+  // Raw, atomic access to instruction_start. This is only required for TSan
+  // compatibility when accessing this object during compacting GC when it may
+  // have been relocated.
+  inline int raw_instruction_size() const;
   inline Address instruction_end() const;
 
   inline void SetInstructionStreamAndInstructionStart(

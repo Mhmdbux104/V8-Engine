@@ -100,6 +100,10 @@ ACCESSORS_CHECKED2(Code, deoptimization_data, Tagged<FixedArray>,
                    kind() != CodeKind::BASELINE &&
                        !ObjectInYoungGeneration(value))
 
+int Code::raw_instruction_size() const {
+  return Relaxed_ReadField<int>(kInstructionSizeOffset);
+}
+
 Tagged<HeapObject> Code::bytecode_or_interpreter_data(
     IsolateForSandbox isolate) const {
   DCHECK_EQ(kind(), CodeKind::BASELINE);

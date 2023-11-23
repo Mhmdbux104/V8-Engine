@@ -25,7 +25,13 @@ void InstructionStream::Relocate(WritableJitAllocation& jit_allocation,
        !it.done(); it.next()) {
     it.rinfo()->apply(delta);
   }
-  FlushInstructionCache(instruction_start(), code->instruction_size());
+  // The Code object may have been relocated on another thread and already
+  // updated its code pointer table entry. This is fine, but TSan will treat
+  // this as a race, so we have to use the raw_instruction_size accessor (which
+  // uses an atomic read) here. TODO(saelo) we can use the normal
+  // instruction_size() getter and delete the raw_instruction_size() one once
+  // we no longer reference Code through a pointer table entry.
+  FlushInstructionCache(instruction_start(), code->raw_instruction_size());
 }
 
 // This function performs the relocations but doesn't trigger any write barriers
