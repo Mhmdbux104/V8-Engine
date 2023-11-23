@@ -22,6 +22,30 @@
       },
       "revId": "dd1e701c7f6388935cd3af7858d5206538422ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8accde6f_ddff9689",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-11-23T09:59:31Z",
+      "side": 0,
+      "message": "Though I wonder if for clang I need to rather rename the flag to -export_dynamic?",
+      "parentUuid": "4f50622b_91098383",
+      "range": {
+        "startLine": 1437,
+        "startChar": 20,
+        "endLine": 1437,
+        "endChar": 29
+      },
+      "revId": "dd1e701c7f6388935cd3af7858d5206538422ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
