@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b761c8_9ef507d1",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-23T10:33:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07455bc6_59d25524",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d7f2520_177f3e66",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3671832a_2af86a4f",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-23T10:33:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d7f2520_177f3e66",
+      "range": {
+        "startLine": 22,
+        "startChar": 49,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28afbd79_a10bda63",
@@ -111,6 +159,30 @@
       "writtenOn": "2023-11-22T18:10:32Z",
       "side": 1,
       "message": "I think this can be shorter:\n```\n  return Is\u003cString\u003e(arguments[0]) ? SmiConstant(1) : SmiConstant(0);\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2026bf7_2bf1ffd2",
+        "filename": "src/builtins/wasm-strings.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-23T10:33:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28afbd79_a10bda63",
       "range": {
         "startLine": 23,
         "startChar": 2,
@@ -167,6 +239,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de08ccc3_dc783783",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-23T10:33:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83eb903f_023e360c",
+      "range": {
+        "startLine": 1014,
+        "startChar": 49,
+        "endLine": 1014,
+        "endChar": 75
+      },
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f7ccb6d_e99d6663",
@@ -180,6 +276,30 @@
       "writtenOn": "2023-11-22T18:10:32Z",
       "side": 1,
       "message": "I don\u0027t feel strongly about it, but I think there\u0027s not much reason to test more than one string here (and below, for `test`), because these functions have no reason to look at the string\u0027s contents.\n`assertEquals(\"foo\", instance.exports.cast(\"foo\"));` would be enough. (Up to you whether you want to just keep what you have.)",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 3
+      },
+      "revId": "a5d0cc9aace975f06cc1124c1c67fb2d9790c094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450414e7_73535097",
+        "filename": "test/mjsunit/wasm/imported-strings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-23T10:33:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f7ccb6d_e99d6663",
       "range": {
         "startLine": 145,
         "startChar": 2,
