@@ -24,6 +24,7 @@ function CheckStackTrace(thrower, reference, topmost_wasm_func) {
   assertInstanceof(actual_exception, reference_exception.constructor);
   let actual_stack = actual_exception.stack.split('\n');
   let reference_stack = reference_exception.stack.split('\n');
+
   assertEquals(reference_stack[0], actual_stack[0]);
   assertEquals(reference_stack[1], actual_stack[1]);
   assertTrue(
