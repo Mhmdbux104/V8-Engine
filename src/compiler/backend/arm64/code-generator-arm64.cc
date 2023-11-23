@@ -982,6 +982,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ mov(i.OutputRegister(), sp);
       break;
     case kArchSetStackPointer: {
+#if V8_ENABLE_WEBASSEMBLY
       DCHECK(instr->InputAt(0)->IsRegister());
 #if USE_SIMULATOR
       __ RecordComment("-- Set simulator stack limit --");
@@ -1000,6 +1001,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       frame_access_state()->SetFPRelativeOnly(fp_scope ==
                                               wasm::kEnterFPRelativeOnlyScope);
+#endif
       break;
     }
 #endif
