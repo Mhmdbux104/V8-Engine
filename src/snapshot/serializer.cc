@@ -459,7 +459,13 @@ void Serializer::ObjectSerializer::SerializePrologue(SnapshotSpace space,
       sink_->Put(kNewContextlessMetaMap, "NewContextlessMetaMap");
     } else {
       DCHECK_EQ(space, SnapshotSpace::kOld);
-      DCHECK(IsContext(map->native_context_or_null()));
+      // To simplify things ContextSerializer clears the native_context field
+      // in contextful meta maps before meta map serialization and restores
+      // it afterwards. Otherwise we might have a cycle
+      //   obj -> MAP -> meta map -> NativeContext -> ... -> MAP
+      // which deserializer can't deal with as it requires must a fully
+      // deserialized MAP in order to deserialize the obj.
+      CHECK(IsNull(map->native_context_or_null()));
       sink_->Put(kNewContextfulMetaMap, "NewContextfulMetaMap");
     }
     DCHECK_EQ(size, Map::kSize);

@@ -157,8 +157,29 @@ void ContextSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
   // Function and object templates are not context specific.
   DCHECK(!IsTemplateInfo(*obj));
 
+  // To simplify contextful meta maps serialization/deserialization we
+  // serialize them with a cleared native_context field. Upon deserialization
+  // of NativeContext the link is restored.
+  bool restore_meta_map_to_native_context_link = false;
+  Handle<Map> contextful_meta_map;
+  Handle<NativeContext> native_context;
+
   InstanceType instance_type = obj->map()->instance_type();
-  if (InstanceTypeChecker::IsFeedbackVector(instance_type)) {
+  if (obj->SafeEquals(obj->map())) {
+    if (*obj != ReadOnlyRoots(isolate()).meta_map()) {
+      Tagged<Map> meta_map = Map::cast(*obj);
+      if (IsNativeContext(meta_map->native_context_or_null())) {
+        // This is a not yet serialized contextful meta map, clear
+        // native context reference before serialization.
+        contextful_meta_map = Handle<Map>::cast(obj);
+        native_context = handle(meta_map->native_context(), isolate());
+        CHECK_EQ(meta_map->native_context()->meta_map(), meta_map);
+        meta_map->set_native_context_or_null(
+            ReadOnlyRoots(isolate()).null_value());
+        restore_meta_map_to_native_context_link = true;
+      }
+    }
+  } else if (InstanceTypeChecker::IsFeedbackVector(instance_type)) {
     // Clear literal boilerplates and feedback.
     Handle<FeedbackVector>::cast(obj)->ClearSlots(isolate());
   } else if (InstanceTypeChecker::IsJSObject(instance_type)) {
@@ -188,6 +209,10 @@ void ContextSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
   // Object has not yet been serialized.  Serialize it here.
   ObjectSerializer serializer(this, obj, &sink_);
   serializer.Serialize(slot_type);
+
+  if (restore_meta_map_to_native_context_link) {
+    contextful_meta_map->set_native_context_or_null(*native_context);
+  }
 }
 
 bool ContextSerializer::ShouldBeInTheStartupObjectCache(Tagged<HeapObject> o) {
