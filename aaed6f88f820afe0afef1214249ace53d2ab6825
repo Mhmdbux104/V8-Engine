@@ -80,6 +80,30 @@
       },
       "revId": "aaed6f88f820afe0afef1214249ace53d2ab6825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9b3d55_9777a239",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7181,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-23T17:47:28Z",
+      "side": 1,
+      "message": "Resolving. If there are further concerns about it, I can address it in a follow-up CL.",
+      "parentUuid": "ebf72891_ad007771",
+      "range": {
+        "startLine": 7179,
+        "startChar": 5,
+        "endLine": 7181,
+        "endChar": 30
+      },
+      "revId": "aaed6f88f820afe0afef1214249ace53d2ab6825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
