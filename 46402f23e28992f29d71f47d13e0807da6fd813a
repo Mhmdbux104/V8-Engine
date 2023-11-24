@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f9a2a9_58062f10",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T19:07:28Z",
+      "side": 1,
+      "message": "Before this change we would inline functions which were never called just because we had inlining budget left.",
+      "range": {
+        "startLine": 166,
+        "startChar": 14,
+        "endLine": 166,
+        "endChar": 50
+      },
+      "revId": "46402f23e28992f29d71f47d13e0807da6fd813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb404655_e278c635",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T19:07:28Z",
+      "side": 1,
+      "message": "This is a protection against direct recursive calls but doesn\u0027t protect against inlining e.g. a pair of functions that call each other recursively.",
+      "range": {
+        "startLine": 190,
+        "startChar": 33,
+        "endLine": 190,
+        "endChar": 77
+      },
+      "revId": "46402f23e28992f29d71f47d13e0807da6fd813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
