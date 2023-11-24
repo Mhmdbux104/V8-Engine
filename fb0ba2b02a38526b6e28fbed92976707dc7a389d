@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccdbd4ba_7bdf0d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-24T10:26:04Z",
+      "side": 1,
+      "message": "+Nico for torque",
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48d9f487_471628b5",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af8181b7_fac2b558",
+        "filename": "src/objects/tagged-field-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-24T10:26:04Z",
+      "side": 1,
+      "message": "This is the private helper called by `store` for a raw store (i.e. not skipping the write barrier, but actually not having one). Maybe I should add \"raw\" to the name?",
+      "parentUuid": "48d9f487_471628b5",
+      "range": {
+        "startLine": 64,
+        "startChar": 41,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2205a77d_4bf2ab71",
         "filename": "src/objects/tagged-field.h",
         "patchSetId": 8
@@ -54,6 +95,30 @@
       "writtenOn": "2023-11-24T10:18:27Z",
       "side": 1,
       "message": "Here and below: We have our own `memcpy` and friends in `src/utils/` (which coincidentally have just been optimized a bit again). These could (should?) be faster for sizeof(double).",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564f02c3_006e61fb",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-24T10:26:04Z",
+      "side": 1,
+      "message": "this is less of a memcpy that needs optimisation, and more of a C++ idiomatic way of doing an untyped unaligned load/store (cf. bitcast and Read/WriteUnalignedValue). Should I use those helpers to make this clearer?",
+      "parentUuid": "2205a77d_4bf2ab71",
       "range": {
         "startLine": 53,
         "startChar": 33,
