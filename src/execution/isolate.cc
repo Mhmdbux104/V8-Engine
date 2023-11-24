@@ -3223,6 +3223,12 @@ bool Isolate::IsWasmImportedStringsEnabled(Handle<NativeContext> context) {
 
 Handle<NativeContext> Isolate::GetIncumbentContext() {
   JavaScriptStackFrameIterator it(this);
+  while (!it.done()) {
+    Tagged<Code> code = it.frame()->LookupCode();
+    // Skip potential TFJ builtins on the stack.
+    if (code->kind() != CodeKind::BUILTIN || !code->is_turbofanned()) break;
+    it.Advance();
+  }
 
   // 1st candidate: most-recently-entered author function's context
   // if it's newer than the last Context::BackupIncumbentScope entry.
