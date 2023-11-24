@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "a7b03f196ff04e672791ddd2870e235354d76a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1abb7c_ac021280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T13:27:51Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a7b03f196ff04e672791ddd2870e235354d76a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f9f963_201e8525",
+        "filename": "src/heap/main-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T13:27:51Z",
+      "side": 1,
+      "message": "remove \"sadly\"",
+      "range": {
+        "startLine": 325,
+        "startChar": 42,
+        "endLine": 325,
+        "endChar": 47
+      },
+      "revId": "a7b03f196ff04e672791ddd2870e235354d76a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
