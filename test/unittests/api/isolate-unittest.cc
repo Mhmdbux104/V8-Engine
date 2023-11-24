@@ -106,10 +106,12 @@ TEST_F(IncumbentContextTest, Basic) {
   context_b->SetSecurityToken(security_token);
   context_c->SetSecurityToken(security_token);
 
-  global_a->Set(context_a, Str("b"), global_b).ToChecked();
-  global_b->Set(context_b, Str("c"), global_c).ToChecked();
-
-  // Test scenario 2: A -> B -> C, then the incumbent is C.
+  for (auto global : {global_a, global_b, global_c}) {
+    global->Set(context_a, Str("a"), global_b).ToChecked();
+    global->Set(context_b, Str("b"), global_b).ToChecked();
+    global->Set(context_c, Str("c"), global_c).ToChecked();
+  }
+  // Test scenario 1: A -> B -> C, then the incumbent is C.
   Run(context_a, "funcA = function() { return b.funcB(); }");
   Run(context_b, "funcB = function() { return c.getIncumbentGlobal(); }");
   // Without BackupIncumbentScope.
@@ -124,6 +126,19 @@ TEST_F(IncumbentContextTest, Basic) {
   Run(context_a, "funcA = function() { return b.funcB(); }");
   Run(context_b, "funcB = function() { return c.funcC(); }");
   Run(context_c, "funcC = function() { return getIncumbentGlobal(); }");
+  // Without BackupIncumbentScope.
+  EXPECT_EQ(global_c, Run(context_a, "funcA()"));
+  {
+    // With BackupIncumbentScope.
+    Context::BackupIncumbentScope backup_incumbent(context_a);
+    EXPECT_EQ(global_c, Run(context_a, "funcA()"));
+  }
+  // Test scenario 3: A -> B -> C -> B (builtin) -> C, then the incumbent is C.
+  Run(context_a, "funcA = function() { return b.funcB(); }");
+  Run(context_b, "funcB = function() { return c.funcC(); }");
+  Run(context_c,
+      "funcC = function() { "
+      "  return b.Array.of(1).map(a.getIncumbentGlobal)[0]; }");
   // Without BackupIncumbentScope.
   EXPECT_EQ(global_c, Run(context_a, "funcA()"));
   {
