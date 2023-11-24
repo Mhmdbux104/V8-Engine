@@ -5421,7 +5421,9 @@ void Heap::DisableInlineAllocation() {
 
 void Heap::SetUp(LocalHeap* main_thread_local_heap) {
   DCHECK_NULL(main_thread_local_heap_);
+  DCHECK_NOT_NULL(main_thread_local_heap);
   main_thread_local_heap_ = main_thread_local_heap;
+  main_thread_local_heap_->stack_ = std::move(initial_stack_);
 
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   heap_allocator_.UpdateAllocationTimeout();
@@ -5856,7 +5858,12 @@ void Heap::SetStackStart(void* stack_start) {
   stack().SetStackStart(stack_start);
 }
 
-::heap::base::Stack& Heap::stack() { return isolate_->stack(); }
+::heap::base::Stack& Heap::stack() {
+  // If no main thread local heap has been set up (we're still in the
+  // deserialization process).
+  if (main_thread_local_heap_ == nullptr) return initial_stack_;
+  return main_thread_local_heap_->stack_;
+}
 
 void Heap::StartTearDown() {
   if (owning_cpp_heap_) {

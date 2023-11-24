@@ -40,7 +40,8 @@ ASSERT_TRIVIALLY_COPYABLE(MaybeHandle<Object>);
 
 #if !(defined(DEBUG) && V8_HAS_ATTRIBUTE_TRIVIAL_ABI)
 // Direct handles should be trivially copyable, except in debug builds where we
-// can check that they are stack-allocated.
+// can check that they are stack-allocated. In such builds we are also keeping a
+// counter of direct handles, to guarantee safety with background threads.
 ASSERT_TRIVIALLY_COPYABLE(DirectHandle<Object>);
 ASSERT_TRIVIALLY_COPYABLE(MaybeDirectHandle<Object>);
 #endif
