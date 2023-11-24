@@ -1587,6 +1587,27 @@ class TurboshaftGraphBuildingInterface {
         return false;
 #endif
       }
+      case WKI::kStringToLowerCaseImported: {
+        // We have to make sure that the externref `string` parameter is a
+        // string. To enforce this, we inline only if a (successful)
+        // `WebAssembly.String.cast` was performed before.
+#if V8_INTL_SUPPORT
+        if (!(IsExplicitStringCast(args[0]))) {
+          return false;
+        }
+        V<Tagged> string = args[0].op;
+        BuildModifyThreadInWasmFlag(false);
+        result = CallBuiltinThroughJumptable(
+            decoder, Builtin::kStringToLowerCaseIntl,
+            {string, __ NoContextConstant()}, Operator::kEliminatable);
+        result = __ AnnotateWasmType(result, kWasmRefString);
+        BuildModifyThreadInWasmFlag(true);
+        decoder->detected_->Add(kFeature_imported_strings);
+        break;
+#else
+        return false;
+#endif
+      }
 
       // DataView related imports.
       // Note that we don't support DataView imports for resizable ArrayBuffers.
