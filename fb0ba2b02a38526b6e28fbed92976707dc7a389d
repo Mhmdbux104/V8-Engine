@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "911213f6_fc08602d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T11:37:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c25cb8_baa8405b",
@@ -279,6 +296,30 @@
       "side": 1,
       "message": "(Our own MemCopy anyway just calls memcpy for sizes below 16 bytes so it\u0027s the same after inlining)",
       "parentUuid": "f862a1b7_72f32fe9",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfd20f6_b4b85d39",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T11:37:30Z",
+      "side": 1,
+      "message": "For posterity: `memcpy()` should yield in the same code with a compile-time constant. So, pick whatever you like.",
+      "parentUuid": "3bd76413_855fd98c",
       "range": {
         "startLine": 53,
         "startChar": 33,
