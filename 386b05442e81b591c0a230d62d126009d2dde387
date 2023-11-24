@@ -16,6 +16,46 @@
       "message": "Thank you!",
       "revId": "386b05442e81b591c0a230d62d126009d2dde387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03483c41_e994b714",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T10:43:27Z",
+      "side": 1,
+      "message": "Awesome, thanks!",
+      "revId": "386b05442e81b591c0a230d62d126009d2dde387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac68e7a_5fdb0b0e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T10:43:27Z",
+      "side": 1,
+      "message": "Maybe do:\n```\nconst WasmTypeCastOp* cast \u003d __ output_graph().Get(value.op).TryCast\u003cWasmTypeCastOp\u003e();\nreturn cast \u0026\u0026 cast-\u003econfig.to \u003d\u003d kWasmRefString;\n```",
+      "range": {
+        "startLine": 1031,
+        "startChar": 11,
+        "endLine": 1033,
+        "endChar": 30
+      },
+      "revId": "386b05442e81b591c0a230d62d126009d2dde387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
