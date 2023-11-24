@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52406a28_63315ad1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-11-24T09:09:32Z",
+      "side": 1,
+      "message": "I tried a POC based on (1) and (2), which didn\u0027t set the interesting bit of `Object.prototype` as `false` manually, so many prototypes, like `Array.prototype`, `Function.prototype` and `Object.prototype`, will mark their interesting bit as `true`(because they have `toString` property, and it\u0027s an interesting property). \n\nunder such a circumstance, we could get the `JS_OBJECT_PROTOTYPE_TO_STRING_FUNCTION_TYPE` function (with once `GetInterestingProperty`) from `Object.prototype`, but due to the interesting bit of `Object.prototype` have already set as true , so we couldn\u0027t know whether `Symbol.toStringTag` (it\u0027s also an interesting property)  was set by checking interesting bit (if we want to go fast path, we should also check `Symbol.toStringTag` was not set), then we have to get the `Symbol.toStringTag` (with another `GetInterestingProperty`). In this process, V8 invoke twice `GetInterestingProperty`, it\u0027s more expensive than invke once `GetProperty`.\n\nTo put it simply, both `toString` and `Symbol.toStringTag` are interesting properties. It\u0027s hard to use interesting bit for `toString`, because if we take it as an interesting property and mark the interesting bit of `Object.prototype` as `true`, it will make almost all the current interesting bit check failed (including `Symbol.toStringTag`), and will introduce rendundant `GetProperty` invocation and bring regression.\n\nIIUC, there are two solutions:\nA) Pick another bit at `validity cell` to mark for whether `toString` method was modified, and don\u0027t touch `interesting bit` code for `toString`, just check `interesting bit` for whether `Symbol.toStringTag` was modified. Only if the both condition (`validity cell` bit for `toString` and `interesting bit` for `Symbol.toStringTag`) was met, then we could go fast path.\nB) move `Symbol.toStringTag` from interesting property to protector, but it only work if speedometer didn\u0027t modified this symbol at all, I will try to check it later.\n\nHow did you think of these two solutions? \n\nBTW, I\u0027m still thinking about how to monitor the modification of `Object.prototype.toString`, becasue it\u0027s a property have already in `Object.prototype`, so the update logic of both `interesting bit` and `validity cell` didn\u0027t work for it (it seems they just work when add/delete property), so we still need to borrow the path of `Protector` (because it also works when modify a property), is my understand correct?\n\nAnswering your questions:\nThe proportion of toString method came from `Object.prototype` is greater than `90%` in all `GetProperty`, the other prototypes may just take a trival part.",
+      "parentUuid": "92f8a06d_7297b8bd",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffa244a8_2722b54f",
         "filename": "src/builtins/conversion.tq",
         "patchSetId": 2
