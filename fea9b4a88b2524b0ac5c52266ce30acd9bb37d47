@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c5621f_d3ab2d50",
+        "filename": "src/compiler/backend/loong64/instruction-selector-loong64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T09:49:10Z",
+      "side": 1,
+      "message": "This should probably be `kLoong64And, true, kLoong64And`.",
+      "range": {
+        "startLine": 1013,
+        "startChar": 25,
+        "endLine": 1013,
+        "endChar": 59
+      },
+      "revId": "fea9b4a88b2524b0ac5c52266ce30acd9bb37d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a2fb7d_0730eb5f",
+        "filename": "src/compiler/backend/loong64/instruction-selector-loong64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T09:49:10Z",
+      "side": 1,
+      "message": "This needs to be `equal !\u003d nullptr \u0026\u0026 equal-\u003erep \u003d\u003d RegisterRepresentation::Word32() \u0026\u0026 CanCover(user, value)`.\nI just encountered my mistake yesterday and I don\u0027t have the fix landed for arm64 yet but without checking for the representation we can end up emitting a 32 bit comparison with zero (`kLoong64Cmp32` in line 3455) for a comparison that has to be 64 bit.",
+      "range": {
+        "startLine": 3337,
+        "startChar": 11,
+        "endLine": 3337,
+        "endChar": 52
+      },
+      "revId": "fea9b4a88b2524b0ac5c52266ce30acd9bb37d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199d62c9_e2a9b05c",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T09:49:10Z",
+      "side": 1,
+      "message": "Looking at this file we seem to have both `mips64` and `mips64el`, so probably this should list both for now.",
+      "range": {
+        "startLine": 232,
+        "startChar": 86,
+        "endLine": 232,
+        "endChar": 94
+      },
+      "revId": "fea9b4a88b2524b0ac5c52266ce30acd9bb37d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
