@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4673c4c6_e0519d68",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-24T10:37:54Z",
+      "side": 1,
+      "message": "Ah, makes sense, thank you!",
+      "parentUuid": "aa9e9d48_b0c51a42",
+      "range": {
+        "startLine": 1032,
+        "startChar": 27,
+        "endLine": 1032,
+        "endChar": 55
+      },
+      "revId": "a6d0ecd564bb10ab07f81e584e535a772ac051b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4f4a7a5_563335eb",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a153e2bb_2b8bcd36",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-24T10:37:54Z",
+      "side": 1,
+      "message": "Oops, I left this there when I wanted to see it fail and now here I am... Thanks!",
+      "parentUuid": "a4f4a7a5_563335eb",
+      "range": {
+        "startLine": 1560,
+        "startChar": 8,
+        "endLine": 1560,
+        "endChar": 40
+      },
+      "revId": "a6d0ecd564bb10ab07f81e584e535a772ac051b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b2291b7_27d7c7ca",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-11-24T10:21:27Z",
       "side": 1,
       "message": "`To` or `Of`?",
+      "range": {
+        "startLine": 136,
+        "startChar": 43,
+        "endLine": 136,
+        "endChar": 45
+      },
+      "revId": "a6d0ecd564bb10ab07f81e584e535a772ac051b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae34c07_d26ed056",
+        "filename": "test/message/wasm-recognize-imports.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-24T10:37:54Z",
+      "side": 1,
+      "message": "😢 Done",
+      "parentUuid": "1b2291b7_27d7c7ca",
       "range": {
         "startLine": 136,
         "startChar": 43,
