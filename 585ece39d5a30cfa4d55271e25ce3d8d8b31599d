@@ -127,6 +127,30 @@
       },
       "revId": "585ece39d5a30cfa4d55271e25ce3d8d8b31599d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a7b64a_de8acb7c",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-24T09:12:16Z",
+      "side": 1,
+      "message": "I\u0027ve given it a try and you should probably check this out again whether this works for you.\n\nThe reason I have not moved `ShouldOptimizeForBattery()` before `jobs \u003d std::min\u003csize_t\u003e(task_state_.size() - 1, jobs);` is that I wanted to ensure that we always respect the size of task_state_ (I could imagine that we might want to allow more than 1 concurrent marking thread in battery mode in the future). Ignoring this it feels like I could move it up one line but not further. Wdyt?",
+      "parentUuid": "e8fd0c7f_1d94eb20",
+      "range": {
+        "startLine": 544,
+        "startChar": 6,
+        "endLine": 544,
+        "endChar": 11
+      },
+      "revId": "585ece39d5a30cfa4d55271e25ce3d8d8b31599d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
