@@ -10,6 +10,7 @@
 #include "src/base/compiler-specific.h"
 #include "src/base/page-allocator.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/fuzztest/src/fuzztest/init_fuzztest.h"
 
 #ifdef V8_USE_PERFETTO
 #include "src/tracing/trace-event.h"
@@ -40,6 +41,7 @@ class CppGCEnvironment final : public ::testing::Environment {
 
 
 int main(int argc, char** argv) {
+  testing::InitGoogleTest(&argc, argv);
   // Don't catch SEH exceptions and continue as the following tests might hang
   // in an broken environment on windows.
   testing::GTEST_FLAG(catch_exceptions) = false;
@@ -48,6 +50,7 @@ int main(int argc, char** argv) {
   testing::FLAGS_gtest_death_test_style = "threadsafe";
 
   testing::InitGoogleMock(&argc, argv);
+  fuzztest::InitFuzzTest(&argc, &argv);
   testing::AddGlobalTestEnvironment(new CppGCEnvironment);
   v8::V8::SetFlagsFromCommandLine(&argc, argv, true);
   v8::V8::InitializeExternalStartupData(argv[0]);
