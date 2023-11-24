@@ -175,6 +175,30 @@
       },
       "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f862a1b7_72f32fe9",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-24T10:35:24Z",
+      "side": 1,
+      "message": "Should be -- afaiu the compiler pattern-matches direct uses of memcpy and replaces the call, so using our own could break these optimisations. I believe it\u0027s considered an intrinsic more than a function call.",
+      "parentUuid": "623e073f_0a21740c",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
