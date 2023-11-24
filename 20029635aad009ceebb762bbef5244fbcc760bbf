@@ -16,6 +16,23 @@
       "message": "It seems ongoing\nhttps://crrev.com/c/5054537 : [turboshaft][arm64] Port InstructionSelector part 10 \nhttps://crrev.com/c/5057289 : Port InstructionSelector part 11\nmight also need to be addressed to work with disabled webassembly usecases.",
       "revId": "20029635aad009ceebb762bbef5244fbcc760bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28791b30_a7e70227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T09:18:44Z",
+      "side": 1,
+      "message": "Thanks for the fixes. Some of them already are addressed by https://chromium-review.googlesource.com/c/v8/v8/+/5052844 and others should be addressed by https://chromium-review.googlesource.com/c/v8/v8/+/5057488.\nWe have https://bugs.chromium.org/p/v8/issues/detail?id\u003d14478 to make sure these errors are noticed in the future.\n\n@clemensb@chromium.org: Can we get your CL landed soon, so we unblock ios-blink as well?",
+      "revId": "20029635aad009ceebb762bbef5244fbcc760bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
