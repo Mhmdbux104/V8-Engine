@@ -238,9 +238,11 @@ class V8_NODISCARD CallDepthScope {
     escaped_ = true;
     auto thread_local_top = isolate_->thread_local_top();
     thread_local_top->DecrementCallDepth(this);
-    bool clear_exception = thread_local_top->CallDepthIsZero() &&
-                           thread_local_top->try_catch_handler_ == nullptr;
-    isolate_->OptionalRescheduleException(clear_exception);
+    if (thread_local_top->CallDepthIsZero() &&
+        (thread_local_top->try_catch_handler_ == nullptr ||
+         !isolate_->is_execution_terminating())) {
+      isolate_->clear_pending_exception();
+    }
   }
 
  private:
@@ -259,6 +261,8 @@ class V8_NODISCARD CallDepthScope {
 
   i::Isolate* const isolate_;
   Local<Context> context_;
+  Local<Value> pending_exception_;
+
   bool did_enter_context_ : 1;
   bool escaped_ : 1;
   bool safe_for_termination_ : 1;

@@ -147,12 +147,15 @@ class V8_EXPORT TryCatch {
    * After this method has been called, HasCaught() will return false. Cancels
    * the scheduled exception if it is caught and ReThrow() is not called before.
    *
-   * It is not necessary to clear a try/catch block before using it again; if
-   * another exception is thrown the previously caught exception will just be
-   * overwritten.  However, it is often a good idea since it makes it easier
-   * to determine which operation threw a given exception.
+   * It is necessary to clear a try/catch block before reusing it again.
    */
   void Reset();
+
+  /**
+   * Clears exceptions caught by this try/catch block, similar to Reset, but
+   * also returns the exception.
+   */
+  Local<Value> PopException();
 
   /**
    * Set verbosity of the external exception handler.

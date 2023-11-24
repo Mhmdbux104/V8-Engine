@@ -84,6 +84,9 @@ class ThreadLocalTop {
 
   template <typename Scope>
   void DecrementCallDepth(Scope* stack_allocated_scope) {
+    if (last_api_entry_ == exception_api_boundary_) {
+      exception_api_boundary_ = stack_allocated_scope->previous_stack_height_;
+    }
     last_api_entry_ = stack_allocated_scope->previous_stack_height_;
   }
 
@@ -115,13 +118,8 @@ class ThreadLocalTop {
 
   // Communication channel between Isolate::Throw and message consumers.
   Tagged<Object> pending_message_ = Smi::zero();
+  Address exception_api_boundary_ = kNullAddress;
   bool rethrowing_message_;
-
-  // Use a separate value for scheduled exceptions to preserve the
-  // invariants that hold about pending_exception.  We may want to
-  // unify them later.
-  bool external_caught_exception_;
-  Tagged<Object> scheduled_exception_ = Smi::zero();
 
   // Stack.
   // The frame pointer of the top c entry frame.

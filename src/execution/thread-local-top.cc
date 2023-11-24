@@ -27,8 +27,8 @@ void ThreadLocalTop::Clear() {
   num_frames_above_pending_handler_ = 0;
   last_api_entry_ = kNullAddress;
   pending_message_ = Tagged<Object>();
+  exception_api_boundary_ = kNullAddress;
   rethrowing_message_ = false;
-  external_caught_exception_ = false;
   c_entry_fp_ = kNullAddress;
   handler_ = kNullAddress;
   c_function_ = kNullAddress;

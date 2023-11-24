@@ -223,7 +223,7 @@ static void TestSignatureLooped(const char* operation, Local<Value> receiver,
   } else {
     CHECK(v8_str("TypeError: Illegal invocation")
               ->Equals(isolate->GetCurrentContext(),
-                       try_catch.Exception()
+                       try_catch.PopException()
                            ->ToString(isolate->GetCurrentContext())
                            .ToLocalChecked())
               .FromJust());
@@ -254,7 +254,7 @@ static void TestSignatureOptimized(const char* operation, Local<Value> receiver,
   } else {
     CHECK(v8_str("TypeError: Illegal invocation")
               ->Equals(isolate->GetCurrentContext(),
-                       try_catch.Exception()
+                       try_catch.PopException()
                            ->ToString(isolate->GetCurrentContext())
                            .ToLocalChecked())
               .FromJust());
@@ -4625,7 +4625,8 @@ THREADED_TEST(ScriptException) {
   v8::MaybeLocal<Value> result = script->Run(env.local());
   CHECK(result.IsEmpty());
   CHECK(try_catch.HasCaught());
-  String::Utf8Value exception_value(env->GetIsolate(), try_catch.Exception());
+  String::Utf8Value exception_value(env->GetIsolate(),
+                                    try_catch.PopException());
   CHECK_EQ(0, strcmp(*exception_value, "panama!"));
 }
 
@@ -4860,7 +4861,7 @@ void CheckMessageAttributes(std::function<void(v8::Local<v8::Context> context,
   CompileRun(message_attributes_script);
   CHECK(try_catch.HasCaught());
 
-  v8::Local<v8::Value> error = try_catch.Exception();
+  v8::Local<v8::Value> error = try_catch.PopException();
   v8::Local<v8::Message> message =
       v8::Exception::CreateMessage(context->GetIsolate(), error);
   CHECK(!message.IsEmpty());
@@ -5120,7 +5121,7 @@ THREADED_TEST(PropertyAttributes) {
             .IsNothing());
   CHECK(try_catch.HasCaught());
   String::Utf8Value exception_value(context->GetIsolate(),
-                                    try_catch.Exception());
+                                    try_catch.PopException());
   CHECK_EQ(0, strcmp("exception", *exception_value));
   try_catch.Reset();
 }
@@ -5967,7 +5968,7 @@ THREADED_TEST(ExternalScriptException) {
   Local<Value> result = CompileRun("ThrowFromC(); throw 'panama';");
   CHECK(result.IsEmpty());
   CHECK(try_catch.HasCaught());
-  String::Utf8Value exception_value(isolate, try_catch.Exception());
+  String::Utf8Value exception_value(isolate, try_catch.PopException());
   CHECK_EQ(0, strcmp("konto", *exception_value));
 }
 
@@ -5996,7 +5997,7 @@ void CThrowCountDown(const v8::FunctionCallbackInfo<v8::Value>& args) {
       if (try_catch.HasCaught()) {
         CHECK_EQ(expected, count);
         CHECK(result.IsEmpty());
-        CHECK(!CcTest::i_isolate()->has_scheduled_exception());
+        CHECK(CcTest::i_isolate()->has_pending_exception());
       } else {
         CHECK_NE(expected, count);
       }
@@ -6562,7 +6563,7 @@ THREADED_TEST(DefinePropertyOnAPIAccessor) {
   v8::TryCatch try_catch(isolate);
   CHECK(script_define->Run(context.local()).IsEmpty());
   CHECK(try_catch.HasCaught());
-  String::Utf8Value exception_value(isolate, try_catch.Exception());
+  String::Utf8Value exception_value(isolate, try_catch.PopException());
   CHECK_EQ(0,
            strcmp(*exception_value, "TypeError: Cannot redefine property: x"));
 }
@@ -6613,7 +6614,7 @@ THREADED_TEST(DefinePropertyOnDefineGetterSetter) {
   v8::TryCatch try_catch(isolate);
   CHECK(script_define->Run(context.local()).IsEmpty());
   CHECK(try_catch.HasCaught());
-  String::Utf8Value exception_value(isolate, try_catch.Exception());
+  String::Utf8Value exception_value(isolate, try_catch.PopException());
   CHECK_EQ(0,
            strcmp(*exception_value, "TypeError: Cannot redefine property: x"));
 }
@@ -6764,7 +6765,7 @@ THREADED_TEST(DontDeleteAPIAccessorsCannotBeOverriden) {
         "Object.defineProperty(obj1, 'x',"
         "{get: function() { return 'func'; }})");
     CHECK(try_catch.HasCaught());
-    String::Utf8Value exception_value(isolate, try_catch.Exception());
+    String::Utf8Value exception_value(isolate, try_catch.PopException());
     CHECK_EQ(
         0, strcmp(*exception_value, "TypeError: Cannot redefine property: x"));
   }
@@ -6774,7 +6775,7 @@ THREADED_TEST(DontDeleteAPIAccessorsCannotBeOverriden) {
         "Object.defineProperty(obj2, 'x',"
         "{get: function() { return 'func'; }})");
     CHECK(try_catch.HasCaught());
-    String::Utf8Value exception_value(isolate, try_catch.Exception());
+    String::Utf8Value exception_value(isolate, try_catch.PopException());
     CHECK_EQ(
         0, strcmp(*exception_value, "TypeError: Cannot redefine property: x"));
   }
@@ -7189,7 +7190,8 @@ THREADED_TEST(ConstructCallWithUndetectable) {
   v8::TryCatch try_catch(env->GetIsolate());
   CHECK(CompileRun("new undetectable()").IsEmpty());
   CHECK(try_catch.HasCaught());
-  String::Utf8Value exception_value(env->GetIsolate(), try_catch.Exception());
+  String::Utf8Value exception_value(env->GetIsolate(),
+                                    try_catch.PopException());
   CHECK_EQ(0, strcmp("TypeError: undetectable is not a constructor",
                      *exception_value));
 }
@@ -7349,6 +7351,7 @@ TEST(ExtensionWithSourceLength) {
                                                       0, nullptr, source_len));
     const char* extension_names[1] = {extension_name.begin()};
     v8::ExtensionConfiguration extensions(1, extension_names);
+    v8::TryCatch try_catch(CcTest::isolate());
     v8::Local<Context> context = Context::New(CcTest::isolate(), &extensions);
     if (source_len == kEmbeddedExtensionSourceValidLen) {
       Context::Scope lock(context);
@@ -10977,15 +10980,22 @@ THREADED_TEST(GetterSetterExceptions) {
   v8::TryCatch try_catch(isolate);
   CHECK(x->Set(context.local(), v8_str("set"), v8::Integer::New(isolate, 8))
             .IsNothing());
+  try_catch.Reset();
   CHECK(x->Get(context.local(), v8_str("get")).IsEmpty());
+  try_catch.Reset();
   CHECK(x->Set(context.local(), v8_str("set"), v8::Integer::New(isolate, 8))
             .IsNothing());
+  try_catch.Reset();
   CHECK(x->Get(context.local(), v8_str("get")).IsEmpty());
+  try_catch.Reset();
   CHECK(x->Set(context.local(), v8_str("set"), v8::Integer::New(isolate, 8))
             .IsNothing());
+  try_catch.Reset();
   CHECK(x->Get(context.local(), v8_str("get")).IsEmpty());
+  try_catch.Reset();
   CHECK(x->Set(context.local(), v8_str("set"), v8::Integer::New(isolate, 8))
             .IsNothing());
+  try_catch.Reset();
   CHECK(x->Get(context.local(), v8_str("get")).IsEmpty());
 }
 
@@ -11335,7 +11345,7 @@ THREADED_TEST(CallAsFunction) {
     value = CompileRun("obj2(28)");
     CHECK(value.IsEmpty());
     CHECK(try_catch.HasCaught());
-    String::Utf8Value exception_value1(isolate, try_catch.Exception());
+    String::Utf8Value exception_value1(isolate, try_catch.PopException());
     // TODO(verwaest): Better message
     CHECK_EQ(0, strcmp("TypeError: obj2 is not a function", *exception_value1));
     try_catch.Reset();
@@ -11345,7 +11355,7 @@ THREADED_TEST(CallAsFunction) {
     CHECK(
         instance->CallAsFunction(context.local(), instance, 1, args).IsEmpty());
     CHECK(try_catch.HasCaught());
-    String::Utf8Value exception_value2(isolate, try_catch.Exception());
+    String::Utf8Value exception_value2(isolate, try_catch.PopException());
     CHECK_EQ(0,
              strcmp("TypeError: object is not a function", *exception_value2));
     try_catch.Reset();
@@ -11369,7 +11379,7 @@ THREADED_TEST(CallAsFunction) {
     // Catch the exception which is thrown by call-as-function handler
     value = CompileRun("obj3(22)");
     CHECK(try_catch.HasCaught());
-    String::Utf8Value exception_value1(isolate, try_catch.Exception());
+    String::Utf8Value exception_value1(isolate, try_catch.PopException());
     CHECK_EQ(0, strcmp("22", *exception_value1));
     try_catch.Reset();
 
@@ -11377,7 +11387,7 @@ THREADED_TEST(CallAsFunction) {
     CHECK(
         instance->CallAsFunction(context.local(), instance, 1, args).IsEmpty());
     CHECK(try_catch.HasCaught());
-    String::Utf8Value exception_value2(isolate, try_catch.Exception());
+    String::Utf8Value exception_value2(isolate, try_catch.PopException());
     CHECK_EQ(0, strcmp("23", *exception_value2));
     try_catch.Reset();
   }
@@ -12050,8 +12060,7 @@ static void ThrowingCallbackWithTryCatch(
   try_catch.SetVerbose(true);
   CompileRun("throw 'from JS';");
   CHECK(try_catch.HasCaught());
-  CHECK(!CcTest::i_isolate()->has_pending_exception());
-  CHECK(!CcTest::i_isolate()->has_scheduled_exception());
+  CHECK(CcTest::i_isolate()->has_pending_exception());
 }
 
 
@@ -17235,7 +17244,7 @@ THREADED_TEST(SpaghettiStackReThrow) {
       "};"
       "s(o);");
   CHECK(try_catch.HasCaught());
-  v8::String::Utf8Value value(isolate, try_catch.Exception());
+  v8::String::Utf8Value value(isolate, try_catch.PopException());
   CHECK_EQ(0, strcmp(*value, "Hey!"));
 }
 
@@ -18816,7 +18825,7 @@ TEST(RegExp) {
               .IsEmpty());
     CHECK(try_catch.HasCaught());
     CHECK(context->Global()
-              ->Set(context.local(), v8_str("ex"), try_catch.Exception())
+              ->Set(context.local(), v8_str("ex"), try_catch.PopException())
               .FromJust());
     ExpectTrue("ex instanceof SyntaxError");
   }
@@ -24153,10 +24162,8 @@ TEST(ImportFromSyntheticModuleThrow) {
   Local<v8::Promise> promise(
       Local<v8::Promise>::Cast(completion_value.ToLocalChecked()));
   CHECK_EQ(promise->State(), v8::Promise::kRejected);
-  CHECK_EQ(promise->Result(), try_catch.Exception());
-
   CHECK_EQ(module->GetStatus(), Module::kErrored);
-  CHECK(try_catch.HasCaught());
+  CHECK(!try_catch.HasCaught());
 }
 
 namespace {
@@ -26112,7 +26119,7 @@ TEST(CreateShadowRealmContextHostNotSupported) {
   CHECK(result.IsEmpty());
   CHECK(v8_str("Error: Not supported")
             ->Equals(isolate->GetCurrentContext(),
-                     try_catch.Exception()
+                     try_catch.PopException()
                          ->ToString(isolate->GetCurrentContext())
                          .ToLocalChecked())
             .FromJust());
@@ -29404,7 +29411,7 @@ TEST(DeepFreezeIncompatibleTypes) {
     maybe_success = context->DeepFreeze(nullptr);
     CHECK(maybe_success.IsNothing());
     CHECK(tc.HasCaught());
-    v8::String::Utf8Value uS(isolate, tc.Exception());
+    v8::String::Utf8Value uS(isolate, tc.PopException());
     std::string exception(*uS, uS.length());
     CHECK_EQ(std::string(test_cases[idx].exception), exception);
   }
@@ -29533,7 +29540,7 @@ TEST(DeepFreezeIsFrozen) {
 
     if (test_cases[idx].exception) {
       CHECK(tc.HasCaught());
-      v8::String::Utf8Value uS(isolate, tc.Exception());
+      v8::String::Utf8Value uS(isolate, tc.PopException());
       std::string exception(*uS, uS.length());
       CHECK_EQ(std::string(test_cases[idx].exception), exception);
     } else {
@@ -29792,7 +29799,7 @@ TEST(DeepFreezeForbidsJSApiObjectWithoutDelegate) {
   v8::Maybe<void> maybe_success = context->DeepFreeze(nullptr);
 
   CHECK(tc.HasCaught());
-  v8::String::Utf8Value uS(isolate, tc.Exception());
+  v8::String::Utf8Value uS(isolate, tc.PopException());
   std::string exception(*uS, uS.length());
   CHECK_EQ(std::string("TypeError: Cannot DeepFreeze object of type Object"),
            exception);
