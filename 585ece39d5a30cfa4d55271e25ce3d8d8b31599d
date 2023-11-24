@@ -175,6 +175,30 @@
       },
       "revId": "585ece39d5a30cfa4d55271e25ce3d8d8b31599d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5d1c4b_e39a089f",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T11:23:50Z",
+      "side": 1,
+      "message": "Resolved after offline discussion",
+      "parentUuid": "b2e20b06_f9a29231",
+      "range": {
+        "startLine": 544,
+        "startChar": 6,
+        "endLine": 544,
+        "endChar": 11
+      },
+      "revId": "585ece39d5a30cfa4d55271e25ce3d8d8b31599d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

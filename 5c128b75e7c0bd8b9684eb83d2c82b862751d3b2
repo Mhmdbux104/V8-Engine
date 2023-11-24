@@ -16,6 +16,23 @@
       "message": "PTAL at my changes again.",
       "revId": "5c128b75e7c0bd8b9684eb83d2c82b862751d3b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51c55ad_894f11d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T11:23:50Z",
+      "side": 1,
+      "message": "lgtm, lets start a discussion doc for the concrete policies",
+      "revId": "5c128b75e7c0bd8b9684eb83d2c82b862751d3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
