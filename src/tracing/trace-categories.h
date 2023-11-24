@@ -53,7 +53,8 @@ PERFETTO_DEFINE_CATEGORIES_IN_NAMESPACE_WITH_ATTRS(
     perfetto::Category::Group(TRACE_DISABLED_BY_DEFAULT("v8.turbofan") ","
                               TRACE_DISABLED_BY_DEFAULT("v8.wasm.turbofan")),
     perfetto::Category::Group(TRACE_DISABLED_BY_DEFAULT("v8.inspector") ","
-                              TRACE_DISABLED_BY_DEFAULT("v8.stack_trace")));
+                              TRACE_DISABLED_BY_DEFAULT("v8.stack_trace")),
+                              perfetto::Category("v8.perf"),);
 // clang-format on
 
 PERFETTO_USE_CATEGORIES_FROM_NAMESPACE(v8);

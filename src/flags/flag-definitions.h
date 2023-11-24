@@ -1952,6 +1952,13 @@ DEFINE_BOOL(expose_trigger_failure, false, "expose trigger-failure extension")
 DEFINE_BOOL(expose_ignition_statistics, false,
             "expose ignition-statistics extension (requires building with "
             "v8_enable_ignition_dispatch_counting)")
+DEFINE_STRING(expose_cputracemark_as, nullptr,
+              "expose cputracemark extension under the specified name")
+DEFINE_BOOL(expose_cpu_trace, false, "expose cpu trace extension")
+DEFINE_STRING(expose_cpu_trace_as, nullptr,
+              "expose cputrace extension under the specified name")
+DEFINE_IMPLICATION(expose_cpu_trace_as, expose_cpu_trace)
+
 DEFINE_INT(stack_trace_limit, 10, "number of stack frames to capture")
 DEFINE_BOOL(builtins_in_stack_traces, false,
             "show built-in functions in stack traces")
@@ -1960,8 +1967,6 @@ DEFINE_BOOL(experimental_stack_trace_frames, false,
 DEFINE_BOOL(disallow_code_generation_from_strings, false,
             "disallow eval and friends")
 DEFINE_BOOL(expose_async_hooks, false, "expose async_hooks object")
-DEFINE_STRING(expose_cputracemark_as, nullptr,
-              "expose cputracemark extension under the specified name")
 #ifdef ENABLE_VTUNE_TRACEMARK
 DEFINE_BOOL(enable_vtune_domain_support, true, "enable vtune domain support")
 #endif  // ENABLE_VTUNE_TRACEMARK

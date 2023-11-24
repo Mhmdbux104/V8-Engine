@@ -16,6 +16,7 @@
 #include "src/execution/isolate-inl.h"
 #include "src/execution/microtask-queue.h"
 #include "src/execution/protectors.h"
+#include "src/extensions/cpu-trace-extension.h"
 #include "src/extensions/cputracemark-extension.h"
 #include "src/extensions/externalize-string-extension.h"
 #include "src/extensions/gc-extension.h"
@@ -145,6 +146,12 @@ static const char* GCFunctionName() {
   return flag_given ? v8_flags.expose_gc_as : "gc";
 }
 
+static const char* CpuTraceFunctionName() {
+  bool flag_given = v8_flags.expose_cpu_trace_as != nullptr &&
+                    strlen(v8_flags.expose_cpu_trace_as) != 0;
+  return flag_given ? v8_flags.expose_cpu_trace_as : "cpu_trace";
+}
+
 static bool isValidCpuTraceMarkFunctionName() {
   return v8_flags.expose_cputracemark_as != nullptr &&
          strlen(v8_flags.expose_cputracemark_as) != 0;
@@ -156,6 +163,8 @@ void Bootstrapper::InitializeOncePerProcess() {
   v8::RegisterExtension(std::make_unique<StatisticsExtension>());
   v8::RegisterExtension(std::make_unique<TriggerFailureExtension>());
   v8::RegisterExtension(std::make_unique<IgnitionStatisticsExtension>());
+  v8::RegisterExtension(
+      std::make_unique<CpuTraceExtension>(CpuTraceFunctionName()));
   if (isValidCpuTraceMarkFunctionName()) {
     v8::RegisterExtension(std::make_unique<CpuTraceMarkExtension>(
         v8_flags.expose_cputracemark_as));
@@ -6424,6 +6433,8 @@ bool Genesis::InstallExtensions(Isolate* isolate,
          (!v8_flags.expose_ignition_statistics ||
           InstallExtension(isolate, "v8/ignition-statistics",
                            &extension_states)) &&
+         (!v8_flags.expose_cpu_trace ||
+          InstallExtension(isolate, "v8/cpu-trace", &extension_states)) &&
          (!isValidCpuTraceMarkFunctionName() ||
           InstallExtension(isolate, "v8/cpumark", &extension_states)) &&
 #ifdef ENABLE_VTUNE_TRACEMARK
