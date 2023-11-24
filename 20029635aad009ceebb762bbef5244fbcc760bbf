@@ -68,6 +68,24 @@
       "message": "My bigger CL landed: https://crrev.com/c/5057488\nI think it covered everything that was fixed in this CL. Can you verify please?",
       "revId": "20029635aad009ceebb762bbef5244fbcc760bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ed4181_32ab18e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322187
+      },
+      "writtenOn": "2023-11-24T16:38:42Z",
+      "side": 1,
+      "message": "Thanks. I will check and update.\nJust want to confirm, Do we have a chromium roll created for these changes ? I think that changes are also needed to fetch proper V8 version.",
+      "parentUuid": "d60bf8be_687e4eea",
+      "revId": "20029635aad009ceebb762bbef5244fbcc760bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
