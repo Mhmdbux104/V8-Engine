@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e12605_0cf4b976",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-24T11:06:07Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c25cb8_baa8405b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4430,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-24T11:06:07Z",
+      "side": 1,
+      "message": "Why not `ForHeapNumberOrOddballValue()` here?",
+      "range": {
+        "startLine": 4430,
+        "startChar": 45,
+        "endLine": 4430,
+        "endChar": 63
+      },
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48d9f487_471628b5",
