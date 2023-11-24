@@ -221,6 +221,7 @@ void VisitRRR(InstructionSelectorT<Adapter>* selector, InstructionCode opcode,
                  g.UseRegister(selector->input_at(node, 1)));
 }
 
+#if V8_ENABLE_WEBASSEMBLY
 void VisitSimdShiftRRR(InstructionSelectorT<TurboshaftAdapter>* selector,
                        ArchOpcode opcode, turboshaft::OpIndex node, int width) {
   UNIMPLEMENTED();
@@ -263,15 +264,6 @@ void VisitRRI(InstructionSelectorT<Adapter>* selector, InstructionCode opcode,
 }
 
 template <typename Adapter>
-void VisitRRO(InstructionSelectorT<Adapter>* selector, ArchOpcode opcode,
-              typename Adapter::node_t node, ImmediateMode operand_mode) {
-  Arm64OperandGeneratorT<Adapter> g(selector);
-  selector->Emit(opcode, g.DefineAsRegister(node),
-                 g.UseRegister(selector->input_at(node, 0)),
-                 g.UseOperand(selector->input_at(node, 1), operand_mode));
-}
-
-template <typename Adapter>
 void VisitRRIR(InstructionSelectorT<Adapter>* selector, InstructionCode opcode,
                typename Adapter::node_t node) {
   if constexpr (Adapter::IsTurboshaft) {
@@ -287,6 +279,16 @@ void VisitRRIR(InstructionSelectorT<Adapter>* selector, InstructionCode opcode,
                    g.UseRegister(node->InputAt(0)), g.UseImmediate(imm),
                    g.UseUniqueRegister(node->InputAt(1)));
   }
+}
+#endif  // V8_ENABLE_WEBASSEMBLY
+
+template <typename Adapter>
+void VisitRRO(InstructionSelectorT<Adapter>* selector, ArchOpcode opcode,
+              typename Adapter::node_t node, ImmediateMode operand_mode) {
+  Arm64OperandGeneratorT<Adapter> g(selector);
+  selector->Emit(opcode, g.DefineAsRegister(node),
+                 g.UseRegister(selector->input_at(node, 0)),
+                 g.UseOperand(selector->input_at(node, 1), operand_mode));
 }
 
 template <typename Adapter>
@@ -1287,6 +1289,7 @@ InstructionOperand EmitAddBeforeLoadOrStore(
 }
 }  // namespace
 
+#if V8_ENABLE_WEBASSEMBLY
 template <>
 void InstructionSelectorT<TurboshaftAdapter>::VisitLoadLane(node_t node) {
   using namespace turboshaft;  // NOLINT(build/namespaces)
@@ -1454,6 +1457,7 @@ void InstructionSelectorT<TurbofanAdapter>::VisitLoadTransform(Node* node) {
   }
   Emit(opcode, 1, outputs, 2, inputs);
 }
+#endif  // V8_ENABLE_WEBASSEMBLY
 
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitLoad(node_t node) {
@@ -2774,14 +2778,14 @@ void InstructionSelectorT<Adapter>::VisitWord64Ror(node_t node) {
   V(Word64ReverseBits, kArm64Rbit)                            \
   V(Word32ReverseBytes, kArm64Rev32)                          \
   V(Word64ReverseBytes, kArm64Rev)                            \
-  V(F32x4Ceil, kArm64Float32RoundUp)                          \
-  V(F32x4Floor, kArm64Float32RoundDown)                       \
-  V(F32x4Trunc, kArm64Float32RoundTruncate)                   \
-  V(F32x4NearestInt, kArm64Float32RoundTiesEven)              \
-  V(F64x2Ceil, kArm64Float64RoundUp)                          \
-  V(F64x2Floor, kArm64Float64RoundDown)                       \
-  V(F64x2Trunc, kArm64Float64RoundTruncate)                   \
-  V(F64x2NearestInt, kArm64Float64RoundTiesEven)
+  IF_WASM(V, F32x4Ceil, kArm64Float32RoundUp)                 \
+  IF_WASM(V, F32x4Floor, kArm64Float32RoundDown)              \
+  IF_WASM(V, F32x4Trunc, kArm64Float32RoundTruncate)          \
+  IF_WASM(V, F32x4NearestInt, kArm64Float32RoundTiesEven)     \
+  IF_WASM(V, F64x2Ceil, kArm64Float64RoundUp)                 \
+  IF_WASM(V, F64x2Floor, kArm64Float64RoundDown)              \
+  IF_WASM(V, F64x2Trunc, kArm64Float64RoundTruncate)          \
+  IF_WASM(V, F64x2NearestInt, kArm64Float64RoundTiesEven)
 
 #define RRR_OP_T_LIST(V)          \
   V(Int32Div, kArm64Idiv32)       \
@@ -2802,7 +2806,7 @@ void InstructionSelectorT<Adapter>::VisitWord64Ror(node_t node) {
   V(Float64Max, kArm64Float64Max) \
   V(Float32Min, kArm64Float32Min) \
   V(Float64Min, kArm64Float64Min) \
-  V(I8x16Swizzle, kArm64I8x16Swizzle)
+  IF_WASM(V, I8x16Swizzle, kArm64I8x16Swizzle)
 
 #define RR_VISITOR(Name, opcode)                                 \
   template <typename Adapter>                                    \
@@ -3193,6 +3197,7 @@ void InstructionSelectorT<TurbofanAdapter>::VisitInt64Mul(Node* node) {
   VisitRRR(this, kArm64Mul, node);
 }
 
+#if V8_ENABLE_WEBASSEMBLY
 namespace {
 template <typename Adapter>
 void VisitExtMul(InstructionSelectorT<Adapter>* selector, ArchOpcode opcode,
@@ -3266,21 +3271,7 @@ template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitI64x2ExtMulHighI32x4U(node_t node) {
   VisitExtMul(this, kArm64Umull2, node, 64);
 }
-
-namespace {
-void VisitExtAddPairwise(InstructionSelectorT<TurboshaftAdapter>* selector,
-                         ArchOpcode opcode, turboshaft::OpIndex node,
-                         int dst_lane_size) {
-  UNIMPLEMENTED();
-}
-
-void VisitExtAddPairwise(InstructionSelectorT<TurbofanAdapter>* selector,
-                         ArchOpcode opcode, Node* node, int dst_lane_size) {
-  InstructionCode code = opcode;
-  code |= LaneSizeField::encode(dst_lane_size);
-  VisitRR(selector, code, node);
-}
-}  // namespace
+#endif  // V8_ENABLE_WEBASSEMBLY
 
 template <>
 Node* InstructionSelectorT<TurbofanAdapter>::FindProjection(
@@ -3319,6 +3310,22 @@ InstructionSelectorT<TurboshaftAdapter>::FindProjection(
   return turboshaft::OpIndex::Invalid();
 }
 
+#if V8_ENABLE_WEBASSEMBLY
+namespace {
+void VisitExtAddPairwise(InstructionSelectorT<TurboshaftAdapter>* selector,
+                         ArchOpcode opcode, turboshaft::OpIndex node,
+                         int dst_lane_size) {
+  UNIMPLEMENTED();
+}
+
+void VisitExtAddPairwise(InstructionSelectorT<TurbofanAdapter>* selector,
+                         ArchOpcode opcode, Node* node, int dst_lane_size) {
+  InstructionCode code = opcode;
+  code |= LaneSizeField::encode(dst_lane_size);
+  VisitRR(selector, code, node);
+}
+}  // namespace
+
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitI32x4ExtAddPairwiseI16x8S(
     node_t node) {
@@ -3342,6 +3349,7 @@ void InstructionSelectorT<Adapter>::VisitI16x8ExtAddPairwiseI8x16U(
     node_t node) {
   VisitExtAddPairwise(this, kArm64Uaddlp, node, 16);
 }
+#endif  // V8_ENABLE_WEBASSEMBLY
 
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitInt32MulHigh(node_t node) {
@@ -6141,53 +6149,54 @@ void InstructionSelectorT<Adapter>::VisitInt64AbsWithOverflow(node_t node) {
   UNREACHABLE();
 }
 
-#define SIMD_UNOP_LIST(V)                                       \
-  V(F64x2ConvertLowI32x4S, kArm64F64x2ConvertLowI32x4S)         \
-  V(F64x2ConvertLowI32x4U, kArm64F64x2ConvertLowI32x4U)         \
-  V(F64x2PromoteLowF32x4, kArm64F64x2PromoteLowF32x4)           \
-  V(F32x4SConvertI32x4, kArm64F32x4SConvertI32x4)               \
-  V(F32x4UConvertI32x4, kArm64F32x4UConvertI32x4)               \
-  V(F32x4DemoteF64x2Zero, kArm64F32x4DemoteF64x2Zero)           \
-  V(I64x2BitMask, kArm64I64x2BitMask)                           \
-  V(I32x4SConvertF32x4, kArm64I32x4SConvertF32x4)               \
-  V(I32x4UConvertF32x4, kArm64I32x4UConvertF32x4)               \
-  V(I32x4RelaxedTruncF32x4S, kArm64I32x4SConvertF32x4)          \
-  V(I32x4RelaxedTruncF32x4U, kArm64I32x4UConvertF32x4)          \
-  V(I32x4BitMask, kArm64I32x4BitMask)                           \
-  V(I32x4TruncSatF64x2SZero, kArm64I32x4TruncSatF64x2SZero)     \
-  V(I32x4TruncSatF64x2UZero, kArm64I32x4TruncSatF64x2UZero)     \
-  V(I32x4RelaxedTruncF64x2SZero, kArm64I32x4TruncSatF64x2SZero) \
-  V(I32x4RelaxedTruncF64x2UZero, kArm64I32x4TruncSatF64x2UZero) \
-  V(I16x8BitMask, kArm64I16x8BitMask)                           \
-  V(I8x16BitMask, kArm64I8x16BitMask)                           \
-  V(S128Not, kArm64S128Not)                                     \
-  V(V128AnyTrue, kArm64V128AnyTrue)                             \
-  V(I64x2AllTrue, kArm64I64x2AllTrue)                           \
-  V(I32x4AllTrue, kArm64I32x4AllTrue)                           \
-  V(I16x8AllTrue, kArm64I16x8AllTrue)                           \
-  V(I8x16AllTrue, kArm64I8x16AllTrue)
+#if V8_ENABLE_WEBASSEMBLY
+#define SIMD_UNOP_LIST(V)                                                \
+  IF_WASM(V, F64x2ConvertLowI32x4S, kArm64F64x2ConvertLowI32x4S)         \
+  IF_WASM(V, F64x2ConvertLowI32x4U, kArm64F64x2ConvertLowI32x4U)         \
+  IF_WASM(V, F64x2PromoteLowF32x4, kArm64F64x2PromoteLowF32x4)           \
+  IF_WASM(V, F32x4SConvertI32x4, kArm64F32x4SConvertI32x4)               \
+  IF_WASM(V, F32x4UConvertI32x4, kArm64F32x4UConvertI32x4)               \
+  IF_WASM(V, F32x4DemoteF64x2Zero, kArm64F32x4DemoteF64x2Zero)           \
+  IF_WASM(V, I64x2BitMask, kArm64I64x2BitMask)                           \
+  IF_WASM(V, I32x4SConvertF32x4, kArm64I32x4SConvertF32x4)               \
+  IF_WASM(V, I32x4UConvertF32x4, kArm64I32x4UConvertF32x4)               \
+  IF_WASM(V, I32x4RelaxedTruncF32x4S, kArm64I32x4SConvertF32x4)          \
+  IF_WASM(V, I32x4RelaxedTruncF32x4U, kArm64I32x4UConvertF32x4)          \
+  IF_WASM(V, I32x4BitMask, kArm64I32x4BitMask)                           \
+  IF_WASM(V, I32x4TruncSatF64x2SZero, kArm64I32x4TruncSatF64x2SZero)     \
+  IF_WASM(V, I32x4TruncSatF64x2UZero, kArm64I32x4TruncSatF64x2UZero)     \
+  IF_WASM(V, I32x4RelaxedTruncF64x2SZero, kArm64I32x4TruncSatF64x2SZero) \
+  IF_WASM(V, I32x4RelaxedTruncF64x2UZero, kArm64I32x4TruncSatF64x2UZero) \
+  IF_WASM(V, I16x8BitMask, kArm64I16x8BitMask)                           \
+  V(I8x16BitMask, kArm64I8x16BitMask)                                    \
+  IF_WASM(V, S128Not, kArm64S128Not)                                     \
+  IF_WASM(V, V128AnyTrue, kArm64V128AnyTrue)                             \
+  IF_WASM(V, I64x2AllTrue, kArm64I64x2AllTrue)                           \
+  IF_WASM(V, I32x4AllTrue, kArm64I32x4AllTrue)                           \
+  IF_WASM(V, I16x8AllTrue, kArm64I16x8AllTrue)                           \
+  IF_WASM(V, I8x16AllTrue, kArm64I8x16AllTrue)
 
-#define SIMD_UNOP_LANE_SIZE_LIST(V) \
-  V(F64x2Splat, kArm64FSplat, 64)   \
-  V(F64x2Abs, kArm64FAbs, 64)       \
-  V(F64x2Sqrt, kArm64FSqrt, 64)     \
-  V(F64x2Neg, kArm64FNeg, 64)       \
-  V(F32x4Splat, kArm64FSplat, 32)   \
-  V(F32x4Abs, kArm64FAbs, 32)       \
-  V(F32x4Sqrt, kArm64FSqrt, 32)     \
-  V(F32x4Neg, kArm64FNeg, 32)       \
-  V(I64x2Splat, kArm64ISplat, 64)   \
-  V(I64x2Abs, kArm64IAbs, 64)       \
-  V(I64x2Neg, kArm64INeg, 64)       \
-  V(I32x4Splat, kArm64ISplat, 32)   \
-  V(I32x4Abs, kArm64IAbs, 32)       \
-  V(I32x4Neg, kArm64INeg, 32)       \
-  V(I16x8Splat, kArm64ISplat, 16)   \
-  V(I16x8Abs, kArm64IAbs, 16)       \
-  V(I16x8Neg, kArm64INeg, 16)       \
-  V(I8x16Splat, kArm64ISplat, 8)    \
-  V(I8x16Abs, kArm64IAbs, 8)        \
-  V(I8x16Neg, kArm64INeg, 8)
+#define SIMD_UNOP_LANE_SIZE_LIST(V)        \
+  IF_WASM(V, F64x2Splat, kArm64FSplat, 64) \
+  IF_WASM(V, F64x2Abs, kArm64FAbs, 64)     \
+  IF_WASM(V, F64x2Sqrt, kArm64FSqrt, 64)   \
+  IF_WASM(V, F64x2Neg, kArm64FNeg, 64)     \
+  IF_WASM(V, F32x4Splat, kArm64FSplat, 32) \
+  IF_WASM(V, F32x4Abs, kArm64FAbs, 32)     \
+  IF_WASM(V, F32x4Sqrt, kArm64FSqrt, 32)   \
+  IF_WASM(V, F32x4Neg, kArm64FNeg, 32)     \
+  IF_WASM(V, I64x2Splat, kArm64ISplat, 64) \
+  IF_WASM(V, I64x2Abs, kArm64IAbs, 64)     \
+  IF_WASM(V, I64x2Neg, kArm64INeg, 64)     \
+  IF_WASM(V, I32x4Splat, kArm64ISplat, 32) \
+  IF_WASM(V, I32x4Abs, kArm64IAbs, 32)     \
+  IF_WASM(V, I32x4Neg, kArm64INeg, 32)     \
+  IF_WASM(V, I16x8Splat, kArm64ISplat, 16) \
+  IF_WASM(V, I16x8Abs, kArm64IAbs, 16)     \
+  IF_WASM(V, I16x8Neg, kArm64INeg, 16)     \
+  V(I8x16Splat, kArm64ISplat, 8)           \
+  IF_WASM(V, I8x16Abs, kArm64IAbs, 8)      \
+  IF_WASM(V, I8x16Neg, kArm64INeg, 8)
 
 #define SIMD_SHIFT_OP_LIST(V) \
   V(I64x2Shl, 64)             \
@@ -6469,7 +6478,7 @@ SIMD_SHIFT_OP_LIST(SIMD_VISIT_SHIFT_OP)
   void InstructionSelectorT<Adapter>::Visit##Name(node_t node) { \
     VisitRRR(this, instruction, node);                           \
   }
-SIMD_BINOP_LIST(SIMD_VISIT_BINOP)
+IF_WASM(SIMD_BINOP_LIST, SIMD_VISIT_BINOP)
 #undef SIMD_VISIT_BINOP
 #undef SIMD_BINOP_LIST
 
@@ -6478,7 +6487,7 @@ SIMD_BINOP_LIST(SIMD_VISIT_BINOP)
   void InstructionSelectorT<Adapter>::Visit##Name(node_t node) {         \
     VisitRRR(this, instruction | LaneSizeField::encode(LaneSize), node); \
   }
-SIMD_BINOP_LANE_SIZE_LIST(SIMD_VISIT_BINOP_LANE_SIZE)
+IF_WASM(SIMD_BINOP_LANE_SIZE_LIST, SIMD_VISIT_BINOP_LANE_SIZE)
 #undef SIMD_VISIT_BINOP_LANE_SIZE
 #undef SIMD_BINOP_LANE_SIZE_LIST
 
@@ -6517,7 +6526,6 @@ MulWithDupResult TryMatchMulWithDup(Node* node) {
   Node* dup_node = nullptr;
 
   int index = 0;
-#if V8_ENABLE_WEBASSEMBLY
   BinopWithShuffleMatcher m = BinopWithShuffleMatcher(node);
   ShuffleMatcher left = m.left();
   ShuffleMatcher right = m.right();
@@ -6540,7 +6548,6 @@ MulWithDupResult TryMatchMulWithDup(Node* node) {
     dup_node = right.node()->InputAt(index < LANES ? 0 : 1);
     input = left.node();
   }
-#endif  // V8_ENABLE_WEBASSEMBLY
 
   // Canonicalization would get rid of this too.
   index %= LANES;
@@ -6919,7 +6926,6 @@ VISIT_SIMD_QFMOP(F32x4Qfma)
 VISIT_SIMD_QFMOP(F32x4Qfms)
 #undef VISIT_SIMD_QFMOP
 
-#if V8_ENABLE_WEBASSEMBLY
 namespace {
 
 struct ShuffleEntry {
@@ -7088,12 +7094,6 @@ void InstructionSelectorT<TurbofanAdapter>::VisitSetStackPointer(Node* node) {
        &input);
 }
 
-#else
-template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitI8x16Shuffle(
-    typename Adapter::node_t node) {
-  UNREACHABLE();
-}
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 template <typename Adapter>
@@ -7121,6 +7121,7 @@ void InstructionSelectorT<Adapter>::VisitSignExtendWord32ToInt64(node_t node) {
   VisitRR(this, kArm64Sxtw, node);
 }
 
+#if V8_ENABLE_WEBASSEMBLY
 namespace {
 template <typename Adapter>
 void VisitPminOrPmax(InstructionSelectorT<Adapter>* selector, ArchOpcode opcode,
@@ -7235,6 +7236,7 @@ void InstructionSelectorT<Adapter>::VisitI8x16Popcnt(node_t node) {
   code |= LaneSizeField::encode(8);
   VisitRR(this, code, node);
 }
+#endif  // V8_ENABLE_WEBASSEMBLY
 
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::AddOutputToSelectContinuation(
