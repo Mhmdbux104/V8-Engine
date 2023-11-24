@@ -257,8 +257,10 @@ class WithIsolateScopeMixin : public TMixin {
 template <typename TMixin>
 class WithContextMixin : public TMixin {
  public:
-  WithContextMixin()
-      : context_(Context::New(this->v8_isolate())), context_scope_(context_) {}
+  WithContextMixin() : context_(Context::New(this->v8_isolate())) {
+    context_->Enter();
+  }
+  ~WithContextMixin() { context_->Exit(); }
   WithContextMixin(const WithContextMixin&) = delete;
   WithContextMixin& operator=(const WithContextMixin&) = delete;
 
@@ -273,8 +275,7 @@ class WithContextMixin : public TMixin {
   }
 
  private:
-  v8::Local<v8::Context> context_;
-  v8::Context::Scope context_scope_;
+  v8::internal::LocalUnchecked<v8::Context> context_;
 };
 
 using TestWithPlatform =       //

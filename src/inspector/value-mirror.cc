@@ -516,7 +516,7 @@ class PrimitiveValueMirror final : public ValueMirror {
   }
 
  private:
-  v8::Local<v8::Value> m_value;
+  v8::internal::LocalUnchecked<v8::Value> m_value;
   String16 m_type;
   String16 m_subtype;
 };
@@ -599,7 +599,7 @@ class NumberMirror final : public ValueMirror {
     return String16::fromDouble(rawValue);
   }
 
-  v8::Local<v8::Number> m_value;
+  v8::internal::LocalUnchecked<v8::Number> m_value;
 };
 
 class BigIntMirror final : public ValueMirror {
@@ -664,7 +664,7 @@ class BigIntMirror final : public ValueMirror {
   }
 
  private:
-  v8::Local<v8::BigInt> m_value;
+  v8::internal::LocalUnchecked<v8::BigInt> m_value;
 };
 
 class SymbolMirror final : public ValueMirror {
@@ -728,7 +728,7 @@ class SymbolMirror final : public ValueMirror {
   }
 
  private:
-  v8::Local<v8::Symbol> m_symbol;
+  v8::internal::LocalUnchecked<v8::Symbol> m_symbol;
 };
 
 class LocationMirror final : public ValueMirror {
@@ -807,7 +807,7 @@ class LocationMirror final : public ValueMirror {
         m_lineNumber(lineNumber),
         m_columnNumber(columnNumber) {}
 
-  v8::Local<v8::Value> m_value;
+  v8::internal::LocalUnchecked<v8::Value> m_value;
   int m_scriptId;
   int m_lineNumber;
   int m_columnNumber;
@@ -881,7 +881,7 @@ class FunctionMirror final : public ValueMirror {
   }
 
  private:
-  v8::Local<v8::Function> m_value;
+  v8::internal::LocalUnchecked<v8::Function> m_value;
 };
 
 bool isArrayLike(v8::Local<v8::Context> context, v8::Local<v8::Value> value,
@@ -1309,7 +1309,7 @@ class ObjectMirror final : public ValueMirror {
     if (entriesPreview) (*result)->setEntries(std::move(entriesPreview));
   }
 
-  v8::Local<v8::Object> m_value;
+  v8::internal::LocalUnchecked<v8::Object> m_value;
   String16 m_description;
   bool m_hasSubtype;
   String16 m_subtype;
