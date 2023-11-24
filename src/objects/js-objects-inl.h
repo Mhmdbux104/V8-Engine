@@ -16,6 +16,7 @@
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/instance-type-inl.h"
+#include "src/objects/instance-type.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/keys.h"
 #include "src/objects/lookup-inl.h"
@@ -279,7 +280,11 @@ int JSObject::GetHeaderSize(Tagged<Map> map) {
   // falling into the generic switch. This speeds up the internal
   // field operations considerably on average.
   InstanceType instance_type = map->instance_type();
-  return instance_type == JS_OBJECT_TYPE
+
+  return instance_type == JS_OBJECT_TYPE ||
+                 instance_type == JS_SPECIAL_API_OBJECT_TYPE ||
+                 v8::internal::InstanceTypeChecker::IsJSApiObject(
+                     static_cast<v8::internal::InstanceType>(instance_type))
              ? JSObject::kHeaderSize
              : GetHeaderSize(instance_type, map->has_prototype_slot());
 }

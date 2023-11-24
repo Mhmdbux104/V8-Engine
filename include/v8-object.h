@@ -524,6 +524,8 @@ class V8_EXPORT Object : public Value {
   void SetAlignedPointerInInternalField(int index, void* value);
   void SetAlignedPointerInInternalFields(int argc, int indices[],
                                          void* values[]);
+  void SetAlignedPointerInInternalFields(v8::Isolate* isolate, int count,
+                                         void* values[]);
 
   /**
    * HasOwnProperty() is like JavaScript's Object.prototype.hasOwnProperty().

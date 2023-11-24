@@ -6388,6 +6388,22 @@ void v8::Object::SetAlignedPointerInInternalFields(int argc, int indices[],
                                                             values);
 }
 
+void v8::Object::SetAlignedPointerInInternalFields(v8::Isolate* isolate,
+                                                   int count, void* values[]) {
+  auto obj = Utils::OpenDirectHandle(this);
+  i::DisallowGarbageCollection no_gc;
+  auto js_obj = i::JSObject::cast(*obj);
+  CHECK_LE(count, js_obj->GetEmbedderFieldCount());
+  for (int i = 0; i < count; i++) {
+    bool success = i::EmbedderDataSlot(js_obj, i).store_aligned_pointer(
+        reinterpret_cast<i::Isolate*>(isolate), values[i]);
+    USE(success);
+    DCHECK_EQ(values[i], GetAlignedPointerFromInternalField(i));
+  }
+  internal::WriteBarrier::CombinedBarrierFromInternalFields(js_obj, count,
+                                                            values);
+}
+
 // --- E n v i r o n m e n t ---
 
 void v8::V8::InitializePlatform(Platform* platform) {
