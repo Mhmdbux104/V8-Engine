@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9119f6_c3f103e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-24T08:16:29Z",
+      "side": 1,
+      "message": "Thanks Anton for great comments!",
+      "parentUuid": "3217981e_877f5dbf",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f5fb3c4_6ed73023",
@@ -163,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d34a5f_a857f8a2",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-24T08:16:29Z",
+      "side": 1,
+      "message": "It would indeed, but possibly for a followup. In the profile of Speedometer2/3 only the specializations of `unsigned char` appear to be hot, so I decided to optimize them (first).",
+      "parentUuid": "b66a0be1_62483d2c",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15f47581_a512c5f6",
@@ -176,6 +212,24 @@
       "writtenOn": "2023-11-23T15:10:37Z",
       "side": 1,
       "message": "Have you thought about calling this function something different, e.g. SimdMemEqual()? People who are looking at this code might be confused by the fact that it is not an alternative implementation of the standard memcmp().",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1852b8_7f725d92",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-24T08:16:29Z",
+      "side": 1,
+      "message": "That\u0027s a good point.",
+      "parentUuid": "15f47581_a512c5f6",
       "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -197,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bc3b08_a9a78adb",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-24T08:16:29Z",
+      "side": 1,
+      "message": "Nice, I\u0027ll try this in a followup!",
+      "parentUuid": "356cb00c_763fd59d",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2be336db_d0753d09",
@@ -210,6 +282,24 @@
       "writtenOn": "2023-11-23T15:10:37Z",
       "side": 1,
       "message": "You are potentially penalizing all iterations by making them unaligned - have you considered the alternative where you start with i equal to 0, and then you do one final check at lhs/rhs + count - sizeof(uint8x16_t)?",
+      "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697cd7de_fd73ca6d",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-11-24T08:16:29Z",
+      "side": 1,
+      "message": "I actually tried it first in another CL (https://chromium-review.googlesource.com/c/v8/v8/+/5047530/12/src/utils/memcopy.h#b395) and surprisingly that was less improving on M1 that this version.\n\nUnfortunately, the incoming strings are already not 16-byte aligned (likely only 4-byte aligned). I\u0027ll experiment with manually aligning them, but my intuition that this can turn out to be more expensive for short strings.",
+      "parentUuid": "2be336db_d0753d09",
       "revId": "51437705982d22a86d9da3096ef68b121cbe20b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
