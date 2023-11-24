@@ -151,6 +151,30 @@
       },
       "revId": "585ece39d5a30cfa4d55271e25ce3d8d8b31599d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e20b06_f9a29231",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T09:47:04Z",
+      "side": 1,
+      "message": "mhm, on a high level I was thinking of battery mode implying 1 task for now. \n\nI guess that also means we should adjust `task_state_` size? \n\nOr, should we adjust _only_ `task_state_`? Then everything would fall out afaics.",
+      "parentUuid": "81a7b64a_de8acb7c",
+      "range": {
+        "startLine": 544,
+        "startChar": 6,
+        "endLine": 544,
+        "endChar": 11
+      },
+      "revId": "585ece39d5a30cfa4d55271e25ce3d8d8b31599d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
