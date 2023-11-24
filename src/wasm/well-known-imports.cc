@@ -101,6 +101,7 @@ const char* WellKnownImportName(WellKnownImport wki) {
     case WellKnownImport::kStringSubstring:
       return "String.substring";
     case WellKnownImport::kStringToLocaleLowerCaseStringref:
+    case WellKnownImport::kStringToLowerCaseImported:
       return "String.toLocaleLowerCase";
     case WellKnownImport::kStringToLowerCaseStringref:
       return "String.toLowerCase";
