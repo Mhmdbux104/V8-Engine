@@ -16,6 +16,75 @@
       "message": "Hi! could you please take a look?",
       "revId": "a6d0ecd564bb10ab07f81e584e535a772ac051b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9e9d48_b0c51a42",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T10:21:27Z",
+      "side": 1,
+      "message": "This should always return false. The type of the `Value` object is the static \"parser\" type, i.e. the formal type that we use for validation. For imported strings this should always be `ref extern` or `ref null extern`.\n\nI\u0027d assume you want to test for `__ output_graph().Get(value.op).Cast\u003cWasmTypeCastOp\u003e().config.to`.",
+      "range": {
+        "startLine": 1032,
+        "startChar": 27,
+        "endLine": 1032,
+        "endChar": 55
+      },
+      "revId": "a6d0ecd564bb10ab07f81e584e535a772ac051b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f4a7a5_563335eb",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T10:21:27Z",
+      "side": 1,
+      "message": "😊 This seems to be another indication that we don\u0027t run it yet due to the `IsExplicitStringCast` not doing what we want it to do.",
+      "range": {
+        "startLine": 1560,
+        "startChar": 8,
+        "endLine": 1560,
+        "endChar": 40
+      },
+      "revId": "a6d0ecd564bb10ab07f81e584e535a772ac051b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2291b7_27d7c7ca",
+        "filename": "test/message/wasm-recognize-imports.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T10:21:27Z",
+      "side": 1,
+      "message": "`To` or `Of`?",
+      "range": {
+        "startLine": 136,
+        "startChar": 43,
+        "endLine": 136,
+        "endChar": 45
+      },
+      "revId": "a6d0ecd564bb10ab07f81e584e535a772ac051b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
