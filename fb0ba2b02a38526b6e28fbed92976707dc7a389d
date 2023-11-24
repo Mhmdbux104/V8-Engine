@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "576c6c64_a19fa811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T10:18:27Z",
+      "side": 1,
+      "message": "Generally looks good. Can you get a Tq reviewer as well?",
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d9f487_471628b5",
+        "filename": "src/objects/tagged-field-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T10:18:27Z",
+      "side": 1,
+      "message": "Here and below: Can we call `CombinedWriteBarrier(..., SKIP_WRITE_BARRIER)`? If enabled this will invoke a verifier that checks that the skip was indeed safe.",
+      "range": {
+        "startLine": 64,
+        "startChar": 41,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2205a77d_4bf2ab71",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T10:18:27Z",
+      "side": 1,
+      "message": "Here and below: We have our own `memcpy` and friends in `src/utils/` (which coincidentally have just been optimized a bit again). These could (should?) be faster for sizeof(double).",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
