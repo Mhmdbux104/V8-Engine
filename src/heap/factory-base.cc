@@ -102,7 +102,7 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
         *options.bytecode_offsets_or_source_position_table);
   } else {
     code->set_deoptimization_data(
-        FixedArray::cast(*options.bytecode_or_deoptimization_data));
+        TrustedFixedArray::cast(*options.bytecode_or_deoptimization_data));
     code->set_source_position_table(
         *options.bytecode_offsets_or_source_position_table);
   }
@@ -145,6 +145,13 @@ template <typename Impl>
 Handle<FixedArray> FactoryBase<Impl>::NewFixedArray(int length,
                                                     AllocationType allocation) {
   return FixedArray::New(isolate(), length, allocation);
+}
+
+// TODO(saelo): AllocationType should always be kTrusted
+template <typename Impl>
+Handle<TrustedFixedArray> FactoryBase<Impl>::NewTrustedFixedArray(
+    int length, AllocationType allocation) {
+  return TrustedFixedArray::New(isolate(), length, allocation);
 }
 
 template <typename Impl>

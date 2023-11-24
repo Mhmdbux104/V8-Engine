@@ -195,9 +195,9 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
   // TODO(saelo): currently, Code and InterpreterData objects are still outside
   // of trusted space.
   if (!IsFreeSpace(*this)) {
-    CHECK_EQ(IsTrustedObject(*this), IsTrustedSpaceObject(*this) ||
-                                         IsCode(*this) ||
-                                         IsInterpreterData(*this));
+    CHECK_EQ(IsTrustedObject(*this),
+             IsTrustedSpaceObject(*this) || IsCode(*this) ||
+                 IsInterpreterData(*this) || IsTrustedFixedArray(*this));
   }
 
   switch (map(cage_base)->instance_type()) {

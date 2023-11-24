@@ -2635,7 +2635,7 @@ Handle<Code> Factory::NewCodeObjectForEmbeddedBuiltin(Handle<Code> code,
   DCHECK_EQ(code->inlined_bytecode_size(), 0);
   DCHECK_EQ(code->osr_offset(), BytecodeOffset::None());
   DCHECK_EQ(code->raw_deoptimization_data_or_interpreter_data(isolate()),
-            read_only_roots().empty_fixed_array());
+            read_only_roots().empty_trusted_fixed_array());
   // .. because we don't explicitly initialize these flags:
   DCHECK(!code->marked_for_deoptimization());
   DCHECK(!code->can_have_weak_objects());

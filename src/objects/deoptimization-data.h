@@ -123,7 +123,7 @@ class DeoptimizationFrameTranslation::Iterator {
 // the literal array will contain these functions.
 //
 // It can be empty.
-class DeoptimizationData : public FixedArray {
+class DeoptimizationData : public TrustedFixedArray {
  public:
   // Layout description.  Indices in the array.
   static const int kFrameTranslationIndex = 0;
@@ -229,7 +229,7 @@ class DeoptimizationData : public FixedArray {
 
   static int LengthFor(int entry_count) { return IndexForEntry(entry_count); }
 
-  OBJECT_CONSTRUCTORS(DeoptimizationData, FixedArray);
+  OBJECT_CONSTRUCTORS(DeoptimizationData, TrustedFixedArray);
 };
 
 }  // namespace internal
