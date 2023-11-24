@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00688aaf_f7905736",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T10:29:17Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org: PTAL.",
+      "revId": "4d87b00b85bac329748bc33d4bf586175ac1c8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c58454a_3186f69b",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5078,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-24T10:29:17Z",
+      "side": 1,
+      "message": "This was present in Turbofan as well but I ignored it resulting in potentially replacing a 64 bit comparison with zero with a 32 bit comparison leading to wrong behavior.",
+      "range": {
+        "startLine": 5078,
+        "startChar": 29,
+        "endLine": 5078,
+        "endChar": 73
+      },
+      "revId": "4d87b00b85bac329748bc33d4bf586175ac1c8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
