@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae96484_171ea246",
+        "filename": "src/objects/tagged-field-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T10:28:05Z",
+      "side": 1,
+      "message": "Ah right, if it\u0027s not exposed then that\u0027s fine.",
+      "parentUuid": "af8181b7_fac2b558",
+      "range": {
+        "startLine": 64,
+        "startChar": 41,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2205a77d_4bf2ab71",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "this is less of a memcpy that needs optimisation, and more of a C++ idiomatic way of doing an untyped unaligned load/store (cf. bitcast and Read/WriteUnalignedValue). Should I use those helpers to make this clearer?",
       "parentUuid": "2205a77d_4bf2ab71",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "fb0ba2b02a38526b6e28fbed92976707dc7a389d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623e073f_0a21740c",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-24T10:28:05Z",
+      "side": 1,
+      "message": "I am aware that this is the idiomatic way for the unalign store/load. It\u0027s still faster using our own?",
+      "parentUuid": "564f02c3_006e61fb",
       "range": {
         "startLine": 53,
         "startChar": 33,
