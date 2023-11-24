@@ -787,7 +787,13 @@ void SharedFunctionInfo::EnsureBytecodeArrayAvailable(
 void SharedFunctionInfo::EnsureSourcePositionsAvailable(
     Isolate* isolate, Handle<SharedFunctionInfo> shared_info) {
   if (shared_info->CanCollectSourcePosition(isolate)) {
+    Handle<Object> exception;
+    if (isolate->has_pending_exception()) {
+      exception = handle(isolate->pending_exception(), isolate);
+      isolate->clear_pending_exception();
+    }
     Compiler::CollectSourcePositions(isolate, shared_info);
+    if (!exception.is_null()) isolate->set_pending_exception(*exception);
   }
 }
 
