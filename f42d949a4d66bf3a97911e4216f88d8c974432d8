@@ -16,6 +16,24 @@
       "message": "As discussed, I believe this DCHECK is effectively dead since we decompress with the main cage base above, so it\u0027d be too late anyway. I\u0027ve added DCHECKs into set_target_object instead.",
       "revId": "f42d949a4d66bf3a97911e4216f88d8c974432d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb4dc34b_b9f0f67c",
+        "filename": "src/codegen/x64/assembler-x64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-24T14:34:38Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "0e6ceb23_b9b33113",
+      "revId": "f42d949a4d66bf3a97911e4216f88d8c974432d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
