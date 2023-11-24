@@ -22,6 +22,30 @@
       },
       "revId": "f42d949a4d66bf3a97911e4216f88d8c974432d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0e725c_3592c469",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3501,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-24T14:41:19Z",
+      "side": 0,
+      "message": "We have tracking for the x64 sizes: http://go/v8-binary-size\nBut not arm or arm64.",
+      "parentUuid": "ec0c5cf8_b997166a",
+      "range": {
+        "startLine": 3501,
+        "startChar": 4,
+        "endLine": 3501,
+        "endChar": 25
+      },
+      "revId": "f42d949a4d66bf3a97911e4216f88d8c974432d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
