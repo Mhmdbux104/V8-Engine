@@ -33,6 +33,24 @@
       "message": "Thanks for the fixes. Some of them already are addressed by https://chromium-review.googlesource.com/c/v8/v8/+/5052844 and others should be addressed by https://chromium-review.googlesource.com/c/v8/v8/+/5057488.\nWe have https://bugs.chromium.org/p/v8/issues/detail?id\u003d14478 to make sure these errors are noticed in the future.\n\n@clemensb@chromium.org: Can we get your CL landed soon, so we unblock ios-blink as well?",
       "revId": "20029635aad009ceebb762bbef5244fbcc760bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9296f59_ac7d1411",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-24T10:41:34Z",
+      "side": 1,
+      "message": "Yes, let\u0027s please wait for https://crrev.com/c/5057488 to land and for https://crbug.com/v8/14478 to be resolved (to ensure that we don\u0027t break it again). Sorry for the trouble, but hopefully after adding a CQ bot and a CI tree-closer this won\u0027t happen again.",
+      "parentUuid": "28791b30_a7e70227",
+      "revId": "20029635aad009ceebb762bbef5244fbcc760bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
