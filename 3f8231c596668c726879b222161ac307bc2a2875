@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ae199485_e50fd806",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-24T13:21:52Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "7dadaf78_f7250290",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "3f8231c596668c726879b222161ac307bc2a2875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5d24911f_1a89fed0",
         "filename": "src/objects/oddball-inl.h",
         "patchSetId": 6
