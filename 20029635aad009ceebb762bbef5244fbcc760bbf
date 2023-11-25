@@ -104,6 +104,24 @@
       "parentUuid": "d4ed4181_32ab18e2",
       "revId": "20029635aad009ceebb762bbef5244fbcc760bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "918a7894_b3fef61d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322187
+      },
+      "writtenOn": "2023-11-25T13:49:59Z",
+      "side": 1,
+      "message": "Thanks for changes. Build is successful. 🎉 🎉",
+      "parentUuid": "4478a97b_8f7b9487",
+      "revId": "20029635aad009ceebb762bbef5244fbcc760bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
