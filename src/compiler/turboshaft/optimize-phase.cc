@@ -31,4 +31,16 @@ void OptimizePhase::Run(Zone* temp_zone) {
       turboshaft::ValueNumberingReducer>::Run(temp_zone);
 }
 
+void CsaOptimizePhase::Run(Zone* temp_zone) {
+  UnparkedScopeIfNeeded scope(PipelineData::Get().broker(),
+                              v8_flags.turboshaft_trace_reduction);
+  turboshaft::OptimizationPhase<
+      turboshaft::VariableReducer, turboshaft::LateEscapeAnalysisReducer,
+      turboshaft::PretenuringPropagationReducer,
+      turboshaft::MemoryOptimizationReducer,
+      turboshaft::MachineOptimizationReducer,
+      turboshaft::RequiredOptimizationReducer,
+      turboshaft::ValueNumberingReducer>::Run(temp_zone);
+}
+
 }  // namespace v8::internal::compiler::turboshaft
