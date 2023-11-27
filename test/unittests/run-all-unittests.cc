@@ -4,12 +4,16 @@
 
 #include <memory>
 
+#include "absl/flags/parse.h"
+#include "absl/strings/match.h"
+#include "gtest/gtest.h"
 #include "include/cppgc/platform.h"
 #include "include/libplatform/libplatform.h"
 #include "include/v8-initialization.h"
 #include "src/base/compiler-specific.h"
 #include "src/base/page-allocator.h"
 #include "testing/gmock/include/gmock/gmock.h"
+#include "third_party/fuzztest/src/fuzztest/init_fuzztest.h"
 
 #ifdef V8_USE_PERFETTO
 #include "src/tracing/trace-event.h"
@@ -52,5 +56,9 @@ int main(int argc, char** argv) {
   v8::V8::SetFlagsFromCommandLine(&argc, argv, true);
   v8::V8::InitializeExternalStartupData(argv[0]);
   v8::V8::InitializeICUDefaultLocation(argv[0]);
+
+  testing::InitGoogleTest(&argc, argv);
+  absl::ParseCommandLine(argc, argv);
+  fuzztest::InitFuzzTest(&argc, &argv);
   return RUN_ALL_TESTS();
 }
