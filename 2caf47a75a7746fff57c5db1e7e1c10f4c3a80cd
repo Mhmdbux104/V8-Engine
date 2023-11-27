@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "299360d1_ff5171c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-27T17:48:25Z",
+      "side": 1,
+      "message": "This is porting a small bit of missing capability from Turbofan to Turboshaft.\n\nMatthias: PTAL.\n\nManos: FYI.",
+      "revId": "2caf47a75a7746fff57c5db1e7e1c10f4c3a80cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
