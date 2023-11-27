@@ -70,6 +70,24 @@
       "parentUuid": "643b195e_a1655c28",
       "revId": "0a67790972ed92106091be41aae9f17031325e03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2a22ec_fa42eef1",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-27T09:37:40Z",
+      "side": 1,
+      "message": "riiight, thanks! could you add a comment?\n\nAlso, the state machine could be added as a comment on `enum class CachedTieringDecision`.",
+      "parentUuid": "1cd32763_702bdfcb",
+      "revId": "0a67790972ed92106091be41aae9f17031325e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
