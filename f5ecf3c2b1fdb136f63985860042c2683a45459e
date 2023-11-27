@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a29e2e_7bd452aa",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-11-27T09:08:11Z",
+      "side": 0,
+      "message": "`--trace-baseline-batch-compilation` can produce a lot more output than `--trace-baseline` and often one is not interested in seeing when functions are enqueued for a batch (but just when it is compiled).\nWhat about keeping the flag `--trace-baseline-batch-compilation` and weak implying it from `--baseline`, so one can disable it if not needed?",
+      "range": {
+        "startLine": 343,
+        "startChar": 15,
+        "endLine": 343,
+        "endChar": 47
+      },
+      "revId": "f5ecf3c2b1fdb136f63985860042c2683a45459e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
