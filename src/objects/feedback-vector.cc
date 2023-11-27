@@ -5,6 +5,7 @@
 #include "src/objects/feedback-vector.h"
 
 #include "src/base/optional.h"
+#include "src/codegen/compiler.h"
 #include "src/common/globals.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/diagnostics/code-tracer.h"
@@ -207,7 +208,18 @@ Handle<ClosureFeedbackCellArray> ClosureFeedbackCellArray::New(
   std::vector<Handle<FeedbackCell>> cells;
   cells.reserve(length);
   for (int i = 0; i < length; i++) {
-    cells.push_back(isolate->factory()->NewNoClosuresCell(undefined));
+    cells.push_back(isolate->factory()->NewNoClosuresCell(
+        undefined,
+#ifdef V8_ENABLE_LEAPTIERING
+        v8_flags.jitless ? BUILTIN_CODE(isolate, CompileLazy)
+                         : Compiler::CreateTieredDispatchCell(
+                               isolate, handle(isolate->builtins()->code(
+                                                   Builtin::kCompileLazy),
+                                               isolate))
+#else
+        Handle<Code>()
+#endif
+            ));
   }
 
   base::Optional<DisallowGarbageCollection> no_gc;
@@ -239,10 +251,12 @@ Handle<FeedbackVector> FeedbackVector::New(
 
   DCHECK_EQ(vector->shared_function_info(), *shared);
   DCHECK_EQ(vector->tiering_state(), TieringState::kNone);
+#ifndef V8_ENABLE_LEAPTIERING
   DCHECK(!vector->maybe_has_maglev_code());
   DCHECK(!vector->maybe_has_turbofan_code());
-  DCHECK_EQ(vector->invocation_count(), 0);
   DCHECK(vector->maybe_optimized_code()->IsCleared());
+#endif
+  DCHECK_EQ(vector->invocation_count(), 0);
 
   // Ensure we can skip the write barrier
   Handle<Symbol> uninitialized_sentinel = UninitializedSentinel(isolate);
@@ -320,7 +334,14 @@ Handle<FeedbackVector> FeedbackVector::NewForTesting(
   Handle<ClosureFeedbackCellArray> closure_feedback_cell_array =
       ClosureFeedbackCellArray::New(isolate, shared);
   Handle<FeedbackCell> parent_cell = isolate->factory()->NewNoClosuresCell(
-      isolate->factory()->undefined_value());
+      isolate->factory()->undefined_value(),
+#ifdef V8_ENABLE_LEAPTIERING
+      Compiler::CreateTieredDispatchCell(isolate,
+                                         BUILTIN_CODE(isolate, CompileLazy))
+#else
+      Handle<Code>()
+#endif
+  );
 
   IsCompiledScope is_compiled_scope(shared->is_compiled_scope(isolate));
   return FeedbackVector::New(isolate, shared, closure_feedback_cell_array,
@@ -353,6 +374,8 @@ void FeedbackVector::AddToVectorsForProfilingTools(
   list = ArrayList::Add(isolate, list, vector);
   isolate->SetFeedbackVectorsForProfilingTools(*list);
 }
+
+#ifndef V8_ENABLE_LEAPTIERING
 
 void FeedbackVector::SetOptimizedCode(Tagged<Code> code) {
   DCHECK(CodeKindIsOptimizedJSFunction(code->kind()));
@@ -399,6 +422,8 @@ void FeedbackVector::ClearOptimizedCode() {
   set_maybe_has_turbofan_code(false);
 }
 
+#endif
+
 void FeedbackVector::SetOptimizedOsrCode(Isolate* isolate, FeedbackSlot slot,
                                          Tagged<Code> code) {
   DCHECK(CodeKindIsOptimizedJSFunction(code->kind()));
@@ -423,9 +448,11 @@ void FeedbackVector::set_tiering_state(TieringState state) {
 
 void FeedbackVector::reset_flags() {
   set_flags(TieringStateBits::encode(TieringState::kNone) |
+#ifndef V8_ENABLE_LEAPTIERING
             LogNextExecutionBit::encode(false) |
             MaybeHasMaglevCodeBit::encode(false) |
             MaybeHasTurbofanCodeBit::encode(false) |
+#endif
             OsrTieringStateBit::encode(TieringState::kNone) |
             MaybeHasMaglevOsrCodeBit::encode(false) |
             MaybeHasTurbofanOsrCodeBit::encode(false));
@@ -444,6 +471,8 @@ void FeedbackVector::set_osr_tiering_state(TieringState marker) {
   set_flags(state);
 }
 
+#ifndef V8_ENABLE_LEAPTIERING
+
 void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
     Isolate* isolate, Tagged<SharedFunctionInfo> shared, const char* reason) {
   MaybeObject slot = maybe_optimized_code();
@@ -459,6 +488,8 @@ void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
     ClearOptimizedCode();
   }
 }
+
+#endif
 
 bool FeedbackVector::ClearSlots(Isolate* isolate, ClearBehavior behavior) {
   if (!shared_function_info()->HasFeedbackMetadata()) return false;

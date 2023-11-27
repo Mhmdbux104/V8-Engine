@@ -1516,8 +1516,10 @@ void V8FileLogger::FeedbackVectorEvent(Tagged<FeedbackVector> vector,
       << vector->length();
   msg << kNext << reinterpret_cast<void*>(code->InstructionStart(cage_base));
   msg << kNext << vector->tiering_state();
+#ifndef V8_ENABLE_LEAPTIERING
   msg << kNext << vector->maybe_has_maglev_code();
   msg << kNext << vector->maybe_has_turbofan_code();
+#endif
   msg << kNext << vector->invocation_count();
 
 #ifdef OBJECT_PRINT
@@ -2473,6 +2475,10 @@ void ExistingCodeLogger::LogCodeObject(Tagged<AbstractCode> object) {
       break;
     case CodeKind::C_WASM_ENTRY:
       description = "A C to Wasm entry stub";
+      tag = CodeTag::kStub;
+      break;
+    case CodeKind::JMP_TABLE_ENTRY:
+      description = "Jmp table entry";
       tag = CodeTag::kStub;
       break;
   }

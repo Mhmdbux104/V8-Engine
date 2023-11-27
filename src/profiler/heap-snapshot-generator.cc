@@ -133,7 +133,10 @@ class HeapEntryVerifier {
     // are fine to skip.
     for (Tagged<HeapObject> obj : reference_summary_.strong_references()) {
       if (!BasicMemoryChunk::FromHeapObject(obj)->InReadOnlySpace()) {
-        CHECK_NE(checked_objects_.find(obj), checked_objects_.end());
+        if (!IsCode(obj) ||
+            Tagged<Code>::cast(obj)->kind() != CodeKind::JMP_TABLE_ENTRY) {
+          CHECK_NE(checked_objects_.find(obj), checked_objects_.end());
+        }
       }
     }
     for (Tagged<HeapObject> obj : reference_summary_.weak_references()) {
@@ -1906,12 +1909,14 @@ void V8HeapExplorer::ExtractScopeInfoReferences(HeapEntry* entry,
 
 void V8HeapExplorer::ExtractFeedbackVectorReferences(
     HeapEntry* entry, Tagged<FeedbackVector> feedback_vector) {
+#ifndef V8_ENABLE_LEAPTIERING
   MaybeObject code = feedback_vector->maybe_optimized_code();
   Tagged<HeapObject> code_heap_object;
   if (code.GetHeapObjectIfWeak(&code_heap_object)) {
     SetWeakReference(entry, "optimized code", code_heap_object,
                      FeedbackVector::kMaybeOptimizedCodeOffset);
   }
+#endif
   for (int i = 0; i < feedback_vector->length(); ++i) {
     MaybeObject maybe_entry = *(feedback_vector->slots_start() + i);
     Tagged<HeapObject> entry;

@@ -23,7 +23,10 @@ namespace {
 void LogExecution(Isolate* isolate, Handle<JSFunction> function) {
   DCHECK(v8_flags.log_function_events);
   if (!function->has_feedback_vector()) return;
+    // TODO(olivf): Check callers if they agree with this change.
+#ifndef V8_ENABLE_LEAPTIERING_BOOL
   if (!function->feedback_vector()->log_next_execution()) return;
+#endif
   Handle<SharedFunctionInfo> sfi(function->shared(), isolate);
   Handle<String> name = SharedFunctionInfo::DebugName(isolate, sfi);
   DisallowGarbageCollection no_gc;
@@ -38,7 +41,9 @@ void LogExecution(Isolate* isolate, Handle<JSFunction> function) {
   LOG(isolate, FunctionEvent(
                    event_name.c_str(), Script::cast(raw_sfi->script())->id(), 0,
                    raw_sfi->StartPosition(), raw_sfi->EndPosition(), *name));
+#ifndef V8_ENABLE_LEAPTIERING_BOOL
   function->feedback_vector()->set_log_next_execution(false);
+#endif
 }
 }  // namespace
 
@@ -65,10 +70,58 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
                          &is_compiled_scope)) {
     return ReadOnlyRoots(isolate).exception();
   }
+#ifndef V8_ENABLE_LEAPTIERING
   if (V8_UNLIKELY(v8_flags.log_function_events)) {
     LogExecution(isolate, function);
   }
+#endif
   DCHECK(function->is_compiled(isolate));
+  return function->code(isolate);
+}
+
+RUNTIME_FUNCTION(Runtime_LeapTierUp) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  StackLimitCheck check(isolate);
+  if (V8_UNLIKELY(
+          check.JsHasOverflowed(kStackSpaceRequiredForCompilation * KB))) {
+    return isolate->StackOverflow();
+  }
+
+  Handle<SharedFunctionInfo> sfi(function->shared(), isolate);
+#ifdef DEBUG
+  if (v8_flags.trace_lazy && sfi->is_compiled()) {
+    PrintF("[unoptimized: %s]\n", function->DebugNameCStr().get());
+  }
+#endif
+  if (!sfi->is_compiled()) {
+    IsCompiledScope is_compiled_scope;
+    if (!Compiler::Compile(isolate, function, Compiler::KEEP_EXCEPTION,
+                           &is_compiled_scope)) {
+      return ReadOnlyRoots(isolate).exception();
+    }
+  }
+  DCHECK(function->is_compiled(isolate));
+
+  CodeKind requested = IsRequestTurbofan(function->tiering_state())
+                           ? CodeKind::TURBOFAN
+                           : CodeKind::MAGLEV;
+  if (!v8_flags.concurrent_recompilation ||
+      IsRequestSynchronous(function->tiering_state())) {
+    Compiler::CompileOptimized(isolate, function, ConcurrencyMode::kSynchronous,
+                               requested);
+  } else {
+    Compiler::CompileOptimized(isolate, function, ConcurrencyMode::kConcurrent,
+                               requested);
+  }
+#ifdef V8_ENABLE_LEAPTIERING
+  if (function->tiering_state() == TieringState::kNone ||
+      function->tiering_state() == TieringState::kInProgress) {
+    function->ResetTierupDispatchCellTarget();
+  }
+#endif
+
   return function->code(isolate);
 }
 
@@ -86,8 +139,9 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
   {
     DisallowGarbageCollection no_gc;
     Tagged<Code> baseline_code = sfi->baseline_code(kAcquireLoad);
-    function->set_code(baseline_code);
-    if V8_LIKELY (!v8_flags.log_function_events) return baseline_code;
+    function->UpdateCode(isolate, baseline_code);
+    if V8_LIKELY (V8_ENABLE_LEAPTIERING_BOOL || !v8_flags.log_function_events)
+      return baseline_code;
   }
   DCHECK(v8_flags.log_function_events);
   LogExecution(isolate, function);
@@ -151,11 +205,17 @@ RUNTIME_FUNCTION(Runtime_FunctionLogNextExecution) {
   DCHECK_EQ(1, args.length());
   Handle<JSFunction> js_function = args.at<JSFunction>(0);
   DCHECK(v8_flags.log_function_events);
+#ifdef V8_ENABLE_LEAPTIERING
+  js_function->ResetTierupDispatchCellTarget();
+#endif
   LogExecution(isolate, js_function);
   return js_function->code(isolate);
 }
 
 RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
+#ifdef V8_ENABLE_LEAPTIERING
+  UNREACHABLE();
+#else
   SealHandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Handle<JSFunction> function = args.at<JSFunction>(0);
@@ -165,6 +225,7 @@ RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
   function->feedback_vector()->EvictOptimizedCodeMarkedForDeoptimization(
       isolate, function->shared(), "Runtime_HealOptimizedCodeSlot");
   return function->code(isolate);
+#endif
 }
 
 // The enum values need to match "AsmJsInstantiateResult" in
@@ -212,7 +273,7 @@ RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
   shared->set_is_asm_wasm_broken(true);
 #endif
   DCHECK_EQ(function->code(isolate), *BUILTIN_CODE(isolate, InstantiateAsmJs));
-  function->set_code(*BUILTIN_CODE(isolate, CompileLazy));
+  function->UpdateCode(isolate, *BUILTIN_CODE(isolate, CompileLazy));
   DCHECK(!isolate->has_pending_exception());
   return Smi::zero();
 }
@@ -466,9 +527,11 @@ Tagged<Object> CompileOptimizedOSR(Isolate* isolate,
     // 1) we've started a concurrent compilation job - everything is fine.
     // 2) synchronous compilation failed for some reason.
 
+#ifndef V8_ENABLE_LEAPTIERING
     if (!function->HasAttachedOptimizedCode(isolate)) {
-      function->set_code(function->shared()->GetCode(isolate));
+      function->UpdateCode(isolate, function->shared()->GetCode(isolate));
     }
+#endif
 
     return Smi::zero();
   }

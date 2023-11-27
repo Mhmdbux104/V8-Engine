@@ -827,6 +827,7 @@ StackFrame::Type StackFrameIterator::ComputeStackFrameType(
     case CodeKind::FOR_TESTING:
     case CodeKind::REGEXP:
     case CodeKind::INTERPRETED_FUNCTION:
+    case CodeKind::JMP_TABLE_ENTRY:
       // Fall back to the marker.
       break;
   }

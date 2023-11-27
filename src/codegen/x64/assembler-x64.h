@@ -545,6 +545,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
       Address pc, Address target,
       RelocInfo::Mode mode = RelocInfo::INTERNAL_REFERENCE);
 
+  inline static bool is_relative_code_target(Address pc);
+  inline Handle<Code> code_target_object_handle_maybe_absolute_at(Address pc);
   inline Handle<Code> code_target_object_handle_at(Address pc);
   inline Handle<HeapObject> compressed_embedded_object_handle_at(Address pc);
 
@@ -914,6 +916,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Jump short or near relative.
   // Use a 32-bit signed displacement.
   // Unconditional jump to L
+  static constexpr uint8_t kRelativeJmpPrefix = 0xe9;
   void jmp(Label* L, Label::Distance distance = Label::kFar);
   void jmp(Handle<Code> target, RelocInfo::Mode rmode);
 

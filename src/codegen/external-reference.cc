@@ -807,6 +807,28 @@ ExternalReference::address_of_enable_experimental_regexp_engine() {
   return ExternalReference(&v8_flags.enable_experimental_regexp_engine);
 }
 
+ExternalReference
+ExternalReference::address_of_patch_js_function_dispatch_cell_target() {
+  return ExternalReference(
+#ifdef V8_ENABLE_LEAPTIERING
+      reinterpret_cast<void*>(&Code::PatchJSFunctionDispatchCellTarget)
+#else
+      nullptr
+#endif
+  );
+}
+
+ExternalReference
+ExternalReference::address_of_ensure_not_context_specialized() {
+  return ExternalReference(
+#ifdef V8_ENABLE_LEAPTIERING
+      reinterpret_cast<void*>(&FeedbackCell::EnsureNotContextSpecialized)
+#else
+      nullptr
+#endif
+  );
+}
+
 namespace {
 
 static uintptr_t BaselinePCForBytecodeOffset(Address raw_code_obj,

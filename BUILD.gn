@@ -426,6 +426,9 @@ declare_args() {
   # Whether custom embedder snapshots may extend (= allocate new objects in)
   # ReadOnlySpace.
   v8_enable_extensible_ro_snapshot = true
+
+  # The final frontier. Tiering through centralized dispatch.
+  v8_enable_leaptiering = true
 }
 
 # Derived defaults.
@@ -1230,6 +1233,9 @@ config("features") {
   }
   if (v8_enable_local_off_stack_check) {
     defines += [ "V8_ENABLE_LOCAL_OFF_STACK_CHECK" ]
+  }
+  if (v8_enable_leaptiering) {
+    defines += [ "V8_ENABLE_LEAPTIERING" ]
   }
 }
 
