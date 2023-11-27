@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75231cf_c4e3c283",
+        "filename": "include/v8-context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2023-11-27T21:45:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a8738d94_1bf62da4",
+      "range": {
+        "startLine": 332,
+        "startChar": 5,
+        "endLine": 332,
+        "endChar": 12
+      },
+      "revId": "b8d4cdebc0b8fc083472f1851ea6daf3d8bf771f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01e6574b_ba68fba3",
@@ -109,6 +133,30 @@
       "side": 0,
       "message": "Ups, yes, please (partially) revert the mentioned CL and do the proper 2-step deprecation.\nI know it\u0027s cumbersome :( but especially for node this helps with migration and gives them a little bit of a heads up.",
       "parentUuid": "2a2bef6a_09232550",
+      "range": {
+        "startLine": 453,
+        "startChar": 8,
+        "endLine": 453,
+        "endChar": 22
+      },
+      "revId": "b8d4cdebc0b8fc083472f1851ea6daf3d8bf771f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5794c9b4_7bd2c85d",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2023-11-27T21:45:19Z",
+      "side": 0,
+      "message": "Sounds good. This patch is now a partial revert of the mentioned CL + deprecation annotation.",
+      "parentUuid": "10168fff_b7e93b9e",
       "range": {
         "startLine": 453,
         "startChar": 8,
