@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78fdca6f_a9f467b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-27T16:08:50Z",
+      "side": 1,
+      "message": "Could you take a look please?",
+      "revId": "c3e72d5129176a23cc4eef30f7449c5ee30579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89c3176_e6c01ea1",
+        "filename": "test/mjsunit/wasm/recognize-imports.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-27T16:08:50Z",
+      "side": 1,
+      "message": "We test `toLowerCase` above, but not in a separate function. So I added a separate test to make it more visible, as I almost thought we don\u0027t have a test for the basic `toLowerCase` functionality.",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "c3e72d5129176a23cc4eef30f7449c5ee30579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4eac2d_f492984f",
+        "filename": "test/mjsunit/wasm/recognize-imports.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-27T16:08:50Z",
+      "side": 1,
+      "message": "Here I added the refString version inside the existing function, because it already tests both double2string and string2double",
+      "range": {
+        "startLine": 137,
+        "startChar": 10,
+        "endLine": 137,
+        "endChar": 28
+      },
+      "revId": "c3e72d5129176a23cc4eef30f7449c5ee30579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
