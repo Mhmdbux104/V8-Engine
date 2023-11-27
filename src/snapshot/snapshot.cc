@@ -837,21 +837,25 @@ v8::StartupData WarmUpSnapshotDataBlobInternal(
       v8::SnapshotCreator::FunctionCodeHandling::kKeep);
 }
 
-SnapshotCreatorImpl::SnapshotCreatorImpl(
-    Isolate* isolate, const intptr_t* api_external_references,
-    const StartupData* existing_blob, bool owns_isolate)
-    : owns_isolate_(owns_isolate),
-      isolate_(isolate == nullptr ? Isolate::New() : isolate),
-      array_buffer_allocator_(ArrayBuffer::Allocator::NewDefaultAllocator()) {
-  DCHECK_NOT_NULL(isolate_);
+void SnapshotCreatorImpl::InitializeFrom(
+    const v8::Isolate::CreateParams& params) {
+  if (auto allocator = params.array_buffer_allocator_shared) {
+    CHECK(params.array_buffer_allocator == nullptr ||
+          params.array_buffer_allocator == allocator.get());
+    isolate_->set_array_buffer_allocator(allocator.get());
+    isolate_->set_array_buffer_allocator_shared(std::move(allocator));
+  } else {
+    CHECK_NOT_NULL(params.array_buffer_allocator);
+    isolate_->set_array_buffer_allocator(params.array_buffer_allocator);
+  }
+  isolate_->set_api_external_references(params.external_references);
+  isolate_->heap()->ConfigureHeap(params.constraints, params.cpp_heap);
 
-  isolate_->set_array_buffer_allocator(array_buffer_allocator_);
-  isolate_->set_api_external_references(api_external_references);
   isolate_->enable_serializer();
   isolate_->Enter();
 
-  const StartupData* blob = existing_blob != nullptr
-                                ? existing_blob
+  const StartupData* blob = params.snapshot_blob
+                                ? params.snapshot_blob
                                 : Snapshot::DefaultSnapshotBlob();
   if (blob != nullptr && blob->raw_size > 0) {
     isolate_->set_snapshot_blob(blob);
@@ -870,6 +874,32 @@ SnapshotCreatorImpl::SnapshotCreatorImpl(
   DCHECK_EQ(contexts_.size(), kDefaultContextIndex + 1);
 }
 
+SnapshotCreatorImpl::SnapshotCreatorImpl(
+    Isolate* isolate, const intptr_t* api_external_references,
+    const StartupData* existing_blob, bool owns_isolate)
+    : owns_isolate_(owns_isolate),
+      isolate_(isolate == nullptr ? Isolate::New() : isolate),
+      default_array_buffer_allocator_(
+          ArrayBuffer::Allocator::NewDefaultAllocator()) {
+  DCHECK_NOT_NULL(isolate_);
+
+  v8::Isolate::CreateParams params;
+  params.array_buffer_allocator = default_array_buffer_allocator_.get();
+  params.external_references = api_external_references;
+  params.snapshot_blob = existing_blob;
+
+  InitializeFrom(params);
+}
+
+SnapshotCreatorImpl::SnapshotCreatorImpl(
+    Isolate* isolate, const v8::Isolate::CreateParams& params)
+    : owns_isolate_(true),
+      isolate_(isolate == nullptr ? Isolate::New() : isolate) {
+  DCHECK_NOT_NULL(isolate_);
+
+  InitializeFrom(params);
+}
+
 SnapshotCreatorImpl::~SnapshotCreatorImpl() {
   if (isolate_->heap()->read_only_space()->writable()) {
     // Finalize the RO heap in order to leave the Isolate in a consistent state.
@@ -883,7 +913,6 @@ SnapshotCreatorImpl::~SnapshotCreatorImpl() {
   }
   isolate_->Exit();
   if (owns_isolate_) Isolate::Delete(isolate_);
-  delete array_buffer_allocator_;
 }
 
 void SnapshotCreatorImpl::SetDefaultContext(
