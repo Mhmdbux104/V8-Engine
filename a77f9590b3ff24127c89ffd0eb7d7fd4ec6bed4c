@@ -16,6 +16,24 @@
       "message": "This can cause DCHECKS for `StringPrepareForGetCodeUnit` `Get(replacement)` may return a Tuple of projections and a tuple has an empty `outputs_rep()` so `outputs_rep()[0]` is an out of bounds access.",
       "revId": "a77f9590b3ff24127c89ffd0eb7d7fd4ec6bed4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63b74cf_f461bb57",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-11-27T14:53:28Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "75ef153b_6735bb9a",
+      "revId": "a77f9590b3ff24127c89ffd0eb7d7fd4ec6bed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
