@@ -39,6 +39,30 @@
       },
       "revId": "128cde94b4abf8f69017ae234bf7d36a64c8d520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fbbaa7_fc3880fb",
+        "filename": "src/wasm/well-known-imports.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-27T09:39:21Z",
+      "side": 1,
+      "message": "Oh yes, I misread it, thank you. \n\nI wanted to add a `CheckStackTrace()` to the test case to compare this inlined version with the regular one, but I could not think of a case where it could fail and print out this error message. This is because we expect that the argument is a proper string (otherwise `RuntimeError:illegal_cast`).\n\nThe same applies for `kStringIndexOfImported`.",
+      "parentUuid": "2472832d_dc15700d",
+      "range": {
+        "startLine": 105,
+        "startChar": 21,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "128cde94b4abf8f69017ae234bf7d36a64c8d520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
