@@ -16,6 +16,23 @@
       "message": "Thibaud, you added these two pushes in https://crrev.com/c/4871917.\nCan you please add a little comment saying what these slots are?\n\n+Nico for owner\u0027s review. Note that this is a speculative fix because I couldn\u0027t figure out which slots we are zero-initializing here.",
       "revId": "6f1418bed31938ee09d7bc20b66688cc5758229a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2b5c50_19ea1498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-11-27T11:57:06Z",
+      "side": 1,
+      "message": "Moving myself to cc since I don\u0027t have much to contribute to the review.\nThanks for investigating and fixing Clemens!",
+      "revId": "6f1418bed31938ee09d7bc20b66688cc5758229a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
