@@ -6,6 +6,7 @@
 
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/turboshaft/branch-condition-duplication-reducer.h"
+#include "src/compiler/turboshaft/copy-phase.h"
 #include "src/compiler/turboshaft/dead-code-elimination-reducer.h"
 #include "src/compiler/turboshaft/stack-check-reducer.h"
 
@@ -18,7 +19,7 @@ namespace v8::internal::compiler::turboshaft {
 void DeadCodeEliminationPhase::Run(Zone* temp_zone) {
   UnparkedScopeIfNeeded scope(PipelineData::Get().broker(), DEBUG_BOOL);
 
-  turboshaft::OptimizationPhase<
+  turboshaft::CopyPhase<
       turboshaft::DeadCodeEliminationReducer, turboshaft::StackCheckReducer,
 #if V8_ENABLE_WEBASSEMBLY
       turboshaft::WasmJSLoweringReducer,
