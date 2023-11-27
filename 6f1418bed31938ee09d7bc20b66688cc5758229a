@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7def9ecb_79d66a9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-27T11:54:16Z",
+      "side": 1,
+      "message": "Thibaud, you added these two pushes in https://crrev.com/c/4871917.\nCan you please add a little comment saying what these slots are?\n\n+Nico for owner\u0027s review. Note that this is a speculative fix because I couldn\u0027t figure out which slots we are zero-initializing here.",
+      "revId": "6f1418bed31938ee09d7bc20b66688cc5758229a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
