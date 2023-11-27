@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "579344c34c2a4d8c56bc5c3c85ab54feb0a9832b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504b4039_bc3ba9d6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5688,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-11-27T13:27:16Z",
+      "side": 1,
+      "message": "Don\u0027t you need the var_index as well?",
+      "range": {
+        "startLine": 5688,
+        "startChar": 65,
+        "endLine": 5688,
+        "endChar": 75
+      },
+      "revId": "579344c34c2a4d8c56bc5c3c85ab54feb0a9832b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
