@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acb2406_76516548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-27T18:53:14Z",
+      "side": 1,
+      "message": "Nico: as discussed, PTAL. I tried to strike a balance between making this new scope reusable and not over-engineering it; happy to shift that balance in either direction if you have preferences.\n\nDarius: FYI.",
+      "revId": "30400edce7f695ed21009feb8c58f93e09e5af5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
