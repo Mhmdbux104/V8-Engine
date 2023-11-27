@@ -15,6 +15,12 @@ struct OptimizePhase {
   void Run(Zone* temp_zone);
 };
 
+struct CsaOptimizePhase {
+  DECL_TURBOSHAFT_PHASE_CONSTANTS(CsaOptimize)
+
+  void Run(Zone* temp_zone);
+};
+
 }  // namespace v8::internal::compiler::turboshaft
 
 #endif  // V8_COMPILER_TURBOSHAFT_OPTIMIZE_PHASE_H_
