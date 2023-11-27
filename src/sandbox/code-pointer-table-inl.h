@@ -36,13 +36,13 @@ Address CodePointerTableEntry::GetCodeObject() const {
   DCHECK(!IsFreelistEntry());
   // We reuse the heap object tag bit as marking bit, so we need to explicitly
   // set it here when accessing the pointer.
-  return code_.load(std::memory_order_relaxed) | kMarkingBit;
+  return code_.load(std::memory_order_acquire) | kMarkingBit;
 }
 
 void CodePointerTableEntry::SetCodeObject(Address value) {
   DCHECK_EQ(value & kMarkingBit, kMarkingBit);
   DCHECK(!IsFreelistEntry());
-  code_.store(value, std::memory_order_relaxed);
+  code_.store(value, std::memory_order_release);
 }
 
 void CodePointerTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {

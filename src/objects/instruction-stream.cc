@@ -17,6 +17,16 @@ void InstructionStream::Relocate(WritableJitAllocation& jit_allocation,
                                  intptr_t delta) {
   Tagged<Code> code;
   if (!TryGetCodeUnchecked(&code, kAcquireLoad)) return;
+
+  // We need a fence here to synchronize with the code that relocates our
+  // associated Code object. In particular, when the sandbox is enabled, we
+  // reference the Code object through its code pointer table entry, so the
+  // store of the Code object's new address into that table becomes a
+  // publishing operation. TODO(saelo): we can drop this fence again once we
+  // reference our Code object in a different way, in which case we'd access
+  // the old Code object here during compacting GC, which is fine.
+  //std::atomic_thread_fence(std::memory_order_acquire);
+
   // This is called during evacuation and code.instruction_stream() will point
   // to the old object. So pass *this directly to the RelocIterator.
   for (WritableRelocIterator it(jit_allocation, *this,
@@ -25,6 +35,7 @@ void InstructionStream::Relocate(WritableJitAllocation& jit_allocation,
        !it.done(); it.next()) {
     it.rinfo()->apply(delta);
   }
+  //std::atomic_thread_fence(std::memory_order_acquire);
   FlushInstructionCache(instruction_start(), code->instruction_size());
 }
 

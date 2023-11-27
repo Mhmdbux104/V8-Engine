@@ -1320,6 +1320,17 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     IndirectPointerHandle handle = slot.Relaxed_LoadHandle();
     DCHECK_NE(handle, kNullIndirectPointerHandle);
 
+    // This fence is currently required because of the way we relocate
+    // InstructionStream objects during compacting GC. Basically, it can happen
+    // that one background thread relocates a Code object and then executes
+    // this thread, while another thread relocates an InstructionStream object
+    // for which it needs to access the associated Code object (see
+    // InstructionStream::Relocate). As such, this code here becomes a
+    // "publishing" operation and so must be correctly ordered.
+    // TODO(saelo): once InstructionStream objects use a different type of
+    // reference to their Code object, this fence is no longer required.
+    //std::atomic_thread_fence(std::memory_order_release);
+
     if (slot.tag() == kCodeIndirectPointerTag) {
       DCHECK(IsCode(host));
       GetProcessWideCodePointerTable()->SetCodeObject(handle, host.ptr());
