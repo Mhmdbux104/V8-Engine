@@ -52,6 +52,24 @@
       "parentUuid": "fa79717c_c65974a8",
       "revId": "0a67790972ed92106091be41aae9f17031325e03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd32763_702bdfcb",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-27T09:34:11Z",
+      "side": 1,
+      "message": "Thanks for your reminding! I\u0027ll keep the \"unresolved\" state if there are still open questions.\nAbout not checking the budget of the actual function itself in the turbofan case, please have a look at modified state machine.\n```\nkPending  ---[maglev compile \u0026\u0026 ic was stable early]--\u003e  kEarlyMaglev  ---[turbofan compile] ---\u003e kEearlyTurbofan\n      |                                                   |                                          |\n      |                                       [ic change or deopt]                           [ic change or deopt]\n      |                                                   |                                          |\n       `---[ic was not stable early]---\u003e kNormal \u003c--------+------------------------------------------/\n```\nkEarlyMaglev (not changing to kNormal indicates no new ic change) is pre-condition of kEarlyTurbofan, budget was checked before kEarlyMaglev, no need to check budget again.",
+      "parentUuid": "643b195e_a1655c28",
+      "revId": "0a67790972ed92106091be41aae9f17031325e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
