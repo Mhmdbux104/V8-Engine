@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b18054e_55ccd23a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-27T08:44:39Z",
+      "side": 1,
+      "message": "A few comments\n\nI hope we have good test coverage for all those things ... ut\u0027s really hard to verify all this logic manually",
+      "revId": "7eb6fe7440b8c96e560d5a1587421343d216d0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5955a71_2b0383ba",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6823,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-27T08:44:39Z",
+      "side": 1,
+      "message": "What if both inputs match `OpmaskT`, then the inputs will be swapped still. Is that what we want?\n\nAre all `SimdBinopOp::Kind`s commutative? Should we introduce a predicate on the op and check it here (similar to `WordBinopOp::IsCommutative`)?",
+      "range": {
+        "startLine": 6821,
+        "startChar": 4,
+        "endLine": 6823,
+        "endChar": 18
+      },
+      "revId": "7eb6fe7440b8c96e560d5a1587421343d216d0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977bc7d1_a3348464",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6889,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-27T08:44:39Z",
+      "side": 1,
+      "message": "nit: This is only used by Turbofan? Maybe also specialize it on `TurbofanAdapter` to make it clear that there is a separate specialization for turboshaft.",
+      "range": {
+        "startLine": 6889,
+        "startChar": 5,
+        "endLine": 6889,
+        "endChar": 16
+      },
+      "revId": "7eb6fe7440b8c96e560d5a1587421343d216d0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da612a11_423f13f5",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6918,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-27T08:44:39Z",
+      "side": 1,
+      "message": "nit: Same here",
+      "range": {
+        "startLine": 6918,
+        "startChar": 5,
+        "endLine": 6918,
+        "endChar": 14
+      },
+      "revId": "7eb6fe7440b8c96e560d5a1587421343d216d0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb5ba14_b5f4f54c",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6970,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-27T08:44:39Z",
+      "side": 1,
+      "message": "Hell yeah, those masks are flexible!",
+      "range": {
+        "startLine": 6970,
+        "startChar": 2,
+        "endLine": 6970,
+        "endChar": 53
+      },
+      "revId": "7eb6fe7440b8c96e560d5a1587421343d216d0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa862257_57e01a7c",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7006,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-27T08:44:39Z",
+      "side": 1,
+      "message": "nit: I see that the Turbofan implementation looks the same, but I think this would be more readable if we write this as\n```\nif(ShraHelper\u003cOpmask::kSimd128I64x2ShrS\u003e(...)) {\n  return;\n}\nif(ShraHelper\u003cOpmask::kSimd128I64xShrU\u003e(...)) {\n  return;\n}\nVisitRRR(....);\n```\nWdyt?",
+      "range": {
+        "startLine": 7001,
+        "startChar": 2,
+        "endLine": 7006,
+        "endChar": 3
+      },
+      "revId": "7eb6fe7440b8c96e560d5a1587421343d216d0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6574a1c_740645a5",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7034,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-27T08:44:39Z",
+      "side": 1,
+      "message": "nit: This is Turbofan only?",
+      "range": {
+        "startLine": 7034,
+        "startChar": 28,
+        "endLine": 7034,
+        "endChar": 35
+      },
+      "revId": "7eb6fe7440b8c96e560d5a1587421343d216d0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
