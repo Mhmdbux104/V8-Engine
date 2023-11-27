@@ -50,6 +50,24 @@
       "message": "I don\u0027t think this is right. We\u0027ll run representation selection afterwards, checks might disappear and the range may change. We\u0027d need to update the node after representation selection; or make sure it can\u0027t be updated. Mixing a special case for add in the middle of build-binop isn\u0027t the best layering...",
       "revId": "cda67dbbfa5eb4ab514575038af386f5537075b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220448b4_9ee4b76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2023-11-27T01:36:20Z",
+      "side": 1,
+      "message": "Thanks for looking at this! Do you mean that the current patch is not right, or is the further optimization idea wrong? For current patch, it doesn\u0027t change representation of built nodes, just remove an overflow check.\nAnd should we do the optimization after the Phi untagging phase, maybe in a new, separate phase?",
+      "parentUuid": "c7a26039_8a4dea9d",
+      "revId": "cda67dbbfa5eb4ab514575038af386f5537075b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
