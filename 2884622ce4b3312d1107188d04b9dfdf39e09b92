@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "2884622ce4b3312d1107188d04b9dfdf39e09b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28dc01a9_f8e59f5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-11-27T09:03:13Z",
+      "side": 1,
+      "message": "Changing reviewer. Maybe Leszek is busy.\nCan you have a look Patrick, since you wrote the batch compiler?",
+      "revId": "2884622ce4b3312d1107188d04b9dfdf39e09b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
