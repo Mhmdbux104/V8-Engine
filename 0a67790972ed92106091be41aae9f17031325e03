@@ -34,6 +34,24 @@
       "parentUuid": "b78455fb_1f05a8bb",
       "revId": "0a67790972ed92106091be41aae9f17031325e03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643b195e_a1655c28",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-27T08:08:50Z",
+      "side": 1,
+      "message": "Sorry if this was not clear.\n\nWhat I was trying to say is that it looks to me like in the turbofan case we are now checking the budget of all inlinees, but not for the actual function itself.\n\nI.e. in maglev we have:\n```\n    if (...\n          // [The following line is missing in the turbofan case]\n          ShouldCompileEarly(\n              function-\u003efeedback_vector()-\u003einvocation_count_before_stable())) {\n        ...\n        for (; i \u003c size; i++) {\n          if (!ShouldCompileEarly(\n                  inlined_functions[i].invocation_count_before_stable)) {\n            break;\n          }\n        }\n```\n\nBut in the turbofan case we only check the inlinees. But maybe I am actually missing it somewhere?\n\nPS: could you try to keep the comments in the \"unresolved\" state if there are still open questions. That helps me find threads where you would want more input from me.",
+      "parentUuid": "fa79717c_c65974a8",
+      "revId": "0a67790972ed92106091be41aae9f17031325e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
