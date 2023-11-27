@@ -16,6 +16,24 @@
       "message": "Hello!\n\nI am doing a license review/review of credits for Chromium. \n\nDoes this third party dependency get shipped only with standalone V8 or does it get shipped with Chromium as well? If it\u0027s shipped with Chromium would it cause any issues if this was renamed to README.chromium so it was included in `about::credits`? \n\nThanks!",
       "revId": "f80bfeaf0792652bfbc1f174d5a7b8ab8bc0cbbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff23378_a3fe34f1",
+        "filename": "third_party/wasm-api/README.v8",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-27T12:03:09Z",
+      "side": 1,
+      "message": "`third_party/wasm-api/*` is *not* shipped with Chromium.\n\n(We don\u0027t ship any \"standalone V8\" builds. This API is shipped with certain other products that include V8 as a library, specifically in its \"wee8\" configuration.)",
+      "parentUuid": "3c4b7ca2_bd3e0bc1",
+      "revId": "f80bfeaf0792652bfbc1f174d5a7b8ab8bc0cbbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
