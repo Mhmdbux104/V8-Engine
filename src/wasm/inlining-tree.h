@@ -160,6 +160,16 @@ void InliningTree::FullyExpand(const size_t initial_graph_size) {
       }
       continue;
     }
+
+    int min_count_for_inlining = top->wire_byte_size_ / 2;
+    if (top != this && top->wire_byte_size_ >= 12 &&
+        (top->call_count_ < min_count_for_inlining)) {
+      if (v8_flags.trace_wasm_inlining) {
+        PrintF("not called often enough]\n");
+      }
+      continue;
+    }
+
     if (!top->SmallEnoughToInline(initial_graph_size,
                                   inlined_wire_byte_count)) {
       if (v8_flags.trace_wasm_inlining && top != this) {
