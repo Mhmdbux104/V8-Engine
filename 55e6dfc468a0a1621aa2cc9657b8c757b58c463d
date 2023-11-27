@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200d32f6_0218ca4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-11-27T16:16:31Z",
+      "side": 1,
+      "message": "I suggest we move this (and future CLs) out of the `Submitted together` chain. Landing smaller independent features is easier given how frequently main updates.",
+      "revId": "55e6dfc468a0a1621aa2cc9657b8c757b58c463d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
