@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7adfc32e_f8e8eefe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-27T07:56:10Z",
+      "side": 1,
+      "message": "Could you mention here that some parts were disable because they were suspected of causing crashes, and that you\u0027re now incrementally re-enabling them?",
+      "revId": "94c671a1371cc81fed2eb5aac423772112cf66e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "377e9baa_eb67355d",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-11-27T07:53:36Z",
       "side": 1,
       "message": "PTAL, thanks",
+      "revId": "94c671a1371cc81fed2eb5aac423772112cf66e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bb0982_972205b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-27T07:56:10Z",
+      "side": 1,
+      "message": "LGTM :)",
       "revId": "94c671a1371cc81fed2eb5aac423772112cf66e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
