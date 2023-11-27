@@ -271,6 +271,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22e64ca8_080402f7",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-27T11:32:09Z",
+      "side": 1,
+      "message": "Ah, right, it\u0027s not possible to call a macro recursively - we\u0027ll need to wrap it into a builtin which is exactly the `FlattenIntoArrayWithoutMapFn` builtin.\n\nWhat we can do instead is combine `ArrayIsArray_Inline` with `GetLengthProperty` to avoid double checking if the element is a `JSArray`. And while we are here we can also add a zero-length check for the `JSArray` case to avoid unnecessary `FlattenIntoArrayWithoutMapFn` builtin call.",
+      "parentUuid": "bbf14b1b_a5845b70",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9745afe_4ab219f7",
         "filename": "src/builtins/array-flat.tq",
         "patchSetId": 2
