@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b972721c_8a94780a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-27T18:48:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c3e72d5129176a23cc4eef30f7449c5ee30579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e89c3176_e6c01ea1",
         "filename": "test/mjsunit/wasm/recognize-imports.js",
         "patchSetId": 2
@@ -36,6 +53,29 @@
         "startChar": 10,
         "endLine": 74,
         "endChar": 40
+      },
+      "revId": "c3e72d5129176a23cc4eef30f7449c5ee30579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824683de_b6d02330",
+        "filename": "test/mjsunit/wasm/recognize-imports.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-27T18:48:49Z",
+      "side": 1,
+      "message": "Idea for next time: put this into a global `kRefString \u003d ...` variable (e.g. next to `sig_w_w`), to make its five uses more readable. (I don\u0027t think it\u0027s worth uploading a new patch set for this.)",
+      "range": {
+        "startLine": 98,
+        "startChar": 15,
+        "endLine": 98,
+        "endChar": 42
       },
       "revId": "c3e72d5129176a23cc4eef30f7449c5ee30579d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
