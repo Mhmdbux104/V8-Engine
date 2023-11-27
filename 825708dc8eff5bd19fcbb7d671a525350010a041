@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5b5228_9344151e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-27T15:53:49Z",
+      "side": 1,
+      "message": "ptal, see q below",
+      "revId": "825708dc8eff5bd19fcbb7d671a525350010a041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23440e6c_1a081936",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-27T15:53:49Z",
+      "side": 1,
+      "message": "This is the part I actually care about.\n\nI am not sure it\u0027s worth (and easily doable) copying all of `Isolate::Initialize()`. Any thoughts?",
+      "range": {
+        "startLine": 852,
+        "startChar": 20,
+        "endLine": 852,
+        "endChar": 33
+      },
+      "revId": "825708dc8eff5bd19fcbb7d671a525350010a041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
