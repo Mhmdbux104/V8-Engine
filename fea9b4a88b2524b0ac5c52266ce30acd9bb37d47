@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd440d94_a915dad4",
+        "filename": "src/compiler/backend/loong64/instruction-selector-loong64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2023-11-27T02:24:42Z",
+      "side": 1,
+      "message": "Yes, it is.",
+      "parentUuid": "c8c5621f_d3ab2d50",
+      "range": {
+        "startLine": 1013,
+        "startChar": 25,
+        "endLine": 1013,
+        "endChar": 59
+      },
+      "revId": "fea9b4a88b2524b0ac5c52266ce30acd9bb37d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6a2fb7d_0730eb5f",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec555889_7702c4d1",
+        "filename": "src/compiler/backend/loong64/instruction-selector-loong64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2023-11-27T02:24:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6a2fb7d_0730eb5f",
+      "range": {
+        "startLine": 3337,
+        "startChar": 11,
+        "endLine": 3337,
+        "endChar": 52
+      },
+      "revId": "fea9b4a88b2524b0ac5c52266ce30acd9bb37d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "199d62c9_e2a9b05c",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-24T09:49:10Z",
       "side": 1,
       "message": "Looking at this file we seem to have both `mips64` and `mips64el`, so probably this should list both for now.",
+      "range": {
+        "startLine": 232,
+        "startChar": 86,
+        "endLine": 232,
+        "endChar": 94
+      },
+      "revId": "fea9b4a88b2524b0ac5c52266ce30acd9bb37d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f12b464_730fd223",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2023-11-27T02:24:42Z",
+      "side": 1,
+      "message": "MIPS64 port is maintained for `mips64el` platform only for a long time, I doubt v8 works on big-endian mips64 platform now.\nBut still add both `mips64` and `mips64el` here, it won\u0027t make things worse.",
+      "parentUuid": "199d62c9_e2a9b05c",
       "range": {
         "startLine": 232,
         "startChar": 86,
