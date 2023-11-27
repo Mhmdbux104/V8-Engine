@@ -77,6 +77,20 @@ std::ostream& operator<<(std::ostream& os, const RegExpInstruction& inst) {
     case RegExpInstruction::END_LOOP:
       os << "END_LOOP";
       break;
+    case RegExpInstruction::WRITE_LOOKBEHIND_TABLE:
+      os << "WRITE_LOOKBEHIND_TABLE " << inst.payload.looktable_index;
+      break;
+    case RegExpInstruction::READ_LOOKBEHIND_TABLE:
+      os << "READ_LOOKBEHIND_TABLE "
+         << RegExpInstruction::ReadLookbehindTablePayload::LookbehindIndex::
+                decode(inst.payload.read_lookbehind.payload)
+         << " ("
+         << (RegExpInstruction::ReadLookbehindTablePayload::IsPositive::decode(
+                 inst.payload.read_lookbehind.payload)
+                 ? "positive"
+                 : "negative")
+         << ")";
+      break;
   }
   return os;
 }

@@ -7,6 +7,7 @@
 
 #include <ios>
 
+#include "src/base/bit-field.h"
 #include "src/base/strings.h"
 #include "src/base/vector.h"
 #include "src/regexp/regexp-ast.h"
@@ -102,11 +103,18 @@ struct RegExpInstruction {
     SET_REGISTER_TO_CP,
     BEGIN_LOOP,
     END_LOOP,
+    WRITE_LOOKBEHIND_TABLE,
+    READ_LOOKBEHIND_TABLE,
   };
 
   struct Uc16Range {
     base::uc16 min;  // Inclusive.
     base::uc16 max;  // Inclusive.
+  };
+  struct ReadLookbehindTablePayload {
+    using IsPositive = base::BitField<bool, 0, 1>;
+    using LookbehindIndex = base::BitField<int32_t, 1, 31>;
+    uint32_t payload;
   };
 
   static RegExpInstruction ConsumeRange(base::uc16 min, base::uc16 max) {
@@ -179,6 +187,24 @@ struct RegExpInstruction {
     return result;
   }
 
+  static RegExpInstruction WriteLookTable(int32_t index) {
+    RegExpInstruction result;
+    result.opcode = WRITE_LOOKBEHIND_TABLE;
+    result.payload.looktable_index = index;
+    return result;
+  }
+
+  static RegExpInstruction ReadLookTable(int32_t index, bool is_positive) {
+    RegExpInstruction result;
+    result.opcode = READ_LOOKBEHIND_TABLE;
+
+    result.payload.read_lookbehind = {
+        .payload = ReadLookbehindTablePayload::LookbehindIndex::update(
+            ReadLookbehindTablePayload::IsPositive::encode(is_positive),
+            index)};
+    return result;
+  }
+
   Opcode opcode;
   union {
     // Payload of CONSUME_RANGE:
@@ -189,9 +215,13 @@ struct RegExpInstruction {
     int32_t register_index;
     // Payload of ASSERTION:
     RegExpAssertion::Type assertion_type;
+    // Payload of WRITE_LOOKBEHIND_TABLE:
+    int32_t looktable_index;
+    // Payload of READ_LOOKBEHIND_TABLE:
+    ReadLookbehindTablePayload read_lookbehind;
   } payload;
   static_assert(sizeof(payload) == 4);
-};
+};  // namespace internal
 static_assert(sizeof(RegExpInstruction) == 8);
 // TODO(mbid,v8:10765): This is rather wasteful.  We can fit the opcode in 2-3
 // bits, so the remaining 29/30 bits can be used as payload.  Problem: The
