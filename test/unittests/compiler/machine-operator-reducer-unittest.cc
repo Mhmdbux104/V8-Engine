@@ -19,6 +19,8 @@
 #include "test/unittests/compiler/graph-unittest.h"
 #include "test/unittests/compiler/node-test-utils.h"
 #include "testing/gmock-support.h"
+#include "third_party/fuzztest/src/fuzztest/fuzztest.h"
+#include "third_party/fuzztest/src/fuzztest/googletest_fixture_adapter.h"
 
 using testing::AllOf;
 using testing::BitEq;
@@ -609,8 +611,25 @@ TEST_F(MachineOperatorReducerTest, TruncateInt64ToInt32WithChangeInt32ToInt64) {
 }
 
 
+//static void TruncateInt64ToInt32WithConstant(int64_t x) {
+//  
+//}
+// int64_t{8901543506779157333},
+// int64_t{9223372036854775807},
 TEST_F(MachineOperatorReducerTest, TruncateInt64ToInt32WithConstant) {
-  TRACED_FOREACH(int64_t, x, kInt64Values) {
+    Reduction reduction = Reduce(
+        graph()->NewNode(machine()->TruncateInt64ToInt32(), Int64Constant(9223372036854775807)));
+    ASSERT_TRUE(reduction.Changed());
+    EXPECT_THAT(reduction.replacement(),
+                IsInt32Constant(base::bit_cast<int32_t>(
+                    static_cast<uint32_t>(base::bit_cast<uint64_t>(9223372036854775807)))));
+}
+
+//FUZZ_TEST_F(MachineOperatorReducerTest, TruncateInt64ToInt32WithConstant);
+
+class MachineOperatorReducerTest_ : public fuzztest::PerFuzzTestFixtureAdapter<MachineOperatorReducerTest> {
+ public:
+  void TruncateInt64ToInt32WithConstant(int64_t x) {
     Reduction reduction = Reduce(
         graph()->NewNode(machine()->TruncateInt64ToInt32(), Int64Constant(x)));
     ASSERT_TRUE(reduction.Changed());
@@ -618,7 +637,19 @@ TEST_F(MachineOperatorReducerTest, TruncateInt64ToInt32WithConstant) {
                 IsInt32Constant(base::bit_cast<int32_t>(
                     static_cast<uint32_t>(base::bit_cast<uint64_t>(x)))));
   }
+};
+FUZZ_TEST_F(MachineOperatorReducerTest_, TruncateInt64ToInt32WithConstant).WithDomains(fuzztest::InRange(std::numeric_limits<int64_t>::min(), std::numeric_limits<int64_t>::max()));
+
+static void SingleString(std::string input) {
+
+  //ASSERT_TRUE(input != "V8");
+  if (input == "V8") {
+    int* adr = new int(3);
+    std::cout << *(adr + 3);
+  }
 }
+
+FUZZ_TEST(SmokeTest, SingleString);
 
 TEST_F(MachineOperatorReducerTest, TruncateInt64ToInt32AfterLoadAndBitcast) {
   Node* value = Parameter(0);
@@ -1429,6 +1460,8 @@ TEST_F(MachineOperatorReducerTest, Word32EqualWithAddAndConstant) {
     }
   }
 }
+
+
 
 // -----------------------------------------------------------------------------
 // Word64Equal
