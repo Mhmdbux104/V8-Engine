@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "fdb8144304add4eb4cb2bf70738b8561dddab03a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb70ac78_35463cf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-11-27T14:41:46Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "fdb8144304add4eb4cb2bf70738b8561dddab03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
