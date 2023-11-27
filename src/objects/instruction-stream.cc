@@ -17,6 +17,7 @@ void InstructionStream::Relocate(WritableJitAllocation& jit_allocation,
                                  intptr_t delta) {
   Tagged<Code> code;
   if (!TryGetCodeUnchecked(&code, kAcquireLoad)) return;
+
   // This is called during evacuation and code.instruction_stream() will point
   // to the old object. So pass *this directly to the RelocIterator.
   for (WritableRelocIterator it(jit_allocation, *this, constant_pool(),
