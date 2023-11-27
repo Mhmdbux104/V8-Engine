@@ -5,6 +5,7 @@
 #include "src/compiler/turboshaft/wasm-gc-optimize-phase.h"
 
 #include "src/compiler/js-heap-broker.h"
+#include "src/compiler/turboshaft/copy-phase.h"
 #include "src/compiler/turboshaft/wasm-gc-type-reducer.h"
 #include "src/compiler/turboshaft/wasm-load-elimination-reducer.h"
 
@@ -13,8 +14,7 @@ namespace v8::internal::compiler::turboshaft {
 void WasmGCOptimizePhase::Run(Zone* temp_zone) {
   UnparkedScopeIfNeeded scope(PipelineData::Get().broker(),
                               v8_flags.turboshaft_trace_reduction);
-  OptimizationPhase<WasmLoadEliminationReducer, WasmGCTypeReducer>::Run(
-      temp_zone);
+  CopyPhase<WasmLoadEliminationReducer, WasmGCTypeReducer>::Run(temp_zone);
 }
 
 }  // namespace v8::internal::compiler::turboshaft
