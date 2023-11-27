@@ -1303,6 +1303,16 @@ DEFINE_BOOL_READONLY(turboshaft_trace_reduction, false,
                      "trace individual Turboshaft reduction steps")
 #endif  // DEBUG
 
+DEFINE_INT(invocation_count_for_early_optimization, 5,
+           "invocation count threshold for early optimization")
+DEFINE_INT(interrupt_budget_for_early_optimization, 20,
+           "interrupt budget threshold for early optimization")
+DEFINE_INT(max_compilation_time_for_early_turbofan_skip_maglev, 200,
+           "maximum compilation time(us) for early turbofan skip maglev")
+DEFINE_INT(max_compilation_time_ratio_for_early_turbofan_skip_maglev, 8,
+           "maximum compilation time ratio (turbofan / maglev) for early "
+           "turbofan skip maglev")
+
 // Favor memory over execution speed.
 DEFINE_BOOL(optimize_for_size, false,
             "Enables optimizations which favor memory size over execution "
