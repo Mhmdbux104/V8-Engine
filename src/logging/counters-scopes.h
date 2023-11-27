@@ -22,18 +22,24 @@ class BaseTimedHistogramScope {
     timer_.Start();
   }
 
-  void StopInternal() {
+  base::TimeDelta StopInternal() {
     DCHECK(histogram_->ToggleRunningState(false));
-    histogram_->AddTimedSample(timer_.Elapsed());
+    base::TimeDelta elapsed = timer_.Elapsed();
+    histogram_->AddTimedSample(elapsed);
     timer_.Stop();
+    return elapsed;
   }
 
   V8_INLINE void Start() {
     if (histogram_->Enabled()) StartInternal();
   }
 
-  V8_INLINE void Stop() {
-    if (histogram_->Enabled()) StopInternal();
+  // Stops the timer, records the elapsed time in the histogram, and also
+  // returns the elapsed time if the histogram was enabled. Otherwise, returns
+  // TimeDelta::Min().
+  V8_INLINE base::TimeDelta Stop() {
+    if (histogram_->Enabled()) return StopInternal();
+    return base::TimeDelta::Min();
   }
 
   V8_INLINE void LogStart(Isolate* isolate) {
@@ -71,6 +77,29 @@ class V8_NODISCARD TimedHistogramScope : public BaseTimedHistogramScope {
   DISALLOW_IMPLICIT_CONSTRUCTORS(TimedHistogramScope);
 };
 
+class V8_NODISCARD TimedHistogramScopeWithResult
+    : public BaseTimedHistogramScope {
+ public:
+  TimedHistogramScopeWithResult(TimedHistogram* histogram,
+                                int64_t* result_in_microseconds)
+      : BaseTimedHistogramScope(histogram),
+        result_in_microseconds_(result_in_microseconds) {
+    Start();
+  }
+
+  ~TimedHistogramScopeWithResult() {
+    int64_t elapsed = Stop().InMicroseconds();
+    if (result_in_microseconds_) {
+      *result_in_microseconds_ = elapsed;
+    }
+  }
+
+ private:
+  int64_t* result_in_microseconds_;
+
+  DISALLOW_IMPLICIT_CONSTRUCTORS(TimedHistogramScopeWithResult);
+};
+
 enum class OptionalTimedHistogramScopeMode { TAKE_TIME, DONT_TAKE_TIME };
 
 // Helper class for scoping a TimedHistogram.
@@ -102,18 +131,26 @@ class V8_NODISCARD OptionalTimedHistogramScope
 // stop time rather than start time.
 class V8_NODISCARD LazyTimedHistogramScope : public BaseTimedHistogramScope {
  public:
-  LazyTimedHistogramScope() : BaseTimedHistogramScope(nullptr) {
+  explicit LazyTimedHistogramScope(int64_t* result_in_microseconds)
+      : BaseTimedHistogramScope(nullptr),
+        result_in_microseconds_(result_in_microseconds) {
     timer_.Start();
   }
   ~LazyTimedHistogramScope() {
     // We should set the histogram before this scope exits.
-    Stop();
+    int64_t elapsed = Stop().InMicroseconds();
+    if (result_in_microseconds_) {
+      *result_in_microseconds_ = elapsed;
+    }
   }
 
   void set_histogram(TimedHistogram* histogram) {
     DCHECK_IMPLIES(histogram->Enabled(), histogram->ToggleRunningState(true));
     histogram_ = histogram;
   }
+
+ private:
+  int64_t* result_in_microseconds_;
 };
 
 // Helper class for scoping a NestedHistogramTimer.
