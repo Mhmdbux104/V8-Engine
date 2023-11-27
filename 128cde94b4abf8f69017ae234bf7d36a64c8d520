@@ -63,6 +63,30 @@
       },
       "revId": "128cde94b4abf8f69017ae234bf7d36a64c8d520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb882e2_6f123a60",
+        "filename": "src/wasm/well-known-imports.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-11-27T10:33:23Z",
+      "side": 1,
+      "message": "Okay, `wasm-recognize-imports.out` actuallly contains the message.",
+      "parentUuid": "97fbbaa7_fc3880fb",
+      "range": {
+        "startLine": 105,
+        "startChar": 21,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "128cde94b4abf8f69017ae234bf7d36a64c8d520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
