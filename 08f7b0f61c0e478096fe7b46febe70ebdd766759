@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8f52b6_b494cc35",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-27T06:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670e52ee_b21ffd9c",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eea49c5d_65663d90",
@@ -104,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "620cc6ea_7861d589",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-27T06:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eea49c5d_65663d90",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69a72923_db8b99a8",
@@ -117,6 +153,30 @@
       "writtenOn": "2023-11-23T11:48:19Z",
       "side": 1,
       "message": "Boolean",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60f1a91_67ae5ec6",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-27T06:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a72923_db8b99a8",
       "range": {
         "startLine": 27,
         "startChar": 25,
@@ -150,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a906783_35fbcb85",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-27T06:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f83c90_891e3851",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14642ffe_c63a0f3e",
@@ -163,6 +247,24 @@
       "writtenOn": "2023-11-23T11:48:19Z",
       "side": 1,
       "message": "Suggestion: we might want to use `FlattenIntoArrayFast` version here if the element is a `JSArray`.",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf14b1b_a5845b70",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-27T06:26:38Z",
+      "side": 1,
+      "message": "I am not sure about this. FlattenIntoArrayFast is a macro not a function, can a macro recursively call itself?\n\nBy the way, I tried this solution, but mksnapshot will crash if so.",
+      "parentUuid": "14642ffe_c63a0f3e",
       "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +292,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "671f0823_d75ac103",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-27T06:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9745afe_4ab219f7",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb0cb60f_7c262737",
@@ -207,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2331ea45_3c470964",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-27T06:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb0cb60f_7c262737",
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb5b0dd9_1639d8c2",
@@ -220,6 +364,30 @@
       "writtenOn": "2023-11-23T11:48:19Z",
       "side": 1,
       "message": "Suggestion for a follow-up CL: please consider implementing a fast path avoiding the runtime call to `Runtime::kArraySpeciesConstructor` (see the beginning of `Object::ArraySpeciesConstructor`).",
+      "range": {
+        "startLine": 174,
+        "startChar": 24,
+        "endLine": 174,
+        "endChar": 42
+      },
+      "revId": "08f7b0f61c0e478096fe7b46febe70ebdd766759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d123985d_44ef2800",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-27T06:26:38Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, I will take a look.",
+      "parentUuid": "cb5b0dd9_1639d8c2",
       "range": {
         "startLine": 174,
         "startChar": 24,
