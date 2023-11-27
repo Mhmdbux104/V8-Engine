@@ -302,9 +302,9 @@ class ValueSerializerTest : public TestWithIsolate {
   }
 
  private:
-  Local<Context> serialization_context_;
-  Local<Context> deserialization_context_;
-  Local<FunctionTemplate> host_object_constructor_template_;
+  i::LocalUnchecked<Context> serialization_context_;
+  i::LocalUnchecked<Context> deserialization_context_;
+  i::LocalUnchecked<FunctionTemplate> host_object_constructor_template_;
   i::Isolate* isolate_;
 };
 
@@ -2056,8 +2056,8 @@ class ValueSerializerTestWithArrayBufferTransfer : public ValueSerializerTest {
   }
 
  private:
-  Local<ArrayBuffer> input_buffer_;
-  Local<ArrayBuffer> output_buffer_;
+  i::LocalUnchecked<ArrayBuffer> input_buffer_;
+  i::LocalUnchecked<ArrayBuffer> output_buffer_;
 };
 
 TEST_F(ValueSerializerTestWithArrayBufferTransfer,
@@ -2628,8 +2628,12 @@ class ValueSerializerTestWithSharedArrayBufferClone
     }
   }
 
-  const Local<SharedArrayBuffer>& input_buffer() { return input_buffer_; }
-  const Local<SharedArrayBuffer>& output_buffer() { return output_buffer_; }
+  const internal::LocalUnchecked<SharedArrayBuffer>& input_buffer() {
+    return input_buffer_;
+  }
+  const internal::LocalUnchecked<SharedArrayBuffer>& output_buffer() {
+    return output_buffer_;
+  }
 
   Local<SharedArrayBuffer> NewSharedArrayBuffer(void* data, size_t byte_length,
                                                 bool is_wasm_memory) {
@@ -2665,16 +2669,39 @@ class ValueSerializerTestWithSharedArrayBufferClone
 #pragma clang diagnostic ignored "-Winconsistent-missing-override"
 #endif
 
-  class SerializerDelegate : public ValueSerializer::Delegate {
+  class SerializerDelegateMocker {
+   public:
+    MOCK_METHOD(
+        Maybe<uint32_t>, GetSharedArrayBufferId,
+        (Isolate*,
+         internal::LocalUnchecked<SharedArrayBuffer> shared_array_buffer));
+    MOCK_METHOD(internal::LocalUnchecked<SharedArrayBuffer>,
+                GetSharedArrayBufferFromId, (Isolate*, uint32_t id));
+    auto gmock_GetSharedArrayBufferId(
+        Isolate* isolate, Local<SharedArrayBuffer> shared_array_buffer) {
+      return gmock_GetSharedArrayBufferId(
+          isolate,
+          ::testing::Matcher<internal::LocalUnchecked<SharedArrayBuffer>>(
+              shared_array_buffer));
+    }
+  };
+
+  class SerializerDelegate : public ValueSerializer::Delegate,
+                             public SerializerDelegateMocker {
    public:
     explicit SerializerDelegate(
         ValueSerializerTestWithSharedArrayBufferClone* test)
         : test_(test) {}
-    MOCK_METHOD(Maybe<uint32_t>, GetSharedArrayBufferId,
-                (Isolate*, Local<SharedArrayBuffer> shared_array_buffer),
-                (override));
-    MOCK_METHOD(MaybeLocal<SharedArrayBuffer>, GetSharedArrayBufferFromId,
-                (Isolate*, uint32_t id));
+    Maybe<uint32_t> GetSharedArrayBufferId(
+        Isolate* isolate,
+        Local<SharedArrayBuffer> shared_array_buffer) override {
+      return SerializerDelegateMocker::GetSharedArrayBufferId(
+          isolate, shared_array_buffer);
+    }
+    MaybeLocal<SharedArrayBuffer> GetSharedArrayBufferFromId(Isolate* isolate,
+                                                             uint32_t id) {
+      return SerializerDelegateMocker::GetSharedArrayBufferFromId(isolate, id);
+    }
     void ThrowDataCloneError(Local<String> message) override {
       test_->isolate()->ThrowException(Exception::Error(message));
     }
@@ -2683,12 +2710,22 @@ class ValueSerializerTestWithSharedArrayBufferClone
     ValueSerializerTestWithSharedArrayBufferClone* test_;
   };
 
-  class DeserializerDelegate : public ValueDeserializer::Delegate {
+  class DeserializerDelegateMocker {
+   public:
+    MOCK_METHOD(internal::LocalUnchecked<SharedArrayBuffer>,
+                GetSharedArrayBufferFromId, (Isolate*, uint32_t id));
+  };
+
+  class DeserializerDelegate : public ValueDeserializer::Delegate,
+                               public DeserializerDelegateMocker {
    public:
     explicit DeserializerDelegate(
         ValueSerializerTestWithSharedArrayBufferClone* test) {}
-    MOCK_METHOD(MaybeLocal<SharedArrayBuffer>, GetSharedArrayBufferFromId,
-                (Isolate*, uint32_t id), (override));
+    MaybeLocal<SharedArrayBuffer> GetSharedArrayBufferFromId(
+        Isolate* isolate, uint32_t id) override {
+      return DeserializerDelegateMocker::GetSharedArrayBufferFromId(isolate,
+                                                                    id);
+    }
   };
 
 #if __clang__
@@ -2708,8 +2745,8 @@ class ValueSerializerTestWithSharedArrayBufferClone
 
  private:
   std::vector<uint8_t> data_;
-  Local<SharedArrayBuffer> input_buffer_;
-  Local<SharedArrayBuffer> output_buffer_;
+  i::LocalUnchecked<SharedArrayBuffer> input_buffer_;
+  i::LocalUnchecked<SharedArrayBuffer> output_buffer_;
 };
 
 TEST_F(ValueSerializerTestWithSharedArrayBufferClone,
@@ -2871,9 +2908,17 @@ class ValueSerializerTestWithHostObject : public ValueSerializerTest {
     ValueSerializerTestWithHostObject* test_;
   };
 
-  class DeserializerDelegate : public ValueDeserializer::Delegate {
+  class DeserializerDelegateMocker {
    public:
-    MOCK_METHOD(MaybeLocal<Object>, ReadHostObject, (Isolate*), (override));
+    MOCK_METHOD(internal::LocalUnchecked<Object>, ReadHostObject, (Isolate*));
+  };
+
+  class DeserializerDelegate : public ValueDeserializer::Delegate,
+                               public DeserializerDelegateMocker {
+   public:
+    MaybeLocal<Object> ReadHostObject(Isolate* isolate) override {
+      return DeserializerDelegateMocker::ReadHostObject(isolate);
+    }
   };
 
 #if __clang__
