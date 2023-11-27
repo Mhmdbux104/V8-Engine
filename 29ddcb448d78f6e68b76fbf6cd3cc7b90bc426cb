@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b9ac3d_eb6e93ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-11-27T17:57:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this change. It makes a significant performance change at the price of maintainability. See the following comments for context:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2113375/3..5/src/execution/isolate-inl.h#89",
+      "revId": "29ddcb448d78f6e68b76fbf6cd3cc7b90bc426cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
