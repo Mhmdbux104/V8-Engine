@@ -16,6 +16,24 @@
       "message": "Hi Scott,\n\nI am doing a license review/review of credits for Chromium. Does this third party dependency get shipped only with standalone V8 or does it get shipped with Chromium as well? If it\u0027s shipped with Chromium would it cause any issues if this was renamed to README.chromium so it was included in `about::credits`? Thanks!",
       "revId": "095d76d233990a9f1ea2ea3ed0e4e362f4cc7a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa548c61_7663b036",
+        "filename": "third_party/glibc/README.v8",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2023-11-27T17:08:38Z",
+      "side": 1,
+      "message": "The code in this directory is shipped with chromium. I believe I choose the extension \u0027v8\u0027 based on similar third_party libraries in v8. If the extension \u0027chromium\u0027 is a better fit, feel free to rename this file.",
+      "parentUuid": "d232eab8_47172087",
+      "revId": "095d76d233990a9f1ea2ea3ed0e4e362f4cc7a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
