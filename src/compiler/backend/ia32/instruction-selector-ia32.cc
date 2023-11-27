@@ -3734,8 +3734,8 @@ void InstructionSelectorT<TurbofanAdapter>::VisitI8x16Swizzle(Node* node) {
        arraysize(temps), temps);
 }
 
-template <>
-void InstructionSelectorT<TurbofanAdapter>::VisitSetStackPointer(Node* node) {
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitSetStackPointer(node_t node) {
   // TODO(thibaudm): Implement.
   UNREACHABLE();
 }
