@@ -213,6 +213,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "537842f6_a3921eee",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-27T05:31:46Z",
+      "side": 1,
+      "message": "Thanks! I added a bool member.\nVery sorry, I forgot to remove the 32 inlinees limit before, I removed.",
+      "parentUuid": "13cd5904_bf9640e8",
+      "revId": "f82ad4dc7399449c4143a347c988e1b8b8db4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2866dc63_22455ead",

@@ -16,6 +16,24 @@
       "message": "this only checks the inlinees now. what about `ShouldCompileEarly(function)`? Shouldn\u0027t that be the main check?",
       "revId": "0a67790972ed92106091be41aae9f17031325e03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa79717c_c65974a8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-27T05:31:46Z",
+      "side": 1,
+      "message": "I don\u0027t understand ``ShouldCompileEarly(function)``, do you mean the parameter of ``ShouldCompileEarly`` should be pointer of ``class JSFunction``?\nI modified this part, does it match your suggestion?",
+      "parentUuid": "b78455fb_1f05a8bb",
+      "revId": "0a67790972ed92106091be41aae9f17031325e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
