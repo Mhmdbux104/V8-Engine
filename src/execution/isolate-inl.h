@@ -169,13 +169,25 @@ bool Isolate::is_catchable_by_javascript(Tagged<Object> exception) {
 bool Isolate::is_catchable_by_wasm(Tagged<Object> exception) {
   if (!is_catchable_by_javascript(exception)) return false;
   if (!IsJSObject(exception)) return true;
-  // We don't allocate, but the LookupIterator interface expects a handle.
-  DisallowGarbageCollection no_gc;
-  HandleScope handle_scope(this);
-  LookupIterator it(this, handle(JSReceiver::cast(exception), this),
-                    factory()->wasm_uncatchable_symbol(),
-                    LookupIterator::OWN_SKIP_INTERCEPTOR);
-  return !JSReceiver::HasProperty(&it).FromJust();
+  Handle<Name> name = factory()->wasm_uncatchable_symbol();
+  Tagged<Map> map = JSReceiver::cast(exception)->map(this);
+  if (map->is_dictionary_map()) {
+    if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      Tagged<SwissNameDictionary> dict =
+          JSReceiver::cast(exception)->property_dictionary_swiss(this);
+      InternalIndex entry = dict->FindEntry(this, name);
+      return entry.is_not_found();
+    } else {
+      Tagged<NameDictionary> dict =
+          JSReceiver::cast(exception)->property_dictionary(this);
+      InternalIndex entry = dict->FindEntry(this, name);
+      return entry.is_not_found();
+    }
+  } else {
+    Tagged<DescriptorArray> descriptors = map->instance_descriptors(this);
+    InternalIndex entry = descriptors->SearchWithCache(this, *name, map);
+    return entry.is_not_found();
+  }
 }
 
 void Isolate::FireBeforeCallEnteredCallback() {
