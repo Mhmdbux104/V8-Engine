@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2df3e11_026cfab0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-28T15:30:15Z",
+      "side": 1,
+      "message": "Hm, not sure if I can follow.\nIn your example, previously we would visit the inner loop 4 times, now we visit it 3 times.\nIf we had 3 nested loops, previously we\u0027d visit the inner loop 8 times, now we should visit it 4 times?\nSo we switch from 2^n to n+1 visits of the innermost loop?\n\nWe went from exponential for the inner-most loop to linear for it and for the whole program we should\u0027ve gone from exponential to quadratic if I don\u0027t misunderstand the changed behavior?",
+      "parentUuid": "84545a2d_6f897c8e",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 62
+      },
+      "revId": "b08b69c0c49071bea04ca7ae79ffdedffdfec5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7f790b99_a93a4410",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-11-28T15:11:03Z",
       "side": 1,
       "message": "As a small optimization, you could do this only if the backedge has already been visited (which you can find out with something like `block_to_snapshot_mapping_[block.LastPredecessor().index()].has_value()`, although extracting this in a small helper could be clearer).",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "b08b69c0c49071bea04ca7ae79ffdedffdfec5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0660d5a_c51cd6b4",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-28T15:30:15Z",
+      "side": 1,
+      "message": "Done, but just to clarify: What do we optimize here? We skip `Seal(); snapshot_mapping[block] \u003d snapshot; StartNewSnapshot(snapshot);`\n`Seal()` shouldn\u0027t do anything, storing into the snapshotmapping is an array element write and `StartNewSnapshot(snapshot)` with `snapshot` being the current state should be super cheap as well?\n\nEdit: I take it back, `Seal()` resets the `merging_entries_`, so yeah, makes sense to just skip it.",
+      "parentUuid": "37a5bb07_33a46ec8",
       "range": {
         "startLine": 17,
         "startChar": 6,
