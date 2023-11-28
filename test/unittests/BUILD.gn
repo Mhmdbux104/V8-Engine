@@ -216,6 +216,8 @@ v8_executable("v8_unittests") {
     "//build/win:default_exe_manifest",
     "//testing/gmock",
     "//testing/gtest",
+
+    #"//third_party/fuzztest:centipede",
   ]
 
   if (!cppgc_is_standalone) {
@@ -631,13 +633,6 @@ v8_source_set("v8_unittests_sources") {
     sources += [ "heap/inner-pointer-resolution-unittest.cc" ]
   }
 
-  if (v8_enable_i18n_support) {
-    defines = [ "V8_INTL_SUPPORT" ]
-    public_deps = [ v8_icu_path ]
-  } else {
-    sources -= [ "objects/intl-unittest.cc" ]
-  }
-
   if (v8_current_cpu == "arm") {
     sources += [
       "assembler/disasm-arm-unittest.cc",
@@ -756,6 +751,20 @@ v8_source_set("v8_unittests_sources") {
     ":gcc_warnings_not_errors",
   ]
 
+  remove_configs = [ v8_path_prefix + ":strict_warnings" ]
+
+  public_deps = [
+    "//third_party/abseil-cpp/absl/flags:flag",
+    "//third_party/abseil-cpp/absl/flags:parse",
+  ]
+
+  if (v8_enable_i18n_support) {
+    defines = [ "V8_INTL_SUPPORT" ]
+    public_deps += [ v8_icu_path ]
+  } else {
+    sources -= [ "objects/intl-unittest.cc" ]
+  }
+
   deps = [
     "..:common_test_headers",
     "../..:v8_for_testing",
@@ -767,6 +776,7 @@ v8_source_set("v8_unittests_sources") {
     "//build/win:default_exe_manifest",
     "//testing/gmock",
     "//testing/gtest",
+    "//third_party/fuzztest:fuzztest",
   ]
 
   if (v8_enable_webassembly) {
