@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443be6c0_c90493e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-28T08:58:52Z",
+      "side": 1,
+      "message": "PTAL! It looks like this is fine performance-wise, but as described there\u0027s room for improvement here",
+      "revId": "10d6efd16de4e8aa96e214a77c442cf7e327b2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
