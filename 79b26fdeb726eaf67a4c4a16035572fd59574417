@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42381b16_b1373e99",
+        "filename": "include/v8-snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-28T22:55:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fdaeedbc_1d37254b",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "79b26fdeb726eaf67a4c4a16035572fd59574417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f6341bd_2c42f6b0",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b39d1fc_62fb159a",
+        "filename": "include/v8-snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-28T22:55:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0f6341bd_2c42f6b0",
+      "range": {
+        "startLine": 110,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "79b26fdeb726eaf67a4c4a16035572fd59574417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db081221_921cbb34",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-11-28T21:47:36Z",
       "side": 1,
       "message": "This version is currently used by:\n1. mksnapshot: Could migrate to the new approach with some refactoring\n2. runtime call: Can stay but likely some things are simplified (e.g. it\u0027s always non-owning.)",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "79b26fdeb726eaf67a4c4a16035572fd59574417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5165929_12df3fa8",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-28T22:55:24Z",
+      "side": 1,
+      "message": "Ack -- can you add a TODO?",
+      "parentUuid": "db081221_921cbb34",
       "range": {
         "startLine": 147,
         "startChar": 2,

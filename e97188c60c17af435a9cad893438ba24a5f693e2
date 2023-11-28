@@ -16,6 +16,29 @@
       "message": "Should work now",
       "revId": "e97188c60c17af435a9cad893438ba24a5f693e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874071ff_7a283fd6",
+        "filename": "src/inspector/v8-serialization-duplicate-tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-28T22:55:24Z",
+      "side": 1,
+      "message": "since you\u0027re here already, plz fix to `include/v8-external.h`\n```suggestion\n#include \"include/v8-external.h\"\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "e97188c60c17af435a9cad893438ba24a5f693e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
