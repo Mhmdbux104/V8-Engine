@@ -16,6 +16,46 @@
       "message": "This is porting a small bit of missing capability from Turbofan to Turboshaft.\n\nMatthias: PTAL.\n\nManos: FYI.",
       "revId": "2caf47a75a7746fff57c5db1e7e1c10f4c3a80cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8809a7ca_4303f117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-28T09:22:43Z",
+      "side": 1,
+      "message": "LGTM, thanks for the detailed CL description!",
+      "revId": "2caf47a75a7746fff57c5db1e7e1c10f4c3a80cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287e3318_e1e32df0",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-11-28T09:22:43Z",
+      "side": 1,
+      "message": "Yes, although the gc type reducer can do all this and can do it better. If the source type is already inferred to be non-nullable, it\u0027ll just remove the `assert_not_null` and similar cases for casts.\n\nI think in the long run we will need to find a way to share the analysis between the two optimizers.",
+      "range": {
+        "startLine": 576,
+        "startChar": 8,
+        "endLine": 577,
+        "endChar": 70
+      },
+      "revId": "2caf47a75a7746fff57c5db1e7e1c10f4c3a80cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
