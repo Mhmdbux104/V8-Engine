@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced49e8c_f5f39aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-28T09:44:53Z",
+      "side": 1,
+      "message": "lgtm, thanks for following the policies here. We\u0027ve heard that this really helps other embedders (although it is a bit annoying for moving forward with Chrome)",
+      "revId": "50e27f8bc9c3101f4f1d3320997dace88b5c35bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
