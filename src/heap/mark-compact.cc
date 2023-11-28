@@ -4013,8 +4013,7 @@ class Evacuator final : public Malloced {
       : heap_(heap),
         local_pretenuring_feedback_(
             PretenuringHandler::kInitialFeedbackCapacity),
-        local_allocator_(heap_,
-                         CompactionSpaceKind::kCompactionSpaceForMarkCompact),
+        local_allocator_(heap_),
         shared_old_allocator_(CreateSharedOldAllocator(heap_)),
         record_visitor_(heap_),
         new_space_visitor_(heap_, &local_allocator_,
