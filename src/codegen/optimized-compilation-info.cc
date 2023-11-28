@@ -226,10 +226,12 @@ Tagged<JSGlobalObject> OptimizedCompilationInfo::global_object() const {
 
 int OptimizedCompilationInfo::AddInlinedFunction(
     Handle<SharedFunctionInfo> inlined_function,
-    Handle<BytecodeArray> inlined_bytecode, SourcePosition pos) {
+    Handle<BytecodeArray> inlined_bytecode, SourcePosition pos,
+    uint8_t inlined_invocation_count_before_stable) {
   int id = static_cast<int>(inlined_functions_.size());
   inlined_functions_.push_back(
-      InlinedFunctionHolder(inlined_function, inlined_bytecode, pos));
+      InlinedFunctionHolder(inlined_function, inlined_bytecode, pos,
+                            inlined_invocation_count_before_stable));
   return id;
 }
 
@@ -245,9 +247,11 @@ void OptimizedCompilationInfo::SetTracingFlags(bool passes_filter) {
 
 OptimizedCompilationInfo::InlinedFunctionHolder::InlinedFunctionHolder(
     Handle<SharedFunctionInfo> inlined_shared_info,
-    Handle<BytecodeArray> inlined_bytecode, SourcePosition pos)
+    Handle<BytecodeArray> inlined_bytecode, SourcePosition pos,
+    uint8_t inlined_invocation_count_before_stable)
     : shared_info(inlined_shared_info), bytecode_array(inlined_bytecode) {
   position.position = pos;
+  invocation_count_before_stable = inlined_invocation_count_before_stable;
   // initialized when generating the deoptimization literals
   position.inlined_function_id = DeoptimizationData::kNotInlinedIndex;
 }

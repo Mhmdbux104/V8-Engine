@@ -5349,8 +5349,9 @@ ReduceResult MaglevGraphBuilder::BuildInlined(ValueNode* context,
 bool MaglevGraphBuilder::ShouldInlineCall(
     compiler::SharedFunctionInfoRef shared,
     compiler::OptionalFeedbackVectorRef feedback_vector, float call_frequency) {
-  if (graph()->total_inlined_bytecode_size() >
+  if (compilation_unit_->info()->total_inlined_bytecode_size() >
       v8_flags.max_maglev_inlined_bytecode_size_cumulative) {
+    compilation_unit_->info()->set_over_inlined_bytecode_size_threshold(true);
     TRACE_CANNOT_INLINE("maximum inlined bytecode size");
     return false;
   }
@@ -5433,7 +5434,7 @@ bool MaglevGraphBuilder::ShouldInlineCall(
     BytecodeArray::Disassemble(bytecode.object(), std::cout);
     i::Print(*feedback_vector->object(), std::cout);
   }
-  graph()->add_inlined_bytecode_size(bytecode.length());
+  compilation_unit_->info()->add_inlined_bytecode_size(bytecode.length());
   return true;
 }
 
@@ -5460,10 +5461,12 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
   }
 
   compiler::BytecodeArrayRef bytecode = shared.GetBytecodeArray(broker());
-  graph()->inlined_functions().push_back(
+  compilation_unit_->info()->inlined_functions().push_back(
       OptimizedCompilationInfo::InlinedFunctionHolder(
-          shared.object(), bytecode.object(), current_source_position_));
-  int inlining_id = static_cast<int>(graph()->inlined_functions().size() - 1);
+          shared.object(), bytecode.object(), current_source_position_,
+          feedback_vector->object()->invocation_count_before_stable()));
+  int inlining_id = static_cast<int>(
+      compilation_unit_->info()->inlined_functions().size() - 1);
 
   // Create a new compilation unit and graph builder for the inlined
   // function.

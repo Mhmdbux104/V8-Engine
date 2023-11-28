@@ -144,6 +144,7 @@ class Code : public ExposedTrustedObject {
   DECL_PRIMITIVE_ACCESSORS(code_comments_offset, int)
   // [constant_pool offset]: Offset of the constant pool.
   DECL_PRIMITIVE_ACCESSORS(constant_pool_offset, int)
+  DECL_PRIMITIVE_ACCESSORS(compilation_time_us, unsigned)
   // [wrapper] The CodeWrapper for this Code. When the sandbox is enabled, the
   // Code object lives in trusted space outside of the sandbox, but the wrapper
   // object lives inside the main heap and therefore inside the sandbox. As
@@ -356,6 +357,7 @@ class Code : public ExposedTrustedObject {
   V(kUnwindingInfoOffsetOffset, kInt32Size)                                   \
   V(kConstantPoolOffsetOffset, V8_EMBEDDED_CONSTANT_POOL_BOOL ? kIntSize : 0) \
   V(kCodeCommentsOffsetOffset, kIntSize)                                      \
+  V(kCompilationTimeUsOffset, kIntSize)                                       \
   /* TODO(jgruber): 12 bits would suffice, steal from here if needed. */      \
   V(kBuiltinIdOffset, kInt16Size)                                             \
   V(kUnalignedSize, OBJECT_POINTER_PADDING(kUnalignedSize))                   \
