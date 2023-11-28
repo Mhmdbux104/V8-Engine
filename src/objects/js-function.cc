@@ -608,6 +608,8 @@ void JSFunction::InitializeFeedbackCell(
     Handle<JSFunction> function, IsCompiledScope* is_compiled_scope,
     bool reset_budget_for_feedback_allocation) {
   Isolate* const isolate = function->GetIsolate();
+  Handle<SharedFunctionInfo> shared =
+      Handle<SharedFunctionInfo>(function->shared(), isolate);
 #if V8_ENABLE_WEBASSEMBLY
   // The following checks ensure that the feedback vectors are compatible with
   // the feedback metadata. For Asm / Wasm functions we never allocate / use
@@ -658,6 +660,15 @@ void JSFunction::InitializeFeedbackCell(
     }
   }
 #endif  // V8_ENABLE_SPARKPLUG
+  if (function->shared()->cached_tiering_decision() ==
+      CachedTieringDecision::kCanEarlyOptimize) {
+    function->shared()->set_cached_tiering_decision(
+        CachedTieringDecision::kEarlyOptimize);
+  }
+  if (function->shared()->cached_tiering_decision() ==
+      CachedTieringDecision::kEarlyOptimize) {
+    function->feedback_vector()->Deserialize(isolate, function);
+  }
 }
 
 namespace {

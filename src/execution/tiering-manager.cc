@@ -206,6 +206,10 @@ int TieringManager::InterruptBudgetFor(
     return bytecode_length * v8_flags.invocation_count_for_feedback_allocation;
   }
 
+  if (function->shared()->cached_tiering_decision() ==
+      CachedTieringDecision::kEarlyOptimize) {
+    return bytecode_length * 100000;
+  }
   DCHECK(function->has_feedback_vector());
   if (bytecode_length > v8_flags.max_optimized_bytecode_size) {
     // Decrease times of interrupt budget underflow, the reason of not setting

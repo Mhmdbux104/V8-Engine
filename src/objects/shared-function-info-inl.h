@@ -221,6 +221,16 @@ bool SharedFunctionInfo::has_script(AcquireLoadTag tag) const {
   return IsScript(script(tag));
 }
 
+RELEASE_ACQUIRE_ACCESSORS(SharedFunctionInfo, feedback_data, Tagged<HeapObject>,
+                          kFeedbackDataOffset)
+
+DEF_GETTER(SharedFunctionInfo, feedback_data, Tagged<HeapObject>) {
+  return feedback_data(cage_base, kAcquireLoad);
+}
+bool SharedFunctionInfo::has_feedback_data(AcquireLoadTag tag) const {
+  return IsByteArray(feedback_data(tag));
+}
+
 RENAME_TORQUE_ACCESSORS(SharedFunctionInfo,
                         raw_outer_scope_info_or_feedback_metadata,
                         outer_scope_info_or_feedback_metadata,
@@ -416,6 +426,8 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags,
                     has_reported_binary_coverage,
                     SharedFunctionInfo::HasReportedBinaryCoverageBit)
 
+BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags, deoptimized,
+                    SharedFunctionInfo::DeoptimizedBit)
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags, is_toplevel,
                     SharedFunctionInfo::IsTopLevelBit)
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags, properties_are_final,
