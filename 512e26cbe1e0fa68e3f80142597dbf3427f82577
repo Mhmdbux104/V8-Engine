@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a2cefe_cf723df1",
+        "filename": "include/v8-script.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-11-28T16:10:17Z",
+      "side": 1,
+      "message": "Okay, thanks. I have no impressive followup work planned 😊",
+      "parentUuid": "00770a9d_0aa60fcb",
+      "range": {
+        "startLine": 431,
+        "startChar": 48,
+        "endLine": 431,
+        "endChar": 57
+      },
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad99abff_92cfd23e",
@@ -89,6 +113,30 @@
       "writtenOn": "2023-11-23T11:34:41Z",
       "side": 1,
       "message": "initialise to kTimeNotMeasured",
+      "range": {
+        "startLine": 432,
+        "startChar": 46,
+        "endLine": 432,
+        "endChar": 47
+      },
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6250365d_24621d0f",
+        "filename": "include/v8-script.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-11-28T16:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad99abff_92cfd23e",
       "range": {
         "startLine": 432,
         "startChar": 46,
@@ -145,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16039462_d4cca917",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-11-28T16:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e277397_3cf35822",
+      "range": {
+        "startLine": 310,
+        "startChar": 8,
+        "endLine": 310,
+        "endChar": 37
+      },
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d07cf692_ed91c232",
@@ -158,6 +230,30 @@
       "writtenOn": "2023-11-23T11:34:41Z",
       "side": 1,
       "message": "maybe this should be an optional parameter on TimedHistogramScope? This one \nnow doesn\u0027t call LogStart/End",
+      "range": {
+        "startLine": 84,
+        "startChar": 41,
+        "endLine": 84,
+        "endChar": 63
+      },
+      "revId": "512e26cbe1e0fa68e3f80142597dbf3427f82577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff1fed3_201c8809",
+        "filename": "src/logging/counters-scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-11-28T16:10:17Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "d07cf692_ed91c232",
       "range": {
         "startLine": 84,
         "startChar": 41,
