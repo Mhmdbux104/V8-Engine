@@ -106,7 +106,7 @@ class BranchConditionDuplicationReducer : public Next {
       return false;
     }
     OpIndex binop_output_idx = __ MapToNewGraph(input_idx);
-    if (__ Get(binop_output_idx).saturated_use_count.IsZero()) {
+    if (__ output_graph().Get(binop_output_idx).saturated_use_count.IsZero()) {
       // This is the 1st use of {binop} in the output graph, so there is no need
       // to duplicate it just yet.
       return false;

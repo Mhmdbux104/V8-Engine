@@ -877,7 +877,7 @@ class GenericReducerBase : public ReducerBaseForwarder<Next> {
     base::SmallVector<OpIndex, 8> phi_inputs;
     for (Block* predecessor : current_block->Predecessors()) {
       OpIndex catch_begin = predecessor->begin();
-      DCHECK(Asm().Get(catch_begin).template Is<CatchBlockBeginOp>());
+      DCHECK(Asm().matcher().template Is<CatchBlockBeginOp>(catch_begin));
       phi_inputs.push_back(catch_begin);
     }
     return Asm().Phi(base::VectorOf(phi_inputs),
@@ -3533,10 +3533,6 @@ class Assembler : public AssemblerData,
     return current_block() == nullptr;
   }
   OpIndex current_operation_origin() const { return current_operation_origin_; }
-
-  const Operation& Get(OpIndex op_idx) const {
-    return this->output_graph().Get(op_idx);
-  }
 
   // Adds {source} to the predecessors of {destination}.
   void AddPredecessor(Block* source, Block* destination, bool branch) {
