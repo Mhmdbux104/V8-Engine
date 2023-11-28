@@ -156,12 +156,19 @@ char* GetExtraCode(char* filename, const char* description) {
 
 v8::StartupData CreateSnapshotDataBlob(i::Isolate* isolate,
                                        const char* embedded_source) {
+  v8::Isolate::CreateParams params;
+  const size_t code_range_size_mb =
+      i::kMaximalCodeRangeSize == 0 ? i::kMaxPCRelativeCodeRangeInMB
+                                    : std::min(i::kMaximalCodeRangeSize / i::MB,
+                                               i::kMaxPCRelativeCodeRangeInMB);
+  params.constraints.set_code_range_size_in_bytes(code_range_size_mb * i::MB);
+
   v8::base::ElapsedTimer timer;
   timer.Start();
 
   v8::StartupData result = i::CreateSnapshotDataBlobInternal(
       v8::SnapshotCreator::FunctionCodeHandling::kClear, embedded_source,
-      isolate);
+      isolate, params);
 
   if (i::v8_flags.profile_deserialization) {
     i::PrintF("[Creating snapshot took %0.3f ms]\n",
@@ -272,14 +279,6 @@ int main(int argc, char** argv) {
       // Set code range such that relative jumps for builtins to
       // builtin calls in the snapshot are possible.
       i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-      size_t code_range_size_mb =
-          i::kMaximalCodeRangeSize == 0
-              ? i::kMaxPCRelativeCodeRangeInMB
-              : std::min(i::kMaximalCodeRangeSize / i::MB,
-                         i::kMaxPCRelativeCodeRangeInMB);
-      v8::ResourceConstraints constraints;
-      constraints.set_code_range_size_in_bytes(code_range_size_mb * i::MB);
-      i_isolate->heap()->ConfigureHeap(constraints, nullptr);
       // The isolate contains data from builtin compilation that needs
       // to be written out if builtins are embedded.
       i_isolate->RegisterEmbeddedFileWriter(&embedded_writer);

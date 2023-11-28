@@ -4,6 +4,7 @@
 
 #include "src/inspector/v8-serialization-duplicate-tracker.h"
 
+#include "include/v8-context.h"
 #include "src/base/logging.h"
 #include "v8-external.h"
 

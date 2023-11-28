@@ -123,6 +123,7 @@ class Snapshot : public AllStatic {
 V8_EXPORT_PRIVATE v8::StartupData CreateSnapshotDataBlobInternal(
     v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
     const char* embedded_source = nullptr, Isolate* isolate = nullptr,
+    const v8::Isolate::CreateParams& params = v8::Isolate::CreateParams(),
     Snapshot::SerializerFlags serializer_flags =
         Snapshot::kDefaultSerializerFlags);
 // .. and for inspector-test.cc which needs an extern declaration due to
@@ -146,6 +147,8 @@ class SnapshotCreatorImpl final {
  public:
   SnapshotCreatorImpl(Isolate* isolate, const intptr_t* api_external_references,
                       const StartupData* existing_blob, bool owns_isolate);
+  SnapshotCreatorImpl(Isolate* isolate, const v8::Isolate::CreateParams& params,
+                      bool owns_isolate);
   ~SnapshotCreatorImpl();
 
   Isolate* isolate() const { return isolate_; }
@@ -176,12 +179,14 @@ class SnapshotCreatorImpl final {
     SerializeInternalFieldsCallback callback;
   };
 
+  void InitializeFrom(const v8::Isolate::CreateParams& params);
+
   Handle<NativeContext> context_at(size_t i) const;
   bool created() const { return contexts_.size() == 0; }
 
   const bool owns_isolate_;
   Isolate* const isolate_;
-  v8::ArrayBuffer::Allocator* const array_buffer_allocator_;
+  std::unique_ptr<v8::ArrayBuffer::Allocator> default_array_buffer_allocator_;
   std::vector<SerializableContext> contexts_;
 };
 
