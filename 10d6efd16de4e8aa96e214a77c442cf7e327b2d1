@@ -16,6 +16,46 @@
       "message": "PTAL! It looks like this is fine performance-wise, but as described there\u0027s room for improvement here",
       "revId": "10d6efd16de4e8aa96e214a77c442cf7e327b2d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d2e2c9_44e162ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-11-28T09:47:00Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "10d6efd16de4e8aa96e214a77c442cf7e327b2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a3da583_d4fdc155",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-11-28T09:47:00Z",
+      "side": 1,
+      "message": "```suggestion\n  // is currently not possible since we use essentially a FixedArray to store\n```",
+      "range": {
+        "startLine": 159,
+        "startChar": 31,
+        "endLine": 159,
+        "endChar": 35
+      },
+      "revId": "10d6efd16de4e8aa96e214a77c442cf7e327b2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
