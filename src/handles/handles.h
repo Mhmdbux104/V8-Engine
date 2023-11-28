@@ -348,6 +348,13 @@ class V8_TRIVIAL_ABI DirectHandleBase {
 
   V8_INLINE Address address() const { return obj_; }
 
+#ifdef DEBUG
+  // Counts the number of allocated handles for the current thread.
+  // The number is only accurate if V8_HAS_ATTRIBUTE_TRIVIAL_ABI,
+  // otherwise it's zero.
+  V8_INLINE static int NumberOfHandles() { return number_of_handles_; }
+#endif
+
  protected:
   friend class HandleBase;
 
@@ -355,13 +362,17 @@ class V8_TRIVIAL_ABI DirectHandleBase {
   // In this case, DirectHandleBase becomes not trivially copyable.
   V8_INLINE DirectHandleBase(const DirectHandleBase& other) V8_NOEXCEPT
       : obj_(other.obj_) {
-    VerifyOnStackAndMainThread();
+    VerifyOnStack();
   }
   DirectHandleBase& operator=(const DirectHandleBase&) V8_NOEXCEPT = default;
+  V8_INLINE ~DirectHandleBase() V8_NOEXCEPT {
+    DCHECK_LT(0, number_of_handles_);
+    --number_of_handles_;
+  }
 #endif
 
   V8_INLINE explicit DirectHandleBase(Address object) : obj_(object) {
-    VerifyOnStackAndMainThread();
+    VerifyOnStack();
   }
 
 #ifdef DEBUG
@@ -370,16 +381,23 @@ class V8_TRIVIAL_ABI DirectHandleBase {
   V8_INLINE bool IsDereferenceAllowed() const { return true; }
 #endif  // DEBUG
 
-  V8_INLINE void VerifyOnStackAndMainThread() const {
-#ifdef DEBUG
-    internal::HandleHelper::VerifyOnStack(this);
-    internal::HandleHelper::VerifyOnMainThread();
-#endif
-  }
-
   // This is a direct pointer to either a tagged object or SMI. Design overview:
   // https://docs.google.com/document/d/1uRGYQM76vk1fc_aDqDH3pm2qhaJtnK2oyzeVng4cS6I/
   Address obj_;
+
+ private:
+  V8_INLINE void VerifyOnStack() const {
+#ifdef DEBUG
+    internal::HandleHelper::VerifyOnStack(this);
+#ifdef V8_HAS_ATTRIBUTE_TRIVIAL_ABI
+    ++number_of_handles_;
+#endif  // V8_HAS_ATTRIBUTE_TRIVIAL_ABI
+#endif  // DEBUG
+  }
+
+#ifdef DEBUG
+  inline static thread_local int number_of_handles_ = 0;
+#endif
 };
 
 // ----------------------------------------------------------------------------

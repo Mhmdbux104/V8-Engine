@@ -29,6 +29,7 @@
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/allocation-result.h"
+#include "src/heap/base/stack.h"
 #include "src/heap/gc-callbacks.h"
 #include "src/heap/heap-allocator.h"
 #include "src/heap/marking-state.h"
@@ -1122,6 +1123,7 @@ class Heap final {
 
   V8_EXPORT_PRIVATE void SetStackStart(void* stack_start);
 
+  // Stack information of the main thread.
   V8_EXPORT_PRIVATE ::heap::base::Stack& stack();
 
   // ===========================================================================
@@ -2385,6 +2387,9 @@ class Heap final {
   ResizeNewSpaceMode resize_new_space_mode_ = ResizeNewSpaceMode::kNone;
 
   std::unique_ptr<MemoryBalancer> mb_;
+
+  // Stack information of the main thread before heap setup.
+  ::heap::base::Stack initial_stack_;
 
   // Classes in "heap" can be friends.
   friend class ActivateMemoryReducerTask;

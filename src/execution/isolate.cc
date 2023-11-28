@@ -3380,7 +3380,7 @@ void Isolate::UpdateCentralStackInfo() {
   // Otherwise register the active secondary stack start and the bounds of the
   // inactive stacks in the Stack object.
 #if !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_ARM64
-  stack().ClearStackSegments();
+  heap()->stack().ClearStackSegments();
   heap()->SetStackStart(reinterpret_cast<void*>(wasm_stack->base()));
 #endif
   current = WasmContinuationObject::cast(current)->parent();
@@ -3395,7 +3395,7 @@ void Isolate::UpdateCentralStackInfo() {
     auto* wasm_stack =
         Managed<wasm::StackMemory>::cast(cont->stack())->get().get();
 #if !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_ARM64
-    stack().AddStackSegment(
+    heap()->stack().AddStackSegment(
         reinterpret_cast<const void*>(wasm_stack->base()),
         reinterpret_cast<const void*>(wasm_stack->jmpbuf()->sp));
 #endif
