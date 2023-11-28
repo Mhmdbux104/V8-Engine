@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705b2808_94cf7437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-28T21:47:36Z",
+      "side": 1,
+      "message": "Here\u0027s the new version. I still need to update tests. I have not decided whether I want to fix mksnapshot in this CL or defer that refactoring.",
+      "revId": "79b26fdeb726eaf67a4c4a16035572fd59574417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdaeedbc_1d37254b",
+        "filename": "include/v8-snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-28T21:47:36Z",
+      "side": 1,
+      "message": "The only call site in Blink can be replaced with the new API. (I think we allow deprecate soon when still used in Blink.)",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "79b26fdeb726eaf67a4c4a16035572fd59574417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6341bd_2c42f6b0",
+        "filename": "include/v8-snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-28T21:47:36Z",
+      "side": 1,
+      "message": "This is only used from tests and can be replaced with the new API.\n\nI still need to replace all test usages.",
+      "range": {
+        "startLine": 110,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "79b26fdeb726eaf67a4c4a16035572fd59574417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db081221_921cbb34",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-28T21:47:36Z",
+      "side": 1,
+      "message": "This version is currently used by:\n1. mksnapshot: Could migrate to the new approach with some refactoring\n2. runtime call: Can stay but likely some things are simplified (e.g. it\u0027s always non-owning.)",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "79b26fdeb726eaf67a4c4a16035572fd59574417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

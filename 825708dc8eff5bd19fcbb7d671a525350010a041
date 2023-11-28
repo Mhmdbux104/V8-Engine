@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bddcb0e6_259d4dfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-28T21:47:36Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "daea4791_73e83674",
+      "revId": "825708dc8eff5bd19fcbb7d671a525350010a041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23440e6c_1a081936",
@@ -84,6 +102,30 @@
       "writtenOn": "2023-11-27T15:53:49Z",
       "side": 1,
       "message": "This is the part I actually care about.\n\nI am not sure it\u0027s worth (and easily doable) copying all of `Isolate::Initialize()`. Any thoughts?",
+      "range": {
+        "startLine": 852,
+        "startChar": 20,
+        "endLine": 852,
+        "endChar": 33
+      },
+      "revId": "825708dc8eff5bd19fcbb7d671a525350010a041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "273460e8_b4315b82",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-28T21:47:36Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "23440e6c_1a081936",
       "range": {
         "startLine": 852,
         "startChar": 20,
@@ -131,6 +173,30 @@
       "side": 1,
       "message": "In Blink it\u0027s non-null but trivially the same as Isolate::New().\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:gin/isolate_holder.cc;l\u003d104;drc\u003d8e78783dc1f7007bad46d657c9f332614e240fd8;bpv\u003d1;bpt\u003d1",
       "parentUuid": "00600a72_1228f995",
+      "range": {
+        "startLine": 897,
+        "startChar": 15,
+        "endLine": 897,
+        "endChar": 33
+      },
+      "revId": "825708dc8eff5bd19fcbb7d671a525350010a041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90de7ca9_ebe341b4",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-28T21:47:36Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "9e8d4862_89e061e0",
       "range": {
         "startLine": 897,
         "startChar": 15,
