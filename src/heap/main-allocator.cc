@@ -690,21 +690,6 @@ bool PagedSpaceAllocatorPolicy::RefillLabMain(int size_in_bytes,
       return true;
   }
 
-  if (space_->is_compaction_space()) {
-    DCHECK_NE(NEW_SPACE, allocator_->identity());
-    // If there is not enough memory in the compaction space left, try to steal
-    // a page from the corresponding "regular" page space.
-    PagedSpaceBase* main_space =
-        space_heap()->paged_space(allocator_->identity());
-    Page* page = main_space->RemovePageSafe(size_in_bytes);
-    if (page != nullptr) {
-      space_->AddPage(page);
-      if (TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
-                                        origin))
-        return true;
-    }
-  }
-
   if (allocator_->identity() != NEW_SPACE &&
       space_heap()->ShouldExpandOldGenerationOnSlowAllocation(
           allocator_->local_heap(), origin) &&
