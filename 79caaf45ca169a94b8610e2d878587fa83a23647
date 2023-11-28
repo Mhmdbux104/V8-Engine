@@ -16,6 +16,40 @@
       "message": "PTAL! First step towards compressed trusted pointers",
       "revId": "79caaf45ca169a94b8610e2d878587fa83a23647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e88d6dc_07c4f188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-28T20:20:36Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "79caaf45ca169a94b8610e2d878587fa83a23647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c31b731_a77e8db5",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-28T20:20:36Z",
+      "side": 1,
+      "message": "Just an idea. Given that it must be the same as `V8HeapCompressionScheme` modulo `base_` value, we could have introduced the \n```\ntemplate\u003ctypename Tag\u003e\nclass V8HeapCompressionSchemeImpl {...};\n\nstruct MainCage {};\nstruct TrustedCage {};\nusing V8HeapCompressionScheme \u003d V8HeapCompressionSchemeImpl\u003cMainCage\u003e;\nusing TrustedSpaceCompressionScheme \u003d V8HeapCompressionSchemeImpl\u003cTrustedCage\u003e;\n```",
+      "revId": "79caaf45ca169a94b8610e2d878587fa83a23647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
