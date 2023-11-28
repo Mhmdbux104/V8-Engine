@@ -86,7 +86,8 @@ declare_args() {
   # Enable runtime call stats.
   # TODO(liviurau): Remove old name after Chromium config update
   # https://crbug.com/1476977.
-  v8_enable_runtime_call_stats = !(is_on_release_branch || v8_is_on_release_branch)
+  v8_enable_runtime_call_stats =
+      !(is_on_release_branch || v8_is_on_release_branch)
 
   # Add fuzzilli fuzzer support.
   v8_fuzzilli = false
@@ -220,6 +221,7 @@ v8_remove_configs = []
 v8_add_configs = [
   v8_path_prefix + ":features",
   v8_path_prefix + ":toolchain",
+  v8_path_prefix + ":strict_warnings",
 ]
 
 if (is_debug && !v8_optimized_debug) {
@@ -406,5 +408,48 @@ template("v8_static_library") {
     configs -= [ "//build/config/compiler:thin_archive" ]
     configs += v8_add_configs
     configs += invoker.configs
+  }
+}
+
+template("v8_fuzztest") {
+  if (defined(build_with_node) && !build_with_node) {
+    v8_executable("v8_${target_name}_fuzztest") {
+      forward_variables_from(invoker,
+                             "*",
+                             [
+                               "configs",
+                               "sources",
+                             ])
+      testonly = true
+
+      configs = [
+        "../..:external_config",
+        "../..:internal_config_base",
+      ]
+
+      if (defined(invoker.configs)) {
+        configs += invoker.configs
+      }
+
+      remove_configs = [ v8_path_prefix + ":strict_warnings" ]
+
+      sources = invoker.sources
+
+      deps = [ "//third_party/fuzztest:fuzztest_gtest_main" ]
+
+      if (use_centipede) {
+        deps += [ "//third_party/fuzztest:centipede" ]
+      }
+    }
+  } else {
+    group("v8_${target_name}_fuzztest") {
+      testonly = true
+      forward_variables_from(invoker,
+                             "*",
+                             [
+                               "configs",
+                               "sources",
+                             ])
+    }
   }
 }
