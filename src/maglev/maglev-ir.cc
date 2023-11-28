@@ -2263,12 +2263,11 @@ void StoreMap::GenerateCode(MaglevAssembler* masm,
   Register object = WriteBarrierDescriptor::ObjectRegister();
   DCHECK_EQ(object, ToRegister(object_input()));
   Register value = temps.Acquire();
-  __ Move(value, map_.object());
+  __ MoveCompressed(value, map_.object());
 
-  __ StoreTaggedFieldWithWriteBarrier(object, HeapObject::kMapOffset, value,
-                                      register_snapshot(),
-                                      MaglevAssembler::kValueIsDecompressed,
-                                      MaglevAssembler::kValueCannotBeSmi);
+  __ StoreTaggedFieldWithWriteBarrier(
+      object, HeapObject::kMapOffset, value, register_snapshot(),
+      MaglevAssembler::kValueIsCompressed, MaglevAssembler::kValueCannotBeSmi);
 }
 
 int StoreTaggedFieldWithWriteBarrier::MaxCallStackArgs() const {
@@ -2633,7 +2632,11 @@ void LoadPolymorphicTaggedField::GenerateCode(MaglevAssembler* masm,
               __ Move(result, Smi::cast(*constant));
             } else {
               DCHECK(IsHeapObject(*access_info.constant()));
-              __ Move(result, Handle<HeapObject>::cast(constant));
+              if (node->decompresses_tagged_result()) {
+                __ Move(result, Handle<HeapObject>::cast(constant));
+              } else {
+                __ MoveCompressed(result, Handle<HeapObject>::cast(constant));
+              }
             }
             break;
           }
@@ -5550,10 +5553,10 @@ void TransitionElementsKindOrCheckMap::GenerateCode(
                compiler::MapRef transition_target, bool is_simple,
                ZoneLabelRef done) {
               if (is_simple) {
-                __ Move(temp, transition_target.object());
+                __ MoveCompressed(temp, transition_target.object());
                 __ StoreTaggedFieldWithWriteBarrier(
                     object, HeapObject::kMapOffset, temp, register_snapshot,
-                    MaglevAssembler::kValueIsDecompressed,
+                    MaglevAssembler::kValueIsCompressed,
                     MaglevAssembler::kValueCannotBeSmi);
               } else {
                 SaveRegisterStateForCall save_state(masm, register_snapshot);
