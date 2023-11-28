@@ -88,6 +88,24 @@
       "parentUuid": "1cd32763_702bdfcb",
       "revId": "0a67790972ed92106091be41aae9f17031325e03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87712fa2_ca8243cc",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-28T08:20:40Z",
+      "side": 1,
+      "message": "I added comment to the turbofan case and ``enum class CachedTieringDecision``. I used abbreviation because of the limitation of 80 characters per line.",
+      "parentUuid": "4f2a22ec_fa42eef1",
+      "revId": "0a67790972ed92106091be41aae9f17031325e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

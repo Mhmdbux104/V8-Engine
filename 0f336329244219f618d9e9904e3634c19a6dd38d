@@ -16,6 +16,24 @@
       "message": "ok, so this is starting to look good. maybe you could do another sanity check on pinpoint (just one arch is fine for this kind of change). and if it looks good i\u0027ll do a final pass.",
       "revId": "0f336329244219f618d9e9904e3634c19a6dd38d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe05d440_641acb79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-11-28T08:20:40Z",
+      "side": 1,
+      "message": "I created pinpoint task https://pinpoint-dot-chromeperf.appspot.com/job/129992428e0000 about one day ago, it seems need more time, please wait.",
+      "parentUuid": "a584d9ac_056493ed",
+      "revId": "0f336329244219f618d9e9904e3634c19a6dd38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
