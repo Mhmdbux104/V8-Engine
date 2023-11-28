@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f9e474_0ec38bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-28T16:09:17Z",
+      "side": 1,
+      "message": "PTALA. I added a maximum LAB size for GCs.",
+      "revId": "b1ddf29202b71ebeeccd32c2a5519c827a281486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
