@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c180b4c2_f63b4952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-28T19:25:31Z",
+      "side": 1,
+      "message": "I will ping when I update the CL with what we discussed offline.",
+      "revId": "c746d8310f188866362269e24d57afa78c7e6f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7828652e_7b4b6834",
