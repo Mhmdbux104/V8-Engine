@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "feaf7fdb_9b26b45f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-28T14:36:23Z",
+      "side": 1,
+      "message": "I\u0027m kind of wondering if the real anti-pattern here is `owns_isolate` and the transfer of ownership of the isolate -- it\u0027s really odd that we would potentially pass in an existing isolate, and then partially re-initialise it. I\u0027d be ok pragmatically letting this through to solve your problem, but it does add more mess to an already messy API...",
+      "parentUuid": "7c774147_72177413",
+      "revId": "825708dc8eff5bd19fcbb7d671a525350010a041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23440e6c_1a081936",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 1
@@ -52,6 +70,29 @@
         "startLine": 852,
         "startChar": 20,
         "endLine": 852,
+        "endChar": 33
+      },
+      "revId": "825708dc8eff5bd19fcbb7d671a525350010a041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00600a72_1228f995",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-28T14:36:23Z",
+      "side": 1,
+      "message": "when will this ever be non-null?",
+      "range": {
+        "startLine": 897,
+        "startChar": 15,
+        "endLine": 897,
         "endChar": 33
       },
       "revId": "825708dc8eff5bd19fcbb7d671a525350010a041",
