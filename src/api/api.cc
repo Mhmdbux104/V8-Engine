@@ -751,6 +751,8 @@ void DisposeTracedReference(internal::Address* location) {
 void v8::internal::HandleHelper::VerifyOnStack(const void* ptr) {
   DCHECK_LE(v8::base::Stack::GetCurrentStackPosition(), ptr);
   DCHECK_GE(v8::base::Stack::GetStackStartUnchecked(), ptr);
+  DCHECK_LE(v8::base::Stack::GetStackStartUnchecked(),
+            static_cast<const char*>(ptr) + v8_flags.stack_size * KB);
 }
 
 // static
