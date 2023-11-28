@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e1aa7b_9693ec99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-28T11:37:12Z",
+      "side": 1,
+      "message": "PTAL! It looks like the performance impact is negligible, but as described in the commit message, there\u0027s also room for future improvements here (weak indirect pointers).",
+      "revId": "d353c7f57a62b9278072e9a610d71fedf7dad752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
