@@ -365,7 +365,7 @@ class Int64LoweringReducer : public Next {
   void FixLoopPhi(const PhiOp& input_phi, OpIndex output_index,
                   Block* output_graph_loop) {
     if (input_phi.rep == RegisterRepresentation::Word64()) {
-      const TupleOp& tuple = __ Get(output_index).template Cast<TupleOp>();
+      const TupleOp& tuple = __ matcher().template Cast<TupleOp>(output_index);
       DCHECK_EQ(tuple.input_count, 2);
       OpIndex new_inputs[2] = {__ MapToNewGraph(input_phi.input(0)),
                                __ MapToNewGraph(input_phi.input(1))};
@@ -376,7 +376,7 @@ class Int64LoweringReducer : public Next {
         }
 #ifdef DEBUG
         const PendingLoopPhiOp& pending_phi =
-            __ Get(phi_index).template Cast<PendingLoopPhiOp>();
+            __ matcher().template Cast<PendingLoopPhiOp>(phi_index);
         DCHECK_EQ(pending_phi.rep, RegisterRepresentation::Word32());
         DCHECK_EQ(
             pending_phi.first(),
@@ -445,7 +445,7 @@ class Int64LoweringReducer : public Next {
       // If it's a call, it must be a call that returns exactly one i64.
       // (Note that the CallDescriptor has already been lowered to [i32, i32].)
       const CallOp& call =
-          __ Get(didnt_throw->throwing_operation()).template Cast<CallOp>();
+          __ matcher().template Cast<CallOp>(didnt_throw->throwing_operation());
       DCHECK_EQ(call.descriptor->descriptor->ReturnCount(), 2);
       DCHECK_EQ(call.descriptor->descriptor->GetReturnType(0),
                 MachineType::Int32());

@@ -176,7 +176,7 @@ class VariableReducer : public Next {
         return OpIndex::Invalid();
       }
       const PendingLoopPhiOp& pending_phi =
-          __ Get(predecessors[0]).template Cast<PendingLoopPhiOp>();
+          __ matcher().template Cast<PendingLoopPhiOp>(predecessors[0]);
       __ output_graph().template Replace<PhiOp>(
           predecessors[0],
           base::VectorOf({pending_phi.first(), backedge_value}),

@@ -160,7 +160,7 @@ class MachineLoweringReducer : public Next {
     // escpecially the register allocator slower. So we only switch a
     // `DeoptiomizeIf` to a branch if it has a phi input, which indicates that
     // block cloning could be helpful.
-    if (__ Get(condition).template Is<PhiOp>()) {
+    if (__ matcher().template Is<PhiOp>(condition)) {
       if (negated) {
         IF_NOT (LIKELY(condition)) {
           __ Deoptimize(frame_state, parameters);

@@ -40,10 +40,10 @@ class RequiredOptimizationReducer : public Next {
       return first;
     }
     if (const ConstantOp* first_constant =
-            __ Get(first).template TryCast<ConstantOp>()) {
+            __ matcher().template TryCast<ConstantOp>(first)) {
       for (const OpIndex& input : inputs.SubVectorFrom(1)) {
         const ConstantOp* maybe_constant =
-            __ Get(input).template TryCast<ConstantOp>();
+            __ matcher().template TryCast<ConstantOp>(input);
         if (!(maybe_constant && *maybe_constant == *first_constant)) {
           goto no_change;
         }
