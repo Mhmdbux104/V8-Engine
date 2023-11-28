@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "daea4791_73e83674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-28T17:39:55Z",
+      "side": 1,
+      "message": "Mhm, I think I understand your concern now. `Heap::ConfigureHeap()` is actually not supposed to be called more than once. So that should even fire when used from the debug function that creates a snapshot of the existing Isolate.\n\nI guess I need to introduce a new API that \na. Creates an Isolate from scratch and use that in Blink\nb. Let the new API pass CreateParams so that it can configure the heap. \n\nI think b. is necessary as `Isolate::Initialize()` is not compatible with what the `SnapshotCreator` does.",
+      "parentUuid": "feaf7fdb_9b26b45f",
+      "revId": "825708dc8eff5bd19fcbb7d671a525350010a041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23440e6c_1a081936",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 1
