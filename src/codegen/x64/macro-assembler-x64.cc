@@ -227,8 +227,11 @@ void MacroAssembler::CompareRoot(Operand with, RootIndex index) {
 }
 
 void MacroAssembler::LoadCompressedMap(Register destination, Register object) {
-  CHECK(COMPRESS_POINTERS_BOOL);
+#ifdef V8_COMPRESS_POINTERS
+  LoadMap(destination, object);
+#else
   mov_tagged(destination, FieldOperand(object, HeapObject::kMapOffset));
+#endif
 }
 
 void MacroAssembler::LoadMap(Register destination, Register object) {
