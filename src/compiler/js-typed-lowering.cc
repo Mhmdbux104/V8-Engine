@@ -1491,6 +1491,44 @@ Reduction JSTypedLowering::ReduceJSStoreContext(Node* node) {
   return Changed(node);
 }
 
+// FIXME: maybe remove
+Reduction JSTypedLowering::ReduceJSStoreScriptContext(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSStoreScriptContext, node->opcode());
+  //Node* context = NodeProperties::GetContextInput(node);
+
+  // Check the side data; if it indicates the script context variable is a constant
+  // or might become a constant (after setting the initial value), generate a deopt.
+  // FIXME: how?
+  /*
+  ContextAccess const& access = ContextAccessOf(node->op());
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* context = NodeProperties::GetContextInput(node);
+  Node* control = graph()->start();
+  Node* value = NodeProperties::GetValueInput(node, 0);
+  for (size_t i = 0; i < access.depth(); ++i) {
+    context = effect = graph()->NewNode(
+        simplified()->LoadField(
+            AccessBuilder::ForContextSlotKnownPointer(Context::PREVIOUS_INDEX)),
+        context, effect, control);
+  }*/
+
+
+  // How to inspect context here? Broker something something?
+  CHECK(false);
+
+  /*
+  node->ReplaceInput(0, context);
+  node->ReplaceInput(1, value);
+  node->ReplaceInput(2, effect);
+  // FIXME: here... how???? Or just check if the thing is a const (or something that can become a const) at compile time, and if yes, replace with an eager deopt?
+  // Smi(1) is the only thing which is OK here, otherwise we should deopt.
+  NodeProperties::ChangeOp(
+      node,
+      simplified()->StoreField(AccessBuilder::ForContextSlot(access.index())));
+      */
+  return Changed(node);
+}
+
 Node* JSTypedLowering::BuildGetModuleCell(Node* node) {
   DCHECK(node->opcode() == IrOpcode::kJSLoadModule ||
          node->opcode() == IrOpcode::kJSStoreModule);
@@ -2496,6 +2534,8 @@ Reduction JSTypedLowering::Reduce(Node* node) {
       return ReduceJSLoadContext(node);
     case IrOpcode::kJSStoreContext:
       return ReduceJSStoreContext(node);
+    case IrOpcode::kJSStoreScriptContext:
+      return ReduceJSStoreScriptContext(node);
     case IrOpcode::kJSLoadModule:
       return ReduceJSLoadModule(node);
     case IrOpcode::kJSStoreModule:
