@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "84545a2d_6f897c8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-28T15:11:03Z",
+      "side": 1,
+      "message": "Not quite. We can still get the 2^n behavior on specific edge-cases I think, but thanks to this CL, things that are invalidated during previous visits of the loop won\u0027t cause further revisits of the loop. An example would be:\n\n```\na[0] \u003d 17;\nfor (i \u003d 0; i \u003c 10; i++) {\n  s +\u003d a[0];\n  b[0] \u003d 23;\n  for (j \u003d 0; j \u003c 20; j++) {\n    s +\u003d b[0];\n    b[0]++; // triggers revisit of inner loop\n  }\n  a[0]++; // triggers revisit of outer loop\n}\n```\n\nIn this example, we\u0027ll visit the outer loop, the visit twice the inner loop, then revisit the outer loop, then reach the inner loop. Before, we would revisit the inner loop because `b[0]` was invalidated inside, and now this won\u0027t cause a revisit anymore because we\u0027ll take into account the fact that it has been invalidated during the the 1st revisit.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 62
+      },
+      "revId": "b08b69c0c49071bea04ca7ae79ffdedffdfec5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7f790b99_a93a4410",
@@ -14,6 +37,46 @@
       "writtenOn": "2023-11-28T14:58:35Z",
       "side": 1,
       "message": "@dmercadier@chromium.org: PTAL.",
+      "revId": "b08b69c0c49071bea04ca7ae79ffdedffdfec5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80a1251_b9d6a910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-28T15:11:03Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "b08b69c0c49071bea04ca7ae79ffdedffdfec5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a5bb07_33a46ec8",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-28T15:11:03Z",
+      "side": 1,
+      "message": "As a small optimization, you could do this only if the backedge has already been visited (which you can find out with something like `block_to_snapshot_mapping_[block.LastPredecessor().index()].has_value()`, although extracting this in a small helper could be clearer).",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 20
+      },
       "revId": "b08b69c0c49071bea04ca7ae79ffdedffdfec5eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
