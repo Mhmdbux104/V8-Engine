@@ -608,6 +608,8 @@ void JSFunction::InitializeFeedbackCell(
     Handle<JSFunction> function, IsCompiledScope* is_compiled_scope,
     bool reset_budget_for_feedback_allocation) {
   Isolate* const isolate = function->GetIsolate();
+  Handle<SharedFunctionInfo> shared =
+      Handle<SharedFunctionInfo>(function->shared(), isolate);
 #if V8_ENABLE_WEBASSEMBLY
   // The following checks ensure that the feedback vectors are compatible with
   // the feedback metadata. For Asm / Wasm functions we never allocate / use
@@ -629,13 +631,22 @@ void JSFunction::InitializeFeedbackCell(
         function->shared()->feedback_metadata()->create_closure_slot_count());
   }
 
+  if (function->shared()->cached_tiering_decision() ==
+      CachedTieringDecision::kCanEarlyOptimize) {
+    function->shared()->set_cached_tiering_decision(
+        CachedTieringDecision::kEarlyOptimize);
+  }
+
   const bool needs_feedback_vector =
       !v8_flags.lazy_feedback_allocation || v8_flags.always_turbofan ||
       // We also need a feedback vector for certain log events, collecting type
       // profile and more precise code coverage.
       v8_flags.log_function_events ||
       !isolate->is_best_effort_code_coverage() ||
-      function->shared()->sparkplug_compiled();
+      function->shared()->sparkplug_compiled() ||
+      function->shared()->cached_tiering_decision() ==
+          CachedTieringDecision::kEarlyOptimize;
+  ;
 
   if (needs_feedback_vector) {
     CreateAndAttachFeedbackVector(isolate, function, is_compiled_scope);
@@ -658,6 +669,10 @@ void JSFunction::InitializeFeedbackCell(
     }
   }
 #endif  // V8_ENABLE_SPARKPLUG
+  if (function->shared()->cached_tiering_decision() ==
+      CachedTieringDecision::kEarlyOptimize) {
+    function->feedback_vector()->Deserialize(isolate, function);
+  }
 }
 
 namespace {
