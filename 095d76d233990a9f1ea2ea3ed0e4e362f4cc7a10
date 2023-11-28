@@ -34,6 +34,24 @@
       "parentUuid": "d232eab8_47172087",
       "revId": "095d76d233990a9f1ea2ea3ed0e4e362f4cc7a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf9111e_0d842d8e",
+        "filename": "third_party/glibc/README.v8",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2023-11-28T05:24:37Z",
+      "side": 1,
+      "message": "Ack, thanks for the quick response! I think the ultimate path to success is to start including README.v8 files in licenses.py so the shipped libraries are included in credits. I\u0027ll put up a CL for this. Thanks for the info. 😊",
+      "parentUuid": "aa548c61_7663b036",
+      "revId": "095d76d233990a9f1ea2ea3ed0e4e362f4cc7a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
