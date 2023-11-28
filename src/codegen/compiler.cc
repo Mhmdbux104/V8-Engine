@@ -17,6 +17,7 @@
 #include "src/baseline/baseline.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compilation-cache.h"
+#include "src/codegen/macro-assembler.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/codegen/pending-optimization-table.h"
 #include "src/codegen/script-details.h"
@@ -976,6 +977,7 @@ bool FinalizeDeferredUnoptimizedCompilationJobs(
 }
 
 // A wrapper to access the optimized code cache slots on the feedback vector.
+// TODO(olivf): Remove once leaptiering is enabled.
 class OptimizedCodeCache : public AllStatic {
  public:
   static V8_WARN_UNUSED_RESULT MaybeHandle<Code> Get(
@@ -999,9 +1001,13 @@ class OptimizedCodeCache : public AllStatic {
           feedback_vector->GetOptimizedOsrCode(isolate, it.GetSlotOperand(2));
       if (maybe_code.has_value()) code = maybe_code.value();
     } else {
+#ifdef V8_ENABLE_LEAPTIERING
+      return {};
+#else
       feedback_vector->EvictOptimizedCodeMarkedForDeoptimization(
           isolate, shared, "OptimizedCodeCache::Get");
       code = feedback_vector->optimized_code();
+#endif
     }
 
     if (code.is_null() || code->kind() != code_kind) return {};
@@ -1036,6 +1042,9 @@ class OptimizedCodeCache : public AllStatic {
       return;
     }
 
+#ifdef V8_ENABLE_LEAPTIERING
+    return;
+#else
     DCHECK(!IsOSR(osr_offset));
 
     if (is_function_context_specializing) {
@@ -1050,6 +1059,7 @@ class OptimizedCodeCache : public AllStatic {
     }
 
     feedback_vector->SetOptimizedCode(code);
+#endif
   }
 };
 
@@ -2709,7 +2719,7 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
   }
 
   // Install code on closure.
-  function->set_code(*code);
+  function->UpdateCode(isolate, *code);
   // Install a feedback vector if necessary.
   if (code->kind() == CodeKind::BASELINE) {
     JSFunction::EnsureFeedbackVector(isolate, function, is_compiled_scope);
@@ -2787,7 +2797,7 @@ bool Compiler::CompileBaseline(Isolate* isolate, Handle<JSFunction> function,
 
   Tagged<Code> baseline_code = shared->baseline_code(kAcquireLoad);
   DCHECK_EQ(baseline_code->kind(), CodeKind::BASELINE);
-  function->set_code(baseline_code);
+  function->UpdateCode(isolate, *baseline_code);
   return true;
 }
 
@@ -2816,6 +2826,30 @@ bool Compiler::FinalizeBackgroundCompileTask(BackgroundCompileTask* task,
   return true;
 }
 
+#ifdef V8_ENABLE_LEAPTIERING
+
+// static
+Handle<Code> Compiler::CreateTieredDispatchCell(Isolate* isolate,
+                                                Handle<Code> code) {
+  DCHECK_NE(code->kind(), CodeKind::JMP_TABLE_ENTRY);
+  DCHECK(!v8_flags.jitless);
+  // For various reasons here we assume that initially the dispatch cell is
+  // created with a builtin as target.
+  constexpr int kBufferSize = 64;
+  uint8_t buffer[kBufferSize];
+  MacroAssembler as(isolate, CodeObjectRequired::kYes,
+                    ExternalAssemblerBuffer(buffer, kBufferSize));
+  // as.TestCodeIsMarkedForDeoptimization(kScratchRegister);
+  // as.Assert(equal, AbortReason::kInvalidJumpTableIndex);
+  as.Jump(code, RelocInfo::CODE_OR_BUILTIN_TARGET);
+  CodeDesc desc;
+  as.GetCode(isolate, &desc);
+  Factory::CodeBuilder build(isolate, desc, CodeKind::JMP_TABLE_ENTRY);
+  return build.TryBuild().ToHandleChecked();
+}
+
+#endif  // V8_ENABLE_LEAPTIERING
+
 // static
 void Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
                                 ConcurrencyMode mode, CodeKind code_kind) {
@@ -2832,7 +2866,9 @@ void Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   Handle<Code> code;
   if (GetOrCompileOptimized(isolate, function, mode, code_kind)
           .ToHandle(&code)) {
-    function->set_code(*code);
+    DCHECK(!code->marked_for_deoptimization());
+    function->UpdateCode(isolate, *code);
+    DCHECK(!function->code(isolate)->marked_for_deoptimization());
   }
 
 #ifdef DEBUG
@@ -3991,7 +4027,7 @@ void Compiler::DisposeTurbofanCompilationJob(Isolate* isolate,
   Handle<JSFunction> function = job->compilation_info()->closure();
   ResetTieringState(isolate, *function, job->compilation_info()->osr_offset());
   if (restore_function_code) {
-    function->set_code(function->shared()->GetCode(isolate));
+    function->UpdateCode(isolate, function->shared()->GetCode(isolate));
   }
 }
 
@@ -4021,27 +4057,32 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
   // 3) The code may have already been invalidated due to dependency change.
   // 4) InstructionStream generation may have failed.
   if (job->state() == CompilationJob::State::kReadyToFinalize) {
-    if (shared->optimization_disabled()) {
-      job->RetryOptimization(BailoutReason::kOptimizationDisabled);
-    } else if (job->FinalizeJob(isolate) == CompilationJob::SUCCEEDED) {
-      job->RecordCompilationStats(ConcurrencyMode::kConcurrent, isolate);
-      job->RecordFunctionCompilation(LogEventListener::CodeTag::kFunction,
-                                     isolate);
-      if (V8_LIKELY(use_result)) {
-        ResetTieringState(isolate, *function, osr_offset);
-        OptimizedCodeCache::Insert(
-            isolate, *compilation_info->closure(),
-            compilation_info->osr_offset(), *compilation_info->code(),
-            compilation_info->function_context_specializing());
-        CompilerTracer::TraceCompletedJob(isolate, compilation_info);
-        if (IsOSR(osr_offset)) {
-          CompilerTracer::TraceOptimizeOSRFinished(isolate, function,
-                                                   osr_offset);
-        } else {
-          function->set_code(*compilation_info->code());
+    if (!(V8_ENABLE_LEAPTIERING_BOOL &&
+          job->compilation_info()->function_context_specializing() &&
+          function->raw_feedback_cell()->map() !=
+              *isolate->factory()->one_closure_cell_map())) {
+      if (shared->optimization_disabled()) {
+        job->RetryOptimization(BailoutReason::kOptimizationDisabled);
+      } else if (job->FinalizeJob(isolate) == CompilationJob::SUCCEEDED) {
+        job->RecordCompilationStats(ConcurrencyMode::kConcurrent, isolate);
+        job->RecordFunctionCompilation(LogEventListener::CodeTag::kFunction,
+                                       isolate);
+        if (V8_LIKELY(use_result)) {
+          ResetTieringState(isolate, *function, osr_offset);
+          OptimizedCodeCache::Insert(
+              isolate, *compilation_info->closure(),
+              compilation_info->osr_offset(), *compilation_info->code(),
+              compilation_info->function_context_specializing());
+          CompilerTracer::TraceCompletedJob(isolate, compilation_info);
+          if (IsOSR(osr_offset)) {
+            CompilerTracer::TraceOptimizeOSRFinished(isolate, function,
+                                                     osr_offset);
+          } else {
+            function->UpdateCode(isolate, *compilation_info->code());
+          }
         }
+        return;
       }
-      return;
     }
   }
 
@@ -4052,7 +4093,7 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
   if (V8_LIKELY(use_result)) {
     ResetTieringState(isolate, *function, osr_offset);
     if (!IsOSR(osr_offset)) {
-      function->set_code(shared->GetCode(isolate));
+      function->UpdateCode(isolate, shared->GetCode(isolate));
     }
   }
 }
@@ -4069,6 +4110,13 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
         isolate, function, BailoutReason::kHigherTierAvailable);
     return;
   }
+  if (V8_ENABLE_LEAPTIERING_BOOL && job->specialize_to_function_context() &&
+      function->raw_feedback_cell()->map() !=
+          *isolate->factory()->one_closure_cell_map()) {
+    CompilerTracer::TraceAbortedMaglevCompile(
+        isolate, function, BailoutReason::kBailedOutDueToDependencyChange);
+    return;
+  }
 
   const CompilationJob::Status status = job->FinalizeJob(isolate);
 
@@ -4083,14 +4131,7 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     Handle<SharedFunctionInfo> shared(function->shared(), isolate);
     DCHECK(!shared->HasBreakInfo(isolate));
 
-    // Note the finalized InstructionStream object has already been installed on
-    // the function by MaglevCompilationJob::FinalizeJobImpl.
-
     Handle<Code> code = job->code().ToHandleChecked();
-    if (!job->is_osr()) {
-      job->function()->set_code(*code);
-    }
-
     DCHECK(code->is_maglevved());
     OptimizedCodeCache::Insert(isolate, *function, osr_offset, *code,
                                job->specialize_to_function_context());
@@ -4098,6 +4139,11 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     RecordMaglevFunctionCompilation(isolate, function,
                                     Handle<AbstractCode>::cast(code));
     job->RecordCompilationStats(isolate);
+
+    if (!job->is_osr()) {
+      function->UpdateCode(isolate, *code);
+    }
+
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),
         job->execute_in_ms(), job->finalize_in_ms());
@@ -4118,6 +4164,7 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
     // are just creating a new closure that shares the same feedback cell.
     JSFunction::InitializeFeedbackCell(function, is_compiled_scope, false);
 
+#ifndef V8_ENABLE_LEAPTIERING
     if (function->has_feedback_vector()) {
       // Evict any deoptimized code on feedback vector. We need to do this after
       // creating the closure, since any heap allocations could trigger a GC and
@@ -4131,9 +4178,10 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
         DCHECK(!code->marked_for_deoptimization());
         DCHECK(function->shared()->is_compiled());
 
-        function->set_code(code);
+        function->UpdateCode(isolate, *code);
       }
     }
+#endif
 
     if (v8_flags.always_turbofan && shared->allows_lazy_compilation() &&
         !shared->optimization_disabled() &&

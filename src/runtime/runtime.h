@@ -117,6 +117,7 @@ namespace internal {
   F(CompileLazy, 1, 1)                          \
   F(CompileBaseline, 1, 1)                      \
   F(CompileOptimized, 1, 1)                     \
+  F(LeapTierUp, 1, 1)                           \
   F(InstallBaselineCode, 1, 1)                  \
   F(HealOptimizedCodeSlot, 1, 1)                \
   F(FunctionLogNextExecution, 1, 1)             \
@@ -570,6 +571,7 @@ namespace internal {
   F(IsDictPropertyConstTrackingEnabled, 0, 1) \
   F(IsInPlaceInternalizableString, 1, 1)      \
   F(IsInternalizedString, 1, 1)               \
+  F(IsLeaptieringEnabled, 0, 1)               \
   F(IsMaglevEnabled, 0, 1)                    \
   F(IsSameHeapObject, 2, 1)                   \
   F(IsSharedString, 1, 1)                     \

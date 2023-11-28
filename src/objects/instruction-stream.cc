@@ -53,13 +53,15 @@ InstructionStream::WriteBarrierPromise InstructionStream::RelocateFromDesc(
       // Rewrite code handles to direct pointers to the first instruction in the
       // code object.
       Handle<HeapObject> p = it.rinfo()->target_object_handle(origin);
-      DCHECK(IsCode(*p));
-      Tagged<InstructionStream> target_istream =
-          Code::cast(*p)->instruction_stream();
-      it.rinfo()->set_target_address(*this, target_istream->instruction_start(),
-                                     UNSAFE_SKIP_WRITE_BARRIER,
-                                     SKIP_ICACHE_FLUSH);
-      write_barrier_promise.RegisterAddress(it.rinfo()->pc());
+      it.rinfo()->set_target_address(
+          heap->isolate(), *this, Code::cast(*p)->instruction_start(),
+          UNSAFE_SKIP_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
+
+      Address target = it.rinfo()->target_address();
+      if (!WritableRelocInfo::IsCodeOrBuiltinTarget(mode) ||
+          !heap->IsInBuiltinRange(target)) {
+        write_barrier_promise.RegisterAddress(it.rinfo()->pc());
+      }
     } else if (RelocInfo::IsNearBuiltinEntry(mode)) {
       // Rewrite builtin IDs to PC-relative offset to the builtin entry point.
       Builtin builtin = it.rinfo()->target_builtin_at(origin);
@@ -68,8 +70,8 @@ InstructionStream::WriteBarrierPromise InstructionStream::RelocateFromDesc(
       // This won't trigger a write barrier, but setting mode to
       // UPDATE_WRITE_BARRIER to make it clear that we didn't forget about it
       // below.
-      it.rinfo()->set_target_address(*this, p, UPDATE_WRITE_BARRIER,
-                                     SKIP_ICACHE_FLUSH);
+      it.rinfo()->set_target_address(heap->isolate(), *this, p,
+                                     UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
       DCHECK_EQ(p, it.rinfo()->target_address());
     } else if (RelocInfo::IsWasmStubCall(mode)) {
 #if V8_ENABLE_WEBASSEMBLY
@@ -109,11 +111,14 @@ void InstructionStream::RelocateFromDescWriteBarriers(
       WriteBarrierForCode(*this, it.rinfo(), p, UPDATE_WRITE_BARRIER);
       write_barrier_promise.ResolveAddress(it.rinfo()->pc());
     } else if (RelocInfo::IsCodeTargetMode(mode)) {
-      Tagged<InstructionStream> target_istream =
-          InstructionStream::FromTargetAddress(it.rinfo()->target_address());
-      WriteBarrierForCode(*this, it.rinfo(), target_istream,
-                          UPDATE_WRITE_BARRIER);
-      write_barrier_promise.ResolveAddress(it.rinfo()->pc());
+      if (!WritableRelocInfo::IsCodeOrBuiltinTarget(mode) ||
+          !heap->IsInBuiltinRange(it.rinfo()->target_address())) {
+        Tagged<InstructionStream> target_istream =
+            InstructionStream::FromTargetAddress(it.rinfo()->target_address());
+        WriteBarrierForCode(*this, it.rinfo(), target_istream,
+                            UPDATE_WRITE_BARRIER);
+        write_barrier_promise.ResolveAddress(it.rinfo()->pc());
+      }
     }
   }
 }

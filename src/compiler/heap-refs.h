@@ -751,6 +751,10 @@ class FeedbackCellRef : public HeapObjectRef {
   Handle<FeedbackCell> object() const;
 
   ObjectRef value(JSHeapBroker* broker) const;
+#ifdef V8_ENABLE_LEAPTIERING
+  bool has_dispatch_cell(JSHeapBroker* broker) const;
+  ObjectRef dispatch_cell(JSHeapBroker* broker) const;
+#endif
 
   // Convenience wrappers around {value()}:
   OptionalFeedbackVectorRef feedback_vector(JSHeapBroker* broker) const;

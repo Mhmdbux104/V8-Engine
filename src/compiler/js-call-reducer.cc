@@ -592,6 +592,9 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
     Callable const callable =
         Builtins::CallableFor(isolate(), shared.builtin_id());
     CodeRef code = MakeRef(broker(), *callable.code());
+#ifdef V8_ENABLE_LEAPTIERING
+    DCHECK(!feedback_cell->has_dispatch_cell());
+#endif
     return AddNode<JSFunction>(graph()->NewNode(
         javascript()->CreateClosure(shared, code), HeapConstant(feedback_cell),
         context, effect(), control()));

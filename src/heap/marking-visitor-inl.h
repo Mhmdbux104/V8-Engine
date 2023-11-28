@@ -167,6 +167,23 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitCodeTarget(
 }
 
 template <typename ConcreteVisitor>
+void MarkingVisitorBase<ConcreteVisitor>::VisitCodeOrBuiltinTarget(
+    Tagged<InstructionStream> host, RelocInfo* rinfo) {
+  if (heap_->IsInBuiltinRange(rinfo->target_address())) {
+    return;
+  }
+  Tagged<InstructionStream> target =
+      InstructionStream::FromTargetAddress(rinfo->target_address());
+  auto code = target->code(kAcquireLoad);
+  if (!ShouldMarkObject(target)) return;
+  // Custom weak pointer for baseline code flushing
+  if (code->kind() != CodeKind::BASELINE) {
+    MarkObject(host, target);
+  }
+  concrete_visitor()->RecordRelocSlot(host, rinfo, target);
+}
+
+template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitExternalPointer(
     Tagged<HeapObject> host, ExternalPointerSlot slot) {
 #ifdef V8_ENABLE_SANDBOX
@@ -403,6 +420,9 @@ bool MarkingVisitorBase<ConcreteVisitor>::ShouldFlushBaselineCode(
       ACQUIRE_READ_FIELD(js_function, JSFunction::kSharedFunctionInfoOffset);
   if (!IsSharedFunctionInfo(maybe_shared)) return false;
 
+#ifdef V8_ENABLE_LEAPTIERING
+  Tagged<Code> code = js_function->GetActualCode(kAcquireLoad);
+#else
   // See crbug.com/v8/11972 for more details on acquire / release semantics for
   // code field. We don't use release stores when copying code pointers from
   // SFI / FV to JSFunction but it is safe in practice.
@@ -416,6 +436,8 @@ bool MarkingVisitorBase<ConcreteVisitor>::ShouldFlushBaselineCode(
 #endif
   if (!IsCode(maybe_code)) return false;
   Tagged<Code> code = Code::cast(maybe_code);
+
+#endif
   if (code->kind() != CodeKind::BASELINE) return false;
 
   Tagged<SharedFunctionInfo> shared = SharedFunctionInfo::cast(maybe_shared);

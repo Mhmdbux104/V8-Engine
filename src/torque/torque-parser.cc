@@ -76,6 +76,11 @@ class BuildFlags : public base::ContextualClass<BuildFlags> {
 #endif
     build_flags_["V8_ENABLE_SANDBOX"] = V8_ENABLE_SANDBOX_BOOL;
     build_flags_["DEBUG"] = DEBUG_BOOL;
+    build_flags_["V8_ENABLE_LEAPTIERING"] = V8_ENABLE_LEAPTIERING_BOOL;
+    build_flags_["V8_ENABLE_LEAPTIERING_WITH_SANDBOX"] =
+        V8_ENABLE_LEAPTIERING_BOOL && V8_ENABLE_SANDBOX_BOOL;
+    build_flags_["V8_ENABLE_LEAPTIERING_WITHOUT_SANDBOX"] =
+        V8_ENABLE_LEAPTIERING_BOOL && !V8_ENABLE_SANDBOX_BOOL;
   }
   static bool GetFlag(const std::string& name, const char* production) {
     auto it = Get().build_flags_.find(name);
