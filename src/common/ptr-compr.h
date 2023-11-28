@@ -118,6 +118,47 @@ class ExternalCodeCompressionScheme {
 
 #endif  // V8_EXTERNAL_CODE_SPACE
 
+#ifdef V8_ENABLE_SANDBOX
+
+// Compression scheme used for compressed pointer fields of trusted objects
+// referencing other trusted objects ("compressed trusted pointers"). Similar
+// to V8HeapCompressionScheme but uses the trusted cage base.
+class TrustedSpaceCompressionScheme {
+ public:
+  V8_INLINE static Address PrepareCageBaseAddress(Address on_heap_addr);
+
+  // Note that this compression scheme doesn't allow reconstruction of the cage
+  // base value from any arbitrary value, thus the cage base has to be passed
+  // explicitly to the decompression functions.
+  static Address GetPtrComprCageBaseAddress(Address on_heap_addr) = delete;
+
+  V8_INLINE static Address GetPtrComprCageBaseAddress(
+      PtrComprCageBase cage_base);
+
+  // Compresses full-pointer representation of a tagged value to on-heap
+  // representation.
+  // Must only be used for compressing object pointers (incl. SMI) since this
+  // function assumes pointers to be inside the pointer compression cage.
+  V8_INLINE static Tagged_t CompressObject(Address tagged);
+
+  // Decompresses smi value.
+  V8_INLINE static Address DecompressTaggedSigned(Tagged_t raw_value);
+
+  // Decompresses any tagged value, preserving both weak- and smi- tags.
+  template <typename TOnHeapAddress>
+  V8_INLINE static Address DecompressTagged(TOnHeapAddress on_heap_addr,
+                                            Tagged_t raw_value);
+
+  // Process-wide cage base value used for decompression.
+  V8_INLINE static void InitBase(Address base);
+  V8_INLINE static Address base();
+
+ private:
+  static V8_EXPORT_PRIVATE uintptr_t base_ V8_CONSTINIT;
+};
+
+#endif  // V8_ENABLE_SANDBOX
+
 // Accessors for fields that may be unaligned due to pointer compression.
 
 template <typename V>
