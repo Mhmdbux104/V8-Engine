@@ -33,6 +33,7 @@ namespace internal {
   V(CallSiteInfo)                       \
   V(Code)                               \
   V(CodeWrapper)                        \
+  V(ConstTrackingLetCell)               \
   V(CoverageInfo)                       \
   V(DataHandler)                        \
   V(DebugInfo)                          \
