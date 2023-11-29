@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48297bf6_315b9b3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-29T14:50:10Z",
+      "side": 1,
+      "message": "I still think this entire reducer setup logic is too complex. We mostly have\n```\nTSAssembler\u003cGraphVisitor, Reducers...\u003e;\n```\nand then we try to figure out which reducer we need to put into the stack in which order depending on what else is present (EmitProjectionsReducer, TSReducerBase, GenericReducerBase, ValueNumberingReducer, ...).\nWhy do we not separate all this logic from the stack?\n\nI imagine something like this (not tested, maybe there are reasons why this doesn\u0027t work):\n```\ntemplate\u003ctemplate\u003ctypename\u003e... Reducers\u003e\nclass CopyingPhaseImpl {\n  static void Run(Zone* phase_zone) {\n  \n    constexpr bool gvn \u003d has_gvn\u003cReducers...\u003e::value;\n    constexpr bool proj \u003d // ...\n    using GraphEmitter \u003d TSGraphEmitter; // change for Maglev\n    using Bottom \u003d BottomOfStack\u003c\n                     TSGraphEmitter, // change for Maglev\n                     gvn, // do we need ValueNumberingReducer\n                     proj // do we need EmitProjectionsReducer\n                   \u003e;\n    TSAssembler\u003cGraphVisitor // aka top of stack\n                Bottom,      // resembles \"must have\" stuff at the bottom\n                Reducers...\u003e phase;\n    phase.Run(temp_zone);\n    \n    // ...  \n  }\n};\n```\n\nAnd then we have specializations for the `BottomOfStack` which will put together things as needed and the stack will then be instantiated with `R1\u003cR2\u003cR3\u003cBottom\u003e\u003e\u003e`.\n\nPS: A better name than `Bottom`/`BottomOfStack` would be great.",
+      "revId": "94957b8710bfccdc536e0c9328c5e138382bb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "077be5e9_138f099a",
+        "filename": "BUILD.bazel",
+        "patchSetId": 7
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-29T14:50:10Z",
+      "side": 1,
+      "message": "As already proposed offline, I think `CopyingPhase` is a little better.",
+      "range": {
+        "startLine": 3097,
+        "startChar": 33,
+        "endLine": 3097,
+        "endChar": 37
+      },
+      "revId": "94957b8710bfccdc536e0c9328c5e138382bb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9276ec_e6fea01a",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-29T14:50:10Z",
+      "side": 1,
+      "message": "Do we use this name so often that `TurboshaftAssemblerOpInterface` is too annoying?",
+      "range": {
+        "startLine": 450,
+        "startChar": 6,
+        "endLine": 450,
+        "endChar": 8
+      },
+      "revId": "94957b8710bfccdc536e0c9328c5e138382bb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b35bd5_3f756527",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-29T14:50:10Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this thing be less confusing if this is not `LastReducer` but something like `GraphEmitter`/`GraphEmittingReducer`?",
+      "range": {
+        "startLine": 499,
+        "startChar": 50,
+        "endLine": 499,
+        "endChar": 60
+      },
+      "revId": "94957b8710bfccdc536e0c9328c5e138382bb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
