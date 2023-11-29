@@ -68,6 +68,24 @@
       "parentUuid": "5c31b731_a77e8db5",
       "revId": "79caaf45ca169a94b8610e2d878587fa83a23647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c2f7498_616e52dd",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-29T14:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c02abdf_1ac79fad",
+      "revId": "79caaf45ca169a94b8610e2d878587fa83a23647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
