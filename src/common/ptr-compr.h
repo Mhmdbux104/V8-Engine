@@ -10,12 +10,11 @@
 
 namespace v8::internal {
 
-// This is just a collection of compression scheme related functions. Having
-// such a class allows plugging different decompression scheme in certain
-// places by introducing another CompressionScheme class with a customized
-// implementation. This is useful, for example, for Code::code
-// field (see InstructionStreamSlot).
-class V8HeapCompressionScheme {
+// This is just a collection of common compression scheme related functions.
+// Each pointer compression cage then has its own compression scheme, which
+// mainly differes in the cage base address they use.
+template <typename Cage>
+class V8HeapCompressionSchemeImpl {
  public:
   V8_INLINE static Address GetPtrComprCageBaseAddress(Address on_heap_addr);
 
@@ -50,9 +49,13 @@ class V8HeapCompressionScheme {
 
   // Process-wide cage base value used for decompression.
   V8_INLINE static void InitBase(Address base);
-  V8_INLINE static Address base();
+  V8_CONST V8_INLINE static Address base();
+};
 
- private:
+// The main pointer compression cage, used for most objects.
+class MainCage : public AllStatic {
+  friend class V8HeapCompressionSchemeImpl<MainCage>;
+
   // These non-inlined accessors to base_ field are used in component builds
   // where cross-component access to thread local variables is not allowed.
   static V8_EXPORT_PRIVATE Address base_non_inlined();
@@ -64,48 +67,19 @@ class V8HeapCompressionScheme {
   static thread_local uintptr_t base_ V8_CONSTINIT;
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 };
+using V8HeapCompressionScheme = V8HeapCompressionSchemeImpl<MainCage>;
 
 #ifdef V8_EXTERNAL_CODE_SPACE
 
 // Compression scheme used for fields containing InstructionStream objects
-// (namely for the Code::code field). Same as
-// V8HeapCompressionScheme but with a different base value.
-class ExternalCodeCompressionScheme {
+// (namely for the Code::code field).
+class CodeCage : public AllStatic {
  public:
   V8_INLINE static Address PrepareCageBaseAddress(Address on_heap_addr);
 
-  // Note that this compression scheme doesn't allow reconstruction of the cage
-  // base value from any arbitrary value, thus the cage base has to be passed
-  // explicitly to the decompression functions.
-  static Address GetPtrComprCageBaseAddress(Address on_heap_addr) = delete;
-
-  V8_INLINE static Address GetPtrComprCageBaseAddress(
-      PtrComprCageBase cage_base);
-
-  // Compresses full-pointer representation of a tagged value to on-heap
-  // representation.
-  // Must only be used for compressing object pointers (incl. SMI) since this
-  // function assumes pointers to be inside the pointer compression cage.
-  V8_INLINE static Tagged_t CompressObject(Address tagged);
-  // Compress anything that does not follow the above requirements (e.g. a maybe
-  // object, or a marker bit pattern).
-  V8_INLINE static Tagged_t CompressAny(Address tagged);
-
-  // Decompresses smi value.
-  V8_INLINE static Address DecompressTaggedSigned(Tagged_t raw_value);
-
-  // Decompresses any tagged value, preserving both weak- and smi- tags.
-  template <typename TOnHeapAddress>
-  V8_INLINE static Address DecompressTagged(TOnHeapAddress on_heap_addr,
-                                            Tagged_t raw_value);
-
-  // Process-wide cage base value used for decompression.
-  V8_INLINE static void InitBase(Address base);
-  V8_INLINE static Address base();
-
  private:
-  // These non-inlined accessors to base_ field are used in component builds
-  // where cross-component access to thread local variables is not allowed.
+  friend class V8HeapCompressionSchemeImpl<CodeCage>;
+
   static Address base_non_inlined();
   static void set_base_non_inlined(Address base);
 
@@ -115,8 +89,23 @@ class ExternalCodeCompressionScheme {
   static thread_local uintptr_t base_ V8_CONSTINIT;
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 };
+using ExternalCodeCompressionScheme = V8HeapCompressionSchemeImpl<CodeCage>;
 
 #endif  // V8_EXTERNAL_CODE_SPACE
+
+#ifdef V8_ENABLE_SANDBOX
+
+// Compression scheme used for compressed pointer fields of trusted objects
+// referencing other trusted objects ("compressed trusted pointers").
+class TrustedCage : public AllStatic {
+  friend class V8HeapCompressionSchemeImpl<TrustedCage>;
+
+  // The TrustedCage is only used in the shared cage build configuration.
+  static V8_EXPORT_PRIVATE uintptr_t base_ V8_CONSTINIT;
+};
+using TrustedSpaceCompressionScheme = V8HeapCompressionSchemeImpl<TrustedCage>;
+
+#endif  // V8_ENABLE_SANDBOX
 
 // Accessors for fields that may be unaligned due to pointer compression.
 
