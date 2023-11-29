@@ -35,6 +35,7 @@ Address TrustedPointerTableEntry::GetContent() const {
 
 void TrustedPointerTableEntry::SetContent(Address content) {
   DCHECK(!IsFreelistEntry());
+  DCHECK_EQ(content & kMarkingBit, 0);
   content_.store(content, std::memory_order_relaxed);
 }
 

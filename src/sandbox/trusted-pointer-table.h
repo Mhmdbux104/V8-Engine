@@ -147,6 +147,13 @@ class V8_EXPORT_PRIVATE TrustedPointerTable
   // Returns the number of live entries after sweeping.
   uint32_t Sweep(Space* space, Counters* counters);
 
+  // Iterate over all active entries in the given space.
+  //
+  // The callback function will be invoked once for every entry that is
+  // currently in use, i.e. has been allocated and not yet freed.
+  using IterateCallback = std::function<void(TrustedPointerHandle, Address)>;
+  void IterateActiveEntriesIn(Space* space, IterateCallback callback);
+
   // The base address of this table, for use in JIT compilers.
   Address base_address() const { return base(); }
 

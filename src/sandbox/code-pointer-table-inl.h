@@ -40,8 +40,8 @@ Address CodePointerTableEntry::GetCodeObject() const {
 }
 
 void CodePointerTableEntry::SetCodeObject(Address value) {
-  DCHECK_EQ(value & kMarkingBit, kMarkingBit);
   DCHECK(!IsFreelistEntry());
+  DCHECK_EQ(value & kMarkingBit, 0);
   code_.store(value, std::memory_order_relaxed);
 }
 
