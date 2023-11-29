@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b8f7d47f_c934d7f5",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-29T09:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc1acdbc_8d216132",
+      "range": {
+        "startLine": 229,
+        "startChar": 21,
+        "endLine": 229,
+        "endChar": 38
+      },
+      "revId": "d328374b83ddc179d4f0738f6105024ae4fce6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "733945bf_66b07afc",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 7
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b66f9fa_bbedfb02",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-29T09:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f0dceca_d553b298",
+      "range": {
+        "startLine": 1445,
+        "startChar": 15,
+        "endLine": 1445,
+        "endChar": 32
+      },
+      "revId": "d328374b83ddc179d4f0738f6105024ae4fce6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "199c918a_0a6ccc9b",
@@ -100,6 +148,30 @@
       "writtenOn": "2023-11-29T08:46:09Z",
       "side": 1,
       "message": "I guess this is only valid if CanImmediate(HeapNumberMap)? Should we add a DCHECK?\nOtherwise it could fail in:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/macro-assembler-x64.cc;drc\u003d8e78783dc1f7007bad46d657c9f332614e240fd8;l\u003d207",
+      "range": {
+        "startLine": 1446,
+        "startChar": 15,
+        "endLine": 1446,
+        "endChar": 28
+      },
+      "revId": "d328374b83ddc179d4f0738f6105024ae4fce6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fb74b1_b3489cf5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-29T09:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199c918a_0a6ccc9b",
       "range": {
         "startLine": 1446,
         "startChar": 15,
