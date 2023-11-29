@@ -868,6 +868,22 @@ inline void MaglevAssembler::StringLength(Register result, Register string) {
                   sizeof(int32_t));
 }
 
+void MaglevAssembler::MoveCompressed(Register dst, Handle<HeapObject> obj) {
+#ifdef V8_COMPRESS_POINTERS
+  MacroAssembler::Move(dst, obj, RelocInfo::COMPRESSED_EMBEDDED_OBJECT);
+#else
+  MacroAssembler::Move(dst, obj);
+#endif
+}
+
+void MaglevAssembler::LoadCompressedMap(Register dst, Register obj) {
+#ifdef V8_COMPRESS_POINTERS
+  MacroAssembler::LoadCompressedMap(dst, obj);
+#else
+  MacroAssembler::LoadMap(dst, obj);
+#endif
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8
