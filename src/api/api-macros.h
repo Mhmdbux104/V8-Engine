@@ -120,12 +120,7 @@
 #endif  // DEBUG
 
 #define EXCEPTION_BAILOUT_CHECK_SCOPED_DO_NOT_USE(i_isolate, value) \
-  do {                                                              \
-    if (has_pending_exception) {                                    \
-      call_depth_scope.Escape();                                    \
-      return value;                                                 \
-    }                                                               \
-  } while (false)
+  if (has_pending_exception) return value;
 
 #define RETURN_ON_FAILED_EXECUTION(T) \
   EXCEPTION_BAILOUT_CHECK_SCOPED_DO_NOT_USE(i_isolate, MaybeLocal<T>())
