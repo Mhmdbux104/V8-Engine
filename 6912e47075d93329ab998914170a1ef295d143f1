@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e150dfd2_9df05845",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-11-29T12:13:01Z",
+      "side": 1,
+      "message": "It seems like the `V8_CONST` is required here rather than in the implementation in ptr-compr-inl.h (where I now removed it). Otherwise I get failures such as `error: the argument to \u0027__builtin_assume\u0027 has side effects that will be discarded [-Werror,-Wassume]`.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 10
+      },
+      "revId": "6912e47075d93329ab998914170a1ef295d143f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
