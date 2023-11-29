@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "491a2ad59b51434faab8cb6d5a974c27d9d07faf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b1bddb_09f40a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-11-29T08:29:17Z",
+      "side": 1,
+      "message": "Not pretty to have this Is\u003cIdentity\u003e() prologue everywhere, I wonder if there is a better way to do this. But LGTM for now.",
+      "revId": "491a2ad59b51434faab8cb6d5a974c27d9d07faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
