@@ -56,11 +56,11 @@ class V8Console : public v8::debug::ConsoleDelegate {
                                        v8::Local<v8::Value>,
                                        const v8::PropertyCallbackInfo<void>&);
 
-    v8::Local<v8::Context> m_context;
-    v8::Local<v8::Object> m_commandLineAPI;
-    v8::Local<v8::Object> m_global;
-    v8::Local<v8::Set> m_installedMethods;
-    v8::Local<v8::ArrayBuffer> m_thisReference;
+    v8::internal::LocalUnchecked<v8::Context> m_context;
+    v8::internal::LocalUnchecked<v8::Object> m_commandLineAPI;
+    v8::internal::LocalUnchecked<v8::Object> m_global;
+    v8::internal::LocalUnchecked<v8::Set> m_installedMethods;
+    v8::internal::LocalUnchecked<v8::ArrayBuffer> m_thisReference;
   };
 
   explicit V8Console(V8InspectorImpl* inspector);
