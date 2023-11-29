@@ -5654,8 +5654,8 @@ void MacroAssembler::BailoutIfDeoptimized() {
   }
 
   int offset = InstructionStream::kCodeOffset - InstructionStream::kHeaderSize;
-  LoadTaggedField(r11, MemOperand(kJavaScriptCallCodeStartRegister, offset),
-                  ip);
+  LoadCodePointerField(
+      r11, MemOperand(kJavaScriptCallCodeStartRegister, offset), ip);
   LoadU32(r11, FieldMemOperand(r11, Code::kFlagsOffset), r0);
   TestBit(r11, Code::kMarkedForDeoptimizationBit);
   Jump(BUILTIN_CODE(isolate(), CompileLazyDeoptimizedCode),
