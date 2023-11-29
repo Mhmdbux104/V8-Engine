@@ -16,6 +16,23 @@
       "message": "Addressed offline feedback, PTAL.",
       "revId": "f1ad77db1ebfcd8326ecca837e507a9288c99855",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe32ee1_60a17d51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-11-29T13:39:19Z",
+      "side": 1,
+      "message": "Thanks, landing.",
+      "revId": "f1ad77db1ebfcd8326ecca837e507a9288c99855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
