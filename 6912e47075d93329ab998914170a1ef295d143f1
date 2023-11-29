@@ -22,6 +22,30 @@
       },
       "revId": "6912e47075d93329ab998914170a1ef295d143f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62074caf_099a4c1f",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-29T13:02:08Z",
+      "side": 1,
+      "message": "The `typename Cage` could have been just an empty tag type just to make `V8HeapCompressionSchemeImpl\u003cX\u003e` type distinct from `V8HeapCompressionSchemeImpl\u003cY\u003e`. Different types will have different static fields.",
+      "parentUuid": "e150dfd2_9df05845",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 10
+      },
+      "revId": "6912e47075d93329ab998914170a1ef295d143f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

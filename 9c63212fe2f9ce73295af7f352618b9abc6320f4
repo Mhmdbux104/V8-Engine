@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f044a1_dd260da0",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-29T13:02:08Z",
+      "side": 0,
+      "message": "Please don\u0027t merge them yet and add a TODO instead.\nI was thinking about trying a different compression scheme for Code pointers allowing the code range to cross the 4GB boundary.",
+      "revId": "9c63212fe2f9ce73295af7f352618b9abc6320f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
