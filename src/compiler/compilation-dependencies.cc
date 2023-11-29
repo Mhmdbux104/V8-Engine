@@ -38,7 +38,8 @@ namespace compiler {
   V(PrototypeProperty)                  \
   V(StableMap)                          \
   V(Transition)                         \
-  V(ObjectSlotValue)
+  V(ObjectSlotValue)                    \
+  V(ConstTrackingLet)
 
 CompilationDependencies::CompilationDependencies(JSHeapBroker* broker,
                                                  Zone* zone)
@@ -853,6 +854,56 @@ class GlobalPropertyDependency final : public CompilationDependency {
   const bool read_only_;
 };
 
+class ConstTrackingLetDependency final : public CompilationDependency {
+ public:
+  ConstTrackingLetDependency(ContextRef script_context, size_t index)
+      : CompilationDependency(kConstTrackingLet),
+        script_context_(script_context),
+        index_(index) {
+    DCHECK(v8_flags.const_tracking_let);
+  }
+
+  bool IsValid(JSHeapBroker* broker) const override {
+    // FIXME
+    return true;
+    /*Handle<PropertyCell> cell = cell_.object();
+    // The dependency is never valid if the cell is 'invalidated'. This is
+    // marked by setting the value to the hole.
+    if (cell->value() ==
+        *(broker->isolate()->factory()->property_cell_hole_value())) {
+      return false;
+    }
+    return type_ == cell->property_details().cell_type() &&
+           read_only_ == cell->property_details().IsReadOnly();
+           */
+  }
+  void Install(JSHeapBroker* broker, PendingDependencies* deps) const override {
+    SLOW_DCHECK(IsValid(broker));
+    // FIXME: here: request the correct DependentCodeCell from Script based on
+    // index.
+    Isolate* isolate = broker->isolate();
+    deps->Register(handle(script_context_.object()->GetConstTrackingLetCell(
+                              index_, isolate),
+                          isolate),
+                   DependentCode::kConstTrackingLetChangedGroup);
+  }
+
+ private:
+  size_t Hash() const override {
+    ObjectRef::Hash h;
+    return base::hash_combine(h(script_context_), index_);
+  }
+
+  bool Equals(const CompilationDependency* that) const override {
+    const ConstTrackingLetDependency* const zat = that->AsConstTrackingLet();
+    return script_context_.equals(zat->script_context_) &&
+           index_ == zat->index_;
+  }
+
+  const ContextRef script_context_;
+  size_t index_;
+};
+
 class ProtectorDependency final : public CompilationDependency {
  public:
   explicit ProtectorDependency(PropertyCellRef cell)
@@ -1147,6 +1198,12 @@ void CompilationDependencies::DependOnGlobalProperty(PropertyCellRef cell) {
   PropertyCellType type = cell.property_details().cell_type();
   bool read_only = cell.property_details().IsReadOnly();
   RecordDependency(zone_->New<GlobalPropertyDependency>(cell, type, read_only));
+}
+
+void CompilationDependencies::DependOnConstTrackingLet(
+    ContextRef script_context, size_t index) {
+  RecordDependency(
+      zone_->New<ConstTrackingLetDependency>(script_context, index));
 }
 
 bool CompilationDependencies::DependOnProtector(PropertyCellRef cell) {
