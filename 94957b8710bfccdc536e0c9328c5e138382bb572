@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25fcb646_dc35cb44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-29T17:10:51Z",
+      "side": 1,
+      "message": "Amazing, thanks for doing the C++ template stuff that I\u0027m not super familiar with :D",
+      "parentUuid": "0d285605_91c1afa2",
+      "revId": "94957b8710bfccdc536e0c9328c5e138382bb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "077be5e9_138f099a",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-11-29T14:50:10Z",
       "side": 1,
       "message": "As already proposed offline, I think `CopyingPhase` is a little better.",
+      "range": {
+        "startLine": 3097,
+        "startChar": 33,
+        "endLine": 3097,
+        "endChar": 37
+      },
+      "revId": "94957b8710bfccdc536e0c9328c5e138382bb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f4818d_4edfa973",
+        "filename": "BUILD.bazel",
+        "patchSetId": 7
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-29T17:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "077be5e9_138f099a",
       "range": {
         "startLine": 3097,
         "startChar": 33,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847d13d1_51164359",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-29T17:10:51Z",
+      "side": 1,
+      "message": "Good point yea :)",
+      "parentUuid": "3b9276ec_e6fea01a",
+      "range": {
+        "startLine": 450,
+        "startChar": 6,
+        "endLine": 450,
+        "endChar": 8
+      },
+      "revId": "94957b8710bfccdc536e0c9328c5e138382bb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30b35bd5_3f756527",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-11-29T14:50:10Z",
       "side": 1,
       "message": "Wouldn\u0027t this thing be less confusing if this is not `LastReducer` but something like `GraphEmitter`/`GraphEmittingReducer`?",
+      "range": {
+        "startLine": 499,
+        "startChar": 50,
+        "endLine": 499,
+        "endChar": 60
+      },
+      "revId": "94957b8710bfccdc536e0c9328c5e138382bb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff3bd5e_162f6207",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-29T17:10:51Z",
+      "side": 1,
+      "message": "I think that this will be done in your follow-up CL right? I could rename it here, but the renaming is somewhat pointless given that this is not really enforced by anything.",
+      "parentUuid": "30b35bd5_3f756527",
       "range": {
         "startLine": 499,
         "startChar": 50,
