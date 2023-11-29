@@ -56,6 +56,30 @@
       },
       "revId": "698778320d962eb436259327e8e8bedd7af24e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a12bc48_f5c1cef6",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2023-11-29T11:21:51Z",
+      "side": 1,
+      "message": "I had it that way initially, but that didn\u0027t compile since `v8Value`s return type would be incompatible (thank you, C++). I also added a second method, but that didn\u0027t look any better. So I just went back to this for now.",
+      "parentUuid": "df53d4f2_502d7ad8",
+      "range": {
+        "startLine": 438,
+        "startChar": 6,
+        "endLine": 438,
+        "endChar": 21
+      },
+      "revId": "698778320d962eb436259327e8e8bedd7af24e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
