@@ -1050,9 +1050,15 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void StoreTrustedPointerField(Register value, MemOperand dst_field_operand,
                                 Register scratch = no_reg);
 
-  // Store a code pointer field.
+  // Load a code pointer field.
   // These are special versions of trusted pointers that, when the sandbox is
   // enabled, reference code objects through the code pointer table.
+  void LoadCodePointerField(Register destination, MemOperand field_operand,
+                            Register scratch = no_reg) {
+    LoadTrustedPointerField(destination, field_operand, kCodeIndirectPointerTag,
+                            scratch);
+  }
+  // Store a code pointer field.
   void StoreCodePointerField(Register value, MemOperand dst_field_operand,
                              Register scratch = no_reg) {
     StoreTrustedPointerField(value, dst_field_operand, scratch);
