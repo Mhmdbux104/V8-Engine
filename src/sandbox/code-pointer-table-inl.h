@@ -14,10 +14,10 @@ namespace v8 {
 namespace internal {
 
 void CodePointerTableEntry::MakeCodePointerEntry(Address code,
-                                                 Address entrypoint) {
-  // The marking bit is the LSB of the code pointer, which should always be set
-  // here since it is supposed to be a tagged pointer.
-  DCHECK_EQ(code & kMarkingBit, kMarkingBit);
+                                                 Address entrypoint,
+                                                 bool mark_as_alive) {
+  DCHECK_EQ(code & kMarkingBit, 0);
+  if (mark_as_alive) code |= kMarkingBit;
   entrypoint_.store(entrypoint, std::memory_order_relaxed);
   code_.store(code, std::memory_order_relaxed);
 }
@@ -110,7 +110,7 @@ CodePointerHandle CodePointerTable::AllocateAndInitializeEntry(
     Space* space, Address code, Address entrypoint) {
   DCHECK(space->BelongsTo(this));
   uint32_t index = AllocateEntry(space);
-  at(index).MakeCodePointerEntry(code, entrypoint);
+  at(index).MakeCodePointerEntry(code, entrypoint, space->allocate_black());
   return IndexToHandle(index);
 }
 
