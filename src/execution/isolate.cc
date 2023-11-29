@@ -4801,8 +4801,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
       // pointer compression cage.
       code_cage = GetPtrComprCage();
     }
-    code_cage_base_ = ExternalCodeCompressionScheme::PrepareCageBaseAddress(
-        code_cage->base());
+    code_cage_base_ = CodeCage::PrepareCageBaseAddress(code_cage->base());
     if (COMPRESS_POINTERS_IN_ISOLATE_CAGE_BOOL) {
       // .. now that it's available, initialize the thread-local base.
       ExternalCodeCompressionScheme::InitBase(code_cage_base_);
