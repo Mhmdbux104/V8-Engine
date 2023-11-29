@@ -227,6 +227,24 @@ int Assembler::deserialization_special_target_size(
   return kSpecialTargetSize;
 }
 
+// static
+bool Assembler::is_relative_code_target(Address pc) {
+#ifdef V8_TARGET_ARCH_X64
+  return false;
+  // return ReadUnalignedValue<uint8_t>(pc - 1) ==
+  // Assembler::kRelativeJmpPrefix;
+#endif
+  UNREACHABLE();
+}
+
+Handle<Code> Assembler::code_target_object_handle_maybe_absolute_at(
+    Address pc) {
+  if (is_relative_code_target(pc)) {
+    return GetCodeTarget(ReadUnalignedValue<int32_t>(pc));
+  }
+  return GetCodeTarget(ReadUnalignedValue<int64_t>(pc));
+}
+
 Handle<Code> Assembler::code_target_object_handle_at(Address pc) {
   return GetCodeTarget(ReadUnalignedValue<int32_t>(pc));
 }
@@ -246,8 +264,11 @@ Builtin Assembler::target_builtin_at(Address pc) {
 
 // The modes possibly affected by apply must be in kApplyMask.
 void WritableRelocInfo::apply(intptr_t delta) {
-  if (IsCodeTarget(rmode_) || IsNearBuiltinEntry(rmode_) ||
-      IsWasmStubCall(rmode_)) {
+  if (IsCodeOrBuiltinTarget(rmode_) &&
+      !Assembler::is_relative_code_target(pc_)) {
+    // Nothing to do...
+  } else if (IsCodeTarget(rmode_) || IsNearBuiltinEntry(rmode_) ||
+             IsCodeOrBuiltinTarget(rmode_) || IsWasmStubCall(rmode_)) {
     WriteUnalignedValue(
         pc_, ReadUnalignedValue<int32_t>(pc_) - static_cast<int32_t>(delta));
   } else if (IsInternalReference(rmode_)) {
@@ -258,14 +279,20 @@ void WritableRelocInfo::apply(intptr_t delta) {
 
 Address RelocInfo::target_address() {
   DCHECK(IsCodeTarget(rmode_) || IsNearBuiltinEntry(rmode_) ||
-         IsWasmCall(rmode_) || IsWasmStubCall(rmode_));
+         IsCodeOrBuiltinTarget(rmode_) || IsWasmCall(rmode_) ||
+         IsWasmStubCall(rmode_));
+  if (V8_UNLIKELY(IsCodeOrBuiltinTarget(rmode_) &&
+                  !Assembler::is_relative_code_target(pc_))) {
+    return base::ReadUnalignedValue<Address>(pc_);
+  }
   return Assembler::target_address_at(pc_, constant_pool_);
 }
 
 Address RelocInfo::target_address_address() {
   DCHECK(IsCodeTarget(rmode_) || IsWasmCall(rmode_) || IsWasmStubCall(rmode_) ||
-         IsFullEmbeddedObject(rmode_) || IsCompressedEmbeddedObject(rmode_) ||
-         IsExternalReference(rmode_) || IsOffHeapTarget(rmode_));
+         IsCodeOrBuiltinTarget(rmode_) || IsFullEmbeddedObject(rmode_) ||
+         IsCompressedEmbeddedObject(rmode_) || IsExternalReference(rmode_) ||
+         IsOffHeapTarget(rmode_));
   return pc_;
 }
 
@@ -281,7 +308,7 @@ int RelocInfo::target_address_size() {
 }
 
 Tagged<HeapObject> RelocInfo::target_object(PtrComprCageBase cage_base) {
-  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  DCHECK(IsEmbeddedObjectMode(rmode_));
   if (IsCompressedEmbeddedObject(rmode_)) {
     Tagged_t compressed = ReadUnalignedValue<Tagged_t>(pc_);
     DCHECK(!HAS_SMI_TAG(compressed));
@@ -294,8 +321,15 @@ Tagged<HeapObject> RelocInfo::target_object(PtrComprCageBase cage_base) {
 }
 
 Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
-  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_) ||
+         IsCodeOrBuiltinTarget(rmode_));
   if (IsCodeTarget(rmode_)) {
+    return origin->code_target_object_handle_at(pc_);
+  } else if (IsCodeOrBuiltinTarget(rmode_)) {
+    if (origin->options().builtin_call_jump_mode ==
+        BuiltinCallJumpMode::kAbsolute) {
+      return origin->code_target_object_handle_maybe_absolute_at(pc_);
+    }
     return origin->code_target_object_handle_at(pc_);
   } else {
     if (IsCompressedEmbeddedObject(rmode_)) {
@@ -332,7 +366,7 @@ Address RelocInfo::target_internal_reference_address() {
 
 void WritableRelocInfo::set_target_object(Tagged<HeapObject> target,
                                           ICacheFlushMode icache_flush_mode) {
-  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  DCHECK(IsEmbeddedObjectMode(rmode_));
   if (IsCompressedEmbeddedObject(rmode_)) {
     DCHECK(COMPRESS_POINTERS_BOOL);
     // We must not compress pointers to objects outside of the main pointer

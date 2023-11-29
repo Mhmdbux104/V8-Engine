@@ -990,6 +990,8 @@ void MacroAssembler::JumpToExternalReference(const ExternalReference& ext,
 
 namespace {
 
+#ifndef V8_ENABLE_LEAPTIERING
+
 void TailCallOptimizedCodeSlot(MacroAssembler* masm,
                                Register optimized_code_entry, Register closure,
                                Register scratch1, Register scratch2,
@@ -1031,6 +1033,8 @@ void TailCallOptimizedCodeSlot(MacroAssembler* masm,
   __ bind(&heal_optimized_code_slot);
   __ GenerateTailCallToReturnedCode(Runtime::kHealOptimizedCodeSlot, jump_mode);
 }
+
+#endif
 
 }  // namespace
 
@@ -1087,8 +1091,58 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(optimized_code, closure, scratch1, slot_address));
   DCHECK_EQ(closure, kJSFunctionRegister);
-  // Store the optimized code in the closure.
+
   AssertCode(optimized_code);
+
+#ifdef V8_ENABLE_LEAPTIERING
+
+#if 1
+  PushCallerSaved(SaveFPRegsMode::kIgnore);
+  {
+    FrameScope frame(this, StackFrame::INTERNAL);
+    PrepareCallCFunction(2);
+    movq(kCArgRegs[0], closure);
+    movq(kCArgRegs[1], optimized_code);
+    CallCFunction(
+        ExternalReference::address_of_patch_js_function_dispatch_cell_target(),
+        2, MacroAssembler::SetIsolateDataSlots::kNo);
+  }
+  PopCallerSaved(SaveFPRegsMode::kIgnore);
+#else
+
+  // TODO(olivf): This faster version is missing a code write barrier.
+#ifdef V8_ENABLE_SANDBOX
+  LoadCodeEntrypointViaIndirectPointer(
+      scratch1, FieldOperand(closure, JSFunction::kCodeOffset));
+#else
+  LoadTaggedField(scratch1, FieldOperand(closure, JSFunction::kCodeOffset));
+#endif
+
+  Push(optimized_code);
+  LoadCodeInstructionStart(optimized_code, optimized_code);
+  // Point to jump instruction
+  addq(scratch1, Immediate(Code::kDispatchCellPatchOffset));
+  testb(Operand(scratch1, -1), Immediate(kRelativeJmpPrefix));
+  Label relative_addr, absolute_addr, done;
+  j(zero, &absolute_addr);
+
+  // Make target pc relative
+  subq(optimized_code, scratch1);
+  subq(optimized_code, Immediate(4));
+  // Override target
+  movl(Operand(scratch1, 0), optimized_code);
+  jmp(&done);
+
+  bind(&absolute_addr);
+  movq(Operand(scratch1, 0), optimized_code);
+  jmp(&done);
+
+  bind(&done);
+  Pop(optimized_code);
+#endif
+
+#else
+  // Store the optimized code in the closure.
   StoreCodePointerField(FieldOperand(closure, JSFunction::kCodeOffset),
                         optimized_code);
 
@@ -1099,7 +1153,11 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
   RecordWriteField(closure, JSFunction::kCodeOffset, value, slot_address,
                    SaveFPRegsMode::kIgnore, SmiCheck::kOmit,
                    SlotDescriptor::ForCodePointerSlot());
+
+#endif
 }
+
+#ifndef V8_ENABLE_LEAPTIERING
 
 // Read off the flags in the feedback vector and check if there
 // is optimized code or a tiering state that needs to be processed.
@@ -1153,6 +1211,7 @@ void MacroAssembler::OptimizeCodeOrTailCallOptimizedCodeSlot(
                             WriteBarrierDescriptor::SlotAddressRegister(),
                             jump_mode);
 }
+#endif
 
 int MacroAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
                                                     Register exclusion) const {
@@ -2605,11 +2664,37 @@ void MacroAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode) {
   DCHECK_IMPLIES(options().isolate_independent_code,
                  Builtins::IsIsolateIndependentBuiltin(*code_object));
   Builtin builtin = Builtin::kNoBuiltinId;
-  if (isolate()->builtins()->IsBuiltinHandle(code_object, &builtin)) {
+  if (code_object->is_builtin()) {
+    builtin = code_object->builtin_id();
+  }
+
+  if (rmode == RelocInfo::CODE_OR_BUILTIN_TARGET) {
+    switch (options().builtin_call_jump_mode) {
+      case BuiltinCallJumpMode::kForMksnapshot:
+      case BuiltinCallJumpMode::kPCRelative:
+      case BuiltinCallJumpMode::kAbsolute: {
+        // TODO(olivf): As this seems to be faster than relative, we might want
+        // to permanently switch to this.
+        int64_t destination = AddCodeTarget(code_object);
+        movq(kScratchRegister, Immediate64(destination, rmode));
+        jmp(kScratchRegister);
+        break;
+      }
+      //  jmp(code_object, rmode);
+      //  break;
+      case BuiltinCallJumpMode::kIndirect:
+        CHECK(false);
+        break;
+    }
+    return;
+  }
+
+  if (code_object->is_builtin()) {
     TailCallBuiltin(builtin);
     return;
   }
-  DCHECK(RelocInfo::IsCodeTarget(rmode));
+  DCHECK(RelocInfo::IsCodeTarget(rmode) ||
+         RelocInfo::IsCodeOrBuiltinTarget(rmode));
   jmp(code_object, rmode);
 }
 
@@ -2617,6 +2702,7 @@ void MacroAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode,
                           Condition cc) {
   DCHECK_IMPLIES(options().isolate_independent_code,
                  Builtins::IsIsolateIndependentBuiltin(*code_object));
+  DCHECK_NE(rmode, RelocInfo::CODE_OR_BUILTIN_TARGET);
   Builtin builtin = Builtin::kNoBuiltinId;
   if (isolate()->builtins()->IsBuiltinHandle(code_object, &builtin)) {
     TailCallBuiltin(builtin, cc);

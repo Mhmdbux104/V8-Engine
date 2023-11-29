@@ -79,6 +79,7 @@ bool Code::IsIsolateIndependent(Isolate* isolate) {
       ~RelocInfo::ModeMask(RelocInfo::VENEER_POOL);
   static_assert(kModeMask ==
                 (RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+                 RelocInfo::ModeMask(RelocInfo::CODE_OR_BUILTIN_TARGET) |
                  RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
                  RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
                  RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
@@ -300,8 +301,77 @@ void Code::DisassembleOnlyCode(const char* name, std::ostream& os,
 
 void Code::SetMarkedForDeoptimization(Isolate* isolate, const char* reason) {
   set_marked_for_deoptimization(true);
+
+#ifdef V8_ENABLE_LEAPTIERING
+  if (!tiering_cell_empty()) {
+    Tagged<Code> cell = tiering_cell();
+    if (cell->GetDispatchCellTarget(isolate) == *this ||
+        (!cell->tiering_cell_empty() && cell->tiering_cell() == *this)) {
+      Code::PatchDispatchCellTarget(
+          cell, GetIsolateFromWritableObject(*this)->builtins()->code(
+                    Builtin::kCompileLazy));
+      // Ensure this code is no longer cached in the dispatch cell
+      cell->clear_tiering_cell();
+    }
+    // Clear our back pointer to the dispatch cell, such that we can't trigger
+    // this deopt twice.
+    clear_tiering_cell();
+  }
+#endif
+
   Deoptimizer::TraceMarkForDeoptimization(isolate, *this, reason);
 }
+
+#ifdef V8_ENABLE_LEAPTIERING
+
+Tagged<Code> Code::GetDispatchCellTarget(Isolate* isolate) const {
+  RelocIterator reloc(*this);
+  auto target = reloc.rinfo()->target_address();
+  if (auto builtin = isolate->heap()->TryFindBuiltinForInnerPointer(target)) {
+    return Tagged<Code>::cast(builtin->GetHeapObject());
+  }
+  return Tagged<InstructionStream>::cast(
+             HeapObject::FromAddress(target - InstructionStream::kHeaderSize))
+      ->code();
+}
+
+Tagged<Code> Code::GetDispatchCellTarget(Isolate* isolate,
+                                         AcquireLoadTag tag) const {
+  RelocIterator reloc(*this);
+  auto target = reloc.rinfo()->target_address();
+  if (auto builtin = isolate->heap()->TryFindBuiltinForInnerPointer(target)) {
+    return Tagged<Code>::cast(builtin->GetHeapObject());
+  }
+  return Tagged<InstructionStream>::cast(
+             HeapObject::FromAddress(target - InstructionStream::kHeaderSize))
+      ->code(tag);
+}
+
+// static
+void Code::PatchDispatchCellTarget(Tagged<Code> cell,
+                                   Tagged<Code> target_code) {
+  CHECK_EQ(cell->kind(), CodeKind::JMP_TABLE_ENTRY);
+  // TODO(olivf): Security...
+  // WritableJitAllocation jit_allocation =
+  // ThreadIsolation::LookupJitAllocation(
+  //     instruction_stream().address(), 64,
+  //     ThreadIsolation::JitAllocationType::kInstructionStream);
+  WritableRelocIterator reloc(cell->instruction_stream(), cell->constant_pool(),
+                              RelocInfo::kApplyMask);
+  reloc.rinfo()->set_target_address(target_code->instruction_start());
+  if (!target_code->is_builtin()) {
+    WriteBarrierForCode(cell->instruction_stream(), reloc.rinfo(), target_code);
+  }
+}
+
+// static
+void Code::PatchJSFunctionDispatchCellTarget(Tagged<JSFunction> function,
+                                             Tagged<Code> target_code) {
+  PatchDispatchCellTarget(function->dispatch_cell(function->GetIsolate()),
+                          target_code);
+}
+
+#endif  // V8_ENABLE_LEAPTIERING
 
 }  // namespace internal
 }  // namespace v8

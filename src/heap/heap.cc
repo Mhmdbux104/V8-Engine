@@ -6926,12 +6926,30 @@ Heap::GcSafeTryFindInstructionStreamForInnerPointer(Address inner_pointer) {
   return {};
 }
 
-base::Optional<Tagged<GcSafeCode>> Heap::GcSafeTryFindCodeForInnerPointer(
+bool Heap::IsInBuiltinRange(Address inner_pointer) {
+  return OffHeapInstructionStream::PcIsOffHeap(isolate(), inner_pointer);
+}
+
+base::Optional<Tagged<GcSafeCode>> Heap::TryFindBuiltinForInnerPointer(
     Address inner_pointer) {
+  Tagged<HeapObject> maybe =
+      HeapObject::FromAddress(inner_pointer - InstructionStream::kHeaderSize);
+  // TODO(olivf): This performance hack is unsafe. Needs a different solution.
+  if (maybe->map() == ReadOnlyRoots(isolate()).instruction_stream_map()) {
+    return {};
+  }
   Builtin maybe_builtin =
       OffHeapInstructionStream::TryLookupCode(isolate(), inner_pointer);
   if (Builtins::IsBuiltinId(maybe_builtin)) {
     return GcSafeCode::cast(isolate()->builtins()->code(maybe_builtin));
+  }
+  return {};
+}
+
+base::Optional<Tagged<GcSafeCode>> Heap::GcSafeTryFindCodeForInnerPointer(
+    Address inner_pointer) {
+  if (auto builtin = TryFindBuiltinForInnerPointer(inner_pointer)) {
+    return builtin;
   }
 
   base::Optional<Tagged<InstructionStream>> maybe_istream =
