@@ -132,17 +132,19 @@ class WasmGCForegroundTask : public CancelableTask {
   Isolate* isolate_;
 };
 
-class ClearWeakScriptHandleTask : public Task {
+class ClearWeakScriptHandleTask : public CancelableTask {
  public:
-  explicit ClearWeakScriptHandleTask(std::unique_ptr<Address*> location)
-      : location_(std::move(location)) {}
+  explicit ClearWeakScriptHandleTask(Isolate* isolate,
+                                     std::unique_ptr<Address*> location)
+      : CancelableTask(isolate->cancelable_task_manager()),
+        location_(std::move(location)) {}
 
   // We don't override the destructor, because there is nothing to do:
   // if the task is deleted before it was run, then everything is shutting
   // down anyway, so destroying the GlobalHandle is no longer relevant (and
   // it might well be too late to do that safely).
 
-  void Run() override {
+  void RunInternal() override {
     Address** location = location_.get();
     if (location) GlobalHandles::Destroy(*location);
     location_.reset();
@@ -154,9 +156,8 @@ class ClearWeakScriptHandleTask : public Task {
 
 class WeakScriptHandle {
  public:
-  WeakScriptHandle(Handle<Script> script,
-                   std::shared_ptr<TaskRunner> task_runner)
-      : script_id_(script->id()), runner_(task_runner) {
+  WeakScriptHandle(Handle<Script> script, Isolate* isolate)
+      : script_id_(script->id()), isolate_(isolate) {
     DCHECK(IsString(script->name()) || IsUndefined(script->name()));
     if (IsString(script->name())) {
       source_url_ = String::cast(script->name())->ToCString();
@@ -178,15 +179,14 @@ class WeakScriptHandle {
     // is no lingering weak GlobalHandle that would try to clear {location_}.
     // We can't do that from arbitrary threads, so we must post a task to the
     // main thread.
-    runner_->PostTask(
-        std::make_unique<ClearWeakScriptHandleTask>(std::move(location_)));
+    GetWasmEngine()->ClearWeakScriptHandle(isolate_, std::move(location_));
   }
 
   WeakScriptHandle(WeakScriptHandle&&) V8_NOEXCEPT = default;
 
   Handle<Script> handle() const { return Handle<Script>(*location_); }
 
-  // Called by ~IsolateData. When the Isolate is shutting down, cleaning
+  // Called by ~IsolateInfo. When the Isolate is shutting down, cleaning
   // up properly is both no longer necessary and no longer safe to do.
   void Clear() { location_.reset(); }
 
@@ -212,9 +212,8 @@ class WeakScriptHandle {
   // TODO(chromium:1132260): Revisit this for huge URLs.
   std::shared_ptr<const char[]> source_url_;
 
-  // We can't fetch the foreground thread's task runner from a background
-  // thread, so we stash it away for later.
-  std::shared_ptr<TaskRunner> runner_;
+  // The Isolate that the handled script belongs to.
+  Isolate* isolate_;
 };
 
 // If PGO data is being collected, keep all native modules alive, so repeated
@@ -452,6 +451,17 @@ struct WasmEngine::IsolateInfo {
   std::shared_ptr<OperationsBarrier> wrapper_compilation_barrier_;
 };
 
+void WasmEngine::ClearWeakScriptHandle(Isolate* isolate,
+                                       std::unique_ptr<Address*> location) {
+  // This function is designed for one targeted use case, which always
+  // acquires a lock on {mutex_} before calling here.
+  mutex_.AssertHeld();
+  IsolateInfo* isolate_info = isolates_[isolate].get();
+  std::shared_ptr<TaskRunner> runner = isolate_info->foreground_task_runner;
+  runner->PostTask(std::make_unique<ClearWeakScriptHandleTask>(
+      isolate, std::move(location)));
+}
+
 struct WasmEngine::NativeModuleInfo {
   explicit NativeModuleInfo(std::weak_ptr<NativeModule> native_module)
       : weak_ptr(std::move(native_module)) {}
@@ -559,14 +569,11 @@ MaybeHandle<AsmWasmData> WasmEngine::SyncCompileTranslatedAsmJs(
     // consistency; it is in particular required for logging lazy-compiled code.
     base::MutexGuard guard(&mutex_);
     DCHECK_EQ(1, isolates_.count(isolate));
-    IsolateInfo* isolate_info = isolates_[isolate].get();
-    auto& scripts = isolate_info->scripts;
+    auto& scripts = isolates_[isolate]->scripts;
     // If the same asm.js module is instantiated repeatedly, then we
     // deduplicate the NativeModule, so the script exists already.
     if (scripts.count(native_module.get()) == 0) {
-      scripts.emplace(
-          native_module.get(),
-          WeakScriptHandle(script, isolate_info->foreground_task_runner));
+      scripts.emplace(native_module.get(), WeakScriptHandle(script, isolate));
     }
   }
 
@@ -1692,12 +1699,9 @@ Handle<Script> WasmEngine::GetOrCreateScript(
   {
     base::MutexGuard guard(&mutex_);
     DCHECK_EQ(1, isolates_.count(isolate));
-    IsolateInfo* isolate_info = isolates_[isolate].get();
-    auto& scripts = isolate_info->scripts;
+    auto& scripts = isolates_[isolate]->scripts;
     DCHECK_EQ(0, scripts.count(native_module.get()));
-    scripts.emplace(
-        native_module.get(),
-        WeakScriptHandle(script, isolate_info->foreground_task_runner));
+    scripts.emplace(native_module.get(), WeakScriptHandle(script, isolate));
     return script;
   }
 }
