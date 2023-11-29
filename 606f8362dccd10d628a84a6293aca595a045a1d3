@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4da5a671_a32af321",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-29T07:25:35Z",
+      "side": 1,
+      "message": "The depth represents how many remained depth need to be flat. It can not be regarded as the call stack depth.\n\nFor example:\n```\nconst input \u003d [1, [2], [[3]]];\nassertEquals(input.flat(Infinity),  [1, 2, 3]);\n```\n\nIn this example depth is always Infinity (Number not Smi) but the function won\u0027t hit stack overflow.",
+      "parentUuid": "e7d7ca86_24385494",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "868ff97e_4a549818",
         "filename": "src/builtins/array-flat.tq",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-28T11:44:41Z",
       "side": 1,
       "message": "Please rename it to `elementJSArray`.",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471ad6fb_14333e3b",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-29T07:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "868ff97e_4a549818",
       "range": {
         "startLine": 58,
         "startChar": 16,
@@ -77,6 +125,24 @@
       "writtenOn": "2023-11-28T11:44:41Z",
       "side": 1,
       "message": "The `if (elementLength \u003e 0) {` is too expensive for Number values but cheap for Smis. How about this:\n\n```\n  // 1. Let elementLen be ? ToLength(? Get(element, \"length\")).\n  let elementLength: Smi \u003d elementJSArray.length;\n  // v. If shouldFlatten is true, then\n  if (elementLength !\u003d 0) {\n    // 2. Set targetIndex to ? FlattenIntoArray(target, element,\n    //    elementLen, targetIndex, depth - 1).\n    const element \u003d Cast\u003cJSReceiver\u003e(element) otherwise unreachable;\n    targetIndex \u003d FlattenIntoArrayWithoutMapFn(\n        target, element, elementLength, targetIndex, depth - 1);\n  }\n  continue;\n```\nDuplication of `FlattenIntoArrayWithoutMapFn` is not an issue since it\u0027s just a builtin call.",
+      "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8579c410_c4c39592",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-29T07:25:35Z",
+      "side": 1,
+      "message": "The type of `length` property of JSArray is `Number`, we can\u0027t assume it\u0027s a Smi here. If it\u0027s greater than SmiMax, the function will bailout to slow path in the next round of FlattenIntoArrayWithoutMapFn.",
+      "parentUuid": "b9fe739e_1191811e",
       "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +194,24 @@
       "writtenOn": "2023-11-28T11:44:41Z",
       "side": 1,
       "message": "Smi is a Number, this cast is not necessary and the `PrepareBailout` too.",
+      "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcba99d6_fbcee6f0",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-29T07:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1e5906_3d69d7dd",
       "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
