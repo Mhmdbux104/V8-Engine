@@ -16,6 +16,46 @@
       "message": "Can you take a look please? Thanks!",
       "revId": "698778320d962eb436259327e8e8bedd7af24e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d843853_ac714398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-11-29T10:28:30Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "698778320d962eb436259327e8e8bedd7af24e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df53d4f2_502d7ad8",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-11-29T10:28:30Z",
+      "side": 1,
+      "message": "We could templatize `ValueMirrorBase`. Then the memeber becomes `v8::Global\u003cT\u003e` and we return `v8::Local\u003cT\u003e` from `v8Value`. Might save on casting but not sure.",
+      "range": {
+        "startLine": 438,
+        "startChar": 6,
+        "endLine": 438,
+        "endChar": 21
+      },
+      "revId": "698778320d962eb436259327e8e8bedd7af24e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
