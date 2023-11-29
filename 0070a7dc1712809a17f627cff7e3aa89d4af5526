@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8e8cdd_499656e0",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-11-29T08:46:09Z",
+      "side": 1,
+      "message": "MoveTagged? To be similar to x64, where tagged can be compressed or not.",
+      "range": {
+        "startLine": 2262,
+        "startChar": 5,
+        "endLine": 2262,
+        "endChar": 19
+      },
+      "revId": "0070a7dc1712809a17f627cff7e3aa89d4af5526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
