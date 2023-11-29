@@ -39,6 +39,30 @@
       },
       "revId": "cc63da00d026fffab3d79d24b2c91bbf21bf827d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d56005_6a33708d",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-29T15:31:42Z",
+      "side": 1,
+      "message": "Ah right definitely, I wanted to do it but then got interrupted and forgot when I came back to it 😄",
+      "parentUuid": "ae0f0f46_8657c6f8",
+      "range": {
+        "startLine": 2292,
+        "startChar": 8,
+        "endLine": 2296,
+        "endChar": 69
+      },
+      "revId": "cc63da00d026fffab3d79d24b2c91bbf21bf827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
