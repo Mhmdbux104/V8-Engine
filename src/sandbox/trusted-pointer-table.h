@@ -29,7 +29,7 @@ class Counters;
 struct TrustedPointerTableEntry {
   // Make this entry a "regular" entry, containing an absolute pointer to a
   // TrustedObject.
-  inline void MakeTrustedPointerEntry(Address value);
+  inline void MakeTrustedPointerEntry(Address value, bool mark_as_alive);
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
@@ -113,9 +113,20 @@ class V8_EXPORT_PRIVATE TrustedPointerTable
   TrustedPointerTable& operator=(const TrustedPointerTable&) = delete;
 
   // The Spaces used by a TrustedPointerTable.
-  using Space =
-      ExternalEntityTable<TrustedPointerTableEntry,
-                          kTrustedPointerTableReservationSize>::Space;
+  // TODO share this with the CodePointerTable (e.g. a
+  // SpaceWithBlackAllocationSupport shared class)
+  class Space
+      : public ExternalEntityTable<TrustedPointerTableEntry,
+                                   kTrustedPointerTableReservationSize>::Space {
+   public:
+    bool allocate_black() { return allocate_black_; }
+    void set_allocate_black(bool allocate_black) {
+      allocate_black_ = allocate_black;
+    }
+
+   private:
+    bool allocate_black_ = false;
+  };
 
   // Retrieves the content of the entry referenced by the given handle.
   //
