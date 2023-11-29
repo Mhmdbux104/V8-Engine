@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a7c406_167bfc3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-29T09:40:25Z",
+      "side": 1,
+      "message": "nice CL. Almost there.\n\nAdding some owners:\n\ndarius for compiler/*\nleszek for overal",
+      "revId": "e0961b73f87ac4d24b827674327a9abbf1eac92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7ba404_4f75acdb",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-29T09:40:25Z",
+      "side": 1,
+      "message": "nit: `return invocation_count_before_stable \u003c v8_flags.interrupt_budget_for_early_optimization`",
+      "revId": "e0961b73f87ac4d24b827674327a9abbf1eac92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa879a6f_eccb3c54",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-29T09:40:25Z",
+      "side": 1,
+      "message": "How about:\n```\n// If the function is still marked kEarlyMaglev and not kNormal, this suggests that ShouldCompileEarly still holds\nDCHECK(ShouldCompileEarly(function-\u003efeedback_vector()-\u003einvocation_count_before_stable())));\n```",
+      "revId": "e0961b73f87ac4d24b827674327a9abbf1eac92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e11277_f340269a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-29T09:40:25Z",
+      "side": 1,
+      "message": "is this needed, or shouldn\u0027t we keep kEarlyMaglev?",
+      "revId": "e0961b73f87ac4d24b827674327a9abbf1eac92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c20ffa_4eafec47",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4165,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-29T09:40:25Z",
+      "side": 1,
+      "message": "This is even more aggressive than a lower budget. Is this really needed? The earlyTurbofan should ensure we compile it very soon anyway...",
+      "revId": "e0961b73f87ac4d24b827674327a9abbf1eac92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f188220b_6557d251",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-11-29T09:40:25Z",
+      "side": 1,
+      "message": "sorry for changing my mind again, but this could be added to `enum Flag`",
+      "revId": "e0961b73f87ac4d24b827674327a9abbf1eac92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
