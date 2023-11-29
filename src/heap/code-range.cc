@@ -301,8 +301,7 @@ base::AddressRegion CodeRange::GetPreferredRegion(size_t radius_in_megabytes,
   // need to be updated.
   static_assert(k4GB <= kPtrComprCageReservationSize);
   DCHECK_EQ(four_gb_cage_start,
-            ExternalCodeCompressionScheme::PrepareCageBaseAddress(
-                embedded_blob_code_start));
+            CodeCage::PrepareCageBaseAddress(embedded_blob_code_start));
 #endif  // V8_EXTERNAL_CODE_SPACE
 
   return base::AddressRegion(region_start, region_end - region_start);
@@ -462,8 +461,7 @@ void InitProcessWideCodeRange(v8::PageAllocator* page_allocator,
 #ifdef V8_EXTERNAL_CODE_SPACE
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
   ExternalCodeCompressionScheme::InitBase(
-      ExternalCodeCompressionScheme::PrepareCageBaseAddress(
-          code_range->base()));
+      CodeCage::PrepareCageBaseAddress(code_range->base()));
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 #endif  // V8_EXTERNAL_CODE_SPACE
 }

@@ -1004,8 +1004,14 @@ class CompressedObjectSlot;
 class CompressedMaybeObjectSlot;
 class CompressedMapWordSlot;
 class CompressedHeapObjectSlot;
-class V8HeapCompressionScheme;
-class ExternalCodeCompressionScheme;
+template <typename Cage>
+class V8HeapCompressionSchemeImpl;
+class MainCage;
+class CodeCage;
+class TrustedCage;
+using V8HeapCompressionScheme = V8HeapCompressionSchemeImpl<MainCage>;
+using ExternalCodeCompressionScheme = V8HeapCompressionSchemeImpl<CodeCage>;
+using TrustedSpaceCompressionScheme = V8HeapCompressionSchemeImpl<TrustedCage>;
 template <typename CompressionScheme>
 class OffHeapCompressedObjectSlot;
 class FullObjectSlot;
