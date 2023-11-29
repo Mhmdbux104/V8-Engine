@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09d1c906_2183c1c7",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-29T11:27:52Z",
+      "side": 1,
+      "message": "My point is that given that we need to call `FlattenIntoArray` recursively we\u0027ll hit stack overflow way before we reach even the recursion depth of `Smi::kMaxValue`.\nSo the \n```\nassertEquals(input.flat(Infinity),  [1, 2, 3]);\n```\nis practically the same as\n```\nassertEquals(input.flat(Smi::kMaxValue),  [1, 2, 3]);\n```\n\nBasically, after doing `depthNum to ? ToInteger(depth).` we could normalize the `depthNum` to positive int32:\n```\n let depthInt32: int32 \u003d 0;\n try {\n   let tmp \u003d Cast\u003cPositiveSmi\u003e(depthNum) otherwise NotPositiveSmi;\n   depthInt32 \u003d SmiToInt32(tmp);\n } label NotPositiveSmi {\n   if (depthNum \u003c\u003d 0) {\n     depthInt32 \u003d 0;\n   } else {\n     depthInt32 \u003d Smi::kMaxValue;\n   }\n }\n```\nGiven that we have to do `depth \u003e 0` check for every element I think this optimization is worth doing.",
+      "parentUuid": "4da5a671_a32af321",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "868ff97e_4a549818",
         "filename": "src/builtins/array-flat.tq",
         "patchSetId": 5
@@ -147,6 +171,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a288171_ab9cf752",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-29T11:27:52Z",
+      "side": 1,
+      "message": "Ah, right.",
+      "parentUuid": "8579c410_c4c39592",
+      "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "361c4a71_616fd365",
@@ -160,6 +202,24 @@
       "writtenOn": "2023-11-28T11:44:41Z",
       "side": 1,
       "message": "Then this part will become just (there\u0027s no need to do IsJSArray second time):\n```\n  // Set shouldFlatten to ? IsArray(element).\n  if (Is\u003cJSProxy\u003e(element)) {\n    shouldFlatten \u003d Cast\u003cBoolean\u003e(runtime::ArrayIsArray(element))\n        otherwise unreachable;\n  }\n```",
+      "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d61e19_7c751e0d",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-29T11:27:52Z",
+      "side": 1,
+      "message": "Please address this.",
+      "parentUuid": "361c4a71_616fd365",
       "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
