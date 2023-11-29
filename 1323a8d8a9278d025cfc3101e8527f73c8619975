@@ -51,6 +51,24 @@
       "parentUuid": "f5b77f66_639ea698",
       "revId": "1323a8d8a9278d025cfc3101e8527f73c8619975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12308552_1133e862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2023-11-29T01:05:54Z",
+      "side": 1,
+      "message": "Thanks for your review, I updated the commit message.",
+      "parentUuid": "7c3c9dc3_deaa6aa1",
+      "revId": "1323a8d8a9278d025cfc3101e8527f73c8619975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
