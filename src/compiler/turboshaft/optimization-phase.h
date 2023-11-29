@@ -1157,6 +1157,12 @@ class GraphVisitor {
     return assembler().ReduceFindOrderedHashEntry(
         MapToNewGraph(op.data_structure()), MapToNewGraph(op.key()), op.kind);
   }
+  OpIndex AssembleOutputGraphSpeculativeNumberBinop(
+      const SpeculativeNumberBinopOp& op) {
+    return assembler().ReduceSpeculativeNumberBinop(
+        MapToNewGraph(op.left()), MapToNewGraph(op.right()),
+        MapToNewGraph(op.frame_state()), op.kind);
+  }
   OpIndex AssembleOutputGraphWord32PairBinop(const Word32PairBinopOp& op) {
     return assembler().ReduceWord32PairBinop(
         MapToNewGraph(op.left_low()), MapToNewGraph(op.left_high()),
