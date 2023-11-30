@@ -19,6 +19,15 @@ uint32_t CodePointerTable::Sweep(Space* space, Counters* counters) {
   return num_live_entries;
 }
 
+void CodePointerTable::IterateActiveEntriesIn(Space* space,
+                                              IterateCallback callback) {
+  IterateEntriesIn(space, [&](uint32_t index) {
+    if (!at(index).IsFreelistEntry()) {
+      callback(IndexToHandle(index), at(index).GetCodeObject());
+    }
+  });
+}
+
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(CodePointerTable,
                                 GetProcessWideCodePointerTable)
 

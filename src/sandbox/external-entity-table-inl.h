@@ -439,6 +439,19 @@ void ExternalEntityTable<Entry, size>::FreeTableSegment(Segment segment) {
   vas_->FreePages(segment_start, kSegmentSize);
 }
 
+template <typename Entry, size_t size>
+void ExternalEntityTable<Entry, size>::IterateEntriesIn(
+    Space* space, std::function<void(uint32_t)> func) {
+  DCHECK(space->BelongsTo(this));
+
+  base::MutexGuard guard(&space->mutex_);
+  for (auto segment : space->segments_) {
+    for (uint32_t i = segment.first_entry(); i <= segment.last_entry(); i++) {
+      func(i);
+    }
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
 

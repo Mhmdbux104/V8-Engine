@@ -19,6 +19,15 @@ uint32_t TrustedPointerTable::Sweep(Space* space, Counters* counters) {
   return num_live_entries;
 }
 
+void TrustedPointerTable::IterateActiveEntriesIn(Space* space,
+                                                 IterateCallback callback) {
+  IterateEntriesIn(space, [&](uint32_t index) {
+    if (!at(index).IsFreelistEntry()) {
+      callback(IndexToHandle(index), at(index).GetContent());
+    }
+  });
+}
+
 }  // namespace internal
 }  // namespace v8
 
