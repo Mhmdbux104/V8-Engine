@@ -2676,14 +2676,33 @@ class ValueSerializerTestWithSharedArrayBufferClone
 #pragma clang diagnostic ignored "-Winconsistent-missing-override"
 #endif
 
-  class SerializerDelegate : public ValueSerializer::Delegate {
+  class SerializerDelegateMocker {
+   public:
+    MOCK_METHOD(
+        Maybe<uint32_t>, GetSharedArrayBufferId,
+        (Isolate*,
+         internal::LocalUnchecked<SharedArrayBuffer> shared_array_buffer));
+    auto gmock_GetSharedArrayBufferId(
+        Isolate* isolate, Local<SharedArrayBuffer> shared_array_buffer) {
+      return gmock_GetSharedArrayBufferId(
+          isolate,
+          ::testing::Matcher<internal::LocalUnchecked<SharedArrayBuffer>>(
+              shared_array_buffer));
+    }
+  };
+
+  class SerializerDelegate : public ValueSerializer::Delegate,
+                             public SerializerDelegateMocker {
    public:
     explicit SerializerDelegate(
         ValueSerializerTestWithSharedArrayBufferClone* test)
         : test_(test) {}
-    MOCK_METHOD(Maybe<uint32_t>, GetSharedArrayBufferId,
-                (Isolate*, Local<SharedArrayBuffer> shared_array_buffer),
-                (override));
+    Maybe<uint32_t> GetSharedArrayBufferId(
+        Isolate* isolate,
+        Local<SharedArrayBuffer> shared_array_buffer) override {
+      return SerializerDelegateMocker::GetSharedArrayBufferId(
+          isolate, shared_array_buffer);
+    }
     void ThrowDataCloneError(Local<String> message) override {
       test_->isolate()->ThrowException(Exception::Error(message));
     }
@@ -2692,12 +2711,22 @@ class ValueSerializerTestWithSharedArrayBufferClone
     ValueSerializerTestWithSharedArrayBufferClone* test_;
   };
 
-  class DeserializerDelegate : public ValueDeserializer::Delegate {
+  class DeserializerDelegateMocker {
+   public:
+    MOCK_METHOD(internal::LocalUnchecked<SharedArrayBuffer>,
+                GetSharedArrayBufferFromId, (Isolate*, uint32_t id));
+  };
+
+  class DeserializerDelegate : public ValueDeserializer::Delegate,
+                               public DeserializerDelegateMocker {
    public:
     explicit DeserializerDelegate(
         ValueSerializerTestWithSharedArrayBufferClone* test) {}
-    MOCK_METHOD(MaybeLocal<SharedArrayBuffer>, GetSharedArrayBufferFromId,
-                (Isolate*, uint32_t id), (override));
+    MaybeLocal<SharedArrayBuffer> GetSharedArrayBufferFromId(
+        Isolate* isolate, uint32_t id) override {
+      return DeserializerDelegateMocker::GetSharedArrayBufferFromId(isolate,
+                                                                    id);
+    }
   };
 
 #if __clang__
@@ -2880,9 +2909,17 @@ class ValueSerializerTestWithHostObject : public ValueSerializerTest {
     ValueSerializerTestWithHostObject* test_;
   };
 
-  class DeserializerDelegate : public ValueDeserializer::Delegate {
+  class DeserializerDelegateMocker {
    public:
-    MOCK_METHOD(MaybeLocal<Object>, ReadHostObject, (Isolate*), (override));
+    MOCK_METHOD(internal::LocalUnchecked<Object>, ReadHostObject, (Isolate*));
+  };
+
+  class DeserializerDelegate : public ValueDeserializer::Delegate,
+                               public DeserializerDelegateMocker {
+   public:
+    MaybeLocal<Object> ReadHostObject(Isolate* isolate) override {
+      return DeserializerDelegateMocker::ReadHostObject(isolate);
+    }
   };
 
 #if __clang__

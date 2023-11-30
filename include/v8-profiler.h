@@ -731,13 +731,13 @@ class V8_EXPORT AllocationProfile {
      * Name of the function. May be empty for anonymous functions or if the
      * script corresponding to this function has been unloaded.
      */
-    Local<String> name;
+    internal::LocalUnchecked<String> name;
 
     /**
      * Name of the script containing the function. May be empty if the script
      * name is not available, or if the script has been unloaded.
      */
-    Local<String> script_name;
+    internal::LocalUnchecked<String> script_name;
 
     /**
      * id of the script where the function is located. May be equal to
