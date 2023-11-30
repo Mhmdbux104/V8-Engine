@@ -344,7 +344,8 @@ void MemoryMeasurement::ReportResults() {
     std::vector<size_t> size_in_bytes;
     // TODO(chromium:1454114): The vector of pairs will be removed when
     // deprecation is complete.
-    std::vector<std::pair<v8::Local<v8::Context>, size_t>> sizes;
+    std::vector<std::pair<v8::internal::LocalUnchecked<v8::Context>, size_t>>
+        sizes;
     DCHECK_EQ(request.sizes.size(),
               static_cast<size_t>(request.contexts->length()));
     for (int i = 0; i < request.contexts->length(); i++) {
