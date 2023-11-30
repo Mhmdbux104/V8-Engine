@@ -16,6 +16,177 @@
       "message": "Hello! @ishell@chromium.org so sorry but a friendly ping again! 😊 please do pardon if these pings being intrusive",
       "revId": "39d5e2ee2deb861f48131ac7a7ce481d33deef07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2287f14_b23dee75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-30T16:54:54Z",
+      "side": 1,
+      "message": "I\u0027m sorry for such a delay. Here are the comments and suggestions",
+      "revId": "39d5e2ee2deb861f48131ac7a7ce481d33deef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79e8537_ac9a2fcb",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-30T16:54:54Z",
+      "side": 1,
+      "message": "Here and below: please wrap BIND block\u0027s bodies into {} as in the code below. This prevents accidental \"leaking\" of nodes between unrelated blocks.",
+      "revId": "39d5e2ee2deb861f48131ac7a7ce481d33deef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9133e4_bcbdcf9f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-30T16:54:54Z",
+      "side": 1,
+      "message": "Since on the fast path the source Set is not supposed to be modified we can do `TransitionSetOrSetIteratorToOrderedHashSet` only once here and later on deal with just an unwrapped collection.",
+      "revId": "39d5e2ee2deb861f48131ac7a7ce481d33deef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2e3e0b_fe9bfb17",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-30T16:54:54Z",
+      "side": 1,
+      "message": "The `EstimatedInitialSize` dynamically checks the booleans again. It would be nicer if you combined the IsFast checks above with the `EstimatedInitialSize` customized for specific case. Given that it\u0027s trivial and used only here we could just inline it here.",
+      "revId": "39d5e2ee2deb861f48131ac7a7ce481d33deef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b3496c_a121bec8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-30T16:54:54Z",
+      "side": 1,
+      "message": "Please shorten the name a bit: `SetOrSetIteratorToSet` and use it in `SetOrSetIteratorToList` too.",
+      "range": {
+        "startLine": 955,
+        "startChar": 30,
+        "endLine": 955,
+        "endChar": 72
+      },
+      "revId": "39d5e2ee2deb861f48131ac7a7ce481d33deef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93543b87_eed4acab",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-30T16:54:54Z",
+      "side": 1,
+      "message": "It\u0027s better to use `CAST`s - they are nop in release mode anyway.",
+      "range": {
+        "startLine": 975,
+        "startChar": 36,
+        "endLine": 975,
+        "endChar": 64
+      },
+      "revId": "39d5e2ee2deb861f48131ac7a7ce481d33deef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4da4b54_c8d8c134",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-30T16:54:54Z",
+      "side": 1,
+      "message": "Please add `template \u003ctypename CollectionType\u003e` and use it instead of `OrderedHashSet` below.",
+      "revId": "39d5e2ee2deb861f48131ac7a7ce481d33deef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a911ec5_68988cd1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-30T16:54:54Z",
+      "side": 1,
+      "message": "Please rename it to `AddNewToOrderedHashTable` and add a comment about how it\u0027s different from `AddToOrderedHashTable`.",
+      "range": {
+        "startLine": 1811,
+        "startChar": 4,
+        "endLine": 1811,
+        "endChar": 51
+      },
+      "revId": "39d5e2ee2deb861f48131ac7a7ce481d33deef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4e113b_9357a277",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-30T16:54:54Z",
+      "side": 1,
+      "message": "Please use the existing `GetHash` for non-Smi case.\nWe could have carved out the above code to another `GetHash` variant but then it\u0027ll become hard to choose the right one in this file.",
+      "revId": "39d5e2ee2deb861f48131ac7a7ce481d33deef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
