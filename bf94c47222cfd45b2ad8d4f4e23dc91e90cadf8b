@@ -16,6 +16,23 @@
       "message": "Thanks for the review, I\u0027ll need another +1 please :)",
       "revId": "bf94c47222cfd45b2ad8d4f4e23dc91e90cadf8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda31845_a30e284b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-30T09:57:18Z",
+      "side": 1,
+      "message": "@mliedtke@chromium.org could you +1 as owner of src/wasm? :)",
+      "revId": "bf94c47222cfd45b2ad8d4f4e23dc91e90cadf8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
