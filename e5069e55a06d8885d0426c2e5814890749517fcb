@@ -16,6 +16,40 @@
       "message": "PTAL.",
       "revId": "e5069e55a06d8885d0426c2e5814890749517fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c295efbe_7d9b8ab3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-30T09:32:59Z",
+      "side": 1,
+      "message": "LGTM, but as discussed this needs to be merged into the reland of the previous CL now.",
+      "revId": "e5069e55a06d8885d0426c2e5814890749517fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98983023_fc63dc4a",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-11-30T09:32:59Z",
+      "side": 1,
+      "message": "I wonder if this could be a lambda instead, which the engine passes to the WeakScriptHandle.\nFixing this is optional, we can still do it later once the issues is fixed for real.",
+      "revId": "e5069e55a06d8885d0426c2e5814890749517fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
