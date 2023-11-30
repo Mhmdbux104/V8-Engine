@@ -8,6 +8,7 @@
 #include "src/compiler/turboshaft/branch-condition-duplication-reducer.h"
 #include "src/compiler/turboshaft/copying-phase.h"
 #include "src/compiler/turboshaft/dead-code-elimination-reducer.h"
+#include "src/compiler/turboshaft/load-store-simplification-reducer.h"
 #include "src/compiler/turboshaft/phase.h"
 #include "src/compiler/turboshaft/stack-check-reducer.h"
 
@@ -20,12 +21,17 @@ namespace v8::internal::compiler::turboshaft {
 void DeadCodeEliminationPhase::Run(Zone* temp_zone) {
   UnparkedScopeIfNeeded scope(PipelineData::Get().broker(), DEBUG_BOOL);
 
-  turboshaft::CopyingPhase<
-      turboshaft::DeadCodeEliminationReducer, turboshaft::StackCheckReducer,
+  CopyingPhase<DeadCodeEliminationReducer, StackCheckReducer,
 #if V8_ENABLE_WEBASSEMBLY
-      turboshaft::WasmJSLoweringReducer,
+               WasmJSLoweringReducer,
 #endif
-      turboshaft::BranchConditionDuplicationReducer>::Run(temp_zone);
+               BranchConditionDuplicationReducer
+#if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_RISCV64 || \
+    V8_TARGET_ARCH_LOONG64 || V8_TARGET_ARCH_MIPS64
+               ,
+               LoadStoreSimplificationReducer, ValueNumberingReducer
+#endif
+               >::Run(temp_zone);
 }
 
 }  // namespace v8::internal::compiler::turboshaft
