@@ -361,6 +361,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17433946_4c99c5fd",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-30T14:38:53Z",
+      "side": 1,
+      "message": "Thanks, fixed.\n\nThe first version of the CL accessed the property from within the anon function but I moved that outside of the loop.",
+      "parentUuid": "3ae1ea9e_c8bd4533",
+      "range": {
+        "startLine": 831,
+        "startChar": 5,
+        "endLine": 831,
+        "endChar": 22
+      },
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a87773_7908fa16",
