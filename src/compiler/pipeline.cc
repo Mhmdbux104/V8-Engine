@@ -1463,6 +1463,9 @@ struct InliningPhase {
     }
     graph_reducer.ReduceGraph();
     info->set_inlined_bytecode_size(inlining.total_inlined_bytecode_size());
+    if (inlining.over_inlined_bytecode_size_threshold()) {
+      info->set_over_inlined_bytecode_size_threshold();
+    }
 
 #if V8_ENABLE_WEBASSEMBLY
     // Skip the "wasm-inlining" phase if there are no Wasm functions calls.

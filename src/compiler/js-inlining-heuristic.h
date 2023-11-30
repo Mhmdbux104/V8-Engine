@@ -55,6 +55,10 @@ class JSInliningHeuristic final : public AdvancedReducer {
     return total_inlined_bytecode_size_;
   }
 
+  bool over_inlined_bytecode_size_threshold() const {
+    return over_inlined_bytecode_size_threshold_;
+  }
+
  private:
   // This limit currently matches what the old compiler did. We may want to
   // re-evaluate and come up with a proper limit for TurboFan.
@@ -121,6 +125,7 @@ class JSInliningHeuristic final : public AdvancedReducer {
   JSGraph* const jsgraph_;
   JSHeapBroker* const broker_;
   int total_inlined_bytecode_size_ = 0;
+  bool over_inlined_bytecode_size_threshold_ = false;
   const Mode mode_;
   const int max_inlined_bytecode_size_cumulative_;
   const int max_inlined_bytecode_size_absolute_;

@@ -75,7 +75,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   V(TraceHeapBroker, trace_heap_broker, 15)                          \
   V(DiscardResultForTesting, discard_result_for_testing, 16)         \
   V(InlineJSWasmCalls, inline_js_wasm_calls, 17)                     \
-  V(TurboshaftTraceReduction, turboshaft_trace_reduction, 18)
+  V(TurboshaftTraceReduction, turboshaft_trace_reduction, 18)        \
+  V(OverInlinedBytecodeSizeThreshold, over_inlined_bytecode_size_threshold, 19)
 
   enum Flag {
 #define DEF_ENUM(Camel, Lower, Bit) k##Camel = 1 << Bit,
@@ -218,10 +219,12 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
     Handle<SharedFunctionInfo> shared_info;
     Handle<BytecodeArray> bytecode_array;  // Explicit to prevent flushing.
     InliningPosition position;
+    uint8_t invocation_count_before_stable;
 
     InlinedFunctionHolder(Handle<SharedFunctionInfo> inlined_shared_info,
                           Handle<BytecodeArray> inlined_bytecode,
-                          SourcePosition pos);
+                          SourcePosition pos,
+                          uint8_t inlined_invocation_count_before_stable);
 
     void RegisterInlinedFunctionId(size_t inlined_function_id) {
       position.inlined_function_id = static_cast<int>(inlined_function_id);
@@ -234,7 +237,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   // Returns the inlining id for source position tracking.
   int AddInlinedFunction(Handle<SharedFunctionInfo> inlined_function,
                          Handle<BytecodeArray> inlined_bytecode,
-                         SourcePosition pos);
+                         SourcePosition pos,
+                         uint8_t inlined_invocation_count_before_stable);
 
   std::unique_ptr<char[]> GetDebugName() const;
 
