@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "021f5c5d_89a75f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-11-30T13:06:24Z",
+      "side": 1,
+      "message": "I\u0027ll create a design doc with the ideas and explanation in the next days and share it with you. Let\u0027s move the discussion there.",
+      "parentUuid": "52406a28_63315ad1",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffa244a8_2722b54f",
         "filename": "src/builtins/conversion.tq",
         "patchSetId": 2
