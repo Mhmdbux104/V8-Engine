@@ -286,6 +286,9 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   // The memory of this segment will afterwards be inaccessible.
   void FreeTableSegment(Segment segment);
 
+  // Iterate over all entries in the given space.
+  void IterateEntriesIn(Space* space, std::function<void(uint32_t)> func);
+
   // Marker value for the freelist_head_ member to indicate that entry
   // allocation is currently forbidden, for example because the table is being
   // swept as part of a mark+sweep garbage collection. This value should never
