@@ -183,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e416553_d510c45c",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-11-30T14:18:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c58ab22a_f0a7b7db",
+      "range": {
+        "startLine": 194,
+        "startChar": 9,
+        "endLine": 194,
+        "endChar": 20
+      },
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e46f8813_60cceaa8",
@@ -255,6 +279,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "c279a2d0_7fd38066",
+      "range": {
+        "startLine": 831,
+        "startChar": 5,
+        "endLine": 831,
+        "endChar": 22
+      },
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e72893_0e1ab86b",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-11-30T14:18:24Z",
+      "side": 1,
+      "message": "Is this an accidental Done?",
+      "parentUuid": "6aebc102_04af5380",
       "range": {
         "startLine": 831,
         "startChar": 5,
