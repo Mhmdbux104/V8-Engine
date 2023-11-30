@@ -313,6 +313,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "343fa636_0e9972e1",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-30T14:27:15Z",
+      "side": 1,
+      "message": "Sorry, missed the message: We are accessing the private field in the `EmbedderRootsHandler` here and `TracedHandlesImpl` is a friend.",
+      "parentUuid": "c8e72893_0e1ab86b",
+      "range": {
+        "startLine": 831,
+        "startChar": 5,
+        "endLine": 831,
+        "endChar": 22
+      },
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a87773_7908fa16",
