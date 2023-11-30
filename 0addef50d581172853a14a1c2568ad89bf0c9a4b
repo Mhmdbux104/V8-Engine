@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e5b158_980f2144",
+        "filename": "include/v8-embedder-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-30T12:41:14Z",
+      "side": 1,
+      "message": "Hope this is more clear now.",
+      "parentUuid": "9621ca7d_99cf36fb",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1dde20b_3dfb7d9b",
