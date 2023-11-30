@@ -2356,6 +2356,10 @@ template("run_mksnapshot") {
       "--target_os=$current_os",
       "--target_arch=$current_cpu",
 
+      # Don't enable the mitigation for snapshot, because it is unable to tell
+      # whether the target cpu is affected by intel jcc erratum.
+      "--no-enable-intel-jcc-erratum-mitigation",
+
       "--embedded_src",
       rebase_path("$target_gen_dir/embedded${suffix}.S", root_build_dir),
     ]
