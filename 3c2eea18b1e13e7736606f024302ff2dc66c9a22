@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39cd74a_4433bee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-11-30T14:29:17Z",
+      "side": 1,
+      "message": "Darius, could you please take a look? (Hope it\u0027s OK to send you that review, since we spoke about micro optimizations yesterday). Manos, just FYI.",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7c2b3d_097a955e",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-11-30T14:29:17Z",
+      "side": 1,
+      "message": "Drive-by: Moved up, since I was searching for the ctor in the middle of the other methods.",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbad2862_153fa7b7",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-11-30T14:29:17Z",
+      "side": 1,
+      "message": "Moved up, to match the field order.",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88335a4_bedd8ba2",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-11-30T14:29:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t change the generated code or performance (on my machine), but gives more accurate debug info/profiler sample attribution and matches better what is conceptually happening here.",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28428cc_40facb07",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-11-30T14:29:17Z",
+      "side": 1,
+      "message": "Moved up to be together with `all_blocks_`.",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
