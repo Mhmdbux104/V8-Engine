@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "7950b10923001489b6c41984ad2c1a0ac716f60f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94b8dc3_a22e7fbd",
+        "filename": "include/v8-persistent-handle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-30T17:28:10Z",
+      "side": 1,
+      "message": "Do we still want to try to eventually deprecate this class?",
+      "range": {
+        "startLine": 262,
+        "startChar": 71,
+        "endLine": 262,
+        "endChar": 72
+      },
+      "revId": "7950b10923001489b6c41984ad2c1a0ac716f60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
