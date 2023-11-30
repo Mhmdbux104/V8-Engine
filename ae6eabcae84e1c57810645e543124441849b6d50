@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b90f3ad_36a0d5df",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-30T11:25:36Z",
+      "side": 1,
+      "message": "sure, why not `sbfiz`...",
+      "range": {
+        "startLine": 3129,
+        "startChar": 25,
+        "endLine": 3129,
+        "endChar": 30
+      },
+      "revId": "ae6eabcae84e1c57810645e543124441849b6d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a8d7f3_2e02e13c",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5524,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-30T11:25:36Z",
+      "side": 1,
+      "message": "nit: Is it not worth merging those two branches?\n(same in all the cases below)",
+      "range": {
+        "startLine": 5524,
+        "startChar": 2,
+        "endLine": 5524,
+        "endChar": 38
+      },
+      "revId": "ae6eabcae84e1c57810645e543124441849b6d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db820af_4f896ca2",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-phase.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-30T11:25:36Z",
+      "side": 1,
+      "message": "Why do we have all this stuff in `DeadCodeEliminationPhase`?!",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "ae6eabcae84e1c57810645e543124441849b6d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
