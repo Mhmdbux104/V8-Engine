@@ -86,6 +86,24 @@
       "parentUuid": "220448b4_9ee4b76b",
       "revId": "cda67dbbfa5eb4ab514575038af386f5537075b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b1a4a3_365ad672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2023-11-30T04:59:10Z",
+      "side": 1,
+      "message": "Agree that the optimization should be done after representation selection. By \"representation selection\", do you mean the current Phi untagging phase? Or is there a planned new representation selection phase to be added in the future? If it\u0027s the latter, maybe we can delay this patch and reconsider it until the new representation selection phase is done?",
+      "parentUuid": "3e511468_0381a495",
+      "revId": "cda67dbbfa5eb4ab514575038af386f5537075b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
