@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2413d758_947348bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-30T11:55:18Z",
+      "side": 1,
+      "message": "LGTM with one comment",
+      "revId": "150e98dba7133c765e6d1d8b880f1e8e408e6063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03733f1_6abc00b0",
+        "filename": "src/compiler/backend/loong64/code-generator-loong64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-30T11:55:18Z",
+      "side": 1,
+      "message": "This can be removed afaict, also on mips64. This is needed on arm64 because there is a late optimization that transforms some fp-relative memory operands into sp-relative ones, which we want to prevent in this context (see SlotToMemOperand). But this doesn\u0027t seem to be the case here.",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 0
+      },
+      "revId": "150e98dba7133c765e6d1d8b880f1e8e408e6063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -69,6 +69,24 @@
       "parentUuid": "7c3c9dc3_deaa6aa1",
       "revId": "1323a8d8a9278d025cfc3101e8527f73c8619975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5718ff59_6ed54b92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-11-30T11:55:18Z",
+      "side": 1,
+      "message": "As far as the central-stack switch is concerned this CL should be enough actually. What is really missing is the rest of the JSPI feature, especially the assembly builtins. See for instance:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4913933\nFor a full port of that feature to a new platform, in case you plan to port it.",
+      "parentUuid": "12308552_1133e862",
+      "revId": "1323a8d8a9278d025cfc3101e8527f73c8619975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
