@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa652aa_cd4e7426",
+        "filename": "include/v8-embedder-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-11-30T12:41:35Z",
+      "side": 1,
+      "message": "Nit: typo",
+      "revId": "9e9c4190894f52ed1df46d91cbc67e924a6aa6b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
