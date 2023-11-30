@@ -213,6 +213,30 @@
       },
       "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dcc422_56076be4",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-11-30T15:13:11Z",
+      "side": 1,
+      "message": "I guess this is what you had in mind:\n```\n    DCHECK_EQ(all_blocks_.size(), all_blocks_.capacity());\n    size_t next_capacity \u003d std::max(kMinCapacity, all_blocks_.size() * 2);\n    all_blocks_.reserve(next_capacity);\n    DCHECK_EQ(next_capacity, all_blocks_.capacity());\n    size_t new_block_count \u003d next_capacity - all_blocks_.size();\n    DCHECK_GT(new_block_count, 0);\n    base::Vector\u003cBlock\u003e block_storage \u003d\n        graph_zone_-\u003eAllocateVector\u003cBlock\u003e(new_block_count);\n    for (Block\u0026 block : block_storage) {\n      bool has_space \u003d all_blocks_.capacity() \u003e all_blocks_.size();\n      V8_ASSUME(has_space);\n      USE(has_space);\n      all_blocks_.push_back(\u0026block);\n    }\n    DCHECK_EQ(all_blocks_.size(), all_blocks_.capacity());\n```\n\nYeah, I don\u0027t have a strong preference here. With `base::Vector` we save two fields (one since size is always equal to capacity, and one for the Zone), but that\u0027s not so important TBH.\n\nI just found it a bit clearer to directly use the simpler data structure. Otherwise, we have to work around `ZoneVector` a little bit, e.g., `ZoneVector::push_back` in the original code always does a capacity check for each added block (which appears in the profile). One can avoid the capacity check with `V8_ASSUME` (see above), but why have a capacity in the first place, if the invariant is that it is always equal to size.",
+      "parentUuid": "6c927269_96d671fe",
+      "range": {
+        "startLine": 1042,
+        "startChar": 4,
+        "endLine": 1045,
+        "endChar": 78
+      },
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
