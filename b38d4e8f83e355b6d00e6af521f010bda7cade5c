@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecce587_a7cad785",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-11-30T12:53:39Z",
+      "side": 1,
+      "message": "Did you think if we move the check for `arguments` here better than set the interesting bit for `arguments`?",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 45
+      },
+      "revId": "b38d4e8f83e355b6d00e6af521f010bda7cade5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

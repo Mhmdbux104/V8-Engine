@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7dd6d46_b1e8dad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-11-30T12:53:39Z",
+      "side": 1,
+      "message": "Hi Igor,\n\nI tried the solution A) I proposed above, but it seems it also didn\u0027t work :-(. For example, like this case:\n```\nconst o \u003d {\n  a: 1,\n  b: 2,\n  __proto__: {\n    c: 3\n  }\n};\n```\n\nThe prototypes in this prototype chain `o`-\u003e`o.prototype`-\u003e`o.prototype.prototype`(equals to `Object.prototype`) share a same `validity cell`, hence we couldn\u0027t just use a bit in the `validity cell` to identify whether we met the condition(you mentioned in previous comment) for fastpath.\n\nAnd I also removed the manual setting for interesting bit for `arguments`, please see another comment, but we still need to manually set the interesting bit for `Object.prototype` as false, so we may rename `may_have_interesting_properties` as `may_have_non_default_interesting_properties` for this new semantic.\n\nIs this patch set better, WDYT? Any insights would be very appreciated!",
+      "parentUuid": "52406a28_63315ad1",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffa244a8_2722b54f",
         "filename": "src/builtins/conversion.tq",
         "patchSetId": 2
