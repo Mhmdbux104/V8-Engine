@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9621ca7d_99cf36fb",
+        "filename": "include/v8-embedder-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-30T12:30:25Z",
+      "side": 1,
+      "message": "Query for what? `kQueryIsRoot`?",
+      "parentUuid": "07f5ae83_d02331c7",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1dde20b_3dfb7d9b",
         "filename": "include/v8-traced-handle.h",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-30T12:13:41Z",
       "side": 1,
       "message": "nit: EmbedderRootsHandler::IsRoot",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9cf249_d4f1c399",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-30T12:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1dde20b_3dfb7d9b",
       "range": {
         "startLine": 36,
         "startChar": 20,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c58ab22a_f0a7b7db",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-30T12:30:25Z",
+      "side": 1,
+      "message": "Not sure? It\u0027s a different style where we branch outside instead of on the call. \n\nNo default parameters are usually a bit simpler to handle in possible future deprecations.",
+      "parentUuid": "859bdd1a_99f1cfc5",
+      "range": {
+        "startLine": 194,
+        "startChar": 9,
+        "endLine": 194,
+        "endChar": 20
+      },
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e46f8813_60cceaa8",
         "filename": "include/v8-traced-handle.h",
         "patchSetId": 3
@@ -100,6 +172,24 @@
       "writtenOn": "2023-11-30T12:13:41Z",
       "side": 1,
       "message": "Please fix the line spacing",
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8560e19b_ccdb3d5d",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-30T12:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46f8813_60cceaa8",
       "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aebc102_04af5380",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-30T12:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c279a2d0_7fd38066",
+      "range": {
+        "startLine": 831,
+        "startChar": 5,
+        "endLine": 831,
+        "endChar": 22
+      },
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a87773_7908fa16",
@@ -140,6 +254,30 @@
       "writtenOn": "2023-11-30T12:13:41Z",
       "side": 1,
       "message": "nit: `bool is_weak \u003d should_call_is_root_for_default_traced_reference ? !handler-\u003eIsRoot(...) : node-\u003eis_droppable();`?",
+      "range": {
+        "startLine": 839,
+        "startChar": 0,
+        "endLine": 844,
+        "endChar": 0
+      },
+      "revId": "0addef50d581172853a14a1c2568ad89bf0c9a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98150cb7_8a5c6391",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-11-30T12:30:25Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to call out if `is_droppable()` is true because that\u0027s not the default behavior. Rewrote this a bit but I preserved that we don\u0027t call out if `is_droppable()` is true.",
+      "parentUuid": "e7a87773_7908fa16",
       "range": {
         "startLine": 839,
         "startChar": 0,
