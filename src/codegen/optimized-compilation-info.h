@@ -214,14 +214,24 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
     inlined_bytecode_size_ = size;
   }
 
+  bool over_inlined_bytecode_size_threshold() const {
+    return over_inlined_bytecode_size_threshold_;
+  }
+
+  void set_over_inlined_bytecode_size_threshold(bool value) {
+    over_inlined_bytecode_size_threshold_ = value;
+  }
+
   struct InlinedFunctionHolder {
     Handle<SharedFunctionInfo> shared_info;
     Handle<BytecodeArray> bytecode_array;  // Explicit to prevent flushing.
     InliningPosition position;
+    uint8_t invocation_count_before_stable;
 
     InlinedFunctionHolder(Handle<SharedFunctionInfo> inlined_shared_info,
                           Handle<BytecodeArray> inlined_bytecode,
-                          SourcePosition pos);
+                          SourcePosition pos,
+                          uint8_t inlined_invocation_count_before_stable);
 
     void RegisterInlinedFunctionId(size_t inlined_function_id) {
       position.inlined_function_id = static_cast<int>(inlined_function_id);
@@ -234,7 +244,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   // Returns the inlining id for source position tracking.
   int AddInlinedFunction(Handle<SharedFunctionInfo> inlined_function,
                          Handle<BytecodeArray> inlined_bytecode,
-                         SourcePosition pos);
+                         SourcePosition pos,
+                         uint8_t inlined_invocation_count_before_stable);
 
   std::unique_ptr<char[]> GetDebugName() const;
 
@@ -323,6 +334,7 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   static constexpr int kNoOptimizationId = -1;
   const int optimization_id_;
   unsigned inlined_bytecode_size_ = 0;
+  bool over_inlined_bytecode_size_threshold_ = false;
 
   base::Vector<const char> debug_name_;
   std::unique_ptr<char[]> trace_turbo_filename_;

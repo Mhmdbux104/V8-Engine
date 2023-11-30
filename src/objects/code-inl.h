@@ -719,6 +719,15 @@ inline bool Code::is_baseline_leave_frame_builtin() const {
   return builtin_id() == Builtin::kBaselineLeaveFrame;
 }
 
+unsigned Code::compilation_time_us() const {
+  return RELAXED_READ_UINT_FIELD(*this, kCompilationTimeUsOffset);
+}
+
+void Code::set_compilation_time_us(unsigned compilation_time_us) {
+  RELAXED_WRITE_UINT_FIELD(*this, kCompilationTimeUsOffset,
+                           compilation_time_us);
+}
+
 CAST_ACCESSOR(CodeWrapper)
 OBJECT_CONSTRUCTORS_IMPL(CodeWrapper, Struct)
 CODE_POINTER_ACCESSORS(CodeWrapper, code, kCodeOffset)
