@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15acd84f_56be76f8",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-phase.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-11-30T14:31:00Z",
+      "side": 1,
+      "message": "Not sure. I\u0027m not a great fan of these `Early`/`Late` names for phases because they don\u0027t tell you anything. What we do here is remove dead code, stack checks and simplify things. Maybe something that reflects that? Just a random thought (not necessarily good): `CodeEliminationAndSimplificationPhase`?",
+      "parentUuid": "61bc866b_2dda95ee",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "ae6eabcae84e1c57810645e543124441849b6d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9db820af_4f896ca2",
         "filename": "src/compiler/turboshaft/dead-code-elimination-phase.cc",
         "patchSetId": 4
