@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "442b92a5_ef43226c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-30T14:37:40Z",
+      "side": 1,
+      "message": "Very nice, thanks for the cleanup and the performance improvement! LGTM % comment ;)",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f7c2b3d_097a955e",
@@ -31,6 +48,24 @@
       "writtenOn": "2023-11-30T14:29:17Z",
       "side": 1,
       "message": "Drive-by: Moved up, since I was searching for the ctor in the middle of the other methods.",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0deecd42_aa0bd9fd",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-30T14:37:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6f7c2b3d_097a955e",
       "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb5ea23_d01841bd",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-30T14:37:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dbad2862_153fa7b7",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b88335a4_bedd8ba2",
@@ -69,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fad2355_7e0dcb7e",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-30T14:37:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b88335a4_bedd8ba2",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e28428cc_40facb07",
@@ -82,6 +153,47 @@
       "writtenOn": "2023-11-30T14:29:17Z",
       "side": 1,
       "message": "Moved up to be together with `all_blocks_`.",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1fe9ea_7ad87c3b",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-30T14:37:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e28428cc_40facb07",
+      "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c927269_96d671fe",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-11-30T14:37:40Z",
+      "side": 1,
+      "message": "What do we gain by using a base::Vector rather than a ZoneVector for all_blocks? The resizing would be more straight-forward with a ZoneVector, but maybe I\u0027m missing something.",
+      "range": {
+        "startLine": 1042,
+        "startChar": 4,
+        "endLine": 1045,
+        "endChar": 78
+      },
       "revId": "3c2eea18b1e13e7736606f024302ff2dc66c9a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
