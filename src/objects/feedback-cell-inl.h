@@ -24,6 +24,67 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(FeedbackCell)
 
 RELEASE_ACQUIRE_ACCESSORS(FeedbackCell, value, Tagged<HeapObject>, kValueOffset)
 
+#ifdef V8_ENABLE_LEAPTIERING
+
+Tagged<Code> FeedbackCell::dispatch_cell(IsolateForSandbox isolate) const {
+  return ReadCodePointerField(kDispatchCellOffset, isolate);
+}
+
+void FeedbackCell::set_dispatch_cell(Tagged<Code> value,
+                                     WriteBarrierMode mode) {
+  if (!v8_flags.jitless) DCHECK_EQ(value->kind(), CodeKind::DISPATCH_CELL);
+  WriteCodePointerField(kDispatchCellOffset, value);
+  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kDispatchCellOffset, value,
+                                         mode);
+}
+
+Tagged<Code> FeedbackCell::dispatch_cell(IsolateForSandbox isolate,
+                                         AcquireLoadTag tag) const {
+  return ReadCodePointerField(kDispatchCellOffset, isolate);
+}
+
+void FeedbackCell::set_dispatch_cell(Tagged<Code> value, ReleaseStoreTag tag,
+                                     WriteBarrierMode mode) {
+  if (!v8_flags.jitless) DCHECK_EQ(value->kind(), CodeKind::DISPATCH_CELL);
+  WriteCodePointerField(kDispatchCellOffset, value);
+  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kDispatchCellOffset, value,
+                                         mode);
+}
+
+bool FeedbackCell::has_dispatch_cell() const {
+  return !IsCodePointerFieldCleared(kDispatchCellOffset);
+}
+
+void FeedbackCell::clear_dispatch_cell() {
+  ClearCodePointerField(kDispatchCellOffset);
+}
+
+// static
+void FeedbackCell::EnsureNotContextSpecialized(
+    Tagged<FeedbackCell> feedback_cell, Tagged<SharedFunctionInfo> sfi) {
+  if (v8_flags.jitless) return;
+  // In case the code is context specialized we need to remove it when
+  // creating a second closure.
+  Isolate* isolate = GetIsolateFromWritableObject(feedback_cell);
+  if (feedback_cell->map() == ReadOnlyRoots(isolate).one_closure_cell_map()) {
+    auto trampoline = feedback_cell->dispatch_cell(isolate);
+    auto code = trampoline->GetDispatchCellTarget(isolate);
+    if (code->is_context_specialized()) {
+      Code::PatchDispatchCellTarget(*trampoline,
+                                    *BUILTIN_CODE(isolate, CompileLazy));
+      // TODO(olivf): This needs to move somewhere sane....
+      DCHECK(sfi->is_compiled());
+      const int bytecode_length = sfi->GetBytecodeArray(isolate)->length();
+      feedback_cell->set_interrupt_budget(
+          (v8_flags.maglev ? v8_flags.invocation_count_for_maglev
+                           : v8_flags.invocation_count_for_turbofan) *
+          bytecode_length);
+    }
+  }
+}
+
+#endif  // V8_ENABLE_LEAPTIERING
+
 void FeedbackCell::clear_padding() {
   if (FeedbackCell::kAlignedSize == FeedbackCell::kUnalignedSize) return;
   DCHECK_GE(FeedbackCell::kAlignedSize, FeedbackCell::kUnalignedSize);
