@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f884ee9_f9bc2d1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-11-30T18:56:14Z",
+      "side": 1,
+      "message": "PTAL, this is prework for moving String/Name to be C++ layout objects.",
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
