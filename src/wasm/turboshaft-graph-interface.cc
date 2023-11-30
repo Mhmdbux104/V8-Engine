@@ -3254,8 +3254,8 @@ class TurboshaftGraphBuildingInterface {
 
   void StringMeasureWtf16(FullDecoder* decoder, const Value& str,
                           Value* result) {
-    result->op = __ Load(NullCheck(str), LoadOp::Kind::TaggedBase(),
-                         MemoryRepresentation::Uint32(), String::kLengthOffset);
+    result->op = __ template LoadField<Word32>(
+        NullCheck(str), compiler::AccessBuilder::ForStringLength());
   }
 
   void StringEncodeWtf8(FullDecoder* decoder,
@@ -3630,9 +3630,8 @@ class TurboshaftGraphBuildingInterface {
     Label<> runtime_label(&Asm());
     Label<Word32> end_label(&Asm());
 
-    V<Word32> raw_hash =
-        __ Load(string_val, LoadOp::Kind::TaggedBase(),
-                MemoryRepresentation::Int32(), Name::kRawHashFieldOffset);
+    V<Word32> raw_hash = __ template LoadField<Word32>(
+        string_val, compiler::AccessBuilder::ForNameRawHashField());
     V<Word32> hash_not_computed_mask =
         __ Word32Constant(static_cast<int32_t>(Name::kHashNotComputedMask));
     static_assert(Name::HashFieldTypeBits::kShift == 0);
