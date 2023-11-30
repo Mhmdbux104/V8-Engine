@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e40a0ef_91c2def8",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-30T05:39:14Z",
+      "side": 1,
+      "message": "Thanks for the explanation!",
+      "parentUuid": "09d1c906_2183c1c7",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "868ff97e_4a549818",
@@ -220,6 +244,24 @@
       "side": 1,
       "message": "Please address this.",
       "parentUuid": "361c4a71_616fd365",
+      "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b4e18d_2d3d9852",
+        "filename": "src/builtins/array-flat.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-11-30T05:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92d61e19_7c751e0d",
       "revId": "606f8362dccd10d628a84a6293aca595a045a1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
