@@ -4045,6 +4045,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       parsing_result->descriptor.mode = VariableMode::kLet;
       break;
     case Token::USING:
+      if (!v8_flags.js_explicit_resource_management) break;
       Consume(Token::USING);
       DCHECK_NE(var_context, kStatement);
       DCHECK(v8_flags.js_explicit_resource_management);
@@ -5433,6 +5434,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
     ZonePtrList<const AstRawString>* labels, Scope* block_scope) {
   // Block ::
   //   '{' StatementList '}'
+  printf("Location 100\n");
 
   // Parse the statements and collect escaping labels.
   BlockT body = factory()->NewBlock(false, labels != nullptr);
@@ -5449,8 +5451,9 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
 
     while (peek() != Token::RBRACE) {
       StatementT stat = ParseStatementListItem();
-      if (impl()->IsNull(stat)) return body;
+      if (impl()->IsNull(stat)) return body;  // may need to check here as well.
       if (stat->IsEmptyStatement()) continue;
+      printf("Location 102\n");
       statements.Add(stat);
     }
 
@@ -5464,6 +5467,13 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
   }
 
   body->InitializeStatements(statements, zone());
+
+  if (body->scope()->has_using_declaration_) {
+    return impl()->ParseAndRewriteUsingLexicalDeclaration(body);
+    printf("Location 103\n");
+  }
+
+  printf("Location 101\n");
   return body;
 }
 
@@ -5544,7 +5554,6 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
   //
   // ExpressionStatement[Yield] :
   //   [lookahead notin {{, function, class, let [}] Expression[In, ?Yield] ;
-
   int pos = peek_position();
 
   switch (peek()) {
@@ -5617,7 +5626,9 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
 
   // Parsed expression statement, followed by semicolon.
   ExpectSemicolon();
-  if (expr->IsFailureExpression()) return impl()->NullStatement();
+  if (expr->IsFailureExpression()) {
+    return impl()->NullStatement();
+  }
   return factory()->NewExpressionStatement(expr, pos);
 }
 

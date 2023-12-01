@@ -10,6 +10,7 @@
 #include "src/ast/ast-function-literal-id-reindexer.h"
 #include "src/ast/ast-traversal-visitor.h"
 #include "src/ast/ast.h"
+#include "src/ast/scopes.h"
 #include "src/ast/source-range-ast-visitor.h"
 #include "src/base/ieee754.h"
 #include "src/base/overflowing-math.h"
@@ -26,12 +27,14 @@
 #include "src/objects/scope-info.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/rewriter.h"
+#include "src/parsing/token.h"
 #include "src/runtime/runtime.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-stream.h"
 #include "src/strings/unicode-inl.h"
 #include "src/tracing/trace-event.h"
 #include "src/zone/zone-list-inl.h"
+#include "src/zone/zone-type-traits.h"
 
 namespace v8 {
 namespace internal {
@@ -2191,6 +2194,109 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
 
   body->Add(factory()->NewTryFinallyStatement(try_block, finally_block,
                                               kNoSourcePosition));
+}
+
+Block* Parser::ParseAndRewriteUsingLexicalDeclaration(Block* try_block) {
+  // Rewrite
+  // {
+  //   using a = 42;
+  // }
+  // to
+  // Try {
+  //   using a = 42;
+  // } catch {
+  //   ThrowError;
+  // } finally {
+  //   Call @disposes;
+  // }
+  printf("Location 3\n");
+
+  {
+    // walk through statement lists, find assignment expressions, find op() is
+    // INIT, target should be a variableproxy and wrap value() You can put the
+    // assignment NewTemp needs a fixed array as initialize value Initialze in a
+    // separate line. Create a variable proxy and point to it You probably need
+    // a runtime call to assign a fixed array to the variable
+    base::ThreadedList<Declaration>* declarations =
+        try_block->scope()->declarations();
+
+    for (Declaration* decl : *declarations) {
+      if (decl->var()->mode() == VariableMode::kUsing) {
+        printf("Inside try loop!\n");
+      }
+    }
+
+    base::ThreadedList<Variable>* locals = try_block->scope()->locals();
+    for (Variable* var : *locals) {
+      if (var->mode() == VariableMode::kUsing) {
+        printf("Inside local loop!\n");
+        Variable* dispose_method =
+            NewTemporary(ast_value_factory()->dot_dispose_methods_string());
+        VariableProxy* dispose_method_proxy =
+            factory()->NewCallRuntime(Runtime::kInitializeDisposeMethodList,
+                                      dispose_method, kNoSourcePosition);
+        // ScopedPtrList<Statement> statements_inner(pointer_buffer());
+        // statements_inner.Add(factory()->NewExpressionStatement(decl->initializer,
+        // kNoSourcePosition));
+
+        //  rewrite initializers, right hand side
+      }
+    }
+
+    ZonePtrList<Statement>* statements = try_block->statements();
+    for (Statement* stat : *statements) {
+      ScopedPtrList<Statement> statements_inner(pointer_buffer());
+      statements_inner.Add(stat);
+      printf("Inside statement loop!\n");
+    }
+  }
+
+  // Scope* catch_scope = NewHiddenCatchScope();
+
+  // Block* catch_block;
+  // {
+  //    Expression* suppressed_error = factory()->NewCallRuntime(
+  //       );
+  //   catch_block = IgnoreCompletion(factory()->NewReturnStatement(
+  //       suppressed_error, kNoSourcePosition, kNoSourcePosition));
+  // }
+
+  // Expression* dispose_call;
+  // {
+  //   ScopedPtrList<Expression> dispose_usings(pointer_buffer());
+
+  // }
+
+  Block* finally_block;
+  {
+    printf("Outside finally!\n");
+    ScopedPtrList<Statement> statements(pointer_buffer());
+    // const VariableMap* variables = try_block->scope()->variables();
+    //  For each declaration, var() returns variable related to that
+    //  for (ZoneHashMap::Entry* p = variables->Start(); p != nullptr;
+    //       p = variables->Next(p)) {
+    //    const AstRawString* name = static_cast<const AstRawString*>(p->key);
+    //    Variable* var = try_block->scope()->LookupLocal(name);
+    //    if (var->mode() == VariableMode::kUsing) {
+    //      // statements.Add(
+    //      //
+    //      factory()->NewExpressionStatement(factory()->NewCallRuntime(Runtime::kDisposeVariable,
+    //      //                                    var, kNoSourcePosition),
+    //      //                                    kNoSourcePosition));
+    //      printf("Inside finally!\n");
+    //      // initializer is done, you need to check [Symbol.dispose]
+    //      //  GetProperty of the right hand side of
+    //    }
+    //  }
+    finally_block = factory()->NewBlock(false, statements);
+  }
+
+  printf("Location 20\n");
+  Statement* try_finally = factory()->NewTryFinallyStatement(
+      try_block, finally_block, kNoSourcePosition);
+  Block* block = factory()->NewBlock(1, true);
+  block->statements()->Add(try_finally, zone());
+  return block;
 }
 
 void Parser::DeclareFunctionNameVar(const AstRawString* function_name,
