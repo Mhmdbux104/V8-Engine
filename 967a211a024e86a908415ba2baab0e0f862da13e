@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d602849_3b26fb2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-01T13:49:51Z",
+      "side": 1,
+      "message": "Unfortuantely, that slot is available only on 64-bit architectures when pointer compression is disabled.",
+      "parentUuid": "a587fc1e_82107c52",
+      "revId": "967a211a024e86a908415ba2baab0e0f862da13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffa244a8_2722b54f",
         "filename": "src/builtins/conversion.tq",
         "patchSetId": 2
