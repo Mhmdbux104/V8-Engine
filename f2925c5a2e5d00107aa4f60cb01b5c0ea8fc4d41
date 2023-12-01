@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0453775f_59ad6c53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-01T12:29:38Z",
+      "side": 1,
+      "message": "Please link the related bug, also for follow-up CLs, by adding\n`Bug: v8:14225`",
+      "revId": "f2925c5a2e5d00107aa4f60cb01b5c0ea8fc4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa223738_064f8bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-01T12:29:38Z",
+      "side": 1,
+      "message": "Thanks for the CL! Generally looks good to me with small nits and a question.\nIt does require additional OWNER approval, however. Clemens, could you take a look at cpu.cc, cpu.h, cpu-features.h, and assembler-x64.h? Thanks!",
+      "revId": "f2925c5a2e5d00107aa4f60cb01b5c0ea8fc4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72374c1e_082a0d67",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 2361,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-01T12:29:38Z",
+      "side": 1,
+      "message": "If I understand the early return in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/assembler-x64.cc;l\u003d89;drc\u003d8e78783dc1f7007bad46d657c9f332614e240fd8;bpv\u003d1;bpt\u003d1 correctly, mksnapshot is anyways run without dynamic CPU feature detection so this shouldn\u0027t be required. What happens if you don\u0027t add this flag here?",
+      "revId": "f2925c5a2e5d00107aa4f60cb01b5c0ea8fc4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d341da_1bdf6f89",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-01T12:29:38Z",
+      "side": 1,
+      "message": "nit: The default case isn\u0027t necessary, leave it out (as above).",
+      "revId": "f2925c5a2e5d00107aa4f60cb01b5c0ea8fc4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2e7a83_757e73d9",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-01T12:29:38Z",
+      "side": 1,
+      "message": "Two nits:\n1. capitalization, let\u0027s use `Intel JCC` in the description.\n2. `enable` in the flag name seems redundant, just `intel_jcc_erratum_mitigation` is fine.",
+      "range": {
+        "startLine": 1931,
+        "startChar": 35,
+        "endLine": 1931,
+        "endChar": 52
+      },
+      "revId": "f2925c5a2e5d00107aa4f60cb01b5c0ea8fc4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
