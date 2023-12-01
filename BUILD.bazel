@@ -3993,6 +3993,7 @@ v8_library(
     ],
     deps = [
         ":v8_libbase",
+        "//external:absl_btree_map",
         "//external:base_trace_event_common",
         "//external:absl_flat_hash_map",
         "//external:absl_flat_hash_set",
