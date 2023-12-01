@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aba3238_a20e4db7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-01T15:37:04Z",
+      "side": 1,
+      "message": "This CL causes compilation errors on the chromium side:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Android%20GN%20(dbg)/39505/overview\n\nThis is also blocking the roll: https://crrev.com/c/5079935",
+      "revId": "126d12447d868b094320382e333443c7295f9cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
