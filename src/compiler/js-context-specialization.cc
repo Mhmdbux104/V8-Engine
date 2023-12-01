@@ -4,12 +4,16 @@
 
 #include "src/compiler/js-context-specialization.h"
 
+#include "src/compiler/access-builder.h"
 #include "src/compiler/common-operator.h"
+#include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/js-operator.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/node-properties.h"
+#include "src/compiler/simplified-operator.h"
+#include "src/deoptimizer/deoptimize-reason.h"
 #include "src/objects/contexts-inl.h"
 
 namespace v8 {
@@ -24,6 +28,8 @@ Reduction JSContextSpecialization::Reduce(Node* node) {
       return ReduceJSLoadContext(node);
     case IrOpcode::kJSStoreContext:
       return ReduceJSStoreContext(node);
+    case IrOpcode::kJSStoreScriptContext:
+      return ReduceJSStoreScriptContext(node);
     case IrOpcode::kJSGetImportMeta:
       return ReduceJSGetImportMeta(node);
     default:
@@ -159,12 +165,30 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
         node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
   }
 
-  if (!access.immutable()) {
+  bool const_tracking_let = false;
+  if (v8_flags.const_tracking_let && !access.immutable()) {
+    OptionalObjectRef maybe_side_data =
+        concrete.TryGetSideData(broker(), static_cast<int>(access.index()));
+    if (maybe_side_data.has_value()) {
+      ObjectRef side_data = maybe_side_data.value();
+      // FIXME: magic number
+      // FIXME: main thread assert, side data is either smi or
+      // ConstTrackingLetCell
+      // FIXME: test embedding as a constant in multiple functions
+      if ((side_data.IsSmi() && side_data.AsSmi() == 0) || !side_data.IsSmi()) {
+        const_tracking_let = true;
+      }
+    }
+  }
+
+  if (!access.immutable() && !const_tracking_let) {
     // We found the requested context object but since the context slot is
     // mutable we can only partially reduce the load.
     return SimplifyJSLoadContext(
         node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
   }
+
+  // FIXME: test: invalidate from a different script. Or via eval!
 
   // This will hold the final value, if we can figure it out.
   OptionalObjectRef maybe_value;
@@ -183,7 +207,8 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
   // We must be conservative and check if the value in the slot is currently
   // the hole or undefined. Only if it is neither of these, can we be sure
   // that it won't change anymore.
-  if (maybe_value->IsUndefined() || maybe_value->IsTheHole()) {
+  if (!const_tracking_let &&
+      (maybe_value->IsUndefined() || maybe_value->IsTheHole())) {
     return SimplifyJSLoadContext(
         node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
   }
@@ -191,6 +216,10 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
   // Success. The context load can be replaced with the constant.
   Node* constant = jsgraph_->ConstantNoHole(*maybe_value, broker());
   ReplaceWithValue(node, constant);
+  if (const_tracking_let && !access.immutable()) {
+    broker()->dependencies()->DependOnConstTrackingLet(concrete,
+                                                       access.index());
+  }
   return Replace(constant);
 }
 
@@ -224,6 +253,88 @@ Reduction JSContextSpecialization::ReduceJSStoreContext(Node* node) {
 
   return SimplifyJSStoreContext(
       node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
+}
+
+Reduction JSContextSpecialization::ReduceJSStoreScriptContext(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSStoreScriptContext, node->opcode());
+
+  const ContextAccess& access = ContextAccessOf(node->op());
+  size_t depth = access.depth();
+  int side_data_index =
+      static_cast<int>(access.index()) - (Context::MIN_CONTEXT_SLOTS + 1);
+
+  // First walk up the context chain in the graph until we reduce the depth to 0
+  // or hit a node that does not have a CreateXYZContext operator.
+  Node* context = NodeProperties::GetOuterContext(node, &depth);
+
+  OptionalContextRef maybe_context =
+      GetSpecializationContext(broker(), context, &depth, outer());
+  if (maybe_context.has_value() && depth == 0) {
+    ContextRef context = maybe_context.value();
+    OptionalObjectRef side_data =
+        context.get(broker(), Context::CONST_TRACKING_LET_SIDE_DATA_INDEX);
+    if (side_data.has_value()) {
+      // FIXME: extended slots?
+      OptionalObjectRef side_data_value = side_data->AsFixedArray().TryGet(
+          broker(), static_cast<int>(side_data_index));
+      // FIXME: magic value
+      if (side_data_value.has_value() && side_data_value.value().AsSmi() == 1) {
+        // The value is not a constant any more, so we don't need to generate
+        // code for invalidating the side data.
+        const Operator* op =
+            jsgraph_->javascript()->StoreContext(0, access.index());
+        NodeProperties::ChangeOp(node, op);
+        return Changed(node);
+        // FIXME: add a test for this.
+      }
+    }
+  }
+  // The value might be a constant. Generate code which checks the side data and
+  // potentially invalidates the constness.
+
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  // Generate code to walk up the contexts the remaining depth.
+  for (size_t i = 0; i < depth; ++i) {
+    context = effect = jsgraph_->graph()->NewNode(
+        jsgraph_->simplified()->LoadField(
+            AccessBuilder::ForContextSlotKnownPointer(Context::PREVIOUS_INDEX)),
+        context, effect, control);
+  }
+
+  Node* side_data = effect = jsgraph_->graph()->NewNode(
+      jsgraph_->simplified()->LoadField(AccessBuilder::ForContextSlot(
+          Context::CONST_TRACKING_LET_SIDE_DATA_INDEX)),
+      context, effect, control);
+  Node* side_data_value = effect = jsgraph_->graph()->NewNode(
+      jsgraph_->simplified()->LoadField(
+          AccessBuilder::ForFixedArraySlot(side_data_index)),
+      side_data, effect, control);
+
+  // Deoptimize if the side_data_value is something else than Smi(1).
+  Node* check =
+      jsgraph_->graph()->NewNode(jsgraph_->simplified()->ReferenceEqual(),
+                                 side_data_value, jsgraph_->OneConstant());
+  effect = jsgraph_->graph()->NewNode(
+      jsgraph_->simplified()->CheckIf(DeoptimizeReason::kConstTrackingLet),
+      check, effect, control);
+
+  // Now we know the side_data_value was Smi(1) (already not a constant) so we
+  // can just store into it.
+
+  /* Try 2*/
+  /*const Operator* op = jsgraph_->javascript()->StoreContext(0,
+  access.index()); NodeProperties::ReplaceEffectInput(node, effect);
+  NodeProperties::ReplaceControlInput(node, control);
+  NodeProperties::ReplaceContextInput(node, context);
+  NodeProperties::ChangeOp(node, op);
+  return Changed(node);*/
+
+  const Operator* op = jsgraph_->javascript()->StoreContext(0, access.index());
+  Node* new_store = jsgraph_->graph()->NewNode(
+      op, NodeProperties::GetValueInput(node, 0), context, effect, control);
+  return Replace(new_store);
 }
 
 OptionalContextRef GetModuleContext(JSHeapBroker* broker, Node* node,

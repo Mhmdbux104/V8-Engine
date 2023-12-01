@@ -2304,6 +2304,7 @@ void MaglevGraphBuilder::VisitLdaConstant() {
 bool MaglevGraphBuilder::TrySpecializeLoadContextSlotToFunctionContext(
     ValueNode** context, size_t* depth, int slot_index,
     ContextSlotMutability slot_mutability) {
+  // FIXME: does this need to be changed?
   DCHECK(compilation_unit_->info()->specialize_to_function_context());
 
   size_t new_depth = *depth;
@@ -2411,9 +2412,11 @@ void MaglevGraphBuilder::BuildLoadContextSlot(
       context, Context::OffsetOfElementAt(slot_index), kMutable));
 }
 
-void MaglevGraphBuilder::BuildStoreContextSlot(ValueNode* context, size_t depth,
-                                               int slot_index,
-                                               ValueNode* value) {
+void MaglevGraphBuilder::BuildStoreContextSlotHelper(ValueNode* context,
+                                                     size_t depth,
+                                                     int slot_index,
+                                                     ValueNode* value,
+                                                     bool update_side_data) {
   MinimizeContextChainDepth(&context, &depth);
 
   if (compilation_unit_->info()->specialize_to_function_context()) {
@@ -2431,8 +2434,29 @@ void MaglevGraphBuilder::BuildStoreContextSlot(ValueNode* context, size_t depth,
         kImmutable);
   }
 
+  if (update_side_data) {
+    BuildCheckConstTrackingLetCell(context, value, slot_index);
+  }
+
   StoreAndCacheContextSlot(context, Context::OffsetOfElementAt(slot_index),
                            value);
+}
+
+void MaglevGraphBuilder::BuildStoreContextSlot(ValueNode* context, size_t depth,
+                                               int slot_index,
+                                               ValueNode* value) {
+  constexpr bool kUpdateSideData = false;
+  BuildStoreContextSlotHelper(context, depth, slot_index, value,
+                              kUpdateSideData);
+}
+
+void MaglevGraphBuilder::BuildStoreScriptContextSlot(ValueNode* context,
+                                                     size_t depth,
+                                                     int slot_index,
+                                                     ValueNode* value) {
+  bool kUpdateSideData = v8_flags.const_tracking_let;
+  BuildStoreContextSlotHelper(context, depth, slot_index, value,
+                              kUpdateSideData);
 }
 
 void MaglevGraphBuilder::VisitLdaContextSlot() {
@@ -2464,10 +2488,24 @@ void MaglevGraphBuilder::VisitStaContextSlot() {
   size_t depth = iterator_.GetUnsignedImmediateOperand(2);
   BuildStoreContextSlot(context, depth, slot_index, GetRawAccumulator());
 }
+
 void MaglevGraphBuilder::VisitStaCurrentContextSlot() {
   ValueNode* context = GetContext();
   int slot_index = iterator_.GetIndexOperand(0);
   BuildStoreContextSlot(context, 0, slot_index, GetRawAccumulator());
+}
+
+void MaglevGraphBuilder::VisitStaScriptContextSlot() {
+  ValueNode* context = LoadRegisterTagged(0);
+  int slot_index = iterator_.GetIndexOperand(1);
+  size_t depth = iterator_.GetUnsignedImmediateOperand(2);
+  BuildStoreScriptContextSlot(context, depth, slot_index, GetRawAccumulator());
+}
+
+void MaglevGraphBuilder::VisitStaCurrentScriptContextSlot() {
+  ValueNode* context = GetContext();
+  int slot_index = iterator_.GetIndexOperand(0);
+  BuildStoreScriptContextSlot(context, 0, slot_index, GetRawAccumulator());
 }
 
 void MaglevGraphBuilder::VisitStar() {
@@ -2571,6 +2609,7 @@ ReduceResult MaglevGraphBuilder::TryBuildScriptContextStore(
   }
   auto script_context = GetConstant(global_access_feedback.script_context());
   int offset = Context::OffsetOfElementAt(global_access_feedback.slot_index());
+  // FIXME: change here; add REPL maglev test
   StoreAndCacheContextSlot(script_context, offset, GetRawAccumulator());
   return ReduceResult::Done();
 }
@@ -2728,6 +2767,8 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyCellLoad(
 ReduceResult MaglevGraphBuilder::TryBuildGlobalStore(
     const compiler::GlobalAccessFeedback& global_access_feedback) {
   if (global_access_feedback.IsScriptContextSlot()) {
+    // FIXME: need to change this too, maybe the maglevved thing
+    // is a repl
     return TryBuildScriptContextStore(global_access_feedback);
   } else if (global_access_feedback.IsPropertyCell()) {
     return TryBuildPropertyCellStore(global_access_feedback);
@@ -7220,6 +7261,21 @@ ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
   }
   SetKnownValue(node, ref);
   return ReduceResult::Done();
+}
+
+void MaglevGraphBuilder::BuildCheckConstTrackingLetCell(ValueNode* context,
+                                                        ValueNode* value,
+                                                        int index) {
+  // FIXME: alternative: if the value looks like a const, and we're storing to
+  // it, generate an unconditional deopt.
+  switch (value->properties().value_representation()) {
+    case ValueRepresentation::kTagged:
+      AddNewNode<CheckConstTrackingLetCellTagged>({context, value}, index);
+      break;
+    default:
+      AddNewNode<CheckConstTrackingLetCell>({context}, index);
+      break;
+  }  // FIXME: add test for all representations
 }
 
 ReduceResult MaglevGraphBuilder::ReduceCallForConstant(
