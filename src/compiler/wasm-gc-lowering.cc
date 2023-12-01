@@ -986,8 +986,8 @@ Reduction WasmGCLowering::ReduceStringPrepareForGetCodeunit(Node* node) {
                  &external);
 
     // Sequential string.
-    static_assert(SeqOneByteString::kCharsOffset ==
-                  SeqTwoByteString::kCharsOffset);
+    static_assert(offsetof(SeqOneByteString, chars_) ==
+                  offsetof(SeqTwoByteString, chars_));
     Node* final_offset = gasm_.Int32Add(
         gasm_.Int32Constant(wasm::ObjectAccess::ToTagged(
             AccessBuilder::ForSeqOneByteStringCharacter().header_size)),
@@ -1003,7 +1003,7 @@ Reduction WasmGCLowering::ReduceStringPrepareForGetCodeunit(Node* node) {
         &done, string, gasm_.IntPtrConstant(0),
         gasm_.Int32Constant(kCharWidthBailoutSentinel));
     Node* resource = gasm_.BuildLoadExternalPointerFromObject(
-        string, ExternalString::kResourceDataOffset,
+        string, offsetof(ExternalString, resource_data_),
         kExternalStringResourceDataTag, gasm_.LoadRootRegister());
     Node* shifted_offset = gasm_.Word32Shl(offset, charwidth_shift);
     final_offset = gasm_.IntPtrAdd(
