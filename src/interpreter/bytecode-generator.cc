@@ -4,6 +4,7 @@
 
 #include "src/interpreter/bytecode-generator.h"
 
+#include <algorithm>
 #include <map>
 #include <unordered_map>
 #include <unordered_set>
@@ -1169,8 +1170,56 @@ class V8_NODISCARD BytecodeGenerator::LoopScope final {
   LoopBuilder* const loop_builder_;
 };
 
-namespace {
+// TODO(leszek): we may merge this class and the "HoleCheckElisionMergeScope"
+// class into a new "ConditionalExecutionScope" class.
+class V8_NODISCARD BytecodeGenerator::TypeHintSavePoint final {
+ public:
+  explicit TypeHintSavePoint(BytecodeArrayBuilder* builder, Zone* zone)
+      : builder_(builder),
+        optimizer_(builder->GetRegisterOptimizer()),
+        saved_type_hints_(0, zone) {}
 
+  ~TypeHintSavePoint() {}
+
+  void SaveLocalVariables() {
+    if (optimizer_ == nullptr) return;
+    const int locals_count = builder_->locals_count();
+    if (locals_count != static_cast<int>(saved_type_hints_.size())) {
+      saved_type_hints_.resize(locals_count, TypeHint::kAny);
+    }
+    for (int i = 0; i < locals_count; ++i) {
+      Register reg = builder_->Local(i);
+      saved_type_hints_[i] = optimizer_->GetTypeHint(reg);
+    }
+  }
+
+  void RestoreLocalVariables() {
+    if (optimizer_ == nullptr) return;
+    DCHECK_EQ(builder_->locals_count(),
+              static_cast<int>(saved_type_hints_.size()));
+    for (int i = 0; i < builder_->locals_count(); ++i) {
+      Register reg = builder_->Local(i);
+      optimizer_->RestoreTypeHint(reg, saved_type_hints_[i]);
+    }
+  }
+
+  void CombineLocalVariables() {
+    if (optimizer_ == nullptr) return;
+    DCHECK_EQ(builder_->locals_count(),
+              static_cast<int>(saved_type_hints_.size()));
+    for (int i = 0; i < builder_->locals_count(); ++i) {
+      Register reg = builder_->Local(i);
+      optimizer_->CombineTypeHint(reg, saved_type_hints_[i]);
+    }
+  }
+
+ private:
+  BytecodeArrayBuilder* const builder_;
+  BytecodeRegisterOptimizer* const optimizer_;
+  ZoneVector<TypeHint> saved_type_hints_;
+};
+
+namespace {
 template <typename PropertyT>
 struct Accessors : public ZoneObject {
   Accessors() : getter(nullptr), setter(nullptr) {}
@@ -1869,10 +1918,13 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
     VisitForTest(stmt->condition(), conditional_builder.then_labels(),
                  conditional_builder.else_labels(), TestFallthrough::kThen);
 
+    TypeHintSavePoint if_entry_save_point(builder(), zone());
+    TypeHintSavePoint if_then_save_point(builder(), zone());
     HoleCheckElisionMergeScope merge_elider(this);
     {
       HoleCheckElisionMergeScope::Branch branch(merge_elider);
       conditional_builder.Then();
+      if_entry_save_point.SaveLocalVariables();
       Visit(stmt->then_statement());
     }
 
@@ -1881,11 +1933,20 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
       if (stmt->HasElseStatement()) {
         conditional_builder.JumpToEnd();
         conditional_builder.Else();
+        if_then_save_point.SaveLocalVariables();
+        if_entry_save_point.RestoreLocalVariables();
         Visit(stmt->else_statement());
       }
     }
 
     merge_elider.Merge();
+
+    // Combine type hint after if block(s) merge.
+    if (stmt->HasElseStatement()) {
+      if_then_save_point.CombineLocalVariables();
+    } else {
+      if_entry_save_point.CombineLocalVariables();
+    }
   }
 }
 
@@ -3201,10 +3262,13 @@ void BytecodeGenerator::VisitConditional(Conditional* expr) {
     VisitForTest(expr->condition(), conditional_builder.then_labels(),
                  conditional_builder.else_labels(), TestFallthrough::kThen);
 
+    TypeHintSavePoint if_entry_save_point(builder(), zone());
+    TypeHintSavePoint if_then_save_point(builder(), zone());
     HoleCheckElisionMergeScope merge_elider(this);
     conditional_builder.Then();
     {
       HoleCheckElisionMergeScope::Branch branch_elider(merge_elider);
+      if_entry_save_point.SaveLocalVariables();
       VisitForAccumulatorValue(expr->then_expression());
     }
     conditional_builder.JumpToEnd();
@@ -3212,10 +3276,15 @@ void BytecodeGenerator::VisitConditional(Conditional* expr) {
     conditional_builder.Else();
     {
       HoleCheckElisionMergeScope::Branch branch_elider(merge_elider);
+      if_then_save_point.SaveLocalVariables();
+      if_entry_save_point.RestoreLocalVariables();
       VisitForAccumulatorValue(expr->else_expression());
     }
 
     merge_elider.Merge();
+
+    // Combine type hint after conditional blocks merge.
+    if_then_save_point.CombineLocalVariables();
   }
 }
 
@@ -7038,7 +7107,13 @@ void BytecodeGenerator::VisitLogicalTestSubExpression(
     DCHECK_EQ(Token::NULLISH, token);
     VisitForNullishTest(expr, then_labels, &test_next, else_labels);
   }
-  test_next.Bind(builder());
+
+  {
+    // We will combine type hints from different sub-expressions in logic test,
+    // so the type hints here should be kept when bind to test next labels.
+    BytecodeArrayBuilder::KeepTypeHintScope keep_type_hint_scope(builder());
+    test_next.Bind(builder());
+  }
 
   BuildIncrementBlockCoverageCounterIfEnabled(coverage_slot);
 }
@@ -7056,7 +7131,12 @@ void BytecodeGenerator::VisitLogicalTest(Token::Value token, Expression* left,
                                 right_coverage_slot);
   // The last test has the same then, else and fallthrough as the parent test.
   HoleCheckElisionScope elider(this);
+  // The type hint in local variables may be changed during visiting for the
+  // right sub-expression, so we need a save point here.
+  TypeHintSavePoint left_expr_save_point(builder(), zone());
+  left_expr_save_point.SaveLocalVariables();
   VisitForTest(right, then_labels, else_labels, fallthrough);
+  left_expr_save_point.CombineLocalVariables();
 }
 
 void BytecodeGenerator::VisitNaryLogicalTest(
@@ -7073,14 +7153,19 @@ void BytecodeGenerator::VisitNaryLogicalTest(
   VisitLogicalTestSubExpression(token, expr->first(), then_labels, else_labels,
                                 coverage_slots->GetSlotFor(0));
   HoleCheckElisionScope elider(this);
+  TypeHintSavePoint save_point(builder(), zone());
   for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
+    save_point.SaveLocalVariables();
     VisitLogicalTestSubExpression(token, expr->subsequent(i), then_labels,
                                   else_labels,
                                   coverage_slots->GetSlotFor(i + 1));
+    save_point.CombineLocalVariables();
   }
   // The last test has the same then, else and fallthrough as the parent test.
+  save_point.SaveLocalVariables();
   VisitForTest(expr->subsequent(expr->subsequent_length() - 1), then_labels,
                else_labels, fallthrough);
+  save_point.CombineLocalVariables();
 }
 
 bool BytecodeGenerator::VisitLogicalOrSubExpression(Expression* expr,
