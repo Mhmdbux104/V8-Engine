@@ -55,7 +55,7 @@ vars = {
   'checkout_fuchsia_no_hooks': False,
 
   # reclient CIPD package version
-  'reclient_version': 're_client_version:0.121.0.e622934-gomaip',
+  'reclient_version': 're_client_version:0.123.1.b4c22d0-gomaip',
 
   # Fetch configuration files required for the 'use_remoteexec' gn arg
   'download_remoteexec_cfg': False,
@@ -306,7 +306,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '67da756b882fc98a6461a22a3bc916d897ed7f87',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '22c6d2c55478e78d1bd7d8880f3dc8828c321735',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '90bafacea8b63686eb658a8249a9f719e0df9981',
   'tools/luci-go': {
       'packages': [
         {
