@@ -39,6 +39,30 @@
       },
       "revId": "150e98dba7133c765e6d1d8b880f1e8e408e6063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacefbe5_43e7fb7c",
+        "filename": "src/compiler/backend/loong64/code-generator-loong64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2023-12-01T07:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03733f1_6abc00b0",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 871,
+        "endChar": 0
+      },
+      "revId": "150e98dba7133c765e6d1d8b880f1e8e408e6063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
