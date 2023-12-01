@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be4dc68_11d27646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-12-01T20:27:25Z",
+      "side": 1,
+      "message": "Hi Manos,\n\nA number of wasm Atomic cctests are failing on our big endian platforms when using the new --turboshaft-wasm (aka --future) flag, i.e:\n```\ncctest test-run-wasm-atomics/RunWasmTurbofan_I32AtomicLoad --random-seed\u003d2098816022 --nohard-abort --testing-d8-test-runner --future\n\n#\n# Fatal error in , line 0\n# Check failed: expected \u003d\u003d r.Call().\n#\n#\n```\n\nDo we need to patch anything in Turboshaft to handle BE machines in this case?",
+      "revId": "810da9f46b42e91964dfbfc36e790c954b6f57a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
