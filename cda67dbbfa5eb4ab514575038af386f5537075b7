@@ -104,6 +104,24 @@
       "parentUuid": "3e511468_0381a495",
       "revId": "cda67dbbfa5eb4ab514575038af386f5537075b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8cf4a8_f2c45649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-12-01T15:48:00Z",
+      "side": 1,
+      "message": "We\u0027re thinking about doing more work in representation selection indeed. One option would be to even do it simply in code generation, at the minor code of having bigger nodes...",
+      "parentUuid": "f8b1a4a3_365ad672",
+      "revId": "cda67dbbfa5eb4ab514575038af386f5537075b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
