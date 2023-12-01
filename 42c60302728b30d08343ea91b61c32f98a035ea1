@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47621c68_7b850ae1",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-01T15:01:50Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing with JS and Wasm handling the staging differently for architectures. Still, this CL just aims at having all TS ISel enabled for wasm and JS for arm64 and x64 behind --turboshaft-future.",
+      "revId": "42c60302728b30d08343ea91b61c32f98a035ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
