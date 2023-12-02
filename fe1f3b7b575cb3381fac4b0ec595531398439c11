@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f67caa2_361ef0b0",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-02T01:08:27Z",
+      "side": 1,
+      "message": "The drive-by fix.",
+      "revId": "fe1f3b7b575cb3381fac4b0ec595531398439c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
