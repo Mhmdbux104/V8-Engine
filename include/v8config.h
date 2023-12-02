@@ -13,6 +13,7 @@ path. Add it with -I<path> to the command line
 #include "v8-gn.h"  // NOLINT(build/include_directory)
 #endif
 
+#include <memory>
 // clang-format off
 
 // Platform headers for feature detection below.
@@ -378,7 +379,6 @@ path. Add it with -I<path> to the command line
     (V8_HAS_CPP_ATTRIBUTE(no_unique_address))
 
 # define V8_HAS_BUILTIN_ASSUME (__has_builtin(__builtin_assume))
-# define V8_HAS_BUILTIN_ASSUME_ALIGNED (__has_builtin(__builtin_assume_aligned))
 # define V8_HAS_BUILTIN_BSWAP16 (__has_builtin(__builtin_bswap16))
 # define V8_HAS_BUILTIN_BSWAP32 (__has_builtin(__builtin_bswap32))
 # define V8_HAS_BUILTIN_BSWAP64 (__has_builtin(__builtin_bswap64))
@@ -480,12 +480,7 @@ path. Add it with -I<path> to the command line
 # define V8_ASSUME USE
 #endif
 
-#if V8_HAS_BUILTIN_ASSUME_ALIGNED
-# define V8_ASSUME_ALIGNED(ptr, alignment) \
-  __builtin_assume_aligned((ptr), (alignment))
-#else
-# define V8_ASSUME_ALIGNED(ptr, alignment) (ptr)
-#endif
+#define V8_ASSUME_ALIGNED(ptr, alignment) std::assume_aligned<(alignment)>(ptr)
 
 
 // A macro to mark functions whose values don't change (e.g. across calls)
