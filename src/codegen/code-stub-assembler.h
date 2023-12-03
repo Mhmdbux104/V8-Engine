@@ -3643,13 +3643,47 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   template <class... TArgs>
   TNode<Object> CallBuiltin(Builtin id, TNode<Object> context, TArgs... args) {
-    return CallStub<Object>(Builtins::CallableFor(isolate(), id), context,
-                            args...);
+    return CodeAssembler::CallStub<Object>(Builtins::CallableFor(isolate(), id),
+                                           context, args...);
   }
 
   template <class... TArgs>
   void TailCallBuiltin(Builtin id, TNode<Object> context, TArgs... args) {
-    return TailCallStub(Builtins::CallableFor(isolate(), id), context, args...);
+    return CodeAssembler::TailCallStub(Builtins::CallableFor(isolate(), id),
+                                       context, args...);
+  }
+
+  // One must use CallBuiltin/TailCallBuiltin instead of CallStub/TailCallStub
+  // for calling builtins, thus the CallStub/TailCallStub versions that
+  // accept Callable are hidden from
+  // Leave only CallStub version that accepts CallInterfaceDescriptor as it's
+  // necessary for being able to call IC code handlers. This partially enforces
+  // usage of CallBuiltins
+  template <class T = Object, class... TArgs>
+  TNode<T> CallStub(const CallInterfaceDescriptor& descriptor,
+                    TNode<Code> target, TNode<Object> context, TArgs... args) {
+    return CodeAssembler::CallStub<T>(descriptor, target, context, args...);
+  }
+  template <class... TArgs>
+  void TailCallStub(const CallInterfaceDescriptor& descriptor,
+                    TNode<Code> target, TNode<Object> context, TArgs... args) {
+    CodeAssembler::TailCallStub(descriptor, target, context, args...);
+  }
+
+  // TODO(ishell): remove to hide the CodeAssembler's implementation once all
+  // usages are migrated to CallBuiltin.
+  template <class T = Object, class... TArgs>
+  TNode<T> CallStub(Callable const& callable, TNode<Object> context,
+                    TArgs... args) {
+    return CodeAssembler::CallStub<T>(callable, context, args...);
+  }
+
+  // TODO(ishell): remove to hide the CodeAssembler's implementation once all
+  // usages are migrated to TailCallBuiltin.
+  template <class... TArgs>
+  void TailCallStub(Callable const& callable, TNode<Object> context,
+                    TArgs... args) {
+    CodeAssembler::TailCallStub(callable, context, args...);
   }
 
   void LoadPropertyFromFastObject(TNode<HeapObject> object, TNode<Map> map,
