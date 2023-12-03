@@ -3641,16 +3641,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                               TNode<JSReceiver> sync_iterator,
                                               TNode<Object> next);
 
-  template <class... TArgs>
-  TNode<Object> CallBuiltin(Builtin id, TNode<Object> context, TArgs... args) {
-    return CodeAssembler::CallStub<Object>(Builtins::CallableFor(isolate(), id),
-                                           context, args...);
+  template <typename T = Object, class... TArgs>
+  TNode<T> CallBuiltin(Builtin id, TNode<Object> context, TArgs... args) {
+    Callable callable = Builtins::CallableFor(isolate(), id);
+    return CodeAssembler::CallStub<T>(callable, context, args...);
   }
 
   template <class... TArgs>
   void TailCallBuiltin(Builtin id, TNode<Object> context, TArgs... args) {
-    return CodeAssembler::TailCallStub(Builtins::CallableFor(isolate(), id),
-                                       context, args...);
+    Callable callable = Builtins::CallableFor(isolate(), id);
+    return CodeAssembler::TailCallStub(callable, context, args...);
   }
 
   // One must use CallBuiltin/TailCallBuiltin instead of CallStub/TailCallStub
