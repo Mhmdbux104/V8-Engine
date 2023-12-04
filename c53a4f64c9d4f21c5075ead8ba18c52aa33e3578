@@ -33,6 +33,24 @@
       "message": "LGTM, but why don\u0027t you make a wasm copy of this builtin, as it is done for many other builtins, as far as I understood?",
       "revId": "c53a4f64c9d4f21c5075ead8ba18c52aa33e3578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb93959_96a7a305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-12-04T12:15:25Z",
+      "side": 1,
+      "message": "Copying it and adding it to the list of wasm builtins does not mean that we will switch to the central stack before calling it, it only ensures that we switch *inside* the body of that builtin if it calls a runtime function.\nThis is not enough in this case because PerformPromiseThen calls other builtins, and these other builtins could call runtime functions, so we would also have to copy them and mark them as wasm builtins too, and their callee, and so on. Also these builtins are non-trivial and copying them would have a maintenance cost.\nSo switching before the call looks like the safer and more maintainable option to me.\nWhether we should do this systematically for all builtins is up for debate. My reason for not doing it is that wasm builtins are small enough and don\u0027t usually call JS builtins, so we don\u0027t need to switch before calling them.",
+      "parentUuid": "d19403bb_c596d177",
+      "revId": "c53a4f64c9d4f21c5075ead8ba18c52aa33e3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
