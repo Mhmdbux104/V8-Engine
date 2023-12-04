@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ebd179_9483a6b4",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-04T12:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773e60c7_d8e77cab",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "b1a0674531473c4912a366c08a4a240f91522947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72e7b2b8_2b749b0e",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-12-04T12:37:01Z",
       "side": 1,
       "message": "This one I would drop since we you check it above (which makes the CHECK redundant).",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 10
+      },
+      "revId": "b1a0674531473c4912a366c08a4a240f91522947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be88463_d9b9a12d",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-04T12:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72e7b2b8_2b749b0e",
       "range": {
         "startLine": 73,
         "startChar": 2,
