@@ -5,6 +5,8 @@
 #ifndef V8_COMPILER_TURBOSHAFT_DATAVIEW_REDUCER_H_
 #define V8_COMPILER_TURBOSHAFT_DATAVIEW_REDUCER_H_
 
+#include "src/base/logging.h"
+#include "src/common/globals.h"
 #include "src/compiler/turboshaft/assembler.h"
 
 namespace v8::internal::compiler::turboshaft {
@@ -50,6 +52,8 @@ class DataViewReducer : public Next {
       case kExternalBigInt64Array:
       case kExternalBigUint64Array:
         return __ Word64ReverseBytes(value);
+      case kExternalFloat16Array:
+        UNIMPLEMENTED();
     }
   }
 

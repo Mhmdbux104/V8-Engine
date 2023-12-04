@@ -241,6 +241,7 @@ class CodeAssemblerParameterizedLabel;
 
 #define CODE_ASSEMBLER_BINARY_OP_LIST(V)                                \
   CODE_ASSEMBLER_COMPARE_BINARY_OP_LIST(V)                              \
+  V(Float32Mul, Float32T, Float32T, Float32T)                           \
   V(Float64Add, Float64T, Float64T, Float64T)                           \
   V(Float64Sub, Float64T, Float64T, Float64T)                           \
   V(Float64Mul, Float64T, Float64T, Float64T)                           \
@@ -997,6 +998,11 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                             static_cast<TNode<Word32T>>(right)));
   }
   TNode<Uint32T> Word32And(TNode<Uint32T> left, TNode<Uint32T> right) {
+    return Unsigned(Word32And(static_cast<TNode<Word32T>>(left),
+                              static_cast<TNode<Word32T>>(right)));
+  }
+
+  TNode<Uint32T> Word32And(TNode<Uint16T> left, TNode<Uint32T> right) {
     return Unsigned(Word32And(static_cast<TNode<Word32T>>(left),
                               static_cast<TNode<Word32T>>(right)));
   }

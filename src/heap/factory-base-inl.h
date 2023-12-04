@@ -33,10 +33,10 @@ Handle<Boolean> FactoryBase<Impl>::ToBoolean(bool value) {
 
 template <typename Impl>
 template <AllocationType allocation>
-Handle<Object> FactoryBase<Impl>::NewNumber(double value) {
+Handle<Object> FactoryBase<Impl>::NewNumber(double value, bool not_smi) {
   // Materialize as a SMI if possible.
   int32_t int_value;
-  if (DoubleToSmiInteger(value, &int_value)) {
+  if (!not_smi && DoubleToSmiInteger(value, &int_value)) {
     return handle(Smi::FromInt(int_value), isolate());
   }
   return NewHeapNumber<allocation>(value);
