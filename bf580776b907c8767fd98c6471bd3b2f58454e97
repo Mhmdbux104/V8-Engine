@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e50f56_ffb1a4f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-04T10:48:32Z",
+      "side": 1,
+      "message": "LGTM with a few nits.",
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bec926e0_1b632ab9",
@@ -76,6 +93,76 @@
         "startChar": 13,
         "endLine": 2181,
         "endChar": 29
+      },
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f9f98a_c5298858",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-04T10:48:32Z",
+      "side": 1,
+      "message": "Or `GetElementPointer`.",
+      "parentUuid": "6ee45173_b4f5213f",
+      "range": {
+        "startLine": 2181,
+        "startChar": 13,
+        "endLine": 2181,
+        "endChar": 29
+      },
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc77877_ffd8dcc7",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-04T10:48:32Z",
+      "side": 1,
+      "message": "I\u0027d prefer `wasm::ObjectAccess::ToTagged(access.offset));` then it\u0027s consistent with e.g. your changes in `WasmGraphAssembler::LoadStringLength` and also more consistent with Liftoff.",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d4a8fe_c18eff8b",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-04T10:48:32Z",
+      "side": 1,
+      "message": "If we change it below, this should also be adapted, otherwise we can also keep it below. (Honestly I kind of prefer the old name `kCharsOffset` here because `header_size` only implies that the character array follows afterwards.)",
+      "range": {
+        "startLine": 989,
+        "startChar": 18,
+        "endLine": 990,
+        "endChar": 48
       },
       "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
