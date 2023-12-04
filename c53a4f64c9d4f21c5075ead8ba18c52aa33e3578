@@ -51,6 +51,24 @@
       "parentUuid": "d19403bb_c596d177",
       "revId": "c53a4f64c9d4f21c5075ead8ba18c52aa33e3578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8056320b_043dba62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-04T12:22:09Z",
+      "side": 1,
+      "message": "Thanks, makes sense. If there are more such cases in the future, then we can generalize the new code here.",
+      "parentUuid": "bfb93959_96a7a305",
+      "revId": "c53a4f64c9d4f21c5075ead8ba18c52aa33e3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
