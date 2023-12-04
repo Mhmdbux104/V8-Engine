@@ -56,6 +56,30 @@
       },
       "revId": "575868bd8e4df25945d56491e7fb8ed9ce47c529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfefd735_3ccddfb9",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-12-04T13:07:50Z",
+      "side": 1,
+      "message": "The scope has to be stack-allocated, as it contains a `Local`.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-context.h;drc\u003dc6384d4dbb25f61ded76cc9f7b284f5cf539a6de;l\u003d371",
+      "parentUuid": "b8c61d76_c53128ff",
+      "range": {
+        "startLine": 262,
+        "startChar": 13,
+        "endLine": 262,
+        "endChar": 18
+      },
+      "revId": "575868bd8e4df25945d56491e7fb8ed9ce47c529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
