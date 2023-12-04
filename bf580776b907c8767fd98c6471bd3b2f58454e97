@@ -16,6 +16,69 @@
       "message": "PTAL, this is prework for moving String/Name to be C++ layout objects.",
       "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5fb67d_72e65648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-04T09:53:19Z",
+      "side": 1,
+      "message": "LGTM % nits\n\nAdded Matthias for Wasm ownership.",
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec926e0_1b632ab9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-04T09:53:19Z",
+      "side": 1,
+      "message": "nit: Why can\u0027t those be turned into `__ StoreField`?",
+      "range": {
+        "startLine": 5540,
+        "startChar": 4,
+        "endLine": 5540,
+        "endChar": 12
+      },
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee45173_b4f5213f",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-04T09:53:19Z",
+      "side": 1,
+      "message": "nit: I think `Load` is a bit ambiguous here and can be misleading. What about `ComputeElementStart`?",
+      "range": {
+        "startLine": 2181,
+        "startChar": 13,
+        "endLine": 2181,
+        "endChar": 29
+      },
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
