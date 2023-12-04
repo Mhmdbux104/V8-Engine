@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8f45f3fa_db35f85f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-12-04T09:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0453775f_59ad6c53",
+      "revId": "f2925c5a2e5d00107aa4f60cb01b5c0ea8fc4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa223738_064f8bac",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4592fe2_3020cbe3",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 2361,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-12-04T09:21:29Z",
+      "side": 1,
+      "message": "I think you are right, The change is removed. I was intended to disable this detection for snapshot.",
+      "parentUuid": "72374c1e_082a0d67",
+      "revId": "f2925c5a2e5d00107aa4f60cb01b5c0ea8fc4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3d341da_1bdf6f89",
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e37f9e8_58b7517f",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-12-04T09:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3d341da_1bdf6f89",
+      "revId": "f2925c5a2e5d00107aa4f60cb01b5c0ea8fc4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2e7a83_757e73d9",
@@ -99,6 +153,30 @@
       "writtenOn": "2023-12-01T12:29:38Z",
       "side": 1,
       "message": "Two nits:\n1. capitalization, let\u0027s use `Intel JCC` in the description.\n2. `enable` in the flag name seems redundant, just `intel_jcc_erratum_mitigation` is fine.",
+      "range": {
+        "startLine": 1931,
+        "startChar": 35,
+        "endLine": 1931,
+        "endChar": 52
+      },
+      "revId": "f2925c5a2e5d00107aa4f60cb01b5c0ea8fc4d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4982dab6_a307590c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-12-04T09:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2e7a83_757e73d9",
       "range": {
         "startLine": 1931,
         "startChar": 35,
