@@ -68,8 +68,9 @@ void MemoryReducer::TimerTask::RunInternal() {
 
 
 void MemoryReducer::NotifyTimer(const Event& event) {
-  DCHECK_EQ(kTimer, event.type);
-  DCHECK_EQ(kWait, state_.id());
+  if (state_.id() != kWait) return;
+  CHECK_EQ(kTimer, event.type);
+  CHECK_EQ(kWait, state_.id());
   state_ = Step(state_, event);
   if (state_.id() == kRun) {
     DCHECK(heap()->incremental_marking()->IsStopped());
