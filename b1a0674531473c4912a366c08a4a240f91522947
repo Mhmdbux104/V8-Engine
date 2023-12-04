@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "b1a0674531473c4912a366c08a4a240f91522947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbafd80a_aa40bf61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-04T12:37:01Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "b1a0674531473c4912a366c08a4a240f91522947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773e60c7_d8e77cab",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-04T12:37:01Z",
+      "side": 1,
+      "message": "I would keep this one as a DCHECK since there\u0027s only one caller and you control the Event.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "b1a0674531473c4912a366c08a4a240f91522947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e7b2b8_2b749b0e",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-04T12:37:01Z",
+      "side": 1,
+      "message": "This one I would drop since we you check it above (which makes the CHECK redundant).",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 10
+      },
+      "revId": "b1a0674531473c4912a366c08a4a240f91522947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
