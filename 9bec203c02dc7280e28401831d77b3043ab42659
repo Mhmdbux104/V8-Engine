@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc7104b_78028b5e",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-04T11:47:55Z",
+      "side": 0,
+      "message": "Why drop the `const`?",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 7
+      },
+      "revId": "9bec203c02dc7280e28401831d77b3043ab42659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
