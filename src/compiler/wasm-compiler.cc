@@ -7726,6 +7726,92 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
                         global_proxy);
   }
 
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+  Node* BuildSwitchToTheCentralStack(Node* callable_node) {
+    Node* stack_limit_slot = gasm_->IntPtrAdd(
+        gasm_->LoadFramePointer(),
+        gasm_->IntPtrConstant(
+            WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset));
+
+    Node* do_switch = gasm_->ExternalConstant(
+        ExternalReference::wasm_switch_to_the_central_stack_for_js());
+    MachineType reps[] = {MachineType::Pointer(), MachineType::Pointer(),
+                          MachineType::Pointer()};
+    MachineSignature sig(1, 2, reps);
+
+    Node* central_stack_sp =
+        BuildCCall(&sig, do_switch, callable_node, stack_limit_slot);
+    Node* old_sp = gasm_->LoadStackPointer();
+    // Temporarily disallow sp-relative offsets.
+    gasm_->SetStackPointer(central_stack_sp, wasm::kEnterFPRelativeOnlyScope);
+    gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 gasm_->LoadFramePointer(),
+                 WasmImportWrapperFrameConstants::kCentralStackSPOffset,
+                 central_stack_sp);
+    return old_sp;
+  }
+
+  void BuildSwitchBackFromCentralStack(Node* old_sp, Node* receiver) {
+    Node* stack_limit = gasm_->Load(
+        MachineType::Pointer(), gasm_->LoadFramePointer(),
+        WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset);
+
+    Node* do_switch = gasm_->ExternalConstant(
+        ExternalReference::wasm_switch_from_the_central_stack_for_js());
+    MachineType reps[] = {MachineType::Pointer(), MachineType::Pointer()};
+    MachineSignature sig(0, 2, reps);
+    BuildCCall(&sig, do_switch, receiver, stack_limit);
+    gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 gasm_->LoadFramePointer(),
+                 WasmImportWrapperFrameConstants::kCentralStackSPOffset,
+                 gasm_->IntPtrConstant(0));
+    gasm_->SetStackPointer(old_sp, wasm::kLeaveFPRelativeOnlyScope);
+  }
+#endif
+
+  Node* BuildCallOnCentralStack(base::SmallVector<Node*, 16>& args, int& pos,
+                                CallDescriptor* call_descriptor,
+                                Node* callable_node) {
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+    // If the current stack is a secondary stack, switch, perform the call and
+    // switch back. Otherwise, just do the call.
+    // Return the Phi of the calls in the two branches.
+    auto no_switch = gasm_->MakeLabel();
+    auto end = gasm_->MakeLabel(MachineRepresentation::kTaggedPointer);
+    Node* isolate_root = BuildLoadIsolateRoot();
+    Node* is_on_central_stack_flag =
+        gasm_->Load(MachineType::Uint8(), isolate_root,
+                    IsolateData::is_on_central_stack_flag_offset());
+    gasm_->GotoIf(is_on_central_stack_flag, &no_switch);
+
+    Node* old_sp = BuildSwitchToTheCentralStack(callable_node);
+    args[pos++] = effect();
+    args[pos++] = control();
+    DCHECK_EQ(pos, args.size());
+
+    Node* call = gasm_->Call(call_descriptor, pos, args.begin());
+    BuildSwitchBackFromCentralStack(old_sp, callable_node);
+    gasm_->Goto(&end, call);
+
+    gasm_->Bind(&no_switch);
+    args[pos - 2] = effect();
+    args[pos - 1] = control();
+    call = gasm_->Call(call_descriptor, pos, args.begin());
+    gasm_->Goto(&end, call);
+
+    gasm_->Bind(&end);
+    return end.PhiAt(0);
+#else
+    // TODO(thibaudm): Port to other archs.
+    args[pos++] = effect();
+    args[pos++] = control();
+    DCHECK_EQ(pos, args.size());
+    return gasm_->Call(call_descriptor, pos, args.begin());
+#endif
+  }
+
   Node* BuildSuspend(Node* value, Node* suspender, Node* api_function_ref) {
     Node* native_context = gasm_->Load(
         MachineType::TaggedPointer(), api_function_ref,
@@ -7784,12 +7870,18 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         MachineType::TaggedPointer(), suspender,
         wasm::ObjectAccess::ToTagged(WasmSuspenderObject::kRejectOffset));
 
-    auto* then_call_desc = GetBuiltinCallDescriptor(
+    auto* call_desc = GetBuiltinCallDescriptor(
         Builtin::kPerformPromiseThen, zone_, StubCallMode::kCallBuiltinPointer);
-    Node* then_target =
-        gasm_->GetBuiltinPointerTarget(Builtin::kPerformPromiseThen);
-    gasm_->Call(then_call_desc, then_target, value, on_fulfilled, on_rejected,
-                UndefinedValue(), native_context);
+    Node* target = gasm_->GetBuiltinPointerTarget(Builtin::kPerformPromiseThen);
+    base::SmallVector<Node*, 16> args(8);
+    args[0] = target;
+    args[1] = value;
+    args[2] = on_fulfilled;
+    args[3] = on_rejected;
+    args[4] = UndefinedValue();
+    args[5] = native_context;
+    int pos = 6;
+    BuildCallOnCentralStack(args, pos, call_desc, suspender);
 
     Node* resolved = gasm_->Call(call_descriptor, call_target, suspender);
     gasm_->Goto(&resume, resolved);
@@ -7799,92 +7891,6 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     TerminateThrow(effect(), control());
     gasm_->Bind(&resume);
     return resume.PhiAt(0);
-  }
-
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
-  Node* BuildSwitchToTheCentralStack(Node* callable_node) {
-    Node* stack_limit_slot = gasm_->IntPtrAdd(
-        gasm_->LoadFramePointer(),
-        gasm_->IntPtrConstant(
-            WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset));
-
-    Node* do_switch = gasm_->ExternalConstant(
-        ExternalReference::wasm_switch_to_the_central_stack_for_js());
-    MachineType reps[] = {MachineType::Pointer(), MachineType::Pointer(),
-                          MachineType::Pointer()};
-    MachineSignature sig(1, 2, reps);
-
-    Node* central_stack_sp =
-        BuildCCall(&sig, do_switch, callable_node, stack_limit_slot);
-    Node* old_sp = gasm_->LoadStackPointer();
-    // Temporarily disallow sp-relative offsets.
-    gasm_->SetStackPointer(central_stack_sp, wasm::kEnterFPRelativeOnlyScope);
-    gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
-                                     kNoWriteBarrier),
-                 gasm_->LoadFramePointer(),
-                 WasmImportWrapperFrameConstants::kCentralStackSPOffset,
-                 central_stack_sp);
-    return old_sp;
-  }
-
-  void BuildSwitchBackFromCentralStack(Node* old_sp, Node* callable_node) {
-    Node* stack_limit = gasm_->Load(
-        MachineType::Pointer(), gasm_->LoadFramePointer(),
-        WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset);
-
-    Node* do_switch = gasm_->ExternalConstant(
-        ExternalReference::wasm_switch_from_the_central_stack_for_js());
-    MachineType reps[] = {MachineType::Pointer(), MachineType::Pointer()};
-    MachineSignature sig(0, 2, reps);
-    BuildCCall(&sig, do_switch, callable_node, stack_limit);
-    gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
-                                     kNoWriteBarrier),
-                 gasm_->LoadFramePointer(),
-                 WasmImportWrapperFrameConstants::kCentralStackSPOffset,
-                 gasm_->IntPtrConstant(0));
-    gasm_->SetStackPointer(old_sp, wasm::kLeaveFPRelativeOnlyScope);
-  }
-#endif
-
-  Node* BuildCallOnCentralStack(base::SmallVector<Node*, 16>& args, int& pos,
-                                CallDescriptor* call_descriptor,
-                                Node* callable_node) {
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
-    // If the current stack is a secondary stack, switch, perform the call and
-    // switch back. Otherwise, just do the call.
-    // Return the Phi of the calls in the two branches.
-    auto no_switch = gasm_->MakeLabel();
-    auto end = gasm_->MakeLabel(MachineRepresentation::kTaggedPointer);
-    Node* isolate_root = BuildLoadIsolateRoot();
-    Node* is_on_central_stack_flag =
-        gasm_->Load(MachineType::Uint8(), isolate_root,
-                    IsolateData::is_on_central_stack_flag_offset());
-    gasm_->GotoIf(is_on_central_stack_flag, &no_switch);
-
-    Node* old_sp = BuildSwitchToTheCentralStack(callable_node);
-    args[pos++] = effect();
-    args[pos++] = control();
-    DCHECK_EQ(pos, args.size());
-
-    Node* call = gasm_->Call(call_descriptor, pos, args.begin());
-    BuildSwitchBackFromCentralStack(old_sp, callable_node);
-    gasm_->Goto(&end, call);
-
-    gasm_->Bind(&no_switch);
-    args[pos - 2] = effect();
-    args[pos - 1] = control();
-    call = gasm_->Call(call_descriptor, pos, args.begin());
-    gasm_->Goto(&end, call);
-
-    gasm_->Bind(&end);
-    return end.PhiAt(0);
-#else
-    // TODO(thibaudm): Port to other archs.
-    args[pos++] = effect();
-    args[pos++] = control();
-    DCHECK_EQ(pos, args.size());
-    return gasm_->Call(call_descriptor, pos, args.begin());
-#endif
   }
 
   // For wasm-to-js wrappers, parameter 0 is a WasmApiFunctionRef.
