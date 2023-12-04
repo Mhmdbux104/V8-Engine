@@ -16,6 +16,46 @@
       "message": "lgtm % comment",
       "revId": "575868bd8e4df25945d56491e7fb8ed9ce47c529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a39a52_af6e79d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-04T11:59:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "575868bd8e4df25945d56491e7fb8ed9ce47c529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c61d76_c53128ff",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-04T11:59:56Z",
+      "side": 1,
+      "message": "Why remove the scope? `Context::Scope` would still work as is?",
+      "range": {
+        "startLine": 262,
+        "startChar": 13,
+        "endLine": 262,
+        "endChar": 18
+      },
+      "revId": "575868bd8e4df25945d56491e7fb8ed9ce47c529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
