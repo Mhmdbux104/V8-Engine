@@ -73,6 +73,30 @@
       },
       "revId": "a8143add09b02db46d7af22595862fe8ed018a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f86705_4eba4bc3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7810,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-12-04T23:15:10Z",
+      "side": 1,
+      "message": "I don\u0027t think so. These other platforms don\u0027t support JSPI yet, so what should happen is that the `is_on_central_stack` flag is always true, and the wrapper takes the branch where the target is called as usual without switching.",
+      "parentUuid": "9b5ccf1e_6fd7f1d7",
+      "range": {
+        "startLine": 7810,
+        "startChar": 0,
+        "endLine": 7810,
+        "endChar": 23
+      },
+      "revId": "a8143add09b02db46d7af22595862fe8ed018a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
