@@ -174,6 +174,14 @@ Tagged<Object> InstructionStream::raw_code(AcquireLoadTag tag) const {
   return value;
 }
 
+Tagged<Code> InstructionStream::code() const {
+  PtrComprCageBase cage_base = main_cage_base();
+  Tagged<Object> value =
+      TaggedField<Object, kCodeOffset>::load(cage_base, *this);
+  DCHECK(!ObjectInYoungGeneration(value));
+  return Code::cast(value);
+}
+
 Tagged<Code> InstructionStream::code(AcquireLoadTag tag) const {
   return Code::cast(raw_code(tag));
 }

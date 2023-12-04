@@ -43,16 +43,16 @@ assertOptimized(bar);
 // accordingly (thanks to feedback vector sharing).
 a[0] = {};
 mkbar()(a);
-assertOptimized(bar);
+if (!%IsLeaptieringEnabled()) assertOptimized(bar);
 // If we were to call the optimized bar now, it would deopt.
 
 // Instead we trigger optimization of foo, which will inline bar (this time
 // based on the new PACKED_ELEMENTS map.
-assertOptimized(bar);
+if (!%IsLeaptieringEnabled()) assertOptimized(bar);
 %OptimizeFunctionOnNextCall(foo);
-assertOptimized(bar);
+if (!%IsLeaptieringEnabled()) assertOptimized(bar);
 foo(a);
-assertOptimized(bar);
+if (!%IsLeaptieringEnabled()) assertOptimized(bar);
 assertOptimized(foo);
 %PrepareFunctionForOptimization(foo);
 
@@ -61,7 +61,7 @@ assertOptimized(foo);
 // old map.
 foo(b);
 assertUnoptimized(foo);
-assertOptimized(bar);
+if (!%IsLeaptieringEnabled()) assertOptimized(bar);
 
 // Now ensure there is no deopt-loop. There used to be a deopt-loop because, as
 // a result of over-eager checkpoint elimination, we used to deopt into foo
@@ -69,3 +69,4 @@ assertOptimized(bar);
 %OptimizeFunctionOnNextCall(foo);
 foo(b);
 assertOptimized(foo);
+if (%IsLeaptieringEnabled()) assertOptimized(foo);

@@ -26,6 +26,7 @@ namespace internal {
   V(JS_TO_WASM_FUNCTION)   \
   V(JS_TO_JS_FUNCTION)     \
   V(C_WASM_ENTRY)          \
+  V(DISPATCH_CELL)         \
   V(INTERPRETED_FUNCTION)  \
   V(BASELINE)              \
   V(MAGLEV)                \

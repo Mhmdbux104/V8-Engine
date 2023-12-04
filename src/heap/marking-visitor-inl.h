@@ -167,6 +167,24 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitCodeTarget(
 }
 
 template <typename ConcreteVisitor>
+void MarkingVisitorBase<ConcreteVisitor>::VisitCodeOrBuiltinTarget(
+    Tagged<InstructionStream> host, RelocInfo* rinfo) {
+  Address target_addr = rinfo->code_or_builtin_target_address();
+  if (heap_->IsInBuiltinRange(target_addr)) {
+    return;
+  }
+  Tagged<InstructionStream> target =
+      InstructionStream::FromTargetAddress(target_addr);
+  if (!ShouldMarkObject(target)) return;
+  // Custom weak pointer for baseline code flushing
+  if (!(RelocInfo::IsCodeOrBuiltinTarget(rinfo->rmode()) &&
+        target->code()->kind() == CodeKind::BASELINE)) {
+    MarkObject(host, target);
+  }
+  concrete_visitor()->RecordRelocSlot(host, rinfo, target);
+}
+
+template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitExternalPointer(
     Tagged<HeapObject> host, ExternalPointerSlot slot) {
 #ifdef V8_ENABLE_SANDBOX
@@ -244,10 +262,12 @@ template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
     Tagged<Map> map, Tagged<JSFunction> js_function) {
   int size = concrete_visitor()->VisitJSObjectSubclass(map, js_function);
+#ifndef V8_ENABLE_LEAPTIERING
   if (ShouldFlushBaselineCode(js_function)) {
     DCHECK(IsBaselineCodeFlushingEnabled(code_flush_mode_));
     local_weak_objects_->baseline_flushing_candidates_local.Push(js_function);
   } else {
+#endif
 #ifdef V8_ENABLE_SANDBOX
     VisitIndirectPointer(js_function,
                          js_function->RawIndirectPointerField(
@@ -263,7 +283,19 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
         js_function->NeedsResetDueToFlushedBytecode(heap_->isolate())) {
       local_weak_objects_->flushed_js_functions_local.Push(js_function);
     }
+#ifndef V8_ENABLE_LEAPTIERING
   }
+#endif
+
+  // With leaptiering baseline code can be installed while visiting the dispatch
+  // cell. Thus we need to check after marking.
+#ifdef V8_ENABLE_LEAPTIERING
+  if (ShouldFlushBaselineCode(js_function)) {
+    DCHECK(IsBaselineCodeFlushingEnabled(code_flush_mode_));
+    local_weak_objects_->baseline_flushing_candidates_local.Push(js_function);
+  }
+#endif
+
   return size;
 }
 
@@ -403,6 +435,10 @@ bool MarkingVisitorBase<ConcreteVisitor>::ShouldFlushBaselineCode(
       ACQUIRE_READ_FIELD(js_function, JSFunction::kSharedFunctionInfoOffset);
   if (!IsSharedFunctionInfo(maybe_shared)) return false;
 
+#ifdef V8_ENABLE_LEAPTIERING
+  if (js_function->GetActualCodeKind(kAcquireLoad) != CodeKind::BASELINE)
+    return false;
+#else
   // See crbug.com/v8/11972 for more details on acquire / release semantics for
   // code field. We don't use release stores when copying code pointers from
   // SFI / FV to JSFunction but it is safe in practice.
@@ -416,7 +452,9 @@ bool MarkingVisitorBase<ConcreteVisitor>::ShouldFlushBaselineCode(
 #endif
   if (!IsCode(maybe_code)) return false;
   Tagged<Code> code = Code::cast(maybe_code);
+
   if (code->kind() != CodeKind::BASELINE) return false;
+#endif
 
   Tagged<SharedFunctionInfo> shared = SharedFunctionInfo::cast(maybe_shared);
   return HasBytecodeArrayForFlushing(shared) && ShouldFlushCode(shared);

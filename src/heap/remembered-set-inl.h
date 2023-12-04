@@ -23,6 +23,14 @@ SlotCallbackResult UpdateTypedSlotHelper::UpdateTypedSlot(Heap* heap,
       WritableRelocInfo rinfo(addr, RelocInfo::CODE_TARGET);
       return UpdateCodeTarget(&rinfo, callback);
     }
+    case SlotType::kPatchableCodeOrBuiltinEntry: {
+      WritableRelocInfo rinfo(addr,
+                              RelocInfo::PATCHABLE_CODE_OR_BUILTIN_TARGET);
+      if (!heap->IsInBuiltinRange(rinfo.code_or_builtin_target_address())) {
+        return UpdateCodeTarget(&rinfo, callback);
+      }
+      return SlotCallbackResult::KEEP_SLOT;
+    }
     case SlotType::kConstPoolCodeEntry: {
       return UpdateCodeEntry(addr, callback);
     }
@@ -63,6 +71,14 @@ Tagged<HeapObject> UpdateTypedSlotHelper::GetTargetObject(Heap* heap,
     case SlotType::kCodeEntry: {
       RelocInfo rinfo(addr, RelocInfo::CODE_TARGET);
       return InstructionStream::FromTargetAddress(rinfo.target_address());
+    }
+    case SlotType::kPatchableCodeOrBuiltinEntry: {
+      RelocInfo rinfo(addr, RelocInfo::PATCHABLE_CODE_OR_BUILTIN_TARGET);
+      Address target_addr = rinfo.code_or_builtin_target_address();
+      if (auto builtin = heap->TryFindBuiltinForInnerPointer(target_addr)) {
+        return *builtin;
+      }
+      return InstructionStream::FromTargetAddress(target_addr);
     }
     case SlotType::kConstPoolCodeEntry: {
       return InstructionStream::FromEntryAddress(addr);

@@ -26,6 +26,7 @@ class OffHeapInstructionStream final : public AllStatic {
  public:
   // Returns true, iff the given pc points into an off-heap instruction stream.
   static bool PcIsOffHeap(Isolate* isolate, Address pc);
+  static bool PcIsOffHeapOrRemapped(Isolate* isolate, Address pc);
 
   // If the address belongs to the embedded code blob, predictably converts it
   // to uint32 by calculating offset from the embedded code blob start and
