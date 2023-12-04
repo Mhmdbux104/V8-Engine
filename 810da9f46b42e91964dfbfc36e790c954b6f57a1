@@ -34,6 +34,24 @@
       "parentUuid": "9be4dc68_11d27646",
       "revId": "810da9f46b42e91964dfbfc36e790c954b6f57a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca19863_87b815e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-12-04T10:32:18Z",
+      "side": 1,
+      "message": "Hi Milad,\nwe definitely need to add reverse-byte operations to atomic accesses as well as to regular memory accesses. Please note that currently, Turboshaft bails out to the old Turbofan compiler when encountering regular memory accesses in BE architectures. E.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;drc\u003decd4693540db89d76560ed941da9033d7a2cbf5a;l\u003d727.",
+      "parentUuid": "9d0caba8_1a6eff33",
+      "revId": "810da9f46b42e91964dfbfc36e790c954b6f57a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
