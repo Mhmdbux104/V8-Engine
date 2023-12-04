@@ -52,6 +52,24 @@
       "parentUuid": "9d0caba8_1a6eff33",
       "revId": "810da9f46b42e91964dfbfc36e790c954b6f57a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e1708f_56eb3924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-12-04T14:05:15Z",
+      "side": 1,
+      "message": "Thank you for the information. I\u0027ve also added a bailout to atomic load/store in this CL: https://chromium-review.googlesource.com/c/v8/v8/+/5081986",
+      "parentUuid": "fca19863_87b815e0",
+      "revId": "810da9f46b42e91964dfbfc36e790c954b6f57a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
