@@ -33,6 +33,46 @@
       "message": "+Igor",
       "revId": "a8143add09b02db46d7af22595862fe8ed018a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3bebdb_04679936",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-04T17:39:55Z",
+      "side": 1,
+      "message": "lgtm modulo comment",
+      "revId": "a8143add09b02db46d7af22595862fe8ed018a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5ccf1e_6fd7f1d7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7810,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-04T17:39:55Z",
+      "side": 1,
+      "message": "Will this not cause problems for platforms like PPC and co?",
+      "range": {
+        "startLine": 7810,
+        "startChar": 0,
+        "endLine": 7810,
+        "endChar": 23
+      },
+      "revId": "a8143add09b02db46d7af22595862fe8ed018a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
