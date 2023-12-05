@@ -164,9 +164,6 @@ void MessageHandler::ReportMessageNoExceptions(
   int global_length = global_listeners->length();
   if (global_length == 0) {
     DefaultMessageReport(isolate, loc, message);
-    if (isolate->has_exception()) {
-      isolate->clear_exception();
-    }
   } else {
     for (int i = 0; i < global_length; i++) {
       HandleScope scope(isolate);
@@ -188,9 +185,6 @@ void MessageHandler::ReportMessageNoExceptions(
         callback(api_message_obj, IsUndefined(*callback_data, isolate)
                                       ? api_exception_obj
                                       : v8::Utils::ToLocal(callback_data));
-      }
-      if (isolate->has_exception()) {
-        isolate->clear_exception();
       }
     }
   }
