@@ -20,6 +20,16 @@ void BranchIfIterableWithOriginalValueSetIterator(
     TNode<Context> context, compiler::CodeAssemblerLabel* if_true,
     compiler::CodeAssemblerLabel* if_false);
 
+TNode<OrderedHashSet> SetOrSetIteratorToSet(compiler::CodeAssemblerState* state,
+                                            TNode<Object> iterator);
+
+template <typename CollectionType>
+void AddNewToOrderedHashTable(compiler::CodeAssemblerState* state,
+                              const TNode<CollectionType> table,
+                              const TNode<Object> key,
+                              const TNode<IntPtrT> number_of_buckets,
+                              const TNode<IntPtrT> occupancy);
+
 class BaseCollectionsAssembler : public CodeStubAssembler {
  public:
   explicit BaseCollectionsAssembler(compiler::CodeAssemblerState* state)
@@ -61,6 +71,12 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
       Variant variant, TNode<Context> context, TNode<Context> native_context,
       TNode<Object> collection, TNode<Object> iterable, Label* if_exception,
       TVariable<JSReceiver>* var_iterator, TVariable<Object>* var_exception);
+
+  // Adds constructor entries to a collection when constructing from a Set
+  void AddConstructorEntriesFromSet(TNode<Context> context,
+                                    TNode<Context> native_context,
+                                    TNode<Object> collection,
+                                    TNode<OrderedHashSet> table);
 
   // Constructs a collection instance. Choosing a fast path when possible.
   TNode<JSObject> AllocateJSCollection(TNode<Context> context,
@@ -115,12 +131,6 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
   // Retrieves the offset to access the backing table from the collection.
   int GetTableOffset(Variant variant);
 
-  // Estimates the number of entries the collection will have after adding the
-  // entries passed in the constructor. AllocateTable() can use this to avoid
-  // the time of growing/rehashing when adding the constructor entries.
-  TNode<IntPtrT> EstimatedInitialSize(TNode<Object> initial_entries,
-                                      TNode<BoolT> is_fast_jsarray);
-
   // Determines whether the collection's prototype has been modified.
   TNode<BoolT> HasInitialCollectionPrototype(Variant variant,
                                              TNode<Context> native_context,
@@ -139,6 +149,19 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
   // returns `undefined`.
   TNode<Object> LoadAndNormalizeFixedDoubleArrayElement(
       TNode<HeapObject> elements, TNode<IntPtrT> index);
+
+  // Load payload (key or value) from {table} at {entry}.
+  template <typename CollectionType>
+  TNode<Object> LoadKeyFromOrderedHashTableEntry(
+      const TNode<CollectionType> table, const TNode<IntPtrT> entry,
+      CheckBounds check_bounds = CheckBounds::kAlways);
+
+  template <typename CollectionType>
+  TNode<Object> UnsafeLoadKeyFromOrderedHashTableEntry(
+      const TNode<CollectionType> table, const TNode<IntPtrT> entry) {
+    return LoadKeyFromOrderedHashTableEntry(table, entry,
+                                            CheckBounds::kDebugOnly);
+  }
 };
 
 class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
@@ -161,6 +184,10 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
                                                     TNode<Context> context,
                                                     Label* if_true,
                                                     Label* if_false);
+
+  // A helper function to help extract the {table} from either a Set or
+  // SetIterator.
+  TNode<OrderedHashSet> SetOrSetIteratorToSet(TNode<Object> iterator);
 
   // Adds an element to a set if the element is not already in the set.
   TNode<OrderedHashSet> AddToSetTable(TNode<Object> context,
@@ -219,6 +246,13 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
 
   TorqueStructOrderedHashSetIndexPair TransitionOrderedHashSetNoUpdate(
       const TNode<OrderedHashSet> table, const TNode<IntPtrT> index);
+
+  // Helper function to store a new entry when constructing sets from sets.
+  template <typename CollectionType>
+  void AddNewToOrderedHashTable(const TNode<CollectionType> table,
+                                const TNode<Object> key,
+                                const TNode<IntPtrT> number_of_buckets,
+                                const TNode<IntPtrT> occupancy);
 
  protected:
   template <typename IteratorType>
@@ -385,21 +419,10 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
                                          CheckBounds::kDebugOnly);
   }
 
-  // Load payload (key or value) from {table} at {entry}.
-  template <typename CollectionType>
-  TNode<Object> LoadKeyFromOrderedHashTableEntry(
-      const TNode<CollectionType> table, const TNode<IntPtrT> entry,
-      CheckBounds check_bounds = CheckBounds::kAlways);
   TNode<Object> LoadValueFromOrderedHashMapEntry(
       const TNode<OrderedHashMap> table, const TNode<IntPtrT> entry,
       CheckBounds check_bounds = CheckBounds::kAlways);
 
-  template <typename CollectionType>
-  TNode<Object> UnsafeLoadKeyFromOrderedHashTableEntry(
-      const TNode<CollectionType> table, const TNode<IntPtrT> entry) {
-    return LoadKeyFromOrderedHashTableEntry(table, entry,
-                                            CheckBounds::kDebugOnly);
-  }
   TNode<Object> UnsafeLoadValueFromOrderedHashMapEntry(
       const TNode<OrderedHashMap> table, const TNode<IntPtrT> entry) {
     return LoadValueFromOrderedHashMapEntry(table, entry,
