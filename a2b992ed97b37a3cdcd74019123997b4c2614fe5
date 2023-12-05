@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411f336c_4295db9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T15:26:34Z",
+      "side": 1,
+      "message": "updated as per comments, i have updated the IntPtrT to Int32T only for the mode variable remaining I have kept untouched!\n\nThank You!",
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

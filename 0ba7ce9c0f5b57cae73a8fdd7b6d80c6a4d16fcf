@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "572b69b0_081e71c9",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T15:26:34Z",
+      "side": 1,
+      "message": "Done, a rookie question what does it mean that instructions will be shorter? less instructions because we know the integer will be of 32 bits or some other reason?",
+      "parentUuid": "2b3d9acd_f8cbc74b",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4201d36_a1be2d34",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-12-05T15:10:09Z",
       "side": 1,
       "message": "You could remove this label and make the code slightly nicer if you used `GotoIf` instead of `Branch` above.",
+      "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c2654d_8b7b6f5b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T15:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4201d36_a1be2d34",
       "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4919f40b_fe189037",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T15:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67ca6815_468167da",
+      "range": {
+        "startLine": 62,
+        "startChar": 43,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "778e99dc_e60a8899",
@@ -94,6 +160,24 @@
       "writtenOn": "2023-12-05T15:10:09Z",
       "side": 1,
       "message": "Please move these labels definitions down to line 80.",
+      "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8cb3e9_16b661da",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T15:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "778e99dc_e60a8899",
       "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
