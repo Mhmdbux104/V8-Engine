@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba179977_22c72452",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "The improvement here is neat, but the code quality is unacceptable, and there\u0027s far too many new heuristics being added without it being clear whether they are all providing value.\n\nI\u0027d also want to see a performance analysis on more than just speedometer 2.1, including speedometer 3, JetStream, and some real-world websites, since it\u0027s not clear that we\u0027re not just overoptimising for Speedometer 2.1. I\u0027d also like to see an analysis of how sensitive the speedometer score is to variations in the heuristics, especially observing how much they were tweaked in this CL, to also get an idea of how at risk we are of overfitting.",
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcda2014_84241eee",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "which is this, interrupt budget or invocation count?",
+      "range": {
+        "startLine": 462,
+        "startChar": 18,
+        "endLine": 462,
+        "endChar": 34
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd7cb4f_f8cc689a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "I\u0027m uncomfortable with heuristics based on wall clock time, since they make this less deterministic, more dependent on overall system load -\u003e harder to reproduce and debug. How useful is the \"skip maglev\" state for the performance results?",
+      "range": {
+        "startLine": 635,
+        "startChar": 8,
+        "endLine": 635,
+        "endChar": 28
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7a2306_ef0da62c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4148,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "Why do we need to check inlined functions\u0027 invocation count? Is it to make sure that they have enough feedback to also be inlined? Why wouldn\u0027t this be the case earlier, assuming determinism?",
+      "range": {
+        "startLine": 4148,
+        "startChar": 18,
+        "endLine": 4148,
+        "endChar": 35
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c64a534_ebf699c6",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "how often do we stop inlining without hitting the threshold? This seems strangely arbitrary, we didn\u0027t even inline the function that would push us over the threshold.",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 43
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd6ca6d_630d4276",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "An `if` that is spread over 6 lines is unreadable. Add a helper.",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 4
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb43adda_cbbd46df",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "why `* 4`? You already have a parameter that is tweakable.",
+      "range": {
+        "startLine": 200,
+        "startChar": 11,
+        "endLine": 200,
+        "endChar": 12
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6571c588_986d6a75",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "No. This function is a predicate, and should not have side effects.",
+      "range": {
+        "startLine": 222,
+        "startChar": 31,
+        "endLine": 222,
+        "endChar": 70
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4e3546_0da16c81",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "I\u0027m sorry, but this code is unreadable. I find it hard to provide comments here without just rewriting it entirely for you -- I\u0027ve left some comments but it\u0027s getting too much. Please figure out a way to make this understandable and maintainable.",
+      "range": {
+        "startLine": 392,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 6
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4635764_129b997d",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "why a different path for this?",
+      "range": {
+        "startLine": 402,
+        "startChar": 20,
+        "endLine": 402,
+        "endChar": 55
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5274aa60_06548c1e",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "what is this supposed to be, reverse engineering a budget-based invocation count from the budget? Why aren\u0027t you using budgets directly?",
+      "range": {
+        "startLine": 413,
+        "startChar": 10,
+        "endLine": 413,
+        "endChar": 44
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d28161_e44dfa41",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "what is this? Are you trying to round up in some convoluted way?",
+      "range": {
+        "startLine": 414,
+        "startChar": 44,
+        "endLine": 414,
+        "endChar": 71
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0314dc_25f615c7",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "it\u0027s not sustainable to have parameters for both invocation count and interrupt budget -- the parameter space is too large for adjusting.",
+      "range": {
+        "startLine": 1306,
+        "startChar": 11,
+        "endLine": 1306,
+        "endChar": 50
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27131db_9fcb674a",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T01:30:26Z",
+      "side": 1,
+      "message": "you shouldn\u0027t need to depend on this here -- rather, set `needs_feedback_vector` is there is a cached tiering decision.",
+      "range": {
+        "startLine": 664,
+        "startChar": 6,
+        "endLine": 664,
+        "endChar": 48
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
