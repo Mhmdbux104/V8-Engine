@@ -16,6 +16,46 @@
       "message": "Essentially adding ppc/s390 to the excluded list of https://crrev.com/c/5046676",
       "revId": "d576b1cc9840dd7b89cacd48132e21500c370ad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d8fda0_93fb9e26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T21:13:17Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "d576b1cc9840dd7b89cacd48132e21500c370ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb08e84_55b66791",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T21:13:17Z",
+      "side": 1,
+      "message": "Just V8_ENABLE_CENTRAL_STACK_BOOL",
+      "range": {
+        "startLine": 2252,
+        "startChar": 11,
+        "endLine": 2252,
+        "endChar": 12
+      },
+      "revId": "d576b1cc9840dd7b89cacd48132e21500c370ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
