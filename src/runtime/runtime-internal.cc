@@ -484,7 +484,7 @@ class SaveAndClearThreadInWasmFlag {};
 
 RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
   HandleScope scope(isolate);
-#if !V8_TARGET_ARCH_ARM
+#if V8_ENABLE_CENTRAL_STACK_BOOL
   DCHECK(isolate->IsOnCentralStack());
 #endif
   DCHECK_EQ(2, args.length());
