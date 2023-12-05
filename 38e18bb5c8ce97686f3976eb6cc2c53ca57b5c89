@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "733d7195_58f0f93d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T13:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce4ff801_4122dcf8",
+      "revId": "38e18bb5c8ce97686f3976eb6cc2c53ca57b5c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1ff5505_3f99c12a",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94128e26_3bd11814",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T13:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1ff5505_3f99c12a",
+      "range": {
+        "startLine": 72,
+        "startChar": 21,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "38e18bb5c8ce97686f3976eb6cc2c53ca57b5c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14963ee0_89c75e41",
@@ -71,6 +113,24 @@
       "writtenOn": "2023-12-05T12:46:47Z",
       "side": 1,
       "message": "Could you please restructure the code in the following way:\n```\n  enum Mode { kSlow, kFastJSArray, kFastJSSet };\n  var_mode \u003d Int32Constant(kSlow);\n  var_entries_table \u003d EmptyOrderedHashSet;\n  var_at_least_space_for \u003d OrderedHashSet::kInitialCapacity;\n  if (IsFastJSArrayWithNoCustomIteration(..)) {\n    var_mode \u003d Int32Constant(kFastJSArray);\n    // Use default var_at_least_space_for value.\n  } else if (IsIterableWithOriginalValueSetIterator()) {\n    var_mode \u003d Int32Constant(kFastJSSet);\n    var_at_least_space_for \u003d ...;\n    var_entries_table \u003d ...;\n  }\n  ...\n```",
+      "revId": "38e18bb5c8ce97686f3976eb6cc2c53ca57b5c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176c1b25_e5777d48",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T13:57:35Z",
+      "side": 1,
+      "message": "I have attempted this, is the var_mode variable just for readability purpose i couldn\u0027t find use for it I think the present structure looks closest to this hopefully",
+      "parentUuid": "14963ee0_89c75e41",
       "revId": "38e18bb5c8ce97686f3976eb6cc2c53ca57b5c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
