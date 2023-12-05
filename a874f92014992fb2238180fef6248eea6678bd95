@@ -16,6 +16,24 @@
       "message": "LGTM as a temporary solution, but could you tell me what broke exactly after the change?\nAs I noted in a comment in the original CL, I thought that this would not break platforms that don\u0027t already have JSPI. I was hoping that we could get rid of these macros once intel and arm are supported.\nJust as an example, the `IsOnCentralStack` checks should always pass on platforms that don\u0027t support stack-switching, so the guards shouldn\u0027t be needed.",
       "revId": "a874f92014992fb2238180fef6248eea6678bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22e390a_166c044d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-12-05T22:04:01Z",
+      "side": 1,
+      "message": "Thank you for reviewing, `mksnapshot` fails due to hitting this, part of the ports of JS central stack:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/ppc/instruction-selector-ppc.cc;l\u003d3527",
+      "parentUuid": "cb4b9f56_cc4333fd",
+      "revId": "a874f92014992fb2238180fef6248eea6678bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
