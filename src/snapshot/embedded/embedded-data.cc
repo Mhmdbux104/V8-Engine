@@ -40,12 +40,48 @@ Builtin EmbeddedData::TryLookupCode(Address address) const {
 // static
 bool OffHeapInstructionStream::PcIsOffHeap(Isolate* isolate, Address pc) {
   // Mksnapshot calls this while the embedded blob is not available yet.
-  if (isolate->embedded_blob_code() == nullptr) return false;
+  if (V8_UNLIKELY(isolate->embedded_blob_code() == nullptr)) return false;
   DCHECK_NOT_NULL(Isolate::CurrentEmbeddedBlobCode());
 
   if (EmbeddedData::FromBlob(isolate).IsInCodeRange(pc)) return true;
   return isolate->is_short_builtin_calls_enabled() &&
          EmbeddedData::FromBlob().IsInCodeRange(pc);
+}
+
+bool OffHeapInstructionStream::PcIsOffHeapOrRemapped(Isolate* isolate,
+                                                     Address address) {
+  // Mksnapshot calls this while the embedded blob is not available yet.
+  if (isolate->embedded_blob_code() == nullptr) {
+    return false;
+  }
+  DCHECK_NOT_NULL(Isolate::CurrentEmbeddedBlobCode());
+
+  if (EmbeddedData::FromBlob(isolate).IsInCodeRange(address)) {
+    return true;
+  }
+
+  if (isolate->is_short_builtin_calls_enabled()) {
+    if (EmbeddedData::FromBlob().IsInCodeRange(address)) {
+      return true;
+    }
+  }
+
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+  if (V8_SHORT_BUILTIN_CALLS_BOOL) {
+    // When shared pointer compression cage is enabled and it has the embedded
+    // code blob copy then it could have been used regardless of whether the
+    // isolate uses it or knows about it or not (see
+    // InstructionStream::OffHeapInstructionStart()).
+    // So, this blob has to be checked too.
+    CodeRange* code_range = CodeRange::GetProcessWideCodeRange();
+    if (code_range && code_range->embedded_blob_code_copy() != nullptr) {
+      if (EmbeddedData::FromBlob(code_range).IsInCodeRange(address)) {
+        return true;
+      }
+    }
+  }
+#endif
+  return false;
 }
 
 // static

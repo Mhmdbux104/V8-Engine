@@ -58,6 +58,14 @@ inline void ClientObjectVisitor<Visitor>::VisitMapPointer(
 }
 
 template <typename Visitor>
+inline void ClientObjectVisitor<Visitor>::VisitCodeOrBuiltinTarget(
+    Tagged<InstructionStream> host, RelocInfo* rinfo) {
+#if DEBUG
+  // TODO(olivf)
+#endif
+}
+
+template <typename Visitor>
 inline void ClientObjectVisitor<Visitor>::VisitCodeTarget(
     Tagged<InstructionStream> host, RelocInfo* rinfo) {
 #if DEBUG

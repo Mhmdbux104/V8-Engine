@@ -8,15 +8,18 @@ bitfield struct FeedbackVectorFlags extends uint16 {
   tiering_state: TieringState: 3 bit;
   // Set for non-executed functions with --log-function-events in order to
   // log first-executions of code objects with minimal overhead.
-  log_next_execution: bool: 1 bit;
+  @ifnot(V8_ENABLE_LEAPTIERING) log_next_execution: bool: 1 bit;
   // Whether the maybe_optimized_code field contains a code object. 'maybe',
   // because they flag may lag behind the actual state of the world (it will be
   // updated in time).
-  maybe_has_maglev_code: bool: 1 bit;
-  maybe_has_turbofan_code: bool: 1 bit;
+  @ifnot(V8_ENABLE_LEAPTIERING) maybe_has_maglev_code: bool: 1 bit;
+  @ifnot(V8_ENABLE_LEAPTIERING) maybe_has_turbofan_code: bool: 1 bit;
   // Just one bit, since only {kNone,kInProgress} are relevant for OSR.
   osr_tiering_state: TieringState: 1 bit;
-  all_your_bits_are_belong_to_jgruber: uint32: 9 bit;
+  @if(V8_ENABLE_LEAPTIERING) all_your_bits_are_belong_to_olivf: uint32:
+      12 bit;
+  @ifnot(V8_ENABLE_LEAPTIERING) all_your_bits_are_belong_to_jgruber:
+      uint32: 9 bit;
 }
 
 bitfield struct OsrState extends uint8 {
@@ -50,7 +53,7 @@ extern class FeedbackVector extends HeapObject {
   shared_function_info: SharedFunctionInfo;
   closure_feedback_cell_array: ClosureFeedbackCellArray;
   parent_feedback_cell: FeedbackCell;
-  maybe_optimized_code: Weak<Code>;
+  @ifnot(V8_ENABLE_LEAPTIERING) maybe_optimized_code: Weak<Code>;
   @cppRelaxedLoad raw_feedback_slots[length]: MaybeObject;
 }
 

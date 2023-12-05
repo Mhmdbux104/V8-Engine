@@ -332,14 +332,21 @@ class UpdateTypedSlotHelper {
   static SlotCallbackResult UpdateCodeTarget(WritableRelocInfo* rinfo,
                                              Callback callback) {
     DCHECK(RelocInfo::IsCodeTargetMode(rinfo->rmode()));
-    Tagged<InstructionStream> old_target =
-        InstructionStream::FromTargetAddress(rinfo->target_address());
+    Tagged<InstructionStream> old_target = InstructionStream::FromTargetAddress(
+        RelocInfo::IsCodeOrBuiltinTarget(rinfo->rmode())
+            ? rinfo->code_or_builtin_target_address()
+            : rinfo->target_address());
     Tagged<InstructionStream> new_target = old_target;
     SlotCallbackResult result = callback(FullMaybeObjectSlot(&new_target));
     DCHECK(!HasWeakHeapObjectTag(new_target));
     if (new_target != old_target) {
-      rinfo->set_target_address(
-          InstructionStream::cast(new_target)->instruction_start());
+      if (RelocInfo::IsCodeOrBuiltinTarget(rinfo->rmode())) {
+        rinfo->set_code_or_builtin_target_address(
+            InstructionStream::cast(new_target)->instruction_start());
+      } else {
+        rinfo->set_target_address(
+            InstructionStream::cast(new_target)->instruction_start());
+      }
     }
     return result;
   }

@@ -1521,6 +1521,9 @@ class Heap final {
   // Only intended for use from the `jco` gdb macro.
   base::Optional<Tagged<Code>> TryFindCodeForInnerPointerForPrinting(
       Address inner_pointer);
+  base::Optional<Tagged<GcSafeCode>> TryFindBuiltinForInnerPointer(
+      Address inner_pointer);
+  bool IsInBuiltinRange(Address inner_pointer);
 
   // Returns true if {addr} is contained within {instruction_stream} and false
   // otherwise. Mostly useful for debugging.

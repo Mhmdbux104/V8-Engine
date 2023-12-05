@@ -1281,6 +1281,12 @@ void FeedbackCell::FeedbackCellPrint(std::ostream& os) {
     os << "\n - Invalid FeedbackCell map";
   }
   os << "\n - value: " << Brief(value());
+#ifdef V8_ENABLE_LEAPTIERING
+  if (has_dispatch_cell()) {
+    os << "\n - dispatch_cell: "
+       << Brief(dispatch_cell(GetIsolateFromWritableObject(*this)));
+  }
+#endif
   os << "\n - interrupt_budget: " << interrupt_budget();
   os << "\n";
 }
@@ -1341,14 +1347,18 @@ void FeedbackVector::FeedbackVectorPrint(std::ostream& os) {
   }
 
   os << "\n - shared function info: " << Brief(shared_function_info());
+#ifndef V8_ENABLE_LEAPTIERING
   if (has_optimized_code()) {
     os << "\n - optimized code: " << Brief(optimized_code());
   } else {
     os << "\n - no optimized code";
   }
+#endif
   os << "\n - tiering state: " << tiering_state();
+#ifndef V8_ENABLE_LEAPTIERING
   os << "\n - maybe has maglev code: " << maybe_has_maglev_code();
   os << "\n - maybe has turbofan code: " << maybe_has_turbofan_code();
+#endif
   os << "\n - invocation count: " << invocation_count();
   os << "\n - closure feedback cell array: ";
   closure_feedback_cell_array()->ClosureFeedbackCellArrayPrint(os);
@@ -1886,6 +1896,9 @@ void JSFunction::JSFunctionPrint(std::ostream& os) {
      << shared()->internal_formal_parameter_count_without_receiver();
   os << "\n - kind: " << shared()->kind();
   os << "\n - context: " << Brief(context());
+  if (V8_ENABLE_LEAPTIERING_BOOL) {
+    os << "\n - raw_code: " << Brief(raw_code(isolate));
+  }
   os << "\n - code: " << Brief(code(isolate));
   if (code(isolate)->kind() == CodeKind::FOR_TESTING) {
     os << "\n - FOR_TESTING";

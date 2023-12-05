@@ -227,6 +227,10 @@ int Assembler::deserialization_special_target_size(
   return kSpecialTargetSize;
 }
 
+Handle<Code> Assembler::absolute_code_target_object_handle_at(Address pc) {
+  return GetCodeTarget(ReadUnalignedValue<int64_t>(pc));
+}
+
 Handle<Code> Assembler::code_target_object_handle_at(Address pc) {
   return GetCodeTarget(ReadUnalignedValue<int32_t>(pc));
 }
@@ -246,14 +250,21 @@ Builtin Assembler::target_builtin_at(Address pc) {
 
 // The modes possibly affected by apply must be in kApplyMask.
 void WritableRelocInfo::apply(intptr_t delta) {
-  if (IsCodeTarget(rmode_) || IsNearBuiltinEntry(rmode_) ||
-      IsWasmStubCall(rmode_)) {
+  if (IsCodeOrBuiltinTarget(rmode_)) {
+    // Nothing to do...
+  } else if (IsCodeTarget(rmode_) || IsNearBuiltinEntry(rmode_) ||
+             IsCodeOrBuiltinTarget(rmode_) || IsWasmStubCall(rmode_)) {
     WriteUnalignedValue(
         pc_, ReadUnalignedValue<int32_t>(pc_) - static_cast<int32_t>(delta));
   } else if (IsInternalReference(rmode_)) {
     // Absolute code pointer inside code object moves with the code object.
     WriteUnalignedValue(pc_, ReadUnalignedValue<Address>(pc_) + delta);
   }
+}
+
+Address RelocInfo::code_or_builtin_target_address() {
+  DCHECK(IsCodeOrBuiltinTarget(rmode_));
+  return base::ReadUnalignedValue<Address>(pc_);
 }
 
 Address RelocInfo::target_address() {
@@ -264,8 +275,9 @@ Address RelocInfo::target_address() {
 
 Address RelocInfo::target_address_address() {
   DCHECK(IsCodeTarget(rmode_) || IsWasmCall(rmode_) || IsWasmStubCall(rmode_) ||
-         IsFullEmbeddedObject(rmode_) || IsCompressedEmbeddedObject(rmode_) ||
-         IsExternalReference(rmode_) || IsOffHeapTarget(rmode_));
+         IsCodeOrBuiltinTarget(rmode_) || IsFullEmbeddedObject(rmode_) ||
+         IsCompressedEmbeddedObject(rmode_) || IsExternalReference(rmode_) ||
+         IsOffHeapTarget(rmode_));
   return pc_;
 }
 
@@ -281,7 +293,7 @@ int RelocInfo::target_address_size() {
 }
 
 Tagged<HeapObject> RelocInfo::target_object(PtrComprCageBase cage_base) {
-  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  DCHECK(IsEmbeddedObjectMode(rmode_));
   if (IsCompressedEmbeddedObject(rmode_)) {
     Tagged_t compressed = ReadUnalignedValue<Tagged_t>(pc_);
     DCHECK(!HAS_SMI_TAG(compressed));
@@ -294,9 +306,12 @@ Tagged<HeapObject> RelocInfo::target_object(PtrComprCageBase cage_base) {
 }
 
 Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
-  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_) ||
+         IsCodeOrBuiltinTarget(rmode_));
   if (IsCodeTarget(rmode_)) {
     return origin->code_target_object_handle_at(pc_);
+  } else if (IsCodeOrBuiltinTarget(rmode_)) {
+    return origin->absolute_code_target_object_handle_at(pc_);
   } else {
     if (IsCompressedEmbeddedObject(rmode_)) {
       return origin->compressed_embedded_object_handle_at(pc_);
@@ -332,7 +347,7 @@ Address RelocInfo::target_internal_reference_address() {
 
 void WritableRelocInfo::set_target_object(Tagged<HeapObject> target,
                                           ICacheFlushMode icache_flush_mode) {
-  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  DCHECK(IsEmbeddedObjectMode(rmode_));
   if (IsCompressedEmbeddedObject(rmode_)) {
     DCHECK(COMPRESS_POINTERS_BOOL);
     // We must not compress pointers to objects outside of the main pointer

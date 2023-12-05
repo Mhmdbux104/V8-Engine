@@ -357,11 +357,17 @@ OptimizationDecision TieringManager::ShouldOptimize(
 }
 
 void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
+#ifdef V8_ENABLE_LEAPTIERING
+  Tagged<Code> dispatch_cell =
+      vector->parent_feedback_cell()->dispatch_cell(isolate_);
+  CodeKind code_kind = dispatch_cell->GetDispatchCellTarget(isolate_)->kind();
+#else
   CodeKind code_kind = vector->has_optimized_code()
                            ? vector->optimized_code()->kind()
                        : vector->shared_function_info()->HasBaselineCode()
                            ? CodeKind::BASELINE
                            : CodeKind::INTERPRETED_FUNCTION;
+#endif
   OptimizationDecision decision = ShouldOptimize(vector, code_kind);
   if (decision.should_optimize()) {
     Tagged<SharedFunctionInfo> shared = vector->shared_function_info();

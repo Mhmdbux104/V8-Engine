@@ -6,6 +6,7 @@
 
 #include "src/base/logging.h"
 #include "src/codegen/assembler-inl.h"
+#include "src/codegen/compiler.h"
 #include "src/codegen/reloc-info-inl.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
@@ -19,6 +20,7 @@
 #include "src/logging/local-logger.h"
 #include "src/logging/log.h"
 #include "src/objects/backing-store.h"
+#include "src/objects/instance-type-checker.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/maybe-object.h"
 #include "src/objects/objects-body-descriptors-inl.h"
@@ -458,6 +460,21 @@ void Deserializer<LocalIsolate>::PostProcessNewJSReceiver(
   UNREACHABLE();
 }
 
+#ifdef V8_ENABLE_LEAPTIERING
+
+template <typename IsolateT>
+void Deserializer<IsolateT>::CreateDispatchCells() {
+  // Create Jump tables for deserialized functions.
+  // TODO(olivf): DCHECK that we don't override
+  for (auto fun : js_functions_) {
+    fun->raw_feedback_cell()->set_dispatch_cell(
+        *Compiler::CreateTieredDispatchCell(
+            main_thread_isolate(), handle(fun->code(isolate()), isolate())));
+    fun->set_code(fun->raw_feedback_cell()->dispatch_cell(isolate()));
+  }
+}
+#endif
+
 template <typename IsolateT>
 void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
                                                   Handle<HeapObject> obj,
@@ -529,6 +546,14 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
     if (deserializing_user_code()) {
       new_code_objects_.push_back(Handle<InstructionStream>::cast(obj));
     }
+#ifdef V8_ENABLE_LEAPTIERING
+  } else if (InstanceTypeChecker::IsJSFunction(instance_type)) {
+    auto fun = Tagged<JSFunction>::cast(raw_obj);
+    if (!v8_flags.jitless &&
+        IsJSFunctionCodeTargetBuiltin(fun->code(isolate_)->builtin_id())) {
+      js_functions_.push_back(handle(fun, isolate_));
+    }
+#endif
   } else if (InstanceTypeChecker::IsCode(instance_type)) {
     Tagged<Code> code = Code::cast(raw_obj);
     if (!code->has_instruction_stream()) {

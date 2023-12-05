@@ -77,18 +77,20 @@ bool Code::IsIsolateIndependent(Isolate* isolate) {
       ~RelocInfo::ModeMask(RelocInfo::CONST_POOL) &
       ~RelocInfo::ModeMask(RelocInfo::OFF_HEAP_TARGET) &
       ~RelocInfo::ModeMask(RelocInfo::VENEER_POOL);
-  static_assert(kModeMask ==
-                (RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
-                 RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
-                 RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
-                 RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
-                 RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
-                 RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
-                 RelocInfo::ModeMask(RelocInfo::RELATIVE_SWITCH_TABLE_ENTRY) |
-                 RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED) |
-                 RelocInfo::ModeMask(RelocInfo::NEAR_BUILTIN_ENTRY) |
-                 RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-                 RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL)));
+  static_assert(
+      kModeMask ==
+      (RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+       RelocInfo::ModeMask(RelocInfo::PATCHABLE_CODE_OR_BUILTIN_TARGET) |
+       RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
+       RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
+       RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
+       RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
+       RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
+       RelocInfo::ModeMask(RelocInfo::RELATIVE_SWITCH_TABLE_ENTRY) |
+       RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED) |
+       RelocInfo::ModeMask(RelocInfo::NEAR_BUILTIN_ENTRY) |
+       RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
+       RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL)));
 
 #if defined(V8_TARGET_ARCH_PPC) || defined(V8_TARGET_ARCH_PPC64) || \
     defined(V8_TARGET_ARCH_MIPS64)
@@ -102,7 +104,16 @@ bool Code::IsIsolateIndependent(Isolate* isolate) {
     // jumps for isolate independent builtins in the snapshot. They are later
     // rewritten as pc-relative jumps to the off-heap instruction stream and are
     // thus process-independent. See also: FinalizeEmbeddedCodeTargets.
-    if (RelocInfo::IsCodeTargetMode(it.rinfo()->rmode())) {
+    if (RelocInfo::IsCodeOrBuiltinTarget(it.rinfo()->rmode())) {
+      Address target_address = it.rinfo()->code_or_builtin_target_address();
+      if (OffHeapInstructionStream::PcIsOffHeap(isolate, target_address))
+        continue;
+
+      Tagged<Code> target = Code::FromTargetAddress(target_address);
+      if (Builtins::IsIsolateIndependentBuiltin(target)) {
+        continue;
+      }
+    } else if (RelocInfo::IsCodeTargetMode(it.rinfo()->rmode())) {
       Address target_address = it.rinfo()->target_address();
       if (OffHeapInstructionStream::PcIsOffHeap(isolate, target_address))
         continue;
@@ -300,8 +311,85 @@ void Code::DisassembleOnlyCode(const char* name, std::ostream& os,
 
 void Code::SetMarkedForDeoptimization(Isolate* isolate, const char* reason) {
   set_marked_for_deoptimization(true);
+
+#ifdef V8_ENABLE_LEAPTIERING
+  if (!tiering_cell_empty()) {
+    Tagged<Code> cell = tiering_cell();
+    if (cell->GetDispatchCellTarget(isolate) == *this ||
+        (!cell->tiering_cell_empty() && cell->tiering_cell() == *this)) {
+      Code::PatchDispatchCellTarget(
+          cell, GetIsolateFromWritableObject(*this)->builtins()->code(
+                    Builtin::kCompileLazy));
+      // Ensure this code is no longer cached in the dispatch cell
+      cell->clear_tiering_cell();
+    }
+    // Clear our back pointer to the dispatch cell, such that we can't trigger
+    // this deopt twice.
+    clear_tiering_cell();
+  }
+#endif
+
   Deoptimizer::TraceMarkForDeoptimization(isolate, *this, reason);
 }
+
+#ifdef V8_ENABLE_LEAPTIERING
+
+Tagged<Code> Code::GetDispatchCellTarget(Isolate* isolate) const {
+  RelocIterator reloc(
+      *this, RelocInfo::ModeMask(RelocInfo::PATCHABLE_CODE_OR_BUILTIN_TARGET));
+  auto target = reloc.rinfo()->code_or_builtin_target_address();
+  if (auto builtin = isolate->heap()->TryFindBuiltinForInnerPointer(target)) {
+    return Tagged<Code>::cast(builtin->GetHeapObject());
+  }
+  return Tagged<InstructionStream>::cast(
+             HeapObject::FromAddress(target - InstructionStream::kHeaderSize))
+      ->code();
+}
+
+CodeKind Code::GetActualDispatchCellTargetKind(Isolate* isolate) const {
+  RelocIterator reloc(
+      *this, RelocInfo::ModeMask(RelocInfo::PATCHABLE_CODE_OR_BUILTIN_TARGET));
+  auto target = reloc.rinfo()->code_or_builtin_target_address();
+  if (isolate->heap()->IsInBuiltinRange(target)) {
+    if (V8_UNLIKELY(!tiering_cell_empty())) {
+      return tiering_cell()->kind();
+    }
+    return CodeKind::BUILTIN;
+  }
+  return Tagged<InstructionStream>::cast(
+             HeapObject::FromAddress(target - InstructionStream::kHeaderSize))
+      ->code()
+      ->kind();
+}
+
+// static
+void Code::PatchDispatchCellTarget(Tagged<Code> cell,
+                                   Tagged<Code> target_code) {
+  CHECK_EQ(cell->kind(), CodeKind::DISPATCH_CELL);
+  // TODO(olivf): Security...
+  // WritableJitAllocation jit_allocation =
+  // ThreadIsolation::LookupJitAllocation(
+  //     instruction_stream().address(), 64,
+  //     ThreadIsolation::JitAllocationType::kInstructionStream);
+  WritableRelocIterator reloc(
+      cell->instruction_stream(), cell->constant_pool(),
+      RelocInfo::ModeMask(RelocInfo::PATCHABLE_CODE_OR_BUILTIN_TARGET));
+  reloc.rinfo()->set_code_or_builtin_target_address(
+      target_code->instruction_start());
+  if (!v8_flags.disable_write_barriers &&
+      target_code->kind() != CodeKind::BUILTIN) {
+    WriteBarrierForCode(cell->instruction_stream(), reloc.rinfo(), target_code);
+  }
+}
+
+// static
+void Code::PatchJSFunctionDispatchCellTarget(Tagged<JSFunction> function,
+                                             Tagged<Code> target_code) {
+  PatchDispatchCellTarget(function->dispatch_cell(function->GetIsolate()),
+                          target_code);
+}
+
+#endif  // V8_ENABLE_LEAPTIERING
 
 }  // namespace internal
 }  // namespace v8

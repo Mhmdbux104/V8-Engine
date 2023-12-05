@@ -4,6 +4,7 @@
 
 #include "src/codegen/reloc-info.h"
 
+#include "src/base/memory.h"
 #include "src/base/vlq.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/code-reference.h"
@@ -213,6 +214,14 @@ RelocIterator::RelocIterator(base::Vector<uint8_t> instructions,
           reloc_info.begin() + reloc_info.size(), reloc_info.begin(),
           mode_mask) {}
 
+WritableRelocIterator::WritableRelocIterator(Tagged<InstructionStream> istream,
+                                             Address constant_pool,
+                                             int mode_mask)
+    : RelocIteratorBase<WritableRelocInfo>(
+          istream->instruction_start(), constant_pool,
+          istream->unchecked_relocation_info()->end(),
+          istream->unchecked_relocation_info()->begin(), mode_mask) {}
+
 WritableRelocIterator::WritableRelocIterator(
     WritableJitAllocation& jit_allocation, Tagged<InstructionStream> istream,
     Address constant_pool, int mode_mask)
@@ -287,18 +296,40 @@ void WritableRelocInfo::set_wasm_stub_call_address(
                                    icache_flush_mode);
 }
 
+void WritableRelocInfo::set_code_or_builtin_target_address(
+    Address target, ICacheFlushMode icache_flush_mode) {
+  DCHECK(IsCodeOrBuiltinTarget(rmode_));
+  base::WriteUnalignedValue(pc_, target);
+}
+
 void WritableRelocInfo::set_target_address(Address target,
                                            ICacheFlushMode icache_flush_mode) {
   DCHECK(IsCodeTargetMode(rmode_) || IsNearBuiltinEntry(rmode_) ||
          IsWasmCall(rmode_));
+  DCHECK(!IsCodeOrBuiltinTarget(rmode_));
   Assembler::set_target_address_at(pc_, constant_pool_, target,
                                    icache_flush_mode);
 }
 
-void WritableRelocInfo::set_target_address(Tagged<InstructionStream> host,
+void WritableRelocInfo::set_code_or_builtin_target_address(
+    Isolate* isolate, Tagged<InstructionStream> host, Address target,
+    WriteBarrierMode write_barrier_mode, ICacheFlushMode icache_flush_mode) {
+  set_code_or_builtin_target_address(target, icache_flush_mode);
+  if (!v8_flags.disable_write_barriers) {
+    if (!isolate->heap()->IsInBuiltinRange(target)) {
+      Tagged<InstructionStream> target_code =
+          InstructionStream::FromTargetAddress(target);
+      WriteBarrierForCode(host, this, target_code, write_barrier_mode);
+    }
+  }
+}
+
+void WritableRelocInfo::set_target_address(Isolate* isolate,
+                                           Tagged<InstructionStream> host,
                                            Address target,
                                            WriteBarrierMode write_barrier_mode,
                                            ICacheFlushMode icache_flush_mode) {
+  DCHECK(!IsCodeOrBuiltinTarget(rmode_));
   set_target_address(target, icache_flush_mode);
   if (IsCodeTargetMode(rmode_) && !v8_flags.disable_write_barriers) {
     Tagged<InstructionStream> target_code =
@@ -319,15 +350,16 @@ bool RelocInfo::HasTargetAddressAddress() const {
   // non-intel platforms now that wasm code is no longer on the heap.
 #if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
   static constexpr int kTargetAddressAddressModeMask =
-      ModeMask(CODE_TARGET) | ModeMask(FULL_EMBEDDED_OBJECT) |
-      ModeMask(COMPRESSED_EMBEDDED_OBJECT) | ModeMask(EXTERNAL_REFERENCE) |
-      ModeMask(OFF_HEAP_TARGET) | ModeMask(WASM_CALL) |
-      ModeMask(WASM_STUB_CALL);
+      ModeMask(CODE_TARGET) | ModeMask(PATCHABLE_CODE_OR_BUILTIN_TARGET) |
+      ModeMask(FULL_EMBEDDED_OBJECT) | ModeMask(COMPRESSED_EMBEDDED_OBJECT) |
+      ModeMask(EXTERNAL_REFERENCE) | ModeMask(OFF_HEAP_TARGET) |
+      ModeMask(WASM_CALL) | ModeMask(WASM_STUB_CALL);
 #else
   static constexpr int kTargetAddressAddressModeMask =
-      ModeMask(CODE_TARGET) | ModeMask(RELATIVE_CODE_TARGET) |
-      ModeMask(FULL_EMBEDDED_OBJECT) | ModeMask(EXTERNAL_REFERENCE) |
-      ModeMask(OFF_HEAP_TARGET) | ModeMask(WASM_CALL);
+      ModeMask(CODE_TARGET) | ModeMask(PATCHABLE_CODE_OR_BUILTIN_TARGET) |
+      ModeMask(RELATIVE_CODE_TARGET) | ModeMask(FULL_EMBEDDED_OBJECT) |
+      ModeMask(EXTERNAL_REFERENCE) | ModeMask(OFF_HEAP_TARGET) |
+      ModeMask(WASM_CALL);
 #endif
   return (ModeMask(rmode_) & kTargetAddressAddressModeMask) != 0;
 }
@@ -343,6 +375,8 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
       return "full embedded object";
     case CODE_TARGET:
       return "code target";
+    case PATCHABLE_CODE_OR_BUILTIN_TARGET:
+      return "code or_builtin_target";
     case RELATIVE_CODE_TARGET:
       return "relative code target";
     case EXTERNAL_REFERENCE:
@@ -404,7 +438,16 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {
        << ")";
   } else if (IsCodeTargetMode(rmode_)) {
     const Address code_target = target_address();
-    Tagged<Code> target_code = Code::FromTargetAddress(code_target);
+    Tagged<Code> target_code;
+    if (IsCodeOrBuiltinTarget(rmode_)) {
+      if (auto builtin =
+              isolate->heap()->TryFindBuiltinForInnerPointer(code_target)) {
+        target_code = Tagged<Code>::cast(builtin->GetHeapObject());
+      }
+    }
+    if (target_code.is_null()) {
+      target_code = Code::FromTargetAddress(code_target);
+    }
     os << " (" << CodeKindToString(target_code->kind());
     if (Builtins::IsBuiltin(target_code)) {
       os << " " << Builtins::name(target_code->builtin_id());
@@ -437,16 +480,34 @@ void RelocInfo::Verify(Isolate* isolate) {
     case FULL_EMBEDDED_OBJECT:
       Object::VerifyAnyTagged(isolate, target_object(isolate));
       break;
+    case PATCHABLE_CODE_OR_BUILTIN_TARGET: {
+      Address addr = code_or_builtin_target_address();
+      if (auto builtin = isolate->heap()->TryFindBuiltinForInnerPointer(addr)) {
+        Tagged<Code> lookup_result =
+            isolate->heap()->FindCodeForInnerPointer(addr);
+        CHECK_EQ((*builtin)->instruction_start(),
+                 lookup_result->instruction_start());
+        break;
+      }
+      CHECK_NE(addr, kNullAddress);
+      Tagged<Code> lookup_result =
+          isolate->heap()->FindCodeForInnerPointer(addr);
+      // Check that we can find the right code object.
+      Tagged<InstructionStream> code =
+          InstructionStream::FromTargetAddress(addr);
+      CHECK_EQ(code.address(), lookup_result->instruction_stream().address());
+      break;
+    }
     case CODE_TARGET:
     case RELATIVE_CODE_TARGET: {
       // convert inline target address to code object
       Address addr = target_address();
       CHECK_NE(addr, kNullAddress);
+      Tagged<Code> lookup_result =
+          isolate->heap()->FindCodeForInnerPointer(addr);
       // Check that we can find the right code object.
       Tagged<InstructionStream> code =
           InstructionStream::FromTargetAddress(addr);
-      Tagged<Code> lookup_result =
-          isolate->heap()->FindCodeForInnerPointer(addr);
       CHECK_EQ(code.address(), lookup_result->instruction_stream().address());
       break;
     }

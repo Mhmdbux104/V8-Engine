@@ -124,12 +124,28 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // are fully initialized.
   DECL_CODE_POINTER_ACCESSORS(code)
 
+  inline void set_code_unchecked(Tagged<Code> value, ReleaseStoreTag tag,
+                                 WriteBarrierMode mode);
+
+  void UpdateCode(Isolate* isolate, Tagged<Code> target);
+
   // Returns the raw content of the Code field. When reading from a background
   // thread, the code field may still be uninitialized, in which case the field
   // contains Smi::zero().
   inline Tagged<Object> raw_code(IsolateForSandbox isolate) const;
   inline Tagged<Object> raw_code(IsolateForSandbox isolate,
                                  AcquireLoadTag) const;
+
+#ifdef V8_ENABLE_LEAPTIERING
+  static inline bool is_valid_raw_code_target(Tagged<Code> target);
+  inline bool has_dispatch_cell(IsolateForSandbox) const;
+  inline Tagged<Code> dispatch_cell(IsolateForSandbox) const;
+  inline CodeKind GetActualCodeKind() const;
+  inline CodeKind GetActualCodeKind(AcquireLoadTag tag) const;
+  // TODO(olivf): rename.
+  void ResetTierupDispatchCellTarget();
+  void log_next_execution();
+#endif
 
   // Returns the address of the function code's instruction start.
   inline Address instruction_start(IsolateForSandbox isolate) const;

@@ -484,6 +484,8 @@ class Serializer::ObjectSerializer : public ObjectVisitor {
                               RelocInfo* rinfo) override;
   void VisitCodeTarget(Tagged<InstructionStream> host,
                        RelocInfo* target) override;
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* target) override;
   void VisitOffHeapTarget(Tagged<InstructionStream> host,
                           RelocInfo* target) override;
 
