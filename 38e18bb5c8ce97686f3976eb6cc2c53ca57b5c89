@@ -133,6 +133,24 @@
       "parentUuid": "14963ee0_89c75e41",
       "revId": "38e18bb5c8ce97686f3976eb6cc2c53ca57b5c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dff3eb4_76516d21",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T14:07:34Z",
+      "side": 1,
+      "message": "I meant that it should replace the two booleans.",
+      "parentUuid": "176c1b25_e5777d48",
+      "revId": "38e18bb5c8ce97686f3976eb6cc2c53ca57b5c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

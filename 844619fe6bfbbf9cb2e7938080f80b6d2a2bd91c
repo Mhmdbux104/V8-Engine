@@ -16,6 +16,40 @@
       "message": "Hello have tried to address the latest comments hope they look ok!\n\nThank you!",
       "revId": "844619fe6bfbbf9cb2e7938080f80b6d2a2bd91c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236d0f86_2382e41e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T14:07:34Z",
+      "side": 1,
+      "message": "Now you can use `var_mode` for checking the cases instead of these two booleans.\n\nAnd you can use `BranchIfIterableWithOriginalValueSetIterator` instead of `IsFastJSArrayWithNoCustomIteration`.",
+      "revId": "844619fe6bfbbf9cb2e7938080f80b6d2a2bd91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b8a752_61fdacfa",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T14:07:34Z",
+      "side": 1,
+      "message": "Please combine these ifs with the set of ifs above.\n\n`if_slow` is not necessary since you already initialized `var_mode` with `kSlow`.",
+      "revId": "844619fe6bfbbf9cb2e7938080f80b6d2a2bd91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
