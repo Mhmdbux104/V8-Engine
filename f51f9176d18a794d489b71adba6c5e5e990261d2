@@ -51,6 +51,24 @@
       "parentUuid": "46a8bad1_36d1c056",
       "revId": "f51f9176d18a794d489b71adba6c5e5e990261d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a8aad1_7dddad09",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T12:11:50Z",
+      "side": 1,
+      "message": "with the optdebug build i got this error \n\n```console\nFAILED: gen/embedded.S snapshot_blob.bin \npython3 ../../tools/run.py ./mksnapshot --turbo_instruction_scheduling --stress-turbo-late-spilling --target_os\u003dmac --target_arch\u003darm64 --embedded_src gen/embedded.S --embedded_variant Default --random-seed 314159265 --startup_blob snapshot_blob.bin --native-code-counters --no-turbo-verify-allocation --verify-heap\n\n\n#\n# Fatal error in ../../src/compiler/code-assembler.cc, line 1640\n# Unmerged variable found when jumping to block. \n#    Variable:      V(entries_table:../../src/builtins/builtins-collections-gen.cc:53)\n#    Target block:  id:683(\u0026allocate_table:../../src/builtins/builtins-collections-gen.cc:85) \u003c\u003d id:536(\u0026calculate_space_default:../../src/builtins/builtins-collections-gen.cc:72) \u003c\u003d id:534 \u003c\u003d id:533 \u003c\u003d id:532\n#    Current Block: 0x154193650\n```\n\nIt seems like it means all the blocks that lead to allocate table must handle the entries table with a proper initial value?, I saw that providing a initial value to entries table fixes it, hope its an acceptable soln?",
+      "parentUuid": "1e0cd262_9c9159e9",
+      "revId": "f51f9176d18a794d489b71adba6c5e5e990261d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
