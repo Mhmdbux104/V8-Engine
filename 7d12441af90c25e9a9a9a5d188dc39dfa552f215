@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4f3947_856a4bd5",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-12-05T19:06:57Z",
+      "side": 0,
+      "message": "Note: The correctness issue comes from here IIUC. Inputs that are larger than UINT32_MAX are not handled at all by this bit trick, or anywhere else in the code sequence.",
+      "range": {
+        "startLine": 781,
+        "startChar": 0,
+        "endLine": 783,
+        "endChar": 0
+      },
+      "revId": "7d12441af90c25e9a9a9a5d188dc39dfa552f215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
