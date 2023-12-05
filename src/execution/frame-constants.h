@@ -263,7 +263,7 @@ class WasmFrameConstants : public TypedFrameConstants {
 
 class WasmImportWrapperFrameConstants : public WasmFrameConstants {
  public:
-#if !V8_TARGET_ARCH_ARM
+#if V8_ENABLE_CENTRAL_STACK_BOOL
   // FP-relative.
   static constexpr int kCentralStackSPOffset =
       TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
