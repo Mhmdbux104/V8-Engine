@@ -1291,6 +1291,68 @@ TNode<Object> CodeStubAssembler::GetCoverageInfo(
                             std::make_pair(MachineType::TaggedPointer(), sfi)));
 }
 
+TNode<Float16T> CodeStubAssembler::TruncateFloat32ToFloat16(
+    TNode<Float32T> value) {
+  TVARIABLE(Word32T, uint_value, Uint32Constant(0));
+  TVARIABLE(Word32T, sign);
+  TVARIABLE(Float32T, mult);
+  Label if_inf(this), if_nan(this), if_overflow(this), done(this);
+  int v = 15 << 23;
+  TNode<Float32T> exponent_add_magic =
+      Float32Constant(*reinterpret_cast<float*>(&v));
+  uint_value = BitcastFloat32ToInt32(value);
+  sign = Word32And(uint_value.value(), 0x80000000u);
+  uint_value = Word32Xor(uint_value.value(), sign.value());
+
+  GotoIf(Word32Equal(uint_value.value(),
+                     ReinterpretCast<Word32T>(Uint32Constant(255 << 23))),
+         &if_inf);
+  GotoIf(Uint32GreaterThan(ReinterpretCast<Uint32T>(uint_value.value()),
+                           Uint32Constant(255 << 23)),
+         &if_nan);
+
+  uint_value = Word32And(uint_value.value(), Uint32Constant(~0xfffu));
+  mult = BitcastInt32ToFloat32(uint_value.value());
+  uint_value =
+      BitcastFloat32ToInt32((Float32Mul(mult.value(), exponent_add_magic)));
+  uint_value = Uint32Sub(ReinterpretCast<Uint32T>(uint_value.value()),
+                         Uint32Constant(~0xfffu));
+
+  GotoIf(Uint32GreaterThan(uint_value.value(), Uint32Constant(31 << 23)),
+         &if_overflow);
+
+  uint_value = Word32Shr(uint_value.value(), 13);
+
+  Goto(&done);
+
+  BIND(&if_overflow);
+  {
+    uint_value = Uint32Constant(31 << 23);
+    uint_value = Word32Shr(uint_value.value(), 13);
+    Goto(&done);
+  }
+
+  BIND(&if_inf);
+  {
+    uint_value = Uint16Constant(0x7c00);
+    Goto(&done);
+  }
+  BIND(&if_nan);
+  {
+    uint_value = Uint16Constant(0x7e00);
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return ReinterpretCast<Float16T>(
+      Word32Or(uint_value.value(), Word32Shr(sign.value(), 16)));
+}
+
+TNode<Uint32T> CodeStubAssembler::TruncateFloat32ToFloat16AsUint32(
+    TNode<Float32T> value) {
+  return ReinterpretCast<Uint32T>(TruncateFloat32ToFloat16(value));
+}
+
 TNode<Int32T> CodeStubAssembler::TruncateWordToInt32(TNode<WordT> value) {
   if (Is64()) {
     return TruncateInt64ToInt32(ReinterpretCast<Int64T>(value));
@@ -2972,6 +3034,9 @@ TNode<Numeric> CodeStubAssembler::LoadFixedTypedArrayElementAsTagged(
       return ChangeUint32ToTagged(Load<Uint32T>(data_pointer, offset));
     case INT32_ELEMENTS:
       return ChangeInt32ToTagged(Load<Int32T>(data_pointer, offset));
+    case FLOAT16_ELEMENTS:
+      return AllocateHeapNumberWithValue(ChangeFloat32ToFloat64(
+          ChangeFloat16ToFloat32(Load<Float16T>(data_pointer, offset))));
     case FLOAT32_ELEMENTS:
       return AllocateHeapNumberWithValue(
           ChangeFloat32ToFloat64(Load<Float32T>(data_pointer, offset)));
@@ -6311,7 +6376,6 @@ TNode<Smi> CodeStubAssembler::TryFloat64ToSmi(TNode<Float64T> value,
   TNode<Float64T> value64 = ChangeInt32ToFloat64(value32);
 
   Label if_int32(this);
-
   GotoIfNot(Float64Equal(value, value64), not_smi);
   GotoIfNot(Word32Equal(value32, Int32Constant(0)), &if_int32);
   Branch(Int32LessThan(UncheckedCast<Int32T>(Float64ExtractHighWord32(value)),
@@ -6329,6 +6393,44 @@ TNode<Smi> CodeStubAssembler::TryFloat64ToSmi(TNode<Float64T> value,
     GotoIf(overflow, not_smi);
     return BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(Projection<0>(pair)));
   }
+}
+
+TNode<Float32T> CodeStubAssembler::ChangeFloat16ToFloat32(
+    TNode<Uint32T> value) {
+  Label if_inf_nan(this), done(this);
+  TVARIABLE(Float32T, var_result);
+  TNode<Float32T> magic =
+      Float32Constant(5.19229685853e+33);  //  254UL - 15UL) << 23;
+  TNode<Float32T> was_inf_nan =
+      Float32Constant(65536);  // (127UL + 16UL) << 23;
+  var_result = BitcastInt32ToFloat32(
+      Word32Shl(Word32And(value, Uint32Constant(0x7FFFU)), Uint32Constant(13)));
+
+  var_result = Float32Mul(var_result.value(), magic);
+
+  GotoIf(Float32GreaterThanOrEqual(var_result.value(), was_inf_nan),
+         &if_inf_nan);
+
+  Goto(&done);
+  BIND(&if_inf_nan);
+  {
+    var_result = BitcastInt32ToFloat32(
+        Word32Or(BitcastFloat32ToInt32(var_result.value()),
+                 Uint32Constant(255UL << 23)));
+
+    Goto(&done);
+  }
+  BIND(&done);
+  var_result = BitcastInt32ToFloat32(
+      Word32Or(BitcastFloat32ToInt32(var_result.value()),
+               Word32Shl(Word32And(value, Uint32Constant(0x8000UL)),
+                         Uint32Constant(16))));
+  return var_result.value();
+}
+
+TNode<Float32T> CodeStubAssembler::ChangeFloat16ToFloat32(
+    TNode<Float16T> value) {
+  return ChangeFloat16ToFloat32(ReinterpretCast<Uint32T>(value));
 }
 
 TNode<Number> CodeStubAssembler::ChangeFloat32ToTagged(TNode<Float32T> value) {
@@ -11866,6 +11968,7 @@ MachineRepresentation ElementsKindToMachineRepresentation(ElementsKind kind) {
       return MachineRepresentation::kWord8;
     case UINT16_ELEMENTS:
     case INT16_ELEMENTS:
+    case FLOAT16_ELEMENTS:
       return MachineRepresentation::kWord16;
     case UINT32_ELEMENTS:
     case INT32_ELEMENTS:
@@ -11982,7 +12085,8 @@ void CodeStubAssembler::StoreElementTypedArray(TNode<TArray> elements,
   static_assert(std::is_same<TArray, RawPtrT>::value ||
                     std::is_same<TArray, FixedArrayBase>::value,
                 "Only RawPtrT or FixedArrayBase elements are allowed");
-  static_assert(std::is_same<TValue, Int32T>::value ||
+  static_assert(std::is_same<TValue, Float16T>::value ||
+                    std::is_same<TValue, Int32T>::value ||
                     std::is_same<TValue, Float32T>::value ||
                     std::is_same<TValue, Float64T>::value ||
                     std::is_same<TValue, Object>::value,
@@ -12032,7 +12136,8 @@ void CodeStubAssembler::StoreElement(TNode<RawPtrT> elements, ElementsKind kind,
                     std::is_same<TIndex, UintPtrT>::value,
                 "Only Smi, IntPtrT or UintPtrT indices are allowed");
   static_assert(
-      std::is_same<TValue, Int32T>::value ||
+      std::is_same<TValue, Float16T>::value ||
+          std::is_same<TValue, Int32T>::value ||
           std::is_same<TValue, Word32T>::value ||
           std::is_same<TValue, Float32T>::value ||
           std::is_same<TValue, Float64T>::value ||
@@ -12059,6 +12164,8 @@ template V8_EXPORT_PRIVATE void CodeStubAssembler::StoreElement(TNode<RawPtrT>,
                                                                 ElementsKind,
                                                                 TNode<UintPtrT>,
                                                                 TNode<BigInt>);
+template V8_EXPORT_PRIVATE void CodeStubAssembler::StoreElement(
+    TNode<RawPtrT>, ElementsKind, TNode<UintPtrT>, TNode<Float16T>);
 
 TNode<Uint8T> CodeStubAssembler::Int32ToUint8Clamped(
     TNode<Int32T> int32_value) {
@@ -12146,6 +12253,53 @@ TNode<Word32T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Word32T>(
     } else {
       var_result = value;
     }
+    Goto(&done);
+  }
+
+  BIND(&convert);
+  {
+    var_input = CallBuiltin(Builtin::kNonNumberToNumber, context, input);
+    Goto(&loop);
+  }
+
+  BIND(&done);
+  return var_result.value();
+}
+
+template <>
+TNode<Float16T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Float16T>(
+    TNode<Object> input, ElementsKind elements_kind, TNode<Context> context) {
+  DCHECK(IsTypedArrayElementsKind(elements_kind));
+  CHECK_EQ(elements_kind, FLOAT16_ELEMENTS);
+
+  TVARIABLE(Float16T, var_result);
+  TVARIABLE(Object, var_input, input);
+  Label done(this, &var_result), if_smi(this), if_heapnumber_or_oddball(this),
+      convert(this), loop(this, &var_input);
+  Goto(&loop);
+  BIND(&loop);
+  GotoIf(TaggedIsSmi(var_input.value()), &if_smi);
+  // We can handle both HeapNumber and Oddball here, since Oddball has the
+  // same layout as the HeapNumber for the HeapNumber::value field. This
+  // way we can also properly optimize stores of oddballs to typed arrays.
+  TNode<HeapObject> heap_object = CAST(var_input.value());
+  GotoIf(IsHeapNumber(heap_object), &if_heapnumber_or_oddball);
+  STATIC_ASSERT_FIELD_OFFSETS_EQUAL(HeapNumber::kValueOffset,
+                                    offsetof(Oddball, to_number_raw_));
+  Branch(HasInstanceType(heap_object, ODDBALL_TYPE), &if_heapnumber_or_oddball,
+         &convert);
+
+  BIND(&if_heapnumber_or_oddball);
+
+  TNode<Float64T> value =
+      LoadObjectField<Float64T>(heap_object, HeapNumber::kValueOffset);
+  var_result = TruncateFloat32ToFloat16(TruncateFloat64ToFloat32(value));
+  Goto(&done);
+
+  BIND(&if_smi);
+  {
+    TNode<Int32T> value = SmiToInt32(CAST(var_input.value()));
+    var_result = TruncateFloat32ToFloat16(RoundInt32ToFloat32(value));
     Goto(&done);
   }
 
@@ -12335,6 +12489,26 @@ void CodeStubAssembler::EmitElementStoreTypedArrayUpdateValue(
 template <>
 void CodeStubAssembler::EmitElementStoreTypedArrayUpdateValue(
     TNode<Object> value, ElementsKind elements_kind,
+    TNode<Float16T> converted_value, TVariable<Object>* maybe_converted_value) {
+  Label dont_allocate_heap_number(this), end(this);
+  GotoIf(TaggedIsSmi(value), &dont_allocate_heap_number);
+  GotoIf(IsHeapNumber(CAST(value)), &dont_allocate_heap_number);
+  {
+    *maybe_converted_value = AllocateHeapNumberWithValue(
+        ChangeFloat32ToFloat64(ChangeFloat16ToFloat32(converted_value)));
+    Goto(&end);
+  }
+  BIND(&dont_allocate_heap_number);
+  {
+    *maybe_converted_value = value;
+    Goto(&end);
+  }
+  BIND(&end);
+}
+
+template <>
+void CodeStubAssembler::EmitElementStoreTypedArrayUpdateValue(
+    TNode<Object> value, ElementsKind elements_kind,
     TNode<Float32T> converted_value, TVariable<Object>* maybe_converted_value) {
   Label dont_allocate_heap_number(this), end(this);
   GotoIf(TaggedIsSmi(value), &dont_allocate_heap_number);
@@ -12501,6 +12675,12 @@ void CodeStubAssembler::EmitElementStore(
       case FLOAT64_ELEMENTS:
       case RAB_GSAB_FLOAT64_ELEMENTS:
         EmitElementStoreTypedArray<Float64T>(typed_array, intptr_key, value,
+                                             elements_kind, store_mode, bailout,
+                                             context, maybe_converted_value);
+        break;
+      case FLOAT16_ELEMENTS:
+      case RAB_GSAB_FLOAT16_ELEMENTS:
+        EmitElementStoreTypedArray<Float16T>(typed_array, intptr_key, value,
                                              elements_kind, store_mode, bailout,
                                              context, maybe_converted_value);
         break;
@@ -15822,14 +16002,14 @@ TNode<IntPtrT> CodeStubAssembler::RabGsabElementsKindToElementByteSize(
   int32_t elements_kinds[] = {
       RAB_GSAB_UINT8_ELEMENTS,    RAB_GSAB_UINT8_CLAMPED_ELEMENTS,
       RAB_GSAB_INT8_ELEMENTS,     RAB_GSAB_UINT16_ELEMENTS,
-      RAB_GSAB_INT16_ELEMENTS,    RAB_GSAB_UINT32_ELEMENTS,
-      RAB_GSAB_INT32_ELEMENTS,    RAB_GSAB_FLOAT32_ELEMENTS,
-      RAB_GSAB_FLOAT64_ELEMENTS,  RAB_GSAB_BIGINT64_ELEMENTS,
-      RAB_GSAB_BIGUINT64_ELEMENTS};
+      RAB_GSAB_INT16_ELEMENTS,    RAB_GSAB_FLOAT16_ELEMENTS,
+      RAB_GSAB_UINT32_ELEMENTS,   RAB_GSAB_INT32_ELEMENTS,
+      RAB_GSAB_FLOAT32_ELEMENTS,  RAB_GSAB_FLOAT64_ELEMENTS,
+      RAB_GSAB_BIGINT64_ELEMENTS, RAB_GSAB_BIGUINT64_ELEMENTS};
   Label* elements_kind_labels[] = {&elements_8,  &elements_8,  &elements_8,
-                                   &elements_16, &elements_16, &elements_32,
-                                   &elements_32, &elements_32, &elements_64,
-                                   &elements_64, &elements_64};
+                                   &elements_16, &elements_16, &elements_16,
+                                   &elements_32, &elements_32, &elements_32,
+                                   &elements_64, &elements_64, &elements_64};
   const size_t kTypedElementsKindCount =
       LAST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND -
       FIRST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND + 1;

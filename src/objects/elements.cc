@@ -16,6 +16,7 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/arguments-inl.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
@@ -140,6 +141,7 @@ enum Where { AT_START, AT_END };
   V(Int16ElementsAccessor, INT16_ELEMENTS, ByteArray)                         \
   V(Uint32ElementsAccessor, UINT32_ELEMENTS, ByteArray)                       \
   V(Int32ElementsAccessor, INT32_ELEMENTS, ByteArray)                         \
+  V(Float16ElementsAccessor, FLOAT16_ELEMENTS, ByteArray)                     \
   V(Float32ElementsAccessor, FLOAT32_ELEMENTS, ByteArray)                     \
   V(Float64ElementsAccessor, FLOAT64_ELEMENTS, ByteArray)                     \
   V(Uint8ClampedElementsAccessor, UINT8_CLAMPED_ELEMENTS, ByteArray)          \
@@ -151,6 +153,7 @@ enum Where { AT_START, AT_END };
   V(RabGsabInt16ElementsAccessor, RAB_GSAB_INT16_ELEMENTS, ByteArray)         \
   V(RabGsabUint32ElementsAccessor, RAB_GSAB_UINT32_ELEMENTS, ByteArray)       \
   V(RabGsabInt32ElementsAccessor, RAB_GSAB_INT32_ELEMENTS, ByteArray)         \
+  V(RabGsabFloat16ElementsAccessor, RAB_GSAB_FLOAT16_ELEMENTS, ByteArray)     \
   V(RabGsabFloat32ElementsAccessor, RAB_GSAB_FLOAT32_ELEMENTS, ByteArray)     \
   V(RabGsabFloat64ElementsAccessor, RAB_GSAB_FLOAT64_ELEMENTS, ByteArray)     \
   V(RabGsabUint8ClampedElementsAccessor, RAB_GSAB_UINT8_CLAMPED_ELEMENTS,     \
@@ -4170,10 +4173,73 @@ Handle<Object> TypedElementsAccessor<UINT32_ELEMENTS, uint32_t>::ToHandle(
   return isolate->factory()->NewNumberFromUint(value);
 }
 
+static float16 float32ToFloat16(float in) {
+  float* float_ptr = &in;
+  uint* uint_ptr = reinterpret_cast<uint*>(&in);
+  uint f32infty = 255 << 23;
+  uint f16infty = 31 << 23;
+  float magic = 1.92592994439e-34;  // 15 << 23
+  uint sign_mask = 0x80000000u;
+  uint round_mask = ~0xfffu;
+  float16 o = 0;
+
+  uint sign = *uint_ptr & sign_mask;
+  *uint_ptr ^= sign;
+
+  if (*uint_ptr >= f32infty)  // Inf or NaN (all exponent bits set)
+    o = (*uint_ptr > f32infty) ? 0x7e00 : 0x7c00;  // NaN->NaN and Inf->Inf
+  else  // (De)normalized number or zero
+  {
+    *uint_ptr &= round_mask;
+    *float_ptr *= magic;
+    *uint_ptr -= round_mask;
+    if (*uint_ptr > f16infty) *uint_ptr = f16infty;
+
+    o = (*uint_ptr) >> 13;
+  }
+
+  o |= sign >> 16;
+
+  return o;
+}
+
+// static
+template <>
+float16 TypedElementsAccessor<FLOAT16_ELEMENTS, float16>::FromScalar(
+    double value) {
+  return float32ToFloat16(DoubleToFloat32(value));
+}
+
 // static
 template <>
 float TypedElementsAccessor<FLOAT32_ELEMENTS, float>::FromScalar(double value) {
   return DoubleToFloat32(value);
+}
+
+float float16UintToFloat32(const uint16_t in) {
+  uint input = in;
+  uint* input_uint_ptr = reinterpret_cast<uint*>(&input);
+
+  float magic = 5.19229685853e+33;  //  254UL - 15UL) << 23;
+  float was_inf_nan = 65536;        // (127UL + 16UL) << 23;
+  float out = 0;
+  uint* out_uint_ptr = reinterpret_cast<uint*>(&out);
+
+  *out_uint_ptr = (*input_uint_ptr & 0x7FFFU) << 13;
+  out *= magic;
+  if (out >= was_inf_nan) {
+    *out_uint_ptr |= 255UL << 23;
+  }
+  *out_uint_ptr |= (*input_uint_ptr & 0x8000UL) << 16;
+
+  return out;
+}
+
+// static
+template <>
+Handle<Object> TypedElementsAccessor<FLOAT16_ELEMENTS, float16>::ToHandle(
+    Isolate* isolate, float16 value) {
+  return isolate->factory()->NewNumber(float16UintToFloat32(value), true);
 }
 
 // static
@@ -4376,6 +4442,21 @@ Handle<Object> TypedElementsAccessor<RAB_GSAB_UINT32_ELEMENTS,
                                      uint32_t>::ToHandle(Isolate* isolate,
                                                          uint32_t value) {
   return isolate->factory()->NewNumberFromUint(value);
+}
+
+// static
+template <>
+float16 TypedElementsAccessor<RAB_GSAB_FLOAT16_ELEMENTS, float16>::FromScalar(
+    double value) {
+  return float32ToFloat16(DoubleToFloat32(value));
+}
+
+// static
+template <>
+Handle<Object> TypedElementsAccessor<RAB_GSAB_FLOAT16_ELEMENTS,
+                                     float16>::ToHandle(Isolate* isolate,
+                                                        float16 value) {
+  return isolate->factory()->NewNumber(float16UintToFloat32(value), true);
 }
 
 // static

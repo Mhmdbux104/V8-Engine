@@ -102,6 +102,12 @@ struct ExternalPointerT : UntaggedT {
 };
 #endif
 
+struct Float16T : UntaggedT {
+  static const MachineRepresentation kMachineRepresentation =
+      MachineRepresentation::kWord16;
+  static constexpr MachineType kMachineType = MachineType::Uint16();
+};
+
 struct Float32T : UntaggedT {
   static const MachineRepresentation kMachineRepresentation =
       MachineRepresentation::kFloat32;
