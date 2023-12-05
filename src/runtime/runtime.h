@@ -452,6 +452,7 @@ namespace internal {
   F(StoreLookupSlot_SloppyHoisting, 2, 1)          \
   F(StoreLookupSlot_Strict, 2, 1)                  \
   F(ThrowConstAssignError, 0, 1)
+// F(InitializeDisposeMethodList, 1, 1)
 
 #define FOR_EACH_INTRINSIC_SHADOW_REALM(F, I) \
   F(ShadowRealmWrappedFunctionCreate, 2, 1)   \

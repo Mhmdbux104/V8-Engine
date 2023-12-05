@@ -10,6 +10,7 @@
 #include "src/ast/ast-function-literal-id-reindexer.h"
 #include "src/ast/ast-traversal-visitor.h"
 #include "src/ast/ast.h"
+#include "src/ast/scopes.h"
 #include "src/ast/source-range-ast-visitor.h"
 #include "src/base/ieee754.h"
 #include "src/base/overflowing-math.h"
@@ -26,12 +27,14 @@
 #include "src/objects/scope-info.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/rewriter.h"
+#include "src/parsing/token.h"
 #include "src/runtime/runtime.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-stream.h"
 #include "src/strings/unicode-inl.h"
 #include "src/tracing/trace-event.h"
 #include "src/zone/zone-list-inl.h"
+#include "src/zone/zone-type-traits.h"
 
 namespace v8 {
 namespace internal {
@@ -2197,6 +2200,91 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
 
   body->Add(factory()->NewTryFinallyStatement(try_block, finally_block,
                                               kNoSourcePosition));
+}
+
+Block* Parser::ParseAndRewriteUsingLexicalDeclaration(Block* try_block) {
+  // Rewrite
+  // {
+  //   using a = 42;
+  // }
+  // to
+  // Try {
+  //   const a = 42;
+  // } catch {
+  //   ThrowError;
+  // } finally {
+  //   Call @disposes;
+  // }
+  printf("Location 3\n");
+
+  {
+    base::ThreadedList<Declaration>* declarations =
+        try_block->scope()->declarations();
+
+    for (Declaration* decl : *declarations) {
+      if (decl->var()->mode() == VariableMode::kUsing) {
+        printf("Inside declaration loop!\n");
+      }
+    }
+
+    base::ThreadedList<Variable>* locals = try_block->scope()->locals();
+    for (Variable* var : *locals) {
+      if (var->mode() == VariableMode::kUsing) {
+        printf("Inside local loop!\n");
+        // Variable* dispose_method =
+        //     NewTemporary(ast_value_factory()->dot_dispose_methods_string());
+
+        // VariableProxy* dispose_method_proxy =
+        // factory()->NewCallRuntime(Runtime::kInitializeDisposeMethodList,
+        //                           dispose_method, kNoSourcePosition);
+      }
+    }
+
+    ScopedPtrList<Statement> statements_inner(pointer_buffer());
+    ZonePtrList<Statement>* statements = try_block->statements();
+    for (Statement* stat : *statements) {
+      statements_inner.Add(stat);
+
+      if (stat->IsExpressionStatement()) {
+        printf("Inside statement loop! ---- AsExpressionStatement\n");
+      }
+      // should be an assignment
+      // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/ast.h;l=2062;drc=8e78783dc1f7007bad46d657c9f332614e240fd8;bpv=1;bpt=1
+      // it has op() which should be INIT, and also target and value
+      if (stat->IsAssignment()) {
+        printf("Inside statement loop! ---- IsAssignment\n");
+        if (stat->AsAssignment()->op() == Token::INIT) {
+          printf("Inside statement loop! ---- finding inits\n");
+        }
+      }
+      printf("Inside statement loop!\n");
+    }
+  }
+
+  // Scope* catch_scope = NewHiddenCatchScope();
+
+  // Block* catch_block;
+  // {
+  //    Expression* suppressed_error = factory()->NewCallRuntime(
+  //       );
+  //   catch_block = IgnoreCompletion(factory()->NewReturnStatement(
+  //       suppressed_error, kNoSourcePosition, kNoSourcePosition));
+  // }
+
+  Block* finally_block;
+  {
+    printf("Inside finally!\n");
+    ScopedPtrList<Statement> statements(pointer_buffer());
+
+    finally_block = factory()->NewBlock(false, statements);
+  }
+
+  printf("Location 20\n");
+  Statement* try_finally = factory()->NewTryFinallyStatement(
+      try_block, finally_block, kNoSourcePosition);
+  Block* block = factory()->NewBlock(1, true);
+  block->statements()->Add(try_finally, zone());
+  return block;
 }
 
 void Parser::DeclareFunctionNameVar(const AstRawString* function_name,
