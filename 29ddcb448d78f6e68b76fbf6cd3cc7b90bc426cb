@@ -16,6 +16,41 @@
       "message": "I\u0027m not sure about this change. It makes a significant performance change at the price of maintainability. See the following comments for context:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2113375/3..5/src/execution/isolate-inl.h#89",
       "revId": "29ddcb448d78f6e68b76fbf6cd3cc7b90bc426cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f80590_fb2498a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-12-05T10:55:00Z",
+      "side": 1,
+      "message": "+Toon FYI.",
+      "revId": "29ddcb448d78f6e68b76fbf6cd3cc7b90bc426cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "008c68a6_0950463e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-12-05T10:55:00Z",
+      "side": 1,
+      "message": "(Sorry for the late reply here.)\nI\u0027m sympathetic to the performance improvement being desirable, but I do think that this patch in its current form falls onto a point on the maintainability spectrum that we\u0027d prefer to avoid.\nTo make this more viable, I\u0027d suggest to integrate it with the `LookupIterator` infrastructure. Ideally, it would fall out of the existing implementation as a template specialization (of `LookupInRegularHolder`). That seems a bit difficult to pull off, which means I suspect that the result wouldn\u0027t have great readability, so I\u0027d also be fine with putting the new implementation right next to the existing full version in `lookup.cc`. It could be a function `static bool LookupIterator::HasInternalMarkerProperty(Handle\u003cJSObject\u003e object, Handle\u003cSymbol\u003e marker)`, with a comment pointing out that it\u0027s a specialization of `LookupInRegularHolder` that\u0027s tailored to the few cases that are relevant for internal marker properties.",
+      "parentUuid": "39b9ac3d_eb6e93ab",
+      "revId": "29ddcb448d78f6e68b76fbf6cd3cc7b90bc426cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
