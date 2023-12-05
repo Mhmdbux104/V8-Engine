@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22fe9ab_0f24d561",
+        "filename": "src/heap/minor-mark-sweep-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-12-05T14:09:53Z",
+      "side": 1,
+      "message": "doesn\u0027t update",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 17
+      },
+      "revId": "54c76eb1eccd137b28ec4a0eeba4e6bfa9b5db50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
