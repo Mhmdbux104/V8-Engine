@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5bfb9fa_1e782f36",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T17:35:43Z",
+      "side": 1,
+      "message": "Ack, I could see it working but definitely it should be a followup investigation. Maybe we can also make it independent of wall clock time by picking some correlated but deterministic heuristic (e.g. graph size)",
+      "parentUuid": "93f25915_1881d8c7",
+      "range": {
+        "startLine": 635,
+        "startChar": 8,
+        "endLine": 635,
+        "endChar": 28
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a7a2306_ef0da62c",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 30
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "For context, the idea here is that `ShouldCompileEarly` is transitive, i.e. the callee itself and all inlined functions should stabilize fast. If not there is more type info to be collected before we should compile.\nOnly if the transitive closure stabilizes fast we want to optimize early next time. \n\nThe predicate is not checking invocation count, but rather invocation count until no ic was changed.\n\nProbably all of this could be made a lot easier to read if there was one `ShouldCompileEarly` predicate, that takes all the needed information (like function itself, inlinees, etc.) as input and then decides. And also has some more comments.",
       "parentUuid": "9a7a2306_ef0da62c",
+      "range": {
+        "startLine": 4148,
+        "startChar": 18,
+        "endLine": 4148,
+        "endChar": 35
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d60289a_ea589492",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4148,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-05T17:35:43Z",
+      "side": 1,
+      "message": "I see, that makes sense, but this doesn\u0027t quite feel like the right place to be doing this calculation -- it\u0027s kind of \"peeking\" into the internals of compilation. Maybe we should check stability in the compiler, at the point where we inline?",
+      "parentUuid": "7344f1d1_8d15ca86",
       "range": {
         "startLine": 4148,
         "startChar": 18,
