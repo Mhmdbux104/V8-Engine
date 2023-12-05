@@ -16,6 +16,63 @@
       "message": "I have found a fix to the issue by allocating an initial table does it seem like acceptable soln?",
       "revId": "38e18bb5c8ce97686f3976eb6cc2c53ca57b5c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4ff801_4122dcf8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T12:46:47Z",
+      "side": 1,
+      "message": "Initializing the value is the right fit but given that it\u0027s this code is NOT a no-op it\u0027s not nice. Please initialize it with `EmptyOrderedHashSet` root value instead (you\u0027ll need to extend `HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST`).",
+      "revId": "38e18bb5c8ce97686f3976eb6cc2c53ca57b5c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ff5505_3f99c12a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T12:46:47Z",
+      "side": 1,
+      "message": "Please add `var_` prefix to all vars.",
+      "range": {
+        "startLine": 72,
+        "startChar": 21,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "38e18bb5c8ce97686f3976eb6cc2c53ca57b5c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14963ee0_89c75e41",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T12:46:47Z",
+      "side": 1,
+      "message": "Could you please restructure the code in the following way:\n```\n  enum Mode { kSlow, kFastJSArray, kFastJSSet };\n  var_mode \u003d Int32Constant(kSlow);\n  var_entries_table \u003d EmptyOrderedHashSet;\n  var_at_least_space_for \u003d OrderedHashSet::kInitialCapacity;\n  if (IsFastJSArrayWithNoCustomIteration(..)) {\n    var_mode \u003d Int32Constant(kFastJSArray);\n    // Use default var_at_least_space_for value.\n  } else if (IsIterableWithOriginalValueSetIterator()) {\n    var_mode \u003d Int32Constant(kFastJSSet);\n    var_at_least_space_for \u003d ...;\n    var_entries_table \u003d ...;\n  }\n  ...\n```",
+      "revId": "38e18bb5c8ce97686f3976eb6cc2c53ca57b5c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
