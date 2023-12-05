@@ -16,6 +16,23 @@
       "message": "This prevents a sandbox issue when corrupting (I think) descriptors_template arrays on the heap. I could imagine there to be similar issues elsewhere, too. I think these are (often) not super critical since they just read from the stack, but in some cases that could also be problematic, and if they ever write to the stack, that\u0027d be a real problem. It looks like the CHECK here doesn\u0027t matter for performance, but maybe I should run some other benchmarks also? WDYT?",
       "revId": "b99cadeb7649e7a9e802c1df398512895bace13c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46511a3_9470c555",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T10:14:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b99cadeb7649e7a9e802c1df398512895bace13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
