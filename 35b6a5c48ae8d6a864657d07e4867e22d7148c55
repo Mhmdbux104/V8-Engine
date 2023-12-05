@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c16fd39_60ff600b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2023-12-05T18:55:50Z",
+      "side": 1,
+      "message": "BTW, this broke the Windows 32-bit no-wasm build, as seen here: https://ci.chromium.org/ui/p/pdfium/builders/try/win_xfa_32/23798/overview",
+      "revId": "35b6a5c48ae8d6a864657d07e4867e22d7148c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
