@@ -33,6 +33,24 @@
       "message": "lgtm",
       "revId": "b99cadeb7649e7a9e802c1df398512895bace13c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7e1f18_4d28b69b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T10:28:15Z",
+      "side": 1,
+      "message": "I don\u0027t think CPP builtins are performance sensitive, so adding a CHECK looks fine.",
+      "parentUuid": "a5a87563_0b2ef0e1",
+      "revId": "b99cadeb7649e7a9e802c1df398512895bace13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
