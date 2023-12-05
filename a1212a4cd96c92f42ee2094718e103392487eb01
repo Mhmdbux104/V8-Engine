@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12956a04_5e9293c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-12-05T20:16:14Z",
+      "side": 1,
+      "message": "PTAL, yet another issue with out-of-bounds inputs for relaxed float to int conversion. I am falling back to the strict conversion again, it is not clear to me if there is a more efficient valid implementation for the relaxed version.",
+      "revId": "a1212a4cd96c92f42ee2094718e103392487eb01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
