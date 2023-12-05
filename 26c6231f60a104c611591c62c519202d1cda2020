@@ -34,6 +34,23 @@
       "parentUuid": "19894ecb_c9ffd49b",
       "revId": "26c6231f60a104c611591c62c519202d1cda2020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d172c622_3140134c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T11:18:23Z",
+      "side": 1,
+      "message": "Hello Leszek!\n\nwould you be willing to review this small CL, I noticed you had the latest commit on the file hence adding you! seems like syg might be unavailable i am not so sure!\n\nThank You!",
+      "revId": "26c6231f60a104c611591c62c519202d1cda2020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
