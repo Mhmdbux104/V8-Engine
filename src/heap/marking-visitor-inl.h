@@ -100,7 +100,7 @@ void MarkingVisitorBase<ConcreteVisitor>::ProcessWeakHeapObject(
 template <typename ConcreteVisitor>
 // method template arguments
 template <typename TSlot>
-V8_INLINE void MarkingVisitorBase<ConcreteVisitor>::VisitPointersImpl(
+void MarkingVisitorBase<ConcreteVisitor>::VisitPointersImpl(
     Tagged<HeapObject> host, TSlot start, TSlot end) {
   using THeapObjectSlot = typename TSlot::THeapObjectSlot;
   for (TSlot slot = start; slot < end; ++slot) {
@@ -118,18 +118,19 @@ V8_INLINE void MarkingVisitorBase<ConcreteVisitor>::VisitPointersImpl(
   }
 }
 
+// class template arguments
 template <typename ConcreteVisitor>
-V8_INLINE void
-MarkingVisitorBase<ConcreteVisitor>::VisitInstructionStreamPointerImpl(
-    Tagged<Code> host, InstructionStreamSlot slot) {
-  Tagged<Object> object =
-      slot.Relaxed_Load(ObjectVisitorWithCageBases::code_cage_base());
-  Tagged<HeapObject> heap_object;
-  if (object.GetHeapObjectIfStrong(&heap_object)) {
-    // If the reference changes concurrently from strong to weak, the write
-    // barrier will treat the weak reference as strong, so we won't miss the
-    // weak reference.
-    ProcessStrongHeapObject(host, HeapObjectSlot(slot), heap_object);
+// method template arguments
+template <typename TSlot>
+void MarkingVisitorBase<ConcreteVisitor>::VisitStrongPointersImpl(
+    Tagged<HeapObject> host, TSlot start, TSlot end) {
+  using THeapObjectSlot = typename TSlot::THeapObjectSlot;
+  for (TSlot slot = start; slot < end; ++slot) {
+    typename TSlot::TObject object = slot.Relaxed_Load();
+    Tagged<HeapObject> heap_object;
+    if (object.GetHeapObject(&heap_object)) {
+      ProcessStrongHeapObject(host, THeapObjectSlot(slot), heap_object);
+    }
   }
 }
 
