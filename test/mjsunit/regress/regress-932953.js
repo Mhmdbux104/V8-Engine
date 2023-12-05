@@ -52,8 +52,8 @@
   // Reconfigure to double field.
   o3.x = 0.1;
 
-  // Migrate o2 to the new shape.
-  f(o2);
+  // Migrate o2 to the new shape by accessing x in a new IC.
+  (()=>{o2.x})();
 
   %OptimizeFunctionOnNextCall(f);
   f(o1);
