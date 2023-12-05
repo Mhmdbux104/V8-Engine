@@ -16,6 +16,86 @@
       "message": "so sorry for the extra back and forth, i have removed the boolean based checking and removed the slow if too\n\nThank you!",
       "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3d9acd_f8cbc74b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T15:10:09Z",
+      "side": 1,
+      "message": "Please use `Int32T`, the instructions on x64 will be shorter.",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4201d36_a1be2d34",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T15:10:09Z",
+      "side": 1,
+      "message": "You could remove this label and make the code slightly nicer if you used `GotoIf` instead of `Branch` above.",
+      "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ca6815_468167da",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T15:10:09Z",
+      "side": 1,
+      "message": "`if_fast_js_set` stuff should be done only for `Variant::kSet`, right?",
+      "range": {
+        "startLine": 62,
+        "startChar": 43,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778e99dc_e60a8899",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T15:10:09Z",
+      "side": 1,
+      "message": "Please move these labels definitions down to line 80.",
+      "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
