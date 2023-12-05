@@ -7807,7 +7807,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     return resume.PhiAt(0);
   }
 
-#if !V8_TARGET_ARCH_ARM
+#if V8_ENABLE_CENTRAL_STACK_BOOL
   Node* BuildSwitchToTheCentralStack(Node* callable_node) {
     Node* stack_limit_slot = gasm_->IntPtrAdd(
         gasm_->LoadFramePointer(),
@@ -7855,7 +7855,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   Node* BuildCallOnCentralStack(base::SmallVector<Node*, 16>& args, int& pos,
                                 CallDescriptor* call_descriptor,
                                 Node* callable_node) {
-#if !V8_TARGET_ARCH_ARM
+#if V8_ENABLE_CENTRAL_STACK_BOOL
     // If the current stack is a secondary stack, switch, perform the call and
     // switch back. Otherwise, just do the call.
     // Return the Phi of the calls in the two branches.

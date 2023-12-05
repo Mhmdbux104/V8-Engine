@@ -853,7 +853,7 @@ RUNTIME_FUNCTION(Runtime_WasmTableCopy) {
 
 RUNTIME_FUNCTION(Runtime_WasmTableGrow) {
   ClearThreadInWasmScope flag_scope(isolate);
-#if !V8_TARGET_ARCH_ARM
+#if V8_ENABLE_CENTRAL_STACK_BOOL
   DCHECK(isolate->IsOnCentralStack());
 #endif
   HandleScope scope(isolate);
