@@ -33,6 +33,24 @@
       "message": "@ishell@chromium.org as noted in the previous comment the CSA compiler starts complaining if I remove this line\nwith this error \n\n```console\npython3 ../../tools/run.py ./mksnapshot --turbo_instruction_scheduling --stress-turbo-late-spilling --target_os\u003dmac --target_arch\u003darm64 --embedded_src gen/embedded.S --embedded_variant Default --random-seed 314159265 --startup_blob snapshot_blob.bin --code-comments --no-native-code-counters --verify-heap\n\n\n#\n# Fatal error in , line 0\n# Node::New() Error: #1019:LoadFromObject[0] is nullptr\n#\n#\n#\n#FailureMessage Object: 0x16fb2e8c8\n```\n\npresumably this means there has to be some gaurd against this being null, how can I add that? I checked the code yet to find a method to check if a TVARIABLE is null could you help?",
       "revId": "f51f9176d18a794d489b71adba6c5e5e990261d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0cd262_9c9159e9",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-05T11:18:39Z",
+      "side": 1,
+      "message": "Please use debug build (`tools/dev/gm.py arm64.optdebug.check` or `tools/dev/gm.py arm64.debug`), thus you\u0027ll hopefully see a better error message.\n\nI think the issue here is that `TVARIABLE(OrderedHashSet, entries_table);` is defined after the `from_fast_jsset` label and thus it\u0027s not guaranteed to exist on all paths to this block. Please try to move the variable definition before the label definition.",
+      "parentUuid": "46a8bad1_36d1c056",
+      "revId": "f51f9176d18a794d489b71adba6c5e5e990261d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
