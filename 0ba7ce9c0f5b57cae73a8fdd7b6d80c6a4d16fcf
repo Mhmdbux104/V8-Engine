@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b88421f_172ab9f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T14:43:23Z",
+      "side": 1,
+      "message": "so sorry for the extra back and forth, i have removed the boolean based checking and removed the slow if too\n\nThank you!",
+      "revId": "0ba7ce9c0f5b57cae73a8fdd7b6d80c6a4d16fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

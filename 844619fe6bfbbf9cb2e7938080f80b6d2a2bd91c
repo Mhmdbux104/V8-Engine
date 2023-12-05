@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd10663_73e32de7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T14:43:23Z",
+      "side": 1,
+      "message": "So sorry for the extra back and",
+      "revId": "844619fe6bfbbf9cb2e7938080f80b6d2a2bd91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "236d0f86_2382e41e",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b74144_590de291",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T14:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "236d0f86_2382e41e",
+      "revId": "844619fe6bfbbf9cb2e7938080f80b6d2a2bd91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88b8a752_61fdacfa",
@@ -48,6 +83,24 @@
       "writtenOn": "2023-12-05T14:07:34Z",
       "side": 1,
       "message": "Please combine these ifs with the set of ifs above.\n\n`if_slow` is not necessary since you already initialized `var_mode` with `kSlow`.",
+      "revId": "844619fe6bfbbf9cb2e7938080f80b6d2a2bd91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0df7331_7363b5d2",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T14:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88b8a752_61fdacfa",
       "revId": "844619fe6bfbbf9cb2e7938080f80b6d2a2bd91c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
