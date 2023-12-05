@@ -408,9 +408,11 @@ class RelocInfo {
 
 class WritableRelocInfo : public RelocInfo {
  public:
-  WritableRelocInfo(Address pc, Mode rmode) : RelocInfo(pc, rmode) {}
-  WritableRelocInfo(Address pc, Mode rmode, intptr_t data,
-                    Address constant_pool)
+  WritableRelocInfo(WritableJitAllocation& jit_allocation, Address pc,
+                    Mode rmode)
+      : RelocInfo(pc, rmode) {}
+  WritableRelocInfo(WritableJitAllocation& jit_allocation, Address pc,
+                    Mode rmode, intptr_t data, Address constant_pool)
       : RelocInfo(pc, rmode, data, constant_pool) {}
 
   // Apply a relocation by delta bytes. When the code object is moved, PC
@@ -511,6 +513,9 @@ class RelocIteratorBase {
   }
 
  protected:
+  RelocIteratorBase(WritableJitAllocation& jit_allocation, Address pc,
+                    Address constant_pool, const uint8_t* pos,
+                    const uint8_t* end, int mode_mask);
   RelocIteratorBase(Address pc, Address constant_pool, const uint8_t* pos,
                     const uint8_t* end, int mode_mask);
 
@@ -541,10 +546,37 @@ class RelocIteratorBase {
   bool done_ = false;
   const int mode_mask_;
 };
+
+template <>
+RelocIteratorBase<RelocInfo>::RelocIteratorBase(Address pc,
+                                                Address constant_pool,
+                                                const uint8_t* pos,
+                                                const uint8_t* end,
+                                                int mode_mask);
+template <>
+RelocIteratorBase<WritableRelocInfo>::RelocIteratorBase(
+    WritableJitAllocation& jit_allocation, Address pc, Address constant_pool,
+    const uint8_t* pos, const uint8_t* end, int mode_mask);
+
+// GCC complains that:
+// "type attributes ignored after type is already defined"
+// However, we need to declare the template specialization before declaring the
+// explicit instantiations.
+// The warning should be fine to ignore since the missing export would just turn
+// into a linker error.
+#if V8_CC_GNU
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wattributes"
+#endif  // V8_CC_GNU
+
 extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     RelocIteratorBase<RelocInfo>;
 extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     RelocIteratorBase<WritableRelocInfo>;
+
+#if V8_CC_GNU
+#pragma GCC diagnostic pop
+#endif  // V8_CC_GNU
 
 class V8_EXPORT_PRIVATE RelocIterator : public RelocIteratorBase<RelocInfo> {
  public:
