@@ -34,6 +34,24 @@
       "parentUuid": "cb4b9f56_cc4333fd",
       "revId": "a874f92014992fb2238180fef6248eea6678bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ac365b_b2fbf144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-12-05T23:45:31Z",
+      "side": 1,
+      "message": "Ah, that makes sense, this operator is used by the generic wasm-to-js builtin. But it wouldn\u0027t actually be used at runtime on platforms where JSPI is not supported yet.\nI\u0027ll leave my +1, but I would recommend quickly porting the changes from the original CL (the one that you linked). It should be pretty simple, and will allow us to remove the obsolete branches once we port this to 32-bit arm.",
+      "parentUuid": "f22e390a_166c044d",
+      "revId": "a874f92014992fb2238180fef6248eea6678bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
