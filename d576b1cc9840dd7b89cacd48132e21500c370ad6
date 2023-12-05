@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b732cd8_31529144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-12-05T20:50:57Z",
+      "side": 1,
+      "message": "Essentially adding ppc/s390 to the excluded list of https://crrev.com/c/5046676",
+      "revId": "d576b1cc9840dd7b89cacd48132e21500c370ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
