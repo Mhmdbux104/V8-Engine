@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da9081f_58584e20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T10:56:22Z",
+      "side": 1,
+      "message": "Hello!\n\nThank you so much for your review, I have addressed all comments except 1, could you please help with that! \n\nThank you,\nDebadree",
+      "revId": "f51f9176d18a794d489b71adba6c5e5e990261d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a8bad1_36d1c056",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-05T10:56:22Z",
+      "side": 1,
+      "message": "@ishell@chromium.org as noted in the previous comment the CSA compiler starts complaining if I remove this line\nwith this error \n\n```console\npython3 ../../tools/run.py ./mksnapshot --turbo_instruction_scheduling --stress-turbo-late-spilling --target_os\u003dmac --target_arch\u003darm64 --embedded_src gen/embedded.S --embedded_variant Default --random-seed 314159265 --startup_blob snapshot_blob.bin --code-comments --no-native-code-counters --verify-heap\n\n\n#\n# Fatal error in , line 0\n# Node::New() Error: #1019:LoadFromObject[0] is nullptr\n#\n#\n#\n#FailureMessage Object: 0x16fb2e8c8\n```\n\npresumably this means there has to be some gaurd against this being null, how can I add that? I checked the code yet to find a method to check if a TVARIABLE is null could you help?",
+      "revId": "f51f9176d18a794d489b71adba6c5e5e990261d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
