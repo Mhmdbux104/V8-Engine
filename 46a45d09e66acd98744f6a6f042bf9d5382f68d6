@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93f25915_1881d8c7",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-05T09:22:21Z",
+      "side": 1,
+      "message": "This was my suggestion. The idea was that maglev compilation only makes sense if maglev is faster at compiling the code than turbofan. But I agree with your skepticism and would also add that the issue you point out (slow compile due to system load) can cause us to make bad skipMaglev decisions, which further drives up system load for compiling more. How about we defer the skipMaglev idea to a follow-up cl?",
+      "parentUuid": "bcd7cb4f_f8cc689a",
+      "range": {
+        "startLine": 635,
+        "startChar": 8,
+        "endLine": 635,
+        "endChar": 28
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a7a2306_ef0da62c",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 30
@@ -77,6 +101,30 @@
       "writtenOn": "2023-12-05T01:30:26Z",
       "side": 1,
       "message": "Why do we need to check inlined functions\u0027 invocation count? Is it to make sure that they have enough feedback to also be inlined? Why wouldn\u0027t this be the case earlier, assuming determinism?",
+      "range": {
+        "startLine": 4148,
+        "startChar": 18,
+        "endLine": 4148,
+        "endChar": 35
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7344f1d1_8d15ca86",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4148,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-05T09:22:21Z",
+      "side": 1,
+      "message": "For context, the idea here is that `ShouldCompileEarly` is transitive, i.e. the callee itself and all inlined functions should stabilize fast. If not there is more type info to be collected before we should compile.\nOnly if the transitive closure stabilizes fast we want to optimize early next time. \n\nThe predicate is not checking invocation count, but rather invocation count until no ic was changed.\n\nProbably all of this could be made a lot easier to read if there was one `ShouldCompileEarly` predicate, that takes all the needed information (like function itself, inlinees, etc.) as input and then decides. And also has some more comments.",
+      "parentUuid": "9a7a2306_ef0da62c",
       "range": {
         "startLine": 4148,
         "startChar": 18,
