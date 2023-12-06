@@ -39,6 +39,30 @@
       },
       "revId": "9b6b0e6fe3e6a41e603014e8abb800f6e84d458c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e0dd08_7aa74cf7",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3228,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-12-06T16:18:46Z",
+      "side": 1,
+      "message": "It is possible yes tho we need to check the offset and encode the op by either RR or RI. I have added a TODO to add this optimization when doing the JSPI port, thank you for reviewing.",
+      "parentUuid": "ef45eb56_7cb30c68",
+      "range": {
+        "startLine": 3228,
+        "startChar": 17,
+        "endLine": 3228,
+        "endChar": 28
+      },
+      "revId": "9b6b0e6fe3e6a41e603014e8abb800f6e84d458c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
