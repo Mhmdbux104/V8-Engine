@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cdfef58_aa2379b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-06T10:00:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "592403f9f180cbe8f232704964bb71844e85b481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76eaf1d9_edb3095c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5032,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-06T10:00:54Z",
+      "side": 1,
+      "message": "nit: Move those above the iteration",
+      "range": {
+        "startLine": 5032,
+        "startChar": 29,
+        "endLine": 5032,
+        "endChar": 32
+      },
+      "revId": "592403f9f180cbe8f232704964bb71844e85b481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3f180e_a5e2054e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5049,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-06T10:00:54Z",
+      "side": 1,
+      "message": "(Had a comment here that we tend to make capture groups explicit until I realized that there\u0027s many usages where this is not the case anymore...)",
+      "range": {
+        "startLine": 5049,
+        "startChar": 7,
+        "endLine": 5049,
+        "endChar": 8
+      },
+      "revId": "592403f9f180cbe8f232704964bb71844e85b481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c3fbc1_4f360acd",
+        "filename": "src/sandbox/code-pointer-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-06T10:00:54Z",
+      "side": 1,
+      "message": "nit: We often provide these as\n```\ntemplate \u003ctypename Callback\u003e\nvoid IterateActiveEntriesIn(Space* space, Callback callback) {\n  // iteration implementation in .h\n}\n```\n\nThis can avoid std::function creation and just work with the lambda. I\u0027d change this to stay consistent with other iteration methods but don\u0027t have a very strong opinion here.",
+      "range": {
+        "startLine": 175,
+        "startChar": 7,
+        "endLine": 175,
+        "endChar": 29
+      },
+      "revId": "592403f9f180cbe8f232704964bb71844e85b481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
