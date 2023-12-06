@@ -1514,11 +1514,18 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
         base->ExecuteMigrationObservers(dest, src, dst, size);
       }
     }
-    base::Optional<CodePageMemoryModificationScope> memory_modification_scope;
+
     if (dest == CODE_SPACE) {
-      memory_modification_scope.emplace(InstructionStream::cast(src));
+      Tagged<InstructionStream> istream = InstructionStream::cast(src);
+      WritableJitAllocation jit_allocation =
+          ThreadIsolation::LookupJitAllocation(
+              istream->address(), istream->Size(),
+              ThreadIsolation::JitAllocationType::kInstructionStream);
+      jit_allocation.WriteHeaderSlot<MapWord, HeapObject::kMapOffset>(
+          MapWord::FromForwardingAddress(istream, dst));
+    } else {
+      src->set_map_word_forwarded(dst, kRelaxedStore);
     }
-    src->set_map_word_forwarded(dst, kRelaxedStore);
   }
 
   EvacuateVisitorBase(Heap* heap, EvacuationAllocator* local_allocator,

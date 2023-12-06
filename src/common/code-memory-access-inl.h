@@ -74,12 +74,16 @@ WritableJumpTablePair::WritableJumpTablePair(Address jump_table_address,
 
 template <typename T, size_t offset>
 void WritableJitAllocation::WriteHeaderSlot(T value) {
-  // These asserts are no strict requirements, they just guard against
+  // This assert is no strict requirements, it just guards against
   // non-implemented functionality.
   static_assert(!is_taggable_v<T>);
-  static_assert(offset != HeapObject::kMapOffset);
 
-  WriteMaybeUnalignedValue<T>(address_ + offset, value);
+  if constexpr (offset == HeapObject::kMapOffset) {
+    TaggedField<T, offset>::Relaxed_Store_Map_Word(
+        HeapObject::FromAddress(address_), value);
+  } else {
+    WriteMaybeUnalignedValue<T>(address_ + offset, value);
+  }
 }
 
 template <typename T, size_t offset>
