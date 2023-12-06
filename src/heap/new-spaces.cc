@@ -940,11 +940,14 @@ bool PagedSpaceForNewSpace::ShouldReleaseEmptyPage() const {
 bool PagedSpaceForNewSpace::AddPageBeyondCapacity(int size_in_bytes,
                                                   AllocationOrigin origin) {
   DCHECK(heap()->sweeper()->IsSweepingDoneForSpace(NEW_SPACE));
-  // Allocate another page is `force_allocation_success_` is true,
+  // Allocate another page is
+  // `force_allocation_success_for_incremental_marking_` is true,
   // `UsableCapacity()` is below `TotalCapacity()` and allocating another page
   // won't exceed `TotalCapacity()`, or `ShouldOptimizeForLoadTime()` is true.
   should_exceed_target_capacity_ =
-      force_allocation_success_ || heap_->ShouldOptimizeForLoadTime();
+      (force_allocation_success_for_incremental_marking_ &&
+       !heap_->AllocationLimitOvershotByLargeMargin()) ||
+      heap_->ShouldOptimizeForLoadTime();
   if (should_exceed_target_capacity_ ||
       ((UsableCapacity() < TotalCapacity()) &&
        (TotalCapacity() - UsableCapacity() >= Page::kPageSize))) {
