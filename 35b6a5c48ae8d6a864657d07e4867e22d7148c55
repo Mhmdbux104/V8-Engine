@@ -34,6 +34,24 @@
       "parentUuid": "0c16fd39_60ff600b",
       "revId": "35b6a5c48ae8d6a864657d07e4867e22d7148c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83fe318_ae16b89c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-06T08:16:20Z",
+      "side": 1,
+      "message": "We don\u0027t test ia32 no-wasm on our side, so this can happen any time again. If you rely on this to work, please file a bug via https://crbug.com/v8/new and ask for a new CQ and/or CI bot for this configuration (similar to https://crbug.com/v8/14478 which requested an arm64 no-wasm bot).",
+      "parentUuid": "b5a23212_3a8052c1",
+      "revId": "35b6a5c48ae8d6a864657d07e4867e22d7148c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
