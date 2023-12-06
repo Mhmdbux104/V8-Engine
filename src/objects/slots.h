@@ -444,6 +444,22 @@ class IndirectPointerSlot
 #endif  // V8_ENABLE_SANDBOX
 };
 
+template <typename SlotT>
+class WriteProtectedSlot : SlotT {
+ public:
+  using TObject = typename SlotT::TObject;
+  using SlotT::kCanBeWeak;
+
+  explicit WriteProtectedSlot(Address ptr) : SlotT(ptr) {}
+
+  inline TObject Relaxed_Load() const { return SlotT::Relaxed_Load(); }
+  inline TObject Relaxed_Load(PtrComprCageBase cage_base) const {
+    return SlotT::Relaxed_Load(cage_base);
+  }
+
+  inline void Relaxed_Store(TObject value) const;
+};
+
 }  // namespace internal
 }  // namespace v8
 
