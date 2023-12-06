@@ -31,6 +31,8 @@ class Isolate;
 typedef uintptr_t Address;
 static constexpr Address kNullAddress = 0;
 
+typedef uint16_t float16;
+
 constexpr int KB = 1024;
 constexpr int MB = KB * 1024;
 constexpr int GB = MB * 1024;
