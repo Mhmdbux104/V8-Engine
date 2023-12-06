@@ -2304,9 +2304,10 @@ class TurboshaftAssemblerOpInterface
     }
     DCHECK(frame_state.valid());
     DCHECK(context.valid());
+    Callable callable = Builtins::CallableFor(isolate, Descriptor::kFunction);
     return CallBuiltinImpl<typename Descriptor::result_t>(
-        isolate, Descriptor::kFunction,
-        Descriptor::Create(isolate, Asm().output_graph().graph_zone()),
+        HeapConstant(callable.code()),
+        Descriptor::Create(Asm().output_graph().graph_zone()),
         Descriptor::kEffects, frame_state, context, args);
   }
   template <typename Descriptor>
@@ -2318,9 +2319,10 @@ class TurboshaftAssemblerOpInterface
       return OpIndex::Invalid();
     }
     DCHECK(context.valid());
+    Callable callable = Builtins::CallableFor(isolate, Descriptor::kFunction);
     return CallBuiltinImpl<typename Descriptor::result_t>(
-        isolate, Descriptor::kFunction,
-        Descriptor::Create(isolate, Asm().output_graph().graph_zone()),
+        HeapConstant(callable.code()),
+        Descriptor::Create(Asm().output_graph().graph_zone()),
         Descriptor::kEffects, {}, context, args);
   }
   template <typename Descriptor>
@@ -2332,9 +2334,10 @@ class TurboshaftAssemblerOpInterface
       return OpIndex::Invalid();
     }
     DCHECK(frame_state.valid());
+    Callable callable = Builtins::CallableFor(isolate, Descriptor::kFunction);
     return CallBuiltinImpl<typename Descriptor::result_t>(
-        isolate, Descriptor::kFunction,
-        Descriptor::Create(isolate, Asm().output_graph().graph_zone()),
+        HeapConstant(callable.code()),
+        Descriptor::Create(Asm().output_graph().graph_zone()),
         Descriptor::kEffects, frame_state, {}, args);
   }
   template <typename Descriptor>
@@ -2344,18 +2347,50 @@ class TurboshaftAssemblerOpInterface
     if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
       return OpIndex::Invalid();
     }
+    Callable callable = Builtins::CallableFor(isolate, Descriptor::kFunction);
     return CallBuiltinImpl<typename Descriptor::result_t>(
-        isolate, Descriptor::kFunction,
-        Descriptor::Create(isolate, Asm().output_graph().graph_zone()),
+        HeapConstant(callable.code()),
+        Descriptor::Create(Asm().output_graph().graph_zone()),
         Descriptor::kEffects, {}, {}, args);
   }
 
+#if V8_ENABLE_WEBASSEMBLY
+
+  template <typename Descriptor>
+  std::enable_if_t<!Descriptor::kNeedsContext, typename Descriptor::result_t>
+  WasmCallBuiltin(const typename Descriptor::arguments_t& args) {
+    static_assert(!Descriptor::kNeedsFrameState);
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return OpIndex::Invalid();
+    }
+    V<WordPtr> call_target =
+        RelocatableWasmBuiltinCallTarget(Descriptor::kFunction);
+    return CallBuiltinImpl<typename Descriptor::result_t>(
+        call_target, Descriptor::Create(Asm().output_graph().graph_zone()),
+        Descriptor::kEffects, {}, {}, args);
+  }
+
+  template <typename Descriptor>
+  std::enable_if_t<Descriptor::kNeedsContext, typename Descriptor::result_t>
+  WasmCallBuiltin(OpIndex context,
+                  const typename Descriptor::arguments_t& args) {
+    static_assert(!Descriptor::kNeedsFrameState);
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return OpIndex::Invalid();
+    }
+    V<WordPtr> call_target =
+        RelocatableWasmBuiltinCallTarget(Descriptor::kFunction);
+    return CallBuiltinImpl<typename Descriptor::result_t>(
+        call_target, Descriptor::Create(Asm().output_graph().graph_zone()),
+        Descriptor::kEffects, {}, context, args);
+  }
+
+#endif  // V8_ENABLE_WEBASSEMBLY
+
   template <typename Ret, typename Args>
-  Ret CallBuiltinImpl(Isolate* isolate, Builtin function,
-                      const TSCallDescriptor* desc, OpEffects effects,
-                      OpIndex frame_state, V<Context> context,
-                      const Args& args) {
-    Callable callable = Builtins::CallableFor(isolate, function);
+  Ret CallBuiltinImpl(OpIndex callee, const TSCallDescriptor* desc,
+                      OpEffects effects, OpIndex frame_state,
+                      V<Context> context, const Args& args) {
     // Convert arguments from `args` tuple into a `SmallVector<OpIndex>`.
     auto inputs = std::apply(
         [](auto&&... as) {
@@ -2366,11 +2401,9 @@ class TurboshaftAssemblerOpInterface
     if (context.valid()) inputs.push_back(context);
 
     if constexpr (std::is_same_v<Ret, void>) {
-      Call(HeapConstant(callable.code()), frame_state, base::VectorOf(inputs),
-           desc, effects);
+      Call(callee, frame_state, base::VectorOf(inputs), desc, effects);
     } else {
-      return Call(HeapConstant(callable.code()), frame_state,
-                  base::VectorOf(inputs), desc, effects);
+      return Call(callee, frame_state, base::VectorOf(inputs), desc, effects);
     }
   }
 
@@ -3283,6 +3316,7 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableSimd128Shuffle(left, right, shuffle);
   }
 
+#if 0
   OpIndex CallBuiltin(Builtin builtin, std::initializer_list<OpIndex> args,
                       Operator::Properties properties) {
     CallInterfaceDescriptor interface_descriptor =
@@ -3300,6 +3334,7 @@ class TurboshaftAssemblerOpInterface
     return Call(call_target, OpIndex::Invalid(), base::VectorOf(args),
                 ts_call_descriptor);
   }
+#endif
 
   V<WasmInstanceObject> WasmInstanceParameter() {
     return Parameter(wasm::kWasmInstanceParameterIndex,
