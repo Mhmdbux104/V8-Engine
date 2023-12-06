@@ -84,6 +84,24 @@
       "message": "has nothing to do with your CL, but this entry is strange. maybe a possible cleanup.",
       "revId": "6b33a5b73e00e76bcbd68966ad752429603b9c74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81948322_79788ae7",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-06T11:58:37Z",
+      "side": 1,
+      "message": "Yeah, there\u0027s a bit of a mess here. We never call these `CEntry` variants directly via `CSA::[Tail]CallBuiltin` helpers and a regular `CSA::CallRuntime` uses `CodeAssembler::CallRuntimeImpl` which builds its own descriptor using `Linkage::GetRuntimeCallDescriptor`.\nI guess that\u0027s why `CEntry2ArgvOnStack` descriptor wasn\u0027t added.",
+      "parentUuid": "8730f6d8_64faae3c",
+      "revId": "6b33a5b73e00e76bcbd68966ad752429603b9c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
