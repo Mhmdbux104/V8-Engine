@@ -21,15 +21,15 @@
 namespace v8 {
 namespace internal {
 
-template <class PAGE_TYPE>
-PageIteratorImpl<PAGE_TYPE>& PageIteratorImpl<PAGE_TYPE>::operator++() {
+template <class PageType>
+PageIteratorImpl<PageType>& PageIteratorImpl<PageType>::operator++() {
   p_ = p_->next_page();
   return *this;
 }
 
-template <class PAGE_TYPE>
-PageIteratorImpl<PAGE_TYPE> PageIteratorImpl<PAGE_TYPE>::operator++(int) {
-  PageIteratorImpl<PAGE_TYPE> tmp(*this);
+template <class PageType>
+PageIteratorImpl<PageType> PageIteratorImpl<PageType>::operator++(int) {
+  PageIteratorImpl<PageType> tmp(*this);
   operator++();
   return tmp;
 }
@@ -66,32 +66,48 @@ ConstPageRange::ConstPageRange(const Page* page)
 OldGenerationMemoryChunkIterator::OldGenerationMemoryChunkIterator(Heap* heap)
     : heap_(heap),
       state_(kOldSpaceState),
-      old_iterator_(heap->old_space()->begin()),
-      code_iterator_(heap->code_space()->begin()),
-      lo_iterator_(heap->lo_space()->begin()),
-      code_lo_iterator_(heap->code_lo_space()->begin()) {}
+      iterator_(heap->old_space()->begin()) {}
 
 MemoryChunk* OldGenerationMemoryChunkIterator::next() {
   switch (state_) {
     case kOldSpaceState: {
-      if (old_iterator_ != heap_->old_space()->end()) return *(old_iterator_++);
+      PageIterator& iterator = std::get<PageIterator>(iterator_);
+      if (iterator != heap_->old_space()->end()) return *(iterator++);
       state_ = kCodeState;
+      iterator_ = heap_->code_space()->begin();
       V8_FALLTHROUGH;
     }
     case kCodeState: {
-      if (code_iterator_ != heap_->code_space()->end())
-        return *(code_iterator_++);
+      PageIterator& iterator = std::get<PageIterator>(iterator_);
+      if (iterator != heap_->code_space()->end()) return *(iterator++);
       state_ = kLargeObjectState;
+      iterator_ = heap_->lo_space()->begin();
       V8_FALLTHROUGH;
     }
     case kLargeObjectState: {
-      if (lo_iterator_ != heap_->lo_space()->end()) return *(lo_iterator_++);
+      LargePageIterator& iterator = std::get<LargePageIterator>(iterator_);
+      if (iterator != heap_->lo_space()->end()) return *(iterator++);
       state_ = kCodeLargeObjectState;
+      iterator_ = heap_->code_lo_space()->begin();
       V8_FALLTHROUGH;
     }
     case kCodeLargeObjectState: {
-      if (code_lo_iterator_ != heap_->code_lo_space()->end())
-        return *(code_lo_iterator_++);
+      LargePageIterator& iterator = std::get<LargePageIterator>(iterator_);
+      if (iterator != heap_->code_lo_space()->end()) return *(iterator++);
+      state_ = kTrustedSpaceState;
+      iterator_ = heap_->trusted_space()->begin();
+      V8_FALLTHROUGH;
+    }
+    case kTrustedSpaceState: {
+      PageIterator& iterator = std::get<PageIterator>(iterator_);
+      if (iterator != heap_->trusted_space()->end()) return *(iterator++);
+      state_ = kTrustedLargeObjectSpaceState;
+      iterator_ = heap_->trusted_lo_space()->begin();
+      V8_FALLTHROUGH;
+    }
+    case kTrustedLargeObjectSpaceState: {
+      LargePageIterator& iterator = std::get<LargePageIterator>(iterator_);
+      if (iterator != heap_->trusted_lo_space()->end()) return *(iterator++);
       state_ = kFinishedState;
       V8_FALLTHROUGH;
     }
