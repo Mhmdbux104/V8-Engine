@@ -469,6 +469,7 @@ extern enum MessageTemplate {
   kFirstArgumentAsyncIteratorSymbolNonCallable,
   kIteratorResultNotAnObject,
   kFlattenPastSafeLength,
+  kAssignToANonWritableDataProperty,
   ...
 }
 
@@ -568,6 +569,7 @@ extern macro TheHoleConstant(): TheHole;
 extern macro PromiseHoleConstant(): PromiseHole;
 extern macro ToPrimitiveSymbolConstant(): PublicSymbol;
 extern macro ToStringStringConstant(): String;
+extern macro ToStringTagSymbolConstant(): Symbol;
 extern macro TrueConstant(): True;
 extern macro UndefinedConstant(): Undefined;
 extern macro ValueOfStringConstant(): String;
