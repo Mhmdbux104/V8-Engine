@@ -63,6 +63,30 @@
       },
       "revId": "573c6ac5e28437e7af828ad2c6603b17047a87ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e0e31f_afd36857",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-06T18:12:08Z",
+      "side": 1,
+      "message": "Yeah that\u0027s not great... :/\n\nmksnapshot could use the API where the SnapshotCreator owns the Isolate. This was a TODO I left behind recently. There\u0027s a little bit of refactoring needed. Would you be able to implement an approach relying on the `SnapshotCreator(const CreateParams\u0026)` API?",
+      "parentUuid": "da0116a8_54859429",
+      "range": {
+        "startLine": 876,
+        "startChar": 7,
+        "endLine": 876,
+        "endChar": 19
+      },
+      "revId": "573c6ac5e28437e7af828ad2c6603b17047a87ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
