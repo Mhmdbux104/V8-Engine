@@ -16,6 +16,86 @@
       "message": "PTAL, thanks",
       "revId": "89797614771536cc7da0c756f470ea6ff625618d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f1f61b_a0b0813a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-12-06T15:03:55Z",
+      "side": 1,
+      "message": "LGTM % comments :)",
+      "revId": "89797614771536cc7da0c756f470ea6ff625618d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ccd041_3af38c5f",
+        "filename": "src/compiler/turboshaft/csa-optimize-phase.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-12-06T15:03:55Z",
+      "side": 1,
+      "message": "I\u0027d put a MachineOptimizationReducer in this stack additionally, it might make BranchElimination a little bit better in the next phase.",
+      "revId": "89797614771536cc7da0c756f470ea6ff625618d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7cb1f3_62a2ce5d",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-12-06T15:03:55Z",
+      "side": 1,
+      "message": "Maybe put a LIKELY around this (which will slow down the builtin pipeline, but it will make the regular pipeline faster)",
+      "range": {
+        "startLine": 269,
+        "startChar": 8,
+        "endLine": 269,
+        "endChar": 35
+      },
+      "revId": "89797614771536cc7da0c756f470ea6ff625618d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f396409_6a91a287",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 7313,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-12-06T15:03:55Z",
+      "side": 1,
+      "message": "Maybe start with more conservative effects (.CanCallAnything might be too conservative, but maybe at least .CanReadMemory), so that we don\u0027t ship wrong code because we forget about this TODO.",
+      "range": {
+        "startLine": 7312,
+        "startChar": 2,
+        "endLine": 7313,
+        "endChar": 51
+      },
+      "revId": "89797614771536cc7da0c756f470ea6ff625618d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
