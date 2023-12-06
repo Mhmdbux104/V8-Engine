@@ -1127,6 +1127,12 @@ void HeapObject::set_map_after_allocation(Tagged<Map> value,
 #endif
 }
 
+template <typename WritablePage>
+void HeapObject::SetFillerMap(WritablePage& writable_page, Tagged<Map> value) {
+  writable_page.template WriteFillerSlot<Map, kMapOffset>(*this, value,
+                                                          kRelaxedStore);
+}
+
 DEF_ACQUIRE_GETTER(HeapObject, map, Tagged<Map>) {
   return map_word(cage_base, kAcquireLoad).ToMap();
 }
