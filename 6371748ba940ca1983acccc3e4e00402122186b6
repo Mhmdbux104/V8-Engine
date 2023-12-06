@@ -22,6 +22,30 @@
       },
       "revId": "6371748ba940ca1983acccc3e4e00402122186b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71863eb_942419be",
+        "filename": "test/unittests/heap/cppgc-js/embedder-roots-handler-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-06T16:34:53Z",
+      "side": 1,
+      "message": "We call this path from iterating nodes internally. We don\u0027t have a backref, which is why we fake a `TracedReference` that is not the original reference. \n\nIn retrospect this could have been done differently by passing the value (V8 object) instead of faking a ref.\n\n(We don\u0027t want to maintain a backref because it\u0027s unnecessary for the Blink use case.)",
+      "parentUuid": "35fd5520_b6cf8275",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "6371748ba940ca1983acccc3e4e00402122186b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
