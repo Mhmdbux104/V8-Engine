@@ -70,6 +70,24 @@
       "parentUuid": "66ac365b_b2fbf144",
       "revId": "a874f92014992fb2238180fef6248eea6678bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c1f2de_353d0a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-12-06T15:55:09Z",
+      "side": 1,
+      "message": "Noted, the actual offsets don\u0027t matter, this is just to provide a symbolic reference to the frame constants that these slots correspond to.\n\nWhat we call the central stack is the stack provided by the OS, by opposition with secondary wasm stacks allocated by V8 for JSPI-enabled code. In this sense, all platforms have it.\nThis change ensures that wasm switches to the central stack before calling a JS function. On platforms that don\u0027t support JSPI, and more generally for user code that does not use JSPI, the wasm-to-js wrapper would find that the `is_on_central_stack` flag is always true and would call the JS target from the current stack as usual.\nSo the short answer is yes, wasm should execute normally on platforms without ~a central stack~ secondary stacks. If it doesn\u0027t, then it\u0027s a bug.",
+      "parentUuid": "6734af6d_b7ceb20e",
+      "revId": "a874f92014992fb2238180fef6248eea6678bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
