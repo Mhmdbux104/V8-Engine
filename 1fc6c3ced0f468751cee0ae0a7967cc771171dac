@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7280aa_8183210a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-12-06T15:02:16Z",
+      "side": 1,
+      "message": "PTAL.\nThe included regression test covers issue (1); issue (2) is covered by the currently-red try jobs on crrev.com/c/5084016.",
+      "revId": "1fc6c3ced0f468751cee0ae0a7967cc771171dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
