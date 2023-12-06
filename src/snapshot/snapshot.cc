@@ -873,6 +873,13 @@ SnapshotCreatorImpl::SnapshotCreatorImpl(
   DCHECK_NOT_NULL(isolate_);
 
   isolate_->set_array_buffer_allocator(array_buffer_allocator_.get());
+  if (!owns_isolate) {
+    std::shared_ptr<v8::ArrayBuffer::Allocator> array_buffer_allocator_shared(
+        array_buffer_allocator_.release());
+    isolate_->set_array_buffer_allocator_shared(
+        std::move(array_buffer_allocator_shared));
+  }
+
   isolate_->set_api_external_references(api_external_references);
 
   InitInternal(existing_blob ? existing_blob : Snapshot::DefaultSnapshotBlob());
