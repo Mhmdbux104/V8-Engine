@@ -16,6 +16,69 @@
       "message": "PTAL.\nThe included regression test covers issue (1); issue (2) is covered by the currently-red try jobs on crrev.com/c/5084016.",
       "revId": "1fc6c3ced0f468751cee0ae0a7967cc771171dac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27437ef_31dff13f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-06T15:33:50Z",
+      "side": 1,
+      "message": "Nice! LGTM with one nit. (feel free to land without addressing it if thinking different about it 😊)",
+      "revId": "1fc6c3ced0f468751cee0ae0a7967cc771171dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803d9a23_bf27219b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-06T15:33:50Z",
+      "side": 1,
+      "message": "Nit: I think this should be `push_back`. (Also below)\nI don\u0027t like using `emplace_back` if the emplace then calls the copy or the move constructor as that\u0027s what `push_back` does.",
+      "range": {
+        "startLine": 1835,
+        "startChar": 35,
+        "endLine": 1835,
+        "endChar": 47
+      },
+      "revId": "1fc6c3ced0f468751cee0ae0a7967cc771171dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "664f2096_27916134",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-06T15:33:50Z",
+      "side": 1,
+      "message": "I think it\u0027d be nice to refactor the `CallRef` in the not too distant future. There are lots of different things happening here and it\u0027s getting quite difficult to understand what\u0027s going on.",
+      "range": {
+        "startLine": 1866,
+        "startChar": 6,
+        "endLine": 1866,
+        "endChar": 7
+      },
+      "revId": "1fc6c3ced0f468751cee0ae0a7967cc771171dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
