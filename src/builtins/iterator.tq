@@ -200,4 +200,75 @@ transitioning javascript builtin IteratorConstructor(
   const map = GetDerivedMap(target, UnsafeCast<JSReceiver>(newTarget));
   return AllocateFastOrSlowJSObjectFromMap(map);
 }
+
+// https://tc39.es/proposal-iterator-helpers/#sec-SetterThatIgnoresPrototypeProperties
+transitioning builtin SetterThatIgnoresPrototypeProperties(
+    implicit context: Context)(receiver: JSReceiver, home: JSObject,
+    key: JSAny, value: JSAny): JSAny {
+  // 1. Let O be ? RequireObjectCoercible(this).
+  const receiverObj =
+      RequireObjectCoercible(receiver, 'SetterThatIgnoresPrototypeProperties');
+
+  // 2. If O is home, then
+  // a. NOTE: Throwing here emulates assignment to a non-writable data property
+  // on the home object in strict mode code. b. Throw a TypeError exception.
+  if (receiverObj == home) {
+    ThrowTypeError(MessageTemplate::kAssignToANonWritableDataProperty);
+  }
+
+  // 3. Let desc be ? O.[[GetOwnProperty]](p).
+  const desc = GetProperty(receiverObj, key);
+
+  // 4. If desc is undefined, then
+  if (desc == Undefined) {
+    // a. Perform ? CreateDataPropertyOrThrow(O, p, v).
+    FastCreateDataProperty(receiver, key, value);
+  } else {
+    // 5. Else,
+    // a. Perform ? Set(O, p, v, true).
+    SetProperty(receiver, key, value);
+  }
+  // 6. Return unused.
+  return Undefined;
+}
+
+// https://tc39.es/proposal-iterator-helpers/#sec-get-iteratorprototype-@@tostringtag
+transitioning javascript builtin IteratorToStringTagGet(
+    js-implicit context: NativeContext)(): JSAny {
+  // 1. Return "Iterator".
+  return IteratorStringConstant();
+}
+
+// https://tc39.es/proposal-iterator-helpers/#sec-set-iteratorprototype-@@tostringtag
+transitioning javascript builtin IteratorToStringTagSet(
+    js-implicit context: NativeContext, receiver: JSAny)(value: JSAny): JSAny {
+  // 1. Perform ? SetterThatIgnoresPrototypeProperties(this value,
+  // %Iterator.prototype%, %Symbol.toStringTag%, v).
+  const receiverObj = Cast<JSReceiver>(receiver) otherwise unreachable;
+  SetterThatIgnoresPrototypeProperties(
+      receiverObj, GetIteratorPrototype(), ToStringTagSymbolConstant(), value);
+
+  // 2. Return undefined.
+  return Undefined;
+}
+
+// https://tc39.es/proposal-iterator-helpers/#sec-get-iteratorprototype-constructor
+transitioning javascript builtin IteratorConstructorGet(
+    js-implicit context: NativeContext)(): JSAny {
+  // 1. Return %Iterator%.
+  return GetIteratorFunction();
+}
+
+// https://tc39.es/proposal-iterator-helpers/#sec-set-iteratorprototype-constructor
+transitioning javascript builtin IteratorConstructorSet(
+    js-implicit context: NativeContext, receiver: JSAny)(value: JSAny): JSAny {
+  // 1. Perform ? SetterThatIgnoresPrototypeProperties(this value,
+  // %Iterator.prototype%, "constructor", v).
+  const receiverObj = Cast<JSReceiver>(receiver) otherwise unreachable;
+  SetterThatIgnoresPrototypeProperties(
+      receiverObj, GetIteratorPrototype(), ConstructorStringConstant(), value);
+
+  // 2. Return undefined.
+  return Undefined;
+}
 }  // namespace iterator

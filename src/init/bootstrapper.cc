@@ -5366,10 +5366,20 @@ void Genesis::InitializeGlobal_harmony_iterator_helpers() {
   // https://tc39.es/proposal-iterator-helpers/#sec-iteratorprototype-@@tostringtag
   // We cannot use `InstallToStringTag` because this toStringTag, unlike other
   // toStringTag values, is writable.
-  JSObject::AddProperty(isolate(), iterator_prototype,
-                        isolate()->factory()->to_string_tag_symbol(),
-                        isolate()->factory()->InternalizeUtf8String("Iterator"),
-                        static_cast<PropertyAttributes>(DONT_ENUM));
+  // JSObject::AddProperty(isolate(), iterator_prototype,
+  //                       isolate()->factory()->to_string_tag_symbol(),
+  //                       isolate()->factory()->InternalizeUtf8String("Iterator"),
+  //                       static_cast<PropertyAttributes>(DONT_ENUM));
+
+  // https://github.com/tc39/proposal-iterator-helpers/pull/287
+  SimpleInstallGetterSetter(isolate(), iterator_prototype,
+                            isolate()->factory()->to_string_tag_symbol(),
+                            Builtin::kIteratorToStringTagGet,
+                            Builtin::kIteratorToStringTagSet);
+
+  SimpleInstallGetterSetter(
+      isolate(), iterator_prototype, isolate()->factory()->constructor_string(),
+      Builtin::kIteratorConstructorGet, Builtin::kIteratorConstructorSet);
 
   // --- Helper maps
 #define INSTALL_ITERATOR_HELPER(lowercase_name, Capitalized_name,              \
