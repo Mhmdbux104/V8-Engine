@@ -52,6 +52,24 @@
       "parentUuid": "f22e390a_166c044d",
       "revId": "a874f92014992fb2238180fef6248eea6678bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6734af6d_b7ceb20e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-12-06T14:25:24Z",
+      "side": 1,
+      "message": "no problem, here is the port: https://crrev.com/c/5095033 , please note the difference on ppc code-gen when doing the static_assert which I\u0027m assuming is due to the constant pool being present relative to the frame pointer.\n\nI also wanted to ask, once central stack is enabled on supported platforms will wasm still execute normally on platforms without a central stack?\n\nWe are in the process of porting the central stack but there are issues with JsToWasmWrapper which we need to fix first.\n\nI\u0027m going to abandon this CL.",
+      "parentUuid": "66ac365b_b2fbf144",
+      "revId": "a874f92014992fb2238180fef6248eea6678bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
