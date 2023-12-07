@@ -19,14 +19,15 @@ struct BuiltinCallDescriptor {
  private:
   template <typename Derived>
   struct Descriptor {
-    static const TSCallDescriptor* Create(Isolate* isolate, Zone* zone) {
-      Callable callable = Builtins::CallableFor(isolate, Derived::kFunction);
+    static const TSCallDescriptor* Create(StubCallMode call_mode, Zone* zone) {
+      CallInterfaceDescriptor interface_descriptor =
+          Builtins::CallInterfaceDescriptorFor(Derived::kFunction);
       auto descriptor = Linkage::GetStubCallDescriptor(
-          zone, callable.descriptor(),
-          callable.descriptor().GetStackParameterCount(),
+          zone, interface_descriptor,
+          interface_descriptor.GetStackParameterCount(),
           Derived::kNeedsFrameState ? CallDescriptor::kNeedsFrameState
                                     : CallDescriptor::kNoFlags,
-          Derived::kProperties);
+          Derived::kProperties, call_mode);
 #ifdef DEBUG
       Derived::Verify(descriptor);
 #endif  // DEBUG
@@ -408,6 +409,33 @@ struct BuiltinCallDescriptor {
     static constexpr Operator::Properties kProperties =
         Operator::kNoDeopt | Operator::kNoThrow;
   };
+
+#ifdef V8_ENABLE_WEBASSEMBLY
+
+  struct WasmStringAsWtf16 : public Descriptor<WasmStringAsWtf16> {
+    static constexpr auto kFunction = Builtin::kWasmStringAsWtf16;
+    using arguments_t = std::tuple<V<String>>;
+    using result_t = V<String>;
+
+    static constexpr bool kNeedsFrameState = false;
+    static constexpr bool kNeedsContext = false;
+    static constexpr Operator::Properties kProperties = Operator::kPure;
+    static constexpr OpEffects kEffects =
+        base_effects.CanReadMemory().CanAllocateWithoutIdentity();
+  };
+
+  struct WasmRefFunc : public Descriptor<WasmRefFunc> {
+    static constexpr auto kFunction = Builtin::kWasmRefFunc;
+    using arguments_t = std::tuple<V<Word32>>;
+    using result_t = V<WasmInternalFunction>;
+
+    static constexpr bool kNeedsFrameState = false;
+    static constexpr bool kNeedsContext = false;
+    static constexpr Operator::Properties kProperties = Operator::kNoThrow;
+    // TODO(nicohartmann@): Use more precise effects.
+    static constexpr OpEffects kEffects = OpEffects().CanCallAnything();
+  };
+#endif  // V8_ENABLE_WEBASSEMBLY
 };
 
 }  // namespace v8::internal::compiler::turboshaft
