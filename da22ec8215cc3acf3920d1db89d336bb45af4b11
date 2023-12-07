@@ -33,6 +33,24 @@
       "message": "What about `BranchDelaySlot bd`?",
       "revId": "da22ec8215cc3acf3920d1db89d336bb45af4b11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532664be_bd5bb849",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5276,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2023-12-07T09:44:41Z",
+      "side": 1,
+      "message": "Thanks for your review.\n\nIt seems `bd` is only used with default value as `PROTECT`, just like `TailCallBuiltin`\u0027s default option.\nI think it doesn\u0027t worth to add branch delay slot support in `TailCallBuiltin`, so I updated the CL and just remove the argument of `JumpToExternalReference` now.",
+      "parentUuid": "54d71595_175a382d",
+      "revId": "da22ec8215cc3acf3920d1db89d336bb45af4b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
