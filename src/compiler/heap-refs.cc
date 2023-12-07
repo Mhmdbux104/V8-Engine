@@ -1668,6 +1668,20 @@ SharedFunctionInfo::Inlineability SharedFunctionInfoRef::GetInlineability(
              : object()->GetInlineability(broker->local_isolate());
 }
 
+#ifdef V8_LEAPTIERING
+bool FeedbackCellRef::has_dispatch_cell(JSHeapBroker* broker) const {
+  DCHECK(data_->should_access_heap());
+  return object()->has_dispatch_cell();
+}
+
+OptionalCodeRef FeedbackCellRef::dispatch_cell(JSHeapBroker* broker) const {
+  DCHECK(data_->should_access_heap());
+  if (!object()->has_dispatch_cell()) return {};
+  return MakeRefAssumeMemoryFence(
+      broker, object()->dispatch_cell(broker->local_isolate(), kAcquireLoad));
+}
+#endif
+
 ObjectRef FeedbackCellRef::value(JSHeapBroker* broker) const {
   DCHECK(data_->should_access_heap());
   return MakeRefAssumeMemoryFence(broker, object()->value(kAcquireLoad));
@@ -2266,6 +2280,11 @@ BIMODAL_ACCESSOR(JSFunction, SharedFunctionInfo, shared)
 
 OptionalCodeRef JSFunctionRef::code(JSHeapBroker* broker) const {
   return TryMakeRef(broker, object()->code(broker->isolate()));
+}
+
+OptionalCodeRef JSFunctionRef::dispatch_cell(JSHeapBroker* broker) const {
+  if (!object()->has_dispatch_cell(broker->isolate())) return {};
+  return TryMakeRef(broker, object()->dispatch_cell(broker->isolate()));
 }
 
 NativeContextRef JSFunctionRef::native_context(JSHeapBroker* broker) const {

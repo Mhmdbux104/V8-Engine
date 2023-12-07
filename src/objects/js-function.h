@@ -17,6 +17,7 @@ namespace internal {
 
 class AbstractCode;
 class ClosureFeedbackCellArray;
+enum class Builtin;
 
 #include "torque-generated/src/objects/js-function-tq.inc"
 
@@ -124,12 +125,32 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // are fully initialized.
   DECL_CODE_POINTER_ACCESSORS(code)
 
+  inline void set_code_unchecked(Tagged<Code> value, ReleaseStoreTag tag,
+                                 WriteBarrierMode mode);
+
+  void UpdateCode(Isolate* isolate, Tagged<Code> target);
+
   // Returns the raw content of the Code field. When reading from a background
   // thread, the code field may still be uninitialized, in which case the field
   // contains Smi::zero().
   inline Tagged<Object> raw_code(IsolateForSandbox isolate) const;
   inline Tagged<Object> raw_code(IsolateForSandbox isolate,
                                  AcquireLoadTag) const;
+
+#ifdef V8_LEAPTIERING
+  static inline bool is_valid_raw_code_target(Tagged<Code> target);
+  static inline bool is_trap_builtin(Builtin id);
+
+  inline bool has_dispatch_cell(IsolateForSandbox) const;
+  inline Tagged<Code> dispatch_cell(IsolateForSandbox) const;
+
+  inline CodeKind GetActiveTierCodeKind() const;
+
+  static inline void UpdateActiveTier(Tagged<JSFunction> function,
+                                      Tagged<Code> target);
+  inline void InstallTrap(Builtin builtin);
+  inline void ResetTrap();
+#endif
 
   // Returns the address of the function code's instruction start.
   inline Address instruction_start(IsolateForSandbox isolate) const;

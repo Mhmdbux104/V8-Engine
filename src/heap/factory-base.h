@@ -75,6 +75,7 @@ struct NewCodeOptions {
   CodeKind kind;
   Builtin builtin;
   bool is_turbofanned;
+  bool is_context_specialized;
   int stack_slots;
   int instruction_size;
   int metadata_size;
@@ -85,6 +86,7 @@ struct NewCodeOptions {
   int code_comments_offset;
   int32_t unwinding_info_offset;
   Handle<HeapObject> bytecode_or_deoptimization_data;
+  Handle<Code> dispatch_cell;
   Handle<ByteArray> bytecode_offsets_or_source_position_table;
   // Either instruction_stream is set and instruction_start is kNullAddress, or
   // instruction_stream is empty and instruction_start a valid target.

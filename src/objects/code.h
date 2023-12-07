@@ -100,7 +100,7 @@ class Code : public ExposedTrustedObject {
                                      Tagged<InstructionStream> istream);
 
   inline void initialize_flags(CodeKind kind, bool is_turbofanned,
-                               int stack_slots);
+                               bool is_context_specialized, int stack_slots);
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
@@ -111,7 +111,7 @@ class Code : public ExposedTrustedObject {
   void FlushICache() const;
 
   DECL_PRIMITIVE_ACCESSORS(can_have_weak_objects, bool)
-  DECL_PRIMITIVE_ACCESSORS(marked_for_deoptimization, bool)
+  DECL_PRIMITIVE_GETTER(marked_for_deoptimization, bool)
 
   DECL_PRIMITIVE_ACCESSORS(metadata_size, int)
   // [handler_table_offset]: The offset where the exception handler table
@@ -122,6 +122,15 @@ class Code : public ExposedTrustedObject {
   // [deoptimization_data]: Array containing data for deopt for non-baseline
   // code.
   DECL_ACCESSORS(deoptimization_data, Tagged<FixedArray>)
+#ifdef V8_LEAPTIERING
+  // [active_tier_or_dispatch_cell]:
+  // * Optimized code: contains the tiering cell that points to this code.
+  // * Dispatch cells: contains current tier while actual jump target is used
+  //                   for trapping the function.
+  DECL_ACCESSORS(active_tier_or_dispatch_cell, Tagged<Code>)
+  inline void clear_active_tier_or_dispatch_cell();
+  inline bool active_tier_or_dispatch_cell_empty() const;
+#endif
   // [bytecode_or_interpreter_data]: BytecodeArray or InterpreterData for
   // baseline code.
   // As BytecodeArrays are located in trusted space, but Code objects are not
@@ -185,6 +194,8 @@ class Code : public ExposedTrustedObject {
   // TurboFan optimizing compiler.
   inline bool is_turbofanned() const;
 
+  inline bool is_context_specialized() const;
+
   // [uses_safepoint_table]: Whether this InstructionStream object uses
   // safepoint tables (note the table may still be empty, see
   // has_safepoint_table).
@@ -238,6 +249,14 @@ class Code : public ExposedTrustedObject {
   // object graph, but is incomplete. Take it as a lower bound for the memory
   // associated with this Code object.
   inline int SizeIncludingMetadata() const;
+
+#ifdef V8_LEAPTIERING
+  inline Tagged<Code> GetDispatchCellActiveTier(Isolate* isolate) const;
+  Tagged<Code> GetDispatchCellTargetFromInstructions(Isolate* isolate) const;
+  CodeKind GetDispatchCellActiveTierCodeKind(Isolate* isolate) const;
+  void PatchDispatchCellTargetInstruction(Tagged<Code> target);
+  void UpdateDispatchCellActiveTier(Tagged<Code> target);
+#endif  // V8_LEAPTIERING
 
   // The following functions include support for short builtin calls:
   //
@@ -330,6 +349,8 @@ class Code : public ExposedTrustedObject {
   V(kDeoptimizationDataOrInterpreterDataOffset, kTaggedSize)                  \
   V(kPositionTableOffset, kTaggedSize)                                        \
   V(kWrapperOffset, kTaggedSize)                                              \
+  /* TODO(olivf): This could probably be unified with the above wrapper */    \
+  V(kActiveTierOrDispatchCell, V8_LEAPTIERING_BOOL ? kTaggedSize : 0)         \
   V(kEndOfStrongFieldsWithMainCageBaseOffset, 0)                              \
   /* The InstructionStream field is special: it uses code_cage_base. */       \
   V(kInstructionStreamOffset, kTaggedSize)                                    \
@@ -378,8 +399,9 @@ class Code : public ExposedTrustedObject {
 #define FLAGS_BIT_FIELDS(V, _)                \
   V(KindField, CodeKind, 4, _)                \
   V(IsTurbofannedField, bool, 1, _)           \
+  V(IsContextSpecializedField, bool, 1, _)    \
   /* Steal bits from here if needed: */       \
-  V(StackSlotsField, int, 24, _)              \
+  V(StackSlotsField, int, 23, _)              \
   V(MarkedForDeoptimizationField, bool, 1, _) \
   V(EmbeddedObjectsClearedField, bool, 1, _)  \
   V(CanHaveWeakObjectsField, bool, 1, _)
@@ -401,6 +423,8 @@ class Code : public ExposedTrustedObject {
 
  private:
   inline void set_instruction_start(IsolateForSandbox isolate, Address value);
+
+  DECL_PRIMITIVE_SETTER(marked_for_deoptimization, bool)
 
   // TODO(jgruber): These field names are incomplete, we've squashed in more
   // overloaded contents in the meantime. Update the field names.

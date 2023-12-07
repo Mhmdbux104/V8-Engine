@@ -18,6 +18,10 @@ void EvacuationVerifier::VerifyHeapObjectImpl(Tagged<HeapObject> heap_object) {
   if (!ShouldVerifyObject(heap_object)) return;
   CHECK_IMPLIES(Heap::InYoungGeneration(heap_object),
                 Heap::InToPage(heap_object));
+  if (MarkCompactCollector::IsOnEvacuationCandidate(heap_object)) {
+    std::cerr << heap_object.address() << "\n";
+    heap_object->HeapObjectShortPrint(std::cerr);
+  }
   CHECK(!MarkCompactCollector::IsOnEvacuationCandidate(heap_object));
 }
 

@@ -426,6 +426,9 @@ declare_args() {
   # Whether custom embedder snapshots may extend (= allocate new objects in)
   # ReadOnlySpace.
   v8_enable_extensible_ro_snapshot = true
+
+  # The final frontier. Tiering through centralized dispatch.
+  v8_enable_leaptiering = ""
 }
 
 # Derived defaults.
@@ -522,6 +525,10 @@ assert(v8_enable_turbofan || !v8_enable_maglev,
 assert(!v8_jitless || (!v8_enable_sparkplug && !v8_enable_maglev &&
                            !v8_enable_turbofan && !v8_enable_webassembly),
        "Sparkplug, Maglev, Turbofan and Wasm are not available in jitless mode")
+
+if (v8_enable_leaptiering == "") {
+  v8_enable_leaptiering = v8_current_cpu == "x64" && !v8_jitless
+}
 
 if (v8_enable_single_generation == "") {
   v8_enable_single_generation = v8_disable_write_barriers
@@ -1244,6 +1251,9 @@ config("features") {
   }
   if (v8_enable_local_off_stack_check) {
     defines += [ "V8_ENABLE_LOCAL_OFF_STACK_CHECK" ]
+  }
+  if (v8_enable_leaptiering) {
+    defines += [ "V8_LEAPTIERING" ]
   }
 }
 
