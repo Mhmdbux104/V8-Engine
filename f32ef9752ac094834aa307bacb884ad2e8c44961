@@ -33,6 +33,46 @@
       "message": "Nice, thanks!",
       "revId": "f32ef9752ac094834aa307bacb884ad2e8c44961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f5aa738_e59955c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-07T08:37:32Z",
+      "side": 1,
+      "message": "Thanks! lgtm",
+      "revId": "f32ef9752ac094834aa307bacb884ad2e8c44961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199e6297_b87117ab",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-07T08:37:32Z",
+      "side": 1,
+      "message": "nit: While you\u0027re here, can you make these names more uniform?\nWe\u0027ve got `kOld*Space*State` along side `kLargeObjectState`. I think either all should end in `SpaceState` or none. We can probably also drop the `State` from the end since it\u0027s implied by the name of the enum.",
+      "range": {
+        "startLine": 567,
+        "startChar": 4,
+        "endLine": 567,
+        "endChar": 18
+      },
+      "revId": "f32ef9752ac094834aa307bacb884ad2e8c44961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
