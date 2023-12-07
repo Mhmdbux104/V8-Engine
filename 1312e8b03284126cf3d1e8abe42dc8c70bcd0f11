@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed686cd_2ab89e5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-07T18:52:35Z",
+      "side": 1,
+      "message": "thanks, looks good (with one comment) -- thanks for the fix!",
+      "revId": "1312e8b03284126cf3d1e8abe42dc8c70bcd0f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656b035e_e4df4483",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-07T18:52:35Z",
+      "side": 1,
+      "message": "you don\u0027t need this anymore, you\u0027ve already checked it.",
+      "range": {
+        "startLine": 398,
+        "startChar": 17,
+        "endLine": 398,
+        "endChar": 42
+      },
+      "revId": "1312e8b03284126cf3d1e8abe42dc8c70bcd0f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
