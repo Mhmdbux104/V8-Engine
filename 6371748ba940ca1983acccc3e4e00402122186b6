@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffba44f9_0ce10ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-07T09:59:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6371748ba940ca1983acccc3e4e00402122186b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac1fb50_fccad1eb",
+        "filename": "include/v8-embedder-heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-07T09:59:33Z",
+      "side": 1,
+      "message": "I think the \"so we cannot check equality against `\u0026handle`\" from the unittests would be useful here as well.",
+      "range": {
+        "startLine": 45,
+        "startChar": 31,
+        "endLine": 45,
+        "endChar": 80
+      },
+      "revId": "6371748ba940ca1983acccc3e4e00402122186b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35fd5520_b6cf8275",
@@ -38,6 +78,30 @@
       "side": 1,
       "message": "We call this path from iterating nodes internally. We don\u0027t have a backref, which is why we fake a `TracedReference` that is not the original reference. \n\nIn retrospect this could have been done differently by passing the value (V8 object) instead of faking a ref.\n\n(We don\u0027t want to maintain a backref because it\u0027s unnecessary for the Blink use case.)",
       "parentUuid": "35fd5520_b6cf8275",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "6371748ba940ca1983acccc3e4e00402122186b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16c17e4_81be7ee4",
+        "filename": "test/unittests/heap/cppgc-js/embedder-roots-handler-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-07T09:59:33Z",
+      "side": 1,
+      "message": "Ack, thanks.\nSince we\u0027re hoping to deprecate `IsRoot`, I guess it\u0027s not worth revising such that we don\u0027t need to fake a ref.",
+      "parentUuid": "f71863eb_942419be",
       "range": {
         "startLine": 43,
         "startChar": 30,
