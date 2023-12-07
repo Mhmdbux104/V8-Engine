@@ -16,6 +16,23 @@
       "message": "Thanks! :)",
       "revId": "f968d920d1da767a26df56aa40f5e2d8ee944892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db956c62_38274f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-12-07T07:33:24Z",
+      "side": 1,
+      "message": "Clemens, PTAL :) (I wrote the code but I\u0027m not owner of src/zone)",
+      "revId": "f968d920d1da767a26df56aa40f5e2d8ee944892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
