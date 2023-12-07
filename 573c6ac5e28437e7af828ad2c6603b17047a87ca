@@ -111,6 +111,30 @@
       },
       "revId": "573c6ac5e28437e7af828ad2c6603b17047a87ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6564b5e1_747404cb",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-07T11:19:41Z",
+      "side": 1,
+      "message": "I am not sure I can follow. The Isolate is currently owned by mksnapshot here [1]. this could be rewritten so that a SnapshotCreator is initialized in this block (owning the Isolate). The other calls in the block would then require refactoring a bit.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/snapshot/mksnapshot.cc;l\u003d268?q\u003dmksnapshot.cc\u0026ss\u003dchromium",
+      "parentUuid": "9594f00f_da73e17e",
+      "range": {
+        "startLine": 876,
+        "startChar": 7,
+        "endLine": 876,
+        "endChar": 19
+      },
+      "revId": "573c6ac5e28437e7af828ad2c6603b17047a87ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
