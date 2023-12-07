@@ -87,7 +87,8 @@ CodeGenerator::CodeGenerator(Zone* codegen_zone, Frame* frame, Linkage* linkage,
       result_(kSuccess),
       block_starts_(codegen_zone),
       instr_starts_(codegen_zone),
-      debug_name_(debug_name) {
+      debug_name_(debug_name),
+      inst_macro_fusion_scope_(nullptr) {
   for (int i = 0; i < instructions->InstructionBlockCount(); ++i) {
     new (&labels_[i]) Label;
   }
@@ -750,6 +751,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleInstruction(
     instr_starts_[instruction_index].arch_instr_pc_offset = masm()->pc_offset();
   }
   // Assemble architecture-specific code for the instruction.
+  InstMacroFusionScope scope(this);
   CodeGenResult result = AssembleArchInstruction(instr);
   if (result != kSuccess) return result;
 
