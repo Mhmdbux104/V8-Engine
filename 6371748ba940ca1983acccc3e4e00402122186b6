@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50699ceb_a3c6151c",
+        "filename": "include/v8-embedder-heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-07T10:33:50Z",
+      "side": 1,
+      "message": "That\u0027s our API file and has nothing to do with the unittests. I think what we have here is fine. It\u0027s a different handle and the embedder should figure out what to do with it.",
+      "parentUuid": "6ac1fb50_fccad1eb",
+      "range": {
+        "startLine": 45,
+        "startChar": 31,
+        "endLine": 45,
+        "endChar": 80
+      },
+      "revId": "6371748ba940ca1983acccc3e4e00402122186b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35fd5520_b6cf8275",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Ack, thanks.\nSince we\u0027re hoping to deprecate `IsRoot`, I guess it\u0027s not worth revising such that we don\u0027t need to fake a ref.",
       "parentUuid": "f71863eb_942419be",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "6371748ba940ca1983acccc3e4e00402122186b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15645bb4_445809c0",
+        "filename": "test/unittests/heap/cppgc-js/embedder-roots-handler-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-07T10:33:50Z",
+      "side": 1,
+      "message": "Even if we would keep it, I don\u0027t think it\u0027s worth reworking this.",
+      "parentUuid": "f16c17e4_81be7ee4",
       "range": {
         "startLine": 43,
         "startChar": 30,
