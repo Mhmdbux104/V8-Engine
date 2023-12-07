@@ -225,6 +225,17 @@ RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_InitializeDisposeMethodList) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  Handle<FixedArray> methods =
+      isolate->factory()->NewFixedArray(0, AllocationType::kYoung);
+  ;
+
+  return methods;
+}
+
 namespace {
 
 Tagged<Object> DeclareEvalHelper(Isolate* isolate, Handle<String> name,
