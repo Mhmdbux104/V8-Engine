@@ -16,6 +16,23 @@
       "message": "@nicohartmann@chromium.org: See the updated commit message, I needed to exclude the mjsunit test again. This invalidated your +1.",
       "revId": "2bff77a41318c037b0fd2437aad88c3553801dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f131a6_018a61b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-07T09:22:56Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "2bff77a41318c037b0fd2437aad88c3553801dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
