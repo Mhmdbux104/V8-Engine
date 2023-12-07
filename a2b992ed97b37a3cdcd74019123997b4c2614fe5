@@ -51,6 +51,240 @@
       "parentUuid": "2e8fc662_5f4f1339",
       "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fd8f27_671f8ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "I added some suggestions about generalizing the code in the `BaseCollectionsAssembler` by moving the Collection-dependent code into virtual functions.\nThat way we\u0027ll be half way ready for applying the same optimization for `Map` collection.",
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494eb32e_22f5cce2",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "While you are here, please change this to `NativeContext`.",
+      "range": {
+        "startLine": 48,
+        "startChar": 51,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681504d8_3b9ebc60",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "Let\u0027s generalize this function: `0`.",
+      "range": {
+        "startLine": 52,
+        "startChar": 27,
+        "endLine": 52,
+        "endChar": 59
+      },
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0c7489_22eeca74",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "`HeapObject, entries_table, UndefinedValue()`.",
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45552fc9_b7282d6a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "Let\u0027s combine this check with the `if_fast_block` below (see the next comment).",
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fec12a_b37b1dae",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "Let\u0027s use `0` as in the old `EstimatedInitialSize` implementation.",
+      "range": {
+        "startLine": 67,
+        "startChar": 44,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde25907_f74c2be3",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "`kFastCollection`",
+      "range": {
+        "startLine": 73,
+        "startChar": 31,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d6ff45_0bee8579",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "Please wrap these lines into\n```\nstruct FastCollectionEntries {\n  TNode\u003cHeapObject\u003e entries_table;\n  TNode\u003cIntPtrT\u003e number_of_elements;\n};\nvirtual FastCollectionEntries GetEntriesIfFastCollectionOrIterable(\n  Variant variant, TNode\u003cObject\u003e initial_entries, \n  TNode\u003cNativeContext\u003e native_context, Label* if_not_fast_collection);\n```\nThis function should check if the fast case is applicable for given `variant` and it so it should unwrap the entries table and load the number of elements.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 58
+      },
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1624b492_f1cd36f3",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "Please wrap this function to\n```\nvirtual void AddConstructorEntriesFromFastCollection(\n  Variant variant, TNode\u003cHeapObject\u003e collection, \n  TNode\u003cHeapObject\u003e source_table);\n```",
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27924009_a8bdb64c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "These two context parameters are not necessary.",
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b426d8_e7ee5f80",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "Please pass this callback function from outside to make the `AddNewToOrderedHashTable` implementation generic (similar to `AddToOrderedHashTable`) so that we can reuse it for `Map` collection.\nAnd add an `AddNewToOrderedHashSet` function which calls `AddNewToOrderedHashTable`.",
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3e1659_50620fe5",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T12:49:59Z",
+      "side": 1,
+      "message": "These functions should rather be a virtual ones in the `BaseCollectionsAssembler`, the same way we did it for `AllocateTable()`:\n```\n  virtual TNode\u003cHeapObject\u003e AllocateTable(\n      Variant variant, TNode\u003cIntPtrT\u003e at_least_space_for) \u003d 0;\n```",
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
