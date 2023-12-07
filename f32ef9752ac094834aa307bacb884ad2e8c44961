@@ -73,6 +73,30 @@
       },
       "revId": "f32ef9752ac094834aa307bacb884ad2e8c44961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29764a5d_9205bee1",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-07T09:16:24Z",
+      "side": 1,
+      "message": "Ack, I dropped the `State` part, but kept/added `Space` because some enum values sounded weird without that.",
+      "parentUuid": "199e6297_b87117ab",
+      "range": {
+        "startLine": 567,
+        "startChar": 4,
+        "endLine": 567,
+        "endChar": 18
+      },
+      "revId": "f32ef9752ac094834aa307bacb884ad2e8c44961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
