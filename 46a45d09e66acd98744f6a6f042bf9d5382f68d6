@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42fb2368_71804f63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "Sorry for the low quality code! I simplified code and heuristics.\nThis CL only benefits the situation that the same js function is optimized in different contexts, e.g., speedometer. This CL doesn\u0027t benefit JetStream because JetStream is generally run in single context. Anyway, I\u0027ll trigger a JetStream pinpoint test for making sure not introducing big regression.\nWe know there is an issue \"Expose Speedometer3 on Pinpoint\" https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1493688, but I can select Speedometer3 till now. I\u0027ll use our test environment to test Speedometer3.\nThe reason this CL can\u0027t benefit inter-process is chrome serialize script into disk cache right after ignition compile the script, the subsequent profiled early optimization information is in isolate cache, but not in disk cache.\nCould you please share how to analyze performance of some real-world websites?\nI simplified implementation, based on the new version, I plan to test Speedometer score of below versions in pinpoint. What do you think?\n1. Current implementation\n2. Remove over_inlined_bytecode_size_threshold logic.\n3. Different default value of v8_flags.invocation_count_for_early_optimization, 5, 10, 20, 30.",
+      "parentUuid": "ba179977_22c72452",
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcda2014_84241eee",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-12-05T01:30:26Z",
       "side": 1,
       "message": "which is this, interrupt budget or invocation count?",
+      "range": {
+        "startLine": 462,
+        "startChar": 18,
+        "endLine": 462,
+        "endChar": 34
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af45fa8_92768083",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "I removed the v8_flags.interrupt_budget_for_early_optimization, the new version is invocation_count_before_stable \u003c v8_flags.invocation_count_for_early_optimization, sorry for the confusing!",
+      "parentUuid": "bcda2014_84241eee",
       "range": {
         "startLine": 462,
         "startChar": 18,
@@ -112,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ab42fa_386b9c7d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "Thanks for the comment and discussion! I removed \"skip maglev\".",
+      "parentUuid": "d5bfb9fa_1e782f36",
+      "range": {
+        "startLine": 635,
+        "startChar": 8,
+        "endLine": 635,
+        "endChar": 28
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a7a2306_ef0da62c",
@@ -183,6 +249,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "035fe33b_fa2f44f7",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4148,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "Thanks for the comment and discussion! \"check stability in the compiler, at the point where we inline\" is good idea, I followed, it\u0027s much simpler.",
+      "parentUuid": "7344f1d1_8d15ca86",
+      "range": {
+        "startLine": 4148,
+        "startChar": 18,
+        "endLine": 4148,
+        "endChar": 35
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c64a534_ebf699c6",
@@ -196,6 +286,30 @@
       "writtenOn": "2023-12-05T01:30:26Z",
       "side": 1,
       "message": "how often do we stop inlining without hitting the threshold? This seems strangely arbitrary, we didn\u0027t even inline the function that would push us over the threshold.",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 43
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994a6d7a_d47f73eb",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "When running Speedometer2.1, this logic almost doesn\u0027t affect kEarlyMaglev number, it reduce kEarlyTurbofan number by ~20% (2089-\u003e1678).\n\nEarly optimizing (less feedback collection) reduces accuracy of call frequency which is used to decide inline order, if all inline candidates can be inlined, no problem, else the real hot inline candidates may not be inlined with the threshold v8_flags.max_inlined_bytecode_size_cumulative (920).\nExample:\n```\nfunction caller(i) {\n  if (i \u003c 10) callee_a();\n  else if (i \u003c 10000) callee_b();\n}\nfor (let i \u003d 0; i \u003c 10000; i++) caller(i);\n```\nSuppose with the threshold v8_flags.max_inlined_bytecode_size_cumulative (920), only one of callee_a and callee_b can be inlined.\nIn profile phase, sufficiently feedback collection after first executing calling callee_b, call frequency of callee_b is higher than call frequency of callee_a, inline callee_b.\nIn early optimize phase, less feedback collection after first executing calling callee_b, call frequency of callee_a is higher than call frequency of callee_b, inline callee_a, but callee_b is more hot than callee_a when executing optimized code.\nThe js function _evancz$elm_todomvc$Todo_Task$view of elm.js is a known instance that early optimization make performance worse when running Speedometer2.",
+      "parentUuid": "6c64a534_ebf699c6",
       "range": {
         "startLine": 302,
         "startChar": 6,
@@ -229,6 +343,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ddbb221_eb15c8a6",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "I merged these code into the subsequent code, then no long condition.",
+      "parentUuid": "9fd6ca6d_630d4276",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 4
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb43adda_cbbd46df",
@@ -242,6 +380,30 @@
       "writtenOn": "2023-12-05T01:30:26Z",
       "side": 1,
       "message": "why `* 4`? You already have a parameter that is tweakable.",
+      "range": {
+        "startLine": 200,
+        "startChar": 11,
+        "endLine": 200,
+        "endChar": 12
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f4fac2_bd310427",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "I removed ``* 4`` for evaluating performance based on simpler implementation.\nWe update interrupt budget when executing non-continuous bytecode, that is, the recorded interrupt budget when IC change doesn\u0027t include the executed bytecodes between the last non-continuous bytecode and the current bytecode, so more interrupt budget may be needed.\nSetting more budget is also for the case that guide phase is a little different with profile phase.",
+      "parentUuid": "bb43adda_cbbd46df",
       "range": {
         "startLine": 200,
         "startChar": 11,
@@ -275,6 +437,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aaee0ba_9a582c60",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "OK, I removed.",
+      "parentUuid": "6571c588_986d6a75",
+      "range": {
+        "startLine": 222,
+        "startChar": 31,
+        "endLine": 222,
+        "endChar": 70
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a4e3546_0da16c81",
@@ -288,6 +474,30 @@
       "writtenOn": "2023-12-05T01:30:26Z",
       "side": 1,
       "message": "I\u0027m sorry, but this code is unreadable. I find it hard to provide comments here without just rewriting it entirely for you -- I\u0027ve left some comments but it\u0027s getting too much. Please figure out a way to make this understandable and maintainable.",
+      "range": {
+        "startLine": 392,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 6
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b280ad3_e9a39d8d",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "Sorry for the unreadable code and complicated implementation! I rewrote it.\nThe complex implementation is mainly caused by ``v8_flags.invocation_count_for_maglev(400) \u003c v8_flags.minimum_invocations_after_ic_update(500)``, the interrupt budget is frequently reset by IC change at the beginning.\nGeneral sequence after allocating feedback vector (use invocation count as unit for simplification):\n```\ninvocation count:          400  398(reset to 500) 497(reset to 500) 495(reset to 500)\nIC change:                      1st               2nd               3rd\nconsumed invocation count:      2(400-398)        2+3(500-497)      5+5(500-495)\n```\nIs it possible changing to ``v8_flags.invocation_count_for_maglev \u003e  v8_flags.minimum_invocations_after_ic_update + v8_flags.interrupt_budget_for_early_optimization(20)``? If so, the new member ``interrupt_budget_reset_by_ic_change`` and ``invocation_count_before_stable`` of FeedbackVector are not needed and the condition of early optimization can be significantly simplified to\n```\nIn NotifyICChanged()\n  if (v8_flags.invocation_count_for_maglev \u003e\u003d\n      v8_flags.minimum_invocations_after_ic_update +\n          v8_flags.interrupt_budget_for_early_optimization) {\n    // These flags can be changed through --js-flags\n    set kNormal;\n  } else if (current_budget \u003c\n             (v8_flags.invocation_count_for_maglev -\n              v8_flags.interrupt_budget_for_early_optimization) *\n                 bytecodes) {\n    set kNormal;\n  }\n\nAfter maglev/turbofan compilation,\n  if (kNormal) {\n    set kEarlyXxx\n  }\n```",
+      "parentUuid": "9a4e3546_0da16c81",
       "range": {
         "startLine": 392,
         "startChar": 4,
@@ -321,6 +531,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97fbf00_7f525e65",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "Because interrupt budget may be reset multiple times (root cause of adding new member to FeedbackVector for storing consumed budget), if so, need to accumulate new consumed budget ``total_consumed_budget +\u003d new_consumed_budget(\u003d v8_flags.minimum_invocations_after_ic_update * bytecodes - current_budget)`` every time, else just need to update total consumed budget ``total_consumed_budget \u003d v8_flags.invocation_count_for_{maglev|turbofan} * bytecodes - current_budget``.",
+      "parentUuid": "d4635764_129b997d",
+      "range": {
+        "startLine": 402,
+        "startChar": 20,
+        "endLine": 402,
+        "endChar": 55
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5274aa60_06548c1e",
@@ -334,6 +568,30 @@
       "writtenOn": "2023-12-05T01:30:26Z",
       "side": 1,
       "message": "what is this supposed to be, reverse engineering a budget-based invocation count from the budget? Why aren\u0027t you using budgets directly?",
+      "range": {
+        "startLine": 413,
+        "startChar": 10,
+        "endLine": 413,
+        "endChar": 44
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e52f55_f7743d74",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "I used the reserved 8 bit field of FeedbackVector to store consumed budget, it\u0027s not enough for the unit budget, so I used invocation count as unit. Please take previous discussion (https://chromium-review.googlesource.com/c/v8/v8/+/4805332/comment/47507774_d1154c16/) as a reference.",
+      "parentUuid": "5274aa60_06548c1e",
       "range": {
         "startLine": 413,
         "startChar": 10,
@@ -367,6 +625,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e94383_c909a847",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "Yes. I changed to use std::ceil() to round up.",
+      "parentUuid": "c0d28161_e44dfa41",
+      "range": {
+        "startLine": 414,
+        "startChar": 44,
+        "endLine": 414,
+        "endChar": 71
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f0314dc_25f615c7",
@@ -390,6 +672,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2629a87_94e743f5",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "OK, I removed invocation count.",
+      "parentUuid": "8f0314dc_25f615c7",
+      "range": {
+        "startLine": 1306,
+        "startChar": 11,
+        "endLine": 1306,
+        "endChar": 50
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a27131db_9fcb674a",
@@ -403,6 +709,30 @@
       "writtenOn": "2023-12-05T01:30:26Z",
       "side": 1,
       "message": "you shouldn\u0027t need to depend on this here -- rather, set `needs_feedback_vector` is there is a cached tiering decision.",
+      "range": {
+        "startLine": 664,
+        "startChar": 6,
+        "endLine": 664,
+        "endChar": 48
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e6df79_8f0347de",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-07T10:48:20Z",
+      "side": 1,
+      "message": "Sorry! I don\u0027t understand this comment. Here I want to implement if not ``needs_feedback_vector`` and cached tiering decision is kEarly{Maglev|Turbofan}, directly trigger {Maglev|Turbofan} compilation without feedback collection. Do you mean move this logic into tiering-manager.cc?",
+      "parentUuid": "a27131db_9fcb674a",
       "range": {
         "startLine": 664,
         "startChar": 6,
