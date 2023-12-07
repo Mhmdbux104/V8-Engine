@@ -87,6 +87,30 @@
       },
       "revId": "573c6ac5e28437e7af828ad2c6603b17047a87ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9594f00f_da73e17e",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-07T11:16:39Z",
+      "side": 1,
+      "message": "To implement this approach EmbeddedFileWriterInterface should be added to the CreateParams.\n\nAlso the is a problem with writing StaticRoots. Current implementation uses isolate to write it.\nPerhaps we can use a callback that will be called before the isolate is disposed to write it:\n```\nusing OnDisposeHandler \u003d void (*)(Isolate* event);\n\nCreateParams:\n...\nOnDisposeHandler on_dispose_handler \u003d nullptr;\n...\n```\nIf you agree, I can implement this.",
+      "parentUuid": "83e0e31f_afd36857",
+      "range": {
+        "startLine": 876,
+        "startChar": 7,
+        "endLine": 876,
+        "endChar": 19
+      },
+      "revId": "573c6ac5e28437e7af828ad2c6603b17047a87ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
