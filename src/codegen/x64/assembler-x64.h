@@ -615,6 +615,11 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void DataAlign(int m);
   void Nop(int bytes = 1);
 
+  // Intel CPUs on Skylake microarchitecture suffer from the performance
+  // regression by JCC Erratum. To mitigate the performance impact, we align the
+  // jcc instructions so that they will not cross or end at 32-byte boundaries.
+  void AlignJumpForJCCErratum(int need_aligned_inst_offset, int inst_size);
+
   void emit_trace_instruction(Immediate markid);
 
   // Aligns code to something that's optimal for a jump target for the platform.
@@ -933,7 +938,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void jmp_rel(int offset);
 
   // Conditional jumps
-  void j(Condition cc, Label* L, Label::Distance distance = Label::kFar);
+  void j(Condition cc, Label* L, Label::Distance distance = Label::kFar,
+         int need_aligned_inst_offset = 0);
   void j(Condition cc, Address entry, RelocInfo::Mode rmode);
   void j(Condition cc, Handle<Code> target, RelocInfo::Mode rmode);
 

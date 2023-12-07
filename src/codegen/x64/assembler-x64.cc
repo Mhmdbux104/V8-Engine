@@ -456,6 +456,33 @@ void Assembler::Align(int m) {
   Nop(delta);
 }
 
+void Assembler::AlignJumpForJCCErratum(int need_aligned_inst_offset,
+                                       int inst_size) {
+  DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+  DCHECK_LT(0, need_aligned_inst_offset);
+  constexpr int kJCCErratumAlignment = 32;
+  int delta = kJCCErratumAlignment -
+              (need_aligned_inst_offset & (kJCCErratumAlignment - 1));
+  if (need_aligned_inst_offset == pc_offset()) {
+    // The jump instruction is not fused with previous instruction.
+    if (delta <= inst_size) Nop(delta);
+  } else {
+    // The jump instruction is fused with previous instruction.
+    DCHECK_LT(need_aligned_inst_offset, pc_offset());
+    int prev_inst_size = pc_offset() - need_aligned_inst_offset;
+    int fused_size = prev_inst_size + inst_size;
+    if (delta <= fused_size) {
+      // Insert Nops before previous instruction.
+      EnsureSpace ensure_space(this);
+      uint8_t* prev_pc = buffer_start_ + need_aligned_inst_offset;
+      MemMove(prev_pc + delta, prev_pc, prev_inst_size);
+      pc_ = prev_pc;
+      Nop(delta);
+      pc_ += prev_inst_size;
+    }
+  }
+}
+
 void Assembler::CodeTargetAlign() {
   Align(16);  // Preferred alignment of jump targets on x64.
   auto jump_opt = jump_optimization_info();
@@ -1422,7 +1449,8 @@ void Assembler::int3() {
   emit(0xCC);
 }
 
-void Assembler::j(Condition cc, Label* L, Label::Distance distance) {
+void Assembler::j(Condition cc, Label* L, Label::Distance distance,
+                  int need_aligned_inst_offset) {
   EnsureSpace ensure_space(this);
   DCHECK(is_uint4(cc));
   if (L->is_bound()) {
@@ -1440,10 +1468,30 @@ void Assembler::j(Condition cc, Label* L, Label::Distance distance) {
     // stack, but if the size of jump instructions can also change, that's not
     // enough and the calculated offsets would be incorrect.
     if (is_int8(offs - short_size) && !predictable_code_size()) {
+      if (need_aligned_inst_offset) {
+        AlignJumpForJCCErratum(need_aligned_inst_offset, short_size);
+        // Alignment can increase the jump distance, so we will check if short
+        // jump is still valid.
+        offs = L->pos() - pc_offset();
+        if (is_int8(offs - short_size)) {
+          // 0111 tttn #8-bit disp.
+          emit(0x70 | cc);
+          emit((offs - short_size) & 0xFF);
+        } else {
+          // 0000 1111 1000 tttn #32-bit disp.
+          emit(0x0F);
+          emit(0x80 | cc);
+          emitl(offs - long_size);
+        }
+        return;
+      }
       // 0111 tttn #8-bit disp.
       emit(0x70 | cc);
       emit((offs - short_size) & 0xFF);
     } else {
+      if (need_aligned_inst_offset) {
+        AlignJumpForJCCErratum(need_aligned_inst_offset, long_size);
+      }
       // 0000 1111 1000 tttn #32-bit disp.
       emit(0x0F);
       emit(0x80 | cc);
@@ -1474,6 +1522,10 @@ void Assembler::j(Condition cc, Label* L, Label::Distance distance) {
       if (jump_opt->is_collecting()) {
         jump_opt->farjmps.push_back({pc_offset(), 2, 0});
       }
+    }
+    if (need_aligned_inst_offset) {
+      constexpr int inst_size = 6;
+      AlignJumpForJCCErratum(need_aligned_inst_offset, inst_size);
     }
     if (L->is_linked()) {
       // 0000 1111 1000 tttn #32-bit disp.
