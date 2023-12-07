@@ -16,6 +16,63 @@
       "message": "src/heap LGTM",
       "revId": "950f3365836c299bcb1a0beb0a00ab3aba2c941a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a5fc97_45f239e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T11:09:18Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "950f3365836c299bcb1a0beb0a00ab3aba2c941a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c544a6_0eb5ec88",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T11:09:18Z",
+      "side": 1,
+      "message": "It would be nicer to move this constructor to -inl.h in order to give compiler an opportunity to inline passing `reloc_info` by value here.",
+      "range": {
+        "startLine": 243,
+        "startChar": 49,
+        "endLine": 243,
+        "endChar": 70
+      },
+      "revId": "950f3365836c299bcb1a0beb0a00ab3aba2c941a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6300bc2a_75e64147",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-07T11:09:18Z",
+      "side": 1,
+      "message": "Should we \n```\nDCHECK_EQ(reloc_info.rmode(), RelocInfo::NO_INFO);\nDCHECK_EQ(reloc_info.data(), 0);\n```\n?",
+      "revId": "950f3365836c299bcb1a0beb0a00ab3aba2c941a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
