@@ -122,6 +122,24 @@
       "parentUuid": "f8b1a4a3_365ad672",
       "revId": "cda67dbbfa5eb4ab514575038af386f5537075b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909db066_6cca9728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2023-12-07T08:31:26Z",
+      "side": 1,
+      "message": "Got it. I will delay this patch and refine it after the representation selection. Thanks!",
+      "parentUuid": "ea8cf4a8_f2c45649",
+      "revId": "cda67dbbfa5eb4ab514575038af386f5537075b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
