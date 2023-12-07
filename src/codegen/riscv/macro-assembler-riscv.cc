@@ -4587,6 +4587,14 @@ void MacroAssembler::CallBuiltin(Builtin builtin) {
   }
 }
 
+void MacroAssembler::TailCallBuiltin(Builtin builtin, Condition cond,
+                                     Register type, Operand range) {
+  Label done;
+  Branch(&done, NegateCondition(cond), type, range);
+  TailCallBuiltin(builtin);
+  bind(&done);
+}
+
 void MacroAssembler::TailCallBuiltin(Builtin builtin) {
   ASM_CODE_COMMENT_STRING(this,
                           CommentForOffHeapTrampoline("tail call", builtin));
@@ -5517,7 +5525,11 @@ void MacroAssembler::CallRuntime(const Runtime::Function* f,
   // smarter.
   PrepareCEntryArgs(num_arguments);
   PrepareCEntryFunction(ExternalReference::Create(f));
-  CallBuiltin(Builtins::CEntry(f->result_size));
+#if V8_TARGET_ARCH_RISCV64
+  CallBuiltin(Builtins::RuntimeCEntry(f->result_size));
+#else
+  CallBuiltin(Builtins::RuntimeCEntry(1));
+#endif
 }
 
 void MacroAssembler::TailCallRuntime(Runtime::FunctionId fid) {
