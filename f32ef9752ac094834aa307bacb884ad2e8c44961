@@ -97,6 +97,30 @@
       },
       "revId": "f32ef9752ac094834aa307bacb884ad2e8c44961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7798843_3292c905",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-07T09:54:34Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "29764a5d_9205bee1",
+      "range": {
+        "startLine": 567,
+        "startChar": 4,
+        "endLine": 567,
+        "endChar": 18
+      },
+      "revId": "f32ef9752ac094834aa307bacb884ad2e8c44961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
