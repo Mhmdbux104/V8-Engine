@@ -16,6 +16,108 @@
       "message": "This CL is ready for review. Thanks!",
       "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f2f2dd_4f861a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-07T00:20:13Z",
+      "side": 1,
+      "message": "Could you also try to run the test262 tests in the PR to see if they pass? https://github.com/tc39/test262/pull/3970",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694d5000_2708ddb1",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-07T00:20:13Z",
+      "side": 1,
+      "message": "Nit: Reformat steps a and b to be in a list",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf23e8f_725ae542",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-07T00:20:13Z",
+      "side": 1,
+      "message": "[[GetOwnProperty]] is different than `GetProperty` in that [[GetOwnProperty]] doesn\u0027t look up the prototype chain, while `GetProperty` does.\n\nIn the spec this is checking if `receiver` has an own property with the key `key`. Seems like doing this in Torque is actually a bit complicated -- you can check the implementation of `ObjectPrototypeHasOwnProperty` and factor out or copy the second half, I think.",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424f415f_4b401403",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-07T00:20:13Z",
+      "side": 1,
+      "message": "`FastCreateDataProperty` is somewhat confusingly named. It\u0027s \"fast\" in that it has a fast path for arrays, which isn\u0027t necessary here because it\u0027s likely that `receiver` won\u0027t be an array. So you should call `CreateDataProperty` instead.",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be66dae_974dd19b",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-07T00:20:13Z",
+      "side": 1,
+      "message": "This `Cast\u003cJSReceiver\u003e` and the one below it are not guaranteed to be unreachable, so this could crash. There\u0027s a spec bug here, which turns out there\u0027s a PR for but it\u0027s not yet merged: https://github.com/tc39/proposal-iterator-helpers/pull/290/files\n\nWe should implement the semantics in that PR.",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1494e3_165bc23d",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-07T00:20:13Z",
+      "side": 1,
+      "message": "We don\u0027t need a new message template and should instead use `StrictReadOnlyProperty`.",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
