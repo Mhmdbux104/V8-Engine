@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "32948438_243c6b7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-07T18:04:51Z",
+      "side": 1,
+      "message": "`GlobalSet`. 😊",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "6812a0994fe1d60a3b2b2c461ce1a3e66a427d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0bf0c5_d4cf35f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-07T18:04:51Z",
+      "side": 1,
+      "message": "Nit: newline",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 136
+      },
+      "revId": "6812a0994fe1d60a3b2b2c461ce1a3e66a427d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8b168927_0ec0a777",
@@ -48,6 +94,74 @@
       "writtenOn": "2023-12-07T17:44:26Z",
       "side": 1,
       "message": "Hi Matthias, could you take a look please?",
+      "revId": "6812a0994fe1d60a3b2b2c461ce1a3e66a427d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377bb343_51fcd7b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-07T18:04:51Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "6812a0994fe1d60a3b2b2c461ce1a3e66a427d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1a703d_b47e6ed6",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-07T18:04:51Z",
+      "side": 1,
+      "message": "Nit: Can we add a: `DCHECK_IMPLIES(!is_mutable, mode \u003d\u003d GlobalMode::kLoad);`?",
+      "revId": "6812a0994fe1d60a3b2b2c461ce1a3e66a427d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfabbca4_364096bf",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-07T18:04:51Z",
+      "side": 1,
+      "message": "Nit \u0026 subjective: You could consider splitting this up:\n```\nLoadOp::Kind kind \u003d is_mutable ? LoadOp::Kind::TaggedBase()\n                               : LoadOp::Kind::TaggedBase().Immutable();\nreturn __ Load(base, kind, ...);\n```",
+      "revId": "6812a0994fe1d60a3b2b2c461ce1a3e66a427d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ced39f_67fbe59d",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-07T18:04:51Z",
+      "side": 1,
+      "message": "Same as above.",
       "revId": "6812a0994fe1d60a3b2b2c461ce1a3e66a427d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
