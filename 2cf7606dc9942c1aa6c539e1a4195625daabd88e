@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc79ca5_38103f46",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T00:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "694d5000_2708ddb1",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cf23e8f_725ae542",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-12-07T00:20:13Z",
       "side": 1,
       "message": "[[GetOwnProperty]] is different than `GetProperty` in that [[GetOwnProperty]] doesn\u0027t look up the prototype chain, while `GetProperty` does.\n\nIn the spec this is checking if `receiver` has an own property with the key `key`. Seems like doing this in Torque is actually a bit complicated -- you can check the implementation of `ObjectPrototypeHasOwnProperty` and factor out or copy the second half, I think.",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7832f8_15b33b9d",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T00:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf23e8f_725ae542",
       "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff3cbe0_2e4ceceb",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T00:39:08Z",
+      "side": 1,
+      "message": "Got it. Done.",
+      "parentUuid": "424f415f_4b401403",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3be66dae_974dd19b",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3458627_6b172cab",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T00:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3be66dae_974dd19b",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d1494e3_165bc23d",
@@ -116,6 +188,24 @@
       "writtenOn": "2023-12-07T00:20:13Z",
       "side": 1,
       "message": "We don\u0027t need a new message template and should instead use `StrictReadOnlyProperty`.",
+      "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b92a509_d52f09b5",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T00:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1494e3_165bc23d",
       "revId": "2cf7606dc9942c1aa6c539e1a4195625daabd88e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
