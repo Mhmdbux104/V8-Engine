@@ -16,6 +16,228 @@
       "message": "Hello have addressed most of the comments require your input on three of these unresolved comments basically iiuc C++ doesnt allow template as well as virtual function hence how to navigate that",
       "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8d2679_86db172b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "This is a collection specific implementation, it should go to the subclasses handling respective variant (`CollectionsBuiltinsAssembler` or `WeakCollectionsBuiltinsAssembler`).",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc35e9d_0604bfca",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "Please move the whole `maybe_fast_js_collection` block here to simplify the code.",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c315949f_caabca83",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "Here and below: this prefix shouldn\u0027t be necessary inside the class.",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 32
+      },
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5821d9e5_05674fbb",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "`from_fast_collection`",
+      "range": {
+        "startLine": 190,
+        "startChar": 10,
+        "endLine": 190,
+        "endChar": 25
+      },
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1156e59b_bf68e7f0",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "Please move this method to `CollectionsBuiltinsAssembler` (also down to where the other methods are).",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2718b93_c6f913e8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "`\u003cOrderedHashSet\u003e`",
+      "range": {
+        "startLine": 325,
+        "startChar": 10,
+        "endLine": 325,
+        "endChar": 16
+      },
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1d7a60_d40b05a7",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "Please move this method to `CollectionsBuiltinsAssembler`.",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a471bfef_ec1ebdbf",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "The idea is to move both `AddConstructorEntriesFromSet` and `AddConstructorEntriesFromSet` to the `CollectionsBuiltinsAssembler` subclass. The `WeakCollectionsBuiltinsAssembler` will have an `UNREACHABLE()` implementation.\n\nBefore this CL the `BaseCollectionsAssembler` relied on the subclasses to do the collection-dependent actions, so we should follow the same approach.",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7703db15_691c005e",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "This method is collection specific, so it shouldn\u0027t be declared here. It should go to `CollectionsBuiltinsAssembler`.",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f87b899_00655c3d",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "Ditto (and it shouldn\u0027t be virtual).",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055aa4d1_1716cc1e",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a073ce15_2f1161c4",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:10:03Z",
+      "side": 1,
+      "message": "Once you move the virtual function to `CollectionsBuiltinsAssembler` these two could be moved back too.",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
