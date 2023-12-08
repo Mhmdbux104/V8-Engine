@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae41e157_cd7bf629",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869520b6_620d4e49",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ee415c8_a180ec60",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-12-08T00:49:00Z",
       "side": 1,
       "message": "Nit: indent steps a and b",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba138df_b79e8d25",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee415c8_a180ec60",
       "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7d0a8d_60028c1f",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "117c55a3_7130b016",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 12
+      },
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fabc370c_83a7de6f",
@@ -105,6 +165,24 @@
       "writtenOn": "2023-12-08T00:49:00Z",
       "side": 1,
       "message": "Naming nit: this should be named `IteratorPrototypeGetToStringTag`",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1640e384_f77e6466",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fabc370c_83a7de6f",
       "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0b7609_869ff884",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fe396b0_98e84a2e",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eca77da_79b2dc80",
@@ -139,6 +235,24 @@
       "writtenOn": "2023-12-08T00:49:00Z",
       "side": 1,
       "message": "These method names would be printed out as part of the error message, so let\u0027s make them more understandable for the JS programmer. For this one let\u0027s do `set Iterator.prototype[Symbol.toStringTag]`",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d80bae_edb6a71b",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eca77da_79b2dc80",
       "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +274,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4632ff7a_98d913d8",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3107fdf5_a9d63864",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2d7a930_ce8e4a0e",
@@ -177,6 +309,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8302b4_c757f811",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d7a930_ce8e4a0e",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8eeebc6_cb96ad68",
@@ -190,6 +340,24 @@
       "writtenOn": "2023-12-08T00:49:00Z",
       "side": 1,
       "message": "Similarly as above, `set Iterator.prototype.constructor`.",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958554ac_888ef453",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-08T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8eeebc6_cb96ad68",
       "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
