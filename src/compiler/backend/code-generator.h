@@ -378,6 +378,117 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   void IncrementStackAccessCounter(InstructionOperand* source,
                                    InstructionOperand* destination);
 
+  class InstMacroFusionScope {
+   public:
+    explicit InstMacroFusionScope(CodeGenerator* code_generator)
+        : code_generator_(code_generator),
+          start_offset_(0),
+          first_kind_(FirstMacroFusionInstKind::kInvalid),
+          second_kind_(SecondMacroFusionInstKind::kInvalid) {
+      if (CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION)) {
+        code_generator_->set_inst_macro_fusion_scope(this);
+      }
+    }
+    ~InstMacroFusionScope() {
+      if (CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION)) {
+        code_generator_->set_inst_macro_fusion_scope(nullptr);
+      }
+    }
+
+    enum class FirstMacroFusionInstKind {
+      // TEST
+      kTest,
+      // CMP
+      kCmp,
+      // AND
+      kAnd,
+      // ADD, SUB
+      kAddSub,
+      // INC, DEC
+      kIncDec,
+      // Not valid as a first macro fusion instruction.
+      kInvalid
+    };
+
+    enum class SecondMacroFusionInstKind {
+      // JA, JB and variants.
+      kAB,
+      // JE, JL, JG and variants.
+      kELG,
+      // Not a fusible jump.
+      kInvalid,
+    };
+
+    bool IsMacroFused() {
+      switch (first_kind_) {
+        case FirstMacroFusionInstKind::kTest:
+        case FirstMacroFusionInstKind::kAnd:
+          return true;
+        case FirstMacroFusionInstKind::kCmp:
+        case FirstMacroFusionInstKind::kAddSub:
+          return second_kind_ == SecondMacroFusionInstKind::kAB ||
+                 second_kind_ == SecondMacroFusionInstKind::kELG;
+        case FirstMacroFusionInstKind::kIncDec:
+          return second_kind_ == SecondMacroFusionInstKind::kELG;
+        case FirstMacroFusionInstKind::kInvalid:
+          return false;
+      }
+    }
+
+    void SetFirstMacroFusionInst(FirstMacroFusionInstKind first_kind,
+                                 int start_offset) {
+      first_kind_ = first_kind;
+      start_offset_ = start_offset;
+    }
+
+    void SetSecondMacroFusionInst(FlagsCondition condition) {
+      switch (condition) {
+        // JE,JZ
+        case kEqual:
+          // JNE,JNZ
+        case kNotEqual:
+        // JL,JNGE
+        case kSignedLessThan:
+        // JLE,JNG
+        case kSignedLessThanOrEqual:
+        // JG,JNLE
+        case kSignedGreaterThan:
+        // JGE,JNL
+        case kSignedGreaterThanOrEqual:
+          second_kind_ = SecondMacroFusionInstKind::kELG;
+          break;
+        // JB,JC
+        case kUnsignedLessThan:
+        // JNA,JBE
+        case kUnsignedLessThanOrEqual:
+        // JA,JNBE
+        case kUnsignedGreaterThan:
+        // JAE,JNC,JNB
+        case kUnsignedGreaterThanOrEqual:
+          second_kind_ = SecondMacroFusionInstKind::kAB;
+          break;
+        default:
+          second_kind_ = SecondMacroFusionInstKind::kInvalid;
+          break;
+      }
+    }
+
+    int start_offset() { return start_offset_; }
+
+   private:
+    CodeGenerator* const code_generator_;
+    int start_offset_;
+    FirstMacroFusionInstKind first_kind_;
+    SecondMacroFusionInstKind second_kind_;
+  };
+
+  void set_inst_macro_fusion_scope(InstMacroFusionScope* scope) {
+    inst_macro_fusion_scope_ = scope;
+  }
+
+  using FirstMacroFusionInstKind =
+      InstMacroFusionScope::FirstMacroFusionInstKind;
+
   // ===========================================================================
   // ============== Architecture-specific gap resolver methods. ================
   // ===========================================================================
@@ -511,6 +622,8 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   MoveCycleState move_cycle_;
 
   const char* debug_name_ = nullptr;
+
+  InstMacroFusionScope* inst_macro_fusion_scope_;
 };
 
 }  // namespace v8::internal::compiler

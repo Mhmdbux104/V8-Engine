@@ -806,40 +806,51 @@ void EmitTSANRelaxedLoadOOLIfNeeded(Zone* zone, CodeGenerator* codegen,
     }                                                            \
   } while (false)
 
-#define ASSEMBLE_COMPARE(cmp_instr, test_instr)                    \
-  do {                                                             \
-    if (HasAddressingMode(instr)) {                                \
-      size_t index = 0;                                            \
-      Operand left = i.MemoryOperand(&index);                      \
-      if (HasImmediateInput(instr, index)) {                       \
-        __ cmp_instr(left, i.InputImmediate(index));               \
-      } else {                                                     \
-        __ cmp_instr(left, i.InputRegister(index));                \
-      }                                                            \
-    } else {                                                       \
-      if (HasImmediateInput(instr, 1)) {                           \
-        Immediate right = i.InputImmediate(1);                     \
-        if (HasRegisterInput(instr, 0)) {                          \
-          if (right.value() == 0) {                                \
-            __ test_instr(i.InputRegister(0), i.InputRegister(0)); \
-          } else {                                                 \
-            __ cmp_instr(i.InputRegister(0), right);               \
-          }                                                        \
-        } else {                                                   \
-          __ cmp_instr(i.InputOperand(0), right);                  \
-        }                                                          \
-      } else {                                                     \
-        if (HasRegisterInput(instr, 1)) {                          \
-          __ cmp_instr(i.InputRegister(0), i.InputRegister(1));    \
-        } else {                                                   \
-          __ cmp_instr(i.InputRegister(0), i.InputOperand(1));     \
-        }                                                          \
-      }                                                            \
-    }                                                              \
+#define ASSEMBLE_COMPARE(cmp_instr, test_instr)                           \
+  do {                                                                    \
+    int start_offset = __ pc_offset();                                    \
+    FirstMacroFusionInstKind first_kind = FirstMacroFusionInstKind::kCmp; \
+    if (HasAddressingMode(instr)) {                                       \
+      size_t index = 0;                                                   \
+      Operand left = i.MemoryOperand(&index);                             \
+      if (HasImmediateInput(instr, index)) {                              \
+        __ cmp_instr(left, i.InputImmediate(index));                      \
+      } else {                                                            \
+        __ cmp_instr(left, i.InputRegister(index));                       \
+      }                                                                   \
+    } else {                                                              \
+      if (HasImmediateInput(instr, 1)) {                                  \
+        Immediate right = i.InputImmediate(1);                            \
+        if (HasRegisterInput(instr, 0)) {                                 \
+          if (right.value() == 0) {                                       \
+            __ test_instr(i.InputRegister(0), i.InputRegister(0));        \
+            first_kind = FirstMacroFusionInstKind::kTest;                 \
+          } else {                                                        \
+            __ cmp_instr(i.InputRegister(0), right);                      \
+          }                                                               \
+        } else {                                                          \
+          __ cmp_instr(i.InputOperand(0), right);                         \
+        }                                                                 \
+      } else {                                                            \
+        if (HasRegisterInput(instr, 1)) {                                 \
+          __ cmp_instr(i.InputRegister(0), i.InputRegister(1));           \
+        } else {                                                          \
+          __ cmp_instr(i.InputRegister(0), i.InputOperand(1));            \
+        }                                                                 \
+      }                                                                   \
+    }                                                                     \
+    if (inst_macro_fusion_scope_) {                                       \
+      inst_macro_fusion_scope_->SetFirstMacroFusionInst(first_kind,       \
+                                                        start_offset);    \
+    }                                                                     \
   } while (false)
 
 #define ASSEMBLE_TEST(asm_instr)                                 \
   do {                                                           \
+    if (inst_macro_fusion_scope_) {                              \
+      inst_macro_fusion_scope_->SetFirstMacroFusionInst(         \
+          FirstMacroFusionInstKind::kTest, __ pc_offset());      \
+    }                                                            \
     if (HasAddressingMode(instr)) {                              \
       size_t index = 0;                                          \
       Operand left = i.MemoryOperand(&index);                    \
@@ -6664,12 +6675,22 @@ void CodeGenerator::AssembleArchBranch(Instruction* instr, BranchInfo* branch) {
       branch->fallthru ? Label::kNear : Label::kFar;
   Label* tlabel = branch->true_label;
   Label* flabel = branch->false_label;
+
+  int need_aligned_inst_offset = 0;
   if (branch->condition == kUnorderedEqual) {
     __ j(FlagsConditionToCondition(kIsNaN), flabel, flabel_distance);
   } else if (branch->condition == kUnorderedNotEqual) {
-    __ j(FlagsConditionToCondition(kIsNaN), tlabel);
+    __ j(FlagsConditionToCondition(kIsNaN), tlabel, Label::kFar);
+  } else if (inst_macro_fusion_scope_) {
+    inst_macro_fusion_scope_->SetSecondMacroFusionInst(branch->condition);
+    if (inst_macro_fusion_scope_->IsMacroFused()) {
+      need_aligned_inst_offset = inst_macro_fusion_scope_->start_offset();
+    } else {
+      need_aligned_inst_offset = __ pc_offset();
+    }
   }
-  __ j(FlagsConditionToCondition(branch->condition), tlabel);
+  __ j(FlagsConditionToCondition(branch->condition), tlabel, Label::kFar,
+       need_aligned_inst_offset);
 
   if (!branch->fallthru) __ jmp(flabel, flabel_distance);
 }
@@ -6681,12 +6702,13 @@ void CodeGenerator::AssembleArchDeoptBranch(Instruction* instr,
   Label* tlabel = branch->true_label;
   Label* flabel = branch->false_label;
   Label nodeopt;
+
   if (branch->condition == kUnorderedEqual) {
     __ j(FlagsConditionToCondition(kIsNaN), flabel, flabel_distance);
   } else if (branch->condition == kUnorderedNotEqual) {
-    __ j(FlagsConditionToCondition(kIsNaN), tlabel);
+    __ j(FlagsConditionToCondition(kIsNaN), tlabel, Label::kFar);
   }
-  __ j(FlagsConditionToCondition(branch->condition), tlabel);
+  __ j(FlagsConditionToCondition(branch->condition), tlabel, Label::kFar);
 
   if (v8_flags.deopt_every_n_times > 0) {
     ExternalReference counter =
