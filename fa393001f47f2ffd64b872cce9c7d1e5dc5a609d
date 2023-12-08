@@ -16,6 +16,182 @@
       "message": "I applied your comments, Shu. However, I haven\u0027t checked the new test262 tests yet.",
       "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e31eaa_f602cfd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T00:49:00Z",
+      "side": 1,
+      "message": "lgtm % naming nits and confirming the test262 tests in the PR pass.\n\nSorry for all the nits!",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869520b6_620d4e49",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T00:49:00Z",
+      "side": 1,
+      "message": "Nit: the substep should probably be \u0027a.\u0027 and not \u00271.\u0027?",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee415c8_a180ec60",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T00:49:00Z",
+      "side": 1,
+      "message": "Nit: indent steps a and b",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "117c55a3_7130b016",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T00:49:00Z",
+      "side": 1,
+      "message": "Nit: `desc` is better renamed as `hasOwn` or something.",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 12
+      },
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabc370c_83a7de6f",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T00:49:00Z",
+      "side": 1,
+      "message": "Naming nit: this should be named `IteratorPrototypeGetToStringTag`",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe396b0_98e84a2e",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T00:49:00Z",
+      "side": 1,
+      "message": "`IteratorPrototypeSetToStringTag`",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eca77da_79b2dc80",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T00:49:00Z",
+      "side": 1,
+      "message": "These method names would be printed out as part of the error message, so let\u0027s make them more understandable for the JS programmer. For this one let\u0027s do `set Iterator.prototype[Symbol.toStringTag]`",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3107fdf5_a9d63864",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T00:49:00Z",
+      "side": 1,
+      "message": "`IteratorPrototypeGetConstructor`",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d7a930_ce8e4a0e",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T00:49:00Z",
+      "side": 1,
+      "message": "``IteratorPrototypeSetConstructor`",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8eeebc6_cb96ad68",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T00:49:00Z",
+      "side": 1,
+      "message": "Similarly as above, `set Iterator.prototype.constructor`.",
+      "revId": "fa393001f47f2ffd64b872cce9c7d1e5dc5a609d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
