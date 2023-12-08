@@ -37,6 +37,7 @@
 namespace v8 {
 namespace {
 
+using internal::float16;
 using ::testing::_;
 using ::testing::Invoke;
 using ::testing::Return;
