@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd21b5d2_a26664f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-08T13:30:13Z",
+      "side": 1,
+      "message": "Hello just a question i am a little confused regarding which functions to keep virtual and which not\n\nAddConstructorEntriesFromSet\nAddNewToOrderedHashTable\nSetOrSetIteratorToSet\n\nwe want these to be or not be virtual functions? since they are needed to be accessible from base too? \n\nso sorry i think i might be able to articulate to well but basically the strategy we want to follow to allow base to access collection specific functions we follow the virtual function approach?\n\nThank you so much for your time",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff8d2679_86db172b",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 41
