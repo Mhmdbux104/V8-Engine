@@ -3250,6 +3250,7 @@ void Heap::FlushNumberStringCache() {
 
 namespace {
 
+template <bool is_code_page>
 void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
                               ClearFreedMemoryMode clear_memory_mode) {
   if (size == 0) return;
@@ -3258,36 +3259,29 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
   DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
                  IsAligned(size, kObjectAlignment8GbHeap));
 
-  CodePageMemoryModificationScope memory_modification_scope(
-      BasicMemoryChunk::FromAddress(addr));
+  WritablePage<is_code_page> page(addr, size);
 
   // TODO(v8:13070): Filler sizes are irrelevant for 8GB+ heaps. Adding them
   // should be avoided in this mode.
   Tagged<HeapObject> filler = HeapObject::FromAddress(addr);
   ReadOnlyRoots roots(heap);
   if (size == kTaggedSize) {
-    filler->set_map_after_allocation(roots.unchecked_one_pointer_filler_map(),
-                                     SKIP_WRITE_BARRIER);
+    filler->SetFillerMap(page, roots.unchecked_one_pointer_filler_map());
     // Ensure the filler map is properly initialized.
     DCHECK(IsMap(filler->map(heap->isolate())));
   } else if (size == 2 * kTaggedSize) {
-    filler->set_map_after_allocation(roots.unchecked_two_pointer_filler_map(),
-                                     SKIP_WRITE_BARRIER);
+    filler->SetFillerMap(page, roots.unchecked_two_pointer_filler_map());
     if (clear_memory_mode == ClearFreedMemoryMode::kClearFreedMemory) {
-      AtomicSlot slot(ObjectSlot(addr) + 1);
-      *slot = static_cast<Tagged_t>(kClearedFreeMemoryValue);
+      page.ClearTagged(addr + kTaggedSize, (size / kTaggedSize) - 1);
     }
     // Ensure the filler map is properly initialized.
     DCHECK(IsMap(filler->map(heap->isolate())));
   } else {
     DCHECK_GT(size, 2 * kTaggedSize);
-    filler->set_map_after_allocation(roots.unchecked_free_space_map(),
-                                     SKIP_WRITE_BARRIER);
-    FreeSpace::cast(filler)->set_size(size, kRelaxedStore);
+    filler->SetFillerMap(page, roots.unchecked_free_space_map());
+    FreeSpace::cast(filler)->SetSize(page, size, kRelaxedStore);
     if (clear_memory_mode == ClearFreedMemoryMode::kClearFreedMemory) {
-      MemsetTagged(ObjectSlot(addr) + 2,
-                   Tagged<Object>(kClearedFreeMemoryValue),
-                   (size / kTaggedSize) - 2);
+      page.ClearTagged(addr + 2 * kTaggedSize, (size / kTaggedSize) - 2);
     }
 
     // During bootstrapping we need to create a free space object before its
@@ -3344,7 +3338,12 @@ void Heap::CreateFillerObjectAtRaw(
   // with {addr} pointing into large object space; however we currently do,
   // see, e.g., Factory::NewFillerObject and in many tests.
   if (size == 0) return;
-  CreateFillerObjectAtImpl(this, addr, size, clear_memory_mode);
+  bool is_code = BasicMemoryChunk::FromAddress(addr)->executable();
+  if (is_code) {
+    CreateFillerObjectAtImpl<true>(this, addr, size, clear_memory_mode);
+  } else {
+    CreateFillerObjectAtImpl<false>(this, addr, size, clear_memory_mode);
+  }
   if (!V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     if (clear_slots_mode == ClearRecordedSlots::kYes) {
       ClearRecordedSlotRange(addr, addr + size);

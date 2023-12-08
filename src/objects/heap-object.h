@@ -111,6 +111,9 @@ class HeapObject : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   inline void set_map_after_allocation(
       Tagged<Map> value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
+  template <typename WritablePage>
+  inline void SetFillerMap(WritablePage& writable_page, Tagged<Map> value);
+
   // During garbage collection, the map word of a heap object does not
   // necessarily contain a map pointer.
   DECL_RELAXED_GETTER(map_word, MapWord)
