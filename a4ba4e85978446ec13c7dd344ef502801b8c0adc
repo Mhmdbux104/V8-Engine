@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10a63e84_d14a9062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-08T13:51:24Z",
+      "side": 1,
+      "message": "Collection-specific functions should go to subclasses. If a function still has to be called from the base class (i.e. from `AddConstructorEntries`) then it should be virtual (most likely with `Variant` parameter).\n\nSo, virtual ones, implemented in the sublcasses, are:\n - GetEntriesIfFastCollectionOrIterable\n - AddConstructorEntriesFromFastCollection\n \nNon-virtual ones, implemented in the subclass:\n - AddConstructorEntriesFromSet\n - AddNewToOrderedHashTable\n - SetOrSetIteratorToSet\n\nThe non-virtual function can be defined as `template\u003ctypename CollectionType\u003e` where if they can be reused say for `OrderedHashMap`.",
+      "parentUuid": "bd21b5d2_a26664f3",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff8d2679_86db172b",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 41
