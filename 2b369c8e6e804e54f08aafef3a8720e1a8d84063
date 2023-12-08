@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6636d002_35842fb6",
+        "filename": "src/sandbox/GLOSSARY.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-12-08T10:03:36Z",
+      "side": 1,
+      "message": "Good idea, thanks!",
+      "parentUuid": "f4d639ed_70a4b680",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 12
+      },
+      "revId": "2b369c8e6e804e54f08aafef3a8720e1a8d84063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdc823a6_228a2100",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-12-08T09:53:54Z",
       "side": 1,
       "message": "I realize this is the last version that was added but maybe it should go above external pointers? It\u0027s similar to compressed pointers in that it is only used for a certain region of of objects. (TrustedObjects)",
+      "revId": "2b369c8e6e804e54f08aafef3a8720e1a8d84063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8077a939_62a742af",
+        "filename": "src/sandbox/GLOSSARY.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-12-08T10:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc823a6_228a2100",
       "revId": "2b369c8e6e804e54f08aafef3a8720e1a8d84063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
