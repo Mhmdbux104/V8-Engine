@@ -50,6 +50,24 @@
       "message": "I wonder, can we make code wrapping a no-op on non-sandbox configurations?",
       "revId": "d353c7f57a62b9278072e9a610d71fedf7dad752",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a6d044_9d9c76d9",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-12-08T13:12:26Z",
+      "side": 1,
+      "message": "So we also use code wrapping in other places in non-sandbox configurations, e.g. https://chromium-review.googlesource.com/c/v8/v8/+/5056923 but you\u0027re right, this is the first time it affects platform-specific code.\n\nI\u0027m not sure how we could make it a no-op without too much hackyness. One option might be to only have `CodeWrapper` be its own class in sandbox builds, and otherwise something like `using CodeWrapper \u003d Code`, then put code in a couple of places behind #ifdefs, e.g. the allocation routines. The main problem I currently see with that is that it doesn\u0027t seem to be possible to make the torque-side definition conditional (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/bytecode-array.tq;l\u003d30), and so then that idea doesn\u0027t work.\nThe question is if it really matters: we only use the wrapper when performance isn\u0027t really important, otherwise we\u0027d refactor the code to use a code pointer instead. And then in non-sandbox builds that automatically becomes a tagged pointer, so there\u0027s no overhead.",
+      "parentUuid": "15ca4d2e_57f7023a",
+      "revId": "d353c7f57a62b9278072e9a610d71fedf7dad752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
