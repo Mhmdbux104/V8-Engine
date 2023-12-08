@@ -23,6 +23,13 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(FreeSpace)
 
 RELAXED_SMI_ACCESSORS(FreeSpace, size, kSizeOffset)
 
+template <typename WritablePage>
+inline void FreeSpace::SetSize(WritablePage& page, int size,
+                               RelaxedStoreTag tag) {
+  page.template WriteFillerSlot<Smi, kSizeOffset>(*this, Smi::FromInt(size),
+                                                  tag);
+}
+
 int FreeSpace::Size() { return size(kRelaxedLoad); }
 
 Tagged<FreeSpace> FreeSpace::next() const {

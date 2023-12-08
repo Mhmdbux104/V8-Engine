@@ -300,6 +300,8 @@ class V8_EXPORT ThreadIsolation {
     void Merge(JitPageReference& next);
     class JitPage* JitPage() { return jit_page_; }
 
+    void AssertFree(base::Address start, size_t size);
+
    private:
     base::MutexGuard page_lock_;
     class JitPage* jit_page_;
@@ -470,6 +472,13 @@ class WritableJitAllocation {
 
 class WritableJitPage {
  public:
+  V8_INLINE WritableJitPage(Address addr, size_t size);
+
+  template <typename T, size_t offset>
+  V8_INLINE void WriteFillerSlot(Tagged<HeapObject> object, Tagged<T> value,
+                                 RelaxedStoreTag);
+  V8_INLINE void ClearTagged(Address start, size_t count);
+
   WritableJitPage(const WritableJitPage&) = delete;
   WritableJitPage& operator=(const WritableJitPage&) = delete;
   V8_INLINE ~WritableJitPage();
@@ -478,11 +487,26 @@ class WritableJitPage {
   V8_INLINE WritableJitAllocation LookupAllocationContaining(Address addr);
 
  private:
-  V8_INLINE WritableJitPage(Address addr, size_t size);
-
   RwxMemoryWriteScope write_scope_;
   ThreadIsolation::JitPageReference page_ref_;
 };
+
+class WritableNonJitPage {
+ public:
+  V8_INLINE WritableNonJitPage(Address addr, size_t size) {}
+
+  template <typename T, size_t offset>
+  V8_INLINE void WriteFillerSlot(Tagged<HeapObject> object, Tagged<T> value,
+                                 RelaxedStoreTag);
+  V8_INLINE void ClearTagged(Address start, size_t count);
+
+  template <typename T>
+  V8_INLINE void Store(Address addr, Tagged<T> value, RelaxedStoreTag);
+};
+
+template <bool is_jit_page>
+using WritablePage =
+    std::conditional_t<is_jit_page, WritableJitPage, WritableNonJitPage>;
 
 class WritableJumpTablePair {
  public:

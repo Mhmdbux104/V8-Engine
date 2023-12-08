@@ -8,6 +8,7 @@
 #include "src/common/code-memory-access.h"
 #include "src/flags/flags.h"
 #include "src/objects/instruction-stream-inl.h"
+#include "src/objects/slots-inl.h"
 #include "src/objects/tagged.h"
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
 #include "src/base/platform/memory-protection-key.h"
@@ -142,6 +143,38 @@ WritableJitAllocation WritableJitPage::LookupAllocationContaining(
   auto pair = page_ref_.AllocationContaining(addr);
   return WritableJitAllocation(pair.first, pair.second.Size(),
                                pair.second.Type());
+}
+
+template <typename T, size_t offset>
+void WritableJitPage::WriteFillerSlot(Tagged<HeapObject> object,
+                                      Tagged<T> value, RelaxedStoreTag) {
+  page_ref_.AssertFree(object.address(), offset + sizeof(value));
+  if constexpr (offset == HeapObject::kMapOffset) {
+    TaggedField<T, offset>::Relaxed_Store_Map_Word(object, value);
+  } else {
+    TaggedField<T, offset>::Relaxed_Store(object, value);
+  }
+}
+
+void WritableJitPage::ClearTagged(Address start, size_t count) {
+  page_ref_.AssertFree(start, count);
+  MemsetTagged(ObjectSlot(start), Tagged<Object>(kClearedFreeMemoryValue),
+               count);
+}
+
+template <typename T, size_t offset>
+void WritableNonJitPage::WriteFillerSlot(Tagged<HeapObject> object,
+                                         Tagged<T> value, RelaxedStoreTag) {
+  if constexpr (offset == HeapObject::kMapOffset) {
+    TaggedField<T, offset>::Relaxed_Store_Map_Word(object, value);
+  } else {
+    TaggedField<T, offset>::Relaxed_Store(object, value);
+  }
+}
+
+void WritableNonJitPage::ClearTagged(Address start, size_t count) {
+  MemsetTagged(ObjectSlot(start), Tagged<Object>(kClearedFreeMemoryValue),
+               count);
 }
 
 #if V8_HAS_PTHREAD_JIT_WRITE_PROTECT

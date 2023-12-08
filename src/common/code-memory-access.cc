@@ -278,6 +278,11 @@ void ThreadIsolation::JitPageReference::Merge(JitPageReference& next) {
   DCHECK(next.jit_page_->allocations_.empty());
 }
 
+void ThreadIsolation::JitPageReference::AssertFree(base::Address start,
+                                                   size_t size) {
+  CheckForRegionOverlap(jit_page_->allocations_, start, size);
+}
+
 ThreadIsolation::JitAllocation&
 ThreadIsolation::JitPageReference::RegisterAllocation(base::Address addr,
                                                       size_t size,

@@ -35,6 +35,8 @@ class FreeSpace : public TorqueGeneratedFreeSpace<FreeSpace, HeapObject> {
   // [size]: size of the free space including the header.
   DECL_RELAXED_INT_ACCESSORS(size)
 
+  template <typename WritablePage>
+  inline void SetSize(WritablePage& page, int size, RelaxedStoreTag);
   inline int Size();
 
   // Accessors for the next field.
