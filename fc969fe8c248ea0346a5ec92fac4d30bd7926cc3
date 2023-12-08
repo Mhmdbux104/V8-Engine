@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ffafd4_ef0277d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T22:42:27Z",
+      "side": 1,
+      "message": "Please say accessors for which properties.",
+      "revId": "fc969fe8c248ea0346a5ec92fac4d30bd7926cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5f44b009_c09e7a0c",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-12-08T22:01:16Z",
       "side": 1,
       "message": "All nits are done. I also checked Test262 tests in the PR. This CL is ready for landing!",
+      "revId": "fc969fe8c248ea0346a5ec92fac4d30bd7926cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e961d8b9_ef0ff810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-08T22:42:27Z",
+      "side": 1,
+      "message": "Still lgtm!",
       "revId": "fc969fe8c248ea0346a5ec92fac4d30bd7926cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
