@@ -642,6 +642,7 @@ class MachineRepresentationChecker {
                   CheckValueInputIsCompressedOrTagged(node, j);
                 }
                 break;
+              case MachineRepresentation::kWord16:
               case MachineRepresentation::kWord32:
                 for (int j = 0; j < node->op()->ValueInputCount(); ++j) {
                   CheckValueInputForInt32Op(node, j);
