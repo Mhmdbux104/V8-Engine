@@ -909,7 +909,7 @@ void PagedSpaceForNewSpace::FinishShrinking() {
 
 size_t PagedSpaceForNewSpace::AddPage(Page* page) {
   current_capacity_ += Page::kPageSize;
-  DCHECK_IMPLIES(!force_allocation_success_,
+  DCHECK_IMPLIES(!force_allocation_success_for_incremental_marking_,
                  UsableCapacity() <= TotalCapacity());
   return PagedSpaceBase::AddPage(page);
 }
@@ -939,10 +939,12 @@ bool PagedSpaceForNewSpace::ShouldReleaseEmptyPage() const {
 bool PagedSpaceForNewSpace::AddPageBeyondCapacity(int size_in_bytes,
                                                   AllocationOrigin origin) {
   DCHECK(heap()->sweeper()->IsSweepingDoneForSpace(NEW_SPACE));
-  // Allocate another page is `force_allocation_success_` is true,
+  // Allocate another page is
+  // `force_allocation_success_for_incremental_marking_` is true,
   // `UsableCapacity()` is below `TotalCapacity()` and allocating another page
   // won't exceed `TotalCapacity()`.
-  if (force_allocation_success_ ||
+  if ((force_allocation_success_for_incremental_marking_ &&
+       !heap_->AllocationLimitOvershotByLargeMargin()) ||
       ((UsableCapacity() < TotalCapacity()) &&
        (TotalCapacity() - UsableCapacity() >= Page::kPageSize))) {
     if (!heap()->CanExpandOldGeneration(

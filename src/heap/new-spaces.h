@@ -534,7 +534,7 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   // Reset the allocation pointer.
   void GarbageCollectionEpilogue() {
     size_at_last_gc_ = Size();
-    force_allocation_success_ = false;
+    force_allocation_success_for_incremental_marking_ = false;
     last_lab_page_ = nullptr;
   }
 
@@ -568,7 +568,9 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
 
   bool AddPageBeyondCapacity(int size_in_bytes, AllocationOrigin origin);
 
-  void ForceAllocationSuccessUntilNextGC() { force_allocation_success_ = true; }
+  void ForceAllocationSuccessForIncrementalMarking() {
+    force_allocation_success_for_incremental_marking_ = true;
+  }
 
   bool IsPromotionCandidate(const MemoryChunk* page) const;
 
@@ -594,7 +596,7 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
 
   Page* last_lab_page_ = nullptr;
 
-  bool force_allocation_success_ = false;
+  bool force_allocation_success_for_incremental_marking_ = false;
 
   friend class PagedNewSpaceAllocatorPolicy;
 };
@@ -724,8 +726,8 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
   }
   void ReleasePage(Page* page) { paged_space_.ReleasePage(page); }
 
-  void ForceAllocationSuccessUntilNextGC() {
-    paged_space_.ForceAllocationSuccessUntilNextGC();
+  void ForceAllocationSuccessForIncrementalMarking() {
+    paged_space_.ForceAllocationSuccessForIncrementalMarking();
   }
 
   AllocatorPolicy* CreateAllocatorPolicy(MainAllocator* allocator) final;
