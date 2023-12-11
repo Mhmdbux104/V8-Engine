@@ -16,6 +16,23 @@
       "message": "I have updated the test262 status file now should work hopefully!",
       "revId": "57be5e7ddfb00a7d8506ffd5c699a1e3bbbb0284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2efcdb88_f5b85baf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T08:15:45Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "57be5e7ddfb00a7d8506ffd5c699a1e3bbbb0284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
