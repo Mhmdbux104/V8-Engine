@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3c4b1a_efb8f6cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-11T13:03:41Z",
+      "side": 1,
+      "message": "LGTM, do you have an explanation for the weird formatting?",
+      "revId": "81abb0a892ed5524cf1c8702e7973c9372aa728a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e9ed75_f7b59832",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-11T13:03:41Z",
+      "side": 1,
+      "message": "Did something break our formatting? Why does the arrow operator insert spaces?",
+      "range": {
+        "startLine": 506,
+        "startChar": 42,
+        "endLine": 506,
+        "endChar": 46
+      },
+      "revId": "81abb0a892ed5524cf1c8702e7973c9372aa728a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
