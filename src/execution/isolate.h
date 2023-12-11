@@ -2177,6 +2177,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // stack.
   void PrepareForSuddenShutdown();
 
+  bool energy_efficiency_mode_enabled() const {
+    return energy_efficiency_mode_enabled_;
+  }
+
+  void set_energy_efficiency_mode_enabled(bool energy_efficiency_mode_enabled) {
+    energy_efficiency_mode_enabled_ = energy_efficiency_mode_enabled;
+  }
+
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator);
   ~Isolate();
@@ -2368,6 +2376,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
       host_import_module_dynamically_with_import_assertions_callback_ = nullptr;
   std::atomic<debug::CoverageMode> code_coverage_mode_{
       debug::CoverageMode::kBestEffort};
+
+  std::atomic<bool> energy_efficiency_mode_enabled_ = false;
 
   // Helper function for RunHostImportModuleDynamicallyCallback.
   // Unpacks import assertions, if present, from the second argument to dynamic
