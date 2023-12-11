@@ -9,6 +9,7 @@ gclient_gn_args = [
 ]
 
 vars = {
+  "node_revision": "716ce62",
   # Fetches only the SDK boot images which match at least one of the whitelist
   # entries in a comma-separated list.
   #
