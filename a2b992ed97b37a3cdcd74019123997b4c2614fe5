@@ -480,6 +480,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a43674_b23d1893",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b426d8_e7ee5f80",
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e3e1659_50620fe5",
@@ -529,6 +547,24 @@
       "side": 1,
       "message": "No, it doesn\u0027t. I was suggesting to pass collection/entry_table as `TNode\u003cHeapObject\u003e` through the virtual functions. Since we are providing the `variant` value too on the implementation side we\u0027ll know how to treat the collection.",
       "parentUuid": "1166523e_6a3fe800",
+      "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d08703c_de6b19f3",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5f572807_9af800b2",
       "revId": "a2b992ed97b37a3cdcd74019123997b4c2614fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

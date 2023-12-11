@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71614915_090a1027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a63e84_d14a9062",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff8d2679_86db172b",
@@ -84,6 +102,24 @@
       "writtenOn": "2023-12-08T13:10:03Z",
       "side": 1,
       "message": "This is a collection specific implementation, it should go to the subclasses handling respective variant (`CollectionsBuiltinsAssembler` or `WeakCollectionsBuiltinsAssembler`).",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0336021_5e52893a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8d2679_86db172b",
       "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e2c9c5_365182c1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc35e9d_0604bfca",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c315949f_caabca83",
@@ -118,6 +172,30 @@
       "writtenOn": "2023-12-08T13:10:03Z",
       "side": 1,
       "message": "Here and below: this prefix shouldn\u0027t be necessary inside the class.",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 32
+      },
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a266009_9384d784",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c315949f_caabca83",
       "range": {
         "startLine": 105,
         "startChar": 6,
@@ -151,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f41707_226d1766",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5821d9e5_05674fbb",
+      "range": {
+        "startLine": 190,
+        "startChar": 10,
+        "endLine": 190,
+        "endChar": 25
+      },
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1156e59b_bf68e7f0",
@@ -164,6 +266,24 @@
       "writtenOn": "2023-12-08T13:10:03Z",
       "side": 1,
       "message": "Please move this method to `CollectionsBuiltinsAssembler` (also down to where the other methods are).",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd3a0b5_734b87ad",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1156e59b_bf68e7f0",
       "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -191,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5895af8e_e8e02b41",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2718b93_c6f913e8",
+      "range": {
+        "startLine": 325,
+        "startChar": 10,
+        "endLine": 325,
+        "endChar": 16
+      },
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb1d7a60_d40b05a7",
@@ -204,6 +348,24 @@
       "writtenOn": "2023-12-08T13:10:03Z",
       "side": 1,
       "message": "Please move this method to `CollectionsBuiltinsAssembler`.",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43035bf7_728ea957",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb1d7a60_d40b05a7",
       "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +387,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6e0525_66aaa21b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a471bfef_ec1ebdbf",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7703db15_691c005e",
@@ -238,6 +418,24 @@
       "writtenOn": "2023-12-08T13:10:03Z",
       "side": 1,
       "message": "This method is collection specific, so it shouldn\u0027t be declared here. It should go to `CollectionsBuiltinsAssembler`.",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1513eb78_b446a78d",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7703db15_691c005e",
       "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -259,6 +457,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30638566_e86ff513",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f87b899_00655c3d",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "055aa4d1_1716cc1e",
@@ -276,6 +492,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "798b34d4_38f11bff",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "055aa4d1_1716cc1e",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a073ce15_2f1161c4",
@@ -289,6 +523,24 @@
       "writtenOn": "2023-12-08T13:10:03Z",
       "side": 1,
       "message": "Once you move the virtual function to `CollectionsBuiltinsAssembler` these two could be moved back too.",
+      "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0482a738_b7ff2ec3",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T09:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a073ce15_2f1161c4",
       "revId": "a4ba4e85978446ec13c7dd344ef502801b8c0adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
