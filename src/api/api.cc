@@ -887,9 +887,15 @@ void HandleScope::Initialize(Isolate* v8_isolate) {
   prev_next_ = current->next;
   prev_limit_ = current->limit;
   current->level++;
+#ifdef DEBUG
+  scope_id_ = i_isolate->RegisterHandleScope();
+#endif
 }
 
 HandleScope::~HandleScope() {
+#ifdef DEBUG
+  i_isolate_->UnregisterHandleScope(scope_id_);
+#endif
   i::HandleScope::CloseScope(i_isolate_, prev_next_, prev_limit_);
 }
 

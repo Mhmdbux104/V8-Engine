@@ -270,6 +270,9 @@ class V8_NODISCARD HandleScope {
   Isolate* isolate_;
   Address* prev_next_;
   Address* prev_limit_;
+#ifdef DEBUG
+  uint64_t scope_id_ = 0;
+#endif
 
   // Close the handle scope resetting limits to a previous state.
   static V8_INLINE void CloseScope(Isolate* isolate, Address* prev_next,

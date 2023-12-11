@@ -2670,6 +2670,31 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   SimulatorData* simulator_data_ = nullptr;
 #endif
 
+#ifdef DEBUG
+  // This is to ensure LIFO handle scopes in debug builds.
+  std::stack<uint64_t> active_handle_scopes_;
+  uint64_t next_handle_scope_id_ = 0;
+
+  inline uint64_t RegisterHandleScope() {
+    uint64_t id = ++next_handle_scope_id_;
+    active_handle_scopes_.push(id);
+    return id;
+  }
+
+  inline void UnregisterHandleScope(uint64_t id) {
+    VerifyHandleScope(id);
+    active_handle_scopes_.pop();
+  }
+
+  inline void VerifyHandleScope(uint64_t id) const {
+    DCHECK_EQ(active_handle_scopes_.top(), id);
+  }
+
+  friend class v8::HandleScope;
+  friend class HandleScope;
+  friend class LocalHandleScope;
+#endif
+
   friend class heap::HeapTester;
   friend class GlobalSafepoint;
   friend class TestSerializer;
