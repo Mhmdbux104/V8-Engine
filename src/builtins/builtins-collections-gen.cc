@@ -44,29 +44,90 @@ void BaseCollectionsAssembler::AddConstructorEntry(
   }
 }
 
+BaseCollectionsAssembler::FastCollectionEntries
+CollectionsBuiltinsAssembler::GetEntriesIfFastCollectionOrIterable(
+    Variant variant, TNode<Object> initial_entries, TNode<Context> context,
+    Label* if_not_fast_collection) {
+  BaseCollectionsAssembler::FastCollectionEntries entries_unwrapped;
+  entries_unwrapped.entries_table = UndefinedConstant();
+  entries_unwrapped.number_of_elements = IntPtrConstant(0);
+  Label if_fast_js_set(this), exit(this);
+  switch (variant) {
+    case kSet: {
+      BranchIfIterableWithOriginalValueSetIterator(
+          initial_entries, context, &if_fast_js_set, if_not_fast_collection);
+      break;
+    }
+    default: {
+      Goto(if_not_fast_collection);
+    }
+  }
+  BIND(&if_fast_js_set);
+  {
+    entries_unwrapped.entries_table = SetOrSetIteratorToSet(initial_entries);
+    TNode<Smi> size_smi =
+        LoadObjectField<Smi>(entries_unwrapped.entries_table,
+                             OrderedHashMap::NumberOfElementsOffset());
+    entries_unwrapped.number_of_elements = PositiveSmiUntag(size_smi);
+    Goto(&exit);
+  }
+  BIND(&exit);
+  return entries_unwrapped;
+}
+
 void BaseCollectionsAssembler::AddConstructorEntries(
-    Variant variant, TNode<Context> context, TNode<Context> native_context,
-    TNode<HeapObject> collection, TNode<Object> initial_entries) {
-  TVARIABLE(BoolT, use_fast_loop,
-            IsFastJSArrayWithNoCustomIteration(context, initial_entries));
-  TNode<IntPtrT> at_least_space_for =
-      EstimatedInitialSize(initial_entries, use_fast_loop.value());
-  Label allocate_table(this, &use_fast_loop), exit(this), fast_loop(this),
-      slow_loop(this, Label::kDeferred);
+    Variant variant, TNode<Context> context,
+    TNode<NativeContext> native_context, TNode<HeapObject> collection,
+    TNode<Object> initial_entries) {
+  enum Mode { kSlow, kFastJSArray, kFastCollection };
+  TVARIABLE(IntPtrT, var_at_least_space_for, IntPtrConstant(0));
+  TVARIABLE(HeapObject, entries_table, UndefinedConstant());
+  TVARIABLE(Int32T, var_mode, Int32Constant(kSlow));
+  Label maybe_fast_js_collection(this), if_fast_js_array(this),
+      allocate_table(this);
+  GotoIf(IsFastJSArrayWithNoCustomIteration(context, initial_entries),
+         &if_fast_js_array);
+  if (variant == Variant::kSet) {
+    Goto(&maybe_fast_js_collection);
+    BIND(&maybe_fast_js_collection);
+    {
+      FastCollectionEntries entries_unwrapped =
+          GetEntriesIfFastCollectionOrIterable(variant, initial_entries,
+                                               context, &allocate_table);
+      entries_table = entries_unwrapped.entries_table;
+      var_at_least_space_for = entries_unwrapped.number_of_elements;
+      var_mode = Int32Constant(kFastCollection);
+      Goto(&allocate_table);
+    }
+  } else {
+    Goto(&allocate_table);
+  }
+  BIND(&if_fast_js_array);
+  {
+    var_mode = Int32Constant(kFastJSArray);
+    var_at_least_space_for = IntPtrConstant(0);
+    Goto(&allocate_table);
+  }
   TVARIABLE(JSReceiver, var_iterator_object);
   TVARIABLE(Object, var_exception);
-  Label if_exception(this, Label::kDeferred);
-  Goto(&allocate_table);
+  Label exit(this), from_fast_jsarray(this), from_fast_collection(this),
+      slow_loop(this, Label::kDeferred), if_exception(this, Label::kDeferred);
   BIND(&allocate_table);
   {
-    TNode<HeapObject> table = AllocateTable(variant, at_least_space_for);
+    TNode<HeapObject> table =
+        AllocateTable(variant, var_at_least_space_for.value());
     StoreObjectField(collection, GetTableOffset(variant), table);
     GotoIf(IsNullOrUndefined(initial_entries), &exit);
-    GotoIfInitialAddFunctionModified(variant, CAST(native_context), collection,
+    GotoIfInitialAddFunctionModified(variant, native_context, collection,
                                      &slow_loop);
-    Branch(use_fast_loop.value(), &fast_loop, &slow_loop);
+    if (variant == Variant::kSet) {
+      GotoIf(Word32Equal(var_mode.value(), Int32Constant(kFastCollection)),
+             &from_fast_collection);
+    }
+    Branch(Word32Equal(var_mode.value(), Int32Constant(kFastJSArray)),
+           &from_fast_jsarray, &slow_loop);
   }
-  BIND(&fast_loop);
+  BIND(&from_fast_jsarray);
   {
     Label if_exception_during_fast_iteration(this, Label::kDeferred);
     TVARIABLE(IntPtrT, var_index, IntPtrConstant(0));
@@ -94,8 +155,8 @@ void BaseCollectionsAssembler::AddConstructorEntries(
       {
         // Check that add/set function has not been modified.
         Label if_not_modified(this), if_modified(this);
-        GotoIfInitialAddFunctionModified(variant, CAST(native_context),
-                                         collection, &if_modified);
+        GotoIfInitialAddFunctionModified(variant, native_context, collection,
+                                         &if_modified);
         Goto(&if_not_modified);
         BIND(&if_modified);
         Unreachable();
@@ -104,7 +165,7 @@ void BaseCollectionsAssembler::AddConstructorEntries(
       CSA_DCHECK(this, TaggedEqual(original_initial_entries_map,
                                    LoadMap(initial_entries_jsarray)));
 #endif
-      use_fast_loop = Int32FalseConstant();
+      var_mode = Int32Constant(kSlow);
       Goto(&allocate_table);
     }
     BIND(&if_exception_during_fast_iteration);
@@ -120,6 +181,14 @@ void BaseCollectionsAssembler::AddConstructorEntries(
           native_context, UncheckedCast<JSArray>(initial_entries),
           IterationKind::kValues, SmiTag(next_index));
       Goto(&if_exception);
+    }
+  }
+  if (variant == Variant::kSet) {
+    BIND(&from_fast_collection);
+    {
+      AddConstructorEntriesFromFastCollection(variant, collection,
+                                              entries_table.value());
+      Goto(&exit);
     }
   }
   BIND(&slow_loop);
@@ -247,6 +316,72 @@ void BaseCollectionsAssembler::AddConstructorEntriesFromIterable(
     Goto(&loop);
   }
   BIND(&exit);
+}
+
+void CollectionsBuiltinsAssembler::AddConstructorEntriesFromSet(
+    TNode<OrderedHashSet> collection, TNode<OrderedHashSet> table) {
+  TNode<OrderedHashSet> entry_table = LoadObjectField<OrderedHashSet>(
+      collection, GetTableOffset(Variant::kSet));
+
+  TNode<IntPtrT> number_of_buckets =
+      PositiveSmiUntag(CAST(UnsafeLoadFixedArrayElement(
+          table, OrderedHashSet::NumberOfBucketsIndex())));
+  TNode<IntPtrT> number_of_elements = LoadAndUntagPositiveSmiObjectField(
+      table, OrderedHashSet::NumberOfElementsOffset());
+  TNode<IntPtrT> number_of_deleted_elements = PositiveSmiUntag(CAST(
+      LoadObjectField(table, OrderedHashSet::NumberOfDeletedElementsOffset())));
+  TNode<IntPtrT> used_capacity =
+      IntPtrAdd(number_of_elements, number_of_deleted_elements);
+  TNode<IntPtrT> loop_bound = IntPtrAdd(
+      IntPtrMul(used_capacity, IntPtrConstant(OrderedHashSet::kEntrySize)),
+      number_of_buckets);
+
+  TNode<IntPtrT> number_of_buckets_entry_table =
+      PositiveSmiUntag(CAST(UnsafeLoadFixedArrayElement(
+          entry_table, OrderedHashSet::NumberOfBucketsIndex())));
+
+  TVARIABLE(Object, entry_key);
+  TVARIABLE(IntPtrT, var_entry_table_occupancy, IntPtrConstant(0));
+  VariableList loop_vars({&var_entry_table_occupancy}, zone());
+  Label exit(this);
+
+  auto set_entry = [&](TNode<IntPtrT> index) {
+    entry_key = UnsafeLoadKeyFromOrderedHashTableEntry(table, index);
+    Label if_key_is_not_hole(this), continue_loop(this);
+    Branch(IsHashTableHole(entry_key.value()), &continue_loop,
+           &if_key_is_not_hole);
+    BIND(&if_key_is_not_hole);
+    {
+      AddNewToOrderedHashSet(entry_table, entry_key.value(),
+                             number_of_buckets_entry_table,
+                             var_entry_table_occupancy.value());
+      Increment(&var_entry_table_occupancy, 1);
+      Goto(&continue_loop);
+    }
+    BIND(&continue_loop);
+    return;
+  };
+
+  // Instead of using the slower iteration protocol to iterate over the
+  // elements, a fast loop is used.  This assumes that adding an element
+  // to the collection does not call user code that could mutate the elements
+  // or collection. The iteration is based on the layout of the ordered hash
+  // table.
+  BuildFastLoop<IntPtrT>(loop_vars, number_of_buckets, loop_bound, set_entry,
+                         OrderedHashSet::kEntrySize, LoopUnrollingMode::kNo,
+                         IndexAdvanceMode::kPost);
+  Goto(&exit);
+  BIND(&exit);
+  return;
+}
+
+void CollectionsBuiltinsAssembler::AddConstructorEntriesFromFastCollection(
+    Variant variant, TNode<HeapObject> collection,
+    TNode<HeapObject> source_table) {
+  if (variant == kSet) {
+    AddConstructorEntriesFromSet(CAST(collection), CAST(source_table));
+    return;
+  }
 }
 
 RootIndex BaseCollectionsAssembler::GetAddFunctionNameIndex(Variant variant) {
@@ -418,16 +553,6 @@ int BaseCollectionsAssembler::GetTableOffset(Variant variant) {
       return JSWeakSet::kTableOffset;
   }
   UNREACHABLE();
-}
-
-TNode<IntPtrT> BaseCollectionsAssembler::EstimatedInitialSize(
-    TNode<Object> initial_entries, TNode<BoolT> is_fast_jsarray) {
-  return Select<IntPtrT>(
-      is_fast_jsarray,
-      [=] {
-        return PositiveSmiUntag(LoadFastJSArrayLength(CAST(initial_entries)));
-      },
-      [=] { return IntPtrConstant(0); });
 }
 
 // https://tc39.es/ecma262/#sec-canbeheldweakly
@@ -606,7 +731,8 @@ TNode<HeapObject> CollectionsBuiltinsAssembler::AllocateTable(
   if (variant == kMap || variant == kWeakMap) {
     return AllocateOrderedHashMap();
   } else {
-    return AllocateOrderedHashSet();
+    TNode<IntPtrT> capacity = HashTableComputeCapacity(at_least_space_for);
+    return AllocateOrderedHashSet(capacity);
   }
 }
 
@@ -835,6 +961,40 @@ void BranchIfIterableWithOriginalValueSetIterator(
                                                          if_true, if_false);
 }
 
+TNode<OrderedHashSet> CollectionsBuiltinsAssembler::SetOrSetIteratorToSet(
+    TNode<Object> iterable) {
+  TVARIABLE(OrderedHashSet, var_table);
+  Label if_set(this), if_iterator(this), done(this);
+
+  const TNode<Uint16T> instance_type = LoadInstanceType(CAST(iterable));
+  Branch(InstanceTypeEqual(instance_type, JS_SET_TYPE), &if_set, &if_iterator);
+
+  BIND(&if_set);
+  {
+    // {iterable} is a JSSet.
+    var_table = LoadObjectField<OrderedHashSet>(CAST(iterable),
+                                                GetTableOffset(Variant::kSet));
+    Goto(&done);
+  }
+
+  BIND(&if_iterator);
+  {
+    // {iterable} is a JSSetIterator.
+    // Transition the {iterable} table if necessary.
+    TNode<JSSetIterator> iterator = CAST(iterable);
+    TNode<OrderedHashSet> table;
+    TNode<IntPtrT> index;
+    std::tie(table, index) =
+        TransitionAndUpdate<JSSetIterator, OrderedHashSet>(iterator);
+    CSA_DCHECK(this, IntPtrEqual(index, IntPtrConstant(0)));
+    var_table = table;
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return var_table.value();
+}
+
 TNode<JSArray> CollectionsBuiltinsAssembler::MapIteratorToList(
     TNode<Context> context, TNode<JSMapIterator> iterator) {
   // Transition the {iterator} table if necessary.
@@ -924,34 +1084,8 @@ TF_BUILTIN(MapIteratorToList, CollectionsBuiltinsAssembler) {
 
 TNode<JSArray> CollectionsBuiltinsAssembler::SetOrSetIteratorToList(
     TNode<Context> context, TNode<HeapObject> iterable) {
-  TVARIABLE(OrderedHashSet, var_table);
-  Label if_set(this), if_iterator(this), copy(this);
-
   const TNode<Uint16T> instance_type = LoadInstanceType(iterable);
-  Branch(InstanceTypeEqual(instance_type, JS_SET_TYPE), &if_set, &if_iterator);
-
-  BIND(&if_set);
-  {
-    // {iterable} is a JSSet.
-    var_table = CAST(LoadObjectField(iterable, JSSet::kTableOffset));
-    Goto(&copy);
-  }
-
-  BIND(&if_iterator);
-  {
-    // {iterable} is a JSSetIterator.
-    // Transition the {iterable} table if necessary.
-    TNode<OrderedHashSet> iter_table;
-    TNode<IntPtrT> iter_index;
-    std::tie(iter_table, iter_index) =
-        TransitionAndUpdate<JSSetIterator, OrderedHashSet>(CAST(iterable));
-    CSA_DCHECK(this, IntPtrEqual(iter_index, IntPtrConstant(0)));
-    var_table = iter_table;
-    Goto(&copy);
-  }
-
-  BIND(&copy);
-  TNode<OrderedHashSet> table = var_table.value();
+  TNode<OrderedHashSet> table = SetOrSetIteratorToSet(iterable);
   TNode<Smi> size_smi =
       LoadObjectField<Smi>(table, OrderedHashMap::NumberOfElementsOffset());
   TNode<IntPtrT> size = PositiveSmiUntag(size_smi);
@@ -1648,6 +1782,62 @@ void CollectionsBuiltinsAssembler::StoreOrderedHashTableNewEntry(
   StoreObjectFieldNoWriteBarrier(table,
                                  CollectionType::NumberOfElementsOffset(),
                                  SmiAdd(number_of_elements, SmiConstant(1)));
+}
+
+// This is a helper function to add a new entry to an ordered hash table,
+// when we are adding new entries from a Set.
+template <typename CollectionType>
+void CollectionsBuiltinsAssembler::AddNewToOrderedHashTable(
+    const TNode<CollectionType> table, const TNode<Object> normalised_key,
+    const TNode<IntPtrT> number_of_buckets, const TNode<IntPtrT> occupancy,
+    const StoreAtEntry<CollectionType>& store_at_new_entry) {
+  Label if_key_smi(this), if_key_string(this), if_key_heap_number(this),
+      if_key_bigint(this), if_key_other(this), call_store(this);
+  TVARIABLE(IntPtrT, hash, IntPtrConstant(0));
+
+  GotoIf(TaggedIsSmi(normalised_key), &if_key_smi);
+  TNode<Map> key_map = LoadMap(CAST(normalised_key));
+  TNode<Uint16T> key_instance_type = LoadMapInstanceType(key_map);
+
+  GotoIf(IsStringInstanceType(key_instance_type), &if_key_string);
+  GotoIf(IsHeapNumberMap(key_map), &if_key_heap_number);
+  GotoIf(IsBigIntInstanceType(key_instance_type), &if_key_bigint);
+  Goto(&if_key_other);
+
+  BIND(&if_key_other);
+  {
+    hash = Signed(ChangeUint32ToWord(GetHash(CAST(normalised_key))));
+    Goto(&call_store);
+  }
+
+  BIND(&if_key_smi);
+  {
+    hash = ChangeInt32ToIntPtr(
+        ComputeUnseededHash(SmiUntag(CAST(normalised_key))));
+    Goto(&call_store);
+  }
+
+  BIND(&if_key_string);
+  {
+    hash = Signed(ChangeUint32ToWord(ComputeStringHash(CAST(normalised_key))));
+    Goto(&call_store);
+  }
+
+  BIND(&if_key_heap_number);
+  {
+    hash = Signed(ChangeUint32ToWord(GetHash(CAST(normalised_key))));
+    Goto(&call_store);
+  }
+
+  BIND(&if_key_bigint);
+  {
+    hash = Signed(ChangeUint32ToWord(GetHash(CAST(normalised_key))));
+    Goto(&call_store);
+  }
+
+  BIND(&call_store);
+  StoreOrderedHashTableNewEntry(table, hash.value(), number_of_buckets,
+                                occupancy, store_at_new_entry);
 }
 
 void CollectionsBuiltinsAssembler::StoreValueInOrderedHashMapEntry(
