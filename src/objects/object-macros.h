@@ -35,12 +35,25 @@
 #define V8_OBJECT_END \
   ;                   \
   _Pragma("GCC diagnostic pop") static_assert(true)
+
+#define V8_OBJECT_INNER_CLASS _Pragma("GCC diagnostic pop")
+#define V8_OBJECT_INNER_CLASS_END \
+  ;                               \
+  _Pragma("GCC diagnostic push")  \
+      _Pragma("GCC diagnostic error \"-Wpadded\"") static_assert(true)
+
 #elif V8_CC_MSVC
 #define V8_OBJECT __pragma(warning(push)) __pragma(warning(default : 4820))
 #define V8_OBJECT_END __pragma(warning(pop))
+
+#define V8_OBJECT_INNER_CLASS __pragma(warning(pop))
+#define V8_OBJECT_INNER_CLASS_END \
+  __pragma(warning(push)) __pragma(warning(default : 4820))
 #else
 #define V8_OBJECT
 #define V8_OBJECT_END
+#define V8_OBJECT_INNER_CLASS
+#define V8_OBJECT_INNER_CLASS_END
 #endif
 
 // Since this changes visibility, it should always be last in a class
