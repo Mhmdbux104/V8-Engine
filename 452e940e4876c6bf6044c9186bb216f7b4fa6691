@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19fcfad_d52ac932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-11T14:16:20Z",
+      "side": 1,
+      "message": "ok, I think this iteration really improved things.",
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f00abf3_ca105a8d",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-11T14:16:20Z",
+      "side": 1,
+      "message": "please use `InterruptBudgetFor` here to avoid duplicated code.",
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24566f6_9c5af8c2",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-11T14:16:20Z",
+      "side": 1,
+      "message": "why not just revert to the kNormal tiering decision here. then you don\u0027t need the `set_interrupt_budget_reset_by_ic_change` and the complicated case above at all. if we have blown past the budget without optimizing, we can\u0027t optimize early anyway...",
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "059088ba_441b69a4",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-11T14:16:20Z",
+      "side": 1,
+      "message": "I think this is not needed. see comment above.",
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
