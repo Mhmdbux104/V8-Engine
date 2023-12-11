@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d96db3_5a34316f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-11T18:52:29Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "599ec4d5_ae06184a",
+      "revId": "af39679384df940bfb2f424279c2c9d97373e487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe7f24c1_c959cd5c",
