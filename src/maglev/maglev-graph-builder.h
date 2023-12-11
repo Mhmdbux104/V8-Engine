@@ -1368,8 +1368,30 @@ class MaglevGraphBuilder {
     return AddNewNode<GetSecondReturnedValue>({});
   }
 
+  void StoreRegister(interpreter::Register target, ValueNode* value) {
+    // It would be nice if the following could be a DCHECK. However, especially
+    // around optimized out type conversions it can get tricky to ensure we
+    // always revert to the original value. Therefore we have this backup case
+    // where we reverse-lookup what the original input was.
+    if (value->properties().is_conversion()) {
+      DCHECK(value->input_count() == 1);
+      ValueNode* original_value = value->input(0).node();
+      DCHECK(known_node_aspects()
+                 .TryGetInfoFor(original_value)
+                 ->alternative()
+                 .Contains(value));
+      value = original_value;
+    }
+    StoreRegisterImpl(target, value);
+  }
+
   template <typename NodeT>
   void StoreRegister(interpreter::Register target, NodeT* value) {
+    StoreRegisterImpl(target, value);
+  }
+
+  template <typename NodeT>
+  void StoreRegisterImpl(interpreter::Register target, NodeT* value) {
     static_assert(std::is_base_of_v<ValueNode, NodeT>);
     DCHECK(HasOutputRegister(target));
     current_interpreter_frame_.set(target, value);
