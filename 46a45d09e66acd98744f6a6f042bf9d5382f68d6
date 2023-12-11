@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "944fb4ad_97ba42a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T15:06:35Z",
+      "side": 1,
+      "message": "I see, that\u0027s an interesting point about code caches being cached quite early and potentially not catching the profiling information. We do want to look into generating code caches later, but it\u0027s an ongoing investigation. We probably want to then measure this on some browsing benchmarks, let me see if there\u0027s some good ones I can run on pinpoint. Your suggested parameter sweep sounds like a good approach for evaluating the sensitivity of the heuristics.",
+      "parentUuid": "42fb2368_71804f63",
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcda2014_84241eee",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 30
@@ -733,6 +751,30 @@
       "side": 1,
       "message": "Sorry! I don\u0027t understand this comment. Here I want to implement if not ``needs_feedback_vector`` and cached tiering decision is kEarly{Maglev|Turbofan}, directly trigger {Maglev|Turbofan} compilation without feedback collection. Do you mean move this logic into tiering-manager.cc?",
       "parentUuid": "a27131db_9fcb674a",
+      "range": {
+        "startLine": 664,
+        "startChar": 6,
+        "endLine": 664,
+        "endChar": 48
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e41fe5e_9ffa6297",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T15:06:35Z",
+      "side": 1,
+      "message": "Actually I misread this line, you\u0027re checking the length of the feedback vector, not checking for presence of the feedback vector? So this is an additional heuristic that if a function doesn\u0027t collect any feedback at all, it can be tiered up even earlier? What\u0027s the impact of this heuristic, it seems separate from the rest?",
+      "parentUuid": "c7e6df79_8f0347de",
       "range": {
         "startLine": 664,
         "startChar": 6,

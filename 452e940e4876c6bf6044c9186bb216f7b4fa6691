@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cadb2d4a_5593d7ee",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T15:06:35Z",
+      "side": 1,
+      "message": "this is independent of the actual observed invocation_count_before_stable, right? So it could be quite a bit after the function is already stable? I guess that\u0027s ok though, an early invocation count of `20` is still much earlier than the default `400` for maglev.",
+      "range": {
+        "startLine": 202,
+        "startChar": 22,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca526f0_264dab50",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T15:06:35Z",
+      "side": 1,
+      "message": "this is very soon after maglev, if maglev is enabled -- that could have a big effect on total CPU use and therefore power/battery consumption. How important is `kEarlyTurbofan` when maglev is enabled? How much time is actuall spend in the early compiled maglev code for functions that have `kEarlyTurbofan` enabled? I\u0027d be tempted to suggest having `kEarlyTurbofan` also mean skipping maglev entirely (without the previously proposed time heuristic at first), to avoid \"wasting\" a maglev compilation when there\u0027s a turbofan compilation happening soon after.",
+      "range": {
+        "startLine": 207,
+        "startChar": 20,
+        "endLine": 207,
+        "endChar": 59
+      },
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f00abf3_ca105a8d",
         "filename": "src/execution/tiering-manager.cc",
         "patchSetId": 31
@@ -48,6 +94,29 @@
       "writtenOn": "2023-12-11T14:16:20Z",
       "side": 1,
       "message": "why not just revert to the kNormal tiering decision here. then you don\u0027t need the `set_interrupt_budget_reset_by_ic_change` and the complicated case above at all. if we have blown past the budget without optimizing, we can\u0027t optimize early anyway...",
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ed3b1f_5120dab3",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T15:06:35Z",
+      "side": 1,
+      "message": "so, do I understand correctly that this means that IC changes will _not_ reset the interrupt budget for functions scheduled for early optimisation? Does this risk the heuristic being wrong, and deopting earlier, if there are unexpected IC changes? \n\nI worry (again) that this approach overoptimises for Speedometer, which is a benchmark that does _exactly the same thing_ on each iteration -- I don\u0027t know if we can reasonably expect real website navigations to behave the same way.",
+      "range": {
+        "startLine": 435,
+        "startChar": 14,
+        "endLine": 435,
+        "endChar": 34
+      },
       "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
