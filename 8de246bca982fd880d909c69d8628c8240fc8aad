@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b661e3b2_87594d59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-11T13:09:53Z",
+      "side": 1,
+      "message": "ptal\n\ntbh, I am not super happy with this as it could hide performance bugs. but idk how else to keep the fuzzer happy...",
+      "revId": "8de246bca982fd880d909c69d8628c8240fc8aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
