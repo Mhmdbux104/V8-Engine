@@ -86,6 +86,23 @@
       "parentUuid": "ee1fb608_7d455e64",
       "revId": "e8c688b37022f311cfc0f634b2bf5b0565536022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ced2668_879aa6d2",
+        "filename": "src/objects/prototype-info.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-12-11T10:33:47Z",
+      "side": 1,
+      "message": "As mentioned offline, I think we could have 1 map per instance type; and typically the only instance type is JS_OBJECT_TYPE, matching the Object.create map.",
+      "revId": "e8c688b37022f311cfc0f634b2bf5b0565536022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
