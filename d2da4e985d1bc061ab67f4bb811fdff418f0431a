@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed017d5_2d7f5324",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T18:10:37Z",
+      "side": 1,
+      "message": "Done! weird how this got missed, i had run the optdebug tests as far as i remember all of them passed, after that ran release tests only the debug only mode takes too long to build locally 😅\n\nI couldn\u0027t pin point any specific test that would trigger this path in first glance hence added a explicit test test/mjsunit/es6/collections.js didnt create a regress- file because i think this wouldnt qualify as regression i guess?\n\nI am leaving my machine running to run the debug tests could you also trigger it in CI to check\n\nThank you!",
+      "parentUuid": "bb7aeb02_a6185496",
+      "range": {
+        "startLine": 631,
+        "startChar": 6,
+        "endLine": 631,
+        "endChar": 16
+      },
+      "revId": "d2da4e985d1bc061ab67f4bb811fdff418f0431a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c0572d5_616c3027",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-11T14:02:11Z",
       "side": 1,
       "message": "Please start sentences with the capital letters.",
+      "range": {
+        "startLine": 270,
+        "startChar": 5,
+        "endLine": 270,
+        "endChar": 6
+      },
+      "revId": "d2da4e985d1bc061ab67f4bb811fdff418f0431a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2ddd9e_600f18de",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T18:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c0572d5_616c3027",
       "range": {
         "startLine": 270,
         "startChar": 5,
