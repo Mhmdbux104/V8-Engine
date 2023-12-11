@@ -16,6 +16,46 @@
       "message": "@jkummerow@chromium.org: PTAL.",
       "revId": "c4a2234ac8e377de7a4c65bd67094a5a7053f15a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f1a3f6_f3f258d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-12-11T14:41:02Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c4a2234ac8e377de7a4c65bd67094a5a7053f15a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef436cc3_7aafe03e",
+        "filename": "test/mjsunit/regress/wasm/regress-1508999.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-12-11T14:41:02Z",
+      "side": 1,
+      "message": "nit: Could have cleaned up the test case a bit (dropping useless comments, indentation for the array literal).",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "c4a2234ac8e377de7a4c65bd67094a5a7053f15a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
