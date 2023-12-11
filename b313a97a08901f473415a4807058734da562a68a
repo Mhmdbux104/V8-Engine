@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1cdf6d_be7a77d1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3078,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-12-11T14:41:18Z",
+      "side": 1,
+      "message": "This is a bit inconsistent: elsewhere `BuildLoadCodeEntrypointViaCodePointer` is only available when the sandbox is on, but here we have it always enabled. I\u0027m also wondering if the name of this function could be better, maybe `LoadEntrypointFromCodePointerTable(Node* object, int code_pointer_offset)` (and then it\u0027s really only available when the sandbox is enabled). WDYT? I\u0027d probably do that as a follow-up since it would also affect existing code for e.g. loading the entrypoint for a JSFunction.",
+      "revId": "b313a97a08901f473415a4807058734da562a68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
