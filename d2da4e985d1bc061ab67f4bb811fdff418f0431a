@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eda23dd_4124e0d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-11T14:02:11Z",
+      "side": 1,
+      "message": "looks good modulo last comments!",
+      "revId": "d2da4e985d1bc061ab67f4bb811fdff418f0431a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb7aeb02_a6185496",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-11T14:02:11Z",
+      "side": 1,
+      "message": "It seems that the `collection` is expected to be `TNode\u003cJSSet\u003e` here. Did you run tests? Is there a test case in the v8 test suite that executes this new fast path?\n\nIf not please add such tests.",
+      "range": {
+        "startLine": 631,
+        "startChar": 6,
+        "endLine": 631,
+        "endChar": 16
+      },
+      "revId": "d2da4e985d1bc061ab67f4bb811fdff418f0431a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0572d5_616c3027",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-11T14:02:11Z",
+      "side": 1,
+      "message": "Please start sentences with the capital letters.",
+      "range": {
+        "startLine": 270,
+        "startChar": 5,
+        "endLine": 270,
+        "endChar": 6
+      },
+      "revId": "d2da4e985d1bc061ab67f4bb811fdff418f0431a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
