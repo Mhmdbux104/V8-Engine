@@ -122,7 +122,8 @@ bool IncrementalMarking::CanBeStarted() const {
 }
 
 bool IncrementalMarking::IsBelowActivationThresholds() const {
-  return heap_->OldGenerationSizeOfObjects() <= kV8ActivationThreshold &&
+  return (heap_->OldGenerationSizeOfObjects() +
+          heap_->YoungGenerationSizeOfObjects()) <= kV8ActivationThreshold &&
          heap_->EmbedderSizeOfObjects() <= kEmbedderActivationThreshold;
 }
 
@@ -359,7 +360,7 @@ void IncrementalMarking::StartMarkingMajor() {
   heap_->InvokeIncrementalMarkingEpilogueCallbacks();
 
   if (v8_flags.minor_ms && heap_->new_space()) {
-    heap_->paged_new_space()->ForceAllocationSuccessUntilNextGC();
+    heap_->paged_new_space()->ForceAllocationSuccessForIncrementalMarking();
   }
 }
 
