@@ -410,10 +410,9 @@ class TurboshaftGraphBuildingInterface {
   void BrTable(FullDecoder* decoder, const BranchTableImmediate& imm,
                const Value& key) {
     compiler::turboshaft::SwitchOp::Case* cases =
-        __ output_graph()
-            .graph_zone()
-            ->AllocateArray<compiler::turboshaft::SwitchOp::Case>(
-                imm.table_count);
+        __ output_graph().graph_zone()
+            -> AllocateArray<compiler::turboshaft::SwitchOp::Case>(
+                             imm.table_count);
     BranchTableIterator<ValidationTag> new_block_iterator(decoder, imm);
     SmallZoneVector<TSBlock*, 16> intermediate_blocks(decoder->zone_);
     TSBlock* default_case = nullptr;
@@ -504,7 +503,7 @@ class TurboshaftGraphBuildingInterface {
           block->false_or_loop_or_catch_block->SetKind(
               compiler::turboshaft::Block::Kind::kMerge);
           auto to = __ output_graph()
-                        .operations(*block->false_or_loop_or_catch_block)
+                        .operations(*block -> false_or_loop_or_catch_block)
                         .begin();
           size_t num_phis = ssa_env_.size() + block->br_merge()->arity +
                             instance_cache_.num_mutable_fields();
@@ -524,7 +523,7 @@ class TurboshaftGraphBuildingInterface {
                                    block->br_merge());
           __ Goto(block->false_or_loop_or_catch_block);
           auto to = __ output_graph()
-                        .operations(*block->false_or_loop_or_catch_block)
+                        .operations(*block -> false_or_loop_or_catch_block)
                         .begin();
           for (uint32_t i = 0; i < ssa_env_.size(); ++i, ++to) {
             PendingLoopPhiOp& pending_phi = (*to).Cast<PendingLoopPhiOp>();
@@ -539,7 +538,7 @@ class TurboshaftGraphBuildingInterface {
             __ output_graph().Replace<compiler::turboshaft::PhiOp>(
                 replaced,
                 base::VectorOf(
-                    {pending_phi.first(), (*block->br_merge())[i].op}),
+                    {pending_phi.first(), (*block -> br_merge())[i].op}),
                 pending_phi.rep);
           }
           for (uint32_t i = 0; i < instance_cache_.num_mutable_fields();
@@ -3319,10 +3318,8 @@ class TurboshaftGraphBuildingInterface {
   }
 
   V<Word32> LoadStringLength(V<Tagged> string) {
-    // TODO(jkummerow): Support immutable fields in {AccessBuilder}, and use
-    // AccessBuilder::ForStringLength here.
-    return __ Load(string, LoadOp::Kind::TaggedBase().Immutable(),
-                   MemoryRepresentation::Uint32(), String::kLengthOffset);
+    return __ template LoadField<Word32>(
+        string, compiler::AccessBuilder::ForStringLength());
   }
 
   void StringMeasureWtf16(FullDecoder* decoder, const Value& str,
@@ -3701,9 +3698,8 @@ class TurboshaftGraphBuildingInterface {
     Label<> runtime_label(&Asm());
     Label<Word32> end_label(&Asm());
 
-    V<Word32> raw_hash =
-        __ Load(string_val, LoadOp::Kind::TaggedBase(),
-                MemoryRepresentation::Int32(), Name::kRawHashFieldOffset);
+    V<Word32> raw_hash = __ template LoadField<Word32>(
+        string_val, compiler::AccessBuilder::ForNameRawHashField());
     V<Word32> hash_not_computed_mask =
         __ Word32Constant(static_cast<int32_t>(Name::kHashNotComputedMask));
     static_assert(Name::HashFieldTypeBits::kShift == 0);
@@ -3919,7 +3915,7 @@ class TurboshaftGraphBuildingInterface {
     // Ctor for regular blocks.
     V8_INLINE BlockPhis(FullDecoder* decoder, Merge<Value>* merge,
                         InstanceCache& instance_cache)
-        : incoming_exceptions_(decoder->zone()) {
+        : incoming_exceptions_(decoder -> zone()) {
       // Allocate space and initialize the types of all phis.
       uint32_t num_locals = decoder->num_locals();
       uint32_t merge_arity = merge != nullptr ? merge->arity : 0;
