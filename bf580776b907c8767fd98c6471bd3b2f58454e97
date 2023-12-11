@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6ebfb74_53e78579",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T12:26:14Z",
+      "side": 1,
+      "message": "Because we\u0027re not storing a field here -- we\u0027re storing an element (`ForSeqTwoByteStringCharacter` is an `ElementAccess`). We could change these to `StoreElement` with a constant for the index, that\u0027s roughly what I did in the Turboshaft version. WDYT?\n\nNote that there is another place where we do have to explicitly `Store` though, since we\u0027re storing a single 32-bit value into the two-byte string, representing two 16-bit characters.",
+      "parentUuid": "bec926e0_1b632ab9",
+      "range": {
+        "startLine": 5540,
+        "startChar": 4,
+        "endLine": 5540,
+        "endChar": 12
+      },
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ee45173_b4f5213f",
         "filename": "src/compiler/turboshaft/assembler.h",
         "patchSetId": 1
@@ -122,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b351809_0168d975",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T12:26:14Z",
+      "side": 1,
+      "message": "I like both of these, I\u0027ll merge them into the maximally explicit `GetElementStartPointer`",
+      "parentUuid": "35f9f98a_c5298858",
+      "range": {
+        "startLine": 2181,
+        "startChar": 13,
+        "endLine": 2181,
+        "endChar": 29
+      },
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fc77877_ffd8dcc7",
@@ -145,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3cc14c_3a9458be",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T12:26:14Z",
+      "side": 1,
+      "message": "No strong opinion, so happy to take your preference.",
+      "parentUuid": "4fc77877_ffd8dcc7",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d4a8fe_c18eff8b",
@@ -158,6 +230,30 @@
       "writtenOn": "2023-12-04T10:48:32Z",
       "side": 1,
       "message": "If we change it below, this should also be adapted, otherwise we can also keep it below. (Honestly I kind of prefer the old name `kCharsOffset` here because `header_size` only implies that the character array follows afterwards.)",
+      "range": {
+        "startLine": 989,
+        "startChar": 18,
+        "endLine": 990,
+        "endChar": 48
+      },
+      "revId": "bf580776b907c8767fd98c6471bd3b2f58454e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc878dde_a8724aa0",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T12:26:14Z",
+      "side": 1,
+      "message": "Yeah agree that `header_size` is not clear for `ElementsAccess` types -- something like `start_offset` would make more sense. Maybe something to rename in a followup. I changed this to DCHECK the access builder, and added a local to keep an echo of the `chars_offset` name.",
+      "parentUuid": "f7d4a8fe_c18eff8b",
       "range": {
         "startLine": 989,
         "startChar": 18,
