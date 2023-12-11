@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f051aa14_6d2ad73f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T13:27:43Z",
+      "side": 1,
+      "message": "Hello!\n\nHave addressed the comments in the latest PS hope it looks ok\n\nThank you!",
+      "revId": "af39679384df940bfb2f424279c2c9d97373e487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fc484f4_db71442a",
@@ -48,6 +65,24 @@
       "writtenOn": "2023-12-11T12:06:49Z",
       "side": 1,
       "message": "Please move this function down to other CollectionsBuiltinsAssembler methods.",
+      "revId": "af39679384df940bfb2f424279c2c9d97373e487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599ec4d5_ae06184a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T13:27:43Z",
+      "side": 1,
+      "message": "I am assuming this meant moving this code closer to where the group of CollectionsBuiltinsAssembler methods are defined hope i am correct?",
+      "parentUuid": "8fc484f4_db71442a",
       "revId": "af39679384df940bfb2f424279c2c9d97373e487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4149d6e_85ab9caa",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T13:27:43Z",
+      "side": 1,
+      "message": "Done! I used the pointers approach here and have added a comment hope it looks ok?",
+      "parentUuid": "fe7f24c1_c959cd5c",
+      "revId": "af39679384df940bfb2f424279c2c9d97373e487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24c5917f_57618d77",
@@ -82,6 +135,24 @@
       "writtenOn": "2023-12-11T12:06:49Z",
       "side": 1,
       "message": "Please add a `DCHECK_EQ(variant, kSet);` instead of switch for now.",
+      "revId": "af39679384df940bfb2f424279c2c9d97373e487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4718a100_2f9cea28",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T13:27:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24c5917f_57618d77",
       "revId": "af39679384df940bfb2f424279c2c9d97373e487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +180,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fc7029_be98104e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T13:27:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "350d2914_106018c6",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "af39679384df940bfb2f424279c2c9d97373e487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e363dc5e_afb49f57",
@@ -122,6 +217,24 @@
       "writtenOn": "2023-12-11T12:06:49Z",
       "side": 1,
       "message": "If we kept the `switch` I\u0027d ask you to add the `break;` (see https://google.github.io/styleguide/cppguide.html#Switch_Statements).",
+      "revId": "af39679384df940bfb2f424279c2c9d97373e487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e83b7ef_5d37577d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T13:27:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e363dc5e_afb49f57",
       "revId": "af39679384df940bfb2f424279c2c9d97373e487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +262,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2dacaee_ff4d37fb",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T13:27:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac678a4_cd31e40b",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "af39679384df940bfb2f424279c2c9d97373e487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23927152_63308d09",
@@ -166,6 +303,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3358ea7_06906635",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T13:27:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23927152_63308d09",
+      "revId": "af39679384df940bfb2f424279c2c9d97373e487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bf9a050_227d98da",
@@ -179,6 +334,24 @@
       "writtenOn": "2023-12-11T12:06:49Z",
       "side": 1,
       "message": "These two don\u0027t seem to be necessary in the `BaseCollectionsAssembler` anymore, please move them back.",
+      "revId": "af39679384df940bfb2f424279c2c9d97373e487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b90a8d_97e2b933",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-11T13:27:43Z",
+      "side": 1,
+      "message": "Done! oopsies i basically removed them and forgot to erase them from here!",
+      "parentUuid": "9bf9a050_227d98da",
       "revId": "af39679384df940bfb2f424279c2c9d97373e487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
