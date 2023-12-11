@@ -63,6 +63,30 @@
       },
       "revId": "81abb0a892ed5524cf1c8702e7973c9372aa728a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36762f7c_04ce8868",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T13:09:43Z",
+      "side": 1,
+      "message": "No idea why this broke, but it\u0027s fixed now.",
+      "parentUuid": "05b8516c_965d0297",
+      "range": {
+        "startLine": 506,
+        "startChar": 42,
+        "endLine": 506,
+        "endChar": 46
+      },
+      "revId": "81abb0a892ed5524cf1c8702e7973c9372aa728a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
