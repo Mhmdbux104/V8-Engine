@@ -39,6 +39,30 @@
       },
       "revId": "81abb0a892ed5524cf1c8702e7973c9372aa728a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b8516c_965d0297",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-11T13:04:29Z",
+      "side": 1,
+      "message": "um, good question, let me check",
+      "parentUuid": "03e9ed75_f7b59832",
+      "range": {
+        "startLine": 506,
+        "startChar": 42,
+        "endLine": 506,
+        "endChar": 46
+      },
+      "revId": "81abb0a892ed5524cf1c8702e7973c9372aa728a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
