@@ -9,6 +9,7 @@
 #include "src/ast/ast.h"
 #include "src/base/logging.h"
 #include "src/base/optional.h"
+#include "src/base/threaded-list.h"
 #include "src/builtins/accessors.h"
 #include "src/common/message-template.h"
 #include "src/heap/local-factory-inl.h"
@@ -374,6 +375,8 @@ void Scope::SetDefaults() {
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
+
+  has_using_declaration_ = false;
 
   set_language_mode(LanguageMode::kSloppy);
 }
