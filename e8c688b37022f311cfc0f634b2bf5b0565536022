@@ -103,6 +103,24 @@
       "message": "As mentioned offline, I think we could have 1 map per instance type; and typically the only instance type is JS_OBJECT_TYPE, matching the Object.create map.",
       "revId": "e8c688b37022f311cfc0f634b2bf5b0565536022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ad16f7_8a6d5fdf",
+        "filename": "src/objects/prototype-info.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-11T13:18:34Z",
+      "side": 1,
+      "message": "Right, or alternatively remove the \"constructor\" field. Then this falls out automatically. I am gonna create an issue for that so I don\u0027t forget to try this idea at some point.",
+      "parentUuid": "8ced2668_879aa6d2",
+      "revId": "e8c688b37022f311cfc0f634b2bf5b0565536022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

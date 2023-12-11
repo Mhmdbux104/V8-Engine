@@ -69,6 +69,24 @@
       "parentUuid": "c7b16e5b_12548eeb",
       "revId": "e3124a0e6f413bdb3f4cad17e7076f4114e195f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90707b82_4d3ff93e",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-11T13:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4098513e_67b675cf",
+      "revId": "e3124a0e6f413bdb3f4cad17e7076f4114e195f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
