@@ -124,6 +124,14 @@ class NodeInfo {
 #undef API
 #undef ALTERNATIVES
 
+    bool Contains(ValueNode* original) const {
+      if (has_none()) return false;
+      for (ValueNode* v : store_) {
+        if (v == original) return true;
+      }
+      return false;
+    }
+
     bool has_none() const { return store_ == AlternativeNodes().store_; }
 
     void MergeWith(const AlternativeNodes& other) {

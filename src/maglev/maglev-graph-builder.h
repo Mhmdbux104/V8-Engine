@@ -1342,11 +1342,27 @@ class MaglevGraphBuilder {
                                        FixedArray::OffsetOfElementAt(index));
   }
 
+  // Accumulator stores are equivalent to stores to the virtual accumulator
+  // register.
+  void SetAccumulator(ValueNode* value) {
+    // It would be nice if the following could be a DCHECK. However, especially
+    // around optimized out type conversions it can get tricky to ensure we
+    // always revert to the original value. Therefore we have this backup case
+    // where we reverse-lookup what the original input was.
+    if (value->properties().is_conversion()) {
+      DCHECK(value->input_count() == 1);
+      ValueNode* original_value = value->input(0).node();
+      DCHECK(known_node_aspects()
+                 .TryGetInfoFor(original_value)
+                 ->alternative()
+                 .Contains(value));
+      value = original_value;
+    }
+    StoreRegister(interpreter::Register::virtual_accumulator(), value);
+  }
   template <typename NodeT>
-  void SetAccumulator(NodeT* node) {
-    // Accumulator stores are equivalent to stores to the virtual accumulator
-    // register.
-    StoreRegister(interpreter::Register::virtual_accumulator(), node);
+  void SetAccumulator(NodeT* value) {
+    StoreRegister(interpreter::Register::virtual_accumulator(), value);
   }
 
   ValueNode* GetSecondValue(ValueNode* result) {
