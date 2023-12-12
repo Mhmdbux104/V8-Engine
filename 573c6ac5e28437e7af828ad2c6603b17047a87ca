@@ -135,6 +135,30 @@
       },
       "revId": "573c6ac5e28437e7af828ad2c6603b17047a87ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bbcb14_4145381d",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-12T20:51:44Z",
+      "side": 1,
+      "message": "I\u0027ve updated the patch to use SnapshotCreator in mksnapshot.\nPlease check it.",
+      "parentUuid": "6564b5e1_747404cb",
+      "range": {
+        "startLine": 876,
+        "startChar": 7,
+        "endLine": 876,
+        "endChar": 19
+      },
+      "revId": "573c6ac5e28437e7af828ad2c6603b17047a87ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
