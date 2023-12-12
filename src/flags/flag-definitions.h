@@ -1303,6 +1303,9 @@ DEFINE_BOOL_READONLY(turboshaft_trace_reduction, false,
                      "trace individual Turboshaft reduction steps")
 #endif  // DEBUG
 
+DEFINE_INT(invocation_count_for_early_optimization, 30,
+           "invocation count threshold for early optimization")
+
 // Favor memory over execution speed.
 DEFINE_BOOL(optimize_for_size, false,
             "Enables optimizations which favor memory size over execution "
