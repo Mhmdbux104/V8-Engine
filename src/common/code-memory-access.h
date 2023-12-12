@@ -201,8 +201,6 @@ class V8_EXPORT ThreadIsolation {
   // region more quickly without switching the write permissions all the time.
   static WritableJitPage LookupWritableJitPage(Address addr, size_t size);
 
-  static void UnregisterInstructionStreamsInPageExcept(
-      MemoryChunk* chunk, const std::vector<Address>& keep);
   static void UnregisterWasmAllocation(Address addr, size_t size);
 
   // Check for a potential dead lock in case we want to lookup the jit
@@ -211,6 +209,7 @@ class V8_EXPORT ThreadIsolation {
   static base::Optional<Address> StartOfJitAllocationAt(Address inner_pointer);
 
   // Public for testing. Please use the wasm/js specific functions above.
+  // TODO(sroettger): remove?
   static void UnregisterJitAllocationsInPageExceptForTesting(
       Address page, size_t page_size, const std::vector<Address>& keep);
   static void RegisterJitAllocationForTesting(Address obj, size_t size);
@@ -289,6 +288,7 @@ class V8_EXPORT ThreadIsolation {
     void UnregisterAllocation(base::Address addr);
     void UnregisterAllocationsExcept(base::Address start, size_t size,
                                      const std::vector<base::Address>& addr);
+    void UnregisterRange(base::Address addr, size_t size);
 
     base::Address StartOfAllocationAt(base::Address inner_pointer);
     std::pair<base::Address, JitAllocation&> AllocationContaining(
@@ -313,16 +313,19 @@ class V8_EXPORT ThreadIsolation {
     explicit JitPage(size_t size) : size_(size) {}
     ~JitPage();
 
-   private:
-    base::Mutex mutex_;
     typedef std::map<Address, JitAllocation, std::less<Address>,
                      StlAllocator<std::pair<const Address, JitAllocation>>>
         AllocationMap;
+
+   private:
+    base::Mutex mutex_;
+
     AllocationMap allocations_;
     size_t size_;
 
     friend class JitPageReference;
-    // Allow CanLookupStartOfJitAllocationAt to check if the mutex is locked.
+    // Allow CanLookupStartOfJitAllocationAt to check if the mutex is
+    // locked.
     friend bool ThreadIsolation::CanLookupStartOfJitAllocationAt(Address);
   };
 
@@ -468,8 +471,37 @@ class WritableJitAllocation {
   friend class WritableJitPage;
 };
 
+class WritableFreeSpace {
+ public:
+  V8_INLINE WritableFreeSpace(base::Address addr, size_t size);
+
+  WritableFreeSpace(const WritableFreeSpace&) = delete;
+  WritableFreeSpace& operator=(const WritableFreeSpace&) = delete;
+  V8_INLINE ~WritableFreeSpace();
+
+  template <typename T, size_t offset>
+  V8_INLINE void WriteFillerSlot(Tagged<T> value, RelaxedStoreTag) const;
+  template <size_t offset>
+  V8_INLINE void ClearTagged(size_t count) const;
+
+  Address Address() const { return address_; }
+  int Size() const { return size_; }
+  bool Executable() const { return executable_; }
+
+ private:
+  WritableFreeSpace(base::Address addr, size_t size, bool executable);
+
+  const base::Address address_;
+  const int size_;
+  const bool executable_;
+
+  friend class WritableJitPage;
+};
+
 class WritableJitPage {
  public:
+  V8_INLINE WritableJitPage(Address addr, size_t size);
+
   WritableJitPage(const WritableJitPage&) = delete;
   WritableJitPage& operator=(const WritableJitPage&) = delete;
   V8_INLINE ~WritableJitPage();
@@ -477,12 +509,23 @@ class WritableJitPage {
 
   V8_INLINE WritableJitAllocation LookupAllocationContaining(Address addr);
 
- private:
-  V8_INLINE WritableJitPage(Address addr, size_t size);
+  V8_INLINE WritableFreeSpace FreeRange(Address addr, size_t size);
 
+ private:
   RwxMemoryWriteScope write_scope_;
   ThreadIsolation::JitPageReference page_ref_;
 };
+
+class WritableNonJitPage {
+ public:
+  V8_INLINE WritableNonJitPage(Address addr, size_t size) {}
+
+  V8_INLINE WritableFreeSpace FreeRange(Address addr, size_t size);
+};
+
+template <bool is_jit_page>
+using WritablePage =
+    std::conditional_t<is_jit_page, WritableJitPage, WritableNonJitPage>;
 
 class WritableJumpTablePair {
  public:
