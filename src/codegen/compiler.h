@@ -185,6 +185,18 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
                                  ParseRestriction restriction,
                                  int parameters_end_pos);
 
+  // Create a function object for a String source that has potential
+  // context extensions via 'with' scopes.
+  // The script is parsed with the outer ScopeInfo of the context if it's not
+  // a native context.
+  static MaybeHandle<JSFunction> GetFunctionForScriptWithContext(
+      Isolate* isolate, Handle<String> source, Handle<Context> context,
+      const ScriptDetails& script_details,
+      ScriptCompiler::CompileOptions compile_options,
+      ScriptCompiler::NoCacheReason no_cache_reason,
+      NativesFlag is_natives_code,
+      ScriptCompiler::CompilationDetails* compilation_details);
+
   // Create a shared function info object for a String source.
   static MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScript(
       Isolate* isolate, Handle<String> source,

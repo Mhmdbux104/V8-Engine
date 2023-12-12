@@ -3387,7 +3387,8 @@ MaybeHandle<SharedFunctionInfo> CompileScriptOnMainThread(
     v8::Extension* extension, Isolate* isolate,
     MaybeHandle<Script> maybe_script, IsCompiledScope* is_compiled_scope,
     CompileHintCallback compile_hint_callback = nullptr,
-    void* compile_hint_callback_data = nullptr) {
+    void* compile_hint_callback_data = nullptr,
+    MaybeHandle<ScopeInfo> outer_scope = kNullMaybeHandle) {
   UnoptimizedCompileState compile_state;
   ReusableUnoptimizedCompileState reusable_state(isolate);
   ParseInfo parse_info(isolate, flags, &compile_state, &reusable_state);
@@ -3401,8 +3402,8 @@ MaybeHandle<SharedFunctionInfo> CompileScriptOnMainThread(
   }
   DCHECK_EQ(parse_info.flags().is_repl_mode(), script->is_repl_mode());
 
-  return Compiler::CompileToplevel(&parse_info, script, isolate,
-                                   is_compiled_scope);
+  return v8::internal::CompileToplevel(&parse_info, script, outer_scope,
+                                       isolate, is_compiled_scope);
 }
 
 class StressBackgroundCompileThread : public ParkingThread {
@@ -3562,7 +3563,8 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
     void* compile_hint_callback_data,
     ScriptCompiler::CompileOptions compile_options,
     ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives,
-    ScriptCompiler::CompilationDetails* compilation_details) {
+    ScriptCompiler::CompilationDetails* compilation_details,
+    MaybeHandle<ScopeInfo> outer_scope = kNullMaybeHandle) {
   ScriptCompileTimerScope compile_timer(isolate, no_cache_reason,
                                         compilation_details);
 
@@ -3695,7 +3697,7 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
       maybe_result = CompileScriptOnMainThread(
           flags, source, script_details, natives, extension, isolate,
           maybe_script, &is_compiled_scope, compile_hint_callback,
-          compile_hint_callback_data);
+          compile_hint_callback_data, outer_scope);
     }
 
     // Add the result to the isolate cache.
@@ -3717,6 +3719,29 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
 }
 
 }  // namespace
+
+MaybeHandle<JSFunction> Compiler::GetFunctionForScriptWithContext(
+    Isolate* isolate, Handle<String> source, Handle<Context> context,
+    const ScriptDetails& script_details,
+    ScriptCompiler::CompileOptions compile_options,
+    ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives,
+    ScriptCompiler::CompilationDetails* compilation_details) {
+  MaybeHandle<ScopeInfo> outer_scope;
+  if (!context.is_null() && !IsNativeContext(*context)) {
+    outer_scope = handle(context->scope_info(), isolate);
+  }
+
+  Handle<SharedFunctionInfo> shared;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, shared,
+      GetSharedFunctionInfoForScriptImpl(
+          isolate, source, script_details, nullptr, nullptr, nullptr, nullptr,
+          nullptr, compile_options, no_cache_reason, natives,
+          compilation_details, outer_scope),
+      JSFunction);
+
+  return Factory::JSFunctionBuilder{isolate, shared, context}.Build();
+}
 
 MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     Isolate* isolate, Handle<String> source,

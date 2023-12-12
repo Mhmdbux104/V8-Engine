@@ -28,32 +28,25 @@
 namespace v8 {
 namespace internal {
 
-namespace {
-static MaybeHandle<SharedFunctionInfo> GetFunctionInfo(Isolate* isolate,
-                                                       Handle<String> source,
-                                                       REPLMode repl_mode) {
-  ScriptDetails script_details(isolate->factory()->empty_string(),
-                               ScriptOriginOptions(true, true));
-  script_details.repl_mode = repl_mode;
-  ScriptCompiler::CompilationDetails compilation_details;
-  return Compiler::GetSharedFunctionInfoForScript(
-      isolate, source, script_details, ScriptCompiler::kNoCompileOptions,
-      ScriptCompiler::kNoCacheNoReason, NOT_NATIVES_CODE, &compilation_details);
-}
-}  // namespace
-
 MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
                                           Handle<String> source,
                                           debug::EvaluateGlobalMode mode,
                                           REPLMode repl_mode) {
-  Handle<SharedFunctionInfo> shared_info;
-  if (!GetFunctionInfo(isolate, source, repl_mode).ToHandle(&shared_info)) {
-    return MaybeHandle<Object>();
-  }
-
+  // TODO(szuend): Wrap native context with WithContext for each extension
+  // object passed to this function.
   Handle<NativeContext> context = isolate->native_context();
-  Handle<JSFunction> function =
-      Factory::JSFunctionBuilder{isolate, shared_info, context}.Build();
+  ScriptDetails script_details(isolate->factory()->empty_string(),
+                               ScriptOriginOptions(true, true));
+  script_details.repl_mode = repl_mode;
+  ScriptCompiler::CompilationDetails compilation_details;
+  Handle<JSFunction> function;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, function,
+      Compiler::GetFunctionForScriptWithContext(
+          isolate, source, context, script_details,
+          ScriptCompiler::kNoCompileOptions, ScriptCompiler::kNoCacheNoReason,
+          NOT_NATIVES_CODE, &compilation_details),
+      Object);
 
   DisableBreak disable_break_scope(
       isolate->debug(),
