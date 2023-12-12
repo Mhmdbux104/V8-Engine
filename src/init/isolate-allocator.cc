@@ -107,8 +107,10 @@ IsolateAllocator::IsolateAllocator() {
   page_allocator_ = GetPlatformPageAllocator();
 #endif  // V8_COMPRESS_POINTERS
 
-  // Allocate Isolate in C++ heap.
-  isolate_memory_ = ::operator new(sizeof(Isolate));
+  // Allocate Isolate in C++ heap taking into account required alignment.
+  // TODO(ishell): consider using aligning operator new instead of rounding up
+  // in isolate_memory() once C++17 is allowed.
+  isolate_memory_ = ::operator new(sizeof(Isolate) + kIsolateDataAlignment);
 
   CHECK_NOT_NULL(page_allocator_);
 }
