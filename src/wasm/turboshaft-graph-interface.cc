@@ -263,6 +263,14 @@ class TurboshaftGraphBuildingInterface {
       }
     }
 
+    if (v8_flags.debug_code) {
+      IF_NOT (LIKELY(__ HasInstanceType(instance_node,
+                                        WASM_INSTANCE_OBJECT_TYPE))) {
+        __ RuntimeAbort(AbortReason::kWasmImplicitParameterNoInstanceObject);
+      }
+      END_IF
+    }
+
     if (mode_ == kRegular) {
       StackCheck(StackCheckOp::CheckKind::kFunctionHeaderCheck);
     }

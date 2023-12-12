@@ -250,6 +250,17 @@ void WasmGraphBuilder::Start(unsigned params) {
       break;
   }
   graph()->SetEnd(graph()->NewNode(mcgraph()->common()->End(0)));
+
+  // If debug code is enabled, check that the first parameter is a
+  // WasmInstanceObject.
+  if (v8_flags.debug_code) {
+    Node* instance_type =
+        gasm_->LoadInstanceType(gasm_->LoadMap(GetInstance()));
+    Node* is_instance_object = gasm_->Word32Equal(
+        instance_type, gasm_->Uint32Constant(WASM_INSTANCE_OBJECT_TYPE));
+    Assert(is_instance_object,
+           AbortReason::kWasmImplicitParameterNoInstanceObject);
+  }
 }
 
 Node* WasmGraphBuilder::Param(int index, const char* debug_name) {
@@ -6678,20 +6689,8 @@ void WasmGraphBuilder::BuildModifyThreadInWasmFlagHelper(
         gasm_->Load(MachineType::Int32(), thread_in_wasm_flag_address, 0);
     Node* check =
         gasm_->Word32Equal(flag_value, Int32Constant(new_value ? 0 : 1));
-
-    Diamond flag_check(graph(), mcgraph()->common(), check, BranchHint::kTrue);
-    flag_check.Chain(control());
-    SetControl(flag_check.if_false);
-    Node* message_id = gasm_->NumberConstant(static_cast<int32_t>(
-        new_value ? AbortReason::kUnexpectedThreadInWasmSet
-                  : AbortReason::kUnexpectedThreadInWasmUnset));
-
-    Node* old_effect = effect();
-    Node* call = BuildCallToRuntimeWithContext(
-        Runtime::kAbort, NoContextConstant(), &message_id, 1);
-    flag_check.merge->ReplaceInput(1, call);
-    SetEffectControl(flag_check.EffectPhi(old_effect, effect()),
-                     flag_check.merge);
+    Assert(check, new_value ? AbortReason::kUnexpectedThreadInWasmSet
+                            : AbortReason::kUnexpectedThreadInWasmUnset);
   }
 
   gasm_->Store({MachineRepresentation::kWord32, kNoWriteBarrier},
@@ -6708,6 +6707,20 @@ void WasmGraphBuilder::BuildModifyThreadInWasmFlag(bool new_value) {
                   Isolate::thread_in_wasm_flag_address_offset());
 
   BuildModifyThreadInWasmFlagHelper(thread_in_wasm_flag_address, new_value);
+}
+
+void WasmGraphBuilder::Assert(Node* condition, AbortReason abort_reason) {
+  if (!v8_flags.debug_code) return;
+
+  Diamond check(graph(), mcgraph()->common(), condition, BranchHint::kTrue);
+  check.Chain(control());
+  SetControl(check.if_false);
+  Node* message_id = gasm_->NumberConstant(static_cast<int32_t>(abort_reason));
+  Node* old_effect = effect();
+  Node* call = BuildCallToRuntimeWithContext(
+      Runtime::kAbort, NoContextConstant(), &message_id, 1);
+  check.merge->ReplaceInput(1, call);
+  SetEffectControl(check.EffectPhi(old_effect, effect()), check.merge);
 }
 
 Node* WasmGraphBuilder::WellKnown_StringIndexOf(

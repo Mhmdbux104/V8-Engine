@@ -104,7 +104,10 @@ namespace internal {
   V(kInvalidReceiver, "Expected JS object or primitive object")                \
   V(kUnexpectedInstanceType, "Unexpected instance type encountered")           \
   V(kTurboshaftTypeAssertionFailed,                                            \
-    "A type assertion failed in Turboshaft-generated code")
+    "A type assertion failed in Turboshaft-generated code")                    \
+  V(kWasmImplicitParameterNoInstanceObject,                                    \
+    "The implicit first parameter to a Wasm function is no "                   \
+    "WasmInstanceObject")
 
 #define BAILOUT_MESSAGES_LIST(V)                                             \
   V(kNoReason, "no reason")                                                  \
