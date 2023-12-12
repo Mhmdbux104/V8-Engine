@@ -32,7 +32,9 @@ class V8_EXPORT_PRIVATE IsolateAllocator final {
   IsolateAllocator(const IsolateAllocator&) = delete;
   IsolateAllocator& operator=(const IsolateAllocator&) = delete;
 
-  void* isolate_memory() const { return isolate_memory_; }
+  void* isolate_memory() const {
+    return RoundUpAddress(isolate_memory_, kIsolateDataAlignment);
+  }
 
   v8::PageAllocator* page_allocator() const { return page_allocator_; }
 

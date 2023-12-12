@@ -23,6 +23,17 @@ namespace internal {
 
 class Isolate;
 
+#if V8_HOST_ARCH_64_BIT
+// No padding is currently required before fast_c_call_XXX fields.
+#define ISOLATE_DATA_FAST_C_CALL_PADDING(V)
+
+#else
+// Aligns fast_c_call_XXX fields so that they stay in the same CPU cache line.
+#define ISOLATE_DATA_FAST_C_CALL_PADDING(V)               \
+  V(kFastCCallAlignmentPaddingOffset, kSystemPointerSize, \
+    fast_c_call_alignment_padding)
+#endif  // V8_HOST_ARCH_64_BIT
+
 // IsolateData fields, defined as: V(Offset, Size, Name)
 #define ISOLATE_DATA_FIELDS(V)                                                \
   /* Misc. fields. */                                                         \
@@ -47,6 +58,7 @@ class Isolate;
     new_allocation_info)                                                      \
   V(kOldAllocationInfoOffset, LinearAllocationArea::kSize,                    \
     old_allocation_info)                                                      \
+  ISOLATE_DATA_FAST_C_CALL_PADDING(V)                                         \
   V(kFastCCallCallerFPOffset, kSystemPointerSize, fast_c_call_caller_fp)      \
   V(kFastCCallCallerPCOffset, kSystemPointerSize, fast_c_call_caller_pc)      \
   V(kFastApiCallTargetOffset, kSystemPointerSize, fast_api_call_target)       \
@@ -266,14 +278,20 @@ class IsolateData final {
   LinearAllocationArea new_allocation_info_;
   LinearAllocationArea old_allocation_info_;
 
+#if !V8_HOST_ARCH_64_BIT
+  // Aligns fast_c_call_XXX fields so that they stay in the same CPU cache line.
+  Address fast_c_call_alignment_padding_;
+#endif
+
   // Stores the state of the caller for MacroAssembler::CallCFunction so that
   // the sampling CPU profiler can iterate the stack during such calls. These
   // are stored on IsolateData so that they can be stored to with only one move
   // instruction in compiled code.
-  //
-  // The FP and PC that are saved right before MacroAssembler::CallCFunction.
-  Address fast_c_call_caller_fp_ = kNullAddress;
-  Address fast_c_call_caller_pc_ = kNullAddress;
+  struct {
+    // The FP and PC that are saved right before MacroAssembler::CallCFunction.
+    Address fast_c_call_caller_fp_ = kNullAddress;
+    Address fast_c_call_caller_pc_ = kNullAddress;
+  };
   // The address of the fast API callback right before it's executed from
   // generated code.
   Address fast_api_call_target_ = kNullAddress;
