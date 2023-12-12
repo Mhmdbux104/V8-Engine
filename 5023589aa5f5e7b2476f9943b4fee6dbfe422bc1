@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fae2c87_aaee8a94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "Please add a more descriptive CL title and message. Right now it won\u0027t be clear to others (or us in the future) what is contained in this \"part 1\" or how many parts there will be in total. From your comment on patchset 4, it seems what is still missing are tests and adding alignment for more (fused) jcc instructions, right?\n\nRegarding tests: We should definitely first add some cctests, which we `SKIP` initially, and then land this CL, which makes them pass. Then this would no longer be \"pt.1\" but have a title such as \"Implement JCC erratum mitigation for simple jumps\" or so.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cb8c2a_476b6b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "Please make sure that the bots run successfully by dry-running the commit queue (see `CQ DRY RUN` in the upper right corner). I added comments for the current bot failures, but in the future we can save a review round-trip by making sure CQ dry-run passes first.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8feb1f_60a69ec2",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "See comment below: If we pass the new scope into here, we could use `IsMacroFused()` directly, which makes this a bit more clear.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19676eda_874779b9",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "This check fails on the `v8_mac64_rel` bot (MacOS on Intel). Could you check the bot output and fix this?",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ce765f_2431efa9",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "Just to double check: This is 6 because the following case are `kFar` jumps only, right?\nIf so, what do you think of renaming this to `constexpr int kFarJumpInstSize \u003d 6`?",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48768c70_e0ab409e",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "nit, typo/grammar: \"Intel CPUs with the Skylake microarchitecture suffer from a performance regression by the JCC erratum. To mitigate the performance impact, we align jcc instructions so that they will not cross or end at 32-byte boundaries.\"",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85bfc24_0eeed83e",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "Is my understanding of the parameters correct:\n- `need_aligned_inst_offset` is the start offset of the instruction(s) that must not cross or end at a 32-byte boundary (e.g., a non-fused jcc instruction or a fused cmp+jump). That is, we will insert padding in the form of Nops before this offset.\n- `inst_size` is the (potentially fused) instruction length starting at `need_aligned_inst_offset`. I am not sure that I understood that correctly, see following figure.\n\nPlease add a short description of the parameters to the function comment to clarify their meaning. Maybe a small ASCII figure would help, e.g.\n```\naaaabbbb is a fused jcc instruction, e.g., cmpq+jmp.\nThe aaaa part was already emitted, and now we need to insert alignment either before aaaa or bbbb.\nThat is, in the fused case we have:\n...aaaabbbb\n   ^   ^   ^\n   |   |   need_aligned_inst_offset + inst_size\n   |   pc_offset\n   need_aligned_inst_offset\nAnd in the non-fused case:\n...bbbb\n   ^   ^\n   |   need_aligned_inst_offset + inst_size\n   need_aligned_inst_offset \u003d\u003d pc_offset\n```",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22cf4849_2f1ca0e6",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "Please add a short comment that `need_aligned_inst_offset` is used for JCC erratum performance mitigation.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e465b1_84469621",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "nit: Since this is specifically for the JCC erratum, what do you think if renaming this to `JccErratumMacroFusionScope`?",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6daddd6a_e39251a2",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "We should keep the header small by moving the implementation into `code-generator.cc` and simply forward-declare here.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b6c0a5_f3d963bc",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "This breaks the build on any non-x86 platform (see arm bots), because `INTEL_JCC_ERRATUM_MITIGATION` from the previous CL is only defined if `V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_X64` is set.\n\nPlease fix by guarding `InstMacroFusionScope` by the same ifdef as the definition of `INTEL_JCC_ERRATUM_MITIGATION` and providing an empty implementation otherwise.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eced1af7_94e3ddc4",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "See previous comment on `INTEL_JCC_ERRATUM_MITIGATION`. Same applies here.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1503ed42_f90c2c98",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6683,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "Why is this using `Label::kFar` now instead of the default argument? If the semantics didn\u0027t change, can we leave it as it was?",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31311cc_ac031210",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6693,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "nit: How about passing `inst_macro_fusion_scope_` directly into `j` as the last argument, then it can forward that to `AlignJumpForJCCErratum` and that can directly call `IsMacroFused()`, which is more explicit than splitting the logic between here and there.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a986ea94_fda68691",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6709,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "Why is this (and the `j` call 2 lines below) using `Label::kFar` now instead of the default argument? If the semantics didn\u0027t change, can we leave it as it was?",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe14b77_b4e95694",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6711,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-12T18:39:52Z",
+      "side": 1,
+      "message": "See previous comment.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
