@@ -84,6 +84,44 @@ bool PagedSpaceBase::Contains(Tagged<Object> o) const {
   return Page::FromAddress(o.ptr())->owner() == this;
 }
 
+size_t PagedSpaceBase::Free(Address start, size_t size_in_bytes) {
+  if (size_in_bytes == 0) return 0;
+  size_t wasted;
+  if (executable_) {
+    WritableJitPage jit_page(start, size_in_bytes);
+    WritableFreeSpace free_space = jit_page.FreeRange(start, size_in_bytes);
+    heap()->CreateFillerObjectAtBackground(free_space);
+    wasted = free_list_->Free(free_space, kLinkCategory);
+  } else {
+    WritableFreeSpace free_space(start, size_in_bytes);
+    heap()->CreateFillerObjectAtBackground(free_space);
+    wasted = free_list_->Free(free_space, kLinkCategory);
+  }
+
+  Page* page = Page::FromAddress(start);
+  accounting_stats_.DecreaseAllocatedBytes(size_in_bytes, page);
+  free_list()->increase_wasted_bytes(wasted);
+  DCHECK_GE(size_in_bytes, wasted);
+  return size_in_bytes - wasted;
+}
+
+size_t PagedSpaceBase::FreeDuringSweep(Address start, size_t size_in_bytes) {
+  if (size_in_bytes == 0) return 0;
+  size_t wasted;
+  if (executable_) {
+    WritableJitPage jit_page(start, size_in_bytes);
+    WritableFreeSpace free_space = jit_page.FreeRange(start, size_in_bytes);
+    heap()->CreateFillerObjectAtSweeper(free_space);
+    wasted = free_list_->Free(free_space, kDoNotLinkCategory);
+  } else {
+    WritableFreeSpace free_space(start, size_in_bytes);
+    heap()->CreateFillerObjectAtSweeper(free_space);
+    wasted = free_list_->Free(free_space, kDoNotLinkCategory);
+  }
+  DCHECK_GE(size_in_bytes, wasted);
+  return size_in_bytes - wasted;
+}
+
 }  // namespace internal
 }  // namespace v8
 
