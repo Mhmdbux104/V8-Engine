@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47fff37_3caf95c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-12T10:42:37Z",
+      "side": 1,
+      "message": "Hm, the link seems to be broken, but given that the sha is right, I guess, it\u0027s a gerrit issue.",
+      "range": {
+        "startLine": 13,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 67
+      },
+      "revId": "9fa0459720d1a1cf68101d24f27b2837c0af84c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b06446_7cf4a900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-12T10:42:37Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9fa0459720d1a1cf68101d24f27b2837c0af84c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
