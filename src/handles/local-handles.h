@@ -74,6 +74,13 @@ class V8_NODISCARD LocalHandleScope {
   LocalHeap* local_heap_;
   Address* prev_limit_;
   Address* prev_next_;
+
+#ifdef V8_ENABLE_CHECKS
+  uint64_t scope_id_ = 0;
+
+  V8_EXPORT_PRIVATE void VerifyMainThreadScope() const;
+  V8_EXPORT_PRIVATE void UnregisterMainThreadScope() const;
+#endif
 };
 
 }  // namespace internal
