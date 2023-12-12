@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71341367_deba6f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-12-12T15:20:43Z",
+      "side": 1,
+      "message": "Another pretty trivial code pointer change, PTAL :)",
+      "revId": "ea9d853ed3c66732156639350c24f4d602bf0b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
