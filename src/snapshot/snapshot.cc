@@ -781,11 +781,8 @@ bool RunExtraCode(v8::Isolate* isolate, v8::Local<v8::Context> context,
 
 v8::StartupData CreateSnapshotDataBlobInternal(
     v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
-    const char* embedded_source, Isolate* isolate,
+    const char* embedded_source, SnapshotCreatorImpl& creator,
     Snapshot::SerializerFlags serializer_flags) {
-  bool owns_isolate = isolate == nullptr;
-  SnapshotCreatorImpl creator(isolate, nullptr, nullptr, owns_isolate);
-
   {
     auto v8_isolate = reinterpret_cast<v8::Isolate*>(creator.isolate());
     v8::HandleScope scope(v8_isolate);
@@ -797,6 +794,26 @@ v8::StartupData CreateSnapshotDataBlobInternal(
     creator.SetDefaultContext(Utils::OpenHandle(*context), nullptr);
   }
   return creator.CreateBlob(function_code_handling, serializer_flags);
+}
+
+v8::StartupData CreateSnapshotDataBlobInternal(
+    v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
+    const char* embedded_source, Isolate* isolate,
+    Snapshot::SerializerFlags serializer_flags) {
+  bool owns_isolate = isolate == nullptr;
+  SnapshotCreatorImpl creator(isolate, nullptr, nullptr, owns_isolate);
+  return CreateSnapshotDataBlobInternal(function_code_handling, embedded_source,
+                                        creator, serializer_flags);
+}
+
+v8::StartupData CreateSnapshotDataBlobInternal(
+    v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
+    const char* embedded_source, v8::SnapshotCreator& snapshot_creator,
+    Snapshot::SerializerFlags serializer_flags) {
+  SnapshotCreatorImpl* creator =
+      SnapshotCreatorImpl::FromSnapshotCreator(&snapshot_creator);
+  return CreateSnapshotDataBlobInternal(function_code_handling, embedded_source,
+                                        *creator, serializer_flags);
 }
 
 v8::StartupData CreateSnapshotDataBlobInternalForInspectorTest(
@@ -1121,6 +1138,11 @@ StartupData SnapshotCreatorImpl::CreateBlob(
   return Snapshot::Create(isolate_, &raw_contexts, raw_callbacks,
                           safepoint_scope, no_gc_from_here_on,
                           serializer_flags);
+}
+
+SnapshotCreatorImpl* SnapshotCreatorImpl::FromSnapshotCreator(
+    v8::SnapshotCreator* snapshot_creator) {
+  return reinterpret_cast<SnapshotCreatorImpl*>(snapshot_creator->GetImpl());
 }
 
 }  // namespace internal
