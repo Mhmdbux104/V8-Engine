@@ -779,12 +779,20 @@ DEFINE_INT(minor_ms_page_promotion_max_lab_threshold, 30,
            "page promotion")
 DEFINE_UINT(minor_ms_max_page_age, 4,
             "max age for a page after which it is force promoted to old space")
-DEFINE_UINT(minor_ms_max_new_space_capacity_mb, 72,
+
+#if defined(ANDROID)
+#define V8_MINOR_MS_MAX_NEW_SPACE_CAPACITY_MB_DEFAULT 36
+#else
+#define V8_MINOR_MS_MAX_NEW_SPACE_CAPACITY_MB_DEFAULT 72
+#endif
+DEFINE_UINT(minor_ms_max_new_space_capacity_mb,
+            V8_MINOR_MS_MAX_NEW_SPACE_CAPACITY_MB_DEFAULT,
             "max new space capacity in MBs when using MinorMS. When pointer "
             "compression is disabled, twice the capacity is used.")
 DEFINE_UINT(scavenger_max_new_space_capacity_mb, 8,
             "max new space capacity in MBs when using Scavenger. When pointer "
             "compression is disabled, twice the capacity is used.")
+
 DEFINE_BOOL(trace_page_promotions, false, "trace page promotion decisions")
 DEFINE_BOOL(trace_pretenuring, false,
             "trace pretenuring decisions of HAllocate instructions")
