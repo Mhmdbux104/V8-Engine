@@ -203,6 +203,30 @@ RUNTIME_FUNCTION(Runtime_HasUnoptimizedWasmToJSWrapper) {
                                     wrapper->instruction_start());
 }
 
+RUNTIME_FUNCTION(Runtime_HasUnoptimizedJSToJSWrapper) {
+  HandleScope shs(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<Object> param = args.at<Object>(0);
+  DCHECK(WasmJSFunction::IsWasmJSFunction(*param));
+  Handle<WasmJSFunction> wasm_js_function = Handle<WasmJSFunction>::cast(param);
+  Tagged<WasmJSFunctionData> function_data =
+      wasm_js_function->shared()->wasm_js_function_data();
+  Tagged<WasmInternalFunction> internal = function_data->internal();
+
+  Tagged<Code> wrapper = isolate->builtins()->code(Builtin::kJSToJSWrapper);
+
+  Handle<JSFunction> exported_function =
+      WasmInternalFunction::GetOrCreateExternal(handle(internal, isolate));
+  if (wrapper != exported_function->code(isolate)) {
+    return isolate->heap()->ToBoolean(false);
+  }
+  if (wrapper != function_data->wrapper_code()) {
+    return isolate->heap()->ToBoolean(false);
+  }
+
+  return isolate->heap()->ToBoolean(true);
+}
+
 RUNTIME_FUNCTION(Runtime_WasmTraceEnter) {
   HandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
