@@ -400,12 +400,19 @@ int Sweeper::LocalSweeper::ParallelSweepPage(Page* page,
     const FreeSpaceTreatmentMode free_space_treatment_mode =
         heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
                                  : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
-    max_freed = sweeper_->RawSweep(
-        page, free_space_treatment_mode, sweeping_mode,
+    bool should_reduce_memory =
         identity == NEW_SPACE
             ? sweeper_->minor_sweeping_state_.should_reduce_memory()
-            : sweeper_->major_sweeping_state_.should_reduce_memory(),
-        false /* is_promoted_page */);
+            : sweeper_->major_sweeping_state_.should_reduce_memory();
+    if (page->executable()) {
+      max_freed = sweeper_->RawSweep<true>(page, free_space_treatment_mode,
+                                           sweeping_mode, should_reduce_memory,
+                                           false /* is_promoted_page */);
+    } else {
+      max_freed = sweeper_->RawSweep<false>(page, free_space_treatment_mode,
+                                            sweeping_mode, should_reduce_memory,
+                                            false /* is_promoted_page */);
+    }
     sweeper_->AddSweptPage(page, identity);
     DCHECK(page->SweepingDone());
   }
@@ -586,10 +593,19 @@ void Sweeper::LocalSweeper::ParallelIterateAndSweepPromotedPage(
       const FreeSpaceTreatmentMode free_space_treatment_mode =
           heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
                                    : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
-      sweeper_->RawSweep(static_cast<Page*>(chunk), free_space_treatment_mode,
-                         SweepingMode::kLazyOrConcurrent,
-                         sweeper_->minor_sweeping_state_.should_reduce_memory(),
-                         true /* is_promoted_page */);
+      if (chunk->executable()) {
+        sweeper_->RawSweep<true>(
+            static_cast<Page*>(chunk), free_space_treatment_mode,
+            SweepingMode::kLazyOrConcurrent,
+            sweeper_->minor_sweeping_state_.should_reduce_memory(),
+            true /* is_promoted_page */);
+      } else {
+        sweeper_->RawSweep<false>(
+            static_cast<Page*>(chunk), free_space_treatment_mode,
+            SweepingMode::kLazyOrConcurrent,
+            sweeper_->minor_sweeping_state_.should_reduce_memory(),
+            true /* is_promoted_page */);
+      }
       sweeper_->AddSweptPage(Page::cast(chunk), OLD_SPACE);
       DCHECK(chunk->SweepingDone());
     }
@@ -813,6 +829,8 @@ V8_INLINE void AtomicZapBlock(Address addr, size_t size_in_bytes) {
   DCHECK(IsAligned(size_in_bytes, kTaggedSize));
   const size_t size_in_tagged = size_in_bytes / kTaggedSize;
   Tagged_t* current_addr = reinterpret_cast<Tagged_t*>(addr);
+  CodePageMemoryModificationScopeForDebugging memory_modification_scope(
+      BasicMemoryChunk::FromAddress(addr));
   for (size_t i = 0; i < size_in_tagged; ++i) {
     base::AsAtomicPtr(current_addr++)
         ->store(kZapTagged, std::memory_order_relaxed);
@@ -828,11 +846,9 @@ V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(
   size_t freed_bytes = 0;
   size_t size = static_cast<size_t>(free_end - free_start);
   if (free_space_treatment_mode == FreeSpaceTreatmentMode::kZapFreeSpace) {
-    CodePageMemoryModificationScopeForDebugging memory_modification_scope(page);
     AtomicZapBlock(free_start, size);
   }
-  page->heap()->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
-  freed_bytes = reinterpret_cast<PagedSpaceBase*>(space)->UnaccountedFree(
+  freed_bytes = reinterpret_cast<PagedSpaceBase*>(space)->FreeDuringSweep(
       free_start, size);
   if (should_reduce_memory) page->DiscardUnusedMemory(free_start, size);
 
@@ -907,6 +923,7 @@ void Sweeper::ClearMarkBitsAndHandleLivenessStatistics(Page* page,
   DCHECK_EQ(live_bytes, page->allocated_bytes());
 }
 
+template <bool is_executable>
 int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
                       SweepingMode sweeping_mode, bool should_reduce_memory,
                       bool is_promoted_page) {
@@ -926,7 +943,6 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
   DCHECK_IMPLIES(is_promoted_page, space->identity() == OLD_SPACE);
 
   // Phase 1: Prepare the page for sweeping.
-  std::vector<Address> code_objects;
 
   base::Optional<ActiveSystemPages> active_system_pages_after_sweeping;
   if (should_reduce_memory) {
@@ -964,8 +980,6 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
   Address free_start = p->area_start();
   PtrComprCageBase cage_base(heap_->isolate());
   for (auto [object, size] : LiveObjectRange(p)) {
-    if (p->IsFlagSet(MemoryChunk::Flag::IS_EXECUTABLE))
-      code_objects.push_back(object.address());
     DCHECK(marking_state_->IsMarked(object));
     if (is_promoted_page && should_iterate_promoted_pages_) {
       promoted_object_visitor->Process(object);
@@ -1012,10 +1026,6 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
     PagedSpaceBase* paged_space = static_cast<PagedSpaceBase*>(p->owner());
     paged_space->ReduceActiveSystemPages(p,
                                          *active_system_pages_after_sweeping);
-  }
-
-  if (p->IsFlagSet(MemoryChunk::Flag::IS_EXECUTABLE)) {
-    ThreadIsolation::UnregisterInstructionStreamsInPageExcept(p, code_objects);
   }
 
   return static_cast<int>(
@@ -1320,8 +1330,7 @@ void Sweeper::SweepEmptyNewSpacePage(Page* page) {
   page->ResetAllocationStatistics();
   page->ResetAgeInNewSpace();
   page->ClearFlag(Page::NEVER_ALLOCATE_ON_PAGE);
-  heap_->CreateFillerObjectAtSweeper(start, static_cast<int>(size));
-  paged_space->UnaccountedFree(start, size);
+  paged_space->FreeDuringSweep(start, size);
   paged_space->IncreaseAllocatedBytes(0, page);
   paged_space->RelinkFreeListCategories(page);
 
