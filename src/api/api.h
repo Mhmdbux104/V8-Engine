@@ -414,6 +414,9 @@ class HandleScopeImplementer {
   Address* last_handle_before_deferred_block_;
   // This is only used for threading support.
   HandleScopeData handle_scope_data_;
+#ifdef DEBUG
+  HandleScopeDataForDebugging handle_scope_data_for_debugging_;
+#endif
 
   void IterateThis(RootVisitor* v);
   char* RestoreThreadHelper(char* from);

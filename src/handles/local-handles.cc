@@ -26,6 +26,9 @@ void LocalHandleScope::OpenMainThreadScope(LocalHeap* local_heap) {
   prev_next_ = data->next;
   prev_limit_ = data->limit;
   data->level++;
+#ifdef DEBUG
+  scope_id_ = isolate->handle_scope_data_for_debugging()->Register();
+#endif
 }
 
 void LocalHandleScope::CloseMainThreadScope(LocalHeap* local_heap,
@@ -34,6 +37,18 @@ void LocalHandleScope::CloseMainThreadScope(LocalHeap* local_heap,
   Isolate* isolate = local_heap->heap()->isolate();
   HandleScope::CloseScope(isolate, prev_next, prev_limit);
 }
+
+#ifdef DEBUG
+void LocalHandleScope::VerifyMainThreadScope() const {
+  Isolate* isolate = local_heap_->heap()->isolate();
+  isolate->handle_scope_data_for_debugging()->Verify(scope_id_);
+}
+
+void LocalHandleScope::UnregisterMainThreadScope() const {
+  Isolate* isolate = local_heap_->heap()->isolate();
+  isolate->handle_scope_data_for_debugging()->Unregister(scope_id_);
+}
+#endif  // DEBUG
 
 LocalHandles::LocalHandles() { scope_.Initialize(); }
 LocalHandles::~LocalHandles() {
