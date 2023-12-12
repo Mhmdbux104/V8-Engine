@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63253548_f8365473",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-12T14:01:11Z",
+      "side": 1,
+      "message": "I didn\u0027t want to add MinorMS to the name because I wanted to avoid checking the flags before everytime I call it. I prefer to have a single check here.\n\nI split this one off to crrev.com/c/5116499.",
+      "parentUuid": "42943857_63a1b0e1",
+      "range": {
+        "startLine": 5146,
+        "startChar": 16,
+        "endLine": 5146,
+        "endChar": 24
+      },
+      "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "753a03f0_246cb54a",
@@ -78,6 +102,24 @@
       "writtenOn": "2023-12-12T11:11:09Z",
       "side": 1,
       "message": "If you want you can land this as a separate CL imho. I don\u0027t mind for reviewing but it might be helpful when investigating potential performance regressions with this CL later.",
+      "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "305a7534_753d6cd0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-12T14:01:11Z",
+      "side": 1,
+      "message": "Split off to crrev.com/c/5116419",
+      "parentUuid": "753a03f0_246cb54a",
       "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
