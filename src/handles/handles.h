@@ -270,6 +270,9 @@ class V8_NODISCARD HandleScope {
   Isolate* isolate_;
   Address* prev_next_;
   Address* prev_limit_;
+#ifdef DEBUG
+  uint64_t scope_id_ = 0;
+#endif
 
   // Close the handle scope resetting limits to a previous state.
   static V8_INLINE void CloseScope(Isolate* isolate, Address* prev_next,
@@ -331,6 +334,44 @@ struct HandleScopeData final {
 };
 
 static_assert(HandleScopeData::kSizeInBytes == sizeof(HandleScopeData));
+
+#ifdef DEBUG
+// This is to ensure LIFO handle scopes in debug builds.
+struct HandleScopeDataForDebugging final {
+  static constexpr int kMaxActiveHandleScopes = 128;
+
+  std::array<uint64_t, kMaxActiveHandleScopes> active_handle_scopes_;
+  int top_active_handle_scope_ = 0;
+  uint64_t next_handle_scope_id_ = 0;
+
+  void Initialize() {
+    top_active_handle_scope_ = 0;
+    next_handle_scope_id_ = 0;
+  }
+
+  inline uint64_t Register() {
+    uint64_t id = ++next_handle_scope_id_;
+    if (top_active_handle_scope_ < kMaxActiveHandleScopes)
+      active_handle_scopes_[top_active_handle_scope_++] = id;
+    return id;
+  }
+
+  inline void Unregister(uint64_t id) {
+    Verify(id);
+    // If the buffer has overflown, make sure it stays overflown.
+    if (top_active_handle_scope_ < kMaxActiveHandleScopes)
+      top_active_handle_scope_--;
+  }
+
+  inline void Verify(uint64_t id) {
+    // If the buffer has overflown, don't check.
+    if (top_active_handle_scope_ < kMaxActiveHandleScopes) {
+      DCHECK_LT(0, top_active_handle_scope_);
+      DCHECK_EQ(active_handle_scopes_[top_active_handle_scope_ - 1], id);
+    }
+  }
+};
+#endif  // DEBUG
 
 #ifdef V8_ENABLE_DIRECT_HANDLE
 // Direct handles should not be used without conservative stack scanning,
