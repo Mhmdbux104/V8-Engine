@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb43fc3_8c4ac781",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-12T14:51:50Z",
+      "side": 1,
+      "message": "ptal.\n\nAccording to pinpoint, on pixel6 pro, Speedometer2 improves by 0.2% [1], Speedometer3 improves by 0.8% [2] but JetStream2 regresses by 0.6% [3].\nWdyt?\nI assume we prefer higher Speedometer2/3 scores than a higher JetStream2 score.\n\n[1] https://pinpoint-dot-chromeperf.appspot.com/job/165e53844e0000\n[2] https://pinpoint-dot-chromeperf.appspot.com/job/146ac1e44e0000\n[3] https://pinpoint-dot-chromeperf.appspot.com/job/1693d9d04e0000",
+      "revId": "8d7375d3f2299cf017696e0e5ecc24761ae93d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
