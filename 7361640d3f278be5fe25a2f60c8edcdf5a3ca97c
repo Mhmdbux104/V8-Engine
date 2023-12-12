@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaee237e_1a7734fa",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-12T10:07:54Z",
+      "side": 1,
+      "message": "Added this to 1) keep Scavenger as is, and 2) avoid data races when checking Scavenger\u0027s new space size concurrently.",
+      "range": {
+        "startLine": 5146,
+        "startChar": 16,
+        "endLine": 5146,
+        "endChar": 24
+      },
+      "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
