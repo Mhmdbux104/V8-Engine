@@ -69,6 +69,24 @@
       "parentUuid": "f93e7d6c_572c29a6",
       "revId": "8d6d81f97ed8ffee5611b1aaecbf552e74d49d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a711e94f_91ab2f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-12T12:46:00Z",
+      "side": 1,
+      "message": "I am already on it! submitting a CL soon!",
+      "parentUuid": "29852039_a89765b3",
+      "revId": "8d6d81f97ed8ffee5611b1aaecbf552e74d49d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
