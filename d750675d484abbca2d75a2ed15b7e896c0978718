@@ -16,6 +16,23 @@
       "message": "PTAL :)",
       "revId": "d750675d484abbca2d75a2ed15b7e896c0978718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7137a85_988033bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-12T13:14:35Z",
+      "side": 1,
+      "message": "LGTM from my side, but the CQ disagrees for some wasm atomic test case.",
+      "revId": "d750675d484abbca2d75a2ed15b7e896c0978718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
