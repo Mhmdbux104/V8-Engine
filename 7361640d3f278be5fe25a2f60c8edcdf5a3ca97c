@@ -39,6 +39,81 @@
       },
       "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42943857_63a1b0e1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-12T11:11:09Z",
+      "side": 1,
+      "message": "Agreed, makes sense. Should we add a `MinorMS` suffix to make this more explicit? I missed this comment initially and thought the changes in `GlobalSizeOfObjects()` would change heuristics for scavenger as well.",
+      "parentUuid": "eaee237e_1a7734fa",
+      "range": {
+        "startLine": 5146,
+        "startChar": 16,
+        "endLine": 5146,
+        "endChar": 24
+      },
+      "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753a03f0_246cb54a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-12T11:11:09Z",
+      "side": 1,
+      "message": "If you want you can land this as a separate CL imho. I don\u0027t mind for reviewing but it might be helpful when investigating potential performance regressions with this CL later.",
+      "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414e7c1d_c739ad65",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-12T11:11:09Z",
+      "side": 1,
+      "message": "There is a bit of logic here. So for old generation we have `Heap::ShouldExpandOldGenerationOnSlowAllocation`. Could we have a `Heap::ShouldExpandYoungGenerationOnSlowAllocation` as well that implements the logic when to grow the space and this method simply allocates a page unconditionally?",
+      "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a3fe1a1_6a195ea0",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-12T11:11:09Z",
+      "side": 1,
+      "message": "AFAICS this flag is only set during incremental marking, could we replace it with `IsMajorMarking()`?",
+      "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
