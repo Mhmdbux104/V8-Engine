@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc463177_30b27d15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-12T16:22:19Z",
+      "side": 1,
+      "message": "I\u0027m branching the remaining changes from this CL to crrev.com/c/5116541",
+      "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaee237e_1a7734fa",
@@ -141,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e3aabd_3b6982ca",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-12T16:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "414e7c1d_c739ad65",
+      "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a3fe1a1_6a195ea0",
@@ -154,6 +189,24 @@
       "writtenOn": "2023-12-12T11:11:09Z",
       "side": 1,
       "message": "AFAICS this flag is only set during incremental marking, could we replace it with `IsMajorMarking()`?",
+      "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eec6a75_b95c46c4",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-12T16:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a3fe1a1_6a195ea0",
       "revId": "7361640d3f278be5fe25a2f60c8edcdf5a3ca97c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
