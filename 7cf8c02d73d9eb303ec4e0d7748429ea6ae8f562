@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d765605_3a94264f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-12-12T18:03:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7cf8c02d73d9eb303ec4e0d7748429ea6ae8f562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de3745a_6bfb74fd",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-12-12T18:03:49Z",
+      "side": 1,
+      "message": "nit: Would be easier to read if this expression was a named constexpr",
+      "range": {
+        "startLine": 693,
+        "startChar": 6,
+        "endLine": 694,
+        "endChar": 63
+      },
+      "revId": "7cf8c02d73d9eb303ec4e0d7748429ea6ae8f562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ddacf70_f0754fba",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-12-12T18:03:49Z",
+      "side": 1,
+      "message": "nit: Same as above, I think a named constexpr makes this easier to read/understand.",
+      "range": {
+        "startLine": 729,
+        "startChar": 6,
+        "endLine": 730,
+        "endChar": 63
+      },
+      "revId": "7cf8c02d73d9eb303ec4e0d7748429ea6ae8f562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
