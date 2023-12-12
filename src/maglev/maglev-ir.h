@@ -600,6 +600,17 @@ inline std::ostream& operator<<(std::ostream& out, const NodeType& type) {
   return out;
 }
 
+inline bool NodeTypeImpossible(NodeType type) {
+  switch (type) {
+#define ENTRY(Name, _) case NodeType::k##Name:
+    NODE_TYPE_LIST(ENTRY)
+    return false;
+    default:
+      std::cout << type << "\n";
+      return true;
+  }
+}
+
 #define DEFINE_NODE_TYPE_CHECK(Type, _)         \
   inline bool NodeTypeIs##Type(NodeType type) { \
     return NodeTypeIs(type, NodeType::k##Type); \
