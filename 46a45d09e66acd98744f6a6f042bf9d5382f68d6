@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8aa3a3a_4ad50b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-13T09:21:00Z",
+      "side": 1,
+      "message": "Thanks, I uploaded the parameters above and skipping Maglev if kEarlyTurbofan one by one (restore previous change and add new change) for evaluating the sensitivity of the heuristics.\n1. Baseline (PatchSet 31): Pinpoint test result: 1.7 (https://pinpoint-dot-chromeperf.appspot.com/job/16fd08c14e0000)\n2. Remove over_inlined_bytecode_size_threshold logic (PatchSet 34): Pinpoint test result: 0.4% (https://pinpoint-dot-chromeperf.appspot.com/job/14d239d14e0000)\n3. v8_flags.invocation_count_for_early_optimization \u003d 5 (PatchSet 35): Pinpoint test result: 0.6% (https://pinpoint-dot-chromeperf.appspot.com/job/119753234e0000)\n4. v8_flags.invocation_count_for_early_optimization \u003d 10 (PatchSet 36): Pinpoint test result: 0.5% (https://pinpoint-dot-chromeperf.appspot.com/job/16482bf94e0000)\n5. v8_flags.invocation_count_for_early_optimization \u003d 30 (PatchSet 37): Pinpoint test result: 0.5% (https://pinpoint-dot-chromeperf.appspot.com/job/12b0d30e4e0000)\n6. Skip Maglev if kEarlyTurbofan (PatchSet 38): Pinpoint test result: 0.6% (https://pinpoint-dot-chromeperf.appspot.com/job/125620ac4e0000)\n\nAll the subsequent testes improved Speedometer2, but much worse than baseline, I think variance is part reason that baseline is obviously better than others.\nI had investigated js function _evancz$elm_todomvc$Todo_Task$view of elm.js, the speed of execution become much worse after early turbofan because of inlined different functions with profile phase. Pinpoint test result, only Elm-TodoMVC of 2 is 0.1%, others are 0.5%~1.4%.",
+      "parentUuid": "944fb4ad_97ba42a1",
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcda2014_84241eee",
@@ -775,6 +793,30 @@
       "side": 1,
       "message": "Actually I misread this line, you\u0027re checking the length of the feedback vector, not checking for presence of the feedback vector? So this is an additional heuristic that if a function doesn\u0027t collect any feedback at all, it can be tiered up even earlier? What\u0027s the impact of this heuristic, it seems separate from the rest?",
       "parentUuid": "c7e6df79_8f0347de",
+      "range": {
+        "startLine": 664,
+        "startChar": 6,
+        "endLine": 664,
+        "endChar": 48
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc9bc45_cf75321d",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-13T09:21:00Z",
+      "side": 1,
+      "message": "Yes, this can be treated as an additional heuristic. The cached tiering decision make this additional heuristic possible. It\u0027s not a big deal, even though ~6% (optimized functions which doesn\u0027t have feedback slot (708) / total optimized functions (11888)) optimized functions can be tiered up even earlier when running Speedometer2, it make not so many bytecodes be optimized earlier. I\u0027m ok not include this additional heuristic in this CL.",
+      "parentUuid": "3e41fe5e_9ffa6297",
       "range": {
         "startLine": 664,
         "startChar": 6,

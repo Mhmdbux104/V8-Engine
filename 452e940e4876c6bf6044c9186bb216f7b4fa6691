@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3b1158_05760102",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-13T09:21:00Z",
+      "side": 1,
+      "message": "Yes. A little difference, it\u0027s generally ``500``, not ``400``.\ne.g., suppose a function is stable after invocation count of ``x`` (0 \u003c x \u003c 20), it will be optimized ``(x + 500) (baseline) - 20 (early opt)`` invocation counts earlier in the case of kEarlyMaglev.",
+      "parentUuid": "cadb2d4a_5593d7ee",
+      "range": {
+        "startLine": 202,
+        "startChar": 22,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca526f0_264dab50",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-11T15:06:35Z",
       "side": 1,
       "message": "this is very soon after maglev, if maglev is enabled -- that could have a big effect on total CPU use and therefore power/battery consumption. How important is `kEarlyTurbofan` when maglev is enabled? How much time is actuall spend in the early compiled maglev code for functions that have `kEarlyTurbofan` enabled? I\u0027d be tempted to suggest having `kEarlyTurbofan` also mean skipping maglev entirely (without the previously proposed time heuristic at first), to avoid \"wasting\" a maglev compilation when there\u0027s a turbofan compilation happening soon after.",
+      "range": {
+        "startLine": 207,
+        "startChar": 20,
+        "endLine": 207,
+        "endChar": 59
+      },
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d448c014_70212c6d",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-13T09:21:00Z",
+      "side": 1,
+      "message": "Yes. Olivier looks prefer not skipping Maglev for early executing slightly optimized code. I uploaded PatchSet 38 for evaluating performance of skipping Maglev if kEarlyTurbofan (6 of https://chromium-review.googlesource.com/c/v8/v8/+/4805332/comments/ba179977_22c72452)",
+      "parentUuid": "8ca526f0_264dab50",
       "range": {
         "startLine": 207,
         "startChar": 20,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b261ad59_7e3088ad",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-13T09:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f00abf3_ca105a8d",
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c24566f6_9c5af8c2",
@@ -94,6 +160,24 @@
       "writtenOn": "2023-12-11T14:16:20Z",
       "side": 1,
       "message": "why not just revert to the kNormal tiering decision here. then you don\u0027t need the `set_interrupt_budget_reset_by_ic_change` and the complicated case above at all. if we have blown past the budget without optimizing, we can\u0027t optimize early anyway...",
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee626102_ad03a077",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-13T09:21:00Z",
+      "side": 1,
+      "message": "Here is the condition of resetting interrupt budget (belongs to existing heuristic), not the condition of can\u0027t optimize early (line 418~419 is condition of can\u0027t optimize early). Please have a look at ``consumed_invocation_count`` of https://chromium-review.googlesource.com/c/v8/v8/+/4805332/comment/d4635764_129b997d/, this bit is used for calculating ``consumed_invocation_count``.",
+      "parentUuid": "c24566f6_9c5af8c2",
       "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8397a29_18811ba6",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-13T09:21:00Z",
+      "side": 1,
+      "message": "Yes, IC changes will not reset the interrupt budget for functions scheduled for early optimization, unexpected IC changes may lead to unexpected deoptimizations.\nI think PGO is prediction based optimization, prediction means there is unexpected case, the point is the accuracy of predictions.\nWe set few interrupt budget as threshold of early or not, if a function become stable within few interrupt budget and no subsequent deoptimization, it\u0027s highly possible (not exact) that the function will become stable soon (after the js code is firstly executed in general case).\nSetting kNormal if deoptimization avoid continuously reduce performance in unexpected case.\nWe can use unexpected ratio of ``count of kEarly{Maglev|Turbofan} and deopt`` / ``count of kEarly{Maglev|Turbofan}`` to evaluate benchmarks and real website navigations.\n\nAdd a bit early_optimized to SFI.\nIn the end of JSFunction::InitializeFeedbackCell(), add below code to print count of kEarly{Maglev|Turbofan}\n```\n  if (function-\u003eshared()-\u003ecached_tiering_decision() \u003d\u003d\n          CachedTieringDecision::kEarlyMaglev ||\n      function-\u003eshared()-\u003ecached_tiering_decision() \u003d\u003d\n          CachedTieringDecision::kEarlyTurbofan) {\n    static int early_opt_count \u003d 0;\n    early_opt_count++;\n    printf(\"early opt count: %d\\n\", early_opt_count);\n    function-\u003eshared()-\u003eset_early_optimized(true);\n  }\n```\nIn Runtime_NotifyDeoptimized() and Deoptimizer::DeoptimizeFunction(), add below code before setting kNormal to print count of kEarly{Maglev|Turbofan} and deopt.\n```\n  if (function-\u003eshared()-\u003eearly_optimized()) {\n    static int early_opt_and_deopt_count \u003d 0;\n    early_opt_and_deopt_count++;\n    printf(\"early opt and deopt in %s count: %d\\n\", __func__,\n           early_opt_and_deopt_count);\n    function-\u003eshared()-\u003eset_early_optimized(false);\n  }\n```\nI tested baseline and v8_flags.invocation_count_for_early_optimization \u003d {5, 10, 30} when running Speedometer2.1.\nBaseline: 0.5% (44 / 8477)\ninvocation_count_for_early_optimization \u003d 5: 1.4% (99 / 6815)\ninvocation_count_for_early_optimization \u003d 10: 1% (74 / 7452)\ninvocation_count_for_early_optimization \u003d 30: 0.3% (31 / 8890)",
+      "parentUuid": "29ed3b1f_5120dab3",
+      "range": {
+        "startLine": 435,
+        "startChar": 14,
+        "endLine": 435,
+        "endChar": 34
+      },
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "059088ba_441b69a4",
@@ -134,6 +242,24 @@
       "writtenOn": "2023-12-11T14:16:20Z",
       "side": 1,
       "message": "I think this is not needed. see comment above.",
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbd9544_626f4d3e",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-13T09:21:00Z",
+      "side": 1,
+      "message": "Let\u0027s discuss in the above comment.",
+      "parentUuid": "059088ba_441b69a4",
       "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
