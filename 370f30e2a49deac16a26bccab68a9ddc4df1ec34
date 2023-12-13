@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24448517_63f395d7",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-13T19:08:19Z",
+      "side": 1,
+      "message": "Thanks for the explanation. I think `collection` makes more sense.",
+      "parentUuid": "b054859f_2a8e90df",
+      "range": {
+        "startLine": 385,
+        "startChar": 9,
+        "endLine": 385,
+        "endChar": 17
+      },
+      "revId": "370f30e2a49deac16a26bccab68a9ddc4df1ec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4640fa3_e76fec03",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Good catch, you\u0027re right. This also points out a different bug that Torque didn\u0027t catch. The iterator-related builtins and macros like `IteratorStep` can call user JS code but are not marked as `transitioning`, which seems wrong... I\u0027ll prepare a new CL to mark those as transitioning.",
       "parentUuid": "c4640fa3_e76fec03",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 35
+      },
+      "revId": "370f30e2a49deac16a26bccab68a9ddc4df1ec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7666be_4c1b1009",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-13T19:08:19Z",
+      "side": 1,
+      "message": "Great. thanks!",
+      "parentUuid": "23f29cf8_11f2ffd1",
       "range": {
         "startLine": 95,
         "startChar": 6,
