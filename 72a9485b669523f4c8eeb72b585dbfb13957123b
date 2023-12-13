@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "254a3b1a_25110c8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-13T10:49:21Z",
+      "side": 1,
+      "message": "`Constant`",
+      "range": {
+        "startLine": 10,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "72a9485b669523f4c8eeb72b585dbfb13957123b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de31ecc0_2985d96b",
@@ -14,6 +37,46 @@
       "writtenOn": "2023-12-13T09:43:21Z",
       "side": 1,
       "message": "PTAL :)",
+      "revId": "72a9485b669523f4c8eeb72b585dbfb13957123b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470dc740_9c89934f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-13T10:49:21Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "72a9485b669523f4c8eeb72b585dbfb13957123b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902f922d_5ee1dfb6",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-13T10:49:21Z",
+      "side": 1,
+      "message": "I think you mentioned that not doing this optimization produces some issues in the instruction selector? Can we have a repro test case added as well? 😊",
+      "range": {
+        "startLine": 1715,
+        "startChar": 6,
+        "endLine": 1715,
+        "endChar": 12
+      },
       "revId": "72a9485b669523f4c8eeb72b585dbfb13957123b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
