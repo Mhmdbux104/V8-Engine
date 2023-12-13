@@ -7,6 +7,7 @@
 
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/turboshaft/assembler.h"
+#include "src/compiler/turboshaft/builtin-call-descriptors.h"
 #include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/phase.h"
@@ -46,12 +47,20 @@ class DebugFeatureLoweringReducer : public Next {
                   WasmInstanceObject::kNativeContextOffset);
       switch (rep.value()) {
         case RegisterRepresentation::Float64():
-          __ CallBuiltin(Builtin::kDebugPrintFloat64, {input, native_context},
-                         Operator::kNoProperties);
+          __ template WasmCallBuiltinThroughJumptable<
+              BuiltinCallDescriptor::DebugPrintFloat64>(__ NoContextConstant(),
+                                                        {input});
+          //          __ CallBuiltin(Builtin::kDebugPrintFloat64, {input,
+          //          native_context},
+          //                         Operator::kNoProperties);
           break;
         case RegisterRepresentation::PointerSized():
-          __ CallBuiltin(Builtin::kDebugPrintWordPtr, {input, native_context},
-                         Operator::kNoProperties);
+          __ template WasmCallBuiltinThroughJumptable<
+              BuiltinCallDescriptor::DebugPrintWordPtr>(__ NoContextConstant(),
+                                                        {input});
+          //          __ CallBuiltin(Builtin::kDebugPrintWordPtr, {input,
+          //          native_context},
+          //                         Operator::kNoProperties);
           break;
         default:
           // TODO(mliedtke): Support other representations.
