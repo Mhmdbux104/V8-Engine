@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "a8317cc3361b5b703f74185c06606613be0ff4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90bc601b_331d0842",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-13T16:45:45Z",
+      "side": 1,
+      "message": "ideally we wouldn\u0027t use these fragile c APIs",
+      "range": {
+        "startLine": 264,
+        "startChar": 33,
+        "endLine": 264,
+        "endChar": 39
+      },
+      "revId": "a8317cc3361b5b703f74185c06606613be0ff4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
