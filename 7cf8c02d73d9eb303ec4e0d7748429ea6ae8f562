@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d4b63b_a7ebc04c",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-13T07:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5de3745a_6bfb74fd",
+      "range": {
+        "startLine": 693,
+        "startChar": 6,
+        "endLine": 694,
+        "endChar": 63
+      },
+      "revId": "7cf8c02d73d9eb303ec4e0d7748429ea6ae8f562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ddacf70_f0754fba",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-12T18:03:49Z",
       "side": 1,
       "message": "nit: Same as above, I think a named constexpr makes this easier to read/understand.",
+      "range": {
+        "startLine": 729,
+        "startChar": 6,
+        "endLine": 730,
+        "endChar": 63
+      },
+      "revId": "7cf8c02d73d9eb303ec4e0d7748429ea6ae8f562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f4ba75_e9eb77bd",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-13T07:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ddacf70_f0754fba",
       "range": {
         "startLine": 729,
         "startChar": 6,
