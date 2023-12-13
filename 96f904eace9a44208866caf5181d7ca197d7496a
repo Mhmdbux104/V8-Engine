@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79096ad9_28d1b284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-13T19:03:34Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "96f904eace9a44208866caf5181d7ca197d7496a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11902d93_3a5a4805",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-13T19:03:34Z",
+      "side": 1,
+      "message": "Could you please move these two methods to the V8HeapCompressionSchemeImpl class.",
+      "revId": "96f904eace9a44208866caf5181d7ca197d7496a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
