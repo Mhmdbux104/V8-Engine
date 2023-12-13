@@ -5650,7 +5650,8 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
 struct RuntimeAbortOp : FixedArityOperationT<0, RuntimeAbortOp> {
   AbortReason reason;
 
-  static constexpr OpEffects effects = OpEffects().CanCallAnything();
+  static constexpr OpEffects effects =
+      OpEffects().CanDependOnChecks().CanLeaveCurrentFunction();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   base::Vector<const MaybeRegisterRepresentation> inputs_rep(
