@@ -16,6 +16,23 @@
       "message": "Added a test for symmetric difference, please re-review, thanks!",
       "revId": "84a49643a7236ebd418b67aef4f71d1e42213cee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a187c792_1150ef09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-12-13T22:04:04Z",
+      "side": 1,
+      "message": "Thanks for adding the new test.",
+      "revId": "84a49643a7236ebd418b67aef4f71d1e42213cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
