@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd10378d_4346abb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1606504
+      },
+      "writtenOn": "2023-12-13T11:46:08Z",
+      "side": 1,
+      "message": "there seems to be an issue with apple-clang \u003c14 \nhere: https://en.cppreference.com/w/cpp/compiler_support it says 14+\n\n\naccording to this: https://en.cppreference.com/w/cpp/feature_test\n__cpp_lib_assume_aligned is the right feature flag\n\n\n\noriginal thread: https://groups.google.com/g/v8-dev/c/17Yvd9I_ENA\ni am not allowed to post there for whatever reason.",
+      "revId": "6c90ad9d846f6b1503300a95552aea1eb23e63ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
