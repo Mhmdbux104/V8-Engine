@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b054859f_2a8e90df",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-13T18:56:26Z",
+      "side": 1,
+      "message": "Good point, the `stable` field should be renamed `collection`.\n\nMore explanation:\n\nThe reason is that values with transient types (which `StableOrderedHashSet` is) are unstable in that they can be invalidated by a transitioning call. So the `unstable` name is to reflect that this field is itself unstable. Each time it\u0027s invalidated, the field is no longer usable (the Torque compiler will error), and has to be reloaded from the collection.\n\nThe type is called `StableOrderedHashSet` because the type is transient, which means so long as values with that type are not invalidated, we have some guarantee that the underlying hash set hasn\u0027t been modified by user JS code. I didn\u0027t come up with a better adjective than \"stable\" so I went with that.\n\nThe direct analogy here is `FastJSArray`s.",
+      "parentUuid": "9795b756_eac2be3f",
+      "range": {
+        "startLine": 385,
+        "startChar": 9,
+        "endLine": 385,
+        "endChar": 17
+      },
+      "revId": "370f30e2a49deac16a26bccab68a9ddc4df1ec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4640fa3_e76fec03",
         "filename": "src/builtins/set-symmetric-difference.tq",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-13T17:36:30Z",
       "side": 1,
       "message": "shouldn\u0027t we reload table here as well? `table.ReloadTable();` ?",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 35
+      },
+      "revId": "370f30e2a49deac16a26bccab68a9ddc4df1ec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f29cf8_11f2ffd1",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-13T18:56:26Z",
+      "side": 1,
+      "message": "Good catch, you\u0027re right. This also points out a different bug that Torque didn\u0027t catch. The iterator-related builtins and macros like `IteratorStep` can call user JS code but are not marked as `transitioning`, which seems wrong... I\u0027ll prepare a new CL to mark those as transitioning.",
+      "parentUuid": "c4640fa3_e76fec03",
       "range": {
         "startLine": 95,
         "startChar": 6,
