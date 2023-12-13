@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a4d8a6_820962c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-12-13T11:46:35Z",
+      "side": 1,
+      "message": "PTAL.\nLooks like I forgot this case in the referenced CL a couple of weeks ago. The logic is adapted from Turbofan\u0027s MachineOperatorReducer (https://chromium.googlesource.com/v8/v8/+/main/src/compiler/machine-operator-reducer.cc#2238).\n\nOn my Skylake workstation, this patch actually causes a regression (presumably due to unlucky instruction alignment), but on Eva\u0027s Threadripper workstation, it shows approximately 1% improvement on \"float-mm\", so I think we should land it.",
+      "revId": "7897977faedfa56b0d14b0d9d508366b174cde7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
