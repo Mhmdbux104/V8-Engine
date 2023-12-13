@@ -375,4 +375,62 @@ macro ShrinkOrderedHashSetIfNeeded(
   }
   return result;
 }
+
+struct StableJSSetBackingTableWitness {
+  macro GetTable(): StableOrderedHashSet {
+    return this.unstable;
+  }
+
+  macro ReloadTable(): void {
+    this.unstable =
+        Cast<StableOrderedHashSet>(this.stable.table) otherwise unreachable;
+  }
+
+  macro LoadSize(): int32 {
+    return LoadOrderedHashTableMetadata(
+        this.unstable, kOrderedHashSetNumberOfElementsIndex);
+  }
+
+  macro HasKey(implicit context: Context)(key: Object): bool {
+    return TableHasKey(this.unstable, key);
+  }
+
+  const stable: JSSet;
+  unstable: StableOrderedHashSet;
 }
+
+struct StableJSMapBackingTableWitness {
+  macro GetTable(): StableOrderedHashMap {
+    return this.unstable;
+  }
+
+  macro LoadSize(): int32 {
+    return LoadOrderedHashTableMetadata(
+        this.unstable, kOrderedHashMapNumberOfElementsIndex);
+  }
+
+  macro HasKey(implicit context: Context)(key: Object): bool {
+    return TableHasKey(this.unstable, key);
+  }
+
+  const stable: JSMap;
+  unstable: StableOrderedHashMap;
+}
+
+macro NewStableBackingTableWitness(o: JSSet):
+    StableJSSetBackingTableWitness {
+  return StableJSSetBackingTableWitness{
+    stable: o,
+    unstable: Cast<StableOrderedHashSet>(o.table) otherwise unreachable
+  };
+}
+
+macro NewStableBackingTableWitness(o: JSMap):
+    StableJSMapBackingTableWitness {
+  return StableJSMapBackingTableWitness{
+    stable: o,
+    unstable: Cast<StableOrderedHashMap>(o.table) otherwise unreachable
+  };
+}
+
+}  // namespace collections
