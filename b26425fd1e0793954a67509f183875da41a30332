@@ -52,6 +52,24 @@
       "parentUuid": "8b026abb_7f7b2d96",
       "revId": "b26425fd1e0793954a67509f183875da41a30332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e274f99e_d7e51278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-13T11:01:56Z",
+      "side": 1,
+      "message": "Yes, I think it is totally fine to over-approximate the length and add a bit too much alignment/padding in a few cases. Ultimately, we will need to benchmark code size/compile time/run time impact of these CLs anyway.",
+      "parentUuid": "9113511d_1196b913",
+      "revId": "b26425fd1e0793954a67509f183875da41a30332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

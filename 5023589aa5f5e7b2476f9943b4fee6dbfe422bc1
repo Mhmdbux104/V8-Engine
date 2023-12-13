@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9b12649_088a786f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-13T11:01:56Z",
+      "side": 1,
+      "message": "I thought about testing again: I guess we can actually do without additional cctests, as correctness bugs, e.g., a wrong jump target, would be found pretty quickly with the existing integration-style mjsunit tests.\n\nHowever, we should at least benchmark locally (+ ideally on Pinpoint) the performance impact of this change: How does code size/compile time/run time change on Skylake CPUs vs. non-JCC-erratum CPUs? We should not be flying blind there but validate this actually improves performance on affected CPUs.",
+      "parentUuid": "8fae2c87_aaee8a94",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47cb8c2a_476b6b8d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
