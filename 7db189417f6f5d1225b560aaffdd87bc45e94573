@@ -16,6 +16,23 @@
       "message": "PTAL! Should be a pretty trivial change, and likely also temporary, see comments.",
       "revId": "7db189417f6f5d1225b560aaffdd87bc45e94573",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffdbc7d9_7b2de2c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-13T15:08:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7db189417f6f5d1225b560aaffdd87bc45e94573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
