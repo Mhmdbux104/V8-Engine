@@ -313,6 +313,37 @@ void ThreadIsolation::JitPageReference::UnregisterAllocation(
   CHECK_EQ(jit_page_->allocations_.erase(addr), 1);
 }
 
+namespace {
+
+bool AllocationBehindRange(
+    Address range_start, Address range_size,
+    const ThreadIsolation::JitPage::AllocationMap::iterator& it) {
+  Address range_end = range_start + range_size;
+  Address allocation_start = it->first;
+  Address allocation_size = it->second.Size();
+  Address allocation_end = allocation_start + allocation_size;
+
+  if (allocation_start >= range_end) return true;
+
+  CHECK_LE(allocation_end, range_end);
+  return false;
+}
+
+}  // namespace
+
+void ThreadIsolation::JitPageReference::UnregisterRange(base::Address start,
+                                                        size_t size) {
+  auto begin = jit_page_->allocations_.lower_bound(start);
+  auto end = begin;
+  while (end != jit_page_->allocations_.end() &&
+         !AllocationBehindRange(start, size, end)) {
+    end++;
+  }
+
+  // TODO(sroettger): check that the memory is not in use (scan shadow stacks).
+  jit_page_->allocations_.erase(begin, end);
+}
+
 void ThreadIsolation::JitPageReference::UnregisterAllocationsExcept(
     base::Address start, size_t size, const std::vector<base::Address>& keep) {
   // TODO(sroettger): check that the page is not in use (scan shadow stacks).
@@ -497,13 +528,6 @@ void ThreadIsolation::RegisterJitAllocations(Address start,
   }
 }
 
-// static
-void ThreadIsolation::UnregisterJitAllocationsInPageExceptForTesting(
-    Address page, size_t page_size, const std::vector<Address>& keep) {
-  LookupJitPage(page, page_size)
-      .UnregisterAllocationsExcept(page, page_size, keep);
-}
-
 void ThreadIsolation::RegisterJitAllocationForTesting(Address obj,
                                                       size_t size) {
   RegisterJitAllocation(obj, size, JitAllocationType::kInstructionStream);
@@ -513,16 +537,6 @@ void ThreadIsolation::RegisterJitAllocationForTesting(Address obj,
 void ThreadIsolation::UnregisterJitAllocationForTesting(Address addr,
                                                         size_t size) {
   LookupJitPage(addr, size).UnregisterAllocation(addr);
-}
-
-// static
-void ThreadIsolation::UnregisterInstructionStreamsInPageExcept(
-    MemoryChunk* chunk, const std::vector<Address>& keep) {
-  RwxMemoryWriteScope write_scope("UnregisterInstructionStreamsInPageExcept");
-  Address page = chunk->area_start();
-  size_t page_size = chunk->area_size();
-  LookupJitPage(page, page_size)
-      .UnregisterAllocationsExcept(page, page_size, keep);
 }
 
 // static
