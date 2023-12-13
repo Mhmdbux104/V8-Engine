@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11767260_b30ef542",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-13T14:23:30Z",
+      "side": 1,
+      "message": "aren\u0027t all jumps forward?",
+      "range": {
+        "startLine": 505,
+        "startChar": 39,
+        "endLine": 505,
+        "endChar": 46
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e33185_8b51c636",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6366,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-13T14:23:30Z",
+      "side": 1,
+      "message": "I believe you need a mergedead here on abort, and do the Goto only on non-abort.",
+      "range": {
+        "startLine": 6366,
+        "startChar": 6,
+        "endLine": 6366,
+        "endChar": 8
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f13bf31_0531257a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6381,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-13T14:23:30Z",
+      "side": 1,
+      "message": "this feels a bit sketchy, maybe we should check for `current_block_ \u003d\u003d nullptr`? Otherwise, we might have DoneWithAbort but no terminating control flow.",
+      "range": {
+        "startLine": 6381,
+        "startChar": 9,
+        "endLine": 6381,
+        "endChar": 23
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ebe60d_5df85eb1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6475,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-13T14:23:30Z",
+      "side": 1,
+      "message": "this is a common pattern -- maybe `GET_VALUE_OR_ABORT` should declare the ValueNode* too?",
+      "range": {
+        "startLine": 6473,
+        "startChar": 0,
+        "endLine": 6475,
+        "endChar": 42
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1305970a_59950f71",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-13T14:23:30Z",
+      "side": 1,
+      "message": "I\u0027m surprised we didn\u0027t need this before.",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 218,
+        "endChar": 26
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea60d8f_1ff38ff5",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-13T14:23:30Z",
+      "side": 1,
+      "message": "this would have been so much cleaner if the language had statement expressions, something like\n\n```\nvariable \u003d ({ReduceResult res \u003d (result); RETURN_IF_ABORT(res); res.value()});\n```",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 12
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
