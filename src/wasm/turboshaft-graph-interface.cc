@@ -4,9 +4,11 @@
 
 #include "src/wasm/turboshaft-graph-interface.h"
 
+#include "src/builtins/builtins.h"
 #include "src/builtins/data-view-ops.h"
 #include "src/common/globals.h"
 #include "src/compiler/turboshaft/assembler.h"
+#include "src/compiler/turboshaft/builtin-call-descriptors.h"
 #include "src/compiler/turboshaft/dataview-reducer.h"
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/required-optimization-reducer.h"
@@ -65,6 +67,7 @@ using compiler::turboshaft::Tagged;
 using compiler::turboshaft::Variable;
 using compiler::turboshaft::WordRepresentation;
 using TSBlock = compiler::turboshaft::Block;
+using compiler::turboshaft::BuiltinCallDescriptor;
 using compiler::turboshaft::TSCallDescriptor;
 using compiler::turboshaft::Uninitialized;
 using compiler::turboshaft::V;
@@ -992,20 +995,18 @@ class TurboshaftGraphBuildingInterface {
   void MemoryGrow(FullDecoder* decoder, const MemoryIndexImmediate& imm,
                   const Value& value, Value* result) {
     if (!imm.memory->is_memory64) {
-      result->op = CallBuiltinThroughJumptable(
-          decoder, Builtin::kWasmMemoryGrow,
-          {__ Word32Constant(imm.index), value.op},
-          OpEffects().CanReadMemory().CanWriteMemory());
+      result->op =
+          CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmMemoryGrow>(
+              decoder, {__ Word32Constant(imm.index), value.op});
     } else {
       Label<Word64> done(&asm_);
 
       IF (LIKELY(__ Uint64LessThanOrEqual(
               value.op, __ Word64Constant(static_cast<int64_t>(kMaxInt))))) {
-        GOTO(done, __ ChangeInt32ToInt64(CallBuiltinThroughJumptable(
-                       decoder, Builtin::kWasmMemoryGrow,
-                       {__ Word32Constant(imm.index),
-                        __ TruncateWord64ToWord32(value.op)},
-                       OpEffects().CanReadMemory().CanWriteMemory())));
+        GOTO(done, __ ChangeInt32ToInt64(CallBuiltinThroughJumptable<
+                                         BuiltinCallDescriptor::WasmMemoryGrow>(
+                       decoder, {__ Word32Constant(imm.index),
+                                 __ TruncateWord64ToWord32(value.op)})));
       }
       ELSE {
         GOTO(done, __ Word64Constant(int64_t{-1}));
@@ -1056,10 +1057,11 @@ class TurboshaftGraphBuildingInterface {
     // This can't overflow because we've clamped `start` above.
     V<Smi> start_smi = __ TagSmi(start);
     BuildModifyThreadInWasmFlag(decoder, false);
-    V<Smi> result_value = CallBuiltinThroughJumptable(
-        decoder, Builtin::kStringIndexOf, {string, search, start_smi},
-        OpEffects().CanReadMemory().CanAllocateWithoutIdentity(),
-        Operator::kEliminatable);
+
+    V<Smi> result_value =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::StringIndexOf>(
+            decoder,
+            {V<String>::Cast(string), V<String>::Cast(search), start_smi});
     BuildModifyThreadInWasmFlag(decoder, true);
 
     return __ UntagSmi(result_value);
@@ -1103,11 +1105,9 @@ class TurboshaftGraphBuildingInterface {
 #if V8_INTL_SUPPORT
   V<Tagged> CallStringToLowercase(FullDecoder* decoder, V<Tagged> string) {
     BuildModifyThreadInWasmFlag(decoder, false);
-    OpIndex result = CallBuiltinThroughJumptable(
-        decoder, Builtin::kStringToLowerCaseIntl,
-        {string, __ NoContextConstant()},
-        OpEffects().CanReadMemory().CanAllocateWithoutIdentity(),
-        Operator::kEliminatable);
+    OpIndex result = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::StringToLowerCaseIntl>(
+        decoder, __ NoContextConstant(), {V<String>::Cast(string)});
     BuildModifyThreadInWasmFlag(decoder, true);
     return __ AnnotateWasmType(result, kWasmRefString);
   }
@@ -1123,23 +1123,22 @@ class TurboshaftGraphBuildingInterface {
   void ThrowDataViewTypeError(FullDecoder* decoder, V<Tagged> dataview,
                               DataViewOp op_type) {
     SetDataViewOpForErrorMessage(op_type);
-    CallBuiltinThroughJumptable(
-        decoder, Builtin::kThrowDataViewTypeError, {dataview},
-        OpEffects().CanReadHeapMemory().CanChangeControlFlow());
+    CallBuiltinThroughJumptable<BuiltinCallDescriptor::ThrowDataViewTypeError>(
+        decoder, {V<JSDataView>::Cast(dataview)});
     __ Unreachable();
   }
 
   void ThrowDataViewOutOfBoundsError(FullDecoder* decoder, DataViewOp op_type) {
     SetDataViewOpForErrorMessage(op_type);
-    CallBuiltinThroughJumptable(decoder, Builtin::kThrowDataViewOutOfBounds, {},
-                                OpEffects().CanChangeControlFlow());
+    CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::ThrowDataViewOutOfBounds>(decoder, {});
     __ Unreachable();
   }
 
   void ThrowDataViewDetachedError(FullDecoder* decoder, DataViewOp op_type) {
     SetDataViewOpForErrorMessage(op_type);
-    CallBuiltinThroughJumptable(decoder, Builtin::kThrowDataViewDetachedError,
-                                {}, OpEffects().CanChangeControlFlow());
+    CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::ThrowDataViewDetachedError>(decoder, {});
     __ Unreachable();
   }
 
@@ -1400,10 +1399,10 @@ class TurboshaftGraphBuildingInterface {
       case WKI::kStringCompare: {
         V<Tagged> a_string = ExternRefToString(args[0]);
         V<Tagged> b_string = ExternRefToString(args[1]);
-        result = __ UntagSmi(CallBuiltinThroughJumptable(
-            decoder, Builtin::kStringCompare, {a_string, b_string},
-            OpEffects().CanReadMemory().CanAllocateWithoutIdentity(),
-            Operator::kEliminatable));
+        result = __ UntagSmi(
+            CallBuiltinThroughJumptable<BuiltinCallDescriptor::StringCompare>(
+                decoder,
+                {V<String>::Cast(a_string), V<String>::Cast(b_string)}));
         decoder->detected_->Add(kFeature_imported_strings);
         break;
       }
@@ -1411,11 +1410,10 @@ class TurboshaftGraphBuildingInterface {
         V<Tagged> head_string = ExternRefToString(args[0]);
         V<Tagged> tail_string = ExternRefToString(args[1]);
         V<HeapObject> native_context = instance_cache_.native_context();
-        result = CallBuiltinThroughJumptable(
-            decoder, Builtin::kStringAdd_CheckNone,
-            {head_string, tail_string, native_context},
-            OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
-            Operator::kNoDeopt | Operator::kNoThrow);
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::StringAdd_CheckNone>(
+            decoder, V<Context>::Cast(native_context),
+            {V<String>::Cast(head_string), V<String>::Cast(tail_string)});
         result = __ AnnotateWasmType(result, kWasmRefString);
         decoder->detected_->Add(kFeature_imported_strings);
         break;
@@ -1433,27 +1431,25 @@ class TurboshaftGraphBuildingInterface {
       }
       case WKI::kStringFromCharCode: {
         V<Word32> capped = __ Word32BitwiseAnd(args[0].op, 0xFFFF);
-        result = CallBuiltinThroughJumptable(
-            decoder, Builtin::kWasmStringFromCodePoint, {capped},
-            OpEffects().CanAllocateWithoutIdentity(), Operator::kEliminatable);
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringFromCodePoint>(decoder, {capped});
         result = __ AnnotateWasmType(result, kWasmRefString);
         decoder->detected_->Add(kFeature_imported_strings);
         break;
       }
       case WKI::kStringFromCodePoint:
         // TODO(14179): Fix trapping when the result is unused.
-        result = CallBuiltinThroughJumptable(
-            decoder, Builtin::kWasmStringFromCodePoint, {args[0].op},
-            OpEffects().CanAllocateWithoutIdentity(), Operator::kEliminatable);
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringFromCodePoint>(decoder,
+                                                            {args[0].op});
         result = __ AnnotateWasmType(result, kWasmRefString);
         decoder->detected_->Add(kFeature_imported_strings);
         break;
       case WKI::kStringFromWtf16Array:
-        result = CallBuiltinThroughJumptable(
-            decoder, Builtin::kWasmStringNewWtf16Array,
-            {NullCheck(args[0]), args[1].op, args[2].op},
-            OpEffects().CanAllocateWithoutIdentity().CanReadHeapMemory(),
-            Operator::kNoDeopt | Operator::kNoThrow);
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringNewWtf16Array>(
+            decoder,
+            {V<WasmArray>::Cast(NullCheck(args[0])), args[1].op, args[2].op});
         result = __ AnnotateWasmType(result, kWasmRefString);
         decoder->detected_->Add(kFeature_imported_strings);
         break;
@@ -1474,22 +1470,19 @@ class TurboshaftGraphBuildingInterface {
         V<Tagged> view = __ StringAsWtf16(string);
         // TODO(12868): Consider annotating {view}'s type when the typing story
         //              for string views has been settled.
-        result = CallBuiltinThroughJumptable(
-            decoder, Builtin::kWasmStringViewWtf16Slice,
-            {view, args[1].op, args[2].op},
-            OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
-            Operator::kEliminatable);
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringViewWtf16Slice>(
+            decoder, {V<String>::Cast(view), args[1].op, args[2].op});
         result = __ AnnotateWasmType(result, kWasmRefString);
         decoder->detected_->Add(kFeature_imported_strings);
         break;
       }
       case WKI::kStringToWtf16Array: {
         V<Tagged> string = ExternRefToString(args[0]);
-        result = CallBuiltinThroughJumptable(
-            decoder, Builtin::kWasmStringEncodeWtf16Array,
-            {string, NullCheck(args[1]), args[2].op},
-            OpEffects().CanReadMemory().CanWriteHeapMemory(),
-            Operator::kNoDeopt | Operator::kNoThrow);
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringEncodeWtf16Array>(
+            decoder, {V<String>::Cast(string),
+                      V<WasmArray>::Cast(NullCheck(args[1])), args[2].op});
         decoder->detected_->Add(kFeature_imported_strings);
         break;
       }
@@ -1497,9 +1490,8 @@ class TurboshaftGraphBuildingInterface {
       // Other string-related imports.
       case WKI::kDoubleToString:
         BuildModifyThreadInWasmFlag(decoder, false);
-        result = CallBuiltinThroughJumptable(
-            decoder, Builtin::kWasmFloat64ToString, {args[0].op},
-            OpEffects().CanAllocateWithoutIdentity(), Operator::kEliminatable);
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmFloat64ToString>(decoder, {args[0].op});
         result = __ AnnotateWasmType(result, kWasmRefString);
         BuildModifyThreadInWasmFlag(decoder, true);
         decoder->detected_->Add(
@@ -1509,9 +1501,9 @@ class TurboshaftGraphBuildingInterface {
         break;
       case WKI::kIntToString:
         BuildModifyThreadInWasmFlag(decoder, false);
-        result = CallBuiltinThroughJumptable(
-            decoder, Builtin::kWasmIntToString, {args[0].op, args[1].op},
-            OpEffects().CanAllocateWithoutIdentity(), Operator::kNoDeopt);
+        result =
+            CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmIntToString>(
+                decoder, {args[0].op, args[1].op});
         result = __ AnnotateWasmType(result, kWasmRefString);
         BuildModifyThreadInWasmFlag(decoder, true);
         decoder->detected_->Add(
@@ -1526,9 +1518,8 @@ class TurboshaftGraphBuildingInterface {
                   __ Float64Constant(std::numeric_limits<double>::quiet_NaN()));
 
           BuildModifyThreadInWasmFlag(decoder, false);
-          V<Float64> not_null_res = CallBuiltinThroughJumptable(
-              decoder, Builtin::kWasmStringToDouble, {args[0].op},
-              OpEffects().CanReadMemory(), Operator::kEliminatable);
+          V<Float64> not_null_res = CallBuiltinThroughJumptable<
+              BuiltinCallDescriptor::WasmStringToDouble>(decoder, {args[0].op});
           BuildModifyThreadInWasmFlag(decoder, true);
           GOTO(done, not_null_res);
 
@@ -1536,9 +1527,8 @@ class TurboshaftGraphBuildingInterface {
           result = result_f64;
         } else {
           BuildModifyThreadInWasmFlag(decoder, false);
-          result = CallBuiltinThroughJumptable(
-              decoder, Builtin::kWasmStringToDouble, {args[0].op},
-              OpEffects().CanReadMemory(), Operator::kEliminatable);
+          result = CallBuiltinThroughJumptable<
+              BuiltinCallDescriptor::WasmStringToDouble>(decoder, {args[0].op});
           BuildModifyThreadInWasmFlag(decoder, true);
         }
         decoder->detected_->Add(kFeature_stringref);
@@ -1552,9 +1542,8 @@ class TurboshaftGraphBuildingInterface {
         // If string is null, throw.
         if (args[0].type.is_nullable()) {
           IF (__ IsNull(string, wasm::kWasmStringRef)) {
-            CallBuiltinThroughJumptable(
-                decoder, Builtin::kThrowIndexOfCalledOnNull, {},
-                OpEffects().CanChangeControlFlow(), Operator::kNoWrite);
+            CallBuiltinThroughJumptable<
+                BuiltinCallDescriptor::ThrowIndexOfCalledOnNull>(decoder, {});
             __ Unreachable();
           }
           END_IF
@@ -1597,9 +1586,9 @@ class TurboshaftGraphBuildingInterface {
         V<Tagged> string = args[0].op;
         if (args[0].type.is_nullable()) {
           IF (__ IsNull(string, wasm::kWasmStringRef)) {
-            CallBuiltinThroughJumptable(
-                decoder, Builtin::kThrowToLowerCaseCalledOnNull, {},
-                OpEffects().CanChangeControlFlow(), Operator::kNoWrite);
+            CallBuiltinThroughJumptable<
+                BuiltinCallDescriptor::ThrowToLowerCaseCalledOnNull>(decoder,
+                                                                     {});
             __ Unreachable();
           }
           END_IF
@@ -2096,10 +2085,9 @@ class TurboshaftGraphBuildingInterface {
 
     uint32_t encoded_size = WasmExceptionPackage::GetEncodedSize(imm.tag);
 
-    V<FixedArray> values_array = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmAllocateFixedArray,
-        {__ IntPtrConstant(encoded_size)}, OpEffects().CanAllocate());
-
+    V<FixedArray> values_array = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmAllocateFixedArray>(
+        decoder, {__ IntPtrConstant(encoded_size)});
     uint32_t index = 0;
     const wasm::WasmTagSig* sig = imm.tag->sig;
 
@@ -2168,18 +2156,14 @@ class TurboshaftGraphBuildingInterface {
     auto tag = V<WasmTagObject>::Cast(
         __ LoadFixedArrayElement(instance_tags, imm.index));
 
-    CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmThrow, {tag, values_array},
-        OpEffects().CanChangeControlFlow().CanReadHeapMemory(),
-        Operator::kNoProperties, CheckForException::kCatchInThisFrame);
+    CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmThrow>(
+        decoder, {tag, values_array}, CheckForException::kCatchInThisFrame);
     __ Unreachable();
   }
 
   void Rethrow(FullDecoder* decoder, Control* block) {
-    CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmRethrow, {block->exception},
-        OpEffects().CanChangeControlFlow(), Operator::kNoProperties,
-        CheckForException::kCatchInThisFrame);
+    CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmRethrow>(
+        decoder, {block->exception}, CheckForException::kCatchInThisFrame);
     __ Unreachable();
   }
 
@@ -2189,11 +2173,11 @@ class TurboshaftGraphBuildingInterface {
     BindBlockAndGeneratePhis(decoder, block->false_or_loop_or_catch_block,
                              nullptr, &block->exception);
     V<NativeContext> native_context = instance_cache_.native_context();
-    V<WasmTagObject> caught_tag = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmGetOwnProperty,
-        {block->exception, LOAD_IMMUTABLE_ROOT(wasm_exception_tag_symbol),
-         native_context},
-        OpEffects().CanReadHeapMemory());
+    V<WasmTagObject> caught_tag = V<WasmTagObject>::Cast(
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmGetOwnProperty>(
+            decoder, native_context,
+            {block->exception,
+             LOAD_IMMUTABLE_ROOT(wasm_exception_tag_symbol)}));
     V<FixedArray> instance_tags = LOAD_IMMUTABLE_INSTANCE_FIELD(
         instance_node(), TagsTable, MemoryRepresentation::TaggedPointer());
     auto expected_tag = V<WasmTagObject>::Cast(
@@ -2264,9 +2248,8 @@ class TurboshaftGraphBuildingInterface {
     if (depth == decoder->control_depth() - 1) {
       // We just throw to the caller, no need to handle the exception in this
       // frame.
-      CallBuiltinThroughJumptable(decoder, Builtin::kWasmRethrow,
-                                  {block->exception},
-                                  OpEffects().CanChangeControlFlow());
+      CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmRethrow>(
+          decoder, {block->exception});
       __ Unreachable();
     } else {
       DCHECK(decoder->control_at(depth)->is_try());
@@ -2304,11 +2287,11 @@ class TurboshaftGraphBuildingInterface {
       BrOrRet(decoder, catch_case.br_imm.depth);
       return;
     }
-    V<WasmTagObject> caught_tag = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmGetOwnProperty,
-        {block->exception, LOAD_IMMUTABLE_ROOT(wasm_exception_tag_symbol),
-         instance_cache_.native_context()},
-        OpEffects().CanReadHeapMemory());
+    V<WasmTagObject> caught_tag = V<WasmTagObject>::Cast(
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmGetOwnProperty>(
+            decoder, instance_cache_.native_context(),
+            {block->exception,
+             LOAD_IMMUTABLE_ROOT(wasm_exception_tag_symbol)}));
     V<FixedArray> instance_tags = LOAD_IMMUTABLE_INSTANCE_FIELD(
         instance_node(), TagsTable, MemoryRepresentation::TaggedPointer());
     auto expected_tag = V<WasmTagObject>::Cast(__ LoadFixedArrayElement(
@@ -2399,20 +2382,18 @@ class TurboshaftGraphBuildingInterface {
     V<BigInt> bigint_timeout = BuildChangeInt64ToBigInt(timeout);
 
     if (opcode == kExprI32AtomicWait) {
-      result->op = CallBuiltinThroughJumptable(
-          decoder, Builtin::kWasmI32AtomicWait,
-          {__ Word32Constant(imm.memory->index), effective_offset, expected,
-           bigint_timeout},
-          OpEffects().CanCallAnything());
+      result->op =
+          CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmI32AtomicWait>(
+              decoder, {__ Word32Constant(imm.memory->index), effective_offset,
+                        expected, bigint_timeout});
       return;
     }
     DCHECK_EQ(opcode, kExprI64AtomicWait);
     V<BigInt> bigint_expected = BuildChangeInt64ToBigInt(expected);
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmI64AtomicWait,
-        {__ Word32Constant(imm.memory->index), effective_offset,
-         bigint_expected, bigint_timeout},
-        OpEffects().CanCallAnything());
+    result->op =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmI64AtomicWait>(
+            decoder, {__ Word32Constant(imm.memory->index), effective_offset,
+                      bigint_expected, bigint_timeout});
   }
 
   void AtomicOp(FullDecoder* decoder, WasmOpcode opcode, const Value args[],
@@ -2671,24 +2652,28 @@ class TurboshaftGraphBuildingInterface {
   void TableGet(FullDecoder* decoder, const Value& index, Value* result,
                 const IndexImmediate& imm) {
     ValueType element_type = decoder->module_->tables[imm.index].type;
-    auto stub = IsSubtypeOf(element_type, kWasmFuncRef, decoder->module_)
-                    ? Builtin::kWasmTableGetFuncRef
-                    : Builtin::kWasmTableGet;
-    result->op = CallBuiltinThroughJumptable(
-        decoder, stub, {__ IntPtrConstant(imm.index), index.op},
-        OpEffects().CanReadMemory().CanWriteMemory().CanAllocate());
+    if (IsSubtypeOf(element_type, kWasmFuncRef, decoder->module_)) {
+      result->op = CallBuiltinThroughJumptable<
+          BuiltinCallDescriptor::WasmTableGetFuncRef>(
+          decoder, {__ IntPtrConstant(imm.index), index.op});
+    } else {
+      result->op =
+          CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableGet>(
+              decoder, {__ IntPtrConstant(imm.index), index.op});
+    }
     result->op = AnnotateResultIfReference(result->op, element_type);
   }
 
   void TableSet(FullDecoder* decoder, const Value& index, const Value& value,
                 const IndexImmediate& imm) {
     ValueType element_type = decoder->module_->tables[imm.index].type;
-    auto stub = IsSubtypeOf(element_type, kWasmFuncRef, decoder->module_)
-                    ? Builtin::kWasmTableSetFuncRef
-                    : Builtin::kWasmTableSet;
-    CallBuiltinThroughJumptable(
-        decoder, stub, {__ IntPtrConstant(imm.index), index.op, value.op},
-        OpEffects().CanWriteMemory());
+    if (IsSubtypeOf(element_type, kWasmFuncRef, decoder->module_)) {
+      CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableSetFuncRef>(
+          decoder, {__ IntPtrConstant(imm.index), index.op, value.op});
+    } else {
+      CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableSet>(
+          decoder, {__ IntPtrConstant(imm.index), index.op, value.op});
+    }
   }
 
   void TableInit(FullDecoder* decoder, const TableInitImmediate& imm,
@@ -2696,11 +2681,9 @@ class TurboshaftGraphBuildingInterface {
     V<Word32> dst = args[0].op;
     V<Word32> src = args[1].op;
     V<Word32> size = args[2].op;
-    CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmTableInit,
-        {dst, src, size, __ NumberConstant(imm.table.index),
-         __ NumberConstant(imm.element_segment.index)},
-        OpEffects().CanWriteMemory());
+    CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableInit>(
+        decoder, {dst, src, size, __ NumberConstant(imm.table.index),
+                  __ NumberConstant(imm.element_segment.index)});
   }
 
   void TableCopy(FullDecoder* decoder, const TableCopyImmediate& imm,
@@ -2708,28 +2691,23 @@ class TurboshaftGraphBuildingInterface {
     V<Word32> dst = args[0].op;
     V<Word32> src = args[1].op;
     V<Word32> size = args[2].op;
-    CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmTableCopy,
-        {dst, src, size, __ NumberConstant(imm.table_dst.index),
-         __ NumberConstant(imm.table_src.index)},
-        OpEffects().CanReadMemory().CanWriteMemory());
+    CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableCopy>(
+        decoder, {dst, src, size, __ NumberConstant(imm.table_dst.index),
+                  __ NumberConstant(imm.table_src.index)});
   }
 
   void TableGrow(FullDecoder* decoder, const IndexImmediate& imm,
                  const Value& value, const Value& delta, Value* result) {
-    V<Smi> result_smi = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmTableGrow,
-        {__ NumberConstant(imm.index), delta.op, value.op},
-        OpEffects().CanReadMemory().CanWriteMemory().CanAllocate());
+    V<Smi> result_smi =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableGrow>(
+            decoder, {__ NumberConstant(imm.index), delta.op, value.op});
     result->op = __ UntagSmi(result_smi);
   }
 
   void TableFill(FullDecoder* decoder, const IndexImmediate& imm,
                  const Value& start, const Value& value, const Value& count) {
-    CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmTableFill,
-        {__ NumberConstant(imm.index), start.op, count.op, value.op},
-        OpEffects().CanWriteMemory());
+    CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableFill>(
+        decoder, {__ NumberConstant(imm.index), start.op, count.op, value.op});
   }
 
   void TableSize(FullDecoder* decoder, const IndexImmediate& imm,
@@ -2971,12 +2949,13 @@ class TurboshaftGraphBuildingInterface {
                        const IndexImmediate& segment_imm, const Value& offset,
                        const Value& length, Value* result) {
     bool is_element = array_imm.array_type->element_type().is_reference();
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmArrayNewSegment,
-        {__ Word32Constant(segment_imm.index), offset.op, length.op,
-         __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)),
-         __ RttCanon(instance_cache_.managed_object_maps(), array_imm.index)},
-        OpEffects().CanAllocate().CanReadHeapMemory());
+    result->op =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmArrayNewSegment>(
+            decoder,
+            {__ Word32Constant(segment_imm.index), offset.op, length.op,
+             __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)),
+             __ RttCanon(instance_cache_.managed_object_maps(),
+                         array_imm.index)});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -2986,12 +2965,10 @@ class TurboshaftGraphBuildingInterface {
                         const Value& array_index, const Value& segment_offset,
                         const Value& length) {
     bool is_element = array_imm.array_type->element_type().is_reference();
-    CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmArrayInitSegment,
-        {array_index.op, segment_offset.op, length.op,
-         __ SmiConstant(Smi::FromInt(segment_imm.index)),
-         __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)), array.op},
-        OpEffects().CanWriteHeapMemory().CanReadHeapMemory());
+    CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmArrayInitSegment>(
+        decoder, {array_index.op, segment_offset.op, length.op,
+                  __ SmiConstant(Smi::FromInt(segment_imm.index)),
+                  __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)), array.op});
   }
 
   void RefI31(FullDecoder* decoder, const Value& input, Value* result) {
@@ -3138,14 +3115,12 @@ class TurboshaftGraphBuildingInterface {
   void StringNewWtf8(FullDecoder* decoder, const MemoryIndexImmediate& memory,
                      const unibrow::Utf8Variant variant, const Value& offset,
                      const Value& size, Value* result) {
-    V<Object> memory_smi = __ SmiConstant(Smi::FromInt(memory.index));
-    V<Object> variant_smi =
+    V<Smi> memory_smi = __ SmiConstant(Smi::FromInt(memory.index));
+    V<Smi> variant_smi =
         __ SmiConstant(Smi::FromInt(static_cast<int>(variant)));
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringNewWtf8,
-        {offset.op, size.op, memory_smi, variant_smi},
-        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmStringNewWtf8>(
+            decoder, {offset.op, size.op, memory_smi, variant_smi});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -3179,28 +3154,24 @@ class TurboshaftGraphBuildingInterface {
       int32_t index_val;
       OperationMatcher(__ output_graph())
           .MatchIntegralWord32Constant(segment_index, &index_val);
-      V<Object> index_smi = __ SmiConstant(Smi::FromInt(index_val));
+      V<Smi> index_smi = __ SmiConstant(Smi::FromInt(index_val));
       // Arbitrary choice for the second tagged parameter: the segment offset.
       OpIndex segment_offset = array_new.input(2);
       __ TrapIfNot(
           __ Uint32LessThan(segment_offset, __ Word32Constant(Smi::kMaxValue)),
           OpIndex::Invalid(), TrapId::kTrapDataSegmentOutOfBounds);
-      V<Object> offset_smi = __ TagSmi(segment_offset);
+      V<Smi> offset_smi = __ TagSmi(segment_offset);
       OpIndex segment_length = array_new.input(3);
-      call = CallBuiltinThroughJumptable(
-          decoder, Builtin::kWasmStringFromDataSegment,
-          {segment_length, start.op, end.op, index_smi, offset_smi},
-          // No "CanReadMemory" because data segments are immutable.
-          OpEffects().CanAllocateWithoutIdentity(),
-          Operator::kNoDeopt | Operator::kNoThrow);
+      call = CallBuiltinThroughJumptable<
+          BuiltinCallDescriptor::WasmStringFromDataSegment>(
+          decoder, {segment_length, start.op, end.op, index_smi, offset_smi});
     } else {
       // Regular path if the shortcut wasn't taken.
-      call = CallBuiltinThroughJumptable(
-          decoder, Builtin::kWasmStringNewWtf8Array,
-          {start.op, end.op, NullCheck(array),
-           __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
-          OpEffects().CanAllocateWithoutIdentity().CanReadHeapMemory(),
-          Operator::kNoDeopt | Operator::kNoThrow);
+      call = CallBuiltinThroughJumptable<
+          BuiltinCallDescriptor::WasmStringNewWtf8Array>(
+          decoder,
+          {start.op, end.op, V<WasmArray>::Cast(NullCheck(array)),
+           __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))});
     }
     bool null_on_invalid = variant == unibrow::Utf8Variant::kUtf8NoTrap;
     return __ AnnotateWasmType(
@@ -3216,52 +3187,47 @@ class TurboshaftGraphBuildingInterface {
 
   void StringNewWtf16(FullDecoder* decoder, const MemoryIndexImmediate& imm,
                       const Value& offset, const Value& size, Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringNewWtf16,
-        {__ Word32Constant(imm.index), offset.op, size.op},
-        OpEffects().CanAllocateWithoutIdentity().CanReadHeapMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmStringNewWtf16>(
+            decoder, {__ Word32Constant(imm.index), offset.op, size.op});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
   void StringNewWtf16Array(FullDecoder* decoder, const Value& array,
                            const Value& start, const Value& end,
                            Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringNewWtf16Array,
-        {NullCheck(array), start.op, end.op},
-        OpEffects().CanAllocateWithoutIdentity().CanReadHeapMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringNewWtf16Array>(
+        decoder, {V<WasmArray>::Cast(NullCheck(array)), start.op, end.op});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
   void StringConst(FullDecoder* decoder, const StringConstImmediate& imm,
                    Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringConst, {__ Word32Constant(imm.index)},
-        OpEffects().CanAllocateWithoutIdentity().CanReadHeapMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmStringConst>(
+            decoder, {__ Word32Constant(imm.index)});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
   void StringMeasureWtf8(FullDecoder* decoder,
                          const unibrow::Utf8Variant variant, const Value& str,
                          Value* result) {
-    Builtin builtin;
     switch (variant) {
       case unibrow::Utf8Variant::kUtf8:
-        builtin = Builtin::kWasmStringMeasureUtf8;
+        result->op = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringMeasureUtf8>(
+            decoder, {V<String>::Cast(NullCheck(str))});
         break;
       case unibrow::Utf8Variant::kLossyUtf8:
       case unibrow::Utf8Variant::kWtf8:
-        builtin = Builtin::kWasmStringMeasureWtf8;
+        result->op = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringMeasureWtf8>(
+            decoder, {V<String>::Cast(NullCheck(str))});
         break;
       case unibrow::Utf8Variant::kUtf8NoTrap:
         UNREACHABLE();
     }
-    result->op = CallBuiltinThroughJumptable(decoder, builtin, {NullCheck(str)},
-                                             OpEffects().CanReadMemory(),
-                                             Operator::kEliminatable);
   }
 
   V<Word32> LoadStringLength(V<Tagged> string) {
@@ -3280,54 +3246,50 @@ class TurboshaftGraphBuildingInterface {
                         const MemoryIndexImmediate& memory,
                         const unibrow::Utf8Variant variant, const Value& str,
                         const Value& offset, Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringEncodeWtf8,
-        {NullCheck(str), offset.op, __ SmiConstant(Smi::FromInt(memory.index)),
-         __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
-        OpEffects().CanWriteMemory().CanReadMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringEncodeWtf8>(
+        decoder, {V<String>::Cast(NullCheck(str)), offset.op,
+                  __ SmiConstant(Smi::FromInt(memory.index)),
+                  __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))});
   }
 
   void StringEncodeWtf8Array(FullDecoder* decoder,
                              const unibrow::Utf8Variant variant,
                              const Value& str, const Value& array,
                              const Value& start, Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringEncodeWtf8Array,
-        {NullCheck(str), NullCheck(array), start.op,
-         __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
-        OpEffects().CanWriteHeapMemory().CanReadMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringEncodeWtf8Array>(
+        decoder, {V<String>::Cast(NullCheck(str)),
+                  V<WasmArray>::Cast(NullCheck(array)), start.op,
+                  __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))});
   }
 
   void StringEncodeWtf16(FullDecoder* decoder, const MemoryIndexImmediate& imm,
                          const Value& str, const Value& offset, Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringEncodeWtf16,
-        {NullCheck(str), offset.op,
-         __ SmiConstant(Smi::FromInt(static_cast<int32_t>(imm.index)))},
-        OpEffects().CanWriteMemory().CanReadMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringEncodeWtf16>(
+        decoder,
+        {V<String>::Cast(NullCheck(str)), offset.op,
+         __ SmiConstant(Smi::FromInt(static_cast<int32_t>(imm.index)))});
   }
 
   void StringEncodeWtf16Array(FullDecoder* decoder, const Value& str,
                               const Value& array, const Value& start,
                               Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringEncodeWtf16Array,
-        {NullCheck(str), NullCheck(array), start.op},
-        OpEffects().CanWriteHeapMemory().CanReadMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringEncodeWtf16Array>(
+        decoder, {V<String>::Cast(NullCheck(str)),
+                  V<WasmArray>::Cast(NullCheck(array)), start.op});
   }
 
   void StringConcat(FullDecoder* decoder, const Value& head, const Value& tail,
                     Value* result) {
-    V<HeapObject> native_context = instance_cache_.native_context();
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kStringAdd_CheckNone,
-        {NullCheck(head), NullCheck(tail), native_context},
-        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+    V<NativeContext> native_context = instance_cache_.native_context();
+    result->op =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::StringAdd_CheckNone>(
+            decoder, native_context,
+            {V<String>::Cast(NullCheck(head)),
+             V<String>::Cast(NullCheck(tail))});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -3343,10 +3305,9 @@ class TurboshaftGraphBuildingInterface {
       GOTO_IF(__ IsNull(b, b_type), done, __ Word32Constant(0));
     }
     // TODO(jkummerow): Call Builtin::kStringEqual directly.
-    GOTO(done, CallBuiltinThroughJumptable(
-                   decoder, Builtin::kWasmStringEqual, {a, b},
-                   OpEffects().CanReadMemory().CanAllocateWithoutIdentity(),
-                   Operator::kEliminatable));
+    GOTO(done,
+         CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmStringEqual>(
+             decoder, {V<String>::Cast(a), V<String>::Cast(b)}));
     BIND(done, eq_result);
     return eq_result;
   }
@@ -3358,26 +3319,24 @@ class TurboshaftGraphBuildingInterface {
 
   void StringIsUSVSequence(FullDecoder* decoder, const Value& str,
                            Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringIsUSVSequence, {NullCheck(str)},
-        OpEffects().CanReadMemory(), Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringIsUSVSequence>(
+        decoder, {V<String>::Cast(NullCheck(str))});
   }
 
   void StringAsWtf8(FullDecoder* decoder, const Value& str, Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringAsWtf8, {NullCheck(str)},
-        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
-        Operator::kEliminatable);
+    result->op =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmStringAsWtf8>(
+            decoder, {V<String>::Cast(NullCheck(str))});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
   void StringViewWtf8Advance(FullDecoder* decoder, const Value& view,
                              const Value& pos, const Value& bytes,
                              Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringViewWtf8Advance,
-        {NullCheck(view), pos.op, bytes.op}, OpEffects().CanReadMemory(),
-        Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringViewWtf8Advance>(
+        decoder, {V<ByteArray>::Cast(NullCheck(view)), pos.op, bytes.op});
   }
 
   void StringViewWtf8Encode(FullDecoder* decoder,
@@ -3386,13 +3345,12 @@ class TurboshaftGraphBuildingInterface {
                             const Value& view, const Value& addr,
                             const Value& pos, const Value& bytes,
                             Value* next_pos, Value* bytes_written) {
-    OpIndex result = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringViewWtf8Encode,
-        {addr.op, pos.op, bytes.op, NullCheck(view),
+    OpIndex result = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringViewWtf8Encode>(
+        decoder,
+        {addr.op, pos.op, bytes.op, V<ByteArray>::Cast(NullCheck(view)),
          __ SmiConstant(Smi::FromInt(memory.index)),
-         __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
-        OpEffects().CanWriteMemory().CanReadMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+         __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))});
     next_pos->op = __ Projection(result, 0, RepresentationFor(next_pos->type));
     bytes_written->op =
         __ Projection(result, 1, RepresentationFor(bytes_written->type));
@@ -3401,11 +3359,9 @@ class TurboshaftGraphBuildingInterface {
   void StringViewWtf8Slice(FullDecoder* decoder, const Value& view,
                            const Value& start, const Value& end,
                            Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringViewWtf8Slice,
-        {NullCheck(view), start.op, end.op},
-        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
-        Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringViewWtf8Slice>(
+        decoder, {V<ByteArray>::Cast(NullCheck(view)), start.op, end.op});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -3461,10 +3417,9 @@ class TurboshaftGraphBuildingInterface {
     GOTO(done, result_value);
 
     BIND(bailout);
-    GOTO(done,
-         CallBuiltinThroughJumptable(
-             decoder, Builtin::kWasmStringViewWtf16GetCodeUnit,
-             {string, offset}, OpEffects().CanReadMemory(), Operator::kPure));
+    GOTO(done, CallBuiltinThroughJumptable<
+                   BuiltinCallDescriptor::WasmStringViewWtf16GetCodeUnit>(
+                   decoder, {V<String>::Cast(string), offset}));
 
     BIND(done, final_result);
     // Make sure the original string is kept alive as long as we're operating
@@ -3542,9 +3497,9 @@ class TurboshaftGraphBuildingInterface {
     GOTO(done, result);
 
     BIND(bailout);
-    GOTO(done, CallBuiltinThroughJumptable(
-                   decoder, Builtin::kWasmStringCodePointAt, {string, offset},
-                   OpEffects().CanReadMemory(), Operator::kPure));
+    GOTO(done, CallBuiltinThroughJumptable<
+                   BuiltinCallDescriptor::WasmStringCodePointAt>(
+                   decoder, {V<String>::Cast(string), offset}));
 
     BIND(done, final_result);
     // Make sure the original string is kept alive as long as we're operating
@@ -3559,67 +3514,59 @@ class TurboshaftGraphBuildingInterface {
                              const Value& offset, const Value& pos,
                              const Value& codeunits, Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringViewWtf16Encode,
-        {offset.op, pos.op, codeunits.op, string,
-         __ SmiConstant(Smi::FromInt(imm.index))},
-        OpEffects().CanReadMemory().CanWriteMemory(),
-        Operator::kNoDeopt | Operator::kNoThrow);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringViewWtf16Encode>(
+        decoder, {offset.op, pos.op, codeunits.op, V<String>::Cast(string),
+                  __ SmiConstant(Smi::FromInt(imm.index))});
   }
 
   void StringViewWtf16Slice(FullDecoder* decoder, const Value& view,
                             const Value& start, const Value& end,
                             Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringViewWtf16Slice, {string, start.op, end.op},
-        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
-        Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringViewWtf16Slice>(
+        decoder, {V<String>::Cast(string), start.op, end.op});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
   void StringAsIter(FullDecoder* decoder, const Value& str, Value* result) {
     V<Tagged> string = NullCheck(str);
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringAsIter, {string},
-        OpEffects().CanAllocate(), Operator::kEliminatable);
+    result->op =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmStringAsIter>(
+            decoder, {V<String>::Cast(string)});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
   void StringViewIterNext(FullDecoder* decoder, const Value& view,
                           Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringViewIterNext, {string},
-        OpEffects().CanReadMemory().CanWriteHeapMemory(),
-        Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringViewIterNext>(decoder, {string});
   }
 
   void StringViewIterAdvance(FullDecoder* decoder, const Value& view,
                              const Value& codepoints, Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringViewIterAdvance, {string, codepoints.op},
-        OpEffects().CanReadMemory().CanWriteHeapMemory(),
-        Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringViewIterAdvance>(
+        decoder, {string, codepoints.op});
   }
 
   void StringViewIterRewind(FullDecoder* decoder, const Value& view,
                             const Value& codepoints, Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringViewIterRewind, {string, codepoints.op},
-        OpEffects().CanReadMemory().CanWriteHeapMemory(),
-        Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringViewIterRewind>(
+        decoder, {string, codepoints.op});
   }
 
   void StringViewIterSlice(FullDecoder* decoder, const Value& view,
                            const Value& codepoints, Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringViewIterSlice, {string, codepoints.op},
-        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
-        Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringViewIterSlice>(
+        decoder, {string, codepoints.op});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -3627,17 +3574,16 @@ class TurboshaftGraphBuildingInterface {
                      Value* result) {
     V<Tagged> lhs_val = NullCheck(lhs);
     V<Tagged> rhs_val = NullCheck(rhs);
-    result->op = __ UntagSmi(CallBuiltinThroughJumptable(
-        decoder, Builtin::kStringCompare, {lhs_val, rhs_val},
-        OpEffects().CanReadMemory().CanAllocateWithoutIdentity(),
-        Operator::kEliminatable));
+    result->op = __ UntagSmi(
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::StringCompare>(
+            decoder, {V<String>::Cast(lhs_val), V<String>::Cast(rhs_val)}));
   }
 
   void StringFromCodePoint(FullDecoder* decoder, const Value& code_point,
                            Value* result) {
-    result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringFromCodePoint, {code_point.op},
-        OpEffects().CanAllocateWithoutIdentity(), Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmStringFromCodePoint>(decoder,
+                                                        {code_point.op});
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -3664,9 +3610,9 @@ class TurboshaftGraphBuildingInterface {
     GOTO(end_label, hash);
 
     BIND(runtime_label);
-    V<Word32> hash_runtime = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringHash, {string_val},
-        OpEffects().CanReadMemory(), Operator::kEliminatable);
+    V<Word32> hash_runtime =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmStringHash>(
+            decoder, {V<String>::Cast(string_val)});
     GOTO(end_label, hash_runtime);
 
     BIND(end_label, hash_val);
@@ -5666,6 +5612,106 @@ class TurboshaftGraphBuildingInterface {
     }
   }
 
+  template <typename Descriptor>
+  std::enable_if_t<!Descriptor::kNeedsContext,
+                   compiler::turboshaft::detail::index_type_for_t<
+                       typename Descriptor::results_t>>
+  CallBuiltinThroughJumptable(
+      FullDecoder* decoder, const typename Descriptor::arguments_t& args,
+      CheckForException check_for_exception = CheckForException::kNo) {
+    DCHECK_NE(check_for_exception, CheckForException::kCatchInParentFrame);
+
+    //    CallInterfaceDescriptor interface_descriptor =
+    //        Builtins::CallInterfaceDescriptorFor(builtin);
+    //    // TODO(14108): We should set properties like
+    //    `Operator::kEliminatable`
+    //    // where applicable.
+    //    const CallDescriptor* call_descriptor =
+    //        compiler::Linkage::GetStubCallDescriptor(
+    //            __ graph_zone(), interface_descriptor,
+    //            interface_descriptor.GetStackParameterCount(),
+    //            CallDescriptor::kNoFlags, properties,
+    //            StubCallMode::kCallWasmRuntimeStub);
+    //    const TSCallDescriptor* ts_call_descriptor = TSCallDescriptor::Create(
+    //        call_descriptor, compiler::CanThrow::kYes, __ graph_zone());
+    //    V<WordPtr> call_target = __ RelocatableWasmBuiltinCallTarget(builtin);
+    //   return CallAndMaybeCatchException(decoder, call_target, args,
+    //                                     ts_call_descriptor,
+    //                                     check_for_exception, effects);
+
+    struct BuiltinCallWithoutContext {
+      TurboshaftGraphBuildingInterface* interface_;
+      typename Descriptor::arguments_t arguments_;
+
+      BuiltinCallWithoutContext(TurboshaftGraphBuildingInterface* interface,
+                                const typename Descriptor::arguments_t& args)
+          : interface_(interface), arguments_(std::move(args)) {}
+
+      compiler::turboshaft::detail::index_type_for_t<
+          typename Descriptor::results_t>
+      operator()() {
+        return interface_->__ WasmCallBuiltinThroughJumptable<Descriptor>(
+            arguments_);
+      }
+    };
+
+    BuiltinCallWithoutContext g(this, std::move(args));
+    return CallAndMaybeCatchExceptionImpl(decoder, check_for_exception, g);
+  }
+
+  template <typename Descriptor>
+  std::enable_if_t<Descriptor::kNeedsContext,
+                   compiler::turboshaft::detail::index_type_for_t<
+                       typename Descriptor::results_t>>
+  CallBuiltinThroughJumptable(
+      FullDecoder* decoder, V<Context> context,
+      const typename Descriptor::arguments_t& args,
+      CheckForException check_for_exception = CheckForException::kNo) {
+    DCHECK_NE(check_for_exception, CheckForException::kCatchInParentFrame);
+
+    //    CallInterfaceDescriptor interface_descriptor =
+    //        Builtins::CallInterfaceDescriptorFor(builtin);
+    //    // TODO(14108): We should set properties like
+    //    `Operator::kEliminatable`
+    //    // where applicable.
+    //    const CallDescriptor* call_descriptor =
+    //        compiler::Linkage::GetStubCallDescriptor(
+    //            __ graph_zone(), interface_descriptor,
+    //            interface_descriptor.GetStackParameterCount(),
+    //            CallDescriptor::kNoFlags, properties,
+    //            StubCallMode::kCallWasmRuntimeStub);
+    //    const TSCallDescriptor* ts_call_descriptor = TSCallDescriptor::Create(
+    //        call_descriptor, compiler::CanThrow::kYes, __ graph_zone());
+    //    V<WordPtr> call_target = __ RelocatableWasmBuiltinCallTarget(builtin);
+    //   return CallAndMaybeCatchException(decoder, call_target, args,
+    //                                     ts_call_descriptor,
+    //                                     check_for_exception, effects);
+
+    struct BuiltinCallWithContext {
+      TurboshaftGraphBuildingInterface* interface_;
+      V<Context> context_;
+      typename Descriptor::arguments_t arguments_;
+
+      BuiltinCallWithContext(TurboshaftGraphBuildingInterface* interface,
+                             OpIndex context,
+                             const typename Descriptor::arguments_t& args)
+          : interface_(interface),
+            context_(context),
+            arguments_(std::move(args)) {}
+
+      compiler::turboshaft::detail::index_type_for_t<
+          typename Descriptor::results_t>
+      operator()() {
+        return interface_->__ WasmCallBuiltinThroughJumptable<Descriptor>(
+            context_, arguments_);
+      }
+    };
+
+    BuiltinCallWithContext g(this, context, std::move(args));
+    return CallAndMaybeCatchExceptionImpl(decoder, check_for_exception, g);
+  }
+
+#if 0
   OpIndex CallBuiltinThroughJumptable(
       FullDecoder* decoder, Builtin builtin, base::Vector<const OpIndex> args,
       OpEffects effects,
@@ -5699,6 +5745,7 @@ class TurboshaftGraphBuildingInterface {
                                        effects, properties,
                                        check_for_exception);
   }
+#endif
 
   void MaybeSetPositionToParent(OpIndex call,
                                 CheckForException check_for_exception) {
@@ -5718,15 +5765,55 @@ class TurboshaftGraphBuildingInterface {
                                      const TSCallDescriptor* descriptor,
                                      CheckForException check_for_exception,
                                      OpEffects effects) {
+    struct Call {
+      TurboshaftGraphBuildingInterface* interface_;
+      OpIndex callee_;
+      const TSCallDescriptor* descriptor_;
+      OpEffects effects_;
+      base::Vector<const OpIndex> arguments_;
+
+      Call(TurboshaftGraphBuildingInterface* interface, OpIndex callee,
+           const TSCallDescriptor* descriptor, OpEffects effects,
+           base::Vector<const OpIndex> arguments)
+          : interface_(interface),
+            callee_(callee),
+            descriptor_(descriptor),
+            effects_(effects),
+            arguments_(arguments) {}
+
+      OpIndex operator()() {
+        return interface_->__ Call(callee_, OpIndex::Invalid(), arguments_,
+                                   descriptor_, effects_);
+      }
+    };
+
+    Call g(this, callee, descriptor, effects, args);
+    return CallAndMaybeCatchExceptionImpl(decoder, check_for_exception, g);
+  }
+
+  template <typename Generator>
+  OpIndex CallAndMaybeCatchExceptionImpl(
+      FullDecoder* decoder,
+      //                                     V<WordPtr> callee,
+      //                                     Args args,
+      //                                     base::Vector<const OpIndex> args,
+      //                                     const TSCallDescriptor* descriptor,
+      CheckForException check_for_exception,
+      //                                     OpEffects effects) {
+      Generator& g) {
     if (check_for_exception == CheckForException::kNo) {
-      return __ Call(callee, OpIndex::Invalid(), args, descriptor, effects);
+      return g();
+      //      return __ Call(callee, OpIndex::Invalid(), args, descriptor,
+      //      effects);
     }
     bool handled_in_this_frame =
         decoder->current_catch() != -1 &&
         check_for_exception == CheckForException::kCatchInThisFrame;
     if (!handled_in_this_frame && mode_ != kInlinedWithCatch) {
-      OpIndex call =
-          __ Call(callee, OpIndex::Invalid(), args, descriptor, effects);
+      OpIndex call = g();
+      //      OpIndex call =
+      //          __ Call(callee, OpIndex::Invalid(), args, descriptor,
+      //          effects);
       MaybeSetPositionToParent(call, check_for_exception);
       return call;
     }
@@ -5746,7 +5833,9 @@ class TurboshaftGraphBuildingInterface {
     {
       Assembler::CatchScope scope(asm_, exception_block);
 
-      call = __ Call(callee, OpIndex::Invalid(), args, descriptor, effects);
+      //      call = __ Call(callee, OpIndex::Invalid(), args, descriptor,
+      //      effects);
+      call = g();
       __ Goto(success_block);
     }
 
@@ -5952,11 +6041,10 @@ class TurboshaftGraphBuildingInterface {
 
   void UnpackWasmException(FullDecoder* decoder, V<Tagged> exception,
                            base::Vector<Value> values) {
-    V<FixedArray> exception_values_array = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmGetOwnProperty,
-        {exception, LOAD_IMMUTABLE_ROOT(wasm_exception_values_symbol),
-         instance_cache_.native_context()},
-        OpEffects().CanReadHeapMemory());
+    V<FixedArray> exception_values_array = V<FixedArray>::Cast(
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmGetOwnProperty>(
+            decoder, instance_cache_.native_context(),
+            {exception, LOAD_IMMUTABLE_ROOT(wasm_exception_values_symbol)}));
 
     int index = 0;
     for (Value& value : values) {
@@ -6020,10 +6108,8 @@ class TurboshaftGraphBuildingInterface {
   }
 
   void ThrowRef(FullDecoder* decoder, OpIndex exn) {
-    CallBuiltinThroughJumptable(decoder, Builtin::kWasmRethrow, {exn},
-                                OpEffects().CanChangeControlFlow(),
-                                Operator::kNoProperties,
-                                CheckForException::kCatchInThisFrame);
+    CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmRethrow>(
+        decoder, {exn}, CheckForException::kCatchInThisFrame);
     __ Unreachable();
   }
 
