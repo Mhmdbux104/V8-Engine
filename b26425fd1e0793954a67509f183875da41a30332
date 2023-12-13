@@ -34,6 +34,24 @@
       "parentUuid": "73f8cb74_690d85ca",
       "revId": "b26425fd1e0793954a67509f183875da41a30332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9113511d_1196b913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-12-13T10:52:43Z",
+      "side": 1,
+      "message": "Thanks for all your comments!\n\nI just realized that I didn\u0027t deal with the case when the `cmp` instruction contains an relative offset, for example `cmp rax, [rip+offset]`. Given that the current implementation emits the `cmp` instruction first, and then inserts padding before this instruction, it will invalidate the `offset` that is already written in the `cmp` instruction. \n\nAlthough the current test cases do not have this kind of instruction, but I think this can happen when emitting `Operand`. (https://chromium-review.googlesource.com/c/v8/v8/+/5097997/7/src/codegen/x64/assembler-x64.h#2564)\n\nDealing with this situation can make the current implementation more complicated. So maybe we can use an approximation with maximal fusion size (cmp+jcc)?\n\nDepending on different types of operands, the maximal instruction length of `cmp` can vary from 3 to 8, and for the instruction length of `jcc` we can assume it to be 6. With this we can emit the padding first rather than inserting padding before `cmp`. WDYT?",
+      "parentUuid": "8b026abb_7f7b2d96",
+      "revId": "b26425fd1e0793954a67509f183875da41a30332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
