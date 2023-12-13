@@ -127,6 +127,30 @@
       },
       "revId": "72a9485b669523f4c8eeb72b585dbfb13957123b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c707e1_6ec4d01e",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-13T11:17:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "83cb456c_4f023d21",
+      "range": {
+        "startLine": 1715,
+        "startChar": 6,
+        "endLine": 1715,
+        "endChar": 12
+      },
+      "revId": "72a9485b669523f4c8eeb72b585dbfb13957123b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
