@@ -794,10 +794,18 @@ constexpr Tagged_t kLastStringMapPtr = kStringMapRange.second;
   V(FirstStringMap, kFirstStringMapPtr)                     \
   V(LastStringMap, kLastStringMapPtr)
 
+// Ensure they have the correct type.
 static_assert(std::is_same<Internals::Tagged_t, Tagged_t>::value);
-#define DEF_STATIC_ROOT(name, internal_value)                        \
-  const Internals::Tagged_t Internals::StaticReadOnlyRoot::k##name = \
-      internal_value;
+// Ensure all of them are checked.
+#define PLUS_ONE(_1, _2) +1
+static constexpr int kNumberOfMappedStaticRoots =
+    0 EXPORTED_STATIC_ROOTS_MAPPING(PLUS_ONE);
+#undef PLUS_ONE
+static_assert(Internals::StaticReadOnlyRoot::kNumberOfStaticRoots ==
+              kNumberOfMappedStaticRoots);
+// Ensure they have the correct value.
+#define DEF_STATIC_ROOT(name, actual_value) \
+  static_assert(Internals::StaticReadOnlyRoot::k##name == actual_value);
 EXPORTED_STATIC_ROOTS_MAPPING(DEF_STATIC_ROOT)
 #undef DEF_STATIC_ROOT
 #undef EXPORTED_STATIC_ROOTS_MAPPING

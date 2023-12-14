@@ -739,23 +739,30 @@ class Internals {
 
 #if V8_STATIC_ROOTS_BOOL
 
-// These constants need to be initialized in api.cc.
-#define EXPORTED_STATIC_ROOTS_PTR_LIST(V) \
-  V(UndefinedValue)                       \
-  V(NullValue)                            \
-  V(TrueValue)                            \
-  V(FalseValue)                           \
-  V(EmptyString)                          \
-  V(TheHoleValue)
+// These constants are copied from static-roots.h and guarded by static asserts.
+#define EXPORTED_STATIC_ROOTS_PTR_LIST_A(V) \
+  V(UndefinedValue, 0x61)                   \
+  V(NullValue, 0x7d)                        \
+  V(TrueValue, 0xc1)                        \
+  V(FalseValue, 0xa5)                       \
+  V(EmptyString, 0x99)                      \
+  V(TheHoleValue, 0x6e9)
+
+#define EXPORTED_STATIC_ROOTS_PTR_LIST_B(V) \
+  V(FirstStringMap, 0xdd)                   \
+  V(LastStringMap, 0x475)
 
   using Tagged_t = uint32_t;
   struct StaticReadOnlyRoot {
-#define DEF_ROOT(name) V8_EXPORT static const Tagged_t k##name;
-    EXPORTED_STATIC_ROOTS_PTR_LIST(DEF_ROOT)
+#define DEF_ROOT(name, value) static constexpr Tagged_t k##name = value;
+    EXPORTED_STATIC_ROOTS_PTR_LIST_A(DEF_ROOT)
+    EXPORTED_STATIC_ROOTS_PTR_LIST_B(DEF_ROOT)
 #undef DEF_ROOT
-
-    V8_EXPORT static const Tagged_t kFirstStringMap;
-    V8_EXPORT static const Tagged_t kLastStringMap;
+#define PLUS_ONE(_1, _2) +1
+    static constexpr int kNumberOfStaticRoots =
+        0 EXPORTED_STATIC_ROOTS_PTR_LIST_A(PLUS_ONE)
+            EXPORTED_STATIC_ROOTS_PTR_LIST_B(PLUS_ONE);
+#undef PLUS_ONE
   };
 
 #endif  // V8_STATIC_ROOTS_BOOL
@@ -934,10 +941,10 @@ class Internals {
     Address base = *reinterpret_cast<Address*>(
         reinterpret_cast<uintptr_t>(isolate) + kIsolateCageBaseOffset);
     switch (index) {
-#define DECOMPRESS_ROOT(name) \
-  case k##name##RootIndex:    \
+#define DECOMPRESS_ROOT(name, _) \
+  case k##name##RootIndex:       \
     return base + StaticReadOnlyRoot::k##name;
-      EXPORTED_STATIC_ROOTS_PTR_LIST(DECOMPRESS_ROOT)
+      EXPORTED_STATIC_ROOTS_PTR_LIST_A(DECOMPRESS_ROOT)
 #undef DECOMPRESS_ROOT
       default:
         break;
