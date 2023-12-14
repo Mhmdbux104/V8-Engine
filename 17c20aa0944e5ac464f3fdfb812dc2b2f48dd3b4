@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f643c52_c5aeca53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-14T10:14:10Z",
+      "side": 1,
+      "message": "this is a nice refactoring -- I think we can take it even further, and remove the isolate overload entirely",
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07fcc31f_0f0bb4e7",
@@ -36,6 +53,53 @@
         "startChar": 8,
         "endLine": 199,
         "endChar": 15
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7644e4a_ac6bd723",
+        "filename": "include/v8-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-14T10:14:10Z",
+      "side": 1,
+      "message": "you could actually make it typed, now that you\u0027re forward declaring `internal::SnapshotCreatorImpl`.\n\nActually, maybe even better than this would be making SnapshotCreatorImpl an internal class of SnapshotCreator -- then it\u0027s also automatically both forward declared and a friend. Something like\n\n```\n// include/v8-snapshot.h\nclass SnapshotCreator {\n  ...\n private:\n  class Impl;\n  Impl* impl_;\n}\n\n// src/snapshot/snapshot.h\nclass SnapshotCreator::Impl {\n  ...\n  static Impl* FromSnapshotCreator(\n      v8::SnapshotCreator* snapshot_creator) {\n    return snapshot_creator-\u003eimpl_;\n  }\n  ...\n}\n```\n\n(names subject to bikeshedding)",
+      "parentUuid": "07fcc31f_0f0bb4e7",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 15
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ecefd0_f3a776cf",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-14T10:14:10Z",
+      "side": 1,
+      "message": "do we ever call this overload with a non-null isolate?",
+      "range": {
+        "startLine": 799,
+        "startChar": 16,
+        "endLine": 799,
+        "endChar": 46
       },
       "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
