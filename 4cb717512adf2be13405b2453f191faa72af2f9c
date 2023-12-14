@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e428f663_60462836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-12-14T11:32:32Z",
+      "side": 1,
+      "message": "This is the fix for the GCC build.\nPlease stamp and land.\nThank you!",
+      "revId": "4cb717512adf2be13405b2453f191faa72af2f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
