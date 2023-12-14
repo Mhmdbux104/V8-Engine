@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6646c7a3_4e9e8ee4",
+        "filename": "include/v8-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-14T16:08:06Z",
+      "side": 1,
+      "message": "We need to access ```SnapshotCreator::Impl``` outside ```SnapshotCreator```, so making it private internal class breaks this logic.\nAlso ```v8::internal``` does not enclose namespace ```SnapshotCreator```, ```SnapshotCreator::Impl``` can\u0027t be placed in //src/snapshot/snapshot.h (```v8::internal```)\n\nI think using directly cast ```data_``` in ```SnapshotCreatorImpl::FromSnapshotCreator``` is the best choice.",
+      "parentUuid": "a7644e4a_ac6bd723",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 15
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85ecefd0_f3a776cf",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 5
@@ -107,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7afd43c_b63b3e63",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-14T16:08:06Z",
+      "side": 1,
+      "message": "No, this overload is not called with a non-null isolate.\nIf the use of an external isolate is obsolete and will no longer be used, we can get rid of this overload.\nIn this case the signature of the other must be changed:\n```v8::SnapshotCreator\u0026 snapshot_creator``` -\u003e ```v8::SnapshotCreator* snapshot_creator```.\nIf it called with null snapshot_creator, create and use a local one.",
+      "parentUuid": "85ecefd0_f3a776cf",
+      "range": {
+        "startLine": 799,
+        "startChar": 16,
+        "endLine": 799,
+        "endChar": 46
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b6a2873_a21d2da4",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 5
@@ -118,6 +166,30 @@
       "writtenOn": "2023-12-14T10:15:56Z",
       "side": 1,
       "message": "rather than creating a `SnapshotCreatorImpl` here, could we create a `SnapshotCreator` and pass it into the other `CreateSnapshotDataBlobInternal` overload?",
+      "range": {
+        "startLine": 804,
+        "startChar": 2,
+        "endLine": 804,
+        "endChar": 21
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125e7b9e_69971fe7",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-14T16:08:06Z",
+      "side": 1,
+      "message": "Yes, it\u0027s possible to cast ```v8::internal::Isolate*``` to ```v8::Isolate*``` and use other ```CreateSnapshotDataBlobInternal``` overload.",
+      "parentUuid": "2b6a2873_a21d2da4",
       "range": {
         "startLine": 804,
         "startChar": 2,
