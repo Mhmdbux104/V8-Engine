@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "497ee09d35fa4a90fe792f6c46b2961f4539d28d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b27584_82ffc952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-14T15:17:17Z",
+      "side": 1,
+      "message": "Cool, LGTM",
+      "revId": "497ee09d35fa4a90fe792f6c46b2961f4539d28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabafcb2_fefbc12e",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-14T15:17:17Z",
+      "side": 1,
+      "message": "Nit: found_options_object. Can we CHECK this as well?",
+      "revId": "497ee09d35fa4a90fe792f6c46b2961f4539d28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53299ee_6f3342aa",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-14T15:17:17Z",
+      "side": 1,
+      "message": "Would we just crash without a filename? Can we use CHECK_WITH_MSG to ensure that a filename was provided and if not, report a sensible error message?",
+      "revId": "497ee09d35fa4a90fe792f6c46b2961f4539d28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
