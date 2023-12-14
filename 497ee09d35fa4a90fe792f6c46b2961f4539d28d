@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23197a6d_d64a71b8",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-14T16:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fabafcb2_fefbc12e",
+      "revId": "497ee09d35fa4a90fe792f6c46b2961f4539d28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a53299ee_6f3342aa",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-12-14T15:17:17Z",
       "side": 1,
       "message": "Would we just crash without a filename? Can we use CHECK_WITH_MSG to ensure that a filename was provided and if not, report a sensible error message?",
+      "revId": "497ee09d35fa4a90fe792f6c46b2961f4539d28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbacb068_2762a11a",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-14T16:29:26Z",
+      "side": 1,
+      "message": "Thanks for spotting. I actually added a default `\"heap.heapsnapshot\"`.",
+      "parentUuid": "a53299ee_6f3342aa",
       "revId": "497ee09d35fa4a90fe792f6c46b2961f4539d28d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
