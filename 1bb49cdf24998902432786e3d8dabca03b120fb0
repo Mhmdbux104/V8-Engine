@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40aa6946_cdf16f2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-12-14T16:11:31Z",
+      "side": 1,
+      "message": "Thanks for the fix!",
+      "revId": "1bb49cdf24998902432786e3d8dabca03b120fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69910d6_47d60352",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-12-14T16:11:31Z",
+      "side": 1,
+      "message": "Instead of passing the flags to every node as `void *`, I would strongly prefer if they were added as a member to `CanBeHandledVisitor` (passing them to the constructor).",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "1bb49cdf24998902432786e3d8dabca03b120fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122dfe97_c1bf7f5e",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-12-14T16:11:31Z",
+      "side": 1,
+      "message": "```suggestion\n    // cases, when resuming the search, it starts at a non-null index, while the\n```",
+      "range": {
+        "startLine": 370,
+        "startChar": 7,
+        "endLine": 370,
+        "endChar": 11
+      },
+      "revId": "1bb49cdf24998902432786e3d8dabca03b120fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3045cb1b_4002c71b",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-12-14T16:11:31Z",
+      "side": 1,
+      "message": "```suggestion\n    // threads in the regexp to resume the execution of the lookbehinds automata.\n```",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 27
+      },
+      "revId": "1bb49cdf24998902432786e3d8dabca03b120fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
