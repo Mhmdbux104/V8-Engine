@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394491f0_87f362ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-14T18:46:03Z",
+      "side": 1,
+      "message": "address comments \n\nI would like to explore \n\u003e // TODO(ishell): consider using array length for all collections\n\nDo you think doing something like allocating set of array size ahead of time and then cleaning up the space after allocation would be a viable way to go?",
+      "revId": "6f5a1093a5d98dbcb6d31ee60becc59962aa9699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

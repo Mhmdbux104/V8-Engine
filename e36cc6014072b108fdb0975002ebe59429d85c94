@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "090d4b0d_760869d6",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-14T18:46:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cee1901d_eda3eb7b",
+      "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5760d7e0_742c9c24",
@@ -93,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da60edd4_fef31b56",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-14T18:46:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5760d7e0_742c9c24",
+      "range": {
+        "startLine": 725,
+        "startChar": 22,
+        "endLine": 725,
+        "endChar": 44
+      },
+      "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c53f2edd_f19bd029",
@@ -106,6 +148,24 @@
       "writtenOn": "2023-12-14T18:40:00Z",
       "side": 1,
       "message": "... and add a `DCHECK_EQ(variant, kSet);` here and a `DCHECK(variant \u003d\u003d kWeakSet || variant \u003d\u003d kWeakMap);` to `WeakCollectionsBuiltinsAssembler::AllocateTable` to avoid such confusions in the future.",
+      "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998c6e8a_690bedf2",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-14T18:46:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c53f2edd_f19bd029",
       "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
