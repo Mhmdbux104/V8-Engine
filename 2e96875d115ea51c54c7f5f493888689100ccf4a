@@ -33,6 +33,23 @@
       "message": "Hi Emmanuel, thanks for your patch. Although I filed the bug for this issue, I don\u0027t have review powers for the V8 code base. Your next step is to find an OWNER(s) specific to the changed file(s), and add them to the CL as a reviewer. You can find an owner by looking at v8/include/OWNERS (in this case), or by using the \"suggest owners\" button when sending the CL for review.\n\nTo move this along, I\u0027ve added a relevant owner.",
       "revId": "2e96875d115ea51c54c7f5f493888689100ccf4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "892728fb_3eba4dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-14T17:44:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2e96875d115ea51c54c7f5f493888689100ccf4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
