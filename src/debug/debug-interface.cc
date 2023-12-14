@@ -1162,14 +1162,15 @@ v8::Local<GeneratorObject> GeneratorObject::Cast(v8::Local<v8::Value> value) {
 
 MaybeLocal<Value> CallFunctionOn(Local<Context> context,
                                  Local<Function> function, Local<Value> recv,
-                                 int argc, Global<Value> argv[],
+                                 MemorySpan<Local<Value>> args,
                                  bool throw_on_side_effect) {
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   PREPARE_FOR_DEBUG_INTERFACE_EXECUTION_WITH_ISOLATE(isolate, context, Value);
   auto self = Utils::OpenHandle(*function);
   auto recv_obj = Utils::OpenHandle(*recv);
   static_assert(sizeof(v8::Local<v8::Value>) == sizeof(i::Handle<i::Object>));
-  auto args = reinterpret_cast<i::Handle<i::Object>*>(argv);
+  int argc = static_cast<int>(args.size());
+  auto argv = reinterpret_cast<i::Handle<i::Object>*>(args.data());
   // Disable breaks in side-effect free mode.
   i::DisableBreak disable_break_scope(isolate->debug(), throw_on_side_effect);
   if (throw_on_side_effect) {
@@ -1177,7 +1178,7 @@ MaybeLocal<Value> CallFunctionOn(Local<Context> context,
   }
   Local<Value> result;
   has_exception = !ToLocal<Value>(
-      i::Execution::Call(isolate, self, recv_obj, argc, args), &result);
+      i::Execution::Call(isolate, self, recv_obj, argc, argv), &result);
   if (throw_on_side_effect) {
     isolate->debug()->StopSideEffectCheckMode();
   }
