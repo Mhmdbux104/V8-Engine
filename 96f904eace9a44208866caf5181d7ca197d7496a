@@ -33,6 +33,24 @@
       "message": "Could you please move these two methods to the V8HeapCompressionSchemeImpl class.",
       "revId": "96f904eace9a44208866caf5181d7ca197d7496a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418103b1_e2ed2deb",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-12-14T11:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11902d93_3a5a4805",
+      "revId": "96f904eace9a44208866caf5181d7ca197d7496a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
