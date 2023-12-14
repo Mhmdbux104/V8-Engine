@@ -16,6 +16,23 @@
       "message": "Hi, I am new to Edge V8 team, and I am learning about the CL process, so I thought this change would be a good start.",
       "revId": "2e96875d115ea51c54c7f5f493888689100ccf4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01b7877_69c62186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2023-12-14T17:43:11Z",
+      "side": 1,
+      "message": "Hi Emmanuel, thanks for your patch. Although I filed the bug for this issue, I don\u0027t have review powers for the V8 code base. Your next step is to find an OWNER(s) specific to the changed file(s), and add them to the CL as a reviewer. You can find an owner by looking at v8/include/OWNERS (in this case), or by using the \"suggest owners\" button when sending the CL for review.\n\nTo move this along, I\u0027ve added a relevant owner.",
+      "revId": "2e96875d115ea51c54c7f5f493888689100ccf4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
