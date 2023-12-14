@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6795424b_b3c23d4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-12-14T09:45:02Z",
+      "side": 1,
+      "message": "As discussed: Let\u0027s disable this until we have numbers on how it affects code size/compile time/runtime on affected/non-affected CPUs.",
+      "revId": "57efc745273ec190ea4b66b0af677c4a51a0295c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
