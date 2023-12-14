@@ -22,6 +22,30 @@
       },
       "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3ad899_c7eedaad",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-14T10:13:54Z",
+      "side": 1,
+      "message": "hmm indeed could be the previous estimated initial size returned this",
+      "parentUuid": "7af7f6aa_33bb106b",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
