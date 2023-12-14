@@ -103,6 +103,29 @@
       },
       "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6a2873_a21d2da4",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-14T10:15:56Z",
+      "side": 1,
+      "message": "rather than creating a `SnapshotCreatorImpl` here, could we create a `SnapshotCreator` and pass it into the other `CreateSnapshotDataBlobInternal` overload?",
+      "range": {
+        "startLine": 804,
+        "startChar": 2,
+        "endLine": 804,
+        "endChar": 21
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
