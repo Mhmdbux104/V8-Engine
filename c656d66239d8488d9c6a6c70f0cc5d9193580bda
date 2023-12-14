@@ -39,6 +39,30 @@
       },
       "revId": "c656d66239d8488d9c6a6c70f0cc5d9193580bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5926519b_7a03ad40",
+        "filename": "src/compiler/backend/loong64/instruction-selector-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2023-12-14T12:11:00Z",
+      "side": 1,
+      "message": "Thanks! I updated this CL and fixed that.\nBut I still wonder what\u0027s the most comprehensive test for turboshaft isel? It seems all the tests passed with this bug.",
+      "parentUuid": "8fdda5da_cbdbf0c5",
+      "range": {
+        "startLine": 3557,
+        "startChar": 51,
+        "endLine": 3557,
+        "endChar": 70
+      },
+      "revId": "c656d66239d8488d9c6a6c70f0cc5d9193580bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
