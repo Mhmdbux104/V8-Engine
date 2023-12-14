@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "582cf9c7_9fdfb7f4",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-14T14:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb52f019_8536101a",
+      "range": {
+        "startLine": 2320,
+        "startChar": 9,
+        "endLine": 2320,
+        "endChar": 10
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "946589b1_b54d2c5d",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beefa9d7_bdf2de64",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-14T14:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "946589b1_b54d2c5d",
+      "range": {
+        "startLine": 2343,
+        "startChar": 9,
+        "endLine": 2343,
+        "endChar": 10
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e7eca42_0141f1fa",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-12-14T11:37:07Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 2367,
+        "startChar": 9,
+        "endLine": 2367,
+        "endChar": 10
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "330edbe0_66da2328",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-14T14:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e7eca42_0141f1fa",
       "range": {
         "startLine": 2367,
         "startChar": 9,
@@ -129,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b62d68bf_fe7e13ef",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-14T14:58:11Z",
+      "side": 1,
+      "message": "In the `turboshaft-graph-interface.cc` it was not marked as `kNoThrow`. Should we maybe strengthen operator properties in a follow up CL? In case something breaks it would be not so great if it bisects to this huge CL.",
+      "parentUuid": "49901b94_eb62e43e",
+      "range": {
+        "startLine": 525,
+        "startChar": 66,
+        "endLine": 525,
+        "endChar": 79
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fe82d9d_5acc8a11",
         "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
         "patchSetId": 13
@@ -140,6 +236,30 @@
       "writtenOn": "2023-12-14T11:37:07Z",
       "side": 1,
       "message": "You just took this over but may I still ask what it means for wasm builtins that are not marked as `kNoDeopt`?",
+      "range": {
+        "startLine": 550,
+        "startChar": 18,
+        "endLine": 550,
+        "endChar": 26
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a204b52b_e56f7e06",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-14T14:58:11Z",
+      "side": 1,
+      "message": "That\u0027s a very good question. Answer is: I\u0027m not sure.\n\nI found this comment (from you I think) in `WasmJSLoweringReducer`:\n```\n// The call is not marked as Operator::kNoDeopt. While it cannot actually\n// deopt, deopt info based on the provided FrameState is required for stack\n// trace creation of the wasm trap.\n```\nso there seems to be a subtlety.\n\nBut I agree that this is not great and we should fix/improve those properties, but since we are really only needing them currently for the recreate-schedule path, we might remove them once all InstructionSelectors are ported. So we probably shouldn\u0027t bother too much now (as long as things are sound but just not as precise as they could be). If you still want (me) to improve those, I would prefer to do it in a follow up, such that if we accidentally break something, we don\u0027t bisect to this huge CL.",
+      "parentUuid": "4fe82d9d_5acc8a11",
       "range": {
         "startLine": 550,
         "startChar": 18,
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf092c5_7ba44ae3",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-14T14:58:11Z",
+      "side": 1,
+      "message": "Yeah we could. Could this increase the binary size? because we have another class template that needs to be instantiated for every builtin. Happy to do this in a follow up, if you prefer that.",
+      "parentUuid": "46ea6342_d98ad13b",
+      "range": {
+        "startLine": 599,
+        "startChar": 4,
+        "endLine": 600,
+        "endChar": 48
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4cdc2df_863cd99c",
@@ -186,6 +330,30 @@
       "writtenOn": "2023-12-14T11:37:07Z",
       "side": 1,
       "message": "So many questions: Why is `WasmFloat64ToString` eliminatable but `WasmIntToString` is not? Still, this is just what turbofan already defined...",
+      "range": {
+        "startLine": 640,
+        "startChar": 66,
+        "endLine": 640,
+        "endChar": 74
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcc23de_96107d26",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-14T14:58:11Z",
+      "side": 1,
+      "message": "As above: Improving those sounds good, but maybe as a follow up.",
+      "parentUuid": "f4cdc2df_863cd99c",
       "range": {
         "startLine": 640,
         "startChar": 66,
@@ -219,6 +387,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3798e97_1c5a0e8a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-14T14:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84ead80_0abe4071",
+      "range": {
+        "startLine": 1414,
+        "startChar": 29,
+        "endLine": 1414,
+        "endChar": 46
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7289dc97_3a2a0543",
@@ -242,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a1b387_1098d638",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3354,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-14T14:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7289dc97_3a2a0543",
+      "range": {
+        "startLine": 3354,
+        "startChar": 47,
+        "endLine": 3354,
+        "endChar": 71
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42abc343_a1707cb3",
@@ -255,6 +471,30 @@
       "writtenOn": "2023-12-14T11:37:07Z",
       "side": 1,
       "message": "`context`?",
+      "range": {
+        "startLine": 5921,
+        "startChar": 9,
+        "endLine": 5921,
+        "endChar": 10
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c43df8_2ef959eb",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5921,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-14T14:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42abc343_a1707cb3",
       "range": {
         "startLine": 5921,
         "startChar": 9,
