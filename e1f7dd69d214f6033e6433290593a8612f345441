@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdd01a55_10c8801a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-14T11:59:27Z",
+      "side": 1,
+      "message": "The MergeDead on dead block was still legit, I think. MergeDead also patches up merge state stuff.",
+      "parentUuid": "01863d56_10e39c43",
+      "range": {
+        "startLine": 505,
+        "startChar": 39,
+        "endLine": 505,
+        "endChar": 46
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95e33185_8b51c636",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 3
@@ -144,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79b1f645_abfaf134",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6381,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-14T11:59:27Z",
+      "side": 1,
+      "message": "ack, thanks.",
+      "parentUuid": "ec8d404b_bd399f65",
+      "range": {
+        "startLine": 6381,
+        "startChar": 9,
+        "endLine": 6381,
+        "endChar": 23
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49ebe60d_5df85eb1",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 3
@@ -179,6 +227,30 @@
       "side": 1,
       "message": "I know, but do you have an idea on how to do this in a (somewhat) hygienic way?\n\nAlso I find it really hard to read code that declares variables without having the very recognizable syntax for it.\n\nSo I actually think this is the lesser of the two evils.",
       "parentUuid": "49ebe60d_5df85eb1",
+      "range": {
+        "startLine": 6473,
+        "startChar": 0,
+        "endLine": 6475,
+        "endChar": 42
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c93bf5_abc87572",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6475,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-14T11:59:27Z",
+      "side": 1,
+      "message": "Sounds good -- I think they only hygienic way would have been with statement expressions, which we can\u0027t use.",
+      "parentUuid": "ec010bd7_f4330ffd",
       "range": {
         "startLine": 6473,
         "startChar": 0,
