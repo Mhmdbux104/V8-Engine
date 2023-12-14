@@ -10,6 +10,7 @@
 #include "src/ast/ast-function-literal-id-reindexer.h"
 #include "src/ast/ast-traversal-visitor.h"
 #include "src/ast/ast.h"
+#include "src/ast/scopes.h"
 #include "src/ast/source-range-ast-visitor.h"
 #include "src/base/ieee754.h"
 #include "src/base/overflowing-math.h"
@@ -26,12 +27,14 @@
 #include "src/objects/scope-info.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/rewriter.h"
+#include "src/parsing/token.h"
 #include "src/runtime/runtime.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-stream.h"
 #include "src/strings/unicode-inl.h"
 #include "src/tracing/trace-event.h"
 #include "src/zone/zone-list-inl.h"
+#include "src/zone/zone-type-traits.h"
 
 namespace v8 {
 namespace internal {
@@ -1854,6 +1857,11 @@ void Parser::Declare(Declaration* declaration, const AstRawString* name,
                      VariableKind variable_kind, VariableMode mode,
                      InitializationFlag init, Scope* scope, bool* was_added,
                      int var_begin_pos, int var_end_pos) {
+  // Put a break point here and look where it is called. Go backward
+  // get scope to declare variable
+  // declarationscope/ getrarevariable / raredata / add new rarevariable in
+  // declaration scope Declare in expression-scope.h line 376 call
+  // scope->print(0) (DEBUG print in scope)
   bool local_ok = true;
   bool sloppy_mode_block_scope_function_redefinition = false;
   scope->DeclareVariable(
@@ -2197,6 +2205,189 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
 
   body->Add(factory()->NewTryFinallyStatement(try_block, finally_block,
                                               kNoSourcePosition));
+}
+
+Block* Parser::ParseAndRewriteUsingLexicalDeclaration(Block* try_block) {
+  // Rewrite
+  // {
+  //   using a = 42;
+  // }
+  // to
+  // Try {
+  //   const a = 42;
+  // } catch {
+  //   ThrowError;
+  // } finally {
+  //   Call @disposes;
+  // }
+  printf("Location 3\n");
+
+  Block* new_block;
+  {
+    // walk through statement lists, find assignment expressions, find op() is
+    // INIT, target should be a variableproxy and wrap value() You can put the
+    // assignment NewTemp needs a fixed array as initialize value Initialze in a
+    // separate line. Create a variable proxy and point to it You probably need
+    // a runtime call to assign a fixed array to the variable
+    base::ThreadedList<Declaration>* declarations =
+        try_block->scope()->declarations();
+
+    for (Declaration* decl : *declarations) {
+      if (decl->var()->mode() == VariableMode::kUsing) {
+        printf("Inside declaration loop!\n");
+      }
+    }
+
+    Variable* dispose_method =
+        NewTemporary(ast_value_factory()->dot_dispose_methods_string());
+
+    ScopedPtrList<Expression> args(pointer_buffer());
+
+    Assignment* assignment = factory()->NewAssignment(
+        Token::ASSIGN, factory()->NewVariableProxy(dispose_method),
+        factory()->NewCallRuntime(Runtime::kInitializeDisposeMethodList, args,
+                                  kNoSourcePosition),
+        kNoSourcePosition);
+
+    ScopedPtrList<Statement> statements_inner(pointer_buffer());
+    statements_inner.Add(
+        factory()->NewExpressionStatement(assignment, kNoSourcePosition));
+
+    new_block = factory()->NewBlock(false, statements_inner);
+
+    base::ThreadedList<Variable>* locals = try_block->scope()->locals();
+    for (Variable* var : *locals) {
+      if (var->mode() == VariableMode::kUsing) {
+        printf("Inside local loop!\n");
+      }
+    }
+
+    // ScopedPtrList<Statement> statements_inner(pointer_buffer());
+    ZonePtrList<Statement>* statements = try_block->statements();
+    for (Statement* stat : *statements) {
+      // statements_inner.Add(stat);
+
+      if (stat->IsExpressionStatement()) {
+        printf("Inside statement loop! ---- AsExpressionStatement\n");
+      }
+      // should be an assignment
+      // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/ast.h;l=2062;drc=8e78783dc1f7007bad46d657c9f332614e240fd8;bpv=1;bpt=1
+      // it has op() which should be INIT, and also target and value
+      if (stat->IsBlock()) {
+        printf("Inside statement loop! ---- IsAssignment\n");
+        // if (stat->AsBlock()->statements()->op() == Token::INIT) {
+        //   printf("Inside statement loop! ---- finding inits\n");
+        // }
+      }
+      printf("Inside statement loop!\n");
+    }
+  }
+
+  // Scope* catch_scope = NewHiddenCatchScope();
+
+  // Block* catch_block;
+  // {
+  //    Expression* suppressed_error = factory()->NewCallRuntime(
+  //       );
+  //   catch_block = IgnoreCompletion(factory()->NewReturnStatement(
+  //       suppressed_error, kNoSourcePosition, kNoSourcePosition));
+  // }
+
+  // Expression* dispose_call;
+  // {
+  //   ScopedPtrList<Expression> dispose_usings(pointer_buffer());
+
+  // }
+
+  Block* finally_block;
+  {
+    printf("Inside finally!\n");
+    ScopedPtrList<Statement> statements(pointer_buffer());
+    // const VariableMap* variables = try_block->scope()->variables();
+    //  For each declaration, var() returns variable related to that
+    //  for (ZoneHashMap::Entry* p = variables->Start(); p != nullptr;
+    //       p = variables->Next(p)) {
+    //    const AstRawString* name = static_cast<const AstRawString*>(p->key);
+    //    Variable* var = try_block->scope()->LookupLocal(name);
+    //    if (var->mode() == VariableMode::kUsing) {
+    //      // statements.Add(
+    //      //
+    //      factory()->NewExpressionStatement(factory()->NewCallRuntime(Runtime::kDisposeVariable,
+    //      //                                    var, kNoSourcePosition),
+    //      //                                    kNoSourcePosition));
+    //      printf("Inside finally!\n");
+    //      // initializer is done, you need to check [Symbol.dispose]
+    //      //  GetProperty of the right hand side of
+    //    }
+    //  }
+    finally_block = factory()->NewBlock(false, statements);
+  }
+
+  printf("Location 20\n");
+  Statement* try_finally = factory()->NewTryFinallyStatement(
+      new_block, finally_block,
+      kNoSourcePosition);  // try_block instead of new_block
+  Block* block = factory()->NewBlock(1, true);
+  block->statements()->Add(try_finally, zone());
+  return block;
+}
+
+Expression* Parser::GetDisposeMethod(Expression* value) {
+  // this bool value can be defined at the same place with temp variable
+  bool temp_exists = false;
+
+  // Check if the temp variable exists
+  base::ThreadedList<Variable>* locals = scope()->locals();
+  for (Variable* var : *locals) {
+    if (var->raw_name() ==
+        ast_value_factory()
+            ->dot_dispose_methods_string()) {  // check if this line works
+      temp_exists = true;
+      printf("The variable is created (at first)!\n");
+    }
+  }
+
+  // If not, create it and assign an array to it
+  if (temp_exists == false) {
+    Variable* dispose_method =
+        NewTemporary(ast_value_factory()->dot_dispose_methods_string());
+
+    // add another with the scope
+    // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/scopes.cc;drc=8e78783dc1f7007bad46d657c9f332614e240fd8;l=1263
+    ScopedPtrList<Expression> args(pointer_buffer());
+
+    Assignment* assignment = factory()->NewAssignment(
+        Token::ASSIGN, factory()->NewVariableProxy(dispose_method),
+        factory()->NewCallRuntime(Runtime::kInitializeDisposeMethodList, args,
+                                  kNoSourcePosition),
+        kNoSourcePosition);
+
+    ScopedPtrList<Statement> statements_inner(pointer_buffer());
+    statements_inner.Add(
+        factory()->NewExpressionStatement(assignment, kNoSourcePosition));
+
+    temp_exists = true;
+    printf("Creating the variable!!!!!\n");
+  }
+
+  locals = scope()->locals();
+  for (Variable* var : *locals) {
+    if (var->raw_name() == ast_value_factory()->dot_dispose_methods_string()) {
+      printf("The variable is created (at last)!\n");
+    }
+  }
+
+  // At this point, we should call another runtime method that gets .dispose
+  // property of value and put it in the array.
+  // In this assignment, left hand side is an element in the fixed array and
+  // right hand side is the runtime method to get property.
+
+  // Should we use this?
+  // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/code-stub-assembler.cc;l=10409;drc=8e78783dc1f7007bad46d657c9f332614e240fd8;bpv=1;bpt=1?q=iterator_symbol
+  // Or this:
+  // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/code-stub-assembler.h;l=3598;drc=8e78783dc1f7007bad46d657c9f332614e240fd8;bpv=1;bpt=1
+
+  return value;
 }
 
 void Parser::DeclareFunctionNameVar(const AstRawString* function_name,
