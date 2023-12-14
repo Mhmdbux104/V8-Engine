@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903d2674_3f8c806c",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-12-14T17:54:03Z",
+      "side": 1,
+      "message": "I wonder, does Android support  64KB pages? (asking because Linux in general does  on arm64). Apart from fewer TLB misses this would enable faster page walk (only 2 translations).",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 60
+      },
+      "revId": "dcec1a7b63f27aeccced6ef6bad01a89f476f718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
