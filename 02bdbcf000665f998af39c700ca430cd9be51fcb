@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af7f6aa_33bb106b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-14T10:06:22Z",
+      "side": 1,
+      "message": "I think this is the root cause of the regression.\nIt should be `PositiveSmiUntag(LoadFastJSArrayLength(CAST(initial_entries)));`",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
