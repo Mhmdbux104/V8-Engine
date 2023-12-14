@@ -87,6 +87,24 @@
       "parentUuid": "2e8b8dc9_127e784a",
       "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ee3364_86839608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000023
+      },
+      "writtenOn": "2023-12-14T19:03:46Z",
+      "side": 1,
+      "message": "There were a handful of places that I did those proper fixes in this CL as someone who wasn’t familiar with the code (see my changes in `src/execution/riscv/simulator-riscv.cc`). It would be great if someone more familiar with the code could do more work to correctly use `bit_cast`. However, this would definitely be a non-trivial task.",
+      "parentUuid": "f6cbd890_7b2898ca",
+      "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
