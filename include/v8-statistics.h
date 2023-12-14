@@ -73,7 +73,7 @@ class V8_EXPORT MeasureMemoryDelegate {
    */
   V8_DEPRECATE_SOON("Please use the version that takes a result struct")
   virtual void MeasurementComplete(
-      const std::vector<std::pair<Local<Context>, size_t>>&
+      const std::vector<std::pair<internal::LocalUnchecked<Context>, size_t>>&
           context_sizes_in_bytes,
       size_t unattributed_size_in_bytes) {}
 
@@ -85,7 +85,7 @@ class V8_EXPORT MeasureMemoryDelegate {
      * while the memory measurement was in progress.
      */
     V8_DEPRECATE_SOON("Please use contexts and sizes_in_bytes")
-    const std::vector<std::pair<Local<Context>, size_t>>&
+    const std::vector<std::pair<internal::LocalUnchecked<Context>, size_t>>&
         context_sizes_in_bytes;
 
     /**
