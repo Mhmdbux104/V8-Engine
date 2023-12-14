@@ -46,6 +46,30 @@
       },
       "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ceb8ea_465c5e80",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-14T10:18:53Z",
+      "side": 1,
+      "message": "But previous version of AllocateTable was simply ignoring the estimated initial size, in this CL we added\n```\nTNode\u003cIntPtrT\u003e capacity \u003d HashTableComputeCapacity(at_least_space_for);\n    return AllocateOrderedHashSet(capacity);\n```\n\nif we do it for arrays wont we be allocating a lot of space ahead of time which may not be necessary?",
+      "parentUuid": "4d3ad899_c7eedaad",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
