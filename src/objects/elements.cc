@@ -140,6 +140,7 @@ enum Where { AT_START, AT_END };
   V(Int16ElementsAccessor, INT16_ELEMENTS, ByteArray)                         \
   V(Uint32ElementsAccessor, UINT32_ELEMENTS, ByteArray)                       \
   V(Int32ElementsAccessor, INT32_ELEMENTS, ByteArray)                         \
+  V(Float16ElementsAccessor, FLOAT16_ELEMENTS, ByteArray)                     \
   V(Float32ElementsAccessor, FLOAT32_ELEMENTS, ByteArray)                     \
   V(Float64ElementsAccessor, FLOAT64_ELEMENTS, ByteArray)                     \
   V(Uint8ClampedElementsAccessor, UINT8_CLAMPED_ELEMENTS, ByteArray)          \
@@ -151,6 +152,7 @@ enum Where { AT_START, AT_END };
   V(RabGsabInt16ElementsAccessor, RAB_GSAB_INT16_ELEMENTS, ByteArray)         \
   V(RabGsabUint32ElementsAccessor, RAB_GSAB_UINT32_ELEMENTS, ByteArray)       \
   V(RabGsabInt32ElementsAccessor, RAB_GSAB_INT32_ELEMENTS, ByteArray)         \
+  V(RabGsabFloat16ElementsAccessor, RAB_GSAB_FLOAT16_ELEMENTS, ByteArray)     \
   V(RabGsabFloat32ElementsAccessor, RAB_GSAB_FLOAT32_ELEMENTS, ByteArray)     \
   V(RabGsabFloat64ElementsAccessor, RAB_GSAB_FLOAT64_ELEMENTS, ByteArray)     \
   V(RabGsabUint8ClampedElementsAccessor, RAB_GSAB_UINT8_CLAMPED_ELEMENTS,     \
@@ -3245,6 +3247,9 @@ class TypedElementsAccessor
   static ElementType FromObject(Tagged<Object> value,
                                 bool* lossless = nullptr) {
     if (IsSmi(value)) {
+      if (IsFloat16TypedArrayElementsKind(Kind)) {
+        return FromScalar(DoubleToFloat32(Smi::ToInt(value)));
+      }
       return FromScalar(Smi::ToInt(value));
     } else if (IsHeapNumber(value)) {
       return FromScalar(HeapNumber::cast(value)->value());
@@ -3547,7 +3552,6 @@ class TypedElementsAccessor
     if (new_length < length) {
       length = new_length;
     }
-
     ElementType typed_search_value;
     ElementType* data_ptr =
         reinterpret_cast<ElementType*>(typed_array->DataPtr());
@@ -3566,13 +3570,16 @@ class TypedElementsAccessor
         // Integral types cannot represent +Inf or NaN.
         if (!(Kind == FLOAT32_ELEMENTS || Kind == FLOAT64_ELEMENTS ||
               Kind == RAB_GSAB_FLOAT32_ELEMENTS ||
-              Kind == RAB_GSAB_FLOAT64_ELEMENTS)) {
+              Kind == RAB_GSAB_FLOAT64_ELEMENTS || Kind == FLOAT16_ELEMENTS ||
+              Kind == RAB_GSAB_FLOAT16_ELEMENTS)) {
           return Just(false);
         }
         if (std::isnan(search_value)) {
           for (size_t k = start_from; k < length; ++k) {
             double elem_k = static_cast<double>(
                 AccessorClass::GetImpl(data_ptr + k, is_shared));
+            if (IsFloat16TypedArrayElementsKind(Kind))
+              elem_k = float16ToFloat32(elem_k);
             if (std::isnan(elem_k)) return Just(true);
           }
           return Just(false);
@@ -3583,13 +3590,16 @@ class TypedElementsAccessor
         return Just(false);
       }
       typed_search_value = static_cast<ElementType>(search_value);
-      if (static_cast<double>(typed_search_value) != search_value) {
+      if (!IsFloat16TypedArrayElementsKind(Kind) &&
+          static_cast<double>(typed_search_value) != search_value) {
         return Just(false);  // Loss of precision.
       }
     }
 
     for (size_t k = start_from; k < length; ++k) {
       ElementType elem_k = AccessorClass::GetImpl(data_ptr + k, is_shared);
+      if (IsFloat16TypedArrayElementsKind(Kind))
+        elem_k = float16ToFloat32(elem_k);
       if (elem_k == typed_search_value) return Just(true);
     }
     return Just(false);
@@ -3646,7 +3656,8 @@ class TypedElementsAccessor
         return Just<int64_t>(-1);
       }
       typed_search_value = static_cast<ElementType>(search_value);
-      if (static_cast<double>(typed_search_value) != search_value) {
+      if (!IsFloat16TypedArrayElementsKind(Kind) &&
+          static_cast<double>(typed_search_value) != search_value) {
         return Just<int64_t>(-1);  // Loss of precision.
       }
     }
@@ -3654,6 +3665,9 @@ class TypedElementsAccessor
     auto is_shared = typed_array->buffer()->is_shared() ? kShared : kUnshared;
     for (size_t k = start_from; k < length; ++k) {
       ElementType elem_k = AccessorClass::GetImpl(data_ptr + k, is_shared);
+
+      if (IsFloat16TypedArrayElementsKind(Kind))
+        elem_k = float16ToFloat32(elem_k);
       if (elem_k == typed_search_value) return Just<int64_t>(k);
     }
     return Just<int64_t>(-1);
@@ -3680,7 +3694,8 @@ class TypedElementsAccessor
       if (!IsNumber(*value)) return Just<int64_t>(-1);
       double search_value = Object::Number(*value);
       if (!std::isfinite(search_value)) {
-        if (std::is_integral<ElementType>::value) {
+        if (!IsFloat16TypedArrayElementsKind(Kind) &&
+            std::is_integral<ElementType>::value) {
           // Integral types cannot represent +Inf or NaN.
           return Just<int64_t>(-1);
         } else if (std::isnan(search_value)) {
@@ -3693,7 +3708,8 @@ class TypedElementsAccessor
         return Just<int64_t>(-1);
       }
       typed_search_value = static_cast<ElementType>(search_value);
-      if (static_cast<double>(typed_search_value) != search_value) {
+      if (!IsFloat16TypedArrayElementsKind(Kind) &&
+          static_cast<double>(typed_search_value) != search_value) {
         return Just<int64_t>(-1);  // Loss of precision.
       }
     }
@@ -3713,6 +3729,8 @@ class TypedElementsAccessor
     auto is_shared = typed_array->buffer()->is_shared() ? kShared : kUnshared;
     do {
       ElementType elem_k = AccessorClass::GetImpl(data_ptr + k, is_shared);
+      if (IsFloat16TypedArrayElementsKind(Kind))
+        elem_k = float16ToFloat32(elem_k);
       if (elem_k == typed_search_value) return Just<int64_t>(k);
     } while (k-- != 0);
     return Just<int64_t>(-1);
@@ -3804,10 +3822,61 @@ class TypedElementsAccessor
     }
   }
 
+  static float float16ToFloat32(const float16 /* uint16_t */ in) {
+    uint32_t input = in;
+    uint32_t* input_uint_ptr = reinterpret_cast<uint32_t*>(&input);
+
+    float magic = 5.19229685853e+33;  // (254UL - 15UL) << 23;
+    float was_inf_nan = 65536;        // (127UL + 16UL) << 23;
+    float out = 0;
+    uint32_t* out_uint_ptr = reinterpret_cast<uint32_t*>(&out);
+
+    *out_uint_ptr = (*input_uint_ptr & 0x7FFFU) << 13;
+    out *= magic;
+    if (out >= was_inf_nan) {
+      *out_uint_ptr |= 255UL << 23;
+    }
+    *out_uint_ptr |= (*input_uint_ptr & 0x8000UL) << 16;
+
+    return out;
+  }
+
+  static float16 float32ToFloat16(float in) {
+    float input = in;
+    float* float_ptr = &input;
+    uint32_t* uint_ptr = reinterpret_cast<uint32_t*>(&input);
+    uint32_t f32infty = 255 << 23;
+    uint32_t f16infty = 31 << 23;
+    float magic = 1.92592994439e-34;  // 15 << 23
+    uint32_t sign_mask = 0x80000000u;
+    uint32_t round_mask = ~0xfffu;
+    float16 out = 0;
+
+    uint32_t sign = *uint_ptr & sign_mask;
+    *uint_ptr ^= sign;
+
+    if (*uint_ptr >= f32infty)  // Inf or NaN (all exponent bits set)
+      out = (*uint_ptr > f32infty) ? 0x7e00 : 0x7c00;  // NaN->NaN and Inf->Inf
+    else  // (De)normalized number or zero
+    {
+      *uint_ptr &= round_mask;
+      *float_ptr *= magic;
+      *uint_ptr -= round_mask;
+      if (*uint_ptr > f16infty) *uint_ptr = f16infty;
+
+      out = (*uint_ptr) >> 13;
+    }
+
+    out |= sign >> 16;
+
+    return out;
+  }
+
   // TODO(v8:11111): Update this once we have external RAB / GSAB array types.
   static bool HasSimpleRepresentation(ExternalArrayType type) {
     return !(type == kExternalFloat32Array || type == kExternalFloat64Array ||
-             type == kExternalUint8ClampedArray);
+             type == kExternalUint8ClampedArray ||
+             type == kExternalFloat16Array);
   }
 
   template <ElementsKind SourceKind, typename SourceElementType>
@@ -3821,7 +3890,16 @@ class TypedElementsAccessor
       SourceElementType source_elem =
           TypedElementsAccessor<SourceKind, SourceElementType>::GetImpl(
               source_data_ptr, is_shared);
-      ElementType dest_elem = FromScalar(source_elem);
+      if (IsFloat16TypedArrayElementsKind(SourceKind)) {
+        source_elem = float16ToFloat32(source_elem);
+      }
+      ElementType dest_elem;
+      if (IsFloat16TypedArrayElementsKind(Kind)) {
+        dest_elem = FromScalar(DoubleToFloat32(source_elem));
+      } else {
+        dest_elem = FromScalar(source_elem);
+      }
+
       SetImpl(dest_data_ptr, dest_elem, is_shared);
     }
   }
@@ -3978,8 +4056,12 @@ class TypedElementsAccessor
 
       for (size_t i = 0; i < length; i++) {
         Tagged<Object> elem = source_store->get(static_cast<int>(i));
-        SetImpl(dest_data + i, FromScalar(Smi::ToInt(elem)),
-                destination_shared);
+        ElementType elem_k;
+        if (IsFloat16TypedArrayElementsKind(Kind))
+          elem_k = FromScalar(DoubleToFloat32(Smi::ToInt(elem)));
+        else
+          elem_k = FromScalar(Smi::ToInt(elem));
+        SetImpl(dest_data + i, elem_k, destination_shared);
       }
       return true;
     } else if (kind == HOLEY_SMI_ELEMENTS) {
@@ -3989,8 +4071,12 @@ class TypedElementsAccessor
           SetImpl(dest_data + i, FromObject(undefined), destination_shared);
         } else {
           Tagged<Object> elem = source_store->get(static_cast<int>(i));
-          SetImpl(dest_data + i, FromScalar(Smi::ToInt(elem)),
-                  destination_shared);
+          ElementType elem_k;
+          if (IsFloat16TypedArrayElementsKind(Kind))
+            elem_k = FromScalar(static_cast<float>(Smi::ToInt(elem)));
+          else
+            elem_k = FromScalar(Smi::ToInt(elem));
+          SetImpl(dest_data + i, elem_k, destination_shared);
         }
       }
       return true;
@@ -4172,8 +4258,22 @@ Handle<Object> TypedElementsAccessor<UINT32_ELEMENTS, uint32_t>::ToHandle(
 
 // static
 template <>
+float16 TypedElementsAccessor<FLOAT16_ELEMENTS, float16>::FromScalar(
+    double value) {
+  return float32ToFloat16(DoubleToFloat32(value));
+}
+
+// static
+template <>
 float TypedElementsAccessor<FLOAT32_ELEMENTS, float>::FromScalar(double value) {
   return DoubleToFloat32(value);
+}
+
+// static
+template <>
+Handle<Object> TypedElementsAccessor<FLOAT16_ELEMENTS, float16>::ToHandle(
+    Isolate* isolate, float16 value) {
+  return isolate->factory()->NewNumber(float16ToFloat32(value), true);
 }
 
 // static
@@ -4376,6 +4476,21 @@ Handle<Object> TypedElementsAccessor<RAB_GSAB_UINT32_ELEMENTS,
                                      uint32_t>::ToHandle(Isolate* isolate,
                                                          uint32_t value) {
   return isolate->factory()->NewNumberFromUint(value);
+}
+
+// static
+template <>
+float16 TypedElementsAccessor<RAB_GSAB_FLOAT16_ELEMENTS, float16>::FromScalar(
+    double value) {
+  return float32ToFloat16(DoubleToFloat32(value));
+}
+
+// static
+template <>
+Handle<Object> TypedElementsAccessor<RAB_GSAB_FLOAT16_ELEMENTS,
+                                     float16>::ToHandle(Isolate* isolate,
+                                                        float16 value) {
+  return isolate->factory()->NewNumber(float16ToFloat32(value), true);
 }
 
 // static
