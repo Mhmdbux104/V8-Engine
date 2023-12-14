@@ -365,6 +365,14 @@ Tagged<Object> IndirectPointerSlot::ResolveCodePointerHandle(
 }
 #endif  // V8_ENABLE_SANDBOX
 
+template <typename SlotT>
+void WriteProtectedSlot<SlotT>::Relaxed_Store(TObject value) const {
+  // WritableJitPage jit_page = ThreadIsolation::LookupWritableJitPage(
+  //     SlotT::address(), sizeof(typename SlotT::TData));
+  // SlotT::Relaxed_Store(value);
+  jit_allocation_.WriteHeaderSlot(this->address(), value, kRelaxedStore);
+}
+
 //
 // Utils.
 //
