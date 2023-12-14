@@ -22,6 +22,30 @@
       },
       "revId": "dcec1a7b63f27aeccced6ef6bad01a89f476f718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38831b7a_1b530ffe",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2023-12-14T18:41:09Z",
+      "side": 1,
+      "message": "It\u0027s supported via a kernel option, but 16k is the currently proposed target.",
+      "parentUuid": "903d2674_3f8c806c",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 60
+      },
+      "revId": "dcec1a7b63f27aeccced6ef6bad01a89f476f718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
