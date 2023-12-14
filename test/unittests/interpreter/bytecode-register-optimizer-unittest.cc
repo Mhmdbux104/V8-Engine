@@ -30,7 +30,7 @@ class BytecodeRegisterOptimizerTest
     register_allocator_ = new BytecodeRegisterAllocator(number_of_locals);
     register_optimizer_ = zone()->New<BytecodeRegisterOptimizer>(
         zone(), register_allocator_, number_of_locals, number_of_parameters,
-        this);
+        number_of_locals, this);
   }
 
   void EmitLdar(Register input) override {

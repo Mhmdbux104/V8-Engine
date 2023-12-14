@@ -270,9 +270,9 @@ class V8_EXPORT_PRIVATE ConditionalControlFlowBuilder final
                                 BlockCoverageBuilder* block_coverage_builder,
                                 AstNode* node)
       : ControlFlowBuilder(builder),
-        end_labels_(builder->zone()),
-        then_labels_(builder->zone()),
-        else_labels_(builder->zone()),
+        end_labels_(builder->zone(), builder),
+        then_labels_(builder->zone(), builder),
+        else_labels_(builder->zone(), builder),
         node_(node),
         block_coverage_builder_(block_coverage_builder) {
     DCHECK(node->IsIfStatement() || node->IsConditional());

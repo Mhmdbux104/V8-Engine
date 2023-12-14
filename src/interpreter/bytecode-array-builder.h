@@ -421,7 +421,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& MarkTryEnd(int handler_id);
 
   // Flow Control.
-  BytecodeArrayBuilder& Bind(BytecodeLabel* label);
+  BytecodeArrayBuilder& Bind(BytecodeLabel* label, bool keep_type_hint = false);
   BytecodeArrayBuilder& Bind(BytecodeLoopHeader* label);
   BytecodeArrayBuilder& Bind(BytecodeJumpTable* jump_table, int case_value);
 
@@ -578,6 +578,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
     return &register_allocator_;
   }
   Zone* zone() const { return zone_; }
+
+  Bytecode LastBytecode() const {
+    return bytecode_array_writer_.LastBytecode();
+  }
 
  private:
   friend class BytecodeRegisterAllocator;

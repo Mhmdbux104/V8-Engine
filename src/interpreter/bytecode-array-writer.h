@@ -71,6 +71,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayWriter final {
 
   bool RemainderOfBlockIsDead() const { return exit_seen_in_block_; }
 
+  Bytecode LastBytecode() const { return last_bytecode_; }
+
  private:
   // Maximum sized packed bytecode is comprised of a prefix bytecode,
   // plus the actual bytecode, plus the maximum number of operands times

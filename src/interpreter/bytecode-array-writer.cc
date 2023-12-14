@@ -526,6 +526,11 @@ void BytecodeArrayWriter::EmitJump(BytecodeNode* node, BytecodeLabel* label) {
       node->update_operand0(k32BitJumpPlaceholder);
       break;
   }
+  if (label->has_save_point()) {
+    BytecodeLabelWithSavePoint* label_with_save_point =
+        static_cast<BytecodeLabelWithSavePoint*>(label);
+    label_with_save_point->StoreTypeHints();
+  }
   EmitBytecode(node);
 }
 
