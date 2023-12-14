@@ -16,6 +16,24 @@
       "message": "Hi Avi,\n\nreinterpret_cast on it\u0027s own could produce undefined behaviour in many cases specially related to the strict aliasing rule. `bit_cast` uses memcpy under the hood to get around this issue. Is this not a concern?",
       "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096d999a_ade3d483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000023
+      },
+      "writtenOn": "2023-12-14T17:43:32Z",
+      "side": 1,
+      "message": "Milad:\n\nYes, UB and the strict aliasing rule are indeed a concern. The issue is that the use of `bit_cast` on pointers does not fix the problem.\n\nThe only valid use of `bit_cast` is on actual values. Accessing a type through a pointer of a different type, whether that uses `reinterpret_cast` or `bit_cast`, is UB. The use of `bit_cast` on pointers does not fix violations of the strict aliasing rule.\n\nAbseil [makes this clear](https://github.com/abseil/abseil-cpp/blob/dcd5bd5fd593e31465af3d9ef291d26c646b0a4f/absl/base/casts.h#L132-L133):\n\n```\n// Using bit_cast on a pointer and then dereferencing it is no better than using\n// reinterpret_cast. You should only use bit_cast on the value itself.\n```\n\nIf you were relying on `bit_cast` to avoid UB and violations of strict aliasing, you should double-check your uses, as the uses that were switched in this CL were not achieving that.",
+      "parentUuid": "14a8a815_9ce1f3ee",
+      "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
