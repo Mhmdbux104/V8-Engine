@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5ce901_0360d5de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000023
+      },
+      "writtenOn": "2023-12-14T16:43:47Z",
+      "side": 1,
+      "message": "PTAL.\n\nIf you want to see the delta from the last version that you approved, diff back to PS1, which is the version that was committed.\n\nThe change from last time is:\n1. Fixing under GCC\n2. Running `git cl format` which I forgot to do last time",
+      "revId": "08fcd9e17ca927d484e4a86fc61b955597fe85a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
