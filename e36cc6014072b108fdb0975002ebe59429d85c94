@@ -16,6 +16,98 @@
       "message": "Hello!!\n\nHope you are doing well basically what happened here was this:\n\n- AllocateTable is a virtual function implmented differently for CollectionsBuiltinsAssembler and WeakCollectionsBuiltinsAssembler\n- The one in WeakCollectionsBuiltinsAssembler took into account array size and the previous code did calculate at_least_space_for to be equal to array length hence for weak collections we were allocating a set with the size of the array\n\nSo here in have added a check to use the array length in case of weak maps and weak sets!\n\nThank You!",
       "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68a42dc_4a9e049a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-14T18:40:00Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b0f676_4ad04252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-14T18:40:00Z",
+      "side": 1,
+      "message": "Ouch!",
+      "parentUuid": "481d477d_b131a514",
+      "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee1901d_eda3eb7b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-14T18:40:00Z",
+      "side": 1,
+      "message": "Please add `// TODO(ishell): consider using array length for all collections`.",
+      "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5760d7e0_742c9c24",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-14T18:40:00Z",
+      "side": 1,
+      "message": "Please remove this part...",
+      "range": {
+        "startLine": 725,
+        "startChar": 22,
+        "endLine": 725,
+        "endChar": 44
+      },
+      "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53f2edd_f19bd029",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-14T18:40:00Z",
+      "side": 1,
+      "message": "... and add a `DCHECK_EQ(variant, kSet);` here and a `DCHECK(variant \u003d\u003d kWeakSet || variant \u003d\u003d kWeakMap);` to `WeakCollectionsBuiltinsAssembler::AllocateTable` to avoid such confusions in the future.",
+      "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
