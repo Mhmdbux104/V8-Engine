@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481d477d_b131a514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-14T17:54:27Z",
+      "side": 1,
+      "message": "Hello!!\n\nHope you are doing well basically what happened here was this:\n\n- AllocateTable is a virtual function implmented differently for CollectionsBuiltinsAssembler and WeakCollectionsBuiltinsAssembler\n- The one in WeakCollectionsBuiltinsAssembler took into account array size and the previous code did calculate at_least_space_for to be equal to array length hence for weak collections we were allocating a set with the size of the array\n\nSo here in have added a check to use the array length in case of weak maps and weak sets!\n\nThank You!",
+      "revId": "e36cc6014072b108fdb0975002ebe59429d85c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
