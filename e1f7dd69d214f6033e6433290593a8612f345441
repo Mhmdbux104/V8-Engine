@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15cc7b76_ac0fc17e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-14T12:09:26Z",
+      "side": 1,
+      "message": "Yes, I just realized I misunderstood this. The difference is if whether the merge state was already created or not yet. In case it wasn\u0027t we can just count down one predecessor. In case it was we must merge in a dead one. I think the solution is to defer to `ReducePredecessorCount` which does the right thing.",
+      "parentUuid": "cdd01a55_10c8801a",
+      "range": {
+        "startLine": 505,
+        "startChar": 39,
+        "endLine": 505,
+        "endChar": 46
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95e33185_8b51c636",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 3
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "ack, thanks.",
       "parentUuid": "ec8d404b_bd399f65",
+      "range": {
+        "startLine": 6381,
+        "startChar": 9,
+        "endLine": 6381,
+        "endChar": 23
+      },
+      "revId": "e1f7dd69d214f6033e6433290593a8612f345441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9499abd9_d54a3f9a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6381,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-12-14T12:09:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "79b1f645_abfaf134",
       "range": {
         "startLine": 6381,
         "startChar": 9,
