@@ -69,6 +69,24 @@
       "parentUuid": "096d999a_ade3d483",
       "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6cbd890_7b2898ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-12-14T18:16:33Z",
+      "side": 1,
+      "message": "thanks, I guess as you mentioned many use cases could still potentially be UB.\na proper fix would be to bit_cast what they are point to.",
+      "parentUuid": "2e8b8dc9_127e784a",
+      "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
