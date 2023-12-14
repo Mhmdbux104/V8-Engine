@@ -67,9 +67,14 @@ void BaseCollectionsAssembler::AddConstructorEntries(
   BIND(&if_fast_js_array);
   {
     var_mode = Int32Constant(kFastJSArray);
-    static_assert(OrderedHashSet::kInitialCapacity ==
-                  OrderedHashMap::kInitialCapacity);
-    var_at_least_space_for = IntPtrConstant(OrderedHashSet::kInitialCapacity);
+    if (variant == kWeakSet || variant == kWeakMap) {
+      var_at_least_space_for =
+          PositiveSmiUntag(LoadFastJSArrayLength(CAST(initial_entries)));
+    } else {
+      static_assert(OrderedHashSet::kInitialCapacity ==
+                    OrderedHashMap::kInitialCapacity);
+      var_at_least_space_for = IntPtrConstant(OrderedHashSet::kInitialCapacity);
+    }
     Goto(&allocate_table);
   }
   TVARIABLE(JSReceiver, var_iterator_object);
