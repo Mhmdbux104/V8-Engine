@@ -4240,6 +4240,57 @@ TEST(DebugArchiveRestore) {
   CHECK_EQ(thread.GetBreakCount(), 5);
 }
 
+namespace {
+class ThreadJustUsingV8Locker : public v8::base::Thread {
+ public:
+  explicit ThreadJustUsingV8Locker(v8::Isolate* isolate)
+      : Thread(Options("thread using v8::Locker")), isolate_(isolate) {}
+
+  void Run() override {
+    v8::Locker locker(isolate_);
+    v8::Isolate::Scope isolate_scope(isolate_);
+    v8::HandleScope scope(isolate_);
+    // This thread does nothing useful.
+  }
+
+ private:
+  v8::Isolate* isolate_;
+};
+}  // anonymous namespace
+
+UNINITIALIZED_TEST(BugDebugUnlockerWithBreakpoint) {
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = v8::Isolate::New(create_params);
+
+  {
+    v8::Locker locker(isolate);
+    v8::Isolate::Scope isolate_scope(isolate);
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = v8::Context::New(isolate);
+    v8::Context::Scope context_scope(context);
+
+    v8::Local<v8::Function> test =
+        CompileFunction(isolate, "function test() {}", "test");
+    i::Handle<i::BreakPoint> bp = SetBreakPoint(test, 0);
+
+    {
+      isolate->Exit();
+      v8::Unlocker unlocker(isolate);
+
+      ThreadJustUsingV8Locker thread(isolate);
+      CHECK(thread.Start());
+      thread.Join();
+    }
+    isolate->Enter();
+
+    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+    i::Debug* debug = i_isolate->debug();
+    debug->ClearBreakPoint(bp);
+  }
+  isolate->Dispose();
+}
+
 class DebugEventExpectNoException : public v8::debug::DebugDelegate {
  public:
   void ExceptionThrown(v8::Local<v8::Context> paused_context,
