@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "c656d66239d8488d9c6a6c70f0cc5d9193580bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdda5da_cbdbf0c5",
+        "filename": "src/compiler/backend/loong64/instruction-selector-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T09:25:44Z",
+      "side": 1,
+      "message": "Given that `left` is `nullptr`, this should run into a `DCHECK` when executed.",
+      "range": {
+        "startLine": 3557,
+        "startChar": 51,
+        "endLine": 3557,
+        "endChar": 70
+      },
+      "revId": "c656d66239d8488d9c6a6c70f0cc5d9193580bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
