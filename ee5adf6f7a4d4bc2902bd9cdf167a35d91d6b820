@@ -105,6 +105,24 @@
       "parentUuid": "f6cbd890_7b2898ca",
       "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "976ba6f6_13e0f316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-12-14T19:25:01Z",
+      "side": 1,
+      "message": "Thank you, I\u0027ve created https://crrev.com/c/5118982 to fix s390, reinterpret_cast must be used at points, ppc looks fine.",
+      "parentUuid": "00ee3364_86839608",
+      "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
