@@ -51,6 +51,24 @@
       "message": "lgtm",
       "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e8b8dc9_127e784a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000023
+      },
+      "writtenOn": "2023-12-14T17:45:11Z",
+      "side": 1,
+      "message": "To be clear, it’s likely that many of the uses of `reinterpret_cast` introduced in this CL are UB. However, the uses of `bit_cast` were also just as UB, but could hide even worse issues, like the casting away of const (which should be explicit).",
+      "parentUuid": "096d999a_ade3d483",
+      "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
