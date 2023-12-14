@@ -26,6 +26,10 @@ void KnownNodeAspects::Merge(const KnownNodeAspects& other, Zone* zone) {
                            return !lhs.no_info_available();
                          });
 
+  DestructivelyIntersect(
+      available_expressions, other.available_expressions,
+      [&](ValueNode* lhs, const ValueNode* rhs) { return lhs == rhs; });
+
   this->any_map_for_any_node_is_unstable = any_merged_map_is_unstable;
 
   auto merge_loaded_properties =

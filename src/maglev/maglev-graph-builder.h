@@ -10,6 +10,7 @@
 #include <map>
 #include <type_traits>
 
+#include "src/base/functional.h"
 #include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/codegen/source-position-table.h"
@@ -843,11 +844,55 @@ class MaglevGraphBuilder {
     return AttachExtraInfoAndAddToGraph(node);
   }
 
+  template <typename NodeT>
+  inline ValueNode* CSE(NodeT* value_node) {
+    CHECK(IsValueNode(value_node->opcode()));
+    ValueNode* node = reinterpret_cast<ValueNode*>(value_node);
+    if (node->value_number == 0) {
+      if (!std::is_same<NodeT, GeneratorRestoreRegister>::value &&
+          !std::is_same<NodeT, RegisterInput>::value &&
+          !std::is_same<NodeT, FoldedAllocation>::value &&
+          node->properties().is_pure() &&
+          !node->properties().is_required_when_unused()) {
+        uint64_t value_number = value_node->value_number_seed();
+        if (!value_number) node->Print();
+        CHECK(value_number);
+        for (auto a : *node) {
+          if (a.node()->value_number == 0) {
+            a.node()->value_number = (uint64_t)a.node();
+          }
+          value_number =
+              base::hash_combine(value_number, a.node()->value_number);
+        }
+        node->value_number = value_number;
+      } else {
+        node->value_number = (uint64_t)node;
+        return nullptr;
+      }
+    }
+    auto exists =
+        known_node_aspects().available_expressions.find(node->value_number);
+    if (exists != known_node_aspects().available_expressions.end()) {
+      // TODO(olivf): actually check equality.
+      std::cout << ".";
+      return exists->second;
+    }
+    known_node_aspects().available_expressions[node->value_number] = node;
+    return nullptr;
+  }
+
   // Add a new node with a static set of inputs.
   template <typename NodeT, typename... Args>
   NodeT* AddNewNode(std::initializer_list<ValueNode*> inputs, Args&&... args) {
     NodeT* node =
         NodeBase::New<NodeT>(zone(), inputs, std::forward<Args>(args)...);
+    if (IsValueNode(node->opcode())) {
+      // TODO(olivf): do this before allocating the node...
+      if (auto res = CSE(node)) {
+        CHECK_EQ(res->opcode(), node->opcode());
+        return reinterpret_cast<NodeT*>(res);
+      }
+    }
     return AttachExtraInfoAndAddToGraph(node);
   }
 
