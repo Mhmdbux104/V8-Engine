@@ -94,6 +94,23 @@
       },
       "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8861b737_f2c4e34a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-14T18:20:28Z",
+      "side": 1,
+      "message": "We should do this too for correctness reasons. Please add a regression test for this case.",
+      "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
