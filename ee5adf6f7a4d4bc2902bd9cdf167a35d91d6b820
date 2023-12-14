@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a8a815_9ce1f3ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-12-14T17:30:04Z",
+      "side": 1,
+      "message": "Hi Avi,\n\nreinterpret_cast on it\u0027s own could produce undefined behaviour in many cases specially related to the strict aliasing rule. `bit_cast` uses memcpy under the hood to get around this issue. Is this not a concern?",
+      "revId": "ee5adf6f7a4d4bc2902bd9cdf167a35d91d6b820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
