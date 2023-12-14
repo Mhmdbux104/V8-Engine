@@ -70,6 +70,30 @@
       },
       "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c1590b_996f92c2",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-14T11:34:51Z",
+      "side": 1,
+      "message": "Ah, you are right. I forgot in case of a huge array with a lot of duplicates we\u0027ll overallocate the hash table by too much. Let\u0027s use \"OrderedHashTable::kInitialCapacity\" here to match the old implementation. I\u0027ll add a comment in the CL with the fix.",
+      "parentUuid": "c4ceb8ea_465c5e80",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
