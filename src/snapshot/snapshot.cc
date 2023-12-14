@@ -873,6 +873,11 @@ SnapshotCreatorImpl::SnapshotCreatorImpl(
   DCHECK_NOT_NULL(isolate_);
 
   isolate_->set_array_buffer_allocator(array_buffer_allocator_.get());
+  if (!owns_isolate) {
+    // The Isolate will outlive this SnapshotCreatorImpl, so any ArrayBuffers
+    // allocated by the Isolate need the ability to keep their allocator alive.
+    isolate_->set_array_buffer_allocator_shared(array_buffer_allocator_);
+  }
   isolate_->set_api_external_references(api_external_references);
 
   InitInternal(existing_blob ? existing_blob : Snapshot::DefaultSnapshotBlob());

@@ -192,7 +192,7 @@ class SnapshotCreatorImpl final {
 
   const bool owns_isolate_;
   Isolate* const isolate_;
-  std::unique_ptr<v8::ArrayBuffer::Allocator> array_buffer_allocator_;
+  std::shared_ptr<v8::ArrayBuffer::Allocator> array_buffer_allocator_;
   std::vector<SerializableContext> contexts_;
 };
 
