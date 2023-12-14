@@ -16,6 +16,253 @@
       "message": "PTAL, thanks",
       "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd4ab76_c4af8b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "LGTM modulo comments",
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb52f019_8536101a",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "Replace with `context`?",
+      "range": {
+        "startLine": 2320,
+        "startChar": 9,
+        "endLine": 2320,
+        "endChar": 10
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946589b1_b54d2c5d",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "This shouldn\u0027t need to capture anything (?)",
+      "range": {
+        "startLine": 2343,
+        "startChar": 9,
+        "endLine": 2343,
+        "endChar": 10
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7eca42_0141f1fa",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 2367,
+        "startChar": 9,
+        "endLine": 2367,
+        "endChar": 10
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49901b94_eb62e43e",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "This should be `kNoThrow` (that\u0027s at least what it is marked with for Turbofan).",
+      "range": {
+        "startLine": 525,
+        "startChar": 66,
+        "endLine": 525,
+        "endChar": 79
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe82d9d_5acc8a11",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "You just took this over but may I still ask what it means for wasm builtins that are not marked as `kNoDeopt`?",
+      "range": {
+        "startLine": 550,
+        "startChar": 18,
+        "endLine": 550,
+        "endChar": 26
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ea6342_d98ad13b",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "Should we maybe add an intermediate parent template class like `WasmDescriptor\u003cT\u003e` that just sets these two booleans and otherwise only inherits from `Descriptor\u003cT\u003e`?",
+      "range": {
+        "startLine": 599,
+        "startChar": 4,
+        "endLine": 600,
+        "endChar": 48
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4cdc2df_863cd99c",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "So many questions: Why is `WasmFloat64ToString` eliminatable but `WasmIntToString` is not? Still, this is just what turbofan already defined...",
+      "range": {
+        "startLine": 640,
+        "startChar": 66,
+        "endLine": 640,
+        "endChar": 74
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84ead80_0abe4071",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "Instead of all the casts below, can we change the type of `ExternRefToString` to `V\u003cString\u003e` instead, please? This can also be a follow-up (in that case @evih@chromium.org would be a good reviewer).",
+      "range": {
+        "startLine": 1414,
+        "startChar": 29,
+        "endLine": 1414,
+        "endChar": 46
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7289dc97_3a2a0543",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3354,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "On that follow-up proposed in a comment above, this should also be changed to `V\u003cString\u003e` which removes the need for the cast above.",
+      "range": {
+        "startLine": 3354,
+        "startChar": 47,
+        "endLine": 3354,
+        "endChar": 71
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42abc343_a1707cb3",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5921,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T11:37:07Z",
+      "side": 1,
+      "message": "`context`?",
+      "range": {
+        "startLine": 5921,
+        "startChar": 9,
+        "endLine": 5921,
+        "endChar": 10
+      },
+      "revId": "bf278c263b8b04eb0ab27e9aa9d4ecbebd5697fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
