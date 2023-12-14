@@ -4919,6 +4919,7 @@ Local<String> v8::Object::GetConstructorName() {
   // TODO(v8:12547): Consider adding GetConstructorName(Local<Context>).
   auto self = Utils::OpenHandle(this);
   i::Isolate* i_isolate;
+  // WHITESPACE CHANGE.
   if (self->InWritableSharedSpace()) {
     i_isolate = i::Isolate::Current();
   } else {
