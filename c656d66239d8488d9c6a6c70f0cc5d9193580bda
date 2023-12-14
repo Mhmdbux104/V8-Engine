@@ -63,6 +63,30 @@
       },
       "revId": "c656d66239d8488d9c6a6c70f0cc5d9193580bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948d0db2_c5e2d6f8",
+        "filename": "src/compiler/backend/loong64/instruction-selector-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-12-14T13:00:32Z",
+      "side": 1,
+      "message": "The issue is that we can\u0027t really turn on \"all the tests\" for the new turboshaft instruction selection as they will fail on all architectures that haven\u0027t been ported over yet.\n\nI only added `test/mjsunit/wasm/turboshaft/instruction-selection` with the explicit includes to raise some awareness for \"all ISels will need to be ported over at some point in time\".\n\nIf you already plan on porting over loong64 to Turboshaft, you can try the following:\nIn flag-definitions.h add the implication for turboshaft instruction selection to `v8_flags.turboshaft_future` (this is my CL to do that for arm32: https://chromium-review.googlesource.com/c/v8/v8/+/5110980).\nThat should be enough to get a lot of crashes for `UNIMPLEMENTED()` calls for wasm.\nFor any of these, the `arm64` instruction selection could be a good inspiration on how to port things over.\n(Local testing can be done by invoking the tests with `--variants\u003dturboshaft`. Without the implication from `turboshaft_future` the arguments should be `--variants\u003dturboshaft --extra-flags\u003d\"--turboshaft-wasm-instruction-selection-experimental\"`.)\n\nOnce that is done, there will probably still be some `UNIMPLEMENTED()` ones and most of them are for JS-specific things.\nFor also switching over JS and not only wasm, there is another change required:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5116418/2/src/compiler/pipeline.cc\n(This is somewhat of a duplication with the `#if` in flag-definitions.h and I think that\u0027s a result of some finch experiment. Anyways, adding `LOONG64` here should then also run the Turboshaft instruction selection for all the JavaScript compilations.)\n\nTo provide a bit more context: Without changing these flags, Turboshaft will already be used during in the compiler (with the variant `--variants\u003dturboshaft`, otherwise wasm still uses Turbofan) but in `recreate-schedule.cc` it will be converted back to a Turbofan graph prior to running the instruction selector.\n\n(I\u0027m not sure, how easy to understand my comment is. I realize that I should probably craft a mail summarizing how the new instruction selection can be tested, a few hints on how to port things over etc. I\u0027ll try to get to that today and send it out to v8-dev@ and the v8-*-ports mailing lists. 😊)",
+      "parentUuid": "5926519b_7a03ad40",
+      "range": {
+        "startLine": 3557,
+        "startChar": 51,
+        "endLine": 3557,
+        "endChar": 70
+      },
+      "revId": "c656d66239d8488d9c6a6c70f0cc5d9193580bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
