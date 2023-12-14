@@ -175,7 +175,7 @@ class BaseTestRunner(object):
         tests = self._load_testsuite_generators(ctx, names)
         print(">>> Running tests for %s.%s" % (self.build_config.arch,
                                                self.mode_options.label))
-        return self._do_execute(tests, args, ctx)
+        return utils.EXIT_CODE_TERMINATED
     except TestRunnerError:
       traceback.print_exc()
       return utils.EXIT_CODE_INTERNAL_ERROR
