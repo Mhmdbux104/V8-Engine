@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5926e9b3_cd5f192b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-14T18:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8c1590b_996f92c2",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8861b737_f2c4e34a",
@@ -109,6 +133,24 @@
       "writtenOn": "2023-12-14T18:20:28Z",
       "side": 1,
       "message": "We should do this too for correctness reasons. Please add a regression test for this case.",
+      "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0781a489_4ba64d1c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-14T18:24:01Z",
+      "side": 1,
+      "message": "To be done inside SetOrSetIteratorToSet?",
+      "parentUuid": "8861b737_f2c4e34a",
       "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
