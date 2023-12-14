@@ -4,6 +4,7 @@
 
 #include <memory>
 
+#include "src/ast/ast.h"
 #include "src/builtins/accessors.h"
 #include "src/common/message-template.h"
 #include "src/deoptimizer/deoptimizer.h"
@@ -223,6 +224,39 @@ RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
   });
 
   return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_InitializeDisposeMethodList) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  Handle<FixedArray> methods =
+      isolate->factory()->NewFixedArray(0, AllocationType::kYoung);
+  ;
+
+  return *methods;
+}
+
+RUNTIME_FUNCTION(Runtime_GetDisposeMethodList) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+
+  // Can we send pointer here? so we have the updated list when we get back to
+  // parser.cc
+  Handle<FixedArray> methods = args.at<FixedArray>(0);
+  Handle<Expression> initializer =
+      args.at<Expression>(1);  // When you come back start from here. how to
+                               // convert v8::internal::expression to object
+
+  // Handle<FixedArray> methods =
+  //     isolate->factory()->NewFixedArray(0, AllocationType::kYoung);
+  // ;
+  int length = methods->length();
+  methods->set(++length,
+               Object::GetProperty(isolate, initializer,
+                                   isolate->factory()->dispose_symbol()));
+
+  return *initializer;
 }
 
 namespace {

@@ -253,6 +253,10 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // TODO(verwaest): Move to DeclarationScope?
   Variable* NewTemporary(const AstRawString* name);
 
+  // Creates a new temporary array to keep track of dispose methods for
+  // explicit resource management.
+  Variable* NewDisposableStack(const AstRawString* name, Scope* scope);
+
   // Find variable with (variable->mode() <= |mode_limit|) that was declared in
   // |scope|. This is used to catch patterns like `try{}catch(e){let e;}` and
   // function([e]) { let e }, which are errors even though the two 'e's are each
@@ -639,6 +643,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   void ForceDynamicLookup(VariableProxy* proxy);
 
+  // if declarations include any `using` declarations
+  bool has_using_declaration_ : 1;
+
  protected:
   explicit Scope(Zone* zone);
 
@@ -654,6 +661,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     Variable* result = variables_.Declare(
         zone, this, name, mode, kind, initialization_flag, maybe_assigned_flag,
         IsStaticFlag::kNotStatic, was_added);
+    if (mode == VariableMode::kUsing) has_using_declaration_ = true;
     if (*was_added) locals_.Add(result);
     return result;
   }
