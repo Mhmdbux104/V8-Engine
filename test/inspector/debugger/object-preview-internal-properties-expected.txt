@@ -243,6 +243,11 @@ expression: new WeakSet([Symbol('key4')])
 
 Running test: iteratorObject
 expression: (new Map([[1,2]])).entries()
+{
+    name : constructor
+    type : function
+    value : 
+}
 [[Entries]]:
 [
     [0] : {
@@ -264,6 +269,11 @@ expression: (new Map([[1,2]])).entries()
 ]
 
 expression: (new Set([1,2])).entries()
+{
+    name : constructor
+    type : function
+    value : 
+}
 [[Entries]]:
 [
     [0] : {

@@ -967,6 +967,11 @@ Running test: testMap
             ]
             overflow : false
             properties : [
+                [0] : {
+                    name : constructor
+                    type : function
+                    value : 
+                }
             ]
             subtype : iterator
             type : object
@@ -985,6 +990,11 @@ Running test: testMap
             description : MapIterator
             overflow : false
             properties : [
+                [0] : {
+                    name : constructor
+                    type : function
+                    value : 
+                }
             ]
             subtype : iterator
             type : object
@@ -1044,6 +1054,11 @@ Running test: testMap
             ]
             overflow : false
             properties : [
+                [0] : {
+                    name : constructor
+                    type : function
+                    value : 
+                }
             ]
             subtype : iterator
             type : object
@@ -1062,6 +1077,11 @@ Running test: testMap
             description : MapIterator
             overflow : false
             properties : [
+                [0] : {
+                    name : constructor
+                    type : function
+                    value : 
+                }
             ]
             subtype : iterator
             type : object
@@ -1231,6 +1251,11 @@ Running test: testSet
             ]
             overflow : false
             properties : [
+                [0] : {
+                    name : constructor
+                    type : function
+                    value : 
+                }
             ]
             subtype : iterator
             type : object
@@ -1269,6 +1294,11 @@ Running test: testSet
             ]
             overflow : false
             properties : [
+                [0] : {
+                    name : constructor
+                    type : function
+                    value : 
+                }
             ]
             subtype : iterator
             type : object
