@@ -153,6 +153,24 @@
       "parentUuid": "8861b737_f2c4e34a",
       "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7113226_e4fb97d0",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-15T16:15:24Z",
+      "side": 1,
+      "message": "Yes, let\u0027s move this part to SetOrSetIteratorToSet. And please mention this side effect in a SetOrSetIteratorToSet\u0027s comment.",
+      "parentUuid": "0781a489_4ba64d1c",
+      "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
