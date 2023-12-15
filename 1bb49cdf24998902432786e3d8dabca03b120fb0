@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e48ebd0b_b9238f4a",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2023-12-15T16:51:27Z",
+      "side": 1,
+      "message": "I tried to rebase onto that CL, but I don\u0027t think I managed to do that correctly. As far as I understand, I simply added those changes to the history, and did not create a dependency between the two CLs.\n\nHow should I proceed to fix this ?",
+      "parentUuid": "eb2b42ed_3284863c",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "1bb49cdf24998902432786e3d8dabca03b120fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "122dfe97_c1bf7f5e",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 7
@@ -78,6 +102,30 @@
       "writtenOn": "2023-12-14T16:11:31Z",
       "side": 1,
       "message": "```suggestion\n    // cases, when resuming the search, it starts at a non-null index, while the\n```",
+      "range": {
+        "startLine": 370,
+        "startChar": 7,
+        "endLine": 370,
+        "endChar": 11
+      },
+      "revId": "1bb49cdf24998902432786e3d8dabca03b120fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a25229_11d7b281",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2023-12-15T16:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "122dfe97_c1bf7f5e",
       "range": {
         "startLine": 370,
         "startChar": 7,
@@ -101,6 +149,30 @@
       "writtenOn": "2023-12-14T16:11:31Z",
       "side": 1,
       "message": "```suggestion\n    // threads in the regexp to resume the execution of the lookbehinds automata.\n```",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 27
+      },
+      "revId": "1bb49cdf24998902432786e3d8dabca03b120fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec82546_7e229008",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2023-12-15T16:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3045cb1b_4002c71b",
       "range": {
         "startLine": 373,
         "startChar": 22,
