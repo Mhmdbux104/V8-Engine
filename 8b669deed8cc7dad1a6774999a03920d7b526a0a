@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d76f38c_75f28f64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-15T15:47:24Z",
+      "side": 1,
+      "message": "Interesting. There is not even a validation that fails or something? How did you even find this?\n\nIn any case, LGTM.",
+      "revId": "8b669deed8cc7dad1a6774999a03920d7b526a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
