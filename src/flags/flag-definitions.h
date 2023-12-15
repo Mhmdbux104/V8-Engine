@@ -521,8 +521,13 @@ DEFINE_BOOL(force_emit_interrupt_budget_checks, false,
             "force emit tier-up logic from all non-turbofan code, even if it "
             "is the top enabled tier")
 #ifdef V8_ENABLE_MAGLEV
-DEFINE_BOOL(maglev, ENABLE_MAGLEV_BY_DEFAULT,
-            "enable the maglev optimizing compiler")
+#ifdef ENABLE_MAGLEV_BY_DEFAULT
+DEFINE_BOOL(maglev, true, "enable the maglev optimizing compiler")
+#else
+// Enable Maglev on Future for platforms on which it's not enabled by default
+// (eg, Android).
+DEFINE_WEAK_IMPLICATION(future, maglev)
+#endif
 DEFINE_EXPERIMENTAL_FEATURE(
     maglev_future,
     "enable maglev features that we want to ship in the not-too-far future")
