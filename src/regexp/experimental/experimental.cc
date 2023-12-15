@@ -23,6 +23,10 @@ bool ExperimentalRegExp::CanBeHandled(RegExpTree* tree, Handle<String> pattern,
   if (!can_be_handled && v8_flags.trace_experimental_regexp_engine) {
     StdoutStream{} << "Pattern not supported by experimental engine: "
                    << pattern << std::endl;
+<<<<<<< PATCH SET (8c0ac3 Reland "[regexp] Adding Captureless Lookbehinds in Experimen)
+    ;
+=======
+>>>>>>> BASE      (02951b Update V8 DEPS (trusted))
   }
   return can_be_handled;
 }
