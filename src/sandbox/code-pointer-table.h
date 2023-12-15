@@ -29,7 +29,8 @@ class Counters;
 struct CodePointerTableEntry {
   // Make this entry a code pointer entry for the given code object and
   // entrypoint.
-  inline void MakeCodePointerEntry(Address code, Address entrypoint);
+  inline void MakeCodePointerEntry(Address code, Address entrypoint,
+                                   bool mark_as_alive);
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
@@ -123,8 +124,9 @@ class V8_EXPORT_PRIVATE CodePointerTable
   CodePointerTable& operator=(const CodePointerTable&) = delete;
 
   // The Spaces used by a CodePointerTable.
-  using Space = ExternalEntityTable<CodePointerTableEntry,
-                                    kCodePointerTableReservationSize>::Space;
+  using Space = ExternalEntityTable<
+      CodePointerTableEntry,
+      kCodePointerTableReservationSize>::SpaceWithBlackAllocationSupport;
 
   //
   // This method is atomic and can be called from background threads.
@@ -164,6 +166,14 @@ class V8_EXPORT_PRIVATE CodePointerTable
   //
   // Returns the number of live entries after sweeping.
   uint32_t Sweep(Space* space, Counters* counters);
+
+  // Iterate over all active entries in the given space.
+  //
+  // The callback function will be invoked once for every entry that is
+  // currently in use, i.e. has been allocated and not yet freed, and will
+  // receive the handle and content (Code object pointer) of that entry.
+  template <typename Callback>
+  void IterateActiveEntriesIn(Space* space, Callback callback);
 
   // The base address of this table, for use in JIT compilers.
   Address base_address() const { return base(); }

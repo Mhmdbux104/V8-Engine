@@ -10,6 +10,7 @@
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/loop-finder.h"
+#include "src/compiler/turboshaft/phase.h"
 #include "src/compiler/turboshaft/snapshot-table-opindex.h"
 #include "src/compiler/turboshaft/utils.h"
 #include "src/zone/zone.h"
@@ -652,6 +653,11 @@ class LateLoadEliminationAnalyzer {
   // modifications. If the snapshots are unchanged, we discard them and don't
   // revisit the loop.
   void SealAndDiscard();
+  void StoreLoopSnapshotInForwardPredecessor(const Block& loop_header);
+
+  // Returns true if the loop's backedge already has snapshot data (meaning that
+  // it was already visited).
+  bool BackedgeHasSnapshot(const Block& loop_header) const;
 
   void InvalidateIfAlias(OpIndex op_idx);
 
@@ -698,7 +704,7 @@ class LateLoadEliminationReducer : public Next {
   TURBOSHAFT_REDUCER_BOILERPLATE()
 
   void Analyze() {
-    if (v8_flags.turboshaft_load_elimination) {
+    if (is_wasm_ || v8_flags.turboshaft_load_elimination) {
       DCHECK(AllowHandleDereference::IsAllowed());
       analyzer_.Run();
     }
@@ -706,7 +712,7 @@ class LateLoadEliminationReducer : public Next {
   }
 
   OpIndex REDUCE_INPUT_GRAPH(Load)(OpIndex ig_index, const LoadOp& load) {
-    if (v8_flags.turboshaft_load_elimination) {
+    if (is_wasm_ || v8_flags.turboshaft_load_elimination) {
       OpIndex ig_replacement_index = analyzer_.Replacement(ig_index);
       if (ig_replacement_index.valid()) {
         OpIndex replacement = Asm().MapToNewGraph(ig_replacement_index);
@@ -730,6 +736,7 @@ class LateLoadEliminationReducer : public Next {
   }
 
  private:
+  const bool is_wasm_ = PipelineData::Get().is_wasm();
   LateLoadEliminationAnalyzer analyzer_{Asm().modifiable_input_graph(),
                                         Asm().phase_zone(),
                                         PipelineData::Get().broker()};

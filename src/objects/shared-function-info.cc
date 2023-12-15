@@ -102,13 +102,13 @@ Tagged<Code> SharedFunctionInfo::GetCode(Isolate* isolate) const {
   if (IsWasmExportedFunctionData(data)) {
     // Having a WasmExportedFunctionData means the code is in there.
     DCHECK(HasWasmExportedFunctionData());
-    return wasm_exported_function_data()->wrapper_code();
+    return wasm_exported_function_data()->wrapper_code(isolate);
   }
   if (IsWasmJSFunctionData(data)) {
-    return wasm_js_function_data()->wrapper_code();
+    return wasm_js_function_data()->wrapper_code(isolate);
   }
   if (IsWasmCapiFunctionData(data)) {
-    return wasm_capi_function_data()->wrapper_code();
+    return wasm_capi_function_data()->wrapper_code(isolate);
   }
   if (IsWasmResumeData(data)) {
     if (static_cast<wasm::OnResume>(wasm_resume_data()->on_resume()) ==
@@ -792,6 +792,10 @@ void SharedFunctionInfo::EnsureBytecodeArrayAvailable(
 void SharedFunctionInfo::EnsureSourcePositionsAvailable(
     Isolate* isolate, Handle<SharedFunctionInfo> shared_info) {
   if (shared_info->CanCollectSourcePosition(isolate)) {
+    base::Optional<Isolate::ExceptionScope> exception_scope;
+    if (isolate->has_exception()) {
+      exception_scope.emplace(isolate);
+    }
     Compiler::CollectSourcePositions(isolate, shared_info);
   }
 }

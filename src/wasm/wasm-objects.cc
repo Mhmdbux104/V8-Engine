@@ -245,8 +245,7 @@ int WasmTableObject::Grow(Isolate* isolate, Handle<WasmTableObject> table,
     Handle<WasmInstanceObject> instance(
         WasmInstanceObject::cast(dispatch_tables->get(i)), isolate);
 
-    DCHECK_EQ(old_size,
-              instance->GetIndirectFunctionTable(isolate, table_index)->size());
+    DCHECK_EQ(old_size, instance->indirect_function_table(table_index)->size());
     WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
         instance, table_index, new_size);
   }
@@ -280,7 +279,7 @@ void WasmTableObject::SetFunctionTableEntry(Isolate* isolate,
                                             int entry_index,
                                             Handle<Object> entry) {
   if (IsWasmNull(*entry, isolate)) {
-    ClearDispatchTables(isolate, table, entry_index);  // Degenerate case.
+    table->ClearDispatchTables(entry_index);  // Degenerate case.
     entries->set(entry_index, ReadOnlyRoots(isolate).wasm_null());
     return;
   }
@@ -555,7 +554,7 @@ void WasmTableObject::UpdateDispatchTables(
       isolate->counters()->wasm_reloc_size()->Increment(
           wasm_code->reloc_info().length());
     }
-    instance->GetIndirectFunctionTable(isolate, table_index)
+    instance->indirect_function_table(table_index)
         ->Set(entry_index, canonical_type_index, wasm_code->instruction_start(),
               capi_function->shared()
                   ->wasm_capi_function_data()
@@ -564,26 +563,23 @@ void WasmTableObject::UpdateDispatchTables(
   }
 }
 
-void WasmTableObject::ClearDispatchTables(Isolate* isolate,
-                                          Handle<WasmTableObject> table,
-                                          int index) {
-  Handle<FixedArray> dispatch_tables(table->dispatch_tables(), isolate);
-  DCHECK_EQ(0, dispatch_tables->length() % kDispatchTableNumElements);
-  for (int i = 0; i < dispatch_tables->length();
-       i += kDispatchTableNumElements) {
+void WasmTableObject::ClearDispatchTables(int index) {
+  DisallowGarbageCollection no_gc;
+  Tagged<FixedArray> tables = dispatch_tables();
+  DCHECK_EQ(0, tables->length() % kDispatchTableNumElements);
+  for (int i = 0, e = tables->length(); i < e; i += kDispatchTableNumElements) {
     int table_index =
-        Smi::cast(dispatch_tables->get(i + kDispatchTableIndexOffset)).value();
-    Handle<WasmInstanceObject> target_instance(
-        WasmInstanceObject::cast(
-            dispatch_tables->get(i + kDispatchTableInstanceOffset)),
-        isolate);
-    Handle<WasmIndirectFunctionTable> function_table =
-        target_instance->GetIndirectFunctionTable(isolate, table_index);
+        Smi::cast(tables->get(i + kDispatchTableIndexOffset)).value();
+    Tagged<WasmInstanceObject> target_instance =
+        WasmInstanceObject::cast(tables->get(i + kDispatchTableInstanceOffset));
+    Tagged<WasmIndirectFunctionTable> function_table =
+        target_instance->indirect_function_table(table_index);
     DCHECK_LT(index, function_table->size());
     function_table->Clear(index);
   }
 }
 
+// static
 void WasmTableObject::SetFunctionTablePlaceholder(
     Isolate* isolate, Handle<WasmTableObject> table, int entry_index,
     Handle<WasmInstanceObject> instance, int func_index) {
@@ -598,6 +594,7 @@ void WasmTableObject::SetFunctionTablePlaceholder(
   table->entries()->set(entry_index, *tuple);
 }
 
+// static
 void WasmTableObject::GetFunctionTableEntry(
     Isolate* isolate, const WasmModule* module, Handle<WasmTableObject> table,
     int entry_index, bool* is_valid, bool* is_null,
@@ -1134,8 +1131,8 @@ bool WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
     uint32_t minimum_size) {
   Isolate* isolate = instance->GetIsolate();
   DCHECK_LT(table_index, instance->indirect_function_tables()->length());
-  Handle<WasmIndirectFunctionTable> table =
-      instance->GetIndirectFunctionTable(isolate, table_index);
+  Handle<WasmIndirectFunctionTable> table{
+      instance->indirect_function_table(table_index), isolate};
   WasmIndirectFunctionTable::Resize(isolate, table, minimum_size);
   if (table_index == 0) {
     instance->SetIndirectFunctionTableShortcuts(isolate);
@@ -1326,20 +1323,11 @@ Address WasmInstanceObject::GetCallTarget(uint32_t func_index) {
          JumpTableOffset(native_module->module(), func_index);
 }
 
-Handle<WasmIndirectFunctionTable> WasmInstanceObject::GetIndirectFunctionTable(
-    Isolate* isolate, uint32_t table_index) {
-  DCHECK_LT(table_index, indirect_function_tables()->length());
-  return handle(WasmIndirectFunctionTable::cast(
-                    indirect_function_tables()->get(table_index)),
-                isolate);
-}
-
 void WasmInstanceObject::SetIndirectFunctionTableShortcuts(Isolate* isolate) {
+  DisallowGarbageCollection no_gc;
   if (indirect_function_tables()->length() > 0 &&
       IsWasmIndirectFunctionTable(indirect_function_tables()->get(0))) {
-    HandleScope scope(isolate);
-    Handle<WasmIndirectFunctionTable> table0 =
-        GetIndirectFunctionTable(isolate, 0);
+    Tagged<WasmIndirectFunctionTable> table0 = indirect_function_table(0);
     set_indirect_function_table_size(table0->size());
     set_indirect_function_table_refs(table0->refs());
     set_indirect_function_table_sig_ids(table0->sig_ids());
@@ -1519,30 +1507,33 @@ Handle<JSFunction> WasmInternalFunction::GetOrCreateExternal(
   MaybeObject entry =
       isolate->heap()->js_to_wasm_wrappers()->Get(wrapper_index);
 
-  Handle<Code> wrapper;
-  // {entry} can be cleared, {undefined}, or a ready {Code}.
-  if (entry.IsStrongOrWeak() && IsCode(entry.GetHeapObject())) {
-    wrapper = handle(Code::cast(entry.GetHeapObject()), isolate);
+  Handle<Code> wrapper_code;
+  // {entry} can be cleared, {undefined}, or a ready {CodeWrapper}.
+  DCHECK(entry.IsCleared() || IsUndefined(entry.GetHeapObject()) ||
+         IsCodeWrapper(entry.GetHeapObject()));
+  if (entry.IsStrongOrWeak() && IsCodeWrapper(entry.GetHeapObject())) {
+    wrapper_code = handle(
+        CodeWrapper::cast(entry.GetHeapObject())->code(isolate), isolate);
   } else if (!function.imported &&
              CanUseGenericJsToWasmWrapper(module, function.sig)) {
-    wrapper = isolate->builtins()->code_handle(Builtin::kJSToWasmWrapper);
+    wrapper_code = isolate->builtins()->code_handle(Builtin::kJSToWasmWrapper);
   } else {
     // The wrapper may not exist yet if no function in the exports section has
     // this signature. We compile it and store the wrapper in the module for
     // later use.
-    wrapper = wasm::JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
+    wrapper_code = wasm::JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
         isolate, function.sig, canonical_sig_index, instance->module(),
         function.imported);
   }
-  if (!wrapper->is_builtin()) {
+  if (!wrapper_code->is_builtin()) {
     // Store the wrapper in the isolate, or make its reference weak now that we
     // have a function referencing it.
     isolate->heap()->js_to_wasm_wrappers()->Set(
-        wrapper_index, HeapObjectReference::Weak(*wrapper));
+        wrapper_index, HeapObjectReference::Weak(wrapper_code->wrapper()));
   }
   auto result = WasmExportedFunction::New(
       isolate, instance, internal, internal->function_index(),
-      static_cast<int>(function.sig->parameter_count()), wrapper);
+      static_cast<int>(function.sig->parameter_count()), wrapper_code);
 
   internal->set_external(*result);
   return result;
@@ -1697,50 +1688,40 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
       ->Set(entry_index, canonical_sig_index, kNullAddress, *instance);
 }
 
-// static
-uint8_t* WasmInstanceObject::GetGlobalStorage(
-    Handle<WasmInstanceObject> instance, const wasm::WasmGlobal& global) {
+uint8_t* WasmInstanceObject::GetGlobalStorage(const wasm::WasmGlobal& global) {
   DCHECK(!global.type.is_reference());
   if (global.mutability && global.imported) {
     return reinterpret_cast<uint8_t*>(
-        instance->imported_mutable_globals()->get_sandboxed_pointer(
-            global.index));
-  } else {
-    return instance->globals_start() + global.offset;
+        imported_mutable_globals()->get_sandboxed_pointer(global.index));
   }
+  return globals_start() + global.offset;
 }
 
-// static
-std::pair<Handle<FixedArray>, uint32_t>
-WasmInstanceObject::GetGlobalBufferAndIndex(Handle<WasmInstanceObject> instance,
-                                            const wasm::WasmGlobal& global) {
+std::pair<Tagged<FixedArray>, uint32_t>
+WasmInstanceObject::GetGlobalBufferAndIndex(const wasm::WasmGlobal& global) {
+  DisallowGarbageCollection no_gc;
   DCHECK(global.type.is_reference());
-  Isolate* isolate = instance->GetIsolate();
   if (global.mutability && global.imported) {
-    Handle<FixedArray> buffer(
-        FixedArray::cast(
-            instance->imported_mutable_globals_buffers()->get(global.index)),
-        isolate);
-    Address idx = instance->imported_mutable_globals()->get(global.index);
+    Tagged<FixedArray> buffer =
+        FixedArray::cast(imported_mutable_globals_buffers()->get(global.index));
+    Address idx = imported_mutable_globals()->get(global.index);
     DCHECK_LE(idx, std::numeric_limits<uint32_t>::max());
     return {buffer, static_cast<uint32_t>(idx)};
   }
-  return {handle(instance->tagged_globals_buffer(), isolate), global.offset};
+  return {tagged_globals_buffer(), global.offset};
 }
 
-// static
 wasm::WasmValue WasmInstanceObject::GetGlobalValue(
-    Handle<WasmInstanceObject> instance, const wasm::WasmGlobal& global) {
-  Isolate* isolate = instance->GetIsolate();
+    const wasm::WasmGlobal& global) {
+  DisallowGarbageCollection no_gc;
   if (global.type.is_reference()) {
-    Handle<FixedArray> global_buffer;  // The buffer of the global.
+    Tagged<FixedArray> global_buffer;  // The buffer of the global.
     uint32_t global_index = 0;         // The index into the buffer.
-    std::tie(global_buffer, global_index) =
-        GetGlobalBufferAndIndex(instance, global);
-    return wasm::WasmValue(handle(global_buffer->get(global_index), isolate),
-                           global.type);
+    std::tie(global_buffer, global_index) = GetGlobalBufferAndIndex(global);
+    return wasm::WasmValue(
+        handle(global_buffer->get(global_index), GetIsolate()), global.type);
   }
-  Address ptr = reinterpret_cast<Address>(GetGlobalStorage(instance, global));
+  Address ptr = reinterpret_cast<Address>(GetGlobalStorage(global));
   using wasm::Simd128;
   switch (global.type.kind()) {
 #define CASE_TYPE(valuetype, ctype) \
@@ -2280,7 +2261,10 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   // TODO(wasm): Think about caching and sharing the JS-to-JS wrappers per
   // signature instead of compiling a new one for every instantiation.
   Handle<Code> wrapper_code =
-      compiler::CompileJSToJSWrapper(isolate, sig, nullptr).ToHandleChecked();
+      v8_flags.wasm_js_js_generic_wrapper
+          ? isolate->builtins()->code_handle(Builtin::kJSToJSWrapper)
+          : compiler::CompileJSToJSWrapper(isolate, sig, nullptr)
+                .ToHandleChecked();
 
   // WasmJSFunctions use on-heap Code objects as call targets, so we can't
   // cache the target address, unless the WasmJSFunction wraps a

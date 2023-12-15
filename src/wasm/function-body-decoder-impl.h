@@ -1489,6 +1489,9 @@ class WasmDecoder : public Decoder {
 
   uint32_t num_locals() const { return num_locals_; }
 
+  base::Vector<ValueType> local_types() const {
+    return base::VectorOf(local_types_, num_locals_);
+  }
   ValueType local_type(uint32_t index) const {
     DCHECK_GE(num_locals_, index);
     return local_types_[index];
@@ -1615,6 +1618,7 @@ class WasmDecoder : public Decoder {
         case kExprIf:
         case kExprBlock:
         case kExprTry:
+        case kExprTryTable:
           depth++;
           break;
         case kExprLocalSet:
@@ -3569,7 +3573,8 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 
     // Cache the branch targets during the iteration, so that we can set
     // all branch targets as reachable after the {CALL_INTERFACE} call.
-    std::vector<bool> br_targets(control_.size());
+    SmallZoneVector<bool, 32> br_targets(control_.size(), this->zone());
+    std::uninitialized_fill(br_targets.begin(), br_targets.end(), false);
 
     uint32_t arity = 0;
 
@@ -4558,7 +4563,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     return (types_unrelated &&
             (!null_succeeds || !obj.type.is_nullable() ||
              obj.type.is_string_view() || expected_type.is_string_view())) ||
-           (!null_succeeds &&
+           ((!null_succeeds || !obj.type.is_nullable()) &&
             (expected_type.representation() == HeapType::kNone ||
              expected_type.representation() == HeapType::kNoFunc ||
              expected_type.representation() == HeapType::kNoExtern));

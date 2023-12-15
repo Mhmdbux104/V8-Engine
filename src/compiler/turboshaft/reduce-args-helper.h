@@ -269,10 +269,6 @@ class CallWithReduceArgsHelper {
     return callback_(op.left(), op.right(), op.frame_state(), op.kind);
   }
 
-  OpIndex operator()(const BigIntEqualOp& op) {
-    return callback_(op.left(), op.right());
-  }
-
   OpIndex operator()(const BigIntComparisonOp& op) {
     return callback_(op.left(), op.right(), op.kind);
   }
@@ -310,10 +306,6 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const StringConcatOp& op) {
-    return callback_(op.left(), op.right());
-  }
-
-  OpIndex operator()(const StringEqualOp& op) {
     return callback_(op.left(), op.right());
   }
 
@@ -417,6 +409,10 @@ class CallWithReduceArgsHelper {
     return callback_(op.data_structure(), op.key(), op.kind);
   }
 
+  OpIndex operator()(const SpeculativeNumberBinopOp& op) {
+    return callback_(op.left(), op.right(), op.frame_state(), op.kind);
+  }
+
   OpIndex operator()(const Word32PairBinopOp& op) {
     return callback_(op.left_low(), op.left_high(), op.right_low(),
                      op.right_high(), op.kind);
@@ -487,7 +483,7 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const ArrayGetOp& op) {
-    return callback_(op.array(), op.index(), op.element_type, op.is_signed);
+    return callback_(op.array(), op.index(), op.array_type, op.is_signed);
   }
 
   OpIndex operator()(const ArraySetOp& op) {

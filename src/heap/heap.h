@@ -86,7 +86,6 @@ class Boolean;
 class CodeLargeObjectSpace;
 class CodeRange;
 class CollectionBarrier;
-class ConcurrentAllocator;
 class ConcurrentMarking;
 class CppHeap;
 class EphemeronRememberedSet;
@@ -1390,6 +1389,11 @@ class Heap final {
   // Excludes external memory held by those objects.
   V8_EXPORT_PRIVATE size_t OldGenerationSizeOfObjects() const;
 
+  // Returns the size of objects residing in new spaces.
+  // Excludes external memory held by those objects.
+  // Returns 0 when MinorMS is not used.
+  V8_EXPORT_PRIVATE size_t YoungGenerationSizeOfObjects() const;
+
   // Returns the size of objects held by the EmbedderHeapTracer.
   V8_EXPORT_PRIVATE size_t EmbedderSizeOfObjects() const;
 
@@ -1875,6 +1879,7 @@ class Heap final {
 
   inline size_t OldGenerationSpaceAvailable() {
     uint64_t bytes = OldGenerationSizeOfObjects() +
+                     YoungGenerationSizeOfObjects() +
                      AllocatedExternalMemorySinceMarkCompact();
 
     if (old_generation_allocation_limit() <= bytes) return 0;
@@ -1914,6 +1919,16 @@ class Heap final {
 
   size_t global_allocation_limit() const {
     return global_allocation_limit_.load(std::memory_order_relaxed);
+  }
+
+  bool old_generation_allocation_limit_configured() const {
+    return old_generation_allocation_limit_configured_.load(
+        std::memory_order_relaxed);
+  }
+
+  void set_old_generation_allocation_limit_configured(bool value) {
+    old_generation_allocation_limit_configured_.store(
+        value, std::memory_order_relaxed);
   }
 
   size_t max_old_generation_size() const {
@@ -2091,7 +2106,7 @@ class Heap final {
   // limit in Heap::RecomputeLimits. The old generation allocation limit is then
   // considered to be configured for all subsequent GCs. After the first full GC
   // this field is only ever reset for top context disposals.
-  bool old_generation_allocation_limit_configured_ = false;
+  std::atomic<bool> old_generation_allocation_limit_configured_ = false;
 
   size_t maximum_committed_ = 0;
   size_t old_generation_capacity_after_bootstrap_ = 0;
@@ -2391,7 +2406,6 @@ class Heap final {
   friend class AlwaysAllocateScope;
   friend class ArrayBufferCollector;
   friend class ArrayBufferSweeper;
-  friend class ConcurrentAllocator;
   friend class ConcurrentMarking;
   friend class ConservativeTracedHandlesMarkingVisitor;
   friend class EmbedderStackStateScope;

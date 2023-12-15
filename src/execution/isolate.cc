@@ -566,13 +566,11 @@ void Isolate::IterateThread(ThreadVisitor* v, char* t) {
 void Isolate::Iterate(RootVisitor* v, ThreadLocalTop* thread) {
   // Visit the roots from the top for a given thread.
   v->VisitRootPointer(Root::kStackRoots, nullptr,
-                      FullObjectSlot(&thread->pending_exception_));
+                      FullObjectSlot(&thread->exception_));
   v->VisitRootPointer(Root::kStackRoots, nullptr,
                       FullObjectSlot(&thread->pending_message_));
   v->VisitRootPointer(Root::kStackRoots, nullptr,
                       FullObjectSlot(&thread->context_));
-  v->VisitRootPointer(Root::kStackRoots, nullptr,
-                      FullObjectSlot(&thread->scheduled_exception_));
 
   for (v8::TryCatch* block = thread->try_catch_handler_; block != nullptr;
        block = block->next_) {
@@ -624,8 +622,9 @@ void Isolate::RegisterTryCatchHandler(v8::TryCatch* that) {
 }
 
 void Isolate::UnregisterTryCatchHandler(v8::TryCatch* that) {
-  DCHECK(thread_local_top()->try_catch_handler_ == that);
+  DCHECK_EQ(thread_local_top()->try_catch_handler_, that);
   thread_local_top()->try_catch_handler_ = that->next_;
+  SimulatorStack::UnregisterJSStackComparableAddress(this);
 }
 
 Handle<String> Isolate::StackTraceString() {
@@ -1570,7 +1569,7 @@ MaybeHandle<Object> Isolate::ReportFailedAccessCheck(
     thread_local_top()->failed_access_check_callback_(
         v8::Utils::ToLocal(receiver), v8::ACCESS_HAS, v8::Utils::ToLocal(data));
   }
-  RETURN_VALUE_IF_SCHEDULED_EXCEPTION(this, {});
+  RETURN_VALUE_IF_EXCEPTION(this, {});
   // Throw exception even the callback forgot to do so.
   THROW_NEW_ERROR(this, NewTypeError(MessageTemplate::kNoAccess), Object);
 }
@@ -1691,7 +1690,7 @@ Tagged<Object> Isolate::ThrowAt(Handle<JSObject> exception,
                       Just(ShouldThrow::kThrowOnError))
       .Check();
 
-  return ThrowInternal(*exception, location);
+  return Throw(*exception, location);
 }
 
 Tagged<Object> Isolate::TerminateExecution() {
@@ -1699,17 +1698,7 @@ Tagged<Object> Isolate::TerminateExecution() {
 }
 
 void Isolate::CancelTerminateExecution() {
-  if (try_catch_handler()) {
-    try_catch_handler()->has_terminated_ = false;
-  }
-  if (has_pending_exception() && is_execution_termination_pending()) {
-    thread_local_top()->external_caught_exception_ = false;
-    clear_pending_exception();
-  }
-  if (has_scheduled_exception() && is_execution_terminating()) {
-    thread_local_top()->external_caught_exception_ = false;
-    clear_scheduled_exception();
-  }
+  if (is_execution_terminating()) clear_exception();
 }
 
 void Isolate::RequestInterrupt(InterruptCallback callback, void* data) {
@@ -1842,9 +1831,9 @@ Handle<JSMessageObject> Isolate::CreateMessageOrAbort(
   return message_obj;
 }
 
-Tagged<Object> Isolate::ThrowInternal(Tagged<Object> raw_exception,
-                                      MessageLocation* location) {
-  DCHECK(!has_pending_exception());
+Tagged<Object> Isolate::Throw(Tagged<Object> raw_exception,
+                              MessageLocation* location) {
+  DCHECK(!has_exception());
   IF_WASM(DCHECK_IMPLIES, trap_handler::IsTrapHandlerEnabled(),
           !trap_handler::IsThreadInWasm());
 
@@ -1930,21 +1919,22 @@ Tagged<Object> Isolate::ThrowInternal(Tagged<Object> raw_exception,
   }
 
   // Set the exception being thrown.
-  set_pending_exception(*exception);
+  set_exception(*exception);
+  PropagateExceptionToExternalTryCatch(TopExceptionHandlerType(*exception));
   return ReadOnlyRoots(heap()).exception();
 }
 
 Tagged<Object> Isolate::ReThrow(Tagged<Object> exception) {
-  DCHECK(!has_pending_exception());
+  DCHECK(!has_exception());
 
   // Set the exception being re-thrown.
-  set_pending_exception(exception);
+  set_exception(exception);
   return ReadOnlyRoots(heap()).exception();
 }
 
 Tagged<Object> Isolate::ReThrow(Tagged<Object> exception,
                                 Tagged<Object> message) {
-  DCHECK(!has_pending_exception());
+  DCHECK(!has_exception());
   DCHECK(!has_pending_message());
 
   set_pending_message(message);
@@ -1987,7 +1977,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
   // handler handles such non-wasm exceptions.
   SetThreadInWasmFlagScope set_thread_in_wasm_flag_scope;
 #endif  // V8_ENABLE_WEBASSEMBLY
-  Tagged<Object> exception = pending_exception();
+  Tagged<Object> exception = this->exception();
 
   auto FoundHandler = [&](Tagged<Context> context, Address instruction_start,
                           intptr_t handler_offset,
@@ -2003,13 +1993,13 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
     thread_local_top()->num_frames_above_pending_handler_ =
         num_frames_above_handler;
 
-    // Return and clear pending exception. The contract is that:
-    // (1) the pending exception is stored in one place (no duplication), and
+    // Return and clear exception. The contract is that:
+    // (1) the exception is stored in one place (no duplication), and
     // (2) within generated-code land, that one place is the return register.
     // If/when we unwind back into C++ (returning to the JSEntry stub,
     // or to Execution::CallWasm), the returned exception will be sent
-    // back to isolate->set_pending_exception(...).
-    clear_pending_exception();
+    // back to isolate->set_exception(...).
+    clear_internal_exception();
     return exception;
   };
 
@@ -2065,6 +2055,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
     // Optimized frames take a detour via the deoptimizer before also jumping
     // to the `RestartFrameTrampoline` builtin.
     if (debug()->ShouldRestartFrame(frame->id())) {
+      CancelTerminateExecution();
       CHECK(!catchable_by_js);
       CHECK(frame->is_java_script());
 
@@ -2176,7 +2167,6 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
             DCHECK_LT(0, wasm_to_js_counter);
             suspender->set_wasm_to_js_counter(wasm_to_js_counter - 1);
 
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
             // If the wasm-to-js wrapper was on a secondary stack and switched
             // to the central stack, handle the implicit switch back.
             Address central_stack_sp = *reinterpret_cast<Address*>(
@@ -2191,7 +2181,6 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
               stack_guard()->SetStackLimitForStackSwitching(
                   secondary_stack_limit);
             }
-#endif
           }
         }
         break;
@@ -2236,7 +2225,6 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
 #if DEBUG
         DCHECK_NULL(wasm::GetWasmCodeManager()->LookupCode(this, frame->pc()));
 #endif
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
         if (v8_flags.experimental_wasm_stack_switching) {
           Tagged<Code> code = stub_frame->LookupCode();
           if (code->builtin_id() == Builtin::kWasmToJsWrapperCSA) {
@@ -2255,7 +2243,6 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
             }
           }
         }
-#endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
 #endif  // V8_ENABLE_WEBASSEMBLY
 
         // The code might be a dynamically generated stub or a turbofanned
@@ -2514,58 +2501,6 @@ Tagged<Object> Isolate::ThrowIllegalOperation() {
   return Throw(ReadOnlyRoots(heap()).illegal_access_string());
 }
 
-void Isolate::ScheduleThrow(Tagged<Object> exception) {
-  // When scheduling a throw we first throw the exception to get the
-  // error reporting if it is uncaught before rescheduling it.
-  Throw(exception);
-  PropagatePendingExceptionToExternalTryCatch(
-      TopExceptionHandlerType(pending_exception()));
-  if (has_pending_exception()) {
-    set_scheduled_exception(pending_exception());
-    thread_local_top()->external_caught_exception_ = false;
-    clear_pending_exception();
-  }
-}
-
-void Isolate::RestorePendingMessageFromTryCatch(v8::TryCatch* handler) {
-  DCHECK(handler == try_catch_handler());
-  DCHECK(handler->HasCaught());
-  DCHECK(handler->rethrow_);
-  DCHECK(handler->capture_message_);
-  Tagged<Object> message(reinterpret_cast<Address>(handler->message_obj_));
-  DCHECK(IsJSMessageObject(message) || IsTheHole(message, this));
-  set_pending_message(message);
-}
-
-void Isolate::CancelScheduledExceptionFromTryCatch(v8::TryCatch* handler) {
-  DCHECK(has_scheduled_exception());
-  if (reinterpret_cast<void*>(scheduled_exception().ptr()) ==
-      handler->exception_) {
-    DCHECK_IMPLIES(v8_flags.strict_termination_checks,
-                   !is_execution_terminating());
-    clear_scheduled_exception();
-  } else {
-    DCHECK_IMPLIES(v8_flags.strict_termination_checks,
-                   is_execution_terminating());
-    // Clear termination once we returned from all V8 frames.
-    if (thread_local_top()->CallDepthIsZero()) {
-      thread_local_top()->external_caught_exception_ = false;
-      clear_scheduled_exception();
-    }
-  }
-  if (reinterpret_cast<void*>(thread_local_top()->pending_message_.ptr()) ==
-      handler->message_obj_) {
-    clear_pending_message();
-  }
-}
-
-Tagged<Object> Isolate::PromoteScheduledException() {
-  Tagged<Object> thrown = scheduled_exception();
-  clear_scheduled_exception();
-  // Re-throw the exception to avoid getting repeated error reporting.
-  return ReThrow(thrown);
-}
-
 void Isolate::PrintCurrentStackTrace(std::ostream& out) {
   Handle<FixedArray> frames = CaptureSimpleStackTrace(
       this, FixedArray::kMaxLength, SKIP_NONE, factory()->undefined_value());
@@ -2766,21 +2701,21 @@ void Isolate::SetCodePages(std::vector<MemoryRange>* new_code_pages) {
   code_pages_.store(new_code_pages, std::memory_order_release);
 }
 
-void Isolate::ReportPendingMessages() {
-  DCHECK(AllowExceptions::IsAllowed(this));
-
-  // The embedder might run script in response to an exception.
-  AllowJavascriptExecutionDebugOnly allow_script(this);
-
-  Tagged<Object> exception_obj = pending_exception();
+void Isolate::ReportPendingMessages(bool report) {
+  Tagged<Object> exception_obj = exception();
   ExceptionHandlerType top_handler = TopExceptionHandlerType(exception_obj);
 
   // Try to propagate the exception to an external v8::TryCatch handler. If
   // propagation was unsuccessful, then we will get another chance at reporting
   // the pending message if the exception is re-thrown.
-  bool has_been_propagated =
-      PropagatePendingExceptionToExternalTryCatch(top_handler);
+  bool has_been_propagated = PropagateExceptionToExternalTryCatch(top_handler);
   if (!has_been_propagated) return;
+  if (!report) return;
+
+  DCHECK(AllowExceptions::IsAllowed(this));
+
+  // The embedder might run script in response to an exception.
+  AllowJavascriptExecutionDebugOnly allow_script(this);
 
   // Clear the pending message object early to avoid endless recursion.
   Tagged<Object> message_obj = pending_message();
@@ -2807,55 +2742,18 @@ void Isolate::ReportPendingMessages() {
   if (!IsTheHole(message_obj, this) && should_report_exception) {
     HandleScope scope(this);
     Handle<JSMessageObject> message(JSMessageObject::cast(message_obj), this);
-    Handle<Object> exception(exception_obj, this);
     Handle<Script> script(message->script(), this);
     // Clear the exception and restore it afterwards, otherwise
     // CollectSourcePositions will abort.
-    clear_pending_exception();
-    JSMessageObject::EnsureSourcePositionsAvailable(this, message);
-    set_pending_exception(*exception);
+    {
+      ExceptionScope exception_scope(this);
+      JSMessageObject::EnsureSourcePositionsAvailable(this, message);
+    }
     int start_pos = message->GetStartPosition();
     int end_pos = message->GetEndPosition();
     MessageLocation location(script, start_pos, end_pos);
     MessageHandler::ReportMessage(this, &location, message);
   }
-}
-
-bool Isolate::OptionalRescheduleException(bool clear_exception) {
-  DCHECK(has_pending_exception());
-  PropagatePendingExceptionToExternalTryCatch(
-      TopExceptionHandlerType(pending_exception()));
-
-  if (is_execution_termination_pending()) {
-    if (clear_exception) {
-      thread_local_top()->external_caught_exception_ = false;
-      clear_pending_exception();
-      return false;
-    }
-  } else if (thread_local_top()->external_caught_exception_) {
-    // If the exception is externally caught, clear it if there are no
-    // JavaScript frames on the way to the C++ frame that has the
-    // external handler.
-    DCHECK_NE(thread_local_top()->try_catch_handler_address(), kNullAddress);
-    Address external_handler_address =
-        thread_local_top()->try_catch_handler_address();
-    JavaScriptStackFrameIterator it(this);
-    if (it.done() || (it.frame()->sp() > external_handler_address)) {
-      clear_exception = true;
-    }
-  }
-
-  // Clear the exception if needed.
-  if (clear_exception) {
-    thread_local_top()->external_caught_exception_ = false;
-    clear_pending_exception();
-    return false;
-  }
-
-  // Reschedule the exception.
-  set_scheduled_exception(pending_exception());
-  clear_pending_exception();
-  return true;
 }
 
 void Isolate::PushPromise(Handle<JSObject> promise) {
@@ -3379,10 +3277,6 @@ void Isolate::UpdateCentralStackInfo() {
   // only contain frames that use precise scanning.
   // Otherwise register the active secondary stack start and the bounds of the
   // inactive stacks in the Stack object.
-#if !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_ARM64
-  stack().ClearStackSegments();
-  heap()->SetStackStart(reinterpret_cast<void*>(wasm_stack->base()));
-#endif
   current = WasmContinuationObject::cast(current)->parent();
   thread_local_top()->is_on_central_stack_flag_ =
       IsOnCentralStack(wasm_stack->base());
@@ -3394,11 +3288,6 @@ void Isolate::UpdateCentralStackInfo() {
     auto cont = WasmContinuationObject::cast(current);
     auto* wasm_stack =
         Managed<wasm::StackMemory>::cast(cont->stack())->get().get();
-#if !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_ARM64
-    stack().AddStackSegment(
-        reinterpret_cast<const void*>(wasm_stack->base()),
-        reinterpret_cast<const void*>(wasm_stack->jmpbuf()->sp));
-#endif
     // On x64 and arm64 we don't need to record the stack segments for
     // conservative stack scanning. We switch to the central stack for foreign
     // calls, so secondary stacks only contain wasm frames which use the precise
@@ -3804,15 +3693,59 @@ void Isolate::CheckIsolateLayout() {
   CHECK_EQ(static_cast<int>(
                OFFSET_OF(Isolate, isolate_data_.api_callback_thunk_argument_)),
            Internals::kIsolateApiCallbackThunkArgumentOffset);
+  CHECK_EQ(static_cast<int>(OFFSET_OF(
+               Isolate, isolate_data_.continuation_preserved_embedder_data_)),
+           Internals::kContinuationPreservedEmbedderDataOffset);
+  CHECK_EQ(
+      static_cast<int>(OFFSET_OF(Isolate, isolate_data_.wasm64_oob_offset_)),
+      Internals::kWasm64OOBOffsetOffset);
 
   CHECK_EQ(static_cast<int>(OFFSET_OF(Isolate, isolate_data_.roots_table_)),
            Internals::kIsolateRootsOffset);
+
+  CHECK(IsAligned(reinterpret_cast<Address>(&isolate_data_),
+                  kIsolateDataAlignment));
 
   static_assert(Internals::kStackGuardSize == sizeof(StackGuard));
   static_assert(Internals::kBuiltinTier0TableSize ==
                 Builtins::kBuiltinTier0Count * kSystemPointerSize);
   static_assert(Internals::kBuiltinTier0EntryTableSize ==
                 Builtins::kBuiltinTier0Count * kSystemPointerSize);
+
+  // Ensure that certain hot IsolateData fields fall into the same CPU cache
+  // line.
+  constexpr size_t kCacheLineSize = 64;
+  static_assert(OFFSET_OF(Isolate, isolate_data_) == 0);
+
+  // Fields written on every CEntry/CallApiCallback/CallApiGetter call.
+  // See MacroAssembler::EnterExitFrame/LeaveExitFrame.
+  constexpr size_t kCEntryFPCacheLine = RoundDown<kCacheLineSize>(
+      OFFSET_OF(IsolateData, thread_local_top_.c_entry_fp_));
+  static_assert(kCEntryFPCacheLine ==
+                RoundDown<kCacheLineSize>(
+                    OFFSET_OF(IsolateData, thread_local_top_.c_function_)));
+  static_assert(kCEntryFPCacheLine ==
+                RoundDown<kCacheLineSize>(
+                    OFFSET_OF(IsolateData, thread_local_top_.context_)));
+  static_assert(kCEntryFPCacheLine ==
+                RoundDown<kCacheLineSize>(
+                    OFFSET_OF(IsolateData, thread_local_top_.last_api_entry_)));
+
+  // Fields written on every MacroAssembler::CallCFunction call.
+  static_assert(RoundDown<kCacheLineSize>(
+                    OFFSET_OF(IsolateData, fast_c_call_caller_fp_)) ==
+                RoundDown<kCacheLineSize>(
+                    OFFSET_OF(IsolateData, fast_c_call_caller_pc_)));
+
+  // LinearAllocationArea objects must not cross cache line boundary.
+  static_assert(
+      RoundDown<kCacheLineSize>(OFFSET_OF(IsolateData, new_allocation_info_)) ==
+      RoundDown<kCacheLineSize>(OFFSET_OF(IsolateData, new_allocation_info_) +
+                                sizeof(LinearAllocationArea) - 1));
+  static_assert(
+      RoundDown<kCacheLineSize>(OFFSET_OF(IsolateData, old_allocation_info_)) ==
+      RoundDown<kCacheLineSize>(OFFSET_OF(IsolateData, old_allocation_info_) +
+                                sizeof(LinearAllocationArea) - 1));
 }
 
 void Isolate::ClearSerializerData() {
@@ -4159,38 +4092,27 @@ void Isolate::InitializeThreadLocal() {
   // to let the checks work.
   i::PtrComprCageAccessScope ptr_compr_cage_access_scope(this);
 #endif  // DEBUG
-  clear_pending_exception();
+  clear_exception();
   clear_pending_message();
-  clear_scheduled_exception();
 }
 
 void Isolate::SetTerminationOnExternalTryCatch() {
-  DCHECK_IMPLIES(
-      v8_flags.strict_termination_checks,
-      is_execution_termination_pending() || is_execution_terminating());
+  DCHECK_IMPLIES(v8_flags.strict_termination_checks,
+                 is_execution_terminating());
   if (try_catch_handler() == nullptr) return;
   try_catch_handler()->can_continue_ = false;
-  try_catch_handler()->has_terminated_ = true;
-  try_catch_handler()->exception_ =
-      reinterpret_cast<void*>(ReadOnlyRoots(heap()).null_value().ptr());
+  try_catch_handler()->exception_ = reinterpret_cast<void*>(
+      ReadOnlyRoots(heap()).termination_exception().ptr());
 }
 
-bool Isolate::PropagatePendingExceptionToExternalTryCatch(
+bool Isolate::PropagateExceptionToExternalTryCatch(
     ExceptionHandlerType top_handler) {
-  Tagged<Object> exception = pending_exception();
+  Tagged<Object> exception = this->exception();
 
-  if (top_handler == ExceptionHandlerType::kJavaScriptHandler) {
-    thread_local_top()->external_caught_exception_ = false;
-    return false;
-  }
-
-  if (top_handler == ExceptionHandlerType::kNone) {
-    thread_local_top()->external_caught_exception_ = false;
-    return true;
-  }
+  if (top_handler == ExceptionHandlerType::kJavaScriptHandler) return false;
+  if (top_handler == ExceptionHandlerType::kNone) return true;
 
   DCHECK_EQ(ExceptionHandlerType::kExternalTryCatch, top_handler);
-  thread_local_top()->external_caught_exception_ = true;
   if (!is_catchable_by_javascript(exception)) {
     SetTerminationOnExternalTryCatch();
   } else {
@@ -4198,7 +4120,6 @@ bool Isolate::PropagatePendingExceptionToExternalTryCatch(
     DCHECK(IsJSMessageObject(pending_message()) ||
            IsTheHole(pending_message(), this));
     handler->can_continue_ = true;
-    handler->has_terminated_ = false;
     handler->exception_ = reinterpret_cast<void*>(exception.ptr());
     // Propagate to the external try-catch only if we got an actual message.
     if (!has_pending_message()) return true;
@@ -4950,9 +4871,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   if (v8_flags.print_builtin_size) builtins()->PrintBuiltinSize();
 
   // Finish initialization of ThreadLocal after deserialization is done.
-  clear_pending_exception();
+  clear_exception();
   clear_pending_message();
-  clear_scheduled_exception();
 
   // Quiet the heap NaN if needed on target platform.
   if (!create_heap_objects)
@@ -5553,11 +5473,11 @@ MaybeHandle<JSPromise> NewRejectedPromise(Isolate* isolate,
                                           v8::Local<v8::Context> api_context,
                                           Handle<Object> exception) {
   v8::Local<v8::Promise::Resolver> resolver;
-  ASSIGN_RETURN_ON_SCHEDULED_EXCEPTION_VALUE(
-      isolate, resolver, v8::Promise::Resolver::New(api_context),
-      MaybeHandle<JSPromise>());
+  API_ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, resolver,
+                                       v8::Promise::Resolver::New(api_context),
+                                       MaybeHandle<JSPromise>());
 
-  RETURN_ON_SCHEDULED_EXCEPTION_VALUE(
+  MAYBE_RETURN_ON_EXCEPTION_VALUE(
       isolate, resolver->Reject(api_context, v8::Utils::ToLocal(exception)),
       MaybeHandle<JSPromise>());
 
@@ -5571,7 +5491,6 @@ MaybeHandle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
     MaybeHandle<Script> maybe_referrer, Handle<Object> specifier,
     MaybeHandle<Object> maybe_import_assertions_argument) {
   DCHECK(!is_execution_terminating());
-  DCHECK(!is_execution_termination_pending());
   v8::Local<v8::Context> api_context = v8::Utils::ToLocal(native_context());
   if (host_import_module_dynamically_with_import_assertions_callback_ ==
           nullptr &&
@@ -5584,24 +5503,24 @@ MaybeHandle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
   Handle<String> specifier_str;
   MaybeHandle<String> maybe_specifier = Object::ToString(this, specifier);
   if (!maybe_specifier.ToHandle(&specifier_str)) {
-    if (is_execution_termination_pending()) {
+    if (is_execution_terminating()) {
       return MaybeHandle<JSPromise>();
     }
-    Handle<Object> exception(pending_exception(), this);
-    clear_pending_exception();
+    Handle<Object> exception(this->exception(), this);
+    clear_exception();
     return NewRejectedPromise(this, api_context, exception);
   }
-  DCHECK(!has_pending_exception());
+  DCHECK(!has_exception());
 
   v8::Local<v8::Promise> promise;
   Handle<FixedArray> import_assertions_array;
   if (!GetImportAssertionsFromArgument(maybe_import_assertions_argument)
            .ToHandle(&import_assertions_array)) {
-    if (is_execution_termination_pending()) {
+    if (is_execution_terminating()) {
       return MaybeHandle<JSPromise>();
     }
-    Handle<Object> exception(pending_exception(), this);
-    clear_pending_exception();
+    Handle<Object> exception(this->exception(), this);
+    clear_exception();
     return NewRejectedPromise(this, api_context, exception);
   }
   Handle<FixedArray> host_defined_options;
@@ -5616,7 +5535,7 @@ MaybeHandle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
   }
 
   if (host_import_module_dynamically_callback_) {
-    ASSIGN_RETURN_ON_SCHEDULED_EXCEPTION_VALUE(
+    API_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         this, promise,
         host_import_module_dynamically_callback_(
             api_context, v8::Utils::ToLocal(host_defined_options),
@@ -5630,7 +5549,7 @@ MaybeHandle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
         this->factory()->NewStruct(i::SCRIPT_OR_MODULE_TYPE));
     script_or_module->set_resource_name(*resource_name);
     script_or_module->set_host_defined_options(*host_defined_options);
-    ASSIGN_RETURN_ON_SCHEDULED_EXCEPTION_VALUE(
+    API_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         this, promise,
         host_import_module_dynamically_with_import_assertions_callback_(
             api_context, v8::Utils::ToLocal(script_or_module),
@@ -5773,10 +5692,7 @@ MaybeHandle<JSObject> Isolate::RunHostInitializeImportMetaObjectCallback(
     host_initialize_import_meta_object_callback_(
         api_context, Utils::ToLocal(Handle<Module>::cast(module)),
         v8::Local<v8::Object>::Cast(v8::Utils::ToLocal(import_meta)));
-    if (has_scheduled_exception()) {
-      PromoteScheduledException();
-      return {};
-    }
+    if (has_exception()) return {};
   }
   return import_meta;
 }
@@ -5801,7 +5717,7 @@ MaybeHandle<NativeContext> Isolate::RunHostCreateShadowRealmContextCallback() {
 
   v8::Local<v8::Context> api_context = v8::Utils::ToLocal(native_context());
   v8::Local<v8::Context> shadow_realm_context;
-  ASSIGN_RETURN_ON_SCHEDULED_EXCEPTION_VALUE(
+  API_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       this, shadow_realm_context,
       host_create_shadow_realm_context_callback_(api_context),
       MaybeHandle<NativeContext>());
@@ -5819,7 +5735,7 @@ MaybeHandle<Object> Isolate::RunPrepareStackTraceCallback(
   v8::Local<v8::Context> api_context = Utils::ToLocal(context);
 
   v8::Local<v8::Value> stack;
-  ASSIGN_RETURN_ON_SCHEDULED_EXCEPTION_VALUE(
+  API_ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       this, stack,
       prepare_stack_trace_callback_(api_context, Utils::ToLocal(error),
                                     Utils::ToLocal(sites)),
@@ -6223,9 +6139,6 @@ void Isolate::SetRAILMode(RAILMode rail_mode) {
       // The task will start incremental marking (if needed not already started)
       // and advance marking if incremental marking is active.
       job->ScheduleTask();
-    }
-    if (auto* job = heap()->minor_gc_job()) {
-      job->SchedulePreviouslyRequestedTask();
     }
   }
   if (v8_flags.trace_rail) {

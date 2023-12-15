@@ -103,7 +103,10 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(UncompiledDataWithPreparseDataAndJob)
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(InterpreterData)
 TRUSTED_POINTER_ACCESSORS(InterpreterData, bytecode_array, BytecodeArray,
-                          kBytecodeArrayOffset, kUnknownIndirectPointerTag)
+                          kBytecodeArrayOffset,
+                          kBytecodeArrayIndirectPointerTag)
+CODE_POINTER_ACCESSORS(InterpreterData, interpreter_trampoline,
+                       kInterpreterTrampolineOffset)
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(SharedFunctionInfo)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(SharedFunctionInfo, Tagged<Object>)
@@ -726,7 +729,24 @@ Tagged<BytecodeArray> SharedFunctionInfo::GetBytecodeArray(
 
 Tagged<BytecodeArray> SharedFunctionInfo::GetActiveBytecodeArray(
     IsolateForSandbox isolate) const {
-  Tagged<Object> data = GetData(isolate);
+#ifdef V8_ENABLE_SANDBOX
+  // When the sandbox is enabled, the bytecode array must be loaded via the
+  // trusted pointer field. Loading it from the (tagged) function_data field
+  // would not be safe. Here we can't use ReadTrustedPointerField but instead
+  // need an acquire load of the handle to synchronize with the release store in
+  // set_trusted_function_data. Technically, we'd only need memory_order_consume
+  // since we're dealing with dependent loads, but that ordering is not
+  // currently supported (and that's why ReadTrustedPointerField uses a relaxed
+  // load, but TSan doesn't like that).
+  auto trusted_data_slot = RawIndirectPointerField(kTrustedFunctionDataOffset,
+                                                   kUnknownIndirectPointerTag);
+  IndirectPointerHandle trusted_data_handle =
+      trusted_data_slot.Acquire_LoadHandle();
+  Tagged<Object> data =
+      trusted_data_slot.ResolveHandle(trusted_data_handle, isolate);
+#else
+  Tagged<Object> data = function_data(kAcquireLoad);
+#endif  // V8_ENABLE_SANDBOX
   if (IsCode(data)) {
     Tagged<Code> baseline_code = Code::cast(data);
     data = baseline_code->bytecode_or_interpreter_data(isolate);
@@ -768,7 +788,7 @@ void SharedFunctionInfo::overwrite_bytecode_array(
 Tagged<Code> SharedFunctionInfo::InterpreterTrampoline(
     IsolateForSandbox isolate) const {
   DCHECK(HasInterpreterData(isolate));
-  return interpreter_data(isolate)->interpreter_trampoline();
+  return interpreter_data(isolate)->interpreter_trampoline(isolate);
 }
 
 bool SharedFunctionInfo::HasInterpreterData(IsolateForSandbox isolate) const {

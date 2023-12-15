@@ -4,7 +4,7 @@
 
 #include <fstream>
 
-#include "src/builtins/builtins.h"
+#include "src/builtins/builtins-inl.h"
 #include "src/builtins/profile-data-reader.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/interface-descriptors.h"
@@ -138,9 +138,8 @@ V8_NOINLINE Tagged<Code> BuildWithMacroAssembler(
     HandlerTable::EmitReturnEntry(
         &masm, 0, isolate->builtins()->js_entry_handler_offset());
   }
-#if V8_ENABLE_WEBASSEMBLY && \
-    (V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_IA32)
-  // TODO(v8:12191): Enable on all platforms once the builtin has been ported.
+#if V8_ENABLE_WEBASSEMBLY && (V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64 || \
+                              V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_ARM)
   if (builtin == Builtin::kWasmReturnPromiseOnSuspendAsm) {
     handler_table_offset = HandlerTable::EmitReturnTableStart(&masm);
     HandlerTable::EmitReturnEntry(

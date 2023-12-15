@@ -522,7 +522,6 @@ DEFINE_BOOL(force_emit_interrupt_budget_checks, false,
 #ifdef V8_ENABLE_MAGLEV
 DEFINE_BOOL(maglev, ENABLE_MAGLEV_BY_DEFAULT,
             "enable the maglev optimizing compiler")
-DEFINE_WEAK_IMPLICATION(future, maglev)
 DEFINE_EXPERIMENTAL_FEATURE(
     maglev_future,
     "enable maglev features that we want to ship in the not-too-far future")
@@ -546,10 +545,9 @@ DEFINE_BOOL(maglev_destroy_on_background, true,
             "Destroy compilation jobs on background thread")
 DEFINE_BOOL(maglev_inline_api_calls, false,
             "Inline CallApiCallback builtin into generated code")
-DEFINE_WEAK_IMPLICATION(maglev_future, maglev_inlining)
 DEFINE_WEAK_NEG_IMPLICATION(maglev_future, maglev_loop_peeling_only_trivial)
 DEFINE_WEAK_IMPLICATION(maglev_future, maglev_speculative_hoist_phi_untagging)
-DEFINE_WEAK_IMPLICATION(future, maglev_inline_api_calls)
+DEFINE_WEAK_IMPLICATION(maglev_future, maglev_inline_api_calls)
 // This might be too big of a hammer but we must prohibit moving the C++
 // trampolines while we are executing a C++ code.
 DEFINE_NEG_IMPLICATION(maglev_inline_api_calls, compact_code_space_with_stack)
@@ -1240,11 +1238,11 @@ DEFINE_BOOL(turboshaft, true, "enable TurboFan's Turboshaft phases for JS")
 DEFINE_BOOL(turboshaft_enable_debug_features, false,
             "enables Turboshaft's DebugPrint, StaticAssert and "
             "CheckTurboshaftTypeOf operations")
-DEFINE_EXPERIMENTAL_FEATURE(turboshaft_wasm,
-                            "enable TurboFan's Turboshaft phases for wasm")
-DEFINE_WEAK_IMPLICATION(turboshaft_wasm, turboshaft_load_elimination)
-DEFINE_EXPERIMENTAL_FEATURE(turboshaft_wasm_load_elimination,
-                            "enable Turboshaft's WasmLoadElimination")
+DEFINE_BOOL(turboshaft_wasm, false,
+            "enable TurboFan's Turboshaft phases for wasm")
+DEFINE_WEAK_IMPLICATION(future, turboshaft_wasm)
+DEFINE_BOOL(turboshaft_wasm_load_elimination, false,
+            "enable Turboshaft's WasmLoadElimination")
 DEFINE_WEAK_IMPLICATION(turboshaft_wasm, turboshaft_wasm_load_elimination)
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
                             "enable an additional Turboshaft phase that "
@@ -1252,12 +1250,16 @@ DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
 DEFINE_BOOL(turboshaft_instruction_selection, false,
             "run instruction selection on Turboshaft IR directly")
 DEFINE_EXPERIMENTAL_FEATURE(
-    turboshaft_wasm_instruction_selection,
-    "run instruction selection on Turboshaft IR directly for wasm")
+    turboshaft_wasm_instruction_selection_experimental,
+    "run instruction selection on Turboshaft IR directly for wasm, on "
+    "architectures where the feature is experimental")
+DEFINE_BOOL(turboshaft_wasm_instruction_selection_staged, false,
+            "run instruction selection on Turboshaft IR directly for wasm, on "
+            "architectures where we are staging the feature")
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_csa,
                             "run the CSA pipeline with turboshaft")
-DEFINE_EXPERIMENTAL_FEATURE(turboshaft_load_elimination,
-                            "enable Turboshaft's low-level load elimination")
+DEFINE_BOOL(turboshaft_load_elimination, false,
+            "enable Turboshaft's low-level load elimination for JS")
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_machine_lowering_opt,
                             "enable MachineOptimization during MachineLowering")
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_loop_peeling,
@@ -1274,11 +1276,14 @@ DEFINE_WEAK_IMPLICATION(turboshaft_future, turboshaft_load_elimination)
 DEFINE_WEAK_IMPLICATION(turboshaft_future, turboshaft_machine_lowering_opt)
 DEFINE_WEAK_IMPLICATION(turboshaft_future, turboshaft_loop_unrolling)
 DEFINE_WEAK_IMPLICATION(turboshaft_future, turboshaft_loop_peeling)
-#ifdef V8_TARGET_ARCH_X64
+DEFINE_WEAK_IMPLICATION(turboshaft_future, turboshaft_wasm)
+#if V8_TARGET_ARCH_X64 or V8_TARGET_ARCH_ARM64
 DEFINE_WEAK_IMPLICATION(turboshaft_future, turboshaft_instruction_selection)
 DEFINE_WEAK_IMPLICATION(turboshaft_future,
-                        turboshaft_wasm_instruction_selection)
+                        turboshaft_wasm_instruction_selection_experimental)
 #endif
+DEFINE_WEAK_IMPLICATION(turboshaft_future,
+                        turboshaft_wasm_instruction_selection_staged)
 
 #ifdef DEBUG
 DEFINE_UINT64(turboshaft_opt_bisect_limit, std::numeric_limits<uint64_t>::max(),
@@ -1313,6 +1318,9 @@ DEFINE_BOOL(wasm_generic_wrapper, true,
             "per-signature wrappers")
 DEFINE_BOOL(wasm_to_js_generic_wrapper, false,
             "allow use of the generic wasm-to-js wrapper instead of "
+            "per-signature wrappers")
+DEFINE_BOOL(wasm_js_js_generic_wrapper, false,
+            "allow use of the generic js-to-js wrapper instead of "
             "per-signature wrappers")
 DEFINE_WEAK_IMPLICATION(future, wasm_to_js_generic_wrapper)
 DEFINE_BOOL(enable_wasm_arm64_generic_wrapper, true,
@@ -1927,6 +1935,8 @@ DEFINE_BOOL(partial_constant_pool, true,
 DEFINE_STRING(sim_arm64_optional_features, "none",
               "enable optional features on the simulator for testing: none or "
               "all")
+DEFINE_BOOL(intel_jcc_erratum_mitigation, true,
+            "enable mitigation for Intel JCC erratum on affected CPUs")
 
 #if defined(V8_TARGET_ARCH_RISCV32) || defined(V8_TARGET_ARCH_RISCV64)
 DEFINE_BOOL(riscv_trap_to_simulator_debugger, false,
@@ -2123,7 +2133,7 @@ DEFINE_INT(max_stack_trace_source_length, 300,
 
 // execution.cc, messages.cc
 DEFINE_BOOL(clear_exceptions_on_js_entry, false,
-            "clear pending exceptions when entering JavaScript")
+            "clear exceptions when entering JavaScript")
 
 // counters.cc
 DEFINE_INT(histogram_interval, 600000,

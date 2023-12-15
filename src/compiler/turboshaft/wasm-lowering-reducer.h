@@ -13,6 +13,7 @@
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/phase.h"
 #include "src/compiler/turboshaft/wasm-assembler-helpers.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-module.h"
@@ -46,6 +47,7 @@ class WasmLoweringReducer : public Next {
         wasm::GetWasmEngine()->compressed_wasm_null_value_or_zero();
     OpIndex null_value =
         !wasm::IsSubtypeOf(type, wasm::kWasmExternRef, module_) &&
+                !wasm::IsSubtypeOf(type, wasm::kWasmExnRef, module_) &&
                 static_null != 0
             ? __ UintPtrConstant(static_null)
             : Null(type);
@@ -63,14 +65,15 @@ class WasmLoweringReducer : public Next {
         // (3) the object might be a JS object.
         if (null_check_strategy_ == NullCheckStrategy::kExplicit ||
             wasm::IsSubtypeOf(wasm::kWasmI31Ref.AsNonNull(), type, module_) ||
-            wasm::IsSubtypeOf(type, wasm::kWasmExternRef, module_)) {
+            wasm::IsSubtypeOf(type, wasm::kWasmExternRef, module_) ||
+            wasm::IsSubtypeOf(type, wasm::kWasmExnRef, module_)) {
           __ TrapIf(__ IsNull(object, type), OpIndex::Invalid(), trap_id);
         } else {
           // Otherwise, load the word after the map word.
           static_assert(WasmStruct::kHeaderSize > kTaggedSize);
           static_assert(WasmArray::kHeaderSize > kTaggedSize);
           static_assert(WasmInternalFunction::kHeaderSize > kTaggedSize);
-          __ Load(object, LoadOp::Kind::TrapOnNull(),
+          __ Load(object, LoadOp::Kind::TrapOnNull().Immutable(),
                   MemoryRepresentation::Int32(), kTaggedSize);
         }
       }
@@ -212,6 +215,9 @@ class WasmLoweringReducer : public Next {
 
     LoadOp::Kind load_kind = implicit_null_check ? LoadOp::Kind::TrapOnNull()
                                                  : LoadOp::Kind::TaggedBase();
+    if (!type->mutability(field_index)) {
+      load_kind = load_kind.Immutable();
+    }
     MemoryRepresentation repr =
         RepresentationFor(type->field(field_index), is_signed);
 
@@ -244,11 +250,15 @@ class WasmLoweringReducer : public Next {
   }
 
   OpIndex REDUCE(ArrayGet)(OpIndex array, OpIndex index,
-                           wasm::ValueType element_type, bool is_signed) {
-    return __ Load(array, __ ChangeInt32ToIntPtr(index),
-                   LoadOp::Kind::TaggedBase(),
-                   RepresentationFor(element_type, is_signed),
-                   WasmArray::kHeaderSize, element_type.value_kind_size_log2());
+                           const wasm::ArrayType* array_type, bool is_signed) {
+    bool is_mutable = array_type->mutability();
+    LoadOp::Kind load_kind = is_mutable
+                                 ? LoadOp::Kind::TaggedBase()
+                                 : LoadOp::Kind::TaggedBase().Immutable();
+    return __ Load(array, __ ChangeInt32ToIntPtr(index), load_kind,
+                   RepresentationFor(array_type->element_type(), is_signed),
+                   WasmArray::kHeaderSize,
+                   array_type->element_type().value_kind_size_log2());
   }
 
   OpIndex REDUCE(ArraySet)(OpIndex array, OpIndex index, OpIndex value,
@@ -273,8 +283,9 @@ class WasmLoweringReducer : public Next {
                 TrapId::kTrapNullDereference);
     }
 
-    LoadOp::Kind load_kind = implicit_null_check ? LoadOp::Kind::TrapOnNull()
-                                                 : LoadOp::Kind::TaggedBase();
+    LoadOp::Kind load_kind = implicit_null_check
+                                 ? LoadOp::Kind::TrapOnNull().Immutable()
+                                 : LoadOp::Kind::TaggedBase().Immutable();
 
     return __ Load(array, load_kind, RepresentationFor(wasm::kWasmI32, true),
                    WasmArray::kLengthOffset);
@@ -825,16 +836,18 @@ class WasmLoweringReducer : public Next {
 
   OpIndex LowerGlobalSetOrGet(OpIndex instance, OpIndex value,
                               const wasm::WasmGlobal* global, GlobalMode mode) {
-    if (global->mutability && global->imported) {
+    bool is_mutable = global->mutability;
+    DCHECK_IMPLIES(!is_mutable, mode == GlobalMode::kLoad);
+    if (is_mutable && global->imported) {
       OpIndex imported_mutable_globals =
-          LOAD_INSTANCE_FIELD(instance, ImportedMutableGlobals,
-                              MemoryRepresentation::TaggedPointer());
+          LOAD_IMMUTABLE_INSTANCE_FIELD(instance, ImportedMutableGlobals,
+                                        MemoryRepresentation::TaggedPointer());
       int field_offset =
           FixedAddressArray::kHeaderSize + global->index * kSystemPointerSize;
       if (global->type.is_reference()) {
-        OpIndex buffers =
-            LOAD_INSTANCE_FIELD(instance, ImportedMutableGlobalsBuffers,
-                                MemoryRepresentation::TaggedPointer());
+        OpIndex buffers = LOAD_IMMUTABLE_INSTANCE_FIELD(
+            instance, ImportedMutableGlobalsBuffers,
+            MemoryRepresentation::TaggedPointer());
         int offset_in_buffers =
             FixedArray::kHeaderSize + global->offset * kTaggedSize;
         OpIndex base =
@@ -871,12 +884,15 @@ class WasmLoweringReducer : public Next {
         }
       }
     } else if (global->type.is_reference()) {
-      OpIndex base = LOAD_INSTANCE_FIELD(instance, TaggedGlobalsBuffer,
-                                         MemoryRepresentation::TaggedPointer());
+      OpIndex base = LOAD_IMMUTABLE_INSTANCE_FIELD(
+          instance, TaggedGlobalsBuffer, MemoryRepresentation::TaggedPointer());
       int offset = FixedArray::kHeaderSize + global->offset * kTaggedSize;
       if (mode == GlobalMode::kLoad) {
-        return __ Load(base, LoadOp::Kind::TaggedBase(),
-                       MemoryRepresentation::AnyTagged(), offset);
+        LoadOp::Kind load_kind = is_mutable
+                                     ? LoadOp::Kind::TaggedBase()
+                                     : LoadOp::Kind::TaggedBase().Immutable();
+        return __ Load(base, load_kind, MemoryRepresentation::AnyTagged(),
+                       offset);
       } else {
         __ Store(base, value, StoreOp::Kind::TaggedBase(),
                  MemoryRepresentation::AnyTagged(),
@@ -884,11 +900,14 @@ class WasmLoweringReducer : public Next {
         return OpIndex::Invalid();
       }
     } else {
-      OpIndex base =
-          LOAD_INSTANCE_FIELD(instance, GlobalsStart, kMaybeSandboxedPointer);
+      OpIndex base = LOAD_IMMUTABLE_INSTANCE_FIELD(instance, GlobalsStart,
+                                                   kMaybeSandboxedPointer);
       if (mode == GlobalMode::kLoad) {
-        return __ Load(base, LoadOp::Kind::RawAligned(),
-                       RepresentationFor(global->type, true), global->offset);
+        LoadOp::Kind load_kind = is_mutable
+                                     ? LoadOp::Kind::RawAligned()
+                                     : LoadOp::Kind::RawAligned().Immutable();
+        return __ Load(base, load_kind, RepresentationFor(global->type, true),
+                       global->offset);
       } else {
         __ Store(base, value, StoreOp::Kind::RawAligned(),
                  RepresentationFor(global->type, true),

@@ -3075,26 +3075,31 @@ Node* WasmGraphBuilder::BuildIndirectCall(uint32_t table_index,
   }
 }
 
-Node* WasmGraphBuilder::BuildLoadCodeEntrypoint(Node* code_object) {
+Node* WasmGraphBuilder::BuildLoadCodeEntrypointViaCodePointer(Node* object,
+                                                              int offset) {
 #ifdef V8_ENABLE_SANDBOX
-  // In this case, the entrypoint is stored in the code pointer table entry
-  // referenced via the Code object's 'self' indirect pointer.
-  Node* handle = gasm_->LoadFromObject(
-      MachineType::Uint32(), code_object,
-      wasm::ObjectAccess::ToTagged(Code::kSelfIndirectPointerOffset));
+  // In this case we can take a shortcut: the entrypoint is stored alongside
+  // the pointer to the Code object in the code pointer table (CPT), so we
+  // don't have to access the Code object at all.
+  Node* handle = gasm_->LoadFromObject(MachineType::Uint32(), object,
+                                       wasm::ObjectAccess::ToTagged(offset));
   Node* index =
       gasm_->Word32Shr(handle, gasm_->Int32Constant(kCodePointerHandleShift));
-  Node* offset = gasm_->ChangeUint32ToUint64(gasm_->Word32Shl(
+  Node* table_offset = gasm_->ChangeUint32ToUint64(gasm_->Word32Shl(
       index, gasm_->Int32Constant(kCodePointerTableEntrySizeLog2)));
   Node* table =
       gasm_->ExternalConstant(ExternalReference::code_pointer_table_address());
 
-  return gasm_->Load(MachineType::Pointer(), table, offset);
+  return gasm_->Load(MachineType::Pointer(), table, table_offset);
 #else
+  // In this case we have to load the Code object, then load its entrypoint.
+  Node* code_object =
+      gasm_->LoadImmutableFromObject(MachineType::TaggedPointer(), object,
+                                     wasm::ObjectAccess::ToTagged(offset));
   return gasm_->LoadFromObject(
       MachineType::Pointer(), code_object,
       wasm::ObjectAccess::ToTagged(Code::kInstructionStartOffset));
-#endif  // V8_ENABLE_SANDBOX
+#endif
 }
 
 Node* WasmGraphBuilder::BuildLoadCallTargetFromExportedFunctionData(
@@ -3146,10 +3151,8 @@ Node* WasmGraphBuilder::BuildCallRef(const wasm::FunctionSig* sig,
   {
     // Compute the call target from the (on-heap) wrapper code. The cached
     // target can only be null for WasmJSFunctions.
-    Node* wrapper_code = gasm_->LoadImmutableFromObject(
-        MachineType::TaggedPointer(), function,
-        wasm::ObjectAccess::ToTagged(WasmInternalFunction::kCodeOffset));
-    Node* call_target = BuildLoadCodeEntrypoint(wrapper_code);
+    Node* call_target = BuildLoadCodeEntrypointViaCodePointer(
+        function, WasmInternalFunction::kCodeOffset);
     gasm_->Goto(&end_label, call_target);
   }
 
@@ -7786,10 +7789,16 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
     auto* then_call_desc = GetBuiltinCallDescriptor(
         Builtin::kPerformPromiseThen, zone_, StubCallMode::kCallBuiltinPointer);
-    Node* then_target =
-        gasm_->GetBuiltinPointerTarget(Builtin::kPerformPromiseThen);
-    gasm_->Call(then_call_desc, then_target, value, on_fulfilled, on_rejected,
-                UndefinedValue(), native_context);
+    Node* target = gasm_->GetBuiltinPointerTarget(Builtin::kPerformPromiseThen);
+    base::SmallVector<Node*, 16> args(8);
+    int pos = 0;
+    args[pos++] = target;
+    args[pos++] = value;
+    args[pos++] = on_fulfilled;
+    args[pos++] = on_rejected;
+    args[pos++] = UndefinedValue();
+    args[pos++] = native_context;
+    BuildCallOnCentralStack(args, pos, then_call_desc, suspender);
 
     Node* resolved = gasm_->Call(call_descriptor, call_target, suspender);
     gasm_->Goto(&resume, resolved);
@@ -7801,7 +7810,6 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     return resume.PhiAt(0);
   }
 
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
   Node* BuildSwitchToTheCentralStack(Node* callable_node) {
     Node* stack_limit_slot = gasm_->IntPtrAdd(
         gasm_->LoadFramePointer(),
@@ -7827,7 +7835,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     return old_sp;
   }
 
-  void BuildSwitchBackFromCentralStack(Node* old_sp, Node* callable_node) {
+  void BuildSwitchBackFromCentralStack(Node* old_sp, Node* receiver) {
     Node* stack_limit = gasm_->Load(
         MachineType::Pointer(), gasm_->LoadFramePointer(),
         WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset);
@@ -7836,7 +7844,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         ExternalReference::wasm_switch_from_the_central_stack_for_js());
     MachineType reps[] = {MachineType::Pointer(), MachineType::Pointer()};
     MachineSignature sig(0, 2, reps);
-    BuildCCall(&sig, do_switch, callable_node, stack_limit);
+    BuildCCall(&sig, do_switch, receiver, stack_limit);
     gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                      kNoWriteBarrier),
                  gasm_->LoadFramePointer(),
@@ -7844,47 +7852,38 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
                  gasm_->IntPtrConstant(0));
     gasm_->SetStackPointer(old_sp, wasm::kLeaveFPRelativeOnlyScope);
   }
-#endif
 
   Node* BuildCallOnCentralStack(base::SmallVector<Node*, 16>& args, int& pos,
                                 CallDescriptor* call_descriptor,
                                 Node* callable_node) {
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
     // If the current stack is a secondary stack, switch, perform the call and
     // switch back. Otherwise, just do the call.
     // Return the Phi of the calls in the two branches.
-    auto no_switch = gasm_->MakeLabel();
+    auto do_switch = gasm_->MakeDeferredLabel();
     auto end = gasm_->MakeLabel(MachineRepresentation::kTaggedPointer);
     Node* isolate_root = BuildLoadIsolateRoot();
     Node* is_on_central_stack_flag =
         gasm_->Load(MachineType::Uint8(), isolate_root,
                     IsolateData::is_on_central_stack_flag_offset());
-    gasm_->GotoIf(is_on_central_stack_flag, &no_switch);
+    gasm_->GotoIfNot(is_on_central_stack_flag, &do_switch);
 
-    Node* old_sp = BuildSwitchToTheCentralStack(callable_node);
     args[pos++] = effect();
     args[pos++] = control();
     DCHECK_EQ(pos, args.size());
-
     Node* call = gasm_->Call(call_descriptor, pos, args.begin());
-    BuildSwitchBackFromCentralStack(old_sp, callable_node);
     gasm_->Goto(&end, call);
 
-    gasm_->Bind(&no_switch);
+    gasm_->Bind(&do_switch);
+    Node* old_sp = BuildSwitchToTheCentralStack(callable_node);
     args[pos - 2] = effect();
     args[pos - 1] = control();
+
     call = gasm_->Call(call_descriptor, pos, args.begin());
+    BuildSwitchBackFromCentralStack(old_sp, callable_node);
     gasm_->Goto(&end, call);
 
     gasm_->Bind(&end);
     return end.PhiAt(0);
-#else
-    // TODO(thibaudm): Port to other archs.
-    args[pos++] = effect();
-    args[pos++] = control();
-    DCHECK_EQ(pos, args.size());
-    return gasm_->Call(call_descriptor, pos, args.begin());
-#endif
   }
 
   // For wasm-to-js wrappers, parameter 0 is a WasmApiFunctionRef.
@@ -9273,6 +9272,9 @@ AssemblerOptions WasmAssemblerOptions() {
   // Relocation info required to serialize {WasmCode} for proper functions.
   options.record_reloc_info_for_serialization = true;
   options.enable_root_relative_access = false;
+#ifdef USE_SIMULATOR
+  options.enable_simulator_code = true;
+#endif
   return options;
 }
 
@@ -9281,6 +9283,9 @@ AssemblerOptions WasmStubAssemblerOptions() {
   // Relocation info not necessary because stubs are not serialized.
   options.record_reloc_info_for_serialization = false;
   options.enable_root_relative_access = false;
+#ifdef USE_SIMULATOR
+  options.enable_simulator_code = true;
+#endif
   return options;
 }
 

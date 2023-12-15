@@ -229,7 +229,7 @@
     ['system != linux or arch not in (arm, arm64, x64, s390x, ppc64)', SKIP]],
 
   # TODO(v8:12783): Turboshaft instruction selection not ported to these platforms yet.
-  'wasm/turboshaft/instruction-selection': [PASS, ['arch in [arm, ia32, ppc64, s390x, mips64el, mips64, riscv32]', SKIP]],
+  'wasm/turboshaft/instruction-selection': [PASS, ['arch in [ia32, ppc64, s390x, riscv32]', SKIP]],
 }],  # ALWAYS
 
 ################################################################################
@@ -1902,13 +1902,13 @@
 }],  # arch != x64 or gc_fuzzer or deopt_fuzzer or interrupt_fuzzer
 
 ##############################################################################
-['((arch != x64 and arch != arm64 and arch != ia32) or (simulator_run and conservative_stack_scanning))', {
+['((arch != x64 and arch != arm64 and arch != ia32 and arch != arm) or (simulator_run and conservative_stack_scanning))', {
   # Stack switching is only supported on x64/arm64.
   'wasm/stack-switching': [SKIP],
   'wasm/stack-switching-export': [SKIP],
   'wasm/stack-switching-generic-wrapper': [SKIP],
   'regress/wasm/regress-v8-14471': [SKIP]
-}],  # (arch != x64 and arch != arm64 and arch != ia32)
+}],  # (arch != x64 and arch != arm64 and arch != ia32 and arch != arm)
 
 ##############################################################################
 ['arch != x64 and arch != arm64 and arch != loong64 and arch != mips64', {
@@ -1927,6 +1927,7 @@
   'math-floor-part1': [SKIP],
   'compiler/regress-1125145': [SKIP],
   'compiler/regress-crbug-1399627': [SKIP],
+  'json2': [SKIP],
   'es6/typedarray-of': [PASS, SLOW],
 
   # TODO(victorgomes):
@@ -2039,8 +2040,6 @@
   'compiler/is-being-interpreted-1': [FAIL],
   # Maglev doesn't support elements transitions (yet!).
   'compiler/regress-9945-1': [FAIL],
-  # Maglev doesn't support growing elements stores.
-  'array-store-and-grow': [FAIL],
   # This test appears to be relying on no adding a map stability check, but
   # instead using a field representation dependency and allowing a read from
   # the deprecated map. Wiring this through in Maglev would be too messy to be

@@ -27,6 +27,7 @@
 #include "src/compiler/turboshaft/deopt-data.h"
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/opmasks.h"
 #include "src/compiler/turboshaft/phase.h"
 #include "src/compiler/turboshaft/representations.h"
 #include "src/compiler/write-barrier-kind.h"
@@ -187,6 +188,7 @@ void ScheduleBuilder::ProcessOperation(const Operation& op) {
 #define SHOULD_HAVE_BEEN_LOWERED(op) \
   Node* ScheduleBuilder::ProcessOperation(const op##Op&) { UNREACHABLE(); }
 // These operations should have been lowered in previous reducers already.
+TURBOSHAFT_JS_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)
 TURBOSHAFT_SIMPLIFIED_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)
 TURBOSHAFT_OTHER_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)
 TURBOSHAFT_WASM_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)
@@ -527,9 +529,6 @@ Node* ScheduleBuilder::ProcessOperation(const ShiftOp& op) {
          op.rep == WordRepresentation::Word64());
   bool word64 = op.rep == WordRepresentation::Word64();
   Node* right = GetNode(op.right());
-  // TODO(chromium:1489500, nicohartmann@): Reenable once turboshaft csa
-  // pipeline crashes are fixed.
-#if 0
   if (word64) {
     // In Turboshaft's ShiftOp, the right hand side always has Word32
     // representation, so for 64 bit shifts, we have to zero-extend when
@@ -542,7 +541,6 @@ Node* ScheduleBuilder::ProcessOperation(const ShiftOp& op) {
       right = AddNode(machine.ChangeUint32ToUint64(), {right});
     }
   }
-#endif
   const Operator* o;
   switch (op.kind) {
     case ShiftOp::Kind::kShiftRightArithmeticShiftOutZeros:
@@ -1069,14 +1067,7 @@ Node* ScheduleBuilder::ProcessOperation(const LoadOp& op) {
     index = IntPtrConstant(offset);
   }
 
-  MachineType loaded_rep = op.loaded_rep.ToMachineType();
-  if (op.result_rep == RegisterRepresentation::Compressed()) {
-    if (loaded_rep == MachineType::AnyTagged()) {
-      loaded_rep = MachineType::AnyCompressed();
-    } else if (loaded_rep == MachineType::TaggedPointer()) {
-      loaded_rep = MachineType::CompressedPointer();
-    }
-  }
+  MachineType loaded_rep = op.machine_type();
   const Operator* o;
   if (op.kind.maybe_unaligned) {
     DCHECK(!op.kind.with_trap_handler);
@@ -1276,8 +1267,8 @@ Node* ScheduleBuilder::ProcessOperation(const PhiOp& op) {
     // Predecessors of {current_input_block} and the TF's matching block might
     // not be in the same order, so Phi inputs might need to be reordered to
     // match the new order.
-    // This is similar to what AssembleOutputGraphPhi in OptimizationPhase does,
-    // except that OptimizationPhase has a new->old block mapping, which we
+    // This is similar to what AssembleOutputGraphPhi in CopyingPhase does,
+    // except that CopyingPhase has a new->old block mapping, which we
     // don't have here in RecreateSchedule, so the implementation is slightly
     // different (relying on std::lower_bound rather than looking up the
     // old->new mapping).

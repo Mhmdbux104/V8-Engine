@@ -233,8 +233,7 @@ class WasmTableObject
                                    int entry_index,
                                    Handle<WasmCapiFunction> capi_function);
 
-  static void ClearDispatchTables(Isolate* isolate,
-                                  Handle<WasmTableObject> table, int index);
+  void ClearDispatchTables(int index);
 
   V8_EXPORT_PRIVATE static void SetFunctionTablePlaceholder(
       Isolate* isolate, Handle<WasmTableObject> table, int entry_index,
@@ -513,8 +512,8 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
 
   Address GetCallTarget(uint32_t func_index);
 
-  Handle<WasmIndirectFunctionTable> GetIndirectFunctionTable(
-      Isolate*, uint32_t table_index);
+  inline Tagged<WasmIndirectFunctionTable> indirect_function_table(
+      uint32_t table_index);
 
   void SetIndirectFunctionTableShortcuts(Isolate* isolate);
 
@@ -562,17 +561,15 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
 
   // Get a raw pointer to the location where the given global is stored.
   // {global} must not be a reference type.
-  static uint8_t* GetGlobalStorage(Handle<WasmInstanceObject>,
-                                   const wasm::WasmGlobal&);
+  uint8_t* GetGlobalStorage(const wasm::WasmGlobal&);
 
   // Get the FixedArray and the index in that FixedArray for the given global,
   // which must be a reference type.
-  static std::pair<Handle<FixedArray>, uint32_t> GetGlobalBufferAndIndex(
-      Handle<WasmInstanceObject>, const wasm::WasmGlobal&);
+  std::pair<Tagged<FixedArray>, uint32_t> GetGlobalBufferAndIndex(
+      const wasm::WasmGlobal&);
 
   // Get the value of a global in the given instance.
-  static wasm::WasmValue GetGlobalValue(Handle<WasmInstanceObject>,
-                                        const wasm::WasmGlobal&);
+  wasm::WasmValue GetGlobalValue(const wasm::WasmGlobal&);
 
   OBJECT_CONSTRUCTORS(WasmInstanceObject, JSObject);
 
@@ -766,6 +763,8 @@ class WasmIndirectFunctionTable
 class WasmFunctionData
     : public TorqueGeneratedWasmFunctionData<WasmFunctionData, HeapObject> {
  public:
+  DECL_CODE_POINTER_ACCESSORS(wrapper_code)
+
   DECL_ACCESSORS(internal, Tagged<WasmInternalFunction>)
 
   DECL_PRINTER(WasmFunctionData)
@@ -786,6 +785,8 @@ class WasmExportedFunctionData
     : public TorqueGeneratedWasmExportedFunctionData<WasmExportedFunctionData,
                                                      WasmFunctionData> {
  public:
+  DECL_CODE_POINTER_ACCESSORS(c_wrapper_code)
+
   DECL_EXTERNAL_POINTER_ACCESSORS(sig, wasm::FunctionSig*)
 
   // Dispatched behavior.
@@ -841,6 +842,8 @@ class WasmInternalFunction
       Handle<WasmInternalFunction> internal);
 
   DECL_EXTERNAL_POINTER_ACCESSORS(call_target, Address)
+
+  DECL_CODE_POINTER_ACCESSORS(code)
 
   // Dispatched behavior.
   DECL_PRINTER(WasmInternalFunction)

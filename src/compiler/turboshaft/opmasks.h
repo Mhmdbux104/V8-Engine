@@ -141,6 +141,10 @@ using kWord32UnsignedMulOverflownBits =
 
 using kWord32BitwiseAnd = WordBinopMask::For<WordBinopOp::Kind::kBitwiseAnd,
                                              WordRepresentation::Word32()>;
+using kWord32BitwiseOr = WordBinopMask::For<WordBinopOp::Kind::kBitwiseOr,
+                                            WordRepresentation::Word32()>;
+using kWord32BitwiseXor = WordBinopMask::For<WordBinopOp::Kind::kBitwiseXor,
+                                             WordRepresentation::Word32()>;
 using kWord64Add =
     WordBinopMask::For<WordBinopOp::Kind::kAdd, WordRepresentation::Word64()>;
 using kWord64Sub =
@@ -184,9 +188,14 @@ using kWord32ShiftLeft =
 using kWord32ShiftRightArithmetic =
     ShiftMask::For<ShiftOp::Kind::kShiftRightArithmetic,
                    WordRepresentation::Word32()>;
+using kWord32ShiftRightArithmeticShiftOutZeros =
+    ShiftMask::For<ShiftOp::Kind::kShiftRightArithmeticShiftOutZeros,
+                   WordRepresentation::Word32()>;
 using kWord32ShiftRightLogical =
     ShiftMask::For<ShiftOp::Kind::kShiftRightLogical,
                    WordRepresentation::Word32()>;
+using kWord32RotateRight =
+    ShiftMask::For<ShiftOp::Kind::kRotateRight, WordRepresentation::Word32()>;
 using kWord64ShiftRightArithmetic =
     ShiftMask::For<ShiftOp::Kind::kShiftRightArithmetic,
                    WordRepresentation::Word64()>;
@@ -242,6 +251,10 @@ using kTruncateFloat32ToUint32OverflowToMin =
                       ChangeOp::Assumption::kNoAssumption,
                       RegisterRepresentation::Float32(),
                       RegisterRepresentation::Word32()>;
+
+using kTruncateInt64ToInt32 = ChangeOpMask::For<
+    ChangeOp::Kind::kTruncate, ChangeOp::Assumption::kNoAssumption,
+    RegisterRepresentation::Word64(), RegisterRepresentation::Word32()>;
 
 #if V8_ENABLE_WEBASSEMBLY
 

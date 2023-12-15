@@ -186,62 +186,45 @@ namespace wasm {
 class WasmCodeLookupCache;
 }
 
-#define RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate) \
-  do {                                                 \
-    Isolate* __isolate__ = (isolate);                  \
-    DCHECK(!__isolate__->has_pending_exception());     \
-    if (__isolate__->has_scheduled_exception()) {      \
-      return __isolate__->PromoteScheduledException(); \
-    }                                                  \
+#define RETURN_FAILURE_IF_EXCEPTION(isolate)         \
+  do {                                               \
+    Isolate* __isolate__ = (isolate);                \
+    if (__isolate__->has_exception()) {              \
+      return ReadOnlyRoots(__isolate__).exception(); \
+    }                                                \
   } while (false)
 
-#define RETURN_FAILURE_IF_SCHEDULED_EXCEPTION_DETECTOR(isolate, detector) \
-  do {                                                                    \
-    Isolate* __isolate__ = (isolate);                                     \
-    DCHECK(!__isolate__->has_pending_exception());                        \
-    if (__isolate__->has_scheduled_exception()) {                         \
-      detector.AcceptSideEffects();                                       \
-      return __isolate__->PromoteScheduledException();                    \
-    }                                                                     \
+#define RETURN_FAILURE_IF_EXCEPTION_DETECTOR(isolate, detector) \
+  do {                                                          \
+    Isolate* __isolate__ = (isolate);                           \
+    if (__isolate__->has_exception()) {                         \
+      detector.AcceptSideEffects();                             \
+      return ReadOnlyRoots(__isolate__).exception();            \
+    }                                                           \
   } while (false)
 
 // Macros for MaybeHandle.
 
-#define RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate, value) \
-  do {                                                      \
-    Isolate* __isolate__ = (isolate);                       \
-    DCHECK(!__isolate__->has_pending_exception());          \
-    if (__isolate__->has_scheduled_exception()) {           \
-      __isolate__->PromoteScheduledException();             \
-      return value;                                         \
-    }                                                       \
+#define RETURN_VALUE_IF_EXCEPTION(isolate, value) \
+  do {                                            \
+    Isolate* __isolate__ = (isolate);             \
+    if (__isolate__->has_exception()) {           \
+      return value;                               \
+    }                                             \
   } while (false)
 
-#define RETURN_VALUE_IF_SCHEDULED_EXCEPTION_DETECTOR(isolate, detector, value) \
-  RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate,                                 \
-                                      (detector.AcceptSideEffects(), value))
+#define RETURN_VALUE_IF_EXCEPTION_DETECTOR(isolate, detector, value) \
+  RETURN_VALUE_IF_EXCEPTION(isolate, (detector.AcceptSideEffects(), value))
 
-#define RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, T) \
-  RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate, MaybeHandle<T>())
+#define RETURN_EXCEPTION_IF_EXCEPTION(isolate, T) \
+  RETURN_VALUE_IF_EXCEPTION(isolate, MaybeHandle<T>())
 
-#define ASSIGN_RETURN_ON_SCHEDULED_EXCEPTION_VALUE(isolate, dst, call, value) \
-  do {                                                                        \
-    Isolate* __isolate__ = (isolate);                                         \
-    if (!(call).ToLocal(&dst)) {                                              \
-      DCHECK(__isolate__->has_scheduled_exception());                         \
-      __isolate__->PromoteScheduledException();                               \
-      return value;                                                           \
-    }                                                                         \
-  } while (false)
-
-#define RETURN_ON_SCHEDULED_EXCEPTION_VALUE(isolate, call, value) \
-  do {                                                            \
-    Isolate* __isolate__ = (isolate);                             \
-    if ((call).IsNothing()) {                                     \
-      DCHECK(__isolate__->has_scheduled_exception());             \
-      __isolate__->PromoteScheduledException();                   \
-      return value;                                               \
-    }                                                             \
+#define MAYBE_RETURN_ON_EXCEPTION_VALUE(isolate, call, value) \
+  do {                                                        \
+    if ((call).IsNothing()) {                                 \
+      DCHECK((isolate)->has_exception());                     \
+      return value;                                           \
+    }                                                         \
   } while (false)
 
 /**
@@ -267,17 +250,17 @@ class WasmCodeLookupCache;
     Handle<Object> __result__;                       \
     Isolate* __isolate__ = (isolate);                \
     if (!(call).ToHandle(&__result__)) {             \
-      DCHECK(__isolate__->has_pending_exception());  \
+      DCHECK(__isolate__->has_exception());          \
       return ReadOnlyRoots(__isolate__).exception(); \
     }                                                \
-    DCHECK(!__isolate__->has_pending_exception());   \
+    DCHECK(!__isolate__->has_exception());           \
     return *__result__;                              \
   } while (false)
 
 #define ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, dst, call, value) \
   do {                                                              \
     if (!(call).ToHandle(&dst)) {                                   \
-      DCHECK((isolate)->has_pending_exception());                   \
+      DCHECK((isolate)->has_exception());                           \
       return value;                                                 \
     }                                                               \
   } while (false)
@@ -344,7 +327,7 @@ class WasmCodeLookupCache;
 #define RETURN_ON_EXCEPTION_VALUE(isolate, call, value) \
   do {                                                  \
     if ((call).is_null()) {                             \
-      DCHECK((isolate)->has_pending_exception());       \
+      DCHECK((isolate)->has_exception());               \
       return value;                                     \
     }                                                   \
   } while (false)
@@ -416,10 +399,18 @@ class WasmCodeLookupCache;
 
 #define MAYBE_RETURN_NULL(call) MAYBE_RETURN(call, MaybeHandle<Object>())
 
+#define API_ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, dst, call, value) \
+  do {                                                                  \
+    if (!(call).ToLocal(&dst)) {                                        \
+      DCHECK((isolate)->has_exception());                               \
+      return value;                                                     \
+    }                                                                   \
+  } while (false)
+
 #define MAYBE_RETURN_ON_EXCEPTION_VALUE(isolate, call, value) \
   do {                                                        \
     if ((call).IsNothing()) {                                 \
-      DCHECK((isolate)->has_pending_exception());             \
+      DCHECK((isolate)->has_exception());                     \
       return value;                                           \
     }                                                         \
   } while (false)
@@ -427,7 +418,7 @@ class WasmCodeLookupCache;
 #define MAYBE_ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, dst, call, value) \
   do {                                                                    \
     if (!(call).To(&dst)) {                                               \
-      DCHECK((isolate)->has_pending_exception());                         \
+      DCHECK((isolate)->has_exception());                                 \
       return value;                                                       \
     }                                                                     \
   } while (false)
@@ -436,7 +427,7 @@ class WasmCodeLookupCache;
   do {                                                               \
     Isolate* __isolate__ = (isolate);                                \
     if (!(call).To(&dst)) {                                          \
-      DCHECK(__isolate__->has_pending_exception());                  \
+      DCHECK(__isolate__->has_exception());                          \
       return ReadOnlyRoots(__isolate__).exception();                 \
     }                                                                \
   } while (false)
@@ -816,32 +807,26 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   THREAD_LOCAL_TOP_ADDRESS(Address, pending_handler_sp)
   THREAD_LOCAL_TOP_ADDRESS(uintptr_t, num_frames_above_pending_handler)
 
-  THREAD_LOCAL_TOP_ACCESSOR(bool, external_caught_exception)
-
   v8::TryCatch* try_catch_handler() {
     return thread_local_top()->try_catch_handler_;
   }
 
-  THREAD_LOCAL_TOP_ADDRESS(bool, external_caught_exception)
+  // Interface to exception.
+  THREAD_LOCAL_TOP_ADDRESS(Tagged<Object>, exception)
+  inline Tagged<Object> exception();
+  inline void set_exception(Tagged<Object> exception_obj);
+  // Clear thrown exception from V8 and a possible TryCatch.
+  inline void clear_exception();
 
-  // Interface to pending exception.
-  THREAD_LOCAL_TOP_ADDRESS(Tagged<Object>, pending_exception)
-  inline Tagged<Object> pending_exception();
-  inline void set_pending_exception(Tagged<Object> exception_obj);
-  inline void clear_pending_exception();
-  inline bool has_pending_exception();
+  // Clear the exception only from V8, not from a possible external try-catch.
+  inline void clear_internal_exception();
+  inline bool has_exception();
 
   THREAD_LOCAL_TOP_ADDRESS(Tagged<Object>, pending_message)
   inline void clear_pending_message();
   inline Tagged<Object> pending_message();
   inline bool has_pending_message();
   inline void set_pending_message(Tagged<Object> message_obj);
-
-  THREAD_LOCAL_TOP_ADDRESS(Tagged<Object>, scheduled_exception)
-  inline Tagged<Object> scheduled_exception();
-  inline bool has_scheduled_exception();
-  inline void clear_scheduled_exception();
-  inline void set_scheduled_exception(Tagged<Object> exception);
 
 #ifdef DEBUG
   inline Tagged<Object> VerifyBuiltinsResult(Tagged<Object> result);
@@ -859,7 +844,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   inline bool is_catchable_by_javascript(Tagged<Object> exception);
   inline bool is_catchable_by_wasm(Tagged<Object> exception);
   inline bool is_execution_terminating();
-  inline bool is_execution_termination_pending();
 
   // JS execution stack (see frames.h).
   static Address c_entry_fp(ThreadLocalTop* thread) {
@@ -923,12 +907,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   static int ArchiveSpacePerThread() { return sizeof(ThreadLocalTop); }
   void FreeThreadResources() { thread_local_top()->Free(); }
 
-  // This method is called by the api after operations that may throw
-  // exceptions.  If an exception was thrown and not handled by an external
-  // handler the exception is scheduled to be rethrown when we return to running
-  // JavaScript code.  If an exception is scheduled true is returned.
-  bool OptionalRescheduleException(bool clear_exception);
-
   // Push and pop a promise and the current try-catch handler.
   void PushPromise(Handle<JSObject> promise);
   void PopPromise();
@@ -956,7 +934,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
    private:
     Isolate* isolate_;
-    Handle<Object> pending_exception_;
+    Handle<Object> exception_;
   };
 
   void SetCaptureStackTraceForUncaughtExceptions(
@@ -997,7 +975,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   Address GetAbstractPC(int* line, int* column);
 
   // Returns if the given context may access the given global object. If
-  // the result is false, the pending exception is guaranteed to be
+  // the result is false, the exception is guaranteed to be
   // set.
   bool MayAccess(Handle<NativeContext> accessing_context,
                  Handle<JSObject> receiver);
@@ -1006,11 +984,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   V8_WARN_UNUSED_RESULT MaybeHandle<Object> ReportFailedAccessCheck(
       Handle<JSObject> receiver);
 
-  // Exception throwing support. The caller should use the result
-  // of Throw() as its return value.
-  Tagged<Object> Throw(Tagged<Object> exception) {
-    return ThrowInternal(exception, nullptr);
-  }
+  // Exception throwing support. The caller should use the result of Throw() as
+  // its return value. Returns the Exception sentinel.
+  Tagged<Object> Throw(Tagged<Object> exception,
+                       MessageLocation* location = nullptr);
   Tagged<Object> ThrowAt(Handle<JSObject> exception, MessageLocation* location);
   Tagged<Object> ThrowIllegalOperation();
 
@@ -1056,8 +1033,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   Tagged<Object> ReThrow(Tagged<Object> exception);
   Tagged<Object> ReThrow(Tagged<Object> exception, Tagged<Object> message);
 
-  // Find the correct handler for the current pending exception. This also
-  // clears and returns the current pending exception.
+  // Find the correct handler for the current exception. This also
+  // clears and returns the current exception.
   Tagged<Object> UnwindAndFindHandler();
 
   // Tries to predict whether an exception will be caught. Note that this can
@@ -1073,16 +1050,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   CatchType PredictExceptionCatcher();
   CatchType PredictExceptionCatchAtFrame(v8::internal::StackFrame* frame);
 
-  void ScheduleThrow(Tagged<Object> exception);
-  // Re-set pending message, script and positions reported to the TryCatch
-  // back to the TLS for re-use when rethrowing.
-  void RestorePendingMessageFromTryCatch(v8::TryCatch* handler);
-  // Un-schedule an exception that was caught by a TryCatch handler.
-  void CancelScheduledExceptionFromTryCatch(v8::TryCatch* handler);
-  void ReportPendingMessages();
-
-  // Promote a scheduled exception to pending. Asserts has_scheduled_exception.
-  Tagged<Object> PromoteScheduledException();
+  void ReportPendingMessages(bool report = true);
 
   // Attempts to compute the current source location, storing the
   // result in the target out parameter. The source location is attached to a
@@ -2000,11 +1968,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   const v8::Context::BackupIncumbentScope* top_backup_incumbent_scope() const {
-    return top_backup_incumbent_scope_;
+    return thread_local_top()->top_backup_incumbent_scope_;
   }
   void set_top_backup_incumbent_scope(
       const v8::Context::BackupIncumbentScope* top_backup_incumbent_scope) {
-    top_backup_incumbent_scope_ = top_backup_incumbent_scope;
+    thread_local_top()->top_backup_incumbent_scope_ =
+        top_backup_incumbent_scope;
   }
 
   void SetIdle(bool is_idle);
@@ -2213,6 +2182,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // stack.
   void PrepareForSuddenShutdown();
 
+  bool battery_saver_mode_enabled() const {
+    return battery_saver_mode_enabled_;
+  }
+
+  void set_battery_saver_mode_enabled(bool battery_saver_mode_enabled) {
+    battery_saver_mode_enabled_ = battery_saver_mode_enabled;
+  }
+
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator);
   ~Isolate();
@@ -2286,11 +2263,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void FillCache();
 
-  // Propagate pending exception message to the v8::TryCatch.
+  // Propagate exception message to the v8::TryCatch.
   // If there is no external try-catch or message was successfully propagated,
   // then return true.
-  bool PropagatePendingExceptionToExternalTryCatch(
-      ExceptionHandlerType top_handler);
+  bool PropagateExceptionToExternalTryCatch(ExceptionHandlerType top_handler);
 
   bool HasIsolatePromiseHooks() const {
     return PromiseHookFields::HasIsolatePromiseHook::decode(
@@ -2318,9 +2294,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void AddCrashKeysForIsolateAndHeapPointers();
 
-  // Returns the Exception sentinel.
-  Tagged<Object> ThrowInternal(Tagged<Object> exception,
-                               MessageLocation* location);
 #if V8_ENABLE_WEBASSEMBLY
   bool IsOnCentralStack(Address addr);
 #else
@@ -2409,12 +2382,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::atomic<debug::CoverageMode> code_coverage_mode_{
       debug::CoverageMode::kBestEffort};
 
+  std::atomic<bool> battery_saver_mode_enabled_ = false;
+
   // Helper function for RunHostImportModuleDynamicallyCallback.
   // Unpacks import assertions, if present, from the second argument to dynamic
   // import() and returns them in a FixedArray, sorted by code point order of
   // the keys, in the form [key1, value1, key2, value2, ...]. Returns an empty
   // MaybeHandle if an error was thrown.  In this case, the host callback should
-  // not be called and instead the caller should use the pending exception to
+  // not be called and instead the caller should use the exception to
   // reject the import() call's Promise.
   MaybeHandle<FixedArray> GetImportAssertionsFromArgument(
       MaybeHandle<Object> maybe_import_assertions_argument);
@@ -2635,10 +2610,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::unique_ptr<TracingCpuProfilerImpl> tracing_cpu_profiler_;
 
   EmbeddedFileWriterInterface* embedded_file_writer_ = nullptr;
-
-  // The top entry of the v8::Context::BackupIncumbentScope stack.
-  const v8::Context::BackupIncumbentScope* top_backup_incumbent_scope_ =
-      nullptr;
 
   PrepareStackTraceCallback prepare_stack_trace_callback_ = nullptr;
 

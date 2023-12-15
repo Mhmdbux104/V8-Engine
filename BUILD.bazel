@@ -48,6 +48,7 @@ load(":bazel/v8-non-pointer-compression.bzl", "v8_binary_non_pointer_compression
 # v8_enable_builtins_profiling
 # v8_enable_builtins_profiling_verbose
 # v8_builtins_profiling_log_file
+# v8_enable_builtins_reordering
 # v8_enable_external_code_space
 # v8_postmortem_support
 # v8_use_siphash
@@ -832,6 +833,7 @@ filegroup(
         "src/builtins/array-findindex.tq",
         "src/builtins/array-findlast.tq",
         "src/builtins/array-findlastindex.tq",
+        "src/builtins/array-flat.tq",
         "src/builtins/array-foreach.tq",
         "src/builtins/array-from.tq",
         "src/builtins/array-from-async.tq",
@@ -1044,6 +1046,7 @@ filegroup(
         "third_party/v8/builtins/array-sort.tq",
     ] + select({
         ":is_v8_enable_webassembly": [
+            "src/builtins/js-to-js.tq",
             "src/builtins/js-to-wasm.tq",
             "src/builtins/wasm.tq",
             "src/builtins/wasm-strings.tq",
@@ -1200,6 +1203,7 @@ filegroup(
         "src/builtins/accessors.cc",
         "src/builtins/accessors.h",
         "src/builtins/builtins.cc",
+        "src/builtins/builtins-inl.h",
         "src/builtins/builtins.h",
         "src/builtins/builtins-api.cc",
         "src/builtins/builtins-array.cc",
@@ -1482,6 +1486,7 @@ filegroup(
         "src/handles/shared-object-conveyor-handles.h",
         "src/handles/traced-handles.cc",
         "src/handles/traced-handles.h",
+        "src/handles/traced-handles-inl.h",
         "src/heap/allocation-observer.cc",
         "src/heap/allocation-observer.h",
         "src/heap/allocation-result.h",
@@ -1503,9 +1508,6 @@ filegroup(
         "src/heap/collection-barrier.h",
         "src/heap/combined-heap.cc",
         "src/heap/combined-heap.h",
-        "src/heap/concurrent-allocator.cc",
-        "src/heap/concurrent-allocator.h",
-        "src/heap/concurrent-allocator-inl.h",
         "src/heap/concurrent-marking.cc",
         "src/heap/concurrent-marking.h",
         "src/heap/cppgc-js/cpp-heap.cc",
@@ -3045,8 +3047,8 @@ filegroup(
         "src/compiler/turboshaft/build-graph-phase.h",
         "src/compiler/turboshaft/builtin-call-descriptors.h",
         "src/compiler/turboshaft/dataview-reducer.h",
-        "src/compiler/turboshaft/dead-code-elimination-phase.cc",
-        "src/compiler/turboshaft/dead-code-elimination-phase.h",
+        "src/compiler/turboshaft/code-elimination-and-simplification-phase.cc",
+        "src/compiler/turboshaft/code-elimination-and-simplification-phase.h",
         "src/compiler/turboshaft/dead-code-elimination-reducer.h",
         "src/compiler/turboshaft/debug-feature-lowering-phase.cc",
         "src/compiler/turboshaft/debug-feature-lowering-phase.h",
@@ -3094,8 +3096,8 @@ filegroup(
         "src/compiler/turboshaft/operations.cc",
         "src/compiler/turboshaft/operations.h",
         "src/compiler/turboshaft/opmasks.h",
-        "src/compiler/turboshaft/optimization-phase.cc",
-        "src/compiler/turboshaft/optimization-phase.h",
+        "src/compiler/turboshaft/copying-phase.cc",
+        "src/compiler/turboshaft/copying-phase.h",
         "src/compiler/turboshaft/optimize-phase.cc",
         "src/compiler/turboshaft/optimize-phase.h",
         "src/compiler/turboshaft/phase.cc",
@@ -3117,6 +3119,7 @@ filegroup(
         "src/compiler/turboshaft/sidetable.h",
         "src/compiler/turboshaft/simplified-lowering-phase.cc",
         "src/compiler/turboshaft/simplified-lowering-phase.h",
+        "src/compiler/turboshaft/simplified-lowering-reducer.h",
         "src/compiler/turboshaft/simplify-tf-loops.cc",
         "src/compiler/turboshaft/simplify-tf-loops.h",
         "src/compiler/turboshaft/snapshot-table.h",
@@ -3330,6 +3333,7 @@ filegroup(
         "src/builtins/setup-builtins-internal.cc",
         "src/builtins/torque-csa-header-includes.h",
         "src/codegen/code-stub-assembler.cc",
+        "src/codegen/code-stub-assembler-inl.h",
         "src/codegen/code-stub-assembler.h",
         "src/heap/setup-heap-internal.cc",
         "src/ic/accessor-assembler.cc",
@@ -3993,6 +3997,7 @@ v8_library(
     deps = [
         ":v8_libbase",
         "//external:base_trace_event_common",
+        "//external:absl_btree",
         "//external:absl_flat_hash_map",
         "//external:absl_flat_hash_set",
     ],

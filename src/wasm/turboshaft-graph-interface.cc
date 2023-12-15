@@ -30,12 +30,11 @@ namespace v8::internal::wasm {
 
 #include "src/compiler/turboshaft/define-assembler-macros.inc"
 
-using Assembler =
-    compiler::turboshaft::Assembler<compiler::turboshaft::reducer_list<
-        compiler::turboshaft::SelectLoweringReducer,
-        compiler::turboshaft::DataViewReducer,
-        compiler::turboshaft::VariableReducer,
-        compiler::turboshaft::RequiredOptimizationReducer>>;
+using Assembler = compiler::turboshaft::TSAssembler<
+    compiler::turboshaft::SelectLoweringReducer,
+    compiler::turboshaft::DataViewReducer,
+    compiler::turboshaft::VariableReducer,
+    compiler::turboshaft::RequiredOptimizationReducer>;
 using compiler::AccessBuilder;
 using compiler::CallDescriptor;
 using compiler::MemoryAccessKind;
@@ -52,6 +51,7 @@ using compiler::turboshaft::Label;
 using compiler::turboshaft::LoadOp;
 using compiler::turboshaft::LoopLabel;
 using compiler::turboshaft::MemoryRepresentation;
+using compiler::turboshaft::OpEffects;
 using compiler::turboshaft::Operation;
 using compiler::turboshaft::OperationMatcher;
 using compiler::turboshaft::OpIndex;
@@ -103,6 +103,9 @@ size_t GetTypeSize(DataViewOp op_type) {
 }  // namespace
 
 class TurboshaftGraphBuildingInterface {
+ private:
+  class InstanceCache;
+
  public:
   enum Mode { kRegular, kInlinedUnhandled, kInlinedWithCatch };
   using ValidationTag = Decoder::FullValidationTag;
@@ -136,30 +139,36 @@ class TurboshaftGraphBuildingInterface {
       ZoneVector<WasmInliningPosition>* inlining_positions, int func_index,
       const WireBytesStorage* wire_bytes)
       : mode_(kRegular),
+        block_phis_(zone),
         asm_(assembler),
+        owned_instance_cache_(std::make_unique<InstanceCache>(assembler)),
+        instance_cache_(*owned_instance_cache_.get()),
         assumptions_(assumptions),
         inlining_positions_(inlining_positions),
+        ssa_env_(zone),
         func_index_(func_index),
         wire_bytes_(wire_bytes),
-        return_phis_(zone),
-        return_exception_phis_(zone) {}
+        return_phis_(zone) {}
 
   TurboshaftGraphBuildingInterface(
-      Zone* zone, Assembler& assembler, AssumptionsJournal* assumptions,
+      Zone* zone, Assembler& assembler, InstanceCache& instance_cache,
+      AssumptionsJournal* assumptions,
       ZoneVector<WasmInliningPosition>* inlining_positions, int func_index,
       const WireBytesStorage* wire_bytes, base::Vector<OpIndex> real_parameters,
       TSBlock* return_block, TSBlock* catch_block)
       : mode_(catch_block == nullptr ? kInlinedUnhandled : kInlinedWithCatch),
+        block_phis_(zone),
         asm_(assembler),
+        instance_cache_(instance_cache),
         assumptions_(assumptions),
         inlining_positions_(inlining_positions),
+        ssa_env_(zone),
         func_index_(func_index),
         wire_bytes_(wire_bytes),
         real_parameters_(real_parameters),
         return_block_(return_block),
         return_phis_(zone),
-        return_catch_block_(catch_block),
-        return_exception_phis_(zone) {
+        return_catch_block_(catch_block) {
     DCHECK_NOT_NULL(return_block);
   }
 
@@ -179,6 +188,7 @@ class TurboshaftGraphBuildingInterface {
         ssa_env_[index] = __ Parameter(
             index + 1, RepresentationFor(decoder->sig_->GetParam(index)));
       }
+      instance_cache_.Initialize(instance_node, decoder->module_);
     } else {
       instance_node = real_parameters_[0];
       for (; index < decoder->sig_->parameter_count(); index++) {
@@ -186,10 +196,7 @@ class TurboshaftGraphBuildingInterface {
         // instance.
         ssa_env_[index] = real_parameters_[index + 1];
       }
-      return_phis_ = BlockPhis(decoder->zone_, decoder->sig_->return_count());
-      for (size_t i = 0; i < decoder->sig_->return_count(); i++) {
-        return_phis_.phi_types[i] = decoder->sig_->GetReturn(i);
-      }
+      return_phis_.InitReturnPhis(decoder->sig_->returns(), instance_cache_);
     }
     while (index < decoder->num_locals()) {
       ValueType type = decoder->local_type(index);
@@ -207,7 +214,6 @@ class TurboshaftGraphBuildingInterface {
         ssa_env_[index++] = op;
       }
     }
-    instance_cache_.Initialize(instance_node, decoder->module_);
 
     if (inlining_enabled(decoder)) {
       if (mode_ == kRegular) {
@@ -283,6 +289,11 @@ class TurboshaftGraphBuildingInterface {
           static_cast<int>(inlining_decisions_->function_calls().size()) - 1);
     }
     if (mode_ == kRegular) {
+      // Just accessing `source_positions` at the maximum `OpIndex` already
+      // pre-allocates the underlying storage such that we avoid repeatedly
+      // resizing/copying in the following loop.
+      __ output_graph().source_positions()[__ output_graph().EndIndex()];
+
       for (OpIndex index : __ output_graph().AllOperationIndices()) {
         SourcePosition position = OpIndexToSourcePosition(
             __ output_graph().operation_origins()[index]);
@@ -578,8 +589,13 @@ class TurboshaftGraphBuildingInterface {
     } else {
       // Do not add return values if we are in unreachable code.
       if (__ generating_unreachable_operations()) return;
-      for (size_t i = 0; i < return_values.size(); i++) {
-        return_phis_.phi_inputs[i].push_back(return_values[i]);
+      for (size_t i = 0; i < return_count; i++) {
+        return_phis_.AddInputForPhi(i, return_values[i]);
+      }
+      uint32_t cached_values = instance_cache_.num_mutable_fields();
+      for (uint32_t i = 0; i < cached_values; i++) {
+        return_phis_.AddInputForPhi(return_count + i,
+                                    instance_cache_.mutable_field_value(i));
       }
       __ Goto(return_block_);
     }
@@ -990,9 +1006,10 @@ class TurboshaftGraphBuildingInterface {
   void MemoryGrow(FullDecoder* decoder, const MemoryIndexImmediate& imm,
                   const Value& value, Value* result) {
     if (!imm.memory->is_memory64) {
-      result->op =
-          CallBuiltinThroughJumptable(decoder, Builtin::kWasmMemoryGrow,
-                                      {__ Word32Constant(imm.index), value.op});
+      result->op = CallBuiltinThroughJumptable(
+          decoder, Builtin::kWasmMemoryGrow,
+          {__ Word32Constant(imm.index), value.op},
+          OpEffects().CanReadMemory().CanWriteMemory());
     } else {
       Label<Word64> done(&asm_);
 
@@ -1001,7 +1018,8 @@ class TurboshaftGraphBuildingInterface {
         GOTO(done, __ ChangeInt32ToInt64(CallBuiltinThroughJumptable(
                        decoder, Builtin::kWasmMemoryGrow,
                        {__ Word32Constant(imm.index),
-                        __ TruncateWord64ToWord32(value.op)})));
+                        __ TruncateWord64ToWord32(value.op)},
+                       OpEffects().CanReadMemory().CanWriteMemory())));
       }
       ELSE {
         GOTO(done, __ Word64Constant(int64_t{-1}));
@@ -1054,6 +1072,7 @@ class TurboshaftGraphBuildingInterface {
     BuildModifyThreadInWasmFlag(decoder, false);
     V<Smi> result_value = CallBuiltinThroughJumptable(
         decoder, Builtin::kStringIndexOf, {string, search, start_smi},
+        OpEffects().CanReadMemory().CanAllocateWithoutIdentity(),
         Operator::kEliminatable);
     BuildModifyThreadInWasmFlag(decoder, true);
 
@@ -1100,7 +1119,9 @@ class TurboshaftGraphBuildingInterface {
     BuildModifyThreadInWasmFlag(decoder, false);
     OpIndex result = CallBuiltinThroughJumptable(
         decoder, Builtin::kStringToLowerCaseIntl,
-        {string, __ NoContextConstant()}, Operator::kEliminatable);
+        {string, __ NoContextConstant()},
+        OpEffects().CanReadMemory().CanAllocateWithoutIdentity(),
+        Operator::kEliminatable);
     BuildModifyThreadInWasmFlag(decoder, true);
     return __ AnnotateWasmType(result, kWasmRefString);
   }
@@ -1116,22 +1137,23 @@ class TurboshaftGraphBuildingInterface {
   void ThrowDataViewTypeError(FullDecoder* decoder, V<Tagged> dataview,
                               DataViewOp op_type) {
     SetDataViewOpForErrorMessage(op_type);
-    CallBuiltinThroughJumptable(decoder, Builtin::kThrowDataViewTypeError,
-                                {dataview});
+    CallBuiltinThroughJumptable(
+        decoder, Builtin::kThrowDataViewTypeError, {dataview},
+        OpEffects().CanReadHeapMemory().CanChangeControlFlow());
     __ Unreachable();
   }
 
   void ThrowDataViewOutOfBoundsError(FullDecoder* decoder, DataViewOp op_type) {
     SetDataViewOpForErrorMessage(op_type);
-    CallBuiltinThroughJumptable(decoder, Builtin::kThrowDataViewOutOfBounds,
-                                {});
+    CallBuiltinThroughJumptable(decoder, Builtin::kThrowDataViewOutOfBounds, {},
+                                OpEffects().CanChangeControlFlow());
     __ Unreachable();
   }
 
   void ThrowDataViewDetachedError(FullDecoder* decoder, DataViewOp op_type) {
     SetDataViewOpForErrorMessage(op_type);
     CallBuiltinThroughJumptable(decoder, Builtin::kThrowDataViewDetachedError,
-                                {});
+                                {}, OpEffects().CanChangeControlFlow());
     __ Unreachable();
   }
 
@@ -1394,6 +1416,7 @@ class TurboshaftGraphBuildingInterface {
         V<Tagged> b_string = ExternRefToString(args[1]);
         result = __ UntagSmi(CallBuiltinThroughJumptable(
             decoder, Builtin::kStringCompare, {a_string, b_string},
+            OpEffects().CanReadMemory().CanAllocateWithoutIdentity(),
             Operator::kEliminatable));
         decoder->detected_->Add(kFeature_imported_strings);
         break;
@@ -1405,6 +1428,7 @@ class TurboshaftGraphBuildingInterface {
         result = CallBuiltinThroughJumptable(
             decoder, Builtin::kStringAdd_CheckNone,
             {head_string, tail_string, native_context},
+            OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
             Operator::kNoDeopt | Operator::kNoThrow);
         result = __ AnnotateWasmType(result, kWasmRefString);
         decoder->detected_->Add(kFeature_imported_strings);
@@ -1423,9 +1447,9 @@ class TurboshaftGraphBuildingInterface {
       }
       case WKI::kStringFromCharCode: {
         V<Word32> capped = __ Word32BitwiseAnd(args[0].op, 0xFFFF);
-        result = CallBuiltinThroughJumptable(decoder,
-                                             Builtin::kWasmStringFromCodePoint,
-                                             {capped}, Operator::kEliminatable);
+        result = CallBuiltinThroughJumptable(
+            decoder, Builtin::kWasmStringFromCodePoint, {capped},
+            OpEffects().CanAllocateWithoutIdentity(), Operator::kEliminatable);
         result = __ AnnotateWasmType(result, kWasmRefString);
         decoder->detected_->Add(kFeature_imported_strings);
         break;
@@ -1434,7 +1458,7 @@ class TurboshaftGraphBuildingInterface {
         // TODO(14179): Fix trapping when the result is unused.
         result = CallBuiltinThroughJumptable(
             decoder, Builtin::kWasmStringFromCodePoint, {args[0].op},
-            Operator::kEliminatable);
+            OpEffects().CanAllocateWithoutIdentity(), Operator::kEliminatable);
         result = __ AnnotateWasmType(result, kWasmRefString);
         decoder->detected_->Add(kFeature_imported_strings);
         break;
@@ -1442,6 +1466,7 @@ class TurboshaftGraphBuildingInterface {
         result = CallBuiltinThroughJumptable(
             decoder, Builtin::kWasmStringNewWtf16Array,
             {NullCheck(args[0]), args[1].op, args[2].op},
+            OpEffects().CanAllocateWithoutIdentity().CanReadHeapMemory(),
             Operator::kNoDeopt | Operator::kNoThrow);
         result = __ AnnotateWasmType(result, kWasmRefString);
         decoder->detected_->Add(kFeature_imported_strings);
@@ -1465,7 +1490,9 @@ class TurboshaftGraphBuildingInterface {
         //              for string views has been settled.
         result = CallBuiltinThroughJumptable(
             decoder, Builtin::kWasmStringViewWtf16Slice,
-            {view, args[1].op, args[2].op}, Operator::kEliminatable);
+            {view, args[1].op, args[2].op},
+            OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
+            Operator::kEliminatable);
         result = __ AnnotateWasmType(result, kWasmRefString);
         decoder->detected_->Add(kFeature_imported_strings);
         break;
@@ -1475,6 +1502,7 @@ class TurboshaftGraphBuildingInterface {
         result = CallBuiltinThroughJumptable(
             decoder, Builtin::kWasmStringEncodeWtf16Array,
             {string, NullCheck(args[1]), args[2].op},
+            OpEffects().CanReadMemory().CanWriteHeapMemory(),
             Operator::kNoDeopt | Operator::kNoThrow);
         decoder->detected_->Add(kFeature_imported_strings);
         break;
@@ -1483,9 +1511,9 @@ class TurboshaftGraphBuildingInterface {
       // Other string-related imports.
       case WKI::kDoubleToString:
         BuildModifyThreadInWasmFlag(decoder, false);
-        result =
-            CallBuiltinThroughJumptable(decoder, Builtin::kWasmFloat64ToString,
-                                        {args[0].op}, Operator::kEliminatable);
+        result = CallBuiltinThroughJumptable(
+            decoder, Builtin::kWasmFloat64ToString, {args[0].op},
+            OpEffects().CanAllocateWithoutIdentity(), Operator::kEliminatable);
         result = __ AnnotateWasmType(result, kWasmRefString);
         BuildModifyThreadInWasmFlag(decoder, true);
         decoder->detected_->Add(
@@ -1495,9 +1523,9 @@ class TurboshaftGraphBuildingInterface {
         break;
       case WKI::kIntToString:
         BuildModifyThreadInWasmFlag(decoder, false);
-        result = CallBuiltinThroughJumptable(decoder, Builtin::kWasmIntToString,
-                                             {args[0].op, args[1].op},
-                                             Operator::kNoDeopt);
+        result = CallBuiltinThroughJumptable(
+            decoder, Builtin::kWasmIntToString, {args[0].op, args[1].op},
+            OpEffects().CanAllocateWithoutIdentity(), Operator::kNoDeopt);
         result = __ AnnotateWasmType(result, kWasmRefString);
         BuildModifyThreadInWasmFlag(decoder, true);
         decoder->detected_->Add(
@@ -1514,7 +1542,7 @@ class TurboshaftGraphBuildingInterface {
           BuildModifyThreadInWasmFlag(decoder, false);
           V<Float64> not_null_res = CallBuiltinThroughJumptable(
               decoder, Builtin::kWasmStringToDouble, {args[0].op},
-              Operator::kEliminatable);
+              OpEffects().CanReadMemory(), Operator::kEliminatable);
           BuildModifyThreadInWasmFlag(decoder, true);
           GOTO(done, not_null_res);
 
@@ -1524,7 +1552,7 @@ class TurboshaftGraphBuildingInterface {
           BuildModifyThreadInWasmFlag(decoder, false);
           result = CallBuiltinThroughJumptable(
               decoder, Builtin::kWasmStringToDouble, {args[0].op},
-              Operator::kEliminatable);
+              OpEffects().CanReadMemory(), Operator::kEliminatable);
           BuildModifyThreadInWasmFlag(decoder, true);
         }
         decoder->detected_->Add(kFeature_stringref);
@@ -1538,9 +1566,9 @@ class TurboshaftGraphBuildingInterface {
         // If string is null, throw.
         if (args[0].type.is_nullable()) {
           IF (__ IsNull(string, wasm::kWasmStringRef)) {
-            CallBuiltinThroughJumptable(decoder,
-                                        Builtin::kThrowIndexOfCalledOnNull, {},
-                                        Operator::kNoWrite);
+            CallBuiltinThroughJumptable(
+                decoder, Builtin::kThrowIndexOfCalledOnNull, {},
+                OpEffects().CanChangeControlFlow(), Operator::kNoWrite);
             __ Unreachable();
           }
           END_IF
@@ -1583,9 +1611,9 @@ class TurboshaftGraphBuildingInterface {
         V<Tagged> string = args[0].op;
         if (args[0].type.is_nullable()) {
           IF (__ IsNull(string, wasm::kWasmStringRef)) {
-            CallBuiltinThroughJumptable(decoder,
-                                        Builtin::kThrowToLowerCaseCalledOnNull,
-                                        {}, Operator::kNoWrite);
+            CallBuiltinThroughJumptable(
+                decoder, Builtin::kThrowToLowerCaseCalledOnNull, {},
+                OpEffects().CanChangeControlFlow(), Operator::kNoWrite);
             __ Unreachable();
           }
           END_IF
@@ -1602,7 +1630,7 @@ class TurboshaftGraphBuildingInterface {
         // string. To enforce this, we inline only if a (successful)
         // `WebAssembly.String.cast` was performed before.
 #if V8_INTL_SUPPORT
-        if (!(IsExplicitStringCast(args[0]))) {
+        if (!IsExplicitStringCast(args[0])) {
           return false;
         }
         V<Tagged> string = args[0].op;
@@ -1774,6 +1802,14 @@ class TurboshaftGraphBuildingInterface {
         case_blocks.push_back(__ NewBlock());
       }
       TSBlock* merge = __ NewBlock();
+      // For the control flow between the case blocks, we don't use the usual
+      // NewBlockWithPhis / SetupControlFlowEdge / BindBlockAndGeneratePhis
+      // helpers, because we don't need all their functionality. Instead, we
+      // inline trimmed-down copies of them, doing only what we need, which is
+      // handling the mutable fields cached on the InstanceCache.
+      uint32_t cached_fields = instance_cache_.num_mutable_fields();
+      BlockPhis merge_phis(decoder->zone_, instance_cache_);
+      InstanceCache::Snapshot saved_cache = instance_cache_.SaveState();
       __ Goto(case_blocks[0]);
       for (size_t i = 0; i < feedback_cases.size(); i++) {
         __ Bind(case_blocks[i]);
@@ -1786,11 +1822,13 @@ class TurboshaftGraphBuildingInterface {
         V<Tagged> inlined_func_ref =
             __ LoadFixedArrayElement(internal_functions, inlined_index);
         TSBlock* inline_block = __ NewBlock();
-        __ Branch(
-            {__ TaggedEqual(func_ref.op, inlined_func_ref), BranchHint::kTrue},
-            inline_block, case_blocks[i + 1]);
+        bool is_last_case = (i == feedback_cases.size() - 1);
+        BranchHint hint = is_last_case ? BranchHint::kTrue : BranchHint::kNone;
+        __ Branch({__ TaggedEqual(func_ref.op, inlined_func_ref), hint},
+                  inline_block, case_blocks[i + 1]);
 
         __ Bind(inline_block);
+        instance_cache_.RestoreFromSnapshot(saved_cache);
         SmallZoneVector<Value, 4> direct_returns(return_count, decoder->zone_);
         if (v8_flags.trace_wasm_inlining) {
           PrintF(
@@ -1804,11 +1842,13 @@ class TurboshaftGraphBuildingInterface {
         for (size_t ret = 0; ret < direct_returns.size(); ret++) {
           case_returns[ret].push_back(direct_returns[ret].op);
         }
+        merge_phis.AddPhiInputs(instance_cache_);
         __ Goto(merge);
       }
 
       TSBlock* no_inline_block = case_blocks[case_blocks.size() - 1];
       __ Bind(no_inline_block);
+      instance_cache_.RestoreFromSnapshot(saved_cache);
       auto [target, ref] =
           BuildFunctionReferenceTargetAndRef(func_ref.op, func_ref.type);
       SmallZoneVector<Value, 4> ref_returns(return_count, decoder->zone_);
@@ -1816,12 +1856,18 @@ class TurboshaftGraphBuildingInterface {
       for (size_t ret = 0; ret < ref_returns.size(); ret++) {
         case_returns[ret].push_back(ref_returns[ret].op);
       }
+      merge_phis.AddPhiInputs(instance_cache_);
       __ Goto(merge);
 
       __ Bind(merge);
       for (size_t i = 0; i < case_returns.size(); i++) {
         returns[i].op = __ Phi(base::VectorOf(case_returns[i]),
                                RepresentationFor(sig->GetReturn(i)));
+      }
+      for (uint32_t i = 0; i < cached_fields; i++) {
+        OpIndex phi =
+            MaybePhi(merge_phis.phi_inputs(i), merge_phis.phi_type(i));
+        instance_cache_.set_mutable_field_value(i, phi);
       }
     } else {
       auto [target, ref] =
@@ -2081,9 +2127,9 @@ class TurboshaftGraphBuildingInterface {
 
     uint32_t encoded_size = WasmExceptionPackage::GetEncodedSize(imm.tag);
 
-    V<FixedArray> values_array =
-        CallBuiltinThroughJumptable(decoder, Builtin::kWasmAllocateFixedArray,
-                                    {__ IntPtrConstant(encoded_size)});
+    V<FixedArray> values_array = CallBuiltinThroughJumptable(
+        decoder, Builtin::kWasmAllocateFixedArray,
+        {__ IntPtrConstant(encoded_size)}, OpEffects().CanAllocate());
 
     uint32_t index = 0;
     const wasm::WasmTagSig* sig = imm.tag->sig;
@@ -2153,29 +2199,42 @@ class TurboshaftGraphBuildingInterface {
     auto tag = V<WasmTagObject>::Cast(
         __ LoadFixedArrayElement(instance_tags, imm.index));
 
-    CallBuiltinThroughJumptable(decoder, Builtin::kWasmThrow,
-                                {tag, values_array}, Operator::kNoProperties,
-                                CheckForException::kCatchInThisFrame);
+    CallBuiltinThroughJumptable(
+        decoder, Builtin::kWasmThrow, {tag, values_array},
+        OpEffects().CanChangeControlFlow().CanReadHeapMemory(),
+        Operator::kNoProperties, CheckForException::kCatchInThisFrame);
     __ Unreachable();
   }
 
   void Rethrow(FullDecoder* decoder, Control* block) {
-    CallBuiltinThroughJumptable(decoder, Builtin::kWasmRethrow,
-                                {block->exception}, Operator::kNoProperties,
-                                CheckForException::kCatchInThisFrame);
+    CallBuiltinThroughJumptable(
+        decoder, Builtin::kWasmRethrow, {block->exception},
+        OpEffects().CanChangeControlFlow(), Operator::kNoProperties,
+        CheckForException::kCatchInThisFrame);
     __ Unreachable();
   }
 
-  // TODO(14108): Optimize in case of unreachable catch block?
   void CatchException(FullDecoder* decoder, const TagIndexImmediate& imm,
                       Control* block, base::Vector<Value> values) {
+    // The catch block is unreachable if no possible throws in the try block
+    // exist. We only build a landing pad if some node in the try block can
+    // (possibly) throw. Otherwise the catch environments remain empty.
+    if (!block->false_or_loop_or_catch_block->HasPredecessors()) {
+      // TODO(14108): We should call
+      //   decoder->SetSucceedingCodeDynamicallyUnreachable();
+      // instead (same for Liftoff and Turbofan).
+      block->reachability = kSpecOnlyReachable;
+      return;
+    }
+
     BindBlockAndGeneratePhis(decoder, block->false_or_loop_or_catch_block,
                              nullptr, &block->exception);
     V<NativeContext> native_context = instance_cache_.native_context();
     V<WasmTagObject> caught_tag = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmGetOwnProperty,
         {block->exception, LOAD_IMMUTABLE_ROOT(wasm_exception_tag_symbol),
-         native_context});
+         native_context},
+        OpEffects().CanReadHeapMemory());
     V<FixedArray> instance_tags = LOAD_IMMUTABLE_INSTANCE_FIELD(
         instance_node(), TagsTable, MemoryRepresentation::TaggedPointer());
     auto expected_tag = V<WasmTagObject>::Cast(
@@ -2247,7 +2306,8 @@ class TurboshaftGraphBuildingInterface {
       // We just throw to the caller, no need to handle the exception in this
       // frame.
       CallBuiltinThroughJumptable(decoder, Builtin::kWasmRethrow,
-                                  {block->exception});
+                                  {block->exception},
+                                  OpEffects().CanChangeControlFlow());
       __ Unreachable();
     } else {
       DCHECK(decoder->control_at(depth)->is_try());
@@ -2261,6 +2321,15 @@ class TurboshaftGraphBuildingInterface {
   void CatchAll(FullDecoder* decoder, Control* block) {
     DCHECK(block->is_try_catchall() || block->is_try_catch());
     DCHECK_EQ(decoder->control_at(0), block);
+
+    // The catch block is unreachable if no possible throws in the try block
+    // exist. We only build a landing pad if some node in the try block can
+    // (possibly) throw. Otherwise the catch environments remain empty.
+    if (!block->false_or_loop_or_catch_block->HasPredecessors()) {
+      decoder->SetSucceedingCodeDynamicallyUnreachable();
+      return;
+    }
+
     BindBlockAndGeneratePhis(decoder, block->false_or_loop_or_catch_block,
                              nullptr, &block->exception);
   }
@@ -2269,6 +2338,14 @@ class TurboshaftGraphBuildingInterface {
 
   void CatchCase(FullDecoder* decoder, Control* block,
                  const CatchCase& catch_case, base::Vector<Value> values) {
+    // The catch block is unreachable if no possible throws in the try block
+    // exist. We only build a landing pad if some node in the try block can
+    // (possibly) throw. Otherwise the catch environments remain empty.
+    if (!block->false_or_loop_or_catch_block->HasPredecessors()) {
+      decoder->SetSucceedingCodeDynamicallyUnreachable();
+      return;
+    }
+
     // If this is the first catch case, {block->false_or_loop_or_catch_block} is
     // the block that was created on block entry, and is where all throwing
     // instructions in the try-table jump to if they throw.
@@ -2288,7 +2365,8 @@ class TurboshaftGraphBuildingInterface {
     V<WasmTagObject> caught_tag = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmGetOwnProperty,
         {block->exception, LOAD_IMMUTABLE_ROOT(wasm_exception_tag_symbol),
-         instance_cache_.native_context()});
+         instance_cache_.native_context()},
+        OpEffects().CanReadHeapMemory());
     V<FixedArray> instance_tags = LOAD_IMMUTABLE_INSTANCE_FIELD(
         instance_node(), TagsTable, MemoryRepresentation::TaggedPointer());
     auto expected_tag = V<WasmTagObject>::Cast(__ LoadFixedArrayElement(
@@ -2382,7 +2460,8 @@ class TurboshaftGraphBuildingInterface {
       result->op = CallBuiltinThroughJumptable(
           decoder, Builtin::kWasmI32AtomicWait,
           {__ Word32Constant(imm.memory->index), effective_offset, expected,
-           bigint_timeout});
+           bigint_timeout},
+          OpEffects().CanCallAnything());
       return;
     }
     DCHECK_EQ(opcode, kExprI64AtomicWait);
@@ -2390,7 +2469,8 @@ class TurboshaftGraphBuildingInterface {
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmI64AtomicWait,
         {__ Word32Constant(imm.memory->index), effective_offset,
-         bigint_expected, bigint_timeout});
+         bigint_expected, bigint_timeout},
+        OpEffects().CanCallAnything());
   }
 
   void AtomicOp(FullDecoder* decoder, WasmOpcode opcode, const Value args[],
@@ -2522,6 +2602,13 @@ class TurboshaftGraphBuildingInterface {
 
     AtomicOpInfo info = AtomicOpInfo::Get(opcode);
 
+#if defined(V8_TARGET_BIG_ENDIAN)
+    // TODO(14108): Implement for big endian.
+    if (info.op_type == kLoad || info.op_type == kStore) {
+      Bailout(decoder);
+    }
+#endif
+
     V<WordPtr> index;
     compiler::BoundsCheckResult bounds_check_result;
     std::tie(index, bounds_check_result) = CheckBoundsAndAlignment(
@@ -2646,7 +2733,8 @@ class TurboshaftGraphBuildingInterface {
                     ? Builtin::kWasmTableGetFuncRef
                     : Builtin::kWasmTableGet;
     result->op = CallBuiltinThroughJumptable(
-        decoder, stub, {__ IntPtrConstant(imm.index), index.op});
+        decoder, stub, {__ IntPtrConstant(imm.index), index.op},
+        OpEffects().CanReadMemory().CanWriteMemory().CanAllocate());
     result->op = AnnotateResultIfReference(result->op, element_type);
   }
 
@@ -2657,7 +2745,8 @@ class TurboshaftGraphBuildingInterface {
                     ? Builtin::kWasmTableSetFuncRef
                     : Builtin::kWasmTableSet;
     CallBuiltinThroughJumptable(
-        decoder, stub, {__ IntPtrConstant(imm.index), index.op, value.op});
+        decoder, stub, {__ IntPtrConstant(imm.index), index.op, value.op},
+        OpEffects().CanWriteMemory());
   }
 
   void TableInit(FullDecoder* decoder, const TableInitImmediate& imm,
@@ -2668,7 +2757,8 @@ class TurboshaftGraphBuildingInterface {
     CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmTableInit,
         {dst, src, size, __ NumberConstant(imm.table.index),
-         __ NumberConstant(imm.element_segment.index)});
+         __ NumberConstant(imm.element_segment.index)},
+        OpEffects().CanWriteMemory());
   }
 
   void TableCopy(FullDecoder* decoder, const TableCopyImmediate& imm,
@@ -2679,14 +2769,16 @@ class TurboshaftGraphBuildingInterface {
     CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmTableCopy,
         {dst, src, size, __ NumberConstant(imm.table_dst.index),
-         __ NumberConstant(imm.table_src.index)});
+         __ NumberConstant(imm.table_src.index)},
+        OpEffects().CanReadMemory().CanWriteMemory());
   }
 
   void TableGrow(FullDecoder* decoder, const IndexImmediate& imm,
                  const Value& value, const Value& delta, Value* result) {
     V<Smi> result_smi = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmTableGrow,
-        {__ NumberConstant(imm.index), delta.op, value.op});
+        {__ NumberConstant(imm.index), delta.op, value.op},
+        OpEffects().CanReadMemory().CanWriteMemory().CanAllocate());
     result->op = __ UntagSmi(result_smi);
   }
 
@@ -2694,7 +2786,8 @@ class TurboshaftGraphBuildingInterface {
                  const Value& start, const Value& value, const Value& count) {
     CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmTableFill,
-        {__ NumberConstant(imm.index), start.op, count.op, value.op});
+        {__ NumberConstant(imm.index), start.op, count.op, value.op},
+        OpEffects().CanWriteMemory());
   }
 
   void TableSize(FullDecoder* decoder, const IndexImmediate& imm,
@@ -2775,8 +2868,7 @@ class TurboshaftGraphBuildingInterface {
                 const ArrayIndexImmediate& imm, const Value& index,
                 bool is_signed, Value* result) {
     BoundsCheckArray(array_obj.op, index.op, array_obj.type);
-    result->op = __ ArrayGet(array_obj.op, index.op,
-                             imm.array_type->element_type(), is_signed);
+    result->op = __ ArrayGet(array_obj.op, index.op, imm.array_type, is_signed);
   }
 
   void ArraySet(FullDecoder* decoder, const Value& array_obj,
@@ -2849,7 +2941,8 @@ class TurboshaftGraphBuildingInterface {
       LoopLabel<Word32, Word32> loop_label(&asm_);
       GOTO(loop_label, src_index.op, dst_index.op);
       LOOP(loop_label, src_index_loop, dst_index_loop) {
-        OpIndex value = __ ArrayGet(src.op, src_index_loop, element_type, true);
+        OpIndex value =
+            __ ArrayGet(src.op, src_index_loop, src_imm.array_type, true);
         __ ArraySet(dst.op, dst_index_loop, value, element_type);
 
         V<Word32> condition = __ Uint32LessThan(src_index_loop, src_end_index);
@@ -2870,7 +2963,8 @@ class TurboshaftGraphBuildingInterface {
       LoopLabel<Word32, Word32> loop_label(&asm_);
       GOTO(loop_label, src_end_index, dst_end_index);
       LOOP(loop_label, src_index_loop, dst_index_loop) {
-        OpIndex value = __ ArrayGet(src.op, src_index_loop, element_type, true);
+        OpIndex value =
+            __ ArrayGet(src.op, src_index_loop, src_imm.array_type, true);
         __ ArraySet(dst.op, dst_index_loop, value, element_type);
 
         V<Word32> condition = __ Uint32LessThan(src_index.op, src_index_loop);
@@ -2940,7 +3034,8 @@ class TurboshaftGraphBuildingInterface {
         decoder, Builtin::kWasmArrayNewSegment,
         {__ Word32Constant(segment_imm.index), offset.op, length.op,
          __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)),
-         __ RttCanon(instance_cache_.managed_object_maps(), array_imm.index)});
+         __ RttCanon(instance_cache_.managed_object_maps(), array_imm.index)},
+        OpEffects().CanAllocate().CanReadHeapMemory());
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -2954,7 +3049,8 @@ class TurboshaftGraphBuildingInterface {
         decoder, Builtin::kWasmArrayInitSegment,
         {array_index.op, segment_offset.op, length.op,
          __ SmiConstant(Smi::FromInt(segment_imm.index)),
-         __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)), array.op});
+         __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)), array.op},
+        OpEffects().CanWriteHeapMemory().CanReadHeapMemory());
   }
 
   void RefI31(FullDecoder* decoder, const Value& input, Value* result) {
@@ -2976,6 +3072,7 @@ class TurboshaftGraphBuildingInterface {
           __ WordPtrShiftLeft(input_wordptr, kSmiShiftSize + kSmiTagSize + 1),
           1);
     }
+    result->op = __ AnnotateWasmType(result->op, kWasmI31Ref.AsNonNull());
   }
 
   void I31GetS(FullDecoder* decoder, const Value& input, Value* result) {
@@ -3107,6 +3204,7 @@ class TurboshaftGraphBuildingInterface {
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmStringNewWtf8,
         {offset.op, size.op, memory_smi, variant_smi},
+        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
         Operator::kNoDeopt | Operator::kNoThrow);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
@@ -3152,6 +3250,8 @@ class TurboshaftGraphBuildingInterface {
       call = CallBuiltinThroughJumptable(
           decoder, Builtin::kWasmStringFromDataSegment,
           {segment_length, start.op, end.op, index_smi, offset_smi},
+          // No "CanReadMemory" because data segments are immutable.
+          OpEffects().CanAllocateWithoutIdentity(),
           Operator::kNoDeopt | Operator::kNoThrow);
     } else {
       // Regular path if the shortcut wasn't taken.
@@ -3159,6 +3259,7 @@ class TurboshaftGraphBuildingInterface {
           decoder, Builtin::kWasmStringNewWtf8Array,
           {start.op, end.op, NullCheck(array),
            __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
+          OpEffects().CanAllocateWithoutIdentity().CanReadHeapMemory(),
           Operator::kNoDeopt | Operator::kNoThrow);
     }
     bool null_on_invalid = variant == unibrow::Utf8Variant::kUtf8NoTrap;
@@ -3178,6 +3279,7 @@ class TurboshaftGraphBuildingInterface {
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmStringNewWtf16,
         {__ Word32Constant(imm.index), offset.op, size.op},
+        OpEffects().CanAllocateWithoutIdentity().CanReadHeapMemory(),
         Operator::kNoDeopt | Operator::kNoThrow);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
@@ -3185,10 +3287,11 @@ class TurboshaftGraphBuildingInterface {
   void StringNewWtf16Array(FullDecoder* decoder, const Value& array,
                            const Value& start, const Value& end,
                            Value* result) {
-    result->op =
-        CallBuiltinThroughJumptable(decoder, Builtin::kWasmStringNewWtf16Array,
-                                    {NullCheck(array), start.op, end.op},
-                                    Operator::kNoDeopt | Operator::kNoThrow);
+    result->op = CallBuiltinThroughJumptable(
+        decoder, Builtin::kWasmStringNewWtf16Array,
+        {NullCheck(array), start.op, end.op},
+        OpEffects().CanAllocateWithoutIdentity().CanReadHeapMemory(),
+        Operator::kNoDeopt | Operator::kNoThrow);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -3196,6 +3299,7 @@ class TurboshaftGraphBuildingInterface {
                    Value* result) {
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmStringConst, {__ Word32Constant(imm.index)},
+        OpEffects().CanAllocateWithoutIdentity().CanReadHeapMemory(),
         Operator::kNoDeopt | Operator::kNoThrow);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
@@ -3216,13 +3320,20 @@ class TurboshaftGraphBuildingInterface {
         UNREACHABLE();
     }
     result->op = CallBuiltinThroughJumptable(decoder, builtin, {NullCheck(str)},
+                                             OpEffects().CanReadMemory(),
                                              Operator::kEliminatable);
+  }
+
+  V<Word32> LoadStringLength(V<Tagged> string) {
+    // TODO(jkummerow): Support immutable fields in {AccessBuilder}, and use
+    // AccessBuilder::ForStringLength here.
+    return __ Load(string, LoadOp::Kind::TaggedBase().Immutable(),
+                   MemoryRepresentation::Uint32(), String::kLengthOffset);
   }
 
   void StringMeasureWtf16(FullDecoder* decoder, const Value& str,
                           Value* result) {
-    result->op = __ Load(NullCheck(str), LoadOp::Kind::TaggedBase(),
-                         MemoryRepresentation::Uint32(), String::kLengthOffset);
+    result->op = LoadStringLength(NullCheck(str));
   }
 
   void StringEncodeWtf8(FullDecoder* decoder,
@@ -3233,6 +3344,7 @@ class TurboshaftGraphBuildingInterface {
         decoder, Builtin::kWasmStringEncodeWtf8,
         {NullCheck(str), offset.op, __ SmiConstant(Smi::FromInt(memory.index)),
          __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
+        OpEffects().CanWriteMemory().CanReadMemory(),
         Operator::kNoDeopt | Operator::kNoThrow);
   }
 
@@ -3244,6 +3356,7 @@ class TurboshaftGraphBuildingInterface {
         decoder, Builtin::kWasmStringEncodeWtf8Array,
         {NullCheck(str), NullCheck(array), start.op,
          __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
+        OpEffects().CanWriteHeapMemory().CanReadMemory(),
         Operator::kNoDeopt | Operator::kNoThrow);
   }
 
@@ -3253,6 +3366,7 @@ class TurboshaftGraphBuildingInterface {
         decoder, Builtin::kWasmStringEncodeWtf16,
         {NullCheck(str), offset.op,
          __ SmiConstant(Smi::FromInt(static_cast<int32_t>(imm.index)))},
+        OpEffects().CanWriteMemory().CanReadMemory(),
         Operator::kNoDeopt | Operator::kNoThrow);
   }
 
@@ -3262,6 +3376,7 @@ class TurboshaftGraphBuildingInterface {
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmStringEncodeWtf16Array,
         {NullCheck(str), NullCheck(array), start.op},
+        OpEffects().CanWriteHeapMemory().CanReadMemory(),
         Operator::kNoDeopt | Operator::kNoThrow);
   }
 
@@ -3271,6 +3386,7 @@ class TurboshaftGraphBuildingInterface {
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kStringAdd_CheckNone,
         {NullCheck(head), NullCheck(tail), native_context},
+        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
         Operator::kNoDeopt | Operator::kNoThrow);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
@@ -3287,8 +3403,10 @@ class TurboshaftGraphBuildingInterface {
       GOTO_IF(__ IsNull(b, b_type), done, __ Word32Constant(0));
     }
     // TODO(jkummerow): Call Builtin::kStringEqual directly.
-    GOTO(done, CallBuiltinThroughJumptable(decoder, Builtin::kWasmStringEqual,
-                                           {a, b}, Operator::kEliminatable));
+    GOTO(done, CallBuiltinThroughJumptable(
+                   decoder, Builtin::kWasmStringEqual, {a, b},
+                   OpEffects().CanReadMemory().CanAllocateWithoutIdentity(),
+                   Operator::kEliminatable));
     BIND(done, eq_result);
     return eq_result;
   }
@@ -3300,15 +3418,16 @@ class TurboshaftGraphBuildingInterface {
 
   void StringIsUSVSequence(FullDecoder* decoder, const Value& str,
                            Value* result) {
-    result->op =
-        CallBuiltinThroughJumptable(decoder, Builtin::kWasmStringIsUSVSequence,
-                                    {NullCheck(str)}, Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable(
+        decoder, Builtin::kWasmStringIsUSVSequence, {NullCheck(str)},
+        OpEffects().CanReadMemory(), Operator::kEliminatable);
   }
 
   void StringAsWtf8(FullDecoder* decoder, const Value& str, Value* result) {
-    result->op =
-        CallBuiltinThroughJumptable(decoder, Builtin::kWasmStringAsWtf8,
-                                    {NullCheck(str)}, Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable(
+        decoder, Builtin::kWasmStringAsWtf8, {NullCheck(str)},
+        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
+        Operator::kEliminatable);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -3317,7 +3436,8 @@ class TurboshaftGraphBuildingInterface {
                              Value* result) {
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmStringViewWtf8Advance,
-        {NullCheck(view), pos.op, bytes.op}, Operator::kEliminatable);
+        {NullCheck(view), pos.op, bytes.op}, OpEffects().CanReadMemory(),
+        Operator::kEliminatable);
   }
 
   void StringViewWtf8Encode(FullDecoder* decoder,
@@ -3331,6 +3451,7 @@ class TurboshaftGraphBuildingInterface {
         {addr.op, pos.op, bytes.op, NullCheck(view),
          __ SmiConstant(Smi::FromInt(memory.index)),
          __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
+        OpEffects().CanWriteMemory().CanReadMemory(),
         Operator::kNoDeopt | Operator::kNoThrow);
     next_pos->op = __ Projection(result, 0, RepresentationFor(next_pos->type));
     bytes_written->op =
@@ -3342,7 +3463,9 @@ class TurboshaftGraphBuildingInterface {
                            Value* result) {
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmStringViewWtf8Slice,
-        {NullCheck(view), start.op, end.op}, Operator::kEliminatable);
+        {NullCheck(view), start.op, end.op},
+        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
+        Operator::kEliminatable);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -3361,18 +3484,16 @@ class TurboshaftGraphBuildingInterface {
         __ Projection(prepare, 2, RegisterRepresentation::Word32());
 
     // Bounds check.
-    V<Word32> length = __ template LoadField<Word32>(
-        string, compiler::AccessBuilder::ForStringLength());
+    V<Word32> length = LoadStringLength(string);
     __ TrapIfNot(__ Uint32LessThan(offset, length), OpIndex::Invalid(),
                  TrapId::kTrapStringOffsetOutOfBounds);
 
     Label<> onebyte(&asm_);
-    // TODO(14108): The bailout label should be deferred.
     Label<> bailout(&asm_);
     Label<Word32> done(&asm_);
-    GOTO_IF(
-        __ Word32Equal(charwidth_shift, compiler::kCharWidthBailoutSentinel),
-        bailout);
+    GOTO_IF(UNLIKELY(__ Word32Equal(charwidth_shift,
+                                    compiler::kCharWidthBailoutSentinel)),
+            bailout);
     GOTO_IF(__ Word32Equal(charwidth_shift, 0), onebyte);
 
     // Two-byte.
@@ -3400,9 +3521,10 @@ class TurboshaftGraphBuildingInterface {
     GOTO(done, result_value);
 
     BIND(bailout);
-    GOTO(done, CallBuiltinThroughJumptable(
-                   decoder, Builtin::kWasmStringViewWtf16GetCodeUnit,
-                   {string, offset}, Operator::kPure));
+    GOTO(done,
+         CallBuiltinThroughJumptable(
+             decoder, Builtin::kWasmStringViewWtf16GetCodeUnit,
+             {string, offset}, OpEffects().CanReadMemory(), Operator::kPure));
 
     BIND(done, final_result);
     // Make sure the original string is kept alive as long as we're operating
@@ -3428,8 +3550,7 @@ class TurboshaftGraphBuildingInterface {
         __ Projection(prepare, 2, RegisterRepresentation::Word32());
 
     // Bounds check.
-    V<Word32> length = __ template LoadField<Word32>(
-        string, compiler::AccessBuilder::ForStringLength());
+    V<Word32> length = LoadStringLength(string);
     __ TrapIfNot(__ Uint32LessThan(offset, length), OpIndex::Invalid(),
                  TrapId::kTrapStringOffsetOutOfBounds);
 
@@ -3481,9 +3602,9 @@ class TurboshaftGraphBuildingInterface {
     GOTO(done, result);
 
     BIND(bailout);
-    GOTO(done,
-         CallBuiltinThroughJumptable(decoder, Builtin::kWasmStringCodePointAt,
-                                     {string, offset}, Operator::kPure));
+    GOTO(done, CallBuiltinThroughJumptable(
+                   decoder, Builtin::kWasmStringCodePointAt, {string, offset},
+                   OpEffects().CanReadMemory(), Operator::kPure));
 
     BIND(done, final_result);
     // Make sure the original string is kept alive as long as we're operating
@@ -3502,6 +3623,7 @@ class TurboshaftGraphBuildingInterface {
         decoder, Builtin::kWasmStringViewWtf16Encode,
         {offset.op, pos.op, codeunits.op, string,
          __ SmiConstant(Smi::FromInt(imm.index))},
+        OpEffects().CanReadMemory().CanWriteMemory(),
         Operator::kNoDeopt | Operator::kNoThrow);
   }
 
@@ -3511,6 +3633,7 @@ class TurboshaftGraphBuildingInterface {
     V<Tagged> string = NullCheck(view);
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmStringViewWtf16Slice, {string, start.op, end.op},
+        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
         Operator::kEliminatable);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
@@ -3518,16 +3641,18 @@ class TurboshaftGraphBuildingInterface {
   void StringAsIter(FullDecoder* decoder, const Value& str, Value* result) {
     V<Tagged> string = NullCheck(str);
     result->op = CallBuiltinThroughJumptable(
-        decoder, Builtin::kWasmStringAsIter, {string}, Operator::kEliminatable);
+        decoder, Builtin::kWasmStringAsIter, {string},
+        OpEffects().CanAllocate(), Operator::kEliminatable);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
   void StringViewIterNext(FullDecoder* decoder, const Value& view,
                           Value* result) {
     V<Tagged> string = NullCheck(view);
-    result->op =
-        CallBuiltinThroughJumptable(decoder, Builtin::kWasmStringViewIterNext,
-                                    {string}, Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable(
+        decoder, Builtin::kWasmStringViewIterNext, {string},
+        OpEffects().CanReadMemory().CanWriteHeapMemory(),
+        Operator::kEliminatable);
   }
 
   void StringViewIterAdvance(FullDecoder* decoder, const Value& view,
@@ -3535,6 +3660,7 @@ class TurboshaftGraphBuildingInterface {
     V<Tagged> string = NullCheck(view);
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmStringViewIterAdvance, {string, codepoints.op},
+        OpEffects().CanReadMemory().CanWriteHeapMemory(),
         Operator::kEliminatable);
   }
 
@@ -3543,6 +3669,7 @@ class TurboshaftGraphBuildingInterface {
     V<Tagged> string = NullCheck(view);
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmStringViewIterRewind, {string, codepoints.op},
+        OpEffects().CanReadMemory().CanWriteHeapMemory(),
         Operator::kEliminatable);
   }
 
@@ -3551,6 +3678,7 @@ class TurboshaftGraphBuildingInterface {
     V<Tagged> string = NullCheck(view);
     result->op = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmStringViewIterSlice, {string, codepoints.op},
+        OpEffects().CanAllocateWithoutIdentity().CanReadMemory(),
         Operator::kEliminatable);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
@@ -3561,14 +3689,15 @@ class TurboshaftGraphBuildingInterface {
     V<Tagged> rhs_val = NullCheck(rhs);
     result->op = __ UntagSmi(CallBuiltinThroughJumptable(
         decoder, Builtin::kStringCompare, {lhs_val, rhs_val},
+        OpEffects().CanReadMemory().CanAllocateWithoutIdentity(),
         Operator::kEliminatable));
   }
 
   void StringFromCodePoint(FullDecoder* decoder, const Value& code_point,
                            Value* result) {
-    result->op =
-        CallBuiltinThroughJumptable(decoder, Builtin::kWasmStringFromCodePoint,
-                                    {code_point.op}, Operator::kEliminatable);
+    result->op = CallBuiltinThroughJumptable(
+        decoder, Builtin::kWasmStringFromCodePoint, {code_point.op},
+        OpEffects().CanAllocateWithoutIdentity(), Operator::kEliminatable);
     result->op = __ AnnotateWasmType(result->op, result->type);
   }
 
@@ -3595,9 +3724,9 @@ class TurboshaftGraphBuildingInterface {
     GOTO(end_label, hash);
 
     BIND(runtime_label);
-    V<Word32> hash_runtime =
-        CallBuiltinThroughJumptable(decoder, Builtin::kWasmStringHash,
-                                    {string_val}, Operator::kEliminatable);
+    V<Word32> hash_runtime = CallBuiltinThroughJumptable(
+        decoder, Builtin::kWasmStringHash, {string_val},
+        OpEffects().CanReadMemory(), Operator::kEliminatable);
     GOTO(end_label, hash_runtime);
 
     BIND(end_label, hash_val);
@@ -3611,29 +3740,6 @@ class TurboshaftGraphBuildingInterface {
   bool did_bailout() { return did_bailout_; }
 
  private:
-  // Holds phi inputs for a specific block. These include SSA values as well as
-  // stack merge values.
-  struct BlockPhis {
-    // TODO(14108): Consider unifying the next three fields into a single
-    // vector of pairs.
-    size_t total_arity;
-    // Pointers into array of size `total_arity`. The first element corresponds
-    // to elements of the first phi etc.
-    SmallZoneVector<OpIndex, 2>* phi_inputs;
-    // Pointer into array of size `total_arity`.
-    ValueType* phi_types;
-    SmallZoneVector<OpIndex, 2> incoming_exception;
-
-    explicit BlockPhis(Zone* zone, size_t total_arity)
-        : total_arity(total_arity),
-          phi_inputs(zone->NewVector<SmallZoneVector<OpIndex, 2>>(
-                             total_arity, SmallZoneVector<OpIndex, 2>(zone))
-                         .data()),
-          phi_types(zone->AllocateArray<ValueType>(total_arity)),
-          incoming_exception(zone) {}
-    BlockPhis(Zone* zone) : BlockPhis(zone, 0) {}
-  };
-
   // The InstanceCache caches commonly used fields of the WasmInstanceObject.
   // We can extend the set of cached fields as needed.
   // This caching serves two purposes:
@@ -3689,6 +3795,23 @@ class TurboshaftGraphBuildingInterface {
           memory_start_index_ = num_mutable_fields_++;
         }
         mem_start_ = LoadMemStart();
+      }
+    }
+
+    using Snapshot = base::SmallVector<OpIndex, 2>;
+
+    Snapshot SaveState() {
+      Snapshot snapshot(num_mutable_fields_);
+      for (uint32_t i = 0; i < num_mutable_fields_; i++) {
+        snapshot[i] = mutable_field_value(i);
+      }
+      return snapshot;
+    }
+
+    void RestoreFromSnapshot(Snapshot& snapshot) {
+      DCHECK_EQ(snapshot.size(), num_mutable_fields_);
+      for (uint32_t i = 0; i < num_mutable_fields_; i++) {
+        set_mutable_field_value(i, snapshot[i]);
       }
     }
 
@@ -3792,6 +3915,223 @@ class TurboshaftGraphBuildingInterface {
 
   enum class CheckForException { kNo, kCatchInThisFrame, kCatchInParentFrame };
 
+  // Holds phi inputs for a specific block. These include SSA values, stack
+  // merge values, and cached fields from the instance..
+  // Conceptually, this is a two-dimensional, rectangular array of size
+  // `phi_count * inputs_per_phi`, since each phi has the same number of inputs,
+  // namely the number of incoming edges for this block.
+  class BlockPhis {
+   public:
+    // Ctor for regular blocks.
+    V8_INLINE BlockPhis(FullDecoder* decoder, Merge<Value>* merge,
+                        InstanceCache& instance_cache)
+        : incoming_exceptions_(decoder->zone()) {
+      // Allocate space and initialize the types of all phis.
+      uint32_t num_locals = decoder->num_locals();
+      uint32_t merge_arity = merge != nullptr ? merge->arity : 0;
+      uint32_t cached_fields = instance_cache.num_mutable_fields();
+
+      phi_count_ = num_locals + merge_arity + cached_fields;
+      phi_types_ = decoder->zone()->AllocateArray<ValueType>(phi_count_);
+
+      base::Vector<ValueType> locals = decoder->local_types();
+      std::uninitialized_copy(locals.begin(), locals.end(), phi_types_);
+      for (uint32_t i = 0; i < merge_arity; i++) {
+        new (&phi_types_[num_locals + i]) ValueType((*merge)[i].type);
+      }
+      for (uint32_t i = 0; i < cached_fields; i++) {
+        new (&phi_types_[num_locals + merge_arity + i])
+            ValueType(instance_cache.mutable_field_type(i));
+      }
+      AllocatePhiInputs(decoder->zone());
+    }
+
+    // Consider this "private"; it's next to the constructors (where it's
+    // called) for context.
+    void AllocatePhiInputs(Zone* zone) {
+      // Only reserve some space for the inputs to be added later.
+      phi_inputs_capacity_total_ = phi_count_ * input_capacity_per_phi_;
+      phi_inputs_ = zone->AllocateArray<OpIndex>(phi_inputs_capacity_total_);
+
+#ifdef DEBUG
+      constexpr uint32_t kNoInputs = 0;
+      input_count_per_phi_ = std::vector(phi_count_, kNoInputs);
+#endif
+    }
+
+    // Ctor for places of "compiler-internal" control flow where we only
+    // need to merge the InstanceCache, but no locals or stack. An example
+    // is CallRef inlining.
+    BlockPhis(Zone* zone, InstanceCache& instance_cache)
+        : phi_count_(instance_cache.num_mutable_fields()),
+          incoming_exceptions_(zone) {
+      phi_types_ = zone->AllocateArray<ValueType>(phi_count_);
+      for (uint32_t i = 0; i < phi_count_; i++) {
+        new (&phi_types_[i]) ValueType(instance_cache.mutable_field_type(i));
+      }
+      AllocatePhiInputs(zone);
+    }
+    void AddPhiInputs(InstanceCache& instance_cache) {
+      DCHECK_EQ(phi_count_, instance_cache.num_mutable_fields());
+      for (uint32_t i = 0; i < phi_count_; i++) {
+        AddInputForPhi(i, instance_cache.mutable_field_value(i));
+      }
+    }
+
+    // Default ctor and later initialization for function returns.
+    explicit BlockPhis(Zone* zone) : incoming_exceptions_(zone) {}
+    void InitReturnPhis(base::iterator_range<const ValueType*> return_types,
+                        InstanceCache& instance_cache) {
+      // For `return_phis_`, nobody should have inserted into `this` before
+      // calling `InitReturnPhis`.
+      DCHECK_EQ(phi_count_, 0);
+      DCHECK_EQ(inputs_per_phi_, 0);
+
+      uint32_t return_count = static_cast<uint32_t>(return_types.size());
+      phi_count_ = return_count + instance_cache.num_mutable_fields();
+      phi_types_ = zone()->AllocateArray<ValueType>(phi_count_);
+
+      std::uninitialized_copy(return_types.begin(), return_types.end(),
+                              phi_types_);
+      for (uint32_t i = 0; i < instance_cache.num_mutable_fields(); i++) {
+        phi_types_[return_count + i] = instance_cache.mutable_field_type(i);
+      }
+      AllocatePhiInputs(zone());
+    }
+
+    void AddInputForPhi(size_t phi_i, OpIndex input) {
+      if (V8_UNLIKELY(phi_inputs_total_ >= phi_inputs_capacity_total_)) {
+        GrowInputsVector();
+      }
+
+#ifdef DEBUG
+      // We rely on adding inputs in the order of phis, i.e.,
+      // `AddInputForPhi(0, ...); AddInputForPhi(1, ...); ...`.
+      size_t phi_inputs_start = phi_i * input_capacity_per_phi_;
+      size_t phi_input_offset_from_start = inputs_per_phi_;
+      CHECK_EQ(input_count_per_phi_[phi_i]++, phi_input_offset_from_start);
+      size_t phi_input_offset = phi_inputs_start + phi_input_offset_from_start;
+      CHECK_EQ(next_phi_input_add_offset_, phi_input_offset);
+#endif
+      new (&phi_inputs_[next_phi_input_add_offset_]) OpIndex(input);
+
+      phi_inputs_total_++;
+      next_phi_input_add_offset_ += input_capacity_per_phi_;
+      if (next_phi_input_add_offset_ >= phi_inputs_capacity_total_) {
+        // We have finished adding the last input for all phis.
+        inputs_per_phi_++;
+        next_phi_input_add_offset_ = inputs_per_phi_;
+#ifdef DEBUG
+        EnsureAllPhisHaveSameInputCount();
+#endif
+      }
+    }
+
+    uint32_t phi_count() const { return phi_count_; }
+
+    ValueType phi_type(size_t phi_i) const { return phi_types_[phi_i]; }
+    base::Vector<const OpIndex> phi_inputs(size_t phi_i) const {
+#ifdef DEBUG
+      EnsureAllPhisHaveSameInputCount();
+#endif
+      size_t phi_inputs_start = phi_i * input_capacity_per_phi_;
+      return base::VectorOf(&phi_inputs_[phi_inputs_start], inputs_per_phi_);
+    }
+
+    void AddIncomingException(OpIndex exception) {
+      incoming_exceptions_.push_back(exception);
+    }
+
+    base::Vector<const OpIndex> incoming_exceptions() const {
+      return base::VectorOf(incoming_exceptions_);
+    }
+
+   private:
+    // Invariants:
+    // The number of phis for a given block (e.g., locals, merged stack values,
+    // and cached instance fields) is known when constructing the `BlockPhis`
+    // and doesn't grow afterwards.
+    // The number of _inputs_ for each phi is however _not_ yet known when
+    // constructing this, but grows over time as new incoming edges for a given
+    // block are created.
+    // After such an edge is created, each phi has the same number of inputs.
+    // When eventually creating a phi, we also need all inputs layed out
+    // contiguously.
+    // Due to those requirements, we write our own little container, see below.
+
+    // First the backing storage:
+    // Of size `phi_count_`, one type per phi.
+    ValueType* phi_types_ = nullptr;
+    // Of size `phi_inputs_capacity_total_ == phi_count_ *
+    // input_capacity_per_phi_`, of which `phi_inputs_total_ == phi_count_ *
+    // inputs_per_phi_` are set/initialized. All inputs for a given phi are
+    // stored contiguously, but between them are uninitialized elements for
+    // adding new inputs without reallocating.
+    OpIndex* phi_inputs_ = nullptr;
+
+    // Stored explicitly to save multiplications in the hot `AddInputForPhi()`.
+    // Also pulled up to be in the same cache-line as `phi_inputs_`.
+    uint32_t phi_inputs_capacity_total_ = 0;  // Updated with `phi_inputs_`.
+    uint32_t phi_inputs_total_ = 0;
+    uint32_t next_phi_input_add_offset_ = 0;
+
+    // The dimensions.
+    uint32_t phi_count_ = 0;
+    uint32_t inputs_per_phi_ = 0;
+    static constexpr uint32_t kInitialInputCapacityPerPhi = 2;
+    uint32_t input_capacity_per_phi_ = kInitialInputCapacityPerPhi;
+
+#ifdef DEBUG
+    std::vector<uint32_t> input_count_per_phi_;
+    void EnsureAllPhisHaveSameInputCount() const {
+      CHECK_EQ(phi_inputs_total_, phi_count() * inputs_per_phi_);
+      CHECK_EQ(phi_count(), input_count_per_phi_.size());
+      CHECK(std::all_of(input_count_per_phi_.begin(),
+                        input_count_per_phi_.end(), [=](uint32_t input_count) {
+                          return input_count == inputs_per_phi_;
+                        }));
+    }
+#endif
+
+    // The number of `incoming_exceptions` is also not known when constructing
+    // the block, but at least it is only one-dimensional, so we can use a
+    // simple `ZoneVector`.
+    ZoneVector<OpIndex> incoming_exceptions_;
+
+    Zone* zone() { return incoming_exceptions_.zone(); }
+
+    V8_NOINLINE V8_PRESERVE_MOST void GrowInputsVector() {
+      // We should have always initialized some storage, see
+      // `kInititalInputCapacityPerPhi`.
+      DCHECK_NOT_NULL(phi_inputs_);
+      DCHECK_NE(phi_inputs_capacity_total_, 0);
+
+      OpIndex* old_phi_inputs = phi_inputs_;
+      uint32_t old_input_capacity_per_phi = input_capacity_per_phi_;
+      uint32_t old_phi_inputs_capacity_total = phi_inputs_capacity_total_;
+
+      input_capacity_per_phi_ *= 2;
+      phi_inputs_capacity_total_ *= 2;
+      phi_inputs_ = zone()->AllocateArray<OpIndex>(phi_inputs_capacity_total_);
+
+      // This is essentially a strided copy, where we expand the storage by
+      // "inserting" unitialized elements in between contiguous stretches of
+      // inputs belonging to the same phi.
+      for (size_t phi_i = 0; phi_i < phi_count(); ++phi_i) {
+#ifdef DEBUG
+        EnsureAllPhisHaveSameInputCount();
+#endif
+        const OpIndex* old_begin =
+            &old_phi_inputs[phi_i * old_input_capacity_per_phi];
+        const OpIndex* old_end = old_begin + inputs_per_phi_;
+        OpIndex* begin = &phi_inputs_[phi_i * input_capacity_per_phi_];
+        std::uninitialized_copy(old_begin, old_end, begin);
+      }
+
+      zone()->DeleteArray(old_phi_inputs, old_phi_inputs_capacity_total);
+    }
+  };
+
   void Bailout(FullDecoder* decoder) {
     decoder->errorf("Unsupported Turboshaft operation: %s",
                     decoder->SafeOpcodeNameAt(decoder->pc()));
@@ -3813,21 +4153,7 @@ class TurboshaftGraphBuildingInterface {
   // for that merge.
   TSBlock* NewBlockWithPhis(FullDecoder* decoder, Merge<Value>* merge) {
     TSBlock* block = __ NewBlock();
-    uint32_t merge_arity = merge != nullptr ? merge->arity : 0;
-    uint32_t cached_fields = instance_cache_.num_mutable_fields();
-    BlockPhis block_phis(decoder->zone_,
-                         decoder->num_locals() + merge_arity + cached_fields);
-    for (uint32_t i = 0; i < decoder->num_locals(); i++) {
-      block_phis.phi_types[i] = decoder->local_type(i);
-    }
-    for (uint32_t i = 0; i < merge_arity; i++) {
-      block_phis.phi_types[decoder->num_locals() + i] = (*merge)[i].type;
-    }
-    for (uint32_t i = 0; i < cached_fields; i++) {
-      block_phis.phi_types[decoder->num_locals() + merge_arity + i] =
-          instance_cache_.mutable_field_type(i);
-    }
-    block_phis_.emplace(block, std::move(block_phis));
+    block_phis_.emplace(block, BlockPhis(decoder, merge, instance_cache_));
     return block;
   }
 
@@ -3842,10 +4168,11 @@ class TurboshaftGraphBuildingInterface {
     // It is guaranteed that this element exists.
     BlockPhis& phis_for_block = block_phis_.find(block)->second;
     uint32_t cached_fields = instance_cache_.num_mutable_fields();
-    uint32_t merge_arity = static_cast<uint32_t>(phis_for_block.total_arity) -
+    uint32_t merge_arity = static_cast<uint32_t>(phis_for_block.phi_count()) -
                            decoder->num_locals() - cached_fields;
+
     for (size_t i = 0; i < ssa_env_.size(); i++) {
-      phis_for_block.phi_inputs[i].emplace_back(ssa_env_[i]);
+      phis_for_block.AddInputForPhi(i, ssa_env_[i]);
     }
     // We never drop values from an explicit merge.
     DCHECK_IMPLIES(stack_values != nullptr, drop_values == 0);
@@ -3855,19 +4182,19 @@ class TurboshaftGraphBuildingInterface {
                             : decoder->stack_value(merge_arity + drop_values);
     for (size_t i = 0; i < merge_arity; i++) {
       DCHECK(stack_base[i].op.valid());
-      phis_for_block.phi_inputs[decoder->num_locals() + i].emplace_back(
-          stack_base[i].op);
+      phis_for_block.AddInputForPhi(decoder->num_locals() + i,
+                                    stack_base[i].op);
     }
     for (uint32_t i = 0; i < cached_fields; i++) {
-      phis_for_block.phi_inputs[decoder->num_locals() + merge_arity + i]
-          .emplace_back(instance_cache_.mutable_field_value(i));
+      phis_for_block.AddInputForPhi(decoder->num_locals() + merge_arity + i,
+                                    instance_cache_.mutable_field_value(i));
     }
     if (exception.valid()) {
-      phis_for_block.incoming_exception.push_back(exception);
+      phis_for_block.AddIncomingException(exception);
     }
   }
 
-  OpIndex MaybePhi(base::Vector<OpIndex> elements, ValueType type) {
+  OpIndex MaybePhi(base::Vector<const OpIndex> elements, ValueType type) {
     if (elements.empty()) return OpIndex::Invalid();
     for (size_t i = 1; i < elements.size(); i++) {
       if (elements[i] != elements[0]) {
@@ -3884,32 +4211,35 @@ class TurboshaftGraphBuildingInterface {
                                 Merge<Value>* merge,
                                 OpIndex* exception = nullptr) {
     __ Bind(tsblock);
-    BlockPhis& block_phis = block_phis_.at(tsblock);
-    for (uint32_t i = 0; i < decoder->num_locals(); i++) {
-      ssa_env_[i] = MaybePhi(base::VectorOf(block_phis.phi_inputs[i]),
-                             block_phis.phi_types[i]);
-    }
+    auto block_phis_it = block_phis_.find(tsblock);
+    DCHECK_NE(block_phis_it, block_phis_.end());
+    BlockPhis& block_phis = block_phis_it->second;
+
     uint32_t merge_arity = merge != nullptr ? merge->arity : 0;
     uint32_t cached_fields = instance_cache_.num_mutable_fields();
     DCHECK_EQ(decoder->num_locals() + merge_arity + cached_fields,
-              block_phis.total_arity);
+              block_phis.phi_count());
+
+    for (uint32_t i = 0; i < decoder->num_locals(); i++) {
+      ssa_env_[i] = MaybePhi(block_phis.phi_inputs(i), block_phis.phi_type(i));
+    }
     for (uint32_t i = 0; i < merge_arity; i++) {
-      (*merge)[i].op = MaybePhi(
-          base::VectorOf(block_phis.phi_inputs[decoder->num_locals() + i]),
-          block_phis.phi_types[decoder->num_locals() + i]);
+      uint32_t phi_index = decoder->num_locals() + i;
+      (*merge)[i].op = MaybePhi(block_phis.phi_inputs(phi_index),
+                                block_phis.phi_type(phi_index));
     }
     for (uint32_t i = 0; i < cached_fields; i++) {
       uint32_t phi_index = decoder->num_locals() + merge_arity + i;
       instance_cache_.set_mutable_field_value(
-          i, MaybePhi(base::VectorOf(block_phis.phi_inputs[phi_index]),
-                      block_phis.phi_types[phi_index]));
+          i, MaybePhi(block_phis.phi_inputs(phi_index),
+                      block_phis.phi_type(phi_index)));
     }
-    DCHECK_IMPLIES(exception == nullptr, block_phis.incoming_exception.empty());
+    DCHECK_IMPLIES(exception == nullptr,
+                   block_phis.incoming_exceptions().empty());
     if (exception != nullptr && !exception->valid()) {
-      *exception = MaybePhi(base::VectorOf(block_phis.incoming_exception),
-                            kWasmExternRef);
+      *exception = MaybePhi(block_phis.incoming_exceptions(), kWasmExternRef);
     }
-    block_phis_.erase(tsblock);
+    block_phis_.erase(block_phis_it);
   }
 
   OpIndex DefaultValue(ValueType type) {
@@ -5498,16 +5828,19 @@ class TurboshaftGraphBuildingInterface {
     // probably also cache that somehow.
     // TODO(manoskouk): Figure out how to improve the situation.
     IF (UNLIKELY(__ WordPtrEqual(target, 0))) {
-      V<Code> wrapper_code = __ Load(func_ref, LoadOp::Kind::TaggedBase(),
-                                     MemoryRepresentation::TaggedPointer(),
-                                     WasmInternalFunction::kCodeOffset);
 #ifdef V8_ENABLE_SANDBOX
+      // In this case we can use a shortcut: the code pointer table (CPT) entry
+      // through which we reference the Code object also directly contains the
+      // entrypoint, so we don't have to load it from the Code object.
       V<Word32> call_target_handle = __ Load(
-          wrapper_code, LoadOp::Kind::TaggedBase(),
-          MemoryRepresentation::Uint32(), Code::kSelfIndirectPointerOffset);
+          func_ref, LoadOp::Kind::TaggedBase(), MemoryRepresentation::Uint32(),
+          WasmInternalFunction::kCodeOffset);
       V<WordPtr> call_target =
           BuildDecodeExternalCodePointer(call_target_handle);
 #else
+      V<Code> wrapper_code = __ Load(func_ref, LoadOp::Kind::TaggedBase(),
+                                     MemoryRepresentation::TaggedPointer(),
+                                     WasmInternalFunction::kCodeOffset);
       V<WordPtr> call_target = __ Load(wrapper_code, LoadOp::Kind::TaggedBase(),
                                        MemoryRepresentation::PointerSized(),
                                        Code::kInstructionStartOffset);
@@ -5545,9 +5878,9 @@ class TurboshaftGraphBuildingInterface {
       arg_indices[i + 1] = args[i].op;
     }
 
-    OpIndex call =
-        CallAndMaybeCatchException(decoder, callee, base::VectorOf(arg_indices),
-                                   descriptor, check_for_exception);
+    OpIndex call = CallAndMaybeCatchException(
+        decoder, callee, base::VectorOf(arg_indices), descriptor,
+        check_for_exception, OpEffects().CanCallAnything());
 
     if (sig->return_count() == 1) {
       returns[0].op = AnnotateResultIfReference(call, sig->GetReturn(0));
@@ -5583,14 +5916,20 @@ class TurboshaftGraphBuildingInterface {
       // and return the return values to the caller.
       // TODO(14108): This can remain a tail call if the inlined call is also a
       // tail call.
-      SmallZoneVector<Value, 16> returns(sig->return_count(), decoder->zone_);
+      size_t return_count = sig->return_count();
+      SmallZoneVector<Value, 16> returns(return_count, decoder->zone_);
       // Since an exception in a tail call cannot be caught in this frame, we
       // should only catch exceptions in the generated call if this is a
       // recursively inlined function, and the parent frame provides a handler.
       BuildWasmCall(decoder, sig, callee, ref, args, returns.data(),
                     CheckForException::kCatchInParentFrame);
-      for (size_t i = 0; i < sig->return_count(); i++) {
-        return_phis_.phi_inputs[i].push_back(returns[i].op);
+      for (size_t i = 0; i < return_count; i++) {
+        return_phis_.AddInputForPhi(i, returns[i].op);
+      }
+      uint32_t cached_values = instance_cache_.num_mutable_fields();
+      for (uint32_t i = 0; i < cached_values; i++) {
+        return_phis_.AddInputForPhi(return_count + i,
+                                    instance_cache_.mutable_field_value(i));
       }
       __ Goto(return_block_);
     }
@@ -5598,6 +5937,7 @@ class TurboshaftGraphBuildingInterface {
 
   OpIndex CallBuiltinThroughJumptable(
       FullDecoder* decoder, Builtin builtin, base::Vector<const OpIndex> args,
+      OpEffects effects,
       Operator::Properties properties = Operator::kNoProperties,
       CheckForException check_for_exception = CheckForException::kNo) {
     DCHECK_NE(check_for_exception, CheckForException::kCatchInParentFrame);
@@ -5615,16 +5955,18 @@ class TurboshaftGraphBuildingInterface {
         call_descriptor, compiler::CanThrow::kYes, __ graph_zone());
     V<WordPtr> call_target = __ RelocatableWasmBuiltinCallTarget(builtin);
     return CallAndMaybeCatchException(decoder, call_target, args,
-                                      ts_call_descriptor, check_for_exception);
+                                      ts_call_descriptor, check_for_exception,
+                                      effects);
   }
 
   OpIndex CallBuiltinThroughJumptable(
       FullDecoder* decoder, Builtin builtin,
-      std::initializer_list<OpIndex> args,
+      std::initializer_list<OpIndex> args, OpEffects effects,
       Operator::Properties properties = Operator::kNoProperties,
       CheckForException check_for_exception = CheckForException::kNo) {
     return CallBuiltinThroughJumptable(decoder, builtin, base::VectorOf(args),
-                                       properties, check_for_exception);
+                                       effects, properties,
+                                       check_for_exception);
   }
 
   void MaybeSetPositionToParent(OpIndex call,
@@ -5643,15 +5985,17 @@ class TurboshaftGraphBuildingInterface {
   OpIndex CallAndMaybeCatchException(FullDecoder* decoder, V<WordPtr> callee,
                                      base::Vector<const OpIndex> args,
                                      const TSCallDescriptor* descriptor,
-                                     CheckForException check_for_exception) {
+                                     CheckForException check_for_exception,
+                                     OpEffects effects) {
     if (check_for_exception == CheckForException::kNo) {
-      return __ Call(callee, OpIndex::Invalid(), args, descriptor);
+      return __ Call(callee, OpIndex::Invalid(), args, descriptor, effects);
     }
     bool handled_in_this_frame =
         decoder->current_catch() != -1 &&
         check_for_exception == CheckForException::kCatchInThisFrame;
     if (!handled_in_this_frame && mode_ != kInlinedWithCatch) {
-      OpIndex call = __ Call(callee, OpIndex::Invalid(), args, descriptor);
+      OpIndex call =
+          __ Call(callee, OpIndex::Invalid(), args, descriptor, effects);
       MaybeSetPositionToParent(call, check_for_exception);
       return call;
     }
@@ -5671,17 +6015,27 @@ class TurboshaftGraphBuildingInterface {
     {
       Assembler::CatchScope scope(asm_, exception_block);
 
-      call = __ Call(callee, OpIndex::Invalid(), args, descriptor);
+      call = __ Call(callee, OpIndex::Invalid(), args, descriptor, effects);
       __ Goto(success_block);
     }
 
     __ Bind(exception_block);
     OpIndex exception = __ CatchBlockBegin();
     if (handled_in_this_frame) {
+      // The exceptional operation could have modified memory size; we need
+      // to reload the memory context into the exceptional control path.
+      // Saving and restoring the InstanceCache's state makes sure that once
+      // we get back to handling the success path, the cache correctly
+      // reflects the values available on that path.
+      InstanceCache::Snapshot saved = instance_cache_.SaveState();
+      instance_cache_.ReloadCachedMemory();
       SetupControlFlowEdge(decoder, catch_block, 0, exception);
+      instance_cache_.RestoreFromSnapshot(saved);
     } else {
       DCHECK_EQ(mode_, kInlinedWithCatch);
-      if (exception.valid()) return_exception_phis_.push_back(exception);
+      if (exception.valid()) return_phis_.AddIncomingException(exception);
+      // Reloading the InstanceCache will happen when {return_exception_phis_}
+      // are retrieved.
     }
     __ Goto(catch_block);
 
@@ -5692,6 +6046,8 @@ class TurboshaftGraphBuildingInterface {
     return call;
   }
 
+  // TODO(14108): Annotate runtime functions as not having side effects
+  // where appropriate.
   OpIndex CallRuntime(FullDecoder* decoder, Runtime::FunctionId f,
                       std::initializer_list<const OpIndex> args) {
     const Runtime::Function* fun = Runtime::FunctionForId(f);
@@ -5719,6 +6075,8 @@ class TurboshaftGraphBuildingInterface {
                    ts_call_descriptor);
   }
 
+  // TODO(14108): Annotate C functions as not having side effects where
+  // appropriate.
   OpIndex CallC(const MachineSignature* sig, ExternalReference ref,
                 std::initializer_list<OpIndex> args) {
     DCHECK_LE(sig->return_count(), 1);
@@ -5876,7 +6234,8 @@ class TurboshaftGraphBuildingInterface {
     V<FixedArray> exception_values_array = CallBuiltinThroughJumptable(
         decoder, Builtin::kWasmGetOwnProperty,
         {exception, LOAD_IMMUTABLE_ROOT(wasm_exception_values_symbol),
-         instance_cache_.native_context()});
+         instance_cache_.native_context()},
+        OpEffects().CanReadHeapMemory());
 
     int index = 0;
     for (Value& value : values) {
@@ -5941,6 +6300,7 @@ class TurboshaftGraphBuildingInterface {
 
   void ThrowRef(FullDecoder* decoder, OpIndex exn) {
     CallBuiltinThroughJumptable(decoder, Builtin::kWasmRethrow, {exn},
+                                OpEffects().CanChangeControlFlow(),
                                 Operator::kNoProperties,
                                 CheckForException::kCatchInThisFrame);
     __ Unreachable();
@@ -6192,6 +6552,18 @@ class TurboshaftGraphBuildingInterface {
                       const FunctionSig* sig, uint32_t feedback_case,
                       const Value args[], Value returns[]) {
     const WasmFunction& inlinee = decoder->module_->functions[func_index];
+    DCHECK_EQ(inlinee.sig->return_count(), sig->return_count());
+    DCHECK_EQ(inlinee.sig->parameter_count(), sig->parameter_count());
+#ifdef DEBUG
+    for (size_t i = 0; i < sig->return_count(); ++i) {
+      DCHECK(IsSubtypeOf(inlinee.sig->GetReturn(i), sig->GetReturn(i),
+                         decoder->module_));
+    }
+    for (size_t i = 0; i < sig->parameter_count(); ++i) {
+      DCHECK(IsSubtypeOf(sig->GetParam(i), inlinee.sig->GetParam(i),
+                         decoder->module_));
+    }
+#endif
 
     SmallZoneVector<OpIndex, 16> inlinee_args(
         inlinee.sig->parameter_count() + 1, decoder->zone_);
@@ -6239,8 +6611,8 @@ class TurboshaftGraphBuildingInterface {
                     TurboshaftGraphBuildingInterface>
         inlinee_decoder(decoder->zone_, decoder->module_, decoder->enabled_,
                         decoder->detected_, inlinee_body, decoder->zone_, asm_,
-                        assumptions_, inlining_positions_, func_index,
-                        wire_bytes_, base::VectorOf(inlinee_args),
+                        instance_cache_, assumptions_, inlining_positions_,
+                        func_index, wire_bytes_, base::VectorOf(inlinee_args),
                         callee_return_block, callee_catch_block);
     size_t inlining_id = inlining_positions_->size();
     SourcePosition call_position = SourcePosition(
@@ -6267,16 +6639,18 @@ class TurboshaftGraphBuildingInterface {
     DCHECK_IMPLIES(!inlinee_decoder.ok(),
                    inlinee_decoder.interface().did_bailout());
 
+    base::Vector<const OpIndex> inlinee_return_exception_phis =
+        inlinee_decoder.interface().return_phis().incoming_exceptions();
     DCHECK_IMPLIES(inlinee_mode == kInlinedUnhandled,
-                   inlinee_decoder.interface().return_exception_phis().empty());
+
+                   inlinee_return_exception_phis.empty());
 
     if (inlinee_mode == kInlinedWithCatch &&
-        !inlinee_decoder.interface().return_exception_phis().empty()) {
+        !inlinee_return_exception_phis.empty()) {
       // We need to handle exceptions in the inlined call.
       __ Bind(callee_catch_block);
-      OpIndex exception = MaybePhi(
-          base::VectorOf(inlinee_decoder.interface().return_exception_phis()),
-          kWasmExternRef);
+      OpIndex exception =
+          MaybePhi(inlinee_return_exception_phis, kWasmExternRef);
       bool handled_in_this_frame = decoder->current_catch() != -1;
       TSBlock* catch_block;
       if (handled_in_this_frame) {
@@ -6288,18 +6662,35 @@ class TurboshaftGraphBuildingInterface {
         catch_block = return_catch_block_;
       }
       if (handled_in_this_frame) {
+        // The exceptional operation could have modified memory size; we need
+        // to reload the memory context into the exceptional control path.
+        // Saving and restoring the InstanceCache's state makes sure that once
+        // we get back to handling the success path, the cache correctly
+        // reflects the values available on that path.
+        InstanceCache::Snapshot saved = instance_cache_.SaveState();
+        instance_cache_.ReloadCachedMemory();
         SetupControlFlowEdge(decoder, catch_block, 0, exception);
+        instance_cache_.RestoreFromSnapshot(saved);
       } else {
-        if (exception.valid()) return_exception_phis_.emplace_back(exception);
+        if (exception.valid()) return_phis_.AddIncomingException(exception);
+        // Reloading the InstanceCache will happen when {return_exception_phis_}
+        // are retrieved.
       }
       __ Goto(catch_block);
     }
 
     __ Bind(callee_return_block);
     BlockPhis& return_phis = inlinee_decoder.interface().return_phis();
-    for (size_t i = 0; i < inlinee.sig->return_count(); i++) {
-      returns[i].op = MaybePhi(base::VectorOf(return_phis.phi_inputs[i]),
-                               return_phis.phi_types[i]);
+    size_t return_count = inlinee.sig->return_count();
+    for (size_t i = 0; i < return_count; i++) {
+      returns[i].op =
+          MaybePhi(return_phis.phi_inputs(i), return_phis.phi_type(i));
+    }
+    uint32_t cached_values = instance_cache_.num_mutable_fields();
+    for (uint32_t i = 0; i < cached_values; i++) {
+      OpIndex phi = MaybePhi(return_phis.phi_inputs(i + return_count),
+                             instance_cache_.mutable_field_type(i));
+      instance_cache_.set_mutable_field_value(i, phi);
     }
 
     if (!v8_flags.liftoff) {
@@ -6403,9 +6794,6 @@ class TurboshaftGraphBuildingInterface {
   }
 
   BlockPhis& return_phis() { return return_phis_; }
-  ZoneVector<OpIndex>& return_exception_phis() {
-    return return_exception_phis_;
-  }
   void set_inlining_id(uint8_t inlining_id) {
     DCHECK_NE(inlining_id, kNoInliningId);
     inlining_id_ = inlining_id;
@@ -6421,13 +6809,16 @@ class TurboshaftGraphBuildingInterface {
   V<WasmInstanceObject> instance_node() { return instance_cache_.instance(); }
 
   Mode mode_;
-  std::unordered_map<TSBlock*, BlockPhis> block_phis_;
+  ZoneAbslFlatHashMap<TSBlock*, BlockPhis> block_phis_;
   Assembler& asm_;
-  InstanceCache instance_cache_{asm_};
+  // Only used for "top-level" instantiations, not for inlining.
+  std::unique_ptr<InstanceCache> owned_instance_cache_;
+  // The instance cache to use (may be owned or passed in).
+  InstanceCache& instance_cache_;
   AssumptionsJournal* assumptions_;
   ZoneVector<WasmInliningPosition>* inlining_positions_;
   uint8_t inlining_id_ = kNoInliningId;
-  std::vector<OpIndex> ssa_env_;
+  ZoneVector<OpIndex> ssa_env_;
   bool did_bailout_ = false;
   compiler::NullCheckStrategy null_check_strategy_ =
       trap_handler::IsTrapHandlerEnabled() && V8_STATIC_ROOTS_BOOL
@@ -6447,15 +6838,12 @@ class TurboshaftGraphBuildingInterface {
   base::Vector<OpIndex> real_parameters_;
   // The block where this function returns its values (passed by the caller).
   TSBlock* return_block_ = nullptr;
-  // The return values for this function. The caller will reconstruct each one
-  // with a Phi.
+  // The return values and exception values for this function.
+  // The caller will reconstruct each one with a Phi.
   BlockPhis return_phis_;
   // The block where exceptions from this function are caught (passed by the
   // caller).
   TSBlock* return_catch_block_ = nullptr;
-  // The exception values for this function (will be reconstructed in the caller
-  // with a Phi).
-  ZoneVector<OpIndex> return_exception_phis_;
   // The position of the call that is being inlined.
   SourcePosition parent_position_;
 };
@@ -6464,10 +6852,10 @@ V8_EXPORT_PRIVATE bool BuildTSGraph(
     AccountingAllocator* allocator, WasmFeatures enabled,
     const WasmModule* module, WasmFeatures* detected, Graph& graph,
     const FunctionBody& func_body, const WireBytesStorage* wire_bytes,
-    compiler::NodeOriginTable* node_origins, AssumptionsJournal* assumptions,
+    AssumptionsJournal* assumptions,
     ZoneVector<WasmInliningPosition>* inlining_positions, int func_index) {
   Zone zone(allocator, ZONE_NAME);
-  Assembler assembler(graph, graph, &zone, node_origins);
+  Assembler assembler(graph, graph, &zone);
   WasmFullDecoder<Decoder::FullValidationTag, TurboshaftGraphBuildingInterface>
       decoder(&zone, module, enabled, detected, func_body, &zone, assembler,
               assumptions, inlining_positions, func_index, wire_bytes);

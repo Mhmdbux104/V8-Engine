@@ -105,7 +105,7 @@ class V8_NODISCARD ClearThreadInWasmScope {
   ~ClearThreadInWasmScope() {
     DCHECK_IMPLIES(trap_handler::IsTrapHandlerEnabled(),
                    !trap_handler::IsThreadInWasm());
-    if (!isolate_->has_pending_exception() && is_thread_in_wasm_) {
+    if (!isolate_->has_exception() && is_thread_in_wasm_) {
       trap_handler::SetThreadInWasm();
     }
     // Otherwise we only want to set the flag if the exception is caught in
@@ -201,7 +201,7 @@ RUNTIME_FUNCTION(Runtime_WasmJSToWasmObject) {
                            ? *result
                            : isolate->Throw(*isolate->factory()->NewTypeError(
                                  MessageTemplate::kWasmTrapJSTypeError));
-  if (thread_in_wasm && !isolate->has_pending_exception()) {
+  if (thread_in_wasm && !isolate->has_exception()) {
     trap_handler::SetThreadInWasm();
   }
   return ret;
@@ -222,7 +222,7 @@ RUNTIME_FUNCTION(Runtime_WasmMemoryGrow) {
   int ret = WasmMemoryObject::Grow(isolate, memory_object, delta_pages);
   // The WasmMemoryGrow builtin which calls this runtime function expects us to
   // always return a Smi.
-  DCHECK(!isolate->has_pending_exception());
+  DCHECK(!isolate->has_exception());
   return Smi::FromInt(ret);
 }
 
@@ -391,7 +391,7 @@ RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
     AllowHeapAllocation throwing_unwinds_the_stack;
     wasm::ThrowLazyCompilationError(
         isolate, instance->module_object()->native_module(), func_index);
-    DCHECK(isolate->has_pending_exception());
+    DCHECK(isolate->has_exception());
     return ReadOnlyRoots{isolate}.exception();
   }
 
@@ -502,6 +502,37 @@ RUNTIME_FUNCTION(Runtime_WasmCompileWrapper) {
     }
   }
 
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_IsWasmExternalFunction) {
+  DCHECK_EQ(1, args.length());
+  return isolate->heap()->ToBoolean(
+      WasmExternalFunction::IsWasmExternalFunction(args[0]));
+}
+
+RUNTIME_FUNCTION(Runtime_TierUpJSToJSWrapper) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  Handle<WasmApiFunctionRef> ref(WasmApiFunctionRef::cast(args[0]), isolate);
+  Handle<WasmFunctionData> function_data(WasmFunctionData::cast(args[1]),
+                                         isolate);
+
+  DCHECK(isolate->context().is_null());
+  isolate->set_context(ref->native_context());
+
+  std::unique_ptr<wasm::ValueType[]> reps;
+  wasm::FunctionSig sig =
+      wasm::SerializedSignatureHelper::DeserializeSignature(ref->sig(), &reps);
+
+  Handle<Code> wrapper =
+      compiler::CompileJSToJSWrapper(isolate, &sig, nullptr).ToHandleChecked();
+
+  Handle<JSFunction> exported_function =
+      WasmInternalFunction::GetOrCreateExternal(
+          handle(function_data->internal(), isolate));
+  exported_function->set_code(*wrapper);
+  function_data->set_wrapper_code(*wrapper);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
@@ -619,8 +650,8 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
     int table_count = instance->indirect_function_tables()->length();
     // We have to find the table which contains the correct entry.
     for (int table_index = 0; table_index < table_count; ++table_index) {
-      Handle<WasmIndirectFunctionTable> table =
-          instance->GetIndirectFunctionTable(isolate, table_index);
+      Tagged<WasmIndirectFunctionTable> table =
+          instance->indirect_function_table(table_index);
       if (table->refs()->get(entry_index) == *ref) {
         table->targets()
             ->set<ExternalPointerTag::kWasmIndirectFunctionTargetTag>(
@@ -853,9 +884,7 @@ RUNTIME_FUNCTION(Runtime_WasmTableCopy) {
 
 RUNTIME_FUNCTION(Runtime_WasmTableGrow) {
   ClearThreadInWasmScope flag_scope(isolate);
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
   DCHECK(isolate->IsOnCentralStack());
-#endif
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   Tagged<WasmInstanceObject> instance = WasmInstanceObject::cast(args[0]);
@@ -1231,9 +1260,9 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateSuspender) {
   do {                                                                         \
     Handle<Object> result;                                                     \
     if (!(call).ToHandle(&result)) {                                           \
-      DCHECK(isolate->has_pending_exception());                                \
+      DCHECK(isolate->has_exception());                                        \
       /* Mark any exception as uncatchable by Wasm. */                         \
-      Handle<JSObject> exception(JSObject::cast(isolate->pending_exception()), \
+      Handle<JSObject> exception(JSObject::cast(isolate->exception()),         \
                                  isolate);                                     \
       Handle<Name> uncatchable =                                               \
           isolate->factory()->wasm_uncatchable_symbol();                       \
@@ -1244,7 +1273,7 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateSuspender) {
       }                                                                        \
       return ReadOnlyRoots(isolate).exception();                               \
     }                                                                          \
-    DCHECK(!isolate->has_pending_exception());                                 \
+    DCHECK(!isolate->has_exception());                                         \
     return *result;                                                            \
   } while (false)
 
@@ -1306,7 +1335,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf8) {
   MaybeHandle<v8::internal::String> result_string =
       isolate->factory()->NewStringFromUtf8(bytes, utf8_variant);
   if (utf8_variant == unibrow::Utf8Variant::kUtf8NoTrap) {
-    DCHECK(!isolate->has_pending_exception());
+    DCHECK(!isolate->has_exception());
     if (result_string.is_null()) {
       return *isolate->factory()->wasm_null();
     }
@@ -1331,7 +1360,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf8Array) {
   MaybeHandle<v8::internal::String> result_string =
       isolate->factory()->NewStringFromUtf8(array, start, end, utf8_variant);
   if (utf8_variant == unibrow::Utf8Variant::kUtf8NoTrap) {
-    DCHECK(!isolate->has_pending_exception());
+    DCHECK(!isolate->has_exception());
     if (result_string.is_null()) {
       return *isolate->factory()->wasm_null();
     }

@@ -80,6 +80,10 @@
 #include "src/snapshot/snapshot.h"
 #include "src/zone/zone-hashmap.h"
 
+#ifdef V8_FUZZILLI
+#include "src/fuzzilli/fuzzilli.h"
+#endif
+
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-js.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -152,6 +156,9 @@ static bool isValidCpuTraceMarkFunctionName() {
 
 void Bootstrapper::InitializeOncePerProcess() {
   v8::RegisterExtension(std::make_unique<GCExtension>(GCFunctionName()));
+#ifdef V8_FUZZILLI
+  v8::RegisterExtension(std::make_unique<FuzzilliExtension>("fuzzilli"));
+#endif
   v8::RegisterExtension(std::make_unique<ExternalizeStringExtension>());
   v8::RegisterExtension(std::make_unique<StatisticsExtension>());
   v8::RegisterExtension(std::make_unique<TriggerFailureExtension>());
@@ -620,7 +627,7 @@ V8_NOINLINE Handle<JSFunction> CreateSharedObjectConstructor(
 
 V8_NOINLINE void SimpleInstallGetterSetter(Isolate* isolate,
                                            Handle<JSObject> base,
-                                           Handle<String> name,
+                                           Handle<Name> name,
                                            Builtin call_getter,
                                            Builtin call_setter) {
   Handle<String> getter_name =
@@ -4905,6 +4912,21 @@ void Genesis::InitializeExperimentalGlobal() {
   InitializeGlobal_sharedarraybuffer();
 }
 
+namespace {
+class TryCallScope {
+ public:
+  explicit TryCallScope(Isolate* isolate) : top(isolate->thread_local_top()) {
+    top->IncrementCallDepth<true>(this);
+  }
+  ~TryCallScope() { top->DecrementCallDepth(this); }
+
+ private:
+  friend class i::ThreadLocalTop;
+  ThreadLocalTop* top;
+  Address previous_stack_height_;
+};
+}  // namespace
+
 bool Genesis::CompileExtension(Isolate* isolate, v8::Extension* extension) {
   Factory* factory = isolate->factory();
   HandleScope scope(isolate);
@@ -4947,9 +4969,8 @@ bool Genesis::CompileExtension(Isolate* isolate, v8::Extension* extension) {
   Handle<Object> receiver = isolate->global_object();
   Handle<FixedArray> host_defined_options =
       isolate->factory()->empty_fixed_array();
-  return !Execution::TryCallScript(isolate, fun, receiver, host_defined_options,
-                                   Execution::MessageHandling::kKeepPending,
-                                   nullptr)
+  TryCallScope try_call_scope(isolate);
+  return !Execution::TryCallScript(isolate, fun, receiver, host_defined_options)
               .is_null();
 }
 
@@ -5348,14 +5369,16 @@ void Genesis::InitializeGlobal_harmony_iterator_helpers() {
   SimpleInstallFunction(isolate(), iterator_prototype, "find",
                         Builtin::kIteratorPrototypeFind, 1, true);
 
-  // Add @@toStringTag to Iterator.prototype
-  // https://tc39.es/proposal-iterator-helpers/#sec-iteratorprototype-@@tostringtag
-  // We cannot use `InstallToStringTag` because this toStringTag, unlike other
-  // toStringTag values, is writable.
-  JSObject::AddProperty(isolate(), iterator_prototype,
-                        isolate()->factory()->to_string_tag_symbol(),
-                        isolate()->factory()->InternalizeUtf8String("Iterator"),
-                        static_cast<PropertyAttributes>(DONT_ENUM));
+  // https://github.com/tc39/proposal-iterator-helpers/pull/287
+  SimpleInstallGetterSetter(isolate(), iterator_prototype,
+                            isolate()->factory()->to_string_tag_symbol(),
+                            Builtin::kIteratorPrototypeGetToStringTag,
+                            Builtin::kIteratorPrototypeSetToStringTag);
+
+  SimpleInstallGetterSetter(isolate(), iterator_prototype,
+                            isolate()->factory()->constructor_string(),
+                            Builtin::kIteratorPrototypeGetConstructor,
+                            Builtin::kIteratorPrototypeSetConstructor);
 
   // --- Helper maps
 #define INSTALL_ITERATOR_HELPER(lowercase_name, Capitalized_name,              \
@@ -6439,6 +6462,9 @@ bool Genesis::InstallExtensions(Isolate* isolate,
                            &extension_states)) &&
          (!isValidCpuTraceMarkFunctionName() ||
           InstallExtension(isolate, "v8/cpumark", &extension_states)) &&
+#ifdef V8_FUZZILLI
+         InstallExtension(isolate, "v8/fuzzilli", &extension_states) &&
+#endif
 #ifdef ENABLE_VTUNE_TRACEMARK
          (!v8_flags.enable_vtune_domain_support ||
           InstallExtension(isolate, "v8/vtunedomain", &extension_states)) &&
@@ -6504,25 +6530,16 @@ bool Genesis::InstallExtension(Isolate* isolate,
     }
   }
   if (!CompileExtension(isolate, extension)) {
-    // If this failed, it either threw an exception, or the isolate is
-    // terminating.
-    DCHECK(isolate->has_pending_exception() ||
-           (isolate->has_scheduled_exception() &&
-            isolate->is_execution_terminating()));
-    if (isolate->has_pending_exception()) {
-      // We print out the name of the extension that fail to install.
-      // When an error is thrown during bootstrapping we automatically print
-      // the line number at which this happened to the console in the isolate
-      // error throwing functionality.
-      base::OS::PrintError("Error installing extension '%s'.\n",
-                           current->extension()->name());
-      isolate->clear_pending_exception();
-    }
+    // We print out the name of the extension that fail to install.
+    // When an error is thrown during bootstrapping we automatically print
+    // the line number at which this happened to the console in the isolate
+    // error throwing functionality.
+    base::OS::PrintError("Error installing extension '%s'.\n",
+                         current->extension()->name());
     return false;
   }
 
-  DCHECK(!isolate->has_pending_exception() &&
-         !isolate->has_scheduled_exception());
+  DCHECK(!isolate->has_exception());
   extension_states->set_state(current, INSTALLED);
   return true;
 }
@@ -6568,8 +6585,8 @@ bool Genesis::ConfigureApiObject(Handle<JSObject> object,
       ApiNatives::InstantiateObject(object->GetIsolate(), object_template);
   Handle<JSObject> instantiated_template;
   if (!maybe_obj.ToHandle(&instantiated_template)) {
-    DCHECK(isolate()->has_pending_exception());
-    isolate()->clear_pending_exception();
+    DCHECK(isolate()->has_exception());
+    isolate()->clear_exception();
     return false;
   }
   TransferObject(instantiated_template, object);
