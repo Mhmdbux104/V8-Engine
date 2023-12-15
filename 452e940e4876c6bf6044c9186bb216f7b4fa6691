@@ -231,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "516adfda_cd4fc0d6",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T13:34:30Z",
+      "side": 1,
+      "message": "This is good data, thank you. It\u0027s surprising then that 30 gets such a lower score than the baseline, despite having fewer deopts. Any insights into how much time we\u0027re spending in each tier for these different invocation counts? You may want to run speedometer locally rather than via pinpoint to get insights into this.",
+      "parentUuid": "f8397a29_18811ba6",
+      "range": {
+        "startLine": 435,
+        "startChar": 14,
+        "endLine": 435,
+        "endChar": 34
+      },
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "059088ba_441b69a4",
         "filename": "src/objects/feedback-vector.tq",
         "patchSetId": 31

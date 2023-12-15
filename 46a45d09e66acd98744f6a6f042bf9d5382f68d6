@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4124bc35_d1be18bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T13:34:30Z",
+      "side": 1,
+      "message": "Interesting, that\u0027s a pretty big difference between `20` as the magic value, and `10` or `30` on either side. This makes me concerned that the baseline is indeed over-tuned for Speedometer. Similarly it\u0027s unexpected that the skip maglev change would have such a strong effect -- I understand that this is because inlining changes? Inlining changing is not a good enough reason to run a whole second compiler for 20 runs, it suggests rather that for this function, the correct threshold would have been ~40 instead of ~20.\n\nI think this means we really should look at other benchmarks than speedometer. I\u0027ll kick off a system health benchmark run.",
+      "parentUuid": "e8aa3a3a_4ad50b68",
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcda2014_84241eee",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 30
@@ -817,6 +835,30 @@
       "side": 1,
       "message": "Yes, this can be treated as an additional heuristic. The cached tiering decision make this additional heuristic possible. It\u0027s not a big deal, even though ~6% (optimized functions which doesn\u0027t have feedback slot (708) / total optimized functions (11888)) optimized functions can be tiered up even earlier when running Speedometer2, it make not so many bytecodes be optimized earlier. I\u0027m ok not include this additional heuristic in this CL.",
       "parentUuid": "3e41fe5e_9ffa6297",
+      "range": {
+        "startLine": 664,
+        "startChar": 6,
+        "endLine": 664,
+        "endChar": 48
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17c8a75_6d9f2c3e",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T13:34:30Z",
+      "side": 1,
+      "message": "Wow, 6% of optimized functions in speedometer 2 have empty feedback vectors? That\u0027s a surprisingly high number. This is an interesting heuristic in that case, but let\u0027s add a separate flag for it to test it separately, because it\u0027s now a heuristic for only hotness and not stability.",
+      "parentUuid": "5fc9bc45_cf75321d",
       "range": {
         "startLine": 664,
         "startChar": 6,
