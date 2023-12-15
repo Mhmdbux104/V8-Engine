@@ -171,6 +171,24 @@
       "parentUuid": "0781a489_4ba64d1c",
       "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e42185_5de225b4",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-15T18:33:28Z",
+      "side": 1,
+      "message": "Acknowledged! I am preparing and submitting a CL soon!",
+      "parentUuid": "f7113226_e4fb97d0",
+      "revId": "02bdbcf000665f998af39c700ca430cd9be51fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
