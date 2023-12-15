@@ -16,6 +16,52 @@
       "message": "PTAL :)",
       "revId": "1922f6fb58c60765f478fc95f4c9b14e95d7377c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590f2c8c_e222f934",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:17:34Z",
+      "side": 1,
+      "message": "nit: typo.\n\n```suggestion\n// Enable Maglev on Future for platform in which it\u0027s not enabled by default\n```",
+      "range": {
+        "startLine": 526,
+        "startChar": 31,
+        "endLine": 526,
+        "endChar": 40
+      },
+      "revId": "1922f6fb58c60765f478fc95f4c9b14e95d7377c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25d2714_08e26e2f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:17:34Z",
+      "side": 1,
+      "message": "maybe ifdef this behind `ENABLE_MAGLEV_BY_DEFAULT`?",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 528,
+        "endChar": 23
+      },
+      "revId": "1922f6fb58c60765f478fc95f4c9b14e95d7377c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
