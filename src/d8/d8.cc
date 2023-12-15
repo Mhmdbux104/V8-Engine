@@ -1554,7 +1554,7 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
   auto [stalled_modules, stalled_messages] =
       root_module->GetStalledTopLevelAwaitMessages(isolate);
   DCHECK_EQ(stalled_modules.size(), stalled_messages.size());
-  if (stalled_messages.size() > 0) {
+  if (!stalled_messages.empty()) {
     Local<Message> message = stalled_messages[0];
     ReportException(isolate, message, v8::Exception::Error(message->Get()));
     return false;
@@ -2928,7 +2928,7 @@ void Shell::WorkerPostMessage(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
   std::shared_ptr<Worker> worker =
       GetWorkerFromInternalField(isolate, info.Holder());
-  if (!worker.get()) {
+  if (!worker) {
     return;
   }
 
@@ -2948,7 +2948,7 @@ void Shell::WorkerGetMessage(const v8::FunctionCallbackInfo<v8::Value>& info) {
   HandleScope handle_scope(isolate);
   std::shared_ptr<Worker> worker =
       GetWorkerFromInternalField(isolate, info.Holder());
-  if (!worker.get()) {
+  if (!worker) {
     return;
   }
 
@@ -2967,7 +2967,7 @@ void Shell::WorkerTerminate(const v8::FunctionCallbackInfo<v8::Value>& info) {
   HandleScope handle_scope(isolate);
   std::shared_ptr<Worker> worker =
       GetWorkerFromInternalField(isolate, info.Holder());
-  if (!worker.get()) return;
+  if (!worker) return;
   worker->Terminate();
 }
 
@@ -2978,7 +2978,7 @@ void Shell::WorkerTerminateAndWait(
   HandleScope handle_scope(isolate);
   std::shared_ptr<Worker> worker =
       GetWorkerFromInternalField(isolate, info.Holder());
-  if (!worker.get()) {
+  if (!worker) {
     return;
   }
 
@@ -3998,7 +3998,7 @@ MaybeLocal<PrimitiveArray> Shell::ReadLines(Isolate* isolate,
   int length;
   std::unique_ptr<char[]> data(ReadChars(name, &length));
 
-  if (data.get() == nullptr) {
+  if (data == nullptr) {
     return MaybeLocal<PrimitiveArray>();
   }
   std::stringstream stream(data.get());
