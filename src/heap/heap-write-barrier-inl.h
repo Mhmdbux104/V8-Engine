@@ -45,8 +45,8 @@ inline bool IsTrustedSpaceObject(Tagged<HeapObject> object);
 namespace heap_internals {
 
 struct MemoryChunk {
-  static constexpr uintptr_t kFlagsOffset = kSizetSize;
-  static constexpr uintptr_t kHeapOffset = kSizetSize + kUIntptrSize;
+  static constexpr uintptr_t kFlagsOffset = 0;
+  static constexpr uintptr_t kHeapOffset = kFlagsOffset + kUIntptrSize;
   static constexpr uintptr_t kInWritableSharedSpaceBit = uintptr_t{1} << 0;
   static constexpr uintptr_t kFromPageBit = uintptr_t{1} << 3;
   static constexpr uintptr_t kToPageBit = uintptr_t{1} << 4;

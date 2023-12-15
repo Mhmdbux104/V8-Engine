@@ -324,9 +324,6 @@ class BasicMemoryChunk {
 #endif
 
  protected:
-  // Overall size of the chunk, including the header and guards.
-  size_t size_;
-
   // Flags that are only mutable from the main thread when no concurrent
   // component (e.g. marker, sweeper, compilation, allocation) is running.
   MainThreadFlags main_thread_flags_{NO_FLAGS};
@@ -336,6 +333,9 @@ class BasicMemoryChunk {
   // is the default it needs to live here because MemoryChunk is not standard
   // layout under C++11.
   Heap* heap_;
+
+  // Overall size of the chunk, including the header and guards.
+  size_t size_;
 
   // Start and end of allocatable memory on this chunk.
   Address area_start_;
