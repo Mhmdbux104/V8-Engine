@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab9d308_1907cf1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "Sorry for taking so long on this review.",
+      "revId": "56222aa2b053e96f29d5fcebfc6cea0d5f7ea5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc0075e_c4058a03",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "please extract to separate helper function (similar to `TryMonomorphicCase` etc.)",
+      "range": {
+        "startLine": 3459,
+        "startChar": 34,
+        "endLine": 3459,
+        "endChar": 35
+      },
+      "revId": "56222aa2b053e96f29d5fcebfc6cea0d5f7ea5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532e72c6_24232f93",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3472,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "use `IsEmptyFixedArray(enum_indices)`",
+      "range": {
+        "startLine": 3472,
+        "startChar": 11,
+        "endLine": 3472,
+        "endChar": 22
+      },
+      "revId": "56222aa2b053e96f29d5fcebfc6cea0d5f7ea5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6edd6a96_5395d322",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3475,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "we shouldn\u0027t need to convert TaggedIndex to Smi here -- rather, you should add a `TaggedIndex` specialisation of `LoadFixedArrayElement`/`LoadArrayElement`",
+      "range": {
+        "startLine": 3475,
+        "startChar": 22,
+        "endLine": 3475,
+        "endChar": 38
+      },
+      "revId": "56222aa2b053e96f29d5fcebfc6cea0d5f7ea5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8979c8e5_7ab2e3e6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3481,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "might be worth caching Int32Constant(0) and Int32Constant(1), for readability",
+      "range": {
+        "startLine": 3481,
+        "startChar": 43,
+        "endLine": 3481,
+        "endChar": 56
+      },
+      "revId": "56222aa2b053e96f29d5fcebfc6cea0d5f7ea5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31270b26_1ea75577",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "unnecessary parentheses",
+      "range": {
+        "startLine": 3508,
+        "startChar": 35,
+        "endLine": 3508,
+        "endChar": 36
+      },
+      "revId": "56222aa2b053e96f29d5fcebfc6cea0d5f7ea5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0026c2_2cd7ba9a",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "move this logic to BytecodeGenerator, so that all the \"for-in state\" is encapsulated there and not spread between the generator and the array builder.",
+      "range": {
+        "startLine": 880,
+        "startChar": 44,
+        "endLine": 880,
+        "endChar": 76
+      },
+      "revId": "56222aa2b053e96f29d5fcebfc6cea0d5f7ea5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d913c285_a78a5ce3",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "this can probably be smaller, maybe even just `1` or `2`. You could also consider dropping it entirely, and doing a linear search through the ForInScopes starting at the current one (since we\u0027re very very unlikely to have deeply nested for-in). This would make push/pop of ForInScope cheaper.",
+      "range": {
+        "startLine": 677,
+        "startChar": 56,
+        "endLine": 677,
+        "endChar": 57
+      },
+      "revId": "56222aa2b053e96f29d5fcebfc6cea0d5f7ea5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a882e2_5b43b193",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "a thought: we have this concept of `var_in_reg` in the register optimizer, also added by one of your intel colleagues. Could we return the `Variable* var_in_reg` of the accumulator, and check whether that is the each variable?",
+      "range": {
+        "startLine": 460,
+        "startChar": 42,
+        "endLine": 460,
+        "endChar": 60
+      },
+      "revId": "56222aa2b053e96f29d5fcebfc6cea0d5f7ea5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b51a1fc_cf7c6bb4",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "this is assuming that the different RegInfos in the equivalence set are allowed to have different types, and that the specific one marked with `kForInEachVariable` is the materialized register with the correct key? This sounds fragile, type hints should be safe to copy across equivalence sets.",
+      "range": {
+        "startLine": 461,
+        "startChar": 22,
+        "endLine": 461,
+        "endChar": 34
+      },
+      "revId": "56222aa2b053e96f29d5fcebfc6cea0d5f7ea5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

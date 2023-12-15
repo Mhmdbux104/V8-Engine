@@ -370,6 +370,24 @@
       "message": "If we move the code to bytecode generator, we don\u0027t need to do same check here. Is this correct?",
       "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a1f734_65614eb2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9387,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T12:10:40Z",
+      "side": 1,
+      "message": "No, this doesn\u0027t execute the code in the bytecode generator -- anyway, in optimized code, we would still probably want to do this checking here on the loop end, so that we don\u0027t have to perform these checks on _every_ enumerated property access inside the loop.",
+      "parentUuid": "d01c8efd_98ced945",
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
