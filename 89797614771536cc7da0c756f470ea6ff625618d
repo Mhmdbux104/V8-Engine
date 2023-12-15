@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdc5a0e_c6b48c4f",
+        "filename": "src/compiler/turboshaft/csa-optimize-phase.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-15T14:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ccd041_3af38c5f",
+      "revId": "89797614771536cc7da0c756f470ea6ff625618d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c7cb1f3_62a2ce5d",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "087bf172_6b612ad0",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-15T14:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c7cb1f3_62a2ce5d",
+      "range": {
+        "startLine": 269,
+        "startChar": 8,
+        "endLine": 269,
+        "endChar": 35
+      },
+      "revId": "89797614771536cc7da0c756f470ea6ff625618d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f396409_6a91a287",
@@ -88,6 +130,30 @@
       "writtenOn": "2023-12-06T15:03:55Z",
       "side": 1,
       "message": "Maybe start with more conservative effects (.CanCallAnything might be too conservative, but maybe at least .CanReadMemory), so that we don\u0027t ship wrong code because we forget about this TODO.",
+      "range": {
+        "startLine": 7312,
+        "startChar": 2,
+        "endLine": 7313,
+        "endChar": 51
+      },
+      "revId": "89797614771536cc7da0c756f470ea6ff625618d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf6c920_6e519f5f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 7313,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-12-15T14:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f396409_6a91a287",
       "range": {
         "startLine": 7312,
         "startChar": 2,
