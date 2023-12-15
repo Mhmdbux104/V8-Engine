@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54f0c434_75b600f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T13:51:00Z",
+      "side": 1,
+      "message": "btw for future pinpoint runs, you can specify flags directly in pinpoint, so that you don\u0027t need to upload different patchsets.",
+      "parentUuid": "4124bc35_d1be18bd",
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcda2014_84241eee",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 30
