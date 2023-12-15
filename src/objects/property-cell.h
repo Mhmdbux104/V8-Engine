@@ -96,6 +96,28 @@ class PropertyCell
 #endif  // DEBUG
 };
 
+// FIXME: should we do the same thing; setting a new value creates a new cell
+// and we can then optimize that as a const too?
+
+class ConstTrackingLetCell
+    : public TorqueGeneratedConstTrackingLetCell<ConstTrackingLetCell,
+                                                 HeapObject> {
+ public:
+  // [dependent_code]: code that depends on the constness of the value.
+  DECL_ACCESSORS(dependent_code, Tagged<DependentCode>)
+
+  DECL_PRINTER(ConstTrackingLetCell)
+  DECL_VERIFIER(ConstTrackingLetCell)
+
+  using BodyDescriptor =
+      FixedBodyDescriptor<kDependentCodeOffset, kSize, kSize>;
+
+  TQ_OBJECT_CONSTRUCTORS(ConstTrackingLetCell)
+
+ private:
+  friend class Factory;
+};
+
 }  // namespace internal
 }  // namespace v8
 
