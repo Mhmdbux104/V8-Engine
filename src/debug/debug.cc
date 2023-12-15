@@ -491,7 +491,8 @@ char* Debug::RestoreDebug(char* storage) {
   MemCopy(reinterpret_cast<char*>(&thread_local_), storage,
           ArchiveSpacePerThread());
 
-  // Enter the debugger.
+  // Enter the isolate and the debugger.
+  v8::Isolate::Scope isolate_scope(reinterpret_cast<v8::Isolate*>(isolate_));
   DebugScope debug_scope(this);
 
   // Clear any one-shot breakpoints that may have been set by the other
