@@ -106,6 +106,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09984325_d42013e6",
+        "filename": "include/v8-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T15:11:53Z",
+      "side": 1,
+      "message": "Good point, sounds good.",
+      "parentUuid": "6646c7a3_4e9e8ee4",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 15
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd4fdc1_d8c9f502",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T15:11:53Z",
+      "side": 1,
+      "message": "how about making this still take `v8::SnapshotCreator`, and changing this function back to an overload of `CreateSnapshotDataBlobInternal`?",
+      "range": {
+        "startLine": 784,
+        "startChar": 33,
+        "endLine": 784,
+        "endChar": 61
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85ecefd0_f3a776cf",
@@ -155,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f24c8dea_8063ebc1",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T15:11:53Z",
+      "side": 1,
+      "message": "alternatively keep the overload but remove the `Isolate*` parameter, and have this function create a `v8::SnapshotCreator` that it passes in by reference.",
+      "parentUuid": "f7afd43c_b63b3e63",
+      "range": {
+        "startLine": 799,
+        "startChar": 16,
+        "endLine": 799,
+        "endChar": 46
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b6a2873_a21d2da4",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 5
@@ -190,6 +261,30 @@
       "side": 1,
       "message": "Yes, it\u0027s possible to cast ```v8::internal::Isolate*``` to ```v8::Isolate*``` and use other ```CreateSnapshotDataBlobInternal``` overload.",
       "parentUuid": "2b6a2873_a21d2da4",
+      "range": {
+        "startLine": 804,
+        "startChar": 2,
+        "endLine": 804,
+        "endChar": 21
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d95d69_d1d3d216",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-15T15:11:53Z",
+      "side": 1,
+      "message": "As discussed above, let\u0027s do that (for consistency).",
+      "parentUuid": "125e7b9e_69971fe7",
       "range": {
         "startLine": 804,
         "startChar": 2,
