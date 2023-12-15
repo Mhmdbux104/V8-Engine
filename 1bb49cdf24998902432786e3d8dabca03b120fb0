@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb2b42ed_3284863c",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-12-15T11:39:17Z",
+      "side": 1,
+      "message": "FYI I just had to add flags to the visitor for another project: https://chromium-review.googlesource.com/c/v8/v8/+/5126076\nSo you can piggyback on that.",
+      "parentUuid": "f69910d6_47d60352",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "1bb49cdf24998902432786e3d8dabca03b120fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "122dfe97_c1bf7f5e",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 7
