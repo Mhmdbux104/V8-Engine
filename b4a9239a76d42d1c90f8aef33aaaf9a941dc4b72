@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b4a9239a76d42d1c90f8aef33aaaf9a941dc4b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "136dd7a5_4f607845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2023-12-15T16:00:19Z",
+      "side": 1,
+      "message": "Thanks!\n\n(my reviewcount is being doubled today 😄)",
+      "revId": "b4a9239a76d42d1c90f8aef33aaaf9a941dc4b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
