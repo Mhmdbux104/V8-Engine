@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b15c828_7cd95f6d",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2030,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-16T11:36:43Z",
+      "side": 1,
+      "message": "Due to machine-level operation and types are not yet supported, Deoptimizing for flaot16 typed array\nI implemented here referring to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;l\u003d4520?q\u003dcompiler::AccessInfoFactory%20access_info_factory\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "revId": "ff55554df0d0f66704948075abd00c11f5db8d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
