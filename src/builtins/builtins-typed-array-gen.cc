@@ -488,6 +488,11 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromNumeric(
       StoreElement(data_ptr, elements_kind, index,
                    TruncateTaggedToWord32(context, value));
       break;
+    case FLOAT16_ELEMENTS:
+      StoreElement(data_ptr, elements_kind, index,
+                   TruncateFloat32ToFloat16(TruncateFloat64ToFloat32(
+                       LoadHeapNumberValue(CAST(value)))));
+      break;
     case FLOAT32_ELEMENTS:
       StoreElement(data_ptr, elements_kind, index,
                    TruncateFloat64ToFloat32(LoadHeapNumberValue(CAST(value))));
@@ -513,6 +518,7 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromPreparedValue(
     ElementsKind elements_kind, Label* if_detached_or_out_of_bounds) {
   static_assert(
       std::is_same<TValue, Word32T>::value ||
+          std::is_same<TValue, Float16T>::value ||
           std::is_same<TValue, Float32T>::value ||
           std::is_same<TValue, Float64T>::value ||
           std::is_same<TValue, BigInt>::value,
@@ -540,7 +546,8 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
     case INT16_ELEMENTS:
     case UINT32_ELEMENTS:
     case INT32_ELEMENTS:
-    case UINT8_CLAMPED_ELEMENTS: {
+    case UINT8_CLAMPED_ELEMENTS:
+    case FLOAT16_ELEMENTS: {
       auto prepared_value = PrepareValueForWriteToTypedArray<Word32T>(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
