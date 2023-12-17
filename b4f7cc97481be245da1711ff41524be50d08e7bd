@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545850c2_679c0ac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-17T16:13:48Z",
+      "side": 1,
+      "message": "Hello!!\n\nHope you are doing well!! I have corrected the regression as pointed out in https://chromium-review.googlesource.com/c/v8/v8/+/4569970/comment/8861b737_f2c4e34a/\n\nThank you!!",
+      "revId": "b4f7cc97481be245da1711ff41524be50d08e7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
