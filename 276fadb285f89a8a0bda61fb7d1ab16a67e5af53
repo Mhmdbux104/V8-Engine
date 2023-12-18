@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "276fadb285f89a8a0bda61fb7d1ab16a67e5af53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "248bd960_096e21e0",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-18T13:49:41Z",
+      "side": 1,
+      "message": "nit: stale `;`",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "276fadb285f89a8a0bda61fb7d1ab16a67e5af53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
