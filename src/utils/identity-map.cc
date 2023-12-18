@@ -6,6 +6,7 @@
 
 #include "src/base/functional.h"
 #include "src/base/logging.h"
+#include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
 #include "src/roots/roots-inl.h"
 
@@ -25,7 +26,11 @@ void IdentityMapBase::Clear() {
   if (keys_) {
     DCHECK(!is_iterable());
     DCHECK_NOT_NULL(strong_roots_entry_);
-    heap_->UnregisterStrongRoots(strong_roots_entry_);
+    // IdentityMaps are used in background compile threads which can outlive
+    // heap during teardown.
+    if (heap_->isolate()->CurrentLocalHeap()->IsRunning()) {
+      heap_->UnregisterStrongRoots(strong_roots_entry_);
+    }
     DeletePointerArray(reinterpret_cast<uintptr_t*>(keys_), capacity_);
     DeletePointerArray(values_, capacity_);
     keys_ = nullptr;
