@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af08aef_e2fd6f12",
+        "filename": "include/v8-snapshot.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-18T11:24:19Z",
+      "side": 0,
+      "message": "I\u0027ve removed unused/deprecated API here and also in ```SnapshotCreatorImpl```.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 71
+      },
+      "revId": "77d36dd0c2946287e768d0986ce26c36d4da215c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

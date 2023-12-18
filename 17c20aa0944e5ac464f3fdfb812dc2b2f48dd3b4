@@ -155,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d204abf0_3669b36a",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-18T11:24:19Z",
+      "side": 1,
+      "message": "I agree with you. Done.",
+      "parentUuid": "5bd4fdc1_d8c9f502",
+      "range": {
+        "startLine": 784,
+        "startChar": 33,
+        "endLine": 784,
+        "endChar": 61
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85ecefd0_f3a776cf",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 5
@@ -214,6 +238,30 @@
       "side": 1,
       "message": "alternatively keep the overload but remove the `Isolate*` parameter, and have this function create a `v8::SnapshotCreator` that it passes in by reference.",
       "parentUuid": "f7afd43c_b63b3e63",
+      "range": {
+        "startLine": 799,
+        "startChar": 16,
+        "endLine": 799,
+        "endChar": 46
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092be07d_e9cb02a1",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-18T11:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24c8dea_8063ebc1",
       "range": {
         "startLine": 799,
         "startChar": 16,
