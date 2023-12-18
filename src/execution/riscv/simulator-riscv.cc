@@ -2537,7 +2537,7 @@ float Simulator::get_fpu_register_float(int fpureg) const {
   if (!is_boxed_float(FPUregisters_[fpureg])) {
     return std::numeric_limits<float>::quiet_NaN();
   }
-  return base::bit_cast<float>(FPUregisters_[fpureg]);
+  return base::bit_cast<float>((int32_t)(FPUregisters_[fpureg] & 0xFFFF'FFFF));
 }
 
 // Fix NaN boxing error according to
@@ -2549,7 +2549,7 @@ Float32 Simulator::get_fpu_register_Float32(int fpureg,
     std::cout << std::hex << FPUregisters_[fpureg] << std::endl;
     return Float32::FromBits(0x7fc00000);
   }
-  return Float32::FromBits(FPUregisters_[fpureg] & 0xFFFF'FFFF));
+  return Float32::FromBits(FPUregisters_[fpureg] & 0xFFFF'FFFF);
 }
 
 double Simulator::get_fpu_register_double(int fpureg) const {
