@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "7483c2d752f0c7a1690a88b630fb0ff658ed85c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6470eafe_678a27f9",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-18T12:43:56Z",
+      "side": 1,
+      "message": "Nit: reference(s)",
+      "revId": "7483c2d752f0c7a1690a88b630fb0ff658ed85c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
