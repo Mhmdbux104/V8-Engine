@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a71d840f_cb1c4226",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-18T10:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "649e867b_521ebc5e",
+      "revId": "b4f7cc97481be245da1711ff41524be50d08e7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "545850c2_679c0ac9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -65,6 +83,30 @@
       "writtenOn": "2023-12-18T09:34:28Z",
       "side": 1,
       "message": "Here and below: just `iterator`.",
+      "range": {
+        "startLine": 984,
+        "startChar": 25,
+        "endLine": 984,
+        "endChar": 39
+      },
+      "revId": "b4f7cc97481be245da1711ff41524be50d08e7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9afa13d2_27d9f239",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-12-18T10:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d2bd0a_ca988ade",
       "range": {
         "startLine": 984,
         "startChar": 25,
