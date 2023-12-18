@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02ffc1a6_4d21f397",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-12-18T10:56:55Z",
+      "side": 1,
+      "message": "I think the way it should work is to download my CL (with `git cl patch -f`) and then add a dependency to it (with `git branch -u`).\nIf this doesn\u0027t work or is too complicated we can also just wait until that CL landed (currently cross timezone reviewing so it might take another day or two) and then rebase your CL against main again.",
+      "parentUuid": "e48ebd0b_b9238f4a",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "1bb49cdf24998902432786e3d8dabca03b120fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "122dfe97_c1bf7f5e",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 7
