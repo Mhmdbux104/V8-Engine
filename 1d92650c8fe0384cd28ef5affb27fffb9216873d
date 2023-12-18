@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e549c2_a79ebd82",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-18T11:30:32Z",
+      "side": 1,
+      "message": "so much cleaner, thanks!",
+      "range": {
+        "startLine": 880,
+        "startChar": 6,
+        "endLine": 880,
+        "endChar": 14
+      },
+      "revId": "1d92650c8fe0384cd28ef5affb27fffb9216873d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
