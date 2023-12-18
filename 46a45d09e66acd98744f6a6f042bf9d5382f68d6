@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0ab2eb0_5c29071d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-18T09:13:09Z",
+      "side": 1,
+      "message": "I believe you need\n```\n--extra_browser_args\u003d--js-flags\u003d--invocation_count_for_early_optimization\u003d30\n```\nso that the test runner passes through the js-flags to the browser itself.",
+      "parentUuid": "c3ba7275_b991a5a3",
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcda2014_84241eee",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 30
@@ -919,6 +937,30 @@
       "side": 1,
       "message": "From perspective of function number, it\u0027s big ratio (6% (708/11888)), from perspective of bytecode size, it\u0027s a small ratio (0.33% (4043/1215378)), the functions with empty feedback vector don\u0027t have many bytecode in general, so it\u0027s not a big deal.\nI added flag ``profile_guided_optimization_for_empty_feedback_vector`` for this separate heuristic, please be noted this flag depends on the main flag ``profile_guided_optimization``.",
       "parentUuid": "c17c8a75_6d9f2c3e",
+      "range": {
+        "startLine": 664,
+        "startChar": 6,
+        "endLine": 664,
+        "endChar": 48
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48189bdd_18dea4d5",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-18T09:13:09Z",
+      "side": 1,
+      "message": "Sounds good, thanks.",
+      "parentUuid": "d9b57833_9261a4a6",
       "range": {
         "startLine": 664,
         "startChar": 6,
