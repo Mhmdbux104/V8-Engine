@@ -40,14 +40,23 @@ namespace maglev {
 //   // overloading as appropriate to group node processing.
 //   void Process(FooNode* node, const ProcessingState& state) {}
 //
-template <typename NodeProcessor, bool visit_identity_nodes = false>
+
+enum class GraphProcessorSpecialVisit {
+  kNone,
+  kVisitIdentityNodes,
+  kPhiFixpoint,
+};
+
+template <typename NodeProcessor, GraphProcessorSpecialVisit kSpecialVisit =
+                                      GraphProcessorSpecialVisit::kNone>
 class GraphProcessor;
 
 enum class ProcessResult {
   kContinue,  // Process exited normally, and the following processors will be
               // called on the node.
-  kRemove     // Remove the current node from the graph (and do not call the
+  kRemove,    // Remove the current node from the graph (and do not call the
               // following processors).
+  kRepeat
 };
 
 class ProcessingState {
@@ -73,7 +82,7 @@ class ProcessingState {
   NodeIterator* node_it_;
 };
 
-template <typename NodeProcessor, bool visit_identity_nodes>
+template <typename NodeProcessor, GraphProcessorSpecialVisit kSpecialVisit>
 class GraphProcessor {
  public:
   template <typename... Args>
@@ -111,15 +120,28 @@ class GraphProcessor {
 
       if (block->has_phi()) {
         auto& phis = *block->phis();
-        for (auto it = phis.begin(); it != phis.end();) {
-          Phi* phi = *it;
-          ProcessResult result =
-              node_processor_.Process(phi, GetCurrentState());
-          if (V8_UNLIKELY(result == ProcessResult::kRemove)) {
-            it = phis.RemoveAt(it);
-          } else {
-            ++it;
+        constexpr int kRepeats =
+            kSpecialVisit == GraphProcessorSpecialVisit::kPhiFixpoint ? 3 : 1;
+
+        for (int r = 0; r < kRepeats; ++r) {
+          bool repeat = false;
+          for (auto it = phis.begin(); it != phis.end();) {
+            Phi* phi = *it;
+            ProcessResult result =
+                node_processor_.Process(phi, GetCurrentState());
+            if (V8_UNLIKELY(result == ProcessResult::kRemove)) {
+              it = phis.RemoveAt(it);
+            } else {
+              if constexpr (kSpecialVisit ==
+                            GraphProcessorSpecialVisit::kPhiFixpoint) {
+                if (result == ProcessResult::kRepeat) {
+                  repeat = true;
+                }
+              }
+              ++it;
+            }
           }
+          if (!repeat) break;
         }
       }
 
@@ -150,13 +172,14 @@ class GraphProcessor {
 
   ProcessResult ProcessNodeBase(NodeBase* node, const ProcessingState& state) {
     switch (node->opcode()) {
-#define CASE(OPCODE)                                        \
-  case Opcode::k##OPCODE:                                   \
-    if constexpr (!visit_identity_nodes &&                  \
-                  Opcode::k##OPCODE == Opcode::kIdentity) { \
-      return ProcessResult::kContinue;                      \
-    }                                                       \
-    PreProcess(node->Cast<OPCODE>(), state);                \
+#define CASE(OPCODE)                                                     \
+  case Opcode::k##OPCODE:                                                \
+    if constexpr (kSpecialVisit !=                                       \
+                      GraphProcessorSpecialVisit::kVisitIdentityNodes && \
+                  Opcode::k##OPCODE == Opcode::kIdentity) {              \
+      return ProcessResult::kContinue;                                   \
+    }                                                                    \
+    PreProcess(node->Cast<OPCODE>(), state);                             \
     return node_processor_.Process(node->Cast<OPCODE>(), state);
 
       NODE_BASE_LIST(CASE)
