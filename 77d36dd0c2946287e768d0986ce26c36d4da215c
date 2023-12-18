@@ -70,6 +70,30 @@
       },
       "revId": "77d36dd0c2946287e768d0986ce26c36d4da215c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3acbff_4ad4072c",
+        "filename": "include/v8-snapshot.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-18T16:33:12Z",
+      "side": 0,
+      "message": "Yes, you right. It is still used from Blink. Let\u0027s keep it.",
+      "parentUuid": "8bffbd6b_948742ab",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 71
+      },
+      "revId": "77d36dd0c2946287e768d0986ce26c36d4da215c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
