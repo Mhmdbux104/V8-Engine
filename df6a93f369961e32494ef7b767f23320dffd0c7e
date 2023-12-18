@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "63656a68_8a99de4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-18T09:36:34Z",
+      "side": 1,
+      "message": "Please mention that `TypedArray.from(set)` is now on par with `TypedArray.from(Array.from(set))`.",
+      "revId": "df6a93f369961e32494ef7b767f23320dffd0c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ad18d50d_126fd609",
@@ -14,6 +31,41 @@
       "writtenOn": "2023-12-17T18:13:05Z",
       "side": 1,
       "message": "Hello again!!\n\nThis is a small CL to enhance the perf of TypedArray.from. noticed a 2x perf increment with this fast path\n\nPreviously:\n\n```console\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % v8 test.js\n432386\nconsole.timeEnd: Array.from, 647.833000\nconsole.timeEnd: Float64Array.from, 12195.708000\nconsole.timeEnd: Float64Array.from(Array.from), 6221.375000\n```\n\nNow:\n```\ndebadreechatterjee@Debadrees-MacBook-Pro v8 % out/arm64.release/d8 test.js                                         \n432131\nconsole.timeEnd: Array.from, 613.333000\nconsole.timeEnd: Float64Array.from, 6511.042000\nconsole.timeEnd: Float64Array.from(Array.from), 6509.708000\n```\n\nThank you!",
+      "revId": "df6a93f369961e32494ef7b767f23320dffd0c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6267ce1_327fa163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-18T09:36:34Z",
+      "side": 1,
+      "message": "How about other typed arrays?",
+      "parentUuid": "ad18d50d_126fd609",
+      "revId": "df6a93f369961e32494ef7b767f23320dffd0c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7966a9c_a81f1a90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-18T09:36:34Z",
+      "side": 1,
+      "message": "nice! lgtm with a nit",
       "revId": "df6a93f369961e32494ef7b767f23320dffd0c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
