@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "804bf647_71f03d68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-18T10:59:57Z",
+      "side": 1,
+      "message": "this is actually a bit scary -- the original assumption of the off-thread finalization was that the SFI wasn\u0027t yet \"published\" and thread-safety wasn\u0027t an issue. I guess with `--parallel-compile-tasks` combined with flushing this is no longer the case? There might be other places where we assume that the SFIs fields are consistent on the main thread.",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "43a680a53352d7801de13ceb3d6ebf23da20eccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5c35103b_20a92b9c",
