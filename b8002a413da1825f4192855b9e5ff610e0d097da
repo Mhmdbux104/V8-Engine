@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941c333d_0aeebf66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-12-18T08:25:43Z",
+      "side": 1,
+      "message": "Hi Stephen,\n\nThis CL fix a bug for empty argument list for `DebugPrint` runtime method, I saw there is a field called `nargs` in `Runtime::Function` struct, but the `DebugPrint` runtime seems has a variable number of arguments, so we couldn\u0027t handle the number of arguments error at script parsing stage, like `DebugPrintWord`. Please see details [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/parser.cc;drc\u003d2671610a62a0fd39a29269f9f783e8bd167524a3;l\u003d392).\n\nIn this CL, I just call the crash funtion when invoke `DebugPrint` with empty argument list, PTAL, thanks!",
+      "revId": "b8002a413da1825f4192855b9e5ff610e0d097da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
