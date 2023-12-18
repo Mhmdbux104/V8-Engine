@@ -1230,6 +1230,7 @@ Reduction JSNativeContextSpecialization::ReduceGlobalAccess(
     DCHECK(!property_details.IsReadOnly());
     switch (property_details.cell_type()) {
       case PropertyCellType::kConstant: {
+        // FIXME: we could do this for const tracking let too
         // Record a code dependency on the cell, and just deoptimize if the new
         // value doesn't match the previous value stored inside the cell.
         dependencies()->DependOnGlobalProperty(property_cell);
@@ -1332,6 +1333,8 @@ Reduction JSNativeContextSpecialization::ReduceJSLoadGlobal(Node* node) {
   }
 }
 
+// FIXME: this might store into a ctxt variable?
+// FIXME: add a test
 Reduction JSNativeContextSpecialization::ReduceJSStoreGlobal(Node* node) {
   JSStoreGlobalNode n(node);
   StoreGlobalParameters const& p = n.Parameters();
