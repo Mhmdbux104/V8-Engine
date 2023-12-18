@@ -16,6 +16,23 @@
       "message": "A small CL to add usage counting for JSPI.",
       "revId": "c526c517d462d372b2df71f63f86c3bab35940e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef845f5_e4847348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-12-18T18:43:18Z",
+      "side": 1,
+      "message": "LGTM with a small suggestion: can we include Wasm in the flag name? e.g. kWasmJavaScriptPromiseIntegration.",
+      "revId": "c526c517d462d372b2df71f63f86c3bab35940e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
