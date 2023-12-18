@@ -1980,12 +1980,11 @@ void BaselineCompiler::VisitJumpLoop() {
   __ Bind(&osr_not_armed);
 #endif  // !V8_JITLESS
   Label* label = labels_[iterator().GetJumpTargetOffset()].GetPointer();
-  int weight = iterator().GetRelativeJumpTargetOffset() -
-               iterator().current_bytecode_size_without_prefix();
+  int weight = v8_flags.interrupt_budget_per_loop;
   // We can pass in the same label twice since it's a back edge and thus already
   // bound.
   DCHECK(label->is_bound());
-  UpdateInterruptBudgetAndJumpToLabel(weight, label, label, kEnableStackCheck);
+  UpdateInterruptBudgetAndJumpToLabel(-weight, label, label, kEnableStackCheck);
 
 #ifndef V8_JITLESS
   {
@@ -2017,7 +2016,8 @@ void BaselineCompiler::VisitJumpLoop() {
 
     __ Bind(&osr);
     Label do_osr;
-    int weight = bytecode_->length() * v8_flags.osr_to_tierup;
+    int weight =
+        v8_flags.interrupt_budget_per_invocation * v8_flags.osr_to_tierup;
     __ Push(maybe_target_code);
     UpdateInterruptBudgetAndJumpToLabel(-weight, nullptr, &do_osr,
                                         kDisableStackCheck);
@@ -2216,12 +2216,10 @@ void BaselineCompiler::VisitReThrow() {
 
 void BaselineCompiler::VisitReturn() {
   ASM_CODE_COMMENT_STRING(&masm_, "Return");
-  int profiling_weight = iterator().current_offset() +
-                         iterator().current_bytecode_size_without_prefix();
   int parameter_count = bytecode_->parameter_count();
 
-  TailCallBuiltin<Builtin::kBaselineLeaveFrame>(parameter_count,
-                                                -profiling_weight);
+  TailCallBuiltin<Builtin::kBaselineLeaveFrame>(
+      parameter_count, -v8_flags.interrupt_budget_per_invocation);
 }
 
 void BaselineCompiler::VisitThrowReferenceErrorIfHole() {
