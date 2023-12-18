@@ -176,20 +176,23 @@ bool TiersUpToMaglev(base::Optional<CodeKind> code_kind) {
 }
 
 int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
-                       TieringState tiering_state, int bytecode_length) {
+                       TieringState tiering_state) {
   if (IsRequestTurbofan(tiering_state) ||
       (code_kind.has_value() && code_kind.value() == CodeKind::TURBOFAN)) {
-    return v8_flags.invocation_count_for_osr * bytecode_length;
+    return v8_flags.invocation_count_for_osr *
+           v8_flags.interrupt_budget_scaling_factor;
   }
   // TODO(olivf) In case we are currently executing below Maglev and have
   // CodeKind::MAGLEV waiting we should also OSR. But currently we cannot know
   // if this helper is called from Maglev code or below.
   if (maglev::IsMaglevOsrEnabled() && IsRequestMaglev(tiering_state)) {
-    return v8_flags.invocation_count_for_maglev_osr * bytecode_length;
+    return v8_flags.invocation_count_for_maglev_osr *
+           v8_flags.interrupt_budget_scaling_factor;
   }
-  return TiersUpToMaglev(code_kind) && tiering_state == TieringState::kNone
-             ? v8_flags.invocation_count_for_maglev * bytecode_length
-             : v8_flags.invocation_count_for_turbofan * bytecode_length;
+  return v8_flags.interrupt_budget_scaling_factor *
+         (TiersUpToMaglev(code_kind) && tiering_state == TieringState::kNone
+              ? v8_flags.invocation_count_for_maglev
+              : v8_flags.invocation_count_for_turbofan);
 }
 
 }  // namespace
@@ -199,24 +202,16 @@ int TieringManager::InterruptBudgetFor(
     Isolate* isolate, Tagged<JSFunction> function,
     base::Optional<CodeKind> override_active_tier) {
   DCHECK(function->shared()->is_compiled());
-  const int bytecode_length =
-      function->shared()->GetBytecodeArray(isolate)->length();
-
   if (FirstTimeTierUpToSparkplug(isolate, function)) {
-    return bytecode_length * v8_flags.invocation_count_for_feedback_allocation;
+    return v8_flags.invocation_count_for_feedback_allocation *
+           v8_flags.interrupt_budget_scaling_factor;
   }
 
   DCHECK(function->has_feedback_vector());
-  if (bytecode_length > v8_flags.max_optimized_bytecode_size) {
-    // Decrease times of interrupt budget underflow, the reason of not setting
-    // to INT_MAX is the interrupt budget may overflow when doing add
-    // operation for forward jump.
-    return INT_MAX / 2;
-  }
   return ::i::InterruptBudgetFor(override_active_tier
                                      ? override_active_tier
                                      : function->GetActiveTier(isolate),
-                                 function->tiering_state(), bytecode_length);
+                                 function->tiering_state());
 }
 
 namespace {
@@ -365,18 +360,16 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
   OptimizationDecision decision = ShouldOptimize(vector, code_kind);
   if (decision.should_optimize()) {
     Tagged<SharedFunctionInfo> shared = vector->shared_function_info();
-    int bytecode_length = shared->GetBytecodeArray(isolate_)->length();
     Tagged<FeedbackCell> cell = vector->parent_feedback_cell();
-    int invocations = v8_flags.minimum_invocations_after_ic_update;
-    int bytecodes = std::min(bytecode_length, (kMaxInt >> 1) / invocations);
-    int new_budget = invocations * bytecodes;
+    const int min_budget = v8_flags.minimum_invocations_after_ic_update *
+                           v8_flags.interrupt_budget_scaling_factor;
     int current_budget = cell->interrupt_budget();
-    if (new_budget > current_budget) {
+    if (min_budget > current_budget) {
       if (v8_flags.trace_opt_verbose) {
         PrintF("[delaying optimization of %s, IC changed]\n",
                shared->DebugNameCStr().get());
       }
-      cell->set_interrupt_budget(new_budget);
+      cell->set_interrupt_budget(min_budget);
     }
   }
 }

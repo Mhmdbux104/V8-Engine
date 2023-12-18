@@ -800,6 +800,16 @@ DEFINE_BOOL_READONLY(enable_sealed_frozen_elements_kind, true,
 DEFINE_BOOL(unbox_double_arrays, true, "automatically unbox arrays of doubles")
 DEFINE_BOOL_READONLY(string_slices, true, "use string slices")
 
+// Tiering: Cost of calls and loops
+DEFINE_UINT(interrupt_budget_per_invocation, 5,
+            "How much we reduce the budget for an invocation.")
+DEFINE_UINT(interrupt_budget_per_loop, 3,
+            "How much we reduce the budget for a loop.")
+DEFINE_UINT(interrupt_budget_per_maglev_loop, 2,
+            "How much we reduce the budget for a loop in maglev code.")
+DEFINE_UINT(interrupt_budget_scaling_factor, 5,
+            "Interrupt bugdet scaling factor (times bytecode size)")
+
 // Tiering: Sparkplug / feedback vector allocation.
 DEFINE_INT(invocation_count_for_feedback_allocation, 8,
            "invocation count required for allocating feedback vectors")
