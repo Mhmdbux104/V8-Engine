@@ -806,6 +806,15 @@ void StraightForwardRegisterAllocator::AllocateNodeResult(ValueNode* node) {
   compiler::UnallocatedOperand operand =
       compiler::UnallocatedOperand::cast(node->result().operand());
 
+  if (!node->has_hint()) {
+    for (auto in : *node) {
+      if (IsCurrentNodeLastUseOf(in.node())) {
+        node->SetHint(in.node()->result().operand());
+        break;
+      }
+    }
+  }
+
   if (operand.basic_policy() == compiler::UnallocatedOperand::FIXED_SLOT) {
     DCHECK(node->Is<InitialValue>());
     DCHECK_IMPLIES(!graph_->is_osr(), operand.fixed_slot_index() < 0);
