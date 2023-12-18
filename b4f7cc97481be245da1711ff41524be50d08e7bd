@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "649e867b_521ebc5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-18T09:39:33Z",
+      "side": 1,
+      "message": "Please mention that the CL fixes correctness issue introduced in previous CL.",
+      "revId": "b4f7cc97481be245da1711ff41524be50d08e7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "545850c2_679c0ac9",
