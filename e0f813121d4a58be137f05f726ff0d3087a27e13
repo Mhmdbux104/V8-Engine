@@ -22,6 +22,30 @@
       },
       "revId": "e0f813121d4a58be137f05f726ff0d3087a27e13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c4da85_e7941715",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-12-18T09:43:11Z",
+      "side": 1,
+      "message": "Done, I added a new comment for the introduced line and kept the existing comment.",
+      "parentUuid": "60ac6879_17cfeecc",
+      "range": {
+        "startLine": 494,
+        "startChar": 23,
+        "endLine": 494,
+        "endChar": 26
+      },
+      "revId": "e0f813121d4a58be137f05f726ff0d3087a27e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
