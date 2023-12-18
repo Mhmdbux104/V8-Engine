@@ -16,6 +16,29 @@
       "message": "Hi Stephen,\n\nThis CL fix a bug for empty argument list for `DebugPrint` runtime method, I saw there is a field called `nargs` in `Runtime::Function` struct, but the `DebugPrint` runtime seems has a variable number of arguments, so we couldn\u0027t handle the number of arguments error at script parsing stage, like `DebugPrintWord`. Please see details [here](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/parser.cc;drc\u003d2671610a62a0fd39a29269f9f783e8bd167524a3;l\u003d392).\n\nIn this CL, I just call the crash funtion when invoke `DebugPrint` with empty argument list, PTAL, thanks!",
       "revId": "b8002a413da1825f4192855b9e5ff610e0d097da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d75355e_d8502089",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-12-18T08:28:30Z",
+      "side": 1,
+      "message": "alternatively, this could also return undefined",
+      "range": {
+        "startLine": 1250,
+        "startChar": 11,
+        "endLine": 1250,
+        "endChar": 29
+      },
+      "revId": "b8002a413da1825f4192855b9e5ff610e0d097da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
