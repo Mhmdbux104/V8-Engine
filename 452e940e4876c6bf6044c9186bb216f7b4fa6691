@@ -165,6 +165,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "610eac39_c209d01a",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-18T09:06:27Z",
+      "side": 1,
+      "message": "I\u0027m very sorry, it\u0027s actually the reason for the worse numbers. I reverted.",
+      "parentUuid": "6aadb441_13a9da36",
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c24566f6_9c5af8c2",
@@ -261,6 +279,30 @@
       "side": 1,
       "message": "This is good data, thank you. It\u0027s surprising then that 30 gets such a lower score than the baseline, despite having fewer deopts. Any insights into how much time we\u0027re spending in each tier for these different invocation counts? You may want to run speedometer locally rather than via pinpoint to get insights into this.",
       "parentUuid": "f8397a29_18811ba6",
+      "range": {
+        "startLine": 435,
+        "startChar": 14,
+        "endLine": 435,
+        "endChar": 34
+      },
+      "revId": "452e940e4876c6bf6044c9186bb216f7b4fa6691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5949f03c_90ddb569",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-18T09:06:27Z",
+      "side": 1,
+      "message": "Sorry, the lower score should be caused by the regression which is described in the last comment, I\u0027ll test parameter 30 again.",
+      "parentUuid": "516adfda_cd4fc0d6",
       "range": {
         "startLine": 435,
         "startChar": 14,

@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ba7275_b991a5a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-18T09:06:27Z",
+      "side": 1,
+      "message": "I\u0027m very sorry, handling comment of https://chromium-review.googlesource.com/c/v8/v8/+/4805332/comment/9f00abf3_ca105a8d/ introduced regression. The baseline (1.7%) **didn\u0027t included** the regression, the subsequent test **included** the regression. I reverted the incorrect handling. I\u0027ll test all parameters again. Sorry again for the confusion!\n\nI tried to specify flags for in pinpoint, failed (https://pinpoint-dot-chromeperf.appspot.com/job/114847f14e0000), could you please teach me how to set --js-flags\u003d\"--invocation_count_for_early_optimization\u003d30\"?",
+      "parentUuid": "54f0c434_75b600f8",
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcda2014_84241eee",
@@ -877,6 +895,30 @@
       "side": 1,
       "message": "Wow, 6% of optimized functions in speedometer 2 have empty feedback vectors? That\u0027s a surprisingly high number. This is an interesting heuristic in that case, but let\u0027s add a separate flag for it to test it separately, because it\u0027s now a heuristic for only hotness and not stability.",
       "parentUuid": "5fc9bc45_cf75321d",
+      "range": {
+        "startLine": 664,
+        "startChar": 6,
+        "endLine": 664,
+        "endChar": 48
+      },
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b57833_9261a4a6",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-18T09:06:27Z",
+      "side": 1,
+      "message": "From perspective of function number, it\u0027s big ratio (6% (708/11888)), from perspective of bytecode size, it\u0027s a small ratio (0.33% (4043/1215378)), the functions with empty feedback vector don\u0027t have many bytecode in general, so it\u0027s not a big deal.\nI added flag ``profile_guided_optimization_for_empty_feedback_vector`` for this separate heuristic, please be noted this flag depends on the main flag ``profile_guided_optimization``.",
+      "parentUuid": "c17c8a75_6d9f2c3e",
       "range": {
         "startLine": 664,
         "startChar": 6,

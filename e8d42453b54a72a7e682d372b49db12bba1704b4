@@ -16,6 +16,24 @@
       "message": "Hi Tao,\nwe had a bit of a discussion internally and it turns out that we are unsure if real webpages actually are as predictable in their warmup behavior as speedometer. That said, we are actually quite interested in finding out. Therefore, could you please add another flag for the whole optimization in this CL, which will be disabled by default initially. We would then accept the CL in that state and do some A/B testing in the wild, before we would eventually enable it by default.",
       "revId": "e8d42453b54a72a7e682d372b49db12bba1704b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c5ec5e_2940feeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-18T09:06:27Z",
+      "side": 1,
+      "message": "Thanks a lot! I added two flags, one is for the main logic, another is for the relatively independent heuristic for hot function with empty feedback vector.",
+      "parentUuid": "a433da40_3d9d252a",
+      "revId": "e8d42453b54a72a7e682d372b49db12bba1704b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
