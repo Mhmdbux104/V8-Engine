@@ -16,6 +16,23 @@
       "message": "Please tell me everything that is wrong with this cl 😊",
       "revId": "05e597e30051d4d3cbfce24ed5765e51a629dadc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc3a4186_48103c64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2023-12-19T19:07:39Z",
+      "side": 1,
+      "message": "I went on and instrumented the code with new trace points. Hooking into the existing logger was a bit of a pain.\n\nLets use this cl as a discussion base. Happy to chat about this via VC one of these days.",
+      "revId": "05e597e30051d4d3cbfce24ed5765e51a629dadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
