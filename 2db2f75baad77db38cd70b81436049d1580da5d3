@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ef32fb_d0472337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-19T22:03:23Z",
+      "side": 1,
+      "message": "Wow. Thanks for adding this\nYesterday I added this locally to compile.\nAnd I just thought this better to add separately for history like this 😊\n\nAs mine:\n\"v8_internal_headers\" sets\u0027s public_deps\nand use `fp16` source_set\n`\"//third_party/fp16:fp16\"`",
+      "parentUuid": "fec50e83_7acf1540",
+      "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93aefb34_eb63b191",
