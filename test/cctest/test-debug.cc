@@ -4192,7 +4192,9 @@ class ArchiveRestoreThread : public v8::base::Thread,
   }
 
   void MaybeSpawnChildThread() {
-    if (spawn_count_ > 1) {
+    if (spawn_count_ <= 1) return;
+    {
+      isolate_->Exit();
       v8::Unlocker unlocker(isolate_);
 
       // Spawn a thread that spawns a thread that spawns a thread (and so
@@ -4218,6 +4220,7 @@ class ArchiveRestoreThread : public v8::base::Thread,
       reinterpret_cast<i::Isolate*>(isolate_)->heap()->SetStackStart(
           v8::base::Stack::GetStackStart());
     }
+    isolate_->Enter();
   }
 
   int GetBreakCount() { return break_count_; }
@@ -4232,12 +4235,19 @@ class ArchiveRestoreThread : public v8::base::Thread,
 TEST(DebugArchiveRestore) {
   v8::Isolate* isolate = CcTest::isolate();
 
+  // This test uses the multi-threaded model and v8::Locker, so the main
+  // thread must exit the isolate before the test starts.
+  isolate->Exit();
+
   ArchiveRestoreThread thread(isolate, 4);
   // Instead of calling thread.Start() and thread.Join() here, we call
   // thread.Run() directly, to make sure we exercise archive/restore
   // logic on the *current* thread as well as other threads.
   thread.Run();
   CHECK_EQ(thread.GetBreakCount(), 5);
+
+  // The isolate must be entered again, before teardown.
+  isolate->Enter();
 }
 
 class DebugEventExpectNoException : public v8::debug::DebugDelegate {

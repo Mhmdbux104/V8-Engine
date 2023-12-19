@@ -149,6 +149,7 @@ UNINITIALIZED_TEST(InPlaceInternalization) {
 
   IsolateParkOnDisposeWrapper isolate_wrapper(test.NewClientIsolate(),
                                               test.main_isolate());
+  v8::Isolate::Scope isolate_scope(isolate_wrapper.isolate);
   Isolate* i_isolate1 = test.i_main_isolate();
   Factory* factory1 = i_isolate1->factory();
   Isolate* i_isolate2 = reinterpret_cast<Isolate*>(isolate_wrapper.isolate);
@@ -293,6 +294,7 @@ class ConcurrentStringThreadBase : public ParkingThread {
   virtual void Teardown() {}
   void Run() override {
     IsolateWrapper isolate_wrapper(test_->NewClientIsolate());
+    v8::Isolate::Scope isolate_scope(isolate_wrapper.isolate);
     i_isolate = reinterpret_cast<Isolate*>(isolate_wrapper.isolate);
 
     Setup();
@@ -2042,6 +2044,7 @@ class WorkerIsolateThread : public v8::base::Thread {
     v8::Global<v8::String> gh_shared_string;
 
     {
+      v8::Isolate::Scope isolate_scope(client);
       HandleScope handle_scope(i_client);
       Handle<String> shared_string = factory->NewStringFromAsciiChecked(
           "foobar", AllocationType::kSharedOld);
@@ -2264,6 +2267,7 @@ class ClientIsolateThreadForRetainingByRememberedSet : public v8::base::Thread {
     Heap* heap = i_client->heap();
 
     {
+      v8::Isolate::Scope isolate_scope(client_isolate_);
       HandleScope scope(i_client);
 
       Handle<FixedArray> young_object =
@@ -2432,42 +2436,45 @@ class Regress1424955ClientIsolateThread : public v8::base::Thread {
     Factory* factory = i_client->factory();
 
     {
-      // Allocate an object so that there is work for the sweeper. Otherwise,
-      // starting a minor GC after a full GC may finalize sweeping since it is
-      // out of work.
-      HandleScope handle_scope(i_client);
-      Handle<FixedArray> array =
-          factory->NewFixedArray(64, AllocationType::kOld);
-      USE(array);
+      v8::Isolate::Scope isolate_scope(client_isolate_);
+      {
+        // Allocate an object so that there is work for the sweeper. Otherwise,
+        // starting a minor GC after a full GC may finalize sweeping since it is
+        // out of work.
+        HandleScope handle_scope(i_client);
+        Handle<FixedArray> array =
+            factory->NewFixedArray(64, AllocationType::kOld);
+        USE(array);
 
-      // Start sweeping.
-      heap::InvokeMajorGC(i_client_heap);
-      CHECK(i_client_heap->sweeping_in_progress());
+        // Start sweeping.
+        heap::InvokeMajorGC(i_client_heap);
+        CHECK(i_client_heap->sweeping_in_progress());
 
-      // Inform the initiator thread it's time to request a global safepoint.
-      V8::GetCurrentPlatform()
-          ->GetForegroundTaskRunner(test_->main_isolate())
-          ->PostTask(std::make_unique<WakeupTask>(
-              test_->i_main_isolate(), test_->main_isolate_wakeup_counter()));
+        // Inform the initiator thread it's time to request a global safepoint.
+        V8::GetCurrentPlatform()
+            ->GetForegroundTaskRunner(test_->main_isolate())
+            ->PostTask(std::make_unique<WakeupTask>(
+                test_->i_main_isolate(), test_->main_isolate_wakeup_counter()));
 
-      // Wait for the initiator thread to request a global safepoint.
-      while (!i_client->shared_space_isolate()
-                  ->global_safepoint()
-                  ->IsRequestedForTesting()) {
-        v8::base::OS::Sleep(v8::base::TimeDelta::FromMilliseconds(1));
+        // Wait for the initiator thread to request a global safepoint.
+        while (!i_client->shared_space_isolate()
+                    ->global_safepoint()
+                    ->IsRequestedForTesting()) {
+          v8::base::OS::Sleep(v8::base::TimeDelta::FromMilliseconds(1));
+        }
+
+        // Start a minor GC. This will cause this client isolate to join the
+        // global safepoint. At which point, the initiator isolate will try to
+        // finalize sweeping on behalf of this client isolate.
+        heap::InvokeMinorGC(i_client_heap);
       }
 
-      // Start a minor GC. This will cause this client isolate to join the
-      // global safepoint. At which point, the initiator isolate will try to
-      // finalize sweeping on behalf of this client isolate.
-      heap::InvokeMinorGC(i_client_heap);
-    }
-
-    // Wait for the initiator isolate to finish the shared GC.
-    while (wakeup_counter_ < 1) {
-      v8::platform::PumpMessageLoop(
-          i::V8::GetCurrentPlatform(), client_isolate_,
-          v8::platform::MessageLoopBehavior::kWaitForWork);
+      // Wait for the initiator isolate to finish the shared GC.
+      while (wakeup_counter_ < 1) {
+        v8::platform::PumpMessageLoop(
+            i::V8::GetCurrentPlatform(), client_isolate_,
+            v8::platform::MessageLoopBehavior::kWaitForWork);
+      }
     }
 
     client_isolate_->Dispose();
