@@ -283,6 +283,7 @@ constexpr Register kJavaScriptCallExtraArg1Register = rbx;
 constexpr Register kRuntimeCallFunctionRegister = rbx;
 constexpr Register kRuntimeCallArgCountRegister = rax;
 constexpr Register kRuntimeCallArgvRegister = r15;
+// TODO(clemensb): Rename to kWasmInstanceDataRegister.
 constexpr Register kWasmInstanceRegister = rsi;
 constexpr Register kWasmTrapHandlerFaultAddressRegister = r10;
 
