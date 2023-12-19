@@ -538,6 +538,27 @@ void MaglevAssembler::StoreFixedArrayElementWithWriteBarrier(
       kValueCanBeSmi);
 }
 
+void MaglevAssembler::GenerateCheckConstTrackingLetCellFooter(Register context,
+                                                              Register data,
+                                                              int index,
+                                                              Label* done) {
+  // Load the const tracking let side data.
+  LoadTaggedField(
+      data, context,
+      Context::OffsetOfElementAt(Context::CONST_TRACKING_LET_SIDE_DATA_INDEX));
+  LoadTaggedField(
+      data, data,
+      Context::OffsetOfElementAt(index - (Context::MIN_CONTEXT_SLOTS + 1)));
+
+  // If the field is already Smi(1), the value is not a constant, so storing a
+  // different value is fine. But if it's anything else (including the hole,
+  // which means no value was stored yet), deopt this code. The lower tier code
+  // will update the side data and invalidate DependentCode if needed.
+
+  // FIXME: less magic
+  CompareTaggedAndJumpIf(data, Smi::FromInt(1), kEqual, done, Label::kNear);
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8

@@ -1,0 +1,40 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --const-tracking-let --allow-natives-syntax --maglev
+// Flags: --turbofan --no-always-turbofan
+
+let a = 1;
+
+function read() {
+  return a;
+}
+// In this variant, `read` is optimized before `write` is called.
+%PrepareFunctionForOptimization(read);
+assertEquals(1, read());
+
+%OptimizeFunctionOnNextCall(read);
+assertEquals(1, read());
+assertOptimized(read);
+
+let write;
+function outer() {
+  // Force this function to have a function context.
+  let b = 0;
+  function inner(newA) {
+    a = newA;
+    return b;
+  }
+  write = inner;
+}
+outer();
+
+// Write the same value. This won't invalidate the constness.
+write(1);
+
+// This invalidates the constness which deopts `read`.
+write(2);
+
+assertUnoptimized(read);
+assertEquals(2, read());

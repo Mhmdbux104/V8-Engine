@@ -46,6 +46,7 @@ enum InstanceType : uint16_t;
   V(CallSiteInfo)                       \
   V(Code)                               \
   V(CodeWrapper)                        \
+  V(ConstTrackingLetCell)               \
   V(DataHandler)                        \
   V(DebugInfo)                          \
   V(EmbedderDataArray)                  \
