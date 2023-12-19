@@ -611,8 +611,8 @@ TEST_F(LogInterpretedFramesNativeStackWithSerializationTest,
           has_cache ? v8::ScriptCompiler::kConsumeCodeCache
                     : v8::ScriptCompiler::kEagerCompile;
 
-      v8::HandleScope scope(isolate);
       v8::Isolate::Scope isolate_scope(isolate);
+      v8::HandleScope scope(isolate);
       v8::Local<v8::Context> context = v8::Context::New(isolate);
       v8::Local<v8::String> source = NewString(
           "function eyecatcher() { return a * a; } return eyecatcher();");
@@ -662,8 +662,8 @@ class LogExternalLogEventListenerTest : public TestWithIsolate {
 
 TEST_F(LogExternalLogEventListenerTest, ExternalLogEventListener) {
   {
-    v8::HandleScope scope(isolate());
     v8::Isolate::Scope isolate_scope(isolate());
+    v8::HandleScope scope(isolate());
     v8::Local<v8::Context> context = v8::Context::New(isolate());
     v8::Context::Scope context_scope(context);
 
@@ -737,8 +737,8 @@ TEST_F(LogExternalLogEventListenerInnerFunctionTest,
 
   v8::Isolate* isolate1 = v8::Isolate::New(create_params);
   {  // Test that we emit the correct code events from eagerly compiling.
-    v8::HandleScope scope(isolate1);
     v8::Isolate::Scope isolate_scope(isolate1);
+    v8::HandleScope scope(isolate1);
     v8::Local<v8::Context> context = v8::Context::New(isolate1);
     v8::Context::Scope context_scope(context);
 
@@ -763,8 +763,8 @@ TEST_F(LogExternalLogEventListenerInnerFunctionTest,
 
   v8::Isolate* isolate2 = v8::Isolate::New(create_params);
   {  // Test that we emit the correct code events from deserialization.
-    v8::HandleScope scope(isolate2);
     v8::Isolate::Scope isolate_scope(isolate2);
+    v8::HandleScope scope(isolate2);
     v8::Local<v8::Context> context = v8::Context::New(isolate2);
     v8::Context::Scope context_scope(context);
 
@@ -801,8 +801,8 @@ class LogExternalInterpretedFramesNativeStackTest : public TestWithIsolate {
 TEST_F(LogExternalInterpretedFramesNativeStackTest,
        ExternalLogEventListenerWithInterpretedFramesNativeStack) {
   {
-    v8::HandleScope scope(isolate());
     v8::Isolate::Scope isolate_scope(isolate());
+    v8::HandleScope scope(isolate());
     v8::Local<v8::Context> context = v8::Context::New(isolate());
     context->Enter();
 

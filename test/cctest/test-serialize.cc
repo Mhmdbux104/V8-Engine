@@ -264,8 +264,8 @@ void TestStartupSerializerOnceImpl() {
   isolate->Dispose();
   isolate = Deserialize(blobs);
   {
-    v8::HandleScope handle_scope(isolate);
     v8::Isolate::Scope isolate_scope(isolate);
+    v8::HandleScope handle_scope(isolate);
 
     v8::Local<v8::Context> env = v8::Context::New(isolate);
     env->Enter();

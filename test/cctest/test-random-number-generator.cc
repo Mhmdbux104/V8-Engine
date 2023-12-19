@@ -67,68 +67,71 @@ void RandomBitCorrelation(int random_bit) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
-  v8::base::RandomNumberGenerator* rng = i_isolate->random_number_generator();
+  {
+    v8::Isolate::Scope isolate_scope(isolate);
+    Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+    v8::base::RandomNumberGenerator* rng = i_isolate->random_number_generator();
 #ifdef DEBUG
-  const int kHistory = 2;
-  const int kRepeats = 1000;
+    const int kHistory = 2;
+    const int kRepeats = 1000;
 #else
-  const int kHistory = 8;
-  const int kRepeats = 10000;
+    const int kHistory = 8;
+    const int kRepeats = 10000;
 #endif
-  uint32_t history[kHistory];
-  // The predictor bit is either constant 0 or 1, or one of the bits from the
-  // history.
-  for (int predictor_bit = -2; predictor_bit < 32; predictor_bit++) {
-    // The predicted bit is one of the bits from the PRNG.
-    for (int ago = 0; ago < kHistory; ago++) {
-      // We don't want to check whether each bit predicts itself.
-      if (ago == 0 && predictor_bit == random_bit) continue;
+    uint32_t history[kHistory];
+    // The predictor bit is either constant 0 or 1, or one of the bits from the
+    // history.
+    for (int predictor_bit = -2; predictor_bit < 32; predictor_bit++) {
+      // The predicted bit is one of the bits from the PRNG.
+      for (int ago = 0; ago < kHistory; ago++) {
+        // We don't want to check whether each bit predicts itself.
+        if (ago == 0 && predictor_bit == random_bit) continue;
 
-      // Enter the new random value into the history
-      for (int i = ago; i >= 0; i--) {
-        history[i] = base::bit_cast<uint32_t>(rng->NextInt());
-      }
-
-      // Find out how many of the bits are the same as the prediction bit.
-      int m = 0;
-      for (int i = 0; i < kRepeats; i++) {
-        v8::HandleScope scope(isolate);
-        uint32_t random = base::bit_cast<uint32_t>(rng->NextInt());
-        for (int j = ago - 1; j >= 0; j--) history[j + 1] = history[j];
-        history[0] = random;
-
-        int predicted;
-        if (predictor_bit >= 0) {
-          predicted = (history[ago] >> predictor_bit) & 1;
-        } else {
-          predicted = predictor_bit == -2 ? 0 : 1;
+        // Enter the new random value into the history
+        for (int i = ago; i >= 0; i--) {
+          history[i] = base::bit_cast<uint32_t>(rng->NextInt());
         }
-        int bit = (random >> random_bit) & 1;
-        if (bit == predicted) m++;
-      }
 
-      // Chi squared analysis for k = 2 (2, states: same/not-same) and one
-      // degree of freedom (k - 1).
-      double chi_squared = ChiSquared(m, kRepeats);
-      if (chi_squared > 24) {
-        int percent = static_cast<int>(m * 100.0 / kRepeats);
-        if (predictor_bit < 0) {
-          PrintF("Bit %d is %d %d%% of the time\n", random_bit,
-                 predictor_bit == -2 ? 0 : 1, percent);
-        } else {
-          PrintF("Bit %d is the same as bit %d %d ago %d%% of the time\n",
-                 random_bit, predictor_bit, ago, percent);
+        // Find out how many of the bits are the same as the prediction bit.
+        int m = 0;
+        for (int i = 0; i < kRepeats; i++) {
+          v8::HandleScope scope(isolate);
+          uint32_t random = base::bit_cast<uint32_t>(rng->NextInt());
+          for (int j = ago - 1; j >= 0; j--) history[j + 1] = history[j];
+          history[0] = random;
+
+          int predicted;
+          if (predictor_bit >= 0) {
+            predicted = (history[ago] >> predictor_bit) & 1;
+          } else {
+            predicted = predictor_bit == -2 ? 0 : 1;
+          }
+          int bit = (random >> random_bit) & 1;
+          if (bit == predicted) m++;
         }
+
+        // Chi squared analysis for k = 2 (2, states: same/not-same) and one
+        // degree of freedom (k - 1).
+        double chi_squared = ChiSquared(m, kRepeats);
+        if (chi_squared > 24) {
+          int percent = static_cast<int>(m * 100.0 / kRepeats);
+          if (predictor_bit < 0) {
+            PrintF("Bit %d is %d %d%% of the time\n", random_bit,
+                   predictor_bit == -2 ? 0 : 1, percent);
+          } else {
+            PrintF("Bit %d is the same as bit %d %d ago %d%% of the time\n",
+                   random_bit, predictor_bit, ago, percent);
+          }
+        }
+
+        // For 1 degree of freedom this corresponds to 1 in a million.  We are
+        // running ~8000 tests, so that would be surprising.
+        CHECK_LE(chi_squared, 24);
+
+        // If the predictor bit is a fixed 0 or 1 then it makes no sense to
+        // repeat the test with a different age.
+        if (predictor_bit < 0) break;
       }
-
-      // For 1 degree of freedom this corresponds to 1 in a million.  We are
-      // running ~8000 tests, so that would be surprising.
-      CHECK_LE(chi_squared, 24);
-
-      // If the predictor bit is a fixed 0 or 1 then it makes no sense to
-      // repeat the test with a different age.
-      if (predictor_bit < 0) break;
     }
   }
   isolate->Dispose();

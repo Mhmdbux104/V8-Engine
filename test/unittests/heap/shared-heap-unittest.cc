@@ -495,12 +495,16 @@ void ToEachTheirOwnWithHandle(TestType* test) {
 
   // Install all the callbacks.
   test->with_setup([](TestType* test) {
+    test->i_isolate()->Enter();
     AllocateWithHandle<allocation, space, 10>(test->i_isolate(), test->state());
+    test->i_isolate()->Exit();
   });
 
   thread->with_setup([](ThreadType* thread) {
+    thread->i_client_isolate()->Enter();
     AllocateWithHandle<allocation, space, 20>(thread->i_client_isolate(),
                                               thread->state());
+    thread->i_client_isolate()->Exit();
   });
 
   test->with_execute(
