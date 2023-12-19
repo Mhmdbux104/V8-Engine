@@ -47,6 +47,8 @@ inline intptr_t ConstexprIntegerLiteralToIntptr(const IntegerLiteral& i) {
   return i.To<intptr_t>();
 }
 
+inline void Print(const char* str) { printf("%s", str); }
+
 }  // namespace CodeStubAssembler
 }  // namespace TorqueRuntimeMacroShims
 }  // namespace internal
