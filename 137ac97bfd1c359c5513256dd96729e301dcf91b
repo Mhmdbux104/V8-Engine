@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0bf283_dddb3914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-19T16:02:24Z",
+      "side": 1,
+      "message": "Feel free to take a look already, but I won\u0027t be able to land this before my vacation.\nThere is still a weird compiler error on a single bot in torque generated code. Otherwise it looks quite stable.\n\nI don\u0027t have a good advice for how to review this. Lots of changes are pretty mechanical. Maybe start with the changes in the object definitions (in `wasm-objects.h` and `wasm-objects.tq`) to understand the new layout and they continue with either the compiler changes or the runtime, whatever you prefer.",
+      "revId": "137ac97bfd1c359c5513256dd96729e301dcf91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
