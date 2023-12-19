@@ -9,7 +9,14 @@ type PodArrayOfWasmValueType extends ByteArray
 type ManagedWasmNativeModule extends Foreign
     constexpr 'Managed<wasm::NativeModule>';
 
-extern class WasmInstanceObject extends JSObject;
+extern class WasmTrustedInstanceData extends ExposedTrustedObject;
+
+extern class WasmInstanceObject extends JSObject {
+  trusted_data: IndirectPointer<WasmTrustedInstanceData>;
+  @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
+  module_object: WasmModuleObject;
+  exports_object: JSObject;
+}
 
 // Represents the context of a function that is defined through the JS or C
 // APIs. Corresponds to the WasmInstanceObject passed to a Wasm function
@@ -51,7 +58,7 @@ extern class WasmInternalFunction extends HeapObject {
   call_target: ExternalPointer;
 }
 
-extern operator '.call_target_ptr' macro LoadWasmInternalFunctionCallTargetPtr(
+extern operator'.call_target_ptr' macro LoadWasmInternalFunctionCallTargetPtr(
     WasmInternalFunction): RawPtr;
 
 extern class WasmFunctionData extends HeapObject {
