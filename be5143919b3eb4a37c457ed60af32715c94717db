@@ -84,6 +84,23 @@
       "message": "src/compiler and src/torque LGTM",
       "revId": "be5143919b3eb4a37c457ed60af32715c94717db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276d6b8c_2f6a4f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-19T15:43:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "be5143919b3eb4a37c457ed60af32715c94717db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
