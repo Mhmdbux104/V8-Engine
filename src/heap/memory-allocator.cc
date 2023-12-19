@@ -384,8 +384,9 @@ MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
   DCHECK_EQ(chunk_size % GetCommitPageSize(), 0);
 
   Address base = AllocateAlignedMemory(
-      chunk_size, area_size, MemoryChunk::kAlignment, space->identity(),
-      executable, reinterpret_cast<void*>(hint), &reservation);
+      chunk_size, area_size, MemoryChunkHeader::GetAlignmentForAllocation(),
+      space->identity(), executable, reinterpret_cast<void*>(hint),
+      &reservation);
   if (base == kNullAddress) return {};
 
   size_ += reservation.size();
