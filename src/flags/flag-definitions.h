@@ -820,6 +820,16 @@ DEFINE_BOOL_READONLY(enable_sealed_frozen_elements_kind, true,
 DEFINE_BOOL(unbox_double_arrays, true, "automatically unbox arrays of doubles")
 DEFINE_BOOL_READONLY(string_slices, true, "use string slices")
 
+// Tiering: Cost of calls and loops
+DEFINE_UINT(interrupt_budget_per_invocation, 7,
+            "How much we reduce the budget for an invocation.")
+DEFINE_UINT(interrupt_budget_per_loop, 6,
+            "How much we reduce the budget for a loop.")
+DEFINE_UINT(interrupt_budget_per_maglev_loop, 6,
+            "How much we reduce the budget for a loop in maglev code.")
+DEFINE_UINT(interrupt_budget_scaling_factor, 7,
+            "Interrupt bugdet scaling factor (times bytecode size)")
+
 // Tiering: Sparkplug / feedback vector allocation.
 DEFINE_INT(invocation_count_for_feedback_allocation, 8,
            "invocation count required for allocating feedback vectors")
@@ -827,7 +837,7 @@ DEFINE_INT(invocation_count_for_feedback_allocation, 8,
 // Tiering: Maglev.
 DEFINE_INT(invocation_count_for_maglev, 400,
            "invocation count required for optimizing with Maglev")
-DEFINE_INT(invocation_count_for_maglev_osr, 100,
+DEFINE_INT(invocation_count_for_maglev_osr, 60,
            "invocation count required for maglev OSR")
 DEFINE_BOOL(osr_from_maglev, false,
             "whether we try to OSR to Turbofan from OSR'd Maglev")
@@ -838,7 +848,7 @@ DEFINE_VALUE_IMPLICATION(always_osr_from_maglev, osr_from_maglev, true)
 // Tiering: Turbofan.
 DEFINE_INT(invocation_count_for_turbofan, 3000,
            "invocation count required for optimizing with TurboFan")
-DEFINE_INT(invocation_count_for_osr, 500, "invocation count required for OSR")
+DEFINE_INT(invocation_count_for_osr, 350, "invocation count required for OSR")
 DEFINE_INT(osr_to_tierup, 1,
            "number to decrease the invocation budget by when we follow OSR")
 DEFINE_INT(minimum_invocations_after_ic_update, 500,
