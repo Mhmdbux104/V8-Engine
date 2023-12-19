@@ -469,8 +469,9 @@ class OldSpace final : public PagedSpace {
                    CompactionSpaceKind::kNone) {}
 
   static bool IsAtPageStart(Address addr) {
-    return static_cast<intptr_t>(addr & kPageAlignmentMask) ==
-           MemoryChunkLayout::ObjectStartOffsetInDataPage();
+    return MemoryChunkHeader::AddressToOffset(addr) ==
+           static_cast<uint32_t>(
+               MemoryChunkLayout::ObjectStartOffsetInDataPage());
   }
 
   void AddPromotedPage(Page* page);
@@ -506,7 +507,7 @@ class SharedSpace final : public PagedSpace {
                    FreeList::CreateFreeList(), CompactionSpaceKind::kNone) {}
 
   static bool IsAtPageStart(Address addr) {
-    return static_cast<intptr_t>(addr & kPageAlignmentMask) ==
+    return MemoryChunkHeader::AddressToOffset(addr) ==
            MemoryChunkLayout::ObjectStartOffsetInDataPage();
   }
 
@@ -532,7 +533,7 @@ class TrustedSpace final : public PagedSpace {
                    FreeList::CreateFreeList(), CompactionSpaceKind::kNone) {}
 
   static bool IsAtPageStart(Address addr) {
-    return static_cast<intptr_t>(addr & kPageAlignmentMask) ==
+    return MemoryChunkHeader::AddressToOffset(addr) ==
            MemoryChunkLayout::ObjectStartOffsetInDataPage();
   }
 
