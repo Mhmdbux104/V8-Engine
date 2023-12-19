@@ -16,6 +16,46 @@
       "message": "As discussed, this CL should prevent Clusterfuzz from treating these harmless crashes as bugs, and should make it clear to any human looking at the output that these are \"safe\" crashes. The output now looks like this:\n\n```\n#\n# Safely terminating process due to error in , line 0\n# The following harmless error was encountered: Check failed: \u003cfoobar\u003e.\n#\n```\n\nCc cffsmith@ for the changes to the hole fuzzing mode. They should not impact the current behavior.",
       "revId": "13a551e7d3608857fdfe7ef26646399729e381fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c5b60f_2e89847e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-19T13:36:44Z",
+      "side": 1,
+      "message": "LGTM with one (important) comment :) \nThis will probably also make the bots happy then.",
+      "revId": "13a551e7d3608857fdfe7ef26646399729e381fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed26bd0_5e5181b7",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-19T13:36:44Z",
+      "side": 1,
+      "message": "This should be `false` ;)",
+      "range": {
+        "startLine": 2121,
+        "startChar": 24,
+        "endLine": 2121,
+        "endChar": 28
+      },
+      "revId": "13a551e7d3608857fdfe7ef26646399729e381fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
