@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87df83d2_9270fc7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-19T12:38:47Z",
+      "side": 1,
+      "message": "Thanks -- as Olivier said, we\u0027re happy to take this and do some in-the-wild experimentation with it. Thank you for your patience with the implementation, revisions, and testing.",
+      "revId": "7e1142ec76bb1763487cbf2cf8ee98c43c97c627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
