@@ -200,6 +200,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bc872ca_9c3779d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-19T10:27:46Z",
+      "side": 1,
+      "message": "Thanks for your help!\nLinux bot is more easy to use than Windows bot. I didn\u0027t find method to test integer flag ``invocation_count_for_early_optimization`` on Windows bot (failed case: https://pinpoint-dot-chromeperf.appspot.com/job/144a39054e0000 and https://pinpoint-dot-chromeperf.appspot.com/job/15babfde4e0000).\n\nI tested parameters on Linux bot.\n``invocation_count_for_early_optimization\u003d10``: 1.8% (https://pinpoint-dot-chromeperf.appspot.com/job/162bff02ce0000)\n``invocation_count_for_early_optimization\u003d20``: **2.0%** (https://pinpoint-dot-chromeperf.appspot.com/job/10c4fb474e0000)\n``invocation_count_for_early_optimization\u003d30``: 1.6% (https://pinpoint-dot-chromeperf.appspot.com/job/123dac534e0000)\n``invocation_count_for_early_optimization\u003d40``: **2.1%** (https://pinpoint-dot-chromeperf.appspot.com/job/124acd8d4e0000)\n``invocation_count_for_early_optimization\u003d50``: 1.9% (https://pinpoint-dot-chromeperf.appspot.com/job/15d7b611ce0000)\n\nI tested default value (20) of ``invocation_count_for_early_optimization`` on Windows bot, **3.0%** (https://pinpoint-dot-chromeperf.appspot.com/job/1145a6fcce0000).\n\nCould you please review the test result? Are there any other tests needed?\nPlease be noted that the latest version (Patchset 40) skip Maglev if kEarlyTurbofan.",
+      "parentUuid": "4aeb5e7e_08ce5a64",
+      "revId": "46a45d09e66acd98744f6a6f042bf9d5382f68d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcda2014_84241eee",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 30
