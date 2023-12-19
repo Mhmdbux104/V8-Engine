@@ -3662,7 +3662,8 @@ void MacroAssembler::ResolveTrustedPointerHandle(Register destination,
 
   CHECK(root_array_available_);
   Register table = destination;
-  Mov(table, ExternalReference::trusted_pointer_table_base_address(isolate()));
+  Ldr(table,
+      MemOperand{kRootRegister, IsolateData::trusted_pointer_table_offset()});
   Mov(handle, Operand(handle, LSR, kTrustedPointerHandleShift));
   Ldr(destination,
       MemOperand(table, handle, LSL, kTrustedPointerTableEntrySizeLog2));
