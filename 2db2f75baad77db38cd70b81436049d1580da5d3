@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec50e83_7acf1540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T21:52:55Z",
+      "side": 1,
+      "message": "machenbach@, PTAL.\n\nseokho@ FYI for your CL.",
+      "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93aefb34_eb63b191",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 5978,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T21:52:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure where to best put this dep. Suggestions?",
+      "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
