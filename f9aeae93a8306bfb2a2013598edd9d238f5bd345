@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "f9aeae93a8306bfb2a2013598edd9d238f5bd345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acee531c_a4a76251",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-12-19T16:00:10Z",
+      "side": 1,
+      "message": "lgtm, if the bots are happy too",
+      "revId": "f9aeae93a8306bfb2a2013598edd9d238f5bd345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
