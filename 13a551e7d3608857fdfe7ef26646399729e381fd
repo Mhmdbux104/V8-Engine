@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56483e6f_88103c75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-12-19T13:14:11Z",
+      "side": 1,
+      "message": "As discussed, this CL should prevent Clusterfuzz from treating these harmless crashes as bugs, and should make it clear to any human looking at the output that these are \"safe\" crashes. The output now looks like this:\n\n```\n#\n# Safely terminating process due to error in , line 0\n# The following harmless error was encountered: Check failed: \u003cfoobar\u003e.\n#\n```\n\nCc cffsmith@ for the changes to the hole fuzzing mode. They should not impact the current behavior.",
+      "revId": "13a551e7d3608857fdfe7ef26646399729e381fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
