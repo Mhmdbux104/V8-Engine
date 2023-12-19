@@ -22,6 +22,30 @@
       },
       "revId": "572fd8b51194a0facb1bf73be9f69f9a13be8c80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae7ff5c_1d62e467",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7962,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-12-19T13:34:57Z",
+      "side": 1,
+      "message": "Not currently no. I opted passing them in like this because there\u0027s this comment that we may want to allow cross-context inlining at _some_ point. This makes it more robust. My thinking too is that it\u0027s rare that we\u0027ll need the ConvertReceiver node in the first place.",
+      "parentUuid": "7bd02fe1_f946a53b",
+      "range": {
+        "startLine": 7961,
+        "startChar": 0,
+        "endLine": 7962,
+        "endChar": 40
+      },
+      "revId": "572fd8b51194a0facb1bf73be9f69f9a13be8c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
