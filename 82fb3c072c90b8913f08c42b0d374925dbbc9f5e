@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9220ebfc_f6f03fca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-19T16:27:58Z",
+      "side": 1,
+      "message": "Another mini refactoring to make the other CL smaller :)",
+      "revId": "82fb3c072c90b8913f08c42b0d374925dbbc9f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
