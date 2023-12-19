@@ -25,7 +25,9 @@ namespace maglev {
 
 ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
                                                        const ProcessingState&) {
-  DCHECK_EQ(node->value_representation(), ValueRepresentation::kTagged);
+  if (node->value_representation() != ValueRepresentation::kTagged) {
+    return ProcessResult::kContinue;
+  }
 
   if (node->is_exception_phi()) {
     // Exception phis have no inputs (or, at least, none accessible through
@@ -241,16 +243,16 @@ ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
   if (intersection.contains(ValueRepresentation::kInt32)) {
     TRACE_UNTAGGING("  => Untagging to Int32");
     ConvertTaggedPhiTo(node, ValueRepresentation::kInt32, hoist_untagging);
-    return ProcessResult::kContinue;
+    return ProcessResult::kRepeat;
   } else if (intersection.contains(ValueRepresentation::kFloat64)) {
     TRACE_UNTAGGING("  => Untagging to kFloat64");
     ConvertTaggedPhiTo(node, ValueRepresentation::kFloat64, hoist_untagging);
-    return ProcessResult::kContinue;
+    return ProcessResult::kRepeat;
   } else if (intersection.contains(ValueRepresentation::kHoleyFloat64)) {
     TRACE_UNTAGGING("  => Untagging to HoleyFloat64");
     ConvertTaggedPhiTo(node, ValueRepresentation::kHoleyFloat64,
                        hoist_untagging);
-    return ProcessResult::kContinue;
+    return ProcessResult::kRepeat;
   }
 
   DCHECK(intersection.empty());

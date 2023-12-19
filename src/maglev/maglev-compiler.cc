@@ -503,8 +503,9 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                    "V8.Maglev.PhiUntagging");
 
-      GraphProcessor<MaglevPhiRepresentationSelector> representation_selector(
-          &graph_builder);
+      GraphProcessor<MaglevPhiRepresentationSelector,
+                     GraphProcessorSpecialVisit::kProcessPhisTwice>
+          representation_selector(&graph_builder);
       representation_selector.ProcessGraph(graph);
 
       if (v8_flags.print_maglev_graphs) {
