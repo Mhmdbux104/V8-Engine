@@ -1127,7 +1127,7 @@ void InterpreterAssembler::Jump(TNode<IntPtrT> jump_offset) {
 }
 
 void InterpreterAssembler::JumpBackward(TNode<IntPtrT> jump_offset) {
-  DecreaseInterruptBudget(TruncateIntPtrToInt32(jump_offset),
+  DecreaseInterruptBudget(Int32Constant(v8_flags.interrupt_budget_per_loop),
                           kEnableStackCheck);
   JumpToOffset(IntPtrSub(BytecodeOffset(), jump_offset));
 }
@@ -1353,10 +1353,9 @@ void InterpreterAssembler::UpdateInterruptBudgetOnReturn() {
   // length of the back-edge, so we just have to correct for the non-zero offset
   // of the first bytecode.
 
-  TNode<Int32T> profiling_weight =
-      Int32Sub(TruncateIntPtrToInt32(BytecodeOffset()),
-               Int32Constant(kFirstBytecodeOffset));
-  DecreaseInterruptBudget(profiling_weight, kDisableStackCheck);
+  DecreaseInterruptBudget(
+      Int32Constant(v8_flags.interrupt_budget_per_invocation),
+      kDisableStackCheck);
 }
 
 TNode<Int8T> InterpreterAssembler::LoadOsrState(
@@ -1440,14 +1439,14 @@ void InterpreterAssembler::OnStackReplacement(
 
   BIND(&osr_to_opt);
   {
-    TNode<Uint32T> length =
-        LoadAndUntagBytecodeArrayLength(BytecodeArrayTaggedPointer());
-    TNode<Uint32T> weight =
-        Uint32Mul(length, Uint32Constant(v8_flags.osr_to_tierup));
-    DecreaseInterruptBudget(Signed(weight), kDisableStackCheck);
+    DecreaseInterruptBudget(
+        Int32Constant(v8_flags.osr_to_tierup *
+                      v8_flags.interrupt_budget_scaling_factor),
+        kDisableStackCheck);
     CallBuiltin(Builtin::kInterpreterOnStackReplacement, context,
                 maybe_target_code.value());
-    UpdateInterruptBudget(Int32Mul(Signed(weight), Int32Constant(-1)));
+    UpdateInterruptBudget(Int32Constant(
+        v8_flags.osr_to_tierup * v8_flags.interrupt_budget_scaling_factor));
     JumpBackward(relative_jump);
   }
 
