@@ -5,6 +5,7 @@
 from enum import Enum
 from pathlib import Path
 
+import filecmp
 import logging
 import re
 import shutil
@@ -20,13 +21,6 @@ TEST262_REPO_URL = 'https://chromium.googlesource.com/external/github.com/tc39/t
 V8_TEST262_ROLLS_META_BUG = 'v8:7834'
 
 _log = logging.getLogger(__file__)
-
-
-class GitFileStatus(Enum):
-  ADDED = 'A'
-  DELETED = 'D'
-  MODIFIED = 'M'
-  UNKNOWN = 'X'
 
 
 class V8TestImporter(TestImporter):
@@ -84,7 +78,7 @@ class V8TestImporter(TestImporter):
       _log.info(f'Importing test262@{test262_revision} to V8')
       self.roll_as_dependency(test262_revision)
       self.overwrite_files()
-      self.sync_folders(v8_test262_revision, test262_revision)
+      self.remove_exported_tests()
 
     failure_lines = []
     if self.run_build_phase():
@@ -148,38 +142,26 @@ class V8TestImporter(TestImporter):
           Path(self.local_test262.path) / file.source,
           self.project_root / file.destination)
 
-  def sync_folders(self, v8_test262_revision, test262_revision):
-    for folder in self.project_config.paths_to_sync:
-      _log.info(f'Sync {folder.destination} with {folder.source}')
-      destination = self.project_root / folder.destination
-      for f in destination.glob('./*/*'):
-        if f.is_file():
-          relative_path = f.relative_to(destination)
-          source_file = self.test262_path / folder.source / relative_path
-          status = self.get_git_file_status(v8_test262_revision,
-                                            test262_revision, source_file)
-          self.update_file(f, status, source_file)
-
-  def get_git_file_status(self, v8_test262_revision, test262_revision,
-                          source_file):
-    status_line = self.test262_git.run([
-        'diff', '--name-status', v8_test262_revision, test262_revision, '--',
-        source_file
-    ]).splitlines()
-    assert len(status_line) < 2, f'Expected zero or one line, got {status_line}'
-    if len(status_line) == 0:
-      return GitFileStatus.UNKNOWN
-    return GitFileStatus(status_line[0][0])
-
-  def update_file(self, local_file, status, source_file):
-    if status in GitFileStatus:
-      _log.info(f'{local_file} has counterpart in Test262. Deleting.')
-      local_file.unlink()
-    else:
-      _log.warning(
-          f'{local_file} has no counterpart in Test262. '
-          'Maybe it was never exported?'
-      )
+  def remove_exported_tests(self):
+    """We want to delete files from V8's staging that were already exported in
+    Test262. Because the test might been promoted out of staging, we need to
+    look for it's name and content in the test262 repo.
+    """
+    _log.info(f'Removing exported tests.')
+    v8_test262_folder = self.project_root / 'test' / 'test262'
+    destination = v8_test262_folder / 'local-tests' / 'test' /'staging'
+    source = self.test262_path / 'test'
+    for test262_file in source.glob('./*/*'):
+      if test262_file.is_file():
+        v8_file = destination / test262_file.name
+        if v8_file.exists():
+          if filecmp.cmp(v8_file, test262_file):
+            _log.info(f'{test262_file.name} test was exported to '
+                f'{test262_file.relative_to(self.test262_path )}. Deleting.')
+            v8_file.unlink()
+          else:
+            _log.warning(f'{test262_file.name} was exported but modified. '
+                f'Manual cleanup needed. Remember to set no-export: true.')
 
   def build_and_test(self):
     """Builds and run test262 tests V8."""
