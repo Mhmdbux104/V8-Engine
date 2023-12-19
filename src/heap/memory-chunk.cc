@@ -55,7 +55,7 @@ void MemoryChunk::DecrementWriteUnprotectCounterAndMaybeSetPermissions(
   Address protect_start =
       address() + MemoryChunkLayout::ObjectPageOffsetInCodePage();
   size_t page_size = MemoryAllocator::GetCommitPageSize();
-  DCHECK(IsAligned(protect_start, page_size));
+  DCHECK(::IsAligned(protect_start, page_size));
   size_t protect_size = RoundUp(area_size(), page_size);
   CHECK(reservation_.SetPermissions(protect_start, protect_size, permission));
 }
@@ -81,7 +81,7 @@ base::MutexGuard MemoryChunk::SetCodeModificationPermissions() {
   Address unprotect_start =
       address() + MemoryChunkLayout::ObjectPageOffsetInCodePage();
   size_t page_size = MemoryAllocator::GetCommitPageSize();
-  DCHECK(IsAligned(unprotect_start, page_size));
+  DCHECK(::IsAligned(unprotect_start, page_size));
   size_t unprotect_size = RoundUp(area_size(), page_size);
   // We may use RWX pages to write code. Some CPUs have optimisations to push
   // updates to code to the icache through a fast path, and they may filter
