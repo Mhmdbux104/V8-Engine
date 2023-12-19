@@ -5,6 +5,7 @@
 from enum import Enum
 from pathlib import Path
 
+import filecmp
 import logging
 import re
 import shutil
@@ -150,15 +151,37 @@ class V8TestImporter(TestImporter):
 
   def sync_folders(self, v8_test262_revision, test262_revision):
     for folder in self.project_config.paths_to_sync:
-      _log.info(f'Sync {folder.destination} with {folder.source}')
-      destination = self.project_root / folder.destination
-      for f in destination.glob('./*/*'):
-        if f.is_file():
-          relative_path = f.relative_to(destination)
-          source_file = self.test262_path / folder.source / relative_path
-          status = self.get_git_file_status(v8_test262_revision,
-                                            test262_revision, source_file)
-          self.update_file(f, status, source_file)
+      self.git_log_based_sync(folder, v8_test262_revision, test262_revision)
+    self.update_tests_promoted_from_staging()
+
+  def git_log_based_sync(self, folder, v8_test262_revision, test262_revision):
+    """Syncs a folder based on git log. We want to delete files from staging
+    V8's that were already exported are present now in Test262 staging.
+    """
+    _log.info(f'Sync {folder.destination} with {folder.source}.')
+    destination = self.project_root / folder.destination
+    for f in destination.glob('./*/*'):
+      if f.is_file():
+        relative_path = f.relative_to(destination)
+        source_file = self.test262_path / folder.source / relative_path
+        status = self.get_git_file_status(v8_test262_revision,
+                                          test262_revision, source_file)
+        self.update_file(f, status, source_file)
+
+  def update_tests_promoted_from_staging(self):
+    """We want to delete files from V8's staging that were already exported in
+    Test262 staging and later promoted to regular tests in that repo.
+    """
+    _log.info(f'Remove tests promoted from staging.')
+    test262_folder = self.test262_path / 'test' / 'test262'
+    destination = test262_folder / 'local-tests' / 'test' /'staging'
+    for f in destination.glob('./*/*'):
+      if f.is_file():
+        relative_path = f.relative_to(destination)
+        source_file = self.test262_path / 'test' / relative_path
+        if source_file.exists() and filecmp.cmp(source_file, f):
+          _log.info(f'{relative_path} test was exported and promoted. Deleting.')
+          f.unlink()
 
   def get_git_file_status(self, v8_test262_revision, test262_revision,
                           source_file):
