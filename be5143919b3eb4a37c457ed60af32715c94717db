@@ -16,6 +16,23 @@
       "message": "This is now ready for proper review, bots are green.",
       "revId": "be5143919b3eb4a37c457ed60af32715c94717db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c51dbeb_1f21d124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-19T15:06:48Z",
+      "side": 1,
+      "message": "I think this looks good. I actually don\u0027t mind the \"list of friends\" too much. It really exposes what we are doing.\n\nMind gettinga few more owners for the respective components?",
+      "revId": "be5143919b3eb4a37c457ed60af32715c94717db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
