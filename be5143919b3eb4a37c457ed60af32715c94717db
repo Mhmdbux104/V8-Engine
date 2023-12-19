@@ -50,6 +50,23 @@
       "message": "Thanks! The list of friends actually got a lot smaller when I changed more code to use AccessBuilder, so I think this worked exactly as intended in forcing additional bottlenecking.\n\nMore reviewers:\nNico, PTAL compiler and torque\nClemens, PTAL wasm and wasm turboshaft",
       "revId": "be5143919b3eb4a37c457ed60af32715c94717db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44807c17_f3289d73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-19T15:30:02Z",
+      "side": 1,
+      "message": "Wasm stuff LGTM.",
+      "revId": "be5143919b3eb4a37c457ed60af32715c94717db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
