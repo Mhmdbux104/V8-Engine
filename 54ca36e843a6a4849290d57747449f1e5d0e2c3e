@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293c54e1_8a42cdea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "See comments below about using third_party/fp16.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04aa9fb1_5e2c8611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "Thanks for the CL and your contribution! The plumbing mostly looks good to me. Main things are:\n\n1. Please add a feature a flag to gate the `Float16Array` constructor as well as the new methods.\n2. Use chromium\u0027s third_party/fp16 for conversion algorithms to minimize number of algorithms, as the algorithm requires domain expertise that most V8 engineers do not have to understand.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5349865_ecfbed0c",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "I don\u0027t feel like there\u0027s much value in typedef\u0027ing this over keeping it as `uint16_t`, given we only use it in the C++ conversion functions, and that it might confuse readers into thinking there\u0027s native support.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e593fb33_81567278",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "This branch would be cleaner factored into its own `macro LoadDataViewFloat16` and have the callsite at L464 below call it directly.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d51382_99cee8a9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "I don\u0027t know IEEE754 well enough to review the correctness of this algorithm. Similarly to below, I\u0027d also feel more comfortable if we translated the algorithm in fp16.h into CSA (with the comments) and put it into an `-inl.h` file in `third_party/v8/codegen/`.\n\nIs there an advantage to this algorithm from the one in fp16.h?",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0dfaf7a_3e5f4e68",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 6434,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "Ditto as above.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a8298b_70327c9c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 12466,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "This block would also be cleaner in its own specialization, i.e. `EmitElementStoreTypedArrayUpdateValue\u003cFloat16T\u003e`.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab81aff_bf618c85",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "Please prefer TODOs that refer to bug numbers (v8:14012 in this case).",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb45c23_baf4affc",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "Please add a `--js-float16array` flag (search for `JAVASCRIPT_INPROGRESS_FEATURES_BASE` in flag-definitions.h) and gate the new methods behind that flag (search for `InitializeGlobal_js_` in bootstrapper.cc for examples).",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6052db_9f4c66b5",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be unconditionally added to this list yet, and should be flagged behind `--js-float16array`.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636ccdd5_5c5f9e08",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3875,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-19T00:31:51Z",
+      "side": 1,
+      "message": "For implementing the conversions, I\u0027d be much more comfortable if we reused an existing library and aligned with what chromium already uses. Since chromium/src/third_party/fp16 exists, we should use that instead.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
