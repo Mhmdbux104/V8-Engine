@@ -14,6 +14,7 @@
 #include "src/regexp/regexp-stack.h"
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/strings/unicode.h"
+#include "src/tracing/trace-code.h"
 
 namespace v8 {
 namespace internal {
@@ -1192,6 +1193,7 @@ Handle<HeapObject> RegExpMacroAssemblerARM64::GetCode(Handle<String> source) {
           .Build();
   PROFILE(masm_->isolate(),
           RegExpCodeCreateEvent(Handle<AbstractCode>::cast(code), source));
+  TRACE_REG_EXP_CODE(*masm_->isolate(), *code, *source);
   return Handle<HeapObject>::cast(code);
 }
 

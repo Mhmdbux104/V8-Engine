@@ -62,6 +62,7 @@
 #include "src/parsing/pending-compilation-error-handler.h"
 #include "src/parsing/scanner-character-streams.h"
 #include "src/snapshot/code-serializer.h"
+#include "src/tracing/trace-code.h"
 #include "src/utils/ostreams.h"
 #include "src/zone/zone-list-inl.h"  // crbug.com/v8/8816
 
@@ -316,6 +317,8 @@ void Compiler::LogFunctionCompilation(Isolate* isolate,
                                       CodeKind kind, double time_taken_ms) {
   DCHECK_NE(*abstract_code,
             AbstractCode::cast(*BUILTIN_CODE(isolate, CompileLazy)));
+
+  TRACE_COMPILED_CODE(*isolate, abstract_code, shared, script);
 
   // Log the code generation. If source information is available include
   // script name and line number. Check explicitly whether logging is
@@ -700,6 +703,8 @@ void Compiler::InstallInterpreterTrampolineCopy(
              isolate);
   PROFILE(isolate, CodeCreateEvent(log_tag, abstract_code, shared_info,
                                    script_name, line_num, column_num));
+  TRACE_INTERPRETER_TRAMPOLINE_CODE(*isolate, code, shared_info, script,
+                                    line_num, column_num);
 }
 
 namespace {
@@ -1481,7 +1486,8 @@ void FinalizeUnoptimizedCompilation(
     }
     log_tag = V8FileLogger::ToNativeByScript(log_tag, *script);
     if (v8_flags.interpreted_frames_native_stack &&
-        isolate->logger()->is_listening_to_code_events()) {
+        (isolate->logger()->is_listening_to_code_events() ||
+         TRACE_CODE_ENABLED())) {
       Compiler::InstallInterpreterTrampolineCopy(isolate, shared_info, log_tag);
     }
     Handle<CoverageInfo> coverage_info;

@@ -84,6 +84,7 @@
 #include "src/objects/visitors.h"
 #include "src/snapshot/shared-heap-serializer.h"
 #include "src/tasks/cancelable-task.h"
+#include "src/tracing/trace-code.h"
 #include "src/tracing/tracing-category-observer.h"
 #include "src/utils/utils-inl.h"
 
@@ -1362,12 +1363,16 @@ class ProfilingMigrationObserver final : public MigrationObserver {
     // (src and dst) is somewhat safe to access without precautions, but other
     // objects may be subject to concurrent modification.
     if (dest == CODE_SPACE) {
+      TRACE_CODE_MOVE(*heap_->isolate(), InstructionStream::cast(src),
+                      InstructionStream::cast(dst));
       PROFILE(heap_->isolate(), CodeMoveEvent(InstructionStream::cast(src),
                                               InstructionStream::cast(dst)));
     } else if ((dest == OLD_SPACE || dest == TRUSTED_SPACE) &&
                IsBytecodeArray(dst)) {
       // TODO(saelo): remove `dest == OLD_SPACE` once BytecodeArrays are
       // allocated in trusted space.
+      TRACE_BYTECODE_MOVE(*heap_->isolate(), BytecodeArray::cast(src),
+                          BytecodeArray::cast(dst));
       PROFILE(heap_->isolate(), BytecodeMoveEvent(BytecodeArray::cast(src),
                                                   BytecodeArray::cast(dst)));
     }

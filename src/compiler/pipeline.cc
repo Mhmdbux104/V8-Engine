@@ -117,6 +117,7 @@
 #include "src/objects/code-kind.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/string-inl.h"
+#include "src/tracing/trace-code.h"
 #include "src/tracing/trace-event.h"
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
@@ -2798,7 +2799,7 @@ CompilationJob::Status WasmHeapStubCompilationJob::FinalizeJobImpl(
                         tracing_scope.stream(), isolate);
     }
 #endif
-
+    TRACE_STUB_CODE(*isolate, code, compilation_info()->GetDebugName().get());
     if (isolate->IsLoggingCodeCreation()) {
       PROFILE(isolate,
               CodeCreateEvent(LogEventListener::CodeTag::kStub,
@@ -4339,8 +4340,7 @@ void PipelineImpl::AssembleCode(Linkage* linkage) {
   Run<AssembleCodePhase>();
   if (data->info()->trace_turbo_json()) {
     TurboJsonFile json_of(data->info(), std::ios_base::app);
-    json_of << "{\"name\":\"code generation\""
-            << ", \"type\":\"instructions\""
+    json_of << "{\"name\":\"code generation\"" << ", \"type\":\"instructions\""
             << InstructionStartsAsJSON{&data->code_generator()->instr_starts()}
             << TurbolizerCodeOffsetsInfoAsJSON{
                    &data->code_generator()->offsets_info()};
