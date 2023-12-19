@@ -528,8 +528,8 @@ DEFINE_BOOL(maglev, ENABLE_MAGLEV_BY_DEFAULT,
 // (eg, Android).
 DEFINE_WEAK_IMPLICATION(future, maglev)
 #endif
-DEFINE_EXPERIMENTAL_FEATURE(
-    maglev_future,
+DEFINE_BOOL(
+    maglev_future, true,
     "enable maglev features that we want to ship in the not-too-far future")
 DEFINE_IMPLICATION(maglev_future, maglev)
 DEFINE_BOOL(maglev_inlining, true,
@@ -668,7 +668,7 @@ DEFINE_BOOL_READONLY(dict_property_const_tracking,
                      V8_DICT_PROPERTY_CONST_TRACKING_BOOL,
                      "Use const tracking on dictionary properties")
 
-DEFINE_UINT(max_opt, 999,
+DEFINE_UINT(max_opt, 2,
             "Set the maximal optimisation tier: "
             "> 3 == any, 0 == ignition/interpreter, 1 == sparkplug/baseline, "
             "2 == maglev, 3 == turbofan")
