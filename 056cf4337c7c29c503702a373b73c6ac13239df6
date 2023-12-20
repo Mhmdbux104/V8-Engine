@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fbb1be6_41fb7448",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-20T10:20:02Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "056cf4337c7c29c503702a373b73c6ac13239df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b36a05_ba54a208",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-20T10:20:02Z",
+      "side": 1,
+      "message": "We seem to always increment this id. Could we use a level instead? For the level we would increment in the HandleScope ctor and decrement in the dtor. That should always guarantee LIFO order as well and it\u0027s a bit simpler to understand. We could also check levels above kMaxActiveHandleScopes, although admittedly that\u0027s not a major concern.\n\nPersonally I would say that\u0027s already enough (iiuc apart from some rare races) but if you want to check \"identity\" as well, could we use `HandleScope*` instead?",
+      "revId": "056cf4337c7c29c503702a373b73c6ac13239df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
