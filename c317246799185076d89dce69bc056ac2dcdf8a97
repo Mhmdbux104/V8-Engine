@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d4660a_ae24b152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2023-12-20T10:45:43Z",
+      "side": 1,
+      "message": "Hi Lutz,\n\nThis CL fix a build issue for loongarch64 and mips64 port on 12.1 branch, could you help to review it?\n\nThanks!",
+      "revId": "c317246799185076d89dce69bc056ac2dcdf8a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
