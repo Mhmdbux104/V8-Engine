@@ -53,6 +53,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88557c9a_edebef7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-20T14:33:50Z",
+      "side": 1,
+      "message": "(I like the refactoring and removing the duplication if we can ensure that we don\u0027t leak all implementation details.)",
+      "revId": "8f0d81aeab586036a64c6cf1fd3cf0b6c4a50265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3044eb6_3fc5b509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-20T14:33:50Z",
+      "side": 1,
+      "message": "`DEPS` doesn\u0027t protect against adding transitive includes which definitely happens over time. So, ideally, we would\na. Try to make `src/heap/memory-chunk-header.h` as slim as possible wrt to includes and add a note that we should not add any more.\nb. Same for write barrier header\nc. Go over `DEPS` to make sure that they make somewhat sense now. E.g., I am not sure there\u0027s a need for e.g. `memory-chunk-header-inl.h`.\n\nNothing here is really blocking but at the very least we should make sure that we don\u0027t include all of the heap internals from the write barrier.",
+      "parentUuid": "1f72aaab_af7fc12b",
+      "revId": "8f0d81aeab586036a64c6cf1fd3cf0b6c4a50265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0becad63_81736fa5",
@@ -84,6 +119,29 @@
       "side": 1,
       "message": "I have a follow up CL ready for this. It was just easier to make the change to a subclass first since it requires more refactoring.",
       "parentUuid": "0becad63_81736fa5",
+      "revId": "8f0d81aeab586036a64c6cf1fd3cf0b6c4a50265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb502d61_2cef5f75",
+        "filename": "src/heap/memory-chunk-header.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-20T14:33:50Z",
+      "side": 1,
+      "message": "Can this work with forward decl of HeapObject?",
+      "range": {
+        "startLine": 131,
+        "startChar": 13,
+        "endLine": 131,
+        "endChar": 23
+      },
       "revId": "8f0d81aeab586036a64c6cf1fd3cf0b6c4a50265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
