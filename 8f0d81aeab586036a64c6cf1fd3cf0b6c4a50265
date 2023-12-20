@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80832fa_e6d72ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-20T13:15:07Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "8f0d81aeab586036a64c6cf1fd3cf0b6c4a50265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0becad63_81736fa5",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-20T13:15:07Z",
+      "side": 1,
+      "message": "Does this need to use inheritance? Could we have MemoryChunkHeader as the first field in this BasicMemoryChunk class as well? I suppose it is \"necessary\" to make constants available in this class and subclasses?",
+      "revId": "8f0d81aeab586036a64c6cf1fd3cf0b6c4a50265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
