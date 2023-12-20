@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7402c40_c7157962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-12-20T13:18:31Z",
+      "side": 1,
+      "message": "What problem is this solving for CFI? I cannot follow that from the description of the CL.\n\nHow do we make sure that the file that contains the base header class is not polluted with more headers? (The reason we created the split was to avoid including all of heap from all of objects-inl.h.)",
+      "revId": "8f0d81aeab586036a64c6cf1fd3cf0b6c4a50265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0becad63_81736fa5",
