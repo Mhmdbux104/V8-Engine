@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db450d50_5d40f35f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-20T16:01:57Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f52f4d_8e4bb73d",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 3870,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-20T16:01:57Z",
+      "side": 1,
+      "message": "Nit: Can we add comments here that explain these methods? I suppose in the future we always need to use this methods as bottlenecks for your changes, no?",
+      "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3170fb5_847239dc",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-20T16:01:57Z",
+      "side": 1,
+      "message": "Should we drop that comment? It doesn\u0027t seem to apply anymore.",
+      "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b16aaa_2c85f160",
+        "filename": "src/heap/memory-chunk-header-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-20T16:01:57Z",
+      "side": 1,
+      "message": "Could we implement this as a method in memory-chunk-header.cc instead? If performance allows for this, we could get away with a regular cast. Would be nice if we could avoid it.",
+      "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8e09c6_8e009f6c",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-20T16:01:57Z",
+      "side": 1,
+      "message": "Looks like there are no calllers of all these `IsAtPageStart` methods anymore. Can we remove them?",
+      "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
