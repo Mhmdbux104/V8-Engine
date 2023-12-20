@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6fa166_8e82aaca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-12-20T10:49:26Z",
+      "side": 1,
+      "message": "I\u0027m adding Jakob (cc:) as one of the functions was deprecated in https://crrev.com/c/4738815 for reasons unrelated to vectors of locals.",
+      "revId": "01d02f9af4d4e39e56821bddd3a04653fc6f58a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
