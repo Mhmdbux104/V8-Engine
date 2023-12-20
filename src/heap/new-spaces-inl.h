@@ -22,10 +22,9 @@ namespace internal {
 // SemiSpace
 
 bool SemiSpace::Contains(Tagged<HeapObject> o) const {
-  BasicMemoryChunk* memory_chunk = BasicMemoryChunk::FromHeapObject(o);
-  if (memory_chunk->IsLargePage()) return false;
-  return id_ == kToSpace ? memory_chunk->IsToPage()
-                         : memory_chunk->IsFromPage();
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(o);
+  if (header->IsLargePage()) return false;
+  return id_ == kToSpace ? header->IsToPage() : header->IsFromPage();
 }
 
 bool SemiSpace::Contains(Tagged<Object> o) const {
@@ -53,7 +52,7 @@ bool NewSpace::Contains(Tagged<Object> o) const {
 }
 
 bool NewSpace::Contains(Tagged<HeapObject> o) const {
-  return BasicMemoryChunk::FromHeapObject(o)->InNewSpace();
+  return MemoryChunkHeader::FromHeapObject(o)->InNewSpace();
 }
 
 // -----------------------------------------------------------------------------

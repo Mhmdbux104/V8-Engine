@@ -42,31 +42,35 @@ void MarkCompactCollector::RecordSlot(Tagged<HeapObject> object,
 void MarkCompactCollector::RecordSlot(Tagged<HeapObject> object,
                                       HeapObjectSlot slot,
                                       Tagged<HeapObject> target) {
-  MemoryChunk* source_page = MemoryChunk::FromHeapObject(object);
-  if (!source_page->ShouldSkipEvacuationSlotRecording()) {
-    RecordSlot(source_page, slot, target);
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(object);
+  if (!header->ShouldSkipEvacuationSlotRecording()) {
+    RecordSlot(header, slot, target);
   }
 }
 
 // static
-void MarkCompactCollector::RecordSlot(MemoryChunk* source_page,
+void MarkCompactCollector::RecordSlot(MemoryChunkHeader* source_page,
                                       HeapObjectSlot slot,
                                       Tagged<HeapObject> target) {
-  BasicMemoryChunk* target_page = BasicMemoryChunk::FromHeapObject(target);
+  MemoryChunkHeader* target_page = MemoryChunkHeader::FromHeapObject(target);
   if (target_page->IsEvacuationCandidate()) {
-    if (target_page->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
-      RememberedSet<OLD_TO_CODE>::Insert<AccessMode::ATOMIC>(source_page,
+    MemoryChunk* source_chunk =
+        reinterpret_cast<MemoryChunk*>(source_page->MemoryChunk());
+    MemoryChunk* target_chunk =
+        reinterpret_cast<MemoryChunk*>(target_page->MemoryChunk());
+    if (target_page->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE)) {
+      RememberedSet<OLD_TO_CODE>::Insert<AccessMode::ATOMIC>(source_chunk,
                                                              slot.address());
     } else if (V8_LIKELY(!target_page->InWritableSharedSpace()) ||
-               source_page->heap()->isolate()->is_shared_space_isolate()) {
-      DCHECK_EQ(source_page->heap(), target_page->heap());
-      RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(source_page,
+               source_chunk->heap()->isolate()->is_shared_space_isolate()) {
+      DCHECK_EQ(source_chunk->heap(), target_chunk->heap());
+      RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(source_chunk,
                                                             slot.address());
     } else {
       // DCHECK here that we only don't record in case of local->shared
       // references in a client GC.
-      DCHECK(!source_page->heap()->isolate()->is_shared_space_isolate());
-      DCHECK(target_page->heap()->isolate()->is_shared_space_isolate());
+      DCHECK(!source_chunk->heap()->isolate()->is_shared_space_isolate());
+      DCHECK(target_chunk->heap()->isolate()->is_shared_space_isolate());
       DCHECK(target_page->InWritableSharedSpace());
     }
   }

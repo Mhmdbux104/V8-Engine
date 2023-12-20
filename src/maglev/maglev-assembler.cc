@@ -456,7 +456,7 @@ void MaglevAssembler::CheckAndEmitDeferredWriteBarrier(
             scratch = value;
           }
           __ CheckPageFlag(value, scratch,
-                           MemoryChunk::kPointersToHereAreInterestingMask,
+                           MemoryChunkHeader::kPointersToHereAreInterestingMask,
                            kEqual, *done);
         }
 
@@ -507,8 +507,8 @@ void MaglevAssembler::CheckAndEmitDeferredWriteBarrier(
   MaglevAssembler::ScratchRegisterScope temp(this);
   Register scratch = temp.GetDefaultScratchRegister();
   CheckPageFlag(object, scratch,
-                MemoryChunk::kPointersFromHereAreInterestingMask, kNotEqual,
-                deferred_write_barrier);
+                MemoryChunkHeader::kPointersFromHereAreInterestingMask,
+                kNotEqual, deferred_write_barrier);
   bind(*done);
 }
 
