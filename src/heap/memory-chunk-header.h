@@ -14,7 +14,7 @@ namespace internal {
 class Heap;
 class BasicMemoryChunk;
 
-class MemoryChunkHeader {
+class MemoryChunkHeader final {
  public:
   MemoryChunkHeader() = default;
 
@@ -257,9 +257,7 @@ class MemoryChunkHeader {
     return static_cast<uint32_t>(address) & kAlignmentMask;
   }
 
-  // TODO(sroettger): make this private when we don't inherit from this class
-  // anymore.
- protected:
+ private:
   // Flags that are only mutable from the main thread when no concurrent
   // component (e.g. marker, sweeper, compilation, allocation) is running.
   MainThreadFlags main_thread_flags_{NO_FLAGS};
@@ -267,6 +265,8 @@ class MemoryChunkHeader {
   static constexpr intptr_t kAlignment =
       (static_cast<uintptr_t>(1) << kPageSizeBits);
   static constexpr intptr_t kAlignmentMask = kAlignment - 1;
+
+  friend class BasicMemoryChunkValidator;
 };
 
 }  // namespace internal

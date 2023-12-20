@@ -26,8 +26,9 @@ void CheckInvariantsOfAbortedPage(Page* page) {
   // 2) The page is not marked as evacuation candidate anymore
   // 3) The page is not marked as aborted compaction anymore.
   CHECK(page->marking_bitmap()->IsClean());
-  CHECK(!page->IsEvacuationCandidate());
-  CHECK(!page->IsFlagSet(Page::COMPACTION_WAS_ABORTED));
+  CHECK(!page->GetHeader().IsEvacuationCandidate());
+  CHECK(
+      !page->GetHeader().IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED));
 }
 
 void CheckAllObjectsOnPage(const std::vector<Handle<FixedArray>>& handles,
@@ -72,8 +73,8 @@ HEAP_TEST(CompactionFullAbortedPage) {
           AllocationType::kOld);
       Page* to_be_aborted_page =
           Page::FromHeapObject(*compaction_page_handles.front());
-      to_be_aborted_page->SetFlag(
-          MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
+      to_be_aborted_page->GetHeader().SetFlag(
+          MemoryChunkHeader::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
       CheckAllObjectsOnPage(compaction_page_handles, to_be_aborted_page);
 
       heap->set_force_oom(true);
@@ -144,8 +145,8 @@ HEAP_TEST(CompactionPartiallyAbortedPage) {
           AllocationType::kOld, object_size);
       Page* to_be_aborted_page =
           Page::FromHeapObject(*compaction_page_handles.front());
-      to_be_aborted_page->SetFlag(
-          MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
+      to_be_aborted_page->GetHeader().SetFlag(
+          MemoryChunkHeader::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
       CheckAllObjectsOnPage(compaction_page_handles, to_be_aborted_page);
 
       {
@@ -235,8 +236,8 @@ HEAP_TEST(CompactionPartiallyAbortedPageIntraAbortedPointers) {
               AllocationType::kOld, object_size);
       to_be_aborted_page =
           Page::FromHeapObject(*compaction_page_handles.front());
-      to_be_aborted_page->SetFlag(
-          MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
+      to_be_aborted_page->GetHeader().SetFlag(
+          MemoryChunkHeader::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
       for (size_t i = compaction_page_handles.size() - 1; i > 0; i--) {
         compaction_page_handles[i]->set(0, *compaction_page_handles[i - 1]);
       }
@@ -338,8 +339,8 @@ HEAP_TEST(CompactionPartiallyAbortedPageWithRememberedSetEntries) {
       CHECK_GE(compaction_page_handles.front()->length(), 2);
       to_be_aborted_page =
           Page::FromHeapObject(*compaction_page_handles.front());
-      to_be_aborted_page->SetFlag(
-          MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
+      to_be_aborted_page->GetHeader().SetFlag(
+          MemoryChunkHeader::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
 
       for (size_t i = compaction_page_handles.size() - 1; i > 0; i--) {
         compaction_page_handles[i]->set(0, *compaction_page_handles[i - 1]);
