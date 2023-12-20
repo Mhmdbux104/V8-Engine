@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9323b8_ebedf82f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-20T14:33:43Z",
+      "side": 1,
+      "message": "some",
+      "range": {
+        "startLine": 12,
+        "startChar": 63,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413b2b9f_83f5105a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-20T14:33:43Z",
+      "side": 1,
+      "message": "stored",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37466335_ba497bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-20T14:33:43Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0634b8_b8abc45f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-20T14:33:43Z",
+      "side": 1,
+      "message": "You could fix the ascii art ;P",
+      "range": {
+        "startLine": 1443,
+        "startChar": 23,
+        "endLine": 1443,
+        "endChar": 31
+      },
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f58983_794349ec",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-20T14:33:43Z",
+      "side": 1,
+      "message": "What is the `self_indirect_pointer` good for?",
+      "range": {
+        "startLine": 349,
+        "startChar": 10,
+        "endLine": 349,
+        "endChar": 36
+      },
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06e309a_8c7bf410",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-20T14:33:43Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same DCHECK as above?",
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc97471_035b9ee8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-20T14:33:43Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b894226_64e72cb4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8411,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-12-20T14:33:43Z",
+      "side": 1,
+      "message": "Did clang-format do this? Weird...",
+      "range": {
+        "startLine": 8411,
+        "startChar": 40,
+        "endLine": 8411,
+        "endChar": 44
+      },
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
