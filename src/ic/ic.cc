@@ -1601,6 +1601,10 @@ bool StoreIC::LookupForWrite(LookupIterator* it, Handle<Object> value,
 MaybeHandle<Object> StoreGlobalIC::Store(Handle<Name> name,
                                          Handle<Object> value) {
   DCHECK(IsString(*name));
+  //  FIXME: also this must invalidate; this is called when storing to another
+  //  script's variable
+  //  FIXME: also the handler-using part must invalidate
+  // FIXME: test where we store another script's variable
 
   // Look up in script context table.
   Handle<String> str_name = Handle<String>::cast(name);
@@ -1617,6 +1621,12 @@ MaybeHandle<Object> StoreGlobalIC::Store(Handle<Name> name,
     if (lookup_result.mode == VariableMode::kConst) {
       AllowGarbageCollection yes_gc;
       return TypeError(MessageTemplate::kConstAssign, global, name);
+    }
+    if (lookup_result.mode == VariableMode::kLet &&
+        v8_flags.const_tracking_let) {
+      Context::UpdateConstTrackingLetSideData(handle(script_context, isolate()),
+                                              lookup_result.slot_index, value,
+                                              isolate());
     }
 
     Tagged<Object> previous_value =
