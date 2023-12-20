@@ -70,6 +70,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a112241_d39e4e1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-12-20T10:58:09Z",
+      "side": 1,
+      "message": "LGTM. The chromium error seems to be a rare timeout. If it keeps happening we might need to extend the timeout for this builder.",
+      "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93aefb34_eb63b191",
@@ -83,6 +100,75 @@
       "writtenOn": "2023-12-19T21:52:55Z",
       "side": 1,
       "message": "I\u0027m not sure where to best put this dep. Suggestions?",
+      "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72689a3_4c27d933",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-12-20T10:58:09Z",
+      "side": 1,
+      "message": "The node-ci project will require this dependency. We\u0027ll probably need a three-way change where the DEPS first lands on the node side:\nhttps://chromium.googlesource.com/v8/node-ci\n\nOr it\u0027d need to live behind a flag and not be used in Node.",
+      "range": {
+        "startLine": 243,
+        "startChar": 3,
+        "endLine": 243,
+        "endChar": 23
+      },
+      "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cdf4105_d483303f",
+        "filename": "third_party/fp16/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-12-20T10:58:09Z",
+      "side": 1,
+      "message": "Feel free to add COMMON_OWNERS\n\nThis doesn\u0027t seem infra specific and our team is very small.",
+      "range": {
+        "startLine": 1,
+        "startChar": 11,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56131b0e_4680eb4f",
+        "filename": "third_party/fp16/README.v8",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-12-20T10:58:09Z",
+      "side": 1,
+      "message": "FYI, our auto-roller should do that automatically, since the DEPS in chrome and v8 have the same path.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 80
+      },
       "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
