@@ -12,6 +12,7 @@
 #include "src/heap/cppgc-js/cpp-heap.h"
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/marking-barrier.h"
+#include "src/heap/memory-chunk-header-inl.h"
 #include "src/objects/code.h"
 #include "src/objects/compressed-slots-inl.h"
 #include "src/objects/fixed-array.h"
@@ -356,9 +357,9 @@ void WriteBarrier::GenerationalBarrierFromInternalFields(Tagged<JSObject> host,
 void WriteBarrier::GenerationalBarrierFromInternalFields(Tagged<JSObject> host,
                                                          size_t argc,
                                                          void** values) {
-  auto* memory_chunk = MemoryChunk::FromHeapObject(host);
-  if (V8_LIKELY(memory_chunk->InYoungGeneration())) return;
-  auto* cpp_heap = memory_chunk->heap()->cpp_heap();
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(host);
+  if (V8_LIKELY(header->InYoungGeneration())) return;
+  auto* cpp_heap = header->GetHeap()->cpp_heap();
   if (!cpp_heap) return;
   for (size_t i = 0; i < argc; ++i) {
     if (!values[i]) continue;
@@ -371,7 +372,8 @@ void WriteBarrier::GenerationalBarrierFromInternalFields(Tagged<JSObject> host,
 // static
 template <typename T>
 bool WriteBarrier::IsRequired(Tagged<HeapObject> host, T value) {
-  if (BasicMemoryChunk::FromHeapObject(host)->InYoungGeneration()) return false;
+  if (MemoryChunkHeader::FromHeapObject(host)->InYoungGeneration())
+    return false;
   if (IsSmi(value)) return false;
   if (value.IsCleared()) return false;
   Tagged<HeapObject> target = value.GetHeapObject();
@@ -381,7 +383,9 @@ bool WriteBarrier::IsRequired(Tagged<HeapObject> host, T value) {
 // static
 template <typename T>
 bool WriteBarrier::IsRequired(const HeapObjectLayout* host, T value) {
-  if (BasicMemoryChunk::FromHeapObject(host)->InYoungGeneration()) return false;
+  if (MemoryChunkHeader::FromAddress(reinterpret_cast<Address>(host))
+          ->InYoungGeneration())
+    return false;
   if (IsSmi(value)) return false;
   if (value.IsCleared()) return false;
   Tagged<HeapObject> target = value.GetHeapObject();

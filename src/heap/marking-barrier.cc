@@ -43,7 +43,7 @@ void MarkingBarrier::Write(Tagged<HeapObject> host, HeapObjectSlot slot,
                            Tagged<HeapObject> value) {
   DCHECK(IsCurrentMarkingBarrier(host));
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
-  DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
+  DCHECK(MemoryChunkHeader::FromHeapObject(host)->IsMarking());
 
   MarkValue(host, value);
 
@@ -55,7 +55,7 @@ void MarkingBarrier::Write(Tagged<HeapObject> host, HeapObjectSlot slot,
 void MarkingBarrier::Write(Tagged<HeapObject> host, IndirectPointerSlot slot) {
   DCHECK(IsCurrentMarkingBarrier(host));
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
-  DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
+  DCHECK(MemoryChunkHeader::FromHeapObject(host)->IsMarking());
 
   // An indirect pointer slot can only contain a Smi if it is uninitialized (in
   // which case the vaue will be Smi::zero()). However, at this point the slot
@@ -98,7 +98,7 @@ void MarkingBarrier::Write(Tagged<InstructionStream> host,
   DCHECK(IsCurrentMarkingBarrier(host));
   DCHECK(!InWritableSharedSpace(host));
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
-  DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
+  DCHECK(MemoryChunkHeader::FromHeapObject(host)->IsMarking());
 
   MarkValue(host, value);
 
@@ -118,7 +118,7 @@ void MarkingBarrier::Write(Tagged<JSArrayBuffer> host,
                            ArrayBufferExtension* extension) {
   DCHECK(IsCurrentMarkingBarrier(host));
   DCHECK(!InWritableSharedSpace(host));
-  DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
+  DCHECK(MemoryChunkHeader::FromHeapObject(host)->IsMarking());
 
   if (is_minor()) {
     if (Heap::InYoungGeneration(host)) {
@@ -133,7 +133,7 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
                            int number_of_own_descriptors) {
   DCHECK(IsCurrentMarkingBarrier(descriptor_array));
   DCHECK(IsReadOnlyHeapObject(descriptor_array->map()));
-  DCHECK(MemoryChunk::FromHeapObject(descriptor_array)->IsMarking());
+  DCHECK(MemoryChunkHeader::FromHeapObject(descriptor_array)->IsMarking());
 
   // Only major GC uses custom liveness.
   if (is_minor() || IsStrongDescriptorArray(descriptor_array)) {
@@ -211,7 +211,7 @@ void ActivateSpaces(Heap* heap, MarkingMode marking_mode) {
   ActivateSpace(heap->new_space(), marking_mode);
   for (LargePage* p : *heap->new_lo_space()) {
     p->SetYoungGenerationPageFlags(marking_mode);
-    DCHECK(p->IsLargePage());
+    DCHECK(p->GetHeader().IsLargePage());
   }
 
   {
@@ -262,7 +262,7 @@ void DeactivateSpaces(Heap* heap, MarkingMode marking_mode) {
   DeactivateSpace(heap->new_space());
   for (LargePage* p : *heap->new_lo_space()) {
     p->SetYoungGenerationPageFlags(MarkingMode::kNoMarking);
-    DCHECK(p->IsLargePage());
+    DCHECK(p->GetHeader().IsLargePage());
   }
 
   {
