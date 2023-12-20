@@ -51,6 +51,24 @@
       "parentUuid": "34b36a05_ba54a208",
       "revId": "056cf4337c7c29c503702a373b73c6ac13239df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77187e35_53e720cb",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-12-20T10:42:36Z",
+      "side": 1,
+      "message": "If the same memory would be used for multiple different handle scopes, wouldn\u0027t the scope_id_/level in HandleScope also be overwritten? So I suppose one scope_id/level check should fail as well. Personally I would favour the level-approach but it\u0027s up to you to decide.",
+      "parentUuid": "643bc2e0_a6fe0966",
+      "revId": "056cf4337c7c29c503702a373b73c6ac13239df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
