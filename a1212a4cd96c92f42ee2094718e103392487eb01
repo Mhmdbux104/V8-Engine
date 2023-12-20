@@ -33,6 +33,23 @@
       "message": "Hi Deepti, quick ping, let me know if you don\u0027t have time to review this and I can forward it to someone else.",
       "revId": "a1212a4cd96c92f42ee2094718e103392487eb01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df85de2_1baa2b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2023-12-20T07:22:52Z",
+      "side": 1,
+      "message": "Sorry, I missed this earlier. Lgtm for now, but I do want to take a better look at codegen for this and the other ops where we\u0027re reverting back to the stricter semantics, or reflect some of these tests back to the spec tests.",
+      "revId": "a1212a4cd96c92f42ee2094718e103392487eb01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
