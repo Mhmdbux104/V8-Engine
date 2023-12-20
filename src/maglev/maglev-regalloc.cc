@@ -2124,6 +2124,8 @@ void StraightForwardRegisterAllocator::HoistLoopReloads(
     BasicBlock* target, RegisterFrameState<RegisterT>& registers) {
   for (ValueNode* node : target->reload_hints()) {
     DCHECK(general_registers_.blocked().is_empty());
+    DCHECK(!node->result().operand().IsConstant());
+    DCHECK(!node->result().operand().IsImmediate());
     if (registers.free().is_empty()) break;
     if (node->has_register()) continue;
     // The value is in a liveness hole, don't try to reload it.
