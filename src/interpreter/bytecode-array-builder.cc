@@ -61,7 +61,7 @@ BytecodeArrayBuilder::BytecodeArrayBuilder(
   if (v8_flags.ignition_reo) {
     register_optimizer_ = zone->New<BytecodeRegisterOptimizer>(
         zone, &register_allocator_, fixed_register_count(), parameter_count,
-        zone->New<RegisterTransferWriter>(this));
+        local_register_count_, zone->New<RegisterTransferWriter>(this));
   }
 }
 
@@ -169,23 +169,34 @@ void BytecodeArrayBuilder::AttachOrEmitDeferredSourceInfo(BytecodeNode* node) {
 void BytecodeArrayBuilder::Write(BytecodeNode* node) {
   AttachOrEmitDeferredSourceInfo(node);
   bytecode_array_writer_.Write(node);
+  const Bytecode bytecode = node->bytecode();
+  if (bytecode == Bytecode::kDebugger ||
+      bytecode == Bytecode::kSuspendGenerator ||
+      bytecode == Bytecode::kResumeGenerator) {
+    ResetLocalVariablesTypeHints();
+  }
 }
 
 void BytecodeArrayBuilder::WriteJump(BytecodeNode* node, BytecodeLabel* label) {
   AttachOrEmitDeferredSourceInfo(node);
   bytecode_array_writer_.WriteJump(node, label);
+  if (label->enable_save_point()) {
+    label->StoreTypeHints(this);
+  }
 }
 
 void BytecodeArrayBuilder::WriteJumpLoop(BytecodeNode* node,
                                          BytecodeLoopHeader* loop_header) {
   AttachOrEmitDeferredSourceInfo(node);
   bytecode_array_writer_.WriteJumpLoop(node, loop_header);
+  ResetLocalVariablesTypeHints();
 }
 
 void BytecodeArrayBuilder::WriteSwitch(BytecodeNode* node,
                                        BytecodeJumpTable* jump_table) {
   AttachOrEmitDeferredSourceInfo(node);
   bytecode_array_writer_.WriteSwitch(node, jump_table);
+  ResetLocalVariablesTypeHints();
 }
 
 void BytecodeArrayBuilder::OutputLdarRaw(Register reg) {
@@ -1115,7 +1126,6 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeLabel* label) {
   // expected registers are valid when jumping to this label.
   if (register_optimizer_) {
     register_optimizer_->Flush();
-    register_optimizer_->ResetTypeHintForAccumulator();
   }
   bytecode_array_writer_.BindLabel(label);
   return *this;
@@ -1127,7 +1137,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(
   // registers are valid when jumping to the loop header.
   if (register_optimizer_) {
     register_optimizer_->Flush();
-    register_optimizer_->ResetTypeHintForAccumulator();
+    ResetLocalVariablesTypeHints();
   }
   bytecode_array_writer_.BindLoopHeader(loop_header);
   return *this;
@@ -1139,7 +1149,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeJumpTable* jump_table,
   // all expected registers are valid when jumping to this location.
   if (register_optimizer_) {
     register_optimizer_->Flush();
-    register_optimizer_->ResetTypeHintForAccumulator();
+    ResetLocalVariablesTypeHints();
   }
   bytecode_array_writer_.BindJumpTableEntry(jump_table, case_value);
   return *this;
@@ -1162,7 +1172,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::MarkTryBegin(int handler_id,
                                                          Register context) {
   // Flush registers to make sure everything visible to the handler is
   // materialized.
-  if (register_optimizer_) register_optimizer_->Flush();
+  if (register_optimizer_) {
+    register_optimizer_->Flush();
+    ResetLocalVariablesTypeHints();
+  }
   bytecode_array_writer_.BindTryRegionStart(handler_table_builder(),
                                             handler_id);
   handler_table_builder()->SetContextRegister(handler_id, context);
@@ -1170,9 +1183,6 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::MarkTryBegin(int handler_id,
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::MarkTryEnd(int handler_id) {
-  if (register_optimizer_) {
-    register_optimizer_->ResetTypeHintForAccumulator();
-  }
   bytecode_array_writer_.BindTryRegionEnd(handler_table_builder(), handler_id);
   return *this;
 }
@@ -1669,6 +1679,13 @@ void BytecodeArrayBuilder::EmitFunctionStartSourcePosition(int position) {
   // overwrites it, it’s fine since it would mean we have a source position
   // anyway.
   latest_source_info_.ForceExpressionPosition(position);
+}
+
+void BytecodeArrayBuilder::ResetLocalVariablesTypeHints() {
+  if (register_optimizer_ == nullptr) return;
+  for (int i = 0; i < locals_count(); ++i) {
+    register_optimizer_->ResetTypeHint(Local(i));
+  }
 }
 
 std::ostream& operator<<(std::ostream& os,

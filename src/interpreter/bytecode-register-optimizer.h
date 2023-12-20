@@ -9,6 +9,7 @@
 #include "src/base/compiler-specific.h"
 #include "src/common/globals.h"
 #include "src/interpreter/bytecode-generator.h"
+#include "src/interpreter/bytecode-label.h"
 #include "src/interpreter/bytecode-register-allocator.h"
 #include "src/zone/zone-containers.h"
 #include "src/zone/zone.h"
@@ -25,7 +26,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
     : public NON_EXPORTED_BASE(BytecodeRegisterAllocator::Observer),
       public NON_EXPORTED_BASE(ZoneObject) {
  public:
-  using TypeHint = BytecodeGenerator::TypeHint;
+  using TypeHint = BytecodeTypeHint;
 
   class BytecodeWriter {
    public:
@@ -43,6 +44,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   BytecodeRegisterOptimizer(Zone* zone,
                             BytecodeRegisterAllocator* register_allocator,
                             int fixed_registers_count, int parameter_count,
+                            int local_register_count,
                             BytecodeWriter* bytecode_writer);
   ~BytecodeRegisterOptimizer() override = default;
   BytecodeRegisterOptimizer(const BytecodeRegisterOptimizer&) = delete;
@@ -126,9 +128,13 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   bool IsVariableInRegister(Variable* var, Register reg);
 
   TypeHint GetTypeHint(Register reg);
+  void RestoreTypeHint(Register reg, TypeHint hint);
+  void CombineTypeHint(Register reg, TypeHint hint);
+  void ResetTypeHint(Register reg);
+
   void SetTypeHintForAccumulator(TypeHint hint);
   void ResetTypeHintForAccumulator();
-  bool IsAccumulatorReset();
+  bool IsAccumulatorReset() const;
 
   int maxiumum_register_index() const { return max_register_index_; }
 
@@ -205,12 +211,17 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
 
   void AllocateRegister(RegisterInfo* info);
 
+  bool IsLocalRegisterInfo(RegisterInfo* info) const;
+
   Zone* zone() { return zone_; }
 
   const Register accumulator_;
   RegisterInfo* accumulator_info_;
   const Register temporary_base_;
   int max_register_index_;
+
+  // Same as the local_register_count_ in BytecodeArrayBuilder.
+  int local_register_count_;
 
   // Direct mapping to register info.
   ZoneVector<RegisterInfo*> register_info_table_;

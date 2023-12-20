@@ -1228,6 +1228,10 @@ static bool IsInEagerLiterals(
 
 #endif  // DEBUG
 
+V8_INLINE bool IsStringTypeHint(BytecodeTypeHint hint) {
+  return IsSameOrSubTypeHint(BytecodeTypeHint::kString, hint);
+}
+
 BytecodeGenerator::BytecodeGenerator(
     LocalIsolate* local_isolate, Zone* compile_zone,
     UnoptimizedCompilationInfo* info,
@@ -7029,7 +7033,7 @@ void BytecodeGenerator::VisitLogicalTestSubExpression(
     BytecodeLabels* else_labels, int coverage_slot) {
   DCHECK(token == Token::OR || token == Token::AND || token == Token::NULLISH);
 
-  BytecodeLabels test_next(zone());
+  BytecodeLabels test_next(zone(), true);
   if (token == Token::OR) {
     VisitForTest(expr, then_labels, &test_next, TestFallthrough::kElse);
   } else if (token == Token::AND) {

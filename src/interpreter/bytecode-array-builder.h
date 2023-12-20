@@ -579,6 +579,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   }
   Zone* zone() const { return zone_; }
 
+  void ResetLocalVariablesTypeHints();
+
  private:
   friend class BytecodeRegisterAllocator;
   template <Bytecode bytecode, ImplicitRegisterUse implicit_register_use,

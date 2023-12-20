@@ -33,9 +33,11 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   RegisterInfo(const RegisterInfo&) = delete;
   RegisterInfo& operator=(const RegisterInfo&) = delete;
 
-  void AddToEquivalenceSetOf(RegisterInfo* info);
+  void AddToEquivalenceSetOf(RegisterInfo* info, bool reset_type_hint);
   void MoveToNewEquivalenceSet(uint32_t equivalence_id, bool materialized,
-                               Variable* var = nullptr);
+                               Variable* var = nullptr,
+                               TypeHint hint = TypeHint::kAny);
+  void UpdateEquivalenceTypeHint(TypeHint hint);
   bool IsOnlyMemberOfEquivalenceSet() const;
   bool IsOnlyMaterializedMemberOfEquivalenceSet() const;
   bool IsInSameEquivalenceSet(RegisterInfo* info) const;
@@ -104,7 +106,7 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
 };
 
 void BytecodeRegisterOptimizer::RegisterInfo::AddToEquivalenceSetOf(
-    RegisterInfo* info) {
+    RegisterInfo* info, bool copy_type_hint) {
   DCHECK_NE(kInvalidEquivalenceId, info->equivalence_id());
   // Fix old list
   next_->prev_ = prev_;
@@ -117,18 +119,31 @@ void BytecodeRegisterOptimizer::RegisterInfo::AddToEquivalenceSetOf(
   set_equivalence_id(info->equivalence_id());
   set_materialized(false);
   set_var_in_reg(info->var_in_reg());
-  type_hint_ = info->type_hint();
+  if (copy_type_hint) {
+    type_hint_ = info->type_hint();
+  } else {
+    type_hint_ = TypeHint::kAny;
+  }
 }
 
 void BytecodeRegisterOptimizer::RegisterInfo::MoveToNewEquivalenceSet(
-    uint32_t equivalence_id, bool materialized, Variable* var) {
+    uint32_t equivalence_id, bool materialized, Variable* var, TypeHint hint) {
   next_->prev_ = prev_;
   prev_->next_ = next_;
   next_ = prev_ = this;
   equivalence_id_ = equivalence_id;
   materialized_ = materialized;
   var_in_reg_ = var;
-  type_hint_ = TypeHint::kAny;
+  type_hint_ = hint;
+}
+
+void BytecodeRegisterOptimizer::RegisterInfo::UpdateEquivalenceTypeHint(
+    TypeHint hint) {
+  RegisterInfo* equivalent = this->GetEquivalent();
+  while (equivalent != this) {
+    equivalent->set_type_hint(hint);
+    equivalent = equivalent->GetEquivalent();
+  }
 }
 
 bool BytecodeRegisterOptimizer::RegisterInfo::IsOnlyMemberOfEquivalenceSet()
@@ -160,9 +175,36 @@ TypeHint BytecodeRegisterOptimizer::GetTypeHint(Register reg) {
   return info->type_hint();
 }
 
+void BytecodeRegisterOptimizer::RestoreTypeHint(Register reg, TypeHint hint) {
+  RegisterInfo* info = GetRegisterInfo(reg);
+  DCHECK(IsLocalRegisterInfo(info));
+  if (info->type_hint() != hint) {
+    info->set_type_hint(hint);
+    info->UpdateEquivalenceTypeHint(hint);
+  }
+}
+
+void BytecodeRegisterOptimizer::CombineTypeHint(Register reg, TypeHint hint) {
+  RegisterInfo* info = GetRegisterInfo(reg);
+  DCHECK(IsLocalRegisterInfo(info));
+  TypeHint combined_type_hint = CombineTypeHints(info->type_hint(), hint);
+  if (info->type_hint() != combined_type_hint) {
+    info->set_type_hint(combined_type_hint);
+    info->UpdateEquivalenceTypeHint(combined_type_hint);
+  }
+}
+
+void BytecodeRegisterOptimizer::ResetTypeHint(Register reg) {
+  RegisterInfo* info = GetRegisterInfo(reg);
+  DCHECK(IsLocalRegisterInfo(info));
+  if (info->type_hint() != TypeHint::kAny) {
+    info->set_type_hint(TypeHint::kAny);
+    info->UpdateEquivalenceTypeHint(TypeHint::kAny);
+  }
+}
+
 void BytecodeRegisterOptimizer::SetTypeHintForAccumulator(TypeHint hint) {
-  DCHECK(BytecodeGenerator::IsSameOrSubTypeHint(accumulator_info_->type_hint(),
-                                                hint));
+  DCHECK(IsSameOrSubTypeHint(accumulator_info_->type_hint(), hint));
   if (accumulator_info_->type_hint() != hint) {
     accumulator_info_->set_type_hint(hint);
   }
@@ -172,7 +214,7 @@ void BytecodeRegisterOptimizer::ResetTypeHintForAccumulator() {
   accumulator_info_->set_type_hint(TypeHint::kAny);
 }
 
-bool BytecodeRegisterOptimizer::IsAccumulatorReset() {
+bool BytecodeRegisterOptimizer::IsAccumulatorReset() const {
   return accumulator_info_->type_hint() == TypeHint::kAny;
 }
 
@@ -274,11 +316,12 @@ BytecodeRegisterOptimizer::RegisterInfo::GetEquivalent() {
 
 BytecodeRegisterOptimizer::BytecodeRegisterOptimizer(
     Zone* zone, BytecodeRegisterAllocator* register_allocator,
-    int fixed_registers_count, int parameter_count,
+    int fixed_registers_count, int parameter_count, int local_register_count,
     BytecodeWriter* bytecode_writer)
     : accumulator_(Register::virtual_accumulator()),
       temporary_base_(fixed_registers_count),
       max_register_index_(fixed_registers_count - 1),
+      local_register_count_(local_register_count),
       register_info_table_(zone),
       registers_needing_flushed_(zone),
       equivalence_id_(0),
@@ -334,6 +377,7 @@ bool BytecodeRegisterOptimizer::EnsureAllRegistersAreFlushed() const {
 }
 
 void BytecodeRegisterOptimizer::Flush() {
+  ResetTypeHintForAccumulator();
   if (!flush_required_) {
     return;
   }
@@ -343,7 +387,6 @@ void BytecodeRegisterOptimizer::Flush() {
     if (!reg_info->needs_flush()) continue;
     reg_info->set_needs_flush(false);
     reg_info->set_var_in_reg(nullptr);
-    reg_info->set_type_hint(TypeHint::kAny);
 
     RegisterInfo* materialized = reg_info->materialized()
                                      ? reg_info
@@ -358,7 +401,8 @@ void BytecodeRegisterOptimizer::Flush() {
         if (equivalent->allocated() && !equivalent->materialized()) {
           OutputRegisterTransfer(materialized, equivalent);
         }
-        equivalent->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
+        equivalent->MoveToNewEquivalenceSet(NextEquivalenceId(), true, nullptr,
+                                            equivalent->type_hint());
         equivalent->set_needs_flush(false);
       }
     } else {
@@ -435,7 +479,9 @@ void BytecodeRegisterOptimizer::AddToEquivalenceSet(
     RegisterInfo* set_member, RegisterInfo* non_set_member) {
   // Equivalence class is now of size >= 2, so we make sure it will be flushed.
   PushToRegistersNeedingFlush(non_set_member);
-  non_set_member->AddToEquivalenceSetOf(set_member);
+  // Only copy the type hint to local variables.
+  non_set_member->AddToEquivalenceSetOf(set_member,
+                                        IsLocalRegisterInfo(non_set_member));
 }
 
 void BytecodeRegisterOptimizer::RegisterTransfer(RegisterInfo* input_info,
@@ -568,6 +614,11 @@ void BytecodeRegisterOptimizer::RegisterListFreeEvent(RegisterList reg_list) {
 
 void BytecodeRegisterOptimizer::RegisterFreeEvent(Register reg) {
   GetRegisterInfo(reg)->set_allocated(false);
+}
+
+bool BytecodeRegisterOptimizer::IsLocalRegisterInfo(RegisterInfo* info) const {
+  int index = info->register_value().index();
+  return index >= 0 && index < local_register_count_;
 }
 
 }  // namespace interpreter

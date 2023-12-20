@@ -31,14 +31,7 @@ class BytecodeJumpTable;
 
 class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
  public:
-  enum TypeHint : uint8_t {
-    kBoolean = 1 << 0,
-    kInternalizedString = 1 << 1,
-    kString = kInternalizedString | (1 << 2),
-    kAny = kBoolean | kString,
-    kUnknown = 0xFFu
-  };
-
+  using TypeHint = BytecodeTypeHint;
   explicit BytecodeGenerator(
       LocalIsolate* local_isolate, Zone* zone, UnoptimizedCompilationInfo* info,
       const AstStringConstants* ast_string_constants,
@@ -51,15 +44,6 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                                          Handle<Script> script);
   template <typename IsolateT>
   Handle<ByteArray> FinalizeSourcePositionTable(IsolateT* isolate);
-
-  // Check if hint2 is same or the subtype of hint1.
-  static bool IsSameOrSubTypeHint(TypeHint hint1, TypeHint hint2) {
-    return hint1 == (hint1 | hint2);
-  }
-
-  static bool IsStringTypeHint(TypeHint hint) {
-    return IsSameOrSubTypeHint(TypeHint::kString, hint);
-  }
 
 #ifdef DEBUG
   int CheckBytecodeMatches(BytecodeArray bytecode);
