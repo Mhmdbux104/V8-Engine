@@ -33,6 +33,157 @@
       "message": "I went on and instrumented the code with new trace points. Hooking into the existing logger was a bit of a pain.\n\nLets use this cl as a discussion base. Happy to chat about this via VC one of these days.",
       "revId": "05e597e30051d4d3cbfce24ed5765e51a629dadc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2278c3_b0bdb73e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-20T08:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb76e3ff_5d3bfbe0",
+      "revId": "05e597e30051d4d3cbfce24ed5765e51a629dadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8ed71d_c425eed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-20T08:56:42Z",
+      "side": 1,
+      "message": "I think this makes sense... it\u0027s simple enough that we can clean this up later.",
+      "parentUuid": "fc3a4186_48103c64",
+      "revId": "05e597e30051d4d3cbfce24ed5765e51a629dadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85dbed38_17a9a865",
+        "filename": "src/tracing/trace-code.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-20T08:56:42Z",
+      "side": 1,
+      "message": "nit: put this in an anonymous namespace since it\u0027s not exposed",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "05e597e30051d4d3cbfce24ed5765e51a629dadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e433ed2b_2e9c96a9",
+        "filename": "src/tracing/trace-code.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-20T08:56:42Z",
+      "side": 1,
+      "message": "Should we put this whole logic into `GetCodeKind` or alternatively a separate helper `GetCodeKindFromCode`?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "05e597e30051d4d3cbfce24ed5765e51a629dadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b223a0e_76e8497a",
+        "filename": "src/tracing/trace-code.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-20T08:56:42Z",
+      "side": 1,
+      "message": "this should be just `kind`",
+      "range": {
+        "startLine": 98,
+        "startChar": 34,
+        "endLine": 98,
+        "endChar": 46
+      },
+      "revId": "05e597e30051d4d3cbfce24ed5765e51a629dadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7522b0_fd2acaf8",
+        "filename": "src/tracing/trace-code.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-20T08:56:42Z",
+      "side": 1,
+      "message": "Do I remember this correctly, set_instructions actually copies the byte contents into the proto?\n\nFor the future: I wonder whether we should have a light-tracing mode where we leave this step out and only log the metadata but not the actual code contents.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 22
+      },
+      "revId": "05e597e30051d4d3cbfce24ed5765e51a629dadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8baff1d8_275699eb",
+        "filename": "src/tracing/trace-code.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-20T08:56:42Z",
+      "side": 1,
+      "message": "nit: let\u0027s migrate all `Handle\u003c*\u003e` to `Tagged\u003c*\u003e` in these functions with `DisallowGarbageCollection` as first statement since they don\u0027t heap-allocate.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 34
+      },
+      "revId": "05e597e30051d4d3cbfce24ed5765e51a629dadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
