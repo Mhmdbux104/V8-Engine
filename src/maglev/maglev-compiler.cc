@@ -311,6 +311,9 @@ class LiveRangeAndNextUseProcessor {
       ZonePtrList<ValueNode>& spill_hints =
           loop_used_nodes.header->spill_hints();
       for (auto p : loop_used_nodes.used_nodes) {
+        if (IsConstantNode(p.first->opcode()) || p.first->Is<InitialValue>()) {
+          continue;
+        }
         // If the node is used before the first call and after the last call,
         // keep it in a register across the back-edge.
         if (p.second.first_register_use != kInvalidNodeId &&
