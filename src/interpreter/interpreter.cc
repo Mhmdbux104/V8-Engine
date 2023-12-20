@@ -5,7 +5,10 @@
 #include "src/interpreter/interpreter.h"
 
 #include <fstream>
+#include <iostream>
 #include <memory>
+#include <sstream>
+#include <string>
 
 #include "builtins-generated/bytecodes-builtins-list.h"
 #include "src/ast/prettyprinter.h"
@@ -280,6 +283,77 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::DoFinalizeJobImpl(
         generator()->FinalizeSourcePositionTable(isolate);
     bytecodes->set_source_position_table(*source_position_table, kReleaseStore);
   }
+
+  // #p printing out bytecodes
+  std::cout << "############### START ####################" << std::endl;
+  StdoutStream os;
+  // retrieve the script object accociated with shared_info
+  // Script s = Script::cast(shared_info->script());
+  Handle<Script> s(Script::cast(shared_info->script()), isolate);
+  // ################# Sctipt URL ##########################
+  bool found_url = false;
+  Handle<Script> effective_script = s;
+  if (s->has_eval_from_shared()) {
+    s = Handle<Script>(
+        Script::cast(effective_script->eval_from_shared()->script()), isolate);
+  }
+  Tagged<Object> maybe_url = String::cast(s->GetNameOrSourceURL());
+  if (IsString(maybe_url)) {
+    // look from top of the stack
+    if (String::cast(s->GetNameOrSourceURL())->length() == 0) {
+      v8::Isolate* b_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+      v8::Isolate::Scope isolate_scope(b_isolate);
+      v8::HandleScope handle_scope(b_isolate);
+      if (b_isolate != nullptr && b_isolate->InContext()) {
+        v8::Local<v8::StackTrace> stack_trace =
+            v8::StackTrace::CurrentStackTrace(b_isolate, 1);
+        if (!stack_trace.IsEmpty() && stack_trace->GetFrameCount() >= 1) {
+          Local<v8::String> local_script_name_or_url =
+              stack_trace->CurrentScriptNameOrSourceURL(b_isolate);
+          if (!local_script_name_or_url.IsEmpty() &&
+              local_script_name_or_url->Length() != 0) {
+            v8::String::Utf8Value script_name_or_url(b_isolate,
+                                                     local_script_name_or_url);
+            if (script_name_or_url.length() != 0) {
+              found_url = true;
+              os << (*script_name_or_url);
+            }
+          }
+        }
+      } else if (s->host_defined_options()->length() != 0) {
+        found_url = true;
+        std::cout << "Script URL: ";
+        String::cast(s->host_defined_options()->get(0))->PrintUC16(os);
+        std::cout << std::endl;
+      }
+    } else {  // normal
+      found_url = true;
+      std::cout << "Script URL: ";
+      String::cast(s->GetNameOrSourceURL())->PrintUC16(os);
+      std::cout << std::endl;
+    }
+  }
+  if (!found_url) {
+    std::cout << "Script URL: " << " No URL" << std::endl;
+  }
+  // if (script->source_url().IsString()) {
+  //   Handle<String> script_url(String::cast(script->source_url()), isolate);
+  //   std::string url_str = script_url->ToCString().get();
+  // }
+  // ################ Script ID ############################
+  int script_id = s->id();
+  std::cout << "Script ID: " << script_id << std::endl;
+  // ################# Function Name #######################
+  std::unique_ptr<char[]> f_name =
+      compilation_info()->literal()->GetDebugName();
+  std::cout << "Function name: ";
+  os << f_name << std::endl;
+  // ################# Byecode #############################
+  std::cout << "Bytecode: " << std::endl;
+  bytecodes->Disassemble(os);
+  std::cout << std::endl;
+  std::cout << "############### END ####################" << std::endl;
+  os << std::flush;
 
   if (ShouldPrintBytecode(shared_info)) {
     StdoutStream os;

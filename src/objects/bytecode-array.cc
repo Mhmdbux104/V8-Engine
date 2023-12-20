@@ -97,48 +97,52 @@ void BytecodeArray::Disassemble(Handle<BytecodeArray> handle,
   while (!iterator.done()) {
     if (!source_positions.done() &&
         iterator.current_offset() == source_positions.code_offset()) {
-      os << std::setw(5) << source_positions.source_position().ScriptOffset();
-      os << (source_positions.is_statement() ? " S> " : " E> ");
+      // os << std::setw(5) <<
+      // source_positions.source_position().ScriptOffset(); os <<
+      // (source_positions.is_statement() ? " S> " : " E> ");
       source_positions.Advance();
-    } else {
-      os << "         ";
+      // } else {
+      //   os << "         ";
+      // }
     }
     Address current_address = base_address + iterator.current_offset();
-    os << reinterpret_cast<const void*>(current_address) << " @ "
-       << std::setw(4) << iterator.current_offset() << " : ";
+    // os << reinterpret_cast<const void*>(current_address) << " @ "
+    //    << std::setw(4) << iterator.current_offset() << " : ";
     interpreter::BytecodeDecoder::Decode(
         os, reinterpret_cast<uint8_t*>(current_address));
-    if (interpreter::Bytecodes::IsJump(iterator.current_bytecode())) {
-      Address jump_target = base_address + iterator.GetJumpTargetOffset();
-      os << " (" << reinterpret_cast<void*>(jump_target) << " @ "
-         << iterator.GetJumpTargetOffset() << ")";
-    }
-    if (interpreter::Bytecodes::IsSwitch(iterator.current_bytecode())) {
-      os << " {";
-      bool first_entry = true;
-      for (interpreter::JumpTableTargetOffset entry :
-           iterator.GetJumpTableTargetOffsets()) {
-        if (first_entry) {
-          first_entry = false;
-        } else {
-          os << ",";
-        }
-        os << " " << entry.case_value << ": @" << entry.target_offset;
-      }
-      os << " }";
-    }
-    os << std::endl;
+    // if (interpreter::Bytecodes::IsJump(iterator.current_bytecode())) {
+    //   Address jump_target = base_address + iterator.GetJumpTargetOffset();
+    //   os << " (" << reinterpret_cast<void*>(jump_target) << " @ "
+    //      << iterator.GetJumpTargetOffset() << ")";
+    // }
+    // if (interpreter::Bytecodes::IsSwitch(iterator.current_bytecode())) {
+    //   os << " {";
+    //   bool first_entry = true;
+    //   for (interpreter::JumpTableTargetOffset entry :
+    //        iterator.GetJumpTableTargetOffsets()) {
+    //     if (first_entry) {
+    //       first_entry = false;
+    //     } else {
+    //       os << ",";
+    //     }
+    //     os << " " << entry.case_value << ": @" << entry.target_offset;
+    //   }
+    //   os << " }";
+    // }
+    // os << std::endl;
     iterator.Advance();
   }
 
-  os << "Constant pool (size = " << handle->constant_pool()->length() << ")\n";
+  // os << "Constant pool (size = " << handle->constant_pool()->length() <<
+  // ")\n";
 #ifdef OBJECT_PRINT
   if (handle->constant_pool()->length() > 0) {
-    Print(handle->constant_pool(), os);
+    // Print(handle->constant_pool(), os);
   }
 #endif
 
-  os << "Handler Table (size = " << handle->handler_table()->length() << ")\n";
+  // os << "Handler Table (size = " << handle->handler_table()->length() <<
+  // ")\n";
 #ifdef ENABLE_DISASSEMBLER
   if (handle->handler_table()->length() > 0) {
     HandlerTable table(*handle);
@@ -146,12 +150,12 @@ void BytecodeArray::Disassemble(Handle<BytecodeArray> handle,
   }
 #endif
 
-  Tagged<ByteArray> source_position_table = handle->SourcePositionTable();
-  os << "Source Position Table (size = " << source_position_table->length()
-     << ")\n";
+  // Tagged<ByteArray> source_position_table = handle->SourcePositionTable();
+  // os << "Source Position Table (size = " << source_position_table->length()
+  //  << ")\n";
 #ifdef OBJECT_PRINT
   if (source_position_table->length() > 0) {
-    os << Brief(source_position_table) << std::endl;
+    // os << Brief(source_position_table) << std::endl;
   }
 #endif
 }
