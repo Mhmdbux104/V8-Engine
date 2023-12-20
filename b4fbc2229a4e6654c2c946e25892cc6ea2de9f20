@@ -33,6 +33,24 @@
       "message": "src/compiler LGTM\n\nFor the rest of the CL, I\u0027ll trust Leszek\u0027s +1.",
       "revId": "b4fbc2229a4e6654c2c946e25892cc6ea2de9f20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c608cd_2b708f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-12-20T07:12:07Z",
+      "side": 1,
+      "message": "Thanks for your review!",
+      "parentUuid": "e3d2bcc7_488a75c2",
+      "revId": "b4fbc2229a4e6654c2c946e25892cc6ea2de9f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
