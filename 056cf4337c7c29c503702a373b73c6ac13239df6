@@ -33,6 +33,24 @@
       "message": "We seem to always increment this id. Could we use a level instead? For the level we would increment in the HandleScope ctor and decrement in the dtor. That should always guarantee LIFO order as well and it\u0027s a bit simpler to understand. We could also check levels above kMaxActiveHandleScopes, although admittedly that\u0027s not a major concern.\n\nPersonally I would say that\u0027s already enough (iiuc apart from some rare races) but if you want to check \"identity\" as well, could we use `HandleScope*` instead?",
       "revId": "056cf4337c7c29c503702a373b73c6ac13239df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643bc2e0_a6fe0966",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-12-20T10:27:13Z",
+      "side": 1,
+      "message": "I wrote it like this indeed to check for \"identity\", not only level. `HandleScope*` (it would have to be a `void*`, as there are 3 types of scopes) is not exactly an identity check, as the same memory could be reused for a different handle scope.\n\nI agree that both arguments I just phrased are a bit exaggerated. If you think these checks don\u0027t provide anything significant, I\u0027m happy to simplify everything and just use the level.",
+      "parentUuid": "34b36a05_ba54a208",
+      "revId": "056cf4337c7c29c503702a373b73c6ac13239df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
