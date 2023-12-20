@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23cf01a3_2c3a5b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-20T17:56:24Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, moved the dep to `v8_internal_headers`",
+      "parentUuid": "e2ef32fb_d0472337",
+      "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93aefb34_eb63b191",
@@ -129,6 +147,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69ef7dba_e8eef50c",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-20T17:56:24Z",
+      "side": 1,
+      "message": "Thanks for the pointer, will add it to node-ci.",
+      "parentUuid": "f72689a3_4c27d933",
+      "range": {
+        "startLine": 243,
+        "startChar": 3,
+        "endLine": 243,
+        "endChar": 23
+      },
+      "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cdf4105_d483303f",
         "filename": "third_party/fp16/OWNERS",
         "patchSetId": 1
@@ -140,6 +182,30 @@
       "writtenOn": "2023-12-20T10:58:09Z",
       "side": 1,
       "message": "Feel free to add COMMON_OWNERS\n\nThis doesn\u0027t seem infra specific and our team is very small.",
+      "range": {
+        "startLine": 1,
+        "startChar": 11,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "2db2f75baad77db38cd70b81436049d1580da5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f7bb20_82de4372",
+        "filename": "third_party/fp16/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-20T17:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cdf4105_d483303f",
       "range": {
         "startLine": 1,
         "startChar": 11,
