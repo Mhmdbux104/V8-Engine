@@ -69,6 +69,24 @@
       "parentUuid": "643bc2e0_a6fe0966",
       "revId": "056cf4337c7c29c503702a373b73c6ac13239df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2dce6c2_b806b206",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-12-20T14:12:46Z",
+      "side": 1,
+      "message": "I changed it to use the scope\u0027s level, on the grounds that it significantly simplifies the CL and that the identity check is not significantly better.",
+      "parentUuid": "77187e35_53e720cb",
+      "revId": "056cf4337c7c29c503702a373b73c6ac13239df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
