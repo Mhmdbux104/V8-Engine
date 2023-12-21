@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa62c09c_4a868f32",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-21T15:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d204abf0_3669b36a",
+      "range": {
+        "startLine": 784,
+        "startChar": 33,
+        "endLine": 784,
+        "endChar": 61
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85ecefd0_f3a776cf",
@@ -272,6 +296,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22a512b_a4171a2d",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-21T15:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "092be07d_e9cb02a1",
+      "range": {
+        "startLine": 799,
+        "startChar": 16,
+        "endLine": 799,
+        "endChar": 46
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b6a2873_a21d2da4",
@@ -333,6 +381,30 @@
       "side": 1,
       "message": "As discussed above, let\u0027s do that (for consistency).",
       "parentUuid": "125e7b9e_69971fe7",
+      "range": {
+        "startLine": 804,
+        "startChar": 2,
+        "endLine": 804,
+        "endChar": 21
+      },
+      "revId": "17c20aa0944e5ac464f3fdfb812dc2b2f48dd3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61e68f3_587d512d",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2023-12-21T15:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5d95d69_d1d3d216",
       "range": {
         "startLine": 804,
         "startChar": 2,
