@@ -40,7 +40,8 @@ ASSERT_TRIVIALLY_COPYABLE(MaybeHandle<Object>);
 
 #if !(defined(DEBUG) && V8_HAS_ATTRIBUTE_TRIVIAL_ABI)
 // Direct handles should be trivially copyable, except in debug builds where we
-// can check that they are stack-allocated.
+// can check that they are stack-allocated. In such builds we are also keeping a
+// counter of direct handles, to guarantee safety with background threads.
 ASSERT_TRIVIALLY_COPYABLE(DirectHandle<Object>);
 ASSERT_TRIVIALLY_COPYABLE(MaybeDirectHandle<Object>);
 #endif
@@ -122,6 +123,10 @@ bool DirectHandleBase::IsDereferenceAllowed() const {
                    << "non-running local heap\n";
     return false;
   }
+
+  // We are pretty strict with handle dereferences on background threads: A
+  // background local heap is only allowed to dereference its own local handles.
+  if (!local_heap->is_main_thread()) return HandleHelper::IsOnStack(this);
 
   // If LocalHeap::Current() is null, we're on the main thread -- if we were to
   // check main thread HandleScopes here, we should additionally check the
