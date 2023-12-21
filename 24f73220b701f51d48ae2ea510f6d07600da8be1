@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea578641_4ffcb77b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2023-12-21T00:09:44Z",
+      "side": 1,
+      "message": "Adjusted as discussed. LMKWYT\n\nHave some questions in the code.",
+      "revId": "24f73220b701f51d48ae2ea510f6d07600da8be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
