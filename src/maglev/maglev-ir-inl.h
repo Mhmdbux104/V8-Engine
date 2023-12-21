@@ -193,6 +193,26 @@ inline void UseFixed(Input& input, DoubleRegister reg) {
   input.node()->SetHint(input.operand());
 }
 
+static inline bool IsFreeToLoad(ValueNode* node) {
+  if (!IsConstantNode(node->opcode())) return false;
+  if (auto i = node->TryCast<SmiConstant>()) {
+    if (i->IsFreeToLoad()) return true;
+  }
+  if (auto i = node->TryCast<TaggedIndexConstant>()) {
+    if (i->IsFreeToLoad()) return true;
+  }
+  if (auto i = node->TryCast<Int32Constant>()) {
+    if (i->IsFreeToLoad()) return true;
+  }
+  if (auto i = node->TryCast<Float64Constant>()) {
+    if (i->IsFreeToLoad()) return true;
+  }
+  if (auto i = node->TryCast<RootConstant>()) {
+    if (i->IsFreeToLoad()) return true;
+  }
+  return false;
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8

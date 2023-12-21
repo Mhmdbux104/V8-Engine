@@ -851,6 +851,10 @@ void Return::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   __ Ret();
 }
 
+bool Int32Constant::IsFreeToLoad() const { return true; }
+bool SmiConstant::IsFreeToLoad() const { return true; }
+bool TaggedIndexConstant::IsFreeToLoad() const { return true; }
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8
