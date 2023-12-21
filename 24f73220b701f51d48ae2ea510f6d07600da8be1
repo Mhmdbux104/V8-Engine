@@ -16,6 +16,29 @@
       "message": "Adjusted as discussed. LMKWYT\n\nHave some questions in the code.",
       "revId": "24f73220b701f51d48ae2ea510f6d07600da8be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f56884f_121cbfdf",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2023-12-21T00:10:48Z",
+      "side": 1,
+      "message": "Camillo, any idea why this is emitted? It should be safe to just ignore right?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "24f73220b701f51d48ae2ea510f6d07600da8be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
