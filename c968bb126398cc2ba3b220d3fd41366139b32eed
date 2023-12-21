@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917c7b55_cc400b1d",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-21T13:34:12Z",
+      "side": 1,
+      "message": "these don\u0027t necessarily have to be distinct, right?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "c968bb126398cc2ba3b220d3fd41366139b32eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131867d8_a98df0b7",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-21T13:34:12Z",
+      "side": 1,
+      "message": "rather than this graph processor specialisation, I think it\u0027d be cleaner to  move the phi processing to a manual repeating walk over phis into `PreProcessBasicBlock`, and make `Process(Phi* node)` a no-op.",
+      "range": {
+        "startLine": 126,
+        "startChar": 57,
+        "endLine": 126,
+        "endChar": 74
+      },
+      "revId": "c968bb126398cc2ba3b220d3fd41366139b32eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d68a0f_fb277574",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-21T13:34:12Z",
+      "side": 1,
+      "message": "once you do the repeat manually, could be worth limiting how much you\u0027re repeating by only repeating up to this node (since you know that subsequent phis will be visited after this untagging).",
+      "range": {
+        "startLine": 246,
+        "startChar": 26,
+        "endLine": 246,
+        "endChar": 33
+      },
+      "revId": "c968bb126398cc2ba3b220d3fd41366139b32eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
