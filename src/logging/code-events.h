@@ -10,6 +10,7 @@
 #include "src/base/platform/mutex.h"
 #include "src/base/vector.h"
 #include "src/common/globals.h"
+#include "src/objects/abstract-code.h"
 #include "src/objects/bytecode-array.h"
 #include "src/objects/code.h"
 #include "src/objects/instruction-stream.h"
@@ -20,7 +21,6 @@
 namespace v8 {
 namespace internal {
 
-class AbstractCode;
 class Name;
 class SharedFunctionInfo;
 class String;
@@ -67,21 +67,19 @@ class LogEventListener {
 
   virtual ~LogEventListener() = default;
 
-  virtual void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                               const char* name) = 0;
-  virtual void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                               Handle<Name> name) = 0;
-  virtual void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                               Handle<SharedFunctionInfo> shared,
-                               Handle<Name> script_name) = 0;
-  virtual void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                               Handle<SharedFunctionInfo> shared,
-                               Handle<Name> script_name, int line,
-                               int column) = 0;
+  virtual void VMCodeCreateEvent(CodeTag tag, Handle<Code> code,
+                                 const char* name) = 0;
+  virtual void ScriptCodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+                                     Handle<SharedFunctionInfo> shared,
+                                     Handle<Name> script_name) = 0;
+  virtual void JSCodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+                                 Handle<SharedFunctionInfo> shared,
+                                 Handle<Name> script_name, int line,
+                                 int column) = 0;
 #if V8_ENABLE_WEBASSEMBLY
-  virtual void CodeCreateEvent(CodeTag tag, const wasm::WasmCode* code,
-                               wasm::WasmName name, const char* source_url,
-                               int code_offset, int script_id) = 0;
+  virtual void WasmCodeCreateEvent(CodeTag tag, const wasm::WasmCode* code,
+                                   wasm::WasmName name, const char* source_url,
+                                   int code_offset, int script_id) = 0;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   virtual void CallbackEvent(Handle<Name> name, Address entry_point) = 0;
@@ -157,47 +155,39 @@ class Logger {
     return true;
   }
 
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                       const char* comment) {
+  void VMCodeCreateEvent(CodeTag tag, Handle<Code> code, const char* comment) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
-      listener->CodeCreateEvent(tag, code, comment);
+      listener->VMCodeCreateEvent(tag, code, comment);
     }
   }
 
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                       Handle<Name> name) {
+  void ScriptCodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+                             Handle<SharedFunctionInfo> shared,
+                             Handle<Name> name) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
-      listener->CodeCreateEvent(tag, code, name);
+      listener->ScriptCodeCreateEvent(tag, code, shared, name);
     }
   }
 
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                       Handle<SharedFunctionInfo> shared, Handle<Name> name) {
+  void JSCodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+                         Handle<SharedFunctionInfo> shared, Handle<Name> source,
+                         int line, int column) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
-      listener->CodeCreateEvent(tag, code, shared, name);
-    }
-  }
-
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                       Handle<SharedFunctionInfo> shared, Handle<Name> source,
-                       int line, int column) {
-    base::MutexGuard guard(&mutex_);
-    for (auto listener : listeners_) {
-      listener->CodeCreateEvent(tag, code, shared, source, line, column);
+      listener->JSCodeCreateEvent(tag, code, shared, source, line, column);
     }
   }
 
 #if V8_ENABLE_WEBASSEMBLY
-  void CodeCreateEvent(CodeTag tag, const wasm::WasmCode* code,
-                       wasm::WasmName name, const char* source_url,
-                       int code_offset, int script_id) {
+  void WasmCodeCreateEvent(CodeTag tag, const wasm::WasmCode* code,
+                           wasm::WasmName name, const char* source_url,
+                           int code_offset, int script_id) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
-      listener->CodeCreateEvent(tag, code, name, source_url, code_offset,
-                                script_id);
+      listener->WasmCodeCreateEvent(tag, code, name, source_url, code_offset,
+                                    script_id);
     }
   }
 #endif  // V8_ENABLE_WEBASSEMBLY

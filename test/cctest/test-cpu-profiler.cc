@@ -194,12 +194,12 @@ TEST(CodeEvents) {
   // Enqueue code creation events.
   const char* aaa_str = "aaa";
   i::Handle<i::String> aaa_name = factory->NewStringFromAsciiChecked(aaa_str);
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kFunction,
-                                    aaa_code, aaa_name);
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
-                                    comment_code, "comment");
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
-                                    comment2_code, "comment2");
+  profiler_listener.ScriptCodeCreateEvent(
+      i::LogEventListener::CodeTag::kFunction, aaa_code, aaa_name);
+  profiler_listener.ScriptCodeCreateEvent(
+      i::LogEventListener::CodeTag::kBuiltin, comment_code, "comment");
+  profiler_listener.ScriptCodeCreateEvent(
+      i::LogEventListener::CodeTag::kBuiltin, comment2_code, "comment2");
 
   PtrComprCageBase cage_base(isolate);
   if (IsBytecodeArray(*comment2_code, cage_base)) {
@@ -270,12 +270,12 @@ TEST(TickEvents) {
                                      *code_observer->weak_code_registry());
   CHECK(isolate->logger()->AddListener(&profiler_listener));
 
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
-                                    frame1_code, "bbb");
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kStub,
-                                    frame2_code, "ccc");
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
-                                    frame3_code, "ddd");
+  profiler_listener.ScriptCodeCreateEvent(
+      i::LogEventListener::CodeTag::kBuiltin, frame1_code, "bbb");
+  profiler_listener.ScriptCodeCreateEvent(i::LogEventListener::CodeTag::kStub,
+                                          frame2_code, "ccc");
+  profiler_listener.ScriptCodeCreateEvent(
+      i::LogEventListener::CodeTag::kBuiltin, frame3_code, "ddd");
 
   PtrComprCageBase cage_base(isolate);
   EnqueueTickSampleEvent(processor, frame1_code->InstructionStart(cage_base));
@@ -440,8 +440,8 @@ TEST(Issue1398) {
                                      *code_observer->code_entries(),
                                      *code_observer->weak_code_registry());
 
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
-                                    code, "bbb");
+  profiler_listener.ScriptCodeCreateEvent(
+      i::LogEventListener::CodeTag::kBuiltin, code, "bbb");
 
   PtrComprCageBase cage_base(isolate);
   v8::internal::TickSample sample;
@@ -1345,9 +1345,9 @@ static void TickLines(bool optimize) {
   i::Handle<i::String> str = factory->NewStringFromAsciiChecked(func_name);
   int line = 1;
   int column = 1;
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kFunction,
-                                    code, handle(func->shared(), isolate), str,
-                                    line, column);
+  profiler_listener.ScriptCodeCreateEvent(
+      i::LogEventListener::CodeTag::kFunction, code,
+      handle(func->shared(), isolate), str, line, column);
 
   // Enqueue a tick event to enable code events processing.
   EnqueueTickSampleEvent(processor, code_address);

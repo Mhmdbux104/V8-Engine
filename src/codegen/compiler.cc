@@ -332,8 +332,8 @@ void Compiler::LogFunctionCompilation(Isolate* isolate,
                              isolate);
   LogEventListener::CodeTag log_tag =
       V8FileLogger::ToNativeByScript(code_type, *script);
-  PROFILE(isolate, CodeCreateEvent(log_tag, abstract_code, shared, script_name,
-                                   line_num, column_num));
+  PROFILE(isolate, JSCodeCreateEvent(log_tag, abstract_code, shared,
+                                     script_name, line_num, column_num));
   if (!vector.is_null()) {
     LOG(isolate, FeedbackVectorEvent(*vector, *abstract_code));
   }
@@ -704,8 +704,8 @@ void Compiler::InstallInterpreterTrampolineCopy(
       handle(IsString(script->name()) ? Tagged<String>::cast(script->name())
                                       : ReadOnlyRoots(isolate).empty_string(),
              isolate);
-  PROFILE(isolate, CodeCreateEvent(log_tag, abstract_code, shared_info,
-                                   script_name, line_num, column_num));
+  PROFILE(isolate, JSCodeCreateEvent(log_tag, abstract_code, shared_info,
+                                     script_name, line_num, column_num));
 }
 
 namespace {
