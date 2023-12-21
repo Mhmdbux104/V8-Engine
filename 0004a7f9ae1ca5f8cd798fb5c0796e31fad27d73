@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bf618c_59c54f5b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3757,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-12-21T18:52:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76031466_7b939dca",
+      "revId": "0004a7f9ae1ca5f8cd798fb5c0796e31fad27d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "245ec485_a0077e33",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-12-21T09:38:18Z",
       "side": 1,
       "message": "nit: maybe rename this to `result` to be bit more similar to `GetSharedFunctionInfoForScriptImpl`",
+      "range": {
+        "startLine": 3762,
+        "startChar": 29,
+        "endLine": 3762,
+        "endChar": 36
+      },
+      "revId": "0004a7f9ae1ca5f8cd798fb5c0796e31fad27d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08cacd4_fb056b0b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3762,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-12-21T18:52:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "245ec485_a0077e33",
       "range": {
         "startLine": 3762,
         "startChar": 29,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "431f6066_a216c7f4",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3792,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-12-21T18:52:28Z",
+      "side": 1,
+      "message": "Thanks for catching this! Done.",
+      "parentUuid": "0753148f_0ed8feca",
+      "range": {
+        "startLine": 3789,
+        "startChar": 8,
+        "endLine": 3792,
+        "endChar": 7
+      },
+      "revId": "0004a7f9ae1ca5f8cd798fb5c0796e31fad27d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "824deb7d_f8b2df71",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-12-21T09:38:18Z",
       "side": 1,
       "message": "nit: let\u0027s move this below host_defined_options",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "0004a7f9ae1ca5f8cd798fb5c0796e31fad27d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f874d3_7e395a60",
+        "filename": "src/codegen/script-details.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-12-21T18:52:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "824deb7d_f8b2df71",
       "range": {
         "startLine": 35,
         "startChar": 2,
