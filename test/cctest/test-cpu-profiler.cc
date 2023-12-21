@@ -45,10 +45,14 @@
 #include "src/execution/embedder-state.h"
 #include "src/execution/protectors-inl.h"
 #include "src/flags/flags.h"
+#include "src/handles/handles.h"
+#include "src/heap/factory.h"
 #include "src/heap/spaces.h"
 #include "src/init/v8.h"
 #include "src/libsampler/sampler.h"
 #include "src/logging/log.h"
+#include "src/objects/abstract-code.h"
+#include "src/objects/js-function.h"
 #include "src/objects/objects-inl.h"
 #include "src/profiler/cpu-profiler.h"
 #include "src/profiler/profiler-listener.h"
@@ -141,7 +145,8 @@ class TestSetup {
 
 }  // namespace
 
-i::Tagged<i::AbstractCode> CreateCode(i::Isolate* isolate, LocalContext* env) {
+i::Handle<i::JSFunction> CreateFunction(i::Isolate* isolate,
+                                        LocalContext* env) {
   static int counter = 0;
   base::EmbeddedVector<char, 256> script;
   base::EmbeddedVector<char, 32> name;
@@ -157,10 +162,13 @@ i::Tagged<i::AbstractCode> CreateCode(i::Isolate* isolate, LocalContext* env) {
                  "%s();\n",
                  name_start, counter, name_start, name_start);
   CompileRun(script.begin());
-
-  i::Handle<i::JSFunction> fun = i::Handle<i::JSFunction>::cast(
+  return i::Handle<i::JSFunction>::cast(
       v8::Utils::OpenHandle(*GetFunction(env->local(), name_start)));
-  return fun->abstract_code(isolate);
+}
+
+i::Handle<i::AbstractCode> CreateCode(i::Isolate* isolate, LocalContext* env) {
+  auto fun = CreateFunction(isolate, env);
+  return handle(fun->abstract_code(isolate), isolate);
 }
 
 TEST(CodeEvents) {
@@ -172,10 +180,17 @@ TEST(CodeEvents) {
 
   i::HandleScope scope(isolate);
 
-  i::Handle<i::AbstractCode> aaa_code(CreateCode(isolate, &env), isolate);
-  i::Handle<i::AbstractCode> comment_code(CreateCode(isolate, &env), isolate);
-  i::Handle<i::AbstractCode> comment2_code(CreateCode(isolate, &env), isolate);
-  i::Handle<i::AbstractCode> moved_code(CreateCode(isolate, &env), isolate);
+  i::Handle<i::JSFunction> aaa_fun = CreateFunction(isolate, &env);
+  i::Handle<i::AbstractCode> aaa_code(aaa_fun->abstract_code(isolate), isolate);
+  i::Handle<i::JSFunction> comment_fun = CreateFunction(isolate, &env);
+  i::Handle<i::AbstractCode> comment_code(comment_fun->abstract_code(isolate),
+                                          isolate);
+  i::Handle<i::JSFunction> comment2_fun = CreateFunction(isolate, &env);
+  i::Handle<i::AbstractCode> comment2_code(comment2_fun->abstract_code(isolate),
+                                           isolate);
+  i::Handle<i::JSFunction> moved_fun = CreateFunction(isolate, &env);
+  i::Handle<i::AbstractCode> moved_code(moved_fun->abstract_code(isolate),
+                                        isolate);
 
   CodeEntryStorage storage;
   CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
@@ -194,12 +209,17 @@ TEST(CodeEvents) {
   // Enqueue code creation events.
   const char* aaa_str = "aaa";
   i::Handle<i::String> aaa_name = factory->NewStringFromAsciiChecked(aaa_str);
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kFunction,
-                                    aaa_code, aaa_name);
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
-                                    comment_code, "comment");
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
-                                    comment2_code, "comment2");
+  profiler_listener.JSCodeCreateEvent(
+      i::LogEventListener::CodeTag::kFunction, aaa_code,
+      handle(comment2_fun->shared(), isolate), aaa_name, 1, 1);
+  profiler_listener.JSCodeCreateEvent(
+      i::LogEventListener::CodeTag::kFunction, comment_code,
+      handle(comment2_fun->shared(), isolate),
+      factory->NewStringFromAsciiChecked("comment"), 2, 2);
+  profiler_listener.JSCodeCreateEvent(
+      i::LogEventListener::CodeTag::kFunction, comment2_code,
+      handle(comment2_fun->shared(), isolate),
+      factory->NewStringFromAsciiChecked("comment2"), 3, 3);
 
   PtrComprCageBase cage_base(isolate);
   if (IsBytecodeArray(*comment2_code, cage_base)) {
@@ -246,11 +266,18 @@ TEST(TickEvents) {
   TestSetup test_setup;
   LocalContext env;
   i::Isolate* isolate = CcTest::i_isolate();
+  i::Factory* factory = isolate->factory();
   i::HandleScope scope(isolate);
 
-  i::Handle<i::AbstractCode> frame1_code(CreateCode(isolate, &env), isolate);
-  i::Handle<i::AbstractCode> frame2_code(CreateCode(isolate, &env), isolate);
-  i::Handle<i::AbstractCode> frame3_code(CreateCode(isolate, &env), isolate);
+  i::Handle<i::JSFunction> frame1_fun = CreateFunction(isolate, &env);
+  i::Handle<i::AbstractCode> frame1_code(frame1_fun->abstract_code(isolate),
+                                         isolate);
+  i::Handle<i::JSFunction> frame2_fun = CreateFunction(isolate, &env);
+  i::Handle<i::AbstractCode> frame2_code(frame2_fun->abstract_code(isolate),
+                                         isolate);
+  i::Handle<i::JSFunction> frame3_fun = CreateFunction(isolate, &env);
+  i::Handle<i::AbstractCode> frame3_code(frame3_fun->abstract_code(isolate),
+                                         isolate);
 
   CodeEntryStorage storage;
   CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
@@ -270,12 +297,18 @@ TEST(TickEvents) {
                                      *code_observer->weak_code_registry());
   CHECK(isolate->logger()->AddListener(&profiler_listener));
 
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
-                                    frame1_code, "bbb");
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kStub,
-                                    frame2_code, "ccc");
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
-                                    frame3_code, "ddd");
+  profiler_listener.JSCodeCreateEvent(
+      i::LogEventListener::CodeTag::kFunction, frame1_code,
+      handle(frame1_fun->shared(), isolate),
+      factory->NewStringFromAsciiChecked("bbb"), 1, 1);
+  profiler_listener.JSCodeCreateEvent(
+      i::LogEventListener::CodeTag::kFunction, frame2_code,
+      handle(frame2_fun->shared(), isolate),
+      factory->NewStringFromAsciiChecked("ccc"), 2, 2);
+  profiler_listener.JSCodeCreateEvent(
+      i::LogEventListener::CodeTag::kFunction, frame3_code,
+      handle(frame3_fun->shared(), isolate),
+      factory->NewStringFromAsciiChecked("ddd"), 3, 3);
 
   PtrComprCageBase cage_base(isolate);
   EnqueueTickSampleEvent(processor, frame1_code->InstructionStart(cage_base));
@@ -318,7 +351,7 @@ TEST(CodeMapClearedBetweenProfilesWithLazyLogging) {
   i::HandleScope scope(isolate);
 
   // This gets logged when the profiler starts up and scans the heap.
-  i::Handle<i::AbstractCode> code1(CreateCode(isolate, &env), isolate);
+  i::Handle<i::AbstractCode> code1 = CreateCode(isolate, &env);
 
   CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging);
   profiler.StartProfiling("");
@@ -333,9 +366,10 @@ TEST(CodeMapClearedBetweenProfilesWithLazyLogging) {
   profiler.DeleteProfile(profile);
 
   // Create code between profiles. This should not be logged yet.
-  i::Handle<i::AbstractCode> code2(CreateCode(isolate, &env), isolate);
+  i::Handle<i::AbstractCode> code2 = CreateCode(isolate, &env);
 
   CHECK(!instruction_stream_map->FindEntry(code2->InstructionStart(isolate)));
+  USE(code1);
 }
 
 TEST(CodeMapNotClearedBetweenProfilesWithEagerLogging) {
@@ -345,7 +379,7 @@ TEST(CodeMapNotClearedBetweenProfilesWithEagerLogging) {
   i::HandleScope scope(isolate);
 
   // This gets logged when the profiler starts up and scans the heap.
-  i::Handle<i::AbstractCode> code1(CreateCode(isolate, &env), isolate);
+  i::Handle<i::AbstractCode> code1 = CreateCode(isolate, &env);
 
   CpuProfiler profiler(isolate, kDebugNaming, kEagerLogging);
   profiler.StartProfiling("");
@@ -370,7 +404,7 @@ TEST(CodeMapNotClearedBetweenProfilesWithEagerLogging) {
   CHECK_EQ(0, strcmp("function_1", code1_entry->name()));
 
   // Create code between profiles. This should be logged too.
-  i::Handle<i::AbstractCode> code2(CreateCode(isolate, &env), isolate);
+  i::Handle<i::AbstractCode> code2 = CreateCode(isolate, &env);
   CHECK(instruction_stream_map->FindEntry(code2->InstructionStart(cage_base)));
 
   profiler.StartProfiling("");
@@ -419,9 +453,11 @@ TEST(Issue1398) {
   TestSetup test_setup;
   LocalContext env;
   i::Isolate* isolate = CcTest::i_isolate();
+  i::Factory* factory = isolate->factory();
   i::HandleScope scope(isolate);
 
-  i::Handle<i::AbstractCode> code(CreateCode(isolate, &env), isolate);
+  i::Handle<i::JSFunction> fun = CreateFunction(isolate, &env);
+  i::Handle<i::AbstractCode> code(fun->abstract_code(isolate), isolate);
 
   CodeEntryStorage storage;
   CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
@@ -440,8 +476,11 @@ TEST(Issue1398) {
                                      *code_observer->code_entries(),
                                      *code_observer->weak_code_registry());
 
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kBuiltin,
-                                    code, "bbb");
+  profiler_listener.JSCodeCreateEvent(
+      i::LogEventListener::CodeTag::kFunction,
+      handle(fun->abstract_code(isolate), isolate),
+      handle(fun->shared(), isolate), factory->NewStringFromAsciiChecked("bbb"),
+      1, 1);
 
   PtrComprCageBase cage_base(isolate);
   v8::internal::TickSample sample;
@@ -1345,9 +1384,9 @@ static void TickLines(bool optimize) {
   i::Handle<i::String> str = factory->NewStringFromAsciiChecked(func_name);
   int line = 1;
   int column = 1;
-  profiler_listener.CodeCreateEvent(i::LogEventListener::CodeTag::kFunction,
-                                    code, handle(func->shared(), isolate), str,
-                                    line, column);
+  profiler_listener.JSCodeCreateEvent(i::LogEventListener::CodeTag::kFunction,
+                                      code, handle(func->shared(), isolate),
+                                      str, line, column);
 
   // Enqueue a tick event to enable code events processing.
   EnqueueTickSampleEvent(processor, code_address);

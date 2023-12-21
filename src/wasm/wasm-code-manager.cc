@@ -297,8 +297,9 @@ void WasmCode::LogCode(Isolate* isolate, const char* source_url,
   if (!IsAnonymous()) {
     code_offset = module->functions[index_].code.offset();
   }
-  PROFILE(isolate, CodeCreateEvent(LogEventListener::CodeTag::kFunction, this,
-                                   name, source_url, code_offset, script_id));
+  PROFILE(isolate,
+          WasmCodeCreateEvent(LogEventListener::CodeTag::kFunction, this, name,
+                              source_url, code_offset, script_id));
 }
 
 namespace {

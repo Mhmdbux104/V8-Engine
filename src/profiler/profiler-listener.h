@@ -35,20 +35,19 @@ class V8_EXPORT_PRIVATE ProfilerListener : public LogEventListener,
   ProfilerListener(const ProfilerListener&) = delete;
   ProfilerListener& operator=(const ProfilerListener&) = delete;
 
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                       const char* name) override;
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                       Handle<Name> name) override;
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                       Handle<SharedFunctionInfo> shared,
-                       Handle<Name> script_name) override;
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                       Handle<SharedFunctionInfo> shared,
-                       Handle<Name> script_name, int line, int column) override;
+  void VMCodeCreateEvent(CodeTag tag, Handle<Code> code,
+                         const char* name) override;
+  void ScriptCodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+                             Handle<SharedFunctionInfo> shared,
+                             Handle<Name> script_name) override;
+  void JSCodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+                         Handle<SharedFunctionInfo> shared,
+                         Handle<Name> script_name, int line,
+                         int column) override;
 #if V8_ENABLE_WEBASSEMBLY
-  void CodeCreateEvent(CodeTag tag, const wasm::WasmCode* code,
-                       wasm::WasmName name, const char* source_url,
-                       int code_offset, int script_id) override;
+  void WasmCodeCreateEvent(CodeTag tag, const wasm::WasmCode* code,
+                           wasm::WasmName name, const char* source_url,
+                           int code_offset, int script_id) override;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   void CallbackEvent(Handle<Name> name, Address entry_point) override;

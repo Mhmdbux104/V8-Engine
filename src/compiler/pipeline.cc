@@ -2801,9 +2801,8 @@ CompilationJob::Status WasmHeapStubCompilationJob::FinalizeJobImpl(
 
     if (isolate->IsLoggingCodeCreation()) {
       PROFILE(isolate,
-              CodeCreateEvent(LogEventListener::CodeTag::kStub,
-                              Handle<AbstractCode>::cast(code),
-                              compilation_info()->GetDebugName().get()));
+              VMCodeCreateEvent(LogEventListener::CodeTag::kStub, code,
+                                compilation_info()->GetDebugName().get()));
     }
     return SUCCEEDED;
   }

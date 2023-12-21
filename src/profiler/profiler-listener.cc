@@ -11,6 +11,7 @@
 #include "src/codegen/source-position-table.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/handles/handles-inl.h"
+#include "src/objects/abstract-code.h"
 #include "src/objects/code-inl.h"
 #include "src/objects/code.h"
 #include "src/objects/objects-inl.h"
@@ -40,39 +41,25 @@ ProfilerListener::ProfilerListener(Isolate* isolate,
 
 ProfilerListener::~ProfilerListener() = default;
 
-void ProfilerListener::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                                       const char* name) {
+void ProfilerListener::VMCodeCreateEvent(CodeTag tag, Handle<Code> code,
+                                         const char* name) {
   CodeEventsContainer evt_rec(CodeEventRecord::Type::kCodeCreation);
   CodeCreateEventRecord* rec = &evt_rec.CodeCreateEventRecord_;
   PtrComprCageBase cage_base(isolate_);
-  rec->instruction_start = code->InstructionStart(cage_base);
+  rec->instruction_start = code->instruction_start();
   rec->entry =
       code_entries_.Create(tag, GetName(name), CodeEntry::kEmptyResourceName,
                            CpuProfileNode::kNoLineNumberInfo,
                            CpuProfileNode::kNoColumnNumberInfo, nullptr);
-  rec->instruction_size = code->InstructionSize(cage_base);
-  weak_code_registry_.Track(rec->entry, code);
+  rec->instruction_size = code->instruction_size();
+  weak_code_registry_.Track(rec->entry, Handle<AbstractCode>::cast(code));
   DispatchCodeEvent(evt_rec);
 }
 
-void ProfilerListener::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                                       Handle<Name> name) {
-  CodeEventsContainer evt_rec(CodeEventRecord::Type::kCodeCreation);
-  CodeCreateEventRecord* rec = &evt_rec.CodeCreateEventRecord_;
-  PtrComprCageBase cage_base(isolate_);
-  rec->instruction_start = code->InstructionStart(cage_base);
-  rec->entry =
-      code_entries_.Create(tag, GetName(*name), CodeEntry::kEmptyResourceName,
-                           CpuProfileNode::kNoLineNumberInfo,
-                           CpuProfileNode::kNoColumnNumberInfo, nullptr);
-  rec->instruction_size = code->InstructionSize(cage_base);
-  weak_code_registry_.Track(rec->entry, code);
-  DispatchCodeEvent(evt_rec);
-}
-
-void ProfilerListener::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                                       Handle<SharedFunctionInfo> shared,
-                                       Handle<Name> script_name) {
+void ProfilerListener::ScriptCodeCreateEvent(CodeTag tag,
+                                             Handle<AbstractCode> code,
+                                             Handle<SharedFunctionInfo> shared,
+                                             Handle<Name> script_name) {
   PtrComprCageBase cage_base(isolate_);
   CodeEventsContainer evt_rec(CodeEventRecord::Type::kCodeCreation);
   CodeCreateEventRecord* rec = &evt_rec.CodeCreateEventRecord_;
@@ -105,11 +92,11 @@ CodeEntry* GetOrInsertCachedEntry(
 
 }  // namespace
 
-void ProfilerListener::CodeCreateEvent(CodeTag tag,
-                                       Handle<AbstractCode> abstract_code,
-                                       Handle<SharedFunctionInfo> shared,
-                                       Handle<Name> script_name, int line,
-                                       int column) {
+void ProfilerListener::JSCodeCreateEvent(CodeTag tag,
+                                         Handle<AbstractCode> abstract_code,
+                                         Handle<SharedFunctionInfo> shared,
+                                         Handle<Name> script_name, int line,
+                                         int column) {
   CodeEventsContainer evt_rec(CodeEventRecord::Type::kCodeCreation);
   CodeCreateEventRecord* rec = &evt_rec.CodeCreateEventRecord_;
   PtrComprCageBase cage_base(isolate_);
@@ -230,10 +217,11 @@ void ProfilerListener::CodeCreateEvent(CodeTag tag,
 }
 
 #if V8_ENABLE_WEBASSEMBLY
-void ProfilerListener::CodeCreateEvent(CodeTag tag, const wasm::WasmCode* code,
-                                       wasm::WasmName name,
-                                       const char* source_url, int code_offset,
-                                       int script_id) {
+void ProfilerListener::WasmCodeCreateEvent(CodeTag tag,
+                                           const wasm::WasmCode* code,
+                                           wasm::WasmName name,
+                                           const char* source_url,
+                                           int code_offset, int script_id) {
   CodeEventsContainer evt_rec(CodeEventRecord::Type::kCodeCreation);
   CodeCreateEventRecord* rec = &evt_rec.CodeCreateEventRecord_;
   rec->instruction_start = code->instruction_start();
