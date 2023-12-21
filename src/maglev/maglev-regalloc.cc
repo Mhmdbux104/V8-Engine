@@ -1674,7 +1674,7 @@ RegisterT StraightForwardRegisterAllocator::PickRegisterToFree(
     // The cheapest register to clear is a register containing a value that's
     // contained in another register as well. Since we found the register while
     // looping over unblocked registers, we can simply use this register.
-    if (value->num_registers() > 1) {
+    if (value->num_registers() > 1 || IsFreeToLoad(value)) {
       best = reg;
       break;
     }

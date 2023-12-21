@@ -3116,6 +3116,8 @@ class Int32Constant : public FixedInputValueNodeT<0, Int32Constant> {
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   Handle<Object> DoReify(LocalIsolate* isolate) const;
 
+  bool IsFreeToLoad() const;
+
  private:
   const int32_t value_;
 };
@@ -3143,6 +3145,12 @@ class Float64Constant : public FixedInputValueNodeT<0, Float64Constant> {
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   Handle<Object> DoReify(LocalIsolate* isolate) const;
+
+  bool IsFreeToLoad() const {
+    // A fairly conservative approximation.
+    return static_cast<double>(static_cast<int8_t>(value_.get_scalar())) ==
+           value_.get_scalar();
+  }
 
  private:
   const Float64 value_;
@@ -4312,6 +4320,8 @@ class SmiConstant : public FixedInputValueNodeT<0, SmiConstant> {
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   Handle<Object> DoReify(LocalIsolate* isolate) const;
 
+  bool IsFreeToLoad() const;
+
  private:
   const Tagged<Smi> value_;
 };
@@ -4336,6 +4346,8 @@ class TaggedIndexConstant
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   Handle<Object> DoReify(LocalIsolate* isolate) const;
+
+  bool IsFreeToLoad() const;
 
  private:
   const Tagged<TaggedIndex> value_;
@@ -4420,6 +4432,8 @@ class RootConstant : public FixedInputValueNodeT<0, RootConstant> {
 
   void DoLoadToRegister(MaglevAssembler*, OutputRegister);
   Handle<Object> DoReify(LocalIsolate* isolate) const;
+
+  bool IsFreeToLoad() const { return !decompresses_tagged_result(); }
 
  private:
   const RootIndex index_;
