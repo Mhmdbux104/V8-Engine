@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13cb325d_3a3c20c6",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-21T14:36:07Z",
+      "side": 1,
+      "message": "nit: EscapeImpl/EscapeInternal or whatever, so that it\u0027s clear we\u0027re not calling the normal Escape from the subclass.\n\nEven better would be splitting this into `EscapableHandleScopeBase` with the protected `Escape`, and `EscapableHandleScope` with `Escape(Local\u003cT\u003e)`/`EscapeMaybe`, and making `InternalEscapableScope` a subclass of `EscapableHandleScopeBase`, so that we\u0027re not relying on overwriting of the Escape functions",
+      "range": {
+        "startLine": 711,
+        "startChar": 21,
+        "endLine": 711,
+        "endChar": 27
+      },
+      "revId": "8eca412f1a290dd67ec1d18e5c5f35e529cb6b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
