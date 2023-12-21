@@ -11,6 +11,7 @@
 #include "src/codegen/source-position-table.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/handles/handles-inl.h"
+#include "src/objects/abstract-code.h"
 #include "src/objects/code-inl.h"
 #include "src/objects/code.h"
 #include "src/objects/objects-inl.h"
@@ -40,18 +41,18 @@ ProfilerListener::ProfilerListener(Isolate* isolate,
 
 ProfilerListener::~ProfilerListener() = default;
 
-void ProfilerListener::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+void ProfilerListener::CodeCreateEvent(CodeTag tag, Handle<Code> code,
                                        const char* name) {
   CodeEventsContainer evt_rec(CodeEventRecord::Type::kCodeCreation);
   CodeCreateEventRecord* rec = &evt_rec.CodeCreateEventRecord_;
   PtrComprCageBase cage_base(isolate_);
-  rec->instruction_start = code->InstructionStart(cage_base);
+  rec->instruction_start = code->instruction_start();
   rec->entry =
       code_entries_.Create(tag, GetName(name), CodeEntry::kEmptyResourceName,
                            CpuProfileNode::kNoLineNumberInfo,
                            CpuProfileNode::kNoColumnNumberInfo, nullptr);
-  rec->instruction_size = code->InstructionSize(cage_base);
-  weak_code_registry_.Track(rec->entry, code);
+  rec->instruction_size = code->instruction_size();
+  weak_code_registry_.Track(rec->entry, Handle<AbstractCode>::cast(code));
   DispatchCodeEvent(evt_rec);
 }
 

@@ -10,6 +10,7 @@
 #include "src/base/platform/mutex.h"
 #include "src/base/vector.h"
 #include "src/common/globals.h"
+#include "src/objects/abstract-code.h"
 #include "src/objects/bytecode-array.h"
 #include "src/objects/code.h"
 #include "src/objects/instruction-stream.h"
@@ -20,7 +21,6 @@
 namespace v8 {
 namespace internal {
 
-class AbstractCode;
 class Name;
 class SharedFunctionInfo;
 class String;
@@ -67,7 +67,7 @@ class LogEventListener {
 
   virtual ~LogEventListener() = default;
 
-  virtual void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+  virtual void CodeCreateEvent(CodeTag tag, Handle<Code> code,
                                const char* name) = 0;
   virtual void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                                Handle<Name> name) = 0;
@@ -157,8 +157,7 @@ class Logger {
     return true;
   }
 
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                       const char* comment) {
+  void CodeCreateEvent(CodeTag tag, Handle<Code> code, const char* comment) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
       listener->CodeCreateEvent(tag, code, comment);

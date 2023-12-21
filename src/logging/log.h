@@ -99,7 +99,7 @@ class ExistingCodeLogger {
   void LogExistingFunction(
       Handle<SharedFunctionInfo> shared, Handle<AbstractCode> code,
       LogEventListener::CodeTag tag = LogEventListener::CodeTag::kFunction);
-  void LogCodeObject(Tagged<AbstractCode> object);
+  void LogCodeObject(Tagged<Code> object);
 
 #if defined(V8_OS_WIN) && defined(V8_ENABLE_ETW_STACK_WALKING)
   void LogInterpretedFunctions();
@@ -169,7 +169,7 @@ class V8FileLogger : public LogEventListener {
   void ScriptDetails(Tagged<Script> script);
 
   // LogEventListener implementation.
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+  void CodeCreateEvent(CodeTag tag, Handle<Code> code,
                        const char* name) override;
   void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                        Handle<Name> name) override;
@@ -330,7 +330,7 @@ class V8FileLogger : public LogEventListener {
 
   void LogSourceCodeInformation(Handle<AbstractCode> code,
                                 Handle<SharedFunctionInfo> shared);
-  void LogCodeDisassemble(Handle<AbstractCode> code);
+  void LogCodeDisassemble(Tagged<AbstractCode> code);
 
   void WriteApiSecurityCheck();
   void WriteApiNamedPropertyAccess(const char* tag, Tagged<JSObject> holder,
@@ -423,7 +423,7 @@ class V8_EXPORT_PRIVATE CodeEventLogger : public LogEventListener {
   explicit CodeEventLogger(Isolate* isolate);
   ~CodeEventLogger() override;
 
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+  void CodeCreateEvent(CodeTag tag, Handle<Code> code,
                        const char* name) override;
   void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                        Handle<Name> name) override;
@@ -491,7 +491,7 @@ class ExternalLogEventListener : public LogEventListener {
   explicit ExternalLogEventListener(Isolate* isolate);
   ~ExternalLogEventListener() override;
 
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+  void CodeCreateEvent(CodeTag tag, Handle<Code> code,
                        const char* comment) override;
   void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                        Handle<Name> name) override;

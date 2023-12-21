@@ -374,22 +374,20 @@ void Builtins::EmitCodeCreateEvents(Isolate* isolate) {
   HandleScope scope(isolate);
   for (; i < ToInt(Builtin::kFirstBytecodeHandler); i++) {
     Handle<Code> builtin_code(&builtins[i]);
-    Handle<AbstractCode> code = Handle<AbstractCode>::cast(builtin_code);
-    PROFILE(isolate, CodeCreateEvent(LogEventListener::CodeTag::kBuiltin, code,
-                                     Builtins::name(FromInt(i))));
+    PROFILE(isolate, CodeCreateEvent(LogEventListener::CodeTag::kBuiltin,
+                                     builtin_code, Builtins::name(FromInt(i))));
   }
 
   static_assert(kLastBytecodeHandlerPlusOne == kBuiltinCount);
   for (; i < kBuiltinCount; i++) {
     Handle<Code> builtin_code(&builtins[i]);
-    Handle<AbstractCode> code = Handle<AbstractCode>::cast(builtin_code);
     interpreter::Bytecode bytecode =
         builtin_metadata[i].data.bytecode_and_scale.bytecode;
     interpreter::OperandScale scale =
         builtin_metadata[i].data.bytecode_and_scale.scale;
     PROFILE(isolate,
             CodeCreateEvent(
-                LogEventListener::CodeTag::kBytecodeHandler, code,
+                LogEventListener::CodeTag::kBytecodeHandler, builtin_code,
                 interpreter::Bytecodes::ToString(bytecode, scale).c_str()));
   }
 }

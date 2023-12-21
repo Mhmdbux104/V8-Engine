@@ -27,6 +27,7 @@
 #include "src/execution/v8threads.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/heap-inl.h"
 #include "src/init/bootstrapper.h"
@@ -247,14 +248,15 @@ CodeEventLogger::CodeEventLogger(Isolate* isolate)
 
 CodeEventLogger::~CodeEventLogger() = default;
 
-void CodeEventLogger::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+void CodeEventLogger::CodeCreateEvent(CodeTag tag, Handle<Code> code,
                                       const char* comment) {
   DCHECK(is_listening_to_code_events());
   name_buffer_->Init(tag);
   name_buffer_->AppendBytes(comment);
   DisallowGarbageCollection no_gc;
-  LogRecordedBuffer(*code, MaybeHandle<SharedFunctionInfo>(),
-                    name_buffer_->get(), name_buffer_->size());
+  LogRecordedBuffer(AbstractCode::cast(*code),
+                    MaybeHandle<SharedFunctionInfo>(), name_buffer_->get(),
+                    name_buffer_->size());
 }
 
 void CodeEventLogger::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
@@ -503,14 +505,13 @@ void ExternalLogEventListener::StopListening() {
   is_listening_ = false;
 }
 
-void ExternalLogEventListener::CodeCreateEvent(CodeTag tag,
-                                               Handle<AbstractCode> code,
+void ExternalLogEventListener::CodeCreateEvent(CodeTag tag, Handle<Code> code,
                                                const char* comment) {
   PtrComprCageBase cage_base(isolate_);
   CodeEvent code_event;
   code_event.code_start_address =
-      static_cast<uintptr_t>(code->InstructionStart(cage_base));
-  code_event.code_size = static_cast<size_t>(code->InstructionSize(cage_base));
+      static_cast<uintptr_t>(code->instruction_start());
+  code_event.code_size = static_cast<size_t>(code->instruction_size());
   code_event.function_name = isolate_->factory()->empty_string();
   code_event.script_name = isolate_->factory()->empty_string();
   code_event.script_line = 0;
@@ -1434,8 +1435,9 @@ void V8FileLogger::LogSourceCodeInformation(Handle<AbstractCode> code,
   msg.WriteToLogFile();
 }
 
-void V8FileLogger::LogCodeDisassemble(Handle<AbstractCode> code) {
+void V8FileLogger::LogCodeDisassemble(Tagged<AbstractCode> code) {
   if (!v8_flags.log_code_disassemble) return;
+  DisallowGarbageCollection no_gc;
   PtrComprCageBase cage_base(isolate_);
   MSG_BUILDER();
   msg << "code-disassemble" << V8FileLogger::kNext
@@ -1444,12 +1446,12 @@ void V8FileLogger::LogCodeDisassemble(Handle<AbstractCode> code) {
       << V8FileLogger::kNext;
   {
     std::ostringstream stream;
-    if (IsCode(*code, cage_base)) {
+    if (IsCode(code, cage_base)) {
 #ifdef ENABLE_DISASSEMBLER
-      Code::cast(*code)->Disassemble(nullptr, stream, isolate_);
+      Code::cast(code)->Disassemble(nullptr, stream, isolate_);
 #endif
     } else {
-      BytecodeArray::cast(*code)->Disassemble(stream);
+      BytecodeArray::cast(code)->Disassemble(stream);
     }
     std::string string = stream.str();
     msg.AppendString(string.c_str(), string.length());
@@ -1458,17 +1460,18 @@ void V8FileLogger::LogCodeDisassemble(Handle<AbstractCode> code) {
 }
 
 // Builtins and Bytecode handlers
-void V8FileLogger::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+void V8FileLogger::CodeCreateEvent(CodeTag tag, Handle<Code> code,
                                    const char* name) {
   if (!is_listening_to_code_events()) return;
   if (!v8_flags.log_code) return;
   {
     MSG_BUILDER();
-    AppendCodeCreateHeader(isolate_, msg, tag, *code, Time());
+    AppendCodeCreateHeader(isolate_, msg, tag, AbstractCode::cast(*code),
+                           Time());
     msg << name;
     msg.WriteToLogFile();
   }
-  LogCodeDisassemble(code);
+  LogCodeDisassemble(AbstractCode::cast(*code));
 }
 
 void V8FileLogger::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
@@ -1481,7 +1484,7 @@ void V8FileLogger::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
     msg << *name;
     msg.WriteToLogFile();
   }
-  LogCodeDisassemble(code);
+  LogCodeDisassemble(*code);
 }
 
 // Scripts
@@ -1502,7 +1505,7 @@ void V8FileLogger::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
     msg.WriteToLogFile();
   }
   LogSourceCodeInformation(code, shared);
-  LogCodeDisassemble(code);
+  LogCodeDisassemble(*code);
 }
 
 void V8FileLogger::FeedbackVectorEvent(Tagged<FeedbackVector> vector,
@@ -1551,7 +1554,7 @@ void V8FileLogger::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
     msg.WriteToLogFile();
   }
   LogSourceCodeInformation(code, shared);
-  LogCodeDisassemble(code);
+  LogCodeDisassemble(*code);
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -2415,13 +2418,10 @@ void V8FileLogger::UpdateIsLogging(bool value) {
   isolate_->UpdateLogObjectRelocation();
 }
 
-void ExistingCodeLogger::LogCodeObject(Tagged<AbstractCode> object) {
-  HandleScope scope(isolate_);
-  Handle<AbstractCode> abstract_code(object, isolate_);
+void ExistingCodeLogger::LogCodeObject(Tagged<Code> code) {
   CodeTag tag = CodeTag::kStub;
   const char* description = "Unknown code from before profiling";
-  PtrComprCageBase cage_base(isolate_);
-  switch (abstract_code->kind(cage_base)) {
+  switch (code->kind()) {
     case CodeKind::INTERPRETED_FUNCTION:
     case CodeKind::TURBOFAN:
     case CodeKind::BASELINE:
@@ -2436,19 +2436,17 @@ void ExistingCodeLogger::LogCodeObject(Tagged<AbstractCode> object) {
       tag = CodeTag::kRegExp;
       break;
     case CodeKind::BYTECODE_HANDLER:
-      description =
-          isolate_->builtins()->name(abstract_code->builtin_id(cage_base));
+      description = isolate_->builtins()->name(code->builtin_id());
       tag = CodeTag::kBytecodeHandler;
       break;
     case CodeKind::BUILTIN:
-      if (abstract_code->has_instruction_stream(cage_base)) {
-        DCHECK_EQ(abstract_code->builtin_id(cage_base),
-                  Builtin::kInterpreterEntryTrampoline);
+      if (code->has_instruction_stream()) {
+        DCHECK_EQ(code->builtin_id(), Builtin::kInterpreterEntryTrampoline);
         // We treat interpreter trampoline builtin copies as
         // INTERPRETED_FUNCTION, which are logged using LogCompiledFunctions.
         return;
       }
-      description = Builtins::name(abstract_code->builtin_id(cage_base));
+      description = Builtins::name(code->builtin_id());
       tag = CodeTag::kBuiltin;
       break;
     case CodeKind::WASM_FUNCTION:
@@ -2476,7 +2474,8 @@ void ExistingCodeLogger::LogCodeObject(Tagged<AbstractCode> object) {
       tag = CodeTag::kStub;
       break;
   }
-  CALL_CODE_EVENT_HANDLER(CodeCreateEvent(tag, abstract_code, description))
+  Handle<Code> code_handle(code, isolate_);
+  CALL_CODE_EVENT_HANDLER(CodeCreateEvent(tag, code_handle, description))
 }
 
 void ExistingCodeLogger::LogCodeObjects() {
@@ -2487,9 +2486,8 @@ void ExistingCodeLogger::LogCodeObjects() {
   for (Tagged<HeapObject> obj = iterator.Next(); !obj.is_null();
        obj = iterator.Next()) {
     InstanceType instance_type = obj->map(cage_base)->instance_type();
-    if (InstanceTypeChecker::IsCode(instance_type) ||
-        InstanceTypeChecker::IsBytecodeArray(instance_type)) {
-      LogCodeObject(AbstractCode::cast(obj));
+    if (InstanceTypeChecker::IsCode(instance_type)) {
+      LogCodeObject(Code::cast(obj));
     }
   }
 }
@@ -2614,8 +2612,8 @@ void ExistingCodeLogger::LogExistingFunction(Handle<SharedFunctionInfo> shared,
     }
 #if V8_ENABLE_WEBASSEMBLY
   } else if (shared->HasWasmJSFunctionData()) {
-    CALL_CODE_EVENT_HANDLER(
-        CodeCreateEvent(CodeTag::kFunction, code, "wasm-to-js"));
+    CALL_CODE_EVENT_HANDLER(CodeCreateEvent(
+        CodeTag::kFunction, Handle<Code>::cast(code), "wasm-to-js"));
 #endif  // V8_ENABLE_WEBASSEMBLY
   }
 }
