@@ -2090,6 +2090,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 
   ExternalPointerHandle GetOrCreateWaiterQueueNodeExternalPointer();
+
+  bool HasReportedExternalPointerTableMemoryPressure() const {
+    return has_reported_external_pointer_table_memory_pressure_;
+  }
+  static void OnReportExternalPointerTableMemoryPressure(
+      v8::Isolate* v8_isolate, void*);
+  void ReportExternalPointerTableMemoryPressure();
+
 #endif  // V8_COMPRESS_POINTERS
 
 #ifdef V8_ENABLE_SANDBOX
@@ -2684,6 +2692,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // It is used to wait for JS-exposed mutex or condition variable.
   ExternalPointerHandle waiter_queue_node_external_pointer_handle_ =
       kNullExternalPointerHandle;
+
+  // Set while we have requested an interrupt to call
+  // OnReportExternalPointerTableMemoryPressure.
+  bool has_reported_external_pointer_table_memory_pressure_ = false;
+
 #endif
 
   // Used to track and safepoint all client isolates attached to this shared

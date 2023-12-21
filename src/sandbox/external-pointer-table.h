@@ -85,6 +85,11 @@ struct ExternalPointerTableEntry {
   // Mark this entry as alive during table garbage collection.
   inline void Mark();
 
+  // Check whether the table is almost full, possibly triggering a GC to reclaim
+  // usused entries.
+  static void OnTableCapacityChanged(Isolate* isolate, size_t old_capacity,
+                                     size_t new_capacity);
+
  private:
   friend class ExternalPointerTable;
 
@@ -303,7 +308,7 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
 
  public:
   // Size of an ExternalPointerTable, for layout computation in IsolateData.
-  static int constexpr kSize = 2 * kSystemPointerSize;
+  static int constexpr kSize = kBaseSize;
 
   ExternalPointerTable() = default;
   ExternalPointerTable(const ExternalPointerTable&) = delete;

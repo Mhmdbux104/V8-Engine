@@ -81,9 +81,11 @@ Address ExternalEntityTable<Entry, size>::base() const {
 }
 
 template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::Initialize() {
+void ExternalEntityTable<Entry, size>::Initialize(Isolate* isolate) {
   DCHECK(!is_initialized());
   DCHECK_EQ(vas_, nullptr);
+
+  isolate_ = isolate;
 
   VirtualAddressSpace* root_space = GetPlatformVirtualAddressSpace();
   DCHECK(IsAligned(kReservationSize, root_space->allocation_granularity()));
@@ -320,10 +322,17 @@ ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment) {
   // The caller must lock the space's mutex before extending it.
   space->mutex_.AssertHeld();
 
+  size_t old_capacity = space->segments_.size() * kEntriesPerSegment;
+
   space->segments_.insert(segment);
   DCHECK_EQ(space->is_internal_read_only_space(), segment.number() == 0);
   DCHECK_EQ(space->is_internal_read_only_space(),
             segment.offset() == kInternalReadOnlySegmentOffset);
+
+  if (isolate_) {
+    size_t new_capacity = space->segments_.size() * kEntriesPerSegment;
+    Entry::OnTableCapacityChanged(isolate_, old_capacity, new_capacity);
+  }
 
   // Refill the freelist with the entries in the newly allocated segment.
   uint32_t first = segment.first_entry();

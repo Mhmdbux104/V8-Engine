@@ -254,6 +254,27 @@ bool ExternalPointerTable::TryResolveEvacuationEntryDuringSweeping(
   return true;
 }
 
+// static
+void ExternalPointerTableEntry::OnTableCapacityChanged(Isolate* isolate,
+                                                       size_t old_capacity,
+                                                       size_t new_capacity) {
+  DCHECK_NOT_NULL(isolate);
+  // Fixes upstream bug v8:13640, ADO 42866819.
+  // Schedule GC when the table's utilization crosses one of these thresholds.
+  if (!isolate->HasReportedExternalPointerTableMemoryPressure()) {
+    constexpr double kGCThresholds[] = {0.5, 0.75, 0.9, 0.95, 0.99};
+    constexpr double kMaxCapacity = static_cast<double>(kMaxExternalPointers);
+    double old_utilization = static_cast<double>(old_capacity) / kMaxCapacity;
+    double new_utilization = static_cast<double>(new_capacity) / kMaxCapacity;
+    for (double threshold : kGCThresholds) {
+      if (old_utilization < threshold && new_utilization >= threshold) {
+        isolate->ReportExternalPointerTableMemoryPressure();
+        break;
+      }
+    }
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
 

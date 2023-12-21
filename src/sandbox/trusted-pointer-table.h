@@ -61,6 +61,10 @@ struct TrustedPointerTableEntry {
   // Test whether this entry is currently marked as alive.
   inline bool IsMarked() const;
 
+  static inline void OnTableCapacityChanged(Isolate* isolate,
+                                            size_t old_capacity,
+                                            size_t new_capacity) {}
+
  private:
   friend class TrustedPointerTable;
 
@@ -105,7 +109,7 @@ class V8_EXPORT_PRIVATE TrustedPointerTable
                                  kTrustedPointerTableReservationSize> {
  public:
   // Size of a TrustedPointerTable, for layout computation in IsolateData.
-  static int constexpr kSize = 2 * kSystemPointerSize;
+  static int constexpr kSize = kBaseSize;
   static_assert(kMaxTrustedPointers == kMaxCapacity);
 
   TrustedPointerTable() = default;

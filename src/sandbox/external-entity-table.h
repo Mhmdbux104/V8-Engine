@@ -50,6 +50,9 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   static constexpr size_t kReservationSize = size;
   static constexpr size_t kMaxCapacity = kReservationSize / kEntrySize;
 
+  // Size of a CodePointerTable, for layout computation in IsolateData.
+  static int constexpr kBaseSize = 3 * kSystemPointerSize;
+
   // For managing the table's backing memory, the table is partitioned into
   // segments of this size. Segments can then be allocated and freed using the
   // AllocateTableSegment() and FreeTableSegment() routines.
@@ -304,7 +307,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
  public:
   // Initializes the table by reserving the backing memory, allocating an
   // initial segment, and populating the freelist.
-  void Initialize();
+  void Initialize(Isolate* isolate = nullptr);
 
   // Deallocates all memory associated with this table.
   void TearDown();
@@ -360,6 +363,9 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   // This is used to manage the underlying OS pages, in particular to allocate
   // and free the segments that make up the table.
   VirtualAddressSpace* vas_ = nullptr;
+
+  // Store the Isolate pointer to be passed to {OnTableCapacityChanged}.
+  Isolate* isolate_ = nullptr;
 };
 
 }  // namespace internal

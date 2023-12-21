@@ -4699,7 +4699,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     // process refers to these data structures.
     isolate_data_.external_reference_table()->InitIsolateIndependent();
 #ifdef V8_COMPRESS_POINTERS
-    external_pointer_table().Initialize();
+    external_pointer_table().Initialize(this);
     external_pointer_table().InitializeSpace(
         heap()->read_only_external_pointer_space());
     external_pointer_table().AttachSpaceToReadOnlySegment(
@@ -4770,7 +4770,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   if (owns_shareable_data()) {
     isolate_data_.shared_external_pointer_table_ = new ExternalPointerTable();
     shared_external_pointer_space_ = new ExternalPointerTable::Space();
-    shared_external_pointer_table().Initialize();
+    shared_external_pointer_table().Initialize(this);
     shared_external_pointer_table().InitializeSpace(
         shared_external_pointer_space());
   } else {
@@ -6578,6 +6578,22 @@ ExternalPointerHandle Isolate::GetOrCreateWaiterQueueNodeExternalPointer() {
   DCHECK_NE(0, handle);
   return handle;
 }
+
+// Trigger a GC when the ExternalPointerTable is almost exhausted. See upstream
+// bug v8:13640.
+// static
+void Isolate::OnReportExternalPointerTableMemoryPressure(
+    v8::Isolate* v8_isolate, void*) {
+  Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+  isolate->has_reported_external_pointer_table_memory_pressure_ = false;
+  isolate->heap()->ReportExternalMemoryPressure();
+}
+
+void Isolate::ReportExternalPointerTableMemoryPressure() {
+  has_reported_external_pointer_table_memory_pressure_ = true;
+  RequestInterrupt(OnReportExternalPointerTableMemoryPressure, nullptr);
+}
+
 #endif  // V8_COMPRESS_POINTERS
 
 void Isolate::LocalsBlockListCacheSet(Handle<ScopeInfo> scope_info,
