@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0731b64_32a5e01d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-12-21T08:06:56Z",
+      "side": 1,
+      "message": "PTAL. I would first land this after the holiday freeze.",
+      "revId": "e0d877c69db6d938473bde0f7199ee8af64c16e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

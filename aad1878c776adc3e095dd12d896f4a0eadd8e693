@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7368851c_b89c9ed5",
+        "filename": "third_party/google_benchmark/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-12-21T08:06:56Z",
+      "side": 0,
+      "message": "This was a local edit in V8 that shaved off a few seconds of compile time on some builders.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "aad1878c776adc3e095dd12d896f4a0eadd8e693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e0d7a2_d7600ca3",
+        "filename": "third_party/google_benchmark/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-12-21T08:06:56Z",
+      "side": 0,
+      "message": "This was a local edit in V8 (the public part). Without this, we need to depend on google_benchmark directly to use its headers. Of course this change could be upstreamed to Chrome.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "aad1878c776adc3e095dd12d896f4a0eadd8e693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1963bae_8381b97d",
+        "filename": "third_party/google_benchmark/README.v8",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-12-21T08:06:56Z",
+      "side": 0,
+      "message": "This was no longer true. Guess it was removed at some point. This DEPS is included unconditionally.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "aad1878c776adc3e095dd12d896f4a0eadd8e693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
