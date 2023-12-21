@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7990e574_110feec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-12-21T17:01:46Z",
+      "side": 1,
+      "message": "I posted a similar fix back in March (https://chromium-review.googlesource.com/c/v8/v8/+/4190528) which probably did not cover all cases.\nThere has been a large refactoring of ExternalEntityTables since then, bug https://bugs.chromium.org/p/v8/issues/detail?id\u003d13640 is still open and this CL seems to solve the problem for customers who reported the issue, so I thought maybe you could take another look.\nThanks!",
+      "revId": "09c66ae2ed7dc513cb1b2cef487f2f267f9a8a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
