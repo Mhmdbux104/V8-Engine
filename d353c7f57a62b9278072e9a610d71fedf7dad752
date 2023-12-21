@@ -68,6 +68,24 @@
       "parentUuid": "15ca4d2e_57f7023a",
       "revId": "d353c7f57a62b9278072e9a610d71fedf7dad752",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3227591_dca15cc4",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-12-21T15:27:14Z",
+      "side": 1,
+      "message": "With the external code space I defined each `Code` field individually:\n```\n  @if(EXTERNAL_CODE_SPACE) code: CodeDataContainer;\n  @ifnot(EXTERNAL_CODE_SPACE) code: Code;\n```\nOk, makes sense. Let\u0027s keep it this way. I hope there will be not many non-sandbox configuration regressions.",
+      "parentUuid": "65a6d044_9d9c76d9",
+      "revId": "d353c7f57a62b9278072e9a610d71fedf7dad752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
