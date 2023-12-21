@@ -23,15 +23,49 @@ namespace maglev {
     }                                             \
   } while (false)
 
-ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
-                                                       const ProcessingState&) {
-  DCHECK_EQ(node->value_representation(), ValueRepresentation::kTagged);
+void MaglevPhiRepresentationSelector::PreProcessBasicBlock(BasicBlock* block) {
+  MergeNewNodesInBlock(current_block_);
+  PreparePhiTaggings(current_block_, block);
+  current_block_ = block;
+
+  if (block->has_phi()) {
+    auto& phis = *block->phis();
+
+    auto first_unchanged = phis.begin();
+    auto end_unchanged = phis.end();
+    bool any_change = false;
+
+    for (auto it = phis.begin(); it != phis.end(); ++it) {
+      Phi* phi = *it;
+      bool changed = ProcessPhi(phi);
+      if (changed) {
+        any_change = true;
+      } else {
+        if (first_unchanged == phis.begin()) {
+          first_unchanged = it;
+        }
+        end_unchanged = it;
+        ++end_unchanged;
+      }
+    }
+    if (any_change) {
+      for (auto it = first_unchanged; it != end_unchanged; ++it) {
+        ProcessPhi(*it);
+      }
+    }
+  }
+}
+
+bool MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
+  if (node->value_representation() != ValueRepresentation::kTagged) {
+    return false;
+  }
 
   if (node->is_exception_phi()) {
     // Exception phis have no inputs (or, at least, none accessible through
     // `node->input(...)`), so we don't know if the inputs could be untagged or
     // not, so we just keep those Phis tagged.
-    return ProcessResult::kContinue;
+    return false;
   }
 
   TRACE_UNTAGGING(
@@ -166,7 +200,7 @@ ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
     // ignored.
     TRACE_UNTAGGING("  => Leaving tagged [incompatible uses]");
     EnsurePhiInputsTagged(node);
-    return ProcessResult::kContinue;
+    return false;
   }
 
   if (input_reprs.contains(ValueRepresentation::kTagged) ||
@@ -174,7 +208,7 @@ ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
       input_reprs.empty()) {
     TRACE_UNTAGGING("  => Leaving tagged [tagged or uint32 inputs]");
     EnsurePhiInputsTagged(node);
-    return ProcessResult::kContinue;
+    return false;
   }
 
   // Only allowed to have Int32, Float64 and HoleyFloat64 inputs from here.
@@ -241,23 +275,23 @@ ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
   if (intersection.contains(ValueRepresentation::kInt32)) {
     TRACE_UNTAGGING("  => Untagging to Int32");
     ConvertTaggedPhiTo(node, ValueRepresentation::kInt32, hoist_untagging);
-    return ProcessResult::kContinue;
+    return true;
   } else if (intersection.contains(ValueRepresentation::kFloat64)) {
     TRACE_UNTAGGING("  => Untagging to kFloat64");
     ConvertTaggedPhiTo(node, ValueRepresentation::kFloat64, hoist_untagging);
-    return ProcessResult::kContinue;
+    return true;
   } else if (intersection.contains(ValueRepresentation::kHoleyFloat64)) {
     TRACE_UNTAGGING("  => Untagging to HoleyFloat64");
     ConvertTaggedPhiTo(node, ValueRepresentation::kHoleyFloat64,
                        hoist_untagging);
-    return ProcessResult::kContinue;
+    return true;
   }
 
   DCHECK(intersection.empty());
   // We don't untag the Phi.
   TRACE_UNTAGGING("  => Leaving tagged [incompatible inputs/uses]");
   EnsurePhiInputsTagged(node);
-  return ProcessResult::kContinue;
+  return false;
 }
 
 void MaglevPhiRepresentationSelector::EnsurePhiInputsTagged(Phi* phi) {
