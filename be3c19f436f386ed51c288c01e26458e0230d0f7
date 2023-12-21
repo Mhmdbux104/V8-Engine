@@ -16,6 +16,23 @@
       "message": "Hello Michael, PTAL.",
       "revId": "be3c19f436f386ed51c288c01e26458e0230d0f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58484c61_a9f8519d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285172
+      },
+      "writtenOn": "2023-12-21T09:39:29Z",
+      "side": 1,
+      "message": "Thanks for the review! I\u0027m waiting for the CL[1] to enable this check with Chromium root. I\u0027ll submit this CL when it\u0027s also reviewed.\n\n[1] https://chromium-review.googlesource.com/c/chromium/src/+/5138982",
+      "revId": "be3c19f436f386ed51c288c01e26458e0230d0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
