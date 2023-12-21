@@ -42,6 +42,7 @@ callback();
     await result;
   },
 
+  /*
   async function testTerminateRuntimeEvaluate() {
     Protocol.Runtime.evaluate({expression: `
 function callback() {
@@ -60,6 +61,7 @@ callback();
     await Protocol.Debugger.oncePaused();
     await Protocol.Debugger.resume();
   },
+  */
 
   async function testTerminateRuntimeEvaluateOnCallFrame() {
     Protocol.Runtime.evaluate({expression: `

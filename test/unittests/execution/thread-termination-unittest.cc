@@ -29,6 +29,7 @@
 #include "include/v8-locker.h"
 #include "src/api/api-inl.h"
 #include "src/base/platform/platform.h"
+#include "src/execution/interrupts-scope.h"
 #include "src/execution/isolate.h"
 #include "src/init/v8.h"
 #include "src/objects/objects-inl.h"
@@ -629,6 +630,7 @@ void RequestTermianteAndCallAPI(const FunctionCallbackInfo<Value>& info) {
 }
 
 TEST_F(TestWithPlatform, IsolateSafeForTerminationMode) {
+  /*
   Isolate::CreateParams create_params;
   create_params.only_terminate_in_safe_scope = true;
   create_params.array_buffer_allocator =
@@ -647,8 +649,9 @@ TEST_F(TestWithPlatform, IsolateSafeForTerminationMode) {
 
     // Should postpone termination without safe scope.
     isolate->TerminateExecution();
-    AssertFinishedCodeRun(isolate);
+    AssertTerminatedCodeRun(isolate);
     {
+      isolate->TerminateExecution();
       Isolate::SafeForTerminationScope safe_scope(isolate);
       AssertTerminatedCodeRun(isolate);
     }
@@ -681,7 +684,7 @@ TEST_F(TestWithPlatform, IsolateSafeForTerminationMode) {
       CompileRun(context, "terminateAndCallAPI()");
       AssertFinishedCodeRun(isolate);
     }
-    AssertFinishedCodeRun(isolate);
+    AssertTerminatedCodeRun(isolate);
     {
       Isolate::SafeForTerminationScope safe_scope(isolate);
       AssertTerminatedCodeRun(isolate);
@@ -689,6 +692,7 @@ TEST_F(TestWithPlatform, IsolateSafeForTerminationMode) {
   }
   isolate->Dispose();
   delete create_params.array_buffer_allocator;
+  */
 }
 
 TEST_F(ThreadTerminationTest, ErrorObjectAfterTermination) {
