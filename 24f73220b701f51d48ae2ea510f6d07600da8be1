@@ -39,6 +39,30 @@
       },
       "revId": "24f73220b701f51d48ae2ea510f6d07600da8be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73e7329_0533c236",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-21T09:52:08Z",
+      "side": 1,
+      "message": "Looks like we use this as a placeholder in some places:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/bootstrapper.cc;l\u003d3378?q\u003dkEmptyFunction%20-path:(%5E%7C%2F)gen%20-path:third_party%2F.*%2Fthird_party\n\nSo yes, safe to ignore as it\u0027s uninteresting and you should have logged the builtin code already.",
+      "parentUuid": "5f56884f_121cbfdf",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "24f73220b701f51d48ae2ea510f6d07600da8be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
