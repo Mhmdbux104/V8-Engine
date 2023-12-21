@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ab55d7_83e202aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-21T09:38:18Z",
+      "side": 1,
+      "message": "last round of comments, and I think then we\u0027re good.\nSorry, travel and jetlagged-brain didn\u0027t help speeding this up.",
+      "revId": "0004a7f9ae1ca5f8cd798fb5c0796e31fad27d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76031466_7b939dca",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3757,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-21T09:38:18Z",
+      "side": 1,
+      "message": "Maybe also DCHECK the repl_mode so we stay consistent with the SFI version:\n\n```\n DCHECK_EQ(script_details.repl_mode, REPLMode::kNo);\n```",
+      "revId": "0004a7f9ae1ca5f8cd798fb5c0796e31fad27d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245ec485_a0077e33",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3762,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-21T09:38:18Z",
+      "side": 1,
+      "message": "nit: maybe rename this to `result` to be bit more similar to `GetSharedFunctionInfoForScriptImpl`",
+      "range": {
+        "startLine": 3762,
+        "startChar": 29,
+        "endLine": 3762,
+        "endChar": 36
+      },
+      "revId": "0004a7f9ae1ca5f8cd798fb5c0796e31fad27d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0753148f_0ed8feca",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3792,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-21T09:38:18Z",
+      "side": 1,
+      "message": "This should be two levels further out, like in `GetSharedFunctionInfoForScriptImpl` since to also trigger if `CodeSerializer::Deserialize` return an empty result.\n\n```\n   bool consuming_code_cache_succeeded \u003d false;\n      if (maybe_result.ToHandle(\u0026wrapped)) {\n        is_compiled_scope \u003d wrapped-\u003eis_compiled_scope(isolate);\n        if (is_compiled_scope.is_compiled()) {\n          consuming_code_cache_succeeded \u003d true;\n          // Promote to per-isolate compilation cache.\n          compilation_cache-\u003ePutScript(source, language_mode, result);\n        }\n      }\n      if (!consuming_code_cache_succeeded) {\n        // Deserializer failed. Fall through to compile.\n        compile_timer.set_consuming_code_cache_failed();\n      }\n```",
+      "range": {
+        "startLine": 3789,
+        "startChar": 8,
+        "endLine": 3792,
+        "endChar": 7
+      },
+      "revId": "0004a7f9ae1ca5f8cd798fb5c0796e31fad27d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824deb7d_f8b2df71",
+        "filename": "src/codegen/script-details.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-21T09:38:18Z",
+      "side": 1,
+      "message": "nit: let\u0027s move this below host_defined_options",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "0004a7f9ae1ca5f8cd798fb5c0796e31fad27d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
