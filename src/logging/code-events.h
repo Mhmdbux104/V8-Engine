@@ -67,7 +67,7 @@ class LogEventListener {
 
   virtual ~LogEventListener() = default;
 
-  virtual void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+  virtual void CodeCreateEvent(CodeTag tag, Handle<Code> code,
                                const char* name) = 0;
   virtual void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                                Handle<Name> name) = 0;
@@ -157,8 +157,7 @@ class Logger {
     return true;
   }
 
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
-                       const char* comment) {
+  void CodeCreateEvent(CodeTag tag, Handle<Code> code, const char* comment) {
     base::MutexGuard guard(&mutex_);
     for (auto listener : listeners_) {
       listener->CodeCreateEvent(tag, code, comment);

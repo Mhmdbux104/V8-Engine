@@ -247,7 +247,7 @@ CodeEventLogger::CodeEventLogger(Isolate* isolate)
 
 CodeEventLogger::~CodeEventLogger() = default;
 
-void CodeEventLogger::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+void CodeEventLogger::CodeCreateEvent(CodeTag tag, Handle<Code> code,
                                       const char* comment) {
   DCHECK(is_listening_to_code_events());
   name_buffer_->Init(tag);
@@ -503,8 +503,7 @@ void ExternalLogEventListener::StopListening() {
   is_listening_ = false;
 }
 
-void ExternalLogEventListener::CodeCreateEvent(CodeTag tag,
-                                               Handle<AbstractCode> code,
+void ExternalLogEventListener::CodeCreateEvent(CodeTag tag, Handle<Code> code,
                                                const char* comment) {
   PtrComprCageBase cage_base(isolate_);
   CodeEvent code_event;
@@ -1458,7 +1457,7 @@ void V8FileLogger::LogCodeDisassemble(Handle<AbstractCode> code) {
 }
 
 // Builtins and Bytecode handlers
-void V8FileLogger::CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+void V8FileLogger::CodeCreateEvent(CodeTag tag, Handle<Code> code,
                                    const char* name) {
   if (!is_listening_to_code_events()) return;
   if (!v8_flags.log_code) return;

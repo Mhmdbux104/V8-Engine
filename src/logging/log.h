@@ -169,7 +169,7 @@ class V8FileLogger : public LogEventListener {
   void ScriptDetails(Tagged<Script> script);
 
   // LogEventListener implementation.
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+  void CodeCreateEvent(CodeTag tag, Handle<Code> code,
                        const char* name) override;
   void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                        Handle<Name> name) override;
@@ -423,7 +423,7 @@ class V8_EXPORT_PRIVATE CodeEventLogger : public LogEventListener {
   explicit CodeEventLogger(Isolate* isolate);
   ~CodeEventLogger() override;
 
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+  void CodeCreateEvent(CodeTag tag, Handle<Code> code,
                        const char* name) override;
   void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                        Handle<Name> name) override;
@@ -491,7 +491,7 @@ class ExternalLogEventListener : public LogEventListener {
   explicit ExternalLogEventListener(Isolate* isolate);
   ~ExternalLogEventListener() override;
 
-  void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
+  void CodeCreateEvent(CodeTag tag, Handle<Code> code,
                        const char* comment) override;
   void CodeCreateEvent(CodeTag tag, Handle<AbstractCode> code,
                        Handle<Name> name) override;

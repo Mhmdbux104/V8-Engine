@@ -225,10 +225,9 @@ Handle<Code> JSToWasmWrapperCompilationUnit::Finalize() {
   CHECK_EQ(status, CompilationJob::SUCCEEDED);
   Handle<Code> code = job_->compilation_info()->code();
   if (isolate_->IsLoggingCodeCreation()) {
-    Handle<String> name = isolate_->factory()->NewStringFromAsciiChecked(
-        job_->compilation_info()->GetDebugName().get());
-    PROFILE(isolate_, CodeCreateEvent(LogEventListener::CodeTag::kStub,
-                                      Handle<AbstractCode>::cast(code), name));
+    const char* name = job_->compilation_info()->GetDebugName().get();
+    PROFILE(isolate_,
+            CodeCreateEvent(LogEventListener::CodeTag::kStub, code, name));
   }
   return code;
 }
