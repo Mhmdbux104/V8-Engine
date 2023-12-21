@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04dc5ef4_61c5b0ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-21T17:10:27Z",
+      "side": 1,
+      "message": "some style nits, overall lgtm",
+      "revId": "1b29eb8771533885189b62873a6f8b5345e2857a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba1c5b2_be37ad2e",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-21T17:10:27Z",
+      "side": 1,
+      "message": "this isn\u0027t strictly \"retry\", but more \"MaybeRetry\"/\"RetryIfChanged\"",
+      "range": {
+        "startLine": 43,
+        "startChar": 35,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "1b29eb8771533885189b62873a6f8b5345e2857a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725c7c10_d5c13adc",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-21T17:10:27Z",
+      "side": 1,
+      "message": "```suggestion\n        end_retry \u003d it + 1;\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "1b29eb8771533885189b62873a6f8b5345e2857a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd5a0b5_6c31f5ff",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-21T17:10:27Z",
+      "side": 1,
+      "message": "how about `has_tagged_phi_input` and setting this only in the `else`?",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "1b29eb8771533885189b62873a6f8b5345e2857a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01594082_a937bedb",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-21T17:10:27Z",
+      "side": 1,
+      "message": "maybe worth setting some `default_result` to `ProcessPhiResult::kRetry` instead of setting `has_phi_input`, to avoid needing to repeat this pattern?",
+      "range": {
+        "startLine": 207,
+        "startChar": 11,
+        "endLine": 207,
+        "endChar": 77
+      },
+      "revId": "1b29eb8771533885189b62873a6f8b5345e2857a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8f08b7_f4c16aa5",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-21T17:10:27Z",
+      "side": 1,
+      "message": "add a comment that phis are processed separately.",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "1b29eb8771533885189b62873a6f8b5345e2857a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
