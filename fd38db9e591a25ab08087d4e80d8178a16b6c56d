@@ -286,6 +286,24 @@
       "parentUuid": "9f9afc5e_d7b95879",
       "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87040484_7e98e427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-12-21T08:00:43Z",
+      "side": 1,
+      "message": "Sorry that I didn\u0027t reply earlier, I\u0027ve been pretty busy lately.\n\nI think that the benchmark is somewhat wrong. For PACKED_SMI_ELEMENTS, `arr.includes(arr[i%arlen]);` has PACKED_SMI feedback (monomorphic), but then for PACKED_DOUBLE_ELEMENTS it has polymorphic feedback with PACKED_SMI and PACKED_DOUBLE, and finally for PACKED_ELEMENTS, it has polymorphic feedback with PACKED_SMI and PACKED_DOUBLE and PACKED_ELEMENTS. I\u0027m not even sure that inlining of array.includes trigger in these cases, and if it does, it\u0027s bound to be suboptimal because of the added code and checks.\n\nTo have more precise numbers and be more confident that the benchmarks don\u0027t interact with each others, I would benchmark a specific type of array in the script at a time, rather than all of them. Also, the function that contains the .include should probably not initialize the array. Something like\n\n```\nfunction gen_array(type, arlen) { /* what you already had to create the array */ }\nfunction bench(arr, arlen, type) {\n  const start \u003d performance.now();\n  let res \u003d 0\n  for (let i \u003d 0; i \u003c 1e8; i++) {\n    res +\u003d arr.includes(arr[i%arlen]);\n  }\n  const end \u003d performance.now();\n  print(`${type},${arlen},${end - start}`);\n  return res;\n}\nfor (let i \u003d 5; i \u003c 100; i +\u003d 10) {\n  /* where \"type\" should come from the arguments of the program)\n  let arr \u003d gen_array(type, arlen);\n  bench(arr, arlen, type);\n}\n```\n\nwhich would be called for each array type. And probably call it something like 10 or 20 times for each array time and average the results.\n\nAlso, note that if you do \"all of the SIMD 32 tests\", then \"all of the SIMD 48 tests\", etc. then there is a chance that other processes on your system interact more with one of the configuration that the others. What I would do is something like (pseudocode, and with somewhat random simd_size):\n\n```\nfor (1 .. 20) {\n  for type (PACKED_SMI, PACKED_DOUBLE, PACKED_ELEMENTS) {\n    for simd_size (24, 32, 40, 48 .... 80) {\n      times[simd_size][type].push_back(system(`out/${simd_size}/d8 bench_script ${type}`))\n    }\n  }\n}\n\u003ccombine and output results\u003e\n```",
+      "parentUuid": "2e92def7_0b8f58b1",
+      "revId": "fd38db9e591a25ab08087d4e80d8178a16b6c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
