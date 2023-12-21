@@ -292,9 +292,9 @@ void CreateInterpreterDataForDeserializedCode(
     Script::GetPositionInfo(script, sfi->StartPosition(), &info);
     int line_num = info.line_start + 1;
     int column_num = info.line_end + 1;
-    PROFILE(isolate,
-            CodeCreateEvent(LogEventListener::CodeTag::kFunction, abstract_code,
-                            sfi, name_handle, line_num, column_num));
+    PROFILE(isolate, JSCodeCreateEvent(LogEventListener::CodeTag::kFunction,
+                                       abstract_code, sfi, name_handle,
+                                       line_num, column_num));
   }
 }
 
@@ -376,7 +376,7 @@ void FinalizeDeserialization(Isolate* isolate,
     Script::GetPositionInfo(script, shared_info->StartPosition(), &pos_info);
     int line_num = pos_info.line + 1;
     int column_num = pos_info.column + 1;
-    PROFILE(isolate, CodeCreateEvent(
+    PROFILE(isolate, JSCodeCreateEvent(
                          shared_info->is_toplevel()
                              ? LogEventListener::CodeTag::kScript
                              : LogEventListener::CodeTag::kFunction,
