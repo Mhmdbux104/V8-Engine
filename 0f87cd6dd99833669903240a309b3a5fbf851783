@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80efa6cb_3a317d36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-12-22T15:27:13Z",
+      "side": 1,
+      "message": "PTAL! :)\n\nCCing @mliedtke@chromium.org FYI: LoadStoreSimplificationReducer will now also be used for x64.",
+      "revId": "0f87cd6dd99833669903240a309b3a5fbf851783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
