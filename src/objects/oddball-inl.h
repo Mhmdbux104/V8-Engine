@@ -19,7 +19,7 @@ namespace internal {
 
 #include "torque-generated/src/objects/oddball-tq-inl.inc"
 
-TQ_CPP_OBJECT_DEFINITION_ASSERTS(Oddball, PrimitiveHeapObjectLayout)
+TQ_CPP_OBJECT_DEFINITION_ASSERTS(Oddball, PrimitiveHeapObject)
 
 Tagged<Oddball> Oddball::cast(Tagged<Object> object) {
   SLOW_DCHECK(IsOddball(object));
