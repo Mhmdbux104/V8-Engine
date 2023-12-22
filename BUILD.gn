@@ -1383,6 +1383,15 @@ config("toolchain") {
       defines += [ "CAN_USE_RVV_INSTRUCTIONS" ]
       defines += [ "RVV_VLEN=${riscv_rvv_vlen}" ]
     }
+    if (riscv_use_zba) {
+      defines += [ "CAN_USE_ZBA_INSTRUCTIONS" ]
+    }
+    if (riscv_use_zbb) {
+      defines += [ "CAN_USE_ZBB_INSTRUCTIONS" ]
+    }
+    if (riscv_use_zbs) {
+      defines += [ "CAN_USE_ZBS_INSTRUCTIONS" ]
+    }
   }
 
   if (v8_current_cpu == "riscv32") {
