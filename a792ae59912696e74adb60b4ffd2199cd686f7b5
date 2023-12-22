@@ -50,6 +50,23 @@
       "message": "Everything that this CL changes in src/compiler is Wasm-specific and behind #ifdef WASM flags. I\u0027m stamping as owner (in particular for memory-lowering.cc, which has no Wasm owner), but a Wasm person should review (unless Andreas already reviewed).",
       "revId": "a792ae59912696e74adb60b4ffd2199cd686f7b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4500765_81870b41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-12-22T14:15:36Z",
+      "side": 1,
+      "message": "src/roots, src/profiler LGTM",
+      "revId": "a792ae59912696e74adb60b4ffd2199cd686f7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
