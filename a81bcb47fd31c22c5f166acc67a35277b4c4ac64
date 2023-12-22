@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827f4122_004b9af5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-22T10:09:44Z",
+      "side": 1,
+      "message": "I can see the purpose of this separate `Goto`, but this feels like it should be the default one. Maybe consider changing the current `Goto` to `GotoOrKill` (or similar), and change the one or two places where the current block might be dead to use that one?",
+      "range": {
+        "startLine": 511,
+        "startChar": 48,
+        "endLine": 511,
+        "endChar": 56
+      },
+      "revId": "a81bcb47fd31c22c5f166acc67a35277b4c4ac64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e879e5e9_cd88dc23",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4715,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-22T10:09:44Z",
+      "side": 1,
+      "message": "it would be really nice not to have to do this, it seems pretty fragile to need to always consider both possible sides. WDYT about instead having a special `Bind` which drops all remaining predecessors (i.e. forces `predecessor_count_` to be `predecessors_so_far_` and adjusts Phis like that as a one-off)? Maybe that `Bind` should even be the default one so that we don\u0027t have to explicitly kill paths in the subgraph builder?",
+      "range": {
+        "startLine": 4715,
+        "startChar": 8,
+        "endLine": 4715,
+        "endChar": 18
+      },
+      "revId": "a81bcb47fd31c22c5f166acc67a35277b4c4ac64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
