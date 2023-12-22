@@ -5,6 +5,8 @@
 #ifndef V8_OBJECTS_TAGGED_FIELD_H_
 #define V8_OBJECTS_TAGGED_FIELD_H_
 
+#include "src/base/atomicops.h"
+#include "src/base/macros.h"
 #include "src/common/globals.h"
 #include "src/common/ptr-compr.h"
 #include "src/objects/tagged-value.h"
@@ -47,14 +49,15 @@ static_assert(sizeof(TaggedMember<Object>) == sizeof(Tagged_t));
 class UnalignedDoubleMember {
  public:
   UnalignedDoubleMember() = default;
-  double value() const {
-    double ret;
-    memcpy(&ret, storage_, sizeof(double));
-    return ret;
+
+  double value() const { return base::ReadUnalignedValue<double>(storage_); }
+  void set_value(double value) { base::WriteUnalignedValue(storage_, value); }
+
+  uint64_t value_as_bits() const {
+    return base::ReadUnalignedValue<uint64_t>(storage_);
   }
-  void set_value(double value) { memcpy(storage_, &value, sizeof(double)); }
   void set_value_as_bits(uint64_t value) {
-    memcpy(storage_, &value, sizeof(double));
+    base::WriteUnalignedValue(storage_, value);
   }
 
  private:
