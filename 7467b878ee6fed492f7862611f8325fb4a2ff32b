@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca7868a_b5df5aa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-22T13:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe9323b8_ebedf82f",
+      "range": {
+        "startLine": 12,
+        "startChar": 63,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "413b2b9f_83f5105a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-20T14:33:43Z",
       "side": 1,
       "message": "stored",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52c4416_15de8b44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-22T13:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "413b2b9f_83f5105a",
       "range": {
         "startLine": 20,
         "startChar": 22,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61975a71_8f62077f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-22T13:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc0634b8_b8abc45f",
+      "range": {
+        "startLine": 1443,
+        "startChar": 23,
+        "endLine": 1443,
+        "endChar": 31
+      },
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f58983_794349ec",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-12-20T14:33:43Z",
       "side": 1,
       "message": "What is the `self_indirect_pointer` good for?",
+      "range": {
+        "startLine": 349,
+        "startChar": 10,
+        "endLine": 349,
+        "endChar": 36
+      },
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a332603c_1e9bc373",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-22T13:08:50Z",
+      "side": 1,
+      "message": "This is the main field of an `ExposedTrustedObject`, see design doc: https://docs.google.com/document/d/1IrvzL4uX_Zv0k2Iakdp_q_z33bj-qlYF5IesGpXW0fM/edit?usp\u003dsharing\n\nOr the definition of `ExposedTrustedObject`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/trusted-object.h;l\u003d53;drc\u003df17494cb9c24202f5d9482e1006f6305f198535d",
+      "parentUuid": "e5f58983_794349ec",
       "range": {
         "startLine": 349,
         "startChar": 10,
@@ -127,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb0691b_f104fa8f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-22T13:08:50Z",
+      "side": 1,
+      "message": "Ah, yes, probably a merge error with myself :) \nFixed.",
+      "parentUuid": "b06e309a_8c7bf410",
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fc97471_035b9ee8",
@@ -144,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7911c1_c078fba5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-22T13:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc97471_035b9ee8",
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b894226_64e72cb4",
@@ -157,6 +289,30 @@
       "writtenOn": "2023-12-20T14:33:43Z",
       "side": 1,
       "message": "Did clang-format do this? Weird...",
+      "range": {
+        "startLine": 8411,
+        "startChar": 40,
+        "endLine": 8411,
+        "endChar": 44
+      },
+      "revId": "7467b878ee6fed492f7862611f8325fb4a2ff32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00c2bab_b31e5464",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8411,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-12-22T13:08:50Z",
+      "side": 1,
+      "message": "Ack, weird. It happens on manual clang-format in the UI, and via `git cl format`, so probably a bug in clang-format itself.\nLast time I filed a bug it was not fixed for several years, so this time I decided to skip that step.",
+      "parentUuid": "6b894226_64e72cb4",
       "range": {
         "startLine": 8411,
         "startChar": 40,
