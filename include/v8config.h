@@ -446,6 +446,7 @@ path. Add it with -I<path> to the command line
 # define V8_HAS_BUILTIN_FRAME_ADDRESS 1
 # define V8_HAS_BUILTIN_POPCOUNT 1
 # define V8_HAS_BUILTIN_UNREACHABLE 1
+# define V8_HAS_CPP_ATTRIBUTE_NO_UNIQUE_ADDRESS 1
 
 // GCC doc: https://gcc.gnu.org/onlinedocs/gcc/Labels-as-Values.html
 #define V8_HAS_COMPUTED_GOTO 1
@@ -663,12 +664,19 @@ path. Add it with -I<path> to the command line
 //    V8_NO_UNIQUE_ADDRESS Bar bar_;
 //   };
 //
-// [[no_unique_address]] comes in C++20 but supported in clang with
+// [[no_unique_address]] comes in C++20 but supported in clang/gcc with
 // -std >= c++11.
-#if V8_HAS_CPP_ATTRIBUTE_NO_UNIQUE_ADDRESS
+#if _MSC_FULL_VER >= 192829913
+// Works with /std:c++14 and /std:c++17, as long as the warning is disabled.
+#pragma warning(disable : 4848)
+// We have to use the vendor prefixed version until MSVC's next ABI breaking
+// version, see:
+// https://devblogs.microsoft.com/cppblog/msvc-cpp20-and-the-std-cpp20-switch/#c20-no_unique_address
+#define NO_UNIQUE_ADDRESS [[msvc::no_unique_address]]
+#elif V8_HAS_CPP_ATTRIBUTE_NO_UNIQUE_ADDRESS
 #define V8_NO_UNIQUE_ADDRESS [[no_unique_address]]
 #else
-#define V8_NO_UNIQUE_ADDRESS /* NOT SUPPORTED */
+#error "[[no_unique_address]] not supported"
 #endif
 
 // Marks a type as being eligible for the "trivial" ABI despite having a

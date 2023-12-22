@@ -1062,7 +1062,7 @@ void SeqOneByteString::SeqOneByteStringSetChars(int index,
 }
 
 Address SeqOneByteString::GetCharsAddress() const {
-  return reinterpret_cast<Address>(chars_);
+  return reinterpret_cast<Address>(&chars_[0]);
 }
 
 uint8_t* SeqOneByteString::GetChars(const DisallowGarbageCollection& no_gc) {
@@ -1080,7 +1080,7 @@ uint8_t* SeqOneByteString::GetChars(
 }
 
 Address SeqTwoByteString::GetCharsAddress() const {
-  return reinterpret_cast<Address>(chars_);
+  return reinterpret_cast<Address>(&chars_[0]);
 }
 
 base::uc16* SeqTwoByteString::GetChars(const DisallowGarbageCollection& no_gc) {
