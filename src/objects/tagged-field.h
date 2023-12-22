@@ -63,6 +63,49 @@ class UnalignedDoubleMember {
 static_assert(alignof(UnalignedDoubleMember) == alignof(Tagged_t));
 static_assert(sizeof(UnalignedDoubleMember) == sizeof(double));
 
+// FlexibleArrayMember<T> represents a marker for a variable-sized suffix of
+// members for a type.
+//
+// It _must_ be the last member of a class, and _must_ be annotated with
+// V8_NO_UNIQUE_ADDRESS, to avoid increasing the size of the class using it.
+//
+// This class is used instead of the C99 flexible array member syntax, because
+//
+//   a) That syntax is only in C++ as an extension,
+//   b) On all our major compilers, it doesn't allow the class to have
+//      subclasses (which means it doesn't work for e.g. TaggedArrayBase or
+//      BigIntBase),
+//   c) The similar zero-length array extension _also_ doesn't allow subclasses
+//      on some compilers (specifically, MSVC).
+template <typename T>
+class FlexibleArrayMember {
+ public:
+  T& operator[](int index) { return data_[index]; }
+  const T& operator[](int index) const { return data_[index]; }
+  // NOLINTNEXTLINE
+  operator T*() { return data_; }
+  // NOLINTNEXTLINE
+  operator const T*() const { return data_; }
+
+  // Allow inplicit conversion to void* (for memcpy).
+  // NOLINTNEXTLINE
+  operator void*() { return data_; }
+  // NOLINTNEXTLINE
+  operator const void*() const { return data_; }
+
+ private:
+  V8_NO_UNIQUE_ADDRESS T data_[0];
+};
+// Make sure that FlexibleArrayMember doesn't increase the size of a struct
+// when used as a no_unique_address member.
+static_assert([]() {
+  struct Test {
+    int x;
+    V8_NO_UNIQUE_ADDRESS FlexibleArrayMember<int> array;
+  };
+  return sizeof(Test);
+}() == sizeof(int));
+
 // This helper static class represents a tagged field of type T at offset
 // kFieldOffset inside some host HeapObject.
 // For full-pointer mode this type adds no overhead but when pointer
