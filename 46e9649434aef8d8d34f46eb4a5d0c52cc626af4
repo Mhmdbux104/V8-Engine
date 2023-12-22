@@ -33,6 +33,52 @@
       "message": "manoskouk@ PTAAL src/wasm.*",
       "revId": "46e9649434aef8d8d34f46eb4a5d0c52cc626af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f617b523_4facf769",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-22T11:00:47Z",
+      "side": 1,
+      "message": "should we log bytecode and machine code creation as separate events too?",
+      "range": {
+        "startLine": 335,
+        "startChar": 19,
+        "endLine": 335,
+        "endChar": 36
+      },
+      "revId": "46e9649434aef8d8d34f46eb4a5d0c52cc626af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f43b4ce_07d8fbe3",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-22T11:00:47Z",
+      "side": 1,
+      "message": "I wonder how useful this is as separate from JSCodeCreate...",
+      "range": {
+        "startLine": 262,
+        "startChar": 22,
+        "endLine": 262,
+        "endChar": 43
+      },
+      "revId": "46e9649434aef8d8d34f46eb4a5d0c52cc626af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
