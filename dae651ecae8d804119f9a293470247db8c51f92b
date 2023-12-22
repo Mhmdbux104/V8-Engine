@@ -16,6 +16,98 @@
       "message": "Happy holidays, let\u0027s see this with the new year!",
       "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "849cd0d0_139e7cd8",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-22T14:09:10Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 64
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e88424_f5c60df4",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-22T14:09:10Z",
+      "side": 1,
+      "message": "Can we get rid of the `const` here and in `Unregister`?\nSemantically, I don\u0027t think these methods should require a const object.",
+      "range": {
+        "startLine": 392,
+        "startChar": 28,
+        "endLine": 392,
+        "endChar": 33
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17876fc_726cd633",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-22T14:09:10Z",
+      "side": 1,
+      "message": "Is there anything interesting on the stack before heap setup?\nI assume there shouldn\u0027t be so why do we care about the stack before setup?",
+      "range": {
+        "startLine": 2381,
+        "startChar": 42,
+        "endLine": 2381,
+        "endChar": 59
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511e6d5e_f05d94f4",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-12-22T14:09:10Z",
+      "side": 1,
+      "message": "nit: Move the `} else {` inside the `#ifdef` as well.",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 7
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
