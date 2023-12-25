@@ -349,9 +349,30 @@ namespace compiler {
   V(RiscvVzextVf2)                        \
   V(RiscvVsextVf2)
 
-#define TARGET_ARCH_OPCODE_LIST(V)  \
-  TARGET_ARCH_OPCODE_LIST_COMMON(V) \
-  TARGET_ARCH_OPCODE_LIST_SPECAIL(V)
+#ifdef CAN_USE_ZBB_INSTRUCTIONS
+#define TARGET_ARCH_OPCODE_LIST_ZBB(V) V(RiscvRev8)
+#else
+#define TARGET_ARCH_OPCODE_LIST_ZBB(V)
+#endif
+
+#ifdef CAN_USE_ZBA_INSTRUCTIONS
+#define TARGET_ARCH_OPCODE_LIST_ZBA(V)
+#else
+#define TARGET_ARCH_OPCODE_LIST_ZBA(V)
+#endif
+
+#ifdef CAN_USE_ZBS_INSTRUCTIONS
+#define TARGET_ARCH_OPCODE_LIST_ZBS(V)
+#else
+#define TARGET_ARCH_OPCODE_LIST_ZBS(V)
+#endif
+
+#define TARGET_ARCH_OPCODE_LIST(V)   \
+  TARGET_ARCH_OPCODE_LIST_COMMON(V)  \
+  TARGET_ARCH_OPCODE_LIST_SPECAIL(V) \
+  TARGET_ARCH_OPCODE_LIST_ZBB(V)     \
+  TARGET_ARCH_OPCODE_LIST_ZBS(V)     \
+  TARGET_ARCH_OPCODE_LIST_ZBA(V)
 
 // Addressing modes represent the "shape" of inputs to an instruction.
 // Many instructions support multiple addressing modes. Addressing modes
