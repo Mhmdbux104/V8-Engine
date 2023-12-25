@@ -528,6 +528,7 @@ Tagged<String> JSReceiver::class_name() {
     return roots.Type##Array_string();             \
   }
     TYPED_ARRAYS(SWITCH_KIND)
+    TYPED_ARRAYS_FLOAT16(SWITCH_KIND)
 #undef SWITCH_KIND
   }
   if (IsJSPrimitiveWrapper(*this)) {
@@ -2474,6 +2475,7 @@ int JSObject::GetHeaderSize(InstanceType type,
 #define TYPED_ARRAY_CONSTRUCTORS_SWITCH(Type, type, TYPE, Ctype) \
   case TYPE##_TYPED_ARRAY_CONSTRUCTOR_TYPE:
       TYPED_ARRAYS(TYPED_ARRAY_CONSTRUCTORS_SWITCH)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CONSTRUCTORS_SWITCH)
 #undef TYPED_ARRAY_CONSTRUCTORS_SWITCH
       return JSFunction::GetHeaderSize(function_has_prototype_slot);
     case JS_PRIMITIVE_WRAPPER_TYPE:
@@ -2817,6 +2819,7 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
 #define TYPED_ARRAY_CONSTRUCTORS_SWITCH(Type, type, TYPE, Ctype) \
   case TYPE##_TYPED_ARRAY_CONSTRUCTOR_TYPE:
       TYPED_ARRAYS(TYPED_ARRAY_CONSTRUCTORS_SWITCH)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CONSTRUCTORS_SWITCH)
 #undef TYPED_ARRAY_CONSTRUCTORS_SWITCH
     case JS_CLASS_CONSTRUCTOR_TYPE:
     case JS_FUNCTION_TYPE: {
@@ -4590,12 +4593,14 @@ bool JSObject::HasEnumerableElements() {
     }
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
 
-      TYPED_ARRAYS(TYPED_ARRAY_CASE) {
+      TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE) {
         size_t length = JSTypedArray::cast(object)->length();
         return length > 0;
       }
 
       RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
       {
         size_t length = JSTypedArray::cast(object)->GetLength();
@@ -5488,7 +5493,9 @@ int JSObject::GetFastElementsUsage() {
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
 
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
       RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
       UNREACHABLE();
   }
