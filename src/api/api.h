@@ -157,6 +157,7 @@ class RegisteredExtension {
   V(Int16Array, JSTypedArray)                  \
   V(Uint32Array, JSTypedArray)                 \
   V(Int32Array, JSTypedArray)                  \
+  V(Float16Array, JSTypedArray)                \
   V(Float32Array, JSTypedArray)                \
   V(Float64Array, JSTypedArray)                \
   V(DataView, JSDataViewOrRabGsabDataView)     \
@@ -218,6 +219,7 @@ class Utils {
       v8::internal::Isolate* isolate);
 
   TYPED_ARRAYS(DECLARE_TO_LOCAL_TYPED_ARRAY)
+  TYPED_ARRAYS_FLOAT16(DECLARE_TO_LOCAL_TYPED_ARRAY)
 
 #define DECLARE_OPEN_HANDLE(From, To)                                          \
   static inline v8::internal::Handle<v8::internal::To> OpenHandle(             \
