@@ -1255,6 +1255,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ And(kScratchReg, i.InputRegister(0), i.InputOperand(1));
       // Pseudo-instruction used for cmp/branch. No opcode emitted here.
       break;
+#ifdef CAN_USE_ZBB_INSTRUCTIONS
+    case kRiscvRev8:
+      __ rev8(i.OutputRegister(), i.InputRegister(0));
+      break;
+#endif
 #endif
     case kRiscvTst32:
       __ And(kScratchReg, i.InputRegister(0), i.InputOperand(1));

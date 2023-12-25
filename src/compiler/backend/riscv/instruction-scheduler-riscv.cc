@@ -71,6 +71,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kRiscvSubOvf:
     case kRiscvSub32:
 #endif
+    case kRiscvRev8:
     case kRiscvAbsD:
     case kRiscvAbsS:
     case kRiscvAddD:
