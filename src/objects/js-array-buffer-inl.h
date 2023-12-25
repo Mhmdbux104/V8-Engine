@@ -6,6 +6,7 @@
 #define V8_OBJECTS_JS_ARRAY_BUFFER_INL_H_
 
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/js-array-buffer.h"
 #include "src/objects/js-objects-inl.h"
 #include "src/objects/objects-inl.h"
@@ -260,6 +261,7 @@ inline void JSTypedArray::ForFixedTypedArray(ExternalArrayType array_type,
     return;
 
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
   }
   UNREACHABLE();

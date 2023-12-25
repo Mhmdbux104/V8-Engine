@@ -109,7 +109,7 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   // Numbers (e.g. literals) are pretenured by the parser.
   // The return value may be a smi or a heap number.
   template <AllocationType allocation = AllocationType::kYoung>
-  inline Handle<Object> NewNumber(double value);
+  inline Handle<Object> NewNumber(double value, bool not_smi = false);
   template <AllocationType allocation = AllocationType::kYoung>
   inline Handle<Object> NewNumberFromInt(int32_t value);
   template <AllocationType allocation = AllocationType::kYoung>
