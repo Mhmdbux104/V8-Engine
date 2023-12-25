@@ -260,6 +260,7 @@ inline void JSTypedArray::ForFixedTypedArray(ExternalArrayType array_type,
     return;
 
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
   }
   UNREACHABLE();

@@ -6610,6 +6610,7 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
     array_type = kExternal##Type##Array;          \
     break;
           TYPED_ARRAYS(TYPED_ARRAY_CASE)
+          TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
           default:
             UNREACHABLE();
 #undef TYPED_ARRAY_CASE
@@ -7526,7 +7527,9 @@ Reduction JSCallReducer::ReduceTypedArrayPrototypeToStringTag(Node* node) {
     control = graph()->NewNode(common()->IfFalse(), control);              \
   } while (false);
   TYPED_ARRAYS(TYPED_ARRAY_CASE)
+  TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
   RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+  RAB_GSAB_TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
 
   values.push_back(jsgraph()->UndefinedConstant());
@@ -8241,6 +8244,7 @@ uint32_t ExternalArrayElementSize(const ExternalArrayType element_type) {
     DCHECK_LE(sizeof(ctype), 8);                  \
     return sizeof(ctype);
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
     default:
       UNREACHABLE();
 #undef TYPED_ARRAY_CASE

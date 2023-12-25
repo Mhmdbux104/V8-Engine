@@ -2369,6 +2369,7 @@ filegroup(
         "src/zone/zone-utils.h",
         ":cppgc_base_files",
         ":generated_bytecode_builtins_list",
+        ":fp16",
         ":v8_bigint",
         ":v8_heap_base_files",
     ] + select({
@@ -3335,6 +3336,7 @@ filegroup(
         "src/builtins/setup-builtins-internal.cc",
         "src/builtins/torque-csa-header-includes.h",
         "src/codegen/code-stub-assembler.cc",
+        "third_party/v8/codegen/fp16-inl.h",
         "src/codegen/code-stub-assembler-inl.h",
         "src/codegen/code-stub-assembler.h",
         "src/heap/setup-heap-internal.cc",
@@ -3506,6 +3508,15 @@ filegroup(
         "@v8//bazel/config:is_msvc_asm_x64": ["src/heap/base/asm/x64/push_registers_masm.asm"],
         "@v8//bazel/config:is_msvc_asm_arm64": ["src/heap/base/asm/arm64/push_registers_masm.S"],
     }),
+)
+
+filegroup(
+  name = "fp16",
+  srcs = [
+    "third_party/fp16/src/include/fp16.h",
+    "third_party/fp16/src/include/fp16/fp16.h",
+    "third_party/fp16/src/include/fp16/bitcasts.h",
+  ],
 )
 
 filegroup(
