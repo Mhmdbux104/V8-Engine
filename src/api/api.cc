@@ -3788,6 +3788,7 @@ bool Value::IsTypedArray() const {
   }
 
 TYPED_ARRAYS(VALUE_IS_TYPED_ARRAY)
+TYPED_ARRAYS_FLOAT16(VALUE_IS_TYPED_ARRAY)
 
 #undef VALUE_IS_TYPED_ARRAY
 
@@ -4314,6 +4315,7 @@ void v8::TypedArray::CheckCast(Value* that) {
   }
 
 TYPED_ARRAYS(CHECK_TYPED_ARRAY_CAST)
+TYPED_ARRAYS_FLOAT16(CHECK_TYPED_ARRAY_CAST)
 
 #undef CHECK_TYPED_ARRAY_CAST
 
@@ -6815,6 +6817,7 @@ bool IsJSReceiverSafeToFreeze(i::InstanceType obj_type) {
     /* Function types */
     case i::BIGINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
     case i::BIGUINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::FLOAT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
     case i::FLOAT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
     case i::FLOAT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
     case i::INT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
@@ -8223,7 +8226,9 @@ FastIterateResult FastIterateArray(Handle<JSArray> array, Isolate* isolate,
     case SHARED_ARRAY_ELEMENTS:
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
       RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
       // These are never used by v8::Array instances.
       UNREACHABLE();
@@ -9105,6 +9110,7 @@ static_assert(v8::TypedArray::kMaxByteLength == i::JSTypedArray::kMaxByteLength,
   }
 
 TYPED_ARRAYS(TYPED_ARRAY_NEW)
+TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_NEW)
 #undef TYPED_ARRAY_NEW
 
 // TODO(v8:11111): Support creating length tracking DataViews via the API.

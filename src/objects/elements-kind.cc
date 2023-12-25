@@ -31,13 +31,15 @@ constexpr size_t size_to_shift(size_t size) {
 
 constexpr uint8_t kTypedArrayAndRabGsabTypedArrayElementsKindShifts[] = {
 #define SHIFT(Type, type, TYPE, ctype) size_to_shift(sizeof(ctype)),
-    TYPED_ARRAYS(SHIFT) RAB_GSAB_TYPED_ARRAYS(SHIFT)
+    TYPED_ARRAYS(SHIFT) TYPED_ARRAYS_FLOAT16(SHIFT) RAB_GSAB_TYPED_ARRAYS(SHIFT)
+        RAB_GSAB_TYPED_ARRAYS_FLOAT16(SHIFT)
 #undef SHIFT
 };
 
 constexpr uint8_t kTypedArrayAndRabGsabTypedArrayElementsKindSizes[] = {
 #define SIZE(Type, type, TYPE, ctype) sizeof(ctype),
-    TYPED_ARRAYS(SIZE) RAB_GSAB_TYPED_ARRAYS(SIZE)
+    TYPED_ARRAYS(SIZE) TYPED_ARRAYS_FLOAT16(SIZE) RAB_GSAB_TYPED_ARRAYS(SIZE)
+        RAB_GSAB_TYPED_ARRAYS_FLOAT16(SIZE)
 #undef SIZE
 };
 
@@ -50,7 +52,9 @@ constexpr uint8_t kTypedArrayAndRabGsabTypedArrayElementsKindSizes[] = {
       "Shift of ElementsKind::" #TYPE                                  \
       "_ELEMENTS does not match in static table");
 TYPED_ARRAYS(VERIFY_SHIFT)
+TYPED_ARRAYS_FLOAT16(VERIFY_SHIFT)
 RAB_GSAB_TYPED_ARRAYS(VERIFY_SHIFT)
+RAB_GSAB_TYPED_ARRAYS_FLOAT16(VERIFY_SHIFT)
 #undef VERIFY_SHIFT
 
 #define VERIFY_SIZE(Type, type, TYPE, ctype)                           \
@@ -62,7 +66,9 @@ RAB_GSAB_TYPED_ARRAYS(VERIFY_SHIFT)
       "Size of ElementsKind::" #TYPE                                   \
       "_ELEMENTS does not match in static table");
 TYPED_ARRAYS(VERIFY_SIZE)
+TYPED_ARRAYS_FLOAT16(VERIFY_SIZE)
 RAB_GSAB_TYPED_ARRAYS(VERIFY_SIZE)
+RAB_GSAB_TYPED_ARRAYS_FLOAT16(VERIFY_SIZE)
 #undef VERIFY_SIZE
 
 const uint8_t* TypedArrayAndRabGsabTypedArrayElementsKindShifts() {
@@ -125,7 +131,9 @@ const char* ElementsKindToString(ElementsKind kind) {
     return #TYPE "ELEMENTS";
 
       TYPED_ARRAYS(PRINT_NAME);
+      TYPED_ARRAYS_FLOAT16(PRINT_NAME);
       RAB_GSAB_TYPED_ARRAYS(PRINT_NAME);
+      RAB_GSAB_TYPED_ARRAYS_FLOAT16(PRINT_NAME);
 #undef PRINT_NAME
     case WASM_ARRAY_ELEMENTS:
       return "WASM_ARRAY_ELEMENTS";
