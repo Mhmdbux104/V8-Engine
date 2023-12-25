@@ -170,7 +170,9 @@ void ArrayBuiltinsAssembler::GenerateIteratingTypedArrayBuiltinBody(
 
   std::vector<int32_t> elements_kinds = {
 #define ELEMENTS_KIND(Type, type, TYPE, ctype) TYPE##_ELEMENTS,
-      TYPED_ARRAYS(ELEMENTS_KIND) RAB_GSAB_TYPED_ARRAYS(ELEMENTS_KIND)
+      TYPED_ARRAYS(ELEMENTS_KIND) TYPED_ARRAYS_FLOAT16(ELEMENTS_KIND)
+          RAB_GSAB_TYPED_ARRAYS(ELEMENTS_KIND)
+              RAB_GSAB_TYPED_ARRAYS_FLOAT16(ELEMENTS_KIND)
 #undef ELEMENTS_KIND
   };
   std::list<Label> labels;
