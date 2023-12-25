@@ -3167,6 +3167,7 @@ ExternalArrayType GetArrayTypeFromElementsKind(ElementsKind kind) {
   case RAB_GSAB_##TYPE##_ELEMENTS:                \
     return kExternal##Type##Array;
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
     default:
       break;

@@ -395,18 +395,24 @@ void TypedArrayBuiltinsAssembler::DispatchTypedArrayByElementsKind(
 
   int32_t elements_kinds[] = {
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) TYPE##_ELEMENTS,
-      TYPED_ARRAYS(TYPED_ARRAY_CASE) RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS(TYPED_ARRAY_CASE) TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
+          RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+              RAB_GSAB_TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
   };
 
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) Label if_##type##array(this);
   TYPED_ARRAYS(TYPED_ARRAY_CASE)
+  TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
   RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+  RAB_GSAB_TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
 
   Label* elements_kind_labels[] = {
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) &if_##type##array,
-      TYPED_ARRAYS(TYPED_ARRAY_CASE) RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS(TYPED_ARRAY_CASE) TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
+          RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+              RAB_GSAB_TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
   };
   static_assert(arraysize(elements_kinds) == arraysize(elements_kind_labels));
@@ -422,6 +428,7 @@ void TypedArrayBuiltinsAssembler::DispatchTypedArrayByElementsKind(
     Goto(&next);                                    \
   }
   TYPED_ARRAYS(TYPED_ARRAY_CASE)
+  TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
 
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, NON_RAB_GSAB_TYPE) \
@@ -432,6 +439,8 @@ void TypedArrayBuiltinsAssembler::DispatchTypedArrayByElementsKind(
     Goto(&next);                                                     \
   }
   RAB_GSAB_TYPED_ARRAYS_WITH_NON_RAB_GSAB_ELEMENTS_KIND(TYPED_ARRAY_CASE)
+  RAB_GSAB_TYPED_ARRAYS_WITH_NON_RAB_GSAB_ELEMENTS_KIND_FLOAT16(
+      TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
 
   BIND(&if_unknown_type);
@@ -488,6 +497,11 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromNumeric(
       StoreElement(data_ptr, elements_kind, index,
                    TruncateTaggedToWord32(context, value));
       break;
+    case FLOAT16_ELEMENTS:
+      StoreElement(data_ptr, elements_kind, index,
+                   TruncateFloat32ToFloat16(TruncateFloat64ToFloat32(
+                       LoadHeapNumberValue(CAST(value)))));
+      break;
     case FLOAT32_ELEMENTS:
       StoreElement(data_ptr, elements_kind, index,
                    TruncateFloat64ToFloat32(LoadHeapNumberValue(CAST(value))));
@@ -511,12 +525,13 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromPreparedValue(
     TNode<Context> context, TNode<JSTypedArray> typed_array,
     TNode<UintPtrT> index, TNode<TValue> prepared_value,
     ElementsKind elements_kind, Label* if_detached_or_out_of_bounds) {
-  static_assert(
-      std::is_same<TValue, Word32T>::value ||
-          std::is_same<TValue, Float32T>::value ||
-          std::is_same<TValue, Float64T>::value ||
-          std::is_same<TValue, BigInt>::value,
-      "Only Word32T, Float32T, Float64T or BigInt values are allowed");
+  static_assert(std::is_same<TValue, Word32T>::value ||
+                    std::is_same<TValue, Float16T>::value ||
+                    std::is_same<TValue, Float32T>::value ||
+                    std::is_same<TValue, Float64T>::value ||
+                    std::is_same<TValue, BigInt>::value,
+                "Only Word32T, Float16T, Float32T, Float64T or BigInt values "
+                "are allowed");
   // ToNumber/ToBigInt (or other functions called by the upper level) may
   // execute JavaScript code, which could detach the TypedArray's buffer or make
   // the TypedArray out of bounds.
@@ -542,6 +557,14 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
     case INT32_ELEMENTS:
     case UINT8_CLAMPED_ELEMENTS: {
       auto prepared_value = PrepareValueForWriteToTypedArray<Word32T>(
+          value, elements_kind, context);
+      StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
+                                                prepared_value, elements_kind,
+                                                if_detached_or_out_of_bounds);
+      break;
+    }
+    case FLOAT16_ELEMENTS: {
+      auto prepared_value = PrepareValueForWriteToTypedArray<Float16T>(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
                                                 prepared_value, elements_kind,
@@ -596,6 +619,7 @@ TF_BUILTIN(TypedArrayPrototypeToStringTag, TypedArrayBuiltinsAssembler) {
   BIND(&return_##type##array);                    \
   Return(StringConstant(#Type "Array"));
   TYPED_ARRAYS(TYPED_ARRAY_CASE)
+  TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE);
 #undef TYPED_ARRAY_CASE
 
   // clang-format off
@@ -605,7 +629,9 @@ TF_BUILTIN(TypedArrayPrototypeToStringTag, TypedArrayBuiltinsAssembler) {
   // name for toString output.
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) &return_##type##array,
   TYPED_ARRAYS(TYPED_ARRAY_CASE)
+  TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
   TYPED_ARRAYS(TYPED_ARRAY_CASE)
+  TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
   };
 
@@ -618,7 +644,9 @@ TF_BUILTIN(TypedArrayPrototypeToStringTag, TypedArrayBuiltinsAssembler) {
 #define RAB_GSAB_TYPED_ARRAY_CASE(Type, type, TYPE, ctype) \
   TYPE##_ELEMENTS - FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND,
   TYPED_ARRAYS(TYPED_ARRAY_CASE)
+  TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
   RAB_GSAB_TYPED_ARRAYS(RAB_GSAB_TYPED_ARRAY_CASE)
+  RAB_GSAB_TYPED_ARRAYS_FLOAT16(RAB_GSAB_TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
 #undef RAB_GSAB_TYPED_ARRAY_CASE
   };

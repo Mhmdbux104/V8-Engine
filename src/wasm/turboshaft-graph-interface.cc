@@ -95,6 +95,7 @@ size_t GetTypeSize(DataViewOp op_type) {
     return sizeof(ctype);
 
     TYPED_ARRAYS(ELEMENTS_KIND_TO_ELEMENT_SIZE)
+    TYPED_ARRAYS_FLOAT16(ELEMENTS_KIND_TO_ELEMENT_SIZE)
 #undef ELEMENTS_KIND_TO_ELEMENT_SIZE
   }
 }

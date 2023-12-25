@@ -625,6 +625,7 @@ inline int ExternalArrayElementSize(const ExternalArrayType element_type) {
     DCHECK_LE(sizeof(ctype), 8);                  \
     return sizeof(ctype);
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
     default:
       UNREACHABLE();
 #undef TYPED_ARRAY_CASE
@@ -638,6 +639,7 @@ inline int ElementsKindSize(ElementsKind element_kind) {
     DCHECK_LE(sizeof(ctype), 8);                  \
     return sizeof(ctype);
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
     default:
       UNREACHABLE();
 #undef TYPED_ARRAY_CASE
