@@ -3274,7 +3274,9 @@ void Factory::TypeAndSizeForElementsKind(ElementsKind kind,
     *element_size = sizeof(ctype);                \
     break;
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
     RAB_GSAB_TYPED_ARRAYS_WITH_TYPED_ARRAY_TYPE(TYPED_ARRAY_CASE)
+    RAB_GSAB_TYPED_ARRAYS_WITH_TYPED_ARRAY_TYPE_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
 
     default:

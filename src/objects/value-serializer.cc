@@ -229,6 +229,7 @@ enum class ArrayBufferViewTag : uint8_t {
   kUint16Array = 'W',
   kInt32Array = 'd',
   kUint32Array = 'D',
+  kFloat16Array = 'h',
   kFloat32Array = 'f',
   kFloat64Array = 'F',
   kBigInt64Array = 'q',
@@ -995,6 +996,7 @@ Maybe<bool> ValueSerializer::WriteJSArrayBufferView(
     tag = ArrayBufferViewTag::k##Type##Array;     \
     break;
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
     }
   } else {
@@ -2171,6 +2173,7 @@ MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
     element_size = sizeof(ctype);                 \
     break;
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
   }
   if (element_size == 0 || byte_offset % element_size != 0 ||
@@ -2322,7 +2325,7 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
                                                  DONT_ENUM)
             .is_null()) {
       return MaybeHandle<JSObject>();
-    };
+    }
     READ_NEXT_ERROR_TAG();
   }
 
