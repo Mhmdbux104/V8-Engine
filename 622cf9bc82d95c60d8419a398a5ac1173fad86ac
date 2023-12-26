@@ -355,6 +355,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d463967e_87bdf8c9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4957,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-12-26T06:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f917ac_81894a00",
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d01c8efd_98ced945",
@@ -386,6 +404,24 @@
       "side": 1,
       "message": "No, this doesn\u0027t execute the code in the bytecode generator -- anyway, in optimized code, we would still probably want to do this checking here on the loop end, so that we don\u0027t have to perform these checks on _every_ enumerated property access inside the loop.",
       "parentUuid": "d01c8efd_98ced945",
+      "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd1dec9_7a622434",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9387,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-12-26T06:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a1f734_65614eb2",
       "revId": "622cf9bc82d95c60d8419a398a5ac1173fad86ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

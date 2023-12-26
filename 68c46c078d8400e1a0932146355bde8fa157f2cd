@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b142d0_8b965cec",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-12-26T06:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022dc577_550d47b5",
+      "range": {
+        "startLine": 1194,
+        "startChar": 42,
+        "endLine": 1194,
+        "endChar": 64
+      },
+      "revId": "68c46c078d8400e1a0932146355bde8fa157f2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aa3230e_7f4a1de5",
@@ -261,6 +285,30 @@
       "side": 1,
       "message": "Thanks for your comments! I think most of the issue are related to not doing the flushing in register optimizer. With the CL you mentioned above, we can integrate it into the `TypeHint` mechanism.\n \nI try this in Speedometer2 and found that not flushing the hint can bring +20% call counts to this bytecode handler (or sparkplug builtin). I will try it when that CL is landed.",
       "parentUuid": "2f741663_07453236",
+      "range": {
+        "startLine": 383,
+        "startChar": 6,
+        "endLine": 383,
+        "endChar": 11
+      },
+      "revId": "68c46c078d8400e1a0932146355bde8fa157f2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb4e0368_e30f57b8",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-12-26T06:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151c6746_fdb222df",
       "range": {
         "startLine": 383,
         "startChar": 6,
