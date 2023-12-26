@@ -16,6 +16,24 @@
       "message": "I\u0027m not familiar with bazel. So PTAL",
       "revId": "4aeb53573446910f4bb69542f47481132bb7f66e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1a39b6_2158b98b",
+        "filename": "BUILD.bazel",
+        "patchSetId": 37
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Actually I\u0027m not either. Let\u0027s get the rest of the CL in good shape and we\u0027ll ask someone familiar at the end.",
+      "parentUuid": "983acff1_9fffade7",
+      "revId": "4aeb53573446910f4bb69542f47481132bb7f66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8c52d6_cc7706e9",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3550,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 0,
+      "message": "Nit: stray removal of newline",
+      "revId": "6196de89e304b22a007397fcd7424d29d18dbd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

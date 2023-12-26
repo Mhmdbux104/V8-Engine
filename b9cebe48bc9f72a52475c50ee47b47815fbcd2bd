@@ -1,0 +1,1155 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9298b6_71a9024f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Thanks for the iteration, Seokho! Sorry for the barrage of comments -- many of them are repeated for different callsites.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af91ab38_fe630a7c",
+        "filename": "src/api/api-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "In conjunction with the `TYPED_ARRAYS_BASE` split I suggest below, these can use `TYPED_ARRAYS` macro as is and don\u0027t need to change.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ef8ba7_658ec10c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 8246,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "In conjunction with the `TYPED_ARRAYS_BASE` vs `TYPED_ARRAYS_FLOAT16` split I suggest below, please implement the float16 version separately to add the following check at the start\n```\nUtils::ApiCheck(i::v8_flags.js_float16array, \"Value::IsFloat16Array\",\n                \"Float16Array is not supported\")\n```",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3e38d3_e2c70c76",
+        "filename": "src/api/api.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 9130,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "In conjunction with the `TYPED_ARRAYS_BASE` vs `TYPED_ARRAYS_FLOAT16` split I suggest below, please implement the float16 version separately to add the following check at the start\n```\nUtils::ApiCheck(i::v8_flags.js_float16array, \"Value::IsFloat16Array\",\n                \"Float16Array is not supported\")\n```",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9d34ee_75faa3c0",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "In conjunction with the `TYPED_ARRAYS_BASE` split I suggest below, these can use `TYPED_ARRAYS` macro as is and don\u0027t need to change.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e966e3af_827b0b1d",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "In conjunction with the `TYPED_ARRAYS_BASE` split I suggest below, these can use `TYPED_ARRAYS` macro as is and don\u0027t need to change.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f622f1e4_25e3dc0b",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "In conjunction with the `TYPED_ARRAYS_BASE` split I suggest below, these can use `TYPED_ARRAYS` macro as is and don\u0027t need to change.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335dfda7_0bf0b493",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "In conjunction with the `TYPED_ARRAYS_BASE` split I suggest below, these can use `TYPED_ARRAYS` macro as is and don\u0027t need to change.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045ca19a_ec3a73e5",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "In conjunction with the `TYPED_ARRAYS_BASE` split I suggest below, all of the above uses of the `FLOAT16` macro in this file can use `TYPED_ARRAYS` macro as is and don\u0027t need to change.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6197dcf_199464f4",
+        "filename": "src/builtins/convert.tq",
+        "patchSetId": 38
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "I think this can just be `TruncateFloat32ToFloat16(Convert\u003cfloat32\u003e(n))`",
+      "range": {
+        "startLine": 359,
+        "startChar": 51,
+        "endLine": 359,
+        "endChar": 72
+      },
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8984e73_0b321048",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 38
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Please add a comment for why the mask is needed.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccc92ca_508f0a41",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 38
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Nit: weird newline",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce812807_b197686a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3042,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "The uses of `TYPED_ARRAYS_FLOAT16` shouldn\u0027t be necessary in conjunction with the `TYPED_ARRAYS_BASE` split I suggested.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f9264b_5c23082b",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "I actually don\u0027t know when this is triggered, is there a test case for this?",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5b3a20_933cb4c7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 7532,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3782c33_0b328490",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 8247,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf00574_a5068d97",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc670180_2d8c6ab1",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3170,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a980861b_64ac15d7",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 2441,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e298e8a2_15084050",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2766f1cb_29d1cd18",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf2f048_6d5b6efd",
+        "filename": "src/deoptimizer/deoptimize-reason.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Nit: \"float16\"",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b19f69_cb0d8f85",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1191f398_14622d50",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 2436,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "338191c2_637052ad",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d35b90_673d837d",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96dff478_ba5a6b93",
+        "filename": "src/heap/factory-base.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "This change shouldn\u0027t be needed. The callers should directly call `NewHeapNumber` when they know it shouldn\u0027t be a Smi.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a919f7ee_38d37bf3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3279,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9055e7ba_49269f0d",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "The reason float16 TAs should be split out is so that in the cases where we need it, the float16 versions can be gated behind a flag or we can insert other checks that the other TAs don\u0027t need.\n\nLooking at this CL, it seems like almost all the places don\u0027t need guarding, so I suggest the following:\n\n- rename `TYPED_ARRAYS` to `TYPED_ARRAYS_BASE`\n- `#define TYPED_ARRAYS(V) TYPED_ARRAYS_BASE(V) TYPED_ARRAYS_FLOAT16(V)`\n- Use `TYPED_ARRAYS` in most places, and use `TYPED_ARRAYS_BASE` and `TYPED_ARRAYS_FLOAT16` separately in the few places where the separation is needed",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17555ba8_5d95cc4d",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Same comment as above for `TYPED_ARRAYS` macro.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0648e4_83b2ac79",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19851ec_eb71c023",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 2689,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5307d1_acb275b3",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3150,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d81d55_f6c4981d",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3257,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Why is this branch needed? ISTM you should override `TypedElementsAccessor\u003cFLOAT16_ELEMENTS, uint16_t\u003e::FromScalar(uint32_t)` (and `int`), and then the existing code would work.\n\nThis also reads confusing to me since we depend on implicit conversions here AFAICT. `DoubleToFloat32` takes a `double`, but we\u0027re passing it an int. `FromScalar` has no `float` overload, and we\u0027re passing it a `float`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80edbffa_403382cd",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3587,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem correct to me. It\u0027s treating a `double` as an `uint16_t`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6647e92_c58a136e",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3602,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "What about loss of precision for float16?",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5bd41dd_6d1b492e",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3666,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Please avoid implicit floating point conversions and add an explicit `static_cast\u003cfloat\u003e(search_value)` since it\u0027s a `double`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c82a9df_c835ceb4",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3671,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Similarly, what about loss of precision for float16?",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe08800b_34acfee6",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3719,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Please avoid implicit floating point conversions and add an explicit `static_cast\u003cfloat\u003e(search_value)` since it\u0027s a `double`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ee7361_e8c261f8",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3723,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "What about loss of precision for float16?",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b674ab3_9ee34be9",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3818,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1ceeab_0e1093ea",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3830,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd92f15_32e15fbd",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Any particular reason for these methods instead of calling the `fp16_` methods directly?",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5166ea_864991ab",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3865,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Since the conversion is implemented in software, I think we\u0027re doing unnecessary work when both source and dest are float16. We should special case that to avoid conversions.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fc610a_5746113a",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Similar to the above comment I don\u0027t understand why this branch is needed.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c933c234_0cc5fa9d",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e20d052_a5eb4274",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 4034,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Similar to above I don\u0027t understand why this branch is needed.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b32f5b_526fdbea",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 4049,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81565f55_e86cd1d9",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 4249,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "This should call `NewHeapNumber` directly.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40efcee_aa68f772",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 4642,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4597cf_d5442187",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 5547,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517b9d13_b9fdf9fc",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 5570,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115e611e_67bec1a2",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba13829_8609bf17",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "For all uses of the `_FLOAT16` macros in this file, see other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298fbc37_33d4c4d0",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992c0840_9fe9e793",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0f745d_44be6828",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Recording my reasoning here. We must maintain strict backwards compatibility for value-serializer. I *think* adding a new `ArrayBufferViewTag` is okay and isn\u0027t backwards breaking, because unknown `ArrayBufferViewTag` tags fails to deserialize currently (because `element_size` remains 0 in `ValueDeserializer::ReadJSArrayBufferView`, so it\u0027s changing a failure case to a non-failure case.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3b7e5c_ab997907",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Please add a serialization/deserialization test.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e04740_b082240f",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "For all uses of the `_FLOAT16` macros in this file, see other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc6d0b0_04215939",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc58fb5_86cf2f2a",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e0de98_cee006ec",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1485d3ce_8b0bedb0",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ffd543_96d1c651",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "See other comments about `TYPED_ARRAYS_BASE`.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd942754_2d296da4",
+        "filename": "third_party/v8/codegen/OWNERS",
+        "patchSetId": 38
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "I don\u0027t think you can be an OWNER as a non-committer. Please put me instead.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3a6c16_39a6afab",
+        "filename": "third_party/v8/codegen/fp16-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Please also copy the comments to match up to the steps.",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4fb4fc_78f89f72",
+        "filename": "third_party/v8/codegen/fp16-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-12-26T21:27:52Z",
+      "side": 1,
+      "message": "Is this supposed to be fp16_ieee_to_fp32_value?",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
