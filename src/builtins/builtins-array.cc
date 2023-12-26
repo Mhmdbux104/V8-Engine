@@ -912,7 +912,9 @@ uint32_t EstimateElementCount(Isolate* isolate, Handle<JSArray> array) {
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
 
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
       RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
       // External arrays are always dense.
       return length;
 
@@ -993,7 +995,10 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
     }
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
 
-      TYPED_ARRAYS(TYPED_ARRAY_CASE) RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE) {
+      TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE) {
         size_t length = Handle<JSTypedArray>::cast(object)->GetLength();
         if (range <= length) {
           length = range;
@@ -1259,7 +1264,9 @@ bool IterateElements(Isolate* isolate, Handle<JSReceiver> receiver,
       // JSArrays cannot have the following elements kinds:
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
       RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
     case FAST_STRING_WRAPPER_ELEMENTS:
     case SLOW_STRING_WRAPPER_ELEMENTS:
