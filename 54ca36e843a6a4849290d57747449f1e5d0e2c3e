@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8dfd22c8_768c0b1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-26T13:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293c54e1_8a42cdea",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "04aa9fb1_5e2c8611",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 20
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f504648d_1c9034f2",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-26T13:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5349865_ecfbed0c",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e593fb33_81567278",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-12-19T00:31:51Z",
       "side": 1,
       "message": "This branch would be cleaner factored into its own `macro LoadDataViewFloat16` and have the callsite at L464 below call it directly.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ff2f86_c892f96c",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-26T13:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e593fb33_81567278",
       "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40c3f10f_b8185fc7",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-26T13:35:36Z",
+      "side": 1,
+      "message": "Sure! I\u0027ve changed the implementation with fp16.\n\nI guess there are no advantages to keeping this.\nFor consistency, using the same logic is better.",
+      "parentUuid": "20d51382_99cee8a9",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0dfaf7a_3e5f4e68",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 20
@@ -99,6 +171,24 @@
       "writtenOn": "2023-12-19T00:31:51Z",
       "side": 1,
       "message": "Ditto as above.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a8f528_c788a68f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 6434,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-26T13:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0dfaf7a_3e5f4e68",
       "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f51836_f9632890",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 12466,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-26T13:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a8298b_70327c9c",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ab81aff_bf618c85",
@@ -133,6 +241,24 @@
       "writtenOn": "2023-12-19T00:31:51Z",
       "side": 1,
       "message": "Please prefer TODOs that refer to bug numbers (v8:14012 in this case).",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fe9a13_a1035b4a",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-26T13:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ab81aff_bf618c85",
       "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e42faa9_02e3183c",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-26T13:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bb45c23_baf4affc",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af6052db_9f4c66b5",
@@ -171,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2302b92_cedaf520",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-26T13:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af6052db_9f4c66b5",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "636ccdd5_5c5f9e08",
@@ -184,6 +346,24 @@
       "writtenOn": "2023-12-19T00:31:51Z",
       "side": 1,
       "message": "For implementing the conversions, I\u0027d be much more comfortable if we reused an existing library and aligned with what chromium already uses. Since chromium/src/third_party/fp16 exists, we should use that instead.",
+      "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aab3f18_d83ed113",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3875,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2023-12-26T13:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "636ccdd5_5c5f9e08",
       "revId": "54ca36e843a6a4849290d57747449f1e5d0e2c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
