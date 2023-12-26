@@ -260,6 +260,7 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {
 #define TYPED_ARRAY_CONSTRUCTORS_SWITCH(Type, type, TYPE, Ctype) \
   case TYPE##_TYPED_ARRAY_CONSTRUCTOR_TYPE:
       TYPED_ARRAYS(TYPED_ARRAY_CONSTRUCTORS_SWITCH)
+      TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_CONSTRUCTORS_SWITCH)
 #undef TYPED_ARRAY_CONSTRUCTORS_SWITCH
       JSFunction::cast(*this)->JSFunctionPrint(os);
       break;
@@ -571,7 +572,9 @@ void JSObject::PrintElements(std::ostream& os) {
     break;                                                                     \
   }
       TYPED_ARRAYS(PRINT_ELEMENTS)
+      TYPED_ARRAYS_FLOAT16(PRINT_ELEMENTS)
       RAB_GSAB_TYPED_ARRAYS(PRINT_ELEMENTS)
+      RAB_GSAB_TYPED_ARRAYS_FLOAT16(PRINT_ELEMENTS)
 #undef PRINT_ELEMENTS
 
     case DICTIONARY_ELEMENTS:
