@@ -456,6 +456,14 @@ void Assembler::Align(int m) {
   Nop(delta);
 }
 
+void Assembler::AlignJumpForJCCErratum(int inst_size) {
+  if (jump_optimization_info()) return;
+  DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+  constexpr int kJCCErratumAlignment = 32;
+  int delta = kJCCErratumAlignment - (pc_offset() & (kJCCErratumAlignment - 1));
+  if (delta <= inst_size) Nop(delta);
+}
+
 void Assembler::CodeTargetAlign() {
   Align(16);  // Preferred alignment of jump targets on x64.
   auto jump_opt = jump_optimization_info();

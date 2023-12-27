@@ -377,6 +377,7 @@ static_assert(sizeof(Operand) <= 2 * kSystemPointerSize,
   V(add)                              \
   V(and)                              \
   V(cmp)                              \
+  V(aligned_cmp)                      \
   V(cmpxchg)                          \
   V(dec)                              \
   V(idiv)                             \
@@ -387,12 +388,13 @@ static_assert(sizeof(Operand) <= 2 * kSystemPointerSize,
   V(mov)                              \
   V(movzxb)                           \
   V(movzxw)                           \
-  V(not)                              \
+  V(not )                             \
   V(or)                               \
   V(repmovs)                          \
   V(sbb)                              \
   V(sub)                              \
   V(test)                             \
+  V(aligned_test)                     \
   V(xchg)                             \
   V(xor)
 
@@ -615,6 +617,11 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void DataAlign(int m);
   void Nop(int bytes = 1);
 
+  // Intel CPUs on Skylake microarchitecture suffer from the performance
+  // regression by JCC Erratum. To mitigate the performance impact, we align the
+  // jcc instructions so that they will not cross or end at 32-byte boundaries.
+  void AlignJumpForJCCErratum(int inst_size);
+
   void emit_trace_instruction(Immediate markid);
 
   // Aligns code to something that's optimal for a jump target for the platform.
@@ -711,35 +718,117 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     immediate_arithmetic_op_8(0x7, dst, src);
   }
 
+  void aligned_cmpb(Register dst, Immediate src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 4 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 10;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    cmpb(dst, src);
+  }
+
   void cmpb_al(Immediate src);
 
   void cmpb(Register dst, Register src) { arithmetic_op_8(0x3A, dst, src); }
 
+  void aligned_cmpb(Register dst, Register src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 3 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 9;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    cmpb(dst, src);
+  }
+
   void cmpb(Register dst, Operand src) { arithmetic_op_8(0x3A, dst, src); }
+
+  void aligned_cmpb(Register dst, Operand src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 8 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 14;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    cmpb(dst, src);
+  }
 
   void cmpb(Operand dst, Register src) { arithmetic_op_8(0x38, src, dst); }
 
+  void aligned_cmpb(Operand dst, Register src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 8 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 14;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    cmpb(dst, src);
+  }
+
   void cmpb(Operand dst, Immediate src) {
     immediate_arithmetic_op_8(0x7, dst, src);
+  }
+
+  void aligned_cmpb(Operand dst, Immediate src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // cmp can not be fused when comparing MEM-IMM, so we would not align this
+    // instruction.
+    cmpb(dst, src);
   }
 
   void cmpw(Operand dst, Immediate src) {
     immediate_arithmetic_op_16(0x7, dst, src);
   }
 
+  void aligned_cmpw(Operand dst, Immediate src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // cmp can not be fused when comparing MEM-IMM, so we would not align this
+    // instruction.
+    cmpw(dst, src);
+  }
+
   void cmpw(Register dst, Immediate src) {
     immediate_arithmetic_op_16(0x7, dst, src);
   }
 
+  void aligned_cmpw(Register dst, Immediate src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 6 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 12;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    cmpw(dst, src);
+  }
+
   void cmpw(Register dst, Operand src) { arithmetic_op_16(0x3B, dst, src); }
+
+  void aligned_cmpw(Register dst, Operand src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 9 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 15;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    cmpw(dst, src);
+  }
 
   void cmpw(Register dst, Register src) { arithmetic_op_16(0x3B, dst, src); }
 
+  void aligned_cmpw(Register dst, Register src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 4 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 10;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    cmpw(dst, src);
+  }
+
   void cmpw(Operand dst, Register src) { arithmetic_op_16(0x39, src, dst); }
+
+  void aligned_cmpw(Operand dst, Register src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 9 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 15;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    cmpw(dst, src);
+  }
 
   void testb(Register reg, Operand op) { testb(op, reg); }
 
+  void aligned_testb(Register reg, Operand op) { aligned_testb(op, reg); }
+
   void testw(Register reg, Operand op) { testw(op, reg); }
+
+  void aligned_testw(Register reg, Operand op) { aligned_testw(op, reg); }
 
   void andb(Register dst, Immediate src) {
     immediate_arithmetic_op_8(0x4, dst, src);
@@ -826,14 +915,74 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void sub_sp_32(uint32_t imm);
 
   void testb(Register dst, Register src);
+  void aligned_testb(Register dst, Register src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* test */ 3 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 9;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    testb(dst, src);
+  }
+
   void testb(Register reg, Immediate mask);
+  void aligned_testb(Register reg, Immediate mask) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* test */ 4 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 10;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    testb(reg, mask);
+  }
+
   void testb(Operand op, Immediate mask);
+  void aligned_testb(Operand op, Immediate mask) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // test can not be fused when comparing MEM-IMM, so we would not align this
+    // instruction.
+    testb(op, mask);
+  }
+
   void testb(Operand op, Register reg);
+  void aligned_testb(Operand op, Register reg) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* test */ 8 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 14;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    testb(op, reg);
+  }
 
   void testw(Register dst, Register src);
+  void aligned_testw(Register dst, Register src) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* test */ 4 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 10;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    testw(dst, src);
+  }
+
   void testw(Register reg, Immediate mask);
+  void aligned_testw(Register reg, Immediate mask) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* test */ 6 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 12;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    testw(reg, mask);
+  }
+
   void testw(Operand op, Immediate mask);
+  void aligned_testw(Operand op, Immediate mask) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // test can not be fused when comparing MEM-IMM, so we would not align this
+    // instruction.
+    testw(op, mask);
+  }
+
   void testw(Operand op, Register reg);
+  void aligned_testw(Operand op, Register reg) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* test */ 9 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 15;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    testw(op, reg);
+  }
 
   // Bit operations.
   void bswapl(Register dst);
@@ -917,6 +1066,12 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Use a 32-bit signed displacement.
   // Unconditional jump to L
   void jmp(Label* L, Label::Distance distance = Label::kFar);
+  void aligned_jmp(Label* L, Label::Distance distance = Label::kFar) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    const int kInstLength = distance == Label::kFar ? 6 : 2;
+    AlignJumpForJCCErratum(kInstLength);
+    jmp(L, distance);
+  }
   void jmp(Handle<Code> target, RelocInfo::Mode rmode);
 
   // Jump near absolute indirect (r64)
@@ -2555,20 +2710,60 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     arithmetic_op(0x3B, dst, src, size);
   }
 
+  void emit_aligned_cmp(Register dst, Register src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 3 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 9;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    emit_cmp(dst, src, size);
+  }
+
   void emit_cmp(Register dst, Operand src, int size) {
     arithmetic_op(0x3B, dst, src, size);
+  }
+
+  void emit_aligned_cmp(Register dst, Operand src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 8 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 14;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    emit_cmp(dst, src, size);
   }
 
   void emit_cmp(Operand dst, Register src, int size) {
     arithmetic_op(0x39, src, dst, size);
   }
 
+  void emit_aligned_cmp(Operand dst, Register src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmp */ 8 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 14;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    emit_cmp(dst, src, size);
+  }
+
   void emit_cmp(Register dst, Immediate src, int size) {
     immediate_arithmetic_op(0x7, dst, src, size);
   }
 
+  void emit_aligned_cmp(Register dst, Immediate src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* cmpl */ 7 + /* jcc */ 6
+    // /* cmpq */ 11 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 9 + size;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    emit_cmp(dst, src, size);
+  }
+
   void emit_cmp(Operand dst, Immediate src, int size) {
     immediate_arithmetic_op(0x7, dst, src, size);
+  }
+
+  void emit_aligned_cmp(Operand dst, Immediate src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // cmp can not be fused when comparing MEM-IMM, so we would not align this
+    // instruction.
+    emit_cmp(dst, src, size);
   }
 
   // Compare {al,ax,eax,rax} with src.  If equal, set ZF and write dst into
@@ -2664,11 +2859,47 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   }
 
   void emit_test(Register dst, Register src, int size);
+  void emit_aligned_test(Register dst, Register src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* test */ 3 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 9;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    emit_test(dst, src, size);
+  }
+
   void emit_test(Register reg, Immediate mask, int size);
+  void emit_aligned_test(Register reg, Immediate mask, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* testl */ 7 + /* jcc */ 6
+    // /* testq */ 11 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 9 + size;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    emit_test(reg, mask, size);
+  }
+
   void emit_test(Operand op, Register reg, int size);
+  void emit_aligned_test(Operand op, Register reg, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* test */ 8 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 14;
+    AlignJumpForJCCErratum(kMaxMacroFusionLength);
+    emit_test(op, reg, size);
+  }
+
   void emit_test(Operand op, Immediate mask, int size);
+  void emit_aligned_test(Operand op, Immediate mask, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // test can not be fused when comparing MEM-IMM, so we would not align this
+    // instruction.
+    emit_test(op, mask, size);
+  }
+
   void emit_test(Register reg, Operand op, int size) {
     return emit_test(op, reg, size);
+  }
+
+  void emit_aligned_test(Register reg, Operand op, int size) {
+    return emit_aligned_test(op, reg, size);
   }
 
   void emit_xchg(Register dst, Register src, int size);
