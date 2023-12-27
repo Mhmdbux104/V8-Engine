@@ -4,6 +4,7 @@
 
 #include <memory>
 
+#include "src/ast/ast.h"
 #include "src/builtins/accessors.h"
 #include "src/common/message-template.h"
 #include "src/deoptimizer/deoptimizer.h"
@@ -13,6 +14,7 @@
 #include "src/execution/isolate.h"
 #include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
 #include "src/objects/arguments-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/runtime/runtime-utils.h"
 
@@ -223,6 +225,36 @@ RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
   });
 
   return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_InitializeDisposeMethodList) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  Handle<FixedArray> methods =
+      isolate->factory()->NewFixedArray(0, AllocationType::kYoung);
+
+  return *methods;
+}
+
+RUNTIME_FUNCTION(Runtime_GetDisposeMethodList) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+
+  // Can we send pointer here? so we have the updated list when we get back to
+  // parser.cc
+  Handle<FixedArray> methods = args.at<FixedArray>(0);
+  Handle<Object> initializer = args.at<Object>(
+      1);  // Should be an object. You passed the expression but this will
+           // translate to object when this method is called
+
+  int length = methods->length();
+  // Handle the grow here
+  methods->set(++length,
+               Object::GetProperty(isolate, initializer,
+                                   isolate->factory()->dispose_symbol()));
+
+  return *initializer;
 }
 
 namespace {
