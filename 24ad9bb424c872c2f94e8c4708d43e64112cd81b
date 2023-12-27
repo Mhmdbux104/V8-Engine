@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a50d6e_bdb91f18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-12-27T13:40:03Z",
+      "side": 1,
+      "message": "PTAL. I\u0027m not super happy about this solution, but I spent a day on it and couldn\u0027t figure out a better option that worked in MSVC 😞",
+      "revId": "24ad9bb424c872c2f94e8c4708d43e64112cd81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
