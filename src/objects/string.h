@@ -816,7 +816,7 @@ V8_OBJECT class SeqOneByteString : public SeqString {
   template <typename D, typename P>
   friend class TorqueGeneratedSeqOneByteStringAsserts;
 
-  Char chars_[];
+  FLEXIBLE_ARRAY_MEMBER(Char, chars);
 } V8_OBJECT_END;
 
 template <>
@@ -890,7 +890,7 @@ V8_OBJECT class SeqTwoByteString : public SeqString {
   template <typename D, typename P>
   friend class TorqueGeneratedSeqTwoByteStringAsserts;
 
-  Char chars_[];
+  FLEXIBLE_ARRAY_MEMBER(Char, chars);
 } V8_OBJECT_END;
 
 template <>
