@@ -71,6 +71,45 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kRiscvSubOvf:
     case kRiscvSub32:
 #endif
+#ifdef CAN_USE_ZBB_INSTRUCTIONS
+    case kRiscvSh1add:
+    case kRiscvSh2add:
+    case kRiscvSh3add:
+    case kRiscvAdduw:
+    case kRiscvSh1adduw:
+    case kRiscvSh2adduw:
+    case kRiscvSh3adduw:
+    case kRiscvSlliuw:
+#endif
+#ifdef CAN_USE_ZBB_INSTRUCTIONS
+    case kRiscvAndn:
+    case kRiscvOrn:
+    case kRiscvXorn:
+    case kRiscvClz:
+    case kRiscvCtz:
+    case kRiscvCpop:
+    case kRiscvClzw:
+    case kRiscvCtzw:
+    case kRiscvCpopw:
+    case kRiscvMax:
+    case kRiscvMaxu:
+    case kRiscvMin:
+    case kRiscvMinu:
+    case kRiscvSextb:
+    case kRiscvSexth:
+    case kRiscvZexth:
+    case kRiscvRev8:
+#endif
+#ifdef CAN_USE_ZBS_INSTRUCTIONS
+    case kRiscvBclr:
+    case kRiscvBclri:
+    case kRiscvBext:
+    case kRiscvBexti:
+    case kRiscvBinv:
+    case kRiscvBinvi:
+    case kRiscvBset:
+    case kRiscvBseti:
+#endif
     case kRiscvAbsD:
     case kRiscvAbsS:
     case kRiscvAddD:
