@@ -63,6 +63,30 @@
       },
       "revId": "24f73220b701f51d48ae2ea510f6d07600da8be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056ee9b2_b954fc3b",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2023-12-27T09:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e73e7329_0533c236",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "24f73220b701f51d48ae2ea510f6d07600da8be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
