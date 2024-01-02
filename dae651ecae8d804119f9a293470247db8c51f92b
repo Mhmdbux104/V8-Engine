@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64f78a95_ef96d570",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-02T17:17:06Z",
+      "side": 1,
+      "message": "Because this field is incremented in `Register`, which is called every time an object is constructed, and decremented in `Unregister`, every time an object is destroyed. However, the copy constructor and the destructor are only defined when `V8_HAS_ATTRIBUTE_TRIVIAL_ABI` (direct handles must have trivial ABI, otherwise they are not passed in registers). If they are not defined, the field is not properly incremented/decremented and its value is always zero.",
+      "parentUuid": "849cd0d0_139e7cd8",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 64
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04e88424_f5c60df4",
         "filename": "src/handles/handles.h",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-22T14:09:10Z",
       "side": 1,
       "message": "Can we get rid of the `const` here and in `Unregister`?\nSemantically, I don\u0027t think these methods should require a const object.",
+      "range": {
+        "startLine": 392,
+        "startChar": 28,
+        "endLine": 392,
+        "endChar": 33
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046dc6f9_70580db3",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-02T17:17:06Z",
+      "side": 1,
+      "message": "Yes we can. As they are, they do not *require* a `const` object, they *can be used* with a `const` object. In any case, they\u0027re private methods and their uses do not require their being `const`.\n\nDone.",
+      "parentUuid": "04e88424_f5c60df4",
       "range": {
         "startLine": 392,
         "startChar": 28,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "028220c1_44c91706",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-02T17:17:06Z",
+      "side": 1,
+      "message": "Yes, there is, unfortunately the stack object is used before the heap is set up...\n\nThis CL moves the stack object to the local heap object. During the deserialization process, `main_thread_local_heap_` is null. Still, at that time, we\u0027re setting the stack start (from `Isolate::Enter`) and then using it, via the `UnreachableObjectsFilter` in snapshot creation.\n\nSo in this CL I am using a \"pre-setup\" stack and moving it to the main thread local heap when setup takes place.\n\nTo get rid of this, we should not enter the isolate here [1] but find a way to delay entering until the heap has been set up, e.g., somewhere around here [2]. I don\u0027t think that it\u0027s worth it; it will make things even more complicated IMO.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/snapshot/snapshot.cc;drc\u003de22bae6919a4aae4f04e80372b7fe596b919989d;l\u003d848\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.cc;drc\u003d3e094653d7b48c6acafdc85045932ec2c884cc44;l\u003d4721",
+      "parentUuid": "f17876fc_726cd633",
+      "range": {
+        "startLine": 2381,
+        "startChar": 42,
+        "endLine": 2381,
+        "endChar": 59
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "511e6d5e_f05d94f4",
         "filename": "src/heap/local-heap.cc",
         "patchSetId": 2
@@ -100,6 +172,30 @@
       "writtenOn": "2023-12-22T14:09:10Z",
       "side": 1,
       "message": "nit: Move the `} else {` inside the `#ifdef` as well.",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 7
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b928cc3_efedc842",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-02T17:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "511e6d5e_f05d94f4",
       "range": {
         "startLine": 380,
         "startChar": 0,
