@@ -26,6 +26,9 @@
 #include "src/objects/transitions.h"
 
 #if V8_ENABLE_WEBASSEMBLY
+#if DRUMBRAKE
+#include "src/wasm/interpreter/wasm-interpreter-objects-inl.h"
+#endif  // DRUMBRAKE
 #include "src/wasm/wasm-objects-inl.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 

@@ -273,7 +273,8 @@ void TestingModuleBuilder::AddIndirectFunctionTable(
           test_module_->isorecursive_canonical_type_ids[function.sig_index];
       FunctionTargetAndRef entry(instance, function.func_index);
       instance->indirect_function_table(table_index)
-          ->Set(i, sig_id, entry.call_target(), *entry.ref());
+          ->Set(i, sig_id, entry.call_target(), *entry.ref(),
+                function_indexes[i]);
       WasmTableObject::SetFunctionTablePlaceholder(
           isolate_, table_obj, i, instance_object_, function_indexes[i]);
     }
@@ -491,6 +492,10 @@ void WasmFunctionCompiler::Build(base::Vector<const uint8_t> bytes) {
     }
     env.module->set_function_validated(function_->func_index);
   }
+
+#if DRUMBRAKE
+  if (v8_flags.wasm_jitless) return;
+#endif  // DRUMBRAKE
 
   base::Optional<WasmCompilationResult> result;
   if (builder_->test_execution_tier() ==

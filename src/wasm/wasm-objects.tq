@@ -101,6 +101,12 @@ extern class WasmIndirectFunctionTable extends Struct {
   sig_ids: ByteArray;
   targets: ExternalPointerArray;
   refs: FixedArray;
+
+  // An array of uint32_t that contains the function index in the Wasm module
+  // for each function in the table. This is used by the Wasm interpreter to
+  // implement indirect calls.
+  function_indexes: ByteArray;
+
   size: uint32;
   @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
   @ifnot(TAGGED_SIZE_8_BYTES) optional_padding: void;

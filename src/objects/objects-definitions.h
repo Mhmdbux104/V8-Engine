@@ -183,7 +183,9 @@ namespace internal {
   V(_, TUPLE2_TYPE, Tuple2, tuple2)                                            \
   IF_WASM(V, _, WASM_EXCEPTION_TAG_TYPE, WasmExceptionTag, wasm_exception_tag) \
   IF_WASM(V, _, WASM_INDIRECT_FUNCTION_TABLE_TYPE, WasmIndirectFunctionTable,  \
-          wasm_indirect_function_table)
+          wasm_indirect_function_table)                                        \
+  IF_WASM_DRUMBRAKE(V, _, WASM_INTERPRETER_OBJECT_TYPE, WasmInterpreterObject, \
+                    wasm_intepreter_object)
 
 // Adapts one STRUCT_LIST_GENERATOR entry to the STRUCT_LIST entry
 #define STRUCT_LIST_ADAPTER(V, NAME, Name, name) V(NAME, Name, name)

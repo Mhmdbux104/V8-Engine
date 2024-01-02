@@ -27,6 +27,11 @@
 #include "src/wasm/wasm-subtyping.h"
 #include "src/wasm/wasm-value.h"
 
+#if DRUMBRAKE
+#include "src/wasm/interpreter/wasm-interpreter-inl.h"
+#include "src/wasm/interpreter/wasm-interpreter-runtime.h"
+#endif  // DRUMBRAKE
+
 // Needs to be last so macros do not get undefined.
 #include "src/objects/object-macros.h"
 
@@ -248,6 +253,13 @@ int WasmTableObject::Grow(Isolate* isolate, Handle<WasmTableObject> table,
     DCHECK_EQ(old_size, instance->indirect_function_table(table_index)->size());
     WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
         instance, table_index, new_size);
+
+#if DRUMBRAKE
+    if (v8_flags.wasm_jitless && instance->has_interpreter_object()) {
+      wasm::WasmInterpreterRuntime::UpdateIndirectCallTable(isolate, instance,
+                                                            table_index);
+    }
+#endif  // DRUMBRAKE
   }
 
   for (uint32_t entry = old_size; entry < new_size; ++entry) {
@@ -293,7 +305,12 @@ void WasmTableObject::SetFunctionTableEntry(Isolate* isolate,
     int func_index = exported_function->function_index();
     auto* wasm_function = &target_instance->module()->functions[func_index];
     UpdateDispatchTables(isolate, table, entry_index, wasm_function,
-                         target_instance);
+                         target_instance
+#if DRUMBRAKE
+                         ,
+                         func_index
+#endif  // DRUMBRAKE
+    );
   } else if (WasmJSFunction::IsWasmJSFunction(*external)) {
     UpdateDispatchTables(isolate, table, entry_index,
                          Handle<WasmJSFunction>::cast(external));
@@ -434,8 +451,12 @@ void WasmTableObject::Fill(Isolate* isolate, Handle<WasmTableObject> table,
 // static
 void WasmTableObject::UpdateDispatchTables(
     Isolate* isolate, Handle<WasmTableObject> table, int entry_index,
-    const wasm::WasmFunction* func,
-    Handle<WasmInstanceObject> target_instance) {
+    const wasm::WasmFunction* func, Handle<WasmInstanceObject> target_instance
+#if DRUMBRAKE
+    ,
+    int target_func_index
+#endif  // DRUMBRAKE
+) {
   // We simply need to update the IFTs for each instance that imports
   // this table.
   Handle<FixedArray> dispatch_tables =
@@ -452,6 +473,14 @@ void WasmTableObject::UpdateDispatchTables(
           // For wasm functions, just pass the target instance.
           : target_instance;
   Address call_target = target_instance->GetCallTarget(func->func_index);
+
+#if DRUMBRAKE
+  if (target_func_index <
+      static_cast<int>(target_instance->module()->num_imported_functions)) {
+    target_func_index =
+        target_instance->imported_function_indexes()->get(target_func_index);
+  }
+#endif  // DRUMBRAKE
 
   int original_sig_id = func->sig_index;
 
@@ -483,7 +512,16 @@ void WasmTableObject::UpdateDispatchTables(
       }
       call_ref = new_ref;
     }
+#if !DRUMBRAKE
     ift->Set(entry_index, sig_id, call_target, *call_ref);
+#else   // !DRUMBRAKE
+    ift->Set(entry_index, sig_id, call_target, *call_ref, target_func_index);
+    if (v8_flags.wasm_jitless && instance->has_interpreter_object()) {
+      Handle<WasmInstanceObject> instance_handle(*instance, isolate);
+      wasm::WasmInterpreterRuntime::UpdateIndirectCallTable(
+          isolate, instance_handle, table_index);
+    }
+#endif  // DRUMBRAKE
   }
 }
 
@@ -559,7 +597,12 @@ void WasmTableObject::UpdateDispatchTables(
               capi_function->shared()
                   ->wasm_capi_function_data()
                   ->internal()
-                  ->ref());
+                  ->ref()
+#if DRUMBRAKE
+                  ,
+              WasmIndirectFunctionTable::kInvalidFunctionIndex
+#endif  // DRUMBRAKE
+        );
   }
 }
 
@@ -640,6 +683,9 @@ Handle<WasmIndirectFunctionTable> WasmIndirectFunctionTable::New(
   auto refs = isolate->factory()->NewFixedArray(static_cast<int>(size));
   auto sig_ids = FixedUInt32Array::New(isolate, size);
   auto targets = ExternalPointerArray::New(isolate, size);
+#if DRUMBRAKE
+  auto function_indexes = FixedUInt32Array::New(isolate, size);
+#endif  // DRUMBRAKE
   auto table = Handle<WasmIndirectFunctionTable>::cast(
       isolate->factory()->NewStruct(WASM_INDIRECT_FUNCTION_TABLE_TYPE));
 
@@ -650,6 +696,9 @@ Handle<WasmIndirectFunctionTable> WasmIndirectFunctionTable::New(
   table->set_refs(*refs);
   table->set_sig_ids(*sig_ids);
   table->set_targets(*targets);
+#if DRUMBRAKE
+  table->set_function_indexes(*function_indexes);
+#endif  // DRUMBRAKE
   for (uint32_t i = 0; i < size; ++i) {
     table->Clear(i);
   }
@@ -658,11 +707,19 @@ Handle<WasmIndirectFunctionTable> WasmIndirectFunctionTable::New(
 }
 
 void WasmIndirectFunctionTable::Set(uint32_t index, int sig_id,
-                                    Address call_target, Tagged<Object> ref) {
+                                    Address call_target, Tagged<Object> ref
+#if DRUMBRAKE
+                                    ,
+                                    uint32_t function_index
+#endif  // DRUMBRAKE
+) {
   Isolate* isolate = GetIsolateFromWritableObject(*this);
   sig_ids()->set(index, sig_id);
   targets()->set<kWasmIndirectFunctionTargetTag>(index, isolate, call_target);
   refs()->set(index, ref);
+#if DRUMBRAKE
+  function_indexes()->set(index, function_index);
+#endif  // DRUMBRAKE
 }
 
 void WasmIndirectFunctionTable::Clear(uint32_t index) {
@@ -670,6 +727,9 @@ void WasmIndirectFunctionTable::Clear(uint32_t index) {
   sig_ids()->set(index, -1);
   targets()->clear(index);
   refs()->set(index, ReadOnlyRoots(isolate).undefined_value());
+#if DRUMBRAKE
+  function_indexes()->set(index, kInvalidFunctionIndex);
+#endif  // DRUMBRAKE
 }
 
 void WasmIndirectFunctionTable::Resize(Isolate* isolate,
@@ -685,6 +745,10 @@ void WasmIndirectFunctionTable::Resize(Isolate* isolate,
   Handle<FixedArray> old_refs(table->refs(), isolate);
   Handle<FixedUInt32Array> old_sig_ids(table->sig_ids(), isolate);
   Handle<ExternalPointerArray> old_targets(table->targets(), isolate);
+#if DRUMBRAKE
+  Handle<FixedUInt32Array> old_function_indexes(table->function_indexes(),
+                                                isolate);
+#endif  // DRUMBRAKE
 
   // Since we might have overallocated, {old_capacity} might be different than
   // {old_size}.
@@ -704,6 +768,14 @@ void WasmIndirectFunctionTable::Resize(Isolate* isolate,
           ->CopyExternalPointerArrayAndGrow<kWasmIndirectFunctionTargetTag>(
               old_targets, static_cast<int>(new_capacity - old_capacity));
   table->set_targets(*new_targets);
+
+#if DRUMBRAKE
+  Handle<FixedUInt32Array> new_function_indexes =
+      FixedUInt32Array::New(isolate, new_capacity);
+  MemCopy(new_function_indexes->begin(), old_function_indexes->begin(),
+          old_capacity * kUInt32Size);
+  table->set_function_indexes(*new_function_indexes);
+#endif  // DRUMBRAKE
 
   Handle<FixedArray> new_refs = isolate->factory()->CopyFixedArrayAndGrow(
       old_refs, static_cast<int>(new_capacity - old_capacity));
@@ -737,6 +809,15 @@ void SetInstanceMemory(Tagged<WasmInstanceObject> instance,
   instance->SetRawMemory(memory_index,
                          reinterpret_cast<uint8_t*>(buffer->backing_store()),
                          buffer->byte_length());
+
+#if DRUMBRAKE
+  if (v8_flags.wasm_jitless && instance->has_interpreter_object()) {
+    AllowHeapAllocation allow_heap;
+    HandleScope scope(instance->GetIsolate());
+    wasm::WasmInterpreterRuntime::UpdateMemoryAddress(
+        handle(instance, instance->GetIsolate()));
+  }
+#endif  // DRUMBRAKE
 }
 
 }  // namespace
@@ -1036,10 +1117,17 @@ FunctionTargetAndRef::FunctionTargetAndRef(
     ImportedFunctionEntry entry(target_instance, target_func_index);
     ref_ = handle(entry.object_ref(), isolate);
     call_target_ = entry.target();
+#if DRUMBRAKE
+    target_func_index_ =
+        target_instance->imported_function_indexes()->get(target_func_index);
+#endif  // DRUMBRAKE
   } else {
     // The function in the target instance was not imported.
     ref_ = target_instance;
     call_target_ = target_instance->GetCallTarget(target_func_index);
+#if DRUMBRAKE
+    target_func_index_ = target_func_index;
+#endif  // DRUMBRAKE
   }
 }
 
@@ -1060,6 +1148,10 @@ void ImportedFunctionEntry::SetWasmToJs(Isolate* isolate,
   WasmApiFunctionRef::SetImportIndexAsCallOrigin(ref, index_);
   instance_->imported_function_refs()->set(index_, *ref);
   instance_->imported_function_targets()->set(index_, wrapper);
+
+#if DRUMBRAKE
+  instance_->imported_function_indexes()->set(index_, -1);
+#endif  // DRUMBRAKE
 }
 
 void ImportedFunctionEntry::SetWasmToJs(
@@ -1069,9 +1161,18 @@ void ImportedFunctionEntry::SetWasmToJs(
   TRACE_IFT("Import callable 0x%" PRIxPTR "[%d] = {callable=0x%" PRIxPTR
             ", target=%p}\n",
             instance_->ptr(), index_, callable->ptr(),
-            wasm_to_js_wrapper->instructions().begin());
+#if DRUMBRAKE
+            wasm_to_js_wrapper ? nullptr :
+#endif  // DRUMBRAKE
+                               wasm_to_js_wrapper->instructions().begin());
+#if !DRUMBRAKE
   DCHECK(wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToJsWrapper ||
          wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToCapiWrapper);
+#else   // !DRUMBRAKE
+  DCHECK(v8_flags.wasm_jitless ||
+         wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToJsWrapper ||
+         wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToCapiWrapper);
+#endif  // !DRUMBRAKE
   Handle<WasmApiFunctionRef> ref = isolate->factory()->NewWasmApiFunctionRef(
       callable, suspend, instance_,
       wasm::SerializedSignatureHelper::SerializeSignature(isolate, sig));
@@ -1080,16 +1181,33 @@ void ImportedFunctionEntry::SetWasmToJs(
   ref->set_call_origin(Smi::FromInt(WasmApiFunctionRef::kInvalidCallOrigin));
   instance_->imported_function_refs()->set(index_, *ref);
   instance_->imported_function_targets()->set(
-      index_, wasm_to_js_wrapper->instruction_start());
+      index_,
+#if DRUMBRAKE
+      v8_flags.wasm_jitless ? Address() :
+#endif  // DRUMBRAKE
+                            wasm_to_js_wrapper->instruction_start());
+
+#if DRUMBRAKE
+  instance_->imported_function_indexes()->set(index_, -1);
+#endif  // DRUMBRAKE
 }
 
 void ImportedFunctionEntry::SetWasmToWasm(Tagged<WasmInstanceObject> instance,
-                                          Address call_target) {
+                                          Address call_target
+#if DRUMBRAKE
+                                          ,
+                                          int exported_function_index
+#endif  // DRUMBRAKE
+) {
   TRACE_IFT("Import Wasm 0x%" PRIxPTR "[%d] = {instance=0x%" PRIxPTR
             ", target=0x%" PRIxPTR "}\n",
             instance_->ptr(), index_, instance.ptr(), call_target);
   instance_->imported_function_refs()->set(index_, instance);
   instance_->imported_function_targets()->set(index_, call_target);
+
+#if DRUMBRAKE
+  instance_->imported_function_indexes()->set(index_, exported_function_index);
+#endif  // DRUMBRAKE
 }
 
 // Returns an empty Tagged<Object>() if no callable is available, a JSReceiver
@@ -1116,10 +1234,17 @@ void ImportedFunctionEntry::set_target(Address new_target) {
   instance_->imported_function_targets()->set(index_, new_target);
 }
 
+#if DRUMBRAKE
+int ImportedFunctionEntry::function_index_in_called_module() {
+  return instance_->imported_function_indexes()->get(index_);
+}
+#endif  // DRUMBRAKE
+
 // static
-constexpr std::array<uint16_t, 24> WasmInstanceObject::kTaggedFieldOffsets;
+constexpr std::array<uint16_t, 27> WasmInstanceObject::kTaggedFieldOffsets;
+
 // static
-constexpr std::array<const char*, 24> WasmInstanceObject::kTaggedFieldNames;
+constexpr std::array<const char*, 27> WasmInstanceObject::kTaggedFieldNames;
 
 // static
 bool WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
@@ -1159,6 +1284,27 @@ const WasmModule* WasmInstanceObject::module() {
   return module_object()->module();
 }
 
+#if DRUMBRAKE
+Handle<WasmInterpreterObject> WasmInstanceObject::GetOrCreateInterpreterObject(
+    Handle<WasmInstanceObject> instance) {
+  DCHECK(v8_flags.wasm_jitless);
+  if (instance->has_interpreter_object()) {
+    return handle(instance->interpreter_object(), instance->GetIsolate());
+  }
+  Handle<WasmInterpreterObject> new_interpreter =
+      WasmInterpreterObject::New(instance);
+  DCHECK(instance->has_interpreter_object());
+  return new_interpreter;
+}
+
+Handle<WasmInterpreterObject> WasmInstanceObject::GetInterpreterObject(
+    Handle<WasmInstanceObject> instance) {
+  DCHECK(v8_flags.wasm_jitless);
+  CHECK(instance->has_interpreter_object());
+  return handle(instance->interpreter_object(), instance->GetIsolate());
+}
+#endif  // DRUMBRAKE
+
 Handle<WasmInstanceObject> WasmInstanceObject::New(
     Isolate* isolate, Handle<WasmModuleObject> module_object) {
   // Do first allocate all objects that will be stored in instance fields,
@@ -1190,6 +1336,11 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
       FixedAddressArray::New(isolate, num_data_segments);
   Handle<FixedUInt32Array> data_segment_sizes =
       FixedUInt32Array::New(isolate, num_data_segments);
+
+#if DRUMBRAKE
+  Handle<FixedInt32Array> imported_function_indexes =
+      FixedInt32Array::New(isolate, num_imported_functions);
+#endif  // DRUMBRAKE
 
   static_assert(wasm::kV8MaxWasmMemories < kMaxInt / 2);
   int num_memories = static_cast<int>(module->memories.size());
@@ -1244,6 +1395,11 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
         FixedUInt32Array::cast(empty_byte_array));
     instance->set_indirect_function_table_targets(
         ExternalPointerArray::cast(empty_external_pointer_array));
+#if DRUMBRAKE
+    instance->set_indirect_function_table_function_indexes(
+        FixedUInt32Array::cast(empty_byte_array));
+    instance->set_imported_function_indexes(*imported_function_indexes);
+#endif  // DRUMBRAKE
     instance->set_native_context(*isolate->native_context());
     instance->set_module_object(*module_object);
     instance->set_jump_table_start(
@@ -1315,8 +1471,15 @@ Address WasmInstanceObject::GetCallTarget(uint32_t func_index) {
   if (func_index < native_module->num_imported_functions()) {
     return imported_function_targets()->get(func_index);
   }
+#if !DRUMBRAKE
   return jump_table_start() +
          JumpTableOffset(native_module->module(), func_index);
+#else   // !DRUMBRAKE
+  return v8_flags.wasm_jitless
+             ? 0
+             : jump_table_start() +
+                   JumpTableOffset(native_module->module(), func_index);
+#endif  // !DRUMBRAKE
 }
 
 void WasmInstanceObject::SetIndirectFunctionTableShortcuts(Isolate* isolate) {
@@ -1328,6 +1491,9 @@ void WasmInstanceObject::SetIndirectFunctionTableShortcuts(Isolate* isolate) {
     set_indirect_function_table_refs(table0->refs());
     set_indirect_function_table_sig_ids(table0->sig_ids());
     set_indirect_function_table_targets(table0->targets());
+#if DRUMBRAKE
+    set_indirect_function_table_function_indexes(table0->function_indexes());
+#endif  // DRUMBRAKE
   }
 }
 
@@ -1510,6 +1676,11 @@ Handle<JSFunction> WasmInternalFunction::GetOrCreateExternal(
   if (entry.IsStrongOrWeak() && IsCodeWrapper(entry.GetHeapObject())) {
     wrapper_code = handle(
         CodeWrapper::cast(entry.GetHeapObject())->code(isolate), isolate);
+#if DRUMBRAKE
+  } else if (v8_flags.wasm_jitless) {
+    wrapper_code = isolate->builtins()->code_handle(
+        Builtin::kGenericJSToWasmInterpreterWrapper);
+#endif  // DRUMBRAKE
   } else if (!function.imported &&
              CanUseGenericJsToWasmWrapper(module, function.sig)) {
     wrapper_code = isolate->builtins()->code_handle(Builtin::kJSToWasmWrapper);
@@ -1674,14 +1845,24 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
     WasmApiFunctionRef::SetIndexInTableAsCallOrigin(ref, entry_index);
     WasmIndirectFunctionTable::cast(
         instance->indirect_function_tables()->get(table_index))
-        ->Set(entry_index, canonical_sig_index, call_target, *ref);
+        ->Set(entry_index, canonical_sig_index, call_target, *ref
+#if DRUMBRAKE
+              ,
+              WasmIndirectFunctionTable::kInvalidFunctionIndex
+#endif  // DRUMBRAKE
+        );
     return;
   }
   // We pass the instance as ref-parameter as a dummy value. It will never be
   // used because `call_target` == nullptr.
   WasmIndirectFunctionTable::cast(
       instance->indirect_function_tables()->get(table_index))
-      ->Set(entry_index, canonical_sig_index, kNullAddress, *instance);
+      ->Set(entry_index, canonical_sig_index, kNullAddress, *instance
+#if DRUMBRAKE
+            ,
+            WasmIndirectFunctionTable::kInvalidFunctionIndex
+#endif  // DRUMBRAKE
+      );
 }
 
 uint8_t* WasmInstanceObject::GetGlobalStorage(const wasm::WasmGlobal& global) {
@@ -2068,6 +2249,9 @@ bool WasmExportedFunction::IsWasmExportedFunction(Tagged<Object> object) {
   Tagged<JSFunction> js_function = JSFunction::cast(object);
   Tagged<Code> code = js_function->code(GetIsolateForSandbox(js_function));
   if (CodeKind::JS_TO_WASM_FUNCTION != code->kind() &&
+#if DRUMBRAKE
+      code->builtin_id() != Builtin::kGenericJSToWasmInterpreterWrapper &&
+#endif  // DRUMBRAKE
       code->builtin_id() != Builtin::kJSToWasmWrapper &&
       code->builtin_id() != Builtin::kWasmReturnPromiseOnSuspend) {
     return false;
@@ -2130,6 +2314,10 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
       CodeKind::JS_TO_WASM_FUNCTION == export_wrapper->kind() ||
       (export_wrapper->is_builtin() &&
        (export_wrapper->builtin_id() == Builtin::kJSToWasmWrapper ||
+#if DRUMBRAKE
+        export_wrapper->builtin_id() ==
+            Builtin::kGenericJSToWasmInterpreterWrapper ||
+#endif  // DRUMBRAKE
         export_wrapper->builtin_id() == Builtin::kWasmReturnPromiseOnSuspend)));
   Factory* factory = isolate->factory();
   const wasm::FunctionSig* sig = instance->module()->functions[func_index].sig;
@@ -2145,6 +2333,20 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
       factory->NewWasmExportedFunctionData(
           export_wrapper, instance, internal, func_index, sig,
           canonical_type_index, v8_flags.wasm_wrapper_tiering_budget, promise);
+
+#if DRUMBRAKE
+  if (v8_flags.wasm_jitless) {
+    uint32_t aligned_size =
+        wasm::WasmBytecode::JSToWasmWrapperPackedArraySize(sig);
+    bool hasRefArgs = wasm::WasmBytecode::RefArgsCount(sig) > 0;
+    bool hasRefRets = wasm::WasmBytecode::RefRetsCount(sig) > 0;
+    function_data->set_packed_args_size(
+        wasm::WasmInterpreterRuntime::PackedArgsSizeField::encode(
+            aligned_size) |
+        wasm::WasmInterpreterRuntime::HasRefArgsField::encode(hasRefArgs) |
+        wasm::WasmInterpreterRuntime::HasRefRetsField::encode(hasRefRets));
+  }
+#endif  // DRUMBRAKE
 
   MaybeHandle<String> maybe_name;
   bool is_asm_js_module = instance->module_object()->is_asm_js();
@@ -2321,15 +2523,24 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
       }
       // TODO(wasm): Think about caching and sharing the wasm-to-JS wrappers per
       // signature instead of compiling a new one for every instantiation.
-      if (UseGenericWasmToJSWrapper(kind, sig, suspend)) {
-        wasm_to_js_wrapper_code = handle(
-            isolate->builtins()->code(Builtin::kWasmToJsWrapperAsm), isolate);
+#if DRUMBRAKE
+      if (v8_flags.wasm_jitless) {
+        wasm_to_js_wrapper_code = isolate->builtins()->code_handle(
+            Builtin::kGenericWasmToJSInterpreterWrapper);
       } else {
-        wasm_to_js_wrapper_code =
-            compiler::CompileWasmToJSWrapper(isolate, sig, kind, expected_arity,
-                                             suspend)
-                .ToHandleChecked();
+#endif  // DRUMBRAKE
+        if (UseGenericWasmToJSWrapper(kind, sig, suspend)) {
+          wasm_to_js_wrapper_code = handle(
+              isolate->builtins()->code(Builtin::kWasmToJsWrapperAsm), isolate);
+        } else {
+          wasm_to_js_wrapper_code =
+              compiler::CompileWasmToJSWrapper(isolate, sig, kind,
+                                               expected_arity, suspend)
+                  .ToHandleChecked();
+        }
+#if DRUMBRAKE
       }
+#endif  // DRUMBRAKE
     }
     function_data->internal()->set_code(*wasm_to_js_wrapper_code);
   }

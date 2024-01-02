@@ -64,6 +64,9 @@ struct WasmCompilationResult {
   enum Kind : int8_t {
     kFunction,
     kWasmToJsWrapper,
+#if DRUMBRAKE
+    kInterpreterEntry,
+#endif  // DRUMBRAKE
   };
 
   bool succeeded() const { return code_desc.buffer != nullptr; }

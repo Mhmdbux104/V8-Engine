@@ -2355,6 +2355,9 @@ void WasmInstanceObject::WasmInstanceObjectPrint(std::ostream& os) {
   PRINT_OPTIONAL_WASM_INSTANCE_FIELD(untagged_globals_buffer, Brief);
   PRINT_OPTIONAL_WASM_INSTANCE_FIELD(tagged_globals_buffer, Brief);
   PRINT_OPTIONAL_WASM_INSTANCE_FIELD(imported_mutable_globals_buffers, Brief);
+#if DRUMBRAKE
+  PRINT_OPTIONAL_WASM_INSTANCE_FIELD(interpreter_object, Brief);
+#endif  // DRUMBRAKE
   PRINT_OPTIONAL_WASM_INSTANCE_FIELD(tables, Brief);
   PRINT_OPTIONAL_WASM_INSTANCE_FIELD(indirect_function_tables, Brief);
   PRINT_WASM_INSTANCE_FIELD(imported_function_refs, Brief);
@@ -2371,11 +2374,17 @@ void WasmInstanceObject::WasmInstanceObjectPrint(std::ostream& os) {
   PRINT_WASM_INSTANCE_FIELD(old_allocation_limit_address, to_void_ptr);
   PRINT_WASM_INSTANCE_FIELD(old_allocation_top_address, to_void_ptr);
   PRINT_WASM_INSTANCE_FIELD(imported_function_targets, Brief);
+#if DRUMBRAKE
+  PRINT_WASM_INSTANCE_FIELD(imported_function_indexes, Brief);
+#endif  // DRUMBRAKE
   PRINT_WASM_INSTANCE_FIELD(globals_start, to_void_ptr);
   PRINT_WASM_INSTANCE_FIELD(imported_mutable_globals, Brief);
   PRINT_WASM_INSTANCE_FIELD(indirect_function_table_size, +);
   PRINT_WASM_INSTANCE_FIELD(indirect_function_table_sig_ids, Brief);
   PRINT_WASM_INSTANCE_FIELD(indirect_function_table_targets, Brief);
+#if DRUMBRAKE
+  PRINT_WASM_INSTANCE_FIELD(indirect_function_table_function_indexes, Brief);
+#endif  // DRUMBRAKE
   PRINT_WASM_INSTANCE_FIELD(isorecursive_canonical_types,
                             reinterpret_cast<const uint32_t*>);
   PRINT_WASM_INSTANCE_FIELD(jump_table_start, to_void_ptr);
@@ -2409,6 +2418,9 @@ void WasmExportedFunctionData::WasmExportedFunctionDataPrint(std::ostream& os) {
   os << "\n - function_index: " << function_index();
   os << "\n - signature: " << reinterpret_cast<void*>(sig(isolate));
   os << "\n - wrapper_budget: " << wrapper_budget();
+#if DRUMBRAKE
+  os << "\n - packed_args_size: " << packed_args_size();
+#endif  // DRUMBRAKE
   os << "\n";
 }
 
@@ -2488,6 +2500,9 @@ void WasmIndirectFunctionTable::WasmIndirectFunctionTablePrint(
   os << "\n - size: " << size();
   os << "\n - sig_ids: " << Brief(sig_ids());
   os << "\n - targets: " << Brief(targets());
+#if DRUMBRAKE
+  os << "\n - function_indexes: " << Brief(function_indexes());
+#endif  // DRUMBRAKE
   os << "\n - refs: " << Brief(refs());
   os << "\n";
 }
