@@ -1049,10 +1049,22 @@ inline uint16_t ExtractPrefixedOpcodeBytes(WasmOpcode opcode) {
 #define COMPILE_STRATEGY_LAZY (0x01)
 #define COMPILE_STRATEGY_EAGER (0x02)
 #define BASELINE_TIER_DEFAULT (0x00 << 2)
+#ifdef DRUMBRAKE
+#define BASELINE_TIER_INTERPRETER (0x01 << 2)
+#define BASELINE_TIER_BASELINE (0x02 << 2)
+#define BASELINE_TIER_OPTIMIZED (0x03 << 2)
+#else
 #define BASELINE_TIER_BASELINE (0x01 << 2)
 #define BASELINE_TIER_OPTIMIZED (0x02 << 2)
+#endif  // DRUMBRAKE
 #define TOP_TIER_DEFAULT (0x00 << 4)
+#ifdef DRUMBRAKE
+#define TOP_TIER_INTERPRETER (0x01 << 4)
+#define TOP_TIER_BASELINE (0x02 << 4)
+#define TOP_TIER_OPTIMIZED (0x03 << 4)
+#else
 #define TOP_TIER_BASELINE (0x01 << 4)
 #define TOP_TIER_OPTIMIZED (0x02 << 4)
+#endif  // DRUMBRAKE
 
 #endif  // V8_WASM_MACRO_GEN_H_

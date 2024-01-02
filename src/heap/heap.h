@@ -693,6 +693,10 @@ class Heap final {
   V8_EXPORT_PRIVATE void EnsureWasmCanonicalRttsSize(int length);
 #endif
 
+#if DRUMBRAKE
+  V8_EXPORT_PRIVATE void EdgeClearJsToWasmWrappersForTesting();
+#endif  // DRUMBRAKE
+
   // ===========================================================================
   // Initialization. ===========================================================
   // ===========================================================================

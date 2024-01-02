@@ -55,6 +55,10 @@ class WasmInstanceObject;
 class WasmJSFunction;
 class WasmModuleObject;
 
+#if DRUMBRAKE
+class WasmInterpreterObject;
+#endif  // DRUMBRAKE
+
 enum class SharedFlag : uint8_t;
 
 template <class CppType>
@@ -73,9 +77,17 @@ class V8_EXPORT_PRIVATE FunctionTargetAndRef {
   Handle<Object> ref() { return ref_; }
   Address call_target() { return call_target_; }
 
+#if DRUMBRAKE
+  int target_func_index() { return target_func_index_; }
+#endif  // DRUMBRAKE
+
  private:
   Handle<Object> ref_;
   Address call_target_;
+
+#if DRUMBRAKE
+  int target_func_index_;
+#endif  // DRUMBRAKE
 };
 
 namespace wasm {
@@ -109,13 +121,22 @@ class ImportedFunctionEntry {
 
   // Initialize this entry as a Wasm to Wasm call.
   void SetWasmToWasm(Tagged<WasmInstanceObject> target_instance,
-                     Address call_target);
+                     Address call_target
+#if DRUMBRAKE
+                     ,
+                     int exported_function_index
+#endif  // DRUMBRAKE
+  );
 
   Tagged<JSReceiver> callable();
   Tagged<Object> maybe_callable();
   Tagged<Object> object_ref();
   Address target();
   void set_target(Address new_target);
+
+#if DRUMBRAKE
+  int function_index_in_called_module();
+#endif  // DRUMBRAKE
 
  private:
   Handle<WasmInstanceObject> const instance_;
@@ -223,7 +244,12 @@ class WasmTableObject
                                    Handle<WasmTableObject> table,
                                    int entry_index,
                                    const wasm::WasmFunction* func,
-                                   Handle<WasmInstanceObject> target_instance);
+                                   Handle<WasmInstanceObject> target_instance
+#if DRUMBRAKE
+                                   ,
+                                   int target_func_index
+#endif  // DRUMBRAKE
+  );
   static void UpdateDispatchTables(Isolate* isolate,
                                    Handle<WasmTableObject> table,
                                    int entry_index,
@@ -347,6 +373,9 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
   DECL_ACCESSORS(exports_object, Tagged<JSObject>)
   DECL_ACCESSORS(native_context, Tagged<Context>)
   DECL_ACCESSORS(memory_objects, Tagged<FixedArray>)
+#if DRUMBRAKE
+  DECL_OPTIONAL_ACCESSORS(interpreter_object, Tagged<WasmInterpreterObject>)
+#endif  // DRUMBRAKE
   DECL_OPTIONAL_ACCESSORS(untagged_globals_buffer, Tagged<JSArrayBuffer>)
   DECL_OPTIONAL_ACCESSORS(tagged_globals_buffer, Tagged<FixedArray>)
   DECL_OPTIONAL_ACCESSORS(imported_mutable_globals_buffers, Tagged<FixedArray>)
@@ -355,6 +384,12 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
   DECL_ACCESSORS(imported_function_refs, Tagged<FixedArray>)
   DECL_ACCESSORS(imported_mutable_globals, Tagged<FixedAddressArray>)
   DECL_ACCESSORS(imported_function_targets, Tagged<FixedAddressArray>)
+#if DRUMBRAKE
+  // Points to an array that contains the function index for each imported Wasm
+  // function. This is required to call imported functions from the Wasm
+  // interpreter.
+  DECL_ACCESSORS(imported_function_indexes, Tagged<FixedInt32Array>)
+#endif  // DRUMBRAKE
   DECL_OPTIONAL_ACCESSORS(indirect_function_table_refs, Tagged<FixedArray>)
   DECL_ACCESSORS(indirect_function_table_sig_ids, Tagged<FixedUInt32Array>)
   DECL_ACCESSORS(indirect_function_table_targets, Tagged<ExternalPointerArray>)
@@ -372,6 +407,14 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
   DECL_PRIMITIVE_ACCESSORS(isorecursive_canonical_types, const uint32_t*)
   DECL_SANDBOXED_POINTER_ACCESSORS(globals_start, uint8_t*)
   DECL_PRIMITIVE_ACCESSORS(indirect_function_table_size, uint32_t)
+#if DRUMBRAKE
+  // If the Wasm instance contains multiple WasmIndirectFunctionTables, we store
+  // here a copy of the first WasmIndirectFunctionTable's function_indexes
+  // pointer, which contains the function index of each entry in the table,
+  // required to make indirect calls from the Wasm interpreter.
+  DECL_ACCESSORS(indirect_function_table_function_indexes,
+                 Tagged<FixedUInt32Array>)
+#endif  // DRUMBRAKE
   DECL_PRIMITIVE_ACCESSORS(jump_table_start, Address)
   DECL_PRIMITIVE_ACCESSORS(hook_on_function_call_address, Address)
   DECL_PRIMITIVE_ACCESSORS(tiering_budget_array, uint32_t*)
@@ -401,8 +444,10 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
   V(kIndirectFunctionTableRefsOffset, kTaggedSize)                        \
   V(kIndirectFunctionTableSigIdsOffset, kTaggedSize)                      \
   V(kIndirectFunctionTableTargetsOffset, kTaggedSize)                     \
+  V(kIndirectFunctionTableFunctionIndexesOffset, kTaggedSize)             \
   V(kImportedMutableGlobalsOffset, kTaggedSize)                           \
   V(kImportedFunctionTargetsOffset, kTaggedSize)                          \
+  V(kImportedFunctionIndexesOffset, kTaggedSize)                          \
   V(kIndirectFunctionTableSizeOffset, kUInt32Size)                        \
   /* Optional padding to align system pointer size fields */              \
   V(kOptionalPaddingOffset, POINTER_SIZE_PADDING(kOptionalPaddingOffset)) \
@@ -431,6 +476,7 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
   V(kUntaggedGlobalsBufferOffset, kTaggedSize)                            \
   V(kTaggedGlobalsBufferOffset, kTaggedSize)                              \
   V(kImportedMutableGlobalsBuffersOffset, kTaggedSize)                    \
+  V(kInterpreterObjectOffset, kTaggedSize)                                \
   V(kTablesOffset, kTaggedSize)                                           \
   V(kIndirectFunctionTablesOffset, kTaggedSize)                           \
   V(kTagsTableOffset, kTaggedSize)                                        \
@@ -464,6 +510,8 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
   V(kIndirectFunctionTableRefsOffset, "indirect_function_table_refs")         \
   V(kIndirectFunctionTableTargetsOffset, "indirect_function_table_targets")   \
   V(kIndirectFunctionTableSigIdsOffset, "indirect_function_table_sig_ids")    \
+  V(kIndirectFunctionTableFunctionIndexesOffset,                              \
+    "indirect_function_table_function_indexes")                               \
   V(kModuleObjectOffset, "module_object")                                     \
   V(kExportsObjectOffset, "exports_object")                                   \
   V(kNativeContextOffset, "native_context")                                   \
@@ -471,6 +519,7 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
   V(kUntaggedGlobalsBufferOffset, "untagged_globals_buffer")                  \
   V(kTaggedGlobalsBufferOffset, "tagged_globals_buffer")                      \
   V(kImportedMutableGlobalsBuffersOffset, "imported_mutable_globals_buffers") \
+  V(kInterpreterObjectOffset, "interpreter_object")                           \
   V(kTablesOffset, "tables")                                                  \
   V(kIndirectFunctionTablesOffset, "indirect_function_tables")                \
   V(kTagsTableOffset, "tags_table")                                           \
@@ -480,18 +529,19 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
   V(kWellKnownImportsOffset, "well_known_imports")                            \
   V(kImportedMutableGlobalsOffset, "imported_mutable_globals")                \
   V(kImportedFunctionTargetsOffset, "imported_function_targets")              \
+  V(kImportedFunctionIndexesOffset, "imported_function_indexes")              \
   V(kMemoryBasesAndSizesOffset, "memory_bases_and_sizes")                     \
   V(kDataSegmentStartsOffset, "data_segment_starts")                          \
   V(kDataSegmentSizesOffset, "data_segment_sizes")                            \
   V(kElementSegmentsOffset, "element_segments")
 
-  static constexpr std::array<uint16_t, 24> kTaggedFieldOffsets = {
+  static constexpr std::array<uint16_t, 27> kTaggedFieldOffsets = {
 #define WASM_INSTANCE_TAGGED_FIELD_OFFSET(offset, _) offset,
       WASM_TAGGED_INSTANCE_OBJECT_FIELDS(WASM_INSTANCE_TAGGED_FIELD_OFFSET)
 #undef WASM_INSTANCE_TAGGED_FIELD_OFFSET
   };
 
-  static constexpr std::array<const char*, 24> kTaggedFieldNames = {
+  static constexpr std::array<const char*, 27> kTaggedFieldNames = {
 #define WASM_INSTANCE_TAGGED_FIELD_NAME(_, name) name,
       WASM_TAGGED_INSTANCE_OBJECT_FIELDS(WASM_INSTANCE_TAGGED_FIELD_NAME)
 #undef WASM_INSTANCE_TAGGED_FIELD_NAME
@@ -507,6 +557,15 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
       uint32_t minimum_size);
 
   void SetRawMemory(int memory_index, uint8_t* mem_start, size_t mem_size);
+
+#if DRUMBRAKE
+  // Get the interpreter object associated with the given wasm object.
+  // If no interpreter object exists yet, it is created automatically.
+  static Handle<WasmInterpreterObject> GetOrCreateInterpreterObject(
+      Handle<WasmInstanceObject>);
+  static Handle<WasmInterpreterObject> GetInterpreterObject(
+      Handle<WasmInstanceObject>);
+#endif  // DRUMBRAKE
 
   static Handle<WasmInstanceObject> New(Isolate*, Handle<WasmModuleObject>);
 
@@ -730,6 +789,10 @@ class WasmIndirectFunctionTable
     : public TorqueGeneratedWasmIndirectFunctionTable<WasmIndirectFunctionTable,
                                                       Struct> {
  public:
+#if DRUMBRAKE
+  static const uint32_t kInvalidFunctionIndex = UINT_MAX;
+#endif  // DRUMBRAKE
+
   DECL_ACCESSORS(sig_ids, Tagged<FixedUInt32Array>)
   // When the sandbox is enabled, this array holds indices into the external
   // pointer table that contain the function entrypoint. Otherwise, this array
@@ -742,13 +805,21 @@ class WasmIndirectFunctionTable
   // guarantee that an attacker cannot for example modify the signature
   // associated with a target function.
   DECL_ACCESSORS(targets, Tagged<ExternalPointerArray>)
+#if DRUMBRAKE
+  DECL_ACCESSORS(function_indexes, Tagged<FixedUInt32Array>)
+#endif  // DRUMBRAKE
 
   V8_EXPORT_PRIVATE static Handle<WasmIndirectFunctionTable> New(
       Isolate* isolate, uint32_t size);
   static void Resize(Isolate* isolate, Handle<WasmIndirectFunctionTable> table,
                      uint32_t new_size);
+#if !DRUMBRAKE
   V8_EXPORT_PRIVATE void Set(uint32_t index, int sig_id, Address call_target,
                              Tagged<Object> ref);
+#else   // !DRUMBRAKE
+  V8_EXPORT_PRIVATE void Set(uint32_t index, int sig_id, Address call_target,
+                             Tagged<Object> ref, uint32_t function_index);
+#endif  // !DRUMBRAKE
   void Clear(uint32_t index);
 
   DECL_PRINTER(WasmIndirectFunctionTable)

@@ -1471,6 +1471,7 @@ class ModuleDecoderImpl : public Decoder {
       // Validate the hint_byte.
       // For the compilation strategy, all 2-bit values are valid. For the tier,
       // only 0x0, 0x1, and 0x2 are allowed.
+#if !DRUMBRAKE
       static_assert(
           static_cast<int>(WasmCompilationHintTier::kDefault) == 0 &&
               static_cast<int>(WasmCompilationHintTier::kBaseline) == 1 &&
@@ -1484,6 +1485,13 @@ class ModuleDecoderImpl : public Decoder {
                        hint_byte);
         break;
       }
+#else   // !DRUMBRAKE
+      static_assert(static_cast<int>(WasmCompilationHintTier::kDefault) == 0 &&
+                    static_cast<int>(WasmCompilationHintTier::kInterpreter) ==
+                        1 &&
+                    static_cast<int>(WasmCompilationHintTier::kBaseline) == 2 &&
+                    static_cast<int>(WasmCompilationHintTier::kOptimized) == 3);
+#endif  // !DRUMBRAKE
 
       // Decode compilation hint.
       WasmCompilationHint hint;

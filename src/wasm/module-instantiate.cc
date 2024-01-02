@@ -1488,6 +1488,13 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     isolate_->metrics_recorder()->DelayMainThreadEvent(wasm_module_instantiated,
                                                        context_id_);
   }
+
+#if DRUMBRAKE
+  v8::metrics::WasmModuleJitStatus jit_status;
+  jit_status.jitless = v8_flags.wasm_jitless;
+  isolate_->metrics_recorder()->DelayMainThreadEvent(jit_status, context_id_);
+#endif  // DRUMBRAKE
+
   return instance;
 }
 
@@ -1782,7 +1789,12 @@ bool InstanceBuilder::ProcessImportedFunction(
       // The import reference is the instance object itself.
       Address imported_target = imported_function->GetWasmCallTarget();
       ImportedFunctionEntry entry(instance, func_index);
-      entry.SetWasmToWasm(*imported_instance, imported_target);
+      entry.SetWasmToWasm(*imported_instance, imported_target
+#if DRUMBRAKE
+                          ,
+                          imported_function->function_index()
+#endif  // DRUMBRAKE
+      );
       break;
     }
     case ImportCallKind::kWasmToCapi: {
@@ -1853,9 +1865,16 @@ bool InstanceBuilder::ProcessImportedFunction(
               [module_->functions[func_index].sig_index];
       WasmCode* wasm_code = native_module->import_wrapper_cache()->Get(
           kind, canonical_type_index, expected_arity, resolved.suspend());
+#if !DRUMBRAKE
       DCHECK_NOT_NULL(wasm_code);
       ImportedFunctionEntry entry(instance, func_index);
       if (wasm_code->kind() == WasmCode::kWasmToJsWrapper) {
+#else   // !DRUMBRAKE
+      DCHECK(v8_flags.wasm_jitless || wasm_code != nullptr);
+      ImportedFunctionEntry entry(instance, func_index);
+      if (v8_flags.wasm_jitless ||
+          wasm_code->kind() == WasmCode::kWasmToJsWrapper) {
+#endif  // !DRUMBRAKE
         // Wasm to JS wrappers are treated specially in the import table.
         entry.SetWasmToJs(isolate_, js_receiver, wasm_code, resolved.suspend(),
                           expected_sig);
@@ -1863,7 +1882,11 @@ bool InstanceBuilder::ProcessImportedFunction(
         // Wasm math intrinsics are compiled as regular Wasm functions.
         DCHECK(kind >= ImportCallKind::kFirstMathIntrinsic &&
                kind <= ImportCallKind::kLastMathIntrinsic);
+#if !DRUMBRAKE
         entry.SetWasmToWasm(*instance, wasm_code->instruction_start());
+#else   // !DRUMBRAKE
+        entry.SetWasmToWasm(*instance, wasm_code->instruction_start(), -1);
+#endif  // !DRUMBRAKE
       }
       break;
     }
@@ -1923,8 +1946,14 @@ bool InstanceBuilder::InitializeImportedIndirectFunctionTable(
     uint32_t canonicalized_sig_index =
         target_module->isorecursive_canonical_type_ids[function.sig_index];
 
-    instance->indirect_function_table(table_index)
+    instance
+        ->indirect_function_table(table_index)
+#if !DRUMBRAKE
         ->Set(i, canonicalized_sig_index, entry.call_target(), *ref);
+#else   // !DRUMBRAKE
+        ->Set(i, canonicalized_sig_index, entry.call_target(), *ref,
+              entry.target_func_index());
+#endif  // !DRUMBRAKE
   }
   return true;
 }
@@ -2681,7 +2710,12 @@ V8_INLINE void SetFunctionTablePlaceholder(Isolate* isolate,
                                  *wasm_internal_function.ToHandleChecked());
   }
   WasmTableObject::UpdateDispatchTables(isolate, table_object, entry_index,
-                                        function, instance);
+                                        function, instance
+#if DRUMBRAKE
+                                        ,
+                                        func_index
+#endif  // DRUMBRAKE
+  );
 }
 
 V8_INLINE void SetFunctionTableNullEntry(Isolate* isolate,
