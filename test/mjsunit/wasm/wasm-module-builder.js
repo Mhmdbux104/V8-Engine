@@ -932,8 +932,11 @@ let kCompilationHintStrategyLazy = 0x01;
 let kCompilationHintStrategyEager = 0x02;
 let kCompilationHintStrategyLazyBaselineEagerTopTier = 0x03;
 let kCompilationHintTierDefault = 0x00;
-let kCompilationHintTierBaseline = 0x01;
-let kCompilationHintTierOptimized = 0x02;
+// !DRUMBRAKE
+//let kCompilationHintTierBaseline = 0x01;
+//let kCompilationHintTierOptimized = 0x02;
+let kCompilationHintTierBaseline = 0x02;
+let kCompilationHintTierOptimized = 0x03;
 
 let kTrapUnreachable = 0;
 let kTrapMemOutOfBounds = 1;

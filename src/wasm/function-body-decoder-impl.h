@@ -611,11 +611,19 @@ struct SelectTypeImmediate {
   }
 };
 
+#if DRUMBRAKE
+static constexpr uint32_t kInvalidSignatureIndex = 0xffffffff;
+#endif  // DRUMBRAKE
+
 struct BlockTypeImmediate {
   uint32_t length = 1;
   // After decoding, either {sig_index} is set XOR {sig} points to
   // {single_return_sig_storage}.
+#if !DRUMBRAKE
   uint32_t sig_index;
+#else
+  uint32_t sig_index = kInvalidSignatureIndex;
+#endif  // !DRUMBRAKE
   FunctionSig sig{0, 0, single_return_sig_storage};
   // Internal field, potentially pointed to by {sig}. Do not access directly.
   ValueType single_return_sig_storage[1];

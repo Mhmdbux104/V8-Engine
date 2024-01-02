@@ -36,6 +36,8 @@ extern runtime ThrowWasmStackOverflow(Context): JSAny;
 extern runtime WasmTraceMemory(Context, Smi): JSAny;
 extern runtime WasmTraceEnter(Context): JSAny;
 extern runtime WasmTraceExit(Context, Smi): JSAny;
+extern runtime WasmTraceBeginExecution(Context): JSAny;
+extern runtime WasmTraceEndExecution(Context): JSAny;
 extern runtime WasmI32AtomicWait(
     Context, WasmInstanceObject, Smi, Number, Number, BigInt): Smi;
 extern runtime WasmI64AtomicWait(
@@ -387,6 +389,14 @@ builtin WasmTraceEnter(): JSAny {
 
 builtin WasmTraceExit(info: Smi): JSAny {
   tail runtime::WasmTraceExit(LoadContextFromFrame(), info);
+}
+
+builtin WasmTraceBeginExecution(): JSAny {
+  tail runtime::WasmTraceBeginExecution(LoadContextFromFrame());
+}
+
+builtin WasmTraceEndExecution(): JSAny {
+  tail runtime::WasmTraceEndExecution(LoadContextFromFrame());
 }
 
 builtin WasmAllocateJSArray(implicit context: Context)(size: Smi): JSArray {

@@ -2257,6 +2257,14 @@ void Heap::EnsureWasmCanonicalRttsSize(int length) {
 }
 #endif
 
+#if DRUMBRAKE
+void Heap::EdgeClearJsToWasmWrappersForTesting() {
+  for (int i = 0; i < js_to_wasm_wrappers()->length(); i++) {
+    js_to_wasm_wrappers()->Set(i, HeapObjectReference::ClearedValue(isolate_));
+  }
+}
+#endif  // DRUMBRAKE
+
 void Heap::UpdateSurvivalStatistics(int start_new_space_size) {
   if (start_new_space_size == 0) return;
 
