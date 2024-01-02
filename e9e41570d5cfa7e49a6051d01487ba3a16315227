@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c9316a_aa0584e4",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure why running `git cl format` will add a space here, do you have any idea?",
+      "revId": "e9e41570d5cfa7e49a6051d01487ba3a16315227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -70,6 +70,24 @@
       "parentUuid": "9113511d_1196b913",
       "revId": "b26425fd1e0793954a67509f183875da41a30332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb03e67_4ee425fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Thanks for your comments and suggestion in our last call! I\u0027ve refactored the code and over-approximate the length so now the implementation become much simpler. \n\nOn affected CPU, this CL can bring obvious performance gain to JetStream2:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/174698e82e0000\nOverall Score: +1.3%\nhash-map.Average: +21%\nfloat-mm_c.Average: +14.9%\ncrypto-aes-SP.Average: +11.7%\noctane-zlib.Average: +10.8%\n...\n\nOn unaffected CPU, I think we can evaluate the performance impact by running the pinpoint bot with flag `intel-jcc-erratum-mitigation` off, and it seems that it has no harm to the performance:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/14de6337ce0000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/16ab0e79ce0000\n\nFor code size, I observed a +5~6% overall code size increase in JetStream2. It is ~2% more than not over-approximating the instruction length. Do you think the number is acceptable?",
+      "parentUuid": "e274f99e_d7e51278",
+      "revId": "b26425fd1e0793954a67509f183875da41a30332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

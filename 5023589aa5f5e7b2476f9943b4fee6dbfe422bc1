@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7acbd84_7605c2f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9b12649_088a786f",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47cb8c2a_476b6b8d",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2248faad_b42bf57a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47cb8c2a_476b6b8d",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e8feb1f_60a69ec2",
@@ -66,6 +102,24 @@
       "writtenOn": "2023-12-12T18:39:52Z",
       "side": 1,
       "message": "See comment below: If we pass the new scope into here, we could use `IsMacroFused()` directly, which makes this a bit more clear.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e92e5711_913083f8",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "I\u0027ve refactored the code and we don\u0027t need the scope anymore.",
+      "parentUuid": "2e8feb1f_60a69ec2",
       "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27a4067d_42bc554c",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "The fail is due to the jump optimization phase in x64. This optimization will try to replace the far jump by near jump. It is implemented by doing the code generation twice: the first run will record the far jumps that can be optimized, and the second run will replace these far jumps by near jumps.\n\nHowever, code alignment can break the recorded optimizable jumps. For example, aaa is a cmp instruction and bbb is a jcc instruction, and we have a jcc whose jump target is another \"cmp+jcc\":\n\n```\n...bbb...aaabbb\n      ^  ^\n      |  jump target (aligned at the start of 32-byte boundary)\n      |  pc_offset + 127 \n      pc_offset\n```\n\nThe first jcc would be marked as optimizable in the first run of code generation. But in the second run, if the first jcc is moved forward and the second jcc need to be aligned at the same address, the distance between them will no longer be a int8:\n\n```\nbbb......aaabbb\n   ^     ^\n   |     jump target (aligned at the start of 32-byte boundary)\n   |     pc_offset + 127\n   pc_offset - distance\n```\n\nFortunately, the jump optimization will only be enabled for Builtin, so maybe we can just avoid doing mitigation when this optimization is enabled? (https://chromium-review.googlesource.com/c/v8/v8/+/5097997/10/src/codegen/x64/assembler-x64.cc#461)",
+      "parentUuid": "19676eda_874779b9",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14ce765f_2431efa9",
         "filename": "src/codegen/x64/assembler-x64.cc",
         "patchSetId": 7
@@ -100,6 +172,24 @@
       "writtenOn": "2023-12-12T18:39:52Z",
       "side": 1,
       "message": "Just to double check: This is 6 because the following case are `kFar` jumps only, right?\nIf so, what do you think of renaming this to `constexpr int kFarJumpInstSize \u003d 6`?",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ab800e_c940f074",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ce765f_2431efa9",
       "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03dcf887_f6b66bd7",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48768c70_e0ab409e",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85bfc24_0eeed83e",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "709eb80d_df290061",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f85bfc24_0eeed83e",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22cf4849_2f1ca0e6",
@@ -151,6 +277,24 @@
       "writtenOn": "2023-12-12T18:39:52Z",
       "side": 1,
       "message": "Please add a short comment that `need_aligned_inst_offset` is used for JCC erratum performance mitigation.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "263f7cf6_62d7f027",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22cf4849_2f1ca0e6",
       "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +333,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcd3ce2_25b88a16",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9e465b1_84469621",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca60712_f2d5e3e2",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6daddd6a_e39251a2",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b6c0a5_f3d963bc",
@@ -202,6 +382,24 @@
       "writtenOn": "2023-12-12T18:39:52Z",
       "side": 1,
       "message": "This breaks the build on any non-x86 platform (see arm bots), because `INTEL_JCC_ERRATUM_MITIGATION` from the previous CL is only defined if `V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_X64` is set.\n\nPlease fix by guarding `InstMacroFusionScope` by the same ifdef as the definition of `INTEL_JCC_ERRATUM_MITIGATION` and providing an empty implementation otherwise.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d40e2b_fd38505b",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40b6c0a5_f3d963bc",
       "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -223,6 +421,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1723e8fa_0c5fa702",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eced1af7_94e3ddc4",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1503ed42_f90c2c98",
@@ -236,6 +452,24 @@
       "writtenOn": "2023-12-12T18:39:52Z",
       "side": 1,
       "message": "Why is this using `Label::kFar` now instead of the default argument? If the semantics didn\u0027t change, can we leave it as it was?",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f4d421_e93af59b",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6683,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1503ed42_f90c2c98",
       "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -257,6 +491,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a852017_ff559a38",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6693,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a31311cc_ac031210",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a986ea94_fda68691",
@@ -274,6 +526,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c7dfec_064f4219",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6709,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a986ea94_fda68691",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbe14b77_b4e95694",
@@ -287,6 +557,24 @@
       "writtenOn": "2023-12-12T18:39:52Z",
       "side": 1,
       "message": "See previous comment.",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aded4a47_74422205",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6711,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-02T11:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe14b77_b4e95694",
       "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
