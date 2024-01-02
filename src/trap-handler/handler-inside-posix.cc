@@ -43,6 +43,10 @@
 #include "src/trap-handler/trap-handler-simulator.h"
 #endif
 
+#if DRUMBRAKE
+#include "src/wasm/interpreter/wasm-fast-interpreter.h"
+#endif  // DRUMBRAKE
+
 namespace v8 {
 namespace internal {
 namespace trap_handler {

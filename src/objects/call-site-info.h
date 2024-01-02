@@ -29,6 +29,9 @@ class CallSiteInfo : public TorqueGeneratedCallSiteInfo<CallSiteInfo, Struct> {
   inline bool IsWasm() const;
   inline bool IsAsmJsWasm() const;
   inline bool IsAsmJsAtNumberConversion() const;
+#if DRUMBRAKE
+  inline bool IsWasmInterpretedFrame() const;
+#endif  // DRUMBRAKE
   inline bool IsBuiltin() const;
 #endif  // V8_ENABLE_WEBASSEMBLY
 

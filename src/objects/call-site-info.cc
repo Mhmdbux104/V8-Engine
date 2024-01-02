@@ -597,12 +597,23 @@ bool CallSiteInfo::ComputeLocation(Handle<CallSiteInfo> info,
 int CallSiteInfo::ComputeSourcePosition(Handle<CallSiteInfo> info, int offset) {
   Isolate* isolate = info->GetIsolate();
 #if V8_ENABLE_WEBASSEMBLY
-  if (info->IsWasm()) {
+#if DRUMBRAKE
+  if (info->IsWasmInterpretedFrame()) {
     auto module = info->GetWasmInstance()->module();
     uint32_t func_index = info->GetWasmFunctionIndex();
     return wasm::GetSourcePosition(module, func_index, offset,
                                    info->IsAsmJsAtNumberConversion());
+  } else {
+#endif  // DRUMBRAKE
+    if (info->IsWasm()) {
+      auto module = info->GetWasmInstance()->module();
+      uint32_t func_index = info->GetWasmFunctionIndex();
+      return wasm::GetSourcePosition(module, func_index, offset,
+                                     info->IsAsmJsAtNumberConversion());
+    }
+#if DRUMBRAKE
   }
+#endif  // DRUMBRAKE
   if (info->IsBuiltin()) {
     return 0;
   }

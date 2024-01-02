@@ -626,7 +626,14 @@ namespace internal {
   F(TypedArraySet, 2, 1)                       \
   F(TypedArraySortFast, 1, 1)
 
+#if DRUMBRAKE
+#define FOR_EACH_INTRINSIC_WASM_DRUMBRAKE(F, I) F(WasmRunInterpreter, 3, 1)
+#else
+#define FOR_EACH_INTRINSIC_WASM_DRUMBRAKE(F, I)
+#endif  // DRUMBRAKE
+
 #define FOR_EACH_INTRINSIC_WASM(F, I)         \
+  FOR_EACH_INTRINSIC_WASM_DRUMBRAKE(F, I)     \
   F(ThrowBadSuspenderError, 0, 1)             \
   F(ThrowWasmError, 1, 1)                     \
   F(TrapHandlerThrowWasmError, 0, 1)          \
@@ -718,7 +725,9 @@ namespace internal {
   F(WasmTraceEnter, 0, 1)                   \
   F(WasmTraceExit, 1, 1)                    \
   F(WasmTraceMemory, 1, 1)                  \
-  F(CheckIsOnCentralStack, 0, 1)
+  F(CheckIsOnCentralStack, 0, 1)            \
+  F(WasmTraceBeginExecution, 0, 1)          \
+  F(WasmTraceEndExecution, 0, 1)
 
 #define FOR_EACH_INTRINSIC_WEAKREF(F, I)                             \
   F(JSFinalizationRegistryRegisterWeakCellWithUnregisterToken, 4, 1) \

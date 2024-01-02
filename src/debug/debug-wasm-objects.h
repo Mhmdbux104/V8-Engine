@@ -31,6 +31,9 @@ class WasmValue;
 class ArrayList;
 class WasmFrame;
 class WasmInstanceObject;
+#if DRUMBRAKE
+class WasmInterpreterEntryFrame;
+#endif  // DRUMBRAKE
 class WasmModuleObject;
 class WasmTableObject;
 
@@ -69,6 +72,11 @@ class WasmValueObject : public JSObject {
 Handle<JSObject> GetWasmDebugProxy(WasmFrame* frame);
 
 std::unique_ptr<debug::ScopeIterator> GetWasmScopeIterator(WasmFrame* frame);
+
+#if DRUMBRAKE
+std::unique_ptr<debug::ScopeIterator> GetWasmInterpreterScopeIterator(
+    WasmInterpreterEntryFrame* frame);
+#endif  // DRUMBRAKE
 
 Handle<String> GetWasmFunctionDebugName(Isolate* isolate,
                                         Handle<WasmInstanceObject> instance,

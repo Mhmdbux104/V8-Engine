@@ -28,6 +28,10 @@
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects.h"
 
+#if DRUMBRAKE
+#include "src/wasm/interpreter/wasm-interpreter-objects.h"
+#endif  // DRUMBRAKE
+
 // Has to be the last include (doesn't have include guards)
 #include "src/objects/object-macros.h"
 
@@ -200,12 +204,20 @@ ACCESSORS(WasmInstanceObject, imported_mutable_globals,
           Tagged<FixedAddressArray>, kImportedMutableGlobalsOffset)
 ACCESSORS(WasmInstanceObject, imported_function_targets,
           Tagged<FixedAddressArray>, kImportedFunctionTargetsOffset)
+#if DRUMBRAKE
+ACCESSORS(WasmInstanceObject, imported_function_indexes,
+          Tagged<FixedInt32Array>, kImportedFunctionIndexesOffset)
+#endif  // DRUMBRAKE
 PRIMITIVE_ACCESSORS(WasmInstanceObject, indirect_function_table_size, uint32_t,
                     kIndirectFunctionTableSizeOffset)
 ACCESSORS(WasmInstanceObject, indirect_function_table_sig_ids,
           Tagged<FixedUInt32Array>, kIndirectFunctionTableSigIdsOffset)
 ACCESSORS(WasmInstanceObject, indirect_function_table_targets,
           Tagged<ExternalPointerArray>, kIndirectFunctionTableTargetsOffset)
+#if DRUMBRAKE
+ACCESSORS(WasmInstanceObject, indirect_function_table_function_indexes,
+          Tagged<FixedUInt32Array>, kIndirectFunctionTableFunctionIndexesOffset)
+#endif  // DRUMBRAKE
 PRIMITIVE_ACCESSORS(WasmInstanceObject, jump_table_start, Address,
                     kJumpTableStartOffset)
 PRIMITIVE_ACCESSORS(WasmInstanceObject, hook_on_function_call_address, Address,
@@ -241,6 +253,10 @@ OPTIONAL_ACCESSORS(WasmInstanceObject, tables, Tagged<FixedArray>,
                    kTablesOffset)
 OPTIONAL_ACCESSORS(WasmInstanceObject, indirect_function_tables,
                    Tagged<FixedArray>, kIndirectFunctionTablesOffset)
+#if DRUMBRAKE
+OPTIONAL_ACCESSORS(WasmInstanceObject, interpreter_object,
+                   Tagged<WasmInterpreterObject>, kInterpreterObjectOffset)
+#endif  // DRUMBRAKE
 ACCESSORS(WasmInstanceObject, imported_function_refs, Tagged<FixedArray>,
           kImportedFunctionRefsOffset)
 OPTIONAL_ACCESSORS(WasmInstanceObject, indirect_function_table_refs,
@@ -352,6 +368,10 @@ ACCESSORS(WasmIndirectFunctionTable, sig_ids, Tagged<FixedUInt32Array>,
           kSigIdsOffset)
 ACCESSORS(WasmIndirectFunctionTable, targets, Tagged<ExternalPointerArray>,
           kTargetsOffset)
+#if DRUMBRAKE
+ACCESSORS(WasmIndirectFunctionTable, function_indexes, Tagged<FixedUInt32Array>,
+          kFunctionIndexesOffset)
+#endif  // DRUMBRAKE
 
 // WasmTypeInfo
 EXTERNAL_POINTER_ACCESSORS(WasmTypeInfo, native_type, Address,
