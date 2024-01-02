@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "189a5607_c772f730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-01-02T18:30:00Z",
+      "side": 1,
+      "message": "This CL is just to show and evaluate the code of the Wasm interpreter, in case you might want to run some experiments.",
+      "revId": "0e4907b5f0e7ce3ad1a9b8407825b5cb43bb8ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
