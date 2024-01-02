@@ -79,6 +79,10 @@ class WeakCell;
 
 #if V8_ENABLE_WEBASSEMBLY
 namespace wasm {
+#if DRUMBRAKE
+class WasmInterpreterRuntime;
+#endif  // DRUMBRAKE
+
 class ArrayType;
 class StructType;
 struct WasmElemSegment;
@@ -1245,6 +1249,15 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   // reference arrays until initialization. Follow this up with a
   // {DisallowGarbageCollection} scope until initialization.
   Tagged<WasmArray> NewWasmArrayUninitialized(uint32_t length, Handle<Map> map);
+
+#if DRUMBRAKE
+  Handle<WasmStruct> NewWasmStructUninitialized(const wasm::StructType* type,
+                                                Handle<Map> map);
+
+  // WasmInterpreterRuntime needs to call NewWasmStructUninitialized and
+  // NewWasmArrayUninitialized.
+  friend class wasm::WasmInterpreterRuntime;
+#endif  // DRUMBRAKE
 #endif  // V8_ENABLE_WEBASSEMBLY
 };
 

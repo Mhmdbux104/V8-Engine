@@ -37,6 +37,9 @@ using WasmName = base::Vector<const char>;
 
 struct AsmJsOffsets;
 class ErrorThrower;
+#if DRUMBRAKE
+class WasmInterpreterRuntime;
+#endif  // DRUMBRAKE
 class WellKnownImportsList;
 
 // Reference to a string in the wire bytes.
@@ -273,9 +276,16 @@ enum class WasmCompilationHintStrategy : uint8_t {
 };
 
 enum class WasmCompilationHintTier : uint8_t {
+#if !DRUMBRAKE
   kDefault = 0,
   kBaseline = 1,
   kOptimized = 2,
+#else   // !DRUMBRAKE
+  kDefault = 0,
+  kInterpreter = 1,
+  kBaseline = 2,
+  kOptimized = 3,
+#endif  // !DRUMBRAKE
 };
 
 // Static representation of a wasm compilation hint
@@ -787,6 +797,16 @@ struct V8_EXPORT_PRIVATE WasmModule {
   base::Vector<const WasmFunction> declared_functions() const {
     return base::VectorOf(functions) + num_imported_functions;
   }
+
+#if DRUMBRAKE
+  void SetWasmInterpreter(
+      std::shared_ptr<WasmInterpreterRuntime> interpreter) const {
+    base::MutexGuard lock(&interpreter_mutex_);
+    interpreter_ = interpreter;
+  }
+  mutable std::weak_ptr<WasmInterpreterRuntime> interpreter_;
+  mutable base::Mutex interpreter_mutex_;
+#endif  // DRUMBRAKE
 
   size_t EstimateStoredSize() const;                // No tracing.
   size_t EstimateCurrentMemoryConsumption() const;  // With tracing.
