@@ -19,6 +19,19 @@ namespace internal {
 namespace wasm {
 namespace test_run_wasm_relaxed_simd {
 
+#if DRUMBRAKE
+#define WASM_RELAXED_SIMD_TEST(name)                        \
+  TEST(RunWasm_##name##_interpreter) {                      \
+    EXPERIMENTAL_FLAG_SCOPE(relaxed_simd);                  \
+    FLAG_SCOPE(wasm_jitless);                               \
+    WasmInterpreterThread::Initialize();                    \
+    RunWasm_##name##_Impl(TestExecutionTier::kInterpreter); \
+    WasmInterpreterThread::Terminate();                     \
+  }
+#else
+#define WASM_RELAXED_SIMD_TEST(name)
+#endif  // DRUMBRAKE
+
 // Use this for experimental relaxed-simd opcodes.
 #define WASM_RELAXED_SIMD_TEST(name)                            \
   void RunWasm_##name##_Impl(TestExecutionTier execution_tier); \
@@ -32,6 +45,7 @@ namespace test_run_wasm_relaxed_simd {
     FLAG_SCOPE(liftoff_only);                                   \
     RunWasm_##name##_Impl(TestExecutionTier::kLiftoff);         \
   }                                                             \
+  WASM_RELAXED_SIMD_TEST(name)                                  \
   void RunWasm_##name##_Impl(TestExecutionTier execution_tier)
 
 // Only used for qfma and qfms tests below.

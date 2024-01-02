@@ -396,6 +396,9 @@ Type::bitset BitsetType::Lub(MapRefLike map, JSHeapBroker* broker) {
     case COVERAGE_INFO_TYPE:
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_TYPE_INFO_TYPE:
+#if DRUMBRAKE
+    case WASM_INTERPRETER_OBJECT_TYPE:
+#endif  // DRUMBRAKE
 #endif  // V8_ENABLE_WEBASSEMBLY
       return kOtherInternal;
 
