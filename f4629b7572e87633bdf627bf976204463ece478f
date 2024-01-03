@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a13304f_01c2b2b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-01-03T17:30:24Z",
+      "side": 1,
+      "message": "PTAL. I\u0027ve made a number of improvements:\n\n - It is now faster as I prevent reevaluation and attempts at expanding types that won\u0027t expand\n - Support for own properties section, indexed fields for arrays, and multiline source code\n - Support for stack frame summary",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc15be82_c293bdbc",
@@ -48,6 +65,24 @@
       "writtenOn": "2023-10-26T06:12:57Z",
       "side": 1,
       "message": "Please add a comment explaining where this is used.",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d465032_613ad1d4",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3538,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-01-03T17:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc15be82_c293bdbc",
       "revId": "f4629b7572e87633bdf627bf976204463ece478f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a87b193_039db6ce",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-01-03T17:30:24Z",
+      "side": 1,
+      "message": "I thought I might need this to add a summary printer to this, but it isn\u0027t really necessary.",
+      "parentUuid": "5c61faa7_d345031f",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5c5811d_549dc14d",
@@ -82,6 +135,24 @@
       "writtenOn": "2023-10-26T06:12:57Z",
       "side": 1,
       "message": "TODO(name/bug)",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131403a7_17c61a56",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-01-03T17:30:24Z",
+      "side": 1,
+      "message": "Did the TODO.",
+      "parentUuid": "a5c5811d_549dc14d",
       "revId": "f4629b7572e87633bdf627bf976204463ece478f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +176,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e242a109_768dd6dd",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3644,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-01-03T17:30:24Z",
+      "side": 1,
+      "message": "This doesn\u0027t compile without it. The v8::internal namespace ends on line 3607.",
+      "parentUuid": "eb0b28f4_0d8e0b63",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ab3fb64_35e2abff",
         "filename": "src/diagnostics/objects-printer.cc",
         "patchSetId": 1
@@ -116,6 +205,24 @@
       "writtenOn": "2023-10-26T06:12:57Z",
       "side": 1,
       "message": "Let\u0027s add a `DisallowGarbageCollection no_gc` here to protect the unhandlified refs.",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96c6e2a_45f457b4",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3653,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-01-03T17:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab3fb64_35e2abff",
       "revId": "f4629b7572e87633bdf627bf976204463ece478f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
