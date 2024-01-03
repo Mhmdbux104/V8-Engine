@@ -538,7 +538,8 @@ int OS::GetLastError() {
 
 
 int OS::GetCurrentProcessId() {
-  return static_cast<int>(::GetCurrentProcessId());
+  static int pid = static_cast<int>(::GetCurrentProcessId());
+  return pid;
 }
 
 

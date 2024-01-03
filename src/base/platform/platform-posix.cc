@@ -807,7 +807,8 @@ PosixMemoryMappedFile::~PosixMemoryMappedFile() {
 
 
 int OS::GetCurrentProcessId() {
-  return static_cast<int>(getpid());
+  static int pid = static_cast<int>(getpid());
+  return pid;
 }
 
 
