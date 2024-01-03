@@ -51,6 +51,24 @@
       "message": "(src/compiler LGTM while I\u0027m at it, although for some reason it seems that Toon is all-powerful and doesn\u0027t need my LGTM 😄)",
       "revId": "5f58735f1b9e44c7b6bab4dbced149074caafa31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef565075_1f1210fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-03T13:11:48Z",
+      "side": 1,
+      "message": "I was thinking less for changing the inputs, and more in general for adding new nodes. But, I think you\u0027re right that even that is a rare enough operation that it\u0027s not worth optimising for. I definitely get your point about avoiding magic, sometimes boilerplate isn\u0027t so bad!",
+      "parentUuid": "4763c429_6f9b6070",
+      "revId": "5f58735f1b9e44c7b6bab4dbced149074caafa31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
