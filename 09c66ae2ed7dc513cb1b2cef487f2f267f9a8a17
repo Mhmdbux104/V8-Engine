@@ -33,6 +33,24 @@
       "message": "Thanks! We\u0027ve previously discussed that the proper solution here should be to add minor GC support for the external pointer table. There is a design document for that here from Andy: https://docs.google.com/document/d/1Pvr4RbG_ZiaYZ-VkE22bSyCOiOntpbSBNJIhv45JTKk/edit\nI\u0027m not sure if we want to take this workaround in the meantime. I\u0027m a bit hesitant to increase the table data structures by 50% for this. Michael, WDYT about this approach?",
       "revId": "09c66ae2ed7dc513cb1b2cef487f2f267f9a8a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824eda1b_933891a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-01-03T14:33:54Z",
+      "side": 1,
+      "message": "Thank you, Samuel. I agree with you that it\u0027s useless to merge this workaround if you have already a design document for a proper solution. I proposed this only because the bug has been opened for a while and this workaround proved to be useful for some users.",
+      "parentUuid": "48c7faaa_519f228b",
+      "revId": "09c66ae2ed7dc513cb1b2cef487f2f267f9a8a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
