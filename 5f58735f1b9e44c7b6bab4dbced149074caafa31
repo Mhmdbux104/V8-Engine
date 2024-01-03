@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fb1b08_ee26163c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-03T12:26:49Z",
+      "side": 1,
+      "message": "Seems reasonable to me.\n\n+Darius, it looks like there\u0027s quite a bit of boilerplate that needs updating when changing the inputs of a node in turboshaft -- would it make sense to take a look at the DX here?",
+      "revId": "5f58735f1b9e44c7b6bab4dbced149074caafa31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
