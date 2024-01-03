@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845556fe_1eec44e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-03T13:11:41Z",
+      "side": 1,
+      "message": "Exciting change, looking forward to it landing!",
+      "revId": "6d70f0f05ffabe34d73df5329c0ddfc7be58039c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc096ca_18699d94",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-03T13:11:41Z",
+      "side": 1,
+      "message": "Nit: the variable is called `trustedInstanceData` below",
+      "revId": "6d70f0f05ffabe34d73df5329c0ddfc7be58039c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
