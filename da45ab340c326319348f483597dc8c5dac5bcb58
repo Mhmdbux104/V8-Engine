@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f99040_32e7287c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-03T14:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d378f6b_711e3f84",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 4
+      },
+      "revId": "da45ab340c326319348f483597dc8c5dac5bcb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b23314_e6f3fda5",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-01-03T13:32:19Z",
       "side": 1,
       "message": "you could add an overload here which reduces by `label-\u003epredecessor_count_ - label-\u003emerge_state_-\u003epredecessors_so_far()`, instead of looping.\n```\n  int remaining_predecessors \u003d label-\u003epredecessor_count_ - label-\u003emerge_state_-\u003epredecessors_so_far();\n  if (remaining_predecessors \u003e 0) {\n    ReducePredecessorCount(label, remaining_predecessors);\n  }\n```\nor even\n```\n  TrimRemainingPredecessors(label);\n```\nand implement this as a frame state method.\n\nThat would save us re-walking all the phis multiple times.",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 3
+      },
+      "revId": "da45ab340c326319348f483597dc8c5dac5bcb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b35108_420c763e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-03T14:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b23314_e6f3fda5",
       "range": {
         "startLine": 547,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1819ca45_0bf00279",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6061,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-03T14:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98f1f274_c413ff91",
+      "range": {
+        "startLine": 6061,
+        "startChar": 16,
+        "endLine": 6061,
+        "endChar": 26
+      },
+      "revId": "da45ab340c326319348f483597dc8c5dac5bcb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c39ead30_437c7fc7",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-01-03T13:32:19Z",
       "side": 1,
       "message": "not needed? GotoIfFalse is known to start a new block",
+      "range": {
+        "startLine": 6382,
+        "startChar": 18,
+        "endLine": 6382,
+        "endChar": 28
+      },
+      "revId": "da45ab340c326319348f483597dc8c5dac5bcb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d94e428_ab4ecdbc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6382,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-03T14:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c39ead30_437c7fc7",
       "range": {
         "startLine": 6382,
         "startChar": 18,
