@@ -1345,8 +1345,8 @@ IcCheckType FeedbackNexus::GetKeyType() const {
 
 BinaryOperationHint FeedbackNexus::GetBinaryOperationFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kBinaryOp);
-  int feedback = GetFeedback().ToSmi().value();
-  return BinaryOperationHintFromFeedback(feedback);
+  int tagged_feedback = GetFeedback().ToSmi().tagged_value();
+  return BinaryOperationHintFromFeedback(tagged_feedback);
 }
 
 CompareOperationHint FeedbackNexus::GetCompareOperationFeedback() const {
@@ -1357,8 +1357,8 @@ CompareOperationHint FeedbackNexus::GetCompareOperationFeedback() const {
 
 ForInHint FeedbackNexus::GetForInFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kForIn);
-  int feedback = GetFeedback().ToSmi().value();
-  return ForInHintFromFeedback(static_cast<ForInFeedback>(feedback));
+  int tagged_feedback = GetFeedback().ToSmi().tagged_value();
+  return ForInHintFromFeedback(tagged_feedback);
 }
 
 MaybeHandle<JSObject> FeedbackNexus::GetConstructorFeedback() const {

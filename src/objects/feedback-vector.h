@@ -993,9 +993,10 @@ class V8_EXPORT_PRIVATE FeedbackIterator final {
   State state_;
 };
 
-inline BinaryOperationHint BinaryOperationHintFromFeedback(int type_feedback);
+inline BinaryOperationHint BinaryOperationHintFromFeedback(
+    int tagged_type_feedback);
 inline CompareOperationHint CompareOperationHintFromFeedback(int type_feedback);
-inline ForInHint ForInHintFromFeedback(ForInFeedback type_feedback);
+inline ForInHint ForInHintFromFeedback(int tagged_type_feedback);
 
 }  // namespace internal
 }  // namespace v8

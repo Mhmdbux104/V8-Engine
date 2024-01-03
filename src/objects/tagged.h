@@ -268,6 +268,9 @@ class Tagged<Smi> : public TaggedBase {
   V8_INLINE constexpr int32_t value() const {
     return Internals::SmiValue(ptr());
   }
+  V8_INLINE constexpr int32_t tagged_value() const {
+    return Internals::SmiTaggedValue(ptr());
+  }
 };
 
 // Specialization for TaggedIndex disallowing any implicit creation or access

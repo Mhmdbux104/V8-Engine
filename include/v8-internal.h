@@ -87,6 +87,9 @@ struct SmiTagging<4> {
     // Truncate and shift down (requires >> to be sign extending).
     return static_cast<int32_t>(static_cast<uint32_t>(value)) >> shift_bits;
   }
+  V8_INLINE static constexpr int SmiToTaggedInt(Address value) {
+    return static_cast<int>(static_cast<intptr_t>(value) >> kSmiShiftSize);
+  }
   V8_INLINE static constexpr bool IsValidSmi(intptr_t value) {
     // Is value in range [kSmiMinValue, kSmiMaxValue].
     // Use unsigned operations in order to avoid undefined behaviour in case of
@@ -111,6 +114,9 @@ struct SmiTagging<8> {
     int shift_bits = kSmiTagSize + kSmiShiftSize;
     // Shift down and throw away top 32 bits.
     return static_cast<int>(static_cast<intptr_t>(value) >> shift_bits);
+  }
+  V8_INLINE static constexpr int SmiToTaggedInt(Address value) {
+    return static_cast<int>(static_cast<intptr_t>(value) >> kSmiShiftSize);
   }
   V8_INLINE static constexpr bool IsValidSmi(intptr_t value) {
     // To be representable as a long smi, the value must be a 32-bit integer.
@@ -822,6 +828,10 @@ class Internals {
 
   V8_INLINE static constexpr int SmiValue(Address value) {
     return PlatformSmiTagging::SmiToInt(value);
+  }
+
+  V8_INLINE static constexpr int SmiTaggedValue(Address value) {
+    return PlatformSmiTagging::SmiToTaggedInt(value);
   }
 
   V8_INLINE static constexpr Address IntToSmi(int value) {

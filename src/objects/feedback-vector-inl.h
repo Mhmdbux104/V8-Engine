@@ -327,23 +327,25 @@ inline MaybeObjectSlot FeedbackVector::slots_start() {
 }
 
 // Helper function to transform the feedback to BinaryOperationHint.
-BinaryOperationHint BinaryOperationHintFromFeedback(int type_feedback) {
-  switch (type_feedback) {
-    case BinaryOperationFeedback::kNone:
+BinaryOperationHint BinaryOperationHintFromFeedback(int tagged_type_feedback) {
+  switch (tagged_type_feedback) {
+    case Smi::FromEnum(BinaryOperationFeedback::kNone).tagged_value():
       return BinaryOperationHint::kNone;
-    case BinaryOperationFeedback::kSignedSmall:
+    case Smi::FromEnum(BinaryOperationFeedback::kSignedSmall).tagged_value():
       return BinaryOperationHint::kSignedSmall;
-    case BinaryOperationFeedback::kSignedSmallInputs:
+    case Smi::FromEnum(BinaryOperationFeedback::kSignedSmallInputs)
+        .tagged_value():
       return BinaryOperationHint::kSignedSmallInputs;
-    case BinaryOperationFeedback::kNumber:
+    case Smi::FromEnum(BinaryOperationFeedback::kNumber).tagged_value():
       return BinaryOperationHint::kNumber;
-    case BinaryOperationFeedback::kNumberOrOddball:
+    case Smi::FromEnum(BinaryOperationFeedback::kNumberOrOddball)
+        .tagged_value():
       return BinaryOperationHint::kNumberOrOddball;
-    case BinaryOperationFeedback::kString:
+    case Smi::FromEnum(BinaryOperationFeedback::kString).tagged_value():
       return BinaryOperationHint::kString;
-    case BinaryOperationFeedback::kBigInt:
+    case Smi::FromEnum(BinaryOperationFeedback::kBigInt).tagged_value():
       return BinaryOperationHint::kBigInt;
-    case BinaryOperationFeedback::kBigInt64:
+    case Smi::FromEnum(BinaryOperationFeedback::kBigInt64).tagged_value():
       return BinaryOperationHint::kBigInt64;
     default:
       return BinaryOperationHint::kAny;
@@ -398,13 +400,13 @@ CompareOperationHint CompareOperationHintFromFeedback(int type_feedback) {
 }
 
 // Helper function to transform the feedback to ForInHint.
-ForInHint ForInHintFromFeedback(ForInFeedback type_feedback) {
-  switch (type_feedback) {
-    case ForInFeedback::kNone:
+ForInHint ForInHintFromFeedback(int tagged_type_feedback) {
+  switch (tagged_type_feedback) {
+    case Smi::FromEnum(ForInFeedback::kNone).tagged_value():
       return ForInHint::kNone;
-    case ForInFeedback::kEnumCacheKeys:
+    case Smi::FromEnum(ForInFeedback::kEnumCacheKeys).tagged_value():
       return ForInHint::kEnumCacheKeys;
-    case ForInFeedback::kEnumCacheKeysAndIndices:
+    case Smi::FromEnum(ForInFeedback::kEnumCacheKeysAndIndices).tagged_value():
       return ForInHint::kEnumCacheKeysAndIndices;
     default:
       return ForInHint::kAny;
