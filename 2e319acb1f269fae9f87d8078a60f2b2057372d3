@@ -22,6 +22,30 @@
       },
       "revId": "2e319acb1f269fae9f87d8078a60f2b2057372d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ee452f_af5e9a09",
+        "filename": "src/sandbox/code-entrypoint-tag.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-03T10:40:16Z",
+      "side": 1,
+      "message": "I think \"calling convention\" is the right word -- Wasm and JS functions have a different (actually very different) calling convention, in particular with JS functions expecting a JSFunction as one of the arguments -- anyway I\u0027d argue that the calling convention is more than the registers and stack slots, and that the \"context\" is part of it as much as anything else.",
+      "parentUuid": "a5c2bf7f_a835f064",
+      "range": {
+        "startLine": 13,
+        "startChar": 52,
+        "endLine": 13,
+        "endChar": 62
+      },
+      "revId": "2e319acb1f269fae9f87d8078a60f2b2057372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
