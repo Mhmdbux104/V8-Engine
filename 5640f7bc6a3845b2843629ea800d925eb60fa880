@@ -33,6 +33,23 @@
       "message": "Matthias, Jakob: FYI.",
       "revId": "5640f7bc6a3845b2843629ea800d925eb60fa880",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f68d6bee_e0871a9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-01-03T11:59:35Z",
+      "side": 1,
+      "message": "Thanks, Manos! LGTM.",
+      "revId": "5640f7bc6a3845b2843629ea800d925eb60fa880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
