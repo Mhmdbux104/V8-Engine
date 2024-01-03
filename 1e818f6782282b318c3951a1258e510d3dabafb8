@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "104bbb8b_c6d63fe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2024-01-03T02:26:39Z",
+      "side": 1,
+      "message": "Hi Leszek, I encountered an issue is that when I running `gen-static-roots.py` script, it often crashes my build server.\n\nIt seems the build script will run out the resources on this server, so I propose to add an argument for jobs count to avoid this crash, PTAL, thanks!",
+      "revId": "1e818f6782282b318c3951a1258e510d3dabafb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
