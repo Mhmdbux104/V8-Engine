@@ -528,26 +528,25 @@ void MaglevAssembler::TryTruncateDoubleToInt32(Register dst, DoubleRegister src,
                                                Label* fail) {
   ScratchRegisterScope temps(this);
   DoubleRegister converted_back = temps.AcquireDouble();
+  Register input_bits = temps.Acquire();
 
   // Convert the input float64 value to int32.
   Fcvtzs(dst.W(), src);
+
   // Convert that int32 value back to float64.
   Scvtf(converted_back, dst.W());
-  // Check that the result of the float64->int32->float64 is equal to the input
-  // (i.e. that the conversion didn't truncate.
-  Fcmp(src, converted_back);
-  JumpIf(ne, fail);
 
-  // Check if {input} is -0.
-  Label check_done;
-  Cbnz(dst, &check_done);
-
-  // In case of 0, we need to check for the IEEE 0 pattern (which is all zeros).
-  Register input_bits = temps.Acquire();
+  // In case of 0, we need to check for the IEEE -1.0 (which has bit 64 set). We
+  // interpret the bit pattern as a signed integer and check if it is negative
+  // and the converted result is 0.
   Fmov(input_bits, src);
-  Cbnz(input_bits, fail);
+  Cmp(input_bits, 0);
+  Ccmp(dst.W(), 0, NoFlag, lt);
 
-  Bind(&check_done);
+  // And to the above check add if the result of the float64->int32->float64 is
+  // equal to the input (i.e. that the conversion didn't truncate).
+  Fccmp(src, converted_back, NoFlag, ne);
+  JumpIf(ne, fail);
 }
 
 void MaglevAssembler::TryTruncateDoubleToUint32(Register dst,
@@ -555,26 +554,25 @@ void MaglevAssembler::TryTruncateDoubleToUint32(Register dst,
                                                 Label* fail) {
   ScratchRegisterScope temps(this);
   DoubleRegister converted_back = temps.AcquireDouble();
+  Register input_bits = temps.Acquire();
 
   // Convert the input float64 value to uint32.
-  Fcvtzu(dst, src);
+  Fcvtzu(dst.W(), src);
+
   // Convert that uint32 value back to float64.
-  Ucvtf(converted_back, dst);
-  // Check that the result of the float64->uint32->float64 is equal to the input
-  // (i.e. that the conversion didn't truncate.
-  Fcmp(src, converted_back);
-  JumpIf(ne, fail);
+  Ucvtf(converted_back, dst.W());
 
-  // Check if {input} is -0.
-  Label check_done;
-  Cbnz(dst, &check_done);
-
-  // In case of 0, we need to check for the IEEE 0 pattern (which is all zeros).
-  Register input_bits = temps.Acquire();
+  // In case of 0, we need to check for the IEEE -1.0 (which has bit 64 set). We
+  // interpret the bit pattern as a signed integer and check if it is negative
+  // and the converted result is 0.
   Fmov(input_bits, src);
-  Cbnz(input_bits, fail);
+  Cmp(input_bits, 0);
+  Ccmp(dst.W(), 0, NoFlag, lt);
 
-  Bind(&check_done);
+  // And to the above check add if the result of the float64->int32->float64 is
+  // equal to the input (i.e. that the conversion didn't truncate).
+  Fccmp(src, converted_back, NoFlag, ne);
+  JumpIf(ne, fail);
 }
 
 void MaglevAssembler::TryChangeFloat64ToIndex(Register result,
