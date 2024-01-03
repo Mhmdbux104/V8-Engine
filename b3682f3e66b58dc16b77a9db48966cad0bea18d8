@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212ec481_046957e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-03T10:54:59Z",
+      "side": 1,
+      "message": "I think this is in a good state now, thanks for your patience! Please wait for Toon\u0027s review too.",
+      "revId": "b3682f3e66b58dc16b77a9db48966cad0bea18d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ad8082_5d827405",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-03T10:54:59Z",
+      "side": 1,
+      "message": "nit: early return, to reduce indentation for the rest of the function.\n```suggestion\n  if (p-\u003eIsEnumeratedKeyedLoad()) return;\n```",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 35
+      },
+      "revId": "b3682f3e66b58dc16b77a9db48966cad0bea18d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c18910_037814f6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4285,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-03T10:54:59Z",
+      "side": 1,
+      "message": "Out of curiosity, what happens if the debugger inserts a breakpoint just before this access, and changes the value of the key register? I assume that, all other things being equal, we\u0027d end up loading the keyed property with the old key (by field index) rather than the new key?",
+      "range": {
+        "startLine": 4285,
+        "startChar": 20,
+        "endLine": 4285,
+        "endChar": 44
+      },
+      "revId": "b3682f3e66b58dc16b77a9db48966cad0bea18d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
