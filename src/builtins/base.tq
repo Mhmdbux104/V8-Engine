@@ -550,6 +550,7 @@ type NumberOrUndefined = Number|Undefined;
 
 extern macro ConstructorStringConstant(): String;
 extern macro DefaultStringConstant(): String;
+extern macro DisposeSymbolConstant(): String;
 extern macro EmptyStringConstant(): EmptyString;
 extern macro ErrorStringConstant(): String;
 extern macro ErrorsStringConstant(): String;
