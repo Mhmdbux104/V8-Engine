@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdc5f0a_45d7383b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-03T13:15:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827f4122_004b9af5",
+      "range": {
+        "startLine": 511,
+        "startChar": 48,
+        "endLine": 511,
+        "endChar": 56
+      },
+      "revId": "a81bcb47fd31c22c5f166acc67a35277b4c4ac64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e879e5e9_cd88dc23",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-22T10:09:44Z",
       "side": 1,
       "message": "it would be really nice not to have to do this, it seems pretty fragile to need to always consider both possible sides. WDYT about instead having a special `Bind` which drops all remaining predecessors (i.e. forces `predecessor_count_` to be `predecessors_so_far_` and adjusts Phis like that as a one-off)? Maybe that `Bind` should even be the default one so that we don\u0027t have to explicitly kill paths in the subgraph builder?",
+      "range": {
+        "startLine": 4715,
+        "startChar": 8,
+        "endLine": 4715,
+        "endChar": 18
+      },
+      "revId": "a81bcb47fd31c22c5f166acc67a35277b4c4ac64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e8585a_e8f0d118",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4715,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-03T13:15:45Z",
+      "side": 1,
+      "message": "great idea. I decided not to make it the default, since we should try to predict the right number of predecessors for performance if we can.",
+      "parentUuid": "e879e5e9_cd88dc23",
       "range": {
         "startLine": 4715,
         "startChar": 8,
