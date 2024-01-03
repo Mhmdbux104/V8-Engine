@@ -16,6 +16,23 @@
       "message": "I posted a similar fix back in March (https://chromium-review.googlesource.com/c/v8/v8/+/4190528) which probably did not cover all cases.\nThere has been a large refactoring of ExternalEntityTables since then, bug https://bugs.chromium.org/p/v8/issues/detail?id\u003d13640 is still open and this CL seems to solve the problem for customers who reported the issue, so I thought maybe you could take another look.\nThanks!",
       "revId": "09c66ae2ed7dc513cb1b2cef487f2f267f9a8a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c7faaa_519f228b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-03T09:19:50Z",
+      "side": 1,
+      "message": "Thanks! We\u0027ve previously discussed that the proper solution here should be to add minor GC support for the external pointer table. There is a design document for that here from Andy: https://docs.google.com/document/d/1Pvr4RbG_ZiaYZ-VkE22bSyCOiOntpbSBNJIhv45JTKk/edit\nI\u0027m not sure if we want to take this workaround in the meantime. I\u0027m a bit hesitant to increase the table data structures by 50% for this. Michael, WDYT about this approach?",
+      "revId": "09c66ae2ed7dc513cb1b2cef487f2f267f9a8a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
