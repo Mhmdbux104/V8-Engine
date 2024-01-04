@@ -33,6 +33,23 @@
       "message": "LGTM (I think you might need some more owners on top)",
       "revId": "9c65b9151bb7853cd102e943de807cf83011befc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e24a25a_42f3ba6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-01-04T15:02:43Z",
+      "side": 1,
+      "message": "When I tried to run `git cl owner` it says:\n\n\u003e This change list already has owner-reviewers for all files.\n\nTrying to see if I can just land it..",
+      "revId": "9c65b9151bb7853cd102e943de807cf83011befc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
