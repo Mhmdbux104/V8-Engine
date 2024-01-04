@@ -16,6 +16,23 @@
       "message": "Looks like Jakob is on leave. Please review or reassign to someone more appropriate.",
       "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7aa667_468d0ebe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-04T14:28:52Z",
+      "side": 1,
+      "message": "Are there some tests you could add to reduce the risk of these regexps diverging from the actual object printing format?",
+      "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
