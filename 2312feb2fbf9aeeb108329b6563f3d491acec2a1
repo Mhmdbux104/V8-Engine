@@ -16,6 +16,143 @@
       "message": "Camillo, I know you will be soon OOO. Who would be best to take over this review?",
       "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec28b35_08150082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-04T19:17:07Z",
+      "side": 1,
+      "message": "lgtm from tracing perspective.. but I can\u0027t vote ;)",
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b90c22_b0535fab",
+        "filename": "src/tracing/code-data-source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-04T19:17:07Z",
+      "side": 1,
+      "message": "nit: Add a comment about what this is used for",
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052c93bc_78cea103",
+        "filename": "src/tracing/code-trace-context.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-04T19:17:07Z",
+      "side": 1,
+      "message": "Do we have a v8 equivalent of this macro?",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15aa44dd_d02c35bc",
+        "filename": "src/tracing/code-trace-context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-04T19:17:07Z",
+      "side": 1,
+      "message": "Why not just make the packet accessible (`ctx.packet()-\u003e...`) and call this on the packet directly? 😊",
+      "range": {
+        "startLine": 62,
+        "startChar": 38,
+        "endLine": 62,
+        "endChar": 52
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cacacb8a_4cda5b80",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-04T19:17:07Z",
+      "side": 1,
+      "message": "Are you setting timestamps on these packets somewhere? (We should if not yet)",
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e1d440_950eec6d",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-04T19:17:07Z",
+      "side": 1,
+      "message": "Wait but you are doing something below... Maybe this comment isn\u0027t up to date anymore?",
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb6003a_1720f4ec",
+        "filename": "src/tracing/perfetto-logger.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-04T19:17:07Z",
+      "side": 1,
+      "message": "what\u0027s \"handlified\"? 😊",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
