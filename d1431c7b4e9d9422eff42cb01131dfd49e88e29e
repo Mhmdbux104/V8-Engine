@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875ed364_5a301163",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-04T10:38:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also use `stack_size` in this comparison? I think the current condition checks if the access happened on the first page of the stack, not just below the last one.",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 33
+      },
+      "revId": "d1431c7b4e9d9422eff42cb01131dfd49e88e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
