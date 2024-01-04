@@ -5717,6 +5717,12 @@ void Genesis::InitializeGlobal_js_explicit_resource_management() {
   InstallError(isolate(), global, factory->SuppressedError_string(),
                Context::SUPPRESSED_ERROR_FUNCTION_INDEX,
                Builtin::kSuppressedErrorConstructor, 3);
+
+  // -- D i s p o s a b l e S t a c k
+  Handle<JSFunction> disposable_stack_fun = InstallFunction(
+      isolate(), global, "DisposableStack", JS_OBJECT_TYPE,
+      JSDisposableStack::kHeaderSize, 0, isolate_->initial_object_prototype(),
+      Builtin::kDisposableStackConstructor);
 }
 
 void Genesis::InitializeGlobal_regexp_linear_flag() {
