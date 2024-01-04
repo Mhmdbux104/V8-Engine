@@ -584,8 +584,12 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
           UNREACHABLE();
       }
       ValueNode* untagged;
+      // If all uses are numeric we can allow conversion of oddballs to NaN.
+      auto conversion_type =
+          phi->get_uses_repr_hints().contains(UseRepresentation::kTagged)
+              ? TaggedToFloat64ConversionType::kOnlyNumber
+              : TaggedToFloat64ConversionType::kNumberOrOddball;
       switch (repr) {
-        case ValueRepresentation::kUint32:
         case ValueRepresentation::kInt32:
           if (!deopt_frame) {
             DCHECK(
@@ -596,18 +600,27 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                 NodeBase::New<UnsafeSmiUntag>(builder_->zone(), {input}), block,
                 NewNodePosition::kEnd);
 
+          } else if (phi->get_uses_repr_hints().is_subset_of(
+                         {UseRepresentation::kInt32,
+                          UseRepresentation::kTruncatedInt32})) {
+            // If all uses are int32 there is no need to check for precision
+            // loss.
+            untagged =
+                AddNode(NodeBase::New<CheckedTruncateNumberOrOddballToInt32>(
+                            builder_->zone(), {input}, conversion_type),
+                        block, NewNodePosition::kEnd, deopt_frame);
           } else {
+            // If we have non-int32 uses they could be directly observing the
+            // input value (e.g. if the loop is never executed) and thus we need
+            // to guard against precision loss.
             untagged = AddNode(NodeBase::New<CheckedNumberOrOddballToFloat64>(
-                                   builder_->zone(), {input},
-                                   TaggedToFloat64ConversionType::kOnlyNumber),
+                                   builder_->zone(), {input}, conversion_type),
                                block, NewNodePosition::kEnd, deopt_frame);
             untagged = AddNode(NodeBase::New<CheckedTruncateFloat64ToInt32>(
                                    builder_->zone(), {untagged}),
                                block, NewNodePosition::kEnd, deopt_frame);
           }
           break;
-        case ValueRepresentation::kTagged:
-          UNREACHABLE();
         case ValueRepresentation::kFloat64:
         case ValueRepresentation::kHoleyFloat64:
           if (!deopt_frame) {
@@ -621,11 +634,24 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                                block, NewNodePosition::kEnd);
           } else {
             untagged = AddNode(NodeBase::New<CheckedNumberOrOddballToFloat64>(
-                                   builder_->zone(), {input},
-                                   TaggedToFloat64ConversionType::kOnlyNumber),
+                                   builder_->zone(), {input}, conversion_type),
                                block, NewNodePosition::kEnd, deopt_frame);
+            if (repr != ValueRepresentation::kHoleyFloat64 ||
+                !phi->get_uses_repr_hints().is_subset_of(
+                    {UseRepresentation::kHoleyFloat64,
+                     UseRepresentation::kInt32,
+                     UseRepresentation::kTruncatedInt32})) {
+              // If there is any use that might not expect a holey NaN, we must
+              // do a checked conversion. Int32 uses are ok since the
+              // conversion handles NaNs.
+              untagged = AddNode(NodeBase::New<CheckedHoleyFloat64ToFloat64>(
+                                     builder_->zone(), {untagged}),
+                                 block, NewNodePosition::kEnd, deopt_frame);
+            }
           }
           break;
+        case ValueRepresentation::kUint32:
+        case ValueRepresentation::kTagged:
         case ValueRepresentation::kWord64:
           UNREACHABLE();
       }
