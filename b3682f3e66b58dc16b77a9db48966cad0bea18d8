@@ -110,6 +110,30 @@
       },
       "revId": "b3682f3e66b58dc16b77a9db48966cad0bea18d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02718836_1d486c6f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4285,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-04T14:11:56Z",
+      "side": 1,
+      "message": "Maybe we should check it in non-debug too, and bailout on mismatch -- these will be internalized strings so we should be able to do a cheap by-reference comparison on the key.",
+      "parentUuid": "05becf57_39195b95",
+      "range": {
+        "startLine": 4285,
+        "startChar": 20,
+        "endLine": 4285,
+        "endChar": 44
+      },
+      "revId": "b3682f3e66b58dc16b77a9db48966cad0bea18d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
