@@ -50,6 +50,8 @@ void SharedFunctionInfo::Init(ReadOnlyRoots ro_roots, int unique_id) {
   set_raw_outer_scope_info_or_feedback_metadata(ro_roots.the_hole_value(),
                                                 SKIP_WRITE_BARRIER);
   set_script(ro_roots.undefined_value(), kReleaseStore, SKIP_WRITE_BARRIER);
+  set_feedback_data(ro_roots.undefined_value(), kReleaseStore,
+                    SKIP_WRITE_BARRIER);
   set_function_literal_id(kFunctionLiteralIdInvalid);
   set_unique_id(unique_id);
 
@@ -780,6 +782,16 @@ CachedTieringDecision SharedFunctionInfo::cached_tiering_decision() {
 void SharedFunctionInfo::set_cached_tiering_decision(
     CachedTieringDecision decision) {
   set_flags2(CachedTieringDecisionBits::update(flags2(), decision));
+}
+
+ProfileGuidedTieringState SharedFunctionInfo::profile_guided_tiering_state() {
+  return ProfileGuidedTieringStateBits::decode(flags(kRelaxedLoad));
+}
+
+void SharedFunctionInfo::set_profile_guided_tiering_state(
+    ProfileGuidedTieringState state) {
+  set_flags(ProfileGuidedTieringStateBits::update(flags(kRelaxedLoad), state),
+            kRelaxedStore);
 }
 
 // static
