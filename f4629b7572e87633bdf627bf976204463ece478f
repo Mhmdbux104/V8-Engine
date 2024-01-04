@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c534482_f1318b3d",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-01-04T11:47:01Z",
+      "side": 1,
+      "message": "It turns out this is necessary, because _v8_internal_Expand_StackTrace returns this, and I get a compiler warning about that function being unused (in spite of the V8_DONT_STRIP_SYMBOL V8_EXPORT_PRIVATE annotations) if the return type is private.",
+      "parentUuid": "9a87b193_039db6ce",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5c5811d_549dc14d",
