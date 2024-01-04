@@ -1849,6 +1849,7 @@ torque_files = [
   "src/builtins/array-at.tq",
   "src/builtins/array-concat.tq",
   "src/builtins/array-copywithin.tq",
+  "src/builtins/disposable-stack.tq",
   "src/builtins/array-every.tq",
   "src/builtins/array-filter.tq",
   "src/builtins/array-find.tq",

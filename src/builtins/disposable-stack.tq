@@ -1,0 +1,40 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+extern enum DisposableStackState extends int32 { kDisposed, kPending }
+
+extern class DisposableStack extends JSObject {
+  // Adding to a ArrayList also return a new arrayList, so I am moving forward
+  // with FixedArray since everything is ready in Torque.
+  stack: FixedArray;
+  state: DisposableStackState;
+}
+
+namespace disposable_stack {
+
+transitioning javascript builtin DisposableStackConstructor(
+    js-implicit context: NativeContext, target: JSFunction,
+    newTarget: JSAny)(): DisposableStack {
+  // 1. If NewTarget is undefined, throw a TypeError exception.
+  if (newTarget == Undefined) {
+    ThrowTypeError(MessageTemplate::kConstructorNotFunction, 'DisposableStack');
+  }
+
+  // 2. Let disposableStack be ? OrdinaryCreateFromConstructor(NewTarget,
+  // "%DisposableStack.prototype%", « [[DisposableState]], [[DisposeCapability]]
+  // »).
+  const map = GetDerivedMap(target, UnsafeCast<JSReceiver>(newTarget));
+  const disposableStack =
+      UnsafeCast<DisposableStack>(AllocateFastOrSlowJSObjectFromMap(map));
+
+  // 3. Set disposableStack.[[DisposableState]] to pending.
+  disposableStack.state = DisposableStackState::kPending;
+
+  // 4. Set disposableStack.[[DisposeCapability]] to NewDisposeCapability().
+  disposableStack.stack = AllocateZeroedFixedArray(0);
+
+  // 5. Return disposableStack.
+  return disposableStack;
+}
+}

@@ -9,6 +9,7 @@
 #include "src/ast/ast.h"
 #include "src/base/logging.h"
 #include "src/base/optional.h"
+#include "src/base/threaded-list.h"
 #include "src/builtins/accessors.h"
 #include "src/common/message-template.h"
 #include "src/heap/local-factory-inl.h"
@@ -374,6 +375,10 @@ void Scope::SetDefaults() {
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
+
+  has_using_declaration_ = false;
+
+  has_disposable_stack_ = false;
 
   set_language_mode(LanguageMode::kSloppy);
 }
@@ -1268,6 +1273,13 @@ Variable* Scope::NewTemporary(const AstRawString* name,
                                         NORMAL_VARIABLE, kCreatedInitialized);
   scope->AddLocal(var);
   if (maybe_assigned == kMaybeAssigned) var->SetMaybeAssigned();
+  return var;
+}
+
+Variable* Scope::NewDisposableStack(const AstRawString* name, Scope* scope) {
+  Variable* var = zone()->New<Variable>(scope, name, VariableMode::kTemporary,
+                                        NORMAL_VARIABLE, kCreatedInitialized);
+  scope->locals()->Add(var);
   return var;
 }
 
