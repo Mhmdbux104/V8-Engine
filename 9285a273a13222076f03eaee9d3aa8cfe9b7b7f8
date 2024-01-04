@@ -33,6 +33,24 @@
       "message": "Are there some tests you could add to reduce the risk of these regexps diverging from the actual object printing format?",
       "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cc8235_4b52f8f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-01-04T16:16:13Z",
+      "side": 1,
+      "message": "That would be a complicated test to set up and I\u0027m not aware of any precedent to follow for testing python tooling code. Would this be an end to end test, scripting lldb against some sample C++ binary? Can we assume lldb is available? Otherwise maybe some C++ tests that run object printers and produce golden files, and a python test that parses those same golden files? Does V8 have any tests like this?",
+      "parentUuid": "1f7aa667_468d0ebe",
+      "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
