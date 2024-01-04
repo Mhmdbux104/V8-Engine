@@ -16,6 +16,24 @@
       "message": "Thanks!\n\nAs a heads-up, there\u0027ll probably be another, similar change soon: https://chromium-review.googlesource.com/c/v8/v8/+/5106128/\nAlternatively, I can also add the necessary PPC/S390 handling, but won\u0027t be able to test it. Let me know what you prefer!",
       "revId": "e3e4bf56112d9cab74422ac6a96efacef293f4dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61a2745_4af314e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-01-04T15:13:06Z",
+      "side": 1,
+      "message": "Thank you for the heads up, it\u0027s ok I can add them once your CL lands, thanks again.",
+      "parentUuid": "f6bb3897_a940f6ef",
+      "revId": "e3e4bf56112d9cab74422ac6a96efacef293f4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
