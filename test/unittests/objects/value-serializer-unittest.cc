@@ -2085,6 +2085,8 @@ TEST_F(ValueSerializerTestWithArrayBufferTransfer,
 }
 
 TEST_F(ValueSerializerTest, RoundTripTypedArray) {
+  bool flag_was_enabled = i::v8_flags.js_float16array;
+  i::v8_flags.js_float16array = true;
   // Check that the right type comes out the other side for every kind of typed
   // array.
   // TODO(v8:11111): Use API functions for testing is_length_tracking and
@@ -2131,9 +2133,12 @@ TEST_F(ValueSerializerTest, RoundTripTypedArray) {
   ExpectScriptTrue("result.u8.buffer === result.f32.buffer");
   ExpectScriptTrue("result.f32.byteOffset === 4");
   ExpectScriptTrue("result.f32.length === 5");
+  i::v8_flags.js_float16array = flag_was_enabled;
 }
 
 TEST_F(ValueSerializerTest, RoundTripRabBackedLengthTrackingTypedArray) {
+  bool flag_was_enabled = i::v8_flags.js_float16array;
+  i::v8_flags.js_float16array = true;
   FLAG_SCOPE(harmony_rab_gsab);
   // Check that the right type comes out the other side for every kind of typed
   // array.
@@ -2156,9 +2161,12 @@ TEST_F(ValueSerializerTest, RoundTripRabBackedLengthTrackingTypedArray) {
 
   TYPED_ARRAYS(TYPED_ARRAY_ROUND_TRIP_TEST)
 #undef TYPED_ARRAY_ROUND_TRIP_TEST
+  i::v8_flags.js_float16array = flag_was_enabled;
 }
 
 TEST_F(ValueSerializerTest, RoundTripRabBackedNonLengthTrackingTypedArray) {
+  bool flag_was_enabled = i::v8_flags.js_float16array;
+  i::v8_flags.js_float16array = true;
   FLAG_SCOPE(harmony_rab_gsab);
   // Check that the right type comes out the other side for every kind of typed
   // array.
@@ -2181,6 +2189,7 @@ TEST_F(ValueSerializerTest, RoundTripRabBackedNonLengthTrackingTypedArray) {
 
   TYPED_ARRAYS(TYPED_ARRAY_ROUND_TRIP_TEST)
 #undef TYPED_ARRAY_ROUND_TRIP_TEST
+  i::v8_flags.js_float16array = flag_was_enabled;
 }
 
 TEST_F(ValueSerializerTest, DecodeTypedArray) {
