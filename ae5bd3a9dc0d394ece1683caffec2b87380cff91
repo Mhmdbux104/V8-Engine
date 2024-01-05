@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7d98f0_12f67c6b",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5222,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-05T16:13:27Z",
+      "side": 1,
+      "message": "This node does\u0027t deopt.",
+      "range": {
+        "startLine": 5222,
+        "startChar": 20,
+        "endLine": 5222,
+        "endChar": 30
+      },
+      "revId": "ae5bd3a9dc0d394ece1683caffec2b87380cff91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

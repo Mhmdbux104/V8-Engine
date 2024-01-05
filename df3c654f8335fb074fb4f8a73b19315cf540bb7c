@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b285a81_80f34141",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-05T16:13:27Z",
+      "side": 1,
+      "message": "nit: Would be nice to static assert that all enum values fit into 2 bits.",
+      "range": {
+        "startLine": 356,
+        "startChar": 25,
+        "endLine": 356,
+        "endChar": 34
+      },
+      "revId": "df3c654f8335fb074fb4f8a73b19315cf540bb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f09d7e5_f2b430b7",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-05T16:13:27Z",
+      "side": 1,
+      "message": "nit: `explicit`",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 24
+      },
+      "revId": "df3c654f8335fb074fb4f8a73b19315cf540bb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
