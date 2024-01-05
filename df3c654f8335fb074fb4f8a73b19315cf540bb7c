@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a94c463_45896474",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-05T16:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b285a81_80f34141",
+      "range": {
+        "startLine": 356,
+        "startChar": 25,
+        "endLine": 356,
+        "endChar": 34
+      },
+      "revId": "df3c654f8335fb074fb4f8a73b19315cf540bb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f09d7e5_f2b430b7",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-05T16:13:27Z",
       "side": 1,
       "message": "nit: `explicit`",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 24
+      },
+      "revId": "df3c654f8335fb074fb4f8a73b19315cf540bb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9104adc6_94567aef",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-05T16:56:46Z",
+      "side": 1,
+      "message": "This is intentionally not explicit (hence the `NOLINTNEXTLINE`) to allow passing a NameRef in implicitly as the key. Added a comment.",
+      "parentUuid": "4f09d7e5_f2b430b7",
       "range": {
         "startLine": 363,
         "startChar": 4,
