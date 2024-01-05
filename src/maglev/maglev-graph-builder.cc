@@ -4228,6 +4228,41 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccessOnString(
   return AddNewNode<StringAt>({object, index});
 }
 
+namespace {
+ReduceResult TryFindLoadedProperty(
+    const KnownNodeAspects::LoadedPropertyMap& loaded_properties,
+    ValueNode* lookup_start_object, compiler::NameRef name) {
+  auto props_for_name = loaded_properties.find(name);
+  if (props_for_name == loaded_properties.end()) return ReduceResult::Fail();
+
+  auto it = props_for_name->second.find(lookup_start_object);
+  if (it == props_for_name->second.end()) return ReduceResult::Fail();
+
+  return it->second;
+}
+}  // namespace
+
+ReduceResult MaglevGraphBuilder::BuildLoadTypedArrayLength(
+    ValueNode* object, ElementsKind elements_kind) {
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(elements_kind));
+  bool is_variable_length = IsRabGsabTypedArrayElementsKind(elements_kind);
+
+  if (!is_variable_length) {
+    // TODO(leszeks): Does this cause issues for typed arrays with a redefined
+    // length property?
+    RETURN_IF_DONE(
+        TryFindLoadedProperty(known_node_aspects().loaded_constant_properties,
+                              object, broker()->length_string()));
+  }
+
+  ValueNode* result = AddNewNode<LoadTypedArrayLength>({object}, elements_kind);
+  if (!is_variable_length) {
+    RecordKnownProperty(object, broker()->length_string(), result, true,
+                        compiler::AccessMode::kLoad);
+  }
+  return result;
+}
+
 ValueNode* MaglevGraphBuilder::BuildLoadTypedArrayElement(
     ValueNode* object, ValueNode* index, ElementsKind elements_kind) {
 #define BUILD_AND_RETURN_LOAD_TYPED_ARRAY(Type, ...)                       \
@@ -4327,7 +4362,9 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccessOnTypedArray(
     return ReduceResult::Fail();
   }
   ValueNode* index = GetUint32ElementIndex(index_object);
-  AddNewNode<CheckJSTypedArrayBounds>({object, index}, elements_kind);
+  ValueNode* length;
+  GET_VALUE_OR_ABORT(length, BuildLoadTypedArrayLength(object, elements_kind));
+  AddNewNode<CheckJSTypedArrayBounds>({index, length});
   switch (keyed_mode.access_mode()) {
     case compiler::AccessMode::kLoad:
       DCHECK_EQ(keyed_mode.load_mode(), STANDARD_LOAD);
@@ -4827,20 +4864,6 @@ void MaglevGraphBuilder::RecordKnownProperty(ValueNode* lookup_start_object,
 
   props_for_name[lookup_start_object] = value;
 }
-
-namespace {
-ReduceResult TryFindLoadedProperty(
-    const KnownNodeAspects::LoadedPropertyMap& loaded_properties,
-    ValueNode* lookup_start_object, compiler::NameRef name) {
-  auto props_for_name = loaded_properties.find(name);
-  if (props_for_name == loaded_properties.end()) return ReduceResult::Fail();
-
-  auto it = props_for_name->second.find(lookup_start_object);
-  if (it == props_for_name->second.end()) return ReduceResult::Fail();
-
-  return it->second;
-}
-}  // namespace
 
 ReduceResult MaglevGraphBuilder::TryReuseKnownPropertyLoad(
     ValueNode* lookup_start_object, compiler::NameRef name) {
