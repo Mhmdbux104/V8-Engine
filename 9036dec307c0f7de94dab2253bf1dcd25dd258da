@@ -16,6 +16,29 @@
       "message": "ENABLE_MAGLEV_BY_DEFAULT is always defined; I should have checked its value, not its definedness... :/",
       "revId": "9036dec307c0f7de94dab2253bf1dcd25dd258da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9c2d52_609f8237",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-05T13:09:50Z",
+      "side": 1,
+      "message": "```suggestion\n#if !ENABLE_MAGLEV_BY_DEFAULT\n```",
+      "range": {
+        "startLine": 525,
+        "startChar": 4,
+        "endLine": 525,
+        "endChar": 37
+      },
+      "revId": "9036dec307c0f7de94dab2253bf1dcd25dd258da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
