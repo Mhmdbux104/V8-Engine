@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2627b9b_683569cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-05T12:20:43Z",
+      "side": 1,
+      "message": "PTAL! This is basically a follow-up for https://chromium-review.googlesource.com/c/v8/v8/+/5062836 but Igor is out until Jan 15th I believe",
+      "revId": "8828a7b3a69dd541a7405ed2deac4f41ff883b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
