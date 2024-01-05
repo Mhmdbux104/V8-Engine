@@ -39,6 +39,30 @@
       },
       "revId": "9036dec307c0f7de94dab2253bf1dcd25dd258da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d06af4_f26d8da8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-05T13:12:57Z",
+      "side": 1,
+      "message": "Still not used to this \"suggested edit\" concept. Regardless, done, thanks :)",
+      "parentUuid": "1d9c2d52_609f8237",
+      "range": {
+        "startLine": 525,
+        "startChar": 4,
+        "endLine": 525,
+        "endChar": 37
+      },
+      "revId": "9036dec307c0f7de94dab2253bf1dcd25dd258da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
