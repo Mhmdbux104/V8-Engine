@@ -368,8 +368,10 @@ OptimizationDecision TieringManager::ShouldOptimize(
       shared->PassesFilter(v8_flags.maglev_filter) &&
       !shared->maglev_compilation_failed()) {
     if (v8_flags.profile_guided_optimization &&
-        shared->cached_tiering_decision() ==
-            CachedTieringDecision::kEarlyTurbofan) {
+        (shared->cached_tiering_decision() ==
+             CachedTieringDecision::kEarlyTurbofan ||
+         shared->cached_tiering_decision() ==
+             CachedTieringDecision::kNormalTurbofan)) {
       return OptimizationDecision::TurbofanHotAndStable();
     }
     return OptimizationDecision::Maglev();
