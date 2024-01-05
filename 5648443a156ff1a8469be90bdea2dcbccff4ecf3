@@ -16,6 +16,23 @@
       "message": "ptal. While this CL does not fix the regressions I am still trying to track down it makes sense anyway. Not sure if you are in today, so feel free do this next week if you don\u0027t have time.",
       "revId": "5648443a156ff1a8469be90bdea2dcbccff4ecf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b85788_c9960608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-05T13:41:31Z",
+      "side": 1,
+      "message": "sorry, nvm, I am suddenly unsure if this is actually safe...",
+      "revId": "5648443a156ff1a8469be90bdea2dcbccff4ecf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
