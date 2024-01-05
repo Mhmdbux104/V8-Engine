@@ -960,10 +960,11 @@ bool Deoptimizer::DeoptExitIsInsideOsrLoop(Isolate* isolate,
     // If we've reached the deopt exit, it's contained in the current loop
     // (this is covered by IsInRange below, but this check lets us avoid
     // useless iteration).
-    if (current_offset == deopt_exit_offset.ToInt()) return true;
+    // if (current_offset == deopt_exit_offset.ToInt()) return true;
     // We're only interested in loop ranges.
     if (it.current_bytecode() != interpreter::Bytecode::kJumpLoop) continue;
     // Is the deopt exit contained in the current loop?
+    if (deopt_exit_offset.ToInt() == it.GetJumpTargetOffset()) return false;
     if (base::IsInRange(deopt_exit_offset.ToInt(), it.GetJumpTargetOffset(),
                         current_offset)) {
       return true;
