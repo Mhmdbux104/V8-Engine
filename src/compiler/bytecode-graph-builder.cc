@@ -23,6 +23,7 @@
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-flags.h"
 #include "src/interpreter/bytecodes.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/js-generator.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/scope-info.h"
@@ -281,6 +282,8 @@ class BytecodeGraphBuilder {
   JSTypeHintLowering::LoweringResult TryBuildSimplifiedStoreKeyed(
       const Operator* op, Node* receiver, Node* key, Node* value,
       FeedbackSlot slot);
+
+  bool DeoptimizeIfFP16(FeedbackSource feedback);
 
   // Applies the given early reduction onto the current environment.
   void ApplyEarlyReduction(JSTypeHintLowering::LoweringResult reduction);
@@ -2024,6 +2027,51 @@ void BytecodeGraphBuilder::VisitGetNamedPropertyFromSuper() {
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
 
+bool BytecodeGraphBuilder::DeoptimizeIfFP16(FeedbackSource feedback) {
+  const compiler::ProcessedFeedback& processed_feedback =
+      broker()->GetFeedbackForPropertyAccess(
+          feedback, compiler::AccessMode::kLoad, base::nullopt);
+  if (processed_feedback.kind() != ProcessedFeedback::Kind::kElementAccess) {
+    return false;
+  }
+
+  compiler::AccessInfoFactory access_info_factory(broker(), graph_zone());
+  ZoneVector<compiler::ElementAccessInfo> access_infos(graph_zone());
+  if (!access_info_factory.ComputeElementAccessInfos(
+          processed_feedback.AsElementAccess(), &access_infos) ||
+      access_infos.empty()) {
+    return false;
+  }
+
+  compiler::ElementAccessInfo* access_info = nullptr;
+
+  if (access_infos.size() == 1) {
+    access_info = &access_infos.front();
+  } else {
+    return false;
+  }
+
+  if (access_info->elements_kind() == FLOAT16_ELEMENTS) {
+    Node* effect = environment()->GetEffectDependency();
+    Node* control = environment()->GetControlDependency();
+
+    Node* deoptimize = jsgraph()->graph()->NewNode(
+        jsgraph()->common()->Deoptimize(DeoptimizeReason::kFloat16NotYetSupport,
+                                        FeedbackSource()),
+        jsgraph()->Dead(), effect, control);
+
+    Node* frame_state =
+        NodeProperties::FindFrameStateBefore(deoptimize, jsgraph()->Dead());
+    deoptimize->ReplaceInput(0, frame_state);
+    environment()->BindAccumulator(deoptimize, Environment::kAttachFrameState);
+    ApplyEarlyReduction(JSTypeHintLowering::LoweringResult::Exit(deoptimize));
+
+    return true;
+  }
+
+  return false;
+}
+
 void BytecodeGraphBuilder::VisitGetKeyedProperty() {
   PrepareEagerCheckpoint();
   Node* key = environment()->LookupAccumulator();
@@ -2036,6 +2084,8 @@ void BytecodeGraphBuilder::VisitGetKeyedProperty() {
   JSTypeHintLowering::LoweringResult lowering =
       TryBuildSimplifiedLoadKeyed(op, object, key, feedback.slot);
   if (lowering.IsExit()) return;
+
+  if (DeoptimizeIfFP16(feedback)) return;
 
   Node* node = nullptr;
   if (lowering.IsSideEffectFree()) {
@@ -2112,6 +2162,8 @@ void BytecodeGraphBuilder::VisitSetKeyedProperty() {
   JSTypeHintLowering::LoweringResult lowering =
       TryBuildSimplifiedStoreKeyed(op, object, key, value, source.slot);
   if (lowering.IsExit()) return;
+
+  if (DeoptimizeIfFP16(source)) return;
 
   Node* node = nullptr;
   if (lowering.IsSideEffectFree()) {
