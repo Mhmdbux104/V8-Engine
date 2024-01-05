@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "70f325cc2edce5a2cac449132d3d4d0aef0c5863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c05e32_89320c07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-05T16:22:17Z",
+      "side": 1,
+      "message": "I am happy to have it merged like this, as this certainly is already quite useful. It would be nicer however to have support for immediate constants in the regalloc to avoid them using registers.",
+      "revId": "70f325cc2edce5a2cac449132d3d4d0aef0c5863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
