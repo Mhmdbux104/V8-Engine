@@ -33,6 +33,24 @@
       "message": "I am happy to have it merged like this, as this certainly is already quite useful. It would be nicer however to have support for immediate constants in the regalloc to avoid them using registers.",
       "revId": "70f325cc2edce5a2cac449132d3d4d0aef0c5863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ab3a59_4fd7cfd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-05T16:45:10Z",
+      "side": 1,
+      "message": "`UseAny`, as used here, should help with this, it won\u0027t force a constant to be in a register before this call.",
+      "parentUuid": "20c05e32_89320c07",
+      "revId": "70f325cc2edce5a2cac449132d3d4d0aef0c5863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
