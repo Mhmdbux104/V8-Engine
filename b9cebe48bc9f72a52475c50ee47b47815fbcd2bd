@@ -1293,6 +1293,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a1e1ade_4a502504",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3602,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-05T23:56:42Z",
+      "side": 1,
+      "message": "Combined with my other comment, the call in my comment above to `float32ToFloat16` should be a direct call to `fp16_ieee_from_fp32_value`.",
+      "parentUuid": "bda0d6ed_b4b2a149",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5bd41dd_6d1b492e",
         "filename": "src/objects/elements.cc",
         "patchSetId": 38
