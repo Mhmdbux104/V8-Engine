@@ -10,6 +10,7 @@
 #include "src/ast/ast-function-literal-id-reindexer.h"
 #include "src/ast/ast-traversal-visitor.h"
 #include "src/ast/ast.h"
+#include "src/ast/scopes.h"
 #include "src/ast/source-range-ast-visitor.h"
 #include "src/base/ieee754.h"
 #include "src/base/overflowing-math.h"
@@ -26,12 +27,14 @@
 #include "src/objects/scope-info.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/rewriter.h"
+#include "src/parsing/token.h"
 #include "src/runtime/runtime.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-stream.h"
 #include "src/strings/unicode-inl.h"
 #include "src/tracing/trace-event.h"
 #include "src/zone/zone-list-inl.h"
+#include "src/zone/zone-type-traits.h"
 
 namespace v8 {
 namespace internal {
@@ -1854,6 +1857,11 @@ void Parser::Declare(Declaration* declaration, const AstRawString* name,
                      VariableKind variable_kind, VariableMode mode,
                      InitializationFlag init, Scope* scope, bool* was_added,
                      int var_begin_pos, int var_end_pos) {
+  // Put a break point here and look where it is called. Go backward
+  // get scope to declare variable
+  // declarationscope/ getrarevariable / raredata / add new rarevariable in
+  // declaration scope Declare in expression-scope.h line 376 call
+  // scope->print(0) (DEBUG print in scope)
   bool local_ok = true;
   bool sloppy_mode_block_scope_function_redefinition = false;
   scope->DeclareVariable(
@@ -2197,6 +2205,146 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
 
   body->Add(factory()->NewTryFinallyStatement(try_block, finally_block,
                                               kNoSourcePosition));
+}
+
+Block* Parser::ParseAndRewriteUsingLexicalDeclaration(Block* try_block) {
+  // Rewrite
+  // {
+  //   using a = 42;
+  // }
+  // to
+  // Try {
+  //   const a = 42;
+  // } catch {
+  //   ThrowError;
+  // } finally {
+  //   Call @disposes;
+  // }
+  printf("Location 3\n");
+
+  // Add the new block and .dm (disposable method array is in it) there, then
+  // the rest is try/catch/finally.
+
+  // 4) We do not need to do anything in try_block here. We already created the
+  // fixed array and put dispose methods in it and add it to the ast. but we
+  // need catch scope. Scope* catch_scope = NewHiddenCatchScope();
+
+  // Block* catch_block;
+  // {
+  //    Expression* suppressed_error = factory()->NewCallRuntime(
+  //       );
+  //   catch_block = IgnoreCompletion(factory()->NewReturnStatement(
+  //       suppressed_error, kNoSourcePosition, kNoSourcePosition));
+  // }
+
+  // Expression* dispose_call;
+  // {
+  //   ScopedPtrList<Expression> dispose_usings(pointer_buffer());
+
+  // }
+
+  Block* finally_block;
+  {
+    printf("Inside finally!\n");
+    ScopedPtrList<Statement> statements(pointer_buffer());
+    // base::ThreadedList<Variable>* locals = scope()->locals();
+
+    // for (Variable* var : *locals) {
+    //   if (var->raw_name() ==
+    //       ast_value_factory()->dot_dispose_methods_string()) {
+    //     printf("Location 217\n");
+
+    //     VariableProxy* disposeMethodList = factory()->NewVariableProxy(var);
+    //     ScopedPtrList<Expression> args(pointer_buffer());
+    //     args.Add(disposeMethodList);
+
+    //     while (disposeMethodList has elements) {
+    //       Assignment* assignment = factory()->NewAssignment(
+    //           Token::ASSIGN, disposeMethodList,
+    //           factory()->NewCallRuntime(Runtime::kCallDisposeMethod, args,
+    //                                     kNoSourcePosition),
+    //           kNoSourcePosition);
+
+    //       ScopedPtrList<Statement> statements(pointer_buffer());
+    //       statements.Add(
+    //           factory()->NewExpressionStatement(assignment,
+    //           kNoSourcePosition));
+    //       // body->Add(factory()->NewBlock(false, statements));
+    //     }
+    finally_block = factory()->NewBlock(false, statements);
+    //   }
+    // }
+  }
+
+  printf("Location 20\n");
+  Statement* try_finally = factory()->NewTryFinallyStatement(
+      try_block, finally_block,
+      kNoSourcePosition);  // try_block instead of new_block
+  Block* block = factory()->NewBlock(1, true);
+  block->statements()->Add(try_finally, zone());
+  return block;
+}
+
+Expression* Parser::GetDisposeMethod(Expression* value) {
+  if (scope()->disposable_stack_ == Null) {
+    Variable* dispose_method =
+        NewDisposableStack(ast_value_factory()->dot_dispose_methods_string());
+
+    ScopedPtrList<Expression> args(pointer_buffer());
+    args.Add(factory()->NewVariableProxy(dispose_method));
+
+    // just call the runtime and don't add assignment. Add the assignment when
+    // rewiting the block. look for MergeInto in body
+    scope()->disposable_stack_ = factory()->NewCallRuntime(
+        Runtime::kInitializeDisposeMethodList, args, kNoSourcePosition);
+
+    printf("Creating the variable!!!!!\n");
+    printf("Location 199\n");
+  }
+
+  // create a new variable proxy everytime you ned to use the fixedArray
+  printf("Location 200\n");
+  // base::ThreadedList<Variable>* locals = scope()->locals();
+
+  // We can't use Lookup because locals are in a list and not a map.
+  // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/scopes.h;drc=c997391ed3ae02511531415a93b213ae35fc8201;l=761
+  // Variable* disposable_stack =
+  // locals->Lookup(ast_value_factory()->dot_dispose_methods_string());
+
+  // for (Variable* var : *locals) {
+  printf("Location 201\n");
+  // if (var->raw_name() == ast_value_factory()->dot_dispose_methods_string()) {
+  printf("The variable is created (at last)!\n");
+  printf("Location 202\n");
+
+  // 2) In this assignment, left hand side is an element in the fixed array
+  // and right hand side is the runtime method to get property. Currently,
+  // left hand side is the array and right hand side is an updated array to
+  // be overwritten on it
+
+  VariableProxy* disposeMethodList =
+      factory()->NewVariableProxy(scope()->disposable_stack_);
+  ScopedPtrList<Expression> dispose_args(pointer_buffer());
+  dispose_args.Add(disposeMethodList);
+  dispose_args.Add(value);
+
+  // Assignment* assignment = factory()->NewAssignment(
+  //     Token::ASSIGN, disposeMethodList,
+  //     factory()->NewCallRuntime(Runtime::kGetDisposeMethodList,
+  //                               dispose_args, kNoSourcePosition),
+  //     kNoSourcePosition);
+
+  // ScopedPtrList<Statement> statements(pointer_buffer());
+  // statements.Add(
+  //     factory()->NewExpressionStatement(assignment, kNoSourcePosition));
+  // body->Add(factory()->NewBlock(false, statements));
+  // Same as above
+  // }
+  //}
+
+  // return value;
+  return factory()->NewCallRuntime(Runtime::kGetDisposeMethodList, dispose_args,
+                                   kNoSourcePosition)
 }
 
 void Parser::DeclareFunctionNameVar(const AstRawString* function_name,
