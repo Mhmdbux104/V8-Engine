@@ -438,7 +438,7 @@ void MaglevAssembler::Prologue(Graph* graph) {
 
   CodeEntry();
 
-  BailoutIfDeoptimized(rbx);
+  BailoutIfDeoptimized(rbx, kScratchRegister);
 
   if (graph->has_recursive_calls()) {
     BindJumpTarget(code_gen_state()->entry_label());
