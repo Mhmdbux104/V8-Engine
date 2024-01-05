@@ -16,6 +16,46 @@
       "message": "Darius, WDYT? Something I thought of as a drive-by when looking at the TSAN failures.",
       "revId": "55dee59fb1d3a81a0eb027f9ad881b6b98b48308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6719fdab_a6698afd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-05T08:49:30Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "55dee59fb1d3a81a0eb027f9ad881b6b98b48308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2a67e1_744904ca",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5576,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-05T08:49:30Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ",
+      "range": {
+        "startLine": 5576,
+        "startChar": 4,
+        "endLine": 5576,
+        "endChar": 36
+      },
+      "revId": "55dee59fb1d3a81a0eb027f9ad881b6b98b48308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
