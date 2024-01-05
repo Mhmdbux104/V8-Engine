@@ -1222,6 +1222,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed7a521c_7b266be1",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3587,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-05T23:53:04Z",
+      "side": 1,
+      "message": "Not sure I understand the response. My original comment was about how `elem_k` is already casted from `uint16` to `double`, and you\u0027re implicitly casting it back to a `uint16`, then ultimately `float`. Is `uint16` -\u003e `double` -\u003e `uint16` -\u003e `float` correct?\n\nFor clarity, perhaps this can be\n\n```\nif (std::isnan(search_value)) {\n  if (IsFloat16TypedArrayElementsKind(kind)) {\n    for (size_t k \u003d start_from; k \u003c length; ++k) {\n      float elem_k \u003d uint16ToFloat32(\n                AccessorClass::GetImpl(data_ptr + k, is_shared));\n      if (std::isnan(elem_k)) return Just(true);\n    }\n  } else {\n    // Original code\n    ...\n  }\n}\n```",
+      "parentUuid": "503aac99_15cef453",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6647e92_c58a136e",
         "filename": "src/objects/elements.cc",
         "patchSetId": 38
@@ -1251,6 +1269,24 @@
       "side": 1,
       "message": "I guess this branch is an early return for passing floating point values to a non-floating point array.\nHowever, the floating point types are always falsy here. (if `Float32Array`, it would be cast as `float` which does not loss of precision.)\n\nWe can remove here with above second way (handle values on actual floating point value)",
       "parentUuid": "c6647e92_c58a136e",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda0d6ed_b4b2a149",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3602,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-05T23:53:04Z",
+      "side": 1,
+      "message": "I don\u0027t understand \"the floating point types are always falsy here\". For example, can\u0027t there be a `double` search value that\u0027s not exactly representable as a `float`, when searching a `Float32Array`?\n\nWhat about the following, or am I still misunderstanding something about how floats work?\n\n```\nif (IsFloat16TypedArrayElementsKind(Kind)) {\n  typed_search_value \u003d float32ToFloat16(static_cast\u003cfloat\u003e(search_value));\n  if (static_cast\u003cdouble\u003e(fp16_ieee_to_fp32_value(typed_search_value)) !\u003d search_value) {\n    return Just(false);  // Loss of precision.\n  }\n} else {\n  // Original code\n  ...\n}\n```",
+      "parentUuid": "7843e811_19963924",
       "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1460,6 +1496,24 @@
       "side": 1,
       "message": "Nothing more than to keep camel cases here 😊\n\nShould we replace them?",
       "parentUuid": "4cd92f15_32e15fbd",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e751a4cb_2b6e51dd",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-05T23:53:04Z",
+      "side": 1,
+      "message": "Yeah I\u0027d just call the `fp16_` methods directly.",
+      "parentUuid": "b22cee53_428a3732",
       "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

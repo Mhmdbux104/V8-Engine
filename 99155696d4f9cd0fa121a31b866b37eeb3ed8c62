@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1569bf_78e143fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 45
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-05T23:53:04Z",
+      "side": 1,
+      "message": "DataView",
+      "range": {
+        "startLine": 7,
+        "startChar": 51,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "99155696d4f9cd0fa121a31b866b37eeb3ed8c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1047ac0_8342c0e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 45
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-05T23:53:04Z",
+      "side": 1,
+      "message": "half",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "99155696d4f9cd0fa121a31b866b37eeb3ed8c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a68678_5e56f320",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 45
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-05T23:53:04Z",
+      "side": 1,
+      "message": "Please reword this sentence, reads awkward.",
+      "revId": "99155696d4f9cd0fa121a31b866b37eeb3ed8c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c15d4c_70738c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-05T23:53:04Z",
+      "side": 1,
+      "message": "Still working through it. I have a few questions about the casting code in elements.cc, so posting the partial review.",
+      "revId": "99155696d4f9cd0fa121a31b866b37eeb3ed8c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5942c3f6_e232dbd8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 3794,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-05T23:53:04Z",
+      "side": 1,
+      "message": "Nit: Here and below, please name these macros with `FLOAT16ARRAY` in the name since they aren\u0027t generic.",
+      "revId": "99155696d4f9cd0fa121a31b866b37eeb3ed8c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e0cd9a_fa08a5bc",
+        "filename": "third_party/v8/codegen/fp16-inl.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-05T23:53:04Z",
+      "side": 1,
+      "message": "Since this is copied from the external library, this copyright notice should mirror the one in the LICENSE file of fp16:\n\nCopyright (c) 2017 Facebook Inc.\nCopyright (c) 2017 Georgia Institute of Technology\nCopyright 2019 Google LLC",
+      "revId": "99155696d4f9cd0fa121a31b866b37eeb3ed8c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
