@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab6a702_08656f14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-05T13:04:24Z",
+      "side": 1,
+      "message": "ENABLE_MAGLEV_BY_DEFAULT is always defined; I should have checked its value, not its definedness... :/",
+      "revId": "9036dec307c0f7de94dab2253bf1dcd25dd258da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
