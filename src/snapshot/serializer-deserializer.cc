@@ -19,7 +19,10 @@ void IterateObjectCache(Isolate* isolate, std::vector<Tagged<Object>>* cache,
     // During deserialization, the visitor populates the object cache and
     // eventually terminates the cache with undefined.
     visitor->VisitRootPointer(root_id, nullptr, FullObjectSlot(&cache->at(i)));
-    if (IsUndefined(cache->at(i), isolate)) break;
+    if (IsHeapObject(cache->at(i))) {
+      Tagged<HeapObject> object = HeapObject::cast(cache->at(i));
+      if (!IsTrustedSpaceObject(object) && IsUndefined(object)) break;
+    }
   }
 }
 }  // namespace
