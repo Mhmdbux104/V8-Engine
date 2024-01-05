@@ -33,6 +33,24 @@
       "message": "got any numbers on the performance diff?",
       "revId": "9c875d5290dc318971d5ed54df84f925adfd2c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e03baa_29f2059c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-05T15:37:48Z",
+      "side": 1,
+      "message": "you mean except the pinpoint job? I didn\u0027t test it in isolation.\n\nThe unsigned conversion seems pretty obviously better if you look at the macro instruction.\n\nFor the signed ones it would seem to be better given the latency of moving in and out of xmm and is what clang and gcc produce. But I could test in isolation if you want",
+      "parentUuid": "effc7b18_4fda790d",
+      "revId": "9c875d5290dc318971d5ed54df84f925adfd2c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
