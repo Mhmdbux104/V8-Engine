@@ -34,6 +34,24 @@
       "parentUuid": "983acff1_9fffade7",
       "revId": "4aeb53573446910f4bb69542f47481132bb7f66e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66032e6b_b6c52411",
+        "filename": "BUILD.bazel",
+        "patchSetId": 37
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-05T03:46:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3f1a39b6_2158b98b",
+      "revId": "4aeb53573446910f4bb69542f47481132bb7f66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
