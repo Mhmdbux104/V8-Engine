@@ -91,7 +91,12 @@
   /* Exnref */                                                                 \
   /* This flag enables the new exception handling proposal */                  \
   /* V8 side owner: thibaudm */                                                \
-  V(exnref, "exnref", false)
+  V(exnref, "exnref", false)                                                   \
+                                                                               \
+  /* JavaScript Promise Integration Proposal. */                               \
+  /* https://github.com/WebAssembly/js-promise-integration */                  \
+  /* V8 side owner: fgm */                                                     \
+  V(jspi, "javascript promise integration", false)
 
 // #############################################################################
 // Shipped features (enabled by default). Remove the feature flag once they hit

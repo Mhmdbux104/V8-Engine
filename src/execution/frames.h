@@ -1606,14 +1606,14 @@ class StackFrameIteratorForProfiler : public StackFrameIteratorBase {
 
   bool IsValidStackAddress(Address addr) const {
 #if V8_ENABLE_WEBASSEMBLY
-    if (V8_UNLIKELY(v8_flags.experimental_wasm_stack_switching)) {
       wasm::StackMemory* head = wasm_stacks_;
+      if (head != nullptr) {
       if (head->Contains(addr)) return true;
       for (wasm::StackMemory* current = head->next(); current != head;
            current = current->next()) {
         if (current->Contains(addr)) return true;
       }
-    }
+      }
 #endif
     return low_bound_ <= addr && addr <= high_bound_;
   }
