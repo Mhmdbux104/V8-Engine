@@ -210,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644bd3a0_48840eef",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3644,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-05T10:49:25Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "e242a109_768dd6dd",
+      "revId": "f4629b7572e87633bdf627bf976204463ece478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ab3fb64_35e2abff",

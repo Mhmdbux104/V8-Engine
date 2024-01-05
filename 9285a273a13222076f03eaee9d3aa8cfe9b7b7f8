@@ -51,6 +51,57 @@
       "parentUuid": "1f7aa667_468d0ebe",
       "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8ed0a3_8bae29e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-05T10:49:25Z",
+      "side": 1,
+      "message": "LGTM, although I am not familiar with lldb internals and I don\u0027t really understand what\u0027s going on in `lldb_visualizers.py`. If a more thorough review is necessary there, maybe Camillo? I don\u0027t see any problem with testing this in practice, however.",
+      "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef96510_b7d6bb6a",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3764,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-05T10:49:25Z",
+      "side": 1,
+      "message": "As the result of this function contains tagged objects without handles, even with the `DisallowGarbageCollection` scope, if a GC is invoked after this function returns and before the result is used, the objects may be reclaimed. As this function will be called from lldb, IIUC, I suppose this should not be a concern here.",
+      "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7308467d_1b42d63f",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3787,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-05T10:49:25Z",
+      "side": 1,
+      "message": "It would have been nice if `i::StringStream` could return a `std::string` object, or populate such an object directly. Here we\u0027re doing an extra allocation and copying.",
+      "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
