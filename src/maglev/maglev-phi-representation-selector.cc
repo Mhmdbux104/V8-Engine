@@ -624,6 +624,9 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                                    builder_->zone(), {input},
                                    TaggedToFloat64ConversionType::kOnlyNumber),
                                block, NewNodePosition::kEnd, deopt_frame);
+            untagged = AddNode(NodeBase::New<CheckedHoleyFloat64ToFloat64>(
+                                   builder_->zone(), {untagged}),
+                               block, NewNodePosition::kEnd, deopt_frame);
           }
           break;
         case ValueRepresentation::kWord64:
