@@ -2244,6 +2244,12 @@ enum class CachedTieringDecision : int32_t {
   kNormal,
 };
 
+enum class ProfileGuidedTieringState : int32_t {
+  kProfiling,
+  kRightNowOptimize,
+  kNormal,
+};
+
 enum class SpeculationMode { kAllowSpeculation, kDisallowSpeculation };
 enum class CallFeedbackContent { kTarget, kReceiver };
 
