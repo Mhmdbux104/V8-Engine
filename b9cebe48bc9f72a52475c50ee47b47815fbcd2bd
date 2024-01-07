@@ -1238,6 +1238,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c99a22_6dae67b7",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3587,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-07T08:09:30Z",
+      "side": 1,
+      "message": "Oh, you\u0027re right. even my comment is weird in this context.\nPlease ignore the previous comment.\nI think I wrote this in the below elem_k context.\nI changed it thanks!",
+      "parentUuid": "ed7a521c_7b266be1",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6647e92_c58a136e",
@@ -1309,6 +1327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74fa7f8_b2877df6",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3602,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-07T08:09:30Z",
+      "side": 1,
+      "message": "Oh, I\u0027m sorry.\nYou\u0027re right. \n\nI missed the representation range by precision. I only thought to cut off the points between integer and floating point.\nThe current implementation has an issue that cannot handle the early-return lower point of the number than the half-precision representable range.\n\nFixed it :)",
+      "parentUuid": "2a1e1ade_4a502504",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5bd41dd_6d1b492e",
@@ -1340,6 +1376,24 @@
       "side": 1,
       "message": "It seems the second way of above comments. Does it right?\nIt\u0027s just double check before changing it!",
       "parentUuid": "d5bd41dd_6d1b492e",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e277edda_0f8110b0",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3666,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-07T08:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64b76b0d_0bfe4cda",
       "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1396,6 +1450,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7ffafb_ef64a52c",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3719,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-07T08:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe08800b_34acfee6",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4ee7361_e8c261f8",
@@ -1409,6 +1481,24 @@
       "writtenOn": "2023-12-26T21:27:52Z",
       "side": 1,
       "message": "What about loss of precision for float16?",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8092892a_44b62aa4",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3723,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-07T08:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ee7361_e8c261f8",
       "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1532,6 +1622,24 @@
       "side": 1,
       "message": "Yeah I\u0027d just call the `fp16_` methods directly.",
       "parentUuid": "b22cee53_428a3732",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813278a8_781738f1",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-07T08:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e751a4cb_2b6e51dd",
       "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
