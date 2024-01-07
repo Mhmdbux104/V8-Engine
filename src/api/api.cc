@@ -3788,9 +3788,16 @@ bool Value::IsTypedArray() const {
            i::JSTypedArray::cast(obj)->type() == i::kExternal##Type##Array; \
   }
 
-TYPED_ARRAYS(VALUE_IS_TYPED_ARRAY)
-
+TYPED_ARRAYS_BASE(VALUE_IS_TYPED_ARRAY)
 #undef VALUE_IS_TYPED_ARRAY
+
+bool Value::IsFloat16Array() const {
+  Utils::ApiCheck(i::v8_flags.js_float16array, "Value::IsFloat16Array",
+                  "Float16Array is not supported");
+  auto obj = *Utils::OpenDirectHandle(this);
+  return i::IsJSTypedArray(obj) &&
+         i::JSTypedArray::cast(obj)->type() == i::kExternalFloat16Array;
+}
 
 bool Value::IsDataView() const {
   auto obj = *Utils::OpenDirectHandle(this);
@@ -4314,8 +4321,21 @@ void v8::TypedArray::CheckCast(Value* that) {
         "v8::" #Type "Array::Cast()", "Value is not a " #Type "Array");      \
   }
 
-TYPED_ARRAYS(CHECK_TYPED_ARRAY_CAST)
+TYPED_ARRAYS_BASE(CHECK_TYPED_ARRAY_CAST)
+#undef CHECK_TYPED_ARRAY_CAST
 
+#define CHECK_TYPED_ARRAY_CAST(Type, typeName, TYPE, ctype)                  \
+  void v8::Type##Array::CheckCast(Value* that) {                             \
+    Utils::ApiCheck(i::v8_flags.js_float16array, "Value::IsFloat16Array",    \
+                    "Float16Array is not supported");                        \
+    auto obj = *Utils::OpenHandle(that);                                     \
+    Utils::ApiCheck(                                                         \
+        i::IsJSTypedArray(obj) &&                                            \
+            i::JSTypedArray::cast(obj)->type() == i::kExternal##Type##Array, \
+        "v8::" #Type "Array::Cast()", "Value is not a " #Type "Array");      \
+  }
+
+TYPED_ARRAYS_FLOAT16(CHECK_TYPED_ARRAY_CAST)
 #undef CHECK_TYPED_ARRAY_CAST
 
 void v8::DataView::CheckCast(Value* that) {
@@ -6816,6 +6836,7 @@ bool IsJSReceiverSafeToFreeze(i::InstanceType obj_type) {
     /* Function types */
     case i::BIGINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
     case i::BIGUINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    case i::FLOAT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
     case i::FLOAT32_TYPED_ARRAY_CONSTRUCTOR_TYPE:
     case i::FLOAT64_TYPED_ARRAY_CONSTRUCTOR_TYPE:
     case i::INT16_TYPED_ARRAY_CONSTRUCTOR_TYPE:
@@ -9105,7 +9126,52 @@ static_assert(v8::TypedArray::kMaxByteLength == i::JSTypedArray::kMaxByteLength,
     return Utils::ToLocal##Type##Array(obj);                                \
   }
 
-TYPED_ARRAYS(TYPED_ARRAY_NEW)
+TYPED_ARRAYS_BASE(TYPED_ARRAY_NEW)
+#undef TYPED_ARRAY_NEW
+
+#define TYPED_ARRAY_NEW(Type, type, TYPE, ctype)                            \
+  Local<Type##Array> Type##Array::New(Local<ArrayBuffer> array_buffer,      \
+                                      size_t byte_offset, size_t length) {  \
+    Utils::ApiCheck(i::v8_flags.js_float16array, "Value::IsFloat16Array",   \
+                    "Float16Array is not supported");                       \
+    i::Isolate* i_isolate =                                                 \
+        Utils::OpenDirectHandle(*array_buffer)->GetIsolate();               \
+    API_RCS_SCOPE(i_isolate, Type##Array, New);                             \
+    ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);                             \
+    if (!Utils::ApiCheck(length <= kMaxLength,                              \
+                         "v8::" #Type                                       \
+                         "Array::New(Local<ArrayBuffer>, size_t, size_t)",  \
+                         "length exceeds max allowed value")) {             \
+      return Local<Type##Array>();                                          \
+    }                                                                       \
+    auto buffer = Utils::OpenHandle(*array_buffer);                         \
+    i::Handle<i::JSTypedArray> obj = i_isolate->factory()->NewJSTypedArray( \
+        i::kExternal##Type##Array, buffer, byte_offset, length);            \
+    return Utils::ToLocal##Type##Array(obj);                                \
+  }                                                                         \
+  Local<Type##Array> Type##Array::New(                                      \
+      Local<SharedArrayBuffer> shared_array_buffer, size_t byte_offset,     \
+      size_t length) {                                                      \
+    Utils::ApiCheck(i::v8_flags.js_float16array, "Value::IsFloat16Array",   \
+                    "Float16Array is not supported");                       \
+    i::Isolate* i_isolate =                                                 \
+        Utils::OpenDirectHandle(*shared_array_buffer)->GetIsolate();        \
+    API_RCS_SCOPE(i_isolate, Type##Array, New);                             \
+    ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);                             \
+    if (!Utils::ApiCheck(                                                   \
+            length <= kMaxLength,                                           \
+            "v8::" #Type                                                    \
+            "Array::New(Local<SharedArrayBuffer>, size_t, size_t)",         \
+            "length exceeds max allowed value")) {                          \
+      return Local<Type##Array>();                                          \
+    }                                                                       \
+    auto buffer = Utils::OpenHandle(*shared_array_buffer);                  \
+    i::Handle<i::JSTypedArray> obj = i_isolate->factory()->NewJSTypedArray( \
+        i::kExternal##Type##Array, buffer, byte_offset, length);            \
+    return Utils::ToLocal##Type##Array(obj);                                \
+  }
+
+TYPED_ARRAYS_FLOAT16(TYPED_ARRAY_NEW)
 #undef TYPED_ARRAY_NEW
 
 // TODO(v8:11111): Support creating length tracking DataViews via the API.
