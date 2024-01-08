@@ -1369,6 +1369,13 @@ class PreParser : public ParserBase<PreParser> {
     return false;
   }
 
+  V8_INLINE bool CollapseIfElseChainExpression(
+      PreParserStatement* x, PreParserExpression cond,
+      PreParserStatement then_statement, PreParserStatement else_statement,
+      int pos, const SourceRange& then_range, const SourceRange& else_range) {
+    return false;
+  }
+
   V8_INLINE NaryOperation* CollapseNaryExpression(PreParserExpression* x,
                                                   PreParserExpression y,
                                                   Token::Value op, int pos,

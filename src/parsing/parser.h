@@ -676,6 +676,12 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   bool ShortcutNumericLiteralBinaryExpression(Expression** x, Expression* y,
                                               Token::Value op, int pos);
 
+  bool CollapseIfElseChainExpression(Statement** x, Expression* cond,
+                                     Statement* then_statement,
+                                     Statement* else_statement, int pos,
+                                     const SourceRange& then_range,
+                                     const SourceRange& else_range);
+
   // Returns true if we have a binary operation between a binary/n-ary
   // expression (with the same operation) and a value, which can be collapsed
   // into a single n-ary expression. In that case, *x will be changed to an
@@ -989,6 +995,18 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     source_range_map_->Insert(
         static_cast<JumpStatement*>(node),
         zone()->New<JumpStatementSourceRanges>(continuation_position));
+  }
+
+  V8_INLINE void AppendIfElseChainStatementSourceRange(
+      IfElseChainStatement* node, const SourceRange& range) {
+    if (source_range_map_ == nullptr) return;
+    IfElseChainStatementSourceRanges* ranges =
+        static_cast<IfElseChainStatementSourceRanges*>(
+            source_range_map_->Find(node));
+    if (ranges == nullptr) return;
+
+    ranges->AddThenRange(range);
+    DCHECK_EQ(node->subsequent_length(), ranges->RangeCount());
   }
 
   V8_INLINE void RecordIfStatementSourceRange(Statement* node,

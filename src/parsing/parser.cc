@@ -217,6 +217,35 @@ bool Parser::ShortcutNumericLiteralBinaryExpression(Expression** x,
   return false;
 }
 
+bool Parser::CollapseIfElseChainExpression(Statement** x, Expression* cond,
+                                           Statement* then_statement,
+                                           Statement* else_statement, int pos,
+                                           const SourceRange& then_range,
+                                           const SourceRange& else_range) {
+  IfElseChainStatement* if_else_chain = nullptr;
+  if (*x == nullptr) {
+    // Create a new if_else_chain.
+    if_else_chain = factory()->NewIfElseChainStatement(cond, then_statement,
+                                                       else_statement, 0, pos);
+    *x = if_else_chain;
+    then_statement = nullptr;
+  } else if ((*x)->IsIfElseChainStatement()) {
+    if_else_chain = (*x)->AsIfElseChainStatement();
+  } else {
+    return false;
+  }
+
+  if (then_statement != nullptr) {
+    if_else_chain->AddSubsequent(cond, then_statement, pos);
+    AppendIfElseChainStatementSourceRange(if_else_chain, then_range);
+  }
+  if (else_statement != nullptr) {
+    if_else_chain->set_else_statement(else_statement);
+    AppendIfElseChainStatementSourceRange(if_else_chain, else_range);
+  }
+  return true;
+}
+
 bool Parser::CollapseNaryExpression(Expression** x, Expression* y,
                                     Token::Value op, int pos,
                                     const SourceRange& range) {

@@ -263,6 +263,94 @@ class V8_EXPORT_PRIVATE TryFinallyBuilder final : public ControlFlowBuilder {
   TryFinallyStatement* statement_;
 };
 
+class V8_EXPORT_PRIVATE ConditionalChainControlFlowBuilder final
+    : public ControlFlowBuilder {
+ public:
+  ConditionalChainControlFlowBuilder(
+      BytecodeArrayBuilder* builder,
+      BlockCoverageBuilder* block_coverage_builder, AstNode* node,
+      size_t subsequent_then_count, bool has_else_statement)
+      : ControlFlowBuilder(builder),
+        end_labels_(builder->zone()),
+        subsequent_then_count_(subsequent_then_count),
+        has_else_statement_(has_else_statement),
+        then_labels_list_(static_cast<int>(subsequent_then_count) + 1,
+                          builder->zone()),
+        else_labels_list_(static_cast<int>(subsequent_then_count) + 1,
+                          builder->zone()),
+        node_(node),
+        block_coverage_subsequent_then_slots_(subsequent_then_count,
+                                              builder->zone()),
+        block_coverage_builder_(block_coverage_builder) {
+    DCHECK(node->IsIfElseChainStatement());
+
+    for (size_t i = 0; i < subsequent_then_count_ + 1; ++i) {
+      then_labels_list_.Add(new BytecodeLabels(builder->zone()),
+                            builder->zone());
+      else_labels_list_.Add(new BytecodeLabels(builder->zone()),
+                            builder->zone());
+    }
+
+    if (block_coverage_builder != nullptr) {
+      block_coverage_first_then_slot_ =
+          block_coverage_builder->AllocateBlockCoverageSlot(
+              node, SourceRangeKind::kThen);
+      block_coverage_subsequent_then_slots_.resize(subsequent_then_count_);
+      for (size_t i = 0; i < subsequent_then_count_; ++i) {
+        block_coverage_subsequent_then_slots_[i] =
+            block_coverage_builder->AllocateBlockCoverageSlot(
+                node, SourceRangeKind::kThen);
+      }
+      block_coverage_else_slot_ =
+          block_coverage_builder->AllocateBlockCoverageSlot(
+              node, SourceRangeKind::kElse);
+    }
+  }
+  ~ConditionalChainControlFlowBuilder() override;
+
+  BytecodeLabels* first_then_labels() { return then_labels_list_[0]; }
+  BytecodeLabels* subsequent_then_labels(size_t index) {
+    DCHECK_LT(index, subsequent_then_count_);
+    return then_labels_list_[static_cast<int>(index) + 1];
+  }
+  BytecodeLabels* first_else_labels() { return else_labels_list_[0]; }
+  BytecodeLabels* subsequent_else_labels(size_t index) {
+    DCHECK_LT(index, subsequent_then_count_);
+    return else_labels_list_[static_cast<int>(index) + 1];
+  }
+
+  int block_coverage_first_then_slot() const {
+    return block_coverage_first_then_slot_;
+  }
+
+  int block_coverage_subsequent_then_slot(size_t index) const {
+    DCHECK_LT(index, subsequent_then_count_);
+    return block_coverage_subsequent_then_slots_[index];
+  }
+
+  int block_coverage_else_slot() const { return block_coverage_else_slot_; }
+
+  void FirstThen();
+  void FirstElse();
+  void SubsequentThen(size_t index);
+  void SubsequentElse(size_t index);
+
+  void JumpToEnd();
+
+ private:
+  BytecodeLabels end_labels_;
+  size_t subsequent_then_count_;
+  bool has_else_statement_;
+  ZonePtrList<BytecodeLabels> then_labels_list_;
+  ZonePtrList<BytecodeLabels> else_labels_list_;
+
+  AstNode* node_;
+  int block_coverage_first_then_slot_;
+  ZoneVector<int> block_coverage_subsequent_then_slots_;
+  int block_coverage_else_slot_;
+  BlockCoverageBuilder* block_coverage_builder_;
+};
+
 class V8_EXPORT_PRIVATE ConditionalControlFlowBuilder final
     : public ControlFlowBuilder {
  public:

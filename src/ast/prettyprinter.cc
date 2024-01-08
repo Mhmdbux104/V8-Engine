@@ -115,6 +115,19 @@ void CallPrinter::VisitSloppyBlockFunctionStatement(
 }
 
 
+void CallPrinter::VisitIfElseChainStatement(IfElseChainStatement* node) {
+  Find(node->first_condition());
+  Find(node->first_then_statement());
+  for (size_t i = 0; i < node->subsequent_length(); ++i) {
+    Find(node->subsequent_condition(i));
+    Find(node->subsequent_then_statement(i));
+  }
+  if (node->HasElseStatement()) {
+    Find(node->else_statement());
+  }
+}
+
+
 void CallPrinter::VisitIfStatement(IfStatement* node) {
   Find(node->condition());
   Find(node->then_statement());
@@ -934,6 +947,20 @@ void AstPrinter::VisitSloppyBlockFunctionStatement(
   Visit(node->statement());
 }
 
+void AstPrinter::VisitIfElseChainStatement(IfElseChainStatement* node) {
+  IndentedScope indent(this, "IF", node->position());
+  PrintIndentedVisit("CONDITION", node->first_condition());
+  PrintIndentedVisit("THEN", node->first_then_statement());
+  for (size_t i = 0; i < node->subsequent_length(); ++i) {
+    IndentedScope indent(this, "ELSE IF",
+                         node->subsequent_then_statement_position(i));
+    PrintIndentedVisit("CONDITION", node->subsequent_condition(i));
+    PrintIndentedVisit("THEN", node->subsequent_then_statement(i));
+  }
+  if (node->HasElseStatement()) {
+    PrintIndentedVisit("ELSE", node->else_statement());
+  }
+}
 
 void AstPrinter::VisitIfStatement(IfStatement* node) {
   IndentedScope indent(this, "IF", node->position());

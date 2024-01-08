@@ -160,6 +160,19 @@ void AstTraversalVisitor<Subclass>::VisitSloppyBlockFunctionStatement(
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitIfElseChainStatement(
+    IfElseChainStatement* stmt) {
+  PROCESS_NODE(stmt);
+  RECURSE(Visit(stmt->first_condition()));
+  RECURSE(Visit(stmt->first_then_statement()));
+  for (size_t i = 0; i < stmt->subsequent_length(); ++i) {
+    RECURSE(Visit(stmt->subsequent_condition(i)));
+    RECURSE(Visit(stmt->subsequent_then_statement(i)));
+  }
+  RECURSE(Visit(stmt->else_statement()));
+}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitIfStatement(IfStatement* stmt) {
   PROCESS_NODE(stmt);
   RECURSE(Visit(stmt->condition()));

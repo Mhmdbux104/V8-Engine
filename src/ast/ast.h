@@ -62,6 +62,7 @@ namespace internal {
   V(ExpressionStatement)             \
   V(EmptyStatement)                  \
   V(SloppyBlockFunctionStatement)    \
+  V(IfElseChainStatement)            \
   V(IfStatement)                     \
   V(ContinueStatement)               \
   V(BreakStatement)                  \
@@ -721,6 +722,73 @@ class SwitchStatement final : public BreakableStatement {
   ZonePtrList<CaseClause> cases_;
 };
 
+// IfElseChainStatement is used to represent a chain of if-else statements
+// that can be compiled more efficiently than a series of nested if-else
+// statements. The chain is represented as a first condition and then a
+// series of subsequent conditions and then statements. The first condition
+// is evaluated and if true the first then statement is executed. If the
+// first condition is false then the subsequent conditions are evaluated in
+// order until one is true. If a subsequent condition is true then the
+// corresponding then statement is executed. If no subsequent condition is
+// true then the else statement is executed.
+class IfElseChainStatement : public Statement {
+ public:
+  bool HasElseStatement() const { return !else_statement_->IsEmptyStatement(); }
+  Expression* first_condition() const { return first_condition_; }
+  Statement* first_then_statement() const { return first_then_statement_; }
+  Expression* subsequent_condition(size_t index) const {
+    return subsequent_[index].condition;
+  }
+  Statement* subsequent_then_statement(size_t index) const {
+    return subsequent_[index].then_statement;
+  }
+  size_t subsequent_length() const { return subsequent_.size(); }
+  int subsequent_then_statement_position(size_t index) const {
+    return subsequent_[index].then_statement_position;
+  }
+  Statement* else_statement() const { return else_statement_; }
+
+  void AddSubsequent(Expression* cond, Statement* then, int pos) {
+    subsequent_.emplace_back(cond, then, pos);
+  }
+
+  void set_first_then_statement(Statement* s) { first_then_statement_ = s; }
+  void set_subsequent_then_statement(size_t index, Statement* s) {
+    subsequent_[index].then_statement = s;
+  }
+  void set_else_statement(Statement* s) { else_statement_ = s; }
+
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  IfElseChainStatement(Expression* first_condition,
+                       Statement* first_then_statement, Zone* zone,
+                       Statement* else_statement,
+                       size_t initial_subsequent_size, int pos)
+      : Statement(pos, kIfElseChainStatement),
+        first_condition_(first_condition),
+        first_then_statement_(first_then_statement),
+        subsequent_(zone),
+        else_statement_(else_statement) {
+    DCHECK(first_condition != nullptr);
+    DCHECK(first_then_statement != nullptr);
+    subsequent_.reserve(initial_subsequent_size);
+  }
+
+  Expression* first_condition_;
+  Statement* first_then_statement_;
+
+  struct IfElseChainEntry {
+    Expression* condition;
+    Statement* then_statement;
+    int then_statement_position;
+    IfElseChainEntry(Expression* cond, Statement* then, int pos)
+        : condition(cond), then_statement(then), then_statement_position(pos) {}
+  };
+  ZoneVector<IfElseChainEntry> subsequent_;
+  Statement* else_statement_;
+};
 
 // If-statements always have non-null references to their then- and
 // else-parts. When parsing if-statements with no explicit else-part,
@@ -2946,6 +3014,16 @@ class AstNodeFactory final {
                                   Statement* statement,
                                   int pos) {
     return zone_->New<WithStatement>(scope, expression, statement, pos);
+  }
+
+  IfElseChainStatement* NewIfElseChainStatement(Expression* first_condition,
+                                                Statement* first_then_statement,
+                                                Statement* else_statement,
+                                                size_t initial_subsequent_size,
+                                                int pos) {
+    return zone_->New<IfElseChainStatement>(
+        first_condition, first_then_statement, zone_, else_statement,
+        initial_subsequent_size, pos);
   }
 
   IfStatement* NewIfStatement(Expression* condition, Statement* then_statement,

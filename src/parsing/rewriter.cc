@@ -169,6 +169,31 @@ void Processor::VisitExpressionStatement(ExpressionStatement* node) {
   replacement_ = node;
 }
 
+void Processor::VisitIfElseChainStatement(IfElseChainStatement* node) {
+  // Rewrite all branches.
+  bool set_after = is_set_;
+  bool set_in_all = true;
+
+  Visit(node->first_then_statement());
+  node->set_first_then_statement(replacement_);
+  set_in_all = set_in_all && is_set_;
+
+  for (size_t i = 0; i < node->subsequent_length(); ++i) {
+    is_set_ = set_after;
+    Visit(node->subsequent_then_statement(i));
+    node->set_subsequent_then_statement(i, replacement_);
+    set_in_all = set_in_all && is_set_;
+  }
+
+  is_set_ = set_after;
+  Visit(node->else_statement());
+  node->set_else_statement(replacement_);
+  set_in_all = set_in_all && is_set_;
+
+  replacement_ = set_in_all ? node : AssignUndefinedBefore(node);
+  is_set_ = true;
+}
+
 
 void Processor::VisitIfStatement(IfStatement* node) {
   // Rewrite both branches.
