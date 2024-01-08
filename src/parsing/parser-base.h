@@ -1358,6 +1358,7 @@ class ParserBase {
       ZonePtrList<const AstRawString>* labels,
       ZonePtrList<const AstRawString>* own_labels,
       AllowLabelledFunctionStatement allow_function);
+  StatementT ParseIfElseChainStatement(ZonePtrList<const AstRawString>* labels);
   StatementT ParseIfStatement(ZonePtrList<const AstRawString>* labels);
   StatementT ParseContinueStatement();
   StatementT ParseBreakStatement(ZonePtrList<const AstRawString>* labels);
@@ -5329,7 +5330,9 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatement(
       Next();
       return factory()->EmptyStatement();
     case Token::IF:
-      return ParseIfStatement(labels);
+      // return ParseIfStatement(labels);
+      return Impl::IsPreParser() ? ParseIfStatement(labels)
+                                 : ParseIfElseChainStatement(labels);
     case Token::DO:
       return ParseDoWhileStatement(labels, own_labels);
     case Token::WHILE:
@@ -5589,6 +5592,89 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
   ExpectSemicolon();
   if (expr->IsFailureExpression()) return impl()->NullStatement();
   return factory()->NewExpressionStatement(expr, pos);
+}
+
+template <typename Impl>
+typename ParserBase<Impl>::StatementT
+ParserBase<Impl>::ParseIfElseChainStatement(
+    ZonePtrList<const AstRawString>* labels) {
+  // IfElseChainStatement ::
+  //   'if' '(' Expression ')' Statement
+  //   'else' 'if' '(' Expression ')' Statement
+  //   'else' 'if' '(' Expression ')' Statement
+  //   ...
+  //   ('else' Statement)?
+
+  int pos = peek_position();
+  Consume(Token::IF);
+  Expect(Token::LPAREN);
+  ExpressionT first_condition = ParseExpression();
+  Expect(Token::RPAREN);
+
+  SourceRange first_then_range;
+  StatementT first_then_statement = impl()->NullStatement();
+  {
+    SourceRangeScope range_scope(scanner(), &first_then_range);
+    // Make a copy of {labels} to avoid conflicts with any
+    // labels that may be applied to the else clause below.
+    auto labels_copy =
+        labels == nullptr
+            ? labels
+            : zone()->template New<ZonePtrList<const AstRawString>>(*labels,
+                                                                    zone());
+    first_then_statement = ParseScopedStatement(labels_copy);
+  }
+
+  StatementT stmt = impl()->NullStatement();
+  ExpressionT condition = first_condition;
+  StatementT then_statement = first_then_statement;
+  StatementT else_statement = impl()->NullStatement();
+  SourceRange then_range = first_then_range;
+  SourceRange else_range;
+  do {
+    if (peek() == Token::ELSE) {
+      int else_pos = peek_position();
+      Consume(Token::ELSE);
+      if (peek() == Token::IF) {
+        impl()->CollapseIfElseChainExpression(&stmt, condition, then_statement,
+                                              else_statement, pos, then_range,
+                                              else_range);
+
+        then_range = SourceRange();
+        pos = else_pos;
+        Consume(Token::IF);
+        Expect(Token::LPAREN);
+        condition = ParseExpression();
+        Expect(Token::RPAREN);
+
+        {
+          SourceRangeScope range_scope(scanner(), &then_range);
+          // Make a copy of {labels} to avoid conflicts with any
+          // labels that may be applied to the else clause below.
+          auto labels_copy =
+              labels == nullptr
+                  ? labels
+                  : zone()->template New<ZonePtrList<const AstRawString>>(
+                        *labels, zone());
+          then_statement = ParseScopedStatement(labels_copy);
+        }
+      } else {
+        else_statement = ParseScopedStatement(labels);
+        else_range = SourceRange::ContinuationOf(then_range, end_position());
+        impl()->CollapseIfElseChainExpression(&stmt, condition, then_statement,
+                                              else_statement, pos, then_range,
+                                              else_range);
+        break;
+      }
+    } else {
+      else_statement = factory()->EmptyStatement();
+      impl()->CollapseIfElseChainExpression(&stmt, condition, then_statement,
+                                            else_statement, pos, then_range,
+                                            else_range);
+      break;
+    }
+  } while (true);
+  return stmt;
 }
 
 template <typename Impl>

@@ -181,6 +181,29 @@ class FunctionLiteralSourceRanges final : public AstNodeSourceRanges {
   }
 };
 
+class IfElseChainStatementSourceRanges final : public AstNodeSourceRanges {
+ public:
+  explicit IfElseChainStatementSourceRanges(Zone* zone,
+                                            const SourceRange& first_then_range)
+      : ranges_(zone) {
+    AddThenRange(first_then_range);
+  }
+
+  SourceRange GetRangeAtIndex(size_t index) {
+    DCHECK(index < ranges_.size());
+    return ranges_[index];
+  }
+
+  void AddThenRange(const SourceRange& range) { ranges_.push_back(range); }
+  size_t RangeCount() const { return ranges_.size(); }
+
+  SourceRange GetRange(SourceRangeKind kind) override { UNREACHABLE(); }
+  bool HasRange(SourceRangeKind kind) override { return false; }
+
+ private:
+  ZoneVector<SourceRange> ranges_;
+};
+
 class IfStatementSourceRanges final : public AstNodeSourceRanges {
  public:
   explicit IfStatementSourceRanges(const SourceRange& then_range,
