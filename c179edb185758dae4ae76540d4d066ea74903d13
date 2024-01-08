@@ -16,6 +16,23 @@
       "message": "I\u0027ll wait until either bentekkie@ or tikuta@ reply before +2, just to make sure this change actually makes sense.",
       "revId": "c179edb185758dae4ae76540d4d066ea74903d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a116ee_805148ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544499
+      },
+      "writtenOn": "2024-01-08T14:22:57Z",
+      "side": 1,
+      "message": "LGTM I dont have voting permissions though",
+      "revId": "c179edb185758dae4ae76540d4d066ea74903d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
