@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "082adb9f_35b84c5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-08T17:35:28Z",
+      "side": 1,
+      "message": "There generally no nested incremental marking, so I think the description here is wrong. We should not be getting a null start_time.\nIs there a repro for this issue?",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "b4a03600bf1048fb80537dc026ae146d9af4722a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b9eaaba7_8a76e44f",
