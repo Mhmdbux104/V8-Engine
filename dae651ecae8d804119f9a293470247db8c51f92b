@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb2df9a3_5f9bd8fc",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-08T14:51:23Z",
+      "side": 1,
+      "message": "I believe that handles have to be trivial ABI because generated code (and fast API calls) assumes that they are simply pointers passed (by value) in registers. Almost everything crashes if they\u0027re not. I believe generated code and fast API calls could be adapted for non-trivial ABI handles on debug builds (ignoring performance) but this will be far from easy to implement. We discussed all this in https://crrev.com/c/5046670, the first CL that made the copy constructor for handles non-trivial, and decided on proceeding this way.",
+      "parentUuid": "1e59a5c5_97758dfb",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 64
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04e88424_f5c60df4",
         "filename": "src/handles/handles.h",
         "patchSetId": 2
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "Even if we enter the isolate, there is nothing interesting on the stack since there is no heap, right?\nMaybe we should delay setting up the stack object until we have a heap, and bail out of setting the stack start on entering the isolate if there\u0027s no heap? Would that work? Could that give us a tighter limit on the stack so that we need to scan less of it during the gc?\n`UnreachableObjectsFilter`, for example, could also be adjusted to bail out if there\u0027s no stack object (with the invariant that we can only not have a stack if we also don\u0027t have a heap).",
       "parentUuid": "028220c1_44c91706",
+      "range": {
+        "startLine": 2381,
+        "startChar": 42,
+        "endLine": 2381,
+        "endChar": 59
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f137bbc4_17c7deb0",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-08T14:51:23Z",
+      "side": 1,
+      "message": "Thanks for insisting on this. I took a fresh look at where exactly the initial stack was used, and it turned out it could be eliminated, as long as we correctly ignore setting the stack start during the deserialization process and setting it when heap setup is complete. PTAL.",
+      "parentUuid": "b5080393_b974095f",
       "range": {
         "startLine": 2381,
         "startChar": 42,
