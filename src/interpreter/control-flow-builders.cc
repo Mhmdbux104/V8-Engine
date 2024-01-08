@@ -208,6 +208,79 @@ void TryFinallyBuilder::EndFinally() {
   // Nothing to be done here.
 }
 
+ConditionalChainControlFlowBuilder::~ConditionalChainControlFlowBuilder() {
+  if (!else_labels_list_.last()->is_bound()) {
+    else_labels_list_.last()->Bind(builder());
+  }
+  end_labels_.Bind(builder());
+
+  DCHECK(end_labels_.empty() || end_labels_.is_bound());
+
+  for (auto* label : then_labels_list_) {
+    DCHECK(label->empty() || label->is_bound());
+  }
+
+  for (auto* label : else_labels_list_) {
+    DCHECK(label->empty() || label->is_bound());
+  }
+
+  // IfStatement requires a continuation counter, Conditional does not (as it
+  // can only contain expressions).
+  if (block_coverage_builder_ != nullptr && node_->IsIfElseChainStatement()) {
+    block_coverage_builder_->IncrementBlockCounter(
+        node_, SourceRangeKind::kContinuation);
+  }
+
+  for (auto* label : then_labels_list_) {
+    delete label;
+  }
+
+  for (auto* label : else_labels_list_) {
+    delete label;
+  }
+}
+
+void ConditionalChainControlFlowBuilder::JumpToEnd() {
+  DCHECK(end_labels_.empty());  // May only be called once.
+  builder()->Jump(end_labels_.New());
+}
+
+void ConditionalChainControlFlowBuilder::FirstThen() {
+  first_then_labels()->Bind(builder());
+  if (block_coverage_builder_ != nullptr) {
+    block_coverage_builder_->IncrementBlockCounter(
+        block_coverage_first_then_slot());
+  }
+}
+
+void ConditionalChainControlFlowBuilder::FirstElse() {
+  if (subsequent_then_count_ > 0) {
+    first_else_labels()->Bind(builder());
+  } else if (has_else_statement_) {
+    first_else_labels()->Bind(builder());
+    block_coverage_builder_->IncrementBlockCounter(block_coverage_else_slot());
+  }
+}
+
+void ConditionalChainControlFlowBuilder::SubsequentThen(size_t index) {
+  DCHECK_LT(index, then_labels_list_.length());
+  subsequent_then_labels(index)->Bind(builder());
+  if (block_coverage_builder_ != nullptr) {
+    block_coverage_builder_->IncrementBlockCounter(
+        block_coverage_subsequent_then_slots_[index]);
+  }
+}
+
+void ConditionalChainControlFlowBuilder::SubsequentElse(size_t index) {
+  DCHECK_LT(index, else_labels_list_.length());
+  if (index < subsequent_then_count_ - 1) {
+    subsequent_else_labels(index)->Bind(builder());
+  } else if (has_else_statement_) {
+    subsequent_else_labels(index)->Bind(builder());
+    block_coverage_builder_->IncrementBlockCounter(block_coverage_else_slot());
+  }
+}
+
 ConditionalControlFlowBuilder::~ConditionalControlFlowBuilder() {
   if (!else_labels_.is_bound()) else_labels_.Bind(builder());
   end_labels_.Bind(builder());

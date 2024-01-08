@@ -1938,6 +1938,62 @@ void BytecodeGenerator::VisitExpressionStatement(ExpressionStatement* stmt) {
 
 void BytecodeGenerator::VisitEmptyStatement(EmptyStatement* stmt) {}
 
+void BytecodeGenerator::VisitIfElseChainStatement(IfElseChainStatement* stmt) {
+  ConditionalChainControlFlowBuilder conditional_builder(
+      builder(), block_coverage_builder_, stmt, stmt->subsequent_length(),
+      stmt->HasElseStatement());
+  builder()->SetStatementPosition(stmt);
+
+  HoleCheckElisionMergeScope merge_elider(this);
+  {
+    TestResultScope test_result(this, conditional_builder.first_then_labels(),
+                                conditional_builder.first_else_labels(),
+                                TestFallthrough::kThen);
+    VisitForTest(
+        stmt->first_condition(), conditional_builder.first_then_labels(),
+        conditional_builder.first_else_labels(), TestFallthrough::kThen);
+
+    {
+      HoleCheckElisionMergeScope::Branch branch(merge_elider);
+      conditional_builder.FirstThen();
+      Visit(stmt->first_then_statement());
+    }
+
+    {
+      HoleCheckElisionMergeScope::Branch branch(merge_elider);
+      conditional_builder.FirstElse();
+    }
+
+    HoleCheckElisionScope elider(this);
+    for (size_t i = 0; i < stmt->subsequent_length(); ++i) {
+      TestResultScope test_result(this,
+                                  conditional_builder.subsequent_then_labels(i),
+                                  conditional_builder.subsequent_else_labels(i),
+                                  TestFallthrough::kThen);
+      VisitForTest(stmt->subsequent_condition(i),
+                   conditional_builder.subsequent_then_labels(i),
+                   conditional_builder.subsequent_else_labels(i),
+                   TestFallthrough::kThen);
+
+      {
+        HoleCheckElisionMergeScope::Branch branch(merge_elider);
+        conditional_builder.SubsequentThen(i);
+        Visit(stmt->subsequent_then_statement(i));
+      }
+
+      {
+        HoleCheckElisionMergeScope::Branch branch(merge_elider);
+        conditional_builder.SubsequentElse(i);
+      }
+    }
+
+    if (stmt->HasElseStatement()) {
+      Visit(stmt->else_statement());
+    }
+  }
+  merge_elider.Merge();
+}
+
 void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
   ConditionalControlFlowBuilder conditional_builder(
       builder(), block_coverage_builder_, stmt);
