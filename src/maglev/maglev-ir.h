@@ -2227,6 +2227,8 @@ class ValueNode : public Node {
     return spill_;
   }
 
+  uint32_t value_number = 0;
+
  protected:
   explicit ValueNode(uint64_t bitfield)
       : Node(bitfield),

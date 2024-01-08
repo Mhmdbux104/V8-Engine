@@ -252,6 +252,7 @@ struct KnownNodeAspects {
         loaded_properties(zone),
         loaded_context_constants(zone),
         loaded_context_slots(zone),
+        available_expressions(zone),
         node_infos(zone) {}
 
   // Copy constructor is defaulted but private so that we explicitly call the
@@ -405,6 +406,8 @@ struct KnownNodeAspects {
   ZoneMap<std::tuple<ValueNode*, int>, ValueNode*> loaded_context_constants;
   // Flushed after side-effecting calls.
   ZoneMap<std::tuple<ValueNode*, int>, ValueNode*> loaded_context_slots;
+
+  ZoneMap<uint32_t, ValueNode*> available_expressions;
 
  private:
   NodeInfos node_infos;
