@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c0baa6_86d165c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-08T07:40:54Z",
+      "side": 1,
+      "message": "quick answers now, full review later again 😊",
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b90c22_b0535fab",
@@ -65,6 +82,30 @@
       "writtenOn": "2024-01-04T19:17:07Z",
       "side": 1,
       "message": "Do we have a v8 equivalent of this macro?",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc07b780_62d68547",
+        "filename": "src/tracing/code-trace-context.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-08T07:40:54Z",
+      "side": 1,
+      "message": "We have `V8_LIKELY`",
+      "parentUuid": "052c93bc_78cea103",
       "range": {
         "startLine": 147,
         "startChar": 6,
@@ -145,6 +186,30 @@
       "writtenOn": "2024-01-04T19:17:07Z",
       "side": 1,
       "message": "what\u0027s \"handlified\"? 😊",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e199f4_8b800702",
+        "filename": "src/tracing/perfetto-logger.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-08T07:40:54Z",
+      "side": 1,
+      "message": "Aka using raw-pointers `Tagged\u003cX\u003e` instead of using the gc-relocatable `Handle\u003cX\u003e`.",
+      "parentUuid": "4bb6003a_1720f4ec",
       "range": {
         "startLine": 68,
         "startChar": 9,
