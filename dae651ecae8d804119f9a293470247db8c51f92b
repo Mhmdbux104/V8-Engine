@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e59a5c5_97758dfb",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-08T12:03:14Z",
+      "side": 1,
+      "message": "Why can\u0027t we define copy ctor and dtor in debug builds without `V8_HAS_ATTRIBUTE_TRIVIAL_ABI`?\nAnd more importantly, why can\u0027t we have direct handles without `V8_HAS_ATTRIBUTE_TRIVIAL_ABI`? Obviously it will be less efficient if the direct handles are passed on stack rather than in registers, but it should still be correct.",
+      "parentUuid": "64f78a95_ef96d570",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 64
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04e88424_f5c60df4",
         "filename": "src/handles/handles.h",
         "patchSetId": 2
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Yes, there is, unfortunately the stack object is used before the heap is set up...\n\nThis CL moves the stack object to the local heap object. During the deserialization process, `main_thread_local_heap_` is null. Still, at that time, we\u0027re setting the stack start (from `Isolate::Enter`) and then using it, via the `UnreachableObjectsFilter` in snapshot creation.\n\nSo in this CL I am using a \"pre-setup\" stack and moving it to the main thread local heap when setup takes place.\n\nTo get rid of this, we should not enter the isolate here [1] but find a way to delay entering until the heap has been set up, e.g., somewhere around here [2]. I don\u0027t think that it\u0027s worth it; it will make things even more complicated IMO.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/snapshot/snapshot.cc;drc\u003de22bae6919a4aae4f04e80372b7fe596b919989d;l\u003d848\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.cc;drc\u003d3e094653d7b48c6acafdc85045932ec2c884cc44;l\u003d4721",
       "parentUuid": "f17876fc_726cd633",
+      "range": {
+        "startLine": 2381,
+        "startChar": 42,
+        "endLine": 2381,
+        "endChar": 59
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5080393_b974095f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-08T12:03:14Z",
+      "side": 1,
+      "message": "Even if we enter the isolate, there is nothing interesting on the stack since there is no heap, right?\nMaybe we should delay setting up the stack object until we have a heap, and bail out of setting the stack start on entering the isolate if there\u0027s no heap? Would that work? Could that give us a tighter limit on the stack so that we need to scan less of it during the gc?\n`UnreachableObjectsFilter`, for example, could also be adjusted to bail out if there\u0027s no stack object (with the invariant that we can only not have a stack if we also don\u0027t have a heap).",
+      "parentUuid": "028220c1_44c91706",
       "range": {
         "startLine": 2381,
         "startChar": 42,
