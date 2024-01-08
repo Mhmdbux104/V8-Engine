@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c0ae40_c980b8c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-01-08T21:07:17Z",
+      "side": 1,
+      "message": "What seems to happen is that we get into GarbageCollector::MARK_COMPACTOR\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/gc-tracer.cc;l\u003d252;drc\u003de5f8ff312fe542f39c7d34b4440f18d1500b15f9\nbut not in MarkingType::kAtomic below.\nThis reproduce on CQ: https://chromium-review.googlesource.com/c/v8/v8/+/4894405",
+      "parentUuid": "082adb9f_35b84c5b",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "b4a03600bf1048fb80537dc026ae146d9af4722a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b9eaaba7_8a76e44f",
