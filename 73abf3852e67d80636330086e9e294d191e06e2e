@@ -1,6 +1,63 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbb099c_3c7e5c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-08T13:17:55Z",
+      "side": 1,
+      "message": "LGTM modulo comments",
+      "revId": "73abf3852e67d80636330086e9e294d191e06e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecf5bdd_dead4e80",
+        "filename": "src/compiler/turboshaft/load-store-simplification-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-08T13:17:55Z",
+      "side": 1,
+      "message": "Any reason to multiply instead of just left shifting by `element_size_log2`?",
+      "range": {
+        "startLine": 126,
+        "startChar": 18,
+        "endLine": 126,
+        "endChar": 71
+      },
+      "revId": "73abf3852e67d80636330086e9e294d191e06e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9461fac_a006974c",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-08T13:17:55Z",
+      "side": 1,
+      "message": "This should be obsolete with my reduced example from the other comment. 😊",
+      "revId": "73abf3852e67d80636330086e9e294d191e06e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3653bbff_f05448b9",
@@ -32,6 +89,24 @@
       "side": 1,
       "message": "\u003e So iiuc we only need an atomic load / store with index and offset to trigger the issue on x64?\n\nYes :)\n\nAnd if you can come up with a simple unit test, please do! I\u0027m not fluent in Wasm, so I just copy-pasted the original repro, but a simpler one would be indeed nice :)",
       "parentUuid": "3653bbff_f05448b9",
+      "revId": "73abf3852e67d80636330086e9e294d191e06e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0f876c_8dd912c5",
+        "filename": "test/mjsunit/wasm/turboshaft/regress-crbug-1513580.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-08T13:17:55Z",
+      "side": 1,
+      "message": "OK, we still need some calculation that gets then folded into the index / offset later on.\nI spent some time on reducing the test case, this seems to be the minimum:\n```\n// Copyright 2023 the V8 project authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n\n// Flags: --turboshaft-wasm --turboshaft-wasm-instruction-selection-staged\n// Flags: --no-liftoff\n\nd8.file.execute(\u0027test/mjsunit/wasm/wasm-module-builder.js\u0027);\n\nconst builder \u003d new WasmModuleBuilder();\nbuilder.addMemory(16, 32);\nbuilder.addFunction(undefined, makeSig([], []))\n  .addBody([\nkExprF64Const, 0x6b, 0xe5, 0xf4, 0xf6, 0x2e, 0x3f, 0xe1, 0x4e,  // f64.const\nkNumericPrefix, kExprI32SConvertSatF64,  // i32.trunc_sat_f64_s\nkExprI64Const, 1,\nkAtomicPrefix, kExprI64AtomicStore, 0x03, 0xff, 0xfe, 0x01,  // i64.atomic.store\n]);\n\nbuilder.addExport(\u0027main\u0027, 0);\nconst instance \u003d builder.instantiate();\ntry {\n  instance.exports.main(1, 2, 3);\n} catch (e) {\n  assertEquals(\"RuntimeError: operation does not support unaligned accesses\",\n               e.toString());\n}\n```",
+      "parentUuid": "4e8abdc3_b7ad7e99",
       "revId": "73abf3852e67d80636330086e9e294d191e06e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
