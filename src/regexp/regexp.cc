@@ -895,11 +895,11 @@ bool RegExpImpl::Compile(Isolate* isolate, Zone* zone, RegExpCompileData* data,
     return false;
   }
 
-  RegExpCompiler compiler(isolate, zone, data->capture_count, flags,
-                          is_one_byte);
+  auto compiler = std::make_unique<RegExpCompiler>(
+      isolate, zone, data->capture_count, flags, is_one_byte);
 
-  if (compiler.optimize()) {
-    compiler.set_optimize(!TooMuchRegExpCode(isolate, pattern));
+  if (compiler->optimize()) {
+    compiler->set_optimize(!TooMuchRegExpCode(isolate, pattern));
   }
 
   // Sample some characters from the middle of the string.
@@ -911,10 +911,10 @@ bool RegExpImpl::Compile(Isolate* isolate, Zone* zone, RegExpCompileData* data,
   for (int i = std::max(0, half_way);
        i < sample_subject->length() && chars_sampled < kSampleSize;
        i++, chars_sampled++) {
-    compiler.frequency_collator()->CountCharacter(sample_subject->Get(i));
+    compiler->frequency_collator()->CountCharacter(sample_subject->Get(i));
   }
 
-  data->node = compiler.PreprocessRegExp(data, is_one_byte);
+  data->node = compiler->PreprocessRegExp(data, is_one_byte);
   data->error = AnalyzeRegExp(isolate, is_one_byte, flags, data->node);
   if (data->error != RegExpError::kNone) {
     return false;
@@ -1021,7 +1021,7 @@ bool RegExpImpl::Compile(Isolate* isolate, Zone* zone, RegExpCompileData* data,
   }
 #endif
 
-  RegExpCompiler::CompilationResult result = compiler.Assemble(
+  RegExpCompiler::CompilationResult result = compiler->Assemble(
       isolate, macro_assembler_ptr, data->node, data->capture_count, pattern);
 
   // Code / bytecode printing.
