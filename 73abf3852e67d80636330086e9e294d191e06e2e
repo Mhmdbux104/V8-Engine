@@ -16,6 +16,24 @@
       "message": "This file is huge. So iiuc we only need an atomic load / store with index and offset to trigger the issue on x64? If so, I can craft a unit test for it, so we don\u0027t need such a huge reproducer (we try to simplify them or rewrite them if possible).",
       "revId": "73abf3852e67d80636330086e9e294d191e06e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8abdc3_b7ad7e99",
+        "filename": "test/mjsunit/wasm/turboshaft/regress-crbug-1513580.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-08T11:33:52Z",
+      "side": 1,
+      "message": "\u003e So iiuc we only need an atomic load / store with index and offset to trigger the issue on x64?\n\nYes :)\n\nAnd if you can come up with a simple unit test, please do! I\u0027m not fluent in Wasm, so I just copy-pasted the original repro, but a simpler one would be indeed nice :)",
+      "parentUuid": "3653bbff_f05448b9",
+      "revId": "73abf3852e67d80636330086e9e294d191e06e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
