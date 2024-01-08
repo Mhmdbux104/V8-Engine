@@ -218,6 +218,10 @@ v8_executable("v8_unittests") {
     "//testing/gtest",
   ]
 
+  if (use_centipede) {
+    deps += [ "//third_party/fuzztest:centipede" ]
+  }
+
   if (!cppgc_is_standalone) {
     deps += [ ":cppgc_unittests_sources" ]
   }
@@ -323,6 +327,8 @@ v8_source_set("v8_unittests_sources") {
     "execution/thread-termination-unittest.cc",
     "execution/threads-unittest.cc",
     "flags/flag-definitions-unittest.cc",
+    "fuzztest.cc",
+    "fuzztest.h",
     "gay-fixed.cc",
     "gay-fixed.h",
     "gay-precision.cc",
@@ -756,6 +762,8 @@ v8_source_set("v8_unittests_sources") {
     ":gcc_warnings_not_errors",
   ]
 
+  remove_configs = [ v8_path_prefix + ":strict_warnings" ]
+
   deps = [
     "..:common_test_headers",
     "../..:v8_for_testing",
@@ -768,6 +776,18 @@ v8_source_set("v8_unittests_sources") {
     "//testing/gmock",
     "//testing/gtest",
   ]
+
+  if (!build_with_chromium) {
+    deps += [
+      "//third_party/abseil-cpp/absl/flags:parse",
+    ]
+  }
+
+  if (v8_enable_fuzztest) {
+    deps += [
+      "//third_party/fuzztest:fuzztest",
+    ]
+  }
 
   if (v8_enable_webassembly) {
     deps += [ "../..:wasm_test_common" ]
