@@ -7965,7 +7965,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     Node* call = nullptr;
 
     Node* active_suspender;
-    if (v8_flags.experimental_wasm_stack_switching) {
+    {
       // Increment the wasm-to-js counter before the call, and decrement it on
       // return.
       active_suspender = gasm_->Load(
@@ -8103,7 +8103,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // source position 0 encodes the call to the imported JS code.
     SetSourcePosition(call, 0);
 
-    if (v8_flags.experimental_wasm_stack_switching) {
+    {
       if (suspend) {
         call = BuildSuspend(call, Param(1), Param(0));
       }
