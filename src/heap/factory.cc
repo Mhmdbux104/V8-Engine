@@ -1570,6 +1570,17 @@ Handle<PromiseResolveThenableJobTask> Factory::NewPromiseResolveThenableJobTask(
   microtask->set_thenable(*thenable, SKIP_WRITE_BARRIER);
   microtask->set_then(*then, SKIP_WRITE_BARRIER);
   microtask->set_context(*context, SKIP_WRITE_BARRIER);
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  microtask->set_isolate_continuation_preserved_embedder_data(
+      isolate()->isolate_data()->continuation_preserved_embedder_data(),
+      SKIP_WRITE_BARRIER);
+  microtask->set_context_continuation_preserved_embedder_data(
+      isolate()
+          ->context()
+          ->native_context()
+          ->continuation_preserved_embedder_data(),
+      SKIP_WRITE_BARRIER);
+#endif
   return handle(microtask, isolate());
 }
 
