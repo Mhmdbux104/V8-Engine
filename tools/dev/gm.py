@@ -36,6 +36,9 @@ import sys
 import shutil
 from pathlib import Path
 
+V8_DIR = Path(__file__).absolute().parent.parent.parent
+GCLIENT_FILE_PATH = V8_DIR.parent / ".gclient"
+
 USE_PTY = "linux" in sys.platform
 if USE_PTY:
   import pty
@@ -145,6 +148,32 @@ TESTSUITES_TARGETS = {
 OUTDIR = Path("out")
 
 
+def get_v8_solution(solutions):
+  for solution in solutions:
+    if (solution["name"] == "v8" or
+        solution["url"] == "https://chromium.googlesource.com/v8/v8.git"):
+      return solution
+  return None
+
+
+def detect_reclient():
+  if not GCLIENT_FILE_PATH.exists():
+    return False
+  with open(GCLIENT_FILE_PATH) as f:
+    content = f.read()
+  try:
+    config_dict = {}
+    exec(content, config_dict)
+  except SyntaxError as e:
+    print("# Can't detect reclient due to .gclient syntax error.")
+    return False
+  v8_solution = get_v8_solution(config_dict["solutions"])
+  if not v8_solution:
+    print("# Can't detect reclient due to missing v8 gclient solution.")
+    return False
+  return v8_solution.get("custom_vars", {}).get("download_remoteexec_cfg")
+
+
 # Note: this function is reused by update-compile-commands.py. When renaming
 # this, please update that file too!
 def detect_goma():
@@ -169,9 +198,13 @@ def detect_goma():
   return None
 
 
+IS_RECLIENT_MACHINE = detect_reclient()
 GOMADIR = detect_goma()
-IS_GOMA_MACHINE = GOMADIR is not None
 
+# Let reclient have precendence over goma.
+IS_GOMA_MACHINE = not IS_RECLIENT_MACHINE and GOMADIR is not None
+
+USE_REMOTEEXEC = "true" if IS_RECLIENT_MACHINE else "false"
 USE_GOMA = "true" if IS_GOMA_MACHINE else "false"
 
 RELEASE_ARGS_TEMPLATE = f"""\
@@ -179,6 +212,7 @@ is_component_build = false
 is_debug = false
 %s
 use_goma = {USE_GOMA}
+use_remoteexec = {USE_REMOTEEXEC}
 v8_enable_backtrace = true
 v8_enable_disassembler = true
 v8_enable_object_print = true
@@ -192,6 +226,7 @@ is_debug = true
 symbol_level = 2
 %s
 use_goma = {USE_GOMA}
+use_remoteexec = {USE_REMOTEEXEC}
 v8_enable_backtrace = true
 v8_enable_fast_mksnapshot = true
 v8_enable_slow_dchecks = true
@@ -204,6 +239,7 @@ is_debug = true
 symbol_level = 1
 %s
 use_goma = {USE_GOMA}
+use_remoteexec = {USE_REMOTEEXEC}
 v8_enable_backtrace = true
 v8_enable_fast_mksnapshot = true
 v8_enable_verify_heap = true
@@ -466,14 +502,23 @@ class ManagedConfig(RawConfig):
         self.get_sandbox_flag())
     return template % "\n".join(arch_specific)
 
+  @property
+  def _current_gn_args(self):
+    args_gn = self.path / "args.gn"
+    if args_gn.exists():
+      with open(args_gn) as f:
+        return f.read()
+    return None
+
   def build(self):
     path = self.path
     args_gn = path / "args.gn"
     if not path.exists():
       print(f"# mkdir -p {path}")
       path.mkdir(parents=True)
-    if not args_gn.exists():
-      _write(args_gn, self.get_gn_args())
+    new_gn_args = self.get_gn_args()
+    if not args_gn.exists() or self._current_gn_args != new_gn_args:
+      _write(args_gn, new_gn_args)
     return super().build()
 
   def run_tests(self):
