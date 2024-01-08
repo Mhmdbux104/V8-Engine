@@ -103,6 +103,24 @@
       "parentUuid": "82ad6a1c_43247292",
       "revId": "70aa106f4313c2590525669af4bd91d3c752eab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14138a1a_18714987",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5897,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-08T16:04:16Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s keep the `MemoryAccessImmediate` as it is. If you prefer to have the same error message then that\u0027s also fine for me. My preference would have been to have the most helpful error message, even if it\u0027s slightly inconsistent with others. Nothing important though.",
+      "parentUuid": "089f025d_7af018bf",
+      "revId": "70aa106f4313c2590525669af4bd91d3c752eab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
