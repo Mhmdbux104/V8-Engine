@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5fd670_30899354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-08T09:40:21Z",
+      "side": 1,
+      "message": "Awesome, this sounds like removing one of the most painful parts of our decoding handling.\nDid we see any code size regressions in Liftoff? (I guess, Turboshaft doesn\u0027t really need optimal handling of reachability as it can take care of it quite well.)",
+      "revId": "acbfa775ae2a3a0e7e6b7528f33d545940f28ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
