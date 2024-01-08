@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8aff7b_d43643b3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4951,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-08T21:49:47Z",
+      "side": 1,
+      "message": "I think this is still incorrect and you want `serializer_enabled_` instead. The problem is that this root is unserializable, and serializing an isolate that created this root will fail during global handle verification. You can still serialize an isolate that was itself created from a snapshot.",
+      "revId": "a995ec6861bef8c458a95007b3c8eec2fa78dc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
