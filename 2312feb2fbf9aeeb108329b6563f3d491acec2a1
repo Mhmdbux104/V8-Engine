@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd521e9_a6ded091",
+        "filename": "src/tracing/code-data-source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-08T11:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b90c22_b0535fab",
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "052c93bc_78cea103",
@@ -116,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e44c693_c0a3ff34",
+        "filename": "src/tracing/code-trace-context.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-08T11:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc07b780_62d68547",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15aa44dd_d02c35bc",
@@ -129,6 +171,30 @@
       "writtenOn": "2024-01-04T19:17:07Z",
       "side": 1,
       "message": "Why not just make the packet accessible (`ctx.packet()-\u003e...`) and call this on the packet directly? 😊",
+      "range": {
+        "startLine": 62,
+        "startChar": 38,
+        "endLine": 62,
+        "endChar": 52
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69037ef7_b4e5c1e9",
+        "filename": "src/tracing/code-trace-context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-08T11:51:59Z",
+      "side": 1,
+      "message": "So that you do not touch any of the other fields (e.g. timestamps interned data etc). \nEventContext does the same and I like it.",
+      "parentUuid": "15aa44dd_d02c35bc",
       "range": {
         "startLine": 62,
         "startChar": 38,
@@ -156,6 +222,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "179ec590_b5fd896a",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-08T11:51:59Z",
+      "side": 1,
+      "message": "Ops, good catch\n\nI recently refactored this method, seems something got lost :S",
+      "parentUuid": "cacacb8a_4cda5b80",
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4e1d440_950eec6d",
@@ -169,6 +253,24 @@
       "writtenOn": "2024-01-04T19:17:07Z",
       "side": 1,
       "message": "Wait but you are doing something below... Maybe this comment isn\u0027t up to date anymore?",
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d702b1_e81b3bc5",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-08T11:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e1d440_950eec6d",
       "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -210,6 +312,30 @@
       "side": 1,
       "message": "Aka using raw-pointers `Tagged\u003cX\u003e` instead of using the gc-relocatable `Handle\u003cX\u003e`.",
       "parentUuid": "4bb6003a_1720f4ec",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276397e8_cd9aeea7",
+        "filename": "src/tracing/perfetto-logger.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-08T11:51:59Z",
+      "side": 1,
+      "message": "Actually I should remove these comments. They come from the base class when I copy pasted the method declarations.",
+      "parentUuid": "35e199f4_8b800702",
       "range": {
         "startLine": 68,
         "startChar": 9,
