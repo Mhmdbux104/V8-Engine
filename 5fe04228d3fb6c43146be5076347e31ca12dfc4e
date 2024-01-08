@@ -33,6 +33,23 @@
       "message": "Thanks, LGTM",
       "revId": "5fe04228d3fb6c43146be5076347e31ca12dfc4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c201c0_4f778c53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-08T08:42:13Z",
+      "side": 1,
+      "message": "Darius, PTAL src/compiler/heap-refs -- I\u0027m exposing `data()` because it felt cleaner than adding yet another friend class, and we already expose the `ObjectData*` constructor anyway so I don\u0027t see the purpose in keeping this accessor private. If you disagree, I\u0027m ok to go down the friend class path instead.",
+      "revId": "5fe04228d3fb6c43146be5076347e31ca12dfc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
