@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15187622_1299fa6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-08T11:38:36Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ab3630ea30fe4c8b4db2b2af8a72e8cb98dd4c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b4465b6_7ccad19a",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "No strong feelings about TryMatchAnyExtend, but it only cares about right-shifts by 16 and 24, which can\u0027t currently be ShiftOutZeros (ShiftOutZeros, if I\u0027m not mistaken, is only used for smi untagging, so shifting always only 1 bit). Still, we could also cover this is TryMatchAnyExtend in case we ever decide to extend the uses of ShiftOutZeros...",
       "parentUuid": "6b4465b6_7ccad19a",
+      "revId": "ab3630ea30fe4c8b4db2b2af8a72e8cb98dd4c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dffb1da9_eb7f94d8",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3717,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-08T11:38:36Z",
+      "side": 1,
+      "message": "Hm if this is unreachable, then fine for me to just leave as is. I\u0027m not very familiar with the `ShiftOutZeros`. 😊",
+      "parentUuid": "601a9988_2d9675f6",
       "revId": "ab3630ea30fe4c8b4db2b2af8a72e8cb98dd4c5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
