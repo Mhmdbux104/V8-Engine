@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1272b3a0_0a3d5ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-08T10:21:12Z",
+      "side": 1,
+      "message": "PTAL. Ideally we should do allocation folding better, but for now manual clearing is necessary.",
+      "revId": "4001f65c233b3159df71fff0bba266f984b34d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
