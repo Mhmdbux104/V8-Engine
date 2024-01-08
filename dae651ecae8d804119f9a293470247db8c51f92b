@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e14e9d51_5839be5b",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-08T17:40:37Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Is this documented anywhere?",
+      "parentUuid": "1fc56338_b4719fda",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 64
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04e88424_f5c60df4",
         "filename": "src/handles/handles.h",
         "patchSetId": 2
