@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c006ee52_2c14293d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-08T14:50:11Z",
+      "side": 1,
+      "message": "nit: This line exceeds 72 characters.",
+      "revId": "70aa106f4313c2590525669af4bd91d3c752eab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ef3c3711_f23e88dd",
@@ -14,6 +31,40 @@
       "writtenOn": "2024-01-08T14:40:21Z",
       "side": 1,
       "message": "@clemensb@chromium.org: PTAL.",
+      "revId": "70aa106f4313c2590525669af4bd91d3c752eab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a55776_7e2148a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-08T14:50:11Z",
+      "side": 1,
+      "message": "Nice, thanks for fixing this! LGTM with two minor comments.",
+      "revId": "70aa106f4313c2590525669af4bd91d3c752eab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ad6a1c_43247292",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5897,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-08T14:50:11Z",
+      "side": 1,
+      "message": "nit: should we change this to \"invalid alignment for atomic operation\" to make it more clear why we expect a specific alignment?",
       "revId": "70aa106f4313c2590525669af4bd91d3c752eab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
