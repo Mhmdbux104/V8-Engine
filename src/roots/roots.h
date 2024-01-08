@@ -10,6 +10,7 @@
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/init/heap-symbols.h"
+#include "src/objects/js-disposable-stack.h"
 #include "src/objects/objects-definitions.h"
 #include "src/objects/objects.h"
 #include "src/objects/slots.h"
@@ -88,6 +89,7 @@ class RootVisitor;
   V(ScopeInfo, empty_scope_info, EmptyScopeInfo)                               \
   V(FixedArray, empty_fixed_array, EmptyFixedArray)                            \
   V(DescriptorArray, empty_descriptor_array, EmptyDescriptorArray)             \
+  V(JSDisposableStack, empty_js_disposable_stack, EmptyJSDisposableStack)      \
   /* Entries beyond the first 32                                            */ \
   /* Holes */                                                                  \
   V(Hole, arguments_marker, ArgumentsMarker)                                   \
