@@ -432,6 +432,7 @@ void Deoptimizer::DeoptimizeFunction(Tagged<JSFunction> function,
   TimerEventScope<TimerEventDeoptimizeCode> timer(isolate);
   TRACE_EVENT0("v8", "V8.DeoptimizeCode");
   if (v8_flags.profile_guided_optimization) {
+    function->feedback_vector()->set_deoptimized(true);
     function->shared()->set_cached_tiering_decision(
         CachedTieringDecision::kNormal);
   }

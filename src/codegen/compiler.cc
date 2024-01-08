@@ -611,10 +611,18 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
   counters->turbofan_optimize_total_foreground()->AddSample(
       static_cast<int>(time_foreground.InMicroseconds()));
 
-  if (v8_flags.profile_guided_optimization &&
-      shared->cached_tiering_decision() ==
-          CachedTieringDecision::kEarlyMaglev) {
-    shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyTurbofan);
+  if (v8_flags.profile_guided_optimization) {
+    if (shared->cached_tiering_decision() ==
+        CachedTieringDecision::kEarlyMaglev) {
+      shared->set_cached_tiering_decision(
+          CachedTieringDecision::kEarlyTurbofan);
+    } else if (!compilation_info()
+                    ->closure()
+                    ->feedback_vector()
+                    ->deoptimized()) {
+      shared->set_cached_tiering_decision(
+          CachedTieringDecision::kNormalTurbofan);
+    }
   }
 }
 

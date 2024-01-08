@@ -339,6 +339,7 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   TRACE_EVENT0("v8", "V8.DeoptimizeCode");
   Handle<JSFunction> function = deoptimizer->function();
   if (v8_flags.profile_guided_optimization) {
+    function->feedback_vector()->set_deoptimized(true);
     function->shared()->set_cached_tiering_decision(
         CachedTieringDecision::kNormal);
   }
