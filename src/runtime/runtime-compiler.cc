@@ -69,7 +69,7 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
     LogExecution(isolate, function);
   }
   DCHECK(function->is_compiled(isolate));
-  return function->code(isolate);
+  return function->code(isolate)->wrapper();
 }
 
 RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
@@ -87,12 +87,13 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
     DisallowGarbageCollection no_gc;
     Tagged<Code> baseline_code = sfi->baseline_code(kAcquireLoad);
     function->set_code(baseline_code);
-    if V8_LIKELY (!v8_flags.log_function_events) return baseline_code;
+    if V8_LIKELY (!v8_flags.log_function_events)
+      return baseline_code->wrapper();
   }
   DCHECK(v8_flags.log_function_events);
   LogExecution(isolate, function);
   // LogExecution might allocate, reload the baseline code
-  return sfi->baseline_code(kAcquireLoad);
+  return sfi->baseline_code(kAcquireLoad)->wrapper();
 }
 
 RUNTIME_FUNCTION(Runtime_CompileOptimized) {
@@ -143,7 +144,7 @@ RUNTIME_FUNCTION(Runtime_CompileOptimized) {
   if (V8_UNLIKELY(v8_flags.log_function_events)) {
     LogExecution(isolate, function);
   }
-  return function->code(isolate);
+  return function->code(isolate)->wrapper();
 }
 
 RUNTIME_FUNCTION(Runtime_FunctionLogNextExecution) {
@@ -152,7 +153,7 @@ RUNTIME_FUNCTION(Runtime_FunctionLogNextExecution) {
   Handle<JSFunction> js_function = args.at<JSFunction>(0);
   DCHECK(v8_flags.log_function_events);
   LogExecution(isolate, js_function);
-  return js_function->code(isolate);
+  return js_function->code(isolate)->wrapper();
 }
 
 RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
@@ -164,7 +165,7 @@ RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
 
   function->feedback_vector()->EvictOptimizedCodeMarkedForDeoptimization(
       isolate, function->shared(), "Runtime_HealOptimizedCodeSlot");
-  return function->code(isolate);
+  return function->code(isolate)->wrapper();
 }
 
 // The enum values need to match "AsmJsInstantiateResult" in
@@ -490,7 +491,7 @@ Tagged<Object> CompileOptimizedOSR(Isolate* isolate,
 #endif  // DEBUG
 
   // First execution logging happens in LogOrTraceOptimizedOSREntry
-  return *result;
+  return result->wrapper();
 }
 
 }  // namespace
@@ -537,7 +538,7 @@ Tagged<Object> CompileOptimizedOSRFromMaglev(Isolate* isolate,
              "concurrent_osr is disabled. function: %s, osr offset: %d]\n",
              function->DebugNameCStr().get(), osr_offset.ToInt());
     }
-    return function->code(isolate);
+    return function->code(isolate)->wrapper();
   }
 
   return CompileOptimizedOSR(isolate, function, CodeKind::TURBOFAN, osr_offset);

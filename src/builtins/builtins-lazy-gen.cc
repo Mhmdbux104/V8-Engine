@@ -25,7 +25,10 @@ void LazyBuiltinsAssembler::GenerateTailCallToJSCode(
 void LazyBuiltinsAssembler::GenerateTailCallToReturnedCode(
     Runtime::FunctionId function_id, TNode<JSFunction> function) {
   auto context = Parameter<Context>(Descriptor::kContext);
-  TNode<Code> code = CAST(CallRuntime(function_id, context, function));
+  TNode<CodeWrapper> wrapper =
+      CAST(CallRuntime(function_id, context, function));
+  TNode<Code> code =
+      LoadCodePointerFromObject(wrapper, CodeWrapper::kCodeOffset);
   GenerateTailCallToJSCode(code, function);
 }
 
@@ -145,9 +148,10 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   code = Select<Code>(
       IsFeedbackVector(feedback_cell_value), [=]() { return sfi_code; },
       [=]() {
-        return CAST(CallRuntime(Runtime::kInstallBaselineCode,
-                                Parameter<Context>(Descriptor::kContext),
-                                function));
+        TNode<CodeWrapper> wrapper = CAST(
+            CallRuntime(Runtime::kInstallBaselineCode,
+                        Parameter<Context>(Descriptor::kContext), function));
+        return LoadCodePointerFromObject(wrapper, CodeWrapper::kCodeOffset);
       });
   Goto(&tailcall_code);
 

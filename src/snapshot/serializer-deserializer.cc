@@ -19,7 +19,14 @@ void IterateObjectCache(Isolate* isolate, std::vector<Tagged<Object>>* cache,
     // During deserialization, the visitor populates the object cache and
     // eventually terminates the cache with undefined.
     visitor->VisitRootPointer(root_id, nullptr, FullObjectSlot(&cache->at(i)));
-    if (IsUndefined(cache->at(i), isolate)) break;
+    // We may deserialize off-heap objects such as Code objects (living in
+    // trusted space, outside of the sandbox when it's enabled). As such, we
+    // cannot directly compare against the undefined constant but must first
+    // check that the object is a "regular" object inside the main heap.
+    if (IsHeapObject(cache->at(i))) {
+      Tagged<HeapObject> object = HeapObject::cast(cache->at(i));
+      if (!IsTrustedSpaceObject(object) && IsUndefined(object)) break;
+    }
   }
 }
 }  // namespace
