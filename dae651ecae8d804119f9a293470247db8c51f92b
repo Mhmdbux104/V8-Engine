@@ -187,6 +187,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da40d11e_fb615530",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-08T18:22:38Z",
+      "side": 1,
+      "message": "Niko, you added some checks/asserts for the Local case, right? Can we add similar ones for Handle?",
+      "parentUuid": "e14e9d51_5839be5b",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 64
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04e88424_f5c60df4",
         "filename": "src/handles/handles.h",
         "patchSetId": 2
