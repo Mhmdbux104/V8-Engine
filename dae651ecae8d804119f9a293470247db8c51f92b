@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3d6ec31_8b25788f",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-08T16:15:57Z",
+      "side": 1,
+      "message": "I guess I just don\u0027t understand why it matters for us whether the pointer is passed by register or on stack (other than for performance).",
+      "parentUuid": "fb2df9a3_5f9bd8fc",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 64
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04e88424_f5c60df4",
         "filename": "src/handles/handles.h",
         "patchSetId": 2

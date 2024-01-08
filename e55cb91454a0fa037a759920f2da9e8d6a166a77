@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e458d362_affce76f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-08T16:15:57Z",
+      "side": 1,
+      "message": "I still don\u0027t understand the trivial abi requirement, but other than that the CL lgtm",
+      "revId": "e55cb91454a0fa037a759920f2da9e8d6a166a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
