@@ -16,6 +16,24 @@
       "message": "^ This block is now unconditionally executed, which means the Isolate that the snapshot creator tries to serialize has a `kActiveContinuation` root, which contains a `Managed\u003c\u003e`, which is implemented under the hood using a global handle.\n\nHandles aren\u0027t serializable, and there\u0027s a check during snapshot creation that handles don\u0027t point to unserialized things (i.e., things that handles point to in the snapshot isolate should\u0027ve been independently serialized), which I guess can\u0027t be the case here because the value is a Foreign.",
       "revId": "e5081e3ee2dc97e0aad5dc8245aa302116043e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51fb5975_abf5f828",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4974,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-08T21:09:11Z",
+      "side": 1,
+      "message": "Surrounded with a test for whether inside snapshot creation or not.",
+      "parentUuid": "5883a595_d14072ab",
+      "revId": "e5081e3ee2dc97e0aad5dc8245aa302116043e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
