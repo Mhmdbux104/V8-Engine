@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d9e50d_64bce798",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-08T14:27:30Z",
+      "side": 1,
+      "message": "I lost your +1, could you give me another one please? :)",
+      "revId": "5384dcb6a8d15c014fb8eddb8b5479cb5ec75e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
