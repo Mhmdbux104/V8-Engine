@@ -16,6 +16,23 @@
       "message": "Victor, PTAL -- Toon noticed that we can load an \"illegal\" length here by loading the length before checking for detached (doesn\u0027t currently cause bugs, but there\u0027s a world where it could have). This way is nicer for check elimination anyway.",
       "revId": "9fff195c4ed83e1ab5c2a6b06573f1c9a8ae3d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b01cc5d_ef3cd667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-08T17:46:57Z",
+      "side": 1,
+      "message": "Much nicer this way! I like it! LGTM! CCing Darius, who wrote this code, for FYI.",
+      "revId": "9fff195c4ed83e1ab5c2a6b06573f1c9a8ae3d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
