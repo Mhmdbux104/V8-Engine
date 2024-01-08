@@ -25,13 +25,9 @@ void CodeEliminationAndSimplificationPhase::Run(Zone* temp_zone) {
 #if V8_ENABLE_WEBASSEMBLY
                WasmJSLoweringReducer,
 #endif
-               BranchConditionDuplicationReducer
-#if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_RISCV64 || \
-    V8_TARGET_ARCH_LOONG64 || V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_ARM
-               ,
-               LoadStoreSimplificationReducer, ValueNumberingReducer
-#endif
-               >::Run(temp_zone);
+               BranchConditionDuplicationReducer,
+               LoadStoreSimplificationReducer,
+               ValueNumberingReducer>::Run(temp_zone);
 }
 
 }  // namespace v8::internal::compiler::turboshaft
