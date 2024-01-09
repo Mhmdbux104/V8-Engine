@@ -833,6 +833,49 @@ try {
 }
 assertTrue(exception);
 
+// ES6 9.4.2.1
+// If P is 'length', than ArraySetLength(A, Desc).
+exception = false;
+try {
+  var desc = { value: -1, configurable: true};
+  Object.defineProperty(arr, 'length', desc);
+} catch (e) {
+  exception = true;
+  assertTrue(/Invalid array length/.test(e));
+}
+assertTrue(exception);
+
+exception = false;
+try {
+  var descr = {  configurable: true};
+  Object.defineProperty(arr, 'len' + 'gth', desc);
+} catch (e) {
+  exception = true;
+  assertTrue(/Invalid array length/.test(e));
+}
+assertTrue(exception);
+
+exception = false;
+try {
+  var desc = { value: 1, configurable: true};
+  Object.defineProperty(arr, 'length', desc);
+} catch (e) {
+  exception = true;
+  assertTrue(/Cannot redefine property/.test(e));
+}
+assertTrue(exception);
+
+
+const prev_len = arr.length
+Object.defineProperty(arr, 'length', {value: 10});
+desc = Object.getOwnPropertyDescriptor(arr, 'length');
+assertEquals(desc.value, 10);
+assertTrue(desc.writable);
+assertFalse(desc.enumerable);
+assertFalse(desc.configurable);
+
+arr.length = prev_len
+
 Object.defineProperty(arr, '2', descElementNonWritable);
 desc = Object.getOwnPropertyDescriptor(arr, '2');
 assertEquals(desc.value, 'foofoo');

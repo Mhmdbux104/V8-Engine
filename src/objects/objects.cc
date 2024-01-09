@@ -2999,8 +2999,11 @@ Maybe<bool> JSArray::DefineOwnProperty(Isolate* isolate, Handle<JSArray> o,
                                        Maybe<ShouldThrow> should_throw) {
   // 1. Assert: IsPropertyKey(P) is true. ("P" is |name|.)
   // 2. If P is "length", then:
-  // TODO(jkummerow): Check if we need slow string comparison.
-  if (*name == ReadOnlyRoots(isolate).length_string()) {
+  if (
+      // As a fast path, compare the heap addresses.
+      *name == ReadOnlyRoots(isolate).length_string()
+      // Check the actual string 'length'.
+      || Object::StrictEquals(*name, ReadOnlyRoots(isolate).length_string())) {
     // 2a. Return ArraySetLength(A, Desc).
     return ArraySetLength(isolate, o, desc, should_throw);
   }
