@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b9578a_c347a612",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-09T16:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8091ca8e_b1b3818e",
+      "range": {
+        "startLine": 106,
+        "startChar": 57,
+        "endLine": 106,
+        "endChar": 64
+      },
+      "revId": "c53634b84ec7a44654551d63b48f99c904e69968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37b1ea1c_e0fb3b89",
