@@ -318,6 +318,7 @@ namespace internal {
   F(DefineSetterPropertyUnchecked, 4, 1)                               \
   F(DeleteProperty, 3, 1)                                              \
   F(GetDerivedMap, 2, 1)                                               \
+  F(GetDisposeMethodList, 2, 1)                                        \
   F(GetFunctionName, 1, 1)                                             \
   F(GetOwnPropertyDescriptor, 2, 1)                                    \
   F(GetOwnPropertyDescriptorObject, 2, 1)                              \
@@ -451,7 +452,9 @@ namespace internal {
   F(StoreLookupSlot_Sloppy, 2, 1)                  \
   F(StoreLookupSlot_SloppyHoisting, 2, 1)          \
   F(StoreLookupSlot_Strict, 2, 1)                  \
-  F(ThrowConstAssignError, 0, 1)
+  F(ThrowConstAssignError, 0, 1)                   \
+  F(InitializeDisposeMethodList, 1, 0)             \
+  F(CallDisposeMethod, 1, 1)
 
 #define FOR_EACH_INTRINSIC_SHADOW_REALM(F, I) \
   F(ShadowRealmWrappedFunctionCreate, 2, 1)   \

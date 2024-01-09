@@ -4,6 +4,7 @@
 
 #include <memory>
 
+#include "src/ast/ast.h"
 #include "src/builtins/accessors.h"
 #include "src/common/message-template.h"
 #include "src/deoptimizer/deoptimizer.h"
@@ -13,6 +14,9 @@
 #include "src/execution/isolate.h"
 #include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
 #include "src/objects/arguments-inl.h"
+#include "src/objects/fixed-array.h"
+#include "src/objects/js-disposable-stack.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/runtime/runtime-utils.h"
 
@@ -223,6 +227,53 @@ RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
   });
 
   return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_InitializeDisposeMethodList) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  Handle<JSDisposableStack> stack = args.at<JSDisposableStack>(0);
+
+  // 1) Access scope() to chenge the disposable_stack pointer. The return type
+  // for runtime calls are CallRuntime * which is Expression *
+  // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/ast.h;drc=67d90538f11c6b232dbfd716075db52aeb34fd15;l=1820
+  stack = isolate->factory()->NewJSDisposableStack();
+
+  // return *stack;
+}
+
+RUNTIME_FUNCTION(Runtime_GetDisposeMethodList) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+
+  Handle<JSDisposableStack> methods = args.at<JSDisposableStack>(0);
+  Handle<Object> initializer = args.at<Object>(1);
+
+  Handle<Object> dispose_method =
+      Object::GetProperty(isolate, initializer,
+                          isolate->factory()->dispose_symbol())
+          .ToHandleChecked();
+
+  // int length = methods->length();
+  //  We need a `Add` function added to disposable stack and then inside it, we
+  //  use SetAndGrow
+  // FixedArray::SetAndGrow(isolate, methods->stack, ++length, dispose_method);
+
+  return *initializer;
+}
+
+RUNTIME_FUNCTION(Runtime_CallDisposeMethod) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  Handle<FixedArray> methods = args.at<FixedArray>(0);
+
+  // Call dispose method in the last element of array,
+  // length--
+  // return array
+
+  return *methods;
 }
 
 namespace {
