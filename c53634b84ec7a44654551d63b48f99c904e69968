@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5027b3c3_3428b0ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-09T12:02:20Z",
+      "side": 1,
+      "message": "+Jakob for GM",
+      "revId": "c53634b84ec7a44654551d63b48f99c904e69968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a268d7_b8a8e4c0",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-09T12:02:20Z",
+      "side": 1,
+      "message": "key, val in gn_args_template.items()",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "c53634b84ec7a44654551d63b48f99c904e69968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a694ad8d_150d047f",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-09T12:02:20Z",
+      "side": 1,
+      "message": "Instead of calling GM, augmenting the GN flags, calling GM again, wouldn\u0027t it be possible to just call GM once for building, passing some additional GN flags?",
+      "range": {
+        "startLine": 106,
+        "startChar": 57,
+        "endLine": 106,
+        "endChar": 64
+      },
+      "revId": "c53634b84ec7a44654551d63b48f99c904e69968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b1ea1c_e0fb3b89",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-09T12:02:20Z",
+      "side": 1,
+      "message": "nit: Maybe one extra local for this for readability?\n\n\n    V8_GM_OUTDIR \u003d os.getenv(\"V8_GM_OUTDIR\")",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 28
+      },
+      "revId": "c53634b84ec7a44654551d63b48f99c904e69968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6704b2f_42066264",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-09T12:02:20Z",
+      "side": 1,
+      "message": "Not so sure what this is... but I don\u0027t really own this script. So we call the script just to create gn args and then bail out here?",
+      "range": {
+        "startLine": 551,
+        "startChar": 12,
+        "endLine": 551,
+        "endChar": 19
+      },
+      "revId": "c53634b84ec7a44654551d63b48f99c904e69968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
