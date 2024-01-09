@@ -226,12 +226,15 @@ builtin WasmTableGet(tableIndex: intptr, index: int32): Object {
     if (!IsValidPositiveSmi(entryIndex)) goto IndexOutOfRange;
 
     const tables: FixedArray = LoadTablesFromInstanceData(trustedData);
+    // TODO(mliedtke): LoadFixedArrayElement seems to perform a redundant bounds
+    // check as it is guaranteed that the table index is valid.
     const table: WasmTableObject = %RawDownCast<WasmTableObject>(
         LoadFixedArrayElement(tables, tableIndex));
     const entriesCount: intptr = Convert<intptr, Smi>(table.current_length);
     if (entryIndex >= entriesCount) goto IndexOutOfRange;
 
     const entries: FixedArray = table.entries;
+    // TODO(mliedtke): This seems to repeat the bounds check from above.
     const entry: Object = LoadFixedArrayElement(entries, entryIndex);
     return entry;
   } label IndexOutOfRange deferred {
