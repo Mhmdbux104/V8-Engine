@@ -66,6 +66,7 @@ Interpreter::Interpreter(Isolate* isolate)
     : isolate_(isolate),
       interpreter_entry_trampoline_instruction_start_(kNullAddress) {
   memset(dispatch_table_, 0, sizeof(dispatch_table_));
+  memset(dispatch_table_fbv_, 0, sizeof(dispatch_table_));
 
   if (V8_IGNITION_DISPATCH_COUNTING_BOOL) {
     InitDispatchCounters();
@@ -124,6 +125,15 @@ void Interpreter::SetBytecodeHandler(Bytecode bytecode,
   DCHECK(handler->kind() == CodeKind::BYTECODE_HANDLER);
   size_t index = GetDispatchTableIndex(bytecode, operand_scale);
   dispatch_table_[index] = handler->instruction_start();
+}
+
+void Interpreter::SetBytecodeHandlerFBV(Bytecode bytecode,
+                                        OperandScale operand_scale,
+                                        Tagged<Code> handler) {
+  DCHECK(!handler->has_instruction_stream());
+  DCHECK(handler->kind() == CodeKind::BYTECODE_HANDLER);
+  size_t index = GetDispatchTableIndex(bytecode, operand_scale);
+  dispatch_table_fbv_[index] = handler->instruction_start();
 }
 
 // static
@@ -363,6 +373,26 @@ void Interpreter::Initialize() {
     }
 
     SetBytecodeHandler(bytecode, operand_scale, handler);
+  });
+
+  ForEachBytecode([=](Bytecode bytecode, OperandScale operand_scale) {
+    Builtin builtin_no_fbv = BuiltinIndexFromBytecode(bytecode, operand_scale);
+    Builtin builtin_fbv = static_cast<Builtin>(
+        static_cast<int>(builtin_no_fbv) + kNumberOfBytecodeHandlers +
+        2 * kNumberOfWideBytecodeHandlers);
+    Tagged<Code> handler = builtins->code(builtin_fbv);
+    if (Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) {
+#ifdef DEBUG
+      std::string builtin_name(Builtins::name(builtin_fbv));
+      std::string expected_name =
+          (Bytecodes::IsShortStar(bytecode)
+               ? "ShortStar"
+               : Bytecodes::ToString(bytecode, operand_scale, "")) +
+          "FBVHandler";
+      DCHECK_EQ(expected_name, builtin_name);
+#endif
+    }
+    SetBytecodeHandlerFBV(bytecode, operand_scale, handler);
   });
   DCHECK(IsDispatchTableInitialized());
 }

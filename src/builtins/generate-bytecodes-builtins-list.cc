@@ -38,6 +38,30 @@ void WriteBytecode(std::ofstream& out, Bytecode bytecode,
   }
 }
 
+void WriteBytecodeFBV(std::ofstream& out, Bytecode bytecode,
+                      OperandScale operand_scale, int* count,
+                      int offset_table[], int table_index) {
+  DCHECK_NOT_NULL(count);
+  if (Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) {
+    std::string name = Bytecodes::ToString(bytecode, operand_scale, "");
+
+    // The handler for Star0 is used for all short star codes. Rename it to
+    // something more generic.
+    if (bytecode == Bytecode::kStar0) {
+      DCHECK_EQ(operand_scale, OperandScale::kSingle);
+      name = "ShortStar";
+    }
+
+    out << " \\\n  V(" << name << "FBVHandler, interpreter::OperandScale::k"
+        << operand_scale << ", interpreter::Bytecode::k"
+        << Bytecodes::ToString(bytecode) << ")";
+    offset_table[table_index] = *count;
+    (*count)++;
+  } else {
+    offset_table[table_index] = kIllegalBytecodeHandler;
+  }
+}
+
 void WriteHeader(const char* header_filename) {
   std::ofstream out(header_filename);
 
@@ -68,6 +92,19 @@ void WriteHeader(const char* header_filename) {
   int wide_count = count - single_count;
   operand_scale = OperandScale::kQuadruple;
   BYTECODE_LIST(ADD_BYTECODES)
+
+#define ADD_BYTECODES_FBV(Name, ...)                              \
+  WriteBytecodeFBV(out, Bytecode::k##Name, operand_scale, &count, \
+                   offset_table, index++);
+  index = 0;
+  count = 0;
+  operand_scale = OperandScale::kSingle;
+  BYTECODE_LIST(ADD_BYTECODES_FBV)
+  operand_scale = OperandScale::kDouble;
+  BYTECODE_LIST(ADD_BYTECODES_FBV)
+  operand_scale = OperandScale::kQuadruple;
+  BYTECODE_LIST(ADD_BYTECODES_FBV)
+
 #undef ADD_BYTECODES
   int extra_wide_count = count - wide_count - single_count;
   CHECK_GT(single_count, wide_count);

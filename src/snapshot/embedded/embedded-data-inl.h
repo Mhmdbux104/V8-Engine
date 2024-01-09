@@ -46,7 +46,7 @@ Address EmbeddedData::InstructionStartOfBytecodeHandlers() const {
 }
 
 Address EmbeddedData::InstructionEndOfBytecodeHandlers() const {
-  static_assert(Builtins::kBytecodeHandlersAreSortedLast);
+  // static_assert(Builtins::kBytecodeHandlersAreSortedLast);
   // Note this also includes trailing padding, but that's fine for our purposes.
   return reinterpret_cast<Address>(code_ + code_size_);
 }

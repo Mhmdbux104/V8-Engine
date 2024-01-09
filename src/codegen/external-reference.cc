@@ -269,6 +269,12 @@ ExternalReference ExternalReference::interpreter_dispatch_table_address(
   return ExternalReference(isolate->interpreter()->dispatch_table_address());
 }
 
+ExternalReference ExternalReference::interpreter_dispatch_table_address_fbv(
+    Isolate* isolate) {
+  return ExternalReference(
+      isolate->interpreter()->dispatch_table_address_fbv());
+}
+
 ExternalReference ExternalReference::interpreter_dispatch_counters(
     Isolate* isolate) {
   return ExternalReference(

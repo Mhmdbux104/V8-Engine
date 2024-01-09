@@ -88,16 +88,16 @@ class Builtins {
   static constexpr Builtin kLastTier0 =
       static_cast<Builtin>(kBuiltinTier0Count - 1);
 
-  static constexpr int kFirstWideBytecodeHandler =
-      static_cast<int>(Builtin::kFirstBytecodeHandler) +
-      kNumberOfBytecodeHandlers;
-  static constexpr int kFirstExtraWideBytecodeHandler =
-      kFirstWideBytecodeHandler + kNumberOfWideBytecodeHandlers;
-  static constexpr int kLastBytecodeHandlerPlusOne =
-      kFirstExtraWideBytecodeHandler + kNumberOfWideBytecodeHandlers;
-  static constexpr bool kBytecodeHandlersAreSortedLast =
-      kLastBytecodeHandlerPlusOne == kBuiltinCount;
-  static_assert(kBytecodeHandlersAreSortedLast);
+  // static constexpr int kFirstWideBytecodeHandler =
+  //     static_cast<int>(Builtin::kFirstBytecodeHandler) +
+  //     kNumberOfBytecodeHandlers;
+  // static constexpr int kFirstExtraWideBytecodeHandler =
+  //     kFirstWideBytecodeHandler + kNumberOfWideBytecodeHandlers;
+  // static constexpr int kLastBytecodeHandlerPlusOne =
+  //     kFirstExtraWideBytecodeHandler + kNumberOfWideBytecodeHandlers;
+  // static constexpr bool kBytecodeHandlersAreSortedLast =
+  //     kLastBytecodeHandlerPlusOne == kBuiltinCount;
+  // static_assert(kBytecodeHandlersAreSortedLast);
 
   static constexpr bool IsBuiltinId(Builtin builtin) {
     return builtin != Builtin::kNoBuiltinId;

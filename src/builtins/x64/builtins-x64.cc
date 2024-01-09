@@ -1188,9 +1188,25 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   // handler at the current bytecode offset.
   Label do_dispatch;
   __ bind(&do_dispatch);
-  __ Move(
-      kInterpreterDispatchTableRegister,
-      ExternalReference::interpreter_dispatch_table_address(masm->isolate()));
+
+  // TODO(victorgomes): This load is expensive, do something different.
+  {
+    Register scratch = kInterpreterDispatchTableRegister;
+
+    Label done, no_fbv;
+    __ movq(kJSFunctionRegister,
+            Operand(rbp, InterpreterFrameConstants::kFunctionOffset));
+    __ LoadFeedbackVector(scratch, kJSFunctionRegister, &no_fbv, Label::kNear);
+    __ Move(kInterpreterDispatchTableRegister,
+            ExternalReference::interpreter_dispatch_table_address_fbv(
+                masm->isolate()));
+    __ jmp(&done);
+    __ bind(&no_fbv);
+    __ Move(
+        kInterpreterDispatchTableRegister,
+        ExternalReference::interpreter_dispatch_table_address(masm->isolate()));
+    __ bind(&done);
+  }
   __ movzxbq(kScratchRegister,
              Operand(kInterpreterBytecodeArrayRegister,
                      kInterpreterBytecodeOffsetRegister, times_1, 0));
@@ -1726,9 +1742,11 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   __ Push(rbx);
 
   // Initialize dispatch table register.
-  __ Move(
-      kInterpreterDispatchTableRegister,
-      ExternalReference::interpreter_dispatch_table_address(masm->isolate()));
+  // TODO(victorgomes): I think this path only happens if we deoptimize, so it
+  // should have fbv Consider adding a check.
+  __ Move(kInterpreterDispatchTableRegister,
+          ExternalReference::interpreter_dispatch_table_address_fbv(
+              masm->isolate()));
 
   // Get the bytecode array pointer from the frame.
   __ movq(kInterpreterBytecodeArrayRegister,

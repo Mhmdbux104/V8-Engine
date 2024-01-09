@@ -69,6 +69,9 @@ class Interpreter {
   void SetBytecodeHandler(Bytecode bytecode, OperandScale operand_scale,
                           Tagged<Code> handler);
 
+  void SetBytecodeHandlerFBV(Bytecode bytecode, OperandScale operand_scale,
+                             Tagged<Code> handler);
+
   V8_EXPORT_PRIVATE Handle<JSObject> GetDispatchCountersObject();
 
   void ForEachBytecode(const std::function<void(Bytecode, OperandScale)>& f);
@@ -79,6 +82,10 @@ class Interpreter {
 
   Address dispatch_table_address() {
     return reinterpret_cast<Address>(&dispatch_table_[0]);
+  }
+
+  Address dispatch_table_address_fbv() {
+    return reinterpret_cast<Address>(&dispatch_table_fbv_[0]);
   }
 
   Address bytecode_dispatch_counters_table() {
@@ -109,6 +116,7 @@ class Interpreter {
 
   Isolate* isolate_;
   Address dispatch_table_[kDispatchTableSize];
+  Address dispatch_table_fbv_[kDispatchTableSize];
   std::unique_ptr<uintptr_t[]> bytecode_dispatch_counters_table_;
   Address interpreter_entry_trampoline_instruction_start_;
 };
