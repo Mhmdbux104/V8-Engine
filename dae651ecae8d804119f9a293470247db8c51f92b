@@ -281,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7207b7_ed864ef7",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-09T14:17:55Z",
+      "side": 1,
+      "message": "A similar comment was already there for internal handles, before I started playing with handles: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/handles/handles.cc;drc\u003dfa4612d326c5916a9e9ccbf2ab570f5a78588161;l\u003d32\n\nI now adjusted both comments. PTAL and tell me if there\u0027s something missing.",
+      "parentUuid": "6ba0a0e3_56ba1448",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 64
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04e88424_f5c60df4",
