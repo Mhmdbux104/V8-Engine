@@ -676,6 +676,18 @@
         {"name": "LoadConstantFromPrototype"
         }
       ]
+    },
+    {
+      "name": "AsyncContinuation",
+      "path": ["AsyncContinuation"],
+      "main": "run.js",
+      "flags": ["--allow-natives-syntax"],
+      "results_regexp": "^%s\\-AsyncContinuation\\(Score\\): (.+)$",
+      "tests": [
+        {"name": "FulfillReaction"},
+        {"name": "RejectReaction"},
+        {"name": "ResolveThenable"}
+      ]
     }
   ]
 }
