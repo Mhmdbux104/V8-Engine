@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81474abf_98beff7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-09T10:45:31Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "22cd0786188e751699d88b5bd047f7f4d246eae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "476dc29c_cad7fe45",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-09T10:45:31Z",
+      "side": 1,
+      "message": "Moving the check here means mutator utilization is updated before the check (it was updated after the check before), but I don\u0027t think that should matter in the large scheme of things.",
+      "range": {
+        "startLine": 1918,
+        "startChar": 6,
+        "endLine": 1918,
+        "endChar": 33
+      },
+      "revId": "22cd0786188e751699d88b5bd047f7f4d246eae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
