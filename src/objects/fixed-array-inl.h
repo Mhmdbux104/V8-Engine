@@ -295,8 +295,7 @@ Handle<FixedArray> FixedArray::New(IsolateT* isolate, int capacity,
                                    AllocationType allocation) {
   if (V8_UNLIKELY(static_cast<unsigned>(capacity) >
                   FixedArrayBase::kMaxLength)) {
-    FATAL("Fatal JavaScript invalid size error %d (see crbug.com/1201626)",
-          capacity);
+    FATAL("Fatal JavaScript invalid size error %d", capacity);
   } else if (V8_UNLIKELY(capacity == 0)) {
     return isolate->factory()->empty_fixed_array();
   }
@@ -316,8 +315,7 @@ Handle<TrustedFixedArray> TrustedFixedArray::New(IsolateT* isolate,
                                                  int capacity) {
   if (V8_UNLIKELY(static_cast<unsigned>(capacity) >
                   FixedArrayBase::kMaxLength)) {
-    FATAL("Fatal JavaScript invalid size error %d (see crbug.com/1201626)",
-          capacity);
+    FATAL("Fatal JavaScript invalid size error %d", capacity);
   }
 
   base::Optional<DisallowGarbageCollection> no_gc;
@@ -680,8 +678,7 @@ template <class IsolateT>
 Handle<FixedArrayBase> FixedDoubleArray::New(IsolateT* isolate, int length,
                                              AllocationType allocation) {
   if (V8_UNLIKELY(static_cast<unsigned>(length) > kMaxLength)) {
-    FATAL("Fatal JavaScript invalid size error %d (see crbug.com/1201626)",
-          length);
+    FATAL("Fatal JavaScript invalid size error %d", length);
   } else if (V8_UNLIKELY(length == 0)) {
     return isolate->factory()->empty_fixed_array();
   }

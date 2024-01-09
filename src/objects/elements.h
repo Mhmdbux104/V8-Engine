@@ -73,8 +73,7 @@ class ElementsAccessor {
   // changing array sizes as defined in EcmaScript 5.1 15.4.5.2, i.e. array that
   // have non-deletable elements can only be shrunk to the size of highest
   // element that is non-deletable.
-  V8_WARN_UNUSED_RESULT virtual Maybe<bool> SetLength(Handle<JSArray> holder,
-                                                      uint32_t new_length) = 0;
+  virtual void SetLength(Handle<JSArray> holder, uint32_t new_length) = 0;
 
   // Copy all indices that have elements from |object| into the given
   // KeyAccumulator. For Dictionary-based element-kinds we filter out elements
@@ -104,14 +103,14 @@ class ElementsAccessor {
       Handle<JSObject> receiver, KeyAccumulator* accumulator,
       AddKeyConversion convert) = 0;
 
-  V8_WARN_UNUSED_RESULT virtual Maybe<bool> TransitionElementsKind(
-      Handle<JSObject> object, Handle<Map> map) = 0;
-  V8_WARN_UNUSED_RESULT virtual Maybe<bool> GrowCapacityAndConvert(
-      Handle<JSObject> object, uint32_t capacity) = 0;
+  virtual void TransitionElementsKind(Handle<JSObject> object,
+                                      Handle<Map> map) = 0;
+  virtual void GrowCapacityAndConvert(Handle<JSObject> object,
+                                      uint32_t capacity) = 0;
   // Unlike GrowCapacityAndConvert do not attempt to convert the backing store
   // and simply return false in this case.
-  V8_WARN_UNUSED_RESULT virtual Maybe<bool> GrowCapacity(
-      Handle<JSObject> object, uint32_t index) = 0;
+  V8_WARN_UNUSED_RESULT virtual bool GrowCapacity(Handle<JSObject> object,
+                                                  uint32_t index) = 0;
 
   static void InitializeOncePerProcess();
   static void TearDown();
@@ -134,27 +133,25 @@ class ElementsAccessor {
       Isolate* isolate, Handle<JSObject> holder, InternalIndex entry,
       Tagged<Object> expected, Tagged<Object> value, SeqCstAccessTag tag) = 0;
 
-  V8_WARN_UNUSED_RESULT virtual Maybe<bool> Add(Handle<JSObject> object,
-                                                uint32_t index,
-                                                Handle<Object> value,
-                                                PropertyAttributes attributes,
-                                                uint32_t new_capacity) = 0;
+  virtual void Add(Handle<JSObject> object, uint32_t index,
+                   Handle<Object> value, PropertyAttributes attributes,
+                   uint32_t new_capacity) = 0;
 
   static Handle<JSArray> Concat(Isolate* isolate, BuiltinArguments* args,
                                 uint32_t concat_size, uint32_t result_length);
 
-  V8_WARN_UNUSED_RESULT virtual Maybe<uint32_t> Push(Handle<JSArray> receiver,
-                                                     BuiltinArguments* args,
-                                                     uint32_t push_size) = 0;
+  V8_WARN_UNUSED_RESULT virtual uint32_t Push(Handle<JSArray> receiver,
+                                              BuiltinArguments* args,
+                                              uint32_t push_size) = 0;
 
-  V8_WARN_UNUSED_RESULT virtual Maybe<uint32_t> Unshift(
-      Handle<JSArray> receiver, BuiltinArguments* args,
-      uint32_t unshift_size) = 0;
+  V8_WARN_UNUSED_RESULT virtual uint32_t Unshift(Handle<JSArray> receiver,
+                                                 BuiltinArguments* args,
+                                                 uint32_t unshift_size) = 0;
 
-  V8_WARN_UNUSED_RESULT virtual MaybeHandle<Object> Pop(
+  V8_WARN_UNUSED_RESULT virtual Handle<Object> Pop(
       Handle<JSArray> receiver) = 0;
 
-  V8_WARN_UNUSED_RESULT virtual MaybeHandle<Object> Shift(
+  V8_WARN_UNUSED_RESULT virtual Handle<Object> Shift(
       Handle<JSArray> receiver) = 0;
 
   virtual Handle<NumberDictionary> Normalize(Handle<JSObject> object) = 0;
@@ -162,9 +159,10 @@ class ElementsAccessor {
   virtual size_t GetCapacity(Tagged<JSObject> holder,
                              Tagged<FixedArrayBase> backing_store) = 0;
 
-  V8_WARN_UNUSED_RESULT virtual MaybeHandle<Object> Fill(
-      Handle<JSObject> receiver, Handle<Object> obj_value, size_t start,
-      size_t end) = 0;
+  V8_WARN_UNUSED_RESULT virtual Handle<Object> Fill(Handle<JSObject> receiver,
+                                                    Handle<Object> obj_value,
+                                                    size_t start,
+                                                    size_t end) = 0;
 
   // Check an Object's own elements for an element (using SameValueZero
   // semantics)

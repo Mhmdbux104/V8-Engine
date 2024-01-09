@@ -5799,7 +5799,7 @@ TEST(Regress598319) {
         v8::HandleScope new_scope(CcTest::isolate());
         Handle<JSArray> js_array = isolate->factory()->NewJSArrayWithElements(
             Handle<FixedArray>(arr.get(), isolate));
-        js_array->GetElementsAccessor()->Shift(js_array).Check();
+        USE(js_array->GetElementsAccessor()->Shift(js_array));
       }
       break;
     }
