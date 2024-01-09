@@ -10,8 +10,10 @@
 #include <map>
 #include <type_traits>
 
+#include "src/base/functional.h"
 #include "src/base/logging.h"
 #include "src/base/optional.h"
+#include "src/codegen/external-reference.h"
 #include "src/codegen/source-position-table.h"
 #include "src/common/globals.h"
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
@@ -39,6 +41,30 @@
 #include "src/utils/memcopy.h"
 
 namespace v8 {
+namespace base {
+
+V8_INLINE size_t hash_value(const v8::internal::interpreter::Register& reg) {
+  return hash_value(reg.index());
+}
+V8_INLINE size_t hash_value(const v8::internal::compiler::FeedbackSource& src) {
+  return hash_combine(hash_value(&src.vector), hash_value(src.index()));
+}
+V8_INLINE size_t hash_value(const v8::internal::ExternalReference& ref) {
+  return hash_value(ref.address());
+}
+// TODO(olivf): Check the content
+V8_INLINE size_t hash_value(
+    const v8::internal::ZoneVector<v8::internal::maglev::PolymorphicAccessInfo>&
+        access_infos) {
+  return hash_value(access_infos.data());
+}
+V8_INLINE size_t
+hash_value(const v8::internal::Representation& representation) {
+  return hash_value(representation.kind());
+}
+
+}  // namespace base
+
 namespace internal {
 namespace maglev {
 
@@ -832,6 +858,11 @@ class MaglevGraphBuilder {
 
   void AddInitializedNodeToGraph(Node* node) {
     current_block_->nodes().Add(node);
+    if (v8_flags.maglev_cse) {
+      if (node->properties().can_write()) {
+        known_node_aspects().increment_effect_epoch();
+      }
+    }
     if (has_graph_labeller())
       graph_labeller()->RegisterNode(node, compilation_unit_,
                                      BytecodeOffset(iterator_.current_offset()),
@@ -858,11 +889,109 @@ class MaglevGraphBuilder {
     return AttachExtraInfoAndAddToGraph(node);
   }
 
+  template <typename... Args>
+  V8_INLINE uint64_t CompulteValueNumber(Opcode op, Args&&... arg) {
+    uint64_t value_number = base::hash_value(static_cast<uint64_t>(op));
+    (
+        [&] {
+          value_number =
+              base::hash_combine(value_number, base::hash_value(arg));
+        }(),
+        ...);
+    return value_number;
+  }
+
+  V8_INLINE uint64_t GetVAlueNumberOfInput(ValueNode* inp) {
+    if (inp->value_number == 0) {
+      return base::hash_value(inp);
+    }
+    return inp->value_number;
+  }
+
   // Add a new node with a static set of inputs.
   template <typename NodeT, typename... Args>
   NodeT* AddNewNode(std::initializer_list<ValueNode*> inputs, Args&&... args) {
+    uint64_t value_number;
+    constexpr Opcode op = Node::opcode_of<NodeT>;
+    constexpr OpProperties prop = StaticPropertiesForOpcode(op);
+    constexpr bool participate_in_cse =
+        IsValueNode(op) && !prop.can_write() &&
+        !std::is_same<NodeT, GeneratorRestoreRegister>::value &&
+        !std::is_same<NodeT, RegisterInput>::value &&
+        !std::is_same<NodeT, AllocateRaw>::value &&
+        !std::is_same<NodeT, FoldedAllocation>::value;
+    if (v8_flags.maglev_cse) {
+      if constexpr (participate_in_cse) {
+        value_number = CompulteValueNumber(op, std::forward<Args>(args)...);
+        constexpr bool is_commutative = IsCommutativeNode(op);
+        if constexpr (is_commutative) {
+          uint64_t a = GetVAlueNumberOfInput(*inputs.begin());
+          uint64_t b = GetVAlueNumberOfInput(*(inputs.begin() + 1));
+          if (a <= b) {
+            value_number =
+                base::hash_combine(value_number, base::hash_combine(a, b));
+          } else {
+            value_number =
+                base::hash_combine(value_number, base::hash_combine(b, a));
+          }
+        } else {
+          // TODO(olivf): Sort inputs for phis.
+          for (const auto& inp : inputs) {
+            value_number =
+                base::hash_combine(value_number, GetVAlueNumberOfInput(inp));
+          }
+        }
+        auto exists = known_node_aspects().available_expressions.find(
+            static_cast<uint32_t>(value_number));
+        if (exists != known_node_aspects().available_expressions.end()) {
+          auto candidate = exists->second.node;
+          bool fail = false;
+          DCHECK_EQ((prop & candidate->properties()), candidate->properties());
+          if (!candidate->Is<NodeT>() ||
+              static_cast<size_t>(candidate->input_count()) != inputs.size()) {
+            fail = true;
+          } else if (!prop.is_pure() && known_node_aspects().effect_epoch() >
+                                            exists->second.effect_epoch) {
+            known_node_aspects().available_expressions.erase(exists);
+            fail = true;
+          } else {
+            if constexpr (is_commutative) {
+              if ((candidate->input(0).node() != *inputs.begin() ||
+                   candidate->input(1).node() != *(inputs.begin() + 1)) &&
+                  (candidate->input(1).node() != *inputs.begin() ||
+                   candidate->input(0).node() != *(inputs.begin() + 1))) {
+                fail = true;
+              }
+            } else {
+              // TODO(olivf): Should we check args...?
+              int i = 0;
+              for (const auto& inp : inputs) {
+                if (inp != candidate->input(i++).node()) {
+                  fail = true;
+                  break;
+                }
+              }
+            }
+          }
+          if (!fail) {
+            return static_cast<NodeT*>(candidate);
+          }
+        }
+      }
+    }
     NodeT* node =
         NodeBase::New<NodeT>(zone(), inputs, std::forward<Args>(args)...);
+    if (v8_flags.maglev_cse) {
+      if constexpr (participate_in_cse) {
+        static_cast<ValueNode*>(node)->value_number =
+            static_cast<uint32_t>(value_number);
+        known_node_aspects()
+            .available_expressions[static_cast<uint32_t>(value_number)] = {
+            node, !node->properties().is_pure()
+                      ? known_node_aspects().effect_epoch()
+                      : std::numeric_limits<uint32_t>::max()};
+      }
+    }
     return AttachExtraInfoAndAddToGraph(node);
   }
 
@@ -1423,12 +1552,17 @@ class MaglevGraphBuilder {
     DCHECK_EQ(interpreter::Register(target0.index() + 1), target1);
     DCHECK_EQ(value->ReturnCount(), 2);
 
-    DCHECK_NE(0, new_nodes_.count(value));
+    if (!v8_flags.maglev_cse) {
+      // TODO(olivf): CSE might deduplicate this value and the one below.
+      DCHECK_NE(0, new_nodes_.count(value));
+    }
     DCHECK(HasOutputRegister(target0));
     current_interpreter_frame_.set(target0, value);
 
     ValueNode* second_value = GetSecondValue(value);
-    DCHECK_NE(0, new_nodes_.count(second_value));
+    if (!v8_flags.maglev_cse) {
+      DCHECK_NE(0, new_nodes_.count(second_value));
+    }
     DCHECK(HasOutputRegister(target1));
     current_interpreter_frame_.set(target1, second_value);
 
