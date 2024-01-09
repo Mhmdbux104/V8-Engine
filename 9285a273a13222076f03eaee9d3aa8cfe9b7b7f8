@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c99290_8332a9cd",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3764,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-01-09T09:46:05Z",
+      "side": 1,
+      "message": "Acknowledged. Because this is generally used when we are stopped in the debugger, and you would be unlikely to find yourself inspecting something that isn\u0027t reachable, this is unlikely to be a problem.",
+      "parentUuid": "eef96510_b7d6bb6a",
+      "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7308467d_1b42d63f",
@@ -100,6 +118,24 @@
       "writtenOn": "2024-01-05T10:49:25Z",
       "side": 1,
       "message": "It would have been nice if `i::StringStream` could return a `std::string` object, or populate such an object directly. Here we\u0027re doing an extra allocation and copying.",
+      "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bf1dc9_8a19b690",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3787,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-01-09T09:46:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7308467d_1b42d63f",
       "revId": "9285a273a13222076f03eaee9d3aa8cfe9b7b7f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
