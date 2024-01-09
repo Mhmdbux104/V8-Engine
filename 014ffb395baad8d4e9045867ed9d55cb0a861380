@@ -39,6 +39,30 @@
       },
       "revId": "014ffb395baad8d4e9045867ed9d55cb0a861380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8642c5b4_28bb2a6b",
+        "filename": "test/unittests/compiler/turboshaft/reducer-test.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-09T12:40:24Z",
+      "side": 1,
+      "message": "Because it\u0027s the output of an empty pipeline. In every phase that is run (and the tests can run multiple), the \"outputs\" are taken and replaced by whatever they are mapped to and I found this to be the most consistent and cleanest to implement. Does this make sense?",
+      "parentUuid": "2045807a_edfa3600",
+      "range": {
+        "startLine": 108,
+        "startChar": 57,
+        "endLine": 108,
+        "endChar": 62
+      },
+      "revId": "014ffb395baad8d4e9045867ed9d55cb0a861380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
