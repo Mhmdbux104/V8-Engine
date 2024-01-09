@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cccedf6c_ba1c72a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T15:33:54Z",
+      "side": 1,
+      "message": "Some cleanup in our flags. Thibaud as main reviewer, Manos FYI (as extended-const owner).",
+      "revId": "0092df697c8c9aacb062284c973d7f1728edfb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
