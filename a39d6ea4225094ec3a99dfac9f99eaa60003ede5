@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7871a4_eeb0cc97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-09T01:05:32Z",
+      "side": 1,
+      "message": "Leszek, PTAL. I didn\u0027t realize the accumulator must killed on input to jump targets.",
+      "revId": "a39d6ea4225094ec3a99dfac9f99eaa60003ede5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d6a85d_b9e7f278",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-09T01:05:32Z",
+      "side": 1,
+      "message": "It\u0027s possible to be smarter here instead of always allocating a new register, by tracking whether we see any explicit `return` statements during parsing.\n\nIt\u0027s also arguably more complexity than the memory it saves per user derived constructor, so I chose to do the simple thing here. Happy to track it during parsing if you think it\u0027s worth it.",
+      "revId": "a39d6ea4225094ec3a99dfac9f99eaa60003ede5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
