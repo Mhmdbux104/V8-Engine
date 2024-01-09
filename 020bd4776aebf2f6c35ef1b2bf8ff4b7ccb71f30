@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90590da1_b90d6d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-09T08:53:04Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "020bd4776aebf2f6c35ef1b2bf8ff4b7ccb71f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54a35b12_d4c39a49",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-01-09T08:29:02Z",
       "side": 1,
       "message": "Separately, I think there\u0027s no good use for this mode. It looks like the occasional issues that come up here are fixed? They also have well-defined crashes (in the allocator), so there\u0027s no general heap corruption in case something is broken for a longer time.",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "020bd4776aebf2f6c35ef1b2bf8ff4b7ccb71f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ea8506_41c2ff70",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-09T08:53:04Z",
+      "side": 1,
+      "message": "We\u0027ve add the mode to allow allocation in prefinalizers for a while now, and haven\u0027t a reason to enable it yet. I think it\u0027s fair to assume by now that we won\u0027t ever enable it and just rip it all out of the code. Wdyt?",
+      "parentUuid": "54a35b12_d4c39a49",
       "range": {
         "startLine": 65,
         "startChar": 5,
