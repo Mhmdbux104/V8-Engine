@@ -3627,35 +3627,9 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::CheckBoundsAndAlignment(
     EnforceBoundsCheck enforce_check) {
   // Atomic operations need bounds checks until the backend can emit protected
   // loads.
-  BoundsCheckResult bounds_check_result;
-  std::tie(index, bounds_check_result) = BoundsCheckMem(
-      memory, access_size, index, offset, position, enforce_check);
-
-  const uintptr_t align_mask = access_size - 1;
-
-  // Don't emit an alignment check if the index is a constant.
-  // TODO(wasm): a constant match is also done above in {BoundsCheckMem}.
-  UintPtrMatcher match(index);
-  if (match.HasResolvedValue()) {
-    uintptr_t effective_offset = match.ResolvedValue() + offset;
-    if ((effective_offset & align_mask) != 0) {
-      // statically known to be unaligned; trap.
-      TrapIfEq32(wasm::kTrapUnalignedAccess, Int32Constant(0), 0, position);
-    }
-    return {index, bounds_check_result};
-  }
-
-  // Unlike regular memory accesses, atomic memory accesses should trap if
-  // the effective offset is misaligned.
-  // TODO(wasm): this addition is redundant with one inserted by {MemBuffer}.
-  Node* effective_offset =
-      gasm_->IntAdd(MemBuffer(memory->index, offset), index);
-
-  Node* cond =
-      gasm_->WordAnd(effective_offset, gasm_->IntPtrConstant(align_mask));
-  TrapIfFalse(wasm::kTrapUnalignedAccess,
-              gasm_->Word32Equal(cond, Int32Constant(0)), position);
-  return {index, bounds_check_result};
+  bool perform_alignment_check = true;
+  return BoundsCheckMem(memory, access_size, index, offset, position,
+                        enforce_check, perform_alignment_check);
 }
 
 // Insert code to bounds check a memory access if necessary. Return the
@@ -3664,7 +3638,7 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::CheckBoundsAndAlignment(
 std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
     const wasm::WasmMemory* memory, uint8_t access_size, Node* index,
     uintptr_t offset, wasm::WasmCodePosition position,
-    EnforceBoundsCheck enforce_check) {
+    EnforceBoundsCheck enforce_check, bool alignment_check) {
   DCHECK_LE(1, access_size);
 
   wasm::BoundsCheckStrategy bounds_checks = memory->bounds_checks;
@@ -3675,9 +3649,41 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
                                      memory->max_memory_size));
 
   // Convert the index to uintptr.
+  Node* converted_index = index;
   if (!memory->is_memory64) {
-    index = gasm_->BuildChangeUint32ToUintPtr(index);
+    converted_index = gasm_->BuildChangeUint32ToUintPtr(index);
   } else if (kSystemPointerSize == kInt32Size) {
+    // Only use the low word for the following bounds check.
+    converted_index = gasm_->TruncateInt64ToInt32(index);
+  }
+
+  if (alignment_check) {
+    const uintptr_t align_mask = access_size - 1;
+
+    // Don't emit an alignment check if the index is a constant.
+    // TODO(wasm): a constant match is also done above in {BoundsCheckMem}.
+    UintPtrMatcher match(converted_index);
+    if (match.HasResolvedValue()) {
+      uintptr_t effective_offset = match.ResolvedValue() + offset;
+      if ((effective_offset & align_mask) != 0) {
+        // statically known to be unaligned; trap.
+        TrapIfEq32(wasm::kTrapUnalignedAccess, Int32Constant(0), 0, position);
+      }
+    }
+
+    // Unlike regular memory accesses, atomic memory accesses should trap if
+    // the effective offset is misaligned.
+    // TODO(wasm): this addition is redundant with one inserted by {MemBuffer}.
+    Node* effective_offset =
+        gasm_->IntAdd(MemBuffer(memory->index, offset), converted_index);
+
+    Node* cond =
+        gasm_->WordAnd(effective_offset, gasm_->IntPtrConstant(align_mask));
+    TrapIfFalse(wasm::kTrapUnalignedAccess,
+                gasm_->Word32Equal(cond, Int32Constant(0)), position);
+  }
+
+  if (memory->is_memory64 && kSystemPointerSize == kInt32Size) {
     // In memory64 mode on 32-bit systems, the upper 32 bits need to be zero to
     // succeed the bounds check.
     DCHECK_NE(wasm::kTrapHandler, bounds_checks);
@@ -3686,14 +3692,12 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
           gasm_->Word64Shr(index, Int32Constant(32)));
       TrapIfTrue(wasm::kTrapMemOutOfBounds, high_word, position);
     }
-    // Only use the low word for the following bounds check.
-    index = gasm_->TruncateInt64ToInt32(index);
   }
 
   // If no bounds checks should be performed (for testing), just return the
   // converted index and assume it to be in-bounds.
   if (bounds_checks == wasm::kNoBoundsChecks)
-    return {index, BoundsCheckResult::kInBounds};
+    return {converted_index, BoundsCheckResult::kInBounds};
 
   // We already checked that offset is below the max memory size.
   DCHECK_LT(offset, memory->max_memory_size);
@@ -3709,12 +3713,12 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
 
   uintptr_t end_offset = offset + access_size - 1u;
 
-  UintPtrMatcher match(index);
+  UintPtrMatcher match(converted_index);
   if (match.HasResolvedValue() && end_offset <= memory->min_memory_size &&
       match.ResolvedValue() < memory->min_memory_size - end_offset) {
     // The input index is a constant and everything is statically within
     // bounds of the smallest possible memory.
-    return {index, BoundsCheckResult::kInBounds};
+    return {converted_index, BoundsCheckResult::kInBounds};
   }
 
   if (bounds_checks == wasm::kTrapHandler &&
@@ -3724,12 +3728,13 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
           gasm_->LoadImmutable(MachineType::Uint64(), BuildLoadIsolateRoot(),
                                IsolateData::wasm64_oob_offset_offset());
       Node* cond = gasm_->Word64Shr(
-          index, Int64Constant(memory->GetMemory64GuardsShift()));
-      Node* modified_index = mcgraph()->graph()->NewNode(
-          mcgraph()->machine()->Word64Select().op(), cond, true_node, index);
+          converted_index, Int64Constant(memory->GetMemory64GuardsShift()));
+      Node* modified_index =
+          mcgraph()->graph()->NewNode(mcgraph()->machine()->Word64Select().op(),
+                                      cond, true_node, converted_index);
       return {modified_index, BoundsCheckResult::kTrapHandler};
     } else {
-      return {index, BoundsCheckResult::kTrapHandler};
+      return {converted_index, BoundsCheckResult::kTrapHandler};
     }
   }
 
@@ -3747,9 +3752,9 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
   Node* effective_size = gasm_->IntSub(mem_size, end_offset_node);
 
   // Introduce the actual bounds check.
-  Node* cond = gasm_->UintLessThan(index, effective_size);
+  Node* cond = gasm_->UintLessThan(converted_index, effective_size);
   TrapIfFalse(wasm::kTrapMemOutOfBounds, cond, position);
-  return {index, BoundsCheckResult::kDynamicallyChecked};
+  return {converted_index, BoundsCheckResult::kDynamicallyChecked};
 }
 
 const Operator* WasmGraphBuilder::GetSafeLoadOperator(int offset,
