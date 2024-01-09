@@ -14,6 +14,7 @@
 #include "src/base/threaded-list.h"
 #include "src/common/globals.h"
 #include "src/objects/function-kind.h"
+#include "src/objects/js-disposable-stack.h"
 #include "src/zone/zone-hashmap.h"
 #include "src/zone/zone.h"
 
@@ -252,6 +253,10 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // names.
   // TODO(verwaest): Move to DeclarationScope?
   Variable* NewTemporary(const AstRawString* name);
+
+  // Creates a new temporary array to keep track of dispose methods for
+  // explicit resource management.
+  Variable* NewDisposableStack(const AstRawString* name, Scope* scope);
 
   // Find variable with (variable->mode() <= |mode_limit|) that was declared in
   // |scope|. This is used to catch patterns like `try{}catch(e){let e;}` and
@@ -639,6 +644,11 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   void ForceDynamicLookup(VariableProxy* proxy);
 
+  // if declarations include any `using` declarations
+  bool has_using_declaration_ : 1;
+
+  JSDisposableStack* disposable_stack_;
+
  protected:
   explicit Scope(Zone* zone);
 
@@ -654,6 +664,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     Variable* result = variables_.Declare(
         zone, this, name, mode, kind, initialization_flag, maybe_assigned_flag,
         IsStaticFlag::kNotStatic, was_added);
+    if (mode == VariableMode::kUsing) has_using_declaration_ = true;
     if (*was_added) locals_.Add(result);
     return result;
   }
