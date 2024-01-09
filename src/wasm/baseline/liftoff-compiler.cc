@@ -5018,12 +5018,18 @@ class LiftoffCompiler {
     DCHECK_EQ(i64_offset ? kI64 : kI32,
               __ cache_state()->stack_state.back().kind());
     LiftoffRegister full_index = __ PopToRegister(pinned);
+
+    // For the alignment check it is enough to look at the lower word on 32 bit.
+    Register index_ptrsize = kNeedI64RegPair && full_index.is_gp_pair()
+                                 ? full_index.low_gp()
+                                 : full_index.gp();
+    pinned.set(index_ptrsize);
+    AlignmentCheckMem(decoder, type.size(), imm.offset, index_ptrsize, pinned);
+
     Register index =
         BoundsCheckMem(decoder, imm.memory, type.size(), imm.offset, full_index,
                        pinned, kDoForceCheck);
 
-    pinned.set(index);
-    AlignmentCheckMem(decoder, type.size(), imm.offset, index, pinned);
     uintptr_t offset = imm.offset;
     CODE_COMMENT("atomic store to memory");
     Register addr = pinned.set(GetMemoryStart(imm.mem_index, pinned));
@@ -5045,11 +5051,17 @@ class LiftoffCompiler {
     DCHECK_EQ(i64_offset ? kI64 : kI32,
               __ cache_state()->stack_state.back().kind());
     LiftoffRegister full_index = __ PopToRegister();
+    LiftoffRegList pinned{full_index};
+    // For the alignment check it is enough to look at the lower word on 32 bit.
+    Register index_ptrsize = kNeedI64RegPair && full_index.is_gp_pair()
+                                 ? full_index.low_gp()
+                                 : full_index.gp();
+    pinned.set(index_ptrsize);
+    AlignmentCheckMem(decoder, type.size(), imm.offset, index_ptrsize, pinned);
+
     Register index = BoundsCheckMem(decoder, imm.memory, type.size(),
                                     imm.offset, full_index, {}, kDoForceCheck);
 
-    LiftoffRegList pinned{index};
-    AlignmentCheckMem(decoder, type.size(), imm.offset, index, pinned);
     uintptr_t offset = imm.offset;
     CODE_COMMENT("atomic load from memory");
     Register addr = pinned.set(GetMemoryStart(imm.mem_index, pinned));
@@ -5095,12 +5107,17 @@ class LiftoffCompiler {
     DCHECK_EQ(i64_offset ? kI64 : kI32,
               __ cache_state()->stack_state.back().kind());
     LiftoffRegister full_index = __ PopToRegister(pinned);
+    // For the alignment check it is enough to look at the lower word on 32 bit.
+    Register index_ptrsize = kNeedI64RegPair && full_index.is_gp_pair()
+                                 ? full_index.low_gp()
+                                 : full_index.gp();
+    pinned.set(index_ptrsize);
+    AlignmentCheckMem(decoder, type.size(), imm.offset, index_ptrsize, pinned);
+
     Register index =
         BoundsCheckMem(decoder, imm.memory, type.size(), imm.offset, full_index,
                        pinned, kDoForceCheck);
 
-    pinned.set(index);
-    AlignmentCheckMem(decoder, type.size(), imm.offset, index, pinned);
 
     CODE_COMMENT("atomic binop");
     uintptr_t offset = imm.offset;
@@ -5119,10 +5136,12 @@ class LiftoffCompiler {
     // single register. Afterwards we load all remaining values into the
     // other registers.
     LiftoffRegister full_index = __ PeekToRegister(2, {});
+    Register index_ptrsize = full_index.low_gp();
+    LiftoffRegList pinned{index_ptrsize};
+    AlignmentCheckMem(decoder, type.size(), imm.offset, index_ptrsize, pinned);
+
     Register index = BoundsCheckMem(decoder, imm.memory, type.size(),
                                     imm.offset, full_index, {}, kDoForceCheck);
-    LiftoffRegList pinned{index};
-    AlignmentCheckMem(decoder, type.size(), imm.offset, index, pinned);
 
     uintptr_t offset = imm.offset;
     Register addr = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
@@ -5166,11 +5185,14 @@ class LiftoffCompiler {
     DCHECK_EQ(i64_offset ? kI64 : kI32,
               __ cache_state()->stack_state.back().kind());
     LiftoffRegister full_index = __ PopToRegister(pinned);
+    Register index_ptrsize = kNeedI64RegPair && full_index.is_gp_pair()
+                                 ? full_index.low_gp()
+                                 : full_index.gp();
+    AlignmentCheckMem(decoder, type.size(), imm.offset, index_ptrsize, pinned);
+    pinned.set(index_ptrsize);
     Register index =
         BoundsCheckMem(decoder, imm.memory, type.size(), imm.offset, full_index,
                        pinned, kDoForceCheck);
-    pinned.set(index);
-    AlignmentCheckMem(decoder, type.size(), imm.offset, index, pinned);
 
     uintptr_t offset = imm.offset;
     Register addr = pinned.set(GetMemoryStart(imm.mem_index, pinned));
