@@ -2175,9 +2175,6 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
           if (!IsUndefined(suspender_obj)) {
             Tagged<WasmSuspenderObject> suspender =
                 WasmSuspenderObject::cast(suspender_obj);
-            int wasm_to_js_counter = suspender->wasm_to_js_counter();
-            DCHECK_LT(0, wasm_to_js_counter);
-            suspender->set_wasm_to_js_counter(wasm_to_js_counter - 1);
 
             // If the wasm-to-js wrapper was on a secondary stack and switched
             // to the central stack, handle the implicit switch back.
@@ -2186,6 +2183,9 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
                 WasmImportWrapperFrameConstants::kCentralStackSPOffset);
             bool switched_stacks = central_stack_sp != kNullAddress;
             if (switched_stacks) {
+              bool has_js_frames = suspender->has_js_frames();
+              DCHECK_EQ(1, has_js_frames);
+              suspender->set_has_js_frames(0);
               thread_local_top()->is_on_central_stack_flag_ = false;
               Address secondary_stack_limit = Memory<Address>(
                   frame->fp() +
