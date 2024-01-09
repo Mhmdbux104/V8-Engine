@@ -63,6 +63,30 @@
       },
       "revId": "020bd4776aebf2f6c35ef1b2bf8ff4b7ccb71f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc98016c_7520ddfc",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-09T10:53:29Z",
+      "side": 1,
+      "message": "For posterity: We agreed offline to remove the mode.",
+      "parentUuid": "01ea8506_41c2ff70",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "020bd4776aebf2f6c35ef1b2bf8ff4b7ccb71f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
