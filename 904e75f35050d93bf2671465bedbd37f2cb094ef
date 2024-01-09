@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35bb6cef_1a971d92",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3659,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-09T15:55:24Z",
+      "side": 0,
+      "message": "The alignment check was moved into the bounds check implementation as it requires the conversion of the index to a uintptr and duplicating that would generate worse code. The bounds check could then use the converted index but for memory64 on 32 bit systems it will still need to get the unconverted index to check the high word to be zero.\n\nSo keeping them in two distinct functions would only increase complexity.",
+      "range": {
+        "startLine": 3659,
+        "startChar": 22,
+        "endLine": 3659,
+        "endChar": 42
+      },
+      "revId": "904e75f35050d93bf2671465bedbd37f2cb094ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

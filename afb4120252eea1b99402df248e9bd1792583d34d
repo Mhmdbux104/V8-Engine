@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c929dce4_7f77655a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-09T15:55:24Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: PTAL. Unfortunately this change makes the code slightly more complicated. However, we need to perform the checks in this order to be able to do implicit bounds checks with the trap handler when supported.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
