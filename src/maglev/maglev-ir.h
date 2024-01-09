@@ -424,6 +424,24 @@ constexpr bool IsConstantNode(Opcode opcode) {
   return kFirstConstantNodeOpcode <= opcode &&
          opcode <= kLastConstantNodeOpcode;
 }
+// TODO(olivf): Support equality comparison needs them to have unique opcodes.
+constexpr bool IsCommutativeNode(Opcode opcode) {
+  switch (opcode) {
+    case Opcode::kFloat64Add:
+    case Opcode::kInt32AddWithOverflow:
+    case Opcode::kFloat64Multiply:
+    case Opcode::kInt32MultiplyWithOverflow:
+    case Opcode::kInt32BitwiseAnd:
+    case Opcode::kInt32BitwiseOr:
+    case Opcode::kInt32BitwiseXor:
+    case Opcode::kTaggedEqual:
+    case Opcode::kTaggedNotEqual:
+    case Opcode::kGenericStrictEqual:
+      return true;
+    default:
+      return false;
+  }
+}
 constexpr bool IsGapMoveNode(Opcode opcode) {
   return kFirstGapMoveNodeOpcode <= opcode && opcode <= kLastGapMoveNodeOpcode;
 }
@@ -2229,6 +2247,8 @@ class ValueNode : public Node {
     DCHECK(is_loadable());
     return spill_;
   }
+
+  uint32_t value_number = 0;
 
  protected:
   explicit ValueNode(uint64_t bitfield)
