@@ -211,6 +211,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1856b6c6_dc73c17a",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-09T11:39:41Z",
+      "side": 1,
+      "message": "1. I\u0027m adding a comment to document that we require internal handles (direct and indirect) to be trivial ABI.\n2. The asserts for local handles are here; I\u0027m adding similar ones for internal handles: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/fast-api-calls.cc;drc\u003de2eebeda77072cd5c754a67c354df310bb10c917;l\u003d12",
+      "parentUuid": "da40d11e_fb615530",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 64
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04e88424_f5c60df4",
         "filename": "src/handles/handles.h",
         "patchSetId": 2
