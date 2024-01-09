@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87131bd_5370fd53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-09T15:09:15Z",
+      "side": 1,
+      "message": "I found the underlying issue.\nGCTracer still assumes incremental marking is only used by full GCs, which was the true with Scavenger but doesn\u0027t hold with MinorMS. That, in combination with interleaved GCs during sweeping,  means we can observe an incremental marking start time of a minor GC with the start time of a previous full GC.\n\nI will upload a fix.",
+      "parentUuid": "adab00d2_4ee11d2d",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "b4a03600bf1048fb80537dc026ae146d9af4722a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b9eaaba7_8a76e44f",
