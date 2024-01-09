@@ -91,6 +91,7 @@ namespace internal {
   V(ClassLiteral)               \
   V(CompareOperation)           \
   V(CompoundAssignment)         \
+  V(ConditionalChain)           \
   V(Conditional)                \
   V(CountOperation)             \
   V(EmptyParentheses)           \
@@ -2037,6 +2038,66 @@ class Spread final : public Expression {
   Expression* expression_;
 };
 
+class ConditionalChain : public Expression {
+ public:
+  Expression* first_condition() const { return first_condition_; }
+  Expression* first_then_expression() const { return first_then_expression_; }
+  Expression* subsequent_condition(size_t index) const {
+    return subsequent_[index].condition;
+  }
+  Expression* subsequent_then_expression(size_t index) const {
+    return subsequent_[index].then_expression;
+  }
+  size_t subsequent_length() const { return subsequent_.size(); }
+  int subsequent_then_expression_position(size_t index) const {
+    return subsequent_[index].then_expression_position;
+  }
+  Expression* else_expression() const { return else_expression_; }
+
+  void AddSubsequent(Expression* cond, Expression* then, int pos) {
+    subsequent_.emplace_back(cond, then, pos);
+  }
+
+  void set_first_then_expression(Expression* s) { first_then_expression_ = s; }
+  void set_subsequent_then_expression(size_t index, Expression* s) {
+    subsequent_[index].then_expression = s;
+  }
+  void set_else_expression(Expression* s) { else_expression_ = s; }
+
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  ConditionalChain(Expression* first_condition,
+                   Expression* first_then_expression, Zone* zone,
+                   Expression* else_expression, size_t initial_subsequent_size,
+                   int pos)
+      : Expression(pos, kConditionalChain),
+        first_condition_(first_condition),
+        first_then_expression_(first_then_expression),
+        subsequent_(zone),
+        else_expression_(else_expression) {
+    DCHECK(first_condition != nullptr);
+    DCHECK(first_then_expression != nullptr);
+    subsequent_.reserve(initial_subsequent_size);
+  }
+
+  Expression* first_condition_;
+  Expression* first_then_expression_;
+
+  struct IfElseChainEntry {
+    Expression* condition;
+    Expression* then_expression;
+    int then_expression_position;
+    IfElseChainEntry(Expression* cond, Expression* then, int pos)
+        : condition(cond),
+          then_expression(then),
+          then_expression_position(pos) {}
+  };
+  ZoneVector<IfElseChainEntry> subsequent_;
+  Expression* else_expression_;
+};
+
 class Conditional final : public Expression {
  public:
   Expression* condition() const { return condition_; }
@@ -3206,6 +3267,16 @@ class AstNodeFactory final {
 
   Spread* NewSpread(Expression* expression, int pos, int expr_pos) {
     return zone_->New<Spread>(expression, pos, expr_pos);
+  }
+
+  ConditionalChain* NewConditionalChain(Expression* first_condition,
+                                          Expression* first_then_expression,
+                                          Expression* else_expression,
+                                          size_t initial_subsequent_size,
+                                          int pos) {
+    return zone_->New<ConditionalChain>(first_condition, first_then_expression,
+                                        zone_, else_expression,
+                                        initial_subsequent_size, pos);
   }
 
   Conditional* NewConditional(Expression* condition,
