@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0141daa_525bab7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-09T12:36:08Z",
+      "side": 1,
+      "message": "thanks, I am aware that this is not super pretty. unfortunately gm.py is not really build for this usecase currently, but it seems better than to copy code between the two.",
+      "revId": "c53634b84ec7a44654551d63b48f99c904e69968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81a268d7_b8a8e4c0",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-01-09T12:02:20Z",
       "side": 1,
       "message": "key, val in gn_args_template.items()",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "c53634b84ec7a44654551d63b48f99c904e69968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "634d505c_b3580d3e",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-09T12:36:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a268d7_b8a8e4c0",
       "range": {
         "startLine": 102,
         "startChar": 8,
@@ -66,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8091ca8e_b1b3818e",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-09T12:36:08Z",
+      "side": 1,
+      "message": "possible sure. afaik currently gm cannot really do it and since it does kinda ad-hoc argument parsing I felt I would have to refactor quite a bit to be able to override gn args.",
+      "parentUuid": "a694ad8d_150d047f",
+      "range": {
+        "startLine": 106,
+        "startChar": 57,
+        "endLine": 106,
+        "endChar": 64
+      },
+      "revId": "c53634b84ec7a44654551d63b48f99c904e69968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37b1ea1c_e0fb3b89",
         "filename": "tools/dev/gm.py",
         "patchSetId": 4
@@ -77,6 +142,30 @@
       "writtenOn": "2024-01-09T12:02:20Z",
       "side": 1,
       "message": "nit: Maybe one extra local for this for readability?\n\n\n    V8_GM_OUTDIR \u003d os.getenv(\"V8_GM_OUTDIR\")",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 28
+      },
+      "revId": "c53634b84ec7a44654551d63b48f99c904e69968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28ada67_9991f937",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-09T12:36:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37b1ea1c_e0fb3b89",
       "range": {
         "startLine": 150,
         "startChar": 3,
