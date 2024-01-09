@@ -679,9 +679,10 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
                                    uint32_t offset_imm, LiftoffRegister src,
                                    StoreType type, LiftoffRegList pinned,
                                    bool /* i64_offset */) {
-  DCHECK_NE(offset_reg, no_reg);
   DCHECK_LE(offset_imm, std::numeric_limits<int32_t>::max());
-  Operand dst_op = Operand(dst_addr, offset_reg, times_1, offset_imm);
+  Operand dst_op = offset_reg == no_reg
+                       ? Operand(dst_addr, offset_imm)
+                       : Operand(dst_addr, offset_reg, times_1, offset_imm);
 
   // i64 store uses a totally different approach, hence implement it separately.
   if (type.value() == StoreType::kI64Store) {
@@ -703,7 +704,8 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
   bool is_byte_store = type.size() == 1;
   LiftoffRegList src_candidates =
       is_byte_store ? liftoff::kByteRegs : kGpCacheRegList;
-  pinned = pinned | LiftoffRegList{dst_addr, src, offset_reg};
+  pinned = pinned | LiftoffRegList{dst_addr, src};
+  if (offset_reg != no_reg) pinned.set(offset_reg);
 
   // Ensure that {src} is a valid and otherwise unused register.
   if (!src_candidates.has(src) || cache_state_.is_used(src)) {
@@ -757,7 +759,8 @@ inline void AtomicAddOrSubOrExchange32(LiftoffAssembler* lasm, Binop binop,
   Register result_reg = is_64_bit_op ? result.low_gp() : result.gp();
 
   bool is_byte_store = type.size() == 1;
-  LiftoffRegList pinned{dst_addr, value_reg, offset_reg};
+  LiftoffRegList pinned{dst_addr, value_reg};
+  if (offset_reg != no_reg) pinned.set(offset_reg);
 
   // Ensure that {value_reg} is a valid register.
   if (is_byte_store && !liftoff::kByteRegs.has(value_reg)) {
@@ -767,7 +770,9 @@ inline void AtomicAddOrSubOrExchange32(LiftoffAssembler* lasm, Binop binop,
     value_reg = safe_value_reg;
   }
 
-  Operand dst_op = Operand(dst_addr, offset_reg, times_1, offset_imm);
+  Operand dst_op = offset_reg == no_reg
+                       ? Operand(dst_addr, offset_imm)
+                       : Operand(dst_addr, offset_reg, times_1, offset_imm);
   if (binop == kSub) {
     __ neg(value_reg);
   }
@@ -826,8 +831,11 @@ inline void AtomicBinop32(LiftoffAssembler* lasm, Binop op, Register dst_addr,
   // The cmpxchg instruction uses eax to store the old value of the
   // compare-exchange primitive. Therefore we have to spill the register and
   // move any use to another register.
-  __ ClearRegister(eax, {&dst_addr, &offset_reg, &value_reg},
-                   LiftoffRegList{dst_addr, offset_reg, value_reg});
+  {
+    LiftoffRegList pinned{dst_addr, value_reg};
+    if (offset_reg != no_reg) pinned.set(offset_reg);
+    __ ClearRegister(eax, {&dst_addr, &offset_reg, &value_reg}, pinned);
+  }
 
   bool is_byte_store = type.size() == 1;
   Register scratch = no_reg;
@@ -840,12 +848,14 @@ inline void AtomicBinop32(LiftoffAssembler* lasm, Binop op, Register dst_addr,
     __ push(kRootRegister);
     scratch = kRootRegister;
   } else {
-    scratch = __ GetUnusedRegister(
-                  kGpReg, LiftoffRegList{dst_addr, offset_reg, value_reg, eax})
-                  .gp();
+    LiftoffRegList pinned{dst_addr, value_reg, eax};
+    if (offset_reg != no_reg) pinned.set(offset_reg);
+    scratch = __ GetUnusedRegister(kGpReg, pinned).gp();
   }
 
-  Operand dst_op = Operand(dst_addr, offset_reg, times_1, offset_imm);
+  Operand dst_op = offset_reg == no_reg
+                       ? Operand(dst_addr, offset_imm)
+                       : Operand(dst_addr, offset_reg, times_1, offset_imm);
 
   switch (type.value()) {
     case StoreType::kI32Store8:
@@ -959,12 +969,20 @@ inline void AtomicBinop64(LiftoffAssembler* lasm, Binop op, Register dst_addr,
   }
   // Spill all these registers if they are still holding other values.
   __ SpillRegisters(old_hi, old_lo, new_hi, base, offset);
-  __ ParallelRegisterMove(
-      {{LiftoffRegister::ForPair(base, offset),
-        LiftoffRegister::ForPair(dst_addr, offset_reg), kI64}});
+  if (offset_reg == no_reg) {
+    __ mov(base, dst_addr);
+  } else {
+    __ ParallelRegisterMove(
+        {{LiftoffRegister{base}, LiftoffRegister{dst_addr}, kI32},
+         {LiftoffRegister{offset}, LiftoffRegister{offset_reg}, kI32}});
+  }
 
-  Operand dst_op_lo = Operand(base, offset, times_1, offset_imm);
-  Operand dst_op_hi = Operand(base, offset, times_1, offset_imm + 4);
+  Operand dst_op_lo = offset_reg == no_reg
+                          ? Operand(base, offset_imm)
+                          : Operand(base, offset, times_1, offset_imm);
+  Operand dst_op_hi = offset_reg == no_reg
+                          ? Operand(base, offset_imm + 4)
+                          : Operand(base, offset, times_1, offset_imm + 4);
 
   // Load the old value from memory.
   __ mov(old_lo, dst_op_lo);
