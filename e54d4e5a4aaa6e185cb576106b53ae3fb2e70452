@@ -16,6 +16,40 @@
       "message": "After https://crrev.com/c/5168625, I think we can try to reland this one now. There\u0027s one test that timeouts in linux-chromeos-dbg but it seems unrelated and looking at the bot\u0027s history, it seems to happen a lot.",
       "revId": "e54d4e5a4aaa6e185cb576106b53ae3fb2e70452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0b9665_0c4f2cf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-01-09T13:38:17Z",
+      "side": 1,
+      "message": "LGTM with comment",
+      "revId": "e54d4e5a4aaa6e185cb576106b53ae3fb2e70452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8434c27a_571c3473",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-01-09T13:38:17Z",
+      "side": 1,
+      "message": "Do we win something by having this class/field here or could we use HandleScopeData::level for this purpose. That counter is already incremented/decremented in HandleScope ctors/dtors and it feels like `last_handle_scope_level_` would always contain the same value.",
+      "revId": "e54d4e5a4aaa6e185cb576106b53ae3fb2e70452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
