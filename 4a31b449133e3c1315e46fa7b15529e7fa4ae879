@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7877b0_51dd36cb",
+        "filename": "test/cctest/wasm/test-run-wasm-relaxed-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-01-09T16:43:27Z",
+      "side": 0,
+      "message": "Won\u0027t these tests fail on non-simd platforms now?",
+      "revId": "4a31b449133e3c1315e46fa7b15529e7fa4ae879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
