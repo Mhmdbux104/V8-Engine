@@ -4167,7 +4167,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
 
   // Check result for exception sentinel.
   Label exception_returned;
-  __ CompareRoot(rax, RootIndex::kException);
+  __ CompareRoot(rax, RootIndex::kException, true);
   __ j(equal, &exception_returned);
 
   // Check that there is no exception, otherwise we
