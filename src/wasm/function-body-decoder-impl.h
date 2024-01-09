@@ -61,6 +61,8 @@ V8_INLINE bool ValidateAssumeTrue(bool condition, const char* message) {
 #define VALIDATE(condition) (!ValidationTag::validate || V8_LIKELY(condition))
 #endif
 
+#define SET_DETECTED_FEATURE(feat) this->detected_->Add(kFeature_##feat);
+
 #define CHECK_PROTOTYPE_OPCODE(feat)                                         \
   DCHECK(this->module_->origin == kWasmOrigin);                              \
   if (!VALIDATE(this->enabled_.has_##feat())) {                              \
@@ -69,7 +71,7 @@ V8_INLINE bool ValidateAssumeTrue(bool condition, const char* message) {
         opcode);                                                             \
     return 0;                                                                \
   }                                                                          \
-  this->detected_->Add(kFeature_##feat);
+  SET_DETECTED_FEATURE(feat)
 
 static constexpr LoadType GetLoadType(WasmOpcode opcode) {
   // Hard-code the list of load types. The opcodes are highly unlikely to
@@ -1968,7 +1970,7 @@ class WasmDecoder : public Decoder {
   // differently according to context.
   bool ValidateTable(const uint8_t* pc, IndexImmediate& imm) {
     if (imm.index > 0 || imm.length > 1) {
-      this->detected_->Add(kFeature_reftypes);
+      SET_DETECTED_FEATURE(reftypes);
     }
     size_t num_tables = module_->tables.size();
     if (!VALIDATE(imm.index < num_tables)) {
@@ -2654,7 +2656,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       // We need this because reference locals are initialized with null, and
       // later we run a lowering step for null based on {detected_}.
       if (this->local_type(index).is_reference()) {
-        this->detected_->Add(kFeature_reftypes);
+        SET_DETECTED_FEATURE(reftypes);
       }
     }
     this->InitializeInitializedLocalsTracking(non_defaultable);
@@ -2939,17 +2941,6 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     control_at(control_depth_of_current_catch())->might_throw = true;
   }
 
-  bool CheckSimdFeatureFlagOpcode(WasmOpcode opcode) {
-    if (!v8_flags.experimental_wasm_relaxed_simd &&
-        WasmOpcodes::IsRelaxedSimdOpcode(opcode)) {
-      this->DecodeError(
-          "simd opcode not available, enable with --experimental-relaxed-simd");
-      return false;
-    }
-
-    return true;
-  }
-
   V8_INLINE ValueType MemoryIndexType(const WasmMemory* memory) {
     return memory->is_memory64 ? kWasmI64 : kWasmI32;
   }
@@ -3082,15 +3073,12 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   FOREACH_SIMPLE_NON_CONST_OPCODE(BUILD_SIMPLE_OPCODE)
 #undef BUILD_SIMPLE_OPCODE
 
-#define BUILD_SIMPLE_OPCODE(op, _, sig, ...)                \
-  DECODE(op) {                                              \
-    if constexpr (decoding_mode == kConstantExpression) {   \
-      if (!VALIDATE(this->enabled_.has_extended_const())) { \
-        NonConstError(this, kExpr##op);                     \
-        return 0;                                           \
-      }                                                     \
-    }                                                       \
-    return BuildSimpleOperator_##sig(kExpr##op);            \
+#define BUILD_SIMPLE_OPCODE(op, _, sig, ...)              \
+  DECODE(op) {                                            \
+    if constexpr (decoding_mode == kConstantExpression) { \
+      SET_DETECTED_FEATURE(extended_const);               \
+    }                                                     \
+    return BuildSimpleOperator_##sig(kExpr##op);          \
   }
   FOREACH_SIMPLE_EXTENDED_CONST_OPCODE(BUILD_SIMPLE_OPCODE)
 #undef BUILD_SIMPLE_OPCODE
@@ -3104,7 +3092,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(Rethrow) {
-    this->detected_->Add(kFeature_eh);
+    SET_DETECTED_FEATURE(eh);
     BranchDepthImmediate imm(this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, imm, control_.size())) return 0;
     Control* c = control_at(imm.depth);
@@ -3122,8 +3110,11 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     // This instruction is the same for legacy EH and exnref.
     // Count it as exnref if exnref is enabled so that we have an accurate eh
     // count for the deprecation plans.
-    this->detected_->Add(this->enabled_.has_exnref() ? kFeature_exnref
-                                                     : kFeature_eh);
+    if (this->enabled_.has_exnref()) {
+      SET_DETECTED_FEATURE(exnref);
+    } else {
+      SET_DETECTED_FEATURE(eh);
+    }
     TagIndexImmediate imm(this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, imm)) return 0;
     PoppedArgVector args = PopArgs(imm.tag->ToFunctionSig());
@@ -3134,7 +3125,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(Try) {
-    this->detected_->Add(kFeature_eh);
+    SET_DETECTED_FEATURE(eh);
     BlockTypeImmediate imm(this->enabled_, this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, imm)) return 0;
     Control* try_block = PushControl(kControlTry, imm);
@@ -3145,7 +3136,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(Catch) {
-    this->detected_->Add(kFeature_eh);
+    SET_DETECTED_FEATURE(eh);
     TagIndexImmediate imm(this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, imm)) return 0;
     DCHECK(!control_.empty());
@@ -3182,7 +3173,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(Delegate) {
-    this->detected_->Add(kFeature_eh);
+    SET_DETECTED_FEATURE(eh);
     BranchDepthImmediate imm(this, this->pc_ + 1, validate);
     // -1 because the current try block is not included in the count.
     if (!this->Validate(this->pc_ + 1, imm, control_depth() - 1)) return 0;
@@ -3214,7 +3205,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(CatchAll) {
-    this->detected_->Add(kFeature_eh);
+    SET_DETECTED_FEATURE(eh);
     DCHECK(!control_.empty());
     Control* c = &control_.back();
     if (!VALIDATE(c->is_try())) {
@@ -3244,7 +3235,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 
   DECODE(TryTable) {
     CHECK_PROTOTYPE_OPCODE(exnref);
-    this->detected_->Add(kFeature_eh);
+    SET_DETECTED_FEATURE(eh);
     BlockTypeImmediate block_imm(this->enabled_, this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, block_imm)) return 0;
     Control* try_block = PushControl(kControlTryTable, block_imm);
@@ -3306,7 +3297,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(ThrowRef) {
-    this->detected_->Add(kFeature_exnref);
+    SET_DETECTED_FEATURE(exnref);
     Value value = Pop();
     if (!VALIDATE(
             (value.type.kind() == kRef || value.type.kind() == kRefNull) &&
@@ -3573,7 +3564,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(SelectWithType) {
-    this->detected_->Add(kFeature_reftypes);
+    SET_DETECTED_FEATURE(reftypes);
     SelectTypeImmediate imm(this->enabled_, this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, imm)) return 0;
     auto [tval, fval, cond] = Pop(imm.type, imm.type, kWasmI32);
@@ -3697,7 +3688,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(RefNull) {
-    this->detected_->Add(kFeature_reftypes);
+    SET_DETECTED_FEATURE(reftypes);
     HeapTypeImmediate imm(this->enabled_, this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, imm)) return 0;
     ValueType type = ValueType::RefNull(imm.type);
@@ -3707,7 +3698,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(RefIsNull) {
-    this->detected_->Add(kFeature_reftypes);
+    SET_DETECTED_FEATURE(reftypes);
     Value value = Pop();
     Value* result = Push(kWasmI32);
     switch (value.type.kind()) {
@@ -3729,7 +3720,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(RefFunc) {
-    this->detected_->Add(kFeature_reftypes);
+    SET_DETECTED_FEATURE(reftypes);
     IndexImmediate imm(this, this->pc_ + 1, "function index", validate);
     if (!this->ValidateFunction(this->pc_ + 1, imm)) return 0;
     HeapType heap_type(this->enabled_.has_typed_funcref()
@@ -3822,7 +3813,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(TableGet) {
-    this->detected_->Add(kFeature_reftypes);
+    SET_DETECTED_FEATURE(reftypes);
     IndexImmediate imm(this, this->pc_ + 1, "table index", validate);
     if (!this->ValidateTable(this->pc_ + 1, imm)) return 0;
     Value index = Pop(kWasmI32);
@@ -3832,7 +3823,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(TableSet) {
-    this->detected_->Add(kFeature_reftypes);
+    SET_DETECTED_FEATURE(reftypes);
     IndexImmediate imm(this, this->pc_ + 1, "table index", validate);
     if (!this->ValidateTable(this->pc_ + 1, imm)) return 0;
     auto [index, value] = Pop(kWasmI32, this->module_->tables[imm.index].type);
@@ -3887,13 +3878,13 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     if (this->enabled_.has_gc() &&
         !this->module_->types[imm.sig_imm.index].is_final) {
       // In this case we emit an rtt.canon as part of the indirect call.
-      this->detected_->Add(kFeature_gc);
+      SET_DETECTED_FEATURE(gc);
     }
     return 1 + imm.length;
   }
 
   DECODE(ReturnCall) {
-    CHECK_PROTOTYPE_OPCODE(return_call);
+    SET_DETECTED_FEATURE(return_call);
     CallFunctionImmediate imm(this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, imm)) return 0;
     if (!VALIDATE(this->CanReturnCall(imm.sig))) {
@@ -3908,7 +3899,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   DECODE(ReturnCallIndirect) {
-    CHECK_PROTOTYPE_OPCODE(return_call);
+    SET_DETECTED_FEATURE(return_call);
     CallIndirectImmediate imm(this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, imm)) return 0;
     if (!VALIDATE(this->CanReturnCall(imm.sig))) {
@@ -3925,7 +3916,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     if (this->enabled_.has_gc() &&
         !this->module_->types[imm.sig_imm.index].is_final) {
       // In this case we emit an rtt.canon as part of the indirect call.
-      this->detected_->Add(kFeature_gc);
+      SET_DETECTED_FEATURE(gc);
     }
     return 1 + imm.length;
   }
@@ -3945,7 +3936,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 
   DECODE(ReturnCallRef) {
     CHECK_PROTOTYPE_OPCODE(typed_funcref);
-    CHECK_PROTOTYPE_OPCODE(return_call);
+    SET_DETECTED_FEATURE(return_call);
     SigIndexImmediate imm(this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, imm)) return 0;
     if (!VALIDATE(this->CanReturnCall(imm.sig))) {
@@ -3967,14 +3958,14 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
                                                            "numeric index");
     if (full_opcode == kExprTableGrow || full_opcode == kExprTableSize ||
         full_opcode == kExprTableFill) {
-      this->detected_->Add(kFeature_reftypes);
+      SET_DETECTED_FEATURE(reftypes);
     }
     trace_msg->AppendOpcode(full_opcode);
     return DecodeNumericOpcode(full_opcode, opcode_length);
   }
 
   DECODE(Simd) {
-    this->detected_->Add(kFeature_simd);
+    SET_DETECTED_FEATURE(simd);
     if (!CheckHardwareSupportsSimd()) {
       if (v8_flags.correctness_fuzzer_suppressions) {
         FATAL("Aborting on missing Wasm SIMD support");
@@ -3986,14 +3977,14 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         this->template read_prefixed_opcode<ValidationTag>(this->pc_);
     if (!VALIDATE(this->ok())) return 0;
     trace_msg->AppendOpcode(full_opcode);
-    if (!CheckSimdFeatureFlagOpcode(full_opcode)) {
-      return 0;
+    if (WasmOpcodes::IsRelaxedSimdOpcode(full_opcode)) {
+      SET_DETECTED_FEATURE(relaxed_simd);
     }
     return DecodeSimdOpcode(full_opcode, opcode_length);
   }
 
   DECODE(Atomic) {
-    this->detected_->Add(kFeature_threads);
+    SET_DETECTED_FEATURE(threads);
     auto [full_opcode, opcode_length] =
         this->template read_prefixed_opcode<ValidationTag>(this->pc_,
                                                            "atomic index");
