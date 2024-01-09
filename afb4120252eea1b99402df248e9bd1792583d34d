@@ -16,6 +16,210 @@
       "message": "@clemensb@chromium.org: PTAL. Unfortunately this change makes the code slightly more complicated. However, we need to perform the checks in this order to be able to do implicit bounds checks with the trap handler when supported.",
       "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c3c355_cc2ea2c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "Nice, thanks for fixing this! Since there are a few open questions in the comments, I\u0027ll take another look when the comments are addressed.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024e9588_067be1cb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3624,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "I would vote for dropping this method and just passing `AlignmentCheck::kYes` explicitly.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4170c1_c7d5fd57",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3662,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "Is this `static_cast` needed? Since `AlignmentCheck`\u0027s underlying type is `bool` I would have thought that it implicitly converts.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86330c5_86ec8d80",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3664,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "Please update (it\u0027s now below, in the same method), or just fix it :)",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962d481f_1ce35165",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3672,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "There was an early return here before (which was the whole point of handling constant indexes explicitly). In the new code, it should be an \"else\" I guess.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47537fcd_0bae06f1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "Looks like we should move this *after* the `bounds_check \u003d\u003d wasm::kNoBoundsCheck` test below.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a29dfce_09521e7f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3700,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "nit: This line should be enclosed in curly braces.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7170d58_9ad9c790",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "Is there a reason to make this an enum class? (I didn\u0027t find anything about this in the style guide.)\nIf not, then I find non-class enums with proper names easier to read (e.g. `kDoAlignmentCheck` instead of `AlignmentCheck::kYes`).\nFeel free to ignore this if you disagree.\n\nOr even go the other way and convert `ForceCheck` into an enum class (with `kYes` and `kNo` values) as well.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36f6258_fbd6c267",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "Another unneeded static_cast?",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9bcd05_1e203387",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5374,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "Similar to above, I think we can remove this method.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db2d501_567e852c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5406,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "again: unneeded `static_cast`?",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1ac585_ba5383a5",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-09T17:53:39Z",
+      "side": 1,
+      "message": "Nice tests!\n(and interesting that we didn\u0027t cover this before...)",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
