@@ -16,6 +16,24 @@
       "message": "Hi @Jakob, I think this micro optimization won\u0027t make measurable performance improvement. But I found there exist many similar operations in the source code, for example:\nhttps://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/objects/objects.cc#3682\nhttps://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/ic/handler-configuration.cc#350\nhttps://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/baseline/x64/baseline-assembler-x64-inl.h#523\nhttps://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/codegen/x64/macro-assembler-x64.cc#2238\nhttps://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/codegen/x64/macro-assembler-x64.cc#2140\nhttps://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/codegen/x64/macro-assembler-x64.cc#2057\nhttps://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/heap/heap-inl.h#465\n...\nDo you think is it worth to add the \u0027untagged_value()\u0027 to optimize these operations? Thanks!",
       "revId": "2e24e9d138db7047f4db294ff888cd77598f8a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3675d2f7_ff0ce66f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2024-01-09T09:13:31Z",
+      "side": 1,
+      "message": "The \u0027untagged_value()\u0027 above should be `tagged_value()`, sorry for the misspell.",
+      "parentUuid": "03ac8923_5fd8402e",
+      "revId": "2e24e9d138db7047f4db294ff888cd77598f8a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
