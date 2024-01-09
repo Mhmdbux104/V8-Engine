@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8618b12d_37e68731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-09T18:23:32Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL. This came up when I started implementing a turboshaft variant for `WasmTableGet`.",
+      "revId": "a7b34b6b8f8d145f9042458df1969fce9547bbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef647c34_5cc5d1c3",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-09T18:23:32Z",
+      "side": 1,
+      "message": "This check should be enough. We also do the same for `WasmRefFunc` so it also improves consistency.\nFollow-up question: Each of the `LoadFixedArrayElement` calls below seem to perform a bounds check.\n1) Do we think that the optimizer for CSA is good enough to eliminate them? Do `extern macro` CSA nodes get optimized together with the builtin?\n2) If not, do we think it could be worthwhile to expose the `UnsafeLoadFixedArrayElement` we have in CSA to torque and call it here instead?\n\nI guess bounds checks are super cheap compared to dependent loads, so probably it wouldn\u0027t do much.",
+      "revId": "a7b34b6b8f8d145f9042458df1969fce9547bbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
