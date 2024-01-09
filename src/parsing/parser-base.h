@@ -1222,6 +1222,8 @@ class ParserBase {
 
   ExpressionT ParseYieldExpression();
   V8_INLINE ExpressionT ParseConditionalExpression();
+  ExpressionT ParseConditionalChainExpression(ExpressionT first_condition,
+                                              int pos);
   ExpressionT ParseConditionalContinuation(ExpressionT expression, int pos);
   ExpressionT ParseLogicalExpression();
   ExpressionT ParseCoalesceExpression(ExpressionT expression);
@@ -3144,7 +3146,9 @@ ParserBase<Impl>::ParseConditionalExpression() {
   int pos = peek_position();
   ExpressionT expression = ParseLogicalExpression();
   return peek() == Token::CONDITIONAL
-             ? ParseConditionalContinuation(expression, pos)
+             ? (Impl::IsPreParser()
+                    ? ParseConditionalContinuation(expression, pos)
+                    : ParseConditionalChainExpression(expression, pos))
              : expression;
 }
 
@@ -3203,6 +3207,76 @@ ParserBase<Impl>::ParseCoalesceExpression(ExpressionT expression) {
     }
   }
   return expression;
+}
+
+template <typename Impl>
+typename ParserBase<Impl>::ExpressionT
+ParserBase<Impl>::ParseConditionalChainExpression(ExpressionT first_condition,
+                                                  int pos) {
+  // ConditionalChainExpression ::
+  // ConditionalExpression_1 ? AssignmentExpression_1 :
+  // ConditionalExpression_2 ? AssignmentExpression_2 :
+  // ConditionalExpression_3 ? AssignmentExpression_3 :
+  // ...
+  // ConditionalExpression_n ? AssignmentExpression_n
+
+  SourceRange first_then_range;
+  ExpressionT first_then_expression;
+  {
+    SourceRangeScope range_scope(scanner(), &first_then_range);
+    Consume(Token::CONDITIONAL);
+    // In parsing the first assignment expression in conditional
+    // expressions we always accept the 'in' keyword; see ECMA-262,
+    // section 11.12, page 58.
+    AcceptINScope scope(this, true);
+    first_then_expression = ParseAssignmentExpression();
+  }
+
+  ExpressionT expr = impl()->NullExpression();
+  ExpressionT condition = first_condition;
+  ExpressionT then_expression = first_then_expression;
+  ExpressionT else_expression = impl()->NullExpression();
+  SourceRange then_range = first_then_range;
+  SourceRange else_range;
+
+  impl()->CollapseConditionalChain(&expr, condition, then_expression,
+                                   else_expression, pos, then_range,
+                                   else_range);
+  do {
+    int else_pos = peek_position();
+    SourceRange condition_range = SourceRange();
+    {
+      SourceRangeScope condition_range_scope(scanner(), &condition_range);
+      Consume(Token::COLON);
+      condition = ParseLogicalExpression();
+    }
+
+    if (!impl()->IsNull(condition) && peek() == Token::CONDITIONAL) {
+      int then_pos = peek_position();
+      then_range = SourceRange();
+      {
+        SourceRangeScope range_scope(scanner(), &then_range);
+        Consume(Token::CONDITIONAL);
+        // In parsing the first assignment expression in conditional
+        // expressions we always accept the 'in' keyword; see ECMA-262,
+        // section 11.12, page 58.
+        AcceptINScope scope(this, true);
+        then_expression = ParseAssignmentExpression();
+      }
+      impl()->CollapseConditionalChain(&expr, condition, then_expression,
+                                       else_expression, then_pos, then_range,
+                                       else_range);
+    } else {
+      then_expression = impl()->NullExpression();
+      else_expression = condition;
+      else_range = condition_range;
+      impl()->CollapseConditionalChain(&expr, condition, then_expression,
+                                       else_expression, else_pos, then_range,
+                                       else_range);
+      break;
+    }
+  } while (true);
+  return expr;
 }
 
 template <typename Impl>
