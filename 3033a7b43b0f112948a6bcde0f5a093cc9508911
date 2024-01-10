@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bd51f0_927bd24f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-10T11:17:35Z",
+      "side": 1,
+      "message": "@Jakob FYI here I remove three old feature flags; feel free to do the same with the WasmGC flags, and then I\u0027ll follow up with removing multi-memory (probably after the next branch).",
+      "revId": "3033a7b43b0f112948a6bcde0f5a093cc9508911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
