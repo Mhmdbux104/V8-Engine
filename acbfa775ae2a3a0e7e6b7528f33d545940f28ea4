@@ -16,6 +16,29 @@
       "message": "Awesome, this sounds like removing one of the most painful parts of our decoding handling.\nDid we see any code size regressions in Liftoff? (I guess, Turboshaft doesn\u0027t really need optimal handling of reachability as it can take care of it quite well.)",
       "revId": "acbfa775ae2a3a0e7e6b7528f33d545940f28ea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c50be9_c48afd94",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-10T13:49:16Z",
+      "side": 1,
+      "message": "`c` should be considered unusable after `PopControl` (this is a use-after-free, `c`\u0027s destructor has already run). Please cache the value of `c-\u003emight_throw` before popping the control stack. (Moving this update earlier as line 3526 does it is probably not an option here, right?)",
+      "range": {
+        "startLine": 3474,
+        "startChar": 12,
+        "endLine": 3474,
+        "endChar": 13
+      },
+      "revId": "acbfa775ae2a3a0e7e6b7528f33d545940f28ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
