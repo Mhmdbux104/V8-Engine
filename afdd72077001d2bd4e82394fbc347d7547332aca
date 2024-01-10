@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f484a8_0e25df38",
+        "filename": "test/test262/tools/v8_importer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-01-10T16:17:02Z",
+      "side": 1,
+      "message": "dedent does not come free",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 11
+      },
+      "revId": "afdd72077001d2bd4e82394fbc347d7547332aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
