@@ -97,6 +97,30 @@
       },
       "revId": "d86d1264d8195cd53531cc2cdba72370cb65188f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29529dc_c15d208e",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-10T14:49:10Z",
+      "side": 1,
+      "message": "As discussed offline: This works because objects never end in padding.",
+      "parentUuid": "1856774c_6aeb48d0",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 45
+      },
+      "revId": "d86d1264d8195cd53531cc2cdba72370cb65188f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
