@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d8d92c2_2ec0e324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-10T00:03:05Z",
+      "side": 1,
+      "message": "PTAL. With cruel irony, I forgot about the optimization I wrote myself.",
+      "revId": "c1801a12478fec3a498eb2c11579025561797ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
