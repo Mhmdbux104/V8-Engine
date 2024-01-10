@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1073bac7_04395f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T15:30:41Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL.",
+      "revId": "a09a144c23b7b8e171f6641f5ea619bf494fe6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46096add_5c19c1bb",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T15:30:41Z",
+      "side": 1,
+      "message": "This will do the table lookup again and check the map. I guess, our mental model is that the lazy initialization isn\u0027t performance critical. This unnecessary work is also done in the builtin above, so this CL doesn\u0027t make the slow path slower (but it also doesn\u0027t improve it).",
+      "range": {
+        "startLine": 301,
+        "startChar": 7,
+        "endLine": 303,
+        "endChar": 54
+      },
+      "revId": "a09a144c23b7b8e171f6641f5ea619bf494fe6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
