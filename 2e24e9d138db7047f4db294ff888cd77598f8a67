@@ -34,6 +34,24 @@
       "parentUuid": "03ac8923_5fd8402e",
       "revId": "2e24e9d138db7047f4db294ff888cd77598f8a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f75971_aec03f77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-10T13:32:07Z",
+      "side": 1,
+      "message": "Our general assumption is that Smi untagging is so cheap that avoiding it is usually not worth any extra complexity. Unless you have evidence to the contrary (there can always be particularly hot code paths where such general assumptions don\u0027t hold), I would prefer that we stick with the more readable code. The links you listed don\u0027t look to me to be likely candidates for particularly performance-sensitive code where every instruction matters, but that\u0027s just a guess, and measurement results could easily convince me otherwise. For the special case `smi.value() \u003d\u003d 0`, in cases where it matters, we already have the option to write `smi \u003d\u003d Smi::zero()`, which also avoids the untagging.",
+      "parentUuid": "3675d2f7_ff0ce66f",
+      "revId": "2e24e9d138db7047f4db294ff888cd77598f8a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
