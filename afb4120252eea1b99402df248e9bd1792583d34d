@@ -228,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4025c5_45b95e7a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T13:51:56Z",
+      "side": 1,
+      "message": "Oh, it should\u0027ve been \"on 32 bit platforms we always have a bounds check\".\nWith `--no-wasm-bounds-checks` we\u0027d still do the same, right, as we have the extra `if (bounds_checks \u003d\u003d wasm::kExplicitBoundsChecks)` inside?\nChanging the order now here and in Turboshaft converting the `if` into a `DCHECK`.",
+      "parentUuid": "8ae76289_11cfcf50",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a29dfce_09521e7f",
