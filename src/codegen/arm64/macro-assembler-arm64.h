@@ -2133,8 +2133,18 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   // register.
   void LoadElementsKindFromMap(Register result, Register map);
 
+  enum class ComparisonMode {
+    // The default compare mode will use a 32-bit comparison when pointer
+    // compression is enabled and the root is a tagged value.
+    kDefault,
+    // This mode can be used when the value to compare may not be located inside
+    // the main pointer compression cage.
+    kFullPointer,
+  };
+
   // Compare the object in a register to a value from the root list.
-  void CompareRoot(const Register& obj, RootIndex index);
+  void CompareRoot(const Register& obj, RootIndex index,
+                   ComparisonMode mode = ComparisonMode::kDefault);
   void CompareTaggedRoot(const Register& with, RootIndex index);
 
   // Compare the object in a register to a value and jump if they are equal.
