@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1189192_10516288",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-10T11:22:40Z",
+      "side": 1,
+      "message": "does this need one? If not, why not? If yes, could it move to GenerateBytecodeBodyWithoutImplicitFinalReturn?",
+      "range": {
+        "startLine": 1610,
+        "startChar": 4,
+        "endLine": 1610,
+        "endChar": 50
+      },
+      "revId": "80c1ae9e184fa7355a17c20c5e874e7b5a7c79bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
