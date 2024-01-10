@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045a04a0_0dc98c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-10T00:29:56Z",
+      "side": 1,
+      "message": "I think this looks coherent enough now to bring in some other OWNERs to look at parts I don\u0027t know well.\n\nDarius, PTAL at src/compiler/, especially the deopt code.\n\nCamillo, PTAL at the API-related stuff as OWNER.",
+      "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
