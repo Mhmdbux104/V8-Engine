@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e160f961_a3a1a35d",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T11:07:46Z",
+      "side": 1,
+      "message": "In the first change I missed that on 32 bit we can\u0027t do signed comparison here with word size. As indices are unsigned in wasm anyways (https://webassembly.github.io/reference-types/core/syntax/modules.html#syntax-tableidx) it anyways fits better to do unsigned comparison on 32 bits.",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 13
+      },
+      "revId": "5b8706a8aefeb90d242e25bbee34c330f1b5198a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
