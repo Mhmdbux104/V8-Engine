@@ -34,6 +34,24 @@
       "parentUuid": "f6c6abad_1d3be407",
       "revId": "bf358800a4b16fa4154eb9f9fa62d6d135eb5aea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc84347_dfcdd72f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-10T14:40:58Z",
+      "side": 0,
+      "message": "I mainly determined it was broken because it didn\u0027t catch the issue I\u0027ve described above, but did catch it after my changes. It seems that the comparison get\u0027s effectively turned into a `cmpq rXx, 0xffffffffffffffff; jb ...`. I think it\u0027s this case here: https://www.felixcloutier.com/x86/cmp \"Compare imm32 sign-extended to 64-bits with r/m64.\"",
+      "parentUuid": "37fd7ca0_6a77df47",
+      "revId": "bf358800a4b16fa4154eb9f9fa62d6d135eb5aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
