@@ -22,6 +22,30 @@
       },
       "revId": "80c1ae9e184fa7355a17c20c5e874e7b5a7c79bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d0707c_1f159f76",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-10T16:09:01Z",
+      "side": 1,
+      "message": "This does not need one. A `HoleCheckElisionScope` is needed per basic block if there\u0027s a possibility of conditional control flow around that basic block. In the derived ctor case, I made the entire body conditionally executed by being to conditionally jump out of it into the return value check epilogue. The bug is that without that scope, a hole check for the \u003cthis\u003e slot isn\u0027t cleared, so the epilogue may erroneously think that a hole check for \u003cthis\u003e isn\u0027t required.\n\nIn the non-derived ctor case, there are no jumps to an epilogue, only things like throw and return or a fallthrough, so no need for a `HoleCheckElisionScope` to clear the remembered hole checks.",
+      "parentUuid": "f1189192_10516288",
+      "range": {
+        "startLine": 1610,
+        "startChar": 4,
+        "endLine": 1610,
+        "endChar": 50
+      },
+      "revId": "80c1ae9e184fa7355a17c20c5e874e7b5a7c79bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
