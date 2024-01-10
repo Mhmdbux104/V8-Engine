@@ -246,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73dfba26_8b90f156",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-10T14:56:10Z",
+      "side": 1,
+      "message": "Ah, right, I missed the additional check for `kExplicitBoundsCheck`. But the new order is cleaner anyway IMO. Thanks for fixing this!",
+      "parentUuid": "2c4025c5_45b95e7a",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a29dfce_09521e7f",
