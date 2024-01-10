@@ -56,6 +56,30 @@
       },
       "revId": "2955254929f7e8cc0021c6bf0e709fa7cf2c10d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a5a2ef_19de559e",
+        "filename": "test/mjsunit/regress/wasm/regress-1514304.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-01-10T12:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed600b7_1e10784f",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "2955254929f7e8cc0021c6bf0e709fa7cf2c10d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
