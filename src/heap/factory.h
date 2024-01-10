@@ -49,6 +49,7 @@ class FreshlyAllocatedBigInt;
 class Isolate;
 class JSArrayBufferView;
 class JSDataView;
+class JSDisposableStack;
 class JSGeneratorObject;
 class JSMap;
 class JSMapIterator;
@@ -672,6 +673,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<JSWrappedFunction> NewJSWrappedFunction(
       Handle<NativeContext> creation_context, Handle<Object> target);
+
+  // Handle<JSDisposableStack> NewJSDisposableStack();
 
 #if V8_ENABLE_WEBASSEMBLY
   Handle<WasmTypeInfo> NewWasmTypeInfo(Address type_address,

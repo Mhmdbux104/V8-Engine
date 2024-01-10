@@ -3074,6 +3074,10 @@ Handle<JSGeneratorObject> Factory::NewJSGeneratorObject(
   return Handle<JSGeneratorObject>::cast(NewJSObjectFromMap(map));
 }
 
+// Handle<JSDisposableStack> Factory::NewJSDisposableStack() {
+//   // return isolate()->factory()->empty_js_disposable_stack();
+// }
+
 Handle<SourceTextModule> Factory::NewSourceTextModule(
     Handle<SharedFunctionInfo> sfi) {
   Handle<SourceTextModuleInfo> module_info(
