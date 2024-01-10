@@ -212,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ae76289_11cfcf50",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-10T12:57:07Z",
+      "side": 1,
+      "message": "What do you mean by \"we always have a platform\"?\nI think the only way to get `kNoBoundsChecks` is by passing `--no-wasm-bounds-checks`. In that case I would say we also shouldn\u0027t bounds check the upper word of a 64-bit index on 32-bit platforms. Hence my proposal to move this down after the `kNoBoundsChecks` check.\nI am aware that this was also \"wrong\" before this CL, but since you reorder things anyway, why not just fix this as well?",
+      "parentUuid": "e7c0daff_7c76638b",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a29dfce_09521e7f",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 7

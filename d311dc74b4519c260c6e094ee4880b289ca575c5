@@ -16,6 +16,23 @@
       "message": "Thanks for the thorough review!",
       "revId": "d311dc74b4519c260c6e094ee4880b289ca575c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39075bee_5146ccd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-10T12:57:07Z",
+      "side": 1,
+      "message": "Thanks, LGTM with still one comment. But I can also address that in a separate CL if you prefer.",
+      "revId": "d311dc74b4519c260c6e094ee4880b289ca575c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
