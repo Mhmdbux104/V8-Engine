@@ -52,6 +52,24 @@
       "parentUuid": "37fd7ca0_6a77df47",
       "revId": "bf358800a4b16fa4154eb9f9fa62d6d135eb5aea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0fd780_d8be38b0",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-10T14:50:37Z",
+      "side": 0,
+      "message": "Ahh, because the UINT32_MAX value is sign extended -- I understand. Still LGTM.",
+      "parentUuid": "6dc84347_dfcdd72f",
+      "revId": "bf358800a4b16fa4154eb9f9fa62d6d135eb5aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
