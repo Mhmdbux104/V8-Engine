@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab0eaaa_14583b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-10T14:20:46Z",
+      "side": 1,
+      "message": "Hey Leszek, WDYT of this CL? It\u0027s useful for example for https://chromium-review.googlesource.com/c/v8/v8/+/5126371 as we\u0027re returning Code objects from some runtime functions, then comparing them against the exception sentinel value. This DCHECK catches this error.\n\nSpecifically the problem of comparing against roots can be avoided by making sure that that part of the trusted cage cannot be allocated. However, the broader problem remains, so I think having such an assertion is useful in any case.",
+      "revId": "973f620300c313657e343566c171d8be02268c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

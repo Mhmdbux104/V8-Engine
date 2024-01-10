@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c6abad_1d3be407",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-10T14:20:46Z",
+      "side": 0,
+      "message": "I think this function was broken before: this value would get sign-extended to 0xffffffffffffffff so the comparison would always (well, almost always) succeed. I think the same happened on Arm64, so these functions were effectively Nops.",
+      "revId": "bf358800a4b16fa4154eb9f9fa62d6d135eb5aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
