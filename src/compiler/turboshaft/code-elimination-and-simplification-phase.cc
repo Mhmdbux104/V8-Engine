@@ -21,16 +21,18 @@ namespace v8::internal::compiler::turboshaft {
 void CodeEliminationAndSimplificationPhase::Run(Zone* temp_zone) {
   UnparkedScopeIfNeeded scope(PipelineData::Get().broker(), DEBUG_BOOL);
 
-  CopyingPhase<DeadCodeEliminationReducer, StackCheckReducer,
+  CopyingPhase < DeadCodeEliminationReducer, StackCheckReducer,
 #if V8_ENABLE_WEBASSEMBLY
-               WasmJSLoweringReducer,
+      WasmJSLoweringReducer,
 #endif
-               BranchConditionDuplicationReducer
+
 #if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_RISCV64 || \
     V8_TARGET_ARCH_LOONG64 || V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_ARM
-               ,
-               LoadStoreSimplificationReducer, ValueNumberingReducer
+      LoadStoreSimplificationReducer, BranchConditionDuplicationReducer, ValueNumberingReducer
+#else
+   BranchConditionDuplicationReducer
 #endif
+
                >::Run(temp_zone);
 }
 

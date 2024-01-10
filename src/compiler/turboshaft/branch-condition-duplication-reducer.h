@@ -97,6 +97,40 @@ class BranchConditionDuplicationReducer : public Next {
                      select.implem);
   }
 
+//#if V8_TARGET_ARCH_ARM64
+  OpIndex REDUCE(Load)(OpIndex base, OptionalOpIndex index, LoadOp::Kind kind,
+                       MemoryRepresentation loaded_rep,
+                       RegisterRepresentation result_rep, int32_t offset,
+                       uint8_t element_size_log2) {
+    if (offset == 0 && element_size_log2 == 0 && index.valid()) {
+      return Next::ReduceLoad(
+          base, MaybeDuplicatedOutputGraphShift(index.value()), kind,
+          loaded_rep, result_rep, offset, element_size_log2);
+    }
+    return Next::ReduceLoad(base, index, kind, loaded_rep, result_rep, offset,
+                            element_size_log2);
+  }
+
+  OpIndex REDUCE(Store)(OpIndex base, OptionalOpIndex index, OpIndex value,
+                        StoreOp::Kind kind, MemoryRepresentation stored_rep,
+                        WriteBarrierKind write_barrier, int32_t offset,
+                        uint8_t element_size_log2,
+                        bool maybe_initializing_or_transitioning,
+                        IndirectPointerTag maybe_indirect_pointer_tag) {
+    if (offset == 0 && element_size_log2 == 0 && index.valid()) {
+      return Next::ReduceStore(
+          base,
+          MaybeDuplicatedOutputGraphShift(index.value()),
+          value, kind, stored_rep, write_barrier, offset, element_size_log2,
+          maybe_initializing_or_transitioning, maybe_indirect_pointer_tag);
+    }
+    return Next::ReduceStore(base, index, value, kind, stored_rep,
+                             write_barrier, offset, element_size_log2,
+                             maybe_initializing_or_transitioning,
+                             maybe_indirect_pointer_tag);
+  }
+//#endif
+
  private:
   bool MaybeDuplicateCond(const Operation& cond, OpIndex input_idx,
                           OpIndex* new_cond) {
@@ -181,6 +215,21 @@ class BranchConditionDuplicationReducer : public Next {
     DisableValueNumbering disable_gvn(this);
     return __ Shift(__ MapToNewGraph(shift.left()),
                     __ MapToNewGraph(shift.right()), shift.kind, shift.rep);
+  }
+
+  OpIndex MaybeDuplicatedOutputGraphShift(OpIndex index) {
+    OpIndex shifted;
+    int shifted_by;
+    ShiftOp::Kind shift_kind;
+    WordRepresentation shift_rep;
+    if (__ matcher().MatchConstantShift(index, &shifted, &shift_kind,
+                                        &shift_rep, &shifted_by) &&
+        !__ matcher().Get(index).saturated_use_count.IsZero()) {
+      DisableValueNumbering disable_gvn(this);
+      return __ Shift(shifted, __ Word32Constant(shifted_by), shift_kind,
+                      shift_rep);
+    }
+    return index;
   }
 };
 
