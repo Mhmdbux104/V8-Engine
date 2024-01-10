@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbdafd2_0f8f3a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-10T11:25:26Z",
+      "side": 1,
+      "message": "the bug is that accumulators are normally not expected to survive across jumps?",
+      "revId": "cf65dd9fe9674fc1754b170d2369b451bf40944c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
