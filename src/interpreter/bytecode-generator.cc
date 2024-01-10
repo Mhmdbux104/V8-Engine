@@ -3291,6 +3291,60 @@ void BytecodeGenerator::VisitNativeFunctionLiteral(
   native_function_literals_.push_back(std::make_pair(expr, entry));
 }
 
+void BytecodeGenerator::VisitConditionalChain(ConditionalChain* expr) {
+  ConditionalChainControlFlowBuilder conditional_builder(
+      builder(), block_coverage_builder_, expr, expr->subsequent_length());
+
+  HoleCheckElisionMergeScope merge_elider(this);
+  {
+    TestResultScope test_result(this, conditional_builder.first_then_labels(),
+                                conditional_builder.first_else_labels(),
+                                TestFallthrough::kThen);
+    VisitForTest(
+        expr->first_condition(), conditional_builder.first_then_labels(),
+        conditional_builder.first_else_labels(), TestFallthrough::kThen);
+
+    {
+      HoleCheckElisionMergeScope::Branch branch(merge_elider);
+      conditional_builder.FirstThen();
+      VisitForAccumulatorValue(expr->first_then_expression());
+      conditional_builder.JumpToEnd();
+    }
+
+    {
+      HoleCheckElisionMergeScope::Branch branch(merge_elider);
+      conditional_builder.FirstElse();
+    }
+
+    HoleCheckElisionScope elider(this);
+    for (size_t i = 0; i < expr->subsequent_length(); ++i) {
+      TestResultScope test_result(this,
+                                  conditional_builder.subsequent_then_labels(i),
+                                  conditional_builder.subsequent_else_labels(i),
+                                  TestFallthrough::kThen);
+      VisitForTest(expr->subsequent_condition(i),
+                   conditional_builder.subsequent_then_labels(i),
+                   conditional_builder.subsequent_else_labels(i),
+                   TestFallthrough::kThen);
+
+      {
+        HoleCheckElisionMergeScope::Branch branch(merge_elider);
+        conditional_builder.SubsequentThen(i);
+        VisitForAccumulatorValue(expr->subsequent_then_expression(i));
+        conditional_builder.JumpToEnd();
+      }
+
+      {
+        HoleCheckElisionMergeScope::Branch branch(merge_elider);
+        conditional_builder.SubsequentElse(i);
+      }
+    }
+
+    VisitForAccumulatorValue(expr->else_expression());
+  }
+  merge_elider.Merge();
+}
+
 void BytecodeGenerator::VisitConditional(Conditional* expr) {
   ConditionalControlFlowBuilder conditional_builder(
       builder(), block_coverage_builder_, expr);
