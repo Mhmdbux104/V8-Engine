@@ -1725,6 +1725,26 @@ void BytecodeGraphBuilder::VisitStaCurrentContextSlot() {
   NewNode(op, value);
 }
 
+void BytecodeGraphBuilder::VisitStaScriptContextSlot() {
+  PrepareEagerCheckpoint();
+  const Operator* op = javascript()->StoreScriptContext(
+      bytecode_iterator().GetUnsignedImmediateOperand(2),
+      bytecode_iterator().GetIndexOperand(1));
+  Node* value = environment()->LookupAccumulator();
+  Node* node = NewNode(op, value);
+  Node* context =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  NodeProperties::ReplaceContextInput(node, context);
+}
+
+void BytecodeGraphBuilder::VisitStaCurrentScriptContextSlot() {
+  PrepareEagerCheckpoint();
+  const Operator* op = javascript()->StoreScriptContext(
+      0, bytecode_iterator().GetIndexOperand(0));
+  Node* value = environment()->LookupAccumulator();
+  NewNode(op, value);
+}
+
 void BytecodeGraphBuilder::BuildLdaLookupSlot(TypeofMode typeof_mode) {
   PrepareEagerCheckpoint();
   Node* name =
