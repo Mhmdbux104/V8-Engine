@@ -39,6 +39,23 @@
       },
       "revId": "a09a144c23b7b8e171f6641f5ea619bf494fe6fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffeab5d0_ecb48723",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T15:35:49Z",
+      "side": 1,
+      "message": "Tables can grow, so neither the size nor the entries can be immutable, right? So the slow-path call will probably invalidate all loads and load elimination itself won\u0027t provide magic speedups for it.\n`__ DeoptIf` would help? 😭",
+      "revId": "a09a144c23b7b8e171f6641f5ea619bf494fe6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
