@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "794b48a8_5f12e2bb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3624,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "024e9588_067be1cb",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d4170c1_c7d5fd57",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-01-09T17:53:39Z",
       "side": 1,
       "message": "Is this `static_cast` needed? Since `AlignmentCheck`\u0027s underlying type is `bool` I would have thought that it implicitly converts.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "812fc9eb_58b054ed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3662,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "Yes, it\u0027s needed because `enum class`es are not implicitly converted to their underlying type, only `enum`s. But the visibility of enum (non-class) values is terrible, so that isn\u0027t the better option.",
+      "parentUuid": "5d4170c1_c7d5fd57",
       "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "836ad896_bf994ab8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3664,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "Done, not sure if it does much to reuse, the matcher really just follows typeguards and then checks if the opcode is int64constant.",
+      "parentUuid": "d86330c5_86ec8d80",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962d481f_1ce35165",
@@ -99,6 +153,24 @@
       "writtenOn": "2024-01-09T17:53:39Z",
       "side": 1,
       "message": "There was an early return here before (which was the whole point of handling constant indexes explicitly). In the new code, it should be an \"else\" I guess.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8635cb83_1aaf8010",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3672,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "962d481f_1ce35165",
       "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c0daff_7c76638b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "This is exactly the same order as it was done before.\non 32 bit we always have a platform, so this is mutually exclusive with `kNoBoundsChecks` and as far as I understand it that is what is asserted in 3689.",
+      "parentUuid": "47537fcd_0bae06f1",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a29dfce_09521e7f",
@@ -133,6 +223,24 @@
       "writtenOn": "2024-01-09T17:53:39Z",
       "side": 1,
       "message": "nit: This line should be enclosed in curly braces.",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d915ad_1768b189",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3700,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a29dfce_09521e7f",
       "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb934b0_31bc857c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "I just did it consistently with `wasm-compiler-definitions.h`. I don\u0027t think there are any guide lines about it.\nI switched it now to enum here, so that the liftoff implementation is consistent with itself.",
+      "parentUuid": "c7170d58_9ad9c790",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36f6258_fbd6c267",
@@ -167,6 +293,24 @@
       "writtenOn": "2024-01-09T17:53:39Z",
       "side": 1,
       "message": "Another unneeded static_cast?",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe59974_70a1bdf9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "Now unneeded as switched to `enum` above. Done.",
+      "parentUuid": "d36f6258_fbd6c267",
       "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +332,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4808746a_597f5dab",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5374,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc9bcd05_1e203387",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db2d501_567e852c",
@@ -205,6 +367,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762c81f2_652475f9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5406,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "Still needed here due to `enum class`.",
+      "parentUuid": "4db2d501_567e852c",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c1ac585_ba5383a5",
@@ -218,6 +398,24 @@
       "writtenOn": "2024-01-09T17:53:39Z",
       "side": 1,
       "message": "Nice tests!\n(and interesting that we didn\u0027t cover this before...)",
+      "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fb00b6_8a6fab09",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-10T09:47:35Z",
+      "side": 1,
+      "message": "😊",
+      "parentUuid": "3c1ac585_ba5383a5",
       "revId": "afb4120252eea1b99402df248e9bd1792583d34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
