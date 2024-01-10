@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65e0badb_161262fa",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3794,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-10T18:16:23Z",
+      "side": 1,
+      "message": "Yes, there are a bunch of these needed. I am waiting to get the proto in so that the compile errors point me to where these are needed 😊",
+      "parentUuid": "1ca3a8d8_a60550f3",
+      "range": {
+        "startLine": 3794,
+        "startChar": 0,
+        "endLine": 3794,
+        "endChar": 42
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "734b9c00_9ec0d140",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 6
@@ -111,6 +135,30 @@
       "writtenOn": "2024-01-10T11:07:39Z",
       "side": 1,
       "message": "All newly added files; we use the the short header:\n\n```\n// Copyright 2024 the V8 project authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 71
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84de5e1f_9141c28c",
+        "filename": "src/tracing/code-data-source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-10T18:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06195521_b168fcf6",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -158,6 +206,30 @@
       "side": 1,
       "message": "Yeah about that, I was also considering whether we should do the UTF8 conversion offline. But then I saw that the scripts can span multiple chunks encoded differently.... so we would need something like\n\nmessage ChunkedData {\n  enum Encoding {\n    UTF8,\n    UTF16\n  }\n  message Chunk {\n    bytes data;\n    Encoding encoding;\n  }\n  repeated Chunk chunks;\n}\n\nWould this make sense?",
       "parentUuid": "8b7ad122_87aa1823",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad61334c_22969b25",
+        "filename": "src/tracing/code-data-source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-10T18:16:23Z",
+      "side": 1,
+      "message": "AS discussed offline, encodings can not be mixed, so we can store a flat view of the cord. But we need to specify the encoding.",
+      "parentUuid": "414513e0_19d2efce",
       "range": {
         "startLine": 68,
         "startChar": 13,
