@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65e917c_b5099ca6",
+        "filename": "test/test262/tools/mocks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-10T15:06:10Z",
+      "side": 1,
+      "message": "2024 - also in other new files.",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "0fec95fbc397b4ca0c3574d4a6c5b3df10c1ee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7292a235_34a4b933",
+        "filename": "test/test262/tools/v8_importer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-10T15:06:10Z",
+      "side": 1,
+      "message": "nit: sort ;)",
+      "range": {
+        "startLine": 6,
+        "startChar": 7,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "0fec95fbc397b4ca0c3574d4a6c5b3df10c1ee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a800b972_3df56032",
+        "filename": "test/test262/tools/v8_importer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-10T15:06:10Z",
+      "side": 1,
+      "message": "nit: no need for double empty lines within methods.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "0fec95fbc397b4ca0c3574d4a6c5b3df10c1ee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7365665e_db183da8",
+        "filename": "test/test262/tools/v8_importer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-10T15:06:10Z",
+      "side": 1,
+      "message": "nit: for readability maybe experiment with:\n\n    \n    textwrap.dedent(\"\"\"\n        Bla\n        Bla\"\"\").strip()",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "0fec95fbc397b4ca0c3574d4a6c5b3df10c1ee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd79bba7_9fb0933e",
+        "filename": "test/test262/tools/v8_importer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-10T15:06:10Z",
+      "side": 1,
+      "message": "nit: I wonder if you could make more use of mock.patch in some places to improve the tests?",
+      "range": {
+        "startLine": 99,
+        "startChar": 19,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "0fec95fbc397b4ca0c3574d4a6c5b3df10c1ee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a940eda6_1f01e5fa",
+        "filename": "test/test262/tools/v8_importer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-10T15:06:10Z",
+      "side": 1,
+      "message": "Not sure what a and b means here. Is it arbitrary? Might deserve a comment.",
+      "range": {
+        "startLine": 102,
+        "startChar": 46,
+        "endLine": 102,
+        "endChar": 54
+      },
+      "revId": "0fec95fbc397b4ca0c3574d4a6c5b3df10c1ee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b67183_df573e8a",
+        "filename": "test/test262/tools/v8_importer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-10T15:06:10Z",
+      "side": 1,
+      "message": "nit: 80 char where possible.",
+      "revId": "0fec95fbc397b4ca0c3574d4a6c5b3df10c1ee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0234748e_7c457698",
+        "filename": "test/test262/tools/v8_importer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-10T15:06:10Z",
+      "side": 1,
+      "message": "nit: This would be more readable with a multi-line string that you then just shop with splitlines() for comparison.",
+      "range": {
+        "startLine": 128,
+        "startChar": 13,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "0fec95fbc397b4ca0c3574d4a6c5b3df10c1ee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c463ee_627e69f9",
+        "filename": "test/test262/tools/v8_importer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-10T15:06:10Z",
+      "side": 1,
+      "message": "nit: random",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "0fec95fbc397b4ca0c3574d4a6c5b3df10c1ee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607976ee_f031bb0f",
+        "filename": "test/test262/tools/v8_importer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-10T15:06:10Z",
+      "side": 1,
+      "message": "nit: Do these not get an indent? The lines usually have a 2-space indent.",
+      "range": {
+        "startLine": 136,
+        "startChar": 12,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "0fec95fbc397b4ca0c3574d4a6c5b3df10c1ee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
