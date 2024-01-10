@@ -16,6 +16,52 @@
       "message": "I think this looks coherent enough now to bring in some other OWNERs to look at parts I don\u0027t know well.\n\nDarius, PTAL at src/compiler/, especially the deopt code.\n\nCamillo, PTAL at the API-related stuff as OWNER.",
       "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f47b9e_383f273a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-10T09:05:59Z",
+      "side": 1,
+      "message": "This means that you allow Polymorphic Float16 loads/stores to go through, but not monomorphic ones. Polymorphic Float16 will then reach an UNIMPLEMENTED in SimplifiedLowering.\nIf you want to keep this deopt, you should probably deopt if any access_info is Float16.",
+      "range": {
+        "startLine": 2048,
+        "startChar": 0,
+        "endLine": 2052,
+        "endChar": 3
+      },
+      "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95bbc9a_40db34a2",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-10T09:05:59Z",
+      "side": 1,
+      "message": "Deopting unconditionally for FP16 store/loads will cause deopt loops. It\u0027s fine to do this temporarily so that you don\u0027t have to add Float16 support throughout the compiler, but we cannot ship like that. In that case, please add a TODO so that we don\u0027t forget to change this before shipping.",
+      "range": {
+        "startLine": 2088,
+        "startChar": 2,
+        "endLine": 2088,
+        "endChar": 41
+      },
+      "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

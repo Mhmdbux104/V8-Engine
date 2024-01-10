@@ -487,6 +487,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "550c7abb_f21cb4c5",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-10T09:05:59Z",
+      "side": 1,
+      "message": "This is used in MachineLoweringReducer/EffectControlLinearization when lowering LoadTypedElement/LoadDataViewElement. You\u0027re currently getting away with the UNIMPLEMENTED here because you don\u0027t generate such nodes for FP16 array loads/stores (because you instead insert a deopt in the graph builder). Also, there is an UNIMPLEMENTED for Float16 in SimplifiedLowering that will be triggered before this UNIMPLEMENTED.",
+      "parentUuid": "0516a10b_d2b6df17",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f5b3a20_933cb4c7",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 38
