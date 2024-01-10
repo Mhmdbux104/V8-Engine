@@ -50,6 +50,29 @@
       "message": "Nico, PTAL compiler and torque.",
       "revId": "d86d1264d8195cd53531cc2cdba72370cb65188f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2721cb_e3cd07a3",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-10T13:22:53Z",
+      "side": 1,
+      "message": "A general question here: This means that the memory layout will be different from the previous implementation (with say `char_[]`), right? There might be some padding between the object and the flexible array member area?",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 45
+      },
+      "revId": "d86d1264d8195cd53531cc2cdba72370cb65188f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
