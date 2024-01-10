@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e708b6d_cf75e717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-10T13:59:08Z",
+      "side": 1,
+      "message": "ptal\n\nFYI patch set 55 has passing try jobs with the flag on. Optimistically sending this before try jobs finish, because I got to run now :)",
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
