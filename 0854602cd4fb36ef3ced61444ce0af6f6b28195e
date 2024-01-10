@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371bcaf8_e7a74f49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-10T15:59:32Z",
+      "side": 1,
+      "message": "PTAL - this ports an optimization we have for non-atomic memory accesses to the atomic ones.",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
