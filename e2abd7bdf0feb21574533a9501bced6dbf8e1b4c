@@ -33,6 +33,23 @@
       "message": "lgtm (please wait for Jakob)",
       "revId": "e2abd7bdf0feb21574533a9501bced6dbf8e1b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b2b724_28c211f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-10T14:06:27Z",
+      "side": 1,
+      "message": "While I\u0027m not quite convinced by the motivation (what\u0027s wrong with adding use counters only for features we explicitly want to use-count for some reason?), I\u0027m also not opposed. LGTM.",
+      "revId": "e2abd7bdf0feb21574533a9501bced6dbf8e1b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
