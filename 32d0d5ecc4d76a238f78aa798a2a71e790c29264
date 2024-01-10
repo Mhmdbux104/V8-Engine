@@ -16,6 +16,23 @@
       "message": "@jkummerow@chromium.org: PTAL. This came up at the \"what if we replaced `call_indirect` with `table.get` plus `call_ref` in dart until `call_indirect` inlining is supported\" discussion.\nSo I\u0027d like to repeat this for `WasmTableGetFuncRef` as it could be potentially interesting for performance. Unfortunately, we need to emit a slow runtime call there, so that will be a few extra lines to support it.",
       "revId": "32d0d5ecc4d76a238f78aa798a2a71e790c29264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "385b5fa0_ae0f4052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-10T13:54:57Z",
+      "side": 1,
+      "message": "LGTM, nice!",
+      "revId": "32d0d5ecc4d76a238f78aa798a2a71e790c29264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
