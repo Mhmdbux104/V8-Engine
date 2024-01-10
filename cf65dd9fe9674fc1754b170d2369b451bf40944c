@@ -16,6 +16,24 @@
       "message": "the bug is that accumulators are normally not expected to survive across jumps?",
       "revId": "cf65dd9fe9674fc1754b170d2369b451bf40944c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f4c3d8_51c0646f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-10T16:25:30Z",
+      "side": 1,
+      "message": "Specifically I think it\u0027s accumulators are expected to be killed on forward edges _out of a loop_: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/bytecode-analysis.cc;l\u003d1012-1040;drc\u003d4010821cc3a66504447f6e67929a22f9f23363f2",
+      "parentUuid": "5cbdafd2_0f8f3a65",
+      "revId": "cf65dd9fe9674fc1754b170d2369b451bf40944c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
