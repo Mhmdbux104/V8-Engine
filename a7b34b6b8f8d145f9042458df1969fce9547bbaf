@@ -33,6 +33,24 @@
       "message": "This check should be enough. We also do the same for `WasmRefFunc` so it also improves consistency.\nFollow-up question: Each of the `LoadFixedArrayElement` calls below seem to perform a bounds check.\n1) Do we think that the optimizer for CSA is good enough to eliminate them? Do `extern macro` CSA nodes get optimized together with the builtin?\n2) If not, do we think it could be worthwhile to expose the `UnsafeLoadFixedArrayElement` we have in CSA to torque and call it here instead?\n\nI guess bounds checks are super cheap compared to dependent loads, so probably it wouldn\u0027t do much.",
       "revId": "a7b34b6b8f8d145f9042458df1969fce9547bbaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcd62e1_9c661917",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-10T19:49:16Z",
+      "side": 1,
+      "message": "Re 1, recall how the pipeline works. `extern macro Foo` in Torque only means that we\u0027re telling the Torque compiler \"`CSA::Foo` exists, trust me\" (i.e. it\u0027s essentially a forward declaration). The Torque compiler generates CSA subclasses with methods, where such `Foo()` calls are just calls to existing other (inherited) methods. We call them \"macro\" in Torque because as far as generated builtins go, they\u0027re closer to C++ macros in the sense that while they\u0027re calls in the source we write they don\u0027t _emit_ calls in generated code, they emit inlined code. We build one graph per builtin, and run that through the optimizer pipeline. I assume that our pipeline currently isn\u0027t smart enough to eliminate these FixedArray bounds checks after manual comparisons, but that might change soon, when we get around to (1) implementing Bounds Check Elimination in TS and (2) porting the builtins pipeline to TS.\n\nRe 2, Torque\u0027s general philosophy is to prefer safety over shaving off every last instruction, and we tend to only deviate from that approach when there is clear benefit in very specific cases. So if your gut feeling is that it might be worth it, feel free to experiment with `UnsafeLoadFixedArrayElement`, and if you can demonstrate tangible performance gains, I\u0027m sure you would then find a reviewer who LGTMs the CL. Then again, let\u0027s maybe work on the aforementioned TS/BCE plan first, which hopefully will achieve the same benefits in a more robust fashion 😊",
+      "parentUuid": "ef647c34_5cc5d1c3",
+      "revId": "a7b34b6b8f8d145f9042458df1969fce9547bbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
