@@ -863,6 +863,27 @@ void Context::ContextVerify(Isolate* isolate) {
   for (int i = 0; i < length(); i++) {
     VerifyObjectField(isolate, OffsetOfElementAt(i));
   }
+  if (IsScriptContext()) {
+    Tagged<Object> side_data = get(CONST_TRACKING_LET_SIDE_DATA_INDEX);
+    CHECK(IsFixedArray(side_data));
+    Tagged<FixedArray> side_data_array = FixedArray::cast(side_data);
+    if (v8_flags.const_tracking_let) {
+      CHECK_EQ(length() - MIN_CONTEXT_EXTENDED_SLOTS,
+               side_data_array->length());
+      for (int i = 0; i < side_data_array->length(); i++) {
+        Tagged<Object> element = side_data_array->get(i);
+        if (IsSmi(element)) {
+          int value = Smi::ToInt(element);
+          CHECK(value == ConstTrackingLetCell::kConstMarkerSmi ||
+                value == ConstTrackingLetCell::kNonConstMarkerSmi);
+        } else {
+          CHECK(IsUndefined(element) || IsConstTrackingLetCell(element));
+        }
+      }
+    } else {
+      CHECK_EQ(0, side_data_array->length());
+    }
+  }
 }
 
 void NativeContext::NativeContextVerify(Isolate* isolate) {
@@ -1318,6 +1339,10 @@ void PropertyCell::PropertyCellVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::PropertyCellVerify(*this, isolate);
   CHECK(IsUniqueName(name()));
   CheckDataIsCompatible(property_details(), value());
+}
+
+void ConstTrackingLetCell::ConstTrackingLetCellVerify(Isolate* isolate) {
+  TorqueGeneratedClassVerifiers::ConstTrackingLetCellVerify(*this, isolate);
 }
 
 void TrustedObject::TrustedObjectVerify(Isolate* isolate) {
