@@ -39,6 +39,30 @@
       },
       "revId": "79f92e1970b2cd1fa264d3036d6013666f547119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be12e2ad_8fb87a15",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-11T12:56:01Z",
+      "side": 1,
+      "message": "Right, I just implemented the `TaggedToHeapObject(...) otherwise ReturnEntry` and didn\u0027t think about this case carefully enough. We can only have smis in tables for `ref.i31` but not for funcrefs.\nRemoved.",
+      "parentUuid": "08b1db78_286c976d",
+      "range": {
+        "startLine": 2726,
+        "startChar": 6,
+        "endLine": 2726,
+        "endChar": 43
+      },
+      "revId": "79f92e1970b2cd1fa264d3036d6013666f547119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
