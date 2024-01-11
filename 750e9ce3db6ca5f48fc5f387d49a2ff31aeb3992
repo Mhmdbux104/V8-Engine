@@ -33,6 +33,23 @@
       "message": "+dinfuehr@ as a 2nd GC reviewer",
       "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cd2633_94762fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-01-11T14:15:40Z",
+      "side": 1,
+      "message": "Just to set expectations here, this code does not compile yet, so I completely understand if people prefer to wait until reviewing!",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
