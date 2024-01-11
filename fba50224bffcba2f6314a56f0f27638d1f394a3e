@@ -334,6 +334,30 @@
       },
       "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e552228a_03577ea9",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-01-11T16:59:20Z",
+      "side": 1,
+      "message": "fyi https://crrev.com/c/5189469 tests are failing even with the added byte reverse (as expected).",
+      "parentUuid": "92bb9d2e_6b31ef8e",
+      "range": {
+        "startLine": 886,
+        "startChar": 4,
+        "endLine": 886,
+        "endChar": 22
+      },
+      "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
