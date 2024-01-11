@@ -233,24 +233,30 @@ class KeyedLoadIC : public LoadIC {
   V8_WARN_UNUSED_RESULT MaybeHandle<Object> RuntimeLoad(Handle<Object> object,
                                                         Handle<Object> key);
 
+  V8_WARN_UNUSED_RESULT MaybeHandle<Object> LoadName(Handle<Object> object,
+                                                     Handle<Object> key,
+                                                     Handle<Name> name);
+
   // receiver is HeapObject because it could be a String or a JSObject
   void UpdateLoadElement(Handle<HeapObject> receiver,
-                         KeyedAccessLoadMode load_mode);
+                         KeyedAccessLoadMode load_mode, bool loaded_a_hole);
 
  private:
   friend class IC;
 
   Handle<Object> LoadElementHandler(Handle<Map> receiver_map,
-                                    KeyedAccessLoadMode load_mode);
+                                    KeyedAccessLoadMode load_mode,
+                                    bool has_loaded_a_hole);
 
   void LoadElementPolymorphicHandlers(MapHandles* receiver_maps,
                                       MaybeObjectHandles* handlers,
-                                      KeyedAccessLoadMode load_mode);
+                                      KeyedAccessLoadMode load_mode,
+                                      bool has_loaded_a_hole);
 
-  // Returns true if the receiver_map has a kElement or kIndexedString
-  // handler in the nexus currently but didn't yet allow out of bounds
-  // accesses.
-  bool CanChangeToAllowOutOfBounds(Handle<Map> receiver_map);
+  // Returns true if the transition load mode and convert hole option
+  // is allowed.
+  bool AllowedLoadICChanges(Handle<Map> receiver_map,
+                            KeyedAccessLoadMode load_mode, bool* convert_hole);
 };
 
 class StoreIC : public IC {
