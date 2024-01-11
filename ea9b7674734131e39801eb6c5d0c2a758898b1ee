@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6eb1e1_6dc3a2a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-11T07:59:47Z",
+      "side": 1,
+      "message": "PTAL again.\n\nThe two failing bots are those that blocked the roll the previous time.\nThey seem to be flaky for unrelated reasons.",
+      "revId": "ea9b7674734131e39801eb6c5d0c2a758898b1ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

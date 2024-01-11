@@ -50,6 +50,24 @@
       "message": "Do we win something by having this class/field here or could we use HandleScopeData::level for this purpose. That counter is already incremented/decremented in HandleScope ctors/dtors and it feels like `last_handle_scope_level_` would always contain the same value.",
       "revId": "e54d4e5a4aaa6e185cb576106b53ae3fb2e70452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7cc6bd_bee36fed",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-11T07:59:47Z",
+      "side": 1,
+      "message": "You are right. I removed it entirely and the CL is much simplify.\nThanks, Dominik!",
+      "parentUuid": "8434c27a_571c3473",
+      "revId": "e54d4e5a4aaa6e185cb576106b53ae3fb2e70452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
