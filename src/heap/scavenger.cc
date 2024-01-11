@@ -871,6 +871,10 @@ void Scavenger::Finalize() {
     heap()->ephemeron_remembered_set()->RecordEphemeronKeyWrites(
         it->first, std::move(it->second));
   }
+#ifdef V8_ENABLE_SANDBOX
+  heap()->isolate()->external_pointer_table()->SweepAndCompact(
+      heap()->young_external_pointer_space(), heap_->isolate()->counters());
+#endif
 }
 
 void Scavenger::Publish() {

@@ -115,9 +115,11 @@ void JSArrayBuffer::set_extension(ArrayBufferExtension* extension) {
     DCHECK_EQ(0, base::AsAtomic32::Relaxed_Load(extension_handle_location()));
 
     // We need Release semantics here, see above.
+    const ExternalPointerTag tag = kArrayBufferExtensionTag;
+    Address slot = reinterpret_cast<Address>(extension_handle_location);
     ExternalPointerHandle handle = table.AllocateAndInitializeEntry(
-        isolate->heap()->external_pointer_space(),
-        reinterpret_cast<Address>(extension), kArrayBufferExtensionTag);
+        isolate->GetExternalPointerTableSpaceFor(tag, slot),
+        reinterpret_cast<Address>(extension), tag);
     base::AsAtomic32::Release_Store(extension_handle_location(), handle);
   } else {
     // This special handling of nullptr is required as it is used to initialize

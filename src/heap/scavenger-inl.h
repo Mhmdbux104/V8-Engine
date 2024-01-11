@@ -487,6 +487,8 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
   V8_INLINE int VisitJSArrayBuffer(Tagged<Map> map,
                                    Tagged<JSArrayBuffer> object);
   V8_INLINE int VisitJSApiObject(Tagged<Map> map, Tagged<JSObject> object);
+  V8_INLINE void VisitExternalPointer(Tagged<HeapObject> host,
+                                      ExternalPointerSlot slot);
 
  private:
   template <typename TSlot>
@@ -544,6 +546,25 @@ int ScavengeVisitor::VisitJSArrayBuffer(Tagged<Map> map,
 int ScavengeVisitor::VisitJSApiObject(Tagged<Map> map,
                                       Tagged<JSObject> object) {
   return VisitJSObject(map, object);
+}
+
+void ScavengeVisitor::VisitExternalPointer(Tagged<HeapObject> host,
+                                           ExternalPointerSlot slot) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK(Heap::InYoungGeneration(host));
+  DCHECK_NE(slot.tag(), kExternalPointerNullTag);
+  // FIXME: Can we get shared EPT entries here?
+  DCHECK(!IsSharedExternalPointerType(slot.tag()));
+  ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
+  if (Heap::InYoungGeneration(heap_object)) {
+    external_pointer_table_->Mark(heap_->young_external_pointer_space(), handle,
+                                  slot.address());
+  } else {
+    external_pointer_table_->Evacuate(heap_->young_external_pointer_space(),
+                                      heap_->old_external_pointer_space(),
+                                      handle, slot.address());
+  }
+#endif  // V8_ENABLE_SANDBOX
 }
 
 int ScavengeVisitor::VisitEphemeronHashTable(Tagged<Map> map,
