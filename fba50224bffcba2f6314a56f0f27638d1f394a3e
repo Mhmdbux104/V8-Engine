@@ -238,6 +238,30 @@
       },
       "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa2ca36_59d71852",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-01-11T14:22:12Z",
+      "side": 1,
+      "message": "We don\u0027t have turboshaft implemented yet on s390 so i\u0027m guessing this is the only unit test that ran on this platform so far which uses `IsOpmask`.\n\nI added the above assert in the same line as my patch above and it passes.\n\nAbout reversing the mask and value altogether on BE, i\u0027m hoping that gcc can optimise `memcpy followed by ByteReverse` into a single load-reverse op which is present on s390, it would be nice to have the same value and mask as other platforms for debugging purposes, still looking into it.",
+      "parentUuid": "a5ce2169_88134812",
+      "range": {
+        "startLine": 886,
+        "startChar": 4,
+        "endLine": 886,
+        "endChar": 22
+      },
+      "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
