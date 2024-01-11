@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a55a2d_77139a15",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T16:43:27Z",
+      "side": 1,
+      "message": "Oops, of course. Thanks for the explanation.",
+      "parentUuid": "fbb94f44_d9f1ff80",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b4678d4_4b0d61df",
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "I uploaded a follow-up CL to try to fix this: https://crrev.com/c/5189470\nNot sure if it\u0027s worth it, but we can discuss this on the other CL then.",
       "parentUuid": "1034376f_289e799f",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefe5392_e8fa4980",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5055,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T16:43:27Z",
+      "side": 1,
+      "message": "Introducing a macro to work around a formatter issue seems overkill, but let\u0027s discuss this in the other CL.",
+      "parentUuid": "3a18edf9_f12d59fd",
       "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
