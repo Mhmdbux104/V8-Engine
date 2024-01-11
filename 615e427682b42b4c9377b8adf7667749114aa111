@@ -16,6 +16,23 @@
       "message": "PTAL, thanks",
       "revId": "615e427682b42b4c9377b8adf7667749114aa111",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5589eda4_ade9bfe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-11T17:30:15Z",
+      "side": 1,
+      "message": "LGTM, thanks for adding the tests, these are a nice collection. 😊",
+      "revId": "615e427682b42b4c9377b8adf7667749114aa111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
