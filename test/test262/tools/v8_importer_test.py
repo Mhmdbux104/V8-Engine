@@ -2,6 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import contextlib
+import coverage
+import json
 import mocks
 import textwrap
 import unittest
@@ -99,7 +102,7 @@ class Test_TestV8Importer(fake_filesystem_unittest.TestCase):
 
     tests = importer.remove_deleted_tests(V8_REVISION, TEST262_REVISION)
 
-    self.assertEquals(textwrap.dedent("""\
+    self.assertEqual(textwrap.dedent("""\
                 n'importe quoi
                 ...
                   'folder1/sometest1': [FAIL],
@@ -130,7 +133,7 @@ class Test_TestV8Importer(fake_filesystem_unittest.TestCase):
     result = importer.rewrite_status_file_content(updated_status, added_lines,
                                                   V8_REVISION, TEST262_REVISION)
 
-    self.assertEquals(textwrap.dedent("""\
+    self.assertEqual(textwrap.dedent("""\
                 some_testname
                 some random line
                 some other testname\n
@@ -157,9 +160,31 @@ class Test_TestV8Importer(fake_filesystem_unittest.TestCase):
                         """),
     })
 
-    tests = importer.get_updated_tests('a', 'b')
-    self.assertEquals(['some_testname'], tests)
+    tests = importer.get_updated_tests(V8_REVISION, TEST262_REVISION)
+    self.assertEqual(['some_testname'], tests)
+
+
+@contextlib.contextmanager
+def collect_coverage():
+  cov = coverage.coverage()
+  cov.start()
+  try :
+    yield
+  finally:
+    cov.stop()
+    cov.json_report()
+    data_cleanup(cov)
+
+
+def data_cleanup(coverage):
+  coverage.erase()
+  with open('coverage.json') as f:
+    coverage_data = json.load(f)
+    del coverage_data['meta']['timestamp']
+  with open('coverage.json', 'w') as f:
+    json.dump(coverage_data, f, indent=2)
 
 
 if __name__ == '__main__':
-  unittest.main()
+  with collect_coverage():
+    unittest.main()

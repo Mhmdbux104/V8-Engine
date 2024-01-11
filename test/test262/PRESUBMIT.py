@@ -1,8 +1,8 @@
 # Copyright 2023 the V8 project authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
-import pathlib
+import json
+from pathlib import Path
 from subprocess import STDOUT, PIPE, Popen
 
 # This line is 'magic' in that git-cl looks for it to decide whether to
@@ -11,7 +11,7 @@ USE_PYTHON3 = True
 
 
 def _CheckLint(input_api, output_api):
-  root = pathlib.Path(input_api.PresubmitLocalPath())
+  root = Path(input_api.PresubmitLocalPath())
   vpython_spec = root / '.lint-vpython3'
   workdir = root / 'data'
   lint_exe = workdir / 'tools' / 'lint' / 'lint.py'
@@ -38,8 +38,36 @@ def _CheckLint(input_api, output_api):
           "Test262 lint failed.", long_text=output.decode())
   ]
 
+def _CheckPyCoverage(input_api, output_api):
+  local_path = Path(input_api.PresubmitLocalPath())
+  relative_path = local_path.relative_to(
+      Path(input_api.change.RepositoryRoot()))
+  print(relative_path)
+  with open(local_path / 'coverage.json') as f:
+    coverage_data = json.load(f)["files"]
+  result = []
+  for f in input_api.AffectedFiles():
+    if _skip_coverage_check(f.LocalPath()):
+      continue
+    relative_file_path = Path(f.LocalPath()).relative_to(relative_path)
+    file_coverage_data = coverage_data.get(str(relative_file_path), None)
+    if not file_coverage_data:
+      result.append(output_api.PresubmitError(
+          f'No coverage data for {f.LocalPath()}'))
+      continue
+    missing_lines = file_coverage_data["missing_lines"]
+    for line_number, _ in f.ChangedContents():
+      if line_number in missing_lines:
+        result.append(output_api.PresubmitError(
+            f'Line not covered in {f.LocalPath()} : {line_number}'))
+  return result
 
-def _PyUnitTest(input_api, output_api):
+def _skip_coverage_check(file_path):
+  return (not file_path.endswith('.py') or
+          file_path.endswith('_test.py') or
+          file_path.endswith('PRESUBMIT.py'))
+
+def _ToolsPyUnitTest(input_api, output_api):
   return input_api.RunTests(
       input_api.canned_checks.GetUnitTestsRecursively(
           input_api,
@@ -53,7 +81,8 @@ def _PyUnitTest(input_api, output_api):
 def _CommonChecks(input_api, output_api):
   checks = [
       _CheckLint,
-      _PyUnitTest,
+      _ToolsPyUnitTest,
+      _CheckPyCoverage,
   ]
   return sum([check(input_api, output_api) for check in checks], [])
 

@@ -302,6 +302,8 @@ class V8TestImporter(TestImporter):
 
     _log.info(f'Issue: {self.project_git.run(["cl", "issue"]).strip()}')
 
+  def dummy(self):
+    pass
 
 def uniq(lst):
   return sorted(set(lst))
