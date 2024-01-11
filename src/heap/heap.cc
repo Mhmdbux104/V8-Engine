@@ -3762,6 +3762,9 @@ void Heap::CheckIneffectiveMarkCompact(size_t old_generation_size,
       consecutive_ineffective_mark_compacts_ = 0;
       return;
     }
+    if (v8_flags.heap_snapshot_on_oom) {
+      isolate()->heap_profiler()->WriteSnapshotToDiskAfterGC();
+    }
     FatalProcessOutOfMemory("Ineffective mark-compacts near heap limit");
   }
 }
