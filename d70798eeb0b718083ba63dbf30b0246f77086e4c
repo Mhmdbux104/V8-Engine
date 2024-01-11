@@ -16,6 +16,23 @@
       "message": "Jakob, thanks for noticing this! PTAL.",
       "revId": "d70798eeb0b718083ba63dbf30b0246f77086e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ab3e83_cc2c4171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-11T09:42:07Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "d70798eeb0b718083ba63dbf30b0246f77086e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
