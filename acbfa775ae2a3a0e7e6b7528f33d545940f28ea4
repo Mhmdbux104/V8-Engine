@@ -39,6 +39,30 @@
       },
       "revId": "acbfa775ae2a3a0e7e6b7528f33d545940f28ea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2f43e7_fe1c3546",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-01-11T09:24:05Z",
+      "side": 1,
+      "message": "Thanks, follow-up CL is coming up.",
+      "parentUuid": "77c50be9_c48afd94",
+      "range": {
+        "startLine": 3474,
+        "startChar": 12,
+        "endLine": 3474,
+        "endChar": 13
+      },
+      "revId": "acbfa775ae2a3a0e7e6b7528f33d545940f28ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
