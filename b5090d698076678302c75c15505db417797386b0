@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1529007_66fc8977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2024-01-11T14:01:22Z",
+      "side": 1,
+      "message": "I manually rebased CL and adapted new changes in SnapshotCreator.\nPlease review and merge the CL if you have no objections.",
+      "revId": "b5090d698076678302c75c15505db417797386b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
