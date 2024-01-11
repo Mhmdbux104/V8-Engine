@@ -329,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6661de8_a960013c",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-11T08:32:45Z",
+      "side": 1,
+      "message": "\u003e Nikos: Thanks for updating the comments! I think the update clarifies why we require trivial ABI.\n\u003e \n\u003e Michael: you mentioned earlier that we need them to be passed by registers so that C++ receivers match our internal calling convention. Otherwise, I assume we will need to adjust all of our generated code, etc. If that\u0027s not a requirement, then I don\u0027t think we have a reason to require trivial ABI (although we will still prefer it for performance).\n\nIf the C++ type doesn\u0027t have trivial ABI, then passing via registers is wrong and a C++ callback does expect them on the stack. Since our generated code _always_ passes them via registers, we need to make sure that the C++ world is marked as trivial ABI.",
+      "parentUuid": "f6e556fc_f67e70d9",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 64
+      },
+      "revId": "dae651ecae8d804119f9a293470247db8c51f92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04e88424_f5c60df4",
