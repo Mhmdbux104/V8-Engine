@@ -190,6 +190,30 @@
       },
       "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ce2169_88134812",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-11T14:09:53Z",
+      "side": 1,
+      "message": "Opcode is `uint8_t` IIRC",
+      "parentUuid": "c132f7db_d2192852",
+      "range": {
+        "startLine": 886,
+        "startChar": 4,
+        "endLine": 886,
+        "endChar": 22
+      },
+      "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
