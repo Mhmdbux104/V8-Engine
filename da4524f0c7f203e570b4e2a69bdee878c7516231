@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e34d3a4_b1b7f38d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2024-01-11T15:49:06Z",
+      "side": 1,
+      "message": "It was a bug in test262, I marked is as an expected failure until it\u0027s fixed.\n\nReady for review again :)",
+      "revId": "da4524f0c7f203e570b4e2a69bdee878c7516231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
