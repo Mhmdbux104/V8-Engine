@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4853bfc_d2885eee",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-11T13:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1864299a_0ddb46ed",
+      "range": {
+        "startLine": 1239,
+        "startChar": 21,
+        "endLine": 1239,
+        "endChar": 36
+      },
+      "revId": "ba7acccffda5c55d9402b49248478c7f2a9d9f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8894a2df_d1ce4c7b",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-01-11T13:33:30Z",
       "side": 1,
       "message": "nit: this is small enough to pass by value",
+      "range": {
+        "startLine": 247,
+        "startChar": 25,
+        "endLine": 247,
+        "endChar": 44
+      },
+      "revId": "ba7acccffda5c55d9402b49248478c7f2a9d9f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad54495_977e56a0",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-11T13:56:08Z",
+      "side": 1,
+      "message": "I was hoping that everything would be inlined anyways... Done.",
+      "parentUuid": "8894a2df_d1ce4c7b",
       "range": {
         "startLine": 247,
         "startChar": 25,
