@@ -214,6 +214,30 @@
       },
       "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc703c7_9ceb76ac",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-11T14:20:26Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org: If I understand it correctly, the issue is not the byteorder within one property but the byteorder of the 64 bit value we use for comparison.\n`ConstantOp: | 0: opcode | ... | 5: kind | ...`\nSo, e.g. for the mask for the `ConstantOp::Kind` we will have 1 Byte of 1s and we shift that by 5 Bytes to the left.\nAnd iiuc this means the Opmask masks the wrong byte in the struct as the kind is on offset 5 but by shifting the 1s of the mask and the word32 enum value for the value by 5 bytes - with big endian encoding on a uint64_t - this will end up at the wrong location.",
+      "parentUuid": "a5ce2169_88134812",
+      "range": {
+        "startLine": 886,
+        "startChar": 4,
+        "endLine": 886,
+        "endChar": 22
+      },
+      "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
