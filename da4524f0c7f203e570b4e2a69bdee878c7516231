@@ -16,6 +16,23 @@
       "message": "It was a bug in test262, I marked is as an expected failure until it\u0027s fixed.\n\nReady for review again :)",
       "revId": "da4524f0c7f203e570b4e2a69bdee878c7516231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34885f1_09faf213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-11T15:58:23Z",
+      "side": 1,
+      "message": "lgtm, thanks for adding the flag, classic mistake.",
+      "revId": "da4524f0c7f203e570b4e2a69bdee878c7516231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
