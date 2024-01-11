@@ -51,6 +51,24 @@
       "parentUuid": "ef647c34_5cc5d1c3",
       "revId": "a7b34b6b8f8d145f9042458df1969fce9547bbaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840422dd_f7d0ff89",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-11T09:11:25Z",
+      "side": 1,
+      "message": "\u003e Re 2, Torque\u0027s general philosophy is to prefer safety over shaving off every last instruction, and we tend to only deviate from that approach when there is clear benefit in very specific cases.\n\nThanks, I didn\u0027t know that. As it\u0027s the slow path, this is just something that caught my attention when doing these changes, not something that I think necessarily needs improvement, so it\u0027s fine to keep that just as is.",
+      "parentUuid": "9fcd62e1_9c661917",
+      "revId": "a7b34b6b8f8d145f9042458df1969fce9547bbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
