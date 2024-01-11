@@ -770,7 +770,7 @@ X64OperandGeneratorT<TurboshaftAdapter>::GetEffectiveAddressMemoryOperand(
 
   const Operation& op = Get(operand);
   if (op.Is<LoadOp>() || op.Is<StoreOp>()) {
-    LoadStoreView load_or_store = LoadStoreView(op);
+    LoadStoreView load_or_store(op);
     if (ExternalReference reference;
         MatchExternalConstant(load_or_store.base, &reference) &&
         !load_or_store.index.valid()) {
@@ -1677,12 +1677,6 @@ base::Optional<int32_t> GetWord32Constant(
     }
   }
   return base::nullopt;
-}
-
-void VisitBinop(InstructionSelectorT<TurboshaftAdapter>* selector, Node* node,
-                InstructionCode code) {
-  // TODO(nicohartmann@): Remove once everything is ported.
-  UNREACHABLE();
 }
 
 template <typename Adapter>
@@ -4193,6 +4187,7 @@ template <>
 void InstructionSelectorT<TurboshaftAdapter>::VisitWordCompareZero(
     node_t user, node_t value, FlagsContinuation* cont) {
   using namespace turboshaft;  // NOLINT(build/namespaces)
+  // Try to combine with comparisons against 0 by simply inverting the branch.
   while (const ComparisonOp* equal =
              this->TryCast<Opmask::kWord32Equal>(value)) {
     if (!CanCover(user, value)) break;
