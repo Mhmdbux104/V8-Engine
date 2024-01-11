@@ -5431,8 +5431,7 @@ void Genesis::InitializeGlobal_js_promise_withresolvers() {
 void Genesis::InitializeGlobal_harmony_set_methods() {
   if (!v8_flags.harmony_set_methods) return;
 
-  Handle<JSObject> set_prototype(native_context()->initial_set_prototype(),
-                                 isolate());
+  Handle<JSObject> set_prototype(native_context()->js_set_fun(), isolate());
   SimpleInstallFunction(isolate(), set_prototype, "union",
                         Builtin::kSetPrototypeUnion, 1, true);
   SimpleInstallFunction(isolate(), set_prototype, "intersection",
