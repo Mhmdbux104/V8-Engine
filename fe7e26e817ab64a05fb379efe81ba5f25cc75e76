@@ -50,6 +50,24 @@
       "message": "Just FYI: Instead of adding `constexpr` cases into the catch all `ReduceInputGraphOperation`, you can also add an explicit `ReduceInputGraphLoadRootRegister` (and forward to `Next::ReduceInputGraphLoadRootRegister` there) and it will not fall into this function for `LoadRootRegisterOp`. I guess for this change it doesn\u0027t make a difference, but in general this might be cleaner than adding lots of special cases here.",
       "revId": "fe7e26e817ab64a05fb379efe81ba5f25cc75e76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3d216c_81b59334",
+        "filename": "src/compiler/turboshaft/assert-types-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-11T11:50:22Z",
+      "side": 1,
+      "message": "Good point indeed, I forgot about that, thanks :)\nI\u0027ll leave this one like that, but I\u0027ll keep it in mind if we need to add more special cases :)",
+      "parentUuid": "86c81827_74300c6c",
+      "revId": "fe7e26e817ab64a05fb379efe81ba5f25cc75e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
