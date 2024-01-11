@@ -67,6 +67,24 @@
       "message": "OK, great, so dependent on whether we use the trap handler or not, we check either first for the alignment or we first check for out of bounds? 😞",
       "revId": "5384dcb6a8d15c014fb8eddb8b5479cb5ec75e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0008ebaa_0604d96b",
+        "filename": "test/mjsunit/wasm/turboshaft/regress-crbug-1513580.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-11T10:39:45Z",
+      "side": 1,
+      "message": "If you rebase your change, hopefully this error message should be consistent across all platforms and compilers. (https://chromium-review.googlesource.com/c/v8/v8/+/5180367)\nIf it isn\u0027t, I can take a look again but let\u0027s not make the assert more generic as this should be consistent.",
+      "parentUuid": "40345f45_d5732ef5",
+      "revId": "5384dcb6a8d15c014fb8eddb8b5479cb5ec75e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
