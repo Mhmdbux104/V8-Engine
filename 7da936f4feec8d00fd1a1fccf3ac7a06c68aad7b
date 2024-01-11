@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe669c9_3216a197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T11:42:25Z",
+      "side": 1,
+      "message": "PTAL, this uses similar code as in roll_to_merge_gerrit to automate our branch merge instructions",
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
