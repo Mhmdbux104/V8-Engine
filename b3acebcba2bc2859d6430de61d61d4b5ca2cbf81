@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "b3acebcba2bc2859d6430de61d61d4b5ca2cbf81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d770785_faf69f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2024-01-11T12:20:51Z",
+      "side": 1,
+      "message": "I don\u0027t have permission to \"Commit-Queue\", please merge this CL.",
+      "revId": "b3acebcba2bc2859d6430de61d61d4b5ca2cbf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
