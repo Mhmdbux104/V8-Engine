@@ -16,6 +16,138 @@
       "message": "PTAL, this uses similar code as in roll_to_merge_gerrit to automate our branch merge instructions",
       "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d6cd97_1391ff4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-11T14:27:25Z",
+      "side": 1,
+      "message": "Nice! A few comments...",
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b636d90_43b73a76",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-11T14:27:25Z",
+      "side": 1,
+      "message": "nit: alphasort",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6169996_24337529",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-11T14:27:25Z",
+      "side": 1,
+      "message": "Optional: Maybe we can share some stuff like this between the scripts? Though relative imports make this slightly more bumpy... we can post-pone to some future refactoring.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788dedee_d1362f7d",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-11T14:27:25Z",
+      "side": 1,
+      "message": "nit: Can there ever be whitespace before the colon?",
+      "range": {
+        "startLine": 113,
+        "startChar": 33,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41916624_e8531f24",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-11T14:27:25Z",
+      "side": 1,
+      "message": "(.+@.+\\..+) will match the whole:\nLeszek Swirski \u003cleszeks@chromium.org\u003e\n\nIs that supported by the API that adds the reviewers or do you only want the emails?",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 51
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc6b852_8590cb3c",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-11T14:27:25Z",
+      "side": 1,
+      "message": "What behavior do we get if we just don\u0027t set the message at all? Would we get the same as when people manually click on cherry-pick? Is this code here trying to get the same or a slightly different behavior?",
+      "range": {
+        "startLine": 130,
+        "startChar": 41,
+        "endLine": 130,
+        "endChar": 70
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
