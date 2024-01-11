@@ -16,6 +16,227 @@
       "message": "PTAL - this ports an optimization we have for non-atomic memory accesses to the atomic ones.",
       "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a9fc2b_3581f5c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "LGTM with minor questions/nits.",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cafdc7a5_33673b0c",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "nice little cleanup 😊",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0740c1c1_5f051b3d",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "Is my understanding correct that you are peeling some abstractions around `ParallelRegisterMove` here (because you know that `offset_reg` is free, so no need to do a move there) and thus use the low-level `mov` instead? I think it might be a bit confusing to mix abstraction levels.\n\nWould the following work instead?\n1. Do an unconditional `__ ParallelRegisterMove({{base, dst_addr, kI32}})`,\n2. followed by a conditional \n```\nif (offset_reg !\u003d no_reg) {\n  __ ParallelRegisterMove({{offset, offset_reg, kI32}})\n}\n```",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4678d4_4b0d61df",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "You changed from `LiftoffRegister::ForPair` to this tuple of `kI32` because the individual registers didn\u0027t actually form a pair, right? That is, this should be clearer than before?",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62b295f_d2583a7b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "nit: Could use `IsAligned` from here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/macros.h;l\u003d329?q\u003dv8%20IsAligned\u0026sq\u003d",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1034376f_289e799f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5055,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "\"micro nit\" 😄: I think this is a clang-format bug I also hit at some point, where it confuses the member access operator with a trailing return type and thus inserts spurious spaces around `-\u003e`. Do you want to manually fix it, or shall we leave it as-is?",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22aa69f_d91696df",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5147,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "same formatting issue here",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779a8545_669789d0",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5151,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "duplicate line?",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "befaa5b5_7ac41012",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5156,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "nit: Is there a reason why you didn\u0027t pull the common suffix (this line and the `emit_fn` call out) out of the `if`, similar to for `AtomicLoadMem` above (i.e., declare `Register index \u003d no_reg` before the if and only set it in the else case)? Just a tiny bit less duplication, but I don\u0027t feel strongly at all about it.",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e518465_e79f90bf",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5230,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "same formatting issue here",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0eda45_e90b74a2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5234,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "use `index_slot` here?",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d22c080_d307703d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5239,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "Same here: WDYT about pulling this and the next line out of the if/else?",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e3b76f_a2c454e8",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-11T12:15:40Z",
+      "side": 1,
+      "message": "I must be missing something: Why do we modify `AtomicSub`, but not `AtomicAdd` here (and in the other assemblers)?\n\nAlso just to clarify the relation: `LiftoffCompiler::AtomicOp` dispatches on the opcode, calls `LiftoffCompiler::AtomicBinop` with a function pointer to the appropriate `LiftoffAssembler::Atomic*` (e.g., `LiftoffAssembler::AtomicSub`). And `LiftoffAssembler::AtomicBinop` is just a DRY-factored out version of the latter for And, Or, Xor, right?",
+      "revId": "0854602cd4fb36ef3ced61444ce0af6f6b28195e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
