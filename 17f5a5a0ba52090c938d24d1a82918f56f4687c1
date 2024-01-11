@@ -33,6 +33,161 @@
       "message": "PTAL!",
       "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c86e22_4ee0473e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T11:00:02Z",
+      "side": 1,
+      "message": "ded",
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223a46ee_5bef8057",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T11:00:02Z",
+      "side": 1,
+      "message": "nit: AllowedHandlerChange",
+      "range": {
+        "startLine": 1143,
+        "startChar": 18,
+        "endLine": 1143,
+        "endChar": 38
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6240699_fdd02a10",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T11:00:02Z",
+      "side": 1,
+      "message": "what about `if (current_load_mode \u003c load_mode) return true`?",
+      "range": {
+        "startLine": 1152,
+        "startChar": 0,
+        "endLine": 1154,
+        "endChar": 47
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d9db33_be7cd4c4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T11:00:02Z",
+      "side": 1,
+      "message": "why mutate convert_hole here? Is it because of the added test in LoadElementHandler? If yes, then maybe change that one to also check load_mode (`(loaded_a_hole || load_mode \u003d\u003d LOAD_IGNORE_OUT_OF_BOUNDS)`) rather than mutating convert_hole.",
+      "range": {
+        "startLine": 1155,
+        "startChar": 4,
+        "endLine": 1155,
+        "endChar": 42
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ade7eff_d5dca0dc",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T11:00:02Z",
+      "side": 1,
+      "message": "We shouldn\u0027t check the current `convert_hole` here, since we don\u0027t want to transition backwards.\n```suggestion\n  if (current_convert_hole) return false;\n```",
+      "range": {
+        "startLine": 1160,
+        "startChar": 4,
+        "endLine": 1160,
+        "endChar": 44
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40cf85f4_92b84c59",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T11:00:02Z",
+      "side": 1,
+      "message": "nit: keep this as \"loaded_a_hole\", \"convert_hole_to_undefined\" suggests that you\u0027ve checked \"AllowConvertHoleElementToUndefined\"",
+      "range": {
+        "startLine": 1215,
+        "startChar": 7,
+        "endLine": 1215,
+        "endChar": 32
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c0b197_7b7debe6",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T11:00:02Z",
+      "side": 1,
+      "message": "I think this is now guaranteed non-null, because `LoadIC::Load` will have returned on exception for a null load.",
+      "range": {
+        "startLine": 1504,
+        "startChar": 2,
+        "endLine": 1504,
+        "endChar": 29
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
