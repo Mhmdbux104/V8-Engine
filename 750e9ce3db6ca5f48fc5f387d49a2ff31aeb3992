@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "848c2e25_ee6662c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-01-11T11:45:37Z",
+      "side": 1,
+      "message": "This is a WIP patch!  However since you asked to see early work, here it is :).\n\nTwo details not yet implemented, that I know of:\n - Implementation of ExternalPointerTable::Space::EvacuateAll, pending on figuring out when to call it\n - What to do for allocations during concurrent / incremental marking for a major cycle -- ideally these would go to the old external pointer space.\n \nFeedback welcome.  I have a couple other tasks on my plate but will get back to this in a week or so.",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
