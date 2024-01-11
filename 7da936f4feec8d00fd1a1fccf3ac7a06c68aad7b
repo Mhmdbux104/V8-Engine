@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "81591463_932d2b7a",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T15:24:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b636d90_43b73a76",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d6169996_24337529",
         "filename": "tools/release/merge_to_branch_gerrit.py",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2024-01-11T14:27:25Z",
       "side": 1,
       "message": "Optional: Maybe we can share some stuff like this between the scripts? Though relative imports make this slightly more bumpy... we can post-pone to some future refactoring.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3c5fcb_1169bd56",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T15:24:39Z",
+      "side": 1,
+      "message": "This actually isn\u0027t used here at all, removed.",
+      "parentUuid": "d6169996_24337529",
       "range": {
         "startLine": 34,
         "startChar": 4,
@@ -127,6 +175,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b95b6bf_ee27e459",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T15:24:39Z",
+      "side": 1,
+      "message": "The API does indeed support the whole thing (https://gerrit-review.googlesource.com/Documentation/rest-api-accounts.html#account-id) -- I simplified the regexp to just a catch-all since even just a name would be enough.",
+      "parentUuid": "41916624_e8531f24",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 51
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b796ac_82ad9d4b",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T15:24:39Z",
+      "side": 1,
+      "message": "Probably not, removed.",
+      "parentUuid": "788dedee_d1362f7d",
+      "range": {
+        "startLine": 113,
+        "startChar": 33,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bc6b852_8590cb3c",
@@ -140,6 +236,30 @@
       "writtenOn": "2024-01-11T14:27:25Z",
       "side": 1,
       "message": "What behavior do we get if we just don\u0027t set the message at all? Would we get the same as when people manually click on cherry-pick? Is this code here trying to get the same or a slightly different behavior?",
+      "range": {
+        "startLine": 130,
+        "startChar": 41,
+        "endLine": 130,
+        "endChar": 70
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a679ef83_50a555c7",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-11T15:24:39Z",
+      "side": 1,
+      "message": "We would get the original message, including tags that we don\u0027t want, and no \"Merged: \" prefix -- I\u0027m basically following the message edit instructions in the v8 docs here.",
+      "parentUuid": "8bc6b852_8590cb3c",
       "range": {
         "startLine": 130,
         "startChar": 41,
