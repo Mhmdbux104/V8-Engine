@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c836b4_f7cfd899",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-11T13:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223a46ee_5bef8057",
+      "range": {
+        "startLine": 1143,
+        "startChar": 18,
+        "endLine": 1143,
+        "endChar": 38
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6240699_fdd02a10",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-01-11T11:00:02Z",
       "side": 1,
       "message": "what about `if (current_load_mode \u003c load_mode) return true`?",
+      "range": {
+        "startLine": 1152,
+        "startChar": 0,
+        "endLine": 1154,
+        "endChar": 47
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9d1d33_a38db06e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-11T13:29:24Z",
+      "side": 1,
+      "message": "Good idea, done!",
+      "parentUuid": "a6240699_fdd02a10",
       "range": {
         "startLine": 1152,
         "startChar": 0,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af66d08e_58d3ad9c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-11T13:29:24Z",
+      "side": 1,
+      "message": "We need to somehow transfer the old handler information to the new handler. I created a struct and refactor the logic.",
+      "parentUuid": "01d9db33_be7cd4c4",
+      "range": {
+        "startLine": 1155,
+        "startChar": 4,
+        "endLine": 1155,
+        "endChar": 42
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ade7eff_d5dca0dc",
@@ -134,6 +206,30 @@
       "writtenOn": "2024-01-11T11:00:02Z",
       "side": 1,
       "message": "We shouldn\u0027t check the current `convert_hole` here, since we don\u0027t want to transition backwards.\n```suggestion\n  if (current_convert_hole) return false;\n```",
+      "range": {
+        "startLine": 1160,
+        "startChar": 4,
+        "endLine": 1160,
+        "endChar": 44
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38856bb_8448e8ce",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-11T13:29:24Z",
+      "side": 1,
+      "message": "We wouldn\u0027t transition backwards here. Because we are only allowed in *convert_hole (the new one) is true. Anyways, this code was refactored.",
+      "parentUuid": "9ade7eff_d5dca0dc",
       "range": {
         "startLine": 1160,
         "startChar": 4,
@@ -167,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e75504_e3dc0bc1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-11T13:29:24Z",
+      "side": 1,
+      "message": "Using the struct now.",
+      "parentUuid": "40cf85f4_92b84c59",
+      "range": {
+        "startLine": 1215,
+        "startChar": 7,
+        "endLine": 1215,
+        "endChar": 32
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54c0b197_7b7debe6",
@@ -180,6 +300,30 @@
       "writtenOn": "2024-01-11T11:00:02Z",
       "side": 1,
       "message": "I think this is now guaranteed non-null, because `LoadIC::Load` will have returned on exception for a null load.",
+      "range": {
+        "startLine": 1504,
+        "startChar": 2,
+        "endLine": 1504,
+        "endChar": 29
+      },
+      "revId": "17f5a5a0ba52090c938d24d1a82918f56f4687c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc1b253_a4af17d5",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-11T13:29:24Z",
+      "side": 1,
+      "message": "Great!",
+      "parentUuid": "54c0b197_7b7debe6",
       "range": {
         "startLine": 1504,
         "startChar": 2,
