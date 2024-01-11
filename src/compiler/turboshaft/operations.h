@@ -881,6 +881,10 @@ struct alignas(OpIndex) Operation {
     // We check with the given mask.
     uint64_t b;
     memcpy(&b, this, sizeof(uint64_t));
+#if V8_TARGET_BIG_ENDIAN
+    // struct members need to be in the same order as little endian platforms.
+    b = ByteReverse(b);
+#endif
     b &= OpmaskT::mask;
     return b == OpmaskT::value;
   }
