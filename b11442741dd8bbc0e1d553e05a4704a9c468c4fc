@@ -56,6 +56,30 @@
       },
       "revId": "b11442741dd8bbc0e1d553e05a4704a9c468c4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90469d4_70754bca",
+        "filename": "test/mjsunit/regress/wasm/regress-1517559.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-11T16:03:27Z",
+      "side": 1,
+      "message": "For at least one of the races we need tier-up of the wrapper, so we should not disable that. But I guess we can lower the tiering budget via `--wasm-wrapper-tiering-budget\u003d2` or so and lower the number of iterations here.\n\nDid that now.",
+      "parentUuid": "7620ec9a_2a8d9af9",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "b11442741dd8bbc0e1d553e05a4704a9c468c4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
