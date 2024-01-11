@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55619048_344e6b12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-11T11:19:16Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "79f92e1970b2cd1fa264d3036d6013666f547119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b1db78_286c976d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-11T11:19:16Z",
+      "side": 1,
+      "message": "I don\u0027t think this can ever happen, can it?",
+      "range": {
+        "startLine": 2726,
+        "startChar": 6,
+        "endLine": 2726,
+        "endChar": 43
+      },
+      "revId": "79f92e1970b2cd1fa264d3036d6013666f547119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
