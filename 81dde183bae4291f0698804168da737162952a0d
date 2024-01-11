@@ -16,6 +16,167 @@
       "message": "Please take a look, thanks!",
       "revId": "81dde183bae4291f0698804168da737162952a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c523571d_47056cfc",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3814,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-11T10:23:26Z",
+      "side": 1,
+      "message": "This seems a bit redundant with --trace-turbo-graph.",
+      "range": {
+        "startLine": 3808,
+        "startChar": 6,
+        "endLine": 3814,
+        "endChar": 7
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab757da7_0363f22e",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-11T10:23:26Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4d6afd_13f1ea1e",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-11T10:23:26Z",
+      "side": 1,
+      "message": "You can write this as `if (const ConstantOp* const_op \u003d change_input-\u003eTryCast\u003cConstantOp\u003e()) {`",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13451f2e_a452408b",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-11T10:23:26Z",
+      "side": 1,
+      "message": "Is it safe to not check for 32-bit overflow here?",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe97ab1_a87486a8",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-11T10:23:26Z",
+      "side": 1,
+      "message": "Since you\u0027re not using the `index` for something else that loading the Operation, `for (const Operation\u0026 op : base::Reversed(graph_.operations(block))` should work.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 44
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb412d0_8934bfc3",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-11T10:23:26Z",
+      "side": 1,
+      "message": "Why is it fine to ignore the `base` of the stores here? I would have assumed that you would group stores at the same `base` only.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569c513e_c7d960c1",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-11T10:23:26Z",
+      "side": 1,
+      "message": "You can write this as `for (Block\u0026 block : base::Reversed(graph_.blocks()) {`",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 49
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
