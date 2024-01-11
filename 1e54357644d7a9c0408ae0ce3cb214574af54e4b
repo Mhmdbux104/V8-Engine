@@ -68,6 +68,30 @@
       },
       "revId": "1e54357644d7a9c0408ae0ce3cb214574af54e4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e76e1f_ab50ee85",
+        "filename": "src/tracing/code-trace-context.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-11T15:53:06Z",
+      "side": 1,
+      "message": "js function names are interned the others are not (because we are not expecting duplication there).",
+      "parentUuid": "45d88085_192a2283",
+      "range": {
+        "startLine": 246,
+        "startChar": 25,
+        "endLine": 247,
+        "endChar": 79
+      },
+      "revId": "1e54357644d7a9c0408ae0ce3cb214574af54e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
