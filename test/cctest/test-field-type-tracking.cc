@@ -3026,6 +3026,7 @@ TEST(RepresentationPredicatesAreInSync) {
   }
 }
 
+<<<<<<< HEAD   (d47acd Version 11.4.183.33)
 TEST(DeletePropertyGeneralizesConstness) {
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
@@ -3146,6 +3147,12 @@ TEST(DeletePropertyGeneralizesConstness) {
   CHECK_EQ(object->FitsRepresentation(rep, true),   \
            object->FitsRepresentation(rep, false)); \
   CHECK_EQ(object->FitsRepresentation(rep, true), expected)
+=======
+#define CHECK_SAME(object, rep, expected)                    \
+  CHECK_EQ(Object::FitsRepresentation(*object, rep, true),   \
+           Object::FitsRepresentation(*object, rep, false)); \
+  CHECK_EQ(Object::FitsRepresentation(*object, rep, true), expected)
+>>>>>>> CHANGE (389ea9 [runtime] Drop fast last-property deletion)
 
 TEST(CheckFitsRepresentationPredicate) {
   CcTest::InitializeVM();

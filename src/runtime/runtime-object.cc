@@ -72,6 +72,7 @@ MaybeHandle<Object> Runtime::HasProperty(Isolate* isolate,
                           : ReadOnlyRoots(isolate).false_value_handle();
 }
 
+<<<<<<< HEAD   (d47acd Version 11.4.183.33)
 namespace {
 
 // This function sets the sentinel value in a deleted field. Thes sentinel has
@@ -244,12 +245,12 @@ bool DeleteObjectPropertyFast(Isolate* isolate, Handle<JSReceiver> receiver,
 
 }  // namespace
 
+=======
+>>>>>>> CHANGE (389ea9 [runtime] Drop fast last-property deletion)
 Maybe<bool> Runtime::DeleteObjectProperty(Isolate* isolate,
                                           Handle<JSReceiver> receiver,
                                           Handle<Object> key,
                                           LanguageMode language_mode) {
-  if (DeleteObjectPropertyFast(isolate, receiver, key)) return Just(true);
-
   bool success = false;
   PropertyKey lookup_key(isolate, key, &success);
   if (!success) return Nothing<bool>();
