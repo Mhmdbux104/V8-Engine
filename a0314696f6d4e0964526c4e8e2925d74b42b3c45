@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bfffa7_2f7df70b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-11T16:18:06Z",
+      "side": 1,
+      "message": "Hi! I\u0027d like to land this CL again. I think it may cause some performance regressions because (presumably) the BailoutIfDeoptimized [1] check will become more expensive. So I\u0027ve already prepared a follow-up (3rd in the chain) which will again change this reference, but now to a protected pointer (compressed pointer into trusted space). However, that is only possible once Code objects live in trusted space, so it\u0027s a bit of a chicken-egg problem and we need this intermediate CL unless we want to do it all at once.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/macro-assembler-x64.cc;l\u003d4009;drc\u003d3db6fcb66d4211fcbcfb72f41086cd3af2906fad",
+      "revId": "a0314696f6d4e0964526c4e8e2925d74b42b3c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
