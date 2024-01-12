@@ -2090,7 +2090,8 @@ void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
   i::wasm::Suspend suspend = i::wasm::kNoSuspend;
   i::wasm::Promise promise = i::wasm::kNoPromise;
-  if (i::v8_flags.experimental_wasm_stack_switching) {
+
+  if (enabled_features.has_jspi()) {
     // Optional third argument for JS Promise Integration.
     if (!info[2]->IsNullOrUndefined() && !info[2]->IsObject()) {
       thrower.TypeError(
@@ -3285,7 +3286,7 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   }
 
   // Create the Suspender object.
-  if (enabled_features.has_stack_switching()) {
+  if (enabled_features.has_jspi()) {
     Handle<JSFunction> suspender_constructor = InstallConstructorFunc(
         isolate, webassembly, "Suspender", WebAssemblySuspender);
     native_context->set_wasm_suspender_constructor(*suspender_constructor);
