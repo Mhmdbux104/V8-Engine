@@ -3286,10 +3286,10 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
     data.set_profile_data(profile_data);
   }
 
-  pipeline.Run<CsaEarlyOptimizationPhase>();
-  pipeline.RunPrintAndVerify(CsaEarlyOptimizationPhase::phase_name(), true);
-
   if (!v8_flags.turboshaft_csa) {
+    pipeline.Run<CsaEarlyOptimizationPhase>();
+    pipeline.RunPrintAndVerify(CsaEarlyOptimizationPhase::phase_name(), true);
+
     // Optimize memory access and allocation operations.
     pipeline.Run<MemoryOptimizationPhase>();
     pipeline.RunPrintAndVerify(MemoryOptimizationPhase::phase_name(), true);
@@ -3324,11 +3324,22 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
         pipeline.Run<turboshaft::BuildGraphPhase>(&linkage);
     CHECK(!bailout.has_value());
 
+    pipeline.Run<turboshaft::CsaLoadEliminationPhase>();
     pipeline.Run<turboshaft::CsaLateEscapeAnalysisPhase>();
     pipeline.Run<turboshaft::CsaBranchEliminationPhase>();
     pipeline.Run<turboshaft::CsaOptimizePhase>();
 
     pipeline.Run<turboshaft::CodeEliminationAndSimplificationPhase>();
+
+    //    pipeline.Run<turboshaft::DebugFeatureLoweringPhase>();
+
+    // #ifdef V8_ENABLE_DEBUG_CODE
+    //     if (V8_UNLIKELY(v8_flags.turboshaft_enable_debug_features)) {
+    //       // This phase has to run very late to allow all previous phases to
+    //       use
+    //       // debug features.
+    //     }
+    // #endif  // V8_ENABLE_DEBUG_CODE
 
     // DecompressionOptimization has to run as the last phase because it
     // constructs an (slightly) invalid graph that mixes Tagged and Compressed
