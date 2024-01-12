@@ -95,6 +95,10 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
 #ifdef DEBUG
   ValidateOffsets(this);
 #endif
+
+  // "Trusted" chunks should never be located inside the sandbox as they
+  // couldn't be trusted in that case.
+  DCHECK_IMPLIES(IsFlagSet(IS_TRUSTED), !InsideSandbox(address()));
 }
 
 size_t MemoryChunk::CommittedPhysicalMemory() const {

@@ -3288,7 +3288,6 @@ void MacroAssembler::LoadElementsKindFromMap(Register result, Register map) {
 
 void MacroAssembler::CompareTaggedRoot(const Register& obj, RootIndex index) {
   ASM_CODE_COMMENT(this);
-  AssertSmiOrHeapObjectInMainCompressionCage(obj);
   UseScratchRegisterScope temps(this);
   if (V8_STATIC_ROOTS_BOOL && RootsTable::IsReadOnly(index)) {
     CmpTagged(obj, Immediate(ReadOnlyRootPtr(index)));
@@ -3306,6 +3305,7 @@ void MacroAssembler::CompareTaggedRoot(const Register& obj, RootIndex index) {
 void MacroAssembler::CompareRoot(const Register& obj, RootIndex index,
                                  ComparisonMode mode) {
   ASM_CODE_COMMENT(this);
+  AssertSmiOrHeapObjectInMainCompressionCage(obj);
   if (mode == ComparisonMode::kFullPointer ||
       !base::IsInRange(index, RootIndex::kFirstStrongOrReadOnlyRoot,
                        RootIndex::kLastStrongOrReadOnlyRoot)) {
