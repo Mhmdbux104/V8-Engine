@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "020b9e82_74b2d778",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3814,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-01-12T07:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c523571d_47056cfc",
+      "range": {
+        "startLine": 3808,
+        "startChar": 6,
+        "endLine": 3814,
+        "endChar": 7
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab757da7_0363f22e",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-11T10:23:26Z",
       "side": 1,
       "message": "nit: DCHECK_EQ",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7981e3eb_8909f86f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-01-12T07:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab757da7_0363f22e",
       "range": {
         "startLine": 36,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1004e01_7612e259",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-01-12T07:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b4d6afd_13f1ea1e",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13451f2e_a452408b",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34512b12_048a67af",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-01-12T07:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13451f2e_a452408b",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbe97ab1_a87486a8",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-01-11T10:23:26Z",
       "side": 1,
       "message": "Since you\u0027re not using the `index` for something else that loading the Operation, `for (const Operation\u0026 op : base::Reversed(graph_.operations(block))` should work.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 44
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e4ad2e_978102af",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-01-12T07:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe97ab1_a87486a8",
       "range": {
         "startLine": 90,
         "startChar": 2,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f476a7cc_0f448ebe",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-01-12T07:21:40Z",
+      "side": 1,
+      "message": "We think in the same wasm instance, the base of LoadMem and StoreMem is always the same because the MemStart always returns the same result for the same memory index [1].\n \nIs our understanding correct?\n\nBy the way, I add a `DCHECK_EQ` for the two `base` in the `StoreLoadInfo::operator-`, this should be necessary. \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d764?q\u003dLoadMem\u0026ss\u003dchromium",
+      "parentUuid": "9cb412d0_8934bfc3",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "569c513e_c7d960c1",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
         "patchSetId": 4
@@ -169,6 +313,30 @@
       "writtenOn": "2024-01-11T10:23:26Z",
       "side": 1,
       "message": "You can write this as `for (Block\u0026 block : base::Reversed(graph_.blocks()) {`",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 49
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36bcba3c_cabb5c82",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-01-12T07:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "569c513e_c7d960c1",
       "range": {
         "startLine": 132,
         "startChar": 2,
