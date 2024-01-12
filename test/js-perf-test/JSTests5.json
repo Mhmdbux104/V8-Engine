@@ -644,6 +644,22 @@
             {"name": "JSLoop"},
             {"name": "PureJSLoop"}
           ]
+        },
+        {
+          "name": "WasmCallRefCallIndirect",
+          "main": "run.js",
+          "flags": [],
+          "resources": ["wasm-call-ref-indirect.js"],
+          "test_flags": ["wasm-call-ref-indirect"],
+          "results_regexp": "^%s\\-TurboFan\\(Score\\): (.+)$",
+          "tests": [
+            {"name": "CallRefArrayImportedJs"},
+            {"name": "CallRefArrayImportedWasm"},
+            {"name": "CallRefArrayWasm"},
+            {"name": "CallIndirectImportedJs"},
+            {"name": "CallIndirectImportedWasm"},
+            {"name": "CallIndirectWasm"}
+          ]
         }
       ]
     },
