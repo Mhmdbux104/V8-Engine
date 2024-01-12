@@ -5,6 +5,8 @@
 #ifndef INCLUDE_V8_TEMPLATE_H_
 #define INCLUDE_V8_TEMPLATE_H_
 
+#include <cstddef>
+
 #include "v8-data.h"               // NOLINT(build/include_directory)
 #include "v8-function-callback.h"  // NOLINT(build/include_directory)
 #include "v8-local-handle.h"       // NOLINT(build/include_directory)
@@ -939,6 +941,19 @@ class V8_EXPORT ObjectTemplate : public Template {
    */
   void SetCodeLike();
   bool IsCodeLike() const;
+
+  /**
+   * Declares data properties that can be passed on instantiation of the
+   * template. Properties can only be declared once and are then immutable.
+   *
+   * \param names the keys that can be passed on instantiation.
+   * \param name_lengths the lengths of the keys in `names`.
+   * \param num_mandatory_names the number of mandatory keys in the `names`
+   *   span.
+   */
+  void SetDataProperties(MemorySpan<const char*> names,
+                         MemorySpan<size_t> name_lengths,
+                         size_t num_mandatory_names = 0);
 
   V8_INLINE static ObjectTemplate* Cast(Data* data);
 
