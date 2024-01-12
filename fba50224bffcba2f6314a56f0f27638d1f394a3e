@@ -430,6 +430,30 @@
       },
       "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be562274_0bec3cf4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-12T12:54:38Z",
+      "side": 1,
+      "message": "Absolutely",
+      "parentUuid": "26e470b8_0d7bf43e",
+      "range": {
+        "startLine": 886,
+        "startChar": 4,
+        "endLine": 886,
+        "endChar": 22
+      },
+      "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
