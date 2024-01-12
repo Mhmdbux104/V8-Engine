@@ -9,6 +9,7 @@
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames.h"
 #include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/messages.h"
 #include "src/handles/maybe-handles.h"
 #include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
@@ -290,10 +291,22 @@ RUNTIME_FUNCTION(Runtime_AddDictionaryProperty) {
     // symbols.
     receiver->SetProperties(*dictionary);
   } else {
+<<<<<<< PATCH SET (cf374c19b669de35e83c406ca7f581733865b1d8 [objects] Throw if there are too many props for a dict)
+    Handle<NameDictionary> dictionary(receiver->property_dictionary(), isolate);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, dictionary,
+        NameDictionary::Add(isolate, dictionary, name, value,
+                            property_details));
+||||||| BASE      (1d859728e19271e4c0035a71085499a5a2f37d84 heap: Allocate old pages from the pool)
+    Handle<NameDictionary> dictionary(receiver->property_dictionary(), isolate);
+    dictionary =
+        NameDictionary::Add(isolate, dictionary, name, value, property_details);
+=======
     DirectHandle<NameDictionary> dictionary(receiver->property_dictionary(),
                                             isolate);
     dictionary =
         NameDictionary::Add(isolate, dictionary, name, value, property_details);
+>>>>>>> BASE      (31c573053e45888272dff810125274b510583694 [d8] Print filename on failed `readbuffer`)
     if (name->IsInteresting(isolate)) {
       dictionary->set_may_have_interesting_properties(true);
     }

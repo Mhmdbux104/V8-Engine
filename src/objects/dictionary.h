@@ -124,6 +124,22 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Dictionary
 
  protected:
   // Generic at put operation.
+<<<<<<< PATCH SET (cf374c19b669de35e83c406ca7f581733865b1d8 [objects] Throw if there are too many props for a dict)
+  V8_WARN_UNUSED_RESULT static auto AtPut(Isolate* isolate,
+                                          Handle<Derived> dictionary, Key key,
+                                          Handle<Object> value,
+                                          PropertyDetails details);
+  static void UncheckedAtPut(Isolate* isolate, Handle<Derived> dictionary,
+                             Key key, Handle<Object> value,
+||||||| BASE      (1d859728e19271e4c0035a71085499a5a2f37d84 heap: Allocate old pages from the pool)
+  V8_WARN_UNUSED_RESULT static Handle<Derived> AtPut(Isolate* isolate,
+                                                     Handle<Derived> dictionary,
+                                                     Key key,
+                                                     Handle<Object> value,
+                                                     PropertyDetails details);
+  static void UncheckedAtPut(Isolate* isolate, Handle<Derived> dictionary,
+                             Key key, Handle<Object> value,
+=======
   template <template <typename> typename HandleType>
     requires(std::is_convertible_v<HandleType<Derived>, DirectHandle<Derived>>)
   V8_WARN_UNUSED_RESULT static HandleType<Derived> AtPut(
@@ -131,6 +147,7 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Dictionary
       DirectHandle<Object> value, PropertyDetails details);
   static void UncheckedAtPut(Isolate* isolate, DirectHandle<Derived> dictionary,
                              Key key, DirectHandle<Object> value,
+>>>>>>> BASE      (31c573053e45888272dff810125274b510583694 [d8] Print filename on failed `readbuffer`)
                              PropertyDetails details);
 };
 
@@ -218,11 +235,21 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) BaseNameDictionary
                                   PropertyDetails details,
                                   InternalIndex* entry_out = nullptr);
 
+<<<<<<< PATCH SET (cf374c19b669de35e83c406ca7f581733865b1d8 [objects] Throw if there are too many props for a dict)
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Derived> Add(
+      Isolate* isolate, Handle<Derived> dictionary, Key key,
+      Handle<Object> value, PropertyDetails details,
+||||||| BASE      (1d859728e19271e4c0035a71085499a5a2f37d84 heap: Allocate old pages from the pool)
+  V8_WARN_UNUSED_RESULT static Handle<Derived> Add(
+      Isolate* isolate, Handle<Derived> dictionary, Key key,
+      Handle<Object> value, PropertyDetails details,
+=======
   template <template <typename> typename HandleType>
     requires(std::is_convertible_v<HandleType<Derived>, DirectHandle<Derived>>)
   V8_WARN_UNUSED_RESULT static HandleType<Derived> Add(
       Isolate* isolate, HandleType<Derived> dictionary, Key key,
       DirectHandle<Object> value, PropertyDetails details,
+>>>>>>> BASE      (31c573053e45888272dff810125274b510583694 [d8] Print filename on failed `readbuffer`)
       InternalIndex* entry_out = nullptr);
 
   // Exposed for NameDictionaryLookupForwardedString slow path for forwarded

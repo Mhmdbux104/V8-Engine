@@ -5,8 +5,13 @@
 #ifndef V8_OBJECTS_LOOKUP_H_
 #define V8_OBJECTS_LOOKUP_H_
 
+<<<<<<< PATCH SET (cf374c19b669de35e83c406ca7f581733865b1d8 [objects] Throw if there are too many props for a dict)
+#include "src/base/macros.h"
+||||||| BASE      (1d859728e19271e4c0035a71085499a5a2f37d84 heap: Allocate old pages from the pool)
+=======
 #include <optional>
 
+>>>>>>> BASE      (31c573053e45888272dff810125274b510583694 [d8] Print filename on failed `readbuffer`)
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
@@ -217,8 +222,17 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                                        PropertyAttributes attributes,
                                        StoreOrigin store_origin);
   inline bool IsCacheableTransition();
+<<<<<<< PATCH SET (cf374c19b669de35e83c406ca7f581733865b1d8 [objects] Throw if there are too many props for a dict)
+  V8_WARN_UNUSED_RESULT Maybe<bool> ApplyTransitionToDataProperty(
+      Handle<JSReceiver> receiver, Maybe<ShouldThrow> should_throw);
+  void ReconfigureDataProperty(Handle<Object> value,
+||||||| BASE      (1d859728e19271e4c0035a71085499a5a2f37d84 heap: Allocate old pages from the pool)
+  void ApplyTransitionToDataProperty(Handle<JSReceiver> receiver);
+  void ReconfigureDataProperty(Handle<Object> value,
+=======
   void ApplyTransitionToDataProperty(DirectHandle<JSReceiver> receiver);
   void ReconfigureDataProperty(DirectHandle<Object> value,
+>>>>>>> BASE      (31c573053e45888272dff810125274b510583694 [d8] Print filename on failed `readbuffer`)
                                PropertyAttributes attributes);
   void Delete();
   void TransitionToAccessorProperty(DirectHandle<Object> getter,

@@ -13,7 +13,12 @@
 #include "src/debug/debug-interface.h"
 #include "src/debug/debug-wasm-objects-inl.h"
 #include "src/execution/frames-inl.h"
+<<<<<<< PATCH SET (cf374c19b669de35e83c406ca7f581733865b1d8 [objects] Throw if there are too many props for a dict)
+#include "src/execution/isolate.h"
+||||||| BASE      (1d859728e19271e4c0035a71085499a5a2f37d84 heap: Allocate old pages from the pool)
+=======
 #include "src/objects/allocation-site.h"
+>>>>>>> BASE      (31c573053e45888272dff810125274b510583694 [d8] Print filename on failed `readbuffer`)
 #include "src/objects/property-descriptor.h"
 #include "src/wasm/canonical-types.h"
 #include "src/wasm/names-provider.h"
@@ -238,7 +243,8 @@ struct NamedDebugProxy : IndexedDebugProxy<T, id, Provider> {
       if (table->FindEntry(isolate, key).is_found()) continue;
       DirectHandle<Smi> value(Smi::FromInt(index), isolate);
       table = NameDictionary::Add(isolate, table, key, value,
-                                  PropertyDetails::Empty());
+                                  PropertyDetails::Empty())
+                  .ToHandleChecked();
     }
     Object::SetProperty(isolate, holder, symbol, table).Check();
     return table;

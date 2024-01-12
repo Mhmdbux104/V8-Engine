@@ -101,9 +101,20 @@ DirectHandle<JSRegExpResultIndices> JSRegExpResultIndices::BuildIndices(
         group_names_dict->ValueAtPut(group_entry, *capture_indices);
       }
     } else {
+<<<<<<< PATCH SET (cf374c19b669de35e83c406ca7f581733865b1d8 [objects] Throw if there are too many props for a dict)
+      group_names = NameDictionary::Add(
+                        isolate, Handle<NameDictionary>::cast(group_names),
+                        name, capture_indices, PropertyDetails::Empty())
+                        .ToHandleChecked();
+||||||| BASE      (1d859728e19271e4c0035a71085499a5a2f37d84 heap: Allocate old pages from the pool)
+      group_names = NameDictionary::Add(
+          isolate, Handle<NameDictionary>::cast(group_names), name,
+          capture_indices, PropertyDetails::Empty());
+=======
       group_names_dict =
           PropertyDictionary::Add(isolate, group_names_dict, name,
                                   capture_indices, PropertyDetails::Empty());
+>>>>>>> BASE      (31c573053e45888272dff810125274b510583694 [d8] Print filename on failed `readbuffer`)
     }
   }
 
