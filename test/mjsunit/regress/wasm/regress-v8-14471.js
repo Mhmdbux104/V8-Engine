@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax --experimental-wasm-stack-switching
+// Flags: --allow-natives-syntax --experimental-wasm-jspi
 // Flags: --experimental-wasm-typed-funcref --wasm-to-js-generic-wrapper
 
 load("test/mjsunit/wasm/wasm-module-builder.js");

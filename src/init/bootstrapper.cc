@@ -259,6 +259,9 @@ class Genesis {
 #undef DECLARE_FEATURE_INITIALIZATION
   void InitializeGlobal_regexp_linear_flag();
   void InitializeGlobal_sharedarraybuffer();
+#if V8_ENABLE_WEBASSEMBLY
+  void InitializeWasmJSPI();
+#endif
 
   enum ArrayBufferKind { ARRAY_BUFFER, SHARED_ARRAY_BUFFER };
   Handle<JSFunction> CreateArrayBuffer(Handle<String> name,
@@ -4910,6 +4913,9 @@ void Genesis::InitializeExperimentalGlobal() {
 #undef FEATURE_INITIALIZE_GLOBAL
   InitializeGlobal_regexp_linear_flag();
   InitializeGlobal_sharedarraybuffer();
+#if V8_ENABLE_WEBASSEMBLY
+  InitializeWasmJSPI();
+#endif
 }
 
 namespace {
@@ -5681,6 +5687,13 @@ void Genesis::InitializeGlobal_sharedarraybuffer() {
   JSObject::AddProperty(isolate_, global, "SharedArrayBuffer",
                         isolate()->shared_array_buffer_fun(), DONT_ENUM);
 }
+
+#if V8_ENABLE_WEBASSEMBLY
+void Genesis::InitializeWasmJSPI() {
+  if (isolate()->IsWasmJSPIEnabled(native_context()))
+    isolate()->WasmInitCentralStackContinuation();
+}
+#endif
 
 void Genesis::InitializeGlobal_harmony_weak_refs_with_cleanup_some() {
   if (!v8_flags.harmony_weak_refs_with_cleanup_some) return;
