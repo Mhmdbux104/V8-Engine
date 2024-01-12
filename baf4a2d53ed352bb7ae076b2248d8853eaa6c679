@@ -16,6 +16,69 @@
       "message": "PTAL. A smaller set of changes, but it reached such a nicely well-defined milestone 😊",
       "revId": "baf4a2d53ed352bb7ae076b2248d8853eaa6c679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d0a366_19f5ff78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-12T10:43:19Z",
+      "side": 1,
+      "message": "Great progress! LGTM with one nit and a clarification comment.",
+      "revId": "baf4a2d53ed352bb7ae076b2248d8853eaa6c679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae3fcb1_8ec21693",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-12T10:43:19Z",
+      "side": 1,
+      "message": "This is redundant.",
+      "range": {
+        "startLine": 1857,
+        "startChar": 8,
+        "endLine": 1857,
+        "endChar": 32
+      },
+      "revId": "baf4a2d53ed352bb7ae076b2248d8853eaa6c679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abbdf117_f03137c7",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2533,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-12T10:43:19Z",
+      "side": 1,
+      "message": "Ah, the float thingies were arm specific, correct?",
+      "range": {
+        "startLine": 2533,
+        "startChar": 46,
+        "endLine": 2533,
+        "endChar": 66
+      },
+      "revId": "baf4a2d53ed352bb7ae076b2248d8853eaa6c679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
