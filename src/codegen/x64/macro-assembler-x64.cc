@@ -4001,6 +4001,22 @@ void MacroAssembler::ComputeCodeStartAddress(Register dst) {
   leaq(dst, Operand(&current, -pc));
 }
 
+// TODO(saelo) move this
+// TODO(saelo) maybe pass scratch register as argument into BailoutIfDeoptimized
+void MacroAssembler::LoadProtectedPointerField(Register destination,
+                                               Operand field_operand) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK(!AreAliased(destination, kScratchRegister));
+  movl(destination, field_operand);
+  movq(kScratchRegister,
+       ExternalReference::trusted_cage_base(isolate()).address());
+  orq(destination, kScratchRegister);
+  // int3();
+#else
+  LoadTaggedField(destination, field_operand);
+#endif
+}
+
 // Check if the code object is marked for deoptimization. If it is, then it
 // jumps to the CompileLazyDeoptimizedCode builtin. In order to do this we need
 // to:
@@ -4008,12 +4024,11 @@ void MacroAssembler::ComputeCodeStartAddress(Register dst) {
 //       the flags in the referenced {Code} object;
 //    2. test kMarkedForDeoptimizationBit in those flags; and
 //    3. if it is not zero then it jumps to the builtin.
-void MacroAssembler::BailoutIfDeoptimized(Register scratch1,
-                                          Register scratch2) {
+void MacroAssembler::BailoutIfDeoptimized(Register scratch) {
   int offset = InstructionStream::kCodeOffset - InstructionStream::kHeaderSize;
-  LoadCodePointerField(
-      scratch1, Operand(kJavaScriptCallCodeStartRegister, offset), scratch2);
-  TestCodeIsMarkedForDeoptimization(scratch1);
+  LoadProtectedPointerField(scratch,
+                            Operand(kJavaScriptCallCodeStartRegister, offset));
+  TestCodeIsMarkedForDeoptimization(scratch);
   TailCallBuiltin(Builtin::kCompileLazyDeoptimizedCode, not_zero);
 }
 
