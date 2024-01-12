@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb51d32d_2f941c4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-12T13:36:57Z",
+      "side": 1,
+      "message": "The code just returns a new handle every time; src/torque/implementation-visitor.cc:4912. If in the future we decide to change the generated code and, e.g., return one of the parameters, we\u0027ll have to use an explicit conversion there. The return type is never `auto`.",
+      "parentUuid": "e212160c_d7bffd37",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "e4e1babf1745ef6cd87b90f7d5647793df603add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2604831e_e1253d79",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
