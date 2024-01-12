@@ -228,6 +228,24 @@ uint32_t InstructionGetters<T>::Rvvuimm() const {
   return uimm >> kRvvUimmShift;
 }
 
+template <class T>
+bool InstructionGetters<T>::IsLoad() {
+  return (this->InstructionBits() & (kBaseOpcodeMask | kFunct3Mask)) == RO_LW ||
+         (this->InstructionBits() & (kBaseOpcodeMask | kFunct3Mask)) == RO_LD ||
+         (this->InstructionBits() & (kBaseOpcodeMask | kFunct3Mask)) ==
+             RO_FLW ||
+         (this->InstructionBits() & (kBaseOpcodeMask | kFunct3Mask)) == RO_FLD;
+}
+
+template <class T>
+bool InstructionGetters<T>::IsStore() {
+  return (this->InstructionBits() & (kBaseOpcodeMask | kFunct3Mask)) == RO_SW ||
+         (this->InstructionBits() & (kBaseOpcodeMask | kFunct3Mask)) == RO_SD ||
+         (this->InstructionBits() & (kBaseOpcodeMask | kFunct3Mask)) ==
+             RO_FSW ||
+         (this->InstructionBits() & (kBaseOpcodeMask | kFunct3Mask)) == RO_FSD;
+}
+
 template class InstructionGetters<InstructionBase>;
 #ifdef USE_SIMULATOR
 template class InstructionGetters<SimInstructionBase>;
