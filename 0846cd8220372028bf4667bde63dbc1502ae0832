@@ -16,6 +16,24 @@
       "message": "Only a small typo is blocking it: `index_slot..kind()`. Otherwise still fine.",
       "revId": "0846cd8220372028bf4667bde63dbc1502ae0832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21bd308a_0b2774a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-12T11:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c366a5e3_5c3c2a15",
+      "revId": "0846cd8220372028bf4667bde63dbc1502ae0832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
