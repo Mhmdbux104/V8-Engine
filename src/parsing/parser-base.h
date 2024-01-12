@@ -1181,6 +1181,7 @@ class ParserBase {
   // a pattern.
   V8_INLINE ExpressionT ParseExpression();
   V8_INLINE ExpressionT ParseAssignmentExpression();
+  V8_INLINE ExpressionT ParseConditionalChainAssignmentExpression();
 
   // These methods do not wrap the parsing of the expression inside a new
   // expression_scope; they use the outer expression_scope instead. They should
@@ -1191,6 +1192,9 @@ class ParserBase {
   // specification).
   ExpressionT ParseExpressionCoverGrammar();
   ExpressionT ParseAssignmentExpressionCoverGrammar();
+  ExpressionT ParseAssignmentExpressionCoverGrammarInternal(
+      int lhs_beg_pos, ExpressionT expression);
+  ExpressionT ParseConditionalChainAssignmentExpressionCoverGrammar();
 
   ExpressionT ParseArrowParametersWithRest(ExpressionListT* list,
                                            AccumulationScope* scope,
@@ -1222,6 +1226,8 @@ class ParserBase {
 
   ExpressionT ParseYieldExpression();
   V8_INLINE ExpressionT ParseConditionalExpression();
+  ExpressionT ParseConditionalChainExpression(ExpressionT first_condition,
+                                              int pos);
   ExpressionT ParseConditionalContinuation(ExpressionT expression, int pos);
   ExpressionT ParseLogicalExpression();
   ExpressionT ParseCoalesceExpression(ExpressionT expression);
@@ -2103,6 +2109,15 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseExpression() {
 
 template <typename Impl>
 typename ParserBase<Impl>::ExpressionT
+ParserBase<Impl>::ParseConditionalChainAssignmentExpression() {
+  ExpressionParsingScope expression_scope(impl());
+  ExpressionT result = ParseConditionalChainAssignmentExpressionCoverGrammar();
+  expression_scope.ValidateExpression();
+  return result;
+}
+
+template <typename Impl>
+typename ParserBase<Impl>::ExpressionT
 ParserBase<Impl>::ParseAssignmentExpression() {
   ExpressionParsingScope expression_scope(impl());
   ExpressionT result = ParseAssignmentExpressionCoverGrammar();
@@ -2941,6 +2956,35 @@ void ParserBase<Impl>::ParseArguments(
 // Precedence = 2
 template <typename Impl>
 typename ParserBase<Impl>::ExpressionT
+ParserBase<Impl>::ParseConditionalChainAssignmentExpressionCoverGrammar() {
+  // AssignmentExpression ::
+  //   ConditionalExpression
+  //   ArrowFunction
+  //   YieldExpression
+  //   LeftHandSideExpression AssignmentOperator AssignmentExpression
+  int lhs_beg_pos = peek_position();
+
+  if (peek() == Token::YIELD && is_generator()) {
+    return ParseYieldExpression();
+  }
+
+  FuncNameInferrerState fni_state(&fni_);
+
+  DCHECK_IMPLIES(!has_error(), next_arrow_function_info_.HasInitialState());
+
+  ExpressionT expression = ParseLogicalExpression();
+
+  Token::Value op = peek();
+
+  if (!Token::IsArrowOrAssignmentOp(op) || peek() == Token::CONDITIONAL)
+    return expression;
+
+  return ParseAssignmentExpressionCoverGrammarInternal(lhs_beg_pos, expression);
+}
+
+// Precedence = 2
+template <typename Impl>
+typename ParserBase<Impl>::ExpressionT
 ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
   // AssignmentExpression ::
   //   ConditionalExpression
@@ -2962,6 +3006,21 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
   Token::Value op = peek();
 
   if (!Token::IsArrowOrAssignmentOp(op)) return expression;
+
+  return ParseAssignmentExpressionCoverGrammarInternal(lhs_beg_pos, expression);
+}
+
+// Precedence = 2
+template <typename Impl>
+typename ParserBase<Impl>::ExpressionT
+ParserBase<Impl>::ParseAssignmentExpressionCoverGrammarInternal(
+    int lhs_beg_pos, ExpressionT expression) {
+  // AssignmentExpression ::
+  //   ConditionalExpression
+  //   ArrowFunction
+  //   YieldExpression
+  //   LeftHandSideExpression AssignmentOperator AssignmentExpression
+  Token::Value op = peek();
 
   // Arrow functions.
   if (V8_UNLIKELY(op == Token::ARROW)) {
@@ -3144,7 +3203,7 @@ ParserBase<Impl>::ParseConditionalExpression() {
   int pos = peek_position();
   ExpressionT expression = ParseLogicalExpression();
   return peek() == Token::CONDITIONAL
-             ? ParseConditionalContinuation(expression, pos)
+             ? ParseConditionalChainExpression(expression, pos)
              : expression;
 }
 
@@ -3203,6 +3262,89 @@ ParserBase<Impl>::ParseCoalesceExpression(ExpressionT expression) {
     }
   }
   return expression;
+}
+
+template <typename Impl>
+typename ParserBase<Impl>::ExpressionT
+ParserBase<Impl>::ParseConditionalChainExpression(ExpressionT first_condition,
+                                                  int pos) {
+  // ConditionalChainExpression ::
+  // ConditionalExpression_1 ? AssignmentExpression_1 :
+  // ConditionalExpression_2 ? AssignmentExpression_2 :
+  // ConditionalExpression_3 ? AssignmentExpression_3 :
+  // ...
+  // ConditionalExpression_n ? AssignmentExpression_n
+
+  SourceRange first_then_range;
+  ExpressionT first_then_expression;
+  {
+    SourceRangeScope range_scope(scanner(), &first_then_range);
+    Consume(Token::CONDITIONAL);
+    // In parsing the first assignment expression in conditional
+    // expressions we always accept the 'in' keyword; see ECMA-262,
+    // section 11.12, page 58.
+    AcceptINScope scope(this, true);
+    first_then_expression = ParseAssignmentExpression();
+  }
+
+  ExpressionT expr = impl()->NullExpression();
+  ExpressionT condition = first_condition;
+  ExpressionT then_expression = first_then_expression;
+  ExpressionT else_expression = impl()->NullExpression();
+  SourceRange then_range = first_then_range;
+
+  impl()->CollapseConditionalChain(&expr, condition, then_expression,
+                                   else_expression, pos, then_range);
+  SourceRange first_else_range;
+  ZonePtrList<SourceRange> subsequent_else_ranges(0, impl()->zone());
+  {
+    SourceRangeScope range_scope(scanner(), &first_else_range);
+    ZonePtrList<SourceRangeScope> scopes(0, impl()->zone());
+    do {
+      int else_pos = peek_position();
+      SourceRange condition_range = SourceRange();
+      {
+        SourceRangeScope condition_range_scope(scanner(), &condition_range);
+        Expect(Token::COLON);
+        condition = ParseConditionalChainAssignmentExpression();
+      }
+
+      if (peek() == Token::CONDITIONAL) {
+        int then_pos = peek_position();
+        then_range = SourceRange();
+        {
+          SourceRangeScope range_scope(scanner(), &then_range);
+          Consume(Token::CONDITIONAL);
+          // In parsing the first assignment expression in conditional
+          // expressions we always accept the 'in' keyword; see ECMA-262,
+          // section 11.12, page 58.
+          AcceptINScope scope(this, true);
+          then_expression = ParseAssignmentExpression();
+        }
+        impl()->CollapseConditionalChain(&expr, condition, then_expression,
+                                         else_expression, then_pos, then_range);
+        SourceRange* else_range_ptr = new SourceRange();
+        scopes.Add(new SourceRangeScope(scanner(), else_range_ptr),
+                   impl()->zone());
+        subsequent_else_ranges.Add(else_range_ptr, impl()->zone());
+      } else {
+        then_expression = impl()->NullExpression();
+        else_expression = condition;
+        impl()->CollapseConditionalChain(&expr, condition, then_expression,
+                                         else_expression, else_pos, then_range);
+        break;
+      }
+    } while (true);
+    for (SourceRangeScope* scope : scopes) {
+      delete scope;
+    }
+  }
+  impl()->AppendConditionalChainElse(&expr, first_else_range);
+  for (const SourceRange* else_range : subsequent_else_ranges) {
+    impl()->AppendConditionalChainElse(&expr, *else_range);
+    delete else_range;
+  }
+  return expr;
 }
 
 template <typename Impl>
