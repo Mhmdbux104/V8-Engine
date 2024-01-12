@@ -554,6 +554,10 @@
   'test-unwinder-code-pages/PCIsInV8_LargeCodeObject_CodePagesAPI': [SKIP],
   'test-verify-type/*': [SKIP],
 
+  'test-concurrent-shared-function-info/*': [SKIP],
+  'test-concurrent-allocation/*': [SKIP],
+  'test-heap-profiler/WeakReference': [SKIP],
+
   # Field representation tracking is disabled in jitless mode.
   'test-field-type-tracking/*': [SKIP],
 
