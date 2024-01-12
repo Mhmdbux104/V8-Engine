@@ -492,7 +492,7 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void Jump(Handle<Code> code_object, RelocInfo::Mode rmode);
   void Jump(Handle<Code> code_object, RelocInfo::Mode rmode, Condition cc);
 
-  void BailoutIfDeoptimized(Register scratch1, Register scratch2);
+  void BailoutIfDeoptimized(Register scratch);
   void CallForDeoptimization(Builtin target, int deopt_id, Label* exit,
                              DeoptimizeKind kind, Label* ret,
                              Label* jump_deoptimization_entry_label);
@@ -789,6 +789,8 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void LoadCodeEntrypointViaCodePointer(Register destination,
                                         Operand field_operand);
 #endif  // V8_ENABLE_SANDBOX
+        //
+  void LoadProtectedPointerField(Register destination, Operand field_operand);
 
   // Loads and stores the value of an external reference.
   // Special case code for load and store to take advantage of
