@@ -16,6 +16,24 @@
       "message": "I don\u0027t think working around a formatter issue with a macro is worth it. I don\u0027t like macros for clarity reasons, and also what about other places where clang-format adds spaces around `-\u003e`?\n\nThe proper fix should be upstream. (Who would know more about `clang-format`, machenbach@ or bikineev@?).",
       "revId": "2b235db07da2b792009bb3c25b955781ec889857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e24af19_b3a88d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-12T10:51:38Z",
+      "side": 1,
+      "message": "Ack, I am also not happy to work around clang-format issues like this.\nWe have an internal team working on clang-format, see go/clang-format. Bugs can be reported via go/clang-format-bug. I reported another bug in 2017 which is still not fixed yet, so not sure if it\u0027s worth filing something for this...",
+      "parentUuid": "b91ec63d_4709aaa2",
+      "revId": "2b235db07da2b792009bb3c25b955781ec889857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
