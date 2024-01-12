@@ -16,6 +16,40 @@
       "message": "PTAL :)",
       "revId": "6ea36dc6ffbc77a6e86bf5dc005669f6d6399152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5fa2211_d85304e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-12T15:47:33Z",
+      "side": 1,
+      "message": "LGTM with hopefully a simplification of the reproducer.",
+      "revId": "6ea36dc6ffbc77a6e86bf5dc005669f6d6399152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4100f641_8d4f9d38",
+        "filename": "test/mjsunit/regress/wasm/regress-1517219.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-12T15:47:33Z",
+      "side": 1,
+      "message": "OK, I still felt inclined to simplify it. I don\u0027t know how to verify if this reproduces the issue, is that easy for you?\n\nIf so, hopefully this reproduces it as well and is slightly simpler:\n```\n// Copyright 2024 the V8 project authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n\n// Flags: --wasm-staging\n\nd8.file.execute(\u0027test/mjsunit/wasm/wasm-module-builder.js\u0027);\n\nconst builder \u003d new WasmModuleBuilder();\nbuilder.addType(makeSig([], [kWasmI32]));\nbuilder.addTable(kWasmFuncRef, 1, 1, undefined)\nbuilder.addActiveElementSegment(0, wasmI32Const(0), [[kExprRefFunc, 0, ]], kWasmFuncRef);\nbuilder.addFunction(undefined, 0 /* sig */)\n  .addBody([\n    kExprRefNull, 0x70,  // ref.null\n    kExprI32Const, 0x8f, 0xdb, 0x9f, 0x90, 0x79,  // i32.const\n    kNumericPrefix, kExprTableGrow, 0x00,  // table.grow\n    kGCPrefix, kExprRefI31,  // ref.i31\n    kGCPrefix, kExprI31GetU,  // i31.get_u\n]);\nbuilder.addExport(\u0027main\u0027, 0);\nconst instance \u003d builder.instantiate();\nprint(instance.exports.main());\n```",
+      "revId": "6ea36dc6ffbc77a6e86bf5dc005669f6d6399152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
