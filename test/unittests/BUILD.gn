@@ -259,6 +259,7 @@ v8_source_set("v8_unittests_sources") {
     "api/gc-callbacks-unittest.cc",
     "api/interceptor-unittest.cc",
     "api/isolate-unittest.cc",
+    "api/object-template-properties-unittest.cc",
     "api/remote-object-unittest.cc",
     "api/resource-constraints-unittest.cc",
     "api/v8-array-unittest.cc",

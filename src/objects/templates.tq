@@ -77,4 +77,6 @@ bitfield struct ObjectTemplateInfoFlags extends uint31 {
 extern class ObjectTemplateInfo extends TemplateInfo {
   constructor: FunctionTemplateInfo|Undefined;
   data: SmiTagged<ObjectTemplateInfoFlags>;
+  property_names: FixedArray;
+  mandatory_properties: Smi;
 }
