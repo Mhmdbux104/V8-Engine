@@ -9,6 +9,7 @@ class TestConfig(object):
   def __init__(self,
                command_prefix,
                extra_flags,
+               extra_d8_flags,
                framework_name,
                isolates,
                log_process_stats,
