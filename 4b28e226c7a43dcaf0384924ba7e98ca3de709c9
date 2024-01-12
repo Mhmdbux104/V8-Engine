@@ -85,6 +85,30 @@
       },
       "revId": "4b28e226c7a43dcaf0384924ba7e98ca3de709c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1a3844_6e4a6681",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-12T09:17:09Z",
+      "side": 1,
+      "message": "EDIT: nevermind, you\u0027re comparing the pointers rather than the Operations themselves, so using OpIndex or Operation* doesn\u0027t changed much. Please disregard my comment :)",
+      "parentUuid": "c3c1ed1b_14638d17",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 36
+      },
+      "revId": "4b28e226c7a43dcaf0384924ba7e98ca3de709c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
