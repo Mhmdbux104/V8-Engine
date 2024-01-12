@@ -16,6 +16,75 @@
       "message": "git push origin HEAD:refs/for/agrieve-roll-inline-tweaks",
       "revId": "4b28e226c7a43dcaf0384924ba7e98ca3de709c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c99bb0_361bd231",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-12T09:03:53Z",
+      "side": 1,
+      "message": "This should always be true no? Since you don\u0027t add Invalid StoreLoadInfo to simd128_stores. If so, please make this a DCHECK instead.",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 56
+      },
+      "revId": "4b28e226c7a43dcaf0384924ba7e98ca3de709c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b2d0ae_18a67b3f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-12T09:03:53Z",
+      "side": 1,
+      "message": "You could consider relaxing this I think: if one store has a full write barrier and the other one has no write barrier, then you can probably combine them with a full write barrier. There is a good chance that this doesn\u0027t happen in practice though, so it\u0027s perfectly fine to keep what you have to save the complexity (although a comment in that direction might help future readers).",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 69
+      },
+      "revId": "4b28e226c7a43dcaf0384924ba7e98ca3de709c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c1ed1b_14638d17",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-12T09:03:53Z",
+      "side": 1,
+      "message": "FYI, the more Turboshafty way to do this would be to store base_ and index_ OpIndex, which are more compact and faster to compare. However, because global value numbering hasn\u0027t ran yet when you run the revectorization phase, this means that identical bases/indices can have different OpIndex.\nOne way to overcome this would be to add ValueNumberingReducer to the Wasm graph builder. I\u0027ll mention it to my colleagues in our next meetings.\nIn the meantime, could you add a TODO saying something like `consider using OpIndex rather than Operation* to store base_ and index_`?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 36
+      },
+      "revId": "4b28e226c7a43dcaf0384924ba7e98ca3de709c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
