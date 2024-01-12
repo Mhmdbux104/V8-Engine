@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "10f9748f_4e4ffc03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-12T13:17:10Z",
+      "side": 1,
+      "message": "The methods still create and return indirect handles. No conversion is needed, because the calling sites currently expect an indirect handle. When this changes, we will also change the return type here.",
+      "parentUuid": "493fd2b6_db4eb56b",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "e4e1babf1745ef6cd87b90f7d5647793df603add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2604831e_e1253d79",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -37,6 +61,23 @@
       "writtenOn": "2024-01-12T13:03:49Z",
       "side": 1,
       "message": "I\u0027m not sure I understand torque well enough to review changes to it.\nPlease add a torque expert as a reviewer.",
+      "revId": "e4e1babf1745ef6cd87b90f7d5647793df603add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7829f4f1_afcbdb8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-12T13:17:10Z",
+      "side": 1,
+      "message": "Thank you Omer!\nNico, PTAL.",
       "revId": "e4e1babf1745ef6cd87b90f7d5647793df603add",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
