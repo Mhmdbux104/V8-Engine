@@ -268,6 +268,30 @@
       },
       "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c070d6b7_aedbb198",
+        "filename": "tools/release/merge_to_branch_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-12T10:16:42Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "a679ef83_50a555c7",
+      "range": {
+        "startLine": 130,
+        "startChar": 41,
+        "endLine": 130,
+        "endChar": 70
+      },
+      "revId": "7da936f4feec8d00fd1a1fccf3ac7a06c68aad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
