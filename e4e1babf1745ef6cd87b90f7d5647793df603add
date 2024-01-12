@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e212160c_d7bffd37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-12T13:23:50Z",
+      "side": 1,
+      "message": "My concern was that (with this CL) you\u0027re getting direct handles as parameters and returning indirect handles. Thus, if you were to use one of the parameters as a return value, you will need to convert it.\nAlternatively, if the method body was using `auto` for types, it might generate direct handles based on the parameters and then you will need to convert that for the return value.\nDo we just have no such cases?",
+      "parentUuid": "10f9748f_4e4ffc03",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "e4e1babf1745ef6cd87b90f7d5647793df603add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2604831e_e1253d79",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
