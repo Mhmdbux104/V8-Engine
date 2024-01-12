@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b730fe8b_2be2d274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-12T12:55:05Z",
+      "side": 1,
+      "message": "Please update the commit message to reflect that this disables the test rather than fixing anything",
+      "revId": "598a0172ccd016b4b567fcd92564af9c5e516b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
