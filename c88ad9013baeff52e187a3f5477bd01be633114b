@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e919cd63_fb081a48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2024-01-12T17:33:11Z",
+      "side": 1,
+      "message": "I will also submit a patch updating error messages (for example, we currently complain about `assert` even for `import(..., { with: {} })`.\n\nI\u0027m not sure about what to do with the public V8 API -- should I just create aliases and mark the old ones as `V8_DEPRECATE_SOON`? (either way, I\u0027d do it in a separate PR to avoid mixing meaningful and meaningless changes in a patch that is just a lot of renames)",
+      "revId": "c88ad9013baeff52e187a3f5477bd01be633114b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
