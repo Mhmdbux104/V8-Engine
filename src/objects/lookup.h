@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_LOOKUP_H_
 #define V8_OBJECTS_LOOKUP_H_
 
+#include "src/base/macros.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
@@ -171,7 +172,8 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                                        PropertyAttributes attributes,
                                        StoreOrigin store_origin);
   inline bool IsCacheableTransition();
-  void ApplyTransitionToDataProperty(Handle<JSReceiver> receiver);
+  V8_WARN_UNUSED_RESULT Maybe<bool> ApplyTransitionToDataProperty(
+      Handle<JSReceiver> receiver, Maybe<ShouldThrow> should_throw);
   void ReconfigureDataProperty(Handle<Object> value,
                                PropertyAttributes attributes);
   void Delete();

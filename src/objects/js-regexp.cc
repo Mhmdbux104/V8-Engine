@@ -89,8 +89,9 @@ Handle<JSRegExpResultIndices> JSRegExpResultIndices::BuildIndices(
           capture_indices, PropertyDetails::Empty());
     } else {
       group_names = NameDictionary::Add(
-          isolate, Handle<NameDictionary>::cast(group_names), name,
-          capture_indices, PropertyDetails::Empty());
+                        isolate, Handle<NameDictionary>::cast(group_names),
+                        name, capture_indices, PropertyDetails::Empty())
+                        .ToHandleChecked();
     }
   }
 

@@ -117,11 +117,10 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Dictionary
 
  protected:
   // Generic at put operation.
-  V8_WARN_UNUSED_RESULT static Handle<Derived> AtPut(Isolate* isolate,
-                                                     Handle<Derived> dictionary,
-                                                     Key key,
-                                                     Handle<Object> value,
-                                                     PropertyDetails details);
+  V8_WARN_UNUSED_RESULT static auto AtPut(Isolate* isolate,
+                                          Handle<Derived> dictionary, Key key,
+                                          Handle<Object> value,
+                                          PropertyDetails details);
   static void UncheckedAtPut(Isolate* isolate, Handle<Derived> dictionary,
                              Key key, Handle<Object> value,
                              PropertyDetails details);
@@ -206,7 +205,7 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) BaseNameDictionary
       Handle<Object> value, PropertyDetails details,
       InternalIndex* entry_out = nullptr);
 
-  V8_WARN_UNUSED_RESULT static Handle<Derived> Add(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Derived> Add(
       Isolate* isolate, Handle<Derived> dictionary, Key key,
       Handle<Object> value, PropertyDetails details,
       InternalIndex* entry_out = nullptr);

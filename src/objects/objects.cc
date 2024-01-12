@@ -2635,7 +2635,11 @@ Maybe<bool> Object::TransitionAndWriteDataProperty(
   it->PrepareTransitionToDataProperty(receiver, value, attributes,
                                       store_origin);
   DCHECK_EQ(LookupIterator::TRANSITION, it->state());
-  it->ApplyTransitionToDataProperty(receiver);
+
+  // Apply the transitions -- this can fail if there are too many properties.
+  Maybe<bool> transitioned =
+      it->ApplyTransitionToDataProperty(receiver, should_throw);
+  if (!transitioned.FromMaybe(false)) return transitioned;
 
   // Write the property value.
   it->WriteDataValue(value, true);
@@ -3350,8 +3354,11 @@ Maybe<bool> JSProxy::SetPrivateSymbol(Isolate* isolate, Handle<JSProxy> proxy,
     if (!dict.is_identical_to(result)) proxy->SetProperties(*result);
   } else {
     Handle<NameDictionary> dict(proxy->property_dictionary(), isolate);
-    Handle<NameDictionary> result =
-        NameDictionary::Add(isolate, dict, private_name, value, details);
+    Handle<NameDictionary> result;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, result,
+        NameDictionary::Add(isolate, dict, private_name, value, details),
+        Nothing<bool>());
     if (!dict.is_identical_to(result)) proxy->SetProperties(*result);
   }
   return Just(true);
@@ -5449,10 +5456,13 @@ Handle<Derived> Dictionary<Derived, Shape>::DeleteEntry(
 }
 
 template <typename Derived, typename Shape>
-Handle<Derived> Dictionary<Derived, Shape>::AtPut(Isolate* isolate,
-                                                  Handle<Derived> dictionary,
-                                                  Key key, Handle<Object> value,
-                                                  PropertyDetails details) {
+auto Dictionary<Derived, Shape>::AtPut(Isolate* isolate,
+                                       Handle<Derived> dictionary, Key key,
+                                       Handle<Object> value,
+                                       PropertyDetails details) {
+  using AtPutReturnType =
+      decltype(Derived::Add(isolate, dictionary, key, value, details));
+
   InternalIndex entry = dictionary->FindEntry(isolate, key);
 
   // If the entry is present set the value;
@@ -5463,7 +5473,7 @@ Handle<Derived> Dictionary<Derived, Shape>::AtPut(Isolate* isolate,
   // We don't need to copy over the enumeration index.
   dictionary->ValueAtPut(entry, *value);
   if (TodoShape::kEntrySize == 3) dictionary->DetailsAtPut(entry, details);
-  return dictionary;
+  return AtPutReturnType(dictionary);
 }
 
 template <typename Derived, typename Shape>
@@ -5495,7 +5505,7 @@ BaseNameDictionary<Derived, Shape>::AddNoUpdateNextEnumerationIndex(
 }
 
 template <typename Derived, typename Shape>
-Handle<Derived> BaseNameDictionary<Derived, Shape>::Add(
+MaybeHandle<Derived> BaseNameDictionary<Derived, Shape>::Add(
     Isolate* isolate, Handle<Derived> dictionary, Key key, Handle<Object> value,
     PropertyDetails details, InternalIndex* entry_out) {
   // Insert element at empty or deleted entry
@@ -5503,6 +5513,10 @@ Handle<Derived> BaseNameDictionary<Derived, Shape>::Add(
   // Assign an enumeration index to the property and update
   // SetNextEnumerationIndex.
   int index = Derived::NextEnumerationIndex(isolate, dictionary);
+  if (!PropertyDetails::CanSetIndex(index)) {
+    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kTooManyProperties),
+                    Derived);
+  }
   details = details.set_index(index);
   dictionary = AddNoUpdateNextEnumerationIndex(isolate, dictionary, key, value,
                                                details, entry_out);

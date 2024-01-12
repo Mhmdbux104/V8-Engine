@@ -2715,7 +2715,8 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
       details = details.set_cell_type(cell_type);
       auto cell = isolate->factory()->NewPropertyCell(name, details, value);
       dictionary =
-          GlobalDictionary::Add(isolate, dictionary, name, cell, details);
+          GlobalDictionary::Add(isolate, dictionary, name, cell, details)
+              .ToHandleChecked();
       global_obj->set_global_dictionary(*dictionary, kReleaseStore);
     } else {
       PropertyCell::PrepareForAndSetValue(isolate, dictionary, entry, value,
@@ -2744,7 +2745,8 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
         DCHECK_IMPLIES(object->map()->is_prototype_map(),
                        Map::IsPrototypeChainInvalidated(object->map()));
         dictionary =
-            NameDictionary::Add(isolate, dictionary, name, value, details);
+            NameDictionary::Add(isolate, dictionary, name, value, details)
+                .ToHandleChecked();
         object->SetProperties(*dictionary);
       } else {
         PropertyDetails original_details = dictionary->DetailsAt(entry);
@@ -3310,7 +3312,8 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
       ord_dictionary =
           SwissNameDictionary::Add(isolate, ord_dictionary, key, value, d);
     } else {
-      dictionary = NameDictionary::Add(isolate, dictionary, key, value, d);
+      dictionary = NameDictionary::Add(isolate, dictionary, key, value, d)
+                       .ToHandleChecked();
     }
   }
 
