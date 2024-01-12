@@ -16,6 +16,52 @@
       "message": "PTAL.",
       "revId": "3e6913f618d86c0c9bc0a4d80ce13ccce5900046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dffa927_ffde8841",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-12T17:12:41Z",
+      "side": 1,
+      "message": "If every single branch asserts this, we should move it out of the `if`.",
+      "range": {
+        "startLine": 1183,
+        "startChar": 8,
+        "endLine": 1183,
+        "endChar": 40
+      },
+      "revId": "3e6913f618d86c0c9bc0a4d80ce13ccce5900046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090f997e_0433e060",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-12T17:12:41Z",
+      "side": 1,
+      "message": "These views are meant for code paths that have to be generic.\nIt should be replaceable with `const WordBinopOp\u0026 binop \u003d this-\u003eGet(node).template Cast\u003cWordBinopOp\u003e();`",
+      "range": {
+        "startLine": 1376,
+        "startChar": 4,
+        "endLine": 1376,
+        "endChar": 45
+      },
+      "revId": "3e6913f618d86c0c9bc0a4d80ce13ccce5900046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
