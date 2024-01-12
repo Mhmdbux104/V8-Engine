@@ -616,6 +616,21 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
           CachedTieringDecision::kEarlyMaglev) {
     shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyTurbofan);
   }
+  if (shared->profile_guided_tiering_state() ==
+      ProfileGuidedTieringState::kProfiling) {
+    if (compilation_info()->closure()->feedback_vector()->Serialize(
+            isolate, *compilation_info()->closure(),
+            compilation_info()->inlined_functions(), true,
+            compilation_info()->code()->instruction_size())) {
+      shared->set_profile_guided_tiering_state(
+          ProfileGuidedTieringState::kRightNowOptimize);
+    } else {
+      shared->set_profile_guided_tiering_state(
+          ProfileGuidedTieringState::kNormal);
+      shared->set_feedback_data(*isolate->factory()->undefined_value(),
+                                kReleaseStore);
+    }
+  }
 }
 
 void TurbofanCompilationJob::RecordFunctionCompilation(
@@ -4153,6 +4168,20 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     if (v8_flags.profile_guided_optimization &&
         shared->cached_tiering_decision() == CachedTieringDecision::kPending) {
       shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyMaglev);
+    }
+    if (shared->profile_guided_tiering_state() ==
+        ProfileGuidedTieringState::kProfiling) {
+      if (function->feedback_vector()->Serialize(
+              isolate, *function, job->inlined_functions(), false,
+              code->instruction_size())) {
+        shared->set_profile_guided_tiering_state(
+            ProfileGuidedTieringState::kRightNowOptimize);
+      } else {
+        shared->set_profile_guided_tiering_state(
+            ProfileGuidedTieringState::kNormal);
+        shared->set_feedback_data(*isolate->factory()->undefined_value(),
+                                  kReleaseStore);
+      }
     }
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),

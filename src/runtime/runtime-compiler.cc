@@ -338,7 +338,15 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   TimerEventScope<TimerEventDeoptimizeCode> timer(isolate);
   TRACE_EVENT0("v8", "V8.DeoptimizeCode");
   Handle<JSFunction> function = deoptimizer->function();
-  if (v8_flags.profile_guided_optimization) {
+  if (!function->feedback_vector()->profiling() &&
+      function->shared()->profile_guided_tiering_state() ==
+          ProfileGuidedTieringState::kRightNowOptimize) {
+    function->shared()->set_profile_guided_tiering_state(
+        ProfileGuidedTieringState::kProfiling);
+    function->shared()->set_feedback_data(
+        *isolate->factory()->undefined_value(), kReleaseStore);
+    function->feedback_vector()->set_profiling(true);
+  } else if (v8_flags.profile_guided_optimization) {
     function->shared()->set_cached_tiering_decision(
         CachedTieringDecision::kNormal);
   }
