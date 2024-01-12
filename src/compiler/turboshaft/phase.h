@@ -37,6 +37,7 @@ enum class TurboshaftPipelineKind {
 };
 
 class LoopUnrollingAnalyzer;
+class WasmRevecAnalyzer;
 
 class PipelineData : public base::ContextualClass<PipelineData> {
  public:
@@ -134,6 +135,18 @@ class PipelineData : public base::ContextualClass<PipelineData> {
     return loop_unrolling_analyzer_;
   }
 
+  void set_wasm_revec_analyzer(WasmRevecAnalyzer* wasm_revec_analyzer) {
+    DCHECK_NULL(wasm_revec_analyzer_);
+    wasm_revec_analyzer_ = wasm_revec_analyzer;
+  }
+
+  void clear_wasm_revec_analyzer() { wasm_revec_analyzer_ = nullptr; }
+
+  WasmRevecAnalyzer* wasm_revec_analyzer() const {
+    DCHECK_NOT_NULL(wasm_revec_analyzer_);
+    return wasm_revec_analyzer_;
+  }
+
  private:
   // Turbofan's PipelineData owns most of these objects. We only hold references
   // to them.
@@ -160,6 +173,8 @@ class PipelineData : public base::ContextualClass<PipelineData> {
   const wasm::FunctionSig* wasm_sig_ = nullptr;
   const wasm::WasmModule* wasm_module_ = nullptr;
   bool is_wasm_ = false;
+
+  WasmRevecAnalyzer* wasm_revec_analyzer_ = nullptr;
 #else
   static constexpr bool is_wasm_ = false;
 #endif
