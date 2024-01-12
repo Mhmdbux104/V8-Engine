@@ -326,6 +326,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34931c12_4ffb3f12",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-01-12T08:54:51Z",
+      "side": 1,
+      "message": "You are right, I check the code again and find that the base can be different.[1]\n\nSo the equal check for base is necessary when calculating the offset.\n\nConsidering that the case is uncommon （at lease we haven\u0027t seen it in XNNPACK so far）, so we won\u0027t take the offset from base into consideration now and just simply set it as in-calculatable. We will implement that if we found such pattern in the future in real world applications.\n\nThanks! \n\n[1]. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d770;bpv\u003d1;bpt\u003d0",
+      "parentUuid": "24858e2a_3fff4110",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "569c513e_c7d960c1",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
         "patchSetId": 4
