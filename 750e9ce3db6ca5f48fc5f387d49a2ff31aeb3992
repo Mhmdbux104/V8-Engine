@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1469aa45_e929b727",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-01-12T08:08:05Z",
+      "side": 1,
+      "message": "Nit: *enabled.",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "848c2e25_ee6662c8",
@@ -48,6 +65,23 @@
       "writtenOn": "2024-01-11T14:15:40Z",
       "side": 1,
       "message": "Just to set expectations here, this code does not compile yet, so I completely understand if people prefer to wait until reviewing!",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeae9252_b53dbca6",
+        "filename": "src/sandbox/isolate-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-01-12T08:08:05Z",
+      "side": 1,
+      "message": "I suspect we don\u0027t have external pointer slots in large objects and even if so in the first kPageSize bytes. I guess we should at least have a CHECK or something to assert this.",
       "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
