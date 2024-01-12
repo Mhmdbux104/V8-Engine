@@ -16,6 +16,46 @@
       "message": "lgtm from my side. Please wait for Nico",
       "revId": "0a3b530f4e39235ddd979d9a076d35473938c8ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eafb254_326f89ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-12T14:06:24Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "0a3b530f4e39235ddd979d9a076d35473938c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5753df8_4e454361",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-12T14:06:24Z",
+      "side": 1,
+      "message": "nit: Why `HandlerKind` rather than `HandleKind`?",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 24
+      },
+      "revId": "0a3b530f4e39235ddd979d9a076d35473938c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
