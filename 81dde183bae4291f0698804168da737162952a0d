@@ -302,6 +302,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24858e2a_3fff4110",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-12T08:17:37Z",
+      "side": 1,
+      "message": "Searching for `__ Load(` in turboshaft-graph-interface.cc, I see lots of different bases. That being said, I don\u0027t know much about Wasm, and landing like this is probably safe since `DCHECK_EQ(this-\u003eop_-\u003ebase(), rhs.op_-\u003ebase());` will soon break if bases can indeed be different.",
+      "parentUuid": "f476a7cc_0f448ebe",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "81dde183bae4291f0698804168da737162952a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "569c513e_c7d960c1",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
         "patchSetId": 4
