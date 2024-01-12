@@ -382,6 +382,30 @@
       },
       "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2522220_f58b7dc0",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-12T08:15:57Z",
+      "side": 1,
+      "message": "That\u0027s what we expected. Now we have some tests to detect these issues at least. Since we don\u0027t have a good way currently to verify that a fix actually works, I would leave putting the fix together to you, but we can certainly help with ideas/reviews.\n\nWhat Matthias suggested seems the most promising approach to me: Adjust the byte order when assembling the masks. There we do have precise types of fields and can do a correct reshuffling of the individual `uint8_t`, `uint16_t`, ... fields.",
+      "parentUuid": "f933bb98_616ebd76",
+      "range": {
+        "startLine": 886,
+        "startChar": 4,
+        "endLine": 886,
+        "endChar": 22
+      },
+      "revId": "fba50224bffcba2f6314a56f0f27638d1f394a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
