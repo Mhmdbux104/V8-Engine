@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f83a9e_8b49b3cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-12T17:44:39Z",
+      "side": 1,
+      "message": "Actually using a different route to govern when sentinel active continuation created",
+      "revId": "1fc7d45dd910a13d90a0f438588e00353b76fd2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
