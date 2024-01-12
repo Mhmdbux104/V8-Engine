@@ -52,6 +52,24 @@
       "parentUuid": "3675d2f7_ff0ce66f",
       "revId": "2e24e9d138db7047f4db294ff888cd77598f8a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577e9b52_1fba91bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2024-01-12T07:04:48Z",
+      "side": 1,
+      "message": "Thanks, we will keep tracking the related cases. We will update this CL as soon as we identify performance-related optimizations.",
+      "parentUuid": "10f75971_aec03f77",
+      "revId": "2e24e9d138db7047f4db294ff888cd77598f8a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
