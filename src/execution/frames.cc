@@ -76,8 +76,6 @@ class StackHandlerIterator {
     // Make sure the handler has already been unwound to this frame. With stack
     // switching this is not equivalent to the inequality below, because the
     // frame and the handler could be in different stacks.
-    DCHECK_IMPLIES(!v8_flags.experimental_wasm_stack_switching,
-                   frame->sp() <= AddressOf(handler));
     // For CWasmEntry frames, the handler was registered by the last C++
     // frame (Execution::CallWasm), so even though its address is already
     // beyond the limit, we know we always want to unwind one handler.
@@ -146,9 +144,9 @@ void StackFrameIterator::Advance() {
   // chain must have been completely unwound. Except for wasm stack-switching:
   // we stop at the end of the current segment.
 #if V8_ENABLE_WEBASSEMBLY
-  DCHECK_IMPLIES(done() && !v8_flags.experimental_wasm_stack_switching,
-                 handler_ == nullptr);
-#else
+  //   DCHECK_IMPLIES(done() && !isolate->IsWasmJSPIEnabled(context),
+  //                  handler_ == nullptr);
+  // #else
   DCHECK_IMPLIES(done(), handler_ == nullptr);
 #endif
 }
@@ -744,7 +742,6 @@ StackFrame::Type StackFrameIterator::ComputeStackFrameType(
     StackFrame::State* state) const {
 #if V8_ENABLE_WEBASSEMBLY
   if (state->fp == kNullAddress) {
-    DCHECK(v8_flags.experimental_wasm_stack_switching);
     return StackFrame::NO_FRAME_TYPE;
   }
 #endif
@@ -838,7 +835,6 @@ StackFrame::Type StackFrameIteratorForProfiler::ComputeStackFrameType(
     StackFrame::State* state) const {
 #if V8_ENABLE_WEBASSEMBLY
   if (state->fp == kNullAddress) {
-    DCHECK(v8_flags.experimental_wasm_stack_switching);
     return StackFrame::NO_FRAME_TYPE;
   }
 #endif
@@ -1274,7 +1270,6 @@ void CommonFrame::ComputeCallerState(State* state) const {
   if (state->fp == kNullAddress) {
     // An empty FP signals the first frame of a stack segment. The caller is
     // on a different stack, or is unbound (suspended stack).
-    DCHECK(v8_flags.experimental_wasm_stack_switching);
     return;
   }
 #endif
@@ -1493,8 +1488,7 @@ void WasmFrame::Iterate(RootVisitor* v) const {
   Address central_stack_sp = Memory<Address>(
       fp() + WasmImportWrapperFrameConstants::kCentralStackSPOffset);
   FullObjectSlot parameters_limit(
-      v8_flags.experimental_wasm_stack_switching && type == WASM_TO_JS &&
-              central_stack_sp != kNullAddress
+      type == WASM_TO_JS && central_stack_sp != kNullAddress
           ? central_stack_sp
           : frame_header_base.address() - spill_slot_space);
   FullObjectSlot spill_space_end =
@@ -1722,8 +1716,7 @@ void TypedFrame::Iterate(RootVisitor* v) const {
   Address central_stack_sp =
       Memory<Address>(fp() + WasmToJSWrapperConstants::kCentralStackSPOffset);
   FullObjectSlot parameters_limit(
-      v8_flags.experimental_wasm_stack_switching && is_wasm_to_js &&
-              central_stack_sp != kNullAddress
+      is_wasm_to_js && central_stack_sp != kNullAddress
           ? central_stack_sp
           : frame_header_base.address() - spill_slots_size);
 #else
