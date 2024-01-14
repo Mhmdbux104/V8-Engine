@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776673d6_816f4260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-14T12:37:44Z",
+      "side": 1,
+      "message": "According to https://v8.dev/docs/feature-launch-process\nIt seems that the shipping process is similar to Blink like I2S. Does it right?",
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

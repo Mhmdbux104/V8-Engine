@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6ee6866_a4a29f05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-14T12:37:44Z",
+      "side": 1,
+      "message": "PTAL for mjunit/compiler/float16-array.js",
+      "parentUuid": "717004d4_2f3e47e3",
+      "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73f47b9e_383f273a",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 49
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4b7f2c5_e8d8a939",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-14T12:37:44Z",
+      "side": 1,
+      "message": "I see.\nI assumed that it could not be polymorphic typed-array.\nCan I ask how that can be?\n\nChanged to handle monomorphic and polymorphic both.",
+      "parentUuid": "73f47b9e_383f273a",
+      "range": {
+        "startLine": 2048,
+        "startChar": 0,
+        "endLine": 2052,
+        "endChar": 3
+      },
+      "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e95bbc9a_40db34a2",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 49
@@ -71,6 +113,30 @@
       "writtenOn": "2024-01-10T09:05:59Z",
       "side": 1,
       "message": "Deopting unconditionally for FP16 store/loads will cause deopt loops. It\u0027s fine to do this temporarily so that you don\u0027t have to add Float16 support throughout the compiler, but we cannot ship like that. In that case, please add a TODO so that we don\u0027t forget to change this before shipping.",
+      "range": {
+        "startLine": 2088,
+        "startChar": 2,
+        "endLine": 2088,
+        "endChar": 41
+      },
+      "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773e6a4e_c386ef90",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-14T12:37:44Z",
+      "side": 1,
+      "message": "Oh, I see. \nPerhaps how about shipping this feature gradually?\n The way to ship this feature as software implemented to avoid the deopt-loop.\n\nAnd we gradually support the hardware layer to provide optimization.\n\nI am not sure which steps or processes are better. \nSo, I added the comment you reviewed.",
+      "parentUuid": "e95bbc9a_40db34a2",
       "range": {
         "startLine": 2088,
         "startChar": 2,
