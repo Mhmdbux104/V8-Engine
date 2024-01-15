@@ -217,7 +217,8 @@ void InliningTree::FullyExpand(const size_t initial_graph_size) {
 
 bool InliningTree::SmallEnoughToInline(size_t initial_graph_size,
                                        size_t inlined_wire_byte_count) {
-  if (wire_byte_size_ > static_cast<int>(v8_flags.wasm_inlining_max_size)) {
+  if (wire_byte_size_ >
+      static_cast<int>(v8_flags.wasm_inlining_max_size_turboshaft)) {
     return false;
   }
   // For tiny functions, let's be a bit more generous.
@@ -233,8 +234,8 @@ bool InliningTree::SmallEnoughToInline(size_t initial_graph_size,
                        v8_flags.wasm_inlining_factor * initial_graph_size);
   // Independent of the wasm_inlining_budget, for large functions we should
   // still allow some inlining.
-  size_t full_budget =
-      std::max<size_t>(v8_flags.wasm_inlining_budget, initial_graph_size * 1.1);
+  size_t full_budget = std::max<size_t>(
+      v8_flags.wasm_inlining_budget_turboshaft, initial_graph_size * 1.1);
   size_t total_size = initial_graph_size + inlined_wire_byte_count +
                       static_cast<size_t>(wire_byte_size_);
   return total_size < std::min<size_t>(budget, full_budget);

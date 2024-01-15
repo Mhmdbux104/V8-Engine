@@ -1533,7 +1533,11 @@ DEFINE_BOOL(wasm_math_intrinsics, true,
 
 DEFINE_SIZE_T(wasm_inlining_budget, 5000,
               "maximum graph size (in TF nodes) that allows inlining more")
+DEFINE_SIZE_T(wasm_inlining_budget_turboshaft, 7000,
+              "maximum graph size (in wire bytes) that allows inlining more")
 DEFINE_SIZE_T(wasm_inlining_max_size, 500,
+              "maximum function size (in wire bytes) that may be inlined")
+DEFINE_SIZE_T(wasm_inlining_max_size_turboshaft, 600,
               "maximum function size (in wire bytes) that may be inlined")
 DEFINE_SIZE_T(
     wasm_inlining_factor, 3,
