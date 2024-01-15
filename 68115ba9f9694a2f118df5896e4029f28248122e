@@ -34,6 +34,23 @@
       "parentUuid": "56e4351c_92ecd9a0",
       "revId": "68115ba9f9694a2f118df5896e4029f28248122e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9830f787_1d087888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-15T11:31:51Z",
+      "side": 1,
+      "message": "When requesting OWNERS reviews, it\u0027s also good practice to tell everyone what they\u0027re expected to review, e.g.:\nAlice for src/foo/\nBob for src/bar/ and src/baz/",
+      "revId": "68115ba9f9694a2f118df5896e4029f28248122e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
