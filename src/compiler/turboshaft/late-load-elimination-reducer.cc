@@ -63,6 +63,7 @@ void LateLoadEliminationAnalyzer::ProcessBlock(const Block& block,
       case Opcode::kMemoryBarrier:
       case Opcode::kStackCheck:
       case Opcode::kParameter:
+      case Opcode::kDebugBreak:
 #ifdef V8_ENABLE_WEBASSEMBLY
       case Opcode::kSimd128LaneMemory:
       case Opcode::kGlobalSet:
