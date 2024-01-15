@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ca302b3_3be344b5",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-15T15:54:25Z",
+      "side": 1,
+      "message": "Ok, thanks for the explanation. So it was just coincidental that the `v8_mac64_rel` bot broke, in principle that would have been a bug for any x64 machine, right?\n\nNot adding alignment for Builtins sounds fine, but could you add a comment at the early return in `AlignForJCCErratum` explaining the rationale (similar to how you did here)?",
+      "parentUuid": "27a4067d_42bc554c",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14ce765f_2431efa9",
         "filename": "src/codegen/x64/assembler-x64.cc",
         "patchSetId": 7

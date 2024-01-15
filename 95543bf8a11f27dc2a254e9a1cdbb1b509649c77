@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77e0a79_f8ca6d11",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-15T15:54:25Z",
+      "side": 1,
+      "message": "There is a lot of duplication in those `case`s, can you factor it out into a function that takes the `FirstMacroFusionInstKind` and `condition` as an argument and returns `book`, i.e., something like:\n```\nif (ShouldAlignForJCCErratum(FirstMacroFusionInstKind::kCmp, condition)) {\n  ASSEMBLE_COMPARE(aligned_cmpb, aligned_testb);\n} else {\n  ASSEMBLE_COMPARE(cmpb, testb);\n}\nbreak;\n```",
+      "revId": "95543bf8a11f27dc2a254e9a1cdbb1b509649c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

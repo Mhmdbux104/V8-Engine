@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure why running `git cl format` will add a space here, do you have any idea?",
       "revId": "e9e41570d5cfa7e49a6051d01487ba3a16315227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4107c4e7_415e2fed",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-15T15:54:25Z",
+      "side": 1,
+      "message": "No idea either, possibly because `clang-format` thinks this is the keyword-like form of the `!` logical operator (see https://en.cppreference.com/w/cpp/language/operator_logical)?\nCan you manually remove the space? If not, let\u0027s ignore it for now. It will be worked on upstream at https://github.com/llvm/llvm-project/issues/78166.",
+      "parentUuid": "b5c9316a_aa0584e4",
+      "revId": "e9e41570d5cfa7e49a6051d01487ba3a16315227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

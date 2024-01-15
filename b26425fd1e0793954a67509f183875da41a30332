@@ -88,6 +88,24 @@
       "parentUuid": "e274f99e_d7e51278",
       "revId": "b26425fd1e0793954a67509f183875da41a30332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db41160a_17e63fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-15T15:54:25Z",
+      "side": 1,
+      "message": "Thanks a lot for the simplifications and sorry for getting back to you so late.\n\nVery nice pinpoint results for runtime improvements. Regarding code size increase: I would say 5-6% are fine, given that only hot functions are compiled with TurboFan. In any case, we can land this first, and then try to tune heuristics further in follow-up CLs.",
+      "parentUuid": "9bb03e67_4ee425fd",
+      "revId": "b26425fd1e0793954a67509f183875da41a30332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
