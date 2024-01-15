@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5995bb1_7360db47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-15T15:37:00Z",
+      "side": 1,
+      "message": "PTAL. See:\nhttps://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket/8758854328123511233/+/u/compile__with_patch_/execution_details",
+      "revId": "8999e49ac6a5ab1ed4f844271e8a74b7b3d2eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
