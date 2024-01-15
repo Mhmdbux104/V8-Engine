@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81503ef0_2cac9f51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-15T07:53:09Z",
+      "side": 1,
+      "message": "PTAL! It\u0027s mostly a trivial change, except that a number of places now have to use full pointer comparison (many only temporarily though, and they are marked with a static_assert).",
+      "revId": "b9dcab6f689ae9dbce9044a3aafe046c9c5d361c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153fe6e4_a4a0adc0",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4602,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-15T07:53:09Z",
+      "side": 1,
+      "message": "We have runtime functions that can return `Code` objects, so here we now have to use full pointer comparison. This seems to be the only place though (at least the changes from crrev.com/c/5181094 didn\u0027t find anything else). The alternative would be to change all these runtime functions to return the `CodeWrapper` object instead, but that seems like a more invasive change. LMK what you think though!",
+      "range": {
+        "startLine": 4602,
+        "startChar": 49,
+        "endLine": 4602,
+        "endChar": 61
+      },
+      "revId": "b9dcab6f689ae9dbce9044a3aafe046c9c5d361c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
