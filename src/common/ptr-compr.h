@@ -73,6 +73,10 @@ using V8HeapCompressionScheme = V8HeapCompressionSchemeImpl<MainCage>;
 // Compression scheme used for compressed pointers between trusted objects in
 // the trusted heap space, outside of the sandbox.
 class TrustedCage : public AllStatic {
+ public:
+  static uintptr_t base() { return base_; }
+
+ private:
   friend class V8HeapCompressionSchemeImpl<TrustedCage>;
 
   // The TrustedCage is only used in the shared cage build configuration, so
