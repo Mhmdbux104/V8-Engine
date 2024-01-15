@@ -33,6 +33,23 @@
       "message": "Given current discussions about compiler memory usage, we might want to just abandon this for now.",
       "revId": "f40767cca8cfc2f2cfa0f9ba76415a36e3a75ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefa6913_bf2dc347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-15T16:51:29Z",
+      "side": 1,
+      "message": "LGTM. No strong opinion on whether this is worth doing as a short-term change. (Considering that we\u0027re planning to spend more significant time re-tuning heuristics after landing call-indirect inlining.)",
+      "revId": "f40767cca8cfc2f2cfa0f9ba76415a36e3a75ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
