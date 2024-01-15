@@ -144,8 +144,15 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
           v8_flags.maglev_hoist_osr_value_phi_untagging &&
           input->Is<InitialValue>() &&
           CanHoistUntaggingTo(*builder_->graph()->begin())) {
-        hoist_untagging = HoistType::kPrologue;
-        continue;
+        // In case of a hole float64 or a non-truncating i32 we can end up
+        // deoptimizing more than required, since the hoisted untagging is not
+        // allowed to do a lossy conversion.
+        if (!node->get_uses_repr_hints().contains_any(
+                {UseRepresentation::kFloat64, UseRepresentation::kUint32,
+                 UseRepresentation::kInt32})) {
+          hoist_untagging = HoistType::kPrologue;
+          continue;
+        }
       }
       if (node->is_loop_phi()) {
         BasicBlock* dominator = node->merge_state()->predecessor_at(0);
@@ -585,7 +592,6 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
       }
       ValueNode* untagged;
       switch (repr) {
-        case ValueRepresentation::kUint32:
         case ValueRepresentation::kInt32:
           if (!deopt_frame) {
             DCHECK(
@@ -606,8 +612,6 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                                block, NewNodePosition::kEnd, deopt_frame);
           }
           break;
-        case ValueRepresentation::kTagged:
-          UNREACHABLE();
         case ValueRepresentation::kFloat64:
         case ValueRepresentation::kHoleyFloat64:
           if (!deopt_frame) {
@@ -624,8 +628,13 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                                    builder_->zone(), {input},
                                    TaggedToFloat64ConversionType::kOnlyNumber),
                                block, NewNodePosition::kEnd, deopt_frame);
+            untagged = AddNode(NodeBase::New<CheckedHoleyFloat64ToFloat64>(
+                                   builder_->zone(), {untagged}),
+                               block, NewNodePosition::kEnd, deopt_frame);
           }
           break;
+        case ValueRepresentation::kTagged:
+        case ValueRepresentation::kUint32:
         case ValueRepresentation::kIntPtr:
           UNREACHABLE();
       }
