@@ -633,7 +633,6 @@
           "name": "WasmInliningLoopArray",
           "main": "run.js",
           "flags": [
-            "--experimental-wasm-gc",
             "--experimental-wasm-js-inlining"
           ],
           "resources": ["wasm-inlining-loop-array.js"],
