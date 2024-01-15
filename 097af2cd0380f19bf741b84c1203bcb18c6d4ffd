@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df97bb32_d4f3ba4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-15T12:46:10Z",
+      "side": 1,
+      "message": "PTAL now",
+      "revId": "097af2cd0380f19bf741b84c1203bcb18c6d4ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9518e7f5_cd1bf450",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-15T12:46:10Z",
+      "side": 1,
+      "message": "Before landing I will set this back to `false` and then enable in a separate CL",
+      "range": {
+        "startLine": 1294,
+        "startChar": 28,
+        "endLine": 1294,
+        "endChar": 32
+      },
+      "revId": "097af2cd0380f19bf741b84c1203bcb18c6d4ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
