@@ -5,6 +5,8 @@
 #ifndef INCLUDE_V8_TEMPLATE_H_
 #define INCLUDE_V8_TEMPLATE_H_
 
+#include <cstddef>
+
 #include "v8-data.h"               // NOLINT(build/include_directory)
 #include "v8-function-callback.h"  // NOLINT(build/include_directory)
 #include "v8-local-handle.h"       // NOLINT(build/include_directory)
@@ -780,6 +782,8 @@ class V8_EXPORT ObjectTemplate : public Template {
 
   /** Creates a new instance of this template.*/
   V8_WARN_UNUSED_RESULT MaybeLocal<Object> NewInstance(Local<Context> context);
+  V8_WARN_UNUSED_RESULT MaybeLocal<Object> NewInstance(
+      Local<Context> context, MemorySpan<MaybeLocal<Value>> property_values);
 
   /**
    * Sets an accessor on the object template.
@@ -939,6 +943,16 @@ class V8_EXPORT ObjectTemplate : public Template {
    */
   void SetCodeLike();
   bool IsCodeLike() const;
+
+  /**
+   * Declares data properties that can be passed on instantiation of the
+   * template. Properties can only be declared once and are then immutable.
+   *
+   * \param names the keys that can be passed on instantiation.
+   * \param name_lengths the lengths of the keys in `names`.
+   */
+  void SetDataProperties(const MemorySpan<const char*>& names,
+                         const MemorySpan<size_t>& name_lengths);
 
   V8_INLINE static ObjectTemplate* Cast(Data* data);
 
