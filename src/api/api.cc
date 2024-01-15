@@ -101,6 +101,7 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
+#include "src/objects/string.h"
 #include "src/objects/synthetic-module-inl.h"
 #include "src/objects/templates.h"
 #include "src/objects/value-serializer.h"
@@ -1234,6 +1235,7 @@ Local<ObjectTemplate> ObjectTemplateNew(i::Isolate* i_isolate,
     if (!constructor.IsEmpty()) {
       raw->set_constructor(*Utils::OpenDirectHandle(*constructor));
     }
+    raw->set_property_names(i::ReadOnlyRoots(i_isolate).empty_fixed_array());
   }
   return Utils::ToLocal(obj);
 }
@@ -1957,6 +1959,34 @@ void ObjectTemplate::SetCodeLike() {
   i::Isolate* i_isolate = self->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   self->set_code_like(true);
+}
+
+void ObjectTemplate::SetDataProperties(const MemorySpan<const char*>& names,
+                                       const MemorySpan<size_t>& name_lengths) {
+  auto self = Utils::OpenDirectHandle(this);
+  CHECK_EQ(names.size(), name_lengths.size());
+
+  i::Isolate* i_isolate = self->GetIsolate();
+  auto* factory = i_isolate->factory();
+
+  CHECK_EQ(*factory->empty_fixed_array(), self->property_names());
+
+  i::Handle<i::FixedArray> property_names = factory->NewFixedArray(
+      static_cast<int>(names.size()), i::AllocationType::kOld);
+  uint64_t seed = HashSeed(i_isolate);
+  for (size_t i = 0; i < names.size(); i++) {
+    const char* name = names[i];
+    size_t name_len = name_lengths[i];
+    DCHECK_EQ(strlen(name), name_len);
+    i::Handle<i::SeqOneByteString> internalized_name =
+        i_isolate->factory()->NewOneByteInternalizedString(
+            base::Vector<const uint8_t>(reinterpret_cast<const uint8_t*>(name),
+                                        name_len),
+            i::StringHasher::HashSequentialString<char>(
+                name, static_cast<int>(name_len), seed));
+    property_names->set(static_cast<int>(i), *internalized_name);
+  }
+  self->set_property_names(*property_names);
 }
 
 // --- S c r i p t s ---
@@ -7326,9 +7356,36 @@ MaybeLocal<v8::Object> ObjectTemplate::NewInstance(Local<Context> context) {
   PREPARE_FOR_EXECUTION(context, ObjectTemplate, NewInstance);
   auto self = Utils::OpenHandle(this);
   Local<Object> result;
+  // Use the other `NewInstance()` when requring mandatory properties.
   has_exception = !ToLocal<Object>(
       i::ApiNatives::InstantiateObject(i_isolate, self), &result);
   RETURN_ON_FAILED_EXECUTION(Object);
+  RETURN_ESCAPED(result);
+}
+
+MaybeLocal<v8::Object> ObjectTemplate::NewInstance(
+    Local<Context> context, MemorySpan<MaybeLocal<Object>> property_values) {
+  PREPARE_FOR_EXECUTION(context, ObjectTemplate, NewInstance);
+  auto self = Utils::OpenHandle(this);
+  Local<Object> result;
+  has_exception = !ToLocal<Object>(
+      i::ApiNatives::InstantiateObject(i_isolate, self), &result);
+  RETURN_ON_FAILED_EXECUTION(Object);
+
+  auto property_names = handle(self->property_names(), i_isolate);
+  int property_names_len = property_names->length();
+  for (int i = 0;
+       i < static_cast<int>(property_values.size()) && i < property_names_len;
+       i++) {
+    if (!property_values[i].IsEmpty()) {
+      Local<String> key =
+          ToApiHandle<String>(handle(property_names->get(i), i_isolate));
+      result
+          ->DefineOwnProperty(context, key, property_values[i].ToLocalChecked())
+          .Check();
+    }
+  }
+
   RETURN_ESCAPED(result);
 }
 
