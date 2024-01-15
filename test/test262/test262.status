@@ -2141,9 +2141,6 @@
   'built-ins/Atomics/xor/bad-range': [FAIL],
   'built-ins/Atomics/xor/good-views': [FAIL],
 
-  # https://bugs.chromium.org/p/v8/issues/detail?id=14530
-  'built-ins/Array/length/define-own-prop-length-error': [FAIL],
-
   # https://github.com/tc39/test262/pull/3985
   'built-ins/Set/prototype/difference/subclass-receiver-methods': [FAIL],
 
