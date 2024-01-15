@@ -500,7 +500,17 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void Trap();
   void DebugBreak();
 
-  void CompareRoot(Register with, RootIndex index);
+  enum class ComparisonMode {
+    // The default compare mode will use a 32-bit comparison when pointer
+    // compression is enabled and the root is a tagged value.
+    kDefault,
+    // This mode can be used when the value to compare may not be located inside
+    // the main pointer compression cage.
+    kFullPointer,
+  };
+
+  void CompareRoot(Register with, RootIndex index,
+                   ComparisonMode mode = ComparisonMode::kDefault);
   void CompareTaggedRoot(Register with, RootIndex index);
   void CompareRoot(Operand with, RootIndex index);
 
