@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe96a18_7ead64de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-15T13:37:32Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL. I think it\u0027s somewhat unfortunate to lose performance here again but we should first port things over correctly and then we can reconsider runtime vs. compile time performance.\n@dmercadier@chromium.org: FYI.\n\nAs a follow-up I will probably play around with the budgets to see if we can transform some of the turboshaft compile time improvements into runtime improvements, but that should be done as a follow-up.",
+      "revId": "5114ec05341ed31f57fba2e2c4f465452c2ed6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30572714_0a6987a6",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-15T13:37:32Z",
+      "side": 1,
+      "message": "This copy is just taken over from the Turbofan implementation as it got lost and I still think it adds value.",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 31
+      },
+      "revId": "5114ec05341ed31f57fba2e2c4f465452c2ed6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
