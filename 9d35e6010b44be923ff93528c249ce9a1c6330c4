@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75eb79ce_6ba2b308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-15T11:47:03Z",
+      "side": 1,
+      "message": "PTAL. The bot for gcmole CLs picks --r-owners, which selects a reviewer from this file. Hence, they should be up to date.",
+      "revId": "9d35e6010b44be923ff93528c249ce9a1c6330c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
