@@ -1790,10 +1790,32 @@ class MachineLoweringReducer : public Next {
     return CallBuiltinForBigIntOp(Builtin::kBigIntUnaryMinus, {input});
   }
 
-  V<Word32> REDUCE(StringAt)(V<String> string, V<WordPtr> pos,
+  V<Word32> REDUCE(StringAt)(V<String> string_index, V<WordPtr> pos,
                              StringAtOp::Kind kind) {
     if (kind == StringAtOp::Kind::kCharCode) {
       Label<Word32> done(this);
+
+      if (const ConstantOp* cst =
+              __ matcher().template TryCast<ConstantOp>(string_index);
+          cst && cst->kind == ConstantOp::Kind::kHeapObject) {
+        // For constant SeqString, we have a fast-path that doesn't run through
+        // the loop.
+        UnparkedScopeIfNeeded unpark(broker_);
+        HeapObjectRef ref = MakeRef(broker_, cst->handle());
+        if (ref.IsString()) {
+          StringRef string = ref.AsString();
+          if (string.IsSeqString()) {
+            bool one_byte = string.IsOneByteRepresentation();
+            V<Map> map = __ LoadMapField(string_index);
+            Handle<Map> expected_map = string.map(broker_).object();
+            IF (__ TaggedEqual(map, __ HeapConstant(expected_map))) {
+              GOTO(done, LoadFromSeqString(string_index, pos,
+                                           __ Word32Constant(one_byte)));
+            }
+            END_IF
+          }
+        }
+      }
       // TODO(dmercadier): the runtime label should be deferred, and because
       // Labels/Blocks don't have deferred annotation, we achieve this by
       // marking all branches to this Label as UNLIKELY, but 1) it's easy to
@@ -1804,7 +1826,7 @@ class MachineLoweringReducer : public Next {
       // We need a loop here to properly deal with indirect strings
       // (SlicedString, ConsString and ThinString).
       LoopLabel<> loop(this);
-      ScopedVar<String> receiver(Asm(), string);
+      ScopedVar<String> receiver(Asm(), string_index);
       ScopedVar<WordPtr> position(Asm(), pos);
       GOTO(loop);
 
@@ -1915,17 +1937,18 @@ class MachineLoweringReducer : public Next {
       DCHECK_EQ(kind, StringAtOp::Kind::kCodePoint);
       Label<Word32> done(this);
 
-      V<Word32> first_code_unit = __ StringCharCodeAt(string, pos);
+      V<Word32> first_code_unit = __ StringCharCodeAt(string_index, pos);
       GOTO_IF_NOT(UNLIKELY(__ Word32Equal(
                       __ Word32BitwiseAnd(first_code_unit, 0xFC00), 0xD800)),
                   done, first_code_unit);
       V<WordPtr> length =
           __ ChangeUint32ToUintPtr(__ template LoadField<Word32>(
-              string, AccessBuilder::ForStringLength()));
+              string_index, AccessBuilder::ForStringLength()));
       V<WordPtr> next_index = __ WordPtrAdd(pos, 1);
       GOTO_IF_NOT(__ IntPtrLessThan(next_index, length), done, first_code_unit);
 
-      V<Word32> second_code_unit = __ StringCharCodeAt(string, next_index);
+      V<Word32> second_code_unit =
+          __ StringCharCodeAt(string_index, next_index);
       GOTO_IF_NOT(
           __ Word32Equal(__ Word32BitwiseAnd(second_code_unit, 0xFC00), 0xDC00),
           done, first_code_unit);
@@ -3142,18 +3165,16 @@ class MachineLoweringReducer : public Next {
 
   bool DependOnNoUndetectableObjectsProtector() {
     if (!undetectable_objects_protector_) {
-      UnparkedScopeIfNeeded unpark(PipelineData::Get().broker());
+      UnparkedScopeIfNeeded unpark(broker_);
       undetectable_objects_protector_ =
-          PipelineData::Get()
-              .broker()
-              ->dependencies()
-              ->DependOnNoUndetectableObjectsProtector();
+          broker_->dependencies()->DependOnNoUndetectableObjectsProtector();
     }
     return *undetectable_objects_protector_;
   }
 
   Isolate* isolate_ = PipelineData::Get().isolate();
   Factory* factory_ = isolate_ ? isolate_->factory() : nullptr;
+  JSHeapBroker* broker_ = PipelineData::Get().broker();
   base::Optional<bool> undetectable_objects_protector_ = {};
 };
 
