@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb5aeec2_42dc3d2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-15T08:43:13Z",
+      "side": 1,
+      "message": "If you write v8 instead of V8, this becomes clickable.",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "1c020f471dab77ea7ff858ba892175f73ab8020f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527efe20_12896b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-15T08:43:13Z",
+      "side": 1,
+      "message": "drive-by comments because I randomly saw this CL",
+      "revId": "1c020f471dab77ea7ff858ba892175f73ab8020f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98cf65ae_992e52e6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3320,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-15T08:43:13Z",
+      "side": 1,
+      "message": "What\u0027s this? (Here and below)",
+      "range": {
+        "startLine": 3320,
+        "startChar": 6,
+        "endLine": 3320,
+        "endChar": 41
+      },
+      "revId": "1c020f471dab77ea7ff858ba892175f73ab8020f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
