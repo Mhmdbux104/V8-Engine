@@ -16,6 +16,24 @@
       "message": "There are many reviewers for this CL -- Sorry in advance! The reason is that this change ended up touching many different areas. Fundamentally, we are changing the way that JSPI is gated from a simple v8 flag to a dynamic callback based flag -- this allows JSPI to be set up for an origin trial.",
       "revId": "68115ba9f9694a2f118df5896e4029f28248122e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7881fe3c_264d694f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-01-15T06:37:48Z",
+      "side": 1,
+      "message": "I\u0027m happy to review inspector changes, but this doesn\u0027t seem to touch the inspector. Maybe a process suggestion: How about have 1-2 people with in-depth knowledge review the CL and unless there are areas in parts of the code that need an in-depth review from an expert of that area, have Hannes rubberstamp the CL afterwards as toplevel owner?",
+      "parentUuid": "56e4351c_92ecd9a0",
+      "revId": "68115ba9f9694a2f118df5896e4029f28248122e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
