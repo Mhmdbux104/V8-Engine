@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3542a20c_1ec356b8",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-15T08:29:23Z",
+      "side": 1,
+      "message": "Something like this:\n\n```\nlet fp16arr \u003d new Float16Array(2);\nfp16arr[0] \u003d 4.5;\nfp16arr[1] \u003d 2.7;\n\nlet fp32arr \u003d new Float32Array(2);\nfp32arr[0] \u003d 4.5;\nfp32arr[1] \u003d 2.7;\n\nfunction f(arr, i) {\n  return arr[i];\n}\n\nf(fp16arr, 0);\nf(fp32arr, 0);\n```\n\nwill lead to polymorphic typed array feedback in `f`.",
+      "parentUuid": "b4b7f2c5_e8d8a939",
+      "range": {
+        "startLine": 2048,
+        "startChar": 0,
+        "endLine": 2052,
+        "endChar": 3
+      },
+      "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e95bbc9a_40db34a2",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 49
@@ -137,6 +161,30 @@
       "side": 1,
       "message": "Oh, I see. \nPerhaps how about shipping this feature gradually?\n The way to ship this feature as software implemented to avoid the deopt-loop.\n\nAnd we gradually support the hardware layer to provide optimization.\n\nI am not sure which steps or processes are better. \nSo, I added the comment you reviewed.",
       "parentUuid": "e95bbc9a_40db34a2",
+      "range": {
+        "startLine": 2088,
+        "startChar": 2,
+        "endLine": 2088,
+        "endChar": 41
+      },
+      "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f975f238_736ff7f4",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-15T08:29:23Z",
+      "side": 1,
+      "message": "Sounds good.\n\nThe easiest way to handle typed arrays in the compiler until hardware support is added would be to lower Typed Array loads and stores to builtin calls. This should probably be done in effect-control-linearizer.cc (around LowerLoadTypedElement/LowerLoadDataViewElement + the Store ones) and machine-lowering-reducer-inl.h (around LoadTypedElement/StoreTypedElement) and dataview-reducer.h (for dataview loads/stores). This shouldn\u0027t be too hard, in particular because once loaded, a 16-bit typed array element is treated as a regular 64-bit value (if I understand correctly).",
+      "parentUuid": "773e6a4e_c386ef90",
       "range": {
         "startLine": 2088,
         "startChar": 2,
