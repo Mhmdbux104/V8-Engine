@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5a8918_d6bcde5f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-01-15T09:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c99bb0_361bd231",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 56
+      },
+      "revId": "4b28e226c7a43dcaf0384924ba7e98ca3de709c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b2d0ae_18a67b3f",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-12T09:03:53Z",
       "side": 1,
       "message": "You could consider relaxing this I think: if one store has a full write barrier and the other one has no write barrier, then you can probably combine them with a full write barrier. There is a good chance that this doesn\u0027t happen in practice though, so it\u0027s perfectly fine to keep what you have to save the complexity (although a comment in that direction might help future readers).",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 69
+      },
+      "revId": "4b28e226c7a43dcaf0384924ba7e98ca3de709c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128cef3e_0066dc71",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-01-15T09:04:42Z",
+      "side": 1,
+      "message": "Thanks, I leave a TODO comment here.",
+      "parentUuid": "b4b2d0ae_18a67b3f",
       "range": {
         "startLine": 58,
         "startChar": 6,
