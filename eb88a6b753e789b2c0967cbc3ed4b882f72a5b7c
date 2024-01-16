@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7eeeb69_d0f2e590",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-16T21:40:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47090487_ec93a9b1",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "645203b2_44f4c349",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-01-16T20:33:54Z",
       "side": 1,
       "message": "Another comment referring to a nonexistent DCHECK.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a0de52_30e96098",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-16T21:40:57Z",
+      "side": 1,
+      "message": "Will remove. Didn\u0027t before, because I was not sure if there shouldn\u0027t have been some form of comment.",
+      "parentUuid": "645203b2_44f4c349",
       "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "548558a1_05d5a301",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-16T21:40:57Z",
+      "side": 1,
+      "message": "The V8_UNLIKELY condition applied to the test against the flag. It is no longer unlikely for head!\u003dnullptr (as far as I understand anyway)",
+      "parentUuid": "dcbcf511_b8dc29c4",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf94f9b_55fc9747",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-01-16T20:33:54Z",
       "side": 1,
       "message": "Indentation is off beginning here, please fix.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3807c5b_eec00854",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-16T21:40:57Z",
+      "side": 1,
+      "message": "Don\u0027t know what is going on here. git cl format did not \u0027do its thing\u0027. I will fix by hand.",
+      "parentUuid": "daf94f9b_55fc9747",
       "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1bfb6b_a7f49e09",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-16T21:40:57Z",
+      "side": 1,
+      "message": "git cl format falling down on its job again.",
+      "parentUuid": "a6040c97_169c7e3b",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "782b70bd_622e86b1",
@@ -116,6 +206,24 @@
       "writtenOn": "2024-01-16T20:33:54Z",
       "side": 1,
       "message": "Please describe this change in the CL description, i.e. something about moving initialization from Isolate-initialization to Context-initialization time.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643639d7_22fec27a",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5697,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-16T21:40:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "782b70bd_622e86b1",
       "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c35236_46dd3f59",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-16T21:40:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7715e7a9_ab6945aa",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fa29900_d34b0c6e",
@@ -150,6 +276,24 @@
       "writtenOn": "2024-01-16T20:33:54Z",
       "side": 1,
       "message": "Is it important to add this flag in this CL? Seems like a separate concern and could possibly be split out? If it needs to happen now, please mention it in the CL description.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee299352_df6298bf",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-16T21:40:57Z",
+      "side": 1,
+      "message": "It think it may be important. Because it may end up in the documentation for the origin trial.",
+      "parentUuid": "7fa29900_d34b0c6e",
       "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
