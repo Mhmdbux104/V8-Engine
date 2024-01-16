@@ -34,6 +34,24 @@
       "parentUuid": "884362bb_ef9af510",
       "revId": "b34bca075f152bc0292f8a936052da511b49027d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1e0fa6_e62da0bc",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-16T15:49:28Z",
+      "side": 0,
+      "message": "As discussed offline, I brought these back now in a different form.",
+      "parentUuid": "dfbce093_a755fe5e",
+      "revId": "b34bca075f152bc0292f8a936052da511b49027d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
