@@ -56,6 +56,30 @@
       },
       "revId": "9c0f4d4dbfc0f74b054f38bc7e65a5501da0115e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a982a443_8600c82d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-16T13:34:20Z",
+      "side": 1,
+      "message": "I would have said a constant is a constant, but I don\u0027t care too much.",
+      "parentUuid": "b5d7b4c6_39e6d81b",
+      "range": {
+        "startLine": 861,
+        "startChar": 19,
+        "endLine": 861,
+        "endChar": 33
+      },
+      "revId": "9c0f4d4dbfc0f74b054f38bc7e65a5501da0115e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
