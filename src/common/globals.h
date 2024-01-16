@@ -2244,6 +2244,13 @@ enum class CachedTieringDecision : int32_t {
   kNormal,
 };
 
+enum class CachedTieringDecisionBySerialization : int32_t {
+  kPending,
+  kRightNowMaglev,
+  kRightNowTurbofan,
+  kNormal,
+};
+
 enum class SpeculationMode { kAllowSpeculation, kDisallowSpeculation };
 enum class CallFeedbackContent { kTarget, kReceiver };
 

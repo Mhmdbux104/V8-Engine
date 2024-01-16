@@ -5,6 +5,7 @@
 #include "src/objects/feedback-vector.h"
 
 #include "src/base/optional.h"
+#include "src/codegen/compiler.h"
 #include "src/common/globals.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/diagnostics/code-tracer.h"
@@ -352,6 +353,897 @@ void FeedbackVector::AddToVectorsForProfilingTools(
       isolate->factory()->feedback_vectors_for_profiling_tools());
   list = ArrayList::Add(isolate, list, vector);
   isolate->SetFeedbackVectorsForProfilingTools(*list);
+}
+
+void Extend(uint32_t** buffer, int* buffer_index, int* buffer_length) {
+  *buffer_length *= 2;
+  uint32_t* tmp = new uint32_t[*buffer_length];
+  memcpy(tmp, *buffer, (*buffer_index) * 4);
+  delete[] (*buffer);
+  *buffer = tmp;
+}
+
+void AppendInt(uint32_t** buffer, int* buffer_index, int* buffer_length,
+               int data) {
+  if (*buffer_index + 1 > *buffer_length)
+    Extend(buffer, buffer_index, buffer_length);
+  (*buffer)[(*buffer_index)++] = data;
+}
+
+void AppendString(uint32_t** buffer, int* buffer_index, int* buffer_length,
+                  Tagged<String> str) {
+  while (*buffer_index + str->length() / 4 + 2 > *buffer_length)
+    Extend(buffer, buffer_index, buffer_length);
+  AppendInt(buffer, buffer_index, buffer_length, str->length());
+  uint8_t* buffer_ptr = reinterpret_cast<uint8_t*>((*buffer) + *buffer_index);
+  DisallowGarbageCollection no_gc;
+  CopyChars<uint8_t, uint8_t>(
+      buffer_ptr, str->GetCharVector<uint8_t>(no_gc).begin(), str->length());
+  *buffer_index += str->length() / 4 + 1;
+  for (int i = 0, length = (str->length() % 4) ? (4 - str->length() % 4) : 4;
+       i < length; i++) {
+    buffer_ptr[str->length() + i] = '\0';
+  }
+}
+
+bool SerializeMap(Isolate* isolate, uint32_t** buffer, int* buffer_index,
+                  int* buffer_length, Tagged<Map> map,
+                  Tagged<JSFunction> function,
+                  base::SmallVector<Tagged<Map>, 8>& serialized_maps,
+                  size_t serialized_maps_size) {
+  for (size_t i = 0; i < serialized_maps_size; i++) {
+    if (map == serialized_maps[i]) {
+      AppendInt(buffer, buffer_index, buffer_length,
+                1 << 31 | 0 << 24 | static_cast<int>(i));
+      return true;
+    }
+  }
+  if (IsReadOnlyHeapObject(map)) {
+    for (int i = 0, size = StaticReadOnlyRootsPointerTable.size(); i < size;
+         i++) {
+      if (Tagged<Object>(V8HeapCompressionScheme::DecompressTagged(
+              isolate, StaticReadOnlyRootsPointerTable[i])) == map) {
+        AppendInt(buffer, buffer_index, buffer_length, 1 << 31 | 10 << 24 | i);
+        serialized_maps.push_back(map);
+        return true;
+      }
+    }
+    return false;
+  }
+  Handle<NativeContext> native_context = isolate->native_context();
+  for (int i = 0, length = native_context->length(); i < length; i++) {
+    if (IsMap(native_context->get(i)) && map == native_context->get(i)) {
+      AppendInt(buffer, buffer_index, buffer_length, 1 << 31 | 1 << 24 | i);
+      serialized_maps.push_back(map);
+      return true;
+    }
+    if (IsHeapObject(native_context->get(i)) &&
+        map == HeapObject::cast(native_context->get(i))->map()) {
+      AppendInt(buffer, buffer_index, buffer_length,
+                1 << 31 | 1 << 24 | 1 << 23 | i);
+      serialized_maps.push_back(map);
+      return true;
+    }
+    if (IsJSFunction(native_context->get(i)) &&
+        JSFunction::cast(native_context->get(i))->has_prototype_slot() &&
+        map == JSFunction::cast(native_context->get(i))->initial_map()) {
+      AppendInt(buffer, buffer_index, buffer_length, 1 << 31 | 1 << 24 | i);
+      serialized_maps.push_back(map);
+      return true;
+    }
+  }
+  if (map->instance_type() != InstanceType::JS_OBJECT_TYPE) return false;
+  if (!IsJSFunction(map->GetConstructor())) return false;
+  Tagged<JSFunction> constructor = JSFunction::cast(map->GetConstructor());
+  bool constructor_is_native_context_function =
+      map->GetConstructor() == native_context->object_function();
+  bool constructor_is_global_function = false;
+  Handle<JSGlobalObject> global(isolate->global_object());
+  LookupIterator it(isolate, global,
+                    Handle<Name>(constructor->shared()->Name(), isolate),
+                    LookupIterator::OWN);
+  if (it.IsFound()) {
+    constructor_is_global_function = true;
+  }
+  int number_of_own_descriptors = map->NumberOfOwnDescriptors();
+  int in_object_properties = map->GetInObjectProperties();
+  if (in_object_properties != number_of_own_descriptors) return false;
+  AppendInt(
+      buffer, buffer_index, buffer_length,
+      1 << 31 |
+          (constructor_is_native_context_function
+               ? (in_object_properties > number_of_own_descriptors ? 3 : 8)
+               : (constructor_is_global_function ? 4 : 6))
+              << 24 |
+          in_object_properties << 12 | number_of_own_descriptors);
+  if (!constructor_is_native_context_function) {
+    if (constructor_is_global_function) {
+      Tagged<String> str = constructor->shared()->Name();
+      AppendString(buffer, buffer_index, buffer_length, str);
+      AppendInt(buffer, buffer_index, buffer_length,
+                constructor->shared()->StartPosition());
+    } else {
+      if (constructor == *function) {
+        AppendInt(buffer, buffer_index, buffer_length, 0xFFFFFFFF);
+      } else {
+        Tagged<Context> context = function->context();
+        for (int i = 0; !IsNativeContext(context); i++) {
+          int j = 0, length = context->length();
+          for (; j < length; j++) {
+            if (context->get(j) == constructor) break;
+          }
+          if (j < length) {
+            AppendInt(buffer, buffer_index, buffer_length, i << 16 | j);
+            break;
+          }
+          context = context->previous();
+        }
+        if (IsNativeContext(context)) {
+          return false;
+        }
+      }
+    }
+  }
+  Tagged<DescriptorArray> descs = map->instance_descriptors();
+  for (InternalIndex i : map->IterateOwnDescriptors()) {
+    if (!IsString(descs->GetKey(i))) return false;
+    Tagged<String> str = String::cast(descs->GetKey(i));
+    AppendString(buffer, buffer_index, buffer_length, str);
+    // bit 28~31: Representation, bit 20~27: PropertyAttributes, bit 0:
+    // constness
+    PropertyDetails details = descs->GetDetails(i);
+    if (details.location() != PropertyLocation::kField) return false;
+    PropertyConstness constness = details.constness();
+    Tagged<FieldType> field_type = descs->GetFieldType(i);
+    if (IsClass(field_type)) {
+      Tagged<Map> field_type_map = FieldType::AsClass(field_type);
+      size_t j = 0;
+      for (; j < serialized_maps_size; j++) {
+        if (field_type_map == serialized_maps[j]) break;
+      }
+      if (j < serialized_maps_size) {
+        AppendInt(buffer, buffer_index, buffer_length,
+                  details.representation().kind() << 28 |
+                      details.attributes() << 20 | static_cast<int>(j) << 12 |
+                      (constness == PropertyConstness::kConst ? 1 : 0));
+      } else {
+        AppendInt(buffer, buffer_index, buffer_length,
+                  details.representation().kind() << 28 |
+                      details.attributes() << 20 | 0xFE << 12 |
+                      (constness == PropertyConstness::kConst ? 1 : 0));
+        if (!SerializeMap(isolate, buffer, buffer_index, buffer_length,
+                          field_type_map, function, serialized_maps,
+                          serialized_maps_size)) {
+          return false;
+        }
+      }
+    } else {
+      AppendInt(buffer, buffer_index, buffer_length,
+                details.representation().kind() << 28 |
+                    details.attributes() << 20 | 0xFF << 12 |
+                    (constness == PropertyConstness::kConst ? 1 : 0));
+    }
+  }
+  serialized_maps.push_back(map);
+  return true;
+}
+
+Tagged<Map> DeserializeMap(
+    Isolate* isolate, Tagged<JSFunction> function,
+    Tagged<FixedUInt32Array> data_array, int* data_index,
+    base::SmallVector<Tagged<Map>, 8>& deserialized_maps) {
+  uint32_t tmp_data = data_array->get((*data_index)++);
+  if (((tmp_data >> 24) & 0x7F) == 0) {
+    if ((tmp_data & 0xFFFF) >= deserialized_maps.size()) {
+      return Map();
+    }
+    Tagged<Map> map = deserialized_maps[tmp_data & 0xFFFFFF];
+    return map;
+  }
+  if (((tmp_data >> 24) & 0x7F) == 10) {
+    Tagged<Map> map =
+        Map::cast(Tagged<Object>(V8HeapCompressionScheme::DecompressTagged(
+            isolate, StaticReadOnlyRootsPointerTable[tmp_data & 0xFFFFFF])));
+    deserialized_maps.push_back(map);
+    return map;
+  }
+  Handle<NativeContext> native_context = isolate->native_context();
+  if (((tmp_data >> 24) & 0x7F) == 1) {
+    int index = tmp_data & 0x7FFFFF;
+    if (IsMap(native_context->get(index))) {
+      Tagged<Map> map = Map::cast(native_context->get(index));
+      deserialized_maps.push_back(map);
+      return map;
+    }
+    Tagged<Map> map;
+    if (tmp_data & 1 << 23) {
+      map = HeapObject::cast(native_context->get(index))->map();
+    } else {
+      map = JSFunction::cast(native_context->get(index))->initial_map();
+    }
+    deserialized_maps.push_back(map);
+    return map;
+  }
+  Handle<Map> transition_map;
+  int number_of_own_descriptors = tmp_data & 0xFFF;
+  if (((tmp_data >> 24) & 0x7F) == 6) {
+    int context_index = data_array->get((*data_index)++);
+    if (static_cast<uint32_t>(context_index) == 0xFFFFFFFF) {
+      JSFunction::EnsureHasInitialMap(Handle<JSFunction>(function, isolate));
+      transition_map = Handle<Map>(function->initial_map(), isolate);
+    } else {
+      int context_previous_index = context_index >> 16,
+          index_of_context = context_index & 0xFFFF;
+      Tagged<Context> context = function->context();
+      for (int i = 0; i < context_previous_index && context != *native_context;
+           i++) {
+        context = context->previous();
+      }
+      if (context == *native_context || index_of_context >= context->length() ||
+          !IsJSFunction(context->get(index_of_context))) {
+        return Map();
+      }
+      Tagged<JSFunction> constructor =
+          JSFunction::cast(context->get(index_of_context));
+      JSFunction::EnsureHasInitialMap(Handle<JSFunction>(constructor, isolate));
+      transition_map = Handle<Map>(constructor->initial_map(), isolate);
+    }
+  } else if (((tmp_data >> 24) & 0x7F) == 4) {
+    Handle<JSGlobalObject> global(isolate->global_object());
+    int str_length = data_array->get((*data_index)++);
+    int str_length_with_padding =
+        str_length + ((str_length % 4) ? (4 - (str_length % 4)) : 4);
+    char* str_char = new char[str_length_with_padding];
+    for (int i = 0; i < str_length_with_padding / 4; i++) {
+      *reinterpret_cast<uint32_t*>(str_char + i * 4) =
+          data_array->get((*data_index)++);
+    }
+    Handle<String> func_name = isolate->factory()->InternalizeString(str_char);
+    delete[] str_char;
+    LookupIterator it(isolate, global, func_name, LookupIterator::OWN);
+    if (!it.IsFound()) return Map();
+    int start_position = data_array->get((*data_index)++);
+    for (; it.IsFound(); it.Next()) {
+      Handle<Object> lookup_value = it.GetDataValue();
+      if (IsJSFunction(*lookup_value)) {
+        Handle<JSFunction> lookup_function =
+            Handle<JSFunction>::cast(lookup_value);
+        if (lookup_function->shared()->StartPosition() == start_position) {
+          JSFunction::EnsureHasInitialMap(lookup_function);
+          transition_map = Handle<Map>(lookup_function->initial_map(), isolate);
+          break;
+        }
+      }
+    }
+    if (!it.IsFound()) return Map();
+  } else if (((tmp_data >> 24) & 0x7F) == 3) {
+    transition_map =
+        Handle<Map>(native_context->object_function()->initial_map(), isolate);
+  } else {
+    transition_map = isolate->factory()->ObjectLiteralMapFromCache(
+        native_context, number_of_own_descriptors);
+  }
+  for (int i = 0; i < number_of_own_descriptors; i++) {
+    int str_length = data_array->get((*data_index)++);
+    int str_length_with_padding =
+        str_length + ((str_length % 4) ? (4 - (str_length % 4)) : 4);
+    char* str_char = new char[str_length_with_padding];
+    for (int j = 0; j < str_length_with_padding / 4; j++) {
+      *reinterpret_cast<uint32_t*>(str_char + j * 4) =
+          data_array->get((*data_index)++);
+    }
+    Handle<String> str = isolate->factory()->InternalizeString(str_char);
+    delete[] str_char;
+    uint32_t details = data_array->get((*data_index)++);
+    PropertyAttributes attributes =
+        static_cast<PropertyAttributes>((details >> 20) & 0xFF);
+    // Todo: Do below thing only if below maybe_transition is null, else only
+    // increase *data_index
+    TransitionFlag flag = isolate->bootstrapper()->IsActive()
+                              ? OMIT_TRANSITION
+                              : INSERT_TRANSITION;
+    Handle<FieldType> type;
+    if (((details >> 12) & 0xFF) == 0xFF) {
+      type = Handle<FieldType>(FieldType::Any(), isolate);
+    } else if (((details >> 12) & 0xFF) == 0xFE) {
+      Tagged<Map> field_type_map = DeserializeMap(
+          isolate, function, data_array, data_index, deserialized_maps);
+      if (field_type_map.is_null() || !IsMap(field_type_map)) return Map();
+      type = FieldType::Class(Handle<Map>(field_type_map, isolate), isolate);
+    } else {
+      if (((details >> 12) & 0xFF) >= deserialized_maps.size()) return Map();
+      Tagged<Map> field_type_map = deserialized_maps[(details >> 12) & 0xFF];
+      if (field_type_map.is_null()) return Map();
+      type = FieldType::Class(Handle<Map>(field_type_map, isolate), isolate);
+    }
+    Tagged<Map> maybe_transition =
+        TransitionsAccessor(isolate, *transition_map)
+            .SearchTransition(*str, PropertyKind::kData, attributes);
+    if (!maybe_transition.is_null()) {
+      transition_map = Handle<Map>(maybe_transition, isolate);
+      Tagged<DescriptorArray> descs = transition_map->instance_descriptors();
+      if ((details & 1) == 0 &&
+          descs->GetDetails(InternalIndex(i)).constness() ==
+              PropertyConstness::kConst) {
+        Descriptor d = Descriptor::DataField(
+            Handle<Name>(descs->GetKey(InternalIndex(i)), isolate),
+            descs->GetFieldIndex(InternalIndex(i)),
+            descs->GetDetails(InternalIndex(i)).attributes(),
+            PropertyConstness::kMutable,
+            descs->GetDetails(InternalIndex(i)).representation(),
+            Map::WrapFieldType(Handle<FieldType>(
+                descs->GetFieldType(InternalIndex(i)), isolate)));
+        descs->Replace(InternalIndex(i), &d);
+      }
+      continue;
+    }
+    PropertyConstness constness =
+        (details & 1) ? PropertyConstness::kConst : PropertyConstness::kMutable;
+    Representation::Kind kind =
+        static_cast<Representation::Kind>(details >> 28);
+    Representation representation = Representation::FromKind(kind);
+    MaybeHandle<Map> maybe_map =
+        Map::CopyWithField(isolate, transition_map, str, type, attributes,
+                           constness, representation, flag);
+    if (!maybe_map.ToHandle(&transition_map)) return Map();
+  }
+  deserialized_maps.push_back(*transition_map);
+  return *transition_map;
+}
+
+bool DeserializeFeedbackVector(
+    Isolate* isolate, Tagged<FeedbackVector> vector,
+    Tagged<JSFunction> function, Tagged<FixedUInt32Array> array,
+    int* data_index, base::SmallVector<Tagged<Map>, 8>& deserialized_maps);
+
+uint32_t SerializeJSFunction(Isolate* isolate, uint32_t** buffer,
+                             int* buffer_index, int* buffer_length,
+                             Tagged<JSFunction> function,
+                             Tagged<JSFunction> host_function,
+                             bool inlined_function) {
+  if (function == *host_function) return 0x7FFFFF;
+  Handle<NativeContext> native_context = isolate->native_context();
+  for (int i = 0, length = native_context->length(); i < length; i++) {
+    if (function == native_context->get(i)) {
+      return inlined_function << 23 | 0x7F << 16 | i;
+    }
+  }
+  Tagged<Context> context = host_function->context();
+  for (int i = 0; !IsNativeContext(context); i++) {
+    for (int j = 0, length = context->length(); j < length; j++) {
+      if (context->get(j) == function) {
+        return inlined_function << 23 | i << 16 | j;
+      }
+    }
+    context = context->previous();
+  }
+  return 0xFFFFFFFF;
+}
+
+Tagged<JSFunction> DeserializeJSFunction(Isolate* isolate,
+                                         Tagged<JSFunction> function,
+                                         uint32_t data) {
+  if ((data & 0x7FFFFF) == 0x7FFFFF) return *function;
+  if ((data & 0x7F0000) == 0x7F0000) {
+    return JSFunction::cast(isolate->native_context()->get(data & 0xFFFF));
+  }
+  int previous_context = (data >> 16) & 0x7F;
+  Tagged<Context> context = function->context();
+  for (int i = 0; i < previous_context; i++) {
+    context = context->previous();
+    if (!IsContext(context)) return JSFunction();
+  }
+  Tagged<Object> object = context->get(data & 0xFFFF);
+  if (!IsJSFunction(object)) return JSFunction();
+  return JSFunction::cast(object);
+}
+
+Tagged<JSFunction> DeserializeCallee(
+    Isolate* isolate, Tagged<JSFunction> function,
+    Tagged<FixedUInt32Array> array, int* data_index,
+    base::SmallVector<Tagged<Map>, 8>& deserialized_maps) {
+  uint32_t tmp_data = array->get((*data_index)++);
+  Tagged<JSFunction> callee =
+      DeserializeJSFunction(isolate, function, tmp_data);
+  if (callee.is_null()) return callee;
+  if ((tmp_data >> 23) & 1) {
+    IsCompiledScope is_compiled_scope;
+    if (!callee->shared()->HasBytecodeArray()) {
+      if (!Compiler::Compile(isolate, Handle<JSFunction>(callee, isolate),
+                             Compiler::KEEP_EXCEPTION, &is_compiled_scope)) {
+        return JSFunction();
+      }
+    } else {
+      is_compiled_scope = callee->shared()->is_compiled_scope(isolate);
+    }
+    JSFunction::EnsureFeedbackVector(
+        isolate, handle<JSFunction>(callee, isolate), &is_compiled_scope);
+    if (!DeserializeFeedbackVector(isolate, callee->feedback_vector(), callee,
+                                   array, data_index, deserialized_maps)) {
+      return JSFunction();
+    }
+  }
+  return callee;
+}
+
+bool SerializePropertyCell(Isolate* isolate, uint32_t** buffer,
+                           int* buffer_index, int* buffer_length,
+                           Tagged<PropertyCell> property_cell,
+                           Tagged<JSFunction> function) {
+  uint32_t value_data;
+  if (!IsString(property_cell->name())) return false;
+  Handle<NativeContext> native_context = isolate->native_context();
+  int i = 0, length = native_context->length();
+  for (; i < length; i++) {
+    if (property_cell->value() == native_context->get(i)) {
+      value_data = 0x7F << 16 | i;
+      break;
+    }
+  }
+  if (i == length && IsJSFunction(property_cell->value())) {
+    value_data = SerializeJSFunction(
+        isolate, buffer, buffer_index, buffer_length,
+        JSFunction::cast(property_cell->value()), function, false);
+    if (value_data == 0xFFFFFFFF) return false;
+  }
+  AppendInt(buffer, buffer_index, buffer_length,
+            1 << 31 | 9 << 24 | value_data);
+  AppendString(buffer, buffer_index, buffer_length,
+               String::cast(property_cell->name()));
+  AppendInt(buffer, buffer_index, buffer_length,
+            Smi::ToInt(property_cell->property_details_raw()));
+  return true;
+}
+
+Tagged<PropertyCell> DeserializePropertyCell(Isolate* isolate,
+                                             Tagged<JSFunction> function,
+                                             Tagged<FixedUInt32Array> array,
+                                             int* data_index, int index) {
+  int str_length = array->get((*data_index)++);
+  int str_length_with_padding =
+      str_length + ((str_length % 4) ? (4 - (str_length % 4)) : 4);
+  char* str_char = new char[str_length_with_padding];
+  for (int i = 0; i < str_length_with_padding / 4; i++) {
+    *reinterpret_cast<uint32_t*>(str_char + i * 4) =
+        array->get((*data_index)++);
+  }
+  Handle<String> name = isolate->factory()->InternalizeString(str_char);
+  PropertyDetails details(Smi::FromInt(array->get((*data_index)++)));
+  Tagged<Object> value_object = DeserializeJSFunction(isolate, function, index);
+  return *isolate->factory()->NewPropertyCell(
+      name, details, Handle<Object>(value_object, isolate));
+}
+
+bool SerializeLoadHandler(Isolate* isolate, uint32_t** buffer,
+                          int* buffer_index, int* buffer_length,
+                          Tagged<Map> lookup_start_object_map,
+                          Tagged<LoadHandler> load_handler,
+                          Tagged<JSFunction> function) {
+  if (load_handler->data_field_count() != 1) return false;
+  if (!IsSmi(load_handler->smi_handler())) return false;
+  if (load_handler->validity_cell() !=
+      *Map::GetOrCreatePrototypeChainValidityCell(
+          Handle<Map>(lookup_start_object_map, isolate), isolate))
+    return false;
+  AppendInt(buffer, buffer_index, buffer_length,
+            1 << 31 | 12 << 24 | load_handler->data_field_count());
+  AppendInt(buffer, buffer_index, buffer_length,
+            Smi::ToInt(load_handler->smi_handler()));
+  Tagged<HeapObject> data1;
+  if (!load_handler->data1()->GetHeapObjectIfWeak(&data1)) return false;
+  if (!IsJSFunction(data1)) return false;
+  uint32_t func =
+      SerializeJSFunction(isolate, buffer, buffer_index, buffer_length,
+                          JSFunction::cast(data1), function, false);
+  if (func == 0xFFFFFFFF) return false;
+  AppendInt(buffer, buffer_index, buffer_length, func);
+  return true;
+}
+
+Tagged<LoadHandler> DeserializeLoadHandler(Isolate* isolate,
+                                           Tagged<JSFunction> function,
+                                           Tagged<Map> map, uint32_t slot_data,
+                                           Tagged<FixedUInt32Array> data_array,
+                                           int* data_index) {
+  Tagged<Smi> smi_handler = Smi::FromInt(data_array->get((*data_index)++));
+  Tagged<JSFunction> data1 = DeserializeJSFunction(
+      isolate, function, data_array->get((*data_index)++));
+  if (data1.is_null()) return LoadHandler();
+  Handle<LoadHandler> handler =
+      isolate->factory()->NewLoadHandler(slot_data & 0xFFFFFF);
+  handler->set_smi_handler(smi_handler);
+  handler->set_validity_cell(*Map::GetOrCreatePrototypeChainValidityCell(
+      Handle<Map>(map, isolate), isolate));
+  handler->set_data1(HeapObjectReference::Weak(data1));
+  return *handler;
+}
+
+Tagged<WeakFixedArray> DeserializeWeakFixedArray(
+    Isolate* isolate, Tagged<JSFunction> function, uint32_t slot_data,
+    Tagged<FixedUInt32Array> data_array, int* data_index,
+    base::SmallVector<Tagged<Map>, 8>& deserialized_maps) {
+  int weak_fixed_array_length = slot_data & 0xFFFFFF;
+  (*data_index)++;
+  Handle<WeakFixedArray> array = isolate->factory()->NewWeakFixedArray(
+      weak_fixed_array_length, AllocationType::kOld);
+  Tagged<Map> map;
+  for (int i = 0; i < weak_fixed_array_length; i++) {
+    uint32_t tmp_data = data_array->get(*data_index);
+    if (tmp_data >> 31 == 0) {
+      array->set(i, MaybeObject::FromSmi(Smi::FromInt(tmp_data)));
+      (*data_index)++;
+    } else if (((tmp_data >> 24) & 0x7F) == 12) {
+      Tagged<LoadHandler> load_handler = DeserializeLoadHandler(
+          isolate, function, map, tmp_data, data_array, data_index);
+      if (load_handler.is_null()) return WeakFixedArray();
+      array->set(i, HeapObjectReference::Strong(load_handler));
+    } else if (((tmp_data >> 24) & 0x7F) == 13) {
+      array->set(i, HeapObjectReference::Strong(isolate->builtins()->code(
+                        static_cast<Builtin>(tmp_data & 0xFFFFFF))));
+      (*data_index)++;
+    } else {
+      map = DeserializeMap(isolate, function, data_array, data_index,
+                           deserialized_maps);
+      if (map.is_null()) return WeakFixedArray();
+      array->set(i, HeapObjectReference::Weak(map));
+    }
+  }
+  return *array;
+}
+
+bool SerializeFeedbackVector(
+    Isolate* isolate, uint32_t** buffer, int* buffer_index, int* buffer_length,
+    Tagged<FeedbackVector> vector, Tagged<JSFunction> function,
+    OptimizedCompilationInfo::InlinedFunctionList& inlined_functions,
+    base::SmallVector<Tagged<Map>, 8>& serialized_maps,
+    base::SmallVector<Tagged<JSFunction>, 8>& serialized_functions) {
+  if (vector->maybe_has_maglev_code()) return false;
+  AppendInt(buffer, buffer_index, buffer_length, vector->invocation_count());
+  for (int i = 0, length = vector->length(); i < length; i++) {
+    FeedbackSlot slot = vector->ToSlot(i);
+    MaybeObject maybe_object = vector->Get(slot);
+    Tagged<Smi> smi;
+    Tagged<HeapObject> heap_object;
+    if (maybe_object->ToSmi(&smi)) {
+      AppendInt(buffer, buffer_index, buffer_length, smi.value());
+    } else if (maybe_object->IsCleared()) {
+      AppendInt(buffer, buffer_index, buffer_length, 0xFFFFFFFD);
+    } else if (maybe_object->GetHeapObjectIfWeak(&heap_object)) {
+      if (IsMap(heap_object)) {
+        if (!SerializeMap(isolate, buffer, buffer_index, buffer_length,
+                          Map::cast(heap_object), function, serialized_maps,
+                          serialized_maps.size())) {
+          return false;
+        }
+      } else if (IsJSFunction(heap_object)) {
+        Tagged<JSFunction> callee = JSFunction::cast(heap_object);
+        serialized_functions.push_back(function);
+        bool serialized_function = false;
+        for (size_t i = 0, size = serialized_functions.size(); i < size; i++) {
+          if (callee == serialized_functions[i]) serialized_function = true;
+        }
+        bool inlined_function = false;
+        for (size_t i = 0, size = inlined_functions.size(); i < size; i++) {
+          if (callee->shared() == *inlined_functions[i].shared_info &&
+              callee->shared() != function->shared()) {
+            inlined_function = true;
+            break;
+          }
+        }
+        uint32_t callee_data = SerializeJSFunction(
+            isolate, buffer, buffer_index, buffer_length, callee, function,
+            inlined_function & !serialized_function);
+        if (callee_data == 0xFFFFFFFF) return false;
+        AppendInt(buffer, buffer_index, buffer_length,
+                  1 << 31 | 7 << 24 | callee_data);
+        if (inlined_function & !serialized_function) {
+          if (!SerializeFeedbackVector(isolate, buffer, buffer_index,
+                                       buffer_length, callee->feedback_vector(),
+                                       callee, inlined_functions,
+                                       serialized_maps, serialized_functions)) {
+            return false;
+          }
+        }
+        FeedbackNexus nexus(vector, slot);
+        if (nexus.kind() == FeedbackSlotKind::kCall && !inlined_function) {
+          AppendInt(buffer, buffer_index, buffer_length, 0);
+          i++;
+        }
+      } else if (IsCode(heap_object)) {
+        FeedbackNexus nexus(vector, slot);
+        if (nexus.kind() == FeedbackSlotKind::kJumpLoop) {
+          Tagged<Code> code = Code::cast(heap_object);
+          if (code->kind() == CodeKind::MAGLEV) {
+            AppendInt(buffer, buffer_index, buffer_length, 0xFFFFFFFB);
+          } else if (code->kind() == CodeKind::TURBOFAN) {
+            AppendInt(buffer, buffer_index, buffer_length, 0xFFFFFFFC);
+          }
+        } else {
+          return false;
+        }
+      } else if (IsPropertyCell(heap_object)) {
+        if (!SerializePropertyCell(isolate, buffer, buffer_index, buffer_length,
+                                   PropertyCell::cast(heap_object), function)) {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    } else if (maybe_object->GetHeapObjectIfStrong(&heap_object)) {
+      if (heap_object == *isolate->factory()->uninitialized_symbol()) {
+        AppendInt(buffer, buffer_index, buffer_length, 0xFFFFFFFE);
+      } else if (IsCode(heap_object) && Code::cast(heap_object)->builtin_id() !=
+                                            Builtin::kNoBuiltinId) {
+        AppendInt(
+            buffer, buffer_index, buffer_length,
+            1 << 31 | 2 << 24 |
+                static_cast<int32_t>(Code::cast(heap_object)->builtin_id()));
+      } else if (IsWeakFixedArray(heap_object)) {
+        Tagged<WeakFixedArray> array = WeakFixedArray::cast(heap_object);
+        int array_length = array->length();
+        AppendInt(buffer, buffer_index, buffer_length,
+                  1 << 31 | 5 << 24 | array_length);
+        for (int j = 0; j < array_length; j++) {
+          MaybeObject maybe_object_in_array = array->get(j);
+          Tagged<Smi> smi_in_array;
+          Tagged<HeapObject> heap_object_in_array;
+          if (maybe_object_in_array.ToSmi(&smi_in_array)) {
+            AppendInt(buffer, buffer_index, buffer_length,
+                      smi_in_array.value());
+          } else if (maybe_object_in_array.GetHeapObjectIfWeak(
+                         &heap_object_in_array)) {
+            if (IsMap(heap_object_in_array)) {
+              if (!SerializeMap(isolate, buffer, buffer_index, buffer_length,
+                                Map::cast(heap_object_in_array), function,
+                                serialized_maps, serialized_maps.size())) {
+                return false;
+              }
+            } else {
+              return false;
+            }
+          } else if (maybe_object_in_array.GetHeapObjectIfStrong(
+                         &heap_object_in_array)) {
+            if (IsLoadHandler(heap_object_in_array)) {
+              if (j == 0) return false;
+              MaybeObject last_maybe_object_in_array = array->get(j - 1);
+              Tagged<HeapObject> last_heap_object_in_array;
+              if (!last_maybe_object_in_array->GetHeapObjectIfWeak(
+                      &last_heap_object_in_array) ||
+                  !IsMap(last_heap_object_in_array)) {
+                return false;
+              }
+              if (!SerializeLoadHandler(
+                      isolate, buffer, buffer_index, buffer_length,
+                      Map::cast(last_heap_object_in_array),
+                      LoadHandler::cast(heap_object_in_array), function)) {
+                return false;
+              }
+            } else if (IsCode(heap_object_in_array)) {
+              Tagged<Code> code = Code::cast(heap_object_in_array);
+              if (!code->is_builtin()) return false;
+              AppendInt(buffer, buffer_index, buffer_length,
+                        1 << 31 | 13 << 24 |
+                            static_cast<uint32_t>(code->builtin_id()));
+            } else {
+              return false;
+            }
+          } else {
+            return false;
+          }
+        }
+      } else if (heap_object == ReadOnlyRoots(isolate).megamorphic_symbol()) {
+        AppendInt(buffer, buffer_index, buffer_length, 0xFFFFFFFA);
+      } else if (IsString(heap_object)) {
+        AppendInt(buffer, buffer_index, buffer_length, 1 << 31 | 11 << 24);
+        AppendString(buffer, buffer_index, buffer_length,
+                     String::cast(heap_object));
+      } else if (IsLoadHandler(heap_object)) {
+        if (i == 0) return false;
+        MaybeObject last_maybe_object = vector->Get(vector->ToSlot(i - 1));
+        Tagged<HeapObject> last_heap_object;
+        if (!last_maybe_object->GetHeapObjectIfWeak(&last_heap_object) ||
+            !IsMap(last_heap_object)) {
+          return false;
+        }
+        if (!SerializeLoadHandler(isolate, buffer, buffer_index, buffer_length,
+                                  Map::cast(last_heap_object),
+                                  LoadHandler::cast(heap_object), function)) {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    } else {
+      UNREACHABLE();
+    }
+  }
+  return true;
+}
+
+bool DeserializeFeedbackVector(
+    Isolate* isolate, Tagged<FeedbackVector> vector,
+    Tagged<JSFunction> function, Tagged<FixedUInt32Array> data_array,
+    int* data_index, base::SmallVector<Tagged<Map>, 8>& deserialized_maps) {
+  vector->set_invocation_count(data_array->get((*data_index)++));
+  FeedbackMetadataIterator iter(vector->metadata());
+  while (iter.HasNext()) {
+    FeedbackSlot slot = iter.Next();
+    FeedbackNexus nexus(vector, slot);
+    uint32_t slot_data = data_array->get(*data_index);
+    if (iter.entry_size() == 2) {
+      if (slot_data == 0xFFFFFFFD || slot_data == 0xFFFFFFFE) {
+        *data_index += 2;
+        continue;
+      }
+      if (slot_data == 0xFFFFFFFA) {
+        (*data_index)++;
+        uint32_t tmp_data = data_array->get((*data_index)++);
+        nexus.SetFeedback(MaybeObject::FromObject(
+                              *FeedbackVector::MegamorphicSentinel(isolate)),
+                          UPDATE_WRITE_BARRIER, Smi::FromInt(tmp_data));
+      } else if (((slot_data >> 24) & 0x7F) == 5) {  // WeakFixedArray
+        Tagged<WeakFixedArray> array =
+            DeserializeWeakFixedArray(isolate, function, slot_data, data_array,
+                                      data_index, deserialized_maps);
+        if (array.is_null()) return false;
+        nexus.SetFeedback(array, UPDATE_WRITE_BARRIER,
+                          MaybeObject::FromObject(
+                              *isolate->factory()->uninitialized_symbol()),
+                          SKIP_WRITE_BARRIER);
+        (*data_index)++;
+      } else if (((slot_data >> 24) & 0x7F) == 7) {
+        Tagged<JSFunction> callee = DeserializeCallee(
+            isolate, function, data_array, data_index, deserialized_maps);
+        if (callee.is_null()) return false;
+        nexus.SetFeedback(HeapObjectReference::Weak(callee),
+                          UPDATE_WRITE_BARRIER,
+                          Smi::FromInt(data_array->get((*data_index)++)));
+      } else if (((slot_data >> 24) & 0x7F) == 9) {
+        (*data_index)++;
+        Tagged<PropertyCell> cell = DeserializePropertyCell(
+            isolate, function, data_array, data_index, slot_data & 0xFFFFFF);
+        if (cell.is_null()) return false;
+        if (data_array->get(*data_index) == 0xFFFFFFFE) {
+          nexus.SetFeedback(HeapObjectReference::Weak(cell),
+                            UPDATE_WRITE_BARRIER,
+                            *isolate->factory()->uninitialized_symbol());
+        } else {
+          nexus.SetFeedback(HeapObjectReference::Weak(cell),
+                            UPDATE_WRITE_BARRIER,
+                            Smi::FromInt(data_array->get(*data_index)));
+        }
+        (*data_index)++;
+      } else if (((slot_data >> 24) & 0x7F) == 11) {
+        (*data_index)++;
+        int str_length = data_array->get((*data_index)++);
+        int str_length_with_padding =
+            str_length + ((str_length % 4) ? (4 - (str_length % 4)) : 4);
+        char* str_char = new char[str_length_with_padding];
+        for (int i = 0; i < str_length_with_padding / 4; i++) {
+          *reinterpret_cast<uint32_t*>(str_char + i * 4) =
+              data_array->get((*data_index)++);
+        }
+        Handle<String> str = isolate->factory()->InternalizeString(str_char);
+        slot_data = data_array->get(*data_index);
+        Tagged<WeakFixedArray> array =
+            DeserializeWeakFixedArray(isolate, function, slot_data, data_array,
+                                      data_index, deserialized_maps);
+        if (array.is_null()) return false;
+        nexus.SetFeedback(HeapObjectReference::Weak(*str), UPDATE_WRITE_BARRIER,
+                          array);
+      } else {  // Map
+        Tagged<Map> map = DeserializeMap(isolate, function, data_array,
+                                         data_index, deserialized_maps);
+        if (map.is_null()) return false;
+        uint32_t tmp_data = data_array->get(*data_index);
+        if (!(tmp_data >> 31)) {  // Smi
+          nexus.SetFeedback(HeapObjectReference::Weak(map),
+                            UPDATE_WRITE_BARRIER, Smi::FromInt(tmp_data));
+          (*data_index)++;
+        } else if (((tmp_data >> 24) & 0x7F) == 2) {  // builtin handler
+          nexus.SetFeedback(
+              HeapObjectReference::Weak(map), UPDATE_WRITE_BARRIER,
+              HeapObjectReference::Strong(isolate->builtins()->code(
+                  static_cast<Builtin>(tmp_data & 0xFFFFFF))));
+          (*data_index)++;
+        } else if (((tmp_data >> 24) & 0x7F) == 12) {
+          (*data_index)++;
+          Tagged<LoadHandler> load_handler = DeserializeLoadHandler(
+              isolate, function, map, tmp_data, data_array, data_index);
+          if (load_handler.is_null()) return false;
+          nexus.SetFeedback(HeapObjectReference::Weak(map),
+                            UPDATE_WRITE_BARRIER, load_handler);
+        } else {
+          Tagged<Map> extra_map = DeserializeMap(isolate, function, data_array,
+                                                 data_index, deserialized_maps);
+          if (extra_map.is_null()) return false;
+          nexus.SetFeedback(HeapObjectReference::Weak(map),
+                            UPDATE_WRITE_BARRIER,
+                            HeapObjectReference::Weak(extra_map));
+        }
+      }
+    } else if (slot_data >> 31) {
+      if (slot_data == 0xFFFFFFFD || slot_data == 0xFFFFFFFE) {
+        (*data_index)++;
+        continue;
+      }
+      if (slot_data == 0xFFFFFFFB) {
+        (*data_index)++;
+        continue;
+      }
+      if (slot_data == 0xFFFFFFFC) {
+        (*data_index)++;
+        continue;
+      }
+      if (slot_data == 0xFFFFFFFA) {
+        (*data_index)++;
+        nexus.SetFeedback(HeapObjectReference::Weak(
+                              *FeedbackVector::MegamorphicSentinel(isolate)),
+                          UPDATE_WRITE_BARRIER);
+      }
+      if (((slot_data >> 24) & 0x7F) == 7) {
+        Tagged<JSFunction> callee = DeserializeCallee(
+            isolate, function, data_array, data_index, deserialized_maps);
+        if (callee.is_null()) return false;
+        nexus.SetFeedback(HeapObjectReference::Weak(callee),
+                          UPDATE_WRITE_BARRIER);
+      }
+    } else {
+      nexus.SetFeedback(Smi::FromInt(data_array->get((*data_index)++)));
+    }
+  }
+  return true;
+}
+
+bool FeedbackVector::Serialize(
+    Isolate* isolate, Tagged<JSFunction> function,
+    OptimizedCompilationInfo::InlinedFunctionList& inlined_functions,
+    int instruction_size) {
+  int buffer_length = 256;
+  uint32_t* buffer = new uint32_t[buffer_length];
+  int buffer_index = 0;
+  AppendInt(&buffer, &buffer_index, &buffer_length, instruction_size);
+  base::SmallVector<Tagged<Map>, 8> serialized_maps;
+  base::SmallVector<Tagged<JSFunction>, 8> serialized_functions;
+  if (SerializeFeedbackVector(isolate, &buffer, &buffer_index, &buffer_length,
+                              *this, *function, inlined_functions,
+                              serialized_maps, serialized_functions)) {
+    Handle<FixedUInt32Array> array =
+        FixedUInt32Array::New(isolate, buffer_index);
+    for (int i = 0; i < buffer_index; i++) {
+      array->set(i, buffer[i]);
+    }
+    function->shared()->set_feedback_data(*array, kReleaseStore);
+    delete[] buffer;
+    return true;
+  }
+  delete[] buffer;
+  return false;
+}
+
+void FeedbackVector::Deserialize(Isolate* isolate,
+                                 Tagged<JSFunction> function) {
+  Tagged<FixedUInt32Array> array =
+      FixedUInt32Array::cast(function->shared()->feedback_data());
+  int data_index = 1;
+  base::SmallVector<Tagged<Map>, 8> deserialized_maps;
+  if (function->feedback_vector()->length() > 0) {
+    if (!DeserializeFeedbackVector(isolate, function->feedback_vector(),
+                                   function, array, &data_index,
+                                   deserialized_maps)) {
+      function->shared()->set_cached_tiering_decision_by_serialization(
+          CachedTieringDecisionBySerialization::kNormal);
+      return;
+    }
+  }
+  if (function->shared()->cached_tiering_decision_by_serialization() ==
+      CachedTieringDecisionBySerialization::kRightNowTurbofan) {
+    function->MarkForOptimization(isolate, CodeKind::TURBOFAN,
+                                  ConcurrencyMode::kConcurrent);
+  } else {
+    function->MarkForOptimization(isolate, CodeKind::MAGLEV,
+                                  ConcurrencyMode::kConcurrent);
+  }
 }
 
 void FeedbackVector::SetOptimizedCode(Tagged<Code> code) {
