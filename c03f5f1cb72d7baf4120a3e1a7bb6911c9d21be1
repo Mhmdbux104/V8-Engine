@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9746f9_3088b54a",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-16T18:13:22Z",
+      "side": 1,
+      "message": "Instruction range is missing",
+      "range": {
+        "startLine": 302,
+        "startChar": 8,
+        "endLine": 302,
+        "endChar": 65
+      },
+      "revId": "c03f5f1cb72d7baf4120a3e1a7bb6911c9d21be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

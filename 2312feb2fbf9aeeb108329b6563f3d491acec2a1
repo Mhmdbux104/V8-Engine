@@ -549,6 +549,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b348081a_41ee68e9",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-16T18:13:22Z",
+      "side": 1,
+      "message": "Also it probably makes sense to log builtins only once per process right?",
+      "parentUuid": "a0ebfa67_173bcd38",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 42
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4e1d440_950eec6d",
         "filename": "src/tracing/perfetto-logger.cc",
         "patchSetId": 6
