@@ -16,6 +16,351 @@
       "message": "ptal\n\nFYI patch set 55 has passing try jobs with the flag on. Optimistically sending this before try jobs finish, because I got to run now :)",
       "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a31d86b_ca63aa8c",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "one awkward thing here -- when we do a variable lookup in a context chain with a potential `eval`, we check for context extensions (because sloppy eval introduced variables are put into a context extension). This makes us fall into the runtime. You should double check whether this context extension doesn\u0027t make us _always_ fall into the slow path.",
+      "range": {
+        "startLine": 485,
+        "startChar": 7,
+        "endLine": 485,
+        "endChar": 30
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ab4298_b87b86bf",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "return based on `v8_flags.const_tracking_let`?",
+      "range": {
+        "startLine": 489,
+        "startChar": 11,
+        "endLine": 489,
+        "endChar": 23
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d3a7e9_7055dfdd",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "nit: why not make this accept TaggedIndex and pass UintAsTagged?",
+      "range": {
+        "startLine": 830,
+        "startChar": 56,
+        "endLine": 830,
+        "endChar": 65
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d88ccb5_bc90f948",
+        "filename": "src/compiler/const-tracking-let-helpers.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "is this FixedArrayy guaranteed to exist?",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fff6907_06733930",
+        "filename": "src/compiler/const-tracking-let-helpers.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "we\u0027ve avoided this kind of logic in const fields, so probably want to avoid it here too.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78617964_5ef73d67",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "Is there a way to DCHECK or assert that the context header length is Context::MIN_CONTEXT_EXTENDED_SLOTS?",
+      "range": {
+        "startLine": 976,
+        "startChar": 23,
+        "endLine": 976,
+        "endChar": 49
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a68b958_aa20679a",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "nit: itself",
+      "range": {
+        "startLine": 983,
+        "startChar": 20,
+        "endLine": 983,
+        "endChar": 25
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e558b7_369ba187",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "nit: a Cell pointing to DependentCode",
+      "range": {
+        "startLine": 176,
+        "startChar": 11,
+        "endLine": 176,
+        "endChar": 24
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa893905_5d2d724f",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "rather than checking this here, you could make `DependOnConstTrackingLet` do these checks and return `true` on pass (cf. `DependOnProtector`)",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 38
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1457fa_6bf34d97",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "this is already guaranteed, right?",
+      "range": {
+        "startLine": 223,
+        "startChar": 25,
+        "endLine": 223,
+        "endChar": 47
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970106e8_436e4242",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "how about wrapping all of this in `NeedsConstLetSideDataCheck` or similar?",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 72
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3ceb70_1edea963",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "when is this allowed?",
+      "range": {
+        "startLine": 878,
+        "startChar": 16,
+        "endLine": 878,
+        "endChar": 27
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95fdf066_583e7614",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "what happens with kConst?",
+      "range": {
+        "startLine": 779,
+        "startChar": 40,
+        "endLine": 779,
+        "endChar": 44
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c77d53_e34d4b14",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 3075,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "keep this the same between maglev and TF, otherwise debugging gets weird -- also, if you drop this comparison, you can drop the differentiation between tagged and non-tagged checks, which would be nice IMO.",
+      "range": {
+        "startLine": 3070,
+        "startChar": 0,
+        "endLine": 3075,
+        "endChar": 41
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec76734_5daa744f",
+        "filename": "src/objects/property-cell.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T14:58:52Z",
+      "side": 1,
+      "message": "nit: I think for property cell, the \"valid\" value is `1`, so better to be consistent. Also, maybe these should be `Tagged\u003cSmi\u003e` values?",
+      "range": {
+        "startLine": 103,
+        "startChar": 23,
+        "endLine": 103,
+        "endChar": 38
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
