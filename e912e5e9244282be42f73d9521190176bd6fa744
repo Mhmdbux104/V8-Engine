@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60758531_6a2f6994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-16T09:08:16Z",
+      "side": 1,
+      "message": "\u003e FYI, in Turboshaft, each node has a options method that returns a std::tuple of its non-node inputs\n\nI like the idea, but I worry a bit it is gonna be a lot less packed than what we currently have. And probably a sizable effort as a refactoring in itself.\n\n\u003e ... (which doesn\u0027t exist yet, but which you\u0027ll probably need to fix you \"How do we check args...?\" issue).\n\nAh, I just forgot to remove the todo. It is actually fixed. From the commit message:\n\n\u003e Expressions with the same value number are candidates for\nde-duplication. Candidates are verified by checking the opcode and\nevery input for equality. If this check succeeds the instruction must\nbe identical as long as we ensure there are no collisions in the\n\"seed\" value.\n\nBasically I check everything else for equality + the hash. So the only thing left that could cause a collision is the seed, which is (per instruction) collision free by construction.",
+      "parentUuid": "1c69b855_bcadb9b0",
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31592e2b_2ccee1f6",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 25
