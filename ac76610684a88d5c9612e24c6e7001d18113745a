@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d28511_324e09bc",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 0,
+      "message": "Confused about this deletion: was this unused?",
+      "revId": "ac76610684a88d5c9612e24c6e7001d18113745a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bd464b_afca0e95",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 0,
+      "message": "Please just revert this file to what\u0027s in `main` instead of making these whitespace-only changes in this CL.",
+      "revId": "ac76610684a88d5c9612e24c6e7001d18113745a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

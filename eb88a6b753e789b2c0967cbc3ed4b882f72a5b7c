@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a443a217_08ade688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 1,
+      "message": "Did an overall review, but would definitely want Thibaud to review the details of changing how initialization works.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47090487_ec93a9b1",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 1,
+      "message": "This comment now refers to a nonexistent DCHECK. Probably should remove it along with the DCHECK.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645203b2_44f4c349",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 1,
+      "message": "Another comment referring to a nonexistent DCHECK.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbcf511_b8dc29c4",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 1,
+      "message": "Should this also be tagged with V8_UNLIKELY as the old code used?\n```suggestion\n      if (V8_UNLIKELY(head !\u003d nullptr)) {\n```",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf94f9b_55fc9747",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 1,
+      "message": "Indentation is off beginning here, please fix.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6040c97_169c7e3b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 1,
+      "message": "Style nit: `break;` should be on its own line.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782b70bd_622e86b1",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5697,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 1,
+      "message": "Please describe this change in the CL description, i.e. something about moving initialization from Isolate-initialization to Context-initialization time.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7715e7a9_ab6945aa",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 1,
+      "message": "Please re-indent",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa29900_d34b0c6e",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T20:33:54Z",
+      "side": 1,
+      "message": "Is it important to add this flag in this CL? Seems like a separate concern and could possibly be split out? If it needs to happen now, please mention it in the CL description.",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
