@@ -16,6 +16,29 @@
       "message": "ptal. had to add an export to the maglev assembler. is this really what I need to do to fix tests in component builds?",
       "revId": "efc817837c1b2fcf1d63acc6de33dfb1bf82fb64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadcdc84_7c691abf",
+        "filename": "test/unittests/maglev/maglev-assembler-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T15:03:27Z",
+      "side": 1,
+      "message": "nit: prefer skipping via `unittest.status`.",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "efc817837c1b2fcf1d63acc6de33dfb1bf82fb64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
