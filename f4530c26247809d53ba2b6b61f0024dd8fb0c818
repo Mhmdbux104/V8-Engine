@@ -16,6 +16,98 @@
       "message": "Jakob, PTAL (glance overall, but especially Bigint)",
       "revId": "f4530c26247809d53ba2b6b61f0024dd8fb0c818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc66a56c_d8cb0949",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-16T15:40:29Z",
+      "side": 1,
+      "message": "I would have argued \"it doesn\u0027t need to bloat the public interface if there\u0027s only a single internal use of it\", but I don\u0027t feel strongly about it.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "f4530c26247809d53ba2b6b61f0024dd8fb0c818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8760fea1_0ec5cd94",
+        "filename": "src/objects/bigint-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-16T15:40:29Z",
+      "side": 1,
+      "message": "Now that you\u0027re #including bigint-inl from objects-inl, can we drop this, to avoid a cyclic dependency?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "f4530c26247809d53ba2b6b61f0024dd8fb0c818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d3fd30_8681be22",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-16T15:40:29Z",
+      "side": 1,
+      "message": "nit: redundant (see previous line)",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "f4530c26247809d53ba2b6b61f0024dd8fb0c818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b118519_9fb3cca9",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-16T15:40:29Z",
+      "side": 1,
+      "message": "nit: this disjunction is redundant too",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "f4530c26247809d53ba2b6b61f0024dd8fb0c818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
