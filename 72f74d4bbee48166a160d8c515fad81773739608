@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "72f74d4bbee48166a160d8c515fad81773739608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c58ebe6c_462599ea",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-16T15:12:25Z",
+      "side": 1,
+      "message": "Theoretically this might be set to `InternalIndex::NotFound()` in case `NameDictionaryLookup` takes the `if_not_computed` path and call a C function, although I\u0027m not sure how a name that passed the `IsUniqueName(unique_name)` check can take the `if_not_computed` path.\n\nCould you please either remove the `if_not_computed` path if it\u0027s never taken or handle the not-found case.",
+      "range": {
+        "startLine": 970,
+        "startChar": 8,
+        "endLine": 970,
+        "endChar": 23
+      },
+      "revId": "72f74d4bbee48166a160d8c515fad81773739608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
