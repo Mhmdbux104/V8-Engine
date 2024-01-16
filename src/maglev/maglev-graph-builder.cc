@@ -2402,7 +2402,8 @@ void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
   DCHECK_EQ(
       known_node_aspects().loaded_context_constants.count({context, offset}),
       0);
-  BuildStoreTaggedField(context, GetTaggedValue(value), offset);
+
+  pending_stores_.emplace_back(context, offset, value);
 
   if (v8_flags.trace_maglev_graph_building) {
     std::cout << "  * Recording context slot store "
@@ -5848,6 +5849,7 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
 
   // Propagate catch block.
   inner_graph_builder.parent_catch_ = GetCurrentTryCatchBlock();
+  inner_graph_builder.pending_stores_ = std::move(pending_stores_);
 
   // Set the inner graph builder to build in the current block.
   inner_graph_builder.current_block_ = current_block_;
@@ -5858,7 +5860,7 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
     DCHECK_NULL(inner_graph_builder.current_block_);
     current_block_ = nullptr;
     if (v8_flags.trace_maglev_graph_building) {
-      std::cout << "== Finished inlining (abort) " << shared.object()
+      std::cout << "== Finished inlining (abort)" << shared.object()
                 << std::endl;
     }
     return ReduceResult::DoneWithAbort();
@@ -5867,6 +5869,7 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
   // Propagate KnownNodeAspects back to the caller.
   current_interpreter_frame_.set_known_node_aspects(
       inner_graph_builder.current_interpreter_frame_.known_node_aspects());
+  pending_stores_ = std::move(inner_graph_builder.pending_stores_);
 
   DCHECK(result.IsDoneWithValue());
   // Resume execution using the final block of the inner builder.

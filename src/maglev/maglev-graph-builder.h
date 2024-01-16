@@ -799,6 +799,7 @@ class MaglevGraphBuilder {
     }
 
     DCHECK_NOT_NULL(current_block_);
+
 #ifdef DEBUG
     // Clear new nodes for the next VisitFoo
     new_nodes_.clear();
@@ -1502,6 +1503,8 @@ class MaglevGraphBuilder {
       known_node_aspects().loaded_context_slots.clear();
     }
 
+    FlushPendingStores();
+
     // All user-observable side effects need to clear state that is cached on
     // the builder. This reset has to be propagated up through the parents.
     // TODO(leszeks): What side effects aren't observable? Maybe migrations?
@@ -1521,6 +1524,20 @@ class MaglevGraphBuilder {
     if constexpr (is_possible_map_change) {
       current_for_in_state.receiver_needs_map_check = true;
     }
+  }
+
+  void FlushPendingStores() {
+    while (!pending_stores_.empty()) {
+      auto pending_store = pending_stores_.back();
+      pending_stores_.pop_back();
+      if (stored_.emplace(get<0>(pending_store), get<1>(pending_store))
+              .second) {
+        BuildStoreTaggedField(get<0>(pending_store),
+                              GetTaggedValue(get<2>(pending_store)),
+                              get<1>(pending_store));
+      }
+    }
+    stored_.clear();
   }
 
   int next_offset() const {
@@ -1558,6 +1575,8 @@ class MaglevGraphBuilder {
   template <typename ControlNodeT, typename... Args>
   BasicBlock* FinishBlock(std::initializer_list<ValueNode*> control_inputs,
                           Args&&... args) {
+    FlushPendingStores();
+
     ControlNodeT* control_node = NodeBase::New<ControlNodeT>(
         zone(), control_inputs, std::forward<Args>(args)...);
     AttachEagerDeoptInfo(control_node);
@@ -2223,6 +2242,9 @@ class MaglevGraphBuilder {
   ForInState current_for_in_state = ForInState();
 
   AllocateRaw* current_raw_allocation_ = nullptr;
+
+  std::vector<std::tuple<ValueNode*, int, ValueNode*>> pending_stores_;
+  std::set<std::tuple<ValueNode*, int>> stored_;
 
   float call_frequency_;
 
