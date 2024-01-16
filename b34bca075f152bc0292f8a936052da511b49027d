@@ -16,6 +16,24 @@
       "message": "AFAICT these DCHECKs still make sense.",
       "revId": "b34bca075f152bc0292f8a936052da511b49027d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfbce093_a755fe5e",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-16T12:49:11Z",
+      "side": 0,
+      "message": "So these DCHECKs will currently fail for builtins that return `Code` objects. See also this comment: https://chromium-review.googlesource.com/c/v8/v8/+/5126371/comment/153fe6e4_a4a0adc0/\n\nIf we want to keep them (and don\u0027t want to return CodeWrappers from builtin functions), we could special case for `Code` here, i,e `if (!IsSmi(result) \u0026\u0026 !IsCode(result))`",
+      "parentUuid": "884362bb_ef9af510",
+      "revId": "b34bca075f152bc0292f8a936052da511b49027d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
