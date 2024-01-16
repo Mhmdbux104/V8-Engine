@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b96a7075_b081bf5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-16T13:58:27Z",
+      "side": 1,
+      "message": "I looked some more into it and the problem is that many maglev instructions fold their immediate arguments into the bitfield that is defined in NodeBase.",
+      "parentUuid": "60758531_6a2f6994",
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31592e2b_2ccee1f6",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 25
@@ -66,6 +84,30 @@
       "writtenOn": "2024-01-16T08:45:28Z",
       "side": 1,
       "message": "That\u0027s bold :p",
+      "range": {
+        "startLine": 596,
+        "startChar": 24,
+        "endLine": 596,
+        "endChar": 28
+      },
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7f09e8_aa487e15",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-16T13:58:27Z",
+      "side": 1,
+      "message": "😎",
+      "parentUuid": "31592e2b_2ccee1f6",
       "range": {
         "startLine": 596,
         "startChar": 24,
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f656810c_c749b402",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-16T13:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8700e7_f3c3682c",
+      "range": {
+        "startLine": 887,
+        "startChar": 3,
+        "endLine": 897,
+        "endChar": 5
+      },
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4448f7d_97b0db7a",
@@ -122,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb3c6fb_10b7fe69",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-16T13:58:27Z",
+      "side": 1,
+      "message": "Actually phis don\u0027t go through this AddNewNode\u003c\u003e api. I think however that it should be fine, as long as we make sure they belong to the same interpreter register and merge state, but I\u0027ll look into this in a follow up.",
+      "parentUuid": "f4448f7d_97b0db7a",
+      "range": {
+        "startLine": 898,
+        "startChar": 22,
+        "endLine": 898,
+        "endChar": 43
+      },
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7775d4aa_4b427cdb",
@@ -135,6 +225,30 @@
       "writtenOn": "2024-01-16T08:45:28Z",
       "side": 1,
       "message": "Is this because we assume that non-value nodes that could be eliminated via GVN have just not been emitted during graph building (like CheckMaps for instance)?",
+      "range": {
+        "startLine": 2004,
+        "startChar": 11,
+        "endLine": 2004,
+        "endChar": 26
+      },
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7c323e_7af58c64",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-16T13:58:27Z",
+      "side": 1,
+      "message": "honestly I just didn\u0027t think that they would be useful. but you are of course right, that it could help with e.g. removing duplicate checks! wdyt about doing this extension as a follow up?",
+      "parentUuid": "7775d4aa_4b427cdb",
       "range": {
         "startLine": 2004,
         "startChar": 11,
