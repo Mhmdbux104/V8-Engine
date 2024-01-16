@@ -1082,7 +1082,14 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
     Push(kJavaScriptCallTargetRegister);
 
     CallRuntime(function_id, 1);
-    movq(rcx, rax);
+
+    // The returned value will be a CodeWrapper object. Unwrap it now.
+    // Note: as an optimization, on sandbox-enabled builds we could directly
+    // jump to the entrypoint through the code pointer instead of loading the
+    // Code object first.
+    Register scratch = kJavaScriptCallNewTargetRegister;
+    LoadCodePointerField(rcx, FieldOperand(rax, CodeWrapper::kCodeOffset),
+                         scratch);
 
     // Restore target function, new target and actual argument count.
     Pop(kJavaScriptCallArgCountRegister);

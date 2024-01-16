@@ -2899,6 +2899,10 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
   __ ret(0);
 
   __ bind(&jump_to_optimized_code);
+
+  // CompileOptimizedOSR will return a CodeWrapper, not the Code object itself.
+  __ LoadCodePointerField(rax, FieldOperand(rax, CodeWrapper::kCodeOffset),
+                          kScratchRegister);
   DCHECK_EQ(maybe_target_code, rax);  // Already in the right spot.
 
   if (source == OsrSourceTier::kMaglev) {

@@ -1936,6 +1936,9 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
   __ Ret();
 
   __ bind(&jump_to_optimized_code);
+
+  // CompileOptimizedOSR will return a CodeWrapper, not the Code object itself.
+  __ ldr(r0, FieldMemOperand(r0, CodeWrapper::kCodeOffset));
   DCHECK_EQ(maybe_target_code, r0);  // Already in the right spot.
 
   // OSR entry tracing.

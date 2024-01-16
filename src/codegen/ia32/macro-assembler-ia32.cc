@@ -840,7 +840,8 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
     push(kJavaScriptCallTargetRegister);
 
     CallRuntime(function_id, 1);
-    mov(ecx, eax);
+    // The returned value will be a CodeWrapper object. Unwrap it now.
+    mov(ecx, FieldOperand(eax, CodeWrapper::kCodeOffset));
 
     // Restore target function, new target and actual argument count.
     pop(kJavaScriptCallArgCountRegister);
