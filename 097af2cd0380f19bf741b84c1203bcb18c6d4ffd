@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bac64f5_f24fe33d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3336,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-16T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c169138_0d3d4805",
+      "range": {
+        "startLine": 3336,
+        "startChar": 4,
+        "endLine": 3336,
+        "endChar": 56
+      },
+      "revId": "097af2cd0380f19bf741b84c1203bcb18c6d4ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de3e2976_b912ad9c",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-01-15T15:35:35Z",
       "side": 1,
       "message": "This is a bit unfortunate, because it will lead to every TypedArray store invalidating the whole state :/\nWe can improve this in a follow-up though.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 67
+      },
+      "revId": "097af2cd0380f19bf741b84c1203bcb18c6d4ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b0293d_d1b661e9",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-16T11:05:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "de3e2976_b912ad9c",
       "range": {
         "startLine": 170,
         "startChar": 0,
