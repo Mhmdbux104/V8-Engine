@@ -184,6 +184,9 @@ void ObjectTemplateInfo::set_code_like(bool is_code_like) {
   return set_data(IsCodeKindBit::update(data(), is_code_like));
 }
 
+ACCESSORS(ObjectTemplateInfo, property_names, Tagged<FixedArray>,
+          kPropertyNamesOffset)
+
 bool FunctionTemplateInfo::IsTemplateFor(Tagged<JSObject> object) const {
   return IsTemplateFor(object->map());
 }
