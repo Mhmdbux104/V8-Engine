@@ -1766,16 +1766,36 @@ void AccessorAssembler::StoreJSSharedStructField(
 
 void AccessorAssembler::CheckPrototypeValidityCell(
     TNode<Object> maybe_validity_cell, Label* miss) {
-  Label done(this);
-  GotoIf(
-      TaggedEqual(maybe_validity_cell, SmiConstant(Map::kPrototypeChainValid)),
-      &done);
-  CSA_DCHECK(this, TaggedIsNotSmi(maybe_validity_cell));
+  Label done(this), smi(this), cell(this);
+  Branch(TaggedIsSmi(maybe_validity_cell), &smi, &cell);
+  BIND(&smi);
+  {
+    // TNode<Int32T> maybe_validity_cell_int32 =
+    // TruncateWordToInt32(BitcastTaggedToWord(maybe_validity_cell));
+    CSA_DCHECK(
+        this, SmiGreaterThanOrEqual(CAST(maybe_validity_cell), SmiConstant(0)));
+    TNode<Uint32T> maybe_validity_cell_int32 =
+        PositiveSmiToUint32(CAST(maybe_validity_cell));
+    TNode<Uint32T> maybe_validity_cell_bit =
+        DecodeWord32<Map::PrototypeChainInvalidBits>(maybe_validity_cell_int32);
+    GotoIf(Word32Equal(maybe_validity_cell_bit,
+                       Int32Constant(Map::kPrototypeChainValid)),
+           &done);
+    Unreachable();
+  }
 
-  TNode<Object> cell_value =
-      LoadObjectField(CAST(maybe_validity_cell), Cell::kValueOffset);
-  Branch(TaggedEqual(cell_value, SmiConstant(Map::kPrototypeChainValid)), &done,
-         miss);
+  BIND(&cell);
+  {
+    TNode<Int32T> cell_value =
+        LoadObjectField<Int32T>(CAST(maybe_validity_cell), Cell::kValueOffset);
+    TNode<Int32T> cell_value_bit =
+        Word32And(cell_value, Int32Constant(Map::kPrototypeChainInvalid));
+    // TNode<UintPtrT> cell_value_bit =
+    // DecodeWordFromWord32<Map::PrototypeChainInvalidBits>(CAST(cell_value));
+    Branch(
+        Word32Equal(cell_value_bit, Int32Constant(Map::kPrototypeChainValid)),
+        &done, miss);
+  }
 
   BIND(&done);
 }

@@ -7207,6 +7207,15 @@ TNode<BoolT> CodeStubAssembler::IsJSObjectMap(TNode<Map> map) {
   return IsJSObjectInstanceType(LoadMapInstanceType(map));
 }
 
+TNode<BoolT> CodeStubAssembler::IsJSObjectPrototypeInstanceType(
+    TNode<Int32T> instance_type) {
+  return Word32Equal(instance_type, Int32Constant(JS_OBJECT_PROTOTYPE_TYPE));
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSObjectPrototypeMap(TNode<Map> map) {
+  return IsJSObjectPrototypeInstanceType(LoadMapInstanceType(map));
+}
+
 TNode<BoolT> CodeStubAssembler::IsJSApiObjectMap(TNode<Map> map) {
   return IsJSApiObjectInstanceType(LoadMapInstanceType(map));
 }
@@ -11012,6 +11021,7 @@ TNode<BoolT> CodeStubAssembler::IsInterestingProperty(TNode<Name> name) {
   // these strings and interesting symbols.
   GotoIf(IsToJSONString(name), &return_true);
   GotoIf(IsGetString(name), &return_true);
+  GotoIf(IsToStringString(name), &return_true);
   GotoIfNot(InstanceTypeEqual(LoadMapInstanceType(LoadMap(name)), SYMBOL_TYPE),
             &return_false);
   Branch(IsSetWord32<Symbol::IsInterestingSymbolBit>(
@@ -11100,6 +11110,331 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
   return CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
                      (*var_holder).value(), name, receiver,
                      SmiConstant(OnNonExistent::kReturnUndefined));
+}
+
+void CodeStubAssembler::CheckAndTryToStringBitInitialized(
+    TNode<JSReceiver> receiver) {
+  Label needs_initialization(this), smi(this), cell(this), done(this);
+  TNode<Map> object_map = LoadMap(receiver);
+  TNode<Object> maybe_validity_cell =
+      LoadObjectField<Object>(object_map, Map::kPrototypeValidityCellOffset);
+  // Print("CheckAndTryToStringBitInitialized");
+  Branch(TaggedIsSmi(maybe_validity_cell), &smi, &cell);
+  BIND(&smi);
+  {
+    // May not cover smi here?
+    Print("smi");
+    Unreachable();
+  }
+
+  BIND(&cell);
+  {
+    // Print("cell");
+    TNode<Smi> cell_smi =
+        LoadObjectField<Smi>(CAST(maybe_validity_cell), Cell::kValueOffset);
+    CSA_DCHECK(this, TaggedIsSmi(cell_smi));
+    TNode<Int32T> cell_value = SmiToInt32(cell_smi);
+    TNode<Int32T> cell_value_bit =
+        Word32And(cell_value, Int32Constant(Map::kToStringBitInitialized));
+    GotoIf(Word32NotEqual(cell_value_bit,
+                          Int32Constant(Map::kToStringBitInitialized)),
+           &needs_initialization);
+    Goto(&done);
+  }
+
+  BIND(&needs_initialization);
+  {
+    const TNode<ExternalReference> initialize_toString_bit_function =
+        ExternalConstant(ExternalReference::initialize_toString_bit_function());
+    TNode<ExternalReference> isolate_ptr =
+        ExternalConstant(ExternalReference::isolate_address(isolate()));
+    CallCFunction(initialize_toString_bit_function, MachineType::UintPtr(),
+                  std::make_pair(MachineType::Pointer(), isolate_ptr),
+                  std::make_pair(MachineType::AnyTagged(), object_map));
+    Goto(&done);
+  }
+
+  BIND(&done);
+}
+
+TNode<BoolT> CodeStubAssembler::CanUseFastObjectToString(
+    TNode<Context> context, TNode<JSReceiver> receiver) {
+  TVARIABLE(HeapObject, var_holder, receiver);
+  TVARIABLE(Map, var_holder_map, LoadMap(receiver));
+  TVARIABLE(BoolT, var_result, BoolConstant(false));
+  TVARIABLE(Map, last_map, var_holder_map.value());
+
+  Label loop(this, {&var_holder, &var_holder_map, &last_map}),
+      check_bit_initialization(this),
+      holder_bit_set(this, {&var_holder, &var_holder_map, &last_map}),
+      update_holder(this, {&var_holder, &var_holder_map, &last_map}),
+      met_null(this, {&last_map, &var_result}),
+      return_label(this, {&last_map, &var_result});
+  Goto(&check_bit_initialization);
+
+  BIND(&check_bit_initialization);
+  {
+    CheckAndTryToStringBitInitialized(receiver);
+    Goto(&loop);
+  }
+
+  BIND(&loop);
+  {
+    // Label tostring_invalid(this);
+    TNode<HeapObject> holder = var_holder.value();
+    TNode<Map> holder_map = var_holder_map.value();
+    // Print("loop:");
+    // Print(holder);
+    GotoIf(IsNull(holder), &met_null);
+    CheckToStringValidityCell(holder, &return_label);
+    TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
+    GotoIf(IsSetWord32<Map::Bits3::MayHaveInterestingPropertiesBit>(
+               holder_bit_field3),
+           &holder_bit_set);
+    Goto(&update_holder);
+  }
+
+  BIND(&holder_bit_set);
+  {
+    // Print("holder bit set!");
+    TNode<HeapObject> holder = var_holder.value();
+    TNode<Map> holder_map = var_holder_map.value();
+    TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
+    // Check flags for dictionary objects.
+    GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
+           &return_label);
+    // JSProxy has dictionary properties but has to be handled in runtime.
+    GotoIf(InstanceTypeEqual(LoadMapInstanceType(holder_map), JS_PROXY_TYPE),
+           &return_label);
+    TNode<Object> properties =
+        LoadObjectField(holder, JSObject::kPropertiesOrHashOffset);
+    CSA_DCHECK(this, TaggedIsNotSmi(properties));
+    // TODO(pthier): Support swiss dictionaries.
+    if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      CSA_DCHECK(this, IsNameDictionary(CAST(properties)));
+      TNode<Smi> flags =
+          GetNameDictionaryFlags<NameDictionary>(CAST(properties));
+      GotoIf(IsSetSmi(flags,
+                      NameDictionary::MayHaveInterestingPropertiesBit::kMask),
+             &return_label);
+      Goto(&update_holder);
+    }
+  }
+
+  BIND(&update_holder);
+  {
+    TNode<HeapObject> holder = var_holder.value();
+    TNode<Map> holder_map = var_holder_map.value();
+    last_map = var_holder_map;
+    var_holder = LoadMapPrototype(holder_map);
+    var_holder_map = LoadMap(holder);
+    Goto(&loop);
+  }
+
+  BIND(&met_null);
+  {
+    GotoIfNot(IsJSObjectPrototypeMap(last_map.value()), &return_label);
+    var_result = BoolConstant(true);
+    Goto(&return_label);
+  }
+
+  BIND(&return_label);
+  return var_result.value();
+
+  /*
+  // below comments is 0115 version
+  TVARIABLE(HeapObject, var_holder, receiver);
+  TVARIABLE(Map, var_holder_map, LoadMap(receiver));
+  TVARIABLE(BoolT, var_result, BoolConstant(false));
+  TVARIABLE(Map, last_map, var_holder_map.value());
+
+  Label loop(this, {&var_holder, &var_holder_map, &last_map}),
+      check_bit_initialization(this),
+      holder_bit_set(this, {&var_holder, &var_holder_map, &last_map}),
+      update_holder(this, {&var_holder, &var_holder_map, &last_map}),
+      met_null(this, {&last_map, &var_result}),
+      return_label(this, {&last_map, &var_result});
+  Goto(&check_bit_initialization);
+
+  BIND(&check_bit_initialization);
+  {
+    CheckAndTryToStringBitInitialized(receiver);
+    Goto(&loop);
+  }
+
+  BIND(&loop);
+  {
+    //Label tostring_invalid(this);
+    TNode<HeapObject> holder = var_holder.value();
+    TNode<Map> holder_map = var_holder_map.value();
+    //Print("loop:");
+    //Print(holder);
+    GotoIf(IsNull(holder), &met_null);
+    CheckToStringValidityCell(holder, &return_label);
+    TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
+    GotoIf(IsSetWord32<Map::Bits3::MayHaveInterestingPropertiesBit>(
+                holder_bit_field3),
+            &holder_bit_set);
+    Goto(&update_holder);
+  }
+
+  BIND(&holder_bit_set);
+  {
+    //Print("holder bit set!");
+    TNode<HeapObject> holder = var_holder.value();
+    TNode<Map> holder_map = var_holder_map.value();
+    TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
+    // Check flags for dictionary objects.
+    GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
+            &return_label);
+    // JSProxy has dictionary properties but has to be handled in runtime.
+    GotoIf(InstanceTypeEqual(LoadMapInstanceType(holder_map), JS_PROXY_TYPE),
+            &return_label);
+    TNode<Object> properties =
+        LoadObjectField(holder, JSObject::kPropertiesOrHashOffset);
+    CSA_DCHECK(this, TaggedIsNotSmi(properties));
+    // TODO(pthier): Support swiss dictionaries.
+    if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      CSA_DCHECK(this, IsNameDictionary(CAST(properties)));
+      TNode<Smi> flags =
+          GetNameDictionaryFlags<NameDictionary>(CAST(properties));
+      GotoIf(IsSetSmi(flags,
+                        NameDictionary::MayHaveInterestingPropertiesBit::kMask),
+               &return_label);
+      Goto(&update_holder);
+    }
+  }
+
+  BIND(&update_holder);
+  {
+    TNode<HeapObject> holder = var_holder.value();
+    TNode<Map> holder_map = var_holder_map.value();
+    last_map = var_holder_map;
+    var_holder = LoadMapPrototype(holder_map);
+    var_holder_map = LoadMap(holder);
+    Goto(&loop);
+  }
+
+  BIND(&met_null);
+  {
+    GotoIfNot(IsJSObjectPrototypeMap(last_map.value()), &return_label);
+    var_result = BoolConstant(true);
+    Goto(&return_label);
+  }
+
+  BIND(&return_label);
+  return var_result.value();
+  */
+
+  /*TVARIABLE(Map, receiver_map, LoadMap(receiver));
+  TVARIABLE(BoolT, var_result, BoolConstant(false));
+
+  Label receiver_bit_set(this, {&receiver_map}), check_validity_cell(this,
+  {&receiver_map}), return_label(this, {&var_result}); TNode<Uint32T>
+  receiver_bit_field3 = LoadMapBitField3(receiver_map.value());
+  GotoIf(IsSetWord32<Map::Bits3::MayHaveInterestingPropertiesBit>(
+               receiver_bit_field3),
+           &receiver_bit_set);
+  Goto(&check_validity_cell);
+
+  BIND(&receiver_bit_set);
+  {
+    Print("receiver bit set!");
+    TNode<Uint32T> receiver_bit_field3 = LoadMapBitField3(receiver_map.value());
+    // Check flags for dictionary objects.
+    GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(receiver_bit_field3),
+            &return_label);
+    // JSProxy has dictionary properties but has to be handled in runtime.
+    GotoIf(InstanceTypeEqual(LoadMapInstanceType(receiver_map.value()),
+  JS_PROXY_TYPE), &return_label); TNode<Object> properties =
+        LoadObjectField(receiver, JSObject::kPropertiesOrHashOffset);
+    CSA_DCHECK(this, TaggedIsNotSmi(properties));
+    // TODO(pthier): Support swiss dictionaries.
+    if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      CSA_DCHECK(this, IsNameDictionary(CAST(properties)));
+      TNode<Smi> flags =
+          GetNameDictionaryFlags<NameDictionary>(CAST(properties));
+      GotoIf(IsSetSmi(flags,
+                        NameDictionary::ToStringInvalidityBit::kMask),
+               &return_label);
+    }
+    Goto(&check_validity_cell);
+  }
+
+  BIND(&check_validity_cell);
+  {
+    TVARIABLE(HeapObject, prototype, LoadMapPrototype(receiver_map.value()));
+    CheckToStringValidityCell(prototype.value(), &return_label);
+    var_result = BoolConstant(true);
+    Goto(&return_label);
+  }
+
+  BIND(&return_label);
+  return var_result.value();*/
+
+  /*TVARIABLE(HeapObject, var_holder, receiver);
+  TVARIABLE(Map, var_holder_map, LoadMap(receiver));
+  TVARIABLE(BoolT, var_result, BoolConstant(true));
+  TVARIABLE(Map, last_map, var_holder_map.value());
+
+  Label loop(this, {&var_holder, &var_holder_map, &last_map}),
+      met_null(this, {&last_map, &var_result}),
+      return_label(this, {&last_map, &var_result});
+  Goto(&loop);
+  BIND(&loop);
+  {
+    //Label tostring_invalid(this);
+    TNode<HeapObject> holder = var_holder.value();
+    TNode<Map> holder_map = var_holder_map.value();
+    Print("loop:");
+    Print(holder);
+    GotoIf(IsNull(holder), &met_null);
+    //GotoIf(IsSetWord32<Map::Bits3::MayHaveInterestingPropertiesBit>(
+    //           holder_bit_field3),
+    //       &tostring_invalid);
+    //last_map = holder_map;
+    //CheckToStringValidityCell(CAST(holder), &tostring_invalid);
+    var_holder = LoadMapPrototype(holder_map);
+    var_holder_map = LoadMap(var_holder.value());
+    Goto(&loop);
+    BIND(&tostring_invalid);
+    {
+      Print("tostring_invalid");
+      TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
+      // Check flags for dictionary objects.
+      GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
+             &return_label);
+      // JSProxy has dictionary properties but has to be handled in runtime.
+      GotoIf(InstanceTypeEqual(LoadMapInstanceType(holder_map), JS_PROXY_TYPE),
+             &return_label);
+      TNode<Object> properties =
+          LoadObjectField(holder, JSObject::kPropertiesOrHashOffset);
+      CSA_DCHECK(this, TaggedIsNotSmi(properties));
+      // TODO(pthier): Support swiss dictionaries.
+      if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+        CSA_DCHECK(this, IsNameDictionary(CAST(properties)));
+        TNode<Smi> flags =
+            GetNameDictionaryFlags<NameDictionary>(CAST(properties));
+        GotoIf(IsSetSmi(flags,
+                        NameDictionary::ToStringInvalidityBit::kMask),
+               &return_label);
+        last_map = holder_map;
+        var_holder = LoadMapPrototype(holder_map);
+        var_holder_map = LoadMap(var_holder.value());
+      }
+      Goto(&loop);
+    }
+  }
+
+  BIND(&met_null);
+  {
+    GotoIfNot(IsJSObjectPrototypeMap(last_map.value()), &return_label);
+    var_result = BoolConstant(false);
+    Goto(&return_label);
+  }
+
+  BIND(&return_label);
+  return var_result.value();*/
 }
 
 void CodeStubAssembler::TryLookupElement(
@@ -11795,6 +12130,102 @@ void CodeStubAssembler::CheckForAssociatedProtector(TNode<Name> name,
       Unsigned(BitcastTaggedToWord(LoadRoot(RootIndex::kLastNameForProtector)));
   auto name_ptr = Unsigned(BitcastTaggedToWord(name));
   GotoIf(IsInRange(name_ptr, first_ptr, last_ptr), if_protector);
+}
+
+void CodeStubAssembler::CheckToStringValidityCell(TNode<HeapObject> object,
+                                                  Label* if_invalid) {
+  Label done(this), smi(this), cell(this);
+  TNode<Map> object_map = LoadMap(object);
+  TNode<Object> maybe_validity_cell =
+      LoadObjectField<Object>(object_map, Map::kPrototypeValidityCellOffset);
+  Branch(TaggedIsSmi(maybe_validity_cell), &smi, &cell);
+  BIND(&smi);
+  {
+    Print("smi");
+    // TNode<Int32T> maybe_validity_cell_int32 =
+    // TruncateWordToInt32(BitcastTaggedToWord(maybe_validity_cell));
+    CSA_DCHECK(
+        this, SmiGreaterThanOrEqual(CAST(maybe_validity_cell), SmiConstant(0)));
+    TNode<Uint32T> maybe_validity_cell_int32 =
+        PositiveSmiToUint32(CAST(maybe_validity_cell));
+    TNode<Uint32T> maybe_validity_cell_bit =
+        DecodeWord32<Map::ToStringModifiedInvalidBits>(
+            maybe_validity_cell_int32);
+    GotoIf(Word32Equal(maybe_validity_cell_bit,
+                       Int32Constant(Map::kToStringModifiedInvalid)),
+           if_invalid);
+    Goto(&done);
+  }
+
+  BIND(&cell);
+  {
+    // Print("cell");
+    TNode<Uint32T> object_bit_field3 = LoadMapBitField3(object_map);
+    TNode<Smi> cell_smi =
+        LoadObjectField<Smi>(CAST(maybe_validity_cell), Cell::kValueOffset);
+    CSA_DCHECK(this, TaggedIsSmi(cell_smi));
+    TNode<Int32T> cell_value = SmiToInt32(cell_smi);
+    TNode<Int32T> cell_value_bit =
+        Word32And(cell_value, Int32Constant(Map::kToStringModifiedInvalid));
+
+    // TNode<UintPtrT> value = ReinterpretCast<UintPtrT>(cell_value);
+    // Print("value is", value);
+    // TNode<UintPtrT> bit = ReinterpretCast<UintPtrT>(cell_value_bit);
+    // Print("bit is", bit);
+
+    // TNode<UintPtrT> cell_value_bit =
+    // DecodeWordFromWord32<Map::PrototypeChainInvalidBits>(CAST(cell_value));
+    GotoIf(Word32NotEqual(cell_value_bit,
+                          Int32Constant(Map::kToStringModifiedInvalid)),
+           &done);
+    GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(object_bit_field3),
+           if_invalid);
+    // JSProxy has dictionary properties but has to be handled in runtime.
+    GotoIf(InstanceTypeEqual(LoadMapInstanceType(object_map), JS_PROXY_TYPE),
+           if_invalid);
+    TNode<Object> properties =
+        LoadObjectField(object, JSObject::kPropertiesOrHashOffset);
+    CSA_DCHECK(this, TaggedIsNotSmi(properties));
+    // TODO(pthier): Support swiss dictionaries.
+    if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      CSA_DCHECK(this, IsNameDictionary(CAST(properties)));
+      TNode<Smi> flags =
+          GetNameDictionaryFlags<NameDictionary>(CAST(properties));
+      GotoIf(IsSetSmi(flags, NameDictionary::ToStringInvalidityBit::kMask),
+             if_invalid);
+      Goto(&done);
+    }
+  }
+
+  BIND(&done);
+
+  /*Label done(this);
+  TNode<Map> receiver_map = LoadMap(receiver);
+  TNode<Object> maybe_validity_cell =
+        LoadObjectField<Object>(receiver_map,
+  Map::kPrototypeValidityCellOffset); TNode<Int32T> maybe_validity_cell_int32 =
+  TruncateWordToInt32(BitcastTaggedToWord(maybe_validity_cell));
+  //TNode<Int32T> maybe_validity_cell_32 =
+  TruncateIntPtrToInt32(maybe_validity_cell_intptr); TNode<Int32T>
+  maybe_validity_cell_bit = Word32And(maybe_validity_cell_int32,
+  Int32Constant(Map::kToStringModifiedInvalid));
+  //TNode<Int32T> maybe_validity_cell_bit =
+  DecodeWordFromWord32<Map::ToStringModifiedInvalidBits>(maybe_validity_cell);
+  GotoIf(
+      Word32NotEqual(maybe_validity_cell_bit,
+  Int32Constant(Map::kToStringModifiedInvalid)), &done); CSA_DCHECK(this,
+  TaggedIsNotSmi(maybe_validity_cell));
+
+  TNode<Int32T> cell_value =
+      LoadObjectField<Int32T>(CAST(maybe_validity_cell), Cell::kValueOffset);
+  TNode<Int32T> cell_value_bit = Word32And(cell_value,
+  Int32Constant(Map::kPrototypeChainInvalid));
+  //TNode<UintPtrT> cell_value_bit =
+  DecodeWordFromWord32<Map::ToStringModifiedInvalidBits>(cell_value);
+  Branch(Word32NotEqual(cell_value_bit,
+  Int32Constant(Map::kToStringModifiedInvalid)), &done, if_invalid);
+
+  BIND(&done);*/
 }
 
 TNode<Map> CodeStubAssembler::LoadReceiverMap(TNode<Object> receiver) {
