@@ -45,11 +45,16 @@
   /* V8 side owner: thibaudm, fgm */                                           \
   V(stack_switching, "stack switching", false)                                 \
                                                                                \
+  /* JavaScript Promise Integration Proposal. */                               \
+  /* https://github.com/WebAssembly/js-promise-integration */                  \
+  /* V8 side owner: fgm */                                                     \
+  V(jspi, "javascript promise integration", false)                             \
+                                                                               \
   /* Imported Strings Proposal. */                                             \
   /* https://github.com/WebAssembly/design/issues/1480 */                      \
   /* Prototype spec: https://bit.ly/wasm-imported-strings */                   \
   /* V8 side owner: jkummerow */                                               \
-  V(imported_strings, "imported strings", false)                               \
+  V(imported_strings, "imported strings", false)
 
 // #############################################################################
 // Staged features (disabled by default, but enabled via --wasm-staging (also
