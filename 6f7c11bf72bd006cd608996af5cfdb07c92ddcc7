@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a2146c_2985a37f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-01-16T09:26:42Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6f7c11bf72bd006cd608996af5cfdb07c92ddcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29cfe0f_c7d85623",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-01-16T09:26:42Z",
+      "side": 1,
+      "message": "Note we only this loop if the evaluated expression overrides the command line API method (e.g. `this.debug \u003d 42`). Since this is an edge case it should be fine to search the name in the array rather than removing it from a set.",
+      "range": {
+        "startLine": 959,
+        "startChar": 0,
+        "endLine": 959,
+        "endChar": 47
+      },
+      "revId": "6f7c11bf72bd006cd608996af5cfdb07c92ddcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
