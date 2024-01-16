@@ -68,6 +68,24 @@
       "parentUuid": "62af77be_ab2140f2",
       "revId": "307ce4de659b98287dbb7164f92045df70ba9aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99548fb8_1028b711",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4917,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T22:31:01Z",
+      "side": 1,
+      "message": "That suggests that InstallConditionalFeatures has some issues that need sorting out within V8. But even if this passes V8 tests I think it\u0027s very likely it won\u0027t work properly when integrated with the OT machinery in Chrome.\n\nThe issue is that Origin Trial tokens can show up anywhere in `\u003chead\u003e` inside `\u003cmeta\u003e` tags. This happens well after initial context creation, and instead triggers code via OriginTrialContext::AddToken. See https://crsrc.org/c/third_party/blink/renderer/core/loader/http_equiv.cc;drc\u003de036a8e7200d41afa08898ccede1324355ed5741;l\u003d138. Following the call chain down, it\u0027s what eventually triggers the call to InstallConditionalFeatures. With the behavior in this current CL, I don\u0027t think an OT token would end up triggering this initialization logic.\n\nInstallConditionalFeatures was added to V8 for this exact reason: see the CL description of ahaas\u0027s https://crrev.com/c/2775573.",
+      "parentUuid": "3eae53ba_e2cab2fa",
+      "revId": "307ce4de659b98287dbb7164f92045df70ba9aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
