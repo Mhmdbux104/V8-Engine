@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1d7014ef_99931ca3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-16T22:11:35Z",
+      "side": 1,
+      "message": "Thanks for the comment!! 😊",
+      "parentUuid": "bb5aeec2_42dc3d2a",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "1c020f471dab77ea7ff858ba892175f73ab8020f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "527efe20_12896b8d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-15T08:43:13Z",
       "side": 1,
       "message": "What\u0027s this? (Here and below)",
+      "range": {
+        "startLine": 3320,
+        "startChar": 6,
+        "endLine": 3320,
+        "endChar": 41
+      },
+      "revId": "1c020f471dab77ea7ff858ba892175f73ab8020f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0d3c2d_62600cde",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3320,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-16T22:11:35Z",
+      "side": 1,
+      "message": "It was code left after some changes. Updating",
+      "parentUuid": "98cf65ae_992e52e6",
       "range": {
         "startLine": 3320,
         "startChar": 6,
