@@ -14,6 +14,7 @@
 namespace v8 {
 namespace internal {
 
+// static
 Handle<String> RegExpUtils::GenericCaptureGetter(
     Isolate* isolate, Handle<RegExpMatchInfo> match_info, int capture,
     bool* ok) {
@@ -33,6 +34,20 @@ Handle<String> RegExpUtils::GenericCaptureGetter(
   if (ok != nullptr) *ok = true;
   Handle<String> last_subject(match_info->last_subject(), isolate);
   return isolate->factory()->NewSubString(last_subject, match_start, match_end);
+}
+
+// static
+bool RegExpUtils::IsMatchedCapture(Handle<RegExpMatchInfo> match_info,
+                                   int capture) {
+  // Sentinel used as failure indicator in other functions.
+  if (capture == -1) return false;
+
+  const int index = capture * 2;
+  if (index >= match_info->number_of_capture_registers()) return false;
+
+  const int match_start = match_info->capture(index);
+  const int match_end = match_info->capture(index + 1);
+  return match_start != -1 && match_end != -1;
 }
 
 namespace {
