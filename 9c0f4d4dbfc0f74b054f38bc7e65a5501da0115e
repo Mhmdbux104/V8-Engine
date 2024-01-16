@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a524eb52_4ab838e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-16T13:28:28Z",
+      "side": 1,
+      "message": "As discussed. PTAL.",
+      "revId": "9c0f4d4dbfc0f74b054f38bc7e65a5501da0115e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d7b4c6_39e6d81b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-16T13:28:28Z",
+      "side": 1,
+      "message": "While this is marked as `constexpr`, I\u0027ve used camel_case intentionally to convey semantics: whereas `kAssumedNumberOfCallbacks` is a constant we define arbitrarily, `size_of_vector` is a computed value that depends on that constant.\nIf you prefer other formatting I can change it of course.",
+      "range": {
+        "startLine": 861,
+        "startChar": 19,
+        "endLine": 861,
+        "endChar": 33
+      },
+      "revId": "9c0f4d4dbfc0f74b054f38bc7e65a5501da0115e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
