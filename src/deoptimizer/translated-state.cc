@@ -29,7 +29,6 @@
 namespace v8 {
 
 using base::Memory;
-using base::ReadUnalignedValue;
 
 namespace internal {
 
