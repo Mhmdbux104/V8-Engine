@@ -6184,8 +6184,8 @@ void EffectControlLinearizer::LowerCheckEqualsSymbol(Node* node,
 }
 
 Node* EffectControlLinearizer::AllocateHeapNumberWithValue(Node* value) {
-  Node* result =
-      __ Allocate(AllocationType::kYoung, __ IntPtrConstant(HeapNumber::kSize));
+  Node* result = __ Allocate(AllocationType::kYoung,
+                             __ IntPtrConstant(sizeof(HeapNumber)));
   __ StoreField(AccessBuilder::ForMap(), result, __ HeapNumberMapConstant());
   __ StoreField(AccessBuilder::ForHeapNumberValue(), result, value);
   return result;
@@ -8522,11 +8522,11 @@ Node* EffectControlLinearizer::BuildAllocateBigInt(Node* bitfield,
   __ StoreField(AccessBuilder::ForBigIntBitfield(), result,
                 bitfield ? bitfield : __ Int32Constant(zero_bitfield));
 
+#ifdef BIGINT_NEEDS_PADDING
   // BigInts have no padding on 64 bit architectures with pointer compression.
-  if (BigInt::HasOptionalPadding()) {
-    __ StoreField(AccessBuilder::ForBigIntOptionalPadding(), result,
-                  __ IntPtrConstant(0));
-  }
+  __ StoreField(AccessBuilder::ForBigIntOptionalPadding(), result,
+                __ IntPtrConstant(0));
+#endif
   if (digit) {
     __ StoreField(AccessBuilder::ForBigIntLeastSignificantDigit64(), result,
                   digit);

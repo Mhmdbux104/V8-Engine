@@ -86,12 +86,12 @@ struct is_subtype<Base, HeapObject,
     : public std::true_type {};
 
 class PrimitiveHeapObject;
-class PrimitiveHeapObjectLayout;
+class PrimitiveHeapObject;
 template <typename Base>
 struct is_subtype<Base, PrimitiveHeapObject,
                   std::enable_if_t<std::disjunction_v<
                       std::is_base_of<PrimitiveHeapObject, Base>,
-                      std::is_base_of<PrimitiveHeapObjectLayout, Base>>>>
+                      std::is_base_of<PrimitiveHeapObject, Base>>>>
     : public std::true_type {};
 
 // For reasons (the tnode.h type hierarchy), the Object hierarchy is considered
@@ -536,7 +536,7 @@ template <class T>
 Tagged(T object) -> Tagged<T>;
 
 Tagged(const HeapObjectLayout* object) -> Tagged<HeapObject>;
-Tagged(const PrimitiveHeapObjectLayout* object) -> Tagged<PrimitiveHeapObject>;
+Tagged(const PrimitiveHeapObject* object) -> Tagged<PrimitiveHeapObject>;
 
 template <class T>
 Tagged(const T* object) -> Tagged<T>;

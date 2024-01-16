@@ -2912,10 +2912,10 @@ class MachineLoweringReducer : public Next {
         bitfield.valid() ? bitfield : __ Word32Constant(zero_bitfield));
 
     // BigInts have no padding on 64 bit architectures with pointer compression.
-    if (BigInt::HasOptionalPadding()) {
-      __ InitializeField(bigint, AccessBuilder::ForBigIntOptionalPadding(),
-                         __ IntPtrConstant(0));
-    }
+#ifdef BIGINT_NEEDS_PADDING
+    __ InitializeField(bigint, AccessBuilder::ForBigIntOptionalPadding(),
+                       __ IntPtrConstant(0));
+#endif
     if (digit.valid()) {
       __ InitializeField(
           bigint, AccessBuilder::ForBigIntLeastSignificantDigit64(), digit);
@@ -2943,7 +2943,7 @@ class MachineLoweringReducer : public Next {
 
   V<Tagged> AllocateHeapNumberWithValue(V<Float64> value) {
     auto result = __ template Allocate<HeapNumber>(
-        __ IntPtrConstant(HeapNumber::kSize), AllocationType::kYoung);
+        __ IntPtrConstant(sizeof(HeapNumber)), AllocationType::kYoung);
     __ InitializeField(result, AccessBuilder::ForMap(),
                        __ HeapConstant(factory_->heap_number_map()));
     __ InitializeField(result, AccessBuilder::ForHeapNumberValue(), value);
