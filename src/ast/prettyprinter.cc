@@ -256,6 +256,15 @@ void CallPrinter::VisitInitializeClassStaticElementsStatement(
 
 void CallPrinter::VisitNativeFunctionLiteral(NativeFunctionLiteral* node) {}
 
+void CallPrinter::VisitConditionalChain(ConditionalChain* node) {
+  Find(node->first_condition());
+  Find(node->first_then_expression());
+  for (size_t i = 0; i < node->subsequent_length(); ++i) {
+    Find(node->subsequent_condition(i));
+    Find(node->subsequent_then_expression(i));
+  }
+  Find(node->else_expression());
+}
 
 void CallPrinter::VisitConditional(Conditional* node) {
   Find(node->condition());
@@ -1176,6 +1185,18 @@ void AstPrinter::VisitNativeFunctionLiteral(NativeFunctionLiteral* node) {
   PrintLiteralIndented("NAME", node->raw_name(), false);
 }
 
+void AstPrinter::VisitConditionalChain(ConditionalChain* node) {
+  IndentedScope indent(this, "CONDITIONAL", node->position());
+  PrintIndentedVisit("CONDITION", node->first_condition());
+  PrintIndentedVisit("THEN", node->first_then_expression());
+  for (size_t i = 0; i < node->subsequent_length(); ++i) {
+    IndentedScope indent(this, "ELSE IF",
+                         node->subsequent_then_expression_position(i));
+    PrintIndentedVisit("CONDITION", node->subsequent_condition(i));
+    PrintIndentedVisit("THEN", node->subsequent_then_expression(i));
+  }
+  PrintIndentedVisit("ELSE", node->else_expression());
+}
 
 void AstPrinter::VisitConditional(Conditional* node) {
   IndentedScope indent(this, "CONDITIONAL", node->position());

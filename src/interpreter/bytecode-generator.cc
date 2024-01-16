@@ -3294,6 +3294,82 @@ void BytecodeGenerator::VisitNativeFunctionLiteral(
   native_function_literals_.push_back(std::make_pair(expr, entry));
 }
 
+void BytecodeGenerator::VisitConditionalChain(ConditionalChain* expr) {
+  ConditionalChainControlFlowBuilder conditional_builder(
+      builder(), block_coverage_builder_, expr, expr->subsequent_length());
+
+  HoleCheckElisionMergeScope merge_elider(this);
+  {
+    base::Optional<bool> condition_state;
+    if (expr->first_condition()->ToBooleanIsTrue()) {
+      condition_state = true;
+    } else if (expr->first_condition()->ToBooleanIsFalse()) {
+      condition_state = false;
+    }
+
+    if (!condition_state.has_value()) {
+      VisitForTest(
+          expr->first_condition(), conditional_builder.first_then_labels(),
+          conditional_builder.first_else_labels(), TestFallthrough::kThen);
+    }
+
+    if (condition_state != false) {
+      HoleCheckElisionMergeScope::Branch branch(merge_elider);
+      conditional_builder.FirstThen();
+      VisitForAccumulatorValue(expr->first_then_expression());
+      // conditional_builder.JumpToEnd();
+    }
+
+    if (!condition_state.has_value()) {
+      conditional_builder.JumpToEnd();
+    }
+
+    if (condition_state != true) {
+      HoleCheckElisionMergeScope::Branch branch(merge_elider);
+      conditional_builder.FirstElse();
+    }
+
+    HoleCheckElisionScope elider(this);
+    for (size_t i = 0; i < expr->subsequent_length(); ++i) {
+      if (condition_state == true) break;
+      condition_state = base::nullopt;
+      if (expr->subsequent_condition(i)->ToBooleanIsTrue()) {
+        condition_state = true;
+      } else if (expr->subsequent_condition(i)->ToBooleanIsFalse()) {
+        condition_state = false;
+      }
+
+      if (!condition_state.has_value()) {
+        VisitForTest(expr->subsequent_condition(i),
+                     conditional_builder.subsequent_then_labels(i),
+                     conditional_builder.subsequent_else_labels(i),
+                     TestFallthrough::kThen);
+      }
+
+      if (condition_state != false) {
+        HoleCheckElisionMergeScope::Branch branch(merge_elider);
+        conditional_builder.SubsequentThen(i);
+        VisitForAccumulatorValue(expr->subsequent_then_expression(i));
+        // conditional_builder.JumpToEnd();
+      }
+
+      if (!condition_state.has_value()) {
+        conditional_builder.JumpToEnd();
+      }
+
+      if (condition_state != true) {
+        HoleCheckElisionMergeScope::Branch branch(merge_elider);
+        conditional_builder.SubsequentElse(i);
+      }
+    }
+
+    if (condition_state != true) {
+      VisitForAccumulatorValue(expr->else_expression());
+    }
+  }
+  merge_elider.Merge();
+}
+
 void BytecodeGenerator::VisitConditional(Conditional* expr) {
   ConditionalControlFlowBuilder conditional_builder(
       builder(), block_coverage_builder_, expr);
@@ -7672,6 +7748,15 @@ int BytecodeGenerator::AllocateNaryBlockCoverageSlotIfEnabled(
              ? BlockCoverageBuilder::kNoCoverageArraySlot
              : block_coverage_builder_->AllocateNaryBlockCoverageSlot(node,
                                                                       index);
+}
+
+int BytecodeGenerator::AllocateConditionalChainBlockCoverageSlotIfEnabled(
+    ConditionalChain* node, SourceRangeKind kind, size_t index) {
+  return (block_coverage_builder_ == nullptr)
+             ? BlockCoverageBuilder::kNoCoverageArraySlot
+             : block_coverage_builder_
+                   ->AllocateConditionalChainBlockCoverageSlot(node, kind,
+                                                               index);
 }
 
 void BytecodeGenerator::BuildIncrementBlockCoverageCounterIfEnabled(
