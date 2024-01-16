@@ -16,6 +16,115 @@
       "message": "thanks, ptal",
       "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c69b855_bcadb9b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-16T08:45:28Z",
+      "side": 1,
+      "message": "FYI, in Turboshaft, each node has a `options` method that returns a std::tuple of its non-node inputs (eg, https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/operations.h;l\u003d1395;drc\u003d3089157cce7a57f9c18b809b513319a632474799, https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/operations.h;l\u003d1604;drc\u003d3089157cce7a57f9c18b809b513319a632474799, https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/operations.h;l\u003d3048;drc\u003d3089157cce7a57f9c18b809b513319a632474799).\n\nThis is then used:\n  - for printing (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/operations.cc;l\u003d150-156;drc\u003d4a31b449133e3c1315e46fa7b15529e7fa4ae879)\n  - for hashing (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/operations.h;l\u003d1036-1039;drc\u003d4267170ed9cbed6088f99d4bd08654b42c2baddd)\n  - for equality (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/operations.h;l\u003d1032-1035;drc\u003d4267170ed9cbed6088f99d4bd08654b42c2baddd)\n  \nI think that this would simplify things in Maglev, where currently, each Node with non-node inputs needs 3 functions: PrintParams, ValueNumberSeed, and some kind of equality (which doesn\u0027t exist yet, but which you\u0027ll probably need to fix you \"How do we check args...?\" issue).\n\nWDYT?",
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31592e2b_2ccee1f6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-16T08:45:28Z",
+      "side": 1,
+      "message": "That\u0027s bold :p",
+      "range": {
+        "startLine": 596,
+        "startChar": 24,
+        "endLine": 596,
+        "endChar": 28
+      },
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8700e7_f3c3682c",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-16T08:45:28Z",
+      "side": 1,
+      "message": "Maybe it would be simpler to normalize nodes when creating them and order the inputs of commutative nodes then.",
+      "range": {
+        "startLine": 887,
+        "startChar": 3,
+        "endLine": 897,
+        "endChar": 5
+      },
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4448f7d_97b0db7a",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-16T08:45:28Z",
+      "side": 1,
+      "message": "Actually, you probably need to skip Phis, no? 2 Phis with the same inputs but in different blocks probably cannot be GVNed (since their actual input depends on the control flow, not just on their \"input\").",
+      "range": {
+        "startLine": 898,
+        "startChar": 22,
+        "endLine": 898,
+        "endChar": 43
+      },
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7775d4aa_4b427cdb",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-16T08:45:28Z",
+      "side": 1,
+      "message": "Is this because we assume that non-value nodes that could be eliminated via GVN have just not been emitted during graph building (like CheckMaps for instance)?",
+      "range": {
+        "startLine": 2004,
+        "startChar": 11,
+        "endLine": 2004,
+        "endChar": 26
+      },
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
