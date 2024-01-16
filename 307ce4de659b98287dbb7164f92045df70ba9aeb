@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66552e68_aeae6b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T22:01:33Z",
+      "side": 1,
+      "message": "Thanks for the quick response. Some followups below, but also an important concern: I think the bootstrapper-based initialization is likely the wrong timing.",
+      "revId": "307ce4de659b98287dbb7164f92045df70ba9aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62af77be_ab2140f2",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4917,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T22:01:33Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right place to hook initialization: it\u0027s too early.\n\nRather I think you want to do something inside Isolate::InstallConditionalFeatures (https://crsrc.org/c/third_party/blink/renderer/bindings/core/v8/local_window_proxy.cc;drc\u003d3dde92e7b209d115bf70ca36fa12c58faae5b160;l\u003d284), since that\u0027s the function that\u0027s called from Blink when Origin Trial information is available.",
+      "revId": "307ce4de659b98287dbb7164f92045df70ba9aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

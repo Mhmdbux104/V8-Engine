@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06c811fb_4b6f6b8c",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T22:01:33Z",
+      "side": 1,
+      "message": "My understanding of this CL is that wasm_stacks_ will be null unless either the commandline flag or OT flag are enabled. If that\u0027s correct, then it seems like this null check should be similarly as unlikely as the previous flag check.\n\nOr do I misunderstand how `wasm_stacks_` is handled?",
+      "parentUuid": "548558a1_05d5a301",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "daf94f9b_55fc9747",
         "filename": "src/execution/frames.h",
         "patchSetId": 11
@@ -294,6 +312,24 @@
       "side": 1,
       "message": "It think it may be important. Because it may end up in the documentation for the origin trial.",
       "parentUuid": "7fa29900_d34b0c6e",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da499ad_d26921af",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-16T22:01:33Z",
+      "side": 1,
+      "message": "That sounds like it\u0027s related to the branch cut, but not necessarily to this CL. I\u0027d ideally prefer it in a separate CL so that we\u0027re only changing one thing about configuration at a time.",
+      "parentUuid": "ee299352_df6298bf",
       "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
