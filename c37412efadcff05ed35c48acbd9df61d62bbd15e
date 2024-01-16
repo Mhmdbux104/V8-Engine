@@ -16,6 +16,74 @@
       "message": "+Michael (mostly) for the other files",
       "revId": "c37412efadcff05ed35c48acbd9df61d62bbd15e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "498b248e_c323d548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-16T12:04:45Z",
+      "side": 1,
+      "message": "looks good, mostly nits",
+      "revId": "c37412efadcff05ed35c48acbd9df61d62bbd15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18716090_ea00d4c7",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-16T12:04:45Z",
+      "side": 1,
+      "message": "It would be nicer to move these enum definitions to `macro-assembler.h` instead of defining them for every platform.",
+      "revId": "c37412efadcff05ed35c48acbd9df61d62bbd15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aad26d2_407f175b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-16T12:04:45Z",
+      "side": 1,
+      "message": "Here and below please consider using `SafeEquals`: `code.SafeEquals(topmost_)`.",
+      "revId": "c37412efadcff05ed35c48acbd9df61d62bbd15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c29597ff_63bfc09e",
+        "filename": "src/snapshot/serializer-deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-16T12:04:45Z",
+      "side": 1,
+      "message": "It might be nicer to load the full undefined value (`ReadOnlyRoots(isolate).undefined_value()`) and `SafeEquals` it against `cache-\u003eat(i)`.",
+      "revId": "c37412efadcff05ed35c48acbd9df61d62bbd15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

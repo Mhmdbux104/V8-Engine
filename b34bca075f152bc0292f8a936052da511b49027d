@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884362bb_ef9af510",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-16T12:04:45Z",
+      "side": 0,
+      "message": "AFAICT these DCHECKs still make sense.",
+      "revId": "b34bca075f152bc0292f8a936052da511b49027d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
