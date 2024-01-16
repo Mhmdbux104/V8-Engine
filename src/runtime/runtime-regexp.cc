@@ -50,13 +50,14 @@ uint32_t GetArgcForReplaceCallable(uint32_t num_captures,
 // Looks up the capture of the given name. Returns the (1-based) numbered
 // capture index or -1 on failure.
 int LookupNamedCapture(const std::function<bool(Tagged<String>)>& name_matches,
-                       Tagged<FixedArray> capture_name_map) {
+                       Tagged<FixedArray> capture_name_map,
+                       int start_index = 0) {
   // TODO(jgruber): Sort capture_name_map and do binary search via
   // internalized strings.
 
   int maybe_capture_index = -1;
   const int named_capture_count = capture_name_map->length() >> 1;
-  for (int j = 0; j < named_capture_count; j++) {
+  for (int j = start_index; j < named_capture_count; j++) {
     // The format of {capture_name_map} is documented at
     // JSRegExp::kIrregexpCaptureNameMapIndex.
     const int name_ix = j * 2;
@@ -269,33 +270,40 @@ class CompiledReplacement {
               break;
             }
 
+            if (i > last) {
+              parts_.emplace_back(
+                  ReplacementPart::ReplacementSubString(last, i));
+            }
+
             base::Vector<Char> requested_name =
                 characters.SubVector(name_start_index, closing_bracket_index);
-
-            // Let capture be ? Get(namedCaptures, groupName).
-
-            const int capture_index = LookupNamedCapture(
-                [=](Tagged<String> capture_name) {
-                  return capture_name->IsEqualTo(requested_name);
-                },
-                capture_name_map);
 
             // If capture is undefined or does not exist, replace the text
             // through the following '>' with the empty string.
             // Otherwise, replace the text through the following '>' with
             // ? ToString(capture).
+            // For duplicated capture group names we don't know which of them
+            // matches at this point in time, so we create a seperate
+            // replacement for each possible match. When applying the
+            // replacement unmatched groups will be skipped.
+            // TODO: Is it guaranteed that only one is in capture_name_map??
 
-            DCHECK(capture_index == -1 ||
-                   (1 <= capture_index && capture_index <= capture_count));
+            int capture_index = 0;
+            while (capture_index != -1) {
+              capture_index = LookupNamedCapture(
+                  [=](Tagged<String> capture_name) {
+                    return capture_name->IsEqualTo(requested_name);
+                  },
+                  capture_name_map, capture_index);
+              DCHECK(capture_index == -1 ||
+                     (1 <= capture_index && capture_index <= capture_count));
 
-            if (i > last) {
               parts_.emplace_back(
-                  ReplacementPart::ReplacementSubString(last, i));
+                  capture_index == -1
+                      ? ReplacementPart::EmptyReplacement()
+                      : ReplacementPart::SubjectCapture(capture_index));
             }
-            parts_.emplace_back(
-                (capture_index == -1)
-                    ? ReplacementPart::EmptyReplacement()
-                    : ReplacementPart::SubjectCapture(capture_index));
+
             last = closing_bracket_index + 1;
             i = closing_bracket_index;
             break;
@@ -1032,31 +1040,28 @@ class MatchInfoBackedMatch : public String::Match {
   MaybeHandle<String> GetNamedCapture(Handle<String> name,
                                       CaptureState* state) override {
     DCHECK(has_named_captures_);
-    const int capture_index = LookupNamedCapture(
-        [=](Tagged<String> capture_name) {
-          return capture_name->Equals(*name);
-        },
-        *capture_name_map_);
-
-    if (capture_index == -1) {
-      *state = UNMATCHED;
-      return isolate_->factory()->empty_string();
-    }
-
-    DCHECK(1 <= capture_index && capture_index <= CaptureCount());
-
-    bool capture_exists;
-    Handle<String> capture_value;
-    ASSIGN_RETURN_ON_EXCEPTION(isolate_, capture_value,
-                               GetCapture(capture_index, &capture_exists),
-                               String);
-
-    if (!capture_exists) {
-      *state = UNMATCHED;
-      return isolate_->factory()->empty_string();
-    } else {
-      *state = MATCHED;
-      return capture_value;
+    int capture_index = 0;
+    while (true) {
+      capture_index = LookupNamedCapture(
+          [=](Tagged<String> capture_name) {
+            return capture_name->Equals(*name);
+          },
+          *capture_name_map_, capture_index);
+      if (capture_index == -1) {
+        *state = UNMATCHED;
+        return isolate_->factory()->empty_string();
+      }
+      if (RegExpUtils::IsMatchedCapture(match_info_, capture_index)) {
+        Handle<String> capture_value;
+        ASSIGN_RETURN_ON_EXCEPTION(
+            isolate_, capture_value,
+            Object::ToString(isolate_,
+                             RegExpUtils::GenericCaptureGetter(
+                                 isolate_, match_info_, capture_index)),
+            String);
+        *state = MATCHED;
+        return capture_value;
+      }
     }
   }
 
