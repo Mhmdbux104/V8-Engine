@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // Flags: --wasm-to-js-generic-wrapper --expose-gc --allow-natives-syntax
-// Flags: --experimental-wasm-stack-switching
+// Flags: --experimental-wasm-jspi
 
 // Test the stack-switching export wrapper in combination with the generic
 // import wrapper, in particular to test that the generic wrapper switches to
