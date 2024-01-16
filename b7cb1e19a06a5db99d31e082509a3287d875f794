@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5341b5c_0c966e9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-16T12:02:43Z",
+      "side": 1,
+      "message": "PTAL :)\n\nThis gives +4/5% on JetStream2 base64-SP average score.",
+      "revId": "b7cb1e19a06a5db99d31e082509a3287d875f794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
