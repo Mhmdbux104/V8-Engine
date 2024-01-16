@@ -2223,6 +2223,7 @@ enum class CachedTieringDecision : int32_t {
   kPending,
   kEarlyMaglev,
   kEarlyTurbofan,
+  kTurbofanSkipMaglev,
   kNormal,
 };
 

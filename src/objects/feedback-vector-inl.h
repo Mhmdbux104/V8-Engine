@@ -221,6 +221,14 @@ void FeedbackVector::set_interrupt_budget_reset_by_ic_change(bool value) {
   set_flags(InterruptBudgetResetByIcChangeBit::update(flags(), value));
 }
 
+bool FeedbackVector::deoptimized() const {
+  return DeoptimizedBit::decode(flags());
+}
+
+void FeedbackVector::set_deoptimized(bool value) {
+  set_flags(DeoptimizedBit::update(flags(), value));
+}
+
 base::Optional<Tagged<Code>> FeedbackVector::GetOptimizedOsrCode(
     Isolate* isolate, FeedbackSlot slot) {
   MaybeObject maybe_code = Get(isolate, slot);

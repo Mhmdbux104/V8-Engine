@@ -368,8 +368,10 @@ OptimizationDecision TieringManager::ShouldOptimize(
       shared->PassesFilter(v8_flags.maglev_filter) &&
       !shared->maglev_compilation_failed()) {
     if (v8_flags.profile_guided_optimization &&
-        shared->cached_tiering_decision() ==
-            CachedTieringDecision::kEarlyTurbofan) {
+        (shared->cached_tiering_decision() ==
+             CachedTieringDecision::kEarlyTurbofan ||
+         shared->cached_tiering_decision() ==
+             CachedTieringDecision::kTurbofanSkipMaglev)) {
       return OptimizationDecision::TurbofanHotAndStable();
     }
     return OptimizationDecision::Maglev();
@@ -451,6 +453,8 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
     }
     if (!v8_flags.profile_guided_optimization ||
         shared->cached_tiering_decision() == CachedTieringDecision::kPending ||
+        shared->cached_tiering_decision() ==
+            CachedTieringDecision::kTurbofanSkipMaglev ||
         shared->cached_tiering_decision() == CachedTieringDecision::kNormal) {
       if (new_budget > current_budget) {
         if (v8_flags.trace_opt_verbose) {
