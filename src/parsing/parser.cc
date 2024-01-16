@@ -217,6 +217,47 @@ bool Parser::ShortcutNumericLiteralBinaryExpression(Expression** x,
   return false;
 }
 
+bool Parser::CollapseConditionalChain(Expression** x, Expression* cond,
+                                      Expression* then_expression,
+                                      Expression* else_expression, int pos,
+                                      const SourceRange& then_range) {
+  ConditionalChain* if_else_chain = nullptr;
+  if (*x == nullptr) {
+    // Create a new if_else_chain.
+    if_else_chain =
+        factory()->NewConditionalChain(cond, then_expression, 0, pos);
+    AppendConditionalChainSourceRange(if_else_chain, then_range);
+    *x = if_else_chain;
+    then_expression = nullptr;
+  } else if ((*x)->IsConditionalChain()) {
+    if_else_chain = (*x)->AsConditionalChain();
+  } else {
+    return false;
+  }
+
+  if (then_expression != nullptr) {
+    if_else_chain->AddSubsequent(cond, then_expression, pos);
+    AppendConditionalChainSourceRange(if_else_chain, then_range);
+  }
+  if (else_expression != nullptr) {
+    if_else_chain->set_else_expression(else_expression);
+  }
+  return true;
+}
+
+void Parser::AppendConditionalChainElse(Expression** x,
+                                        const SourceRange& else_range) {
+  ConditionalChain* if_else_chain = nullptr;
+  if (*x == nullptr) {
+    return;
+  } else if ((*x)->IsConditionalChain()) {
+    if_else_chain = (*x)->AsConditionalChain();
+  } else {
+    return;
+  }
+  AppendConditionalChainElseSourceRange(if_else_chain, else_range);
+}
+
 bool Parser::CollapseNaryExpression(Expression** x, Expression* y,
                                     Token::Value op, int pos,
                                     const SourceRange& range) {

@@ -296,6 +296,19 @@ void AstTraversalVisitor<Subclass>::VisitNativeFunctionLiteral(
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitConditionalChain(
+    ConditionalChain* expr) {
+  PROCESS_EXPRESSION(expr);
+  RECURSE_EXPRESSION(Visit(expr->first_condition()));
+  RECURSE_EXPRESSION(Visit(expr->first_then_expression()));
+  for (size_t i = 0; i < expr->subsequent_length(); ++i) {
+    RECURSE_EXPRESSION(Visit(expr->subsequent_condition(i)));
+    RECURSE_EXPRESSION(Visit(expr->subsequent_then_expression(i)));
+  }
+  RECURSE(Visit(expr->else_expression()));
+}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitConditional(Conditional* expr) {
   PROCESS_EXPRESSION(expr);
   RECURSE_EXPRESSION(Visit(expr->condition()));
