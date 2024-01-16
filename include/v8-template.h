@@ -5,6 +5,9 @@
 #ifndef INCLUDE_V8_TEMPLATE_H_
 #define INCLUDE_V8_TEMPLATE_H_
 
+#include <cstddef>
+#include <string_view>
+
 #include "v8-data.h"               // NOLINT(build/include_directory)
 #include "v8-function-callback.h"  // NOLINT(build/include_directory)
 #include "v8-local-handle.h"       // NOLINT(build/include_directory)
@@ -778,8 +781,24 @@ class V8_EXPORT ObjectTemplate : public Template {
       Isolate* isolate,
       Local<FunctionTemplate> constructor = Local<FunctionTemplate>());
 
-  /** Creates a new instance of this template.*/
+  /**
+   * Creates a new instance of this template.
+   *
+   * \param context The context in which the instance is created.
+   */
   V8_WARN_UNUSED_RESULT MaybeLocal<Object> NewInstance(Local<Context> context);
+
+  /**
+   * Creates a new instance of this template.
+   *
+   * \param context The context in which the instance is created.
+   * \param property_values Values of properties that were declared using
+   *   `SetDataProperties()`. The span only passes values and expectes the order
+   *   to match the declaration. Non-existent properties are signaled via empty
+   *   `MaybeLocal`s.
+   */
+  V8_WARN_UNUSED_RESULT MaybeLocal<Object> NewInstance(
+      Local<Context> context, MemorySpan<MaybeLocal<Value>> property_values);
 
   /**
    * Sets an accessor on the object template.
@@ -939,6 +958,15 @@ class V8_EXPORT ObjectTemplate : public Template {
    */
   void SetCodeLike();
   bool IsCodeLike() const;
+
+  /**
+   * Declares data properties that can be passed on instantiation of the
+   * template. Properties can only be declared once and are then immutable. The
+   * values are passed on creating the object via `NewInstance()`.
+   *
+   * \param names the keys that can be passed on instantiation.
+   */
+  void SetDataProperties(MemorySpan<const std::string_view> names);
 
   V8_INLINE static ObjectTemplate* Cast(Data* data);
 
