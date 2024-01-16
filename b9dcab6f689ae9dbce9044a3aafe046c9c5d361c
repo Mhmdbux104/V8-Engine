@@ -39,6 +39,30 @@
       },
       "revId": "b9dcab6f689ae9dbce9044a3aafe046c9c5d361c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ffc64e_60f32a11",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4602,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-16T16:17:54Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s go with this approach as it is the simpler change and avoids some (arguably small) runtime cost of the alternative caused by wrapping and unwrapping. A prototype of the alternative approach can be found here: https://chromium-review.googlesource.com/c/v8/v8/+/5200487",
+      "parentUuid": "153fe6e4_a4a0adc0",
+      "range": {
+        "startLine": 4602,
+        "startChar": 49,
+        "endLine": 4602,
+        "endChar": 61
+      },
+      "revId": "b9dcab6f689ae9dbce9044a3aafe046c9c5d361c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
