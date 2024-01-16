@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb2fb53_2bf4b60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T11:58:56Z",
+      "side": 1,
+      "message": "Jakob, PTAL (glance overall, but especially Bigint)",
+      "revId": "f4530c26247809d53ba2b6b61f0024dd8fb0c818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

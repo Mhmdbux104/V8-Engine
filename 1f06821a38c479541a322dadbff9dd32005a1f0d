@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b2c106_3dd4f2d3",
+        "filename": "src/objects/heap-number.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T11:58:56Z",
+      "side": 1,
+      "message": "Out of necessity too!",
+      "parentUuid": "e08e7c14_6a5aa3ea",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "revId": "1f06821a38c479541a322dadbff9dd32005a1f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66df8827_97ff3175",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc113f8_4d451ac2",
+        "filename": "src/objects/hole.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T11:58:56Z",
+      "side": 1,
+      "message": "This isn\u0027t a V8_OBJECT yet, it inherits from HeapObject and not HeapObjectLayout.",
+      "parentUuid": "66df8827_97ff3175",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "1f06821a38c479541a322dadbff9dd32005a1f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7af77c8_154870a3",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-01-16T11:27:05Z",
       "side": 1,
       "message": "Can we static_assert this?",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "1f06821a38c479541a322dadbff9dd32005a1f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8bb17a_bbea13f3",
+        "filename": "src/objects/hole.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T11:58:56Z",
+      "side": 1,
+      "message": "Static asserting this here would require making this class a friend of HeapNumber -- added the assert to compiler::AccessBuilder instead.",
+      "parentUuid": "a7af77c8_154870a3",
       "range": {
         "startLine": 33,
         "startChar": 17,
