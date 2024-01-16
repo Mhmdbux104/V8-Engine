@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "628dff2a_afe2469e",
+        "filename": "src/objects/bigint-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T17:59:53Z",
+      "side": 1,
+      "message": "Unfortunately not, we need this for the `IsBigInt[Base]` methods. Long term we can remove this cyclic dependency (and this entire header) with smarter `Is`/`Cast` methods.",
+      "parentUuid": "8760fea1_0ec5cd94",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "f4530c26247809d53ba2b6b61f0024dd8fb0c818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97d3fd30_8681be22",
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9952411e_85476412",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T17:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d3fd30_8681be22",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "f4530c26247809d53ba2b6b61f0024dd8fb0c818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b118519_9fb3cca9",
@@ -100,6 +148,30 @@
       "writtenOn": "2024-01-16T15:40:29Z",
       "side": 1,
       "message": "nit: this disjunction is redundant too",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "f4530c26247809d53ba2b6b61f0024dd8fb0c818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4267506_c87ea4bb",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-16T17:59:53Z",
+      "side": 1,
+      "message": "I don\u0027t need the specialisation at all, thanks!",
+      "parentUuid": "6b118519_9fb3cca9",
       "range": {
         "startLine": 94,
         "startChar": 22,
