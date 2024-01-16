@@ -914,6 +914,8 @@ void Genesis::CreateObjectFunction(Handle<JSFunction> empty_function) {
     map->set_is_prototype_map(true);
     // Ban re-setting Object.prototype.__proto__ to prevent Proxy security bug
     map->set_is_immutable_proto(true);
+    // map->set_prototype_validity_cell(ReadOnlyRoots(isolate_).invalid_prototype_valid_toString_validity_cell(),
+    //                                  kRelaxedStore);
     object_function_prototype->set_map(*map);
   }
 
@@ -2380,6 +2382,14 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> object_to_string = SimpleInstallFunction(
         isolate_, isolate_->initial_object_prototype(), "toString",
         Builtin::kObjectPrototypeToString, 0, true);
+    // JSObject::InvalidateToStringValidityCell(*(isolate_->initial_object_prototype()),
+    // isolate_);
+    isolate_->initial_object_prototype()->map()->set_prototype_validity_cell(
+        ReadOnlyRoots(isolate_)
+            .invalid_prototype_valid_toString_validity_cell(),
+        kRelaxedStore);
+    // JSObject::InvalidateToStringValidityCell(*(isolate_->initial_object_prototype()),
+    // isolate_);
     native_context()->set_object_to_string(*object_to_string);
     Handle<JSFunction> object_value_of = SimpleInstallFunction(
         isolate_, isolate_->initial_object_prototype(), "valueOf",
