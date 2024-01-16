@@ -2479,7 +2479,6 @@ TEST(WeakGlobalHandle) {
   CHECK(HasWeakGlobalHandle());
 }
 
-
 TEST(SfiAndJsFunctionWeakRefs) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
