@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b86de6b_37c2ecee",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-16T08:31:11Z",
+      "side": 1,
+      "message": "Yes, it should be a bug for any x64 machine. In this test it initializes an isolate without snapshot, so it compiles Builtins at runtime. This seems to be a test-only issue. But if in the future someone decides to enable jump optimization for JIT code (or when someone manually enables it), we might need a trick to make code alignment co-exist with jump optimization.",
+      "parentUuid": "2ca302b3_3be344b5",
+      "revId": "5023589aa5f5e7b2476f9943b4fee6dbfe422bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14ce765f_2431efa9",
         "filename": "src/codegen/x64/assembler-x64.cc",
         "patchSetId": 7
