@@ -1424,7 +1424,40 @@ Reduction JSTypedLowering::ReduceJSHasContextExtension(Node* node) {
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* context = NodeProperties::GetContextInput(node);
   Node* control = graph()->start();
+
   for (size_t i = 0; i < depth; ++i) {
+#if DEBUG
+    // Const tracking let data is stored in the extension slot of a
+    // ScriptContext - however, it's unrelated to the sloppy eval variable
+    // extension. We should never iterate through a ScriptContext here.
+    Node* const scope_info = effect = graph()->NewNode(
+        simplified()->LoadField(
+            AccessBuilder::ForContextSlot(Context::SCOPE_INFO_INDEX)),
+        context, effect, control);
+    Node* scope_info_flags = effect = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForScopeInfoFlags()), scope_info,
+        effect, control);
+    Node* scope_type = graph()->NewNode(
+        simplified()->NumberBitwiseAnd(), scope_info_flags,
+        jsgraph()->SmiConstant(ScopeInfo::ScopeTypeBits::kMask));
+    Node* is_script_scope =
+        graph()->NewNode(simplified()->NumberEqual(), scope_type,
+                         jsgraph()->SmiConstant(ScopeType::SCRIPT_SCOPE));
+    Node* branch = graph()->NewNode(common()->Branch(BranchHint::kTrue),
+                                    is_script_scope, control);
+
+    Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
+    Node* effect_true = effect;
+
+    Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
+    Node* effect_false = if_false =
+        graph()->NewNode(common()->Unreachable(), if_false);
+
+    control = graph()->NewNode(common()->Merge(2), if_true, if_false);
+    effect = graph()->NewNode(common()->EffectPhi(2), effect_true, effect_false,
+                              control);
+#endif
+
     context = effect = graph()->NewNode(
         simplified()->LoadField(
             AccessBuilder::ForContextSlotKnownPointer(Context::PREVIOUS_INDEX)),
