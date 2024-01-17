@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "b8f5686cf9fca8a25c0fac27661ece5369117bdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339c5c45_7fde6ea0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-01-17T16:25:58Z",
+      "side": 1,
+      "message": "Very nice observation!",
+      "revId": "b8f5686cf9fca8a25c0fac27661ece5369117bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46de3b3b_a5a7bb53",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7982,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-01-17T16:25:58Z",
+      "side": 1,
+      "message": "Nit: this condition seems confusing compared to the original code. Maybe we could add a `DCHECK(needs_null_check)` to document that this is about the `needs_null_check` case?",
+      "range": {
+        "startLine": 7982,
+        "startChar": 10,
+        "endLine": 7982,
+        "endChar": 27
+      },
+      "revId": "b8f5686cf9fca8a25c0fac27661ece5369117bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
