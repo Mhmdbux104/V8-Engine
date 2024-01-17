@@ -39,6 +39,30 @@
       },
       "revId": "72f74d4bbee48166a160d8c515fad81773739608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa44681_db96c1a8",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-17T09:16:59Z",
+      "side": 1,
+      "message": "Good catch, thanks! The `if_not_computed` path is possible when shared strings are enabled (Internalized string marked for externalization contains a forwarding index in the hash field, and the actual hash is stored in the forwarding table).\n\nHandled that case now in `AddToDictionary`",
+      "parentUuid": "c58ebe6c_462599ea",
+      "range": {
+        "startLine": 970,
+        "startChar": 8,
+        "endLine": 970,
+        "endChar": 23
+      },
+      "revId": "72f74d4bbee48166a160d8c515fad81773739608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
