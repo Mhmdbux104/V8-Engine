@@ -16,6 +16,23 @@
       "message": "PTAL sheriffs. We need this intermediate workaround for presubmit on older branches since the cpplint script on these branches will not get the newly provided fixes. See https://crbug.com/1517826#c21",
       "revId": "39701ebf0fbdbbbf7d609478eafd6ba595ef3cc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e5e922_684ede33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-01-17T13:18:52Z",
+      "side": 1,
+      "message": "Thanks!\n\nOrganisational question: Am I supposed to leave the `Auto-Submit` vote on if there are multiple reviewers added?",
+      "revId": "39701ebf0fbdbbbf7d609478eafd6ba595ef3cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
