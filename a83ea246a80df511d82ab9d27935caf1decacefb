@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "a83ea246a80df511d82ab9d27935caf1decacefb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d036665_71ae9de9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-17T09:04:59Z",
+      "side": 1,
+      "message": "maybe include the arm64 fix in the same CL?",
+      "revId": "a83ea246a80df511d82ab9d27935caf1decacefb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
