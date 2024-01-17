@@ -253,7 +253,34 @@ void ScopeIterator::TryParseAndRetrieveScopes(ReparseStrategy strategy) {
   flags.set_is_reparse(true);
 
   MaybeHandle<ScopeInfo> maybe_outer_scope;
-  if (scope_info->scope_type() == EVAL_SCOPE || script->is_wrapped()) {
+  if (flags.is_toplevel() &&
+      script->compilation_type() == Script::CompilationType::kEval) {
+    // Re-parsing a full eval script requires us to determine whether it was
+    // direct or indirect eval. This informs both language mode and whether we
+    // require an outer scope info:
+    //
+    //   - language mode: Indirect eval does not inherit the language mode from
+    //                    the surrounding SFI. We re-use the language mode of
+    //                    the eval script, which works for direct and indirect.
+    //
+    //   - outer scope info: indirect eval and top level direct eval don't have
+    //                       an outer scope info present on the eval scripts'
+    //                       scope info. So we only set one if one is there.
+    //
+
+    DCHECK(flags.is_eval());
+
+    Handle<SharedFunctionInfo> eval_script_sfi;
+    if (isolate_->debug()->GetTopLevelWithRecompile(script).ToHandle(
+            &eval_script_sfi)) {
+      DCHECK_EQ(eval_script_sfi->script(), *script);
+      flags.set_outer_language_mode(eval_script_sfi->language_mode());
+      if (eval_script_sfi->HasOuterScopeInfo()) {
+        maybe_outer_scope =
+            handle(eval_script_sfi->GetOuterScopeInfo(), isolate_);
+      }
+    }
+  } else if (scope_info->scope_type() == EVAL_SCOPE || script->is_wrapped()) {
     flags.set_is_eval(true);
     if (!IsNativeContext(*context_)) {
       maybe_outer_scope = handle(context_->scope_info(), isolate_);
