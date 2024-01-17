@@ -628,6 +628,21 @@ void MacroAssembler::LoadCodeEntrypointViaCodePointer(Register destination,
 }
 #endif  // V8_ENABLE_SANDBOX
 
+void MacroAssembler::LoadProtectedPointerField(Register destination,
+                                               Operand field_operand) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK(!AreAliased(destination, kScratchRegister));
+  movl(destination, field_operand);
+  // TODO(saelo): I guess this doesn't need to be an ExternalReference?
+  const Address trusted_cage_base =
+      ExternalReference::trusted_cage_base(isolate()).address();
+  movq(kScratchRegister, Immediate64(trusted_cage_base));
+  orq(destination, kScratchRegister);
+#else
+  LoadTaggedField(destination, field_operand);
+#endif
+}
+
 void MacroAssembler::CallEphemeronKeyBarrier(Register object,
                                              Register slot_address,
                                              SaveFPRegsMode fp_mode) {
@@ -4009,11 +4024,9 @@ void MacroAssembler::ComputeCodeStartAddress(Register dst) {
 //    2. test kMarkedForDeoptimizationBit in those flags; and
 //    3. if it is not zero then it jumps to the builtin.
 void MacroAssembler::BailoutIfDeoptimized(Register scratch) {
-  DCHECK(!AreAliased(scratch, kScratchRegister));
   int offset = InstructionStream::kCodeOffset - InstructionStream::kHeaderSize;
-  LoadCodePointerField(scratch,
-                       Operand(kJavaScriptCallCodeStartRegister, offset),
-                       kScratchRegister);
+  LoadProtectedPointerField(scratch,
+                            Operand(kJavaScriptCallCodeStartRegister, offset));
   TestCodeIsMarkedForDeoptimization(scratch);
   TailCallBuiltin(Builtin::kCompileLazyDeoptimizedCode, not_zero);
 }
