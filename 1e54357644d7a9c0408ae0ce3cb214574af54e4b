@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a610f80d_6a49e95e",
+        "filename": "src/tracing/code-trace-context.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-17T14:26:53Z",
+      "side": 1,
+      "message": "I am having some trouble with Handle, Tagged and figuring out the isolate for an object.\n\nI could call SharedFunctionInfo::DebugName here actually, but I need the isolate and a Handle to the shared info... Rewrote it a bit. Alternatively if you can help me out a bit figure those things out I am happy to add those changes.",
+      "parentUuid": "6158cebe_e12756c6",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 3
+      },
+      "revId": "1e54357644d7a9c0408ae0ce3cb214574af54e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4bbc285_9590d526",
         "filename": "src/tracing/code-trace-context.cc",
         "patchSetId": 10
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-11T14:48:54Z",
       "side": 1,
       "message": "nit: function_name_index \u003d\u003e function_name_cache? (but no strong opinion).",
+      "range": {
+        "startLine": 245,
+        "startChar": 8,
+        "endLine": 245,
+        "endChar": 27
+      },
+      "revId": "1e54357644d7a9c0408ae0ce3cb214574af54e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e4c7f3_70c99fc8",
+        "filename": "src/tracing/code-trace-context.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-17T14:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4bbc285_9590d526",
       "range": {
         "startLine": 245,
         "startChar": 8,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "js function names are interned the others are not (because we are not expecting duplication there).",
       "parentUuid": "45d88085_192a2283",
+      "range": {
+        "startLine": 246,
+        "startChar": 25,
+        "endLine": 247,
+        "endChar": 79
+      },
+      "revId": "1e54357644d7a9c0408ae0ce3cb214574af54e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a95348_e365ea3d",
+        "filename": "src/tracing/code-trace-context.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-17T14:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e76e1f_ab50ee85",
       "range": {
         "startLine": 246,
         "startChar": 25,
