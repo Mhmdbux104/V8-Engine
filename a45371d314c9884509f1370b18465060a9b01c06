@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1ecf2a92_d6c74ca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-17T21:37:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a45371d314c9884509f1370b18465060a9b01c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "496038f0_2fe2d2bb",
         "filename": "test/unittests/parser/parsing-unittest.cc",
         "patchSetId": 1
