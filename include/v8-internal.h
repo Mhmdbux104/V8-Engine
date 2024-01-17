@@ -741,8 +741,10 @@ class Internals {
   static const int kWasm64OOBOffsetOffset =
       kContinuationPreservedEmbedderDataOffset + kApiSystemPointerSize +
       kWasm64OOBOffsetAlignmentPaddingSize;
+  static const int kTrustedCageBaseOffset =
+      kWasm64OOBOffsetOffset + kApiSystemPointerSize;
   static const int kIsolateRootsOffset =
-      kWasm64OOBOffsetOffset + sizeof(int64_t);
+      kTrustedCageBaseOffset + sizeof(int64_t);
 
 #if V8_STATIC_ROOTS_BOOL
 

@@ -86,6 +86,7 @@ class Isolate;
     continuation_preserved_embedder_data)                                     \
   ISOLATE_DATA_WASM64_OOB_PADDING(V)                                          \
   V(kWasm64OOBOffset, kInt64Size, wasm64_oob_offset)                          \
+  V(kTrustedCageBaseOffset, kSystemPointerSize, trusted_cage_base)            \
   /* Full tables (arbitrary size, potentially slower access). */              \
   V(kRootsTableOffset, RootsTable::kEntriesCount* kSystemPointerSize,         \
     roots_table)                                                              \
@@ -120,8 +121,10 @@ class Isolate;
 // indirectly via the root register.
 class IsolateData final {
  public:
-  IsolateData(Isolate* isolate, Address cage_base)
-      : cage_base_(cage_base), stack_guard_(isolate) {}
+  IsolateData(Isolate* isolate, Address cage_base, Address trusted_cage_base)
+      : cage_base_(cage_base),
+        stack_guard_(isolate),
+        trusted_cage_base_(trusted_cage_base) {}
 
   IsolateData(const IsolateData&) = delete;
   IsolateData& operator=(const IsolateData&) = delete;
@@ -347,6 +350,8 @@ class IsolateData final {
   // start address of a Wasm memory. This is used to force an out-of-bounds
   // access on Wasm memory64.
   int64_t wasm64_oob_offset_ = 0xf000'0000'0000'0000;
+
+  const Address trusted_cage_base_;
 
   RootsTable roots_table_;
   ExternalReferenceTable external_reference_table_;
