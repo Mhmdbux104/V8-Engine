@@ -103,6 +103,9 @@ size_t GetTypeSize(DataViewOp op_type) {
 }  // namespace
 
 class TurboshaftGraphBuildingInterface {
+ private:
+  class InstanceCache;
+
  public:
   enum Mode { kRegular, kInlinedUnhandled, kInlinedWithCatch };
   using ValidationTag = Decoder::FullValidationTag;
@@ -137,6 +140,8 @@ class TurboshaftGraphBuildingInterface {
       const WireBytesStorage* wire_bytes)
       : mode_(kRegular),
         asm_(assembler),
+        owned_instance_cache_(std::make_unique<InstanceCache>(assembler)),
+        instance_cache_(*owned_instance_cache_.get()),
         assumptions_(assumptions),
         inlining_positions_(inlining_positions),
         func_index_(func_index),
@@ -145,12 +150,14 @@ class TurboshaftGraphBuildingInterface {
         return_exception_phis_(zone) {}
 
   TurboshaftGraphBuildingInterface(
-      Zone* zone, Assembler& assembler, AssumptionsJournal* assumptions,
+      Zone* zone, Assembler& assembler, InstanceCache& instance_cache,
+      AssumptionsJournal* assumptions,
       ZoneVector<WasmInliningPosition>* inlining_positions, int func_index,
       const WireBytesStorage* wire_bytes, base::Vector<OpIndex> real_parameters,
       TSBlock* return_block, TSBlock* catch_block)
       : mode_(catch_block == nullptr ? kInlinedUnhandled : kInlinedWithCatch),
         asm_(assembler),
+        instance_cache_(instance_cache),
         assumptions_(assumptions),
         inlining_positions_(inlining_positions),
         func_index_(func_index),
@@ -179,6 +186,7 @@ class TurboshaftGraphBuildingInterface {
         ssa_env_[index] = __ Parameter(
             index + 1, RepresentationFor(decoder->sig_->GetParam(index)));
       }
+      instance_cache_.Initialize(instance_node, decoder->module_);
     } else {
       instance_node = real_parameters_[0];
       for (; index < decoder->sig_->parameter_count(); index++) {
@@ -186,9 +194,15 @@ class TurboshaftGraphBuildingInterface {
         // instance.
         ssa_env_[index] = real_parameters_[index + 1];
       }
-      return_phis_ = BlockPhis(decoder->zone_, decoder->sig_->return_count());
-      for (size_t i = 0; i < decoder->sig_->return_count(); i++) {
+      size_t return_count = decoder->sig_->return_count();
+      uint32_t cached_values = instance_cache_.num_mutable_fields();
+      return_phis_ = BlockPhis(decoder->zone_, return_count + cached_values);
+      for (size_t i = 0; i < return_count; i++) {
         return_phis_.phi_types[i] = decoder->sig_->GetReturn(i);
+      }
+      for (uint32_t i = 0; i < cached_values; i++) {
+        return_phis_.phi_types[return_count + i] =
+            instance_cache_.mutable_field_type(i);
       }
     }
     while (index < decoder->num_locals()) {
@@ -207,7 +221,6 @@ class TurboshaftGraphBuildingInterface {
         ssa_env_[index++] = op;
       }
     }
-    instance_cache_.Initialize(instance_node, decoder->module_);
 
     if (inlining_enabled(decoder)) {
       if (mode_ == kRegular) {
@@ -578,8 +591,13 @@ class TurboshaftGraphBuildingInterface {
     } else {
       // Do not add return values if we are in unreachable code.
       if (__ generating_unreachable_operations()) return;
-      for (size_t i = 0; i < return_values.size(); i++) {
+      for (size_t i = 0; i < return_count; i++) {
         return_phis_.phi_inputs[i].push_back(return_values[i]);
+      }
+      uint32_t cached_values = instance_cache_.num_mutable_fields();
+      for (uint32_t i = 0; i < cached_values; i++) {
+        return_phis_.phi_inputs[return_count + i].push_back(
+            instance_cache_.mutable_field_value(i));
       }
       __ Goto(return_block_);
     }
@@ -1784,6 +1802,17 @@ class TurboshaftGraphBuildingInterface {
         case_blocks.push_back(__ NewBlock());
       }
       TSBlock* merge = __ NewBlock();
+      // For the control flow between the case blocks, we don't use the usual
+      // NewBlockWithPhis / SetupControlFlowEdge / BindBlockAndGeneratePhis
+      // helpers, because we don't need all their functionality. Instead, we
+      // inline trimmed-down copies of them, doing only what we need, which is
+      // handling the mutable fields cached on the InstanceCache.
+      uint32_t cached_fields = instance_cache_.num_mutable_fields();
+      BlockPhis merge_phis(decoder->zone_, cached_fields);
+      for (uint32_t i = 0; i < cached_fields; i++) {
+        merge_phis.phi_types[i] = instance_cache_.mutable_field_type(i);
+      }
+      InstanceCache::Snapshot saved_cache = instance_cache_.SaveState();
       __ Goto(case_blocks[0]);
       for (size_t i = 0; i < feedback_cases.size(); i++) {
         __ Bind(case_blocks[i]);
@@ -1802,6 +1831,7 @@ class TurboshaftGraphBuildingInterface {
                   inline_block, case_blocks[i + 1]);
 
         __ Bind(inline_block);
+        instance_cache_.RestoreFromSnapshot(saved_cache);
         SmallZoneVector<Value, 4> direct_returns(return_count, decoder->zone_);
         if (v8_flags.trace_wasm_inlining) {
           PrintF(
@@ -1815,11 +1845,16 @@ class TurboshaftGraphBuildingInterface {
         for (size_t ret = 0; ret < direct_returns.size(); ret++) {
           case_returns[ret].push_back(direct_returns[ret].op);
         }
+        for (uint32_t i = 0; i < cached_fields; i++) {
+          merge_phis.phi_inputs[i].emplace_back(
+              instance_cache_.mutable_field_value(i));
+        }
         __ Goto(merge);
       }
 
       TSBlock* no_inline_block = case_blocks[case_blocks.size() - 1];
       __ Bind(no_inline_block);
+      instance_cache_.RestoreFromSnapshot(saved_cache);
       auto [target, ref] =
           BuildFunctionReferenceTargetAndRef(func_ref.op, func_ref.type);
       SmallZoneVector<Value, 4> ref_returns(return_count, decoder->zone_);
@@ -1827,12 +1862,21 @@ class TurboshaftGraphBuildingInterface {
       for (size_t ret = 0; ret < ref_returns.size(); ret++) {
         case_returns[ret].push_back(ref_returns[ret].op);
       }
+      for (uint32_t i = 0; i < cached_fields; i++) {
+        merge_phis.phi_inputs[i].emplace_back(
+            instance_cache_.mutable_field_value(i));
+      }
       __ Goto(merge);
 
       __ Bind(merge);
       for (size_t i = 0; i < case_returns.size(); i++) {
         returns[i].op = __ Phi(base::VectorOf(case_returns[i]),
                                RepresentationFor(sig->GetReturn(i)));
+      }
+      for (uint32_t i = 0; i < cached_fields; i++) {
+        OpIndex phi = MaybePhi(base::VectorOf(merge_phis.phi_inputs[i]),
+                               merge_phis.phi_types[i]);
+        instance_cache_.set_mutable_field_value(i, phi);
       }
     } else {
       auto [target, ref] =
@@ -2179,9 +2223,19 @@ class TurboshaftGraphBuildingInterface {
     __ Unreachable();
   }
 
-  // TODO(14108): Optimize in case of unreachable catch block?
   void CatchException(FullDecoder* decoder, const TagIndexImmediate& imm,
                       Control* block, base::Vector<Value> values) {
+    // The catch block is unreachable if no possible throws in the try block
+    // exist. We only build a landing pad if some node in the try block can
+    // (possibly) throw. Otherwise the catch environments remain empty.
+    if (!block->false_or_loop_or_catch_block->HasPredecessors()) {
+      // TODO(14108): We should call
+      //   decoder->SetSucceedingCodeDynamicallyUnreachable();
+      // instead (same for Liftoff and Turbofan).
+      block->reachability = kSpecOnlyReachable;
+      return;
+    }
+
     BindBlockAndGeneratePhis(decoder, block->false_or_loop_or_catch_block,
                              nullptr, &block->exception);
     V<NativeContext> native_context = instance_cache_.native_context();
@@ -2276,6 +2330,15 @@ class TurboshaftGraphBuildingInterface {
   void CatchAll(FullDecoder* decoder, Control* block) {
     DCHECK(block->is_try_catchall() || block->is_try_catch());
     DCHECK_EQ(decoder->control_at(0), block);
+
+    // The catch block is unreachable if no possible throws in the try block
+    // exist. We only build a landing pad if some node in the try block can
+    // (possibly) throw. Otherwise the catch environments remain empty.
+    if (!block->false_or_loop_or_catch_block->HasPredecessors()) {
+      decoder->SetSucceedingCodeDynamicallyUnreachable();
+      return;
+    }
+
     BindBlockAndGeneratePhis(decoder, block->false_or_loop_or_catch_block,
                              nullptr, &block->exception);
   }
@@ -2284,6 +2347,14 @@ class TurboshaftGraphBuildingInterface {
 
   void CatchCase(FullDecoder* decoder, Control* block,
                  const CatchCase& catch_case, base::Vector<Value> values) {
+    // The catch block is unreachable if no possible throws in the try block
+    // exist. We only build a landing pad if some node in the try block can
+    // (possibly) throw. Otherwise the catch environments remain empty.
+    if (!block->false_or_loop_or_catch_block->HasPredecessors()) {
+      decoder->SetSucceedingCodeDynamicallyUnreachable();
+      return;
+    }
+
     // If this is the first catch case, {block->false_or_loop_or_catch_block} is
     // the block that was created on block entry, and is where all throwing
     // instructions in the try-table jump to if they throw.
@@ -2539,6 +2610,13 @@ class TurboshaftGraphBuildingInterface {
     };
 
     AtomicOpInfo info = AtomicOpInfo::Get(opcode);
+
+#if defined(V8_TARGET_BIG_ENDIAN)
+    // TODO(14108): Implement for big endian.
+    if (info.op_type == kLoad || info.op_type == kStore) {
+      Bailout(decoder);
+    }
+#endif
 
     V<WordPtr> index;
     compiler::BoundsCheckResult bounds_check_result;
@@ -3746,6 +3824,23 @@ class TurboshaftGraphBuildingInterface {
           memory_start_index_ = num_mutable_fields_++;
         }
         mem_start_ = LoadMemStart();
+      }
+    }
+
+    using Snapshot = base::SmallVector<OpIndex, 2>;
+
+    Snapshot SaveState() {
+      Snapshot snapshot(num_mutable_fields_);
+      for (uint32_t i = 0; i < num_mutable_fields_; i++) {
+        snapshot[i] = mutable_field_value(i);
+      }
+      return snapshot;
+    }
+
+    void RestoreFromSnapshot(Snapshot& snapshot) {
+      DCHECK_EQ(snapshot.size(), num_mutable_fields_);
+      for (uint32_t i = 0; i < num_mutable_fields_; i++) {
+        set_mutable_field_value(i, snapshot[i]);
       }
     }
 
@@ -5640,14 +5735,20 @@ class TurboshaftGraphBuildingInterface {
       // and return the return values to the caller.
       // TODO(14108): This can remain a tail call if the inlined call is also a
       // tail call.
-      SmallZoneVector<Value, 16> returns(sig->return_count(), decoder->zone_);
+      size_t return_count = sig->return_count();
+      SmallZoneVector<Value, 16> returns(return_count, decoder->zone_);
       // Since an exception in a tail call cannot be caught in this frame, we
       // should only catch exceptions in the generated call if this is a
       // recursively inlined function, and the parent frame provides a handler.
       BuildWasmCall(decoder, sig, callee, ref, args, returns.data(),
                     CheckForException::kCatchInParentFrame);
-      for (size_t i = 0; i < sig->return_count(); i++) {
+      for (size_t i = 0; i < return_count; i++) {
         return_phis_.phi_inputs[i].push_back(returns[i].op);
+      }
+      uint32_t cached_values = instance_cache_.num_mutable_fields();
+      for (uint32_t i = 0; i < cached_values; i++) {
+        return_phis_.phi_inputs[return_count + i].push_back(
+            instance_cache_.mutable_field_value(i));
       }
       __ Goto(return_block_);
     }
@@ -5740,10 +5841,20 @@ class TurboshaftGraphBuildingInterface {
     __ Bind(exception_block);
     OpIndex exception = __ CatchBlockBegin();
     if (handled_in_this_frame) {
+      // The exceptional operation could have modified memory size; we need
+      // to reload the memory context into the exceptional control path.
+      // Saving and restoring the InstanceCache's state makes sure that once
+      // we get back to handling the success path, the cache correctly
+      // reflects the values available on that path.
+      InstanceCache::Snapshot saved = instance_cache_.SaveState();
+      instance_cache_.ReloadCachedMemory();
       SetupControlFlowEdge(decoder, catch_block, 0, exception);
+      instance_cache_.RestoreFromSnapshot(saved);
     } else {
       DCHECK_EQ(mode_, kInlinedWithCatch);
       if (exception.valid()) return_exception_phis_.push_back(exception);
+      // Reloading the InstanceCache will happen when {return_exception_phis_}
+      // are retrieved.
     }
     __ Goto(catch_block);
 
@@ -6260,6 +6371,18 @@ class TurboshaftGraphBuildingInterface {
                       const FunctionSig* sig, uint32_t feedback_case,
                       const Value args[], Value returns[]) {
     const WasmFunction& inlinee = decoder->module_->functions[func_index];
+    DCHECK_EQ(inlinee.sig->return_count(), sig->return_count());
+    DCHECK_EQ(inlinee.sig->parameter_count(), sig->parameter_count());
+#ifdef DEBUG
+    for (size_t i = 0; i < sig->return_count(); ++i) {
+      DCHECK(IsSubtypeOf(inlinee.sig->GetReturn(i), sig->GetReturn(i),
+                         decoder->module_));
+    }
+    for (size_t i = 0; i < sig->parameter_count(); ++i) {
+      DCHECK(IsSubtypeOf(sig->GetParam(i), inlinee.sig->GetParam(i),
+                         decoder->module_));
+    }
+#endif
 
     SmallZoneVector<OpIndex, 16> inlinee_args(
         inlinee.sig->parameter_count() + 1, decoder->zone_);
@@ -6307,8 +6430,8 @@ class TurboshaftGraphBuildingInterface {
                     TurboshaftGraphBuildingInterface>
         inlinee_decoder(decoder->zone_, decoder->module_, decoder->enabled_,
                         decoder->detected_, inlinee_body, decoder->zone_, asm_,
-                        assumptions_, inlining_positions_, func_index,
-                        wire_bytes_, base::VectorOf(inlinee_args),
+                        instance_cache_, assumptions_, inlining_positions_,
+                        func_index, wire_bytes_, base::VectorOf(inlinee_args),
                         callee_return_block, callee_catch_block);
     size_t inlining_id = inlining_positions_->size();
     SourcePosition call_position = SourcePosition(
@@ -6356,18 +6479,36 @@ class TurboshaftGraphBuildingInterface {
         catch_block = return_catch_block_;
       }
       if (handled_in_this_frame) {
+        // The exceptional operation could have modified memory size; we need
+        // to reload the memory context into the exceptional control path.
+        // Saving and restoring the InstanceCache's state makes sure that once
+        // we get back to handling the success path, the cache correctly
+        // reflects the values available on that path.
+        InstanceCache::Snapshot saved = instance_cache_.SaveState();
+        instance_cache_.ReloadCachedMemory();
         SetupControlFlowEdge(decoder, catch_block, 0, exception);
+        instance_cache_.RestoreFromSnapshot(saved);
       } else {
         if (exception.valid()) return_exception_phis_.emplace_back(exception);
+        // Reloading the InstanceCache will happen when {return_exception_phis_}
+        // are retrieved.
       }
       __ Goto(catch_block);
     }
 
     __ Bind(callee_return_block);
     BlockPhis& return_phis = inlinee_decoder.interface().return_phis();
-    for (size_t i = 0; i < inlinee.sig->return_count(); i++) {
+    size_t return_count = inlinee.sig->return_count();
+    for (size_t i = 0; i < return_count; i++) {
       returns[i].op = MaybePhi(base::VectorOf(return_phis.phi_inputs[i]),
                                return_phis.phi_types[i]);
+    }
+    uint32_t cached_values = instance_cache_.num_mutable_fields();
+    for (uint32_t i = 0; i < cached_values; i++) {
+      OpIndex phi =
+          MaybePhi(base::VectorOf(return_phis.phi_inputs[i + return_count]),
+                   instance_cache_.mutable_field_type(i));
+      instance_cache_.set_mutable_field_value(i, phi);
     }
 
     if (!v8_flags.liftoff) {
@@ -6491,7 +6632,10 @@ class TurboshaftGraphBuildingInterface {
   Mode mode_;
   std::unordered_map<TSBlock*, BlockPhis> block_phis_;
   Assembler& asm_;
-  InstanceCache instance_cache_{asm_};
+  // Only used for "top-level" instantiations, not for inlining.
+  std::unique_ptr<InstanceCache> owned_instance_cache_;
+  // The instance cache to use (may be owned or passed in).
+  InstanceCache& instance_cache_;
   AssumptionsJournal* assumptions_;
   ZoneVector<WasmInliningPosition>* inlining_positions_;
   uint8_t inlining_id_ = kNoInliningId;
