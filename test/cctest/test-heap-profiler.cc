@@ -2464,7 +2464,6 @@ bool HasWeakGlobalHandle() {
   return HasWeakEdge(global_handles);
 }
 
-
 TEST(WeakGlobalHandle) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
@@ -2478,7 +2477,6 @@ TEST(WeakGlobalHandle) {
 
   CHECK(HasWeakGlobalHandle());
 }
-
 
 TEST(SfiAndJsFunctionWeakRefs) {
   LocalContext env;
