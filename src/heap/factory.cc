@@ -453,6 +453,7 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   vector->set_length(length);
   vector->set_invocation_count(0);
   vector->set_invocation_count_before_stable(0);
+  vector->set_branch_prediction(0);
   vector->reset_osr_state();
   vector->reset_flags();
   vector->set_log_next_execution(v8_flags.log_function_events);

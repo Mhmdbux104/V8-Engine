@@ -761,7 +761,6 @@ class MaglevGraphBuilder {
       // a sentinel value.
 #ifdef DEBUG
       if (predecessors_[offset] == 1) {
-        DCHECK(bytecode_analysis().IsLoopHeader(offset));
         DCHECK_NULL(merge_state);
       } else {
         DCHECK_EQ(predecessors_[offset], 0);

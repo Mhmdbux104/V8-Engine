@@ -47,6 +47,7 @@ extern class FeedbackVector extends HeapObject {
   invocation_count_before_stable: uint8;
   osr_state: OsrState;
   flags: FeedbackVectorFlags;
+  branch_prediction: int32;
   shared_function_info: SharedFunctionInfo;
   closure_feedback_cell_array: ClosureFeedbackCellArray;
   parent_feedback_cell: FeedbackCell;

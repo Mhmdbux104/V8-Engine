@@ -1956,7 +1956,29 @@ IGNITION_HANDLER(JumpConstant, InterpreterAssembler) {
 IGNITION_HANDLER(JumpIfTrue, InterpreterAssembler) {
   TNode<Object> accumulator = GetAccumulator();
   CSA_DCHECK(this, IsBoolean(CAST(accumulator)));
-  JumpIfTaggedEqual(accumulator, TrueConstant(), 0);
+
+  auto equal = TaggedEqual(accumulator, TrueConstant());
+
+  TVARIABLE(HeapObject, maybe_feedback_vector);
+  Label done(this);
+  maybe_feedback_vector = LoadFeedbackVector();
+  GotoIf(IsUndefined(maybe_feedback_vector.value()), &done);
+  TNode<FeedbackVector> feedback_vector = CAST(maybe_feedback_vector.value());
+  auto predictor = LoadObjectField<Uint32T>(
+      feedback_vector, FeedbackVector::kBranchPredictionOffset);
+  auto index = Word32Shl(
+      Int32Mod(TruncateIntPtrToInt32(BytecodeOffset()), Int32Constant(16)),
+      Int32Constant(1));
+  auto updated = Word32Or(
+      predictor,
+      Word32Shl(Uint32Add(UncheckedCast<Uint32T>(equal), Uint32Constant(1)),
+                index));
+  StoreObjectFieldNoWriteBarrier(
+      feedback_vector, FeedbackVector::kBranchPredictionOffset, updated);
+  Goto(&done);
+  BIND(&done);
+
+  JumpConditionalByImmediateOperand(equal, 0);
 }
 
 // JumpIfTrueConstant <idx>
@@ -1978,7 +2000,29 @@ IGNITION_HANDLER(JumpIfTrueConstant, InterpreterAssembler) {
 IGNITION_HANDLER(JumpIfFalse, InterpreterAssembler) {
   TNode<Object> accumulator = GetAccumulator();
   CSA_DCHECK(this, IsBoolean(CAST(accumulator)));
-  JumpIfTaggedEqual(accumulator, FalseConstant(), 0);
+
+  auto equal = TaggedEqual(accumulator, FalseConstant());
+
+  TVARIABLE(HeapObject, maybe_feedback_vector);
+  Label done(this);
+  maybe_feedback_vector = LoadFeedbackVector();
+  GotoIf(IsUndefined(maybe_feedback_vector.value()), &done);
+  TNode<FeedbackVector> feedback_vector = CAST(maybe_feedback_vector.value());
+  auto predictor = LoadObjectField<Uint32T>(
+      feedback_vector, FeedbackVector::kBranchPredictionOffset);
+  auto index = Word32Shl(
+      Int32Mod(TruncateIntPtrToInt32(BytecodeOffset()), Int32Constant(16)),
+      Int32Constant(1));
+  auto updated = Word32Or(
+      predictor,
+      Word32Shl(Uint32Add(UncheckedCast<Uint32T>(equal), Uint32Constant(1)),
+                index));
+  StoreObjectFieldNoWriteBarrier(
+      feedback_vector, FeedbackVector::kBranchPredictionOffset, updated);
+  Goto(&done);
+  BIND(&done);
+
+  JumpConditionalByImmediateOperand(equal, 0);
 }
 
 // JumpIfFalseConstant <idx>
@@ -2017,9 +2061,43 @@ IGNITION_HANDLER(JumpIfToBooleanTrueConstant, InterpreterAssembler) {
   Label if_true(this), if_false(this);
   BranchIfToBooleanIsTrue(value, &if_true, &if_false);
   BIND(&if_true);
+  {
+    TVARIABLE(HeapObject, maybe_feedback_vector);
+    Label done(this);
+    maybe_feedback_vector = LoadFeedbackVector();
+    GotoIf(IsUndefined(maybe_feedback_vector.value()), &done);
+    TNode<FeedbackVector> feedback_vector = CAST(maybe_feedback_vector.value());
+    auto predictor = LoadObjectField<Uint32T>(
+        feedback_vector, FeedbackVector::kBranchPredictionOffset);
+    auto index = Word32Shl(
+        Int32Mod(TruncateIntPtrToInt32(BytecodeOffset()), Int32Constant(16)),
+        Int32Constant(1));
+    auto updated = Word32Or(predictor, Word32Shl(Uint32Constant(2), index));
+    StoreObjectFieldNoWriteBarrier(
+        feedback_vector, FeedbackVector::kBranchPredictionOffset, updated);
+    Goto(&done);
+    BIND(&done);
+  }
   TNode<IntPtrT> relative_jump = LoadAndUntagConstantPoolEntryAtOperandIndex(0);
   Jump(relative_jump);
   BIND(&if_false);
+  {
+    TVARIABLE(HeapObject, maybe_feedback_vector);
+    Label done(this);
+    maybe_feedback_vector = LoadFeedbackVector();
+    GotoIf(IsUndefined(maybe_feedback_vector.value()), &done);
+    TNode<FeedbackVector> feedback_vector = CAST(maybe_feedback_vector.value());
+    auto predictor = LoadObjectField<Uint32T>(
+        feedback_vector, FeedbackVector::kBranchPredictionOffset);
+    auto index = Word32Shl(
+        Int32Mod(TruncateIntPtrToInt32(BytecodeOffset()), Int32Constant(16)),
+        Int32Constant(1));
+    auto updated = Word32Or(predictor, Word32Shl(Uint32Constant(1), index));
+    StoreObjectFieldNoWriteBarrier(
+        feedback_vector, FeedbackVector::kBranchPredictionOffset, updated);
+    Goto(&done);
+    BIND(&done);
+  }
   Dispatch();
 }
 
@@ -2032,9 +2110,43 @@ IGNITION_HANDLER(JumpIfToBooleanFalse, InterpreterAssembler) {
   Label if_true(this), if_false(this);
   BranchIfToBooleanIsTrue(value, &if_true, &if_false);
   BIND(&if_true);
+  {
+    TVARIABLE(HeapObject, maybe_feedback_vector);
+    Label done(this);
+    maybe_feedback_vector = LoadFeedbackVector();
+    GotoIf(IsUndefined(maybe_feedback_vector.value()), &done);
+    TNode<FeedbackVector> feedback_vector = CAST(maybe_feedback_vector.value());
+    auto predictor = LoadObjectField<Uint32T>(
+        feedback_vector, FeedbackVector::kBranchPredictionOffset);
+    auto index = Word32Shl(
+        Int32Mod(TruncateIntPtrToInt32(BytecodeOffset()), Int32Constant(16)),
+        Int32Constant(1));
+    auto updated = Word32Or(predictor, Word32Shl(Uint32Constant(1), index));
+    StoreObjectFieldNoWriteBarrier(
+        feedback_vector, FeedbackVector::kBranchPredictionOffset, updated);
+    Goto(&done);
+    BIND(&done);
+  }
   Dispatch();
   BIND(&if_false);
   TNode<IntPtrT> relative_jump = Signed(BytecodeOperandUImmWord(0));
+  {
+    TVARIABLE(HeapObject, maybe_feedback_vector);
+    Label done(this);
+    maybe_feedback_vector = LoadFeedbackVector();
+    GotoIf(IsUndefined(maybe_feedback_vector.value()), &done);
+    TNode<FeedbackVector> feedback_vector = CAST(maybe_feedback_vector.value());
+    auto predictor = LoadObjectField<Uint32T>(
+        feedback_vector, FeedbackVector::kBranchPredictionOffset);
+    auto index = Word32Shl(
+        Int32Mod(TruncateIntPtrToInt32(BytecodeOffset()), Int32Constant(16)),
+        Int32Constant(1));
+    auto updated = Word32Or(predictor, Word32Shl(Uint32Constant(2), index));
+    StoreObjectFieldNoWriteBarrier(
+        feedback_vector, FeedbackVector::kBranchPredictionOffset, updated);
+    Goto(&done);
+    BIND(&done);
+  }
   Jump(relative_jump);
 }
 

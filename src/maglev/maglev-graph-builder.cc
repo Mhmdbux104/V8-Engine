@@ -7571,6 +7571,10 @@ void MaglevGraphBuilder::BuildCallWithFeedback(
     }
     RETURN_VOID_IF_ABORT(BuildCheckValue(target_node, feedback_target));
   }
+  if (call_feedback.target().has_value() &&
+      *call_feedback.target()->object() ==
+          ReadOnlyRoots(local_isolate_).megamorphic_symbol()) {
+  }
 
   PROCESS_AND_RETURN_IF_DONE(ReduceCall(target_node, args, feedback_source,
                                         call_feedback.speculation_mode()),
@@ -9413,8 +9417,12 @@ void MaglevGraphBuilder::VisitJumpIfNotUndefinedConstant() {
 void MaglevGraphBuilder::VisitJumpIfUndefinedOrNullConstant() {
   VisitJumpIfUndefinedOrNull();
 }
-void MaglevGraphBuilder::VisitJumpIfTrueConstant() { VisitJumpIfTrue(); }
-void MaglevGraphBuilder::VisitJumpIfFalseConstant() { VisitJumpIfFalse(); }
+void MaglevGraphBuilder::VisitJumpIfTrueConstant() {
+  BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
+}
+void MaglevGraphBuilder::VisitJumpIfFalseConstant() {
+  BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfFalse);
+}
 void MaglevGraphBuilder::VisitJumpIfJSReceiverConstant() {
   VisitJumpIfJSReceiver();
 }
@@ -9827,16 +9835,88 @@ void MaglevGraphBuilder::BuildBranchIfToBooleanTrue(ValueNode* node,
   StartFallthroughBlock(fallthrough_offset, block);
 }
 void MaglevGraphBuilder::VisitJumpIfToBooleanTrue() {
-  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfTrue);
+  uint32_t bp = compilation_unit_->feedback().object()->branch_prediction();
+  uint32_t idx =
+      ((iterator_.current_offset() + BytecodeArray::kBytesOffset - 1) % 16) * 2;
+  uint32_t bit = (bp >> idx) & 3;
+  switch (bit) {
+    case 1:
+      USE(BuildCheckValue(AddNewNode<ToBoolean>({GetAccumulatorTagged()},
+                                                CheckType::kCheckHeapObject),
+                          broker_->false_value()));
+      MergeDeadIntoFrameState(iterator_.GetJumpTargetOffset());
+      break;
+    case 2:
+      BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfTrue);
+      if (current_block_)
+        USE(EmitUnconditionalDeopt(DeoptimizeReason::kBranchPredictionFailed));
+      break;
+    default:
+      BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfTrue);
+      break;
+  }
 }
 void MaglevGraphBuilder::VisitJumpIfToBooleanFalse() {
-  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
+  uint32_t bp = compilation_unit_->feedback().object()->branch_prediction();
+  uint32_t idx =
+      ((iterator_.current_offset() + BytecodeArray::kBytesOffset - 1) % 16) * 2;
+  uint32_t bit = (bp >> idx) & 3;
+  switch (bit) {
+    case 1:
+      USE(BuildCheckValue(AddNewNode<ToBoolean>({GetAccumulatorTagged()},
+                                                CheckType::kCheckHeapObject),
+                          broker_->true_value()));
+      MergeDeadIntoFrameState(iterator_.GetJumpTargetOffset());
+      break;
+    case 2:
+      BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
+      if (current_block_)
+        USE(EmitUnconditionalDeopt(DeoptimizeReason::kBranchPredictionFailed));
+      break;
+    default:
+      BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
+      break;
+  }
 }
 void MaglevGraphBuilder::VisitJumpIfTrue() {
-  BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
+  uint32_t bp = compilation_unit_->feedback().object()->branch_prediction();
+  uint32_t idx =
+      ((iterator_.current_offset() + BytecodeArray::kBytesOffset - 1) % 16) * 2;
+  uint32_t bit = (bp >> idx) & 3;
+  switch (bit) {
+    case 1:
+      USE(BuildCheckValue(GetAccumulatorTagged(), broker_->false_value()));
+      MergeDeadIntoFrameState(iterator_.GetJumpTargetOffset());
+      break;
+    case 2:
+      BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
+      if (current_block_)
+        USE(EmitUnconditionalDeopt(DeoptimizeReason::kBranchPredictionFailed));
+      break;
+    default:
+      BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
+      break;
+  }
 }
 void MaglevGraphBuilder::VisitJumpIfFalse() {
-  BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfFalse);
+  uint32_t bp = compilation_unit_->feedback().object()->branch_prediction();
+  uint32_t idx =
+      ((iterator_.current_offset() + BytecodeArray::kBytesOffset - 1) % 16) * 2;
+  uint32_t bit = (bp >> idx) & 3;
+  switch (bit) {
+    case 1:
+      USE(BuildCheckValue(GetAccumulatorTagged(), broker_->true_value()));
+      MergeDeadIntoFrameState(iterator_.GetJumpTargetOffset());
+      break;
+    case 2:
+      BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfFalse);
+      if (current_block_)
+        USE(EmitUnconditionalDeopt(DeoptimizeReason::kBranchPredictionFailed));
+      break;
+    default:
+      BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfFalse);
+      break;
+  }
 }
 void MaglevGraphBuilder::VisitJumpIfNull() {
   BuildBranchIfNull(GetAccumulatorTagged(), kJumpIfTrue);
