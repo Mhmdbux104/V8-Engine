@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b557585_6f7375d9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-17T15:55:16Z",
+      "side": 0,
+      "message": "If looks like the `case LookupIterator::TRANSITION:` on the first iteration should do the same as `NOT_FOUND` but none of the tests hit the `UNREACHABLE()`. Interesting...",
+      "revId": "c6465eaa1e266b8928d4b801f89bb1135ab95aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d69ee6d4_f3db85e1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-17T15:55:16Z",
+      "side": 0,
+      "message": "... this code is clearly expecting to see and handle transitions. I wonder if we could trigger this with `--no-lazy-feedback-allocation` on the test suite?",
+      "revId": "c6465eaa1e266b8928d4b801f89bb1135ab95aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

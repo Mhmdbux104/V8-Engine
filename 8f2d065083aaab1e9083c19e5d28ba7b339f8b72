@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "323eabe1_cf730592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-17T15:55:16Z",
+      "side": 1,
+      "message": "nice cleanup! looks good modulo LookupForWrite and nits",
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6778eed_d7344418",
@@ -20,6 +37,103 @@
         "endLine": 170,
         "endChar": 56
       },
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22b0c14_4a897837",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-17T15:55:16Z",
+      "side": 1,
+      "message": "Please add a full stop at the end of the comment.",
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155d8093_06aa5b33",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-17T15:55:16Z",
+      "side": 1,
+      "message": "`check`?",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 26
+      },
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4aedea_e8874b2d",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-17T15:55:16Z",
+      "side": 1,
+      "message": "Please consider mentioning that some interceptor callbacks might have side effects and thus might invalidate the lookup iterator state.",
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b42137_405a164f",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-17T15:55:16Z",
+      "side": 1,
+      "message": "This state is for both `AccessorPair`- (the user-space property) and `AccessorInfo`-backed properties. I\u0027m not sure the \"user-space\" applies to the latter.",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf8daf1_8c38a31e",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-17T15:55:16Z",
+      "side": 1,
+      "message": "full stop!",
       "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
