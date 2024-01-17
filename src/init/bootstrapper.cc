@@ -44,6 +44,7 @@
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-atomics-synchronization.h"
+#include "src/objects/js-disposable-stack.h"
 #include "src/objects/js-iterator-helpers.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-break-iterator.h"
@@ -5722,6 +5723,14 @@ void Genesis::InitializeGlobal_js_explicit_resource_management() {
   InstallError(isolate(), global, factory->SuppressedError_string(),
                Context::SUPPRESSED_ERROR_FUNCTION_INDEX,
                Builtin::kSuppressedErrorConstructor, 3);
+
+  // -- D i s p o s a b l e S t a c k
+  Handle<JSObject> disposable_stack =
+      factory->NewJSObject(isolate()->object_function(), AllocationType::kOld);
+
+  InstallFunctionAtSymbol(isolate(), disposable_stack,
+                          factory->dispose_symbol(), "[Symbol.dispose]",
+                          Builtin::kReturnReceiver, 0, true);
 }
 
 void Genesis::InitializeGlobal_regexp_linear_flag() {

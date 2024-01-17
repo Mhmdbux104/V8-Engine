@@ -54,6 +54,7 @@
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-atomics-synchronization-inl.h"
 #include "src/objects/js-collection-inl.h"
+#include "src/objects/js-disposable-stack-inl.h"
 #include "src/objects/js-generator-inl.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/js-regexp-inl.h"
@@ -3083,6 +3084,18 @@ Handle<JSGeneratorObject> Factory::NewJSGeneratorObject(
          map->instance_type() == JS_ASYNC_GENERATOR_OBJECT_TYPE);
 
   return Handle<JSGeneratorObject>::cast(NewJSObjectFromMap(map));
+}
+
+Handle<JSDisposableStack> Factory::NewJSDisposableStack() {
+  Handle<Map> map =
+      NewContextfulMapForCurrentContext(JS_DISPOSABLE_STACK_TYPE, 0);
+  Handle<JSDisposableStack> disposable_stack(
+      Handle<JSDisposableStack>::cast(NewJSObjectFromMap(map)));
+
+  // disposable_stack->FastPropertyAtPut(index,
+  // read_only_roots().Module_string(),
+  //                                     SKIP_WRITE_BARRIER);
+  return disposable_stack;
 }
 
 Handle<SourceTextModule> Factory::NewSourceTextModule(
