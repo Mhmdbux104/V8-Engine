@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6778eed_d7344418",
+        "filename": "src/builtins/builtins-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-17T15:30:01Z",
+      "side": 1,
+      "message": "NIt: why not add this to line 155?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 56
+      },
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
