@@ -262,6 +262,15 @@ ExternalReference ExternalReference::code_pointer_table_address() {
   return ExternalReference(GetProcessWideCodePointerTable()->base_address());
 }
 
+ExternalReference ExternalReference::trusted_cage_base(Isolate* isolate) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK_NE(TrustedCage::base(), kNullAddress);
+  return ExternalReference(TrustedCage::base());
+#else
+  return ExternalReference(kNullAddress);
+#endif
+}
+
 #endif  // V8_ENABLE_SANDBOX
 
 ExternalReference ExternalReference::interpreter_dispatch_table_address(
