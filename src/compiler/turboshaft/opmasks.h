@@ -216,6 +216,8 @@ using kWord32ShiftRightLogical =
                    WordRepresentation::Word32()>;
 using kWord32RotateRight =
     ShiftMask::For<ShiftOp::Kind::kRotateRight, WordRepresentation::Word32()>;
+using kWord64ShiftLeft =
+    ShiftMask::For<ShiftOp::Kind::kShiftLeft, WordRepresentation::Word64()>;
 using kWord64ShiftRightArithmetic =
     ShiftMask::For<ShiftOp::Kind::kShiftRightArithmetic,
                    WordRepresentation::Word64()>;
