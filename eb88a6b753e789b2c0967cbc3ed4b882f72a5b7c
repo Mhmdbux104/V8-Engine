@@ -159,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b24a552_6c4082c9",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-17T23:12:57Z",
+      "side": 1,
+      "message": "Currently, perhaps. But, once enabled for shipping, wasm_stacks_ is set up during initialization. OTOH, there is no harm in doing it, I guess.",
+      "parentUuid": "06c811fb_4b6f6b8c",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf94f9b_55fc9747",
@@ -348,6 +366,24 @@
       "side": 1,
       "message": "That sounds like it\u0027s related to the branch cut, but not necessarily to this CL. I\u0027d ideally prefer it in a separate CL so that we\u0027re only changing one thing about configuration at a time.",
       "parentUuid": "ee299352_df6298bf",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad30c88c_7e9766b3",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-17T23:12:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1da499ad_d26921af",
       "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

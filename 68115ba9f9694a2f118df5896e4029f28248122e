@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11b0fb5_aec2e72c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-17T23:12:57Z",
+      "side": 1,
+      "message": "I didn\u0027t because both scopes declare the variable code, of the same name; but the initial declaration will not be present if webassembly not enabled.",
+      "parentUuid": "e290ee54_c17316b5",
+      "revId": "68115ba9f9694a2f118df5896e4029f28248122e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f58f7d4a_6fc9bbd7",
@@ -119,6 +137,30 @@
       "writtenOn": "2024-01-17T14:51:29Z",
       "side": 1,
       "message": "Please keep me as an owner.",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "68115ba9f9694a2f118df5896e4029f28248122e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f45b95_54f0252e",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-17T23:12:57Z",
+      "side": 1,
+      "message": "I have removed the flag, will add in a different CL.",
+      "parentUuid": "f58f7d4a_6fc9bbd7",
       "range": {
         "startLine": 50,
         "startChar": 20,

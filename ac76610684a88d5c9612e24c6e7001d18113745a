@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e919b804_87ad926c",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-17T23:12:57Z",
+      "side": 0,
+      "message": "Acknowledged; except that isolate is not always in scope.",
+      "parentUuid": "49f8db31_726abbed",
+      "revId": "ac76610684a88d5c9612e24c6e7001d18113745a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79d28511_324e09bc",
@@ -120,6 +138,24 @@
       "side": 0,
       "message": "Still here in Patchset 14.",
       "parentUuid": "8840ce1b_ea6983e3",
+      "revId": "ac76610684a88d5c9612e24c6e7001d18113745a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc94b04_e0636e55",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-17T23:12:57Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "ff037852_cee87729",
       "revId": "ac76610684a88d5c9612e24c6e7001d18113745a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

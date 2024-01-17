@@ -16,6 +16,24 @@
       "message": "The inner block has four spaces instead of two now. Something is wrong with your config, `git cl format` should have taken care of that too, and `git cl upload` should run a local presubmit check before uploading.",
       "revId": "4d5a4e29643602087c9444b0121b7b10ccf743c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43719261_c3e40bd6",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-17T23:12:57Z",
+      "side": 1,
+      "message": "I double checked this. If I remove the extra spaces, cl format will complain and I can\u0027t upload.  I have not done anything to the config for git cl format (don\u0027t know how to",
+      "parentUuid": "086b6602_e81734e1",
+      "revId": "4d5a4e29643602087c9444b0121b7b10ccf743c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
