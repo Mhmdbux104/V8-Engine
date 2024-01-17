@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb06feb_11e85ff4",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-01-17T14:51:29Z",
+      "side": 0,
+      "message": "Can we keep the check by replacing this side of the implication with `isolate_-\u003ewasm_stacks() \u003d\u003d nullptr` for example?",
+      "range": {
+        "startLine": 79,
+        "startChar": 19,
+        "endLine": 79,
+        "endChar": 62
+      },
+      "revId": "f114c71621513115235c4d81b45685ddee6a2cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f09e6d_9726c9e0",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-01-17T14:51:29Z",
+      "side": 0,
+      "message": "Same here",
+      "range": {
+        "startLine": 149,
+        "startChar": 27,
+        "endLine": 149,
+        "endChar": 70
+      },
+      "revId": "f114c71621513115235c4d81b45685ddee6a2cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

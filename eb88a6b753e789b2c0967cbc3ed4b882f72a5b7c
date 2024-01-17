@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8419d0f_76f3cc8a",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-01-17T14:51:29Z",
+      "side": 1,
+      "message": "I marked it as unlikely while JSPI was still experimental to minimize the impact on production code, but removing the annotation would also make sense eventually. I don\u0027t think it would make a measurable difference here anyway.",
+      "parentUuid": "06c811fb_4b6f6b8c",
+      "revId": "eb88a6b753e789b2c0967cbc3ed4b882f72a5b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf94f9b_55fc9747",

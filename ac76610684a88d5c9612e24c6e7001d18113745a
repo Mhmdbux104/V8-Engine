@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49f8db31_726abbed",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-01-17T14:51:29Z",
+      "side": 0,
+      "message": "Same here and two more times below, to check that a null FP can only happen when we have JSPI stacks.",
+      "revId": "ac76610684a88d5c9612e24c6e7001d18113745a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79d28511_324e09bc",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 11
@@ -32,6 +49,24 @@
       "side": 0,
       "message": "Yes, it was not used. Unused variable analysis seems to have missed it.",
       "parentUuid": "79d28511_324e09bc",
+      "revId": "ac76610684a88d5c9612e24c6e7001d18113745a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c99008_808cc949",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-01-17T14:51:29Z",
+      "side": 0,
+      "message": "My bad, this became unused after we changed the spec around how exceptions are handled at the JSPI boundary.",
+      "parentUuid": "e06173fe_bca693f8",
       "revId": "ac76610684a88d5c9612e24c6e7001d18113745a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

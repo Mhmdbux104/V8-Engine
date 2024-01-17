@@ -87,6 +87,46 @@
       "parentUuid": "9830f787_1d087888",
       "revId": "68115ba9f9694a2f118df5896e4029f28248122e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e290ee54_c17316b5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-01-17T14:51:29Z",
+      "side": 1,
+      "message": "Can we remove this scope?",
+      "revId": "68115ba9f9694a2f118df5896e4029f28248122e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58f7d4a_6fc9bbd7",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-01-17T14:51:29Z",
+      "side": 1,
+      "message": "Please keep me as an owner.",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "68115ba9f9694a2f118df5896e4029f28248122e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -86,6 +86,24 @@
       "parentUuid": "3eae53ba_e2cab2fa",
       "revId": "307ce4de659b98287dbb7164f92045df70ba9aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a614fec_db1d0576",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4917,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-01-17T14:51:29Z",
+      "side": 1,
+      "message": "I agree with Adam, this looks too early.\nIf the goal is just to fix the cctest issue, we can consider the lazy-initialization idea that we discussed before, i.e. run this initialization code in the JSPI export wrapper if the root is not set already. This would ensure that we can serialize/deserialize after Isolate initialization.\n\nWe can consider later how to make the root serializable or remove it altogether if needed, but that is a bigger refactoring and is not blocking for the OT AFAIU (please correct me if I\u0027m wrong).",
+      "parentUuid": "99548fb8_1028b711",
+      "revId": "307ce4de659b98287dbb7164f92045df70ba9aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
