@@ -96,6 +96,16 @@ ACCESSORS_CHECKED2(Code, deoptimization_data, Tagged<FixedArray>,
                    kind() != CodeKind::BASELINE &&
                        !ObjectInYoungGeneration(value))
 
+inline void Code::clear_deoptimization_data_and_interpreter_data() {
+  TaggedField<Object, kDeoptimizationDataOrInterpreterDataOffset>::store(
+      *this, Smi::zero());
+}
+
+inline bool Code::has_deoptimization_data_or_interpreter_data() const {
+  return TaggedField<Object, kDeoptimizationDataOrInterpreterDataOffset>::load(
+             *this) != Smi::zero();
+}
+
 Tagged<HeapObject> Code::bytecode_or_interpreter_data(
     IsolateForSandbox isolate) const {
   DCHECK_EQ(kind(), CodeKind::BASELINE);
@@ -501,7 +511,11 @@ bool Code::IsWeakObjectInDeoptimizationLiteralArray(Tagged<Object> object) {
 }
 
 void Code::IterateDeoptimizationLiterals(RootVisitor* v) {
-  if (kind() == CodeKind::BASELINE) return;
+  if (kind() != CodeKind::MAGLEV && kind() != CodeKind::TURBOFAN) {
+    DCHECK(kind() == CodeKind::BASELINE ||
+           !has_deoptimization_data_or_interpreter_data());
+    return;
+  }
 
   auto deopt_data = DeoptimizationData::cast(deoptimization_data());
   if (deopt_data->length() == 0) return;
