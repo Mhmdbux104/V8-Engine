@@ -4430,6 +4430,22 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           Builtin::kSetPrototypeEntries, 0, true);
     SimpleInstallFunction(isolate_, prototype, "forEach",
                           Builtin::kSetPrototypeForEach, 1, false);
+
+    SimpleInstallFunction(isolate(), prototype, "union",
+                          Builtin::kSetPrototypeUnion, 1, true);
+    SimpleInstallFunction(isolate(), prototype, "intersection",
+                          Builtin::kSetPrototypeIntersection, 1, true);
+    SimpleInstallFunction(isolate(), prototype, "difference",
+                          Builtin::kSetPrototypeDifference, 1, true);
+    SimpleInstallFunction(isolate(), prototype, "symmetricDifference",
+                          Builtin::kSetPrototypeSymmetricDifference, 1, true);
+    SimpleInstallFunction(isolate(), prototype, "isSubsetOf",
+                          Builtin::kSetPrototypeIsSubsetOf, 1, true);
+    SimpleInstallFunction(isolate(), prototype, "isSupersetOf",
+                          Builtin::kSetPrototypeIsSupersetOf, 1, true);
+    SimpleInstallFunction(isolate(), prototype, "isDisjointFrom",
+                          Builtin::kSetPrototypeIsDisjointFrom, 1, true);
+
     SimpleInstallGetter(isolate_, prototype,
                         factory->InternalizeUtf8String("size"),
                         Builtin::kSetPrototypeGetSize, true);
@@ -5426,32 +5442,6 @@ void Genesis::InitializeGlobal_js_promise_withresolvers() {
       handle(native_context()->promise_function(), isolate());
   InstallFunctionWithBuiltinId(isolate(), promise_fun, "withResolvers",
                                Builtin::kPromiseWithResolvers, 0, true);
-}
-
-void Genesis::InitializeGlobal_harmony_set_methods() {
-  if (!v8_flags.harmony_set_methods) return;
-
-  Handle<JSObject> set_prototype(native_context()->initial_set_prototype(),
-                                 isolate());
-  SimpleInstallFunction(isolate(), set_prototype, "union",
-                        Builtin::kSetPrototypeUnion, 1, true);
-  SimpleInstallFunction(isolate(), set_prototype, "intersection",
-                        Builtin::kSetPrototypeIntersection, 1, true);
-  SimpleInstallFunction(isolate(), set_prototype, "difference",
-                        Builtin::kSetPrototypeDifference, 1, true);
-  SimpleInstallFunction(isolate(), set_prototype, "symmetricDifference",
-                        Builtin::kSetPrototypeSymmetricDifference, 1, true);
-  SimpleInstallFunction(isolate(), set_prototype, "isSubsetOf",
-                        Builtin::kSetPrototypeIsSubsetOf, 1, true);
-  SimpleInstallFunction(isolate(), set_prototype, "isSupersetOf",
-                        Builtin::kSetPrototypeIsSupersetOf, 1, true);
-  SimpleInstallFunction(isolate(), set_prototype, "isDisjointFrom",
-                        Builtin::kSetPrototypeIsDisjointFrom, 1, true);
-
-  // The fast path in the Set constructor builtin checks for Set.prototype
-  // having been modified from its initial state. So, after adding new methods,
-  // we should reset the Set.prototype initial map.
-  native_context()->set_initial_set_prototype_map(set_prototype->map());
 }
 
 void Genesis::InitializeGlobal_harmony_json_parse_with_source() {
