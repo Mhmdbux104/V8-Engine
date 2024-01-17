@@ -317,7 +317,12 @@ bool AddDescriptorsByTemplate(
     // TODO(v8:5799): consider adding a ClassBoilerplate flag
     // "has_interesting_properties".
     if (name->IsInteresting(isolate)) {
-      map->set_may_have_interesting_properties(true);
+      if (name->IsToString(isolate)) {
+        // JSObject::InvalidateToStringValidityCellChainsForMap(*map, isolate);
+        JSObject::InvalidateToStringValidityCellForMap(*map, isolate);
+      } else {
+        map->set_may_have_interesting_properties(true);
+      }
     }
     DCHECK(IsUniqueName(name));
     PropertyDetails details = descriptors_template->GetDetails(i);
@@ -441,7 +446,11 @@ bool AddDescriptorsByTemplate(
       if (name->IsInteresting(isolate)) {
         // TODO(pthier): Add flags to swiss dictionaries.
         if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
-          properties_dictionary->set_may_have_interesting_properties(true);
+          if (name->IsToString(isolate)) {
+            properties_dictionary->set_toString_invalidity(true);
+          } else {
+            properties_dictionary->set_may_have_interesting_properties(true);
+          }
         }
       }
     }

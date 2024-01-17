@@ -501,6 +501,19 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
                                                               Isolate* isolate);
   static const int kPrototypeChainValid = 0;
   static const int kPrototypeChainInvalid = 1;
+  static const int kToStringModifiedInvalid = 1 << 1;
+  static const int kToStringBitInitialized = 1 << 2;
+  using PrototypeChainInvalidBits = base::BitField<bool, 0, 1>;
+  using ToStringModifiedInvalidBits = PrototypeChainInvalidBits::Next<bool, 1>;
+  using ToStringBitInitializedBits = ToStringModifiedInvalidBits::Next<bool, 1>;
+
+  bool toString_initialized() const;
+
+  inline bool toString_invalidity() const;
+
+  bool InitializeToStringBit(Isolate* isolate);
+
+  static bool IsToStringValid(Tagged<Map> map, Isolate* isolate);
 
   static bool IsPrototypeChainInvalidated(Tagged<Map> map);
 

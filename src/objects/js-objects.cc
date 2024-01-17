@@ -2755,7 +2755,11 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
       }
       // TODO(pthier): Add flags to swiss dictionaries.
       if (name->IsInteresting(isolate)) {
-        dictionary->set_may_have_interesting_properties(true);
+        if (name->IsToString(isolate)) {
+          dictionary->set_toString_invalidity(true);
+        } else {
+          dictionary->set_may_have_interesting_properties(true);
+        }
       }
     }
   }
@@ -3320,6 +3324,10 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
     // TODO(pthier): Add flags to swiss dictionaries.
     dictionary->set_may_have_interesting_properties(
         map->may_have_interesting_properties());
+    if (!map->toString_initialized()) {
+      map->InitializeToStringBit(isolate);
+    }
+    dictionary->set_toString_invalidity(map->toString_invalidity());
   }
 
   // From here on we cannot fail and we shouldn't GC anymore.
@@ -3873,7 +3881,11 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
 
     // Properly mark the {new_map} if the {key} is an "interesting symbol".
     if (key->IsInteresting(isolate)) {
-      new_map->set_may_have_interesting_properties(true);
+      if (key->IsToString(isolate)) {
+        JSObject::InvalidateToStringValidityCellForMap(*new_map, isolate);
+      } else {
+        new_map->set_may_have_interesting_properties(true);
+      }
     }
 
     DCHECK_EQ(PropertyLocation::kField, details.location());
@@ -5016,6 +5028,114 @@ bool JSObject::UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
 
 namespace {
 
+void InvalidateOneBitForToStringValidityCellInternal(Tagged<Map> map,
+                                                     Isolate* isolate) {
+  Tagged<Object> maybe_cell = map->prototype_validity_cell(kRelaxedLoad);
+  if (map->instance_type() == JS_OBJECT_PROTOTYPE_TYPE) {
+    // PrintF("it's JS_OBJECT_PROTOTYPE_TYPE!\n");
+  }
+  if (!map->toString_initialized()) {
+    // Not invalid if we doesn't initialized it.
+    return;
+  }
+  if (IsCell(maybe_cell)) {
+    // Just set the value; the cell will be replaced lazily.
+    Tagged<Cell> cell = Cell::cast(maybe_cell);
+    ReadOnlyRoots roots(isolate);
+
+    // PrintF("roots.invalid_prototype_invalid_toString_validity_cell() value
+    // is: %d\n",
+    // roots.invalid_prototype_invalid_toString_validity_cell()->value().ToSmi().value());
+    // PrintF("roots.invalid_prototype_invalid_toString_validity_cell() address
+    // is: %p\n",
+    // (void*)roots.invalid_prototype_invalid_toString_validity_cell().address());
+    // PrintF("roots.invalid_prototype_valid_toString_validity_cell() value is:
+    // %d\n",
+    // roots.invalid_prototype_valid_toString_validity_cell()->value().ToSmi().value());
+    // PrintF("roots.invalid_prototype_valid_toString_validity_cell() address
+    // is: %p\n",
+    // (void*)roots.invalid_prototype_valid_toString_validity_cell().address());
+    // PrintF("cell->value().ToSmi().value() is: %d\n",
+    // cell->value().ToSmi().value());
+    if (cell->value().ToSmi().value() == 1) {
+      // PrintF("it's 1!\n");
+    }
+
+    /*
+    // If it's readonly roots, we should allocate a cell.
+    if(cell == roots.invalid_prototype_invalid_toString_validity_cell() || cell
+    == roots.invalid_prototype_valid_toString_validity_cell()){
+      // We may not allow invalid cell in this case, just like current prototype
+    validity cell bit, it doesn't modify cell with pre-defined roots' cell.
+      Handle<Cell> new_cell =
+    isolate->factory()->NewCell(Smi::FromInt(Map::kToStringModifiedInvalid |
+    cell->value().ToSmi().value())); map->set_prototype_validity_cell(*new_cell,
+    kRelaxedStore); cell = Cell::cast(*new_cell);
+    }*/
+
+    // If there is not allocated new cell, we could just use the cell in static
+    // roots.
+    if (cell == roots.invalid_prototype_valid_toString_validity_cell() ||
+        cell == roots.invalid_prototype_invalid_toString_validity_cell()) {
+      // We may not allow invalid cell in this case, just like current prototype
+      // validity cell bit, it doesn't modify cell with pre-defined roots' cell.
+      map->set_prototype_validity_cell(
+          *(roots.invalid_prototype_invalid_toString_validity_cell()),
+          kRelaxedStore);
+      return;
+    }
+
+    intptr_t invalid_bit =
+        Map::kToStringModifiedInvalid & cell->value().ToSmi().value();
+    if (invalid_bit != Map::kToStringModifiedInvalid) {
+      Tagged<Smi> new_invalid_value = Smi::FromInt(
+          Map::kToStringModifiedInvalid | cell->value().ToSmi().value());
+      cell->set_value(new_invalid_value);
+    }
+  } else {
+    // Smi
+    Tagged<Smi> smi = Smi::cast(maybe_cell);
+    intptr_t invalid_bit = Map::kToStringModifiedInvalid & smi.value();
+    if (invalid_bit != Map::kToStringModifiedInvalid) {
+      Tagged<Smi> new_invalid_smi =
+          Smi::FromInt(Map::kToStringModifiedInvalid | smi.value());
+      map->set_prototype_validity_cell(new_invalid_smi, kRelaxedStore);
+    }
+  }
+}
+
+void InvalidateOneBitForToStringValidityCellChainsInternal(Tagged<Map> map,
+                                                           Isolate* isolate) {
+  Tagged<Map> next_map;
+  for (; !map.is_null(); map = next_map, next_map = Map()) {
+    InvalidateOneBitForToStringValidityCellInternal(map, isolate);
+
+    Tagged<PrototypeInfo> proto_info;
+    if (!map->TryGetPrototypeInfo(&proto_info)) return;
+    if (!IsWeakArrayList(proto_info->prototype_users())) {
+      return;
+    }
+    Tagged<WeakArrayList> prototype_users =
+        WeakArrayList::cast(proto_info->prototype_users());
+    // For now, only maps register themselves as users.
+    for (int i = PrototypeUsers::kFirstIndex; i < prototype_users->length();
+         ++i) {
+      Tagged<HeapObject> heap_object;
+      if (prototype_users->Get(i).GetHeapObjectIfWeak(&heap_object) &&
+          IsMap(heap_object)) {
+        // Walk the prototype chain (backwards, towards leaf objects) if
+        // necessary.
+        if (next_map.is_null()) {
+          next_map = Map::cast(heap_object);
+        } else {
+          InvalidateOneBitForToStringValidityCellChainsInternal(
+              Map::cast(heap_object), isolate);
+        }
+      }
+    }
+  }
+}
+
 // This function must be kept in sync with
 // AccessorAssembler::InvalidateValidityCellIfPrototype() which does pre-checks
 // before jumping here.
@@ -5029,10 +5149,20 @@ void InvalidateOnePrototypeValidityCellInternal(Tagged<Map> map) {
   if (IsCell(maybe_cell)) {
     // Just set the value; the cell will be replaced lazily.
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    Tagged<Smi> invalid_value = Smi::FromInt(Map::kPrototypeChainInvalid);
+    /*Tagged<Smi> invalid_value = Smi::FromInt(Map::kPrototypeChainInvalid);
     if (cell->value() != invalid_value) {
       cell->set_value(invalid_value);
+    }*/
+    intptr_t invalid_bit =
+        Map::kPrototypeChainInvalid & cell->value().ToSmi().value();
+    if (invalid_bit != Map::kPrototypeChainInvalid) {
+      Tagged<Smi> new_invalid_value = Smi::FromInt(
+          cell->value().ToSmi().value() | Map::kPrototypeChainInvalid);
+      cell->set_value(new_invalid_value);
     }
+  } else {
+    // Not allow smi here?
+    UNREACHABLE();
   }
   Tagged<PrototypeInfo> prototype_info;
   if (map->TryGetPrototypeInfo(&prototype_info)) {
@@ -5112,6 +5242,36 @@ Tagged<Map> JSObject::InvalidatePrototypeChains(Tagged<Map> map) {
 void JSObject::InvalidatePrototypeValidityCell(Tagged<JSGlobalObject> global) {
   DisallowGarbageCollection no_gc;
   InvalidateOnePrototypeValidityCellInternal(global->map());
+}
+
+// static
+Tagged<Map> JSObject::InvalidateToStringValidityCellChains(
+    Tagged<JSObject> object, Isolate* isolate) {
+  // DisallowGarbageCollection no_gc;
+  //  We may allocate new Cell if the validity cell is static roots' cell, so we
+  //  should allow GC here.
+  Tagged<Map> map = object->map();
+  InvalidateOneBitForToStringValidityCellChainsInternal(map, isolate);
+  return map;
+}
+
+Tagged<Map> JSObject::InvalidateToStringValidityCellChainsForMap(
+    Tagged<Map> map, Isolate* isolate) {
+  // DisallowGarbageCollection no_gc;
+  InvalidateOneBitForToStringValidityCellChainsInternal(map, isolate);
+  return map;
+}
+
+void JSObject::InvalidateToStringValidityCell(Tagged<JSObject> object,
+                                              Isolate* isolate) {
+  // DisallowGarbageCollection no_gc;
+  InvalidateOneBitForToStringValidityCellInternal(object->map(), isolate);
+}
+
+void JSObject::InvalidateToStringValidityCellForMap(Tagged<Map> map,
+                                                    Isolate* isolate) {
+  // DisallowGarbageCollection no_gc;
+  InvalidateOneBitForToStringValidityCellInternal(map, isolate);
 }
 
 Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,

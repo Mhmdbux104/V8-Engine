@@ -283,8 +283,13 @@ RUNTIME_FUNCTION(Runtime_AddDictionaryProperty) {
     dictionary =
         NameDictionary::Add(isolate, dictionary, name, value, property_details);
     if (name->IsInteresting(isolate)) {
-      dictionary->set_may_have_interesting_properties(true);
+      if (name->IsToString(isolate)) {
+        dictionary->set_toString_invalidity(true);
+      } else {
+        dictionary->set_may_have_interesting_properties(true);
+      }
     }
+
     receiver->SetProperties(*dictionary);
   }
 
