@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635dbee0_633af2da",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-17T08:27:09Z",
+      "side": 1,
+      "message": "This probably isn\u0027t the right way to do this, is it? I basically just want to emit a `mov reg, cage_base_constant`, but if use `Load(reg, ExternalReference::...)` I end up getting another memory load instead, which seems unecessary?",
+      "revId": "da0468bc6e8b84c2cf75577eaf546936cc5aaeec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
