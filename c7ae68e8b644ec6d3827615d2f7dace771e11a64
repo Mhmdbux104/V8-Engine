@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "c7ae68e8b644ec6d3827615d2f7dace771e11a64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa1e1e2_f7c4c137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-01-17T09:20:40Z",
+      "side": 1,
+      "message": "Thanks! LGTM",
+      "revId": "c7ae68e8b644ec6d3827615d2f7dace771e11a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5017e0_de9d373a",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-01-17T09:20:40Z",
+      "side": 1,
+      "message": "Nit: Can you please add  a comment that explains that this potentially goes beyond the limit?",
+      "revId": "c7ae68e8b644ec6d3827615d2f7dace771e11a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
