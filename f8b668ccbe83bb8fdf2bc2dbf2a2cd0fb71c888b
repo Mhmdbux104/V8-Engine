@@ -16,6 +16,24 @@
       "message": "PTAL. We could even do the same in Turbofan if we add relocation support for the constant.",
       "revId": "f8b668ccbe83bb8fdf2bc2dbf2a2cd0fb71c888b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b62893_d6b24e7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-01-17T07:43:06Z",
+      "side": 1,
+      "message": "That\u0027s a good idea! Should we start with a prototype to see the performance impact of this change?",
+      "parentUuid": "cc359b0f_1bbbdd3f",
+      "revId": "f8b668ccbe83bb8fdf2bc2dbf2a2cd0fb71c888b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
