@@ -4118,6 +4118,12 @@ v8_header_set("v8_internal_headers") {
 
   if (v8_use_perfetto) {
     sources -= [ "//base/trace_event/common/trace_event_common.h" ]
+    sources += [
+      "src/tracing/code-data-source.h",
+      "src/tracing/code-trace-context.h",
+      "src/tracing/perfetto-logger.h",
+      "src/tracing/perfetto-utils.h",
+    ]
   }
 
   if (v8_enable_sparkplug) {
@@ -6560,7 +6566,12 @@ v8_component("v8_libplatform") {
       "src/libplatform/tracing/trace-writer.cc",
       "src/libplatform/tracing/trace-writer.h",
     ]
-    sources += [ "src/libplatform/tracing/trace-event-listener.h" ]
+    sources += [
+      "src/libplatform/tracing/trace-event-listener.h",
+      "src/tracing/code-data-source.c",
+      "src/tracing/perfetto-logger.c",
+      "src/tracing/perfetto-utils.c",
+    ]
   }
 
   if (v8_enable_system_instrumentation) {
@@ -8114,7 +8125,9 @@ if (!build_with_chromium && v8_use_perfetto) {
 
       # TODO(skyostil): Support non-POSIX platforms.
       "//third_party/perfetto/protos/perfetto/config:cpp",
+      "//third_party/perfetto/protos/perfetto/trace/chrome:zero",
       "//third_party/perfetto/protos/perfetto/trace/track_event:zero",
+      "//third_party/perfetto/protozero",
       "//third_party/perfetto/src/tracing:in_process_backend",
       "//third_party/perfetto/src/tracing:platform_impl",
     ]
