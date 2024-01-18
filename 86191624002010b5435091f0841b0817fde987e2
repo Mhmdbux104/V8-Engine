@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "252341a7_d1883605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T14:50:02Z",
+      "side": 1,
+      "message": "src/compiler LGTM\n(we\u0027ll need a subsequent CL to add proper compiler support instead of the deopt loop, but that\u0027s fine)",
+      "revId": "86191624002010b5435091f0841b0817fde987e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9029a45_1f04661b",
