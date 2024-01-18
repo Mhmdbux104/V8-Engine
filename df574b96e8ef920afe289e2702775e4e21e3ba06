@@ -16,6 +16,24 @@
       "message": "This forces that accessor properties are always before the data properties added later. Since this makes this API not very general in the first place, what about introducing a new `DictionaryTemplate` specifically designed for our current needs? That reduces the accidental complexity and makes it clear what\u0027s needed and what isn\u0027t.",
       "revId": "df574b96e8ef920afe289e2702775e4e21e3ba06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2301f383_41e53607",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 7366,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-18T10:12:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92efae16_56a9bd40",
+      "revId": "df574b96e8ef920afe289e2702775e4e21e3ba06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
