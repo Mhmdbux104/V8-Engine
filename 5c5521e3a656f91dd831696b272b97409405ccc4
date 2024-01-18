@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b8e3bc_2952ac7a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-18T22:11:49Z",
+      "side": 1,
+      "message": "I am not sure the embedder should produce the strings as we need to check whether they are properly internalized. Passing the C strings means that V8 can internalize and assume that later on.",
+      "parentUuid": "07296fd2_ec720c29",
+      "revId": "5c5521e3a656f91dd831696b272b97409405ccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c67d2730_23260eb9",
@@ -117,6 +135,24 @@
       "writtenOn": "2024-01-18T19:15:17Z",
       "side": 1,
       "message": "I think we should be able to `CHECK_EQ(property_values.size(),  property_names_len)`",
+      "revId": "5c5521e3a656f91dd831696b272b97409405ccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33e8997_b04c2c0d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-18T22:11:49Z",
+      "side": 1,
+      "message": "Yeah, I was being conservative here. Will add a CHECK and save the branches.",
+      "parentUuid": "306ef217_699aed97",
       "revId": "5c5521e3a656f91dd831696b272b97409405ccc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
