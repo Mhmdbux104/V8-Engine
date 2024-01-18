@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfea6d84_fc8b0e7f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2000,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-01-18T23:36:05Z",
+      "side": 1,
+      "message": "`i_isolate-\u003eslow_object_with_object_prototype_map()`? ;-)",
+      "revId": "020961b195329d48c0d1dfd66f9cbda8fe91890c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
