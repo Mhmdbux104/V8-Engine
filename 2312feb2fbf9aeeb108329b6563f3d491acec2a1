@@ -571,6 +571,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d4f683_057f9615",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-18T16:19:15Z",
+      "side": 1,
+      "message": "(this deduplication is probably something for the future. I would not want to delay this patch any longer for this)",
+      "parentUuid": "b348081a_41ee68e9",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 42
+      },
+      "revId": "2312feb2fbf9aeeb108329b6563f3d491acec2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4e1d440_950eec6d",
