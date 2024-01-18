@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cef9ae6_66bbdcab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T14:53:59Z",
+      "side": 1,
+      "message": "Still LGTM ;)",
+      "revId": "65b359d6e7e56c18dd9091b81decf5a5fb67d719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce97f130_e4666e92",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T14:53:59Z",
+      "side": 1,
+      "message": "This might cause performance regressions FYI. But it\u0027s fine to deal with them once it happens and not before :)\n(also, the TODO before this is now outdated)",
+      "range": {
+        "startLine": 364,
+        "startChar": 6,
+        "endLine": 365,
+        "endChar": 32
+      },
+      "revId": "65b359d6e7e56c18dd9091b81decf5a5fb67d719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596054ed_34f75241",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T14:53:59Z",
+      "side": 1,
+      "message": "This should maybe be guarded behind `#if DEBUG`, no?",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "65b359d6e7e56c18dd9091b81decf5a5fb67d719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
