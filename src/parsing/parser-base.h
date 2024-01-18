@@ -4045,6 +4045,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       parsing_result->descriptor.mode = VariableMode::kLet;
       break;
     case Token::USING:
+      if (!v8_flags.js_explicit_resource_management) break;
       Consume(Token::USING);
       DCHECK_NE(var_context, kStatement);
       DCHECK(v8_flags.js_explicit_resource_management);
@@ -4113,6 +4114,10 @@ void ParserBase<Impl>::ParseVariableDeclarations(
         value_beg_pos = peek_position();
         AcceptINScope scope(this, var_context != kForStatement);
         value = ParseAssignmentExpression();
+        if (parsing_result->descriptor.mode == VariableMode::kUsing) {
+          printf("After evaluating initializer value ----------\n");
+          value = impl()->GetDisposeMethod(value);
+        }
       }
       variable_loc.end_pos = end_position();
 
@@ -5433,6 +5438,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
     ZonePtrList<const AstRawString>* labels, Scope* block_scope) {
   // Block ::
   //   '{' StatementList '}'
+  printf("Location 100\n");
 
   // Parse the statements and collect escaping labels.
   BlockT body = factory()->NewBlock(false, labels != nullptr);
@@ -5449,8 +5455,9 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
 
     while (peek() != Token::RBRACE) {
       StatementT stat = ParseStatementListItem();
-      if (impl()->IsNull(stat)) return body;
+      if (impl()->IsNull(stat)) return body;  // may need to check here as well.
       if (stat->IsEmptyStatement()) continue;
+      printf("Location 102\n");
       statements.Add(stat);
     }
 
@@ -5464,6 +5471,13 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
   }
 
   body->InitializeStatements(statements, zone());
+
+  if (body->scope()->has_using_declaration_) {
+    printf("Location 103\n");
+    return impl()->ParseAndRewriteUsingLexicalDeclaration(body);
+  }
+
+  printf("Location 101\n");
   return body;
 }
 
@@ -5544,7 +5558,6 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
   //
   // ExpressionStatement[Yield] :
   //   [lookahead notin {{, function, class, let [}] Expression[In, ?Yield] ;
-
   int pos = peek_position();
 
   switch (peek()) {
@@ -5617,7 +5630,9 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
 
   // Parsed expression statement, followed by semicolon.
   ExpectSemicolon();
-  if (expr->IsFailureExpression()) return impl()->NullStatement();
+  if (expr->IsFailureExpression()) {
+    return impl()->NullStatement();
+  }
   return factory()->NewExpressionStatement(expr, pos);
 }
 
@@ -6148,7 +6163,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     }
     DCHECK(IsLexicalVariableMode(for_info.parsing_result.descriptor.mode));
     for_info.position = position();
-
+    printf("Location 2\n");
     if (CheckInOrOf(&for_info.mode)) {
       scope()->set_is_hidden();
       if (starts_with_using && for_info.mode == ForEachStatement::ENUMERATE) {
@@ -6158,7 +6173,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
       return ParseForEachStatementWithDeclarations(
           stmt_pos, &for_info, labels, own_labels, inner_block_scope);
     }
-
+    printf("Location 5\n");
     Expect(Token::SEMICOLON);
 
     // Parse the remaining code in the inner block scope since the declaration
@@ -6186,10 +6201,17 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
                               &for_info.bound_names);
     DCHECK_EQ(for_info.parsing_result.descriptor.mode, VariableMode::kVar);
     for_info.position = scanner()->location().beg_pos;
-
+    printf("Location 6");
     if (CheckInOrOf(&for_info.mode)) {
+      printf("Location 7");
+      // if(!starts_with_using || (starts_with_using && for_info.mode ==
+      // ForEachStatement::ITERATE))
+      //{
+      printf("Location 8");
       return ParseForEachStatementWithDeclarations(stmt_pos, &for_info, labels,
                                                    own_labels, scope());
+      //}
+      // printf("Location 9");
     }
 
     init = impl()->BuildInitializationBlock(&for_info.parsing_result);
