@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb5c5c3_97f6202e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-18T16:08:46Z",
+      "side": 1,
+      "message": "Unfortunately inside AddNewNode I don\u0027t know anymore if this is a equality comparison (well I could know, but I would need to specialcase for i32/f64Compare). That\u0027s why this one I do from the callers side...",
+      "parentUuid": "c960ae5b_3cafcbcd",
+      "range": {
+        "startLine": 2153,
+        "startChar": 2,
+        "endLine": 2164,
+        "endChar": 4
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85df97ee_d85fc144",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-18T15:19:55Z",
       "side": 1,
       "message": "Could you DCHECK that we only have 2 inputs or that the node\u0027s input count is 2 ?",
+      "range": {
+        "startLine": 937,
+        "startChar": 8,
+        "endLine": 937,
+        "endChar": 10
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375f6b7a_65c09414",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-18T16:08:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85df97ee_d85fc144",
       "range": {
         "startLine": 937,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ff4162_54cd7cae",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-18T16:08:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58fa186a_489e4701",
+      "range": {
+        "startLine": 939,
+        "startChar": 10,
+        "endLine": 945,
+        "endChar": 11
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "270deba2_d7c46a9c",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-01-18T15:19:55Z",
       "side": 1,
       "message": "I would have gone for a ZoneAbslFlatHashMap. Would be interesting to benchmark to see if you see a difference with the ZoneMap. (this could be done in a follow up though)",
+      "range": {
+        "startLine": 420,
+        "startChar": 2,
+        "endLine": 420,
+        "endChar": 9
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a598a6ae_47dd08c1",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-18T16:08:46Z",
+      "side": 1,
+      "message": "nice, I\u0027ll try that later. maybe also for other maps we have in maglev.",
+      "parentUuid": "270deba2_d7c46a9c",
       "range": {
         "startLine": 420,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b502fa72_21e32b4c",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-18T16:08:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acebb7c4_31677d34",
+      "range": {
+        "startLine": 874,
+        "startChar": 5,
+        "endLine": 874,
+        "endChar": 10
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b6fde25_db96cbda",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "763f9404_5257f05d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 5821,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-18T16:08:46Z",
+      "side": 1,
+      "message": "Right, added a comment. When I manage to do the refactoring for immediate arguments you suggested, then we can also equality compare them and thus be less conservative.",
+      "parentUuid": "8b6fde25_db96cbda",
+      "range": {
+        "startLine": 5821,
+        "startChar": 37,
+        "endLine": 5821,
+        "endChar": 55
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bda6e11_ae7acb9d",
@@ -169,6 +313,30 @@
       "writtenOn": "2024-01-18T15:19:55Z",
       "side": 1,
       "message": "same remark as above",
+      "range": {
+        "startLine": 5857,
+        "startChar": 36,
+        "endLine": 5857,
+        "endChar": 54
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebf2cae_a9163e03",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 5857,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-18T16:08:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bda6e11_ae7acb9d",
       "range": {
         "startLine": 5857,
         "startChar": 36,
