@@ -39,6 +39,30 @@
       },
       "revId": "73aebb056c527280b3fd66543b8e9711c9e20698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f685e09a_5ceed95b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-18T14:17:44Z",
+      "side": 1,
+      "message": "Renamed all modes.",
+      "parentUuid": "56ee695f_0562483b",
+      "range": {
+        "startLine": 2339,
+        "startChar": 2,
+        "endLine": 2339,
+        "endChar": 27
+      },
+      "revId": "73aebb056c527280b3fd66543b8e9711c9e20698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
