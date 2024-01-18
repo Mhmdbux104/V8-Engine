@@ -257,6 +257,30 @@
       },
       "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89998239_35ceb000",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T15:19:55Z",
+      "side": 1,
+      "message": "Yea, sounds good as a follow up :)",
+      "parentUuid": "cc7c323e_7af58c64",
+      "range": {
+        "startLine": 2004,
+        "startChar": 11,
+        "endLine": 2004,
+        "endChar": 26
+      },
+      "revId": "e912e5e9244282be42f73d9521190176bd6fa744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

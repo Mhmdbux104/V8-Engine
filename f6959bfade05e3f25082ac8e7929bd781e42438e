@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae59c12_23b86a0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T15:19:55Z",
+      "side": 1,
+      "message": "Looks good overall, just some small comments :)",
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c960ae5b_3cafcbcd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T15:19:55Z",
+      "side": 1,
+      "message": "I think that this is outdated, now that you\u0027re sorting inputs in AddNewNode.",
+      "range": {
+        "startLine": 2153,
+        "startChar": 2,
+        "endLine": 2164,
+        "endChar": 4
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85df97ee_d85fc144",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T15:19:55Z",
+      "side": 1,
+      "message": "Could you DCHECK that we only have 2 inputs or that the node\u0027s input count is 2 ?",
+      "range": {
+        "startLine": 937,
+        "startChar": 8,
+        "endLine": 937,
+        "endChar": 10
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fa186a_489e4701",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T15:19:55Z",
+      "side": 1,
+      "message": "What about\n```\nif (a \u003e b) std::swap(a, b);\nreturn AddNewNodeOrGetEquivalent\u003cNodeT\u003e(\n    {a, b}, std::forward\u003cArgs\u003e(args)...);\n```",
+      "range": {
+        "startLine": 939,
+        "startChar": 10,
+        "endLine": 945,
+        "endChar": 11
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "270deba2_d7c46a9c",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T15:19:55Z",
+      "side": 1,
+      "message": "I would have gone for a ZoneAbslFlatHashMap. Would be interesting to benchmark to see if you see a difference with the ZoneMap. (this could be done in a follow up though)",
+      "range": {
+        "startLine": 420,
+        "startChar": 2,
+        "endLine": 420,
+        "endChar": 9
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acebb7c4_31677d34",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T15:19:55Z",
+      "side": 1,
+      "message": "unique",
+      "range": {
+        "startLine": 874,
+        "startChar": 5,
+        "endLine": 874,
+        "endChar": 10
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6fde25_db96cbda",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 5821,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T15:19:55Z",
+      "side": 1,
+      "message": "This looks sub-optimal, since 2 loads in different places could have different access_info ZoneVector but with identical content no?\n(if that\u0027s the case but you\u0027d like to improve in a follow up, feel free to add a TODO)",
+      "range": {
+        "startLine": 5821,
+        "startChar": 37,
+        "endLine": 5821,
+        "endChar": 55
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bda6e11_ae7acb9d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 5857,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T15:19:55Z",
+      "side": 1,
+      "message": "same remark as above",
+      "range": {
+        "startLine": 5857,
+        "startChar": 36,
+        "endLine": 5857,
+        "endChar": 54
+      },
+      "revId": "f6959bfade05e3f25082ac8e7929bd781e42438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
