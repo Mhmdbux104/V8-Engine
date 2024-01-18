@@ -51,6 +51,57 @@
       "parentUuid": "56fe8cdf_b491d3aa",
       "revId": "5c5521e3a656f91dd831696b272b97409405ccc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07296fd2_ec720c29",
+        "filename": "src/api/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-01-18T19:15:17Z",
+      "side": 1,
+      "message": "FWIW, we already [produce internalized strings for property names on the bindings side](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/bindings/v8_per_isolate_data.cc;drc\u003d3cc22c22d7637bc5604e8fef3b0882b51a762901;l\u003d336), so could as well supply this as an internalized String (or Name).",
+      "revId": "5c5521e3a656f91dd831696b272b97409405ccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67d2730_23260eb9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-01-18T19:15:17Z",
+      "side": 1,
+      "message": "So this always returns a non-empty handle, right? Perhaps declare it as such?",
+      "revId": "5c5521e3a656f91dd831696b272b97409405ccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306ef217_699aed97",
+        "filename": "src/api/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-01-18T19:15:17Z",
+      "side": 1,
+      "message": "I think we should be able to `CHECK_EQ(property_values.size(),  property_names_len)`",
+      "revId": "5c5521e3a656f91dd831696b272b97409405ccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
