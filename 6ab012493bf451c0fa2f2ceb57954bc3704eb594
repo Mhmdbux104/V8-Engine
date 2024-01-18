@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884c231c_c8d944b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-18T14:24:46Z",
+      "side": 1,
+      "message": "@dlehmann@chromium.org: PTAL.\n\nOne great way to corrupt your stack:\n```\nZoneVector\u003cstd::pair\u003cint, BitVector\u003e\u003e x;\nx.emplace_back(1, BitVector(32, some_zone));\n```\nIt took me quite some time to figure out what\u0027s going on... 😞",
+      "revId": "6ab012493bf451c0fa2f2ceb57954bc3704eb594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f995b083_7141f8da",
+        "filename": "src/utils/bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-18T14:24:46Z",
+      "side": 1,
+      "message": "Strictly speaking this (or the same below in the `operator\u003d`) isn\u0027t needed for UB. I still think it makes sense to prevent having the moved out object potentially pointing to the same zone memory as the newly created object.",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 31
+      },
+      "revId": "6ab012493bf451c0fa2f2ceb57954bc3704eb594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde0079a_600be817",
+        "filename": "test/unittests/utils/bit-vector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-18T14:24:46Z",
+      "side": 1,
+      "message": "I don\u0027t want to make assumptions about the state of the moved out object, that\u0027s why we need to move assign here from a new object.\n(Same for the test cases below.)",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 28
+      },
+      "revId": "6ab012493bf451c0fa2f2ceb57954bc3704eb594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
