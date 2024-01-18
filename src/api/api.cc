@@ -3803,7 +3803,7 @@ TYPED_ARRAYS(VALUE_IS_TYPED_ARRAY)
 
 bool Value::IsDataView() const {
   auto obj = *Utils::OpenDirectHandle(this);
-  return IsJSDataView(obj) || IsJSRabGsabDataView(obj);
+  return i::IsAnyDataView(obj);
 }
 
 bool Value::IsSharedArrayBuffer() const {
@@ -4329,8 +4329,8 @@ TYPED_ARRAYS(CHECK_TYPED_ARRAY_CAST)
 
 void v8::DataView::CheckCast(Value* that) {
   auto obj = *Utils::OpenDirectHandle(that);
-  Utils::ApiCheck(i::IsJSDataView(obj) || IsJSRabGsabDataView(obj),
-                  "v8::DataView::Cast()", "Value is not a DataView");
+  Utils::ApiCheck(i::IsAnyDataView(obj), "v8::DataView::Cast()",
+                  "Value is not a DataView");
 }
 
 void v8::SharedArrayBuffer::CheckCast(Value* that) {

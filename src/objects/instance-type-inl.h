@@ -354,6 +354,14 @@ V8_INLINE bool IsAbstractCode(Tagged<Map> map_object) {
   return IsAbstractCode(map_object->instance_type());
 }
 
+V8_INLINE constexpr bool IsAnyDataView(InstanceType instance_type) {
+  return IsJSDataView(instance_type) || IsJSRabGsabDataView(instance_type);
+}
+
+V8_INLINE bool IsAnyDataView(Tagged<Map> map_object) {
+  return IsAnyDataView(map_object->instance_type());
+}
+
 V8_INLINE constexpr bool IsFreeSpaceOrFiller(InstanceType instance_type) {
   return instance_type == FREE_SPACE_TYPE || instance_type == FILLER_TYPE;
 }
