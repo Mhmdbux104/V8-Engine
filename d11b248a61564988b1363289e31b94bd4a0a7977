@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "815bb5c2_7c715549",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-18T14:18:57Z",
+      "side": 1,
+      "message": "nit: the bug number is incorrect (one extra `7`).\nMaybe that\u0027s also the reason why it\u0027s linked to buganizer instead of crbug?",
+      "range": {
+        "startLine": 17,
+        "startChar": 14,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "d11b248a61564988b1363289e31b94bd4a0a7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "67074b87_1d3f7b27",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-01-18T14:02:23Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "d11b248a61564988b1363289e31b94bd4a0a7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03672548_deb9b834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-18T14:18:57Z",
+      "side": 1,
+      "message": "Thanks for the fix!",
       "revId": "d11b248a61564988b1363289e31b94bd4a0a7977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
