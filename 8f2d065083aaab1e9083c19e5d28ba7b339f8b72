@@ -41,6 +41,66 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea0382e_22c160fb",
+        "filename": "src/builtins/builtins-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-18T09:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6778eed_d7344418",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 56
+      },
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa08d12_080b18fd",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-18T09:28:16Z",
+      "side": 1,
+      "message": "Yeah I was trying to figure out where this check came from, and it was from a rebase of an unrelated change with no obvious origin (https://chromium-review.googlesource.com/c/v8/v8/+/931701/6..7).",
+      "parentUuid": "4b557585_6f7375d9",
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f34589_31dc3646",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-18T09:28:16Z",
+      "side": 1,
+      "message": "This code is expecting to create transitions, but not necessarily handle them. I couldn\u0027t get this to crash in tests, so maybe it\u0027s just fine?",
+      "parentUuid": "d69ee6d4_f3db85e1",
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f22b0c14_4a897837",
@@ -54,6 +114,24 @@
       "writtenOn": "2024-01-17T15:55:16Z",
       "side": 1,
       "message": "Please add a full stop at the end of the comment.",
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe1ef4a_c5dcf9a6",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-18T09:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f22b0c14_4a897837",
       "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da87ed1_39badfd8",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-18T09:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "155d8093_06aa5b33",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 26
+      },
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4aedea_e8874b2d",
@@ -94,6 +196,24 @@
       "writtenOn": "2024-01-17T15:55:16Z",
       "side": 1,
       "message": "Please consider mentioning that some interceptor callbacks might have side effects and thus might invalidate the lookup iterator state.",
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56e71a2_fbcf671e",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-18T09:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a4aedea_e8874b2d",
       "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b5f6e6_4bb278ee",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-18T09:28:16Z",
+      "side": 1,
+      "message": "Good catch! I wonder if we should distinguish these...",
+      "parentUuid": "02b42137_405a164f",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf8daf1_8c38a31e",
@@ -134,6 +278,24 @@
       "writtenOn": "2024-01-17T15:55:16Z",
       "side": 1,
       "message": "full stop!",
+      "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b800caf_5ee13f3b",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-18T09:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbf8daf1_8c38a31e",
       "revId": "8f2d065083aaab1e9083c19e5d28ba7b339f8b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
