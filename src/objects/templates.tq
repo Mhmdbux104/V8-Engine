@@ -78,3 +78,7 @@ extern class ObjectTemplateInfo extends TemplateInfo {
   constructor: FunctionTemplateInfo|Undefined;
   data: SmiTagged<ObjectTemplateInfoFlags>;
 }
+
+extern class DictionaryTemplateInfo extends Struct {
+  property_names: FixedArray;
+}
