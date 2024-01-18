@@ -22,7 +22,8 @@ TEST_F(SimplifiedLoweringReducerTest, SafeIntegerAdd) {
     OpIndex frame_state = Asm.BuildFrameState();
     V<Object> result = __ SpeculativeNumberBinop(
         Asm.GetParameter(0), __ NumberConstant(2), frame_state,
-        SpeculativeNumberBinopOp::Kind::kSafeIntegerAdd);
+        SpeculativeNumberBinopOp::Kind::kAdd,
+        SpeculativeNumberBinopOp::FeedbackKind::kSafeInteger);
     Asm.Capture(result, "SpeculativeNumberBinop");
     __ Return(result);
   });

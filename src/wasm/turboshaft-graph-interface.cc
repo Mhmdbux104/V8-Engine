@@ -6910,7 +6910,9 @@ V8_EXPORT_PRIVATE bool BuildTSGraph(
     AssumptionsJournal* assumptions,
     ZoneVector<WasmInliningPosition>* inlining_positions, int func_index) {
   Zone zone(allocator, ZONE_NAME);
-  Assembler assembler(graph, graph, &zone);
+  // FIXME: Need a zone mit longer lifetime.
+  Zone* shared_zone = &zone;
+  Assembler assembler(graph, graph, shared_zone, &zone);
   WasmFullDecoder<Decoder::FullValidationTag, TurboshaftGraphBuildingInterface>
       decoder(&zone, module, enabled, detected, func_body, &zone, assembler,
               assumptions, inlining_positions, func_index, wire_bytes);

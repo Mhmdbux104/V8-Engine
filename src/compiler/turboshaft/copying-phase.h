@@ -1107,7 +1107,12 @@ class GraphVisitor : public Next {
       const SpeculativeNumberBinopOp& op) {
     return Asm().ReduceSpeculativeNumberBinop(
         MapToNewGraph(op.left()), MapToNewGraph(op.right()),
-        MapToNewGraph(op.frame_state()), op.kind);
+        MapToNewGraph(op.frame_state()), op.kind, op.feedback_kind);
+  }
+  OpIndex AssembleOutputGraphJSComparison(const JSComparisonOp& op) {
+    return Asm().ReduceJSComparison(MapToNewGraph(op.left()),
+                                    MapToNewGraph(op.right()), op.kind,
+                                    op.object_kind);
   }
   OpIndex AssembleOutputGraphWord32PairBinop(const Word32PairBinopOp& op) {
     return Asm().ReduceWord32PairBinop(
@@ -1391,10 +1396,11 @@ class TSAssembler;
 template <template <class> class... Reducers>
 class CopyingPhaseImpl {
  public:
-  static void Run(Graph& input_graph, Zone* phase_zone,
+  static void Run(Graph& input_graph, Zone* shared_zone, Zone* phase_zone,
                   bool trace_reductions = false) {
     TSAssembler<GraphVisitor, Reducers...> phase(
-        input_graph, input_graph.GetOrCreateCompanion(), phase_zone);
+        input_graph, input_graph.GetOrCreateCompanion(), shared_zone,
+        phase_zone);
 #ifdef DEBUG
     if (trace_reductions) {
       phase.template VisitGraph<true>();
@@ -1413,8 +1419,10 @@ class CopyingPhase {
   static void Run(Zone* phase_zone) {
     PipelineData& data = PipelineData::Get();
     Graph& input_graph = data.graph();
+    Zone* shared_zone = data.shared_zone();
     CopyingPhaseImpl<Reducers...>::Run(
-        input_graph, phase_zone, data.info()->turboshaft_trace_reduction());
+        input_graph, shared_zone, phase_zone,
+        data.info()->turboshaft_trace_reduction());
   }
 };
 

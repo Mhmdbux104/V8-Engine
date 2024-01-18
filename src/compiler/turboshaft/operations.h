@@ -268,7 +268,9 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
 
 // These are operations used in the frontend and are mostly tied to JS
 // semantics.
-#define TURBOSHAFT_JS_OPERATION_LIST(V) V(SpeculativeNumberBinop)
+#define TURBOSHAFT_JS_OPERATION_LIST(V) \
+  V(SpeculativeNumberBinop)             \
+  V(JSComparison)
 
 // These are operations that are not Machine operations and need to be lowered
 // before Instruction Selection, but they are not lowered during the
@@ -4552,7 +4554,7 @@ struct LoadFieldByIndexOp : FixedArityOperationT<2, LoadFieldByIndexOp> {
 
 struct DebugBreakOp : FixedArityOperationT<0, DebugBreakOp> {
   // Prevent any reordering.
-  static constexpr OpEffects effects = OpEffects().CanCallAnything();
+  static constexpr OpEffects effects = OpEffects().CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   base::Vector<const MaybeRegisterRepresentation> inputs_rep(
@@ -5878,10 +5880,17 @@ struct CommentOp : FixedArityOperationT<0, CommentOp> {
 struct SpeculativeNumberBinopOp
     : FixedArityOperationT<3, SpeculativeNumberBinopOp> {
   enum class Kind : uint8_t {
-    kSafeIntegerAdd,
+    kAdd,
+    kBitwiseOr,
+  };
+  enum class FeedbackKind : uint8_t {
+    kSafeInteger,
+    kNumber,
+    kAny,
   };
 
   Kind kind;
+  FeedbackKind feedback_kind;
 
   static constexpr OpEffects effects = OpEffects().CanDeopt().CanAllocate();
 
@@ -5890,8 +5899,10 @@ struct SpeculativeNumberBinopOp
   OpIndex frame_state() const { return Base::input(2); }
 
   SpeculativeNumberBinopOp(OpIndex left, OpIndex right, OpIndex frame_state,
-                           Kind kind)
-      : Base(left, right, frame_state), kind(kind) {}
+                           Kind kind, FeedbackKind feedback_kind)
+      : Base(left, right, frame_state),
+        kind(kind),
+        feedback_kind(feedback_kind) {}
 
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
@@ -5899,17 +5910,59 @@ struct SpeculativeNumberBinopOp
 
   base::Vector<const MaybeRegisterRepresentation> inputs_rep(
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
-    return MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::Tagged()>();
   }
 
   void Validate(const Graph& graph) const {
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
-  auto options() const { return std::tuple{kind}; }
+  auto options() const { return std::tuple{kind, feedback_kind}; }
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
                                            SpeculativeNumberBinopOp::Kind kind);
+V8_EXPORT_PRIVATE std::ostream& operator<<(
+    std::ostream& os, SpeculativeNumberBinopOp::FeedbackKind feedback_kind);
+
+struct JSComparisonOp : FixedArityOperationT<2, JSComparisonOp> {
+  enum class Kind {
+    kLessThan,
+  };
+  enum class ObjectKind {
+    kNumber,
+  };
+
+  Kind kind;
+  ObjectKind object_kind;
+
+  // TODO(nicohartmann@): Refine this.
+  static constexpr OpEffects effects = OpEffects().CanCallAnything();
+
+  OpIndex left() const { return Base::input(0); }
+  OpIndex right() const { return Base::input(1); }
+
+  JSComparisonOp(OpIndex left, OpIndex right, Kind kind, ObjectKind object_kind)
+      : Base(left, right), kind(kind), object_kind(object_kind) {}
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{kind, object_kind}; }
+};
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
+                                           JSComparisonOp::Kind kind);
+V8_EXPORT_PRIVATE std::ostream& operator<<(
+    std::ostream& os, JSComparisonOp::ObjectKind object_kind);
 
 #if V8_ENABLE_WEBASSEMBLY
 

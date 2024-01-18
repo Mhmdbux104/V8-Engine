@@ -56,7 +56,7 @@ class TestInstance {
   template <template <typename> typename... Reducers>
   void Run(bool trace_reductions = false) {
     TSAssembler<GraphVisitor, Reducers...> phase(
-        graph(), graph().GetOrCreateCompanion(), zone_);
+        graph(), graph().GetOrCreateCompanion(), zone_, zone_);
 #ifdef DEBUG
     if (trace_reductions) {
       phase.template VisitGraph<true>();
@@ -142,7 +142,7 @@ class TestInstance {
 
  private:
   TestInstance(std::unique_ptr<Graph> graph, Isolate* isolate, Zone* zone)
-      : assembler_(*graph, *graph, zone),
+      : assembler_(*graph, *graph, zone, zone),
         graph_(std::move(graph)),
         isolate_(isolate),
         zone_(zone) {}
@@ -166,9 +166,9 @@ class ReducerTest : public TestWithNativeContextAndZone {
 
   void SetUp() override {
     pipeline_data_.emplace(TurboshaftPipelineKind::kJS, info_, schedule_,
-                           graph_zone_, broker_, isolate_, source_positions_,
-                           node_origins_, sequence_, frame_, assembler_options_,
-                           &max_unoptimized_frame_height_,
+                           graph_zone_, this->zone(), broker_, isolate_,
+                           source_positions_, node_origins_, sequence_, frame_,
+                           assembler_options_, &max_unoptimized_frame_height_,
                            &max_pushed_argument_count_, instruction_zone_);
   }
   void TearDown() override { pipeline_data_.reset(); }

@@ -1338,8 +1338,37 @@ std::ostream& operator<<(std::ostream& os, FindOrderedHashEntryOp::Kind kind) {
 std::ostream& operator<<(std::ostream& os,
                          SpeculativeNumberBinopOp::Kind kind) {
   switch (kind) {
-    case SpeculativeNumberBinopOp::Kind::kSafeIntegerAdd:
-      return os << "SafeIntegerAdd";
+    case SpeculativeNumberBinopOp::Kind::kAdd:
+      return os << "Add";
+    case SpeculativeNumberBinopOp::Kind::kBitwiseOr:
+      return os << "BitwiseOr";
+  }
+}
+
+std::ostream& operator<<(std::ostream& os,
+                         SpeculativeNumberBinopOp::FeedbackKind feedback_kind) {
+  switch (feedback_kind) {
+    case SpeculativeNumberBinopOp::FeedbackKind::kSafeInteger:
+      return os << "SafeInteger";
+    case SpeculativeNumberBinopOp::FeedbackKind::kNumber:
+      return os << "Number";
+    case SpeculativeNumberBinopOp::FeedbackKind::kAny:
+      return os << "Any";
+  }
+}
+
+std::ostream& operator<<(std::ostream& os, JSComparisonOp::Kind kind) {
+  switch (kind) {
+    case JSComparisonOp::Kind::kLessThan:
+      return os << "LessThan";
+  }
+}
+
+std::ostream& operator<<(std::ostream& os,
+                         JSComparisonOp::ObjectKind object_kind) {
+  switch (object_kind) {
+    case JSComparisonOp::ObjectKind::kNumber:
+      return os << "Number";
   }
 }
 

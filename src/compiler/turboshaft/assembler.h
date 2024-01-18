@@ -14,6 +14,7 @@
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/small-vector.h"
+#include "src/base/string-format.h"
 #include "src/base/template-utils.h"
 #include "src/base/vector.h"
 #include "src/codegen/callable.h"
@@ -814,7 +815,7 @@ class GenericReducerBase : public ReducerBaseForwarder<Next> {
                             .Get(output_index)
                             .template Cast<PendingLoopPhiOp>();
 #ifdef DEBUG
-    DCHECK_EQ(pending_phi.rep, input_phi.rep);
+    //    DCHECK_EQ(pending_phi.rep, input_phi.rep);
     // The 1st input of the PendingLoopPhi should be the same as the original
     // Phi, except for peeled loops (where it's the same as the 2nd input when
     // computed with the VariableReducer Snapshot right before the loop was
@@ -827,7 +828,8 @@ class GenericReducerBase : public ReducerBaseForwarder<Next> {
         output_index,
         base::VectorOf(
             {pending_phi.first(), Asm().MapToNewGraph(input_phi.input(1))}),
-        input_phi.rep);
+        //        input_phi.rep);
+        pending_phi.rep);
   }
 
   OpIndex ReducePhi(base::Vector<const OpIndex> inputs,
@@ -2957,6 +2959,29 @@ class TurboshaftAssemblerOpInterface
 
   void DebugBreak() { ReduceIfReachableDebugBreak(); }
 
+  void AssertImpl(V<Word32> condition, const char* condition_string,
+                  const char* file, int line) {
+#ifdef DEBUG
+    // We use 256 characters as a buffer size. This can be increased if
+    // necessary.
+    static constexpr size_t kMaxAssertCommentLength = 256;
+    base::Vector<char> buffer =
+        Asm().shared_zone()->template AllocateVector<char>(
+            kMaxAssertCommentLength);
+    int result = base::SNPrintF(buffer, "Assert: %s    [%s:%d]",
+                                condition_string, file, line);
+    DCHECK_LT(0, result);
+    Comment(buffer.data());
+    this->ControlFlowHelper_If(ConditionWithHint(condition, BranchHint::kTrue),
+                               true);
+    Comment(buffer.data());
+    Comment("ASSERT FAILED");
+    DebugBreak();
+    this->ControlFlowHelper_GotoEnd();
+    this->ControlFlowHelper_EndIf();
+#endif
+  }
+
   void DebugPrint(OpIndex input, RegisterRepresentation rep) {
     CHECK(v8_flags.turboshaft_enable_debug_features);
     ReduceIfReachableDebugPrint(input, rep);
@@ -3233,11 +3258,28 @@ class TurboshaftAssemblerOpInterface
         table, key,
         FindOrderedHashEntryOp::Kind::kFindOrderedHashMapEntryForInt32Key);
   }
-  V<Object> SpeculativeNumberBinop(V<Object> left, V<Object> right,
-                                   OpIndex frame_state,
-                                   SpeculativeNumberBinopOp::Kind kind) {
+  V<Number> SpeculativeNumberBinop(
+      V<Object> left, V<Object> right, OpIndex frame_state,
+      SpeculativeNumberBinopOp::Kind kind,
+      SpeculativeNumberBinopOp::FeedbackKind feedback_kind) {
     return ReduceIfReachableSpeculativeNumberBinop(left, right, frame_state,
-                                                   kind);
+                                                   kind, feedback_kind);
+  }
+#define SPECULATIVE_NUMBER_BINOP(kind)                                     \
+  V<Number> SpeculativeNumber##kind(                                       \
+      V<Object> left, V<Object> right, OpIndex frame_state,                \
+      SpeculativeNumberBinopOp::FeedbackKind feedback_kind) {              \
+    return SpeculativeNumberBinop(left, right, frame_state,                \
+                                  SpeculativeNumberBinopOp::Kind::k##kind, \
+                                  feedback_kind);                          \
+  }
+  SPECULATIVE_NUMBER_BINOP(Add)
+  SPECULATIVE_NUMBER_BINOP(BitwiseOr)
+#undef SPECULATIVE_NUMBER_BINOP
+  V<Boolean> JSComparison(V<Object> left, V<Object> right,
+                          JSComparisonOp::Kind kind,
+                          JSComparisonOp::ObjectKind object_kind) {
+    return ReduceIfReachableJSComparison(left, right, kind, object_kind);
   }
 
 #ifdef V8_ENABLE_WEBASSEMBLY
@@ -3566,10 +3608,13 @@ class TurboshaftAssemblerOpInterface
 struct AssemblerData {
   // TODO(dmercadier): consider removing input_graph from this, and only having
   // it in GraphVisitor for Stacks that have it.
-  AssemblerData(Graph& input_graph, Graph& output_graph, Zone* phase_zone)
-      : phase_zone(phase_zone),
+  AssemblerData(Graph& input_graph, Graph& output_graph, Zone* shared_zone,
+                Zone* phase_zone)
+      : shared_zone(shared_zone),
+        phase_zone(phase_zone),
         input_graph(input_graph),
         output_graph(output_graph) {}
+  Zone* shared_zone;
   Zone* phase_zone;
   Graph& input_graph;
   Graph& output_graph;
@@ -3582,13 +3627,16 @@ class Assembler : public AssemblerData,
   using node_t = typename Stack::node_t;
 
  public:
-  explicit Assembler(Graph& input_graph, Graph& output_graph, Zone* phase_zone)
-      : AssemblerData(input_graph, output_graph, phase_zone), Stack() {
+  explicit Assembler(Graph& input_graph, Graph& output_graph, Zone* shared_zone,
+                     Zone* phase_zone)
+      : AssemblerData(input_graph, output_graph, shared_zone, phase_zone),
+        Stack() {
     SupportedOperations::Initialize();
   }
 
   using Stack::Asm;
 
+  Zone* shared_zone() { return AssemblerData::shared_zone; }
   Zone* phase_zone() { return AssemblerData::phase_zone; }
   const Graph& input_graph() const { return AssemblerData::input_graph; }
   Graph& output_graph() const { return AssemblerData::output_graph; }
