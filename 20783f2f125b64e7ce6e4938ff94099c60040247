@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9f8ef9_d13bbcf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-18T14:29:52Z",
+      "side": 1,
+      "message": "Thanks for sending this around!\n\nSwitching reviewers as leszeks@ delegated this to me. Sorry for the delay, I\u0027ll try to do the rest of the review in a timely manner.\n\nI didn\u0027t yet look at all of the code (esp. the parser parts), but here\u0027s my initial round of comments. Esp. see the question about whether we need special treatment for the first condition or not.",
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0750629f_4ba54acd",
+        "filename": "src/ast/ast-source-ranges.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-18T14:29:52Z",
+      "side": 1,
+      "message": "Here and elsewhere: you could use DCHECK_LT and DCHECK_EQ. Those give nicer error messages when they fail.",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 12
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "def3a239_05325a4d",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-18T14:29:52Z",
+      "side": 1,
+      "message": "This class could use a comment with an illustrative JS source code example. I guess you\u0027re only handling the cases where the \"then\" clause is simple and the \"else\" part is another conditional, right?\n\nE.g.,\nExpression: v1 \u003d\u003d 1 ? \"a\" : v2 \u003d\u003d 2 ? \"b\" : \"c\"\nfirst_condition: v1 \u003d\u003d 1\nfirst_then_expression: \"a\"\nsubsequent_condition[0]: v2 \u003d\u003d 2\nsubsequent_then_expression[0]: \"b\"\nelse_expression: \"c\"\n\n-\u003e But also see the comment about do we need to treat the first condition separately, can\u0027t all conditions be treated the same? So we\u0027d have a bunch of conditions, a bunch of then expressions, and one ultimate else expression.",
+      "range": {
+        "startLine": 2041,
+        "startChar": 6,
+        "endLine": 2041,
+        "endChar": 22
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565bbcdb_95d30770",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-18T14:29:52Z",
+      "side": 1,
+      "message": "Maybe clearer to make this CONDITIONAL_CHAIN so that it doesn\u0027t get confused to the \"Conditional\" AST node in the printout.",
+      "range": {
+        "startLine": 1189,
+        "startChar": 30,
+        "endLine": 1189,
+        "endChar": 41
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e649203_aa125cb3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3336,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-18T14:29:52Z",
+      "side": 1,
+      "message": "If we hit a condition which is true for sure, don\u0027t we want to skip generating code for the rest of the expression? (Or am I somehow misreading this code?)",
+      "range": {
+        "startLine": 3336,
+        "startChar": 8,
+        "endLine": 3336,
+        "endChar": 31
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798f99ab_3e5cfac7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-18T14:29:52Z",
+      "side": 1,
+      "message": "Maybe the structure of the code would be clearer if you structured it like this:\n\nif (is surely true) {\n  ...\n  break;\n} else if (is surely false) {\n  ...\n} else {\n  ...\n}",
+      "range": {
+        "startLine": 3339,
+        "startChar": 5,
+        "endLine": 3339,
+        "endChar": 7
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847c3416_e457cbe6",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-18T14:29:52Z",
+      "side": 1,
+      "message": "Style nit: Here and below: we can skip the \"!\u003d nullptr\"",
+      "range": {
+        "startLine": 236,
+        "startChar": 29,
+        "endLine": 236,
+        "endChar": 40
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5f2cdd_7e514258",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-18T14:29:52Z",
+      "side": 1,
+      "message": "I was wondering\n\n1) do you need the first_then_label and first_else_label separately, or could you just have one array of then labels and one array of else labels?\n\n2) would it be clearer if this class kept track of where we are iterating the labels? We\u0027re always accessing them in order, so why do we need to pass the index each time?",
+      "range": {
+        "startLine": 266,
+        "startChar": 24,
+        "endLine": 266,
+        "endChar": 58
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
