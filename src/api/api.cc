@@ -101,6 +101,7 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
+#include "src/objects/string.h"
 #include "src/objects/synthetic-module-inl.h"
 #include "src/objects/templates.h"
 #include "src/objects/value-serializer.h"
@@ -1957,6 +1958,70 @@ void ObjectTemplate::SetCodeLike() {
   i::Isolate* i_isolate = self->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   self->set_code_like(true);
+}
+
+Local<DictionaryTemplate> DictionaryTemplate::New(Isolate* isolate) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  API_RCS_SCOPE(i_isolate, DictionaryTemplate, New);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  i::Handle<i::Struct> struct_obj = i_isolate->factory()->NewStruct(
+      i::DICTIONARY_TEMPLATE_INFO_TYPE, i::AllocationType::kOld);
+  auto obj = i::Handle<i::DictionaryTemplateInfo>::cast(struct_obj);
+  {
+    i::DisallowGarbageCollection no_gc;
+    i::Tagged<i::DictionaryTemplateInfo> raw = *obj;
+    raw->set_property_names(i::ReadOnlyRoots(i_isolate).empty_fixed_array());
+  }
+  return Utils::ToLocal(obj);
+}
+
+void DictionaryTemplate::DeclareDataProperties(
+    MemorySpan<const std::string_view> names) {
+  auto self = Utils::OpenDirectHandle(this);
+
+  i::Isolate* i_isolate = self->GetIsolate();
+  auto* factory = i_isolate->factory();
+
+  // Once properties are set up they are immutable.
+  CHECK_EQ(*factory->empty_fixed_array(), self->property_names());
+
+  i::Handle<i::FixedArray> property_names = factory->NewFixedArray(
+      static_cast<int>(names.size()), i::AllocationType::kOld);
+  int index = 0;
+  for (const std::string_view& name : names) {
+    i::Handle<i::String> internalized_name =
+        i_isolate->factory()->InternalizeString(
+            base::Vector<const char>(name.data(), name.length()));
+    property_names->set(index, *internalized_name);
+    ++index;
+  }
+  self->set_property_names(*property_names);
+}
+
+MaybeLocal<Object> DictionaryTemplate::NewInstance(
+    Local<Context> context, MemorySpan<MaybeLocal<Value>> property_values) {
+  Isolate* isolate = context->GetIsolate();
+  auto object = v8::Object::New(isolate);
+
+  auto self = Utils::OpenDirectHandle(this);
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+
+  i::Handle<i::FixedArray> property_names =
+      handle(self->property_names(), i_isolate);
+  int property_names_len = property_names->length();
+  for (int i = 0;
+       i < static_cast<int>(property_values.size()) && i < property_names_len;
+       ++i) {
+    Local<Value> property_value;
+    if (!property_values[i].ToLocal(&property_value)) {
+      continue;
+    }
+    Local<String> property_name =
+        ToApiHandle<String>(handle(property_names->get(i), i_isolate));
+    object->DefineOwnProperty(context, property_name, property_value).Check();
+  }
+
+  return object;
 }
 
 // --- S c r i p t s ---
