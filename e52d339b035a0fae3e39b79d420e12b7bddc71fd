@@ -16,6 +16,184 @@
       "message": "PTAL, thanks",
       "revId": "e52d339b035a0fae3e39b79d420e12b7bddc71fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f832a7a_942aa557",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T13:37:37Z",
+      "side": 1,
+      "message": "LGTM % comments :)",
+      "revId": "e52d339b035a0fae3e39b79d420e12b7bddc71fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ec1248_6e4a35f4",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2974,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T13:37:37Z",
+      "side": 1,
+      "message": "This comment is repeated below. I think that it makes sense to only keep the second one.",
+      "range": {
+        "startLine": 2974,
+        "startChar": 4,
+        "endLine": 2974,
+        "endChar": 27
+      },
+      "revId": "e52d339b035a0fae3e39b79d420e12b7bddc71fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44847d4c_d68d320c",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T13:37:37Z",
+      "side": 1,
+      "message": "The macros should work in assembler.h I think.",
+      "range": {
+        "startLine": 2975,
+        "startChar": 4,
+        "endLine": 2975,
+        "endChar": 30
+      },
+      "revId": "e52d339b035a0fae3e39b79d420e12b7bddc71fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b2c71a_56d1d150",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T13:37:37Z",
+      "side": 1,
+      "message": "kFalse, no?",
+      "range": {
+        "startLine": 2975,
+        "startChar": 72,
+        "endLine": 2975,
+        "endChar": 77
+      },
+      "revId": "e52d339b035a0fae3e39b79d420e12b7bddc71fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a021d7ab_f348bf63",
+        "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T13:37:37Z",
+      "side": 1,
+      "message": "Should this be called ASSERT to be more unified with the other assembler macros?",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 14
+      },
+      "revId": "e52d339b035a0fae3e39b79d420e12b7bddc71fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0ef81a_3a4a0377",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T13:37:37Z",
+      "side": 1,
+      "message": "Could you add a comment saying something like \"The {shared_zone} outlives the whole pipeline\"?",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 161,
+        "endChar": 2
+      },
+      "revId": "e52d339b035a0fae3e39b79d420e12b7bddc71fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15961d2_804b9b58",
+        "filename": "src/compiler/turboshaft/value-numbering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T13:37:37Z",
+      "side": 1,
+      "message": "This could be `static constexpr`, no?",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 2
+      },
+      "revId": "e52d339b035a0fae3e39b79d420e12b7bddc71fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6622460_8671c0e4",
+        "filename": "src/compiler/turboshaft/value-numbering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-18T13:37:37Z",
+      "side": 1,
+      "message": "I think that you can add a `constexpr` here",
+      "range": {
+        "startLine": 143,
+        "startChar": 6,
+        "endLine": 143,
+        "endChar": 7
+      },
+      "revId": "e52d339b035a0fae3e39b79d420e12b7bddc71fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
