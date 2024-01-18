@@ -161,5 +161,95 @@ TEST_F(BitVectorTest, BigBitVectorIterator) {
   EXPECT_EQ(iter, end);
 }
 
+TEST_F(BitVectorTest, MoveConstructorInline) {
+  BitVector v(30, zone());
+  v.Add(12);
+  v.Add(29);
+  EXPECT_TRUE(v.Contains(12));
+  EXPECT_TRUE(v.Contains(29));
+  EXPECT_TRUE(!v.Contains(22));
+  EXPECT_TRUE(!v.Contains(28));
+  BitVector a(std::move(v));
+  EXPECT_TRUE(a.Contains(12));
+  EXPECT_TRUE(a.Contains(29));
+  EXPECT_TRUE(!a.Contains(22));
+  EXPECT_TRUE(!a.Contains(28));
+  v = BitVector(31, zone());
+  v.Add(22);
+  v.Add(28);
+  EXPECT_TRUE(a.Contains(12));
+  EXPECT_TRUE(a.Contains(29));
+  EXPECT_TRUE(!a.Contains(22));
+  EXPECT_TRUE(!a.Contains(28));
+}
+
+TEST_F(BitVectorTest, MoveAssignInline) {
+  BitVector v(30, zone());
+  v.Add(12);
+  v.Add(29);
+  EXPECT_TRUE(v.Contains(12));
+  EXPECT_TRUE(v.Contains(29));
+  EXPECT_TRUE(!v.Contains(22));
+  EXPECT_TRUE(!v.Contains(28));
+  BitVector a;
+  a = std::move(v);
+  EXPECT_TRUE(a.Contains(12));
+  EXPECT_TRUE(a.Contains(29));
+  EXPECT_TRUE(!a.Contains(22));
+  EXPECT_TRUE(!a.Contains(28));
+  v = BitVector(31, zone());
+  v.Add(22);
+  v.Add(28);
+  EXPECT_TRUE(a.Contains(12));
+  EXPECT_TRUE(a.Contains(29));
+  EXPECT_TRUE(!a.Contains(22));
+  EXPECT_TRUE(!a.Contains(28));
+}
+
+TEST_F(BitVectorTest, MoveConstructorLarge) {
+  BitVector v(200, zone());
+  v.Add(31);
+  v.Add(133);
+  EXPECT_TRUE(v.Contains(31));
+  EXPECT_TRUE(v.Contains(133));
+  EXPECT_TRUE(!v.Contains(22));
+  EXPECT_TRUE(!v.Contains(134));
+  BitVector a(std::move(v));
+  EXPECT_TRUE(a.Contains(31));
+  EXPECT_TRUE(a.Contains(133));
+  EXPECT_TRUE(!a.Contains(22));
+  EXPECT_TRUE(!a.Contains(134));
+  v = BitVector(205, zone());
+  v.Add(22);
+  v.Add(134);
+  EXPECT_TRUE(a.Contains(31));
+  EXPECT_TRUE(a.Contains(133));
+  EXPECT_TRUE(!a.Contains(22));
+  EXPECT_TRUE(!a.Contains(134));
+}
+
+TEST_F(BitVectorTest, MoveAssignLarge) {
+  BitVector v(200, zone());
+  v.Add(31);
+  v.Add(133);
+  EXPECT_TRUE(v.Contains(31));
+  EXPECT_TRUE(v.Contains(133));
+  EXPECT_TRUE(!v.Contains(22));
+  EXPECT_TRUE(!v.Contains(134));
+  BitVector a;
+  a = std::move(v);
+  EXPECT_TRUE(a.Contains(31));
+  EXPECT_TRUE(a.Contains(133));
+  EXPECT_TRUE(!a.Contains(22));
+  EXPECT_TRUE(!a.Contains(134));
+  v = BitVector(205, zone());
+  v.Add(22);
+  v.Add(134);
+  EXPECT_TRUE(a.Contains(31));
+  EXPECT_TRUE(a.Contains(133));
+  EXPECT_TRUE(!a.Contains(22));
+  EXPECT_TRUE(!a.Contains(134));
+}
+
 }  // namespace internal
 }  // namespace v8
