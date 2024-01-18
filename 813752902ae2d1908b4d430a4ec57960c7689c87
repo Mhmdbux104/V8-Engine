@@ -39,6 +39,30 @@
       },
       "revId": "813752902ae2d1908b4d430a4ec57960c7689c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885fa7cf_ffa7fb4d",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-01-18T10:29:55Z",
+      "side": 1,
+      "message": "I think you are right. But wouldn\u0027t that mean that the breakpoint machinery also generates wrong code when it recompiles the top-level SFI for eval scripts?",
+      "parentUuid": "77fa8341_b58832f6",
+      "range": {
+        "startLine": 274,
+        "startChar": 27,
+        "endLine": 274,
+        "endChar": 51
+      },
+      "revId": "813752902ae2d1908b4d430a4ec57960c7689c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
