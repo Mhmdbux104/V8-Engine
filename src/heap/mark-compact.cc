@@ -4790,36 +4790,39 @@ class RememberedSetUpdatingItem : public UpdatingItem {
   void UpdateUntypedOldToOldPointers() {
     if (chunk_->slot_set<OLD_TO_OLD, AccessMode::NON_ATOMIC>()) {
       const PtrComprCageBase cage_base = heap_->isolate();
-
-      // When updating pointer in an InstructionStream (in particular, the
-      // pointer to relocation info), we need to use a WriteProtectedSlot that
-      // ensures the code page is unlocked.
-      base::Optional<WritableJitPage> jit_page;
       if (chunk_->executable()) {
-        jit_page.emplace(chunk_->area_start(), chunk_->area_size());
-      }
-
-      RememberedSet<OLD_TO_OLD>::Iterate(
-          chunk_,
-          [&](MaybeObjectSlot slot) {
-            if (jit_page.has_value()) {
+        // When updating pointer in an InstructionStream (in particular, the
+        // pointer to relocation info), we need to use WriteProtectedSlots that
+        // ensure that the code page is unlocked.
+        WritableJitPage jit_page(chunk_->area_start(), chunk_->area_size());
+        RememberedSet<OLD_TO_OLD>::Iterate(
+            chunk_,
+            [&](MaybeObjectSlot slot) {
               WritableJitAllocation jit_allocation =
-                  jit_page->LookupAllocationContaining(slot.address());
+                  jit_page.LookupAllocationContaining(slot.address());
               UpdateSlot(cage_base, WriteProtectedSlot<ObjectSlot>(
                                         jit_allocation, slot.address()));
-            } else {
+              // Always keep slot since all slots are dropped at once after
+              // iteration.
+              return KEEP_SLOT;
+            },
+            SlotSet::KEEP_EMPTY_BUCKETS);
+      } else {
+        RememberedSet<OLD_TO_OLD>::Iterate(
+            chunk_,
+            [&](MaybeObjectSlot slot) {
               UpdateSlot(cage_base, slot);
-            }
-            // A string might have been promoted into the shared heap during
-            // GC.
-            if (record_old_to_shared_slots_) {
-              CheckSlotForOldToSharedUntyped(cage_base, chunk_, slot);
-            }
-            // Always keep slot since all slots are dropped at once after
-            // iteration.
-            return KEEP_SLOT;
-          },
-          SlotSet::KEEP_EMPTY_BUCKETS);
+              // A string might have been promoted into the shared heap during
+              // GC.
+              if (record_old_to_shared_slots_) {
+                CheckSlotForOldToSharedUntyped(cage_base, chunk_, slot);
+              }
+              // Always keep slot since all slots are dropped at once after
+              // iteration.
+              return KEEP_SLOT;
+            },
+            SlotSet::KEEP_EMPTY_BUCKETS);
+      }
       chunk_->ReleaseSlotSet(OLD_TO_OLD);
     }
   }
@@ -4860,36 +4863,41 @@ class RememberedSetUpdatingItem : public UpdatingItem {
     if (InsideSandbox(chunk_->address())) return;
 #endif
 
-    // When updating the InstructionStream -> Code pointer, we need to use a
-    // WriteProtectedSlot that ensures the code page is unlocked.
-    base::Optional<WritableJitPage> jit_page;
-    if (chunk_->executable()) {
-      jit_page.emplace(chunk_->area_start(), chunk_->area_size());
-    }
+    // TODO(saelo) we can probably drop all the cage_bases here once we no
+    // longer need to pass them into our slot implementations.
+    const PtrComprCageBase unused_cage_base(kNullAddress);
 
     if (chunk_->slot_set<TRUSTED_TO_TRUSTED, AccessMode::NON_ATOMIC>()) {
-      // TODO(saelo) we can probably drop all the cage_bases here once we no
-      // longer need to pass them into our slot implementations.
-      const PtrComprCageBase unused_cage_base(kNullAddress);
-      RememberedSet<TRUSTED_TO_TRUSTED>::Iterate(
-          chunk_,
-          [&](MaybeObjectSlot slot) {
-            if (jit_page.has_value()) {
+      if (chunk_->executable()) {
+        // When updating the InstructionStream -> Code pointer, we need to use
+        // WriteProtectedSlots that ensure that the code page is unlocked.
+        WritableJitPage jit_page(chunk_->area_start(), chunk_->area_size());
+
+        RememberedSet<TRUSTED_TO_TRUSTED>::Iterate(
+            chunk_,
+            [&](MaybeObjectSlot slot) {
               WritableJitAllocation jit_allocation =
-                  jit_page->LookupAllocationContaining(slot.address());
+                  jit_page.LookupAllocationContaining(slot.address());
               UpdateStrongSlot(unused_cage_base,
                                WriteProtectedSlot<ProtectedPointerSlot>(
                                    jit_allocation, slot.address()));
-
-            } else {
+              // Always keep slot since all slots are dropped at once after
+              // iteration.
+              return KEEP_SLOT;
+            },
+            SlotSet::FREE_EMPTY_BUCKETS);
+      } else {
+        RememberedSet<TRUSTED_TO_TRUSTED>::Iterate(
+            chunk_,
+            [&](MaybeObjectSlot slot) {
               UpdateStrongSlot(unused_cage_base,
                                ProtectedPointerSlot(slot.address()));
-            }
-            // Always keep slot since all slots are dropped at once after
-            // iteration.
-            return KEEP_SLOT;
-          },
-          SlotSet::FREE_EMPTY_BUCKETS);
+              // Always keep slot since all slots are dropped at once after
+              // iteration.
+              return KEEP_SLOT;
+            },
+            SlotSet::FREE_EMPTY_BUCKETS);
+      }
       chunk_->ReleaseSlotSet(TRUSTED_TO_TRUSTED);
     }
   }
