@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a274e133_233ca543",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2360,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-18T11:41:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this naming -- growing stores are also a kind of OOB handling. I think `STORE_IGNORE_OUT_OF_BOUNDS` is only for TypedArrays OOB stores, right? And it just drops the store?",
+      "range": {
+        "startLine": 2360,
+        "startChar": 12,
+        "endLine": 2360,
+        "endChar": 34
+      },
+      "revId": "023346cee899115a8824e133e9018285d1e370a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

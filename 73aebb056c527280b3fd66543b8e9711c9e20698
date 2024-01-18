@@ -16,6 +16,29 @@
       "message": "Just a small clean up, the current *_IGNORE_OOB makes my head hurts. PTAL!",
       "revId": "73aebb056c527280b3fd66543b8e9711c9e20698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ee695f_0562483b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-18T11:41:26Z",
+      "side": 1,
+      "message": "I would also accept renaming this to `LOAD_HANDLE_OUT_OF_BOUNDS`/`LOAD_ALLOW_OUT_OF_BOUNDS` or similar",
+      "range": {
+        "startLine": 2339,
+        "startChar": 2,
+        "endLine": 2339,
+        "endChar": 27
+      },
+      "revId": "73aebb056c527280b3fd66543b8e9711c9e20698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
