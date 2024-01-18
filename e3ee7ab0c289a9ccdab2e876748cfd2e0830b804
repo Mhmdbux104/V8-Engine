@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43bc436_0b48e4fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-18T13:53:28Z",
+      "side": 1,
+      "message": "I think this one is ready for a first round of review. It\u0027s probably the most invasive change of the whole chain. In any case I won\u0027t start landing these CLs before the 122 branch next week :)",
+      "revId": "e3ee7ab0c289a9ccdab2e876748cfd2e0830b804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
