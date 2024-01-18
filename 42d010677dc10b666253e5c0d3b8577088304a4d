@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "42d010677dc10b666253e5c0d3b8577088304a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b48a27ef_2868a956",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-18T11:20:15Z",
+      "side": 1,
+      "message": "some suggestions",
+      "revId": "42d010677dc10b666253e5c0d3b8577088304a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad60b8b5_b630bc51",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9512,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-18T11:20:15Z",
+      "side": 1,
+      "message": "IIUC this is only necessary for `kFindExisting` case. The C functions called in case of `kFindInsertionIndex` are guaranteed to return a valid entry.\n\nBWT, in order to avoid double-checking of the entry value and in order to avoid entry-vs-name_index confusion on the caller side it might be nicer to split `if_not_found` label into two cases: `if_not_found_no_insertion_index` (`*var_name_index` is not set) and optional `if_not_found_with_insertion_index` (which initializes the `*var_name_index`) for those callers who are interested in the insertion index value.",
+      "revId": "42d010677dc10b666253e5c0d3b8577088304a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e3221b_d24c3ce6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9744,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-18T11:20:15Z",
+      "side": 1,
+      "message": "I\u0027ve just realized that the `var_key_index` is the index of the \"key\" slot in the dictionary \"array\" while `InternalIndex::NotFound()` refers to the \"entry\" (which is the index of the \u003cname,value[,details]\u003e tuple). See the other comment about how we can avoid this confusion.",
+      "revId": "42d010677dc10b666253e5c0d3b8577088304a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
