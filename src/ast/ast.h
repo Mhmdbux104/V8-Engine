@@ -91,6 +91,7 @@ namespace internal {
   V(ClassLiteral)               \
   V(CompareOperation)           \
   V(CompoundAssignment)         \
+  V(ConditionalChain)           \
   V(Conditional)                \
   V(CountOperation)             \
   V(EmptyParentheses)           \
@@ -2037,6 +2038,88 @@ class Spread final : public Expression {
   Expression* expression_;
 };
 
+class ConditionalChain : public Expression {
+ public:
+  Expression* first_condition() const { return first_condition_; }
+  Expression* first_then_expression() const { return first_then_expression_; }
+  Expression* subsequent_condition(size_t index) const {
+    return subsequent_[index].condition;
+  }
+  Expression* subsequent_then_expression(size_t index) const {
+    return subsequent_[index].then_expression;
+  }
+  size_t subsequent_length() const { return subsequent_.size(); }
+  int subsequent_then_expression_position(size_t index) const {
+    return subsequent_[index].then_expression_position;
+  }
+  Expression* else_expression() const { return else_expression_; }
+
+  void AddSubsequent(Expression* cond, Expression* then, int pos) {
+    subsequent_.emplace_back(cond, then, pos);
+  }
+
+  void set_first_then_expression(Expression* s) { first_then_expression_ = s; }
+  void set_subsequent_then_expression(size_t index, Expression* s) {
+    subsequent_[index].then_expression = s;
+  }
+  void set_else_expression(Expression* s) { else_expression_ = s; }
+
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  ConditionalChain(Expression* first_condition,
+                   Expression* first_then_expression, Zone* zone,
+                   size_t initial_subsequent_size, int pos)
+      : Expression(pos, kConditionalChain),
+        first_condition_(first_condition),
+        first_then_expression_(first_then_expression),
+        subsequent_(zone),
+        else_expression_(nullptr) {
+    DCHECK_NOT_NULL(first_condition);
+    DCHECK_NOT_NULL(first_then_expression);
+    subsequent_.reserve(initial_subsequent_size);
+  }
+
+  // Conditional Chain Expression stores the first condition and then expression
+  // inline, and the subsequent condition and then expression are stored
+  // out-of-line, along with their then expression's position.
+  //
+  // So an conditional chain:
+  //
+  //    cond ? then : cond ? then : cond ? then : else
+  //
+  // is stored as:
+  //
+  //    (cond, then) [(cond, then), (cond, then), ...] else
+  //    '-.---.---' '-----------.-----------.-------' '---'
+  //    first       subsequent entry vector           else
+  //
+  // Example:
+  //
+  //    Expression: v1 == 1 ? "a" : v2 == 2 ? "b" : "c"
+  //
+  // first_condition_: v1 == 1
+  // first_then_expression_: "a"
+  // subsequent_: [(v2 == 2, "b", 14)]
+  // else_expression_: "c"
+
+  Expression* first_condition_;
+  Expression* first_then_expression_;
+
+  struct ConditionalChainEntry {
+    Expression* condition;
+    Expression* then_expression;
+    int then_expression_position;
+    ConditionalChainEntry(Expression* cond, Expression* then, int pos)
+        : condition(cond),
+          then_expression(then),
+          then_expression_position(pos) {}
+  };
+  ZoneVector<ConditionalChainEntry> subsequent_;
+  Expression* else_expression_;
+};
+
 class Conditional final : public Expression {
  public:
   Expression* condition() const { return condition_; }
@@ -3206,6 +3289,14 @@ class AstNodeFactory final {
 
   Spread* NewSpread(Expression* expression, int pos, int expr_pos) {
     return zone_->New<Spread>(expression, pos, expr_pos);
+  }
+
+  ConditionalChain* NewConditionalChain(Expression* first_condition,
+                                        Expression* first_then_expression,
+                                        size_t initial_subsequent_size,
+                                        int pos) {
+    return zone_->New<ConditionalChain>(first_condition, first_then_expression,
+                                        zone_, initial_subsequent_size, pos);
   }
 
   Conditional* NewConditional(Expression* condition,
