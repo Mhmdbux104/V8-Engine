@@ -144,7 +144,8 @@ class Code : public ExposedTrustedObject {
   inline Tagged<HeapObject> bytecode_or_interpreter_data(
       IsolateForSandbox isolate) const;
   inline void set_bytecode_or_interpreter_data(
-      Tagged<HeapObject> value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+      Tagged<ExposedTrustedObject> value,
+      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   // [source_position_table]: ByteArray for the source positions table for
   // non-baseline code.
   DECL_ACCESSORS(source_position_table, Tagged<ByteArray>)
@@ -338,9 +339,9 @@ class Code : public ExposedTrustedObject {
 
 // Layout description.
 #define CODE_DATA_FIELDS(V)                                                   \
+  V(kDeoptimizationDataOrInterpreterDataOffset, kTaggedSize)                  \
   /* Strong pointer fields. */                                                \
   V(kStartOfStrongFieldsOffset, 0)                                            \
-  V(kDeoptimizationDataOrInterpreterDataOffset, kTaggedSize)                  \
   V(kPositionTableOffset, kTaggedSize)                                        \
   V(kWrapperOffset, kTaggedSize)                                              \
   V(kEndOfStrongFieldsWithMainCageBaseOffset, 0)                              \
