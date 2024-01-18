@@ -93,21 +93,21 @@ INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
 
 inline Tagged<TrustedFixedArray> Code::deoptimization_data() const {
   DCHECK(uses_deoptimization_data());
-  Isolate* isolate_for_sandbox = GetIsolateForSandbox(*this);
-  return TrustedFixedArray::cast(
-      ReadTrustedPointerField<kUnknownIndirectPointerTag>(
-          kDeoptimizationDataOrInterpreterDataOffset, isolate_for_sandbox));
+
+  return TaggedField<TrustedFixedArray,
+                     kDeoptimizationDataOrInterpreterDataOffset,
+                     TrustedSpaceCompressionScheme>::load(*this);
 }
 
 inline void Code::set_deoptimization_data(Tagged<TrustedFixedArray> value,
                                           WriteBarrierMode mode) {
   DCHECK(uses_deoptimization_data());
   DCHECK(!ObjectInYoungGeneration(value));
-  WriteTrustedPointerField<kUnknownIndirectPointerTag>(
-      kDeoptimizationDataOrInterpreterDataOffset, value);
-  CONDITIONAL_TRUSTED_POINTER_WRITE_BARRIER(
-      *this, kDeoptimizationDataOrInterpreterDataOffset,
-      kUnknownIndirectPointerTag, value, mode);
+
+  TaggedField<TrustedObject, kDeoptimizationDataOrInterpreterDataOffset,
+              TrustedSpaceCompressionScheme>::store(*this, value);
+  CONDITIONAL_PROTECTED_POINTER_WRITE_BARRIER(
+      *this, kDeoptimizationDataOrInterpreterDataOffset, value, mode);
 }
 
 inline bool Code::uses_deoptimization_data() const {
@@ -115,31 +115,31 @@ inline bool Code::uses_deoptimization_data() const {
 }
 
 inline void Code::clear_deoptimization_data_and_interpreter_data() {
-  ClearTrustedPointerField(kDeoptimizationDataOrInterpreterDataOffset);
+  TaggedField<Object, kDeoptimizationDataOrInterpreterDataOffset,
+              TrustedSpaceCompressionScheme>::store(*this, Smi::zero());
 }
 
 inline bool Code::has_deoptimization_data_or_interpreter_data() const {
-  return !IsTrustedPointerFieldCleared(
-      kDeoptimizationDataOrInterpreterDataOffset);
+  return TaggedField<Object, kDeoptimizationDataOrInterpreterDataOffset,
+                     TrustedSpaceCompressionScheme>::load(*this) != Smi::zero();
 }
 
-Tagged<HeapObject> Code::bytecode_or_interpreter_data(
+Tagged<TrustedObject> Code::bytecode_or_interpreter_data(
     IsolateForSandbox isolate) const {
   DCHECK_EQ(kind(), CodeKind::BASELINE);
-  return ReadTrustedPointerField<kUnknownIndirectPointerTag>(
-      kDeoptimizationDataOrInterpreterDataOffset, isolate);
+  return TaggedField<TrustedObject, kDeoptimizationDataOrInterpreterDataOffset,
+                     TrustedSpaceCompressionScheme>::load(*this);
 }
-void Code::set_bytecode_or_interpreter_data(Tagged<ExposedTrustedObject> value,
+void Code::set_bytecode_or_interpreter_data(Tagged<TrustedObject> value,
                                             WriteBarrierMode mode) {
   DCHECK(kind() == CodeKind::BASELINE);
   DCHECK(!ObjectInYoungGeneration(value));
   DCHECK(IsBytecodeArray(value) || IsInterpreterData(value));
 
-  WriteTrustedPointerField<kUnknownIndirectPointerTag>(
-      kDeoptimizationDataOrInterpreterDataOffset, value);
-  CONDITIONAL_TRUSTED_POINTER_WRITE_BARRIER(
-      *this, kDeoptimizationDataOrInterpreterDataOffset,
-      kUnknownIndirectPointerTag, value, mode);
+  TaggedField<TrustedObject, kDeoptimizationDataOrInterpreterDataOffset,
+              TrustedSpaceCompressionScheme>::store(*this, value);
+  CONDITIONAL_PROTECTED_POINTER_WRITE_BARRIER(
+      *this, kDeoptimizationDataOrInterpreterDataOffset, value, mode);
 }
 
 ACCESSORS_CHECKED2(Code, source_position_table, Tagged<ByteArray>,
@@ -245,10 +245,9 @@ int Code::constant_pool_size() const {
 bool Code::has_constant_pool() const { return constant_pool_size() > 0; }
 
 Tagged<TrustedFixedArray> Code::unchecked_deoptimization_data() const {
-  Isolate* isolate_for_sandbox = GetIsolateForSandbox(*this);
   return TrustedFixedArray::unchecked_cast(
-      ReadTrustedPointerField<kUnknownIndirectPointerTag>(
-          kDeoptimizationDataOrInterpreterDataOffset, isolate_for_sandbox));
+      TaggedField<HeapObject, kDeoptimizationDataOrInterpreterDataOffset,
+                  TrustedSpaceCompressionScheme>::load(*this));
 }
 
 uint8_t* Code::relocation_start() const {
