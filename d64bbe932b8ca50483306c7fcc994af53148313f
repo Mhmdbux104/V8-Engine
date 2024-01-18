@@ -35,6 +35,63 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ebc79b_2de4bdd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-18T16:34:16Z",
+      "side": 1,
+      "message": "Had a cursory look (still lgtm). Two copy/paste issues though, I think 😊",
+      "revId": "d64bbe932b8ca50483306c7fcc994af53148313f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f909d6fb_caa5f2e5",
+        "filename": "src/tracing/code-data-source.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-18T16:34:16Z",
+      "side": 1,
+      "message": "Should this check/set log_instructions() + log_instructions_?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "d64bbe932b8ca50483306c7fcc994af53148313f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4921143_9cb0f61b",
+        "filename": "src/tracing/code-data-source.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-18T16:34:16Z",
+      "side": 1,
+      "message": "something missing here?",
+      "revId": "d64bbe932b8ca50483306c7fcc994af53148313f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed7d8ae0_914431c4",
