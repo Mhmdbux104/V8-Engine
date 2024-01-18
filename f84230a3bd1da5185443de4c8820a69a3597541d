@@ -240,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64dadb14_7531c2e3",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 50
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-18T11:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cca7f8d_1261f213",
+      "range": {
+        "startLine": 385,
+        "startChar": 6,
+        "endLine": 385,
+        "endChar": 25
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e09e574a_9d4473a9",
@@ -277,6 +301,30 @@
       "side": 1,
       "message": "PTAL",
       "parentUuid": "e09e574a_9d4473a9",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 75
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbba6003_dfaddca2",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 50
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-18T11:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03feaad2_40f08254",
       "range": {
         "startLine": 398,
         "startChar": 0,
@@ -593,6 +641,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0db0e8_7e8ebb46",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 12439,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-18T11:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3362c68e_e0f634d0",
+      "range": {
+        "startLine": 12439,
+        "startChar": 31,
+        "endLine": 12439,
+        "endChar": 57
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eef6539_b293a528",
@@ -806,6 +878,30 @@
       "side": 1,
       "message": "PTAL",
       "parentUuid": "6c5e9a8b_c1fc8131",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c88daa_a66d15e0",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-18T11:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b408578_bca1c752",
       "range": {
         "startLine": 67,
         "startChar": 0,
