@@ -556,12 +556,15 @@ v8_source_set("v8_unittests_sources") {
       "compiler/simplified-operator-unittest.cc",
       "compiler/sloppy-equality-unittest.cc",
       "compiler/state-values-utils-unittest.cc",
+      "compiler/turboshaft/control-flow-unittest.cc",
+      "compiler/turboshaft/operations.cc",
       "compiler/turboshaft/opmask-unittest.cc",
       "compiler/turboshaft/reducer-test.h",
       "compiler/turboshaft/simplified-lowering-reducer-unittest.cc",
       "compiler/turboshaft/snapshot-table-unittest.cc",
       "compiler/turboshaft/turboshaft-typer-unittest.cc",
       "compiler/turboshaft/turboshaft-types-unittest.cc",
+      "compiler/turboshaft/utils.cc",
       "compiler/typed-optimization-unittest.cc",
       "compiler/typer-unittest.cc",
       "compiler/types-unittest.cc",
@@ -569,6 +572,7 @@ v8_source_set("v8_unittests_sources") {
       "compiler/zone-stats-unittest.cc",
       "interpreter/interpreter-assembler-unittest.cc",
       "interpreter/interpreter-assembler-unittest.h",
+      "number/conversions.cc",
     ]
   }
 
