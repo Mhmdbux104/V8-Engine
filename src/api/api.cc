@@ -101,6 +101,7 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
+#include "src/objects/string.h"
 #include "src/objects/synthetic-module-inl.h"
 #include "src/objects/templates.h"
 #include "src/objects/value-serializer.h"
@@ -1957,6 +1958,97 @@ void ObjectTemplate::SetCodeLike() {
   i::Isolate* i_isolate = self->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   self->set_code_like(true);
+}
+
+Local<DictionaryTemplate> DictionaryTemplate::New(Isolate* isolate) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  API_RCS_SCOPE(i_isolate, DictionaryTemplate, New);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  i::Handle<i::Struct> struct_obj = i_isolate->factory()->NewStruct(
+      i::DICTIONARY_TEMPLATE_INFO_TYPE, i::AllocationType::kOld);
+  auto obj = i::Handle<i::DictionaryTemplateInfo>::cast(struct_obj);
+  {
+    i::DisallowGarbageCollection no_gc;
+    i::Tagged<i::DictionaryTemplateInfo> raw = *obj;
+    raw->set_property_names(i::ReadOnlyRoots(i_isolate).empty_fixed_array());
+  }
+  return Utils::ToLocal(obj);
+}
+
+void DictionaryTemplate::DeclareDataProperties(
+    MemorySpan<const std::string_view> names) {
+  auto self = Utils::OpenDirectHandle(this);
+  i::Isolate* i_isolate = self->GetIsolate();
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+
+  auto* factory = i_isolate->factory();
+
+  // Once properties are set up they are immutable.
+  CHECK_EQ(*factory->empty_fixed_array(), self->property_names());
+
+  i::Handle<i::FixedArray> property_names = factory->NewFixedArray(
+      static_cast<int>(names.size()), i::AllocationType::kOld);
+  int index = 0;
+  for (const std::string_view& name : names) {
+    i::Handle<i::String> internalized_name =
+        i_isolate->factory()->InternalizeString(
+            base::Vector<const char>(name.data(), name.length()));
+    property_names->set(index, *internalized_name);
+    ++index;
+  }
+  self->set_property_names(*property_names);
+}
+
+MaybeLocal<Object> DictionaryTemplate::NewInstance(
+    Local<Context> context, MemorySpan<MaybeLocal<Value>> property_values) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+  API_RCS_SCOPE(i_isolate, DictionaryTemplate, NewInstance);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+
+  auto self = Utils::OpenDirectHandle(this);
+  i::Handle<i::FixedArray> property_names =
+      handle(self->property_names(), i_isolate);
+
+  const int property_names_len = property_names->length();
+  int num_properties_set = 0;
+  for (int i = 0;
+       i < static_cast<int>(property_values.size()) && i < property_names_len;
+       ++i) {
+    if (property_values[i].IsEmpty()) continue;
+
+    num_properties_set++;
+  }
+  // TODO(chromium:1499222): Create a fast case with in object properties when
+  // all property names are populated with values.
+
+  i::Handle<i::JSObject> object = i_isolate->factory()->NewSlowJSObjectFromMap(
+      handle(i_isolate->object_function()->initial_map(), i_isolate),
+      num_properties_set, i::AllocationType::kYoung);
+  i::Handle<i::Object> properties =
+      handle(object->raw_properties_or_hash(), i_isolate);
+
+  for (int i = 0;
+       i < static_cast<int>(property_values.size()) && i < property_names_len;
+       ++i) {
+    Local<Value> property_value;
+    if (!property_values[i].ToLocal(&property_value)) {
+      continue;
+    }
+    if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      properties = i::SwissNameDictionary::Add(
+          i_isolate, i::Handle<i::SwissNameDictionary>::cast(properties),
+          i::Handle<i::String>::cast(handle(property_names->get(i), i_isolate)),
+          Utils::OpenHandle(*property_value), i::PropertyDetails::Empty());
+
+    } else {
+      properties = i::NameDictionary::Add(
+          i_isolate, i::Handle<i::NameDictionary>::cast(properties),
+          i::Handle<i::String>::cast(handle(property_names->get(i), i_isolate)),
+          Utils::OpenHandle(*property_value), i::PropertyDetails::Empty());
+    }
+  }
+  object->set_raw_properties_or_hash(*properties);
+  return ToApiHandle<Object>(object);
 }
 
 // --- S c r i p t s ---
