@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e956abff_38cac04f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-18T16:20:54Z",
+      "side": 1,
+      "message": "Nice find! I hope this didn\u0027t cause a lot of debugging.\nLGTM with purely optional nits.",
+      "revId": "dc03f8687befb72c6baef5b1e666f03956dee894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe2f273c_9addcd9b",
+        "filename": "src/utils/bit-vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-18T16:20:54Z",
+      "side": 1,
+      "message": "Could one avoid the duplication and implement the ctor in terms of assignment? I.e.\n```\nBitVector(BitVector\u0026\u0026 other) V8_NOEXCEPT { *this \u003d std::move(other); }\n```",
+      "revId": "dc03f8687befb72c6baef5b1e666f03956dee894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21325df_7db64ef0",
+        "filename": "test/unittests/utils/bit-vector-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-18T16:20:54Z",
+      "side": 1,
+      "message": "very minor/optional nit: `EXPECT_FALSE`?",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 16
+      },
+      "revId": "dc03f8687befb72c6baef5b1e666f03956dee894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

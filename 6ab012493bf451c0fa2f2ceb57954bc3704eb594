@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d3923d_f8085ba3",
+        "filename": "src/utils/bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-18T16:20:54Z",
+      "side": 1,
+      "message": "Yeah, very much agreed. Pointless micro-optimization and potential bugs otherwise. If `other` is no longer used afterwards and the ctor is inlined, this will be optimized away anyway.",
+      "parentUuid": "f995b083_7141f8da",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 31
+      },
+      "revId": "6ab012493bf451c0fa2f2ceb57954bc3704eb594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde0079a_600be817",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-18T14:24:46Z",
       "side": 1,
       "message": "I don\u0027t want to make assumptions about the state of the moved out object, that\u0027s why we need to move assign here from a new object.\n(Same for the test cases below.)",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 28
+      },
+      "revId": "6ab012493bf451c0fa2f2ceb57954bc3704eb594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8fb224_064364b7",
+        "filename": "test/unittests/utils/bit-vector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-01-18T16:20:54Z",
+      "side": 1,
+      "message": "Just so I understand correctly: You want to ensure that modifications of `v` now don\u0027t influence `a` right? Maybe just make that a code comment together with your gerrit comment, something like:\n```\n// Check the data from `v` was properly moved out and doesn\u0027t affect `a`.\n// We don\u0027t guarantee `v` is in a valid state after `std::move(v)`, hence move-assign first.\n```",
+      "parentUuid": "dde0079a_600be817",
       "range": {
         "startLine": 177,
         "startChar": 2,
