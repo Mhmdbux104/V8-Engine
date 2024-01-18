@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c670b6_e154fdeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-18T01:04:23Z",
+      "side": 1,
+      "message": "Looking good, just a few more comments (also want to get another round of review from Thibaud).\n\nPlease update the commit message to match the new behavior of the CL.",
+      "revId": "fa8f932f0e1555e276fc3dda85cce0ca41f17eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146081ae_8ea4a9df",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5698,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-18T01:04:23Z",
+      "side": 1,
+      "message": "I think you probably should check the flag directly here; calling back into Blink this early in initialization may not even work. Please add a comment explaining why we\u0027re initializing here.\n\nAnd while you\u0027re at it, please follow the style of the surrounding functions, doing an early return if the flag is off.",
+      "revId": "fa8f932f0e1555e276fc3dda85cce0ca41f17eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61845c7c_07c683a1",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-18T01:04:23Z",
+      "side": 1,
+      "message": "This code needs to move to WasmJs::InstallConditionalFeatures() to properly handle the possibility that someone has mucked with globals.\n\nIdeally I\u0027d also like to see a test of this, but it\u0027s very edge-casey so I\u0027m OK if that test is done in a followup. See https://chromium-review.googlesource.com/c/v8/v8/+/3825880 for an example of such a test.",
+      "revId": "fa8f932f0e1555e276fc3dda85cce0ca41f17eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

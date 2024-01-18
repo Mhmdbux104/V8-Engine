@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050d1bb9_8901f812",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-18T01:04:23Z",
+      "side": 0,
+      "message": "Please remove this file from the CL.",
+      "revId": "ae36d6471f8e32d08b6c5c3dfdcfb5307dfed64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873cc2f4_192a9172",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-18T01:04:23Z",
+      "side": 0,
+      "message": "Please remove this file from the CL.",
+      "revId": "ae36d6471f8e32d08b6c5c3dfdcfb5307dfed64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
