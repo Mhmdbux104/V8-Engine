@@ -518,11 +518,12 @@ constexpr HeapObject Tagged<HeapObject>::ToRawPtr() const {
   V8_INLINE bool Is##Type(const HeapObjectLayout* obj,                         \
                           PtrComprCageBase cage_base);
 HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DECL)
+IS_TYPE_FUNCTION_DECL(AnyDataView)
 IS_TYPE_FUNCTION_DECL(HashTableBase)
 IS_TYPE_FUNCTION_DECL(SmallOrderedHashTable)
 #undef IS_TYPE_FUNCTION_DECL
 
-// Most calls to Is<Oddball> should go via the Tagged<Object> overloads, withst
+// Most calls to Is<Oddball> should go via the Tagged<Object> overloads, with
 // an Isolate/LocalIsolate/ReadOnlyRoots parameter.
 #define IS_TYPE_FUNCTION_DECL(Type, Value, _)                             \
   V8_INLINE bool Is##Type(Tagged<HeapObject> obj);                        \

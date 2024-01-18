@@ -3745,7 +3745,7 @@ bool Value::FullIsNull() const {
 }
 
 bool Value::FullIsTrue() const {
-  auto object = *Utils::OpenDirectHandle(this);
+  i::Tagged<i::Object> object = *Utils::OpenDirectHandle(this);
   if (i::IsSmi(object)) return false;
   return i::IsTrue(object);
 }
@@ -3777,7 +3777,7 @@ bool Value::IsArray() const {
 }
 
 bool Value::IsArrayBuffer() const {
-  auto obj = *Utils::OpenDirectHandle(this);
+  i::Tagged<i::Object> obj = *Utils::OpenDirectHandle(this);
   if (!IsJSArrayBuffer(obj)) return false;
   return !i::JSArrayBuffer::cast(obj)->is_shared();
 }
@@ -3792,7 +3792,7 @@ bool Value::IsTypedArray() const {
 
 #define VALUE_IS_TYPED_ARRAY(Type, typeName, TYPE, ctype)                   \
   bool Value::Is##Type##Array() const {                                     \
-    auto obj = *Utils::OpenDirectHandle(this);                              \
+    i::Tagged<i::Object> obj = *Utils::OpenDirectHandle(this);              \
     return i::IsJSTypedArray(obj) &&                                        \
            i::JSTypedArray::cast(obj)->type() == i::kExternal##Type##Array; \
   }
@@ -3802,12 +3802,12 @@ TYPED_ARRAYS(VALUE_IS_TYPED_ARRAY)
 #undef VALUE_IS_TYPED_ARRAY
 
 bool Value::IsDataView() const {
-  auto obj = *Utils::OpenDirectHandle(this);
-  return IsJSDataView(obj) || IsJSRabGsabDataView(obj);
+  i::Tagged<i::Object> obj = *Utils::OpenDirectHandle(this);
+  return IsAnyDataView(obj);
 }
 
 bool Value::IsSharedArrayBuffer() const {
-  auto obj = *Utils::OpenDirectHandle(this);
+  i::Tagged<i::Object> obj = *Utils::OpenDirectHandle(this);
   if (!IsJSArrayBuffer(obj)) return false;
   return i::JSArrayBuffer::cast(obj)->is_shared();
 }
@@ -3876,7 +3876,7 @@ bool Value::IsInt32() const {
 }
 
 bool Value::IsUint32() const {
-  auto obj = *Utils::OpenHandle(this);
+  i::Tagged<i::Object> obj = *Utils::OpenDirectHandle(this);
   if (i::IsSmi(obj)) return i::Smi::ToInt(obj) >= 0;
   if (i::IsNumber(obj)) {
     double value = i::Object::Number(obj);
@@ -3895,14 +3895,14 @@ bool Value::IsRegExp() const {
 }
 
 bool Value::IsAsyncFunction() const {
-  auto obj = *Utils::OpenDirectHandle(this);
+  i::Tagged<i::Object> obj = *Utils::OpenDirectHandle(this);
   if (!IsJSFunction(obj)) return false;
   auto func = i::JSFunction::cast(obj);
   return i::IsAsyncFunction(func->shared()->kind());
 }
 
 bool Value::IsGeneratorFunction() const {
-  auto obj = *Utils::OpenDirectHandle(this);
+  i::Tagged<i::Object> obj = *Utils::OpenDirectHandle(this);
   if (!IsJSFunction(obj)) return false;
   auto func = i::JSFunction::cast(obj);
   DCHECK_NO_SCRIPT_NO_EXCEPTION(func->GetIsolate());
@@ -4329,8 +4329,8 @@ TYPED_ARRAYS(CHECK_TYPED_ARRAY_CAST)
 
 void v8::DataView::CheckCast(Value* that) {
   auto obj = *Utils::OpenDirectHandle(that);
-  Utils::ApiCheck(i::IsJSDataView(obj) || IsJSRabGsabDataView(obj),
-                  "v8::DataView::Cast()", "Value is not a DataView");
+  Utils::ApiCheck(i::IsAnyDataView(obj), "v8::DataView::Cast()",
+                  "Value is not a DataView");
 }
 
 void v8::SharedArrayBuffer::CheckCast(Value* that) {

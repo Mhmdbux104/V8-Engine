@@ -13,6 +13,7 @@
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {
@@ -352,6 +353,14 @@ V8_INLINE constexpr bool IsAbstractCode(InstanceType instance_type) {
 
 V8_INLINE bool IsAbstractCode(Tagged<Map> map_object) {
   return IsAbstractCode(map_object->instance_type());
+}
+
+V8_INLINE constexpr bool IsAnyDataView(InstanceType instance_type) {
+  return IsJSDataView(instance_type) || IsJSRabGsabDataView(instance_type);
+}
+
+V8_INLINE bool IsAnyDataView(Tagged<Map> map_object) {
+  return IsAnyDataView(map_object->instance_type());
 }
 
 V8_INLINE constexpr bool IsFreeSpaceOrFiller(InstanceType instance_type) {
