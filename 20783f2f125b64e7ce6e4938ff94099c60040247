@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c0d579_91db453a",
+        "filename": "src/ast/ast-source-ranges.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-18T22:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0750629f_4ba54acd",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 12
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "def3a239_05325a4d",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-18T14:29:52Z",
       "side": 1,
       "message": "This class could use a comment with an illustrative JS source code example. I guess you\u0027re only handling the cases where the \"then\" clause is simple and the \"else\" part is another conditional, right?\n\nE.g.,\nExpression: v1 \u003d\u003d 1 ? \"a\" : v2 \u003d\u003d 2 ? \"b\" : \"c\"\nfirst_condition: v1 \u003d\u003d 1\nfirst_then_expression: \"a\"\nsubsequent_condition[0]: v2 \u003d\u003d 2\nsubsequent_then_expression[0]: \"b\"\nelse_expression: \"c\"\n\n-\u003e But also see the comment about do we need to treat the first condition separately, can\u0027t all conditions be treated the same? So we\u0027d have a bunch of conditions, a bunch of then expressions, and one ultimate else expression.",
+      "range": {
+        "startLine": 2041,
+        "startChar": 6,
+        "endLine": 2041,
+        "endChar": 22
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16704d6f_9ee83e35",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-18T22:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "def3a239_05325a4d",
       "range": {
         "startLine": 2041,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97239bce_91dc3afb",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-18T22:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "565bbcdb_95d30770",
+      "range": {
+        "startLine": 1189,
+        "startChar": 30,
+        "endLine": 1189,
+        "endChar": 41
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e649203_aa125cb3",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5543b9f_277e51c9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3336,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-18T22:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e649203_aa125cb3",
+      "range": {
+        "startLine": 3336,
+        "startChar": 8,
+        "endLine": 3336,
+        "endChar": 31
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "798f99ab_3e5cfac7",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-01-18T14:29:52Z",
       "side": 1,
       "message": "Maybe the structure of the code would be clearer if you structured it like this:\n\nif (is surely true) {\n  ...\n  break;\n} else if (is surely false) {\n  ...\n} else {\n  ...\n}",
+      "range": {
+        "startLine": 3339,
+        "startChar": 5,
+        "endLine": 3339,
+        "endChar": 7
+      },
+      "revId": "20783f2f125b64e7ce6e4938ff94099c60040247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "805b9f7d_e2f68556",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-18T22:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "798f99ab_3e5cfac7",
       "range": {
         "startLine": 3339,
         "startChar": 5,

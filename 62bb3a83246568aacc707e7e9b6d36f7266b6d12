@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3510cee9_32fc3f42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-18T22:17:09Z",
+      "side": 1,
+      "message": "Hi, I addressed some of the comments on the CL. For the last one about the \"!\u003d nullptr\"; I agree with the change to just checking directly in the if, but the whole file contains repeatedly the \"!\u003d nullptr\". Should I update all the other checks to have the file with a consistent style?\n\nFor the special treatment for the first condition and then, I was following the pattern for the NaryOperation. They mention that the first expression is stored inline, and I was wondering if this is for a particular reason.",
+      "revId": "62bb3a83246568aacc707e7e9b6d36f7266b6d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
