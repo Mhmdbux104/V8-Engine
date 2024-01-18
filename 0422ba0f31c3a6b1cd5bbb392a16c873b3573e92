@@ -16,6 +16,46 @@
       "message": "Jakob, PTAL src/wasm",
       "revId": "0422ba0f31c3a6b1cd5bbb392a16c873b3573e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b8caab_668e00ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-18T13:48:21Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "0422ba0f31c3a6b1cd5bbb392a16c873b3573e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a68ca1_9dbc8573",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-18T13:48:21Z",
+      "side": 1,
+      "message": "I\u0027d phrase this as `WasmGC objects are opaque in JavaScript, i.e. they appear to have no properties.`\nThis state is used when the _receiver_ of the lookup is a WasmGC object, not when we find a property whose value is one.",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 70
+      },
+      "revId": "0422ba0f31c3a6b1cd5bbb392a16c873b3573e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
