@@ -2090,7 +2090,8 @@ void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
   i::wasm::Suspend suspend = i::wasm::kNoSuspend;
   i::wasm::Promise promise = i::wasm::kNoPromise;
-  if (i::v8_flags.experimental_wasm_stack_switching) {
+
+  if (i_isolate->IsWasmJSPIEnabled(i_isolate->native_context())) {
     // Optional third argument for JS Promise Integration.
     if (!info[2]->IsNullOrUndefined() && !info[2]->IsObject()) {
       thrower.TypeError(
@@ -3284,15 +3285,6 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
     native_context->set_wasm_exported_function_map(*function_map);
   }
 
-  // Create the Suspender object.
-  if (enabled_features.has_stack_switching()) {
-    Handle<JSFunction> suspender_constructor = InstallConstructorFunc(
-        isolate, webassembly, "Suspender", WebAssemblySuspender);
-    native_context->set_wasm_suspender_constructor(*suspender_constructor);
-    SetupConstructor(isolate, suspender_constructor, WASM_SUSPENDER_OBJECT_TYPE,
-                     WasmSuspenderObject::kHeaderSize, "WebAssembly.Suspender");
-  }
-
   // Setup importable strings.
   if (enabled_features.has_imported_strings()) {
     InstallStrings(isolate, webassembly);
@@ -3320,6 +3312,15 @@ void WasmJs::InstallConditionalFeatures(Isolate* isolate,
              .FromMaybe(true)) {
       InstallStrings(isolate, webassembly);
     }
+  }
+
+  // Create the Suspender object.
+  if (isolate->IsWasmJSPIEnabled(native_context)) {
+    Handle<JSFunction> suspender_constructor = InstallConstructorFunc(
+        isolate, webassembly, "Suspender", WebAssemblySuspender);
+    native_context->set_wasm_suspender_constructor(*suspender_constructor);
+    SetupConstructor(isolate, suspender_constructor, WASM_SUSPENDER_OBJECT_TYPE,
+                     WasmSuspenderObject::kHeaderSize, "WebAssembly.Suspender");
   }
 }
 
