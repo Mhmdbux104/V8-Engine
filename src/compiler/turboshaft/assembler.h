@@ -3616,6 +3616,17 @@ class Assembler : public AssemblerData,
     USE(bound);
   }
 
+  void ReopenLastBlock() {
+    Block* block = this->output_graph().last_block();
+#ifdef DEBUG
+    set_conceptually_in_a_block(true);
+#endif
+    DCHECK(block->end().valid());
+    block->end_ = OpIndex::Invalid();
+    DCHECK_NULL(current_block_);
+    current_block_ = block;
+  }
+
   // Every loop should be finalized once, after it is certain that no backedge
   // can be added anymore.
   void FinalizeLoop(Block* loop_header) {

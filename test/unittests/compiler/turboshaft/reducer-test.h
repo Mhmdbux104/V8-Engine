@@ -54,7 +54,7 @@ class TestInstance {
   Assembler& operator()() { return Asm(); }
 
   template <template <typename> typename... Reducers>
-  void Run(bool trace_reductions = false) {
+  void Run(bool trace_reductions = v8_flags.turboshaft_trace_reduction) {
     TSAssembler<GraphVisitor, Reducers...> phase(
         graph(), graph().GetOrCreateCompanion(), zone_);
 #ifdef DEBUG
@@ -116,6 +116,13 @@ class TestInstance {
     auto it = captured_operations_.find(key);
     DCHECK_NE(it, captured_operations_.end());
     return it->second;
+  }
+
+  size_t CountOp(Opcode opcode) {
+    auto operations = graph().AllOperations();
+    return std::count_if(
+        operations.begin(), operations.end(),
+        [opcode](const Operation& op) { return op.opcode == opcode; });
   }
 
   void PrintGraphForTurbolizer(const char* phase_name,
