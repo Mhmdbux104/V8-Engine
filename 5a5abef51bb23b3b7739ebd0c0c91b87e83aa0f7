@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b55b23_0dc7b198",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-18T14:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd652aa4_0b0562ff",
+      "range": {
+        "startLine": 187,
+        "startChar": 29,
+        "endLine": 187,
+        "endChar": 48
+      },
+      "revId": "5a5abef51bb23b3b7739ebd0c0c91b87e83aa0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "854d7f6a_23abdb25",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-18T14:24:36Z",
       "side": 1,
       "message": "I wonder if these would be more readable without the `Is` prefix, e.g.\n```\nStoreModeIsInBounds\nStoreModeHandlesCOW\nStoreModeIgnoresTypedArrayOOB\nStoreModeCanGrow\n```\nor similar",
+      "range": {
+        "startLine": 2373,
+        "startChar": 12,
+        "endLine": 2373,
+        "endChar": 31
+      },
+      "revId": "5a5abef51bb23b3b7739ebd0c0c91b87e83aa0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce6dc9f_fdd1b81f",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-18T14:39:27Z",
+      "side": 1,
+      "message": "Sgtm! I\u0027ve also changed the load mode predicates accordingly.",
+      "parentUuid": "854d7f6a_23abdb25",
       "range": {
         "startLine": 2373,
         "startChar": 12,

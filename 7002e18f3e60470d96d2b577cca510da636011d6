@@ -50,6 +50,23 @@
       "message": "src/compiler LGTM :)",
       "revId": "7002e18f3e60470d96d2b577cca510da636011d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8c74b1_58f03199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-18T14:39:27Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7002e18f3e60470d96d2b577cca510da636011d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
