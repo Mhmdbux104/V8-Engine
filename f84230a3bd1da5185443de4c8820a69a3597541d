@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1768cfc_9c4d3056",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Thanks for the review! it\u0027s much cleaner!\n\nPerhaps we need the testcase for Math.f16round right? \n\nDo we need to follow the form in mjsunit/es6/math-fround ?",
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e9f18e3_dd2e85c8",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-01-15T15:25:46Z",
       "side": 1,
       "message": "nit: here and elsewhere: I think it\u0027s nicer to have these functions in their non-macro-ified version since there is only one of them 😊",
+      "range": {
+        "startLine": 4333,
+        "startChar": 0,
+        "endLine": 4348,
+        "endChar": 29
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3145df4_420effe9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 4348,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e9f18e3_dd2e85c8",
       "range": {
         "startLine": 4333,
         "startChar": 0,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a98336_b0205a34",
+        "filename": "src/api/api.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 9141,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f51d33b_cbe173cb",
+      "range": {
+        "startLine": 9141,
+        "startChar": 0,
+        "endLine": 9141,
+        "endChar": 77
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b724345b_2a606ab0",
@@ -94,6 +159,30 @@
       "writtenOn": "2024-01-15T15:25:46Z",
       "side": 1,
       "message": "nit: let\u0027s add /use a `TruncateFloat64ToFloat16` helper for uniformity",
+      "range": {
+        "startLine": 493,
+        "startChar": 18,
+        "endLine": 493,
+        "endChar": 68
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3ec422_ea65db84",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b724345b_2a606ab0",
       "range": {
         "startLine": 493,
         "startChar": 18,
@@ -129,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cca7f8d_1261f213",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 50
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "How about above? PTAL!",
+      "parentUuid": "19315a47_637666c6",
+      "range": {
+        "startLine": 385,
+        "startChar": 6,
+        "endLine": 385,
+        "endChar": 25
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e09e574a_9d4473a9",
         "filename": "src/builtins/data-view.tq",
         "patchSetId": 50
@@ -140,6 +253,30 @@
       "writtenOn": "2024-01-15T15:25:46Z",
       "side": 1,
       "message": "Would it be possible to keep this as close as possible to the Float32 case:\n```\n    const floatRes: float32 \u003d Convert\u003cfloat32\u003e(BitcastInt32ToFloat16(result));\n    return Convert\u003cNumber\u003e(floatRes);\n```",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 75
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03feaad2_40f08254",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 50
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "PTAL",
+      "parentUuid": "e09e574a_9d4473a9",
       "range": {
         "startLine": 398,
         "startChar": 0,
@@ -173,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63bf854_41feb947",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 50
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "PTAL",
+      "parentUuid": "6def40ec_89b1db29",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 68
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "705262f1_e3b3a3ad",
@@ -186,6 +347,30 @@
       "writtenOn": "2024-01-15T15:25:46Z",
       "side": 1,
       "message": "nit: let\u0027s move this to a separate `ChangeFloat16ToFloat64` helper to make this code more uniform",
+      "range": {
+        "startLine": 2990,
+        "startChar": 41,
+        "endLine": 2991,
+        "endChar": 32
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8dde818_c39dfff5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 2991,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "705262f1_e3b3a3ad",
       "range": {
         "startLine": 2990,
         "startChar": 41,
@@ -219,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10626ed4_fcd25283",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 12236,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1ac5229_3b795ad4",
+      "range": {
+        "startLine": 12236,
+        "startChar": 17,
+        "endLine": 12236,
+        "endChar": 66
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee46db7_009edade",
@@ -232,6 +441,30 @@
       "writtenOn": "2024-01-15T15:25:46Z",
       "side": 1,
       "message": "nit: let\u0027s add a `RoundInt32ToFloat16` helper as well",
+      "range": {
+        "startLine": 12243,
+        "startChar": 17,
+        "endLine": 12243,
+        "endChar": 61
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5b560e_1d2a69c6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 12243,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee46db7_009edade",
       "range": {
         "startLine": 12243,
         "startChar": 17,
@@ -290,6 +523,78 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3362c68e_e0f634d0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 12439,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "There are no needed! Maybe missing change..\n\nRemoved with change about contradicts the function name : )",
+      "parentUuid": "024beacf_c9db08ab",
+      "range": {
+        "startLine": 12439,
+        "startChar": 31,
+        "endLine": 12439,
+        "endChar": 57
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402ce4ba_ac87f22a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 12439,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f4a987e_23d07707",
+      "range": {
+        "startLine": 12438,
+        "startChar": 57,
+        "endLine": 12439,
+        "endChar": 29
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9ab190_0cc02093",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 12439,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f4a987e_23d07707",
+      "range": {
+        "startLine": 12438,
+        "startChar": 57,
+        "endLine": 12439,
+        "endChar": 29
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5eef6539_b293a528",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 50
@@ -301,6 +606,30 @@
       "writtenOn": "2024-01-15T15:25:46Z",
       "side": 1,
       "message": "nit: this input type contradicts the function name",
+      "range": {
+        "startLine": 2752,
+        "startChar": 47,
+        "endLine": 2752,
+        "endChar": 55
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92dccf3c_79e699c9",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 2752,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "5eef6539_b293a528",
       "range": {
         "startLine": 2752,
         "startChar": 47,
@@ -334,6 +663,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d378cc7a_b0698d07",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 2754,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "3087567e_ef0d2178",
+      "range": {
+        "startLine": 2754,
+        "startChar": 47,
+        "endLine": 2754,
+        "endChar": 54
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1600bd84_ed1f57f2",
@@ -351,6 +704,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12a2ace_9da48729",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1600bd84_ed1f57f2",
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82ea1fc9_b286d0f1",
@@ -364,6 +735,30 @@
       "writtenOn": "2024-01-15T15:25:46Z",
       "side": 1,
       "message": "nit: add and use `ChangeFloat16ToFloat64` helper",
+      "range": {
+        "startLine": 2550,
+        "startChar": 14,
+        "endLine": 2550,
+        "endChar": 59
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3008e83_70df20a6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 2550,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82ea1fc9_b286d0f1",
       "range": {
         "startLine": 2550,
         "startChar": 14,
@@ -399,6 +794,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b408578_bca1c752",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "PTAL",
+      "parentUuid": "6c5e9a8b_c1fc8131",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fd44642_74d8dc06",
         "filename": "test/mjsunit/compiler/float16-array.js",
         "patchSetId": 50
@@ -410,6 +829,30 @@
       "writtenOn": "2024-01-15T15:25:46Z",
       "side": 1,
       "message": "do you already have a NaN test? (might have missed that)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 56
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dccf6027_6f03f603",
+        "filename": "test/mjsunit/compiler/float16-array.js",
+        "patchSetId": 50
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "I thought that would be tested on resizable arraybuffer test suites.\n\nAdded TCs for non-resizable:)",
+      "parentUuid": "6fd44642_74d8dc06",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -443,6 +886,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7048e4_bb2fa393",
+        "filename": "test/mjsunit/compiler/typedarray-resizablearraybuffer.js",
+        "patchSetId": 50
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc8a3d9_e8c85644",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ec91ddd_22794455",
@@ -456,6 +923,30 @@
       "writtenOn": "2024-01-15T15:25:46Z",
       "side": 1,
       "message": "maybe also add NaN here",
+      "range": {
+        "startLine": 38,
+        "startChar": 54,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d069ac90_a6775cf0",
+        "filename": "test/mjsunit/value-serializer.js",
+        "patchSetId": 50
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ec91ddd_22794455",
       "range": {
         "startLine": 38,
         "startChar": 54,

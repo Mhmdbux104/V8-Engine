@@ -124,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0317014_e9352de7",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3542a20c_1ec356b8",
+      "range": {
+        "startLine": 2048,
+        "startChar": 0,
+        "endLine": 2052,
+        "endChar": 3
+      },
+      "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e95bbc9a_40db34a2",
@@ -185,6 +209,30 @@
       "side": 1,
       "message": "Sounds good.\n\nThe easiest way to handle typed arrays in the compiler until hardware support is added would be to lower Typed Array loads and stores to builtin calls. This should probably be done in effect-control-linearizer.cc (around LowerLoadTypedElement/LowerLoadDataViewElement + the Store ones) and machine-lowering-reducer-inl.h (around LoadTypedElement/StoreTypedElement) and dataview-reducer.h (for dataview loads/stores). This shouldn\u0027t be too hard, in particular because once loaded, a 16-bit typed array element is treated as a regular 64-bit value (if I understand correctly).",
       "parentUuid": "773e6a4e_c386ef90",
+      "range": {
+        "startLine": 2088,
+        "startChar": 2,
+        "endLine": 2088,
+        "endChar": 41
+      },
+      "revId": "4831d6799c65fcb90fc88de8c4b70e3c37cb4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b802ae9_58daccbc",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-18T04:00:42Z",
+      "side": 1,
+      "message": "Yeah. I\u0027ll open the following CL to remove this deoptimization and make a call builtin function at that reducer :)\n\nOr would you prefer to change it in this CL?",
+      "parentUuid": "f975f238_736ff7f4",
       "range": {
         "startLine": 2088,
         "startChar": 2,
