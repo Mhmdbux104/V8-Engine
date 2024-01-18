@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ea63d3_46a593b3",
+        "filename": "src/tracing/code-data-source.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-18T19:36:40Z",
+      "side": 1,
+      "message": "Indeed 😊. Good catch!",
+      "parentUuid": "f909d6fb_caa5f2e5",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "d64bbe932b8ca50483306c7fcc994af53148313f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4921143_9cb0f61b",
@@ -92,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6864712_c43edd17",
+        "filename": "src/tracing/code-data-source.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-18T19:36:40Z",
+      "side": 1,
+      "message": "Yeah the proper v8 API to get this data. 😊 so removed and left a TODO for now.",
+      "parentUuid": "f4921143_9cb0f61b",
+      "revId": "d64bbe932b8ca50483306c7fcc994af53148313f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed7d8ae0_914431c4",
@@ -105,6 +147,30 @@
       "writtenOn": "2024-01-18T16:26:13Z",
       "side": 1,
       "message": "nit: I think we can drop the kind and name checks, position + toplevel + script_id are guaranteed to be unique",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 70
+      },
+      "revId": "d64bbe932b8ca50483306c7fcc994af53148313f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd3a667_30f95d95",
+        "filename": "src/tracing/code-data-source.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-18T19:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed7d8ae0_914431c4",
       "range": {
         "startLine": 86,
         "startChar": 13,
