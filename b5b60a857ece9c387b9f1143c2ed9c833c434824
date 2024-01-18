@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca64f1f0_a79e7a9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-18T09:58:39Z",
+      "side": 1,
+      "message": "No worries take your time and feel free to ask questions if anything is unclear.",
+      "parentUuid": "8565fcc3_4f8ccfa9",
+      "revId": "b5b60a857ece9c387b9f1143c2ed9c833c434824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f63added_7d8e0314",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-01-17T15:29:09Z",
       "side": 1,
       "message": "nit: You could use the iterator return value from `try_emplace` to avoid a second lookup,",
+      "range": {
+        "startLine": 1642,
+        "startChar": 2,
+        "endLine": 1642,
+        "endChar": 30
+      },
+      "revId": "b5b60a857ece9c387b9f1143c2ed9c833c434824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea413fdf_082271fd",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-18T09:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f63added_7d8e0314",
       "range": {
         "startLine": 1642,
         "startChar": 2,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7defe464_fbe8de02",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-18T09:58:39Z",
+      "side": 1,
+      "message": "Added methods to `RegExpMatchInfo` to calculate the internal indices.",
+      "parentUuid": "3b360a33_b257ddc1",
+      "range": {
+        "startLine": 45,
+        "startChar": 30,
+        "endLine": 45,
+        "endChar": 31
+      },
+      "revId": "b5b60a857ece9c387b9f1143c2ed9c833c434824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38f36e86_fdbb2f95",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15786551_942c4d08",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-18T09:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38f36e86_fdbb2f95",
+      "range": {
+        "startLine": 56,
+        "startChar": 65,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "b5b60a857ece9c387b9f1143c2ed9c833c434824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ae7c88_62e7c979",
@@ -117,6 +207,30 @@
       "writtenOn": "2024-01-17T15:29:09Z",
       "side": 1,
       "message": "Maybe also `DCHECK_LE(*index_in_out, named_capture_count);` not sure if that always holds.",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 31
+      },
+      "revId": "b5b60a857ece9c387b9f1143c2ed9c833c434824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93bfda27_314a9705",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-18T09:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ae7c88_62e7c979",
       "range": {
         "startLine": 61,
         "startChar": 12,
