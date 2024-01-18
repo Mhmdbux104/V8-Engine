@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51085df9_506f6b14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-18T10:17:48Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "959938fce87fab9783e59a730ad97e8b98eda646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63541923_0cc73fd8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4874,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-18T10:17:48Z",
+      "side": 1,
+      "message": "Idea for follow-up CL: here and in other places, it might be nicer to avoid `jit_page` checks for every slot:\n\n```\n  if (chunk_-\u003eexecutable()) {\n    WritableJitPage jit_page(...);\n    RememberedSet\u003cTRUSTED_TO_TRUSTED\u003e::Iterate(\n        ...\n        WritableJitAllocation jit_allocation \u003d\n            jit_page-\u003eLookupAllocationContaining(slot.address());\n        UpdateStrongSlot(unused_cage_base,\n                         WriteProtectedSlot\u003cProtectedPointerSlot\u003e(\n                             jit_allocation, slot.address()));\n        ...);\n  } else {\n    RememberedSet\u003cTRUSTED_TO_TRUSTED\u003e::Iterate(\n        ...\n        UpdateStrongSlot(unused_cage_base,\n                         ProtectedPointerSlot(slot.address()));\n        ...);\n  }\n    \n```",
+      "revId": "959938fce87fab9783e59a730ad97e8b98eda646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
