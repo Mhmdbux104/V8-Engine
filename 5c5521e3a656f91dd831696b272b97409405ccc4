@@ -33,6 +33,24 @@
       "message": "What about passing it into the constructor?",
       "revId": "5c5521e3a656f91dd831696b272b97409405ccc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af29ccd_005903ed",
+        "filename": "include/v8-template.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-01-18T19:00:47Z",
+      "side": 1,
+      "message": "+1, considering (1) the template is of not much use unless this was called and (2) this can be only called once.",
+      "parentUuid": "56fe8cdf_b491d3aa",
+      "revId": "5c5521e3a656f91dd831696b272b97409405ccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
