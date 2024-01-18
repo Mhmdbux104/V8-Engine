@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41916cfb_aec72471",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-18T15:59:10Z",
+      "side": 1,
+      "message": "That document is unfortunately very outdated. I\u0027ll make a TODO to update it.\n\nThe process for launching features is, roughly:\n\n1. Implement the feature behind a flag.\n2. When the feature is code complete,  move the flag from in-progress to staged, which will turn it on in the fuzzers.\n3. In parallel with fuzzing, make an entry in chromestatus.com for the feature. There are several review gates (security, privacy, etc) you need to obtain before sending out the I2S. \u003c- I can do this part for you or assist you with it.\n4. Send out the I2S, and wait for API OWNER lgtms.\n5. Move the flag from staged to shipped, which enables it by default.\n\n\nWe are still at step 1.",
+      "parentUuid": "776673d6_816f4260",
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e9f18e3_dd2e85c8",
         "filename": "src/api/api.cc",
         "patchSetId": 50
