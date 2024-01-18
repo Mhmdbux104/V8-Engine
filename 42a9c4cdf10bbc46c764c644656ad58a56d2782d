@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70be461a_70c6f65f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3317,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-18T21:47:23Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed here, the whole file is wasm-specific.",
+      "revId": "42a9c4cdf10bbc46c764c644656ad58a56d2782d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f0f974_a2b58209",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3320,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-18T21:47:23Z",
+      "side": 1,
+      "message": "You\u0027ll want to guard this with JSObject::HasRealNamedProperty just like the code above for imported strings. This avoids installing `Suspender` multiple times.",
+      "revId": "42a9c4cdf10bbc46c764c644656ad58a56d2782d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
