@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72793e27_e581b163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-18T18:46:23Z",
+      "side": 1,
+      "message": "Andreas: I would be grateful if you could take a look at initialization of Suspender constructor and central continuation objects.",
+      "revId": "f98f364295b25bc442e0ea0fee07d5c4c570e42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

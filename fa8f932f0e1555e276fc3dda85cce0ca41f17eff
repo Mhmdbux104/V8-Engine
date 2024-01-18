@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa877f3_fee64ab3",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5698,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-18T18:46:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "146081ae_8ea4a9df",
+      "revId": "fa8f932f0e1555e276fc3dda85cce0ca41f17eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61845c7c_07c683a1",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-01-18T01:04:23Z",
       "side": 1,
       "message": "This code needs to move to WasmJs::InstallConditionalFeatures() to properly handle the possibility that someone has mucked with globals.\n\nIdeally I\u0027d also like to see a test of this, but it\u0027s very edge-casey so I\u0027m OK if that test is done in a followup. See https://chromium-review.googlesource.com/c/v8/v8/+/3825880 for an example of such a test.",
+      "revId": "fa8f932f0e1555e276fc3dda85cce0ca41f17eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772fa1fc_266b64dc",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-18T18:46:23Z",
+      "side": 1,
+      "message": "Should the initialization of central continuation object also be guarded by !isolate-\u003ehas_exception ?",
+      "parentUuid": "61845c7c_07c683a1",
       "revId": "fa8f932f0e1555e276fc3dda85cce0ca41f17eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
