@@ -67,6 +67,23 @@
       "message": "Michael, PTAL remainder (src/heap, .clang_format)",
       "revId": "ec8f1eae2c2cdf2c7d9eab1b2f4698cfdbfee62e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f00234e_3e96f207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-19T17:52:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ec8f1eae2c2cdf2c7d9eab1b2f4698cfdbfee62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
