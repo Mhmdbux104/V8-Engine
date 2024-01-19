@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "963112d7_4c04ddad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-19T16:20:38Z",
+      "side": 1,
+      "message": "StoreIC[Trampoline]_Megamorphic builtins\n\n... and use them in Maglev and TurboFan.",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "784da68ec2331444ba836704877758aaafc282a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "828efad6_27535372",
@@ -31,6 +54,92 @@
       "writtenOn": "2024-01-19T15:32:46Z",
       "side": 1,
       "message": "src/compiler and src/maglev LGTM",
+      "revId": "784da68ec2331444ba836704877758aaafc282a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77688aa8_22d94a92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-19T16:20:38Z",
+      "side": 1,
+      "message": "looks good",
+      "revId": "784da68ec2331444ba836704877758aaafc282a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f399cd_178510fe",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-19T16:20:38Z",
+      "side": 1,
+      "message": "IIUC there should be a `Builtin::kStoreICTrampoline_Megamorphic` version to call from here.",
+      "range": {
+        "startLine": 475,
+        "startChar": 42,
+        "endLine": 475,
+        "endChar": 60
+      },
+      "revId": "784da68ec2331444ba836704877758aaafc282a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f8ff4d_abb59d46",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4638,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-19T16:20:38Z",
+      "side": 1,
+      "message": "Nit: please add {} around code that corresponds to the label.",
+      "range": {
+        "startLine": 4634,
+        "startChar": 0,
+        "endLine": 4638,
+        "endChar": 0
+      },
+      "revId": "784da68ec2331444ba836704877758aaafc282a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91e2229_f3ce5ac2",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4642,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-19T16:20:38Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 4640,
+        "startChar": 0,
+        "endLine": 4642,
+        "endChar": 0
+      },
       "revId": "784da68ec2331444ba836704877758aaafc282a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
