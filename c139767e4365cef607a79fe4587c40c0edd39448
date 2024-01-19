@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441eb596_44909f56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-19T13:40:33Z",
+      "side": 1,
+      "message": "It\u0027s not as big as it looks! There\u0027s a *lot* of plumbing in this CL.\n\nThe highlights are:\n- In wasm-js.cc, we add an \"options\" parameter to every WebAssembly.* function that can trigger compilation, and have a single helper function that parser these into a \"WasmCompileOptions\" bit field.\n- At compile time (in module-compiler.cc), we are required to validate compile-time imports. For efficiency, we also populate module-\u003etype_feedback.well_known_imports at the same time; we use this information later to determine which imports have already been satifsied. It is guaranteed by construction that WellKnownImport values that can be found at compile time can never be found any other way.\n- At instantiation time (in module-instantiate.cc) we no longer need to detect the builtins that are now compile-time imports. Instead, we materialize functions for them, which become visible when the module exports them, and they\u0027re also called by Liftoff code (like any other imported function).\n- As far as the WasmEngine and NativeModule serialization are concerned, the conceptual source of a module is now a pair of (wire bytes, compile options); hence the compile_options must be passed around to most places that also need the wire bytes.\n\nThe spec for all this is at https://github.com/WebAssembly/js-string-builtins/blob/main/proposals/js-string-builtins/Overview.md. It\u0027s a bit light on some of the details; I will request clarifications.\n\nI will also add some additional tests as a follow-up.\n\nPTAL.",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
