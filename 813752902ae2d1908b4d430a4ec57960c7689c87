@@ -87,6 +87,30 @@
       },
       "revId": "813752902ae2d1908b4d430a4ec57960c7689c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765f353c_aa051b69",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-01-19T09:41:53Z",
+      "side": 1,
+      "message": "PT(another)L, I made the suggested change and now walk the runtime scope chain.\n\nLocal testing has shown that for direct eval we\u0027ll at least always have an EVAL_SCOPE (but not with an outer scope info if the eval happened on the top-level). And for indirect eval the defaults are fine.\n\nThis CL also reverts a previous CL that took the language mode unconditionally from the \"eval_from_shared\". As mentioned, thats only correct for direct eval.\n\nBtw if the script itself knew that it was either a direct or indirect eval `UnoptimizedCompileFlags::ForScriptCompile` could do the right thing automatically and we\u0027d only have to worry about the outer scope info when re-parsing. (Here and in the breakpoint machinery).",
+      "parentUuid": "d091644e_0f711236",
+      "range": {
+        "startLine": 274,
+        "startChar": 27,
+        "endLine": 274,
+        "endChar": 51
+      },
+      "revId": "813752902ae2d1908b4d430a4ec57960c7689c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
