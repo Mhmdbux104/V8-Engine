@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c2a0b64_f8020a7e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-01-19T14:19:47Z",
+      "side": 0,
+      "message": "Removing the code here seems to break tests. The reason is that `InstallConditionalFeatures()` does not get called in d8, except if you add `d8.test.installConditionalFeatures();` in your test files. The function gets called from Blink whenever new origin trial configurations get loaded.\n\nSo in tests where stack switching should be enabled by default, you still have to set up the Suspender here.",
+      "revId": "ae36d6471f8e32d08b6c5c3dfdcfb5307dfed64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "873cc2f4_192a9172",
         "filename": "test/cctest/test-heap-profiler.cc",
         "patchSetId": 21
