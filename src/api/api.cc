@@ -86,6 +86,7 @@
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-collection-inl.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/js-promise-inl.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/js-weak-refs-inl.h"
@@ -101,6 +102,7 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
+#include "src/objects/string.h"
 #include "src/objects/synthetic-module-inl.h"
 #include "src/objects/templates.h"
 #include "src/objects/value-serializer.h"
@@ -1947,6 +1949,116 @@ void ObjectTemplate::SetCodeLike() {
   i::Isolate* i_isolate = self->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   self->set_code_like(true);
+}
+
+Local<DictionaryTemplate> DictionaryTemplate::New(
+    Isolate* isolate, MemorySpan<const std::string_view> names) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  API_RCS_SCOPE(i_isolate, DictionaryTemplate, New);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+
+  i::Handle<i::FixedArray> property_names = i_isolate->factory()->NewFixedArray(
+      static_cast<int>(names.size()), i::AllocationType::kOld);
+  int index = 0;
+  for (const std::string_view& name : names) {
+    i::Handle<i::String> internalized_name =
+        i_isolate->factory()->InternalizeString(
+            base::Vector<const char>(name.data(), name.length()));
+    property_names->set(index, *internalized_name);
+    ++index;
+  }
+  return Utils::ToLocal(
+      i_isolate->factory()->NewDictionaryTemplateInfo(property_names));
+}
+
+namespace {
+
+Local<Object> CreateSlowJSObjectWithProperties(
+    i::Isolate* i_isolate, i::Handle<i::FixedArray> property_names,
+    const MemorySpan<MaybeLocal<Value>>& property_values,
+    int num_properties_set) {
+  i::Handle<i::JSObject> object = i_isolate->factory()->NewSlowJSObjectFromMap(
+      i_isolate->slow_object_with_object_prototype_map(), num_properties_set,
+      i::AllocationType::kYoung);
+  i::Handle<i::Object> properties =
+      handle(object->raw_properties_or_hash(), i_isolate);
+  for (int i = 0; i < static_cast<int>(property_values.size()); ++i) {
+    Local<Value> property_value;
+    if (!property_values[i].ToLocal(&property_value)) {
+      continue;
+    }
+    if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      properties = i::SwissNameDictionary::Add(
+          i_isolate, i::Handle<i::SwissNameDictionary>::cast(properties),
+          i::Handle<i::String>::cast(handle(property_names->get(i), i_isolate)),
+          Utils::OpenHandle(*property_value), i::PropertyDetails::Empty());
+
+    } else {
+      properties = i::NameDictionary::Add(
+          i_isolate, i::Handle<i::NameDictionary>::cast(properties),
+          i::Handle<i::String>::cast(handle(property_names->get(i), i_isolate)),
+          Utils::OpenHandle(*property_value), i::PropertyDetails::Empty());
+    }
+  }
+  object->set_raw_properties_or_hash(*properties);
+  return ToApiHandle<Object>(object);
+}
+
+}  // namespace
+
+Local<Object> DictionaryTemplate::NewInstance(
+    Local<Context> context, MemorySpan<MaybeLocal<Value>> property_values) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+  API_RCS_SCOPE(i_isolate, DictionaryTemplate, NewInstance);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+
+  auto self = Utils::OpenDirectHandle(this);
+  i::Handle<i::FixedArray> property_names =
+      handle(self->property_names(), i_isolate);
+
+  const int property_names_len = property_names->length();
+  CHECK_EQ(property_names_len, static_cast<int>(property_values.size()));
+  int num_properties_set = 0;
+  for (int i = 0; i < static_cast<int>(property_values.size()); ++i) {
+    if (property_values[i].IsEmpty()) {
+      continue;
+    }
+    num_properties_set++;
+  }
+
+  if (V8_UNLIKELY(num_properties_set > i::JSObject::kMaxInObjectProperties)) {
+    return CreateSlowJSObjectWithProperties(
+        i_isolate, property_names, property_values, num_properties_set);
+  }
+
+  i::Handle<i::Map> current_map =
+      i_isolate->factory()->ObjectLiteralMapFromCache(
+          Utils::OpenHandle(*context), num_properties_set);
+  i::Handle<i::JSObject> object =
+      i_isolate->factory()->NewJSObjectFromMap(current_map);
+  int current_property_index = 0;
+  for (int i = 0; i < static_cast<int>(property_values.size()); ++i) {
+    Local<Value> property_value;
+    if (!property_values[i].ToLocal(&property_value)) {
+      continue;
+    }
+    i::Handle<i::String> name =
+        i::Handle<i::String>::cast(handle(property_names->get(i), i_isolate));
+    i::Handle<i::Object> value = Utils::OpenHandle(*property_value);
+    constexpr i::PropertyAttributes attributes = i::PropertyAttributes::NONE;
+    constexpr i::PropertyConstness constness = i::PropertyConstness::kMutable;
+    current_map = i::Map::TransitionToDataProperty(i_isolate, current_map, name,
+                                                   value, attributes, constness,
+                                                   i::StoreOrigin::kNamed);
+    i::JSObject::MigrateToMap(i_isolate, object, current_map);
+    const i::PropertyDetails details(
+        i::PropertyKind::kData, attributes, i::PropertyLocation::kField,
+        constness, i::Representation::Tagged(), current_property_index);
+    object->WriteToField(i::InternalIndex(current_property_index), details,
+                         *value);
+    current_property_index++;
+  }
+  return ToApiHandle<Object>(object);
 }
 
 // --- S c r i p t s ---
