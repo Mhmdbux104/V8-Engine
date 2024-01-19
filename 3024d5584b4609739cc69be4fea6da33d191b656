@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1e28901b_8a11e9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-01-19T13:44:40Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3024d5584b4609739cc69be4fea6da33d191b656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a9c10205_0da76585",
         "filename": "test/mjsunit/wasm/imported-strings.js",
         "patchSetId": 2
@@ -37,6 +54,23 @@
         "endLine": 784,
         "endChar": 36
       },
+      "revId": "3024d5584b4609739cc69be4fea6da33d191b656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d97684_a3b7ede4",
+        "filename": "test/mjsunit/wasm/imported-strings.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-01-19T13:44:40Z",
+      "side": 1,
+      "message": "I got confused by this comment.\nAm I correct that this `function(str, size, offset)` does the following:\n1) Allocate an array of size `size`;\n2) Copy `str` into the array, starting at `offset`;\n3) Load a string from the array, starting at `offset`;\n\nSo the tests below check that you can encode and decode a string at different offsets in an array?\n\nDo you also test that the two functions work by themselves, i.e. that not the bug in one function fixes a bug in the other function.",
       "revId": "3024d5584b4609739cc69be4fea6da33d191b656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
