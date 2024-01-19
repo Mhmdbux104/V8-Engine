@@ -50,6 +50,24 @@
       "message": "lgtm, though I\u0027d have expected mips/loong port owners to have reviewed this instead.",
       "revId": "2891cd9d3a72577f52550e33d55f8a3c6fdb306d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d61954c_decd7ac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-01-19T01:08:37Z",
+      "side": 1,
+      "message": "I\u0027m the only maintainer for loong64 and mips64 now, so I needs a LGTM from a v8 reviewer. Thanks for your review!",
+      "parentUuid": "b503102a_d60e3fce",
+      "revId": "2891cd9d3a72577f52550e33d55f8a3c6fdb306d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
