@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "d6453f45cf25957d754a31bc4ef9cb6a5c93d448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02882187_fea014de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-19T08:34:51Z",
+      "side": 1,
+      "message": "I would suggest to wait until after the branch cut to land this rather than landing before, so that we get more coverage from canary.",
+      "revId": "d6453f45cf25957d754a31bc4ef9cb6a5c93d448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
