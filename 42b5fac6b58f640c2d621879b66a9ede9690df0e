@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad55e42_0d245040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-19T11:43:01Z",
+      "side": 1,
+      "message": "PTAL. I noticed that gm.py tried to run `gcertstatus` on my personal machine.",
+      "revId": "42b5fac6b58f640c2d621879b66a9ede9690df0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
