@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515b5545_d74db440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-19T22:04:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725682eb_2c05e15f",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-19T22:04:20Z",
+      "side": 1,
+      "message": "Changing the constant name to `Attribute` while keeping the message content still referring to \"assertion\" is confusing. Any reason to not keep it as `ImportAssertionDuplicateKey`?",
+      "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a934aee2_141bd3cc",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-19T22:04:20Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eedbee5_135a5060",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-19T22:04:20Z",
+      "side": 1,
+      "message": "Please update the comments as well.",
+      "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0dafd95_55611885",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-19T22:04:20Z",
+      "side": 1,
+      "message": "Should this method be changed to `ParseImportAttributesClause` as well?",
+      "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
