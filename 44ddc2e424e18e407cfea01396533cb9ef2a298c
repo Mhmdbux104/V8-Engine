@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c68408_7bc8a4dd",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-19T23:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1947ab36_1bcb7010",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 46
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c44dc25_9c078a99",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-01-19T10:15:59Z",
       "side": 1,
       "message": "... and you shouldn\u0027t delete these explicitly. (Continuation to the Zone allocation comment.)",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 17
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9610765f_ec452aef",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-19T23:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c44dc25_9c078a99",
       "range": {
         "startLine": 221,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf39950_5502ad83",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-19T23:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61cddc06_07042838",
+      "range": {
+        "startLine": 284,
+        "startChar": 28,
+        "endLine": 284,
+        "endChar": 46
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2413a10_7567a16e",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc9599b_f241a733",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 3269,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-19T23:20:11Z",
+      "side": 1,
+      "message": "Yes, that could be a possibility, but in my latest iteration I modified the code. When we only have one condition, we keep the previous node that contains all the elements inline and does not need the extra structure to support a list of conditions and then.\n\nThis is a proposal and I would like feedback on this approach. This is similar to what is done for Nary operation when there are only two operands, they go back to Binary operation.",
+      "parentUuid": "c2413a10_7567a16e",
+      "range": {
+        "startLine": 3269,
+        "startChar": 18,
+        "endLine": 3269,
+        "endChar": 50
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ede4897_0c3af5f7",
@@ -140,6 +236,30 @@
       "writtenOn": "2024-01-19T10:15:59Z",
       "side": 1,
       "message": "Do we need this variable or could we use then_expression directly? Now we no longer need to keep track of the first.\n\n(Ditto for first_then_range)",
+      "range": {
+        "startLine": 3279,
+        "startChar": 2,
+        "endLine": 3279,
+        "endChar": 36
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198f60d0_840e7136",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 3279,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-19T23:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ede4897_0c3af5f7",
       "range": {
         "startLine": 3279,
         "startChar": 2,
@@ -196,6 +316,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "638a3d27_7ce9dbc7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 3306,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-19T23:20:11Z",
+      "side": 1,
+      "message": "I refactored this part to make it look more to the previous version of the Conditional Expression and cleaner.",
+      "parentUuid": "2ec309bf_36cd9562",
+      "range": {
+        "startLine": 3306,
+        "startChar": 6,
+        "endLine": 3306,
+        "endChar": 62
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7d48310_e0baa01b",
@@ -233,6 +377,30 @@
       "side": 1,
       "message": "Actually, with the other changes... do you even need this? Since this is only called when the expression is a conditional chain.",
       "parentUuid": "a7d48310_e0baa01b",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 71
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7bd604d_5b35cdea",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-19T23:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ba8f61_1fa4df62",
       "range": {
         "startLine": 250,
         "startChar": 0,
