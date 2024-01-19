@@ -34,6 +34,24 @@
       "parentUuid": "3510cee9_32fc3f42",
       "revId": "62bb3a83246568aacc707e7e9b6d36f7266b6d12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9efada2_c4bb16ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-19T11:41:11Z",
+      "side": 1,
+      "message": "For `NaryOperation`, the distinction between `first_` vs `subsequent_` is because there are N expressions but N - 1 operators, and we store the operator positions in the `NaryOperationEntry`.",
+      "parentUuid": "fbe0e84d_1ec88973",
+      "revId": "62bb3a83246568aacc707e7e9b6d36f7266b6d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
