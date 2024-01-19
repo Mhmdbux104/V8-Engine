@@ -220,6 +220,17 @@ class ObjectTemplateInfo
   TQ_OBJECT_CONSTRUCTORS(ObjectTemplateInfo)
 };
 
+class DictionaryTemplateInfo
+    : public TorqueGeneratedDictionaryTemplateInfo<DictionaryTemplateInfo,
+                                                   HeapObject> {
+ public:
+  NEVER_READ_ONLY_SPACE
+
+  class BodyDescriptor;
+
+  TQ_OBJECT_CONSTRUCTORS(DictionaryTemplateInfo)
+};
+
 }  // namespace internal
 }  // namespace v8
 
