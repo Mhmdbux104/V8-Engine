@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa802b20_4711c0d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-19T21:42:37Z",
+      "side": 1,
+      "message": "That I2P is special because it was about deprecation, we wanted to give a heads up instead of ship the deprecation right away. For shipping a new TC39 Stage 3+ feature, an I2P isn\u0027t required.",
+      "parentUuid": "7d20c353_a9e46805",
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e9f18e3_dd2e85c8",
         "filename": "src/api/api.cc",
         "patchSetId": 50
