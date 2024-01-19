@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "303fa981_f82ee719",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "As discussed offline:\n\nbased on the DCHECK below, sloppy eval can only extend vars in FUNCTION_SCOPE, EVAL_SCOPE or BLOCK_SCOPE, not in SCRIPT_SCOPE (that would be a problem because then 2 things would compete for the slot).\n\nThings can still go wrong if some code just checks the extension without checking the scope type.\n\n-\u003e I added runtime debug-mode asserts to CodeStubAssembler::GotoIfHasContextExtensionUpToDepth and JSTypedLowering::ReduceJSHasContextExtension  that we never iterate through a ScriptContext there.\n\nAfaics all LdaLookupContextSlot / LdaLookupGlobalSlot handling in all tiers goes through those bottlenecks.\n\n-\u003e This will still change a bit after I rebase on top of the Turbofan runtime assert CL.",
+      "parentUuid": "6a31d86b_ca63aa8c",
+      "range": {
+        "startLine": 485,
+        "startChar": 7,
+        "endLine": 485,
+        "endChar": 30
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64ab4298_b87b86bf",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-16T14:58:52Z",
       "side": 1,
       "message": "return based on `v8_flags.const_tracking_let`?",
+      "range": {
+        "startLine": 489,
+        "startChar": 11,
+        "endLine": 489,
+        "endChar": 23
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b0ed2a_a1e34806",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "I think it\u0027s more idiot proof to have a fixed context size independent of the flag, so that less places need to check the flag when they figure out where in the context their stuff is. I don\u0027t see a real upside of making this more complicated. Am I missing an upside?",
+      "parentUuid": "64ab4298_b87b86bf",
       "range": {
         "startLine": 489,
         "startChar": 11,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fabdaa6_3e9b1f80",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d3a7e9_7055dfdd",
+      "range": {
+        "startLine": 830,
+        "startChar": 56,
+        "endLine": 830,
+        "endChar": 65
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d88ccb5_bc90f948",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-01-16T14:58:52Z",
       "side": 1,
       "message": "is this FixedArrayy guaranteed to exist?",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7172c0_dcae52bf",
+        "filename": "src/compiler/const-tracking-let-helpers.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "There\u0027s at least a 0-length FixedArray there.",
+      "parentUuid": "4d88ccb5_bc90f948",
       "range": {
         "startLine": 23,
         "startChar": 19,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73956a2f_0e7200ce",
+        "filename": "src/compiler/const-tracking-let-helpers.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "(See other comment)",
+      "parentUuid": "0fff6907_06733930",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78617964_5ef73d67",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-01-16T14:58:52Z",
       "side": 1,
       "message": "Is there a way to DCHECK or assert that the context header length is Context::MIN_CONTEXT_EXTENDED_SLOTS?",
+      "range": {
+        "startLine": 976,
+        "startChar": 23,
+        "endLine": 976,
+        "endChar": 49
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3d7a90_ba3ff075",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "Didn\u0027t find an easy way to assert this...",
+      "parentUuid": "78617964_5ef73d67",
       "range": {
         "startLine": 976,
         "startChar": 23,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e020493_ba91de58",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a68b958_aa20679a",
+      "range": {
+        "startLine": 983,
+        "startChar": 20,
+        "endLine": 983,
+        "endChar": 25
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46e558b7_369ba187",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-01-16T14:58:52Z",
       "side": 1,
       "message": "nit: a Cell pointing to DependentCode",
+      "range": {
+        "startLine": 176,
+        "startChar": 11,
+        "endLine": 176,
+        "endChar": 24
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a57355_8bd01149",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e558b7_369ba187",
       "range": {
         "startLine": 176,
         "startChar": 11,
@@ -227,6 +419,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64fc6a5f_ce833645",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "That would mean we\u0027d also get the dependency even if we exit below (orig code line 177). Whereas in the current version, we don\u0027t get the dependency in that case. Should I still make that change?",
+      "parentUuid": "aa893905_5d2d724f",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 38
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f1457fa_6bf34d97",
         "filename": "src/compiler/js-context-specialization.cc",
         "patchSetId": 60
@@ -238,6 +454,30 @@
       "writtenOn": "2024-01-16T14:58:52Z",
       "side": 1,
       "message": "this is already guaranteed, right?",
+      "range": {
+        "startLine": 223,
+        "startChar": 25,
+        "endLine": 223,
+        "endChar": 47
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d7eb10_60f5f0ca",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f1457fa_6bf34d97",
       "range": {
         "startLine": 223,
         "startChar": 25,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35663fc_b48ec455",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "Done; called it IsConstTrackingLetVariableSurelyNotConstant.",
+      "parentUuid": "970106e8_436e4242",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 72
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a3ceb70_1edea963",
@@ -284,6 +548,30 @@
       "writtenOn": "2024-01-16T14:58:52Z",
       "side": 1,
       "message": "when is this allowed?",
+      "range": {
+        "startLine": 878,
+        "startChar": 16,
+        "endLine": 878,
+        "endChar": 27
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4802e1a8_96ea8ae9",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "Added a comment:\n          // The slot contains `undefined` before the variable is initialized.",
+      "parentUuid": "7a3ceb70_1edea963",
       "range": {
         "startLine": 878,
         "startChar": 16,
@@ -319,6 +607,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2ecb53b_a6e08710",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "The same thing that happens without this flag being on (the else branch below), so, we use OutputStaCurrentContextSlot or OutputStaContext slot, like we did before this CL.\n\n(I probably misunderstood the question?)",
+      "parentUuid": "95fdf066_583e7614",
+      "range": {
+        "startLine": 779,
+        "startChar": 40,
+        "endLine": 779,
+        "endChar": 44
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58c77d53_e34d4b14",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 60
@@ -330,6 +642,30 @@
       "writtenOn": "2024-01-16T14:58:52Z",
       "side": 1,
       "message": "keep this the same between maglev and TF, otherwise debugging gets weird -- also, if you drop this comparison, you can drop the differentiation between tagged and non-tagged checks, which would be nice IMO.",
+      "range": {
+        "startLine": 3070,
+        "startChar": 0,
+        "endLine": 3075,
+        "endChar": 41
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc328ba9_59e80285",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 3075,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T13:40:34Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027m keeping this \"if it\u0027s the same value\" shortcut.",
+      "parentUuid": "58c77d53_e34d4b14",
       "range": {
         "startLine": 3070,
         "startChar": 0,
