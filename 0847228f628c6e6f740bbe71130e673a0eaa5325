@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e71a6f0_7402913b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-19T10:47:26Z",
+      "side": 1,
+      "message": "PTAL! :)\n\nAs I mentioned, I\u0027m fixing this like that for now so that we have a small fix to backmerge, and we can in a follow up change the meaning of is_stable.",
+      "revId": "0847228f628c6e6f740bbe71130e673a0eaa5325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
