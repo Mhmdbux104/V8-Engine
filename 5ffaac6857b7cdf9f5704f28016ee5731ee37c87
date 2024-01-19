@@ -16,6 +16,23 @@
       "message": "ok, since we are waiting for the cut and it\u0027s friday I did the refactorings from the last cl 😊",
       "revId": "5ffaac6857b7cdf9f5704f28016ee5731ee37c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033adadd_d47a2d69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-19T16:36:17Z",
+      "side": 1,
+      "message": "I didn\u0027t look at the details yet, but the pinpoint looks promising! Are most of the gains from GVNing non-value nodes? If so, I\u0027d be curious to know what kind of nodes, if you have a idea :)",
+      "revId": "5ffaac6857b7cdf9f5704f28016ee5731ee37c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
