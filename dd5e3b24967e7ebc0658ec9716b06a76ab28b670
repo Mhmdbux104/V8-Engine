@@ -16,6 +16,46 @@
       "message": "Thanks for the review! Comments addressed in patch set 2, rebased in patch set 3, need a fresh LGTM for the `base::EnumSet` change.",
       "revId": "dd5e3b24967e7ebc0658ec9716b06a76ab28b670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc6a02c_1091ae6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T19:41:47Z",
+      "side": 1,
+      "message": "Thanks for addressing even the optional nits. Much nicer now!\n\nLGTM with one final nit.",
+      "revId": "dd5e3b24967e7ebc0658ec9716b06a76ab28b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6d1169_5dc9edcf",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T19:41:47Z",
+      "side": 1,
+      "message": "mini-nit: This name is inconsistent now. You could completely avoid it via\n`auto compile_options \u003d reader-\u003eRead\u003cCompileTimeImport::StorageType\u003e`.",
+      "range": {
+        "startLine": 765,
+        "startChar": 8,
+        "endLine": 765,
+        "endChar": 19
+      },
+      "revId": "dd5e3b24967e7ebc0658ec9716b06a76ab28b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
