@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b436ce5_708b4722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-19T18:32:49Z",
+      "side": 1,
+      "message": "+Leszek after today\u0027s discussion.\n\nPlease take a look again. We now use fast in object properties when possible. That\u0027s roughly as fast as creating the dictionary object (maybe slightly slower) and on my local machine ~3x faster than Blink\u0027s baseline. The cache speeds this up to ~7x faster in creation time.",
+      "revId": "cb6d9c30db80f7259bd394481bf68ee13b489ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
