@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39be2002_d1f75c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-19T16:25:34Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "d9f20a77cf820f936596c4cb9460ff6bb9bf51a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7e7ac7_372243f6",
+        "filename": "builders/try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-19T16:25:34Z",
+      "side": 1,
+      "message": "I copy pasted from here... which was also wrong :(",
+      "range": {
+        "startLine": 231,
+        "startChar": 37,
+        "endLine": 231,
+        "endChar": 55
+      },
+      "revId": "d9f20a77cf820f936596c4cb9460ff6bb9bf51a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
