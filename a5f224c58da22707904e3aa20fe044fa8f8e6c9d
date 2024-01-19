@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec6b599_0ec34be4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-01-19T11:38:52Z",
+      "side": 1,
+      "message": "While waiting for OWNER approval I also created a fix",
+      "revId": "a5f224c58da22707904e3aa20fe044fa8f8e6c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
