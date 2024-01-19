@@ -8667,8 +8667,7 @@ wasm::WasmCompilationResult CompileWasmMathIntrinsic(
   SourcePositionTable* source_positions = nullptr;
   MachineGraph* mcgraph = CreateCommonMachineGraph(&zone);
 
-  wasm::CompilationEnv env(nullptr, wasm::WasmFeatures::All(),
-                           wasm::kNoDynamicTiering);
+  wasm::CompilationEnv env;
 
   WasmGraphBuilder builder(&env, mcgraph->zone(), mcgraph, sig,
                            source_positions,

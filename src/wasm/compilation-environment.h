@@ -59,6 +59,17 @@ struct CompilationEnv {
 
   const DynamicTiering dynamic_tiering;
 
+  constexpr CompilationEnv()
+      : module(nullptr),
+        enabled_features(WasmFeatures::All()),
+        dynamic_tiering(DynamicTiering::kNoDynamicTiering) {}
+
+ private:
+  // The CompilationEnv should only be constructed by the NativeModule. To keep
+  // the `constexpr` and avoid dependency cycles, we make the constructor
+  // private and declare `NativeModule` as a friend so that only the
+  // NativeModule can create the CompilationEnv.
+  friend NativeModule;
   constexpr CompilationEnv(const WasmModule* module,
                            WasmFeatures enabled_features,
                            DynamicTiering dynamic_tiering)
