@@ -141,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb614aa_03fb3b28",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-19T20:32:36Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s postpone that discussion. There are more things we could clean up about our internal handling of types and their names and their shorthands 😊",
+      "parentUuid": "bc2f8dd4_beb6b372",
+      "range": {
+        "startLine": 1548,
+        "startChar": 0,
+        "endLine": 1549,
+        "endChar": 57
+      },
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "215123f1_9290c195",
@@ -815,6 +839,24 @@
       "side": 1,
       "message": "Right. We could also just say `using CompileTimeImports \u003d base::EnumSet\u003c...\u003e` if that makes it work. But the current version is also fine.",
       "parentUuid": "5d829462_0dadf8c7",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5bab4d_0b00ed3e",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-19T20:32:36Z",
+      "side": 1,
+      "message": "That\u0027s a good idea. Done.",
+      "parentUuid": "e5c2dc61_2b3024a7",
       "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

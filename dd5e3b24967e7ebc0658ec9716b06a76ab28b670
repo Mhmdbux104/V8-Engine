@@ -56,6 +56,30 @@
       },
       "revId": "dd5e3b24967e7ebc0658ec9716b06a76ab28b670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8616cc_6c82085b",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-19T20:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c6d1169_5dc9edcf",
+      "range": {
+        "startLine": 765,
+        "startChar": 8,
+        "endLine": 765,
+        "endChar": 19
+      },
+      "revId": "dd5e3b24967e7ebc0658ec9716b06a76ab28b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
