@@ -262,7 +262,13 @@ bool Name::IsInteresting(Isolate* isolate) {
   // these strings and interesting symbols.
   return (IsSymbol(this) && Symbol::cast(this)->is_interesting_symbol()) ||
          this == *isolate->factory()->toJSON_string() ||
-         this == *isolate->factory()->get_string();
+         this == *isolate->factory()->get_string() ||
+         this == *isolate->factory()->toString_string();
+  ;
+}
+
+bool Name::IsToString(Isolate* isolate) {
+  return this == *isolate->factory()->toString_string();
 }
 
 bool Name::IsPrivate() {

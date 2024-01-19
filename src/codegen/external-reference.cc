@@ -1406,6 +1406,17 @@ static Address InvalidatePrototypeChainsWrapper(Address raw_map) {
 FUNCTION_REFERENCE(invalidate_prototype_chains_function,
                    InvalidatePrototypeChainsWrapper)
 
+uint32_t InitializeToStringBitWrapper(Isolate* isolate, Address raw_map) {
+  // Use uint32_t to avoid complexity around bool return types.
+  static constexpr uint32_t kTrue = 1;
+  static constexpr uint32_t kFalse = 0;
+  Tagged<Map> map = Map::cast(Tagged<Object>(raw_map));
+  return map->InitializeToStringBit(isolate) ? kTrue : kFalse;
+}
+
+FUNCTION_REFERENCE(initialize_toString_bit_function,
+                   InitializeToStringBitWrapper)
+
 double modulo_double_double(double x, double y) { return Modulo(x, y); }
 
 FUNCTION_REFERENCE_WITH_TYPE(mod_two_doubles_operation, modulo_double_double,

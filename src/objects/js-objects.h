@@ -520,6 +520,14 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   static bool UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate);
   static Tagged<Map> InvalidatePrototypeChains(Tagged<Map> map);
   static void InvalidatePrototypeValidityCell(Tagged<JSGlobalObject> global);
+  static Tagged<Map> InvalidateToStringValidityCellChains(
+      Tagged<JSObject> object, Isolate* isolate);
+  static Tagged<Map> InvalidateToStringValidityCellChainsForMap(
+      Tagged<Map> map, Isolate* isolate);
+  static void InvalidateToStringValidityCell(Tagged<JSObject> object,
+                                             Isolate* isolate);
+  static void InvalidateToStringValidityCellForMap(Tagged<Map> map,
+                                                   Isolate* isolate);
 
   // Updates prototype chain tracking information when an object changes its
   // map from |old_map| to |new_map|.
