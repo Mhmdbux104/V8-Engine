@@ -16,6 +16,207 @@
       "message": "kicking off try jobs",
       "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec0bb5e_f5b5767a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T10:15:59Z",
+      "side": 1,
+      "message": "getting there! Now I looked at the parser parts especially",
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1947ab36_1bcb7010",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T10:15:59Z",
+      "side": 1,
+      "message": "Why do we need to do this, can\u0027t it be some \"if\" along the line is always true, so we don\u0027t need to bind the last else label? I might be misreading what\u0027s going on here though - a clarifying comment here would be good.",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 46
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c44dc25_9c078a99",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T10:15:59Z",
+      "side": 1,
+      "message": "... and you shouldn\u0027t delete these explicitly. (Continuation to the Zone allocation comment.)",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 17
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61cddc06_07042838",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T10:15:59Z",
+      "side": 1,
+      "message": "These should be allocated in the Zone, not via the default C++ allocator.",
+      "range": {
+        "startLine": 284,
+        "startChar": 28,
+        "endLine": 284,
+        "endChar": 46
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2413a10_7567a16e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 3269,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T10:15:59Z",
+      "side": 1,
+      "message": "If I read this code correctly, now a conditional expression will be a ConditionalChainExpression even if there\u0027s only one conditional, is that correct?\n\nIf yes, then the Ast node ConditionalExpression never occurs and can be removed, right?",
+      "range": {
+        "startLine": 3269,
+        "startChar": 18,
+        "endLine": 3269,
+        "endChar": 50
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ede4897_0c3af5f7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 3279,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T10:15:59Z",
+      "side": 1,
+      "message": "Do we need this variable or could we use then_expression directly? Now we no longer need to keep track of the first.\n\n(Ditto for first_then_range)",
+      "range": {
+        "startLine": 3279,
+        "startChar": 2,
+        "endLine": 3279,
+        "endChar": 36
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6750383b_fb09205b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 3296,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T10:15:59Z",
+      "side": 1,
+      "message": "Now you\u0027re using CollapseConditionalChain for both creating the conditional chain and adding to it, and you control with the expr parameter which one the function should do. You could separate these 2 uses; we always know which one we need to call, so no reason to have the same function do both.",
+      "range": {
+        "startLine": 3296,
+        "startChar": 10,
+        "endLine": 3296,
+        "endChar": 34
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec309bf_36cd9562",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 3306,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T10:15:59Z",
+      "side": 1,
+      "message": "I was a bit confused why this was assigned into a variable called `condition` since this is now the \"else\" part of the expression.\n\nHow about using a separate variable name like next_condition_or_else_expression?\n\nThat would also read neatly below, where one branch uses it as the next condition and another one uses it as an else expression. If you want to make it extremely clear one branch could then do\n\nExprT\u0026 next_condition \u003d next_condition_or_else_expression;\n\nand another one\n\nExprT\u0026 else_expression \u003d next_condition_or_else_expression;",
+      "range": {
+        "startLine": 3306,
+        "startChar": 6,
+        "endLine": 3306,
+        "endChar": 62
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d48310_e0baa01b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T10:15:59Z",
+      "side": 1,
+      "message": "Since only one branch does something, this can be written shorter like:\n\n```\nif (*x \u0026\u0026 (*x)-\u003eIsConditionalChain()) {\n  Append...();\n }\n```",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 71
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

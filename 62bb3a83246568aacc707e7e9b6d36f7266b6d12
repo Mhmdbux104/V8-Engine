@@ -16,6 +16,24 @@
       "message": "Hi, I addressed some of the comments on the CL. For the last one about the \"!\u003d nullptr\"; I agree with the change to just checking directly in the if, but the whole file contains repeatedly the \"!\u003d nullptr\". Should I update all the other checks to have the file with a consistent style?\n\nFor the special treatment for the first condition and then, I was following the pattern for the NaryOperation. They mention that the first expression is stored inline, and I was wondering if this is for a particular reason.",
       "revId": "62bb3a83246568aacc707e7e9b6d36f7266b6d12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe0e84d_1ec88973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T10:15:59Z",
+      "side": 1,
+      "message": "It\u0027s fine to mix styles in old and new code. So using the nullptr-less style in the new code while keeping the old code as is is the way to go.\n\nNo idea about NaryOperation actually, why it was decided to be done that way. I wonder if it\u0027s some kind of an optimization for the cases where there is only one. There it\u0027s only one expression so it\u0027s less [mental] overhead to store separately than here though.",
+      "parentUuid": "3510cee9_32fc3f42",
+      "revId": "62bb3a83246568aacc707e7e9b6d36f7266b6d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
