@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b82f03_a514d37f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-19T10:14:09Z",
+      "side": 1,
+      "message": "Note: benchmarks before PS2 (late Jan 18th) are likely not representative as they were affected by a temporary perf. regression with the sandbox (see https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1519385)",
+      "revId": "f74ded90d1558e8f8a9643e6cfb9e4b40bd728fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
