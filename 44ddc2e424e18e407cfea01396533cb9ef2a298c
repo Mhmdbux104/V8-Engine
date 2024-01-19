@@ -217,6 +217,30 @@
       },
       "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ba8f61_1fa4df62",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-19T11:43:14Z",
+      "side": 1,
+      "message": "Actually, with the other changes... do you even need this? Since this is only called when the expression is a conditional chain.",
+      "parentUuid": "a7d48310_e0baa01b",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 71
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
