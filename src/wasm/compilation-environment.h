@@ -11,6 +11,7 @@
 
 #include <memory>
 
+#include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-features.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
@@ -59,12 +60,16 @@ struct CompilationEnv {
 
   const DynamicTiering dynamic_tiering;
 
-  constexpr CompilationEnv(const WasmModule* module,
-                           WasmFeatures enabled_features,
-                           DynamicTiering dynamic_tiering)
-      : module(module),
-        enabled_features(enabled_features),
-        dynamic_tiering(dynamic_tiering) {}
+  constexpr CompilationEnv()
+      : module(nullptr),
+        enabled_features(WasmFeatures::All()),
+        dynamic_tiering(DynamicTiering::kNoDynamicTiering) {}
+
+  constexpr explicit CompilationEnv(const NativeModule* native_module)
+      : module(native_module->module()),
+        enabled_features(native_module->enabled_features()),
+        dynamic_tiering(native_module->compilation_state()->dynamic_tiering()) {
+  }
 };
 
 // The wire bytes are either owned by the StreamingDecoder, or (after streaming)

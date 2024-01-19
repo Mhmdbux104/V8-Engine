@@ -2127,9 +2127,7 @@ static void TestBuildGraphForSimpleExpression(WasmOpcode opcode) {
   compiler::JSGraph jsgraph(isolate, &graph, &common, nullptr, nullptr,
                             &machine);
   const FunctionSig* sig = WasmOpcodes::Signature(opcode);
-  WasmModule module;
-  WasmFeatures enabled;
-  CompilationEnv env(&module, enabled, DynamicTiering::kDynamicTiering);
+  CompilationEnv env;
 
   if (sig->parameter_count() == 1) {
     uint8_t code[] = {WASM_NO_LOCALS, kExprLocalGet, 0,
