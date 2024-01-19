@@ -16,6 +16,443 @@
       "message": "It\u0027s not as big as it looks! There\u0027s a *lot* of plumbing in this CL.\n\nThe highlights are:\n- In wasm-js.cc, we add an \"options\" parameter to every WebAssembly.* function that can trigger compilation, and have a single helper function that parser these into a \"WasmCompileOptions\" bit field.\n- At compile time (in module-compiler.cc), we are required to validate compile-time imports. For efficiency, we also populate module-\u003etype_feedback.well_known_imports at the same time; we use this information later to determine which imports have already been satifsied. It is guaranteed by construction that WellKnownImport values that can be found at compile time can never be found any other way.\n- At instantiation time (in module-instantiate.cc) we no longer need to detect the builtins that are now compile-time imports. Instead, we materialize functions for them, which become visible when the module exports them, and they\u0027re also called by Liftoff code (like any other imported function).\n- As far as the WasmEngine and NativeModule serialization are concerned, the conceptual source of a module is now a pair of (wire bytes, compile options); hence the compile_options must be passed around to most places that also need the wire bytes.\n\nThe spec for all this is at https://github.com/WebAssembly/js-string-builtins/blob/main/proposals/js-string-builtins/Overview.md. It\u0027s a bit light on some of the details; I will request clarifications.\n\nI will also add some additional tests as a follow-up.\n\nPTAL.",
       "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be863ed_abc83f31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "A number of minor comments, otherwise LGTM.",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03fad44_33239451",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "nit (optional): If you use `{}` instead of `()` it makes it clear that this creates an (empty) object and is not a function call (of course we are totally not consistent with this syntax, but for new code it might make sense).",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9755ce4_2f58216a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Really, we have both now? This is getting confusing. What\u0027s the difference between those types?",
+      "range": {
+        "startLine": 1548,
+        "startChar": 0,
+        "endLine": 1549,
+        "endChar": 57
+      },
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215123f1_9290c195",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Would it be simpler to express this as `static constexpr auto kSig_e_i \u003d FixedSizeSignature\u003cValueType\u003e::Returns(kRefExtern).Params(kI32);`?\nOr are we missing `constexpr` support in `FixedSizeSignature`?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac75b496_60d76a39",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Why do we wrap one string in quotation marks and the other one not?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10d3480_d9fe488e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "The name of this function currently does not reflect that this also initializes the well_known_imports. Can we add this somehow?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fecaf62_dbc8cb93",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Can we `DCHECK_EQ(module-\u003enum_imported_functions, statuses.size());` here?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b6d6ff_38de336a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Is it OK to only check this down here? Does that mean that if another import is passed during instantiation, we use that instead of the compile-time import?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77321dc8_6f70a722",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Is `length` the number of parameters expected? Can we rename this or add a comment?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4583d6b7_050da6c5",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "nit: const reference?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d9b6bc_4abaf6a3",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Should this print `module_name` instead of `import_name`?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514b31b0_f2e085f1",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "nit: const reference",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792ea107_e96508b1",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "again: const reference",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cda5ed4_5bfaab88",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "... and compile-time imports.",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63daad2b_1aede100",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "This is getting into bikeshedding, but I think the name is way more generic than it needs to be. Can we just name this `CompileTimeImports`?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411ebef0_db4ce255",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "We should actually make `EnumSet` define it\u0027s underlying type and use that here instead of `int`. Or use `decltype(ToIntegral())`, but that\u0027s more cryptic.",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5099791b_44e6d6ce",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "nit: Wouldn\u0027t it be simpler to pass the isolate pointer and the arg handle instead?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7908e200_c5d9f021",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Since we had bugs before in similar code, we should add tests (or a TODO for now) to test an `options` object which throws on certain accesses.",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168baf30_53b29fc5",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "You are the expert here, but don\u0027t we have a more efficient way to iterate index properties than to check every single one?",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 42
+      },
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81873988_e5827bfd",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "nit: const reference (a non-const reference is actually only valid because the `type_feedback` field is declared `mutable`).",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be449fca_1029c378",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Can\u0027t we just assign instead?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f0efa9_0c3573b7",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "The underlying type of `WellKnownImport` is actually `uint8_t`. I guess we should cast to that instead of `int`. You can use `std::underlying_type_t\u003cWellKnownImport\u003e` to get that type.",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db087616_30627b26",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "These are never set currently, right? Can we leave a TODO to add tests for serialization and deserialization if options are present?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b27ea6_0438b85a",
+        "filename": "test/mjsunit/wasm/imported-strings-streaming.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Can we add a string or regexp for the error message?",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4908582_4a7966e6",
+        "filename": "test/mjsunit/wasm/imported-strings-streaming.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-19T17:13:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "c139767e4365cef607a79fe4587c40c0edd39448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
