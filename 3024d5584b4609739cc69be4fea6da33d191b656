@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3adeed0_e5f5ebf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-19T11:50:56Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "3024d5584b4609739cc69be4fea6da33d191b656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c10205_0da76585",
+        "filename": "test/mjsunit/wasm/imported-strings.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-19T11:50:56Z",
+      "side": 1,
+      "message": "This `if`-block, as well as the two entirely new tests below, are copy-pasted from the existing stringref equivalents (see mjsunit/wasm/stringref-exec-gc), and only very slightly adapted to work with imported functions instead of stringref instructions.",
+      "range": {
+        "startLine": 784,
+        "startChar": 4,
+        "endLine": 784,
+        "endChar": 36
+      },
+      "revId": "3024d5584b4609739cc69be4fea6da33d191b656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
