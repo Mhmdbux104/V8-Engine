@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dca60add_9a6bbe9f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 51
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-19T03:52:15Z",
+      "side": 1,
+      "message": "Commented below :)",
+      "parentUuid": "a9029a45_1f04661b",
+      "range": {
+        "startLine": 1298,
+        "startChar": 0,
+        "endLine": 1298,
+        "endChar": 54
+      },
+      "revId": "86191624002010b5435091f0841b0817fde987e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7629b450_f4482fe0",
         "filename": "src/builtins/convert.tq",
         "patchSetId": 51
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71d10da2_c3e9643b",
+        "filename": "src/builtins/convert.tq",
+        "patchSetId": 51
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-19T03:52:15Z",
+      "side": 1,
+      "message": "It should be here: https://chromium-review.googlesource.com/c/v8/v8/+/5082566/comment/e09e574a_9d4473a9/\n\nit is used for converting bit-casted float32 to float16",
+      "parentUuid": "7629b450_f4482fe0",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 1
+      },
+      "revId": "86191624002010b5435091f0841b0817fde987e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8ce461f_f9b8072b",
         "filename": "src/builtins/convert.tq",
         "patchSetId": 51
@@ -77,6 +125,30 @@
       "writtenOn": "2024-01-18T11:51:03Z",
       "side": 1,
       "message": "Can we just add ChangeFloat16ToFloat64 instead and reduce the number of macros exposed in torque?",
+      "range": {
+        "startLine": 367,
+        "startChar": 9,
+        "endLine": 367,
+        "endChar": 48
+      },
+      "revId": "86191624002010b5435091f0841b0817fde987e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19302efa_4368a3fb",
+        "filename": "src/builtins/convert.tq",
+        "patchSetId": 51
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-19T03:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8ce461f_f9b8072b",
       "range": {
         "startLine": 367,
         "startChar": 9,
