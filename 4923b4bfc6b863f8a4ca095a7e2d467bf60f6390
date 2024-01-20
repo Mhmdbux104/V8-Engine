@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9285535_b97ee34a",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2024-01-20T12:28:16Z",
+      "side": 1,
+      "message": "Reverted for now -- I eventually plan to parametrize the error message so that it only refers to \"assertion\" when using the `assert` keyword.",
+      "parentUuid": "725682eb_2c05e15f",
+      "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a934aee2_141bd3cc",
@@ -82,6 +100,24 @@
       "writtenOn": "2024-01-19T22:04:20Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "357fa16f_92daa2f7",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2024-01-20T12:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a934aee2_141bd3cc",
       "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "879a5538_2e4359c3",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2024-01-20T12:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eedbee5_135a5060",
+      "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0dafd95_55611885",
@@ -116,6 +170,24 @@
       "writtenOn": "2024-01-19T22:04:20Z",
       "side": 1,
       "message": "Should this method be changed to `ParseImportAttributesClause` as well?",
+      "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3141e7_1d6a9408",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2024-01-20T12:28:16Z",
+      "side": 1,
+      "message": "Renamed to `ParseImportWithClause` since the grammar production is now called `WithClause`",
+      "parentUuid": "c0dafd95_55611885",
       "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
