@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c7b057a_08d7ac2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2024-01-20T14:03:08Z",
+      "side": 1,
+      "message": "I\u0027m marking the type alias as V8_DEPRECATE_SOON because now it\u0027s not used anywhere (neither in the API nor in internal code)",
+      "revId": "b4d0cde13085ee516498c7c99fef6fc56e18e8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
