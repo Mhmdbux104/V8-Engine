@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5fec0375_325bda32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2024-01-20T16:25:06Z",
+      "side": 1,
+      "message": "The fetch-related changes in Chromium have been landed, so this is ready to go.\n\nI have one question though. WPT has some tests using `with`, and they are currently expected to be failing in Chromium. After that this is enabled by default, those tests will start passing and thus they will fail (as they are not failing anymore as expected). Will the expectations be updated automatically as Chromium is updated to this V8 commit? Or do I need to prepare a patch with that?",
+      "revId": "a45371d314c9884509f1370b18465060a9b01c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "496038f0_2fe2d2bb",
         "filename": "test/unittests/parser/parsing-unittest.cc",
         "patchSetId": 1
