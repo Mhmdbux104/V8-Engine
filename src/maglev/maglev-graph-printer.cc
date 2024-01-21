@@ -803,7 +803,7 @@ ProcessResult MaglevPrintingVisitor::Process(ControlNode* control_node,
     BasicBlock* target = control_node->Cast<JumpLoop>()->target();
 
     PrintVerticalArrows(os_, targets_, {}, {target}, true);
-    os_ << "◄─";
+    os_ << "◄";
     PrintPaddedId(os_, graph_labeller_, max_node_id_, control_node, "─", -2);
     std::replace(targets_.begin(), targets_.end(), target,
                  static_cast<BasicBlock*>(nullptr));
