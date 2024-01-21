@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de6a5831_3e0db90c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-21T08:03:01Z",
+      "side": 1,
+      "message": "So… Is the blink-dev group correct where to submit an I2S review that you\u0027ve mentioned? (Instead of the v8-users group?)",
+      "parentUuid": "fa802b20_4711c0d4",
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e9f18e3_dd2e85c8",
         "filename": "src/api/api.cc",
         "patchSetId": 50
