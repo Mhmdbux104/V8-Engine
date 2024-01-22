@@ -535,7 +535,9 @@ ClassType::ClassType(const Type* parent, Namespace* nspace,
       flags_(flags),
       generates_(generates),
       decl_(decl),
-      alias_(alias) {}
+      alias_(alias) {
+  ComputeTrustedFlag();
+}
 
 std::string ClassType::GetGeneratedTNodeTypeNameImpl() const {
   return generates_;
@@ -973,6 +975,20 @@ SourceId ClassType::AttributedToFile() const {
     return GetPosition().source;
   }
   return SourceFileMap::GetSourceId("src/objects/torque-defined-classes.tq");
+}
+
+void ClassType::ComputeTrustedFlag() {
+  // A type is considered trusted if it (ultimately) extends TrustedObject.
+  // The kTrusted class flag is essentially just the cached result of the
+  // necessary computation.
+  const ClassType* current = this;
+  do {
+    if (current->name() == "TrustedObject") {
+      flags_ |= ClassFlag::kTrusted;
+      break;
+    }
+    current = current->GetSuperClass();
+  } while (current);
 }
 
 void PrintSignature(std::ostream& os, const Signature& sig, bool with_names) {

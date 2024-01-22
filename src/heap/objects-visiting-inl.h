@@ -132,6 +132,7 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
         map, ConcreteVisitor::template Cast<TypeName>(object));
     TYPED_VISITOR_ID_LIST(CASE)
     TORQUE_VISITOR_ID_LIST(CASE)
+    TRUSTED_VISITOR_ID_LIST(CASE)
 #undef CASE
     case kVisitShortcutCandidate:
       return visitor->VisitShortcutCandidate(
@@ -173,7 +174,16 @@ void HeapVisitor<ResultType, ConcreteVisitor>::VisitMapPointerIfNeeded(
   static_cast<ConcreteVisitor*>(this)->VisitMapPointer(host);
 }
 
-#define VISIT(TypeName)                                                      \
+// TODO(1500887): remove this once all Code objects are in trusted space.
+V8_INLINE bool OutsideSandboxOrInReadonlySpace(Tagged<HeapObject> object) {
+#ifdef V8_ENABLE_SANDBOX
+  return !InsideSandbox(object.address()) || InReadOnlySpace(object);
+#else
+  return true;
+#endif
+}
+
+#define VISIT(TypeName, IsTrusted)                                           \
   template <typename ResultType, typename ConcreteVisitor>                   \
   ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit##TypeName(      \
       Tagged<Map> map, Tagged<TypeName> object) {                            \
@@ -185,6 +195,22 @@ void HeapVisitor<ResultType, ConcreteVisitor>::VisitMapPointerIfNeeded(
      * defintions. */                                                        \
     DCHECK_EQ(object->SizeFromMap(map),                                      \
               ObjectTraits<TypeName>::BodyDescriptor::SizeOf(map, object));  \
+    if constexpr (IsTrusted) {                                               \
+      DCHECK(IsTrustedObject(object));                                       \
+      /* Trusted objects are protected from modifications by an attacker as  \
+       * they are located outside of the sandbox. However, an attacker can   \
+       * still craft their own fake trusted objects inside the sandbox. In   \
+       * this case, bad things might happen if these objects are then        \
+       * processed by e.g. an object visitor as they will typically assume   \
+       * that these objects are trustworthy. The following check defends     \
+       * against that by ensuring that the object is outside of the sandbox. \
+       * See also crbug.com/c/1505089. */                                    \
+      SBXCHECK(OutsideSandboxOrInReadonlySpace(object));                     \
+    } else {                                                                 \
+      /* If this DCHECK fails, it means that the object type wasn't marked   \
+       * as trusted in the visitor id lists. */                              \
+      DCHECK(!IsTrustedObject(object));                                      \
+    }                                                                        \
     visitor->template VisitMapPointerIfNeeded<VisitorId::kVisit##TypeName>(  \
         object);                                                             \
     const int size =                                                         \
@@ -193,9 +219,16 @@ void HeapVisitor<ResultType, ConcreteVisitor>::VisitMapPointerIfNeeded(
                                                         visitor);            \
     return static_cast<ResultType>(size);                                    \
   }
-TYPED_VISITOR_ID_LIST(VISIT)
-TORQUE_VISITOR_ID_LIST(VISIT)
+
+#define VISIT_REGULAR(TypeName) VISIT(TypeName, false)
+#define VISIT_TRUSTED(TypeName) VISIT(TypeName, true)
+
+TYPED_VISITOR_ID_LIST(VISIT_REGULAR)
+TORQUE_VISITOR_ID_LIST(VISIT_REGULAR)
+TRUSTED_VISITOR_ID_LIST(VISIT_TRUSTED)
 #undef VISIT
+#undef VISIT_REGULAR
+#undef VISIT_TRUSTED
 
 template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitShortcutCandidate(

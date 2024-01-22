@@ -173,6 +173,9 @@ enum class ClassFlag {
   kGenerateFactoryFunction = 1 << 13,
   kCppObjectDefinition = 1 << 14,
   kCppObjectLayoutDefinition = 1 << 15,
+  // Note: this flag is computed based on the superclass hierarchy: a class is
+  // considered trusted if it ultimately extends TrustedObject.
+  kTrusted = 1 << 16,
 };
 using ClassFlags = base::Flags<ClassFlag>;
 
