@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8091ae90_75427548",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-22T19:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea273ff2_3bc6248d",
+      "range": {
+        "startLine": 2072,
+        "startChar": 2,
+        "endLine": 2072,
+        "endChar": 74
+      },
+      "revId": "ab8a4c165ca7e048f5a29ee5ba8d2b47e3c8c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee2932f6_7da71448",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-22T10:55:07Z",
       "side": 1,
       "message": "Style nit: could avoid repetition by assigning the zone ptr into a variable.",
+      "range": {
+        "startLine": 285,
+        "startChar": 9,
+        "endLine": 285,
+        "endChar": 26
+      },
+      "revId": "ab8a4c165ca7e048f5a29ee5ba8d2b47e3c8c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a94984_3a23eea1",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-22T19:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee2932f6_7da71448",
       "range": {
         "startLine": 285,
         "startChar": 9,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "892997bf_19d2a99f",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 3313,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-22T19:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34817eea_bb4470a9",
+      "range": {
+        "startLine": 3313,
+        "startChar": 4,
+        "endLine": 3313,
+        "endChar": 45
+      },
+      "revId": "ab8a4c165ca7e048f5a29ee5ba8d2b47e3c8c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9546f656_0cfda220",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dfe6b71_45bc9a4d",
+        "filename": "test/mjsunit/compiler/conditional-chain.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-22T19:01:29Z",
+      "side": 1,
+      "message": "Let me know if you see something that may not be following the style guide 😊 Thanks!!",
+      "parentUuid": "9546f656_0cfda220",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "ab8a4c165ca7e048f5a29ee5ba8d2b47e3c8c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "268972d8_fd2dfbc9",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-01-22T10:55:07Z",
       "side": 1,
       "message": "Nit: typo",
+      "range": {
+        "startLine": 5,
+        "startChar": 54,
+        "endLine": 5,
+        "endChar": 63
+      },
+      "revId": "ab8a4c165ca7e048f5a29ee5ba8d2b47e3c8c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98097b7_b97397ed",
+        "filename": "test/mjsunit/compiler/conditional-chain.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-22T19:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "268972d8_fd2dfbc9",
       "range": {
         "startLine": 5,
         "startChar": 54,
