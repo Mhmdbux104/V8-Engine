@@ -171,6 +171,19 @@ class MachineOptimizationReducer : public Next {
         return change_op->input();
       }
     }
+#if 0
+    else if(const TaggedBitcastOp* bitcast_op = input_op.TryCast<
+      Opmask::kBitcastTaggedToWordPtrForTagAndSmiBits>()) {
+        // TruncateWord64ToWord32(BitcastTaggedToWordPtrForTagAndSmiBits(Load(x))) =>
+        // Load(x)
+        if(from == RegisterRepresentation::Word64() && to == RegisterRepresentation::Word32() && kind == ChangeOp::Kind::kTruncate) {
+          DCHECK_EQ(assumption, ChangeOp::Assumption::kNoAssumption);
+
+
+        }
+        
+      }
+#endif
     return Next::ReduceChange(input, kind, assumption, from, to);
   }
 
