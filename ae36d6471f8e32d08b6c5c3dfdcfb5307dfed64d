@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fae0a52_6bc12aa5",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-22T19:06:19Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "6c2a0b64_f8020a7e",
+      "revId": "ae36d6471f8e32d08b6c5c3dfdcfb5307dfed64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "873cc2f4_192a9172",
