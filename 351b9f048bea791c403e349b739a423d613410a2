@@ -16,6 +16,57 @@
       "message": "Finally, seems to be passing tests. PTAL.",
       "revId": "351b9f048bea791c403e349b739a423d613410a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8700eb27_8cc6ca83",
+        "filename": "src/wasm/wasm-features.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-22T19:43:18Z",
+      "side": 1,
+      "message": "If you\u0027re intending to handle type reflection dynamically, you\u0027ll need more updates than this. E.g. you\u0027ll need to install WebAssembly.Function (among other things) during WasmJs::InstallConditionalFeatures.",
+      "revId": "351b9f048bea791c403e349b739a423d613410a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a003520_d72a1fe7",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3387,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-22T19:43:18Z",
+      "side": 1,
+      "message": "This comment is now inaccurate.",
+      "revId": "351b9f048bea791c403e349b739a423d613410a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85ee83b_be2d4be4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3402,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-22T19:43:18Z",
+      "side": 1,
+      "message": "Would be good to keep a comment above here explaining what it\u0027s for/why it\u0027s ifdef\u0027d out.",
+      "revId": "351b9f048bea791c403e349b739a423d613410a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
