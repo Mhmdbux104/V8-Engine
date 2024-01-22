@@ -48,6 +48,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9cea5e_6f068076",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T16:45:37Z",
+      "side": 1,
+      "message": "side-nit: I\u0027d prefer `GetOrCreateCapture` but seems like there are a few more like this (so definitely unrelated to this CL)",
+      "range": {
+        "startLine": 1717,
+        "startChar": 40,
+        "endLine": 1717,
+        "endChar": 50
+      },
+      "revId": "4e7e6ac7ce444a20dd7ae50c38f41f4816d4fa96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80658b70_be3bef05",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T16:45:37Z",
+      "side": 1,
+      "message": "nit: this could be a DCHECK",
+      "range": {
+        "startLine": 1736,
+        "startChar": 33,
+        "endLine": 1736,
+        "endChar": 60
+      },
+      "revId": "4e7e6ac7ce444a20dd7ae50c38f41f4816d4fa96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "493c8f1d_cf9b963d",
