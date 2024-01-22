@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f8484b_507566c8",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 3264283
+      },
+      "writtenOn": "2024-01-22T12:30:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "78442a13_55eeb31b",
+      "range": {
+        "startLine": 913,
+        "startChar": 18,
+        "endLine": 913,
+        "endChar": 29
+      },
+      "revId": "3219d8443da57f452837647ad53e5f35e33f77b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c579d1ca_5e854cca",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-22T11:08:46Z",
       "side": 1,
       "message": "I think this could already be part of `IsLiteralCompareTypeof`, no need for an extra helper",
+      "range": {
+        "startLine": 6802,
+        "startChar": 19,
+        "endLine": 6802,
+        "endChar": 50
+      },
+      "revId": "3219d8443da57f452837647ad53e5f35e33f77b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7e4745_ceda5e1a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6802,
+      "author": {
+        "id": 3264283
+      },
+      "writtenOn": "2024-01-22T12:30:05Z",
+      "side": 1,
+      "message": "If I reuse the `IsLiteralCompareTypeof` function, I would need to manually construct and return the `\u0027undefined\u0027` literal, which is not present in the source code. \n\nSubsequently, I need to use the `GetFlagForLiteral` function to retrieve the corresponding flag, which, in this case, is `LiteralFlag::kUndefined`. \n\nThis process appears somewhat convoluted, considering that I already know the associated flag.\n\n---\n\nAlternatively, I could modify the function signature of `IsLiteralCompareTypeof` to return value for the `TestTypeOfFlags::LiteralFlag`.\n\nThis would solve the issue. However, I would then need to call the `TestTypeOfFlags::GetFlagForLiteral` function in `ast.cc`, which may negatively impact the code structure.",
+      "parentUuid": "c579d1ca_5e854cca",
       "range": {
         "startLine": 6802,
         "startChar": 19,
