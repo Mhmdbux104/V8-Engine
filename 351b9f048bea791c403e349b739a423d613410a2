@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b93e3ff_ba8d315c",
+        "filename": "src/wasm/wasm-features.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-22T22:53:10Z",
+      "side": 1,
+      "message": "Acknowledged.\nLet us keep the current CL as is; and I can draft another one to fix the type reflection stuff. (Otherwise, I risk the interactions between JSPI \u0026 type reflection)",
+      "parentUuid": "f37832ab_9369eb34",
+      "revId": "351b9f048bea791c403e349b739a423d613410a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a003520_d72a1fe7",
