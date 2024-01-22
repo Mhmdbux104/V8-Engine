@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "d945f6c19cdb1a92755821223f207f7cf07b985c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf833565_66a19467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T09:35:03Z",
+      "side": 1,
+      "message": "LGMT with nits",
+      "revId": "d945f6c19cdb1a92755821223f207f7cf07b985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5d388f_4246d27b",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T09:35:03Z",
+      "side": 1,
+      "message": "nit: `DCHECK_LT(0, num_active_data_sources_);`",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "d945f6c19cdb1a92755821223f207f7cf07b985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a004aac_243bf908",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T09:35:03Z",
+      "side": 1,
+      "message": "The same is likely true for ETW logging, that seems something I should fix in general on the V8 side, definitely fine for now.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 37
+      },
+      "revId": "d945f6c19cdb1a92755821223f207f7cf07b985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b6125b_d3205968",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T09:35:03Z",
+      "side": 1,
+      "message": "Couldn\u0027t this be moved into `IsolateRegistry::Register` Since `IsolateRegister::num_active_data_sources_ \u003e 0` implies that the `CodeDataSource` is active?",
+      "range": {
+        "startLine": 227,
+        "startChar": 38,
+        "endLine": 227,
+        "endChar": 58
+      },
+      "revId": "d945f6c19cdb1a92755821223f207f7cf07b985c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
