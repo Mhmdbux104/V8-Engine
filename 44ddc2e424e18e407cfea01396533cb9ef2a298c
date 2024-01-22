@@ -223,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a24a5a_4a8ed149",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 3269,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-22T10:55:07Z",
+      "side": 1,
+      "message": "Ok, keeping both sounds good.",
+      "parentUuid": "6fc9599b_f241a733",
+      "range": {
+        "startLine": 3269,
+        "startChar": 18,
+        "endLine": 3269,
+        "endChar": 50
+      },
+      "revId": "44ddc2e424e18e407cfea01396533cb9ef2a298c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ede4897_0c3af5f7",
