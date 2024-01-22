@@ -2339,6 +2339,8 @@ enum IsolateAddressId {
 enum class KeyedAccessLoadMode {
   kInBounds,
   kHandleOOB,
+  kHandleHoles,
+  kHandleOOBAndHoles,
 };
 
 inline bool LoadModeIsInBounds(KeyedAccessLoadMode load_mode) {
@@ -2346,7 +2348,13 @@ inline bool LoadModeIsInBounds(KeyedAccessLoadMode load_mode) {
 }
 
 inline bool LoadModeHandlesOOB(KeyedAccessLoadMode load_mode) {
-  return load_mode == KeyedAccessLoadMode::kHandleOOB;
+  return load_mode == KeyedAccessLoadMode::kHandleOOB ||
+         load_mode == KeyedAccessLoadMode::kHandleOOBAndHoles;
+}
+
+inline bool LoadModeHandlesHoles(KeyedAccessLoadMode load_mode) {
+  return load_mode == KeyedAccessLoadMode::kHandleHoles ||
+         load_mode == KeyedAccessLoadMode::kHandleOOBAndHoles;
 }
 
 enum class KeyedAccessStoreMode {
