@@ -16,6 +16,24 @@
       "message": "This is pretty much a cosmetic change.\n\nThe thing is, there is an extra char that is not required for the graph printing.\n\n\nThis is the current printing result\n\n```bash\n││  25/31: 🐢 TryOnStackReplacement [v10/n3:[stack:-2|t]]\n╰─◄─26/32: JumpLoop b2\n │         with gap moves:\n │           - v22/n28:[stack:3|t] → 10: φᵀ r0 [x1|R|t]\n │           - v23/n29:[stack:0|w32] → 11: φᴵ r1 [x0|R|w32]\n │         with register merges:\n │\n ╰►Block b5\n    44 : Return\n```\n\nThis CL makes the control arrows same as basicblocks ones\n\n```bash\n││  25/31: 🐢 TryOnStackReplacement [v10/n3:[stack:-2|t]]\n╰─◄26/32: JumpLoop b2\n │         with gap moves:\n │           - v22/n28:[stack:3|t] → 10: φᵀ r0 [x1|R|t]\n │           - v23/n29:[stack:0|w32] → 11: φᴵ r1 [x0|R|w32]\n │         with register merges:\n │\n ╰►Block b5\n    44 : Return\n```",
       "revId": "dfae059502be9242f74bfbafbaa289357420430a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0786f2c_809d5806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T11:26:40Z",
+      "side": 1,
+      "message": "this alignment (and extra `─`) is intentional, so that JumpLoop nodes are aligned with other nodes in the basic block. Was this confusing? Now with this change, the node ids etc. would be unaligned...",
+      "parentUuid": "2e99be43_a6e0886a",
+      "revId": "dfae059502be9242f74bfbafbaa289357420430a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
