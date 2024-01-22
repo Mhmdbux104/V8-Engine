@@ -16,6 +16,57 @@
       "message": "PTAL! :)\n\nAs I mentioned, I\u0027m fixing this like that for now so that we have a small fix to backmerge, and we can in a follow up change the meaning of is_stable.",
       "revId": "0847228f628c6e6f740bbe71130e673a0eaa5325",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a4f174_149fb561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-22T15:41:33Z",
+      "side": 1,
+      "message": "+1 with some comments",
+      "revId": "0847228f628c6e6f740bbe71130e673a0eaa5325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43665eb2_870c2b8a",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-22T15:41:33Z",
+      "side": 1,
+      "message": "What about `IsJSObject`?",
+      "revId": "0847228f628c6e6f740bbe71130e673a0eaa5325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a00a9d_d5050d4f",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-22T15:41:33Z",
+      "side": 1,
+      "message": "Mmh, deprecated maps should never be stable?",
+      "revId": "0847228f628c6e6f740bbe71130e673a0eaa5325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
