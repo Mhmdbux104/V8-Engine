@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d542c1_d6e7f873",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 52
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T09:41:20Z",
+      "side": 1,
+      "message": "Could you convert to float64 directly instead here (then you\u0027d also be able to drop the float16 to float32 cast helpers)?\nThat would make the code again a bit closer to the float32 case.\n\n```\n  const floatRes: float64 \u003d Convert\u003cfloat64\u003e(BitcastUint32ToFloat16(result));\n  return Convert\u003cNumber\u003e(floatRes);\n```",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 77
+      },
+      "revId": "390dfcbd4e642a791991f0ce433d3b023bd384cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

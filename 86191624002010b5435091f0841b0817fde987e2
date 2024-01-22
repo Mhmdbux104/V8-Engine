@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57915078_745e5760",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 51
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T09:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca60add_9a6bbe9f",
+      "range": {
+        "startLine": 1298,
+        "startChar": 0,
+        "endLine": 1298,
+        "endChar": 54
+      },
+      "revId": "86191624002010b5435091f0841b0817fde987e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7629b450_f4482fe0",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "It should be here: https://chromium-review.googlesource.com/c/v8/v8/+/5082566/comment/e09e574a_9d4473a9/\n\nit is used for converting bit-casted float32 to float16",
       "parentUuid": "7629b450_f4482fe0",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 1
+      },
+      "revId": "86191624002010b5435091f0841b0817fde987e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f19bb4_16ca02b6",
+        "filename": "src/builtins/convert.tq",
+        "patchSetId": 51
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T09:41:20Z",
+      "side": 1,
+      "message": "See comment below in data-view.tq about casting to float64 directly.",
+      "parentUuid": "71d10da2_c3e9643b",
       "range": {
         "startLine": 362,
         "startChar": 0,
