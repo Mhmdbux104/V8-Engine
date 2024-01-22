@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79b40a1_914efb10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-22T15:59:24Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "385667da65fe035b3b06129da43fd0ba9cd29913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd0892e_2a93af39",
+        "filename": "src/objects/templates.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-22T15:59:24Z",
+      "side": 1,
+      "message": "If `details.representation()` you could overwrite `value` in property_values with `factory-\u003enewHeapNumber(value-\u003eNumber())`. (Only if `FitsRepresentation` of course.) That\u0027s then directly usable as the mutable double for the resulting object.",
+      "revId": "385667da65fe035b3b06129da43fd0ba9cd29913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
