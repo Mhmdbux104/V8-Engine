@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f92f7c4_3b5e17f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-22T20:11:24Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "f4e81f090b9400b5a3611f45008ff92ccdc6f82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d04f6b_37620535",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5070,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-22T20:11:24Z",
+      "side": 1,
+      "message": "On closer investigation, it turns out that this change (using `imm.offset` instead of `offset` here, bringing this in line with `AtomicLoadMem`, `AtomicBinop` and `AtomicCompareExchange`) would be enough to fix the issue; but additionally making `IndexStaticallyInBoundsAndAligned` more robust seems like the right thing to do regardless.\nSpecifically, by just using `imm.offset` here, we\u0027ll emit (dangerously!) incorrect code below in `__ AtomicStore`, but an effectively-unconditional trap right here in `BoundsCheckMem`, so overall it\u0027s okay as the broken code is unreachable. By fixing ISIBAA as well, we\u0027ll emit correct code in `__ AtomicStore`.",
+      "range": {
+        "startLine": 5070,
+        "startChar": 59,
+        "endLine": 5070,
+        "endChar": 69
+      },
+      "revId": "f4e81f090b9400b5a3611f45008ff92ccdc6f82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
