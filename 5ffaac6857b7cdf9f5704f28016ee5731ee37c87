@@ -51,6 +51,24 @@
       "parentUuid": "033adadd_d47a2d69",
       "revId": "5ffaac6857b7cdf9f5704f28016ee5731ee37c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f67b8f_ee2a1e74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-22T09:42:09Z",
+      "side": 1,
+      "message": "Actually thinking about this the CheckMaps elimination is probably just plain wrong here, because CheckMaps is not marked \"reading\", when in fact it does a read (i.e. it checks the current status of the map of an SSA value and that one can change).",
+      "parentUuid": "89faa756_8764ca8e",
+      "revId": "5ffaac6857b7cdf9f5704f28016ee5731ee37c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
