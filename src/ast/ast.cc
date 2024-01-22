@@ -892,6 +892,36 @@ bool CompareOperation::IsLiteralCompareTypeof(Expression** expr,
          MatchLiteralCompareTypeof(right_, op(), left_, expr, literal);
 }
 
+// Check for the pattern: typeof <expression> gt "u" or
+// "u" lt typeof <expression>
+static bool MatchLiteralCompareTypeofUndefined(Expression* left,
+                                               Token::Value op,
+                                               Expression* right,
+                                               Expression** expr) {
+  const AstRawString* raw_string;
+  Expression* expression;
+  if (op == Token::GT && IsTypeof(left) && right->IsStringLiteral()) {
+    expression = left->AsUnaryOperation()->expression();
+    raw_string = right->AsLiteral()->AsRawString();
+  } else if (op == Token::LT && IsTypeof(right) && left->IsStringLiteral()) {
+    expression = right->AsUnaryOperation()->expression();
+    raw_string = left->AsLiteral()->AsRawString();
+  } else {
+    return false;
+  }
+
+  if (raw_string->length() == 1 && raw_string->FirstCharacter() == 'u') {
+    *expr = expression;
+    return true;
+  }
+
+  return false;
+}
+
+bool CompareOperation::IsLiteralCompareTypeofUndefined(Expression** expr) {
+  return MatchLiteralCompareTypeofUndefined(left_, op(), right_, expr);
+}
+
 static bool IsVoidOfLiteral(Expression* expr) {
   UnaryOperation* maybe_unary = expr->AsUnaryOperation();
   return maybe_unary != nullptr && maybe_unary->op() == Token::VOID &&
