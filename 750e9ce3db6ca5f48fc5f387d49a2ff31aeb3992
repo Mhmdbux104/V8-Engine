@@ -71,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e59d7e1_b6854001",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-01-22T09:08:23Z",
+      "side": 1,
+      "message": "I was wondering whether we could \"invalidate\" slots in this new remembered set/slot set when transitioning objects layouts. We have a ExternalString --\u003e ThinString transition in V8 (see String::MakeThin) that could indeed in theory invalidate such slot set entries if the ExternalString was already marked concurrently. In our case here we should be safe though because we can\u0027t currently have ExternalStrings in the young gen (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/string.cc;l\u003d605-607;drc\u003d3cc22c22d7637bc5604e8fef3b0882b51a762901;bpv\u003d1;bpt\u003d1).\n\nCan you maybe please add a DCHECK to `Heap::NotifyObjectLayoutChange` that we don\u0027t use `InvalidateExternalPointerSlots::kYes` with young objects and a comment? (Alternatively we could also just directly clear slots but since we don\u0027t need it atm, maybe the DCHECK+comment is better).",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eeae9252_b53dbca6",
         "filename": "src/sandbox/isolate-inl.h",
         "patchSetId": 1
