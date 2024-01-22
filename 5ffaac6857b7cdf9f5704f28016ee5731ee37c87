@@ -33,6 +33,24 @@
       "message": "I didn\u0027t look at the details yet, but the pinpoint looks promising! Are most of the gains from GVNing non-value nodes? If so, I\u0027d be curious to know what kind of nodes, if you have a idea :)",
       "revId": "5ffaac6857b7cdf9f5704f28016ee5731ee37c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89faa756_8764ca8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-22T09:31:42Z",
+      "side": 1,
+      "message": "So I did another pinpoint run against the version of CSE from the previous CL to get a better baseline. It seems like the previous one is the bigger jump.\n\nThen I checked the number of elided instructions in jetstream. With the previous cl:\n```\n     ...\n     78 CSE CheckedObjectToIndex\n     84 CSE Int32SubtractWithOverflow\n     84 CSE TestUndetectable\n     85 CSE Int32BitwiseOr\n     96 CSE TruncateUint32ToInt32\n    107 CSE Int32Compare\n    159 CSE Int32ShiftRight\n    166 CSE StringLength\n    417 CSE LoadFixedArrayElement\n    679 CSE Int32AddWithOverflow\n    876 CSE CheckedInt32ToUint32\n   3363 CSE UnsafeSmiUntag\n   6869 CSE LoadTaggedField\n```\n\nand with this new cl:\n```\n    ...\n    107 CSE Int32Compare\n    108 CSE TruncateUint32ToInt32\n    159 CSE Int32ShiftRight\n    167 CSE LoadPolymorphicTaggedField\n    168 CSE StringLength\n    416 CSE LoadFixedArrayElement\n    592 CSE CheckInt32Condition\n    678 CSE Int32AddWithOverflow\n    708 CSE CheckTypedArrayBounds\n    877 CSE CheckedInt32ToUint32\n   2573 CSE CheckMaps\n   3338 CSE UnsafeSmiUntag\n   6840 CSE LoadTaggedField\n```\n\nTwo things look really interesting: The way more elaborate treatment of LoadTaggedFiled in this cl seems completely useless. And, probably CheckMaps and CheckTypedArrayBounds are giving additional benefits.",
+      "parentUuid": "033adadd_d47a2d69",
+      "revId": "5ffaac6857b7cdf9f5704f28016ee5731ee37c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
