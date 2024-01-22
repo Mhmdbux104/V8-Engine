@@ -88,6 +88,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d30c53e0_a964819b",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-22T10:39:24Z",
+      "side": 1,
+      "message": "Instead of a new remembered set, we could potentially also use the EPT for remembering slots to evacuate:\n\nFor every slot that should be promoted into old space, allocate a new EPT entry in a dedicated \"promotion\" space that points to the slot. At the end of minor GC, iterate over the promotion space and \"resolve\" these entries in a similar way to how we resolve evacuation entries during compacting gc [1], then add the promotion space table segments to the old gen table space.\n\nI don\u0027t know if this is a better approach, just putting it here as an option. Both ways are fine with me!\n\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-table.cc;l\u003d215;drc\u003df7e8104e5634d4adc7642ee1f0423a03f64fa1ee",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eeae9252_b53dbca6",
         "filename": "src/sandbox/isolate-inl.h",
         "patchSetId": 1
