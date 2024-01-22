@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2b1b12_ab19220c",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T15:56:24Z",
+      "side": 1,
+      "message": "nit: maybe use different name from the outer `index` function arg",
+      "range": {
+        "startLine": 1626,
+        "startChar": 17,
+        "endLine": 1626,
+        "endChar": 22
+      },
+      "revId": "4e7e6ac7ce444a20dd7ae50c38f41f4816d4fa96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493c8f1d_cf9b963d",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T15:56:24Z",
+      "side": 1,
+      "message": "nit: this could be `Tagged\u003c\u003e`",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "4e7e6ac7ce444a20dd7ae50c38f41f4816d4fa96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50df428_cf307937",
+        "filename": "test/mjsunit/harmony/regexp-duplicate-named-groups.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T15:56:24Z",
+      "side": 1,
+      "message": "Maybe some more simple cases (though pretty much covered below):\n```\nnew RegExp(\u0027(?\u003ca\u003e.)|(.)|(?\u003ca\u003e.)\u0027);\nnew RegExp(\u0027(?\u003ca\u003e.(?\u003cb\u003e.)|(?\u003ca\u003e.)\u0027);\nnew RegExp(\u0027(?\u003ca\u003e.(?\u003cb\u003e.)|(?\u003ca\u003e.)|(?\u003cb\u003e.)\u0027);\n\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "4e7e6ac7ce444a20dd7ae50c38f41f4816d4fa96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0e48b3_fecab3da",
+        "filename": "test/mjsunit/harmony/regexp-duplicate-named-groups.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-22T15:56:24Z",
+      "side": 1,
+      "message": "You can drop the `/` from these examples",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "4e7e6ac7ce444a20dd7ae50c38f41f4816d4fa96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
