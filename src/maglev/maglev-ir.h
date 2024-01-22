@@ -1792,6 +1792,10 @@ class NodeBase : public ZoneObject {
     set_properties(new_properties);
   }
 
+  auto options() const { return std::tuple{}; }
+
+  uint32_t value_number = 0;
+
  protected:
   explicit NodeBase(uint64_t bitfield) : bitfield_(bitfield) {}
 
@@ -2001,8 +2005,11 @@ class Node : public NodeBase {
   Node* NextNode() const { return next_; }
 
   static constexpr bool participate_in_cse(Opcode op) {
-    return IsValueNode(op) &&
-           StaticPropertiesForOpcode(op).can_participate_in_cse();
+    return StaticPropertiesForOpcode(op).can_participate_in_cse() &&
+           !IsConstantNode(op) && !IsControlNode(op) &&
+           // The following are already precisely tracked by known_node_aspects
+           // and tracking them with CSE would just waste time.
+           op != Opcode::kCheckMaps;
   }
 
  protected:
@@ -2266,14 +2273,6 @@ class ValueNode : public Node {
     DCHECK(is_loadable());
     return spill_;
   }
-
-  // Instructions which are uniquely identified by just opcode and inputs use
-  // this default implementation for CSE. All other instructions need to
-  // implement the below method with the same arguments as the constructor and
-  // it must return a number that must be different if the arguments are
-  // different (the inverse is not required).
-  static constexpr size_t ValueNumberSeed() { return 0; }
-  uint32_t value_number = 0;
 
  protected:
   explicit ValueNode(uint64_t bitfield)
@@ -2730,9 +2729,7 @@ class Int32Compare : public FixedInputValueNodeT<2, Int32Compare> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static constexpr size_t ValueNumberSeed(Operation operation) {
-    return static_cast<size_t>(operation);
-  }
+  auto options() const { return std::tuple{operation()}; }
 
  private:
   using OperationBitField = NextBitField<Operation, 5>;
@@ -2755,7 +2752,7 @@ class Int32ToBoolean : public FixedInputValueNodeT<1, Int32ToBoolean> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static constexpr size_t ValueNumberSeed(bool flip) { return flip; }
+  auto options() const { return std::tuple{flip()}; }
 
  private:
   using FlipBitField = NextBitField<bool, 1>;
@@ -2787,7 +2784,8 @@ class CheckedSmiDecrement
  public:
   explicit CheckedSmiDecrement(uint64_t bitfield) : Base(bitfield) {}
 
-  static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
+  static constexpr OpProperties kProperties =
+      OpProperties::EagerDeopt() | OpProperties::NotIdempotent();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -2897,9 +2895,7 @@ class Float64Compare : public FixedInputValueNodeT<2, Float64Compare> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static constexpr size_t ValueNumberSeed(Operation operation) {
-    return static_cast<size_t>(operation);
-  }
+  auto options() const { return std::tuple{operation()}; }
 
  private:
   using OperationBitField = NextBitField<Operation, 5>;
@@ -2923,7 +2919,7 @@ class Float64ToBoolean : public FixedInputValueNodeT<1, Float64ToBoolean> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static constexpr size_t ValueNumberSeed(bool flip) { return flip; }
+  auto options() const { return std::tuple{flip()}; }
 
  private:
   using FlipBitField = NextBitField<bool, 1>;
@@ -2967,9 +2963,7 @@ class Float64Ieee754Unary
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static size_t ValueNumberSeed(ExternalReference ieee_function) {
-    return static_cast<size_t>(ieee_function.address());
-  }
+  auto options() const { return std::tuple{ieee_function_}; }
 
  private:
   ExternalReference ieee_function_;
@@ -3359,8 +3353,7 @@ class Float64ToTagged : public FixedInputValueNodeT<1, Float64ToTagged> {
 
  public:
   enum class ConversionMode { kCanonicalizeSmi, kForceHeapNumber };
-  explicit Float64ToTagged(
-      uint64_t bitfield, ConversionMode mode = ConversionMode::kCanonicalizeSmi)
+  explicit Float64ToTagged(uint64_t bitfield, ConversionMode mode)
       : Base(ConversionModeBitField::update(bitfield, mode)) {}
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kFloat64};
@@ -3370,16 +3363,16 @@ class Float64ToTagged : public FixedInputValueNodeT<1, Float64ToTagged> {
                                               OpProperties::ConversionNode();
 
   Input& input() { return Node::input(0); }
+  ConversionMode mode() const {
+    return ConversionModeBitField::decode(bitfield());
+  }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static constexpr size_t ValueNumberSeed(
-      ConversionMode mode = ConversionMode::kCanonicalizeSmi) {
-    return static_cast<size_t>(mode);
-  }
+  auto options() const { return std::tuple{mode()}; }
 
  private:
   bool canonicalize_smi() {
@@ -3568,9 +3561,7 @@ class Float64Round : public FixedInputValueNodeT<1, Float64Round> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static constexpr size_t ValueNumberSeed(Kind kind) {
-    return static_cast<size_t>(kind);
-  }
+  auto options() const { return std::tuple{kind_}; }
 
  private:
   Kind kind_;
@@ -3649,10 +3640,7 @@ class CheckedNumberOrOddballToFloat64
     return TaggedToFloat64ConversionTypeOffset::decode(bitfield());
   }
 
-  static constexpr size_t ValueNumberSeed(
-      TaggedToFloat64ConversionType conversion_type) {
-    return static_cast<size_t>(conversion_type);
-  }
+  auto options() const { return std::tuple{conversion_type()}; }
 
  private:
   using TaggedToFloat64ConversionTypeOffset =
@@ -3684,10 +3672,7 @@ class UncheckedNumberOrOddballToFloat64
     return TaggedToFloat64ConversionTypeOffset::decode(bitfield());
   }
 
-  static constexpr size_t ValueNumberSeed(
-      TaggedToFloat64ConversionType conversion_type) {
-    return static_cast<size_t>(conversion_type);
-  }
+  auto options() const { return std::tuple{conversion_type()}; }
 
  private:
   using TaggedToFloat64ConversionTypeOffset =
@@ -3758,10 +3743,7 @@ class TruncateNumberOrOddballToInt32
     return TaggedToFloat64ConversionTypeOffset::decode(bitfield());
   }
 
-  static constexpr size_t ValueNumberSeed(
-      TaggedToFloat64ConversionType conversion_type) {
-    return static_cast<size_t>(conversion_type);
-  }
+  auto options() const { return std::tuple{conversion_type()}; }
 
  private:
   using TaggedToFloat64ConversionTypeOffset =
@@ -3793,10 +3775,7 @@ class CheckedTruncateNumberOrOddballToInt32
     return TaggedToFloat64ConversionTypeOffset::decode(bitfield());
   }
 
-  static constexpr size_t ValueNumberSeed(
-      TaggedToFloat64ConversionType conversion_type) {
-    return static_cast<size_t>(conversion_type);
-  }
+  auto options() const { return std::tuple{conversion_type()}; }
 
  private:
   using TaggedToFloat64ConversionTypeOffset =
@@ -3855,9 +3834,7 @@ class ToBoolean : public FixedInputValueNodeT<1, ToBoolean> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static constexpr size_t ValueNumberSeed(CheckType check_type) {
-    return static_cast<size_t>(check_type);
-  }
+  auto options() const { return std::tuple{check_type()}; }
 
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
@@ -3881,9 +3858,7 @@ class ToBooleanLogicalNot
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static constexpr size_t ValueNumberSeed(CheckType check_type) {
-    return static_cast<size_t>(check_type);
-  }
+  auto options() const { return std::tuple{check_type()}; }
 
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
@@ -3999,9 +3974,7 @@ class TestUndetectable : public FixedInputValueNodeT<1, TestUndetectable> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static constexpr size_t ValueNumberSeed(CheckType check_type) {
-    return static_cast<size_t>(check_type);
-  }
+  auto options() const { return std::tuple{check_type()}; }
 
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
@@ -4024,10 +3997,7 @@ class TestTypeOf : public FixedInputValueNodeT<1, TestTypeOf> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static constexpr size_t ValueNumberSeed(
-      interpreter::TestTypeOfFlags::LiteralFlag literal) {
-    return static_cast<size_t>(literal);
-  }
+  auto options() const { return std::tuple{literal_}; }
 
  private:
   interpreter::TestTypeOfFlags::LiteralFlag literal_;
@@ -4125,7 +4095,9 @@ class GeneratorStore : public NodeT<GeneratorStore> {
     set_input(kGeneratorIndex, generator);
   }
 
-  static constexpr OpProperties kProperties = OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties = OpProperties::DeferredCall() |
+                                              OpProperties::CanRead() |
+                                              OpProperties::CanWrite();
 
   int suspend_id() const { return suspend_id_; }
   int bytecode_offset() const { return bytecode_offset_; }
@@ -4173,9 +4145,9 @@ class TryOnStackReplacement : public FixedInputNodeT<1, TryOnStackReplacement> {
         osr_offset_(osr_offset),
         unit_(unit) {}
 
-  static constexpr OpProperties kProperties = OpProperties::DeferredCall() |
-                                              OpProperties::EagerDeopt() |
-                                              OpProperties::Call();
+  static constexpr OpProperties kProperties =
+      OpProperties::DeferredCall() | OpProperties::EagerDeopt() |
+      OpProperties::Call() | OpProperties::NotIdempotent();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -4409,9 +4381,7 @@ class InitialValue : public FixedInputValueNodeT<0, InitialValue> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static constexpr size_t ValueNumberSeed(interpreter::Register source) {
-    return source.index();
-  }
+  auto options() const { return std::tuple{source()}; }
 
  private:
   const interpreter::Register source_;
@@ -4956,6 +4926,8 @@ class AssertInt32 : public FixedInputNodeT<2, AssertInt32> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
+  auto options() const { return std::tuple{condition_, reason_}; }
+
  private:
   AssertCondition condition_;
   AbortReason reason_;
@@ -4974,7 +4946,8 @@ class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
       : Base(CheckTypeBitField::update(bitfield, check_type)),
         maps_(maps.begin(), maps.end(), zone) {}
 
-  static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
+  static constexpr OpProperties kProperties =
+      OpProperties::EagerDeopt() | OpProperties::CanRead();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -4988,6 +4961,8 @@ class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
+  auto options() const { return std::tuple{maps_, check_type()}; }
+
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
   const compiler::ZoneRefSet<Map> maps_;
@@ -4997,7 +4972,7 @@ class CheckValue : public FixedInputNodeT<1, CheckValue> {
   using Base = FixedInputNodeT<1, CheckValue>;
 
  public:
-  explicit CheckValue(uint64_t bitfield, compiler::HeapObjectRef value)
+  explicit CheckValue(uint64_t bitfield, const compiler::HeapObjectRef value)
       : Base(bitfield), value_(value) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
@@ -5018,6 +4993,8 @@ class CheckValue : public FixedInputNodeT<1, CheckValue> {
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  auto options() const { return std::tuple{value_}; }
 
  private:
   const compiler::HeapObjectRef value_;
@@ -5043,6 +5020,8 @@ class CheckValueEqualsInt32 : public FixedInputNodeT<1, CheckValueEqualsInt32> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
+  auto options() const { return std::tuple{value_}; }
+
  private:
   const int32_t value_;
 };
@@ -5067,6 +5046,8 @@ class CheckValueEqualsFloat64
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  auto options() const { return std::tuple{value_}; }
 
  private:
   const double value_;
@@ -5097,6 +5078,8 @@ class CheckValueEqualsString
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  auto options() const { return std::tuple{value_}; }
 
  private:
   const compiler::InternalizedStringRef value_;
@@ -5173,6 +5156,8 @@ class CheckNumber : public FixedInputNodeT<1, CheckNumber> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
+  auto options() const { return std::tuple{mode_}; }
+
  private:
   const Object::Conversion mode_;
 };
@@ -5220,6 +5205,8 @@ class CheckSymbol : public FixedInputNodeT<1, CheckSymbol> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
+  auto options() const { return std::tuple{check_type()}; }
+
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
 };
@@ -5229,11 +5216,8 @@ class CheckInstanceType : public FixedInputNodeT<1, CheckInstanceType> {
 
  public:
   explicit CheckInstanceType(uint64_t bitfield, CheckType check_type,
-                             InstanceType instance_type)
-      : CheckInstanceType(bitfield, check_type, instance_type, instance_type) {}
-  explicit CheckInstanceType(uint64_t bitfield, CheckType check_type,
-                             InstanceType first_instance_type,
-                             InstanceType last_instance_type)
+                             const InstanceType first_instance_type,
+                             const InstanceType last_instance_type)
       : Base(CheckTypeBitField::update(bitfield, check_type)),
         first_instance_type_(first_instance_type),
         last_instance_type_(last_instance_type) {
@@ -5252,6 +5236,10 @@ class CheckInstanceType : public FixedInputNodeT<1, CheckInstanceType> {
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  auto options() const {
+    return std::tuple{check_type(), first_instance_type_, last_instance_type_};
+  }
 
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
@@ -5277,6 +5265,8 @@ class CheckString : public FixedInputNodeT<1, CheckString> {
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  auto options() const { return std::tuple{check_type()}; }
 
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
@@ -5321,7 +5311,8 @@ class CheckFixedArrayNonEmpty
 
  public:
   explicit CheckFixedArrayNonEmpty(uint64_t bitfield) : Base(bitfield) {}
-  static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
+  static constexpr OpProperties kProperties =
+      OpProperties::EagerDeopt() | OpProperties::CanRead();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -5355,6 +5346,8 @@ class CheckJSDataViewBounds : public FixedInputNodeT<2, CheckJSDataViewBounds> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
+  auto options() const { return std::tuple{element_type_}; }
+
  private:
   ExternalArrayType element_type_;
 };
@@ -5366,7 +5359,8 @@ class LoadTypedArrayLength
  public:
   explicit LoadTypedArrayLength(uint64_t bitfield, ElementsKind elements_kind)
       : Base(bitfield), elements_kind_(elements_kind) {}
-  static constexpr OpProperties kProperties = OpProperties::IntPtr();
+  static constexpr OpProperties kProperties =
+      OpProperties::IntPtr() | OpProperties::CanRead();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -5377,9 +5371,7 @@ class LoadTypedArrayLength
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static constexpr size_t ValueNumberSeed(ElementsKind elements_kind) {
-    return static_cast<size_t>(elements_kind);
-  }
+  auto options() const { return std::tuple{elements_kind_}; }
 
  private:
   ElementsKind elements_kind_;
@@ -5391,7 +5383,8 @@ class CheckTypedArrayNotDetached
 
  public:
   explicit CheckTypedArrayNotDetached(uint64_t bitfield) : Base(bitfield) {}
-  static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
+  static constexpr OpProperties kProperties =
+      OpProperties::EagerDeopt() | OpProperties::CanRead();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -5449,6 +5442,8 @@ class CheckInt32Condition : public FixedInputNodeT<2, CheckInt32Condition> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
+  auto options() const { return std::tuple{condition(), reason()}; }
+
  private:
   using ConditionField =
       NextBitField<AssertCondition, base::bits::WhichPowerOfTwo<size_t>(
@@ -5467,6 +5462,8 @@ class DebugBreak : public FixedInputNodeT<0, DebugBreak> {
  public:
   explicit DebugBreak(uint64_t bitfield) : Base(bitfield) {}
 
+  static constexpr OpProperties kProperties = OpProperties::NotIdempotent();
+
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -5483,8 +5480,9 @@ class FunctionEntryStackCheck
   // here. The register allocator should not spill any live registers, since the
   // builtin already handles it. The only possible live register is
   // kJavaScriptCallNewTargetRegister.
-  static constexpr OpProperties kProperties =
-      OpProperties::LazyDeopt() | OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties = OpProperties::LazyDeopt() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::NotIdempotent();
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -5515,9 +5513,7 @@ class CheckedInternalizedString
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static constexpr size_t ValueNumberSeed(CheckType check_type) {
-    return static_cast<size_t>(check_type);
-  }
+  auto options() const { return std::tuple{check_type()}; }
 
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
@@ -5546,9 +5542,7 @@ class CheckedObjectToIndex
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static constexpr size_t ValueNumberSeed(CheckType check_type) {
-    return static_cast<size_t>(check_type);
-  }
+  auto options() const { return std::tuple{check_type()}; }
 
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
@@ -5669,9 +5663,7 @@ class BuiltinStringPrototypeCharCodeOrCodePointAt
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static constexpr size_t ValueNumberSeed(Mode mode) {
-    return static_cast<size_t>(mode);
-  }
+  auto options() const { return std::tuple{mode_}; }
 
  private:
   Mode mode_;
@@ -5747,6 +5739,60 @@ class PolymorphicAccessInfo {
   }
 
   Representation field_representation() const { return representation_; }
+
+  bool operator==(const PolymorphicAccessInfo& other) const {
+    if (kind_ != other.kind_) {
+      return false;
+    }
+    if (maps_.size() != other.maps_.size()) {
+      return false;
+    }
+    for (size_t i = 0; i < maps_.size(); ++i) {
+      if (maps_[i] != other.maps_[i]) {
+        return false;
+      }
+    }
+    switch (kind_) {
+      case kNotFound:
+      case kStringLength:
+        return true;
+      case kModuleExport:
+      case kConstant:
+        return constant_.equals(other.constant_);
+      case kConstantDouble:
+        return constant_double_ == other.constant_double_;
+      case kDataLoad:
+        return data_load_.holder_.equals(other.data_load_.holder_) &&
+               data_load_.field_index_ == other.data_load_.field_index_;
+    }
+  }
+
+  size_t hash_value() const {
+    size_t hash = base::hash_value(kind_);
+    hash = base::hash_combine(hash, base::hash_value(representation_.kind()));
+    for (auto map : maps()) {
+      hash = base::hash_combine(hash, map.hash_value());
+    }
+    switch (kind_) {
+      case kNotFound:
+      case kStringLength:
+        break;
+      case kModuleExport:
+      case kConstant:
+        hash = base::hash_combine(hash, constant_.hash_value());
+        break;
+      case kConstantDouble:
+        hash = base::hash_combine(hash, base::hash_value(constant_double_));
+        break;
+      case kDataLoad:
+        hash = base::hash_combine(
+            hash, base::hash_value(data_load_.holder_.hash_value()));
+        hash = base::hash_combine(
+            hash, base::hash_value(data_load_.field_index_.index()));
+        break;
+    }
+    return hash;
+  }
 
  private:
   explicit PolymorphicAccessInfo(Kind kind,
@@ -5831,16 +5877,8 @@ class LoadPolymorphicTaggedField
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static size_t ValueNumberSeed(
-      Representation field_representation,
-      ZoneVector<PolymorphicAccessInfo>&& access_info) {
-    static_assert(Representation::kNumRepresentations < 8);
-    // TODO(olivf): This is a conservative approximation since ValueNumberSeed
-    // is not allowed to have collisions. If we wanted to be more precise we
-    // would need an additional equality check for its content in
-    // GraphBuilder::AddNewNodeOrGetEquivalent.
-    return (reinterpret_cast<size_t>(access_info.data()) << 4) +
-           static_cast<size_t>(field_representation.kind());
+  auto options() const {
+    return std::tuple{field_representation(), access_infos()};
   }
 
  private:
@@ -5873,14 +5911,7 @@ class LoadPolymorphicDoubleField
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static size_t ValueNumberSeed(
-      ZoneVector<PolymorphicAccessInfo>&& access_info) {
-    // TODO(olivf): This is a conservative approximation since ValueNumberSeed
-    // is not allowed to have collisions. If we wanted to be more precise we
-    // would need an additional equality check for its content in
-    // GraphBuilder::AddNewNodeOrGetEquivalent.
-    return reinterpret_cast<size_t>(access_info.data());
-  }
+  auto options() const { return std::tuple{access_infos()}; }
 
  private:
   ZoneVector<PolymorphicAccessInfo> access_infos_;
@@ -5890,7 +5921,7 @@ class LoadTaggedField : public FixedInputValueNodeT<1, LoadTaggedField> {
   using Base = FixedInputValueNodeT<1, LoadTaggedField>;
 
  public:
-  explicit LoadTaggedField(uint64_t bitfield, int offset)
+  explicit LoadTaggedField(uint64_t bitfield, const int offset)
       : Base(bitfield), offset_(offset) {}
 
   static constexpr OpProperties kProperties = OpProperties::CanRead();
@@ -5906,7 +5937,7 @@ class LoadTaggedField : public FixedInputValueNodeT<1, LoadTaggedField> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static constexpr size_t ValueNumberSeed(int offset) { return offset; }
+  auto options() const { return std::tuple{offset()}; }
 
  private:
   const int offset_;
@@ -5933,7 +5964,7 @@ class LoadDoubleField : public FixedInputValueNodeT<1, LoadDoubleField> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  static constexpr size_t ValueNumberSeed(int offset) { return offset; }
+  auto options() const { return std::tuple{offset()}; }
 
  private:
   const int offset_;
@@ -6046,9 +6077,7 @@ class MaybeGrowAndEnsureWritableFastElements
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static constexpr size_t ValueNumberSeed(ElementsKind elements_kind) {
-    return static_cast<size_t>(elements_kind);
-  }
+  auto options() const { return std::tuple{elements_kind()}; }
 
  private:
   const ElementsKind elements_kind_;
@@ -6246,9 +6275,7 @@ class LoadSignedIntDataViewElement
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static constexpr size_t ValueNumberSeed(ExternalArrayType type) {
-    return static_cast<size_t>(type);
-  }
+  auto options() const { return std::tuple{type_}; }
 
  private:
   ExternalArrayType type_;
@@ -6285,42 +6312,40 @@ class LoadDoubleDataViewElement
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static constexpr size_t ValueNumberSeed(ExternalArrayType type) {
-    return static_cast<size_t>(type);
+  auto options() const {
+    return std::tuple{ExternalArrayType::kExternalFloat64Array};
   }
 };
 
-#define LOAD_TYPED_ARRAY(name, properties, ...)                           \
-  class name : public FixedInputValueNodeT<2, name> {                     \
-    using Base = FixedInputValueNodeT<2, name>;                           \
-                                                                          \
-   public:                                                                \
-    explicit name(uint64_t bitfield, ElementsKind elements_kind)          \
-        : Base(bitfield), elements_kind_(elements_kind) {                 \
-      DCHECK(elements_kind ==                                             \
-             v8::internal::compiler::turboshaft::any_of(__VA_ARGS__));    \
-    }                                                                     \
-                                                                          \
-    static constexpr OpProperties kProperties =                           \
-        OpProperties::CanRead() | properties;                             \
-    static constexpr typename Base::InputTypes kInputTypes{               \
-        ValueRepresentation::kTagged, ValueRepresentation::kUint32};      \
-                                                                          \
-    static constexpr int kObjectIndex = 0;                                \
-    static constexpr int kIndexIndex = 1;                                 \
-    Input& object_input() { return input(kObjectIndex); }                 \
-    Input& index_input() { return input(kIndexIndex); }                   \
-                                                                          \
-    void SetValueLocationConstraints();                                   \
-    void GenerateCode(MaglevAssembler*, const ProcessingState&);          \
-    void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}        \
-                                                                          \
-    static constexpr size_t ValueNumberSeed(ElementsKind elements_kind) { \
-      return static_cast<size_t>(elements_kind);                          \
-    }                                                                     \
-                                                                          \
-   private:                                                               \
-    ElementsKind elements_kind_;                                          \
+#define LOAD_TYPED_ARRAY(name, properties, ...)                        \
+  class name : public FixedInputValueNodeT<2, name> {                  \
+    using Base = FixedInputValueNodeT<2, name>;                        \
+                                                                       \
+   public:                                                             \
+    explicit name(uint64_t bitfield, ElementsKind elements_kind)       \
+        : Base(bitfield), elements_kind_(elements_kind) {              \
+      DCHECK(elements_kind ==                                          \
+             v8::internal::compiler::turboshaft::any_of(__VA_ARGS__)); \
+    }                                                                  \
+                                                                       \
+    static constexpr OpProperties kProperties =                        \
+        OpProperties::CanRead() | properties;                          \
+    static constexpr typename Base::InputTypes kInputTypes{            \
+        ValueRepresentation::kTagged, ValueRepresentation::kUint32};   \
+                                                                       \
+    static constexpr int kObjectIndex = 0;                             \
+    static constexpr int kIndexIndex = 1;                              \
+    Input& object_input() { return input(kObjectIndex); }              \
+    Input& index_input() { return input(kIndexIndex); }                \
+                                                                       \
+    void SetValueLocationConstraints();                                \
+    void GenerateCode(MaglevAssembler*, const ProcessingState&);       \
+    void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}     \
+                                                                       \
+    auto options() const { return std::tuple{elements_kind_}; }        \
+                                                                       \
+   private:                                                            \
+    ElementsKind elements_kind_;                                       \
   };
 
 LOAD_TYPED_ARRAY(LoadSignedIntTypedArrayElement, OpProperties::Int32(),
@@ -7977,12 +8002,7 @@ class ConvertReceiver : public FixedInputValueNodeT<1, ConvertReceiver> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
-  static size_t ValueNumberSeed(compiler::NativeContextRef native_context,
-                                ConvertReceiverMode mode) {
-    static_assert(static_cast<int>(ConvertReceiverMode::kLast) < 4);
-    return (reinterpret_cast<size_t>(native_context.data()) << 2) +
-           static_cast<size_t>(mode);
-  }
+  auto options() const { return std::tuple{native_context_, mode_}; }
 
  private:
   const compiler::NativeContextRef native_context_;
@@ -8071,8 +8091,9 @@ class HandleNoHeapWritesInterrupt
  public:
   explicit HandleNoHeapWritesInterrupt(uint64_t bitfield) : Base(bitfield) {}
 
-  static constexpr OpProperties kProperties =
-      OpProperties::DeferredCall() | OpProperties::LazyDeopt();
+  static constexpr OpProperties kProperties = OpProperties::DeferredCall() |
+                                              OpProperties::LazyDeopt() |
+                                              OpProperties::NotIdempotent();
 
   void SetValueLocationConstraints() {}
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -8090,8 +8111,9 @@ class ReduceInterruptBudgetForLoop
     DCHECK_GT(amount, 0);
   }
 
-  static constexpr OpProperties kProperties =
-      OpProperties::DeferredCall() | OpProperties::LazyDeopt();
+  static constexpr OpProperties kProperties = OpProperties::DeferredCall() |
+                                              OpProperties::LazyDeopt() |
+                                              OpProperties::NotIdempotent();
 
   int amount() const { return amount_; }
 
@@ -8114,7 +8136,8 @@ class ReduceInterruptBudgetForReturn
     DCHECK_GT(amount, 0);
   }
 
-  static constexpr OpProperties kProperties = OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties =
+      OpProperties::DeferredCall() | OpProperties::NotIdempotent();
 
   int amount() const { return amount_; }
 
@@ -8132,7 +8155,8 @@ class ThrowReferenceErrorIfHole
   using Base = FixedInputNodeT<1, ThrowReferenceErrorIfHole>;
 
  public:
-  explicit ThrowReferenceErrorIfHole(uint64_t bitfield, compiler::NameRef name)
+  explicit ThrowReferenceErrorIfHole(uint64_t bitfield,
+                                     const compiler::NameRef name)
       : Base(bitfield), name_(name) {}
 
   static constexpr OpProperties kProperties =
@@ -8148,6 +8172,8 @@ class ThrowReferenceErrorIfHole
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  auto options() const { return std::tuple{name_}; }
 
  private:
   const compiler::NameRef name_;
