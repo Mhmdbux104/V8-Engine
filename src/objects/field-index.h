@@ -104,7 +104,6 @@ class FieldIndex final {
     }
     PrintF("%s\n", representation.Mnemonic());
     UNREACHABLE();
-    return kTagged;
   }
 
   int first_inobject_property_offset() const {

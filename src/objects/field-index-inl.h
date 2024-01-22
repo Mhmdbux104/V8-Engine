@@ -17,7 +17,9 @@ namespace internal {
 FieldIndex FieldIndex::ForInObjectOffset(int offset, Encoding encoding) {
   DCHECK_IMPLIES(encoding == kWord32, IsAligned(offset, kInt32Size));
   DCHECK_IMPLIES(encoding == kTagged, IsAligned(offset, kTaggedSize));
-  DCHECK_IMPLIES(encoding == kDouble, IsAligned(offset, kDoubleSize));
+  // We don't unbox doubles in in-object fields, so the offset only needs to be
+  // tagged-aligned.
+  DCHECK_IMPLIES(encoding == kDouble, IsAligned(offset, kTaggedSize));
   return FieldIndex(true, offset, encoding, 0, 0);
 }
 
