@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f37832ab_9369eb34",
+        "filename": "src/wasm/wasm-features.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-22T21:39:00Z",
+      "side": 1,
+      "message": "They\u0027ll need to be handled the same way you\u0027re handling the Suspender object. Otherwise they won\u0027t be installed if the commandline flag is off, and won\u0027t be conditionally-installed later when the OT is enabled.",
+      "parentUuid": "c56b0971_5ccf1fff",
+      "revId": "351b9f048bea791c403e349b739a423d613410a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a003520_d72a1fe7",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 28
