@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79148e6_6c429c78",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T12:08:07Z",
+      "side": 1,
+      "message": "Just a small memory regression that is independent of the flag being set -- you\u0027re right that the upsides of keeping this static outweigh the upsides if using the flag.",
+      "parentUuid": "d2b0ed2a_a1e34806",
+      "range": {
+        "startLine": 489,
+        "startChar": 11,
+        "endLine": 489,
+        "endChar": 23
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12d3a7e9_7055dfdd",
@@ -443,6 +467,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e397dd5f_5f7f546e",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T12:08:07Z",
+      "side": 1,
+      "message": "I think that\u0027s ok -- a missing value via the heap broker should be an edge case, and adding an unnecessary dependency is how other code paths handle this. It would be worth it, IMO, if it lets you drop `bool const_tracking_let`, because it\u0027s getting a bit confusing with it being weaved through the checks after.",
+      "parentUuid": "64fc6a5f_ce833645",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 38
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f1457fa_6bf34d97",
         "filename": "src/compiler/js-context-specialization.cc",
         "patchSetId": 60
@@ -619,6 +667,30 @@
       "side": 1,
       "message": "The same thing that happens without this flag being on (the else branch below), so, we use OutputStaCurrentContextSlot or OutputStaContext slot, like we did before this CL.\n\n(I probably misunderstood the question?)",
       "parentUuid": "95fdf066_583e7614",
+      "range": {
+        "startLine": 779,
+        "startChar": 40,
+        "endLine": 779,
+        "endChar": 44
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab8636d9_a29ecd25",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T12:08:07Z",
+      "side": 1,
+      "message": "The question is \"are kConst variables already treated as const?\" -- they are because of LdaImmutableContextSlot right?",
+      "parentUuid": "f2ecb53b_a6e08710",
       "range": {
         "startLine": 779,
         "startChar": 40,

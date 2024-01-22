@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a702db91_3463c751",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 64
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T12:08:07Z",
+      "side": 1,
+      "message": "Is seeing this uninitialised state guaranteed false for const-tracked fields?",
+      "range": {
+        "startLine": 216,
+        "startChar": 7,
+        "endLine": 216,
+        "endChar": 61
+      },
+      "revId": "d329988d929f563661622ece205ccd25251d0dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
