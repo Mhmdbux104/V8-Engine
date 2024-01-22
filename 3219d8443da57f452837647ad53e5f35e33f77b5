@@ -110,6 +110,30 @@
       },
       "revId": "3219d8443da57f452837647ad53e5f35e33f77b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78bde85b_dbf6c794",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6802,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T13:39:10Z",
+      "side": 1,
+      "message": "Thanks, that makes sense. What if you moved `IsLiteralCompareTypeof` from `ast.cc` to a helper in `bytecode-generator.cc`, so that it has access to `LiteralFlag`, and can return that flag? What I\u0027m trying to avoid is duplicate calls to `IsTypeOf`.",
+      "parentUuid": "fe7e4745_ceda5e1a",
+      "range": {
+        "startLine": 6802,
+        "startChar": 19,
+        "endLine": 6802,
+        "endChar": 50
+      },
+      "revId": "3219d8443da57f452837647ad53e5f35e33f77b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
