@@ -69,6 +69,24 @@
       "message": "Thank thanks thanks! And sorry, I\u0027ll abandon this",
       "revId": "dfae059502be9242f74bfbafbaa289357420430a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a45e10_0fe04608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T16:29:04Z",
+      "side": 1,
+      "message": "No worries, please do send in more patches (or ask on v8-dev) if other things aren\u0027t obvious.",
+      "parentUuid": "750eec96_2ab77d2c",
+      "revId": "dfae059502be9242f74bfbafbaa289357420430a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
