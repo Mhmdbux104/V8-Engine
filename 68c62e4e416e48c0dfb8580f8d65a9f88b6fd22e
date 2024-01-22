@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12500aa_732a76d5",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T11:42:45Z",
+      "side": 0,
+      "message": "can you add a test which demonstrates this being wrong?",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "68c62e4e416e48c0dfb8580f8d65a9f88b6fd22e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
