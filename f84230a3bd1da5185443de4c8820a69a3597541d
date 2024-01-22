@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7053b33e_a0ff0fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-22T21:29:56Z",
+      "side": 1,
+      "message": "Yep, blink-dev is the correct group to submit the I2S. The intent process is blink\u0027s, which V8 follows. V8 does not have its own intent process.",
+      "parentUuid": "de6a5831_3e0db90c",
+      "revId": "f84230a3bd1da5185443de4c8820a69a3597541d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e9f18e3_dd2e85c8",
         "filename": "src/api/api.cc",
         "patchSetId": 50
