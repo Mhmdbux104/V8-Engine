@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecd058a4_e25e6e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-01-22T17:09:35Z",
+      "side": 1,
+      "message": "Finally back to this CL after holiday + sick leave.\n\n\u003e a. Try to make src/heap/memory-chunk-header.h as slim as possible wrt to includes and add a note that we should not add any more.\nI forward declared the Tagged\u003cHeapObject\u003e so the includes should be minimal now.\n\n\u003e b. Same for write barrier header\nI tried my best to remove unneeded headers by trial and error.\n\n\u003e c. Go over DEPS to make sure that they make somewhat sense now. E.g., I am not sure there\u0027s a need for e.g. memory-chunk-header-inl.h.\nDo you need memory-chunk-inl.h? That seems to be used by serializer.cc.\nTbh, I\u0027m not sure which of those dep rules make sense and which don\u0027t, I could try to remove the ones that are unused at the moment?\n\nThough in the current state, heap-write-barrier-inl.h still includes memory-chunk.h and objects/heap-object.h through heap-write-barrier.h/marking-barrier.h.",
+      "parentUuid": "b3044eb6_3fc5b509",
+      "revId": "8f0d81aeab586036a64c6cf1fd3cf0b6c4a50265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0becad63_81736fa5",
         "filename": "src/heap/basic-memory-chunk.h",
         "patchSetId": 16
@@ -136,6 +154,30 @@
       "writtenOn": "2023-12-20T14:33:50Z",
       "side": 1,
       "message": "Can this work with forward decl of HeapObject?",
+      "range": {
+        "startLine": 131,
+        "startChar": 13,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "8f0d81aeab586036a64c6cf1fd3cf0b6c4a50265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f04dee_bff9174e",
+        "filename": "src/heap/memory-chunk-header.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-01-22T17:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb502d61_2cef5f75",
       "range": {
         "startLine": 131,
         "startChar": 13,
