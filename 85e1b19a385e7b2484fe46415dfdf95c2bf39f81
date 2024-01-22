@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9faf267e_8fc18f32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-22T12:44:01Z",
+      "side": 1,
+      "message": "Do we still have to trim these to 72 chars nowadays?",
+      "revId": "85e1b19a385e7b2484fe46415dfdf95c2bf39f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abe8b4a_954c6eb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2024-01-22T12:44:01Z",
+      "side": 1,
+      "message": "(still lgtm)",
+      "revId": "85e1b19a385e7b2484fe46415dfdf95c2bf39f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
