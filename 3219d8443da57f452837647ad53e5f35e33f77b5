@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb71ce1f_22699c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T11:08:46Z",
+      "side": 1,
+      "message": "Interesting optimisation, minifiers gonna minify I guess. It would be nice to have a test which future-proofs this in case the language adds more primitive types in the future, e.g. goes through all the possible literal flags and checks whether only undefined matches for `\u003e\"u\"`. Also +syg for thoughts.",
+      "revId": "3219d8443da57f452837647ad53e5f35e33f77b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78442a13_55eeb31b",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T11:08:46Z",
+      "side": 1,
+      "message": "did you mean `length \u003d\u003d 1` here? `is_one_byte` means something else (it means \"each character is one byte\", i.e. Latin1 not UTF16)",
+      "range": {
+        "startLine": 913,
+        "startChar": 18,
+        "endLine": 913,
+        "endChar": 29
+      },
+      "revId": "3219d8443da57f452837647ad53e5f35e33f77b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c579d1ca_5e854cca",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6802,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-22T11:08:46Z",
+      "side": 1,
+      "message": "I think this could already be part of `IsLiteralCompareTypeof`, no need for an extra helper",
+      "range": {
+        "startLine": 6802,
+        "startChar": 19,
+        "endLine": 6802,
+        "endChar": 50
+      },
+      "revId": "3219d8443da57f452837647ad53e5f35e33f77b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
