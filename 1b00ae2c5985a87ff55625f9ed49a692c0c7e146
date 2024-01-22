@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1441caf1_b6933dfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-22T14:10:05Z",
+      "side": 1,
+      "message": "alright, I fixed the problem with the missing read annotations and this is now really ready for review.",
+      "revId": "1b00ae2c5985a87ff55625f9ed49a692c0c7e146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
