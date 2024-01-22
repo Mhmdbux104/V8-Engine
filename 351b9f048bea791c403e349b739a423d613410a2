@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "735c3c93_f483d450",
+        "filename": "src/wasm/wasm-features.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-01-22T20:02:05Z",
+      "side": 1,
+      "message": "I think the best course of action might be to remove this from the CL for now and incorporate type reflection into this configuration in a follow-up.",
+      "parentUuid": "8700eb27_8cc6ca83",
+      "revId": "351b9f048bea791c403e349b739a423d613410a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a003520_d72a1fe7",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 28
