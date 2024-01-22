@@ -2506,4 +2506,23 @@
 # End import test262@873f2604
 ####
 
+####
+# Roll-watcher patch
+[ALWAYS, {
+  'built-ins/Iterator/prototype/Symbol.toStringTag/weird-setter': [FAIL],
+  'built-ins/Iterator/prototype/constructor/prop-desc': [FAIL],
+  'built-ins/Iterator/prototype/constructor/weird-setter': [FAIL],
+  'language/module-code/import-attributes/allow-nlt-before-with': [FAIL],
+}],
+# End roll-watcher patch
+####
+
+####
+# Roll-watcher patch
+[ALWAYS, {
+  'language/module-code/import-attributes/allow-nlt-before-with': [FAIL],
+}],
+# End roll-watcher patch
+####
+
 ]
