@@ -6799,6 +6799,10 @@ void BytecodeGenerator::VisitCompareOperation(CompareOperation* expr) {
     } else {
       builder()->CompareTypeOf(literal_flag);
     }
+  } else if (expr->IsLiteralCompareTypeofUndefined(&sub_expr)) {
+    VisitForTypeOfValue(sub_expr);
+    builder()->SetExpressionPosition(expr);
+    builder()->CompareTypeOf(TestTypeOfFlags::LiteralFlag::kUndefined);
   } else if (expr->IsLiteralStrictCompareBoolean(&sub_expr, &literal)) {
     DCHECK(expr->op() == Token::EQ_STRICT);
     VisitForAccumulatorValue(sub_expr);
