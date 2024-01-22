@@ -3895,7 +3895,7 @@ void ImplementationVisitor::GenerateVisitorLists(
     header << "#define TORQUE_DATA_ONLY_VISITOR_ID_LIST(V)\\\n";
     for (const ClassType* type : TypeOracle::GetClasses()) {
       if (type->ShouldGenerateBodyDescriptor() &&
-          type->HasNoPointerSlotsExceptMap()) {
+          type->HasNoPointerSlotsExceptMap() && !type->IsTrusted()) {
         header << "V(" << type->name() << ")\\\n";
       }
     }
@@ -3904,7 +3904,15 @@ void ImplementationVisitor::GenerateVisitorLists(
     header << "#define TORQUE_POINTER_VISITOR_ID_LIST(V)\\\n";
     for (const ClassType* type : TypeOracle::GetClasses()) {
       if (type->ShouldGenerateBodyDescriptor() &&
-          !type->HasNoPointerSlotsExceptMap()) {
+          !type->HasNoPointerSlotsExceptMap() && !type->IsTrusted()) {
+        header << "V(" << type->name() << ")\\\n";
+      }
+    }
+    header << "\n";
+
+    header << "#define TORQUE_TRUSTED_VISITOR_ID_LIST(V)\\\n";
+    for (const ClassType* type : TypeOracle::GetClasses()) {
+      if (type->ShouldGenerateBodyDescriptor() && type->IsTrusted()) {
         header << "V(" << type->name() << ")\\\n";
       }
     }

@@ -37,15 +37,18 @@ namespace internal {
 #define SIMPLE_HEAP_OBJECT_LIST_GENERATOR(APPLY, V)                      \
   APPLY(V, ArrayList, ARRAY_LIST)                                        \
   APPLY(V, ByteArray, BYTE_ARRAY)                                        \
-  APPLY(V, TrustedByteArray, TRUSTED_BYTE_ARRAY)                         \
   APPLY(V, ClosureFeedbackCellArray, CLOSURE_FEEDBACK_CELL_ARRAY)        \
   APPLY(V, FixedArray, FIXED_ARRAY)                                      \
-  APPLY(V, TrustedFixedArray, TRUSTED_FIXED_ARRAY)                       \
   APPLY(V, FixedDoubleArray, FIXED_DOUBLE_ARRAY)                         \
   APPLY(V, ObjectBoilerplateDescription, OBJECT_BOILERPLATE_DESCRIPTION) \
   APPLY(V, RegExpMatchInfo, REG_EXP_MATCH_INFO)                          \
   APPLY(V, ScriptContextTable, SCRIPT_CONTEXT_TABLE)                     \
   APPLY(V, WeakFixedArray, WEAK_FIXED_ARRAY)
+
+// Like SIMPLE_TRUSTED_OBJECT_LIST_GENERATOR, but for trusted objects.
+#define SIMPLE_TRUSTED_OBJECT_LIST_GENERATOR(APPLY, V) \
+  APPLY(V, TrustedByteArray, TRUSTED_BYTE_ARRAY)       \
+  APPLY(V, TrustedFixedArray, TRUSTED_FIXED_ARRAY)
 
 // The SIMPLE_HEAP_OBJECT_LIST1 format is:
 //   V(TypeCamelCase)
@@ -53,6 +56,8 @@ namespace internal {
 #define SIMPLE_HEAP_OBJECT_LIST1_ADAPTER(V, Name, NAME) V(Name)
 #define SIMPLE_HEAP_OBJECT_LIST1(V) \
   SIMPLE_HEAP_OBJECT_LIST_GENERATOR(SIMPLE_HEAP_OBJECT_LIST1_ADAPTER, V)
+#define SIMPLE_TRUSTED_OBJECT_LIST1(V) \
+  SIMPLE_TRUSTED_OBJECT_LIST_GENERATOR(SIMPLE_HEAP_OBJECT_LIST1_ADAPTER, V)
 
 // The SIMPLE_HEAP_OBJECT_LIST2 format is:
 //   V(TypeCamelCase, TYPE_UPPER_CASE)
@@ -60,6 +65,8 @@ namespace internal {
 #define SIMPLE_HEAP_OBJECT_LIST2_ADAPTER(V, Name, NAME) V(Name, NAME)
 #define SIMPLE_HEAP_OBJECT_LIST2(V) \
   SIMPLE_HEAP_OBJECT_LIST_GENERATOR(SIMPLE_HEAP_OBJECT_LIST2_ADAPTER, V)
+#define SIMPLE_TRUSTED_OBJECT_LIST2(V) \
+  SIMPLE_TRUSTED_OBJECT_LIST_GENERATOR(SIMPLE_HEAP_OBJECT_LIST2_ADAPTER, V)
 
 // Types in this list may be allocated in large object spaces.
 #define DYNAMICALLY_SIZED_HEAP_OBJECT_LIST(V) \
@@ -68,7 +75,6 @@ namespace internal {
   V(ByteArray)                                \
   V(BytecodeArray)                            \
   V(ClosureFeedbackCellArray)                 \
-  V(Code)                                     \
   V(Context)                                  \
   V(ExternalPointerArray)                     \
   V(ExternalString)                           \
@@ -97,7 +103,6 @@ namespace internal {
   IF_WASM(V, WasmStruct)
 
 // TODO(jgruber): Move more types to SIMPLE_HEAP_OBJECT_LIST_GENERATOR.
-// TODO(saelo): Consider adding a TRUSTED_OBJECT_TYPE_LIST_BASE(V).
 #define HEAP_OBJECT_ORDINARY_TYPE_LIST_BASE(V)  \
   V(AbstractCode)                               \
   V(AccessCheckNeeded)                          \
@@ -110,12 +115,9 @@ namespace internal {
   V(Boolean)                                    \
   V(BooleanWrapper)                             \
   V(ExternalPointerArray)                       \
-  V(BytecodeArray)                              \
   V(CallHandlerInfo)                            \
   V(Callable)                                   \
   V(Cell)                                       \
-  V(InstructionStream)                          \
-  V(Code)                                       \
   V(CompilationCacheTable)                      \
   V(ConsString)                                 \
   V(Constructor)                                \
@@ -269,8 +271,6 @@ namespace internal {
   V(TemplateLiteralObject)                      \
   V(ThinString)                                 \
   V(TransitionArray)                            \
-  V(TrustedObject)                              \
-  V(ExposedTrustedObject)                       \
   V(TurboshaftFloat64RangeType)                 \
   V(TurboshaftFloat64SetType)                   \
   V(TurboshaftFloat64Type)                      \
@@ -306,7 +306,6 @@ namespace internal {
   IF_WASM(V, WasmStruct)                        \
   IF_WASM(V, WasmTypeInfo)                      \
   IF_WASM(V, WasmTableObject)                   \
-  IF_WASM(V, WasmTrustedInstanceData)           \
   IF_WASM(V, WasmValueObject)                   \
   IF_WASM(V, WasmSuspenderObject)               \
   IF_WASM(V, WasmContinuationObject)            \
@@ -335,6 +334,18 @@ namespace internal {
 #else
 #define HEAP_OBJECT_ORDINARY_TYPE_LIST(V) HEAP_OBJECT_ORDINARY_TYPE_LIST_BASE(V)
 #endif  // V8_INTL_SUPPORT
+
+// Objects that inherit from TrustedObject and therefore are expected to live
+// in trusted space, outside of the sandbox. TODO(saelo) should we add some
+// runtime CHECKs to ensure that this list contains all trusted objects?
+#define HEAP_OBJECT_TRUSTED_TYPE_LIST(V) \
+  V(TrustedObject)                       \
+  V(ExposedTrustedObject)                \
+  V(BytecodeArray)                       \
+  V(Code)                                \
+  V(InstructionStream)                   \
+  IF_WASM(V, WasmTrustedInstanceData)    \
+  SIMPLE_TRUSTED_OBJECT_LIST1(V)
 
 #define HEAP_OBJECT_TEMPLATE_TYPE_LIST(V) V(HashTable)
 
@@ -392,6 +403,7 @@ namespace internal {
 
 #define HEAP_OBJECT_TYPE_LIST(V)    \
   HEAP_OBJECT_ORDINARY_TYPE_LIST(V) \
+  HEAP_OBJECT_TRUSTED_TYPE_LIST(V)  \
   HEAP_OBJECT_TEMPLATE_TYPE_LIST(V) \
   HEAP_OBJECT_SPECIALIZED_TYPE_LIST(V)
 
@@ -424,6 +436,7 @@ namespace internal {
 // These forward-declarations expose heap object types to most of our codebase.
 #define DEF_FWD_DECLARATION(Type) class Type;
 HEAP_OBJECT_ORDINARY_TYPE_LIST(DEF_FWD_DECLARATION)
+HEAP_OBJECT_TRUSTED_TYPE_LIST(DEF_FWD_DECLARATION)
 HEAP_OBJECT_SPECIALIZED_TYPE_LIST(DEF_FWD_DECLARATION)
 #undef DEF_FWD_DECLARATION
 

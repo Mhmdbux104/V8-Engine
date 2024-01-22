@@ -703,6 +703,7 @@ class ClassType final : public AggregateType {
   bool IsLayoutDefinedInCpp() const {
     return flags_ & ClassFlag::kCppObjectLayoutDefinition;
   }
+  bool IsTrusted() const { return flags_ & ClassFlag::kTrusted; }
   bool HasSameInstanceTypeAsParent() const {
     return flags_ & ClassFlag::kHasSameInstanceTypeAsParent;
   }
@@ -798,6 +799,8 @@ class ClassType final : public AggregateType {
             const ClassDeclaration* decl, const TypeAlias* alias);
 
   void GenerateSliceAccessor(size_t field_index);
+
+  void ComputeTrustedFlag();
 
   size_t header_size_;
   ResidueClass size_;
