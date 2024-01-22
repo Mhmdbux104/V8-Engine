@@ -436,6 +436,7 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
   case TYPE_UPPER_CASE##_TYPE:               \
     return kVisit##TypeCamelCase;
       SIMPLE_HEAP_OBJECT_LIST2(CASE)
+      SIMPLE_TRUSTED_OBJECT_LIST2(CASE)
 #undef CASE
 
     default:
