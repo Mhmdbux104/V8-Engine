@@ -1898,6 +1898,7 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
     return TypeCamelCase::unchecked_cast(*this)->AllocatedSize(); \
   }
   SIMPLE_HEAP_OBJECT_LIST2(CASE)
+  SIMPLE_TRUSTED_OBJECT_LIST2(CASE)
 #undef CASE
   if (instance_type == SLOPPY_ARGUMENTS_ELEMENTS_TYPE) {
     return SloppyArgumentsElements::unchecked_cast(*this)->AllocatedSize();

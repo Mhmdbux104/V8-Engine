@@ -37,15 +37,18 @@ namespace internal {
 #define SIMPLE_HEAP_OBJECT_LIST_GENERATOR(APPLY, V)                      \
   APPLY(V, ArrayList, ARRAY_LIST)                                        \
   APPLY(V, ByteArray, BYTE_ARRAY)                                        \
-  APPLY(V, TrustedByteArray, TRUSTED_BYTE_ARRAY)                         \
   APPLY(V, ClosureFeedbackCellArray, CLOSURE_FEEDBACK_CELL_ARRAY)        \
   APPLY(V, FixedArray, FIXED_ARRAY)                                      \
-  APPLY(V, TrustedFixedArray, TRUSTED_FIXED_ARRAY)                       \
   APPLY(V, FixedDoubleArray, FIXED_DOUBLE_ARRAY)                         \
   APPLY(V, ObjectBoilerplateDescription, OBJECT_BOILERPLATE_DESCRIPTION) \
   APPLY(V, RegExpMatchInfo, REG_EXP_MATCH_INFO)                          \
   APPLY(V, ScriptContextTable, SCRIPT_CONTEXT_TABLE)                     \
   APPLY(V, WeakFixedArray, WEAK_FIXED_ARRAY)
+
+// As above, but for trusted objects.
+#define SIMPLE_TRUSTED_OBJECT_LIST_GENERATOR(APPLY, V) \
+  APPLY(V, TrustedByteArray, TRUSTED_BYTE_ARRAY)       \
+  APPLY(V, TrustedFixedArray, TRUSTED_FIXED_ARRAY)
 
 // The SIMPLE_HEAP_OBJECT_LIST1 format is:
 //   V(TypeCamelCase)
@@ -53,6 +56,8 @@ namespace internal {
 #define SIMPLE_HEAP_OBJECT_LIST1_ADAPTER(V, Name, NAME) V(Name)
 #define SIMPLE_HEAP_OBJECT_LIST1(V) \
   SIMPLE_HEAP_OBJECT_LIST_GENERATOR(SIMPLE_HEAP_OBJECT_LIST1_ADAPTER, V)
+#define SIMPLE_TRUSTED_OBJECT_LIST1(V) \
+  SIMPLE_TRUSTED_OBJECT_LIST_GENERATOR(SIMPLE_HEAP_OBJECT_LIST1_ADAPTER, V)
 
 // The SIMPLE_HEAP_OBJECT_LIST2 format is:
 //   V(TypeCamelCase, TYPE_UPPER_CASE)
@@ -60,6 +65,8 @@ namespace internal {
 #define SIMPLE_HEAP_OBJECT_LIST2_ADAPTER(V, Name, NAME) V(Name, NAME)
 #define SIMPLE_HEAP_OBJECT_LIST2(V) \
   SIMPLE_HEAP_OBJECT_LIST_GENERATOR(SIMPLE_HEAP_OBJECT_LIST2_ADAPTER, V)
+#define SIMPLE_TRUSTED_OBJECT_LIST2(V) \
+  SIMPLE_TRUSTED_OBJECT_LIST_GENERATOR(SIMPLE_HEAP_OBJECT_LIST2_ADAPTER, V)
 
 // Types in this list may be allocated in large object spaces.
 #define DYNAMICALLY_SIZED_HEAP_OBJECT_LIST(V) \
@@ -98,223 +105,225 @@ namespace internal {
 
 // TODO(jgruber): Move more types to SIMPLE_HEAP_OBJECT_LIST_GENERATOR.
 // TODO(saelo): Consider adding a TRUSTED_OBJECT_TYPE_LIST_BASE(V).
-#define HEAP_OBJECT_ORDINARY_TYPE_LIST_BASE(V)  \
-  V(AbstractCode)                               \
-  V(AccessCheckNeeded)                          \
-  V(AccessorInfo)                               \
-  V(AllocationSite)                             \
-  V(AlwaysSharedSpaceJSObject)                  \
-  V(BigInt)                                     \
-  V(BigIntBase)                                 \
-  V(BigIntWrapper)                              \
-  V(Boolean)                                    \
-  V(BooleanWrapper)                             \
-  V(ExternalPointerArray)                       \
-  V(BytecodeArray)                              \
-  V(CallHandlerInfo)                            \
-  V(Callable)                                   \
-  V(Cell)                                       \
-  V(InstructionStream)                          \
-  V(Code)                                       \
-  V(CompilationCacheTable)                      \
-  V(ConsString)                                 \
-  V(Constructor)                                \
-  V(Context)                                    \
-  V(CoverageInfo)                               \
-  V(DataHandler)                                \
-  V(DeoptimizationData)                         \
-  V(DependentCode)                              \
-  V(DescriptorArray)                            \
-  V(EmbedderDataArray)                          \
-  V(EphemeronHashTable)                         \
-  V(ExternalOneByteString)                      \
-  V(ExternalString)                             \
-  V(ExternalTwoByteString)                      \
-  V(FeedbackCell)                               \
-  V(FeedbackMetadata)                           \
-  V(FeedbackVector)                             \
-  V(Filler)                                     \
-  V(FixedArrayBase)                             \
-  V(FixedArrayExact)                            \
-  V(Foreign)                                    \
-  V(FreeSpace)                                  \
-  V(GcSafeCode)                                 \
-  V(GlobalDictionary)                           \
-  V(HandlerTable)                               \
-  V(HeapNumber)                                 \
-  V(InternalizedString)                         \
-  V(JSArgumentsObject)                          \
-  V(JSArray)                                    \
-  V(JSArrayBuffer)                              \
-  V(JSArrayBufferView)                          \
-  V(JSArrayIterator)                            \
-  V(JSAsyncFromSyncIterator)                    \
-  V(JSAsyncFunctionObject)                      \
-  V(JSAsyncGeneratorObject)                     \
-  V(JSAtomicsCondition)                         \
-  V(JSAtomicsMutex)                             \
-  V(JSBoundFunction)                            \
-  V(JSCollection)                               \
-  V(JSCollectionIterator)                       \
-  V(JSContextExtensionObject)                   \
-  V(JSCustomElementsObject)                     \
-  V(JSDataView)                                 \
-  V(JSDataViewOrRabGsabDataView)                \
-  V(JSDate)                                     \
-  V(JSError)                                    \
-  V(JSExternalObject)                           \
-  V(JSFinalizationRegistry)                     \
-  V(JSFunction)                                 \
-  V(JSFunctionOrBoundFunctionOrWrappedFunction) \
-  V(JSGeneratorObject)                          \
-  V(JSGlobalObject)                             \
-  V(JSGlobalProxy)                              \
-  V(JSIteratorHelper)                           \
-  V(JSIteratorFilterHelper)                     \
-  V(JSIteratorMapHelper)                        \
-  V(JSIteratorTakeHelper)                       \
-  V(JSIteratorDropHelper)                       \
-  V(JSIteratorFlatMapHelper)                    \
-  V(JSMap)                                      \
-  V(JSMapIterator)                              \
-  V(JSMessageObject)                            \
-  V(JSModuleNamespace)                          \
-  V(JSObject)                                   \
-  V(JSObjectWithEmbedderSlots)                  \
-  V(JSPrimitiveWrapper)                         \
-  V(JSPromise)                                  \
-  V(JSProxy)                                    \
-  V(JSRabGsabDataView)                          \
-  V(JSRawJson)                                  \
-  V(JSReceiver)                                 \
-  V(JSRegExp)                                   \
-  V(JSRegExpStringIterator)                     \
-  V(JSSet)                                      \
-  V(JSSetIterator)                              \
-  V(JSShadowRealm)                              \
-  V(JSSharedArray)                              \
-  V(JSSharedStruct)                             \
-  V(JSSpecialObject)                            \
-  V(JSStringIterator)                           \
-  V(JSSynchronizationPrimitive)                 \
-  V(JSTemporalCalendar)                         \
-  V(JSTemporalDuration)                         \
-  V(JSTemporalInstant)                          \
-  V(JSTemporalPlainDate)                        \
-  V(JSTemporalPlainTime)                        \
-  V(JSTemporalPlainDateTime)                    \
-  V(JSTemporalPlainMonthDay)                    \
-  V(JSTemporalPlainYearMonth)                   \
-  V(JSTemporalTimeZone)                         \
-  V(JSTemporalZonedDateTime)                    \
-  V(JSTypedArray)                               \
-  V(JSValidIteratorWrapper)                     \
-  V(JSWeakCollection)                           \
-  V(JSWeakRef)                                  \
-  V(JSWeakMap)                                  \
-  V(JSWeakSet)                                  \
-  V(JSWrappedFunction)                          \
-  V(LoadHandler)                                \
-  V(Map)                                        \
-  V(MapCache)                                   \
-  V(MegaDomHandler)                             \
-  V(Module)                                     \
-  V(Microtask)                                  \
-  V(Name)                                       \
-  V(NameDictionary)                             \
-  V(NameToIndexHashTable)                       \
-  V(NativeContext)                              \
-  V(NormalizedMapCache)                         \
-  V(NumberDictionary)                           \
-  V(NumberWrapper)                              \
-  V(ObjectHashSet)                              \
-  V(ObjectHashTable)                            \
-  V(ObjectTwoHashTable)                         \
-  V(Oddball)                                    \
-  V(Hole)                                       \
-  V(OrderedHashMap)                             \
-  V(OrderedHashSet)                             \
-  V(OrderedNameDictionary)                      \
-  V(OSROptimizedCodeCache)                      \
-  V(PreparseData)                               \
-  V(PrimitiveHeapObject)                        \
-  V(PromiseReactionJobTask)                     \
-  V(PropertyArray)                              \
-  V(PropertyCell)                               \
-  V(ScopeInfo)                                  \
-  V(ScriptWrapper)                              \
-  V(SeqOneByteString)                           \
-  V(SeqString)                                  \
-  V(SeqTwoByteString)                           \
-  V(InterpreterData)                            \
-  V(SharedFunctionInfo)                         \
-  V(SimpleNumberDictionary)                     \
-  V(SlicedString)                               \
-  V(SmallOrderedHashMap)                        \
-  V(SmallOrderedHashSet)                        \
-  V(SmallOrderedNameDictionary)                 \
-  V(SourceTextModule)                           \
-  V(SourceTextModuleInfo)                       \
-  V(StoreHandler)                               \
-  V(String)                                     \
-  V(StringSet)                                  \
-  V(RegisteredSymbolTable)                      \
-  V(StringWrapper)                              \
-  V(Struct)                                     \
-  V(SwissNameDictionary)                        \
-  V(Symbol)                                     \
-  V(SymbolWrapper)                              \
-  V(SyntheticModule)                            \
-  V(TemplateInfo)                               \
-  V(TemplateLiteralObject)                      \
-  V(ThinString)                                 \
-  V(TransitionArray)                            \
-  V(TrustedObject)                              \
-  V(ExposedTrustedObject)                       \
-  V(TurboshaftFloat64RangeType)                 \
-  V(TurboshaftFloat64SetType)                   \
-  V(TurboshaftFloat64Type)                      \
-  V(TurboshaftType)                             \
-  V(TurboshaftWord32RangeType)                  \
-  V(TurboshaftWord32SetType)                    \
-  V(TurboshaftWord32Type)                       \
-  V(TurboshaftWord64RangeType)                  \
-  V(TurboshaftWord64SetType)                    \
-  V(TurboshaftWord64Type)                       \
-  V(UncompiledData)                             \
-  V(UncompiledDataWithPreparseData)             \
-  V(UncompiledDataWithoutPreparseData)          \
-  V(UncompiledDataWithPreparseDataAndJob)       \
-  V(UncompiledDataWithoutPreparseDataWithJob)   \
-  V(Undetectable)                               \
-  V(UniqueName)                                 \
-  IF_WASM(V, WasmApiFunctionRef)                \
-  IF_WASM(V, WasmArray)                         \
-  IF_WASM(V, WasmCapiFunctionData)              \
-  IF_WASM(V, WasmTagObject)                     \
-  IF_WASM(V, WasmExceptionPackage)              \
-  IF_WASM(V, WasmExportedFunctionData)          \
-  IF_WASM(V, WasmFunctionData)                  \
-  IF_WASM(V, WasmGlobalObject)                  \
-  IF_WASM(V, WasmInternalFunction)              \
-  IF_WASM(V, WasmInstanceObject)                \
-  IF_WASM(V, WasmJSFunctionData)                \
-  IF_WASM(V, WasmMemoryObject)                  \
-  IF_WASM(V, WasmModuleObject)                  \
-  IF_WASM(V, WasmObject)                        \
-  IF_WASM(V, WasmResumeData)                    \
-  IF_WASM(V, WasmStruct)                        \
-  IF_WASM(V, WasmTypeInfo)                      \
-  IF_WASM(V, WasmTableObject)                   \
-  IF_WASM(V, WasmTrustedInstanceData)           \
-  IF_WASM(V, WasmValueObject)                   \
-  IF_WASM(V, WasmSuspenderObject)               \
-  IF_WASM(V, WasmContinuationObject)            \
-  IF_WASM(V, WasmNull)                          \
-  V(WeakArrayList)                              \
-  V(WeakCell)                                   \
-  TORQUE_DEFINED_CLASS_LIST(V)                  \
-  SIMPLE_HEAP_OBJECT_LIST1(V)
+#define HEAP_OBJECT_ORDINARY_TYPE_LIST_BASE(V)         \
+  V(AbstractCode)                                      \
+  V(AccessCheckNeeded)                                 \
+  V(AccessorInfo)                                      \
+  V(AllocationSite)                                    \
+  V(AlwaysSharedSpaceJSObject)                         \
+  V(BigInt)                                            \
+  V(BigIntBase)                                        \
+  V(BigIntWrapper)                                     \
+  V(Boolean)                                           \
+  V(BooleanWrapper)                                    \
+  V(ExternalPointerArray)                              \
+  V(BytecodeArray)                                     \
+  V(CallHandlerInfo)                                   \
+  V(Callable)                                          \
+  V(Cell)                                              \
+  V(InstructionStream)                                 \
+  V(Code)                                              \
+  V(CompilationCacheTable)                             \
+  V(ConsString)                                        \
+  V(Constructor)                                       \
+  V(Context)                                           \
+  V(CoverageInfo)                                      \
+  V(DataHandler)                                       \
+  V(DeoptimizationData)                                \
+  V(DependentCode)                                     \
+  V(DescriptorArray)                                   \
+  V(EmbedderDataArray)                                 \
+  V(EphemeronHashTable)                                \
+  V(ExternalOneByteString)                             \
+  V(ExternalString)                                    \
+  V(ExternalTwoByteString)                             \
+  V(FeedbackCell)                                      \
+  V(FeedbackMetadata)                                  \
+  V(FeedbackVector)                                    \
+  V(Filler)                                            \
+  V(FixedArrayBase)                                    \
+  V(FixedArrayExact)                                   \
+  V(Foreign)                                           \
+  V(FreeSpace)                                         \
+  V(GcSafeCode)                                        \
+  V(GlobalDictionary)                                  \
+  V(HandlerTable)                                      \
+  V(HeapNumber)                                        \
+  V(InternalizedString)                                \
+  V(JSArgumentsObject)                                 \
+  V(JSArray)                                           \
+  V(JSArrayBuffer)                                     \
+  V(JSArrayBufferView)                                 \
+  V(JSArrayIterator)                                   \
+  V(JSAsyncFromSyncIterator)                           \
+  V(JSAsyncFunctionObject)                             \
+  V(JSAsyncGeneratorObject)                            \
+  V(JSAtomicsCondition)                                \
+  V(JSAtomicsMutex)                                    \
+  V(JSBoundFunction)                                   \
+  V(JSCollection)                                      \
+  V(JSCollectionIterator)                              \
+  V(JSContextExtensionObject)                          \
+  V(JSCustomElementsObject)                            \
+  V(JSDataView)                                        \
+  V(JSDataViewOrRabGsabDataView)                       \
+  V(JSDate)                                            \
+  V(JSError)                                           \
+  V(JSExternalObject)                                  \
+  V(JSFinalizationRegistry)                            \
+  V(JSFunction)                                        \
+  V(JSFunctionOrBoundFunctionOrWrappedFunction)        \
+  V(JSGeneratorObject)                                 \
+  V(JSGlobalObject)                                    \
+  V(JSGlobalProxy)                                     \
+  V(JSIteratorHelper)                                  \
+  V(JSIteratorFilterHelper)                            \
+  V(JSIteratorMapHelper)                               \
+  V(JSIteratorTakeHelper)                              \
+  V(JSIteratorDropHelper)                              \
+  V(JSIteratorFlatMapHelper)                           \
+  V(JSMap)                                             \
+  V(JSMapIterator)                                     \
+  V(JSMessageObject)                                   \
+  V(JSModuleNamespace)                                 \
+  V(JSObject)                                          \
+  V(JSObjectWithEmbedderSlots)                         \
+  V(JSPrimitiveWrapper)                                \
+  V(JSPromise)                                         \
+  V(JSProxy)                                           \
+  V(JSRabGsabDataView)                                 \
+  V(JSRawJson)                                         \
+  V(JSReceiver)                                        \
+  V(JSRegExp)                                          \
+  V(JSRegExpStringIterator)                            \
+  V(JSSet)                                             \
+  V(JSSetIterator)                                     \
+  V(JSShadowRealm)                                     \
+  V(JSSharedArray)                                     \
+  V(JSSharedStruct)                                    \
+  V(JSSpecialObject)                                   \
+  V(JSStringIterator)                                  \
+  V(JSSynchronizationPrimitive)                        \
+  V(JSTemporalCalendar)                                \
+  V(JSTemporalDuration)                                \
+  V(JSTemporalInstant)                                 \
+  V(JSTemporalPlainDate)                               \
+  V(JSTemporalPlainTime)                               \
+  V(JSTemporalPlainDateTime)                           \
+  V(JSTemporalPlainMonthDay)                           \
+  V(JSTemporalPlainYearMonth)                          \
+  V(JSTemporalTimeZone)                                \
+  V(JSTemporalZonedDateTime)                           \
+  V(JSTypedArray)                                      \
+  V(JSValidIteratorWrapper)                            \
+  V(JSWeakCollection)                                  \
+  V(JSWeakRef)                                         \
+  V(JSWeakMap)                                         \
+  V(JSWeakSet)                                         \
+  V(JSWrappedFunction)                                 \
+  V(LoadHandler)                                       \
+  V(Map)                                               \
+  V(MapCache)                                          \
+  V(MegaDomHandler)                                    \
+  V(Module)                                            \
+  V(Microtask)                                         \
+  V(Name)                                              \
+  V(NameDictionary)                                    \
+  V(NameToIndexHashTable)                              \
+  V(NativeContext)                                     \
+  V(NormalizedMapCache)                                \
+  V(NumberDictionary)                                  \
+  V(NumberWrapper)                                     \
+  V(ObjectHashSet)                                     \
+  V(ObjectHashTable)                                   \
+  V(ObjectTwoHashTable)                                \
+  V(Oddball)                                           \
+  V(Hole)                                              \
+  V(OrderedHashMap)                                    \
+  V(OrderedHashSet)                                    \
+  V(OrderedNameDictionary)                             \
+  V(OSROptimizedCodeCache)                             \
+  V(PreparseData)                                      \
+  V(PrimitiveHeapObject)                               \
+  V(PromiseReactionJobTask)                            \
+  V(PropertyArray)                                     \
+  V(PropertyCell)                                      \
+  V(ScopeInfo)                                         \
+  V(ScriptWrapper)                                     \
+  V(SeqOneByteString)                                  \
+  V(SeqString)                                         \
+  V(SeqTwoByteString)                                  \
+  V(InterpreterData)                                   \
+  V(SharedFunctionInfo)                                \
+  V(SimpleNumberDictionary)                            \
+  V(SlicedString)                                      \
+  V(SmallOrderedHashMap)                               \
+  V(SmallOrderedHashSet)                               \
+  V(SmallOrderedNameDictionary)                        \
+  V(SourceTextModule)                                  \
+  V(SourceTextModuleInfo)                              \
+  V(StoreHandler)                                      \
+  V(String)                                            \
+  V(StringSet)                                         \
+  V(RegisteredSymbolTable)                             \
+  V(StringWrapper)                                     \
+  V(Struct)                                            \
+  V(SwissNameDictionary)                               \
+  V(Symbol)                                            \
+  V(SymbolWrapper)                                     \
+  V(SyntheticModule)                                   \
+  V(TemplateInfo)                                      \
+  V(TemplateLiteralObject)                             \
+  V(ThinString)                                        \
+  V(TransitionArray)                                   \
+  V(TrustedObject)                                     \
+  V(ExposedTrustedObject)                              \
+  V(TurboshaftFloat64RangeType)                        \
+  V(TurboshaftFloat64SetType)                          \
+  V(TurboshaftFloat64Type)                             \
+  V(TurboshaftType)                                    \
+  V(TurboshaftWord32RangeType)                         \
+  V(TurboshaftWord32SetType)                           \
+  V(TurboshaftWord32Type)                              \
+  V(TurboshaftWord64RangeType)                         \
+  V(TurboshaftWord64SetType)                           \
+  V(TurboshaftWord64Type)                              \
+  V(UncompiledData)                                    \
+  V(UncompiledDataWithPreparseData)                    \
+  V(UncompiledDataWithoutPreparseData)                 \
+  V(UncompiledDataWithPreparseDataAndJob)              \
+  V(UncompiledDataWithoutPreparseDataWithJob)          \
+  V(Undetectable)                                      \
+  V(UniqueName)                                        \
+  IF_WASM(V, WasmApiFunctionRef)                       \
+  IF_WASM(V, WasmArray)                                \
+  IF_WASM(V, WasmCapiFunctionData)                     \
+  IF_WASM(V, WasmTagObject)                            \
+  IF_WASM(V, WasmExceptionPackage)                     \
+  IF_WASM(V, WasmExportedFunctionData)                 \
+  IF_WASM(V, WasmFunctionData)                         \
+  IF_WASM(V, WasmGlobalObject)                         \
+  IF_WASM(V, WasmInternalFunction)                     \
+  IF_WASM(V, WasmInstanceObject)                       \
+  IF_WASM(V, WasmJSFunctionData)                       \
+  IF_WASM(V, WasmMemoryObject)                         \
+  IF_WASM(V, WasmModuleObject)                         \
+  IF_WASM(V, WasmObject)                               \
+  IF_WASM(V, WasmResumeData)                           \
+  IF_WASM(V, WasmStruct)                               \
+  IF_WASM(V, WasmTypeInfo)                             \
+  IF_WASM(V, WasmTableObject)                          \
+  IF_WASM(V, WasmTrustedInstanceData)                  \
+  IF_WASM(V, WasmValueObject)                          \
+  IF_WASM(V, WasmSuspenderObject)                      \
+  IF_WASM(V, WasmContinuationObject)                   \
+  IF_WASM(V, WasmNull)                                 \
+  V(WeakArrayList)                                     \
+  V(WeakCell)                                          \
+  TORQUE_DEFINED_CLASS_LIST(V)                         \
+  SIMPLE_HEAP_OBJECT_LIST1(V)                          \
+  /* TODO do we want this here or a dedicated list? */ \
+  SIMPLE_TRUSTED_OBJECT_LIST1(V)
 
 #ifdef V8_INTL_SUPPORT
 #define HEAP_OBJECT_ORDINARY_TYPE_LIST(V) \
@@ -335,6 +344,8 @@ namespace internal {
 #else
 #define HEAP_OBJECT_ORDINARY_TYPE_LIST(V) HEAP_OBJECT_ORDINARY_TYPE_LIST_BASE(V)
 #endif  // V8_INTL_SUPPORT
+
+// TODO add trusted list here?
 
 #define HEAP_OBJECT_TEMPLATE_TYPE_LIST(V) V(HashTable)
 
@@ -392,6 +403,7 @@ namespace internal {
 
 #define HEAP_OBJECT_TYPE_LIST(V)    \
   HEAP_OBJECT_ORDINARY_TYPE_LIST(V) \
+  /* TRUSTED_OBJECT_TYPE_LIST(V) */ \
   HEAP_OBJECT_TEMPLATE_TYPE_LIST(V) \
   HEAP_OBJECT_SPECIALIZED_TYPE_LIST(V)
 
