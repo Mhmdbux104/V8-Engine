@@ -1165,6 +1165,7 @@ auto BodyDescriptorApply(InstanceType type, Args&&... args) {
   case TYPE_UPPER_CASE##_TYPE:               \
     return CALL_APPLY(TypeCamelCase);
       SIMPLE_HEAP_OBJECT_LIST2(CASE)
+      SIMPLE_TRUSTED_OBJECT_LIST2(CASE)
 #undef CASE
     case SLOPPY_ARGUMENTS_ELEMENTS_TYPE:
       return CALL_APPLY(SloppyArgumentsElements);
