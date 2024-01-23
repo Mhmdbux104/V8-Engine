@@ -489,6 +489,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b75e27_8a0d91ef",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-23T10:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e397dd5f_5f7f546e",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 38
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f1457fa_6bf34d97",
@@ -701,6 +725,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c65ffbe_ad5de34a",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 60
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-23T10:58:33Z",
+      "side": 1,
+      "message": "Yes, afaik that\u0027s indeed the case and this CL is not changing anything there. Looks like both \"var with maybeassigned \u003d false\" and \"const\" are treated as \"immutable\" and go through the existing \"immutable\" code paths.",
+      "parentUuid": "ab8636d9_a29ecd25",
+      "range": {
+        "startLine": 779,
+        "startChar": 40,
+        "endLine": 779,
+        "endChar": 44
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58c77d53_e34d4b14",
@@ -761,6 +809,30 @@
       "writtenOn": "2024-01-16T14:58:52Z",
       "side": 1,
       "message": "nit: I think for property cell, the \"valid\" value is `1`, so better to be consistent. Also, maybe these should be `Tagged\u003cSmi\u003e` values?",
+      "range": {
+        "startLine": 103,
+        "startChar": 23,
+        "endLine": 103,
+        "endChar": 38
+      },
+      "revId": "59f3bb4e5b317cddd53bd6a412b5e53edc443f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cfe60b_dcc3dd93",
+        "filename": "src/objects/property-cell.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-23T10:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec76734_5daa744f",
       "range": {
         "startLine": 103,
         "startChar": 23,

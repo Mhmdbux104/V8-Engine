@@ -22,6 +22,30 @@
       },
       "revId": "d329988d929f563661622ece205ccd25251d0dcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423c9457_0a843913",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 64
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-23T10:58:33Z",
+      "side": 1,
+      "message": "Based on the comment above, this handles cases like this:\n\n```\n(function () {\n  function foo3() { return g };\n  %PrepareFunctionForOptimization(foo3);\n  %OptimizeFunctionOnNextCall(foo3);\n  foo3();\n  var g \u003d \"expected\";\n  asserEquals(\"expected\", foo3());\n})();\n```\n(this is also the test which fails if this branch is removed).\n\nI had thought a similar thing cannot happen for const tracking let, because accessing uninitialized let variables throws.\n\nBut turns out that\u0027s wrong; it can happen like this:\n\n```\n  function read() { return x;}\n  %PrepareFunctionForOptimization(read);\n  try {\n    read();\n  } catch (e) {\n  }\n  %OptimizeFunctionOnNextCall(read);\n  try {\n    read();\n  } catch (e) {\n  }\n  %OptimizeFunctionOnNextCall(read);\n  let x \u003d 1;\n```\n\n-\u003e we need the same check here too.\n\nAlso this test case uncovered another bug in this CL 😊 Now fixed in the latest patch set + added a test (const-tracking-let-read-uninitialized.js). Now I\u0027m disabling the embedding-as-constant if the value is undefined. TIL we even try to optimize the value load in this case.",
+      "parentUuid": "a702db91_3463c751",
+      "range": {
+        "startLine": 216,
+        "startChar": 7,
+        "endLine": 216,
+        "endChar": 61
+      },
+      "revId": "d329988d929f563661622ece205ccd25251d0dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
