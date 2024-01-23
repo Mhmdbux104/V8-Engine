@@ -173,22 +173,17 @@ KeyedAccessLoadMode LoadHandler::GetKeyedAccessLoadMode(MaybeObject handler) {
   if (IsSmi(handler)) {
     int const raw_handler = handler.ToSmi().value();
     Kind const kind = KindBits::decode(raw_handler);
-    if ((kind == Kind::kElement || kind == Kind::kIndexedString) &&
-        AllowOutOfBoundsBits::decode(raw_handler)) {
-      return KeyedAccessLoadMode::kHandleOOB;
+    if (kind == Kind::kElement || kind == Kind::kIndexedString) {
+      bool handle_holes = AllowHandlingHole::decode(raw_handler);
+      if (AllowOutOfBoundsBits::decode(raw_handler)) {
+        return handle_holes ? KeyedAccessLoadMode::kHandleOOBAndHoles
+                            : KeyedAccessLoadMode::kHandleOOB;
+      }
+      return handle_holes ? KeyedAccessLoadMode::kHandleHoles
+                          : KeyedAccessLoadMode::kInBounds;
     }
   }
   return KeyedAccessLoadMode::kInBounds;
-}
-
-// static
-bool LoadHandler::GetConvertHole(MaybeObject handler) {
-  DisallowGarbageCollection no_gc;
-  if (IsSmi(handler)) {
-    int const raw_handler = handler.ToSmi().value();
-    return ConvertHoleBits::decode(raw_handler);
-  }
-  return false;
 }
 
 // static
@@ -381,8 +376,8 @@ void PrintSmiLoadHandler(int raw_handler, std::ostream& os) {
            << LoadHandler::AllowOutOfBoundsBits::decode(raw_handler)
            << ", is JSArray = "
            << LoadHandler::IsJsArrayBits::decode(raw_handler)
-           << ", convert hole = "
-           << LoadHandler::ConvertHoleBits::decode(raw_handler)
+           << ", alow reading holes = "
+           << LoadHandler::AllowHandlingHole::decode(raw_handler)
            << ", elements kind = "
            << ElementsKindToString(
                   LoadHandler::ElementsKindBits::decode(raw_handler));
