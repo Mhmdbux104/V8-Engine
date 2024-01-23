@@ -375,7 +375,7 @@ void EmptyNewSpaceUsingGC(Heap* heap) { InvokeMajorGC(heap); }
 void ForceEvacuationCandidate(Page* page) {
   IsolateSafepointScope safepoint(page->owner()->heap());
   CHECK(v8_flags.manual_evacuation_candidates_selection);
-  page->SetFlag(MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
+  page->SetFlag(MemoryChunkHeader::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
   page->owner()->heap()->FreeLinearAllocationAreas();
 }
 
