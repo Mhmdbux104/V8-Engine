@@ -252,38 +252,44 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
       : dispatcher_(dispatcher) {}
 
   void Run(JobDelegate* delegate) override {
-    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.MaglevTask");
-    LocalIsolate local_isolate(isolate(), ThreadKind::kBackground);
-    DCHECK(local_isolate.heap()->IsParked());
+    if (dispatcher_->is_flushing()) {
+      DCHECK(incoming_queue()->IsEmpty());
+      return;
+    }
+    {
+      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.MaglevTask");
+      LocalIsolate local_isolate(isolate(), ThreadKind::kBackground);
+      DCHECK(local_isolate.heap()->IsParked());
 
-    std::unique_ptr<MaglevCompilationJob> job_to_destruct;
-    while (!delegate->ShouldYield()) {
-      std::unique_ptr<MaglevCompilationJob> job;
-      if (incoming_queue()->Dequeue(&job)) {
-        DCHECK_NOT_NULL(job);
-        TRACE_EVENT_WITH_FLOW0(
-            TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.MaglevBackground",
-            job->trace_id(),
-            TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
-        RCS_SCOPE(&local_isolate,
-                  RuntimeCallCounterId::kOptimizeBackgroundMaglev);
-        CompilationJob::Status status =
-            job->ExecuteJob(local_isolate.runtime_call_stats(), &local_isolate);
-        if (status == CompilationJob::SUCCEEDED) {
-          outgoing_queue()->Enqueue(std::move(job));
-          isolate()->stack_guard()->RequestInstallMaglevCode();
+      std::unique_ptr<MaglevCompilationJob> job_to_destruct;
+      while (!delegate->ShouldYield()) {
+        std::unique_ptr<MaglevCompilationJob> job;
+        if (incoming_queue()->Dequeue(&job)) {
+          DCHECK_NOT_NULL(job);
+          TRACE_EVENT_WITH_FLOW0(
+              TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.MaglevBackground",
+              job->trace_id(),
+              TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
+          RCS_SCOPE(&local_isolate,
+                    RuntimeCallCounterId::kOptimizeBackgroundMaglev);
+          CompilationJob::Status status = job->ExecuteJob(
+              local_isolate.runtime_call_stats(), &local_isolate);
+          if (status == CompilationJob::SUCCEEDED) {
+            outgoing_queue()->Enqueue(std::move(job));
+            isolate()->stack_guard()->RequestInstallMaglevCode();
+          }
+        } else if (destruction_queue()->Dequeue(&job)) {
+          // Maglev jobs aren't cheap to destruct, so destroy them here in the
+          // background thread rather than on the main thread.
+          DCHECK_NOT_NULL(job);
+          TRACE_EVENT_WITH_FLOW0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                                 "V8.MaglevDestructBackground", job->trace_id(),
+                                 TRACE_EVENT_FLAG_FLOW_IN);
+          UnparkedScope unparked_scope(&local_isolate);
+          job.reset();
+        } else {
+          break;
         }
-      } else if (destruction_queue()->Dequeue(&job)) {
-        // Maglev jobs aren't cheap to destruct, so destroy them here in the
-        // background thread rather than on the main thread.
-        DCHECK_NOT_NULL(job);
-        TRACE_EVENT_WITH_FLOW0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
-                               "V8.MaglevDestructBackground", job->trace_id(),
-                               TRACE_EVENT_FLAG_FLOW_IN);
-        UnparkedScope unparked_scope(&local_isolate);
-        job.reset();
-      } else {
-        break;
       }
     }
   }
@@ -395,7 +401,13 @@ void MaglevConcurrentDispatcher::Flush(BlockingBehavior behavior) {
     incoming_queue_.Dequeue(&job);
   }
   if (behavior == BlockingBehavior::kBlock && job_handle_->IsValid()) {
+    flushing_ = true;
     AwaitCompileJobs();
+    flushing_ = false;
+  }
+  while (!destruction_queue_.IsEmpty()) {
+    std::unique_ptr<MaglevCompilationJob> job;
+    destruction_queue_.Dequeue(&job);
   }
   while (!outgoing_queue_.IsEmpty()) {
     std::unique_ptr<MaglevCompilationJob> job;
