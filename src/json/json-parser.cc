@@ -705,10 +705,45 @@ class JSDataObjectBuilder {
         AdvanceToNextProperty();
         return true;
 
-      case TransitionResult::kNoMapFound:
       case TransitionResult::kFoundMapWithDescriptorLocation:
-        // We will need to go to the slow path.
+        // We will need to go to the slow path, without trying to create a map
+        // for this case.
+        // TODO(leszeks): Consider switching to a dictionary map eagerly.
         return false;
+
+      case TransitionResult::kNoMapFound: {
+        // Try to stay on a semi-fast path (being able to stamp out the object
+        // fields after creating the correct map) by manually creating the next
+        // map here.
+
+        Tagged<DescriptorArray> descriptors =
+            current_map_->instance_descriptors(isolate_);
+        InternalIndex descriptor_number =
+            descriptors->SearchWithCache(isolate_, *key, *current_map_);
+        if (descriptor_number.is_found()) {
+          // Duplicate property, we need to bail out of even the semi-fast path
+          // because we can no longer stamp out values linearly.
+          return false;
+        }
+
+        Representation representation =
+            Object::OptimalRepresentation(*value, isolate_);
+        Handle<FieldType> type =
+            Object::OptimalType(*value, isolate_, representation);
+        MaybeHandle<Map> maybe_map = Map::CopyWithField(
+            isolate_, current_map_, key, type, NONE, PropertyConstness::kConst,
+            representation, INSERT_TRANSITION);
+        if (!maybe_map.ToHandle(&next_map_)) {
+          // TODO(leszeks): Consider switching to a dictionary map eagerly.
+          return false;
+        }
+        if (next_map_->is_dictionary_map()) {
+          return false;
+        }
+        *is_mutable_double_field = representation.IsDouble();
+        AdvanceToNextProperty();
+        return true;
+      }
     }
   }
 
@@ -719,12 +754,6 @@ class JSDataObjectBuilder {
       // expected map to the
       RewindExpectedMapFastPath();
     }
-    // It's only safe to emit a dictionary map when we've not set up any
-    // properties, as the caller assumes it can set up the first N properties
-    // as fast data properties.
-    DCHECK_IMPLIES(current_map_->is_dictionary_map(),
-                   current_property_index_ == 0);
-
     Handle<JSObject> object =
         current_map_->is_dictionary_map()
             ? isolate_->factory()->NewSlowJSObjectFromMap(
