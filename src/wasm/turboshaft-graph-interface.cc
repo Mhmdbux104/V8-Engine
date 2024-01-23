@@ -1705,7 +1705,7 @@ class TurboshaftGraphBuildingInterface {
       case WKI::kDataViewSetUint32:
         DataViewSetter(decoder, args, DataViewOp::kSetUint32);
         break;
-      case WKI::kDataViewByteLength:
+      case WKI::kDataViewByteLength: {
         V<Tagged> dataview = args[0].op;
 
         Label<WordPtr> done_label(&asm_);
@@ -1721,6 +1721,10 @@ class TurboshaftGraphBuildingInterface {
               __ TruncateWordPtrToWord32(view_byte_length));
         }
         break;
+      }
+      case WKI::kFastAPICall: {
+        UNIMPLEMENTED();
+      }
     }
     if (v8_flags.trace_wasm_inlining) {
       PrintF("[function %d: call to %d is well-known %s]\n", func_index_, index,

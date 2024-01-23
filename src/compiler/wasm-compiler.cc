@@ -6858,6 +6858,72 @@ Node* WasmGraphBuilder::WellKnown_StringToLowerCaseStringref(
 #endif
 }
 
+Node* WasmGraphBuilder::WellKnown_FastAPICall(uint32_t func_index,
+                                              base::Vector<Node*> args,
+                                              wasm::WasmCodePosition position) {
+  Node* imports_array =
+      LOAD_INSTANCE_FIELD(WellKnownImports, MachineType::TaggedPointer());
+  Node* data = gasm_->LoadFixedArrayElementPtr(imports_array, func_index);
+  Node* cached_map = gasm_->Load(
+      MachineType::TaggedPointer(), data,
+      wasm::ObjectAccess::ToTagged(WasmFastApiCallData::kCachedMapOffset));
+  DCHECK_GE(args.size(), 2);
+  Node* receiver = args[1];
+  auto if_equal_maps = gasm_->MakeLabel();
+  auto if_unknown_receiver = gasm_->MakeDeferredLabel();
+  gasm_->GotoIf(gasm_->IsSmi(receiver), &if_unknown_receiver);
+
+  Node* map = gasm_->LoadMap(receiver);
+  // Clear the weak bit.
+  cached_map = gasm_->BitcastWordToTagged(
+      gasm_->WordAnd(gasm_->BitcastMaybeObjectToWord(cached_map),
+                     gasm_->IntPtrConstant(~kWeakHeapObjectMask)));
+  gasm_->GotoIf(gasm_->TaggedEqual(map, cached_map), &if_equal_maps);
+  gasm_->Goto(&if_unknown_receiver);
+
+  gasm_->Bind(&if_unknown_receiver);
+  Node* context =
+      LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer());
+  gasm_->CallBuiltin(Builtin::kWasmFastApiCallTypeCheckAndUpdateIC,
+                     Operator::kNoDeopt, data, receiver, context);
+  gasm_->Goto(&if_equal_maps);
+
+  gasm_->Bind(&if_equal_maps);
+  const wasm::FunctionSig* sig = env_->module->functions[func_index].sig;
+  size_t param_count = sig->parameter_count();
+  // The first parameter in the signature is the receiver
+  MachineSignature::Builder builder(graph()->zone(), 1, param_count);
+  builder.AddReturn(sig->GetReturn().machine_type());
+  for (auto wasm_type : sig->parameters()) {
+    builder.AddParam(wasm_type.machine_type());
+  }
+
+  CallDescriptor* call_descriptor =
+      Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
+
+  base::SmallVector<Node*, 16> inputs(param_count + 3);
+  inputs[0] = gasm_->IntPtrConstant(
+      env_->fast_api_targets[func_index].load(std::memory_order_relaxed));
+
+  constexpr int kAlign = alignof(uintptr_t);
+  constexpr int kSize = sizeof(uintptr_t);
+  Node* stack_slot = gasm_->StackSlot(kSize, kAlign);
+  gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                   kNoWriteBarrier),
+               stack_slot, 0, args[1]);
+  inputs[1] = stack_slot;
+
+  if (param_count > 1) {
+    memcpy(&inputs[2], &args[2], param_count * sizeof(Node*));
+  }
+  inputs[param_count + 1] = effect();
+  inputs[param_count + 2] = control();
+
+  printf("WellKnown_FastAPICall\n");
+  return gasm_->Call(call_descriptor, static_cast<int>(param_count) + 3,
+                     inputs.begin());
+}
+
 Node* WasmGraphBuilder::WellKnown_ParseFloat(Node* string,
                                              CheckForNull null_check) {
   if (null_check == kWithNullCheck) {

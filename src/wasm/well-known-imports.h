@@ -73,6 +73,9 @@ enum class WellKnownImport : uint8_t {
   kStringToLowerCaseStringref,
   kStringToLowerCaseImported,
   kStringToWtf16Array,
+
+  // Fast API calls:
+  kFastAPICall,
 };
 
 class NativeModule;

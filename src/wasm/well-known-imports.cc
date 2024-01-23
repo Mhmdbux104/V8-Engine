@@ -107,6 +107,10 @@ const char* WellKnownImportName(WellKnownImport wki) {
       return "String.toLowerCase";
     case WellKnownImport::kStringToWtf16Array:
       return "String.toWtf16Array";
+
+      // Fast API Call:
+    case WellKnownImport::kFastAPICall:
+      return "fast API call";
   }
 }
 

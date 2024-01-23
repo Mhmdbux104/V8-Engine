@@ -154,6 +154,7 @@ class FastCApiObject {
                                             int32_t arg_i32, uint32_t arg_u32,
                                             int64_t arg_i64, uint64_t arg_u64,
                                             float arg_f32, double arg_f64) {
+    printf("In fast-call function\n");
     FastCApiObject* self;
 
     // For Wasm call, we don't pass FastCApiObject as the receiver, so we need
@@ -172,12 +173,14 @@ class FastCApiObject {
     }
     self->fast_call_count_++;
 
+    printf("Return fast call\n");
     return static_cast<double>(arg_i32) + static_cast<double>(arg_u32) +
            static_cast<double>(arg_i64) + static_cast<double>(arg_u64) +
            static_cast<double>(arg_f32) + arg_f64;
   }
 
   static void AddAllSlowCallback(const FunctionCallbackInfo<Value>& info) {
+    printf("In slow fallback\n");
     Isolate* isolate = info.GetIsolate();
 
     FastCApiObject* self = UnwrapObject(info.This());
