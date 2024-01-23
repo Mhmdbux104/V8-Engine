@@ -156,6 +156,24 @@ class V8_EXPORT_PRIVATE Sandbox {
     return Contains(reinterpret_cast<Address>(ptr));
   }
 
+  /**
+   * Returns true if the given address lies within the sandbox reservation.
+   *
+   * This is a variant of Contains that checks whether the address lies within
+   * the virtual address space reserved for the sandbox. In the case of a
+   * fully-reserved sandbox (the default) this is essentially the same as
+   * Contains but also includes the guard region. In the case of a
+   * partially-reserved sandbox, this will only test against the address region
+   * that was actually reserved.
+   * This can be useful when checking that objects are *not* located within the
+   * sandbox, as in the case of a partially-reserved sandbox, they may still
+   * end up in the unreserved part.
+   */
+  bool ReservationContains(Address addr) const {
+    return addr >= reservation_base_ &&
+           addr < reservation_base_ + reservation_size_;
+  }
+
   class SandboxedPointerConstants final {
    public:
     Address empty_backing_store_buffer() const {
@@ -246,12 +264,9 @@ V8_EXPORT_PRIVATE Sandbox* GetProcessWideSandbox();
 V8_INLINE bool InsideSandbox(uintptr_t address) {
 #ifdef V8_ENABLE_SANDBOX
   Sandbox* sandbox = GetProcessWideSandbox();
-  // On some platforms we cannot always reserve the full address space for
-  // the sandbox. In this case, unrelated objects may legitimately end up
-  // inside the sandbox address space and as such we have to skip this test
-  // as it would otherwise fail. This is fine, however, since such
-  // configurations are already assumed to be insecure.
-  return !sandbox->is_partially_reserved() && sandbox->Contains(address);
+  // Use ReservationContains (instead of just Contains) to correctly handle the
+  // case of partially-reserved sandboxes.
+  return sandbox->ReservationContains(address);
 #else
   return false;
 #endif
