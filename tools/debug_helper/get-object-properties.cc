@@ -371,8 +371,9 @@ class ReadStringVisitor : public TqObjectVisitor {
       ExternalPointer_t resource_data =
           GetOrFinish(object->GetResourceDataValue(accessor_));
 #ifdef V8_ENABLE_SANDBOX
-      Address memory_chunk =
-          BasicMemoryChunk::BaseAddress(object->GetMapAddress());
+      Address memory_chunk = reinterpret_cast<Address>(
+          MemoryChunkHeader::FromAddress(object->GetMapAddress())
+              ->MemoryChunk());
       Address heap = GetOrFinish(
           ReadValue<Address>(memory_chunk + MemoryChunkLayout::kHeapOffset));
       Isolate* isolate = Isolate::FromHeap(reinterpret_cast<Heap*>(heap));

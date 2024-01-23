@@ -77,7 +77,7 @@ class MarkCompactCollector final {
   void StartMarking();
 
   static inline bool IsOnEvacuationCandidate(Tagged<Object> obj) {
-    return Page::FromAddress(obj.ptr())->IsEvacuationCandidate();
+    return MemoryChunkHeader::FromAddress(obj.ptr())->IsEvacuationCandidate();
   }
 
   static bool IsOnEvacuationCandidate(MaybeObject obj);
@@ -102,7 +102,7 @@ class MarkCompactCollector final {
                                    THeapObjectSlot slot,
                                    Tagged<HeapObject> target);
   template <typename THeapObjectSlot>
-  V8_INLINE static void RecordSlot(MemoryChunk* source_page,
+  V8_INLINE static void RecordSlot(MemoryChunkHeader* source_page,
                                    THeapObjectSlot slot,
                                    Tagged<HeapObject> target);
 

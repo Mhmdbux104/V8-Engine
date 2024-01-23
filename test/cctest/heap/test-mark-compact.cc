@@ -202,20 +202,21 @@ HEAP_TEST(DoNotEvacuatePinnedPages) {
       heap, static_cast<int>(MemoryChunkLayout::AllocatableMemoryInDataPage()),
       AllocationType::kOld);
 
-  Page* page = Page::FromHeapObject(*handles.front());
+  MemoryChunkHeader* page_header =
+      MemoryChunkHeader::FromHeapObject(*handles.front());
 
   CHECK(heap->InSpace(*handles.front(), OLD_SPACE));
-  page->SetFlag(MemoryChunkHeader::PINNED);
+  page_header->SetFlag(MemoryChunkHeader::PINNED);
 
   heap::InvokeMajorGC(heap);
   heap->EnsureSweepingCompleted(Heap::SweepingForcedFinalizationMode::kV8Only);
 
   // The pinned flag should prevent the page from moving.
   for (Handle<FixedArray> object : handles) {
-    CHECK_EQ(page, Page::FromHeapObject(*object));
+    CHECK_EQ(page_header, MemoryChunkHeader::FromHeapObject(*object));
   }
 
-  page->ClearFlag(MemoryChunkHeader::PINNED);
+  page_header->ClearFlag(MemoryChunkHeader::PINNED);
 
   heap::InvokeMajorGC(heap);
   heap->EnsureSweepingCompleted(Heap::SweepingForcedFinalizationMode::kV8Only);
@@ -223,7 +224,7 @@ HEAP_TEST(DoNotEvacuatePinnedPages) {
   // `compact_on_every_full_gc` ensures that this page is an evacuation
   // candidate, so with the pin flag cleared compaction should now move it.
   for (Handle<FixedArray> object : handles) {
-    CHECK_NE(page, Page::FromHeapObject(*object));
+    CHECK_NE(page_header, MemoryChunkHeader::FromHeapObject(*object));
   }
 }
 
