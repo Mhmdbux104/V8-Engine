@@ -50,6 +50,23 @@
       "message": "dinfuehr, ptal src/heap (only trivial modifications)",
       "revId": "49adab122d903a8a46b9edf5113337d45a1ab9e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01af852_d35c1bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-23T13:25:39Z",
+      "side": 1,
+      "message": "Still lgtm",
+      "revId": "49adab122d903a8a46b9edf5113337d45a1ab9e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
