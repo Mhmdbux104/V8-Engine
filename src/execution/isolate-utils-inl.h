@@ -9,6 +9,7 @@
 #include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/memory-chunk-header-inl.h"
 
 namespace v8 {
 namespace internal {
