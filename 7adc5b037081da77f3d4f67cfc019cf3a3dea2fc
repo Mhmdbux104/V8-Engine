@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "7adc5b037081da77f3d4f67cfc019cf3a3dea2fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8260fb13_97824960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-23T13:22:32Z",
+      "side": 1,
+      "message": "LGTM, but the bots seem to disagree :\u0027(",
+      "revId": "7adc5b037081da77f3d4f67cfc019cf3a3dea2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
