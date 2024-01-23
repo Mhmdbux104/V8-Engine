@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e32f85_bbb69e1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-23T18:12:30Z",
+      "side": 1,
+      "message": "Test fixed (by skipping). Need a fresh LGTM.",
+      "revId": "8273e1536eea1b2b2df459d2741f77a5d9ae2e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
