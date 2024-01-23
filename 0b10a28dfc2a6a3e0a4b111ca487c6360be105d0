@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea147e0f_e941da6a",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-23T03:24:26Z",
+      "side": 1,
+      "message": "PTAL for this message",
+      "revId": "0b10a28dfc2a6a3e0a4b111ca487c6360be105d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
