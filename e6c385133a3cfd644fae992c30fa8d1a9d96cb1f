@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "55f13344_8638ff5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-23T18:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d2251e_c6336f08",
+      "revId": "e6c385133a3cfd644fae992c30fa8d1a9d96cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ab3c21fe_e7519b07",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 18
@@ -48,6 +66,30 @@
       "writtenOn": "2024-01-23T12:07:05Z",
       "side": 1,
       "message": "Please consider naming it `block_coverage_else_slot_at` to be uniform with other method names.",
+      "range": {
+        "startLine": 320,
+        "startChar": 6,
+        "endLine": 320,
+        "endChar": 30
+      },
+      "revId": "e6c385133a3cfd644fae992c30fa8d1a9d96cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0acb0d26_651783e9",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-01-23T18:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "715d758d_5520723a",
       "range": {
         "startLine": 320,
         "startChar": 6,
