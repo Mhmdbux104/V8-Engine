@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da84768c_9aa4aa35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-23T19:23:08Z",
+      "side": 1,
+      "message": "All comments should be addressed now. If it\u0027s good to go, feel free to +2 it. 😊",
+      "revId": "26294ca5b2b8477dd65d3fa8b8281fcb7aa3428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

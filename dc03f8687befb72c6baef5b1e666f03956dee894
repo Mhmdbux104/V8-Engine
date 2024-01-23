@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1c3498_d866bc51",
+        "filename": "src/utils/bit-vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-23T19:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe2f273c_9addcd9b",
+      "revId": "dc03f8687befb72c6baef5b1e666f03956dee894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e21325df_7db64ef0",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-01-18T16:20:54Z",
       "side": 1,
       "message": "very minor/optional nit: `EXPECT_FALSE`?",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 16
+      },
+      "revId": "dc03f8687befb72c6baef5b1e666f03956dee894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab6a343_9e5aa5f8",
+        "filename": "test/unittests/utils/bit-vector-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-23T19:23:08Z",
+      "side": 1,
+      "message": "Done, I also changed this for all `EXPECT_TRUE(!` occurrences in this file.",
+      "parentUuid": "e21325df_7db64ef0",
       "range": {
         "startLine": 170,
         "startChar": 2,
