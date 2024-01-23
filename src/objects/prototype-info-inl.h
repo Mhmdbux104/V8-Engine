@@ -106,7 +106,8 @@ void PrototypeInfo::AddDerivedMap(Handle<PrototypeInfo> info, Handle<Map> to,
     info->set_derived_maps(derived, kReleaseStore);
     return;
   }
-  auto derived = Tagged<WeakArrayList>::cast(info->derived_maps());
+  auto derived =
+      handle(Tagged<WeakArrayList>::cast(info->derived_maps()), isolate);
   // Index 0 is the map for object create
   int i = 1;
   for (; i < derived->length(); ++i) {
