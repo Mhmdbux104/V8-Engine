@@ -33,6 +33,42 @@
       "message": "Are you still planning on backmerging this to M122 or are you aiming at M123 now for the OT?",
       "revId": "6e19e8703f58b4421b421e4e21b6e21fcb65dd11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "305acd01_c9a60370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-23T17:07:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "82e76290_7e79e46a",
+      "revId": "6e19e8703f58b4421b421e4e21b6e21fcb65dd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87dd0600_5938d7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-01-23T17:07:51Z",
+      "side": 1,
+      "message": "We were originally aiming for M122. However, there were too many missing pieces; so the current plan is for M123.",
+      "parentUuid": "442000b4_482b6034",
+      "revId": "6e19e8703f58b4421b421e4e21b6e21fcb65dd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
