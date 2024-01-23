@@ -33,6 +33,24 @@
       "message": "Truly cursed minification, I love it.\n\nI would like something better than a comment to catch the (unlikely) future scenario where `typeof x \u003e \u0027u\u0027` no longer checks for undefined because we added a new typeof that comes lexicographically later than undefined.\n\nI haven\u0027t come up with anything that is that much better than a comment, unfortunately. We can add a test function like `%EnumeratePossibleTypeofValues` but that wouldn\u0027t catch anything unless future CLs remember to update that.\n\nAny thoughts from other folks on the CL?",
       "revId": "7da19a796d9fd935b31b2b901b874f1246be30d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f37c32_05fe3daf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3264283
+      },
+      "writtenOn": "2024-01-23T07:56:38Z",
+      "side": 1,
+      "message": "Thank you for your suggestion; it is helpful for improving the robustness of this proposed patch.\n\nThis is a potential approach I\u0027ve considered, and I believe its detection logic can be represented by the following pseudocode (in JavaScript):\n\n```JavaScript\nfor(let value of all_typeof_result) {\n    if(value \u003e \"u\" \u0026\u0026 value !\u003d\u003d \"undefined\") {\n        throw Error(\"The new typeof value is causing optimization errors\");\n    }\n}\n```\n\nHowever, as a newcomer to the V8 repository, I\u0027m uncertain where to place this test case. \nI\u0027m raising this issue here in hopes of receiving some guidance.\n\nIn the test case code, I\u0027ve noticed functions starting with a `%`, such as `%PrepareFunctionForOptimization` and `%OptimizeFunctionOnNextCall`. \nAdditionally, I\u0027ve seen comments at the beginning of files like:\n\n```js\n// Flags: --allow-natives-syntax\n```\n\nThis leads me to speculate that these functions are defined within the V8 engine itself. \nHowever, I haven\u0027t found a straightforward way to define such functions. \nCould you explain how these functions are defined? \nIf there\u0027s any relevant documentation or blog posts, I would appreciate it if you could direct me to them.\n\nQuestion 2: I may need to enumerate all results of `typeof` within this function. Manually writing out the results doesn\u0027t seem like a good approach. \nI\u0027ve noticed a macro `TYPEOF_LITERAL_LIST`, but it includes an `Other` enumeration value that seems to be used only as a marker for illegal values written by users. \nI understand taht `other` will not appear in the results of `typeof`.\nIs there a method where I can obtain all runtime results of `typeof`?",
+      "parentUuid": "5ecfbdaf_3b027a44",
+      "revId": "7da19a796d9fd935b31b2b901b874f1246be30d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
