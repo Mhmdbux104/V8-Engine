@@ -16,6 +16,24 @@
       "message": "Note: the torque changes aren\u0027t actually necessary at the moment since we don\u0027t have any torque-defined visitor ids. However I only noticed this after implementing all the necessary logic, so I guess we might as well keep it now?",
       "revId": "2d6d59652ed62d86fdf44f23d7bddf9b64436d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40170e6b_e8121778",
+        "filename": "src/torque/constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-23T16:21:03Z",
+      "side": 1,
+      "message": "Actually, I\u0027ll remove these again since they probably wouldn\u0027t work correctly with the other macros and we don\u0027t expect to add new class definitions via torque.",
+      "parentUuid": "6e25cb75_54fa0405",
+      "revId": "2d6d59652ed62d86fdf44f23d7bddf9b64436d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

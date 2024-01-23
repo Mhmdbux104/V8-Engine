@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f231955_c3276935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-23T16:21:03Z",
+      "side": 1,
+      "message": "I think this CL is ready for some feedback. Let me know what you think of this approach! Also Cc Leszek since you\u0027ve been making changes to how we define our objects and so might have opinions here as well.",
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8468d7_c9f7d209",
+        "filename": "src/base/bounds.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-23T16:21:03Z",
+      "side": 1,
+      "message": "I can also just inline this in src/sandbox.h if we don\u0027t want to add another version of this.",
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
