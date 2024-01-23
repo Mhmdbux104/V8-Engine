@@ -7247,7 +7247,7 @@ bool Heap::PageFlagsAreConsistent(Tagged<HeapObject> object) {
 
   // Slim chunk flags consistency.
   CHECK_EQ(chunk->InYoungGeneration(), slim_chunk->InYoungGeneration());
-  CHECK_EQ(chunk->IsFlagSet(MemoryChunk::INCREMENTAL_MARKING),
+  CHECK_EQ(chunk->IsFlagSet(MemoryChunkHeader::INCREMENTAL_MARKING),
            slim_chunk->IsMarking());
 
   AllocationSpace identity = chunk->owner()->identity();
