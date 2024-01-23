@@ -49,11 +49,11 @@ void MarkCompactCollector::RecordSlot(MemoryChunk* source_page,
                                       Tagged<HeapObject> target) {
   BasicMemoryChunk* target_page = BasicMemoryChunk::FromHeapObject(target);
   if (target_page->IsEvacuationCandidate()) {
-    if (target_page->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
+    if (target_page->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE)) {
       RememberedSet<OLD_TO_CODE>::Insert<AccessMode::ATOMIC>(source_page,
                                                              slot.address());
-    } else if (source_page->IsFlagSet(MemoryChunk::IS_TRUSTED) &&
-               target_page->IsFlagSet(MemoryChunk::IS_TRUSTED)) {
+    } else if (source_page->IsFlagSet(MemoryChunkHeader::IS_TRUSTED) &&
+               target_page->IsFlagSet(MemoryChunkHeader::IS_TRUSTED)) {
       RememberedSet<TRUSTED_TO_TRUSTED>::Insert<AccessMode::ATOMIC>(
           source_page, slot.address());
     } else if (V8_LIKELY(!target_page->InWritableSharedSpace()) ||
