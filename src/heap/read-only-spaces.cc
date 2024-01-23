@@ -320,8 +320,9 @@ ReadOnlyPage::ReadOnlyPage(Heap* heap, BaseSpace* space, size_t chunk_size,
     : BasicMemoryChunk(heap, space, chunk_size, area_start, area_end,
                        std::move(reservation)) {
   allocated_bytes_ = 0;
-  SetFlags(MemoryChunkHeader::NEVER_EVACUATE |
-           MemoryChunkHeader::READ_ONLY_HEAP);
+  MemoryChunkHeader::MainThreadFlags flags(MemoryChunkHeader::NEVER_EVACUATE |
+                                           MemoryChunkHeader::READ_ONLY_HEAP);
+  GetHeader()->SetFlags(flags);
 }
 
 void ReadOnlyPage::MakeHeaderRelocatable() {
@@ -679,7 +680,7 @@ void ReadOnlySpace::ShrinkPages() {
   heap()->CreateFillerObjectAt(top_, static_cast<int>(limit_ - top_));
 
   for (ReadOnlyPage* chunk : pages_) {
-    DCHECK(chunk->IsFlagSet(MemoryChunkHeader::NEVER_EVACUATE));
+    DCHECK(chunk->GetHeader()->IsFlagSet(MemoryChunkHeader::NEVER_EVACUATE));
     size_t unused = chunk->ShrinkToHighWaterMark();
     capacity_ -= unused;
     accounting_stats_.DecreaseCapacity(static_cast<intptr_t>(unused));

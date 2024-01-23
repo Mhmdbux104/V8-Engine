@@ -55,8 +55,10 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
       page_protection_change_mutex_(new base::Mutex()) {
   DCHECK_NE(space->identity(), RO_SPACE);
 
+  MemoryChunkHeader* header = GetHeader();
+
   if (executable == EXECUTABLE) {
-    SetFlag(IS_EXECUTABLE);
+    header->SetFlag(MemoryChunkHeader::IS_EXECUTABLE);
     // Executable chunks are also trusted as they contain machine code and live
     // outside the sandbox (when it is enabled). While mostly symbolic, this is
     // needed for two reasons:
@@ -67,7 +69,7 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
     // 2. References between trusted objects must use the TRUSTED_TO_TRUSTED
     //    remembered set. However, that will only be used if both the host
     //    and the value chunk are marked as IS_TRUSTED.
-    SetFlag(IS_TRUSTED);
+    header->SetFlag(MemoryChunkHeader::IS_TRUSTED);
   }
 
   if (page_size == PageSize::kRegular) {
@@ -83,13 +85,13 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
   // All pages of a shared heap need to be marked with this flag.
   if (owner()->identity() == SHARED_SPACE ||
       owner()->identity() == SHARED_LO_SPACE) {
-    SetFlag(IN_WRITABLE_SHARED_SPACE);
+    header->SetFlag(MemoryChunkHeader::IN_WRITABLE_SHARED_SPACE);
   }
 
   // All pages belonging to a trusted space need to be marked with this flag.
   if (space->identity() == TRUSTED_SPACE ||
       space->identity() == TRUSTED_LO_SPACE) {
-    SetFlag(IS_TRUSTED);
+    header->SetFlag(MemoryChunkHeader::IS_TRUSTED);
   }
 
 #ifdef DEBUG
@@ -98,45 +100,49 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
 
   // "Trusted" chunks should never be located inside the sandbox as they
   // couldn't be trusted in that case.
-  DCHECK_IMPLIES(IsFlagSet(IS_TRUSTED), !InsideSandbox(address()));
+  DCHECK_IMPLIES(header->IsFlagSet(MemoryChunkHeader::IS_TRUSTED),
+                 !InsideSandbox(address()));
 }
 
 size_t MemoryChunk::CommittedPhysicalMemory() const {
-  if (!base::OS::HasLazyCommits() || IsLargePage()) return size();
+  if (!base::OS::HasLazyCommits() || GetHeader()->IsLargePage()) return size();
   return active_system_pages_->Size(MemoryAllocator::GetCommitPageSizeBits());
 }
 
 void MemoryChunk::SetOldGenerationPageFlags(MarkingMode marking_mode) {
+  MemoryChunkHeader* header = GetHeader();
   if (marking_mode == MarkingMode::kMajorMarking) {
-    SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
-    SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
-    SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+    header->SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
+    header->SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
+    header->SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
   } else if (owner_identity() == SHARED_SPACE ||
              owner_identity() == SHARED_LO_SPACE) {
     // We need to track pointers into the SHARED_SPACE for OLD_TO_SHARED.
-    SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
+    header->SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
     // No need to track OLD_TO_NEW or OLD_TO_SHARED within the shared space.
-    ClearFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
-    ClearFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+    header->ClearFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
+    header->ClearFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
   } else {
-    ClearFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
-    SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
+    header->ClearFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
+    header->SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
     if (marking_mode == MarkingMode::kMinorMarking) {
-      SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+      header->SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
     } else {
-      ClearFlags(MemoryChunkHeader::INCREMENTAL_MARKING);
+      header->ClearFlags(MemoryChunkHeader::INCREMENTAL_MARKING);
     }
   }
 }
 
 void MemoryChunk::SetYoungGenerationPageFlags(MarkingMode marking_mode) {
-  SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
+  // TODO(sroettger): this should be in MemoryChunkHeader
+  MemoryChunkHeader* header = GetHeader();
+  header->SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
   if (marking_mode != MarkingMode::kNoMarking) {
-    SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
-    SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+    header->SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
+    header->SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
   } else {
-    ClearFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
-    ClearFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+    header->ClearFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
+    header->ClearFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
   }
 }
 // -----------------------------------------------------------------------------
@@ -173,7 +179,7 @@ void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
   ReleaseTypedSlotSet(OLD_TO_OLD);
   ReleaseTypedSlotSet(OLD_TO_SHARED);
 
-  if (!IsLargePage()) {
+  if (!GetHeader()->IsLargePage()) {
     Page* page = static_cast<Page*>(this);
     page->ReleaseFreeListCategories();
   }

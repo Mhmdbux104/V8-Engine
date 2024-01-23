@@ -179,13 +179,14 @@ size_t LargeObjectSpace::CommittedPhysicalMemory() const {
 }
 
 void OldLargeObjectSpace::PromoteNewLargeObject(LargePage* page) {
+  MemoryChunkHeader* header = page->GetHeader();
   DCHECK_EQ(page->owner_identity(), NEW_LO_SPACE);
-  DCHECK(page->IsLargePage());
-  DCHECK(page->IsFlagSet(MemoryChunkHeader::FROM_PAGE));
-  DCHECK(!page->IsFlagSet(MemoryChunkHeader::TO_PAGE));
+  DCHECK(header->IsLargePage());
+  DCHECK(header->IsFlagSet(MemoryChunkHeader::FROM_PAGE));
+  DCHECK(!header->IsFlagSet(MemoryChunkHeader::TO_PAGE));
   PtrComprCageBase cage_base(heap()->isolate());
   static_cast<LargeObjectSpace*>(page->owner())->RemovePage(page);
-  page->ClearFlag(MemoryChunkHeader::FROM_PAGE);
+  header->ClearFlag(MemoryChunkHeader::FROM_PAGE);
   AddPage(page, static_cast<size_t>(page->GetObject()->Size(cage_base)));
 }
 
@@ -222,10 +223,11 @@ void LargeObjectSpace::ShrinkPageToObjectSize(LargePage* page,
                                               Tagged<HeapObject> object,
                                               size_t object_size) {
 #ifdef DEBUG
+  MemoryChunkHeader* header = page->GetHeader();
   PtrComprCageBase cage_base(heap()->isolate());
   DCHECK_EQ(object, page->GetObject());
   DCHECK_EQ(object_size, page->GetObject()->Size(cage_base));
-  DCHECK_EQ(page->executable(), NOT_EXECUTABLE);
+  DCHECK_EQ(header->executable(), NOT_EXECUTABLE);
 #endif  // DEBUG
 
   const size_t used_committed_size =
@@ -378,13 +380,14 @@ AllocationResult NewLargeObjectSpace::AllocateRaw(LocalHeap* local_heap,
   Tagged<HeapObject> result = page->GetObject();
   page->SetYoungGenerationPageFlags(
       heap()->incremental_marking()->marking_mode());
-  page->SetFlag(MemoryChunkHeader::TO_PAGE);
+  MemoryChunkHeader* header = page->GetHeader();
+  header->SetFlag(MemoryChunkHeader::TO_PAGE);
   UpdatePendingObject(result);
   if (v8_flags.minor_ms) {
     page->ClearLiveness();
   }
   page->InitializationMemoryFence();
-  DCHECK(page->IsLargePage());
+  DCHECK(header->IsLargePage());
   DCHECK_EQ(page->owner_identity(), NEW_LO_SPACE);
   AdvanceAndInvokeAllocationObservers(result.address(),
                                       static_cast<size_t>(object_size));
@@ -398,8 +401,9 @@ size_t NewLargeObjectSpace::Available() const {
 void NewLargeObjectSpace::Flip() {
   for (LargePage* chunk = first_page(); chunk != nullptr;
        chunk = chunk->next_page()) {
-    chunk->SetFlag(MemoryChunkHeader::FROM_PAGE);
-    chunk->ClearFlag(MemoryChunkHeader::TO_PAGE);
+    MemoryChunkHeader* header = chunk->GetHeader();
+    header->SetFlag(MemoryChunkHeader::FROM_PAGE);
+    header->ClearFlag(MemoryChunkHeader::TO_PAGE);
   }
 }
 
