@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef22632c_e2b3870f",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-23T11:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98cd44fe_90b7c589",
+      "range": {
+        "startLine": 627,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 34
+      },
+      "revId": "87d51a6125602539a377bbb8ed338ae7962c6bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de0dc66e_69a9bf42",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d9fc5f_fa1b1be2",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-23T11:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0dc66e_69a9bf42",
+      "revId": "87d51a6125602539a377bbb8ed338ae7962c6bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "197d32a2_e978602f",
@@ -88,6 +130,30 @@
       "writtenOn": "2024-01-23T09:58:38Z",
       "side": 1,
       "message": "\"conservatively\"\n\nWhy add a message here at all? The retaining path should go back to the stack root in the snapshot.",
+      "range": {
+        "startLine": 895,
+        "startChar": 25,
+        "endLine": 895,
+        "endChar": 39
+      },
+      "revId": "87d51a6125602539a377bbb8ed338ae7962c6bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83595c7_bfd386b5",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-23T11:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "197d32a2_e978602f",
       "range": {
         "startLine": 895,
         "startChar": 25,
