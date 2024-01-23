@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f238d4_2a6f403f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-23T03:19:27Z",
+      "side": 1,
+      "message": "A summary of this reasoning would be good to reproduce in a code comment for why the `\u003e \u0027u\u0027` case is optimized for.",
+      "revId": "7da19a796d9fd935b31b2b901b874f1246be30d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecfbdaf_3b027a44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-23T03:19:27Z",
+      "side": 1,
+      "message": "Truly cursed minification, I love it.\n\nI would like something better than a comment to catch the (unlikely) future scenario where `typeof x \u003e \u0027u\u0027` no longer checks for undefined because we added a new typeof that comes lexicographically later than undefined.\n\nI haven\u0027t come up with anything that is that much better than a comment, unfortunately. We can add a test function like `%EnumeratePossibleTypeofValues` but that wouldn\u0027t catch anything unless future CLs remember to update that.\n\nAny thoughts from other folks on the CL?",
+      "revId": "7da19a796d9fd935b31b2b901b874f1246be30d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
