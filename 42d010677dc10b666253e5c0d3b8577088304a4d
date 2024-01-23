@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "300e0291_b1cadbf8",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9512,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-01-23T15:13:40Z",
+      "side": 1,
+      "message": "Acknowledged\n\nWill have a look in a follow-up.\nI am a little bit worried about the third mode and adding `FindInsertionEntry` (which basically is `NamedDictionaryLookup`) into `NameDictionaryLookup` as at least from my experience this part is very sensitive to code-growth affecting performance. Will experiment/verify.",
+      "parentUuid": "93fbe4cb_98807573",
+      "revId": "42d010677dc10b666253e5c0d3b8577088304a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64e3221b_d24c3ce6",
