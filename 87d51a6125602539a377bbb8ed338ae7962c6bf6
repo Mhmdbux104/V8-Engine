@@ -16,6 +16,86 @@
       "message": "ptal",
       "revId": "87d51a6125602539a377bbb8ed338ae7962c6bf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae52d283_d037f130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-23T09:58:38Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "87d51a6125602539a377bbb8ed338ae7962c6bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98cd44fe_90b7c589",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-23T09:58:38Z",
+      "side": 1,
+      "message": "Suggestion: I think you can nicely write this with early returns if you rely on a Scope object for setting the current header:\n```\n  WeakContainerScope scope(container_header)\n  if (!weak_desk.callback || !object) {\n    return;\n  }\n  countainer_header.Trace(this);\n```",
+      "range": {
+        "startLine": 627,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 34
+      },
+      "revId": "87d51a6125602539a377bbb8ed338ae7962c6bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0dc66e_69a9bf42",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-23T09:58:38Z",
+      "side": 1,
+      "message": "super nit: Please add `{}` for the early return. I missed this :)",
+      "revId": "87d51a6125602539a377bbb8ed338ae7962c6bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197d32a2_e978602f",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-23T09:58:38Z",
+      "side": 1,
+      "message": "\"conservatively\"\n\nWhy add a message here at all? The retaining path should go back to the stack root in the snapshot.",
+      "range": {
+        "startLine": 895,
+        "startChar": 25,
+        "endLine": 895,
+        "endChar": 39
+      },
+      "revId": "87d51a6125602539a377bbb8ed338ae7962c6bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
