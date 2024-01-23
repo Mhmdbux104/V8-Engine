@@ -56,6 +56,30 @@
       },
       "revId": "0422ba0f31c3a6b1cd5bbb392a16c873b3573e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fa2765_28b37442",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-23T16:00:12Z",
+      "side": 1,
+      "message": "Good call, that\u0027s much clearer.",
+      "parentUuid": "e4a68ca1_9dbc8573",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 70
+      },
+      "revId": "0422ba0f31c3a6b1cd5bbb392a16c873b3573e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
