@@ -7180,6 +7180,54 @@ group("gn_all") {
   }
 }
 
+# ---------------------------------------------------------------
+# Repro
+
+import("//build/symlink.gni")
+
+template("wait") {
+  forward_variables_from(invoker, "*")
+  action(target_name) {
+    script = "wait.py"
+    args = [rebase_path("$root_out_dir/$target_name", root_build_dir)]
+    outputs = ["$root_out_dir/$target_name"]
+  }
+}
+
+wait("first") {}
+
+wait("second") {
+  deps = [":first"]
+}
+
+symlink("my_link") {
+  deps = [":first", ":second"]
+  source = "$root_out_dir/first"
+  output = "$root_out_dir/link_to_first"
+}
+
+group("test_group") {
+  deps = [":first", ":second", ":my_link"]
+}
+
+# Run with:
+# gn gen out/test
+# gn clean out/test
+# ninja -C out/test :test_group
+# ninja -C out/test :test_group -d explain -n -v
+#
+# Output:
+# ninja: Entering directory `out/x64.release/'
+# ninja explain: restat of output link_to_first older than most recent input obj/second.stamp (1705996869215746208 vs 1705996871251756607)
+# ninja explain: link_to_first is dirty
+# ninja explain: obj/my_link.stamp is dirty
+# ninja explain: obj/test_group.stamp is dirty
+# [1/3] python3 ../../build/symlink.py -f first link_to_first
+# [2/3] touch obj/my_link.stamp
+# [3/3] touch obj/test_group.stamp
+
+# ---------------------------------------------------------------
+
 group("v8_python_base") {
   data = [ ".vpython3" ]
 }
