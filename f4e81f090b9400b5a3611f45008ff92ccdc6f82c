@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d355f980_9145ce37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-23T09:47:43Z",
+      "side": 1,
+      "message": "Please update this to `chromium:1520780`.",
+      "revId": "f4e81f090b9400b5a3611f45008ff92ccdc6f82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1f92f7c4_3b5e17f1",
@@ -20,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6adad911_ee43f8ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-23T09:47:43Z",
+      "side": 1,
+      "message": "Thanks, LGTM. As noted, please update to the new bug ID.",
+      "revId": "f4e81f090b9400b5a3611f45008ff92ccdc6f82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "33d04f6b_37620535",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -31,6 +65,30 @@
       "writtenOn": "2024-01-22T20:11:24Z",
       "side": 1,
       "message": "On closer investigation, it turns out that this change (using `imm.offset` instead of `offset` here, bringing this in line with `AtomicLoadMem`, `AtomicBinop` and `AtomicCompareExchange`) would be enough to fix the issue; but additionally making `IndexStaticallyInBoundsAndAligned` more robust seems like the right thing to do regardless.\nSpecifically, by just using `imm.offset` here, we\u0027ll emit (dangerously!) incorrect code below in `__ AtomicStore`, but an effectively-unconditional trap right here in `BoundsCheckMem`, so overall it\u0027s okay as the broken code is unreachable. By fixing ISIBAA as well, we\u0027ll emit correct code in `__ AtomicStore`.",
+      "range": {
+        "startLine": 5070,
+        "startChar": 59,
+        "endLine": 5070,
+        "endChar": 69
+      },
+      "revId": "f4e81f090b9400b5a3611f45008ff92ccdc6f82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d270568_31f4e89d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5070,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-23T09:47:43Z",
+      "side": 1,
+      "message": "Ack, thanks for the investigation. I\u0027ll upload a follow-up fix to use `offset` instead of `imm.offset` consistently.",
+      "parentUuid": "33d04f6b_37620535",
       "range": {
         "startLine": 5070,
         "startChar": 59,
