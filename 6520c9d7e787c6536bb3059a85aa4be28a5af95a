@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f56156_f8b81dbb",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 3870,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-01-23T11:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f52f4d_8e4bb73d",
+      "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3170fb5_847239dc",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-12-20T16:01:57Z",
       "side": 1,
       "message": "Should we drop that comment? It doesn\u0027t seem to apply anymore.",
+      "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f612c830_460b8a1f",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-01-23T11:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3170fb5_847239dc",
       "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "655a62aa_56a43b7b",
+        "filename": "src/heap/memory-chunk-header-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-01-23T11:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b16aaa_2c85f160",
+      "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae8e09c6_8e009f6c",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-12-20T16:01:57Z",
       "side": 1,
       "message": "Looks like there are no calllers of all these `IsAtPageStart` methods anymore. Can we remove them?",
+      "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6b62c2_c0878433",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-01-23T11:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae8e09c6_8e009f6c",
       "revId": "6520c9d7e787c6536bb3059a85aa4be28a5af95a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
