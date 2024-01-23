@@ -5018,10 +5018,10 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
         object_page, IntPtrConstant(MemoryChunkLayout::kFlagsOffset));
     CSA_DCHECK(
         this,
-        WordNotEqual(
-            WordAnd(page_flags,
-                    IntPtrConstant(MemoryChunk::kIsInYoungGenerationMask)),
-            IntPtrConstant(0)));
+        WordNotEqual(WordAnd(page_flags,
+                             IntPtrConstant(
+                                 MemoryChunkHeader::kIsInYoungGenerationMask)),
+                     IntPtrConstant(0)));
 #endif
 #endif
 
@@ -5419,10 +5419,11 @@ void CodeStubAssembler::JumpIfPointersFromHereAreInteresting(
       Load(MachineType::IntPtr(), object_page,
            IntPtrConstant(MemoryChunkLayout::kFlagsOffset)));
   Branch(
-      WordEqual(WordAnd(page_flags,
-                        IntPtrConstant(
-                            MemoryChunk::kPointersFromHereAreInterestingMask)),
-                IntPtrConstant(0)),
+      WordEqual(
+          WordAnd(page_flags,
+                  IntPtrConstant(
+                      MemoryChunkHeader::kPointersFromHereAreInterestingMask)),
+          IntPtrConstant(0)),
       &finished, interesting);
   BIND(&finished);
 }
@@ -12753,16 +12754,17 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   {
     TNode<IntPtrT> page_flags = Load<IntPtrT>(
         object_page, IntPtrConstant(MemoryChunkLayout::kFlagsOffset));
-    GotoIf(WordEqual(
-               WordAnd(page_flags,
-                       IntPtrConstant(MemoryChunk::kIsInYoungGenerationMask)),
-               IntPtrConstant(0)),
+    GotoIf(WordEqual(WordAnd(page_flags,
+                             IntPtrConstant(
+                                 MemoryChunkHeader::kIsInYoungGenerationMask)),
+                     IntPtrConstant(0)),
            &no_memento_found);
     // TODO(v8:11799): Support allocation memento for a large object by
     // allocating additional word for the memento after the large object.
-    GotoIf(WordNotEqual(WordAnd(page_flags,
-                                IntPtrConstant(MemoryChunk::kIsLargePageMask)),
-                        IntPtrConstant(0)),
+    GotoIf(WordNotEqual(
+               WordAnd(page_flags,
+                       IntPtrConstant(MemoryChunkHeader::kIsLargePageMask)),
+               IntPtrConstant(0)),
            &no_memento_found);
   }
 
