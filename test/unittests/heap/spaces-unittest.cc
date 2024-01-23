@@ -112,48 +112,36 @@ TEST_F(SpacesTest, WriteBarrierIsMarking) {
   const size_t kSizeOfMemoryChunk = sizeof(MemoryChunk);
   char memory[kSizeOfMemoryChunk];
   memset(&memory, 0, kSizeOfMemoryChunk);
-  MemoryChunk* chunk = reinterpret_cast<MemoryChunk*>(&memory);
-  MemoryChunkHeader* slim_chunk = reinterpret_cast<MemoryChunkHeader*>(&memory);
-  EXPECT_FALSE(chunk->IsFlagSet(MemoryChunk::INCREMENTAL_MARKING));
-  EXPECT_FALSE(slim_chunk->IsMarking());
-  chunk->SetFlag(MemoryChunk::INCREMENTAL_MARKING);
-  EXPECT_TRUE(chunk->IsFlagSet(MemoryChunk::INCREMENTAL_MARKING));
-  EXPECT_TRUE(slim_chunk->IsMarking());
-  chunk->ClearFlag(MemoryChunk::INCREMENTAL_MARKING);
-  EXPECT_FALSE(chunk->IsFlagSet(MemoryChunk::INCREMENTAL_MARKING));
-  EXPECT_FALSE(slim_chunk->IsMarking());
+  MemoryChunkHeader* header = reinterpret_cast<MemoryChunkHeader*>(&memory);
+  EXPECT_FALSE(header->IsMarking());
+  header->SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+  EXPECT_TRUE(header->IsMarking());
+  header->ClearFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+  EXPECT_FALSE(header->IsMarking());
 }
 
 TEST_F(SpacesTest, WriteBarrierInYoungGenerationToSpace) {
   const size_t kSizeOfMemoryChunk = sizeof(MemoryChunk);
   char memory[kSizeOfMemoryChunk];
   memset(&memory, 0, kSizeOfMemoryChunk);
-  MemoryChunk* chunk = reinterpret_cast<MemoryChunk*>(&memory);
-  MemoryChunkHeader* slim_chunk = reinterpret_cast<MemoryChunkHeader*>(&memory);
-  EXPECT_FALSE(chunk->InYoungGeneration());
-  EXPECT_FALSE(slim_chunk->InYoungGeneration());
-  chunk->SetFlag(MemoryChunk::TO_PAGE);
-  EXPECT_TRUE(chunk->InYoungGeneration());
-  EXPECT_TRUE(slim_chunk->InYoungGeneration());
-  chunk->ClearFlag(MemoryChunk::TO_PAGE);
-  EXPECT_FALSE(chunk->InYoungGeneration());
-  EXPECT_FALSE(slim_chunk->InYoungGeneration());
+  MemoryChunkHeader* header = reinterpret_cast<MemoryChunkHeader*>(&memory);
+  EXPECT_FALSE(header->InYoungGeneration());
+  header->SetFlag(MemoryChunkHeader::TO_PAGE);
+  EXPECT_TRUE(header->InYoungGeneration());
+  header->ClearFlag(MemoryChunkHeader::TO_PAGE);
+  EXPECT_FALSE(header->InYoungGeneration());
 }
 
 TEST_F(SpacesTest, WriteBarrierInYoungGenerationFromSpace) {
   const size_t kSizeOfMemoryChunk = sizeof(MemoryChunk);
   char memory[kSizeOfMemoryChunk];
   memset(&memory, 0, kSizeOfMemoryChunk);
-  MemoryChunk* chunk = reinterpret_cast<MemoryChunk*>(&memory);
-  MemoryChunkHeader* slim_chunk = reinterpret_cast<MemoryChunkHeader*>(&memory);
-  EXPECT_FALSE(chunk->InYoungGeneration());
-  EXPECT_FALSE(slim_chunk->InYoungGeneration());
-  chunk->SetFlag(MemoryChunk::FROM_PAGE);
-  EXPECT_TRUE(chunk->InYoungGeneration());
-  EXPECT_TRUE(slim_chunk->InYoungGeneration());
-  chunk->ClearFlag(MemoryChunk::FROM_PAGE);
-  EXPECT_FALSE(chunk->InYoungGeneration());
-  EXPECT_FALSE(slim_chunk->InYoungGeneration());
+  MemoryChunkHeader* header = reinterpret_cast<MemoryChunkHeader*>(&memory);
+  EXPECT_FALSE(header->InYoungGeneration());
+  header->SetFlag(MemoryChunkHeader::FROM_PAGE);
+  EXPECT_TRUE(header->InYoungGeneration());
+  header->ClearFlag(MemoryChunkHeader::FROM_PAGE);
+  EXPECT_FALSE(header->InYoungGeneration());
 }
 
 TEST_F(SpacesTest, CodeRangeAddressReuse) {
