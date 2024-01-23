@@ -22,6 +22,30 @@
       },
       "revId": "68c62e4e416e48c0dfb8580f8d65a9f88b6fd22e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d6f1f1_343a51fe",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-01-23T07:26:39Z",
+      "side": 0,
+      "message": "The test added in this CL will cause a DCHECK failure if I add the code back in. Specifically the DCHECK in debug-scopes:287. IF I remove that DCHECK another one in the bytecode-generator hits (the one that tries to load `this` from a non-existent context slot).",
+      "parentUuid": "f12500aa_732a76d5",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "68c62e4e416e48c0dfb8580f8d65a9f88b6fd22e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

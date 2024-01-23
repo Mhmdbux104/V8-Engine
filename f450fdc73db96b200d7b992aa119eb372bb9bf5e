@@ -22,6 +22,30 @@
       },
       "revId": "f450fdc73db96b200d7b992aa119eb372bb9bf5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e70acca9_45fa770c",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-01-23T07:26:39Z",
+      "side": 1,
+      "message": "That method goes slightly different about it. I hope I didn\u0027t get it wrong there as well. I\u0027ll have a look and follow up.",
+      "parentUuid": "844e4a77_90f87aa1",
+      "range": {
+        "startLine": 204,
+        "startChar": 23,
+        "endLine": 204,
+        "endChar": 36
+      },
+      "revId": "f450fdc73db96b200d7b992aa119eb372bb9bf5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
