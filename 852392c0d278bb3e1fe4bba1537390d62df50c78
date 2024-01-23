@@ -16,6 +16,23 @@
       "message": "Thanks Igor!",
       "revId": "852392c0d278bb3e1fe4bba1537390d62df50c78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c3f2d2_a390d358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-23T14:55:24Z",
+      "side": 1,
+      "message": "lgtm with comment",
+      "revId": "852392c0d278bb3e1fe4bba1537390d62df50c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

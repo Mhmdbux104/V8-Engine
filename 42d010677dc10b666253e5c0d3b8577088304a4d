@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93fbe4cb_98807573",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9512,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-23T14:55:24Z",
+      "side": 1,
+      "message": "Indeed that\u0027s not nice. \nMaybe a third mode could help us to get away with just one `if_not_found` label: `kFindExistingOrInsertionIndex`. It could do `FindInsertionEntry\u003cDictionary\u003e` in case of \"not found\" before returning unlike `kFindExisting` which will not set the `var_key_index` in that case.\n\nFollow-up cleanup is also SGTM.",
+      "parentUuid": "537772a3_36a25fe9",
+      "revId": "42d010677dc10b666253e5c0d3b8577088304a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64e3221b_d24c3ce6",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 3
