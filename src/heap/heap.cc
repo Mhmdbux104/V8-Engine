@@ -1932,6 +1932,11 @@ void Heap::CollectGarbage(AllocationSpace space,
     isolate()->CountUsage(v8::Isolate::kForcedGC);
   }
 
+  if (v8_flags.heap_snapshot_on_gc > 0 &&
+      static_cast<size_t>(v8_flags.heap_snapshot_on_gc) == ms_count_) {
+    isolate()->heap_profiler()->WriteSnapshotToDiskAfterGC();
+  }
+
   // Start incremental marking for the next cycle. We do this only for scavenger
   // to avoid a loop where mark-compact causes another mark-compact.
   if (collector == GarbageCollector::SCAVENGER) {
