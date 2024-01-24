@@ -940,7 +940,7 @@ Handle<Map> Map::GetDerivedMap(Isolate* isolate, Handle<Map> from,
     return map;
   }
 
-  CHECK(IsJSProxy(*prototype));
+  CHECK(IsJSProxy(*prototype) || InWritableSharedSpace(*prototype));
 
   // The TransitionToPrototype map will not have new_target_is_base reset. But
   // we don't need it to for proxies.
