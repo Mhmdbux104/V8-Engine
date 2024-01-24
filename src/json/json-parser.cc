@@ -672,7 +672,10 @@ JsonString JsonParser<Char>::ScanJsonPropertyKey(JsonContinuation* cont) {
 //   3. Otherwise, it searches for whether there is any transition in the
 //      current map that matches the key.
 //   4. For all of the above, it checks whether the field represntation of the
-//      found map matches the representation of the value, and bails out if not.
+//      found map matches the representation of the value. If it doesn't, it
+//      migrates the map, potentially deprecating it too.
+//   5. If there is no transition, it tries to allocate a new map transition,
+//      bailing out if this fails.
 class JSDataObjectBuilder {
  public:
   JSDataObjectBuilder(Isolate* isolate, int expected_named_properties)
@@ -729,10 +732,44 @@ class JSDataObjectBuilder {
         AdvanceToNextProperty();
         return true;
 
-      case TransitionResult::kNoMapFound:
       case TransitionResult::kFoundMapWithDescriptorLocation:
-        // We will need to go to the slow path.
+        // We will need to go to the slow path, without trying to create a map
+        // for this case.
         return false;
+
+      case TransitionResult::kNoMapFound: {
+        // Try to stay on a semi-fast path (being able to stamp out the object
+        // fields after creating the correct map) by manually creating the next
+        // map here.
+
+        Tagged<DescriptorArray> descriptors =
+            current_map_->instance_descriptors(isolate_);
+        InternalIndex descriptor_number =
+            descriptors->SearchWithCache(isolate_, *key, *current_map_);
+        if (descriptor_number.is_found()) {
+          // Duplicate property, we need to bail out of even the semi-fast path
+          // because we can no longer stamp out values linearly.
+          return false;
+        }
+
+        Representation representation =
+            Object::OptimalRepresentation(*value, isolate_);
+        Handle<FieldType> type =
+            Object::OptimalType(*value, isolate_, representation);
+        MaybeHandle<Map> maybe_map = Map::CopyWithField(
+            isolate_, current_map_, key, type, NONE, PropertyConstness::kConst,
+            representation, INSERT_TRANSITION);
+        if (!maybe_map.ToHandle(&next_map_)) {
+          // TODO(leszeks): Consider switching to a dictionary map eagerly.
+          return false;
+        }
+        if (next_map_->is_dictionary_map()) {
+          return false;
+        }
+        *is_mutable_double_field = representation.IsDouble();
+        AdvanceToNextProperty();
+        return true;
+      }
     }
   }
 
@@ -861,7 +898,12 @@ class JSDataObjectBuilder {
           // fall off the fast path anyway, then
           RewindExpectedFinalMapFastPath();
         }
-        return false;
+        // Reconfigure the map for the value, deprecating if necessary.
+        next_map_ =
+            Map::PrepareForDataProperty(isolate_, next_map_, descriptor_index,
+                                        current_details.constness(), value);
+        // We only want to stay on the fast path if we got a fast map.
+        return !next_map_->is_dictionary_map();
       }
       DCHECK(!representation.IsDouble());
       Handle<FieldType> value_type =
