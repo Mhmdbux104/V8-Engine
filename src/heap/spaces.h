@@ -111,7 +111,9 @@ class V8_EXPORT_PRIVATE Space : public BaseSpace {
     return memory_chunk_list_;
   }
 
-  virtual Page* InitializePage(MemoryChunk* chunk) { UNREACHABLE(); }
+  virtual Page* InitializePage(MemoryChunkHeader* chunk, Page* page) {
+    UNREACHABLE();
+  }
 
   FreeList* free_list() { return free_list_.get(); }
 

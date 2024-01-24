@@ -23,8 +23,6 @@ namespace internal {
 class FreeListCategory;
 class Space;
 
-enum class MarkingMode { kNoMarking, kMinorMarking, kMajorMarking };
-
 // MemoryChunk represents a memory region owned by a specific space.
 // It is divided into the header and the body. Chunk start is always
 // 1MB aligned. Start of the body is aligned so it can accommodate
@@ -78,6 +76,7 @@ class MemoryChunk : public BasicMemoryChunk {
 
   void SetOldGenerationPageFlags(MarkingMode marking_mode);
   void SetYoungGenerationPageFlags(MarkingMode marking_mode);
+  bool InSharedSpace() const;
 
   static inline void MoveExternalBackingStoreBytes(
       ExternalBackingStoreType type, MemoryChunk* from, MemoryChunk* to,
