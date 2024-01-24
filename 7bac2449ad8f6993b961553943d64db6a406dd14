@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dfaea37_006193de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-01-24T16:51:20Z",
+      "side": 1,
+      "message": "Thank you for reviewing. Could you please take a look the last changes, mainly `src/compiler/backend/instruction-selector-adapter.h`? if all looks fine then I will land this CL.",
+      "parentUuid": "f771e195_5444b19e",
+      "revId": "7bac2449ad8f6993b961553943d64db6a406dd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a098ade6_1d9b1072",
@@ -82,6 +100,30 @@
       "writtenOn": "2024-01-24T09:51:14Z",
       "side": 1,
       "message": "nit: It\u0027s preferable to use the operations named accessors instead of the generic `input_at`. You get the `load_op` at the bottom anyway, so maybe put this here and access the inputs via `load_op.base()`, ... alternatively the `LoadView` can be used.",
+      "range": {
+        "startLine": 210,
+        "startChar": 39,
+        "endLine": 210,
+        "endChar": 57
+      },
+      "revId": "7bac2449ad8f6993b961553943d64db6a406dd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc41970_1c5a90a5",
+        "filename": "src/compiler/backend/ppc/instruction-selector-ppc.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-01-24T16:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a098ade6_1d9b1072",
       "range": {
         "startLine": 210,
         "startChar": 39,
@@ -128,6 +170,30 @@
       "writtenOn": "2024-01-24T09:51:14Z",
       "side": 1,
       "message": "nit: What about putting an `is_atomic()` onto the `StoreView` (similar to the `LoadView`) then this code would be much simpler.",
+      "range": {
+        "startLine": 423,
+        "startChar": 7,
+        "endLine": 423,
+        "endChar": 17
+      },
+      "revId": "7bac2449ad8f6993b961553943d64db6a406dd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5452a3_7c8660b2",
+        "filename": "src/compiler/backend/ppc/instruction-selector-ppc.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-01-24T16:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c88d5ce4_b951c818",
       "range": {
         "startLine": 423,
         "startChar": 7,

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13a7aab7_38af2af5",
+        "filename": "src/compiler/backend/ppc/instruction-selector-ppc.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-01-24T16:51:20Z",
+      "side": 0,
+      "message": "I\u0027m following arm in this case which has removed the nullptr check: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/arm/instruction-selector-arm.cc;l\u003d642",
+      "parentUuid": "c079dd90_b2caa2ae",
+      "range": {
+        "startLine": 291,
+        "startChar": 6,
+        "endLine": 291,
+        "endChar": 21
+      },
+      "revId": "2777b495673be294e997a1819d3a00a4904409db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "480b89fd_791f5bfe",
         "filename": "src/compiler/backend/ppc/instruction-selector-ppc.cc",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-24T09:51:14Z",
       "side": 0,
       "message": "Is this still possible? `selector-\u003eis_load_root_register(base)` assumes that `base` is non-null.",
+      "range": {
+        "startLine": 467,
+        "startChar": 8,
+        "endLine": 467,
+        "endChar": 23
+      },
+      "revId": "2777b495673be294e997a1819d3a00a4904409db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4f38de_03364a0f",
+        "filename": "src/compiler/backend/ppc/instruction-selector-ppc.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-01-24T16:51:20Z",
+      "side": 0,
+      "message": "Also following arm implementation here.",
+      "parentUuid": "480b89fd_791f5bfe",
       "range": {
         "startLine": 467,
         "startChar": 8,
