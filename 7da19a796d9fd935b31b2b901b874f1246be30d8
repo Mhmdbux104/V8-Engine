@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b873d210_d7d2f829",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3264283
+      },
+      "writtenOn": "2024-01-24T03:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f238d4_2a6f403f",
+      "revId": "7da19a796d9fd935b31b2b901b874f1246be30d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ecfbdaf_3b027a44",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "It doesn\u0027t look like we have a centralised list of all `typeof` values beyond `TYPEOF_LITERAL_LIST`, and I agree that I wouldn\u0027t want to manually create such a list for tests (since it would go out of date as quickly as the test does). Using `TYPEOF_LITERAL_LIST` should work though, because if the list of acceptable `typeof` values expands, then our implementation won\u0027t be correct until this macro is expanded.\n\nI think the best place for this would actually be a C++ unit test, e.g. in `bytecodes-unittest.cc`. You could use the `TYPEOF_LITERAL_LIST` to enumerate the legal `typeof` values, explicitly ignore `kOther`, and use macro magic to generate the other values. I\u0027m thinking something like\n\n```\nTEST(TypeOfLiteral, OnlyUndefinedGreaterThanU) {\n  #define CHECK_LITERAL(Name, name) \\\n    if (TestTypeOfFlags::LiteralFlag::k##Name \u003d\u003d TestTypeOfFlags::LiteralFlag::kUndefined) {\\\n      CHECK(strcmp(#name, \"u\") \u003e 0); \\\n    } else if (TestTypeOfFlags::LiteralFlag::k##Name !\u003d TestTypeOfFlags::LiteralFlag::kOther) {\\\n      CHECK(strcmp(#name, \"u\") \u003c 0); \\\n    }\n  TYPEOF_LITERAL_LIST(CHECK_LITERAL);\n  #undef CHECK_LITERAL\n}\n```",
       "parentUuid": "a2f37c32_05fe3daf",
+      "revId": "7da19a796d9fd935b31b2b901b874f1246be30d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceee68d4_795b555e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3264283
+      },
+      "writtenOn": "2024-01-24T03:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "680cd1ee_bcedce02",
       "revId": "7da19a796d9fd935b31b2b901b874f1246be30d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
