@@ -1202,21 +1202,25 @@ Tagged<Name> FeedbackNexus::GetName() const {
 
 KeyedAccessLoadMode FeedbackNexus::GetKeyedAccessLoadMode() const {
   DCHECK(IsKeyedLoadICKind(kind()) || IsKeyedHasICKind(kind()));
-
   // TODO(victorgomes): The KeyedAccessLoadMode::kInBounds is doing double duty
   // here. It shouldn't be used for property loads.
-  if (GetKeyType() == IcCheckType::kProperty)
+  if (GetKeyType() == IcCheckType::kProperty) {
     return KeyedAccessLoadMode::kInBounds;
-
+  }
   std::vector<MapAndHandler> maps_and_handlers;
   ExtractMapsAndHandlers(&maps_and_handlers);
+  bool handle_oob = false;
+  bool handle_holes = false;
   for (MapAndHandler map_and_handler : maps_and_handlers) {
     KeyedAccessLoadMode mode =
         LoadHandler::GetKeyedAccessLoadMode(*map_and_handler.second);
-    if (LoadModeHandlesOOB(mode)) return mode;
+    handle_oob |= LoadModeHandlesOOB(mode);
+    handle_holes |= LoadModeHandlesHoles(mode);
+    if (handle_oob && handle_holes) {
+      return KeyedAccessLoadMode::kHandleOOBAndHoles;
+    }
   }
-
-  return KeyedAccessLoadMode::kInBounds;
+  return CreateKeyedAccessLoadMode(handle_oob, handle_holes);
 }
 
 namespace {
