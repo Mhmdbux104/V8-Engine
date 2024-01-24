@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "397f483e_fe780813",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-24T13:07:44Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615388ee_68d1baaf",
+        "filename": "src/base/bounds.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-24T13:07:44Z",
+      "side": 1,
+      "message": "`Like`",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d8468d7_c9f7d209",
@@ -31,6 +71,57 @@
       "writtenOn": "2024-01-23T16:21:03Z",
       "side": 1,
       "message": "I can also just inline this in src/sandbox.h if we don\u0027t want to add another version of this.",
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84ea71e_9ab026c8",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-24T13:07:44Z",
+      "side": 1,
+      "message": "You could as well just use `CONCRETE_TRUSTED_OBJECT_TYPE_LIST2(CASE)` here.",
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ef1562_6b3a6195",
+        "filename": "src/objects/map.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-24T13:07:44Z",
+      "side": 1,
+      "message": "While you are here, it might be nicer to fix indentation and just\n```\n// clang-format off\n```",
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2547cbaf_567a602f",
+        "filename": "src/objects/map.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-24T13:07:44Z",
+      "side": 1,
+      "message": "... and \n```\n// clang-format on\n```\nand move the #undef after the `kVisitorIdCount`.",
       "revId": "0658598cf3eeb6e3235eeba958480697636989de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
