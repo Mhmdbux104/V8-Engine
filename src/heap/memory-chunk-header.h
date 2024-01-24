@@ -11,6 +11,8 @@
 namespace v8 {
 namespace internal {
 
+enum class MarkingMode { kNoMarking, kMinorMarking, kMajorMarking };
+
 class Heap;
 class BasicMemoryChunk;
 template <typename T>
@@ -187,6 +189,10 @@ class V8_EXPORT_PRIVATE MemoryChunkHeader final {
                           MainThreadFlags mask = kAllFlagsMask) {
     main_thread_flags_ = (main_thread_flags_ & ~mask) | (flags & mask);
   }
+
+  void SetOldGenerationPageFlags(MarkingMode marking_mode,
+                                 bool in_shared_space);
+  void SetYoungGenerationPageFlags(MarkingMode marking_mode);
 
   Heap* GetHeap();
 

@@ -74,15 +74,15 @@ PagedSpaceBase::PagedSpaceBase(Heap* heap, AllocationSpace space,
   accounting_stats_.Clear();
 }
 
-Page* PagedSpaceBase::InitializePage(MemoryChunk* chunk) {
-  Page* page = static_cast<Page*>(chunk);
+Page* PagedSpaceBase::InitializePage(MemoryChunkHeader* header, Page* page) {
+  DCHECK_EQ(header->MemoryChunk(), page);
   DCHECK_EQ(
       MemoryChunkLayout::AllocatableMemoryInMemoryChunk(page->owner_identity()),
       page->area_size());
   // Make sure that categories are initialized before freeing the area.
   page->ResetAllocationStatistics();
-  page->SetOldGenerationPageFlags(
-      heap()->incremental_marking()->marking_mode());
+  header->SetOldGenerationPageFlags(
+      heap()->incremental_marking()->marking_mode(), page->InSharedSpace());
   page->AllocateFreeListCategories();
   page->InitializeFreeListCategories();
   page->list_node().Initialize();

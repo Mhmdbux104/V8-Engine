@@ -104,7 +104,7 @@ class SemiSpace final : public Space {
   void PrependPage(Page* page);
   void MovePageToTheEnd(Page* page);
 
-  Page* InitializePage(MemoryChunk* chunk) final;
+  Page* InitializePage(MemoryChunkHeader* chunk, Page* page) final;
 
   // Age mark accessors.
   Address age_mark() const { return age_mark_; }
@@ -541,7 +541,7 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
 
   bool EnsureCurrentCapacity() { return true; }
 
-  Page* InitializePage(MemoryChunk* chunk) final;
+  Page* InitializePage(MemoryChunkHeader* chunk, Page* page) final;
 
   size_t AddPage(Page* page) final;
   void RemovePage(Page* page) final;

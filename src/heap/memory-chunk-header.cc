@@ -35,5 +35,39 @@ bool MemoryChunkHeader::IsTrusted() const {
 
 Heap* MemoryChunkHeader::GetHeap() { return MemoryChunk()->heap(); }
 
+void MemoryChunkHeader::SetOldGenerationPageFlags(MarkingMode marking_mode,
+                                                  bool in_shared_space) {
+  if (marking_mode == MarkingMode::kMajorMarking) {
+    SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
+    SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
+    SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+  } else if (in_shared_space) {
+    // We need to track pointers into the SHARED_SPACE for OLD_TO_SHARED.
+    SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
+    // No need to track OLD_TO_NEW or OLD_TO_SHARED within the shared space.
+    ClearFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
+    ClearFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+  } else {
+    ClearFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
+    SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
+    if (marking_mode == MarkingMode::kMinorMarking) {
+      SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+    } else {
+      ClearFlags(MemoryChunkHeader::INCREMENTAL_MARKING);
+    }
+  }
+}
+
+void MemoryChunkHeader::SetYoungGenerationPageFlags(MarkingMode marking_mode) {
+  SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
+  if (marking_mode != MarkingMode::kNoMarking) {
+    SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
+    SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+  } else {
+    ClearFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
+    ClearFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
