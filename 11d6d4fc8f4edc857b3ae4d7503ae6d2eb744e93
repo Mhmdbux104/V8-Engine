@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25dbf533_5983996d",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T18:24:12Z",
+      "side": 1,
+      "message": "then we won\u0027t stay on the happy path anyway, because of the duplicate property...",
+      "parentUuid": "7c80b9c9_13fe029d",
+      "revId": "11d6d4fc8f4edc857b3ae4d7503ae6d2eb744e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b56639b_d654049b",
         "filename": "src/json/json-parser.cc",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-24T17:53:43Z",
       "side": 1,
       "message": "sentence unfinished on purpose?",
+      "revId": "11d6d4fc8f4edc857b3ae4d7503ae6d2eb744e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b93ede_73308fcd",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T18:24:12Z",
+      "side": 1,
+      "message": "oops again.",
+      "parentUuid": "3b56639b_d654049b",
       "revId": "11d6d4fc8f4edc857b3ae4d7503ae6d2eb744e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
