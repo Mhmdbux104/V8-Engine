@@ -16,6 +16,23 @@
       "message": "Hi mlippautz@, friendly ping on this change now that v8 has branched. I\u0027ve also updated the description with a few specifics from our testing. Please let me know what\u0027s needed to land - thanks!",
       "revId": "1b2daf6498cbd9029b3d228304434826ccd7f4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43122148_c6cc61d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-24T16:49:33Z",
+      "side": 1,
+      "message": "Hi Kevin,\n\nCan you reach out to bikineev@ and myself with some more experiment details if possible? The general worry here is that it\u0027s actually just leaking pages that reach this cage size and we would only allow them to leak longer, possibly degrading overall system performance (via GC time and occupying physical pages).\n\nThe binary size increase is generally not a blocker.\n\nCheers, Michael",
+      "revId": "1b2daf6498cbd9029b3d228304434826ccd7f4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
