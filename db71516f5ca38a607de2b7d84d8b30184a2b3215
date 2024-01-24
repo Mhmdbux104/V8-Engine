@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74d0a39_1af95d7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-24T09:13:25Z",
+      "side": 1,
+      "message": "LGTM from my side (let\u0027s quickly wait on syg@ as well)",
+      "revId": "db71516f5ca38a607de2b7d84d8b30184a2b3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
