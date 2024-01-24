@@ -11,6 +11,7 @@
 #include "src/base/ieee754.h"
 #include "src/builtins/accessors.h"
 #include "src/codegen/compiler.h"
+#include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/debug/debug.h"
 #include "src/execution/isolate-inl.h"
@@ -25,6 +26,7 @@
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/objects.h"
 #include "src/sandbox/testing.h"
 #ifdef ENABLE_VTUNE_TRACEMARK
@@ -241,7 +243,7 @@ class Genesis {
   // global proxy.
   void InstallGlobalThisBinding();
   // New context initialization.  Used for creating a context from scratch.
-  void InitializeGlobal(Handle<JSGlobalObject> global_object,
+  void InitializeGlobal(Handle<JSGlobalObject> global_object_,
                         Handle<JSFunction> empty_function);
   void InitializeExperimentalGlobal();
   void InitializeIteratorFunctions();
@@ -329,9 +331,14 @@ class Genesis {
   Handle<NativeContext> result_;
   Handle<NativeContext> native_context_;
   Handle<JSGlobalProxy> global_proxy_;
+  Handle<JSGlobalObject> global_object_;
+
+  // Objects conditionally used for installing feautres:
 
   // %ThrowTypeError%. See ES#sec-%throwtypeerror% for details.
   Handle<JSFunction> restricted_properties_thrower_;
+  Handle<JSObject> atomics_object_;
+  Handle<JSObject> intl_object_;
 
   BootstrapperActive active_;
   friend class Bootstrapper;
@@ -1459,9 +1466,7 @@ void Genesis::HookUpGlobalProxy(Handle<JSGlobalProxy> global_proxy) {
   Handle<JSFunction> global_proxy_function(
       native_context()->global_proxy_function(), isolate());
   factory()->ReinitializeJSGlobalProxy(global_proxy, global_proxy_function);
-  Handle<JSObject> global_object(
-      JSObject::cast(native_context()->global_object()), isolate());
-  JSObject::ForceSetPrototype(isolate(), global_proxy, global_object);
+  JSObject::ForceSetPrototype(isolate(), global_proxy, global_object_);
   global_proxy->map()->set_map(native_context()->meta_map());
   DCHECK(native_context()->global_proxy() == *global_proxy);
 }
@@ -2301,8 +2306,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   {  // --- O b j e c t ---
     Handle<String> object_name = factory->Object_string();
     Handle<JSFunction> object_function = isolate_->object_function();
-    JSObject::AddProperty(isolate_, global_object, object_name, object_function,
-                          DONT_ENUM);
+    JSObject::AddProperty(isolate_, global_object_, object_name,
+                          object_function, DONT_ENUM);
 
     SimpleInstallFunction(isolate_, object_function, "assign",
                           Builtin::kObjectAssign, 2, false);
@@ -2715,14 +2720,14 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> parse_float_fun =
         SimpleInstallFunction(isolate_, number_fun, "parseFloat",
                               Builtin::kNumberParseFloat, 1, true);
-    JSObject::AddProperty(isolate_, global_object, "parseFloat",
+    JSObject::AddProperty(isolate_, global_object_, "parseFloat",
                           parse_float_fun, DONT_ENUM);
     native_context()->set_global_parse_float_fun(*parse_float_fun);
 
     // Install Number.parseInt and Global.parseInt.
     Handle<JSFunction> parse_int_fun = SimpleInstallFunction(
         isolate_, number_fun, "parseInt", Builtin::kNumberParseInt, 2, true);
-    JSObject::AddProperty(isolate_, global_object, "parseInt", parse_int_fun,
+    JSObject::AddProperty(isolate_, global_object_, "parseInt", parse_int_fun,
                           DONT_ENUM);
     native_context()->set_global_parse_int_fun(*parse_int_fun);
 
@@ -3617,24 +3622,24 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
 #ifdef V8_INTL_SUPPORT
   {  // -- I n t l
-    Handle<JSObject> intl =
+    intl_object_ =
         factory->NewJSObject(isolate_->object_function(), AllocationType::kOld);
-    JSObject::AddProperty(isolate_, global, "Intl", intl, DONT_ENUM);
+    JSObject::AddProperty(isolate_, global, "Intl", intl_object_, DONT_ENUM);
 
     // ecma402 #sec-Intl-toStringTag
     // The initial value of the @@toStringTag property is the string value
     // *"Intl"*.
-    InstallToStringTag(isolate_, intl, "Intl");
+    InstallToStringTag(isolate_, intl_object_, "Intl");
 
-    SimpleInstallFunction(isolate(), intl, "getCanonicalLocales",
+    SimpleInstallFunction(isolate(), intl_object_, "getCanonicalLocales",
                           Builtin::kIntlGetCanonicalLocales, 1, false);
 
-    SimpleInstallFunction(isolate(), intl, "supportedValuesOf",
+    SimpleInstallFunction(isolate(), intl_object_, "supportedValuesOf",
                           Builtin::kIntlSupportedValuesOf, 1, false);
 
     {  // -- D a t e T i m e F o r m a t
       Handle<JSFunction> date_time_format_constructor = InstallFunction(
-          isolate_, intl, "DateTimeFormat", JS_DATE_TIME_FORMAT_TYPE,
+          isolate_, intl_object_, "DateTimeFormat", JS_DATE_TIME_FORMAT_TYPE,
           JSDateTimeFormat::kHeaderSize, 0, factory->the_hole_value(),
           Builtin::kDateTimeFormatConstructor);
       date_time_format_constructor->shared()->set_length(0);
@@ -3673,7 +3678,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     {  // -- N u m b e r F o r m a t
       Handle<JSFunction> number_format_constructor = InstallFunction(
-          isolate_, intl, "NumberFormat", JS_NUMBER_FORMAT_TYPE,
+          isolate_, intl_object_, "NumberFormat", JS_NUMBER_FORMAT_TYPE,
           JSNumberFormat::kHeaderSize, 0, factory->the_hole_value(),
           Builtin::kNumberFormatConstructor);
       number_format_constructor->shared()->set_length(0);
@@ -3710,9 +3715,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     }
 
     {  // -- C o l l a t o r
-      Handle<JSFunction> collator_constructor = InstallFunction(
-          isolate_, intl, "Collator", JS_COLLATOR_TYPE, JSCollator::kHeaderSize,
-          0, factory->the_hole_value(), Builtin::kCollatorConstructor);
+      Handle<JSFunction> collator_constructor =
+          InstallFunction(isolate_, intl_object_, "Collator", JS_COLLATOR_TYPE,
+                          JSCollator::kHeaderSize, 0, factory->the_hole_value(),
+                          Builtin::kCollatorConstructor);
       collator_constructor->shared()->DontAdaptArguments();
       InstallWithIntrinsicDefaultProto(isolate_, collator_constructor,
                                        Context::INTL_COLLATOR_FUNCTION_INDEX);
@@ -3736,7 +3742,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     {  // -- V 8 B r e a k I t e r a t o r
       Handle<JSFunction> v8_break_iterator_constructor = InstallFunction(
-          isolate_, intl, "v8BreakIterator", JS_V8_BREAK_ITERATOR_TYPE,
+          isolate_, intl_object_, "v8BreakIterator", JS_V8_BREAK_ITERATOR_TYPE,
           JSV8BreakIterator::kHeaderSize, 0, factory->the_hole_value(),
           Builtin::kV8BreakIteratorConstructor);
       v8_break_iterator_constructor->shared()->DontAdaptArguments();
@@ -3772,7 +3778,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     {  // -- P l u r a l R u l e s
       Handle<JSFunction> plural_rules_constructor = InstallFunction(
-          isolate_, intl, "PluralRules", JS_PLURAL_RULES_TYPE,
+          isolate_, intl_object_, "PluralRules", JS_PLURAL_RULES_TYPE,
           JSPluralRules::kHeaderSize, 0, factory->the_hole_value(),
           Builtin::kPluralRulesConstructor);
       plural_rules_constructor->shared()->DontAdaptArguments();
@@ -3803,9 +3809,9 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     {  // -- R e l a t i v e T i m e F o r m a t
       Handle<JSFunction> relative_time_format_fun = InstallFunction(
-          isolate(), intl, "RelativeTimeFormat", JS_RELATIVE_TIME_FORMAT_TYPE,
-          JSRelativeTimeFormat::kHeaderSize, 0, factory->the_hole_value(),
-          Builtin::kRelativeTimeFormatConstructor);
+          isolate(), intl_object_, "RelativeTimeFormat",
+          JS_RELATIVE_TIME_FORMAT_TYPE, JSRelativeTimeFormat::kHeaderSize, 0,
+          factory->the_hole_value(), Builtin::kRelativeTimeFormatConstructor);
       relative_time_format_fun->shared()->set_length(0);
       relative_time_format_fun->shared()->DontAdaptArguments();
       InstallWithIntrinsicDefaultProto(
@@ -3836,7 +3842,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     {  // -- L i s t F o r m a t
       Handle<JSFunction> list_format_fun = InstallFunction(
-          isolate(), intl, "ListFormat", JS_LIST_FORMAT_TYPE,
+          isolate(), intl_object_, "ListFormat", JS_LIST_FORMAT_TYPE,
           JSListFormat::kHeaderSize, 0, factory->the_hole_value(),
           Builtin::kListFormatConstructor);
       list_format_fun->shared()->set_length(0);
@@ -3864,9 +3870,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     }
 
     {  // -- L o c a l e
-      Handle<JSFunction> locale_fun = InstallFunction(
-          isolate(), intl, "Locale", JS_LOCALE_TYPE, JSLocale::kHeaderSize, 0,
-          factory->the_hole_value(), Builtin::kLocaleConstructor);
+      Handle<JSFunction> locale_fun =
+          InstallFunction(isolate(), intl_object_, "Locale", JS_LOCALE_TYPE,
+                          JSLocale::kHeaderSize, 0, factory->the_hole_value(),
+                          Builtin::kLocaleConstructor);
       InstallWithIntrinsicDefaultProto(isolate(), locale_fun,
                                        Context::INTL_LOCALE_FUNCTION_INDEX);
       locale_fun->shared()->set_length(1);
@@ -3930,7 +3937,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     {  // -- D i s p l a y N a m e s
       Handle<JSFunction> display_names_fun = InstallFunction(
-          isolate(), intl, "DisplayNames", JS_DISPLAY_NAMES_TYPE,
+          isolate(), intl_object_, "DisplayNames", JS_DISPLAY_NAMES_TYPE,
           JSDisplayNames::kHeaderSize, 0, factory->the_hole_value(),
           Builtin::kDisplayNamesConstructor);
       display_names_fun->shared()->set_length(2);
@@ -3960,7 +3967,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     {  // -- S e g m e n t e r
       Handle<JSFunction> segmenter_fun = InstallFunction(
-          isolate(), intl, "Segmenter", JS_SEGMENTER_TYPE,
+          isolate(), intl_object_, "Segmenter", JS_SEGMENTER_TYPE,
           JSSegmenter::kHeaderSize, 0, factory->the_hole_value(),
           Builtin::kSegmenterConstructor);
       segmenter_fun->shared()->set_length(0);
@@ -4066,37 +4073,37 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   }
 
   {  // -- A t o m i c s
-    Handle<JSObject> atomics_object =
+    atomics_object_ =
         factory->NewJSObject(isolate_->object_function(), AllocationType::kOld);
-    JSObject::AddProperty(isolate_, global, "Atomics", atomics_object,
+    JSObject::AddProperty(isolate_, global, "Atomics", atomics_object_,
                           DONT_ENUM);
-    InstallToStringTag(isolate_, atomics_object, "Atomics");
+    InstallToStringTag(isolate_, atomics_object_, "Atomics");
 
-    SimpleInstallFunction(isolate_, atomics_object, "load",
+    SimpleInstallFunction(isolate_, atomics_object_, "load",
                           Builtin::kAtomicsLoad, 2, true);
-    SimpleInstallFunction(isolate_, atomics_object, "store",
+    SimpleInstallFunction(isolate_, atomics_object_, "store",
                           Builtin::kAtomicsStore, 3, true);
-    SimpleInstallFunction(isolate_, atomics_object, "add", Builtin::kAtomicsAdd,
+    SimpleInstallFunction(isolate_, atomics_object_, "add",
+                          Builtin::kAtomicsAdd, 3, true);
+    SimpleInstallFunction(isolate_, atomics_object_, "sub",
+                          Builtin::kAtomicsSub, 3, true);
+    SimpleInstallFunction(isolate_, atomics_object_, "and",
+                          Builtin::kAtomicsAnd, 3, true);
+    SimpleInstallFunction(isolate_, atomics_object_, "or", Builtin::kAtomicsOr,
                           3, true);
-    SimpleInstallFunction(isolate_, atomics_object, "sub", Builtin::kAtomicsSub,
-                          3, true);
-    SimpleInstallFunction(isolate_, atomics_object, "and", Builtin::kAtomicsAnd,
-                          3, true);
-    SimpleInstallFunction(isolate_, atomics_object, "or", Builtin::kAtomicsOr,
-                          3, true);
-    SimpleInstallFunction(isolate_, atomics_object, "xor", Builtin::kAtomicsXor,
-                          3, true);
-    SimpleInstallFunction(isolate_, atomics_object, "exchange",
+    SimpleInstallFunction(isolate_, atomics_object_, "xor",
+                          Builtin::kAtomicsXor, 3, true);
+    SimpleInstallFunction(isolate_, atomics_object_, "exchange",
                           Builtin::kAtomicsExchange, 3, true);
-    SimpleInstallFunction(isolate_, atomics_object, "compareExchange",
+    SimpleInstallFunction(isolate_, atomics_object_, "compareExchange",
                           Builtin::kAtomicsCompareExchange, 4, true);
-    SimpleInstallFunction(isolate_, atomics_object, "isLockFree",
+    SimpleInstallFunction(isolate_, atomics_object_, "isLockFree",
                           Builtin::kAtomicsIsLockFree, 1, true);
-    SimpleInstallFunction(isolate_, atomics_object, "wait",
+    SimpleInstallFunction(isolate_, atomics_object_, "wait",
                           Builtin::kAtomicsWait, 4, true);
-    SimpleInstallFunction(isolate(), atomics_object, "waitAsync",
+    SimpleInstallFunction(isolate(), atomics_object_, "waitAsync",
                           Builtin::kAtomicsWaitAsync, 4, true);
-    SimpleInstallFunction(isolate_, atomics_object, "notify",
+    SimpleInstallFunction(isolate_, atomics_object_, "notify",
                           Builtin::kAtomicsNotify, 3, true);
   }
 
@@ -4839,14 +4846,11 @@ Handle<JSFunction> Genesis::InstallTypedArray(const char* name,
                                               ElementsKind elements_kind,
                                               InstanceType constructor_type,
                                               int rab_gsab_initial_map_index) {
-  Handle<JSObject> global =
-      Handle<JSObject>(native_context()->global_object(), isolate());
-
   Handle<JSObject> typed_array_prototype = isolate()->typed_array_prototype();
   Handle<JSFunction> typed_array_function = isolate()->typed_array_function();
 
   Handle<JSFunction> result = InstallFunction(
-      isolate(), global, name, JS_TYPED_ARRAY_TYPE,
+      isolate(), global_object_, name, JS_TYPED_ARRAY_TYPE,
       JSTypedArray::kSizeWithEmbedderFields, 0, factory()->the_hole_value(),
       Builtin::kTypedArrayConstructor);
   result->initial_map()->set_elements_kind(elements_kind);
@@ -5229,7 +5233,6 @@ void Genesis::InitializeConsole(Handle<JSObject> extras_binding) {
   Handle<String> name = factory->console_string();
 
   Handle<NativeContext> context(isolate_->native_context());
-  Handle<JSGlobalObject> global(context->global_object(), isolate());
   Handle<SharedFunctionInfo> info =
       factory->NewSharedFunctionInfoForBuiltin(name, Builtin::kIllegal);
   info->set_language_mode(LanguageMode::kStrict);
@@ -5244,7 +5247,7 @@ void Genesis::InitializeConsole(Handle<JSObject> extras_binding) {
 
   JSObject::AddProperty(isolate_, extras_binding, name, console, DONT_ENUM);
   // TODO(v8:11989): remove this in the next release
-  JSObject::AddProperty(isolate_, global, name, console, DONT_ENUM);
+  JSObject::AddProperty(isolate_, global_object_, name, console, DONT_ENUM);
 
   SimpleInstallFunction(isolate_, console, "debug", Builtin::kConsoleDebug, 0,
                         false, NONE);
@@ -5314,12 +5317,12 @@ void Genesis::InitializeGlobal_harmony_iterator_helpers() {
   if (!v8_flags.harmony_iterator_helpers) return;
 
   // --- Iterator
-  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
   Handle<JSObject> iterator_prototype(
       native_context()->initial_iterator_prototype(), isolate());
-  Handle<JSFunction> iterator_function = InstallFunction(
-      isolate(), global, "Iterator", JS_OBJECT_TYPE, JSObject::kHeaderSize, 0,
-      iterator_prototype, Builtin::kIteratorConstructor);
+  Handle<JSFunction> iterator_function =
+      InstallFunction(isolate(), global_object_, "Iterator", JS_OBJECT_TYPE,
+                      JSObject::kHeaderSize, 0, iterator_prototype,
+                      Builtin::kIteratorConstructor);
   iterator_function->shared()->DontAdaptArguments();
   iterator_function->shared()->set_length(0);
   SimpleInstallFunction(isolate(), iterator_function, "from",
@@ -5502,11 +5505,10 @@ void Genesis::InitializeGlobal_harmony_shadow_realm() {
   Factory* factory = isolate()->factory();
   // -- S h a d o w R e a l m
   // #sec-shadowrealm-objects
-  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
-  Handle<JSFunction> shadow_realm_fun =
-      InstallFunction(isolate_, global, "ShadowRealm", JS_SHADOW_REALM_TYPE,
-                      JSShadowRealm::kHeaderSize, 0, factory->the_hole_value(),
-                      Builtin::kShadowRealmConstructor);
+  Handle<JSFunction> shadow_realm_fun = InstallFunction(
+      isolate_, global_object_, "ShadowRealm", JS_SHADOW_REALM_TYPE,
+      JSShadowRealm::kHeaderSize, 0, factory->the_hole_value(),
+      Builtin::kShadowRealmConstructor);
   shadow_realm_fun->shared()->set_length(0);
   shadow_realm_fun->shared()->DontAdaptArguments();
 
@@ -5573,9 +5575,6 @@ void Genesis::InitializeGlobal_harmony_struct() {
   if (!v8_flags.harmony_struct) return;
 
   ReadOnlyRoots roots(isolate());
-  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
-  Handle<JSObject> atomics_object = Handle<JSObject>::cast(
-      JSReceiver::GetProperty(isolate(), global, "Atomics").ToHandleChecked());
 
   {
     // Install shared objects @@hasInstance in the native context.
@@ -5594,10 +5593,14 @@ void Genesis::InitializeGlobal_harmony_struct() {
         Builtin::kSharedStructTypeConstructor);
     JSObject::MakePrototypesFast(shared_struct_type_fun, kStartAtReceiver,
                                  isolate());
-    shared_struct_type_fun->shared()->set_native(true);
-    shared_struct_type_fun->shared()->DontAdaptArguments();
-    shared_struct_type_fun->shared()->set_length(1);
-    JSObject::AddProperty(isolate(), global, "SharedStructType",
+    {
+      DisallowGarbageCollection no_gc;
+      auto sfi = shared_struct_type_fun->shared();
+      sfi->set_native(true);
+      sfi->DontAdaptArguments();
+      sfi->set_length(1);
+    }
+    JSObject::AddProperty(isolate(), global_object_, "SharedStructType",
                           shared_struct_type_fun, DONT_ENUM);
 
     SimpleInstallFunction(isolate(), shared_struct_type_fun, "isSharedStruct",
@@ -5615,8 +5618,8 @@ void Genesis::InitializeGlobal_harmony_struct() {
     shared_array_fun->shared()->set_length(0);
 
     // Install SharedArray constructor.
-    JSObject::AddProperty(isolate(), global, "SharedArray", shared_array_fun,
-                          DONT_ENUM);
+    JSObject::AddProperty(isolate(), global_object_, "SharedArray",
+                          shared_array_fun, DONT_ENUM);
 
     SimpleInstallFunction(isolate(), shared_array_fun, "isSharedArray",
                           Builtin::kSharedArrayIsSharedArray, 1, true);
@@ -5631,7 +5634,7 @@ void Genesis::InitializeGlobal_harmony_struct() {
     mutex_fun->shared()->set_internal_formal_parameter_count(
         JSParameterCount(0));
     mutex_fun->shared()->set_length(0);
-    JSObject::AddProperty(isolate(), atomics_object, mutex_str, mutex_fun,
+    JSObject::AddProperty(isolate(), atomics_object_, mutex_str, mutex_fun,
                           DONT_ENUM);
 
     SimpleInstallFunction(isolate(), mutex_fun, "lock",
@@ -5653,7 +5656,7 @@ void Genesis::InitializeGlobal_harmony_struct() {
     condition_fun->shared()->set_internal_formal_parameter_count(
         JSParameterCount(0));
     condition_fun->shared()->set_length(0);
-    JSObject::AddProperty(isolate(), atomics_object, condition_str,
+    JSObject::AddProperty(isolate(), atomics_object_, condition_str,
                           condition_fun, DONT_ENUM);
 
     SimpleInstallFunction(isolate(), condition_fun, "wait",
@@ -5682,10 +5685,7 @@ void Genesis::InitializeGlobal_sharedarraybuffer() {
   if (v8_flags.enable_sharedarraybuffer_per_context) {
     return;
   }
-
-  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
-
-  JSObject::AddProperty(isolate_, global, "SharedArrayBuffer",
+  JSObject::AddProperty(isolate_, global_object_, "SharedArrayBuffer",
                         isolate()->shared_array_buffer_fun(), DONT_ENUM);
 }
 
@@ -5718,10 +5718,8 @@ void Genesis::InitializeGlobal_js_explicit_resource_management() {
   if (!v8_flags.js_explicit_resource_management) return;
 
   Factory* factory = isolate()->factory();
-  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
-
   // -- S u p p r e s s e d E r r o r
-  InstallError(isolate(), global, factory->SuppressedError_string(),
+  InstallError(isolate(), global_object_, factory->SuppressedError_string(),
                Context::SUPPRESSED_ERROR_FUNCTION_INDEX,
                Builtin::kSuppressedErrorConstructor, 3);
 }
@@ -5785,12 +5783,11 @@ void Genesis::InitializeGlobal_harmony_temporal() {
 
   // The Temporal object is set up lazily upon first access.
   {
-    Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
     Handle<String> name = factory()->InternalizeUtf8String("Temporal");
     Handle<AccessorInfo> accessor = Accessors::MakeAccessor(
         isolate(), name, LazyInitializeGlobalThisTemporal, nullptr);
     accessor->set_replace_on_access(true);
-    JSObject::SetAccessor(global, name, accessor, DONT_ENUM).Check();
+    JSObject::SetAccessor(global_object_, name, accessor, DONT_ENUM).Check();
   }
 
   // Likewise Date.toTemporalInstant.
@@ -5830,15 +5827,8 @@ void Genesis::InitializeGlobal_harmony_intl_locale_info_func() {
 
 void Genesis::InitializeGlobal_harmony_intl_duration_format() {
   if (!v8_flags.harmony_intl_duration_format) return;
-  Handle<JSObject> intl = Handle<JSObject>::cast(
-      JSReceiver::GetProperty(
-          isolate(),
-          Handle<JSReceiver>(native_context()->global_object(), isolate()),
-          factory()->InternalizeUtf8String("Intl"))
-          .ToHandleChecked());
-
   Handle<JSFunction> duration_format_fun = InstallFunction(
-      isolate(), intl, "DurationFormat", JS_DURATION_FORMAT_TYPE,
+      isolate(), intl_object_, "DurationFormat", JS_DURATION_FORMAT_TYPE,
       JSDurationFormat::kHeaderSize, 0, factory()->the_hole_value(),
       Builtin::kDurationFormatConstructor);
   duration_format_fun->shared()->set_length(0);
@@ -5956,46 +5946,45 @@ bool Genesis::InstallABunchOfRandomThings() {
   native_context()->set_string_function_prototype_map(
       string_function_prototype->map());
 
-  Handle<JSGlobalObject> global_object =
-      handle(native_context()->global_object(), isolate());
+  global_object_ = handle(native_context()->global_object(), isolate());
 
   // Install Global.decodeURI.
-  InstallFunctionWithBuiltinId(isolate(), global_object, "decodeURI",
+  InstallFunctionWithBuiltinId(isolate(), global_object_, "decodeURI",
                                Builtin::kGlobalDecodeURI, 1, false);
 
   // Install Global.decodeURIComponent.
-  InstallFunctionWithBuiltinId(isolate(), global_object, "decodeURIComponent",
+  InstallFunctionWithBuiltinId(isolate(), global_object_, "decodeURIComponent",
                                Builtin::kGlobalDecodeURIComponent, 1, false);
 
   // Install Global.encodeURI.
-  InstallFunctionWithBuiltinId(isolate(), global_object, "encodeURI",
+  InstallFunctionWithBuiltinId(isolate(), global_object_, "encodeURI",
                                Builtin::kGlobalEncodeURI, 1, false);
 
   // Install Global.encodeURIComponent.
-  InstallFunctionWithBuiltinId(isolate(), global_object, "encodeURIComponent",
+  InstallFunctionWithBuiltinId(isolate(), global_object_, "encodeURIComponent",
                                Builtin::kGlobalEncodeURIComponent, 1, false);
 
   // Install Global.escape.
-  InstallFunctionWithBuiltinId(isolate(), global_object, "escape",
+  InstallFunctionWithBuiltinId(isolate(), global_object_, "escape",
                                Builtin::kGlobalEscape, 1, false);
 
   // Install Global.unescape.
-  InstallFunctionWithBuiltinId(isolate(), global_object, "unescape",
+  InstallFunctionWithBuiltinId(isolate(), global_object_, "unescape",
                                Builtin::kGlobalUnescape, 1, false);
 
   // Install Global.eval.
   {
     Handle<JSFunction> eval = SimpleInstallFunction(
-        isolate(), global_object, "eval", Builtin::kGlobalEval, 1, false);
+        isolate(), global_object_, "eval", Builtin::kGlobalEval, 1, false);
     native_context()->set_global_eval_fun(*eval);
   }
 
   // Install Global.isFinite
-  InstallFunctionWithBuiltinId(isolate(), global_object, "isFinite",
+  InstallFunctionWithBuiltinId(isolate(), global_object_, "isFinite",
                                Builtin::kGlobalIsFinite, 1, true);
 
   // Install Global.isNaN
-  InstallFunctionWithBuiltinId(isolate(), global_object, "isNaN",
+  InstallFunctionWithBuiltinId(isolate(), global_object_, "isNaN",
                                Builtin::kGlobalIsNaN, 1, true);
 
   // Install Array builtin functions.
@@ -6554,14 +6543,12 @@ bool Genesis::InstallExtension(Isolate* isolate,
 
 bool Genesis::ConfigureGlobalObject(
     v8::Local<v8::ObjectTemplate> global_proxy_template) {
-  Handle<JSObject> global_proxy(native_context()->global_proxy(), isolate());
-  Handle<JSObject> global_object(native_context()->global_object(), isolate());
 
   if (!global_proxy_template.IsEmpty()) {
     // Configure the global proxy object.
     Handle<ObjectTemplateInfo> global_proxy_data =
         v8::Utils::OpenHandle(*global_proxy_template);
-    if (!ConfigureApiObject(global_proxy, global_proxy_data)) return false;
+    if (!ConfigureApiObject(global_proxy_, global_proxy_data)) return false;
 
     // Configure the global object.
     Handle<FunctionTemplateInfo> proxy_constructor(
@@ -6571,11 +6558,11 @@ bool Genesis::ConfigureGlobalObject(
       Handle<ObjectTemplateInfo> global_object_data(
           ObjectTemplateInfo::cast(proxy_constructor->GetPrototypeTemplate()),
           isolate());
-      if (!ConfigureApiObject(global_object, global_object_data)) return false;
+      if (!ConfigureApiObject(global_object_, global_object_data)) return false;
     }
   }
 
-  JSObject::ForceSetPrototype(isolate(), global_proxy, global_object);
+  JSObject::ForceSetPrototype(isolate(), global_proxy_, global_object_);
 
   native_context()->set_array_buffer_map(
       native_context()->array_buffer_fun()->initial_map());
@@ -6854,11 +6841,12 @@ Genesis::Genesis(
     // the global object and its prototype chain, and the data and the accessor
     // properties from the deserialized global are copied onto it.
     if (context_snapshot_index == 0 && !global_proxy_template.IsEmpty()) {
-      Handle<JSGlobalObject> global_object =
-          CreateNewGlobals(global_proxy_template, global_proxy);
-      HookUpGlobalObject(global_object);
+      global_object_ = CreateNewGlobals(global_proxy_template, global_proxy);
+      HookUpGlobalObject(global_object_);
       if (!ConfigureGlobalObject(global_proxy_template)) return;
     } else {
+      global_object_ = Handle<JSGlobalObject>::cast(
+          handle(native_context()->global_object(), isolate));
       // The global proxy needs to be integrated into the native context.
       HookUpGlobalProxy(global_proxy);
     }
@@ -6882,10 +6870,9 @@ Genesis::Genesis(
     CreateIteratorMaps(empty_function);
     CreateAsyncIteratorMaps(empty_function);
     CreateAsyncFunctionMaps(empty_function);
-    Handle<JSGlobalObject> global_object =
-        CreateNewGlobals(global_proxy_template, global_proxy);
+    global_object_ = CreateNewGlobals(global_proxy_template, global_proxy);
     InitializeMapCaches();
-    InitializeGlobal(global_object, empty_function);
+    InitializeGlobal(global_object_, empty_function);
     InitializeIteratorFunctions();
     InitializeCallSiteBuiltins();
 
@@ -6968,9 +6955,9 @@ Genesis::Genesis(Isolate* isolate,
   Handle<ObjectTemplateInfo> global_object_template(
       ObjectTemplateInfo::cast(global_constructor->GetPrototypeTemplate()),
       isolate);
-  Handle<JSObject> global_object =
+  global_object_ = Handle<JSGlobalObject>::cast(
       ApiNatives::InstantiateRemoteObject(global_object_template)
-          .ToHandleChecked();
+          .ToHandleChecked());
 
   // (Re)initialize the global proxy object.
   DCHECK_EQ(global_proxy_data->embedder_field_count(),
@@ -6981,7 +6968,7 @@ Genesis::Genesis(Isolate* isolate,
   global_proxy_map->set_may_have_interesting_properties(true);
 
   // Configure the hidden prototype chain of the global proxy.
-  JSObject::ForceSetPrototype(isolate, global_proxy, global_object);
+  JSObject::ForceSetPrototype(isolate, global_proxy, global_object_);
   global_proxy->map()->SetConstructor(*global_constructor);
 
   global_proxy_ = global_proxy;
