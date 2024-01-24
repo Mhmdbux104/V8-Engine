@@ -103,6 +103,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ccdefb_c265dbaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-24T14:23:30Z",
+      "side": 1,
+      "message": "thanks all!",
+      "revId": "49adab122d903a8a46b9edf5113337d45a1ab9e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49e58331_1c380261",
@@ -116,6 +133,30 @@
       "writtenOn": "2024-01-24T09:26:52Z",
       "side": 1,
       "message": "We have better ways now to do bitfield checks and other machine level stuff in the frontend. But we can consider doing this in a follow up CL. Since this is debug only it\u0027s probably not so important anyway.",
+      "range": {
+        "startLine": 1443,
+        "startChar": 4,
+        "endLine": 1451,
+        "endChar": 36
+      },
+      "revId": "49adab122d903a8a46b9edf5113337d45a1ab9e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebcf6226_d7ecdd53",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-24T14:23:30Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ll land this now and let\u0027s look into those things",
+      "parentUuid": "49e58331_1c380261",
       "range": {
         "startLine": 1443,
         "startChar": 4,
