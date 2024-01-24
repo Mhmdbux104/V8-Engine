@@ -84,6 +84,46 @@
       "message": "src/heap LGTM",
       "revId": "49adab122d903a8a46b9edf5113337d45a1ab9e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449feaa9_7a629d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-24T09:26:52Z",
+      "side": 1,
+      "message": "src/compiler LGTM",
+      "revId": "49adab122d903a8a46b9edf5113337d45a1ab9e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e58331_1c380261",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-24T09:26:52Z",
+      "side": 1,
+      "message": "We have better ways now to do bitfield checks and other machine level stuff in the frontend. But we can consider doing this in a follow up CL. Since this is debug only it\u0027s probably not so important anyway.",
+      "range": {
+        "startLine": 1443,
+        "startChar": 4,
+        "endLine": 1451,
+        "endChar": 36
+      },
+      "revId": "49adab122d903a8a46b9edf5113337d45a1ab9e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
