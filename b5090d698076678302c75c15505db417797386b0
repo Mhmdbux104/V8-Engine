@@ -39,6 +39,30 @@
       },
       "revId": "b5090d698076678302c75c15505db417797386b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23aed9df_b9c05407",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 3209850
+      },
+      "writtenOn": "2024-01-24T10:57:19Z",
+      "side": 1,
+      "message": "I fixed using callback. Arm64 build is ok.",
+      "parentUuid": "7f6cd846_5bd3c9cc",
+      "range": {
+        "startLine": 290,
+        "startChar": 6,
+        "endLine": 290,
+        "endChar": 62
+      },
+      "revId": "b5090d698076678302c75c15505db417797386b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
