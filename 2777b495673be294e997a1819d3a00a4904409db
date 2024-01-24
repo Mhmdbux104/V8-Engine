@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c079dd90_b2caa2ae",
+        "filename": "src/compiler/backend/ppc/instruction-selector-ppc.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-24T09:51:14Z",
+      "side": 0,
+      "message": "nit: Can the `base` not be `nullptr` anymore or was the original code imprecise here?",
+      "range": {
+        "startLine": 291,
+        "startChar": 6,
+        "endLine": 291,
+        "endChar": 21
+      },
+      "revId": "2777b495673be294e997a1819d3a00a4904409db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "480b89fd_791f5bfe",
+        "filename": "src/compiler/backend/ppc/instruction-selector-ppc.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-24T09:51:14Z",
+      "side": 0,
+      "message": "Is this still possible? `selector-\u003eis_load_root_register(base)` assumes that `base` is non-null.",
+      "range": {
+        "startLine": 467,
+        "startChar": 8,
+        "endLine": 467,
+        "endChar": 23
+      },
+      "revId": "2777b495673be294e997a1819d3a00a4904409db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
