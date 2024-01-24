@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea7a2fa_fa667d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-24T13:46:07Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "82123c5cd1b82f1298d55130899238e77bbf591d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb5e5103_b72e8cf8",
@@ -65,6 +82,30 @@
       "writtenOn": "2024-01-24T12:20:40Z",
       "side": 1,
       "message": "why restrict this to `HOLEY_SMI_ELEMENTS` which handle holes? Why not do \n`CheckNotHole` for all HOLEY loads that don\u0027t handle holes?",
+      "range": {
+        "startLine": 4479,
+        "startChar": 11,
+        "endLine": 4479,
+        "endChar": 46
+      },
+      "revId": "82123c5cd1b82f1298d55130899238e77bbf591d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43ef197_4f02bcae",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4479,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-24T13:46:07Z",
+      "side": 1,
+      "message": "Discussed that offline: there is no advantage of tagged holey arrays to emit a deopt.",
+      "parentUuid": "bb5e5103_b72e8cf8",
       "range": {
         "startLine": 4479,
         "startChar": 11,
