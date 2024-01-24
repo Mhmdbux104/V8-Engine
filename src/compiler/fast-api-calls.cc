@@ -186,6 +186,18 @@ class FastApiCallBuilder {
                      const CFunctionInfo* c_signature, int c_arg_count,
                      Node* stack_slot);
 
+  Node* AdaptLocalArgument(Node* argument) {
+#ifdef V8_ENABLE_DIRECT_LOCAL
+    return __ BitcastTaggedToWord(argument);
+#else
+    Node* stack_slot = __ StackSlot(sizeof(uintptr_t), alignof(uintptr_t));
+    __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                 kNoWriteBarrier),
+             stack_slot, 0, __ BitcastTaggedToWord(argument));
+    return stack_slot;
+#endif
+  }
+
   Isolate* isolate() const { return isolate_; }
   Graph* graph() const { return graph_; }
   GraphAssembler* gasm() const { return graph_assembler_; }
@@ -349,16 +361,13 @@ Node* FastApiCallBuilder::Build(const FastApiCallFunctionVector& c_functions,
         static_cast<int>(offsetof(v8::FastApiCallbackOptions, fallback)),
         __ Int32Constant(0));
 
-    Node* data_stack_slot = __ StackSlot(sizeof(uintptr_t), alignof(uintptr_t));
-    __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
-                                 kNoWriteBarrier),
-             data_stack_slot, 0, __ BitcastTaggedToWord(data_argument));
+    Node* data_argument_to_pass = AdaptLocalArgument(data_argument);
 
     __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                  kNoWriteBarrier),
              stack_slot,
              static_cast<int>(offsetof(v8::FastApiCallbackOptions, data)),
-             data_stack_slot);
+             data_argument_to_pass);
 
     initialize_options_(stack_slot);
 
