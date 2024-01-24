@@ -16,6 +16,125 @@
       "message": "PTAL, the actual initalisation logic is still not wrapped up but I figure it\u0027s better to split over a few CLs.",
       "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1aa7217_cff76da1",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-24T13:28:10Z",
+      "side": 1,
+      "message": "It would be nice to have a comment above this class summarising what it\u0027s trying to accomplish and how; and how various ways of falling off the fast paths works.",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b9097d_1639ee0a",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-24T13:28:10Z",
+      "side": 1,
+      "message": "What about `kind`?",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be00bdf5_a3e32724",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-24T13:28:10Z",
+      "side": 1,
+      "message": "We\u0027ll also fail when we can\u0027t in-place update right? That doesn\u0027t mean we\u0027ll go dictionary mode as an alternative; but simply that we\u0027ll deprecate and migrate if possible; after which we can\u0027t find existing transitions by design?",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee43d74f_3cdcc34f",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-24T13:28:10Z",
+      "side": 1,
+      "message": "to the...",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcab669_a0c20145",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-24T13:28:10Z",
+      "side": 1,
+      "message": "Maybe rename this to `IsOnExpectedFinalMapFastPath()` or something because it\u0027s not entirely clear what the diff is between `expected_map_` and `next_map_`.",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba10f40_ac949f03",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-24T13:28:10Z",
+      "side": 1,
+      "message": "One option that comes to mind is that we could update the expected map instead of bailing out. That would duplicate the transition branch. The upside is that we have a chance of continuing down the path if the expect map is correct. The downside is that we may create useless maps that will simply be GCd away later without helping:\n- the properties on the expected map might mismatch\n- the properties further down the line may need to be generlized as well, resultinging in every more map copies.\n\nTo that latter point though, if the existing fast path was already say `smi, double, double` and we\u0027re now making the first field double for an object that\u0027s `double smi smi` we\u0027ll currently create a `double smi smi` map that\u0027s later almost guaranteed to be deprecated and replaced by `double double double` eventually.\n\nEither I think it\u0027s fine to keep the code as is. I think it might have been a deliberate decision back when it was done ... but maybe add a comment why we\u0027re choosing the current version and how it could be improved? 😊\n\nThat would be: avoid creating maps that may be wrong anyway at the risk that we\u0027re not properly keeping track of already tracked more general representations.",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27077ee8_6aa1fcd9",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-24T13:28:10Z",
+      "side": 1,
+      "message": "Is there a good reason why this class is split into `allocation` and `allocator`? It took me a minute to realize that `allocation` and `allocator` were different things after wondering why we had 2 of these :) Might make it easier to see if they are allocated right after each other; or even folded into 1 if possible.",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
