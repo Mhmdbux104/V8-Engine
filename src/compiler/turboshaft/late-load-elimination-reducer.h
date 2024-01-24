@@ -9,10 +9,16 @@
 #include "src/compiler/turboshaft/analyzer-iterator.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/graph.h"
+#include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/loop-finder.h"
+#include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/opmasks.h"
 #include "src/compiler/turboshaft/phase.h"
+#include "src/compiler/turboshaft/representations.h"
+#include "src/compiler/turboshaft/sidetable.h"
 #include "src/compiler/turboshaft/snapshot-table-opindex.h"
 #include "src/compiler/turboshaft/utils.h"
+#include "src/zone/zone-containers.h"
 #include "src/zone/zone.h"
 
 namespace v8::internal::compiler::turboshaft {
@@ -226,13 +232,77 @@ struct BaseData {
   v8::base::DoublyThreadedList<Key, BaseListTraits> with_indices;
 };
 
+class LoadEliminationReplacement {
+ public:
+  enum class Kind {
+    kNone,             // We don't replace the operation
+    kLoadElimination,  // We load eliminate a load operation
+    // The following replacements are used for the special case optimization:
+    // TruncateWord64ToWord32(
+    //     BitcastTaggedToWordPtrForTagAndSmiBits(Load(x, Tagged)))
+    // =>
+    // Load(x, Int32)
+    //
+    kTaggedLoadToInt32Load,     // Turn a tagged load into a direct int32 load.
+    kTaggedBitcastElimination,  // Remove this (now unused) bitcast.
+    kInt32TruncationElimination,  // Replace truncation by the updated load.
+  };
+
+  LoadEliminationReplacement() : kind_(Kind::kNone), replacement_() {}
+
+  static LoadEliminationReplacement None() {
+    return LoadEliminationReplacement{};
+  }
+  static LoadEliminationReplacement LoadElimination(OpIndex replacement) {
+    DCHECK(replacement.valid());
+    return LoadEliminationReplacement{Kind::kLoadElimination, replacement};
+  }
+  static LoadEliminationReplacement TaggedLoadToInt32Load() {
+    return LoadEliminationReplacement{Kind::kTaggedLoadToInt32Load, {}};
+  }
+  static LoadEliminationReplacement TaggedBitcastElimination() {
+    return LoadEliminationReplacement{Kind::kTaggedBitcastElimination, {}};
+  }
+  static LoadEliminationReplacement Int32TruncationElimination(
+      OpIndex replacement) {
+    return LoadEliminationReplacement{Kind::kInt32TruncationElimination,
+                                      replacement};
+  }
+
+  bool IsNone() const { return kind_ == Kind::kNone; }
+  bool IsLoadElimination() const { return kind_ == Kind::kLoadElimination; }
+  bool IsTaggedLoadToInt32Load() const {
+    return kind_ == Kind::kTaggedLoadToInt32Load;
+  }
+  bool IsTaggedBitcastElimination() const {
+    return kind_ == Kind::kTaggedBitcastElimination;
+  }
+  bool IsInt32TruncationElimination() const {
+    return kind_ == Kind::kInt32TruncationElimination;
+  }
+  OpIndex replacement() const { return replacement_; }
+
+ private:
+  LoadEliminationReplacement(Kind kind, OpIndex replacement)
+      : kind_(kind), replacement_(replacement) {}
+
+  Kind kind_;
+  OpIndex replacement_;
+};
+
+bool IsInt32TruncatedLoadPattern(const Graph& graph, OpIndex change_idx,
+                                 const ChangeOp& change,
+                                 OpIndex* bitcast_idx = nullptr,
+                                 OpIndex* load_idx = nullptr);
+
 class MemoryContentTable
     : public ChangeTrackingSnapshotTable<MemoryContentTable, OpIndex, KeyData> {
  public:
+  using Replacement = LoadEliminationReplacement;
   explicit MemoryContentTable(
       Zone* zone, SparseOpIndexSnapshotTable<bool>& non_aliasing_objects,
       SparseOpIndexSnapshotTable<MapMaskAndOr>& object_maps,
-      FixedOpIndexSidetable<OpIndex>& replacements)
+      FixedOpIndexSidetable<Replacement>& replacements)
       : ChangeTrackingSnapshotTable(zone),
         non_aliasing_objects_(non_aliasing_objects),
         object_maps_(object_maps),
@@ -484,8 +554,8 @@ class MemoryContentTable
   }
 
   OpIndex ResolveBase(OpIndex base) {
-    while (replacements_[base] != OpIndex::Invalid()) {
-      base = replacements_[base];
+    while (replacements_[base].IsLoadElimination()) {
+      base = replacements_[base].replacement();
     }
     return base;
   }
@@ -535,7 +605,7 @@ class MemoryContentTable
 
   SparseOpIndexSnapshotTable<bool>& non_aliasing_objects_;
   SparseOpIndexSnapshotTable<MapMaskAndOr>& object_maps_;
-  FixedOpIndexSidetable<OpIndex>& replacements_;
+  FixedOpIndexSidetable<Replacement>& replacements_;
 
   // A map containing all of the keys, for fast lookup of a specific
   // MemoryAddress.
@@ -562,6 +632,8 @@ class LateLoadEliminationAnalyzer {
 
   using MemoryKey = MemoryContentTable::Key;
   using MemorySnapshot = MemoryContentTable::Snapshot;
+
+  using Replacement = LoadEliminationReplacement;
 
   enum class RawBaseAssumption {
     kNoInnerPointer,
@@ -633,10 +705,87 @@ class LateLoadEliminationAnalyzer {
         }
       }
     }
+
+    FixedOpIndexSidetable<SaturatedUint8> total_use_counts(
+        graph_.op_id_count(), phase_zone_, &graph_);
+    // Incorpoare load elimination decisions into int32-truncation data.
+    for (auto it = int32_truncated_loads_.begin();
+         it != int32_truncated_loads_.end();) {
+      OpIndex load_idx = it->first;
+      uint32_t load_idx_id = load_idx.id();
+      USE(load_idx_id);
+      auto& truncations = it->second;
+      Replacement replacement = GetReplacement(load_idx);
+      // We destinguish a few different cases.
+      if (!replacement.IsLoadElimination()) {
+        // Case 1: This load is not going to be eliminated.
+        total_use_counts[load_idx] += graph_.Get(load_idx).saturated_use_count;
+        // Check if all uses we know so far, are all truncating uses.
+        if (total_use_counts[load_idx].IsSaturated() ||
+            total_use_counts[load_idx].Get() > truncations.size()) {
+          // We do know that we cannot int32-truncate this load, so eliminate
+          // it from the candidates.
+          int32_truncated_loads_.erase(it++);
+          continue;
+        }
+        // Otherwise, keep this candidate.
+        ++it;
+        continue;
+      } else {
+        OpIndex replaced_by_idx = replacement.replacement();
+        const Operation& replaced_by = graph_.Get(replaced_by_idx);
+        if (!replaced_by.Is<LoadOp>()) {
+          // Case 2: This load is replaced by a non-load (e.g. by the value
+          // stored that the load would read). This load cannot be truncated
+          // (because we are not going to have a load anymore), so eliminate it
+          // from the candidates.
+          int32_truncated_loads_.erase(it++);
+          continue;
+        } else {
+          // Case 3: This load is replaced by another load, so the truncating
+          // and the total uses have to be merged into the replacing use.
+          auto it2 = int32_truncated_loads_.find(replaced_by_idx);
+          if (it2 == int32_truncated_loads_.end()) {
+            // Case 3a: The replacing load is not tracked, so we assume it has
+            // non-truncating uses, so we can also ignore this load.
+            int32_truncated_loads_.erase(it++);
+            continue;
+          } else {
+            // Case 3b: The replacing load might have be a candidate for int32
+            // truncation, we merge the information into that load.
+            total_use_counts[replaced_by_idx] +=
+                graph_.Get(load_idx).saturated_use_count;
+            it2->second.insert(truncations.begin(), truncations.end());
+            int32_truncated_loads_.erase(it++);
+            continue;
+          }
+        }
+      }
+    }
+
+    // We have prepared everything and now extract the necessary replacement
+    // information.
+    for (const auto& [load_idx, int32_truncations] : int32_truncated_loads_) {
+      if (int32_truncations.empty()) continue;
+      if (!total_use_counts[load_idx].IsSaturated() &&
+          total_use_counts[load_idx].Get() == int32_truncations.size()) {
+        // All uses of this load are int32-truncating loads, so we replace them.
+        DCHECK(GetReplacement(load_idx).IsNone() ||
+               GetReplacement(load_idx).IsTaggedLoadToInt32Load());
+        for (const auto [change_idx, bitcast_idx] : int32_truncations) {
+          replacements_[change_idx] =
+              Replacement::Int32TruncationElimination(load_idx);
+          replacements_[bitcast_idx] = Replacement::TaggedBitcastElimination();
+          replacements_[load_idx] = Replacement::TaggedLoadToInt32Load();
+        }
+      }
+    }
   }
 
-  OpIndex Replacement(OpIndex index) {
-    DCHECK(graph_.Get(index).Is<LoadOp>());
+  Replacement GetReplacement(OpIndex index) {
+    //    DCHECK(graph_.Get(index).Is<LoadOp>() ||
+    //    graph_.Get(index).Is<ChangeOp>() ||
+    //           graph_.Get(index).Is<TaggedBitcastOp>());
     return replacements_[index];
   }
 
@@ -648,6 +797,7 @@ class LateLoadEliminationAnalyzer {
   void ProcessCall(OpIndex op_idx, const CallOp& op);
   void ProcessPhi(OpIndex op_idx, const PhiOp& op);
   void ProcessAssumeMap(OpIndex op_idx, const AssumeMapOp& op);
+  void ProcessChange(OpIndex op_idx, const ChangeOp& change);
 
   // BeginBlock initializes the various SnapshotTables for {block}, and returns
   // true if {block} is a loop that should be revisited.
@@ -677,7 +827,10 @@ class LateLoadEliminationAnalyzer {
   bool is_wasm_ = PipelineData::Get().is_wasm();
 #endif
 
-  FixedOpIndexSidetable<OpIndex> replacements_;
+  FixedOpIndexSidetable<Replacement> replacements_;
+  // We map: Load-index -> Change-index -> Bitcast-index
+  std::map<OpIndex, base::SmallMap<std::map<OpIndex, OpIndex>, 4>>
+      int32_truncated_loads_;
 
   // TODO(dmercadier): {non_aliasing_objects_} tends to be weak for
   // backing-stores, because they are often stored into an object right after
@@ -710,6 +863,7 @@ template <class Next>
 class LateLoadEliminationReducer : public Next {
  public:
   TURBOSHAFT_REDUCER_BOILERPLATE()
+  using Replacement = LoadEliminationReplacement;
 
   void Analyze() {
     if (is_wasm_ || v8_flags.turboshaft_load_elimination) {
@@ -721,18 +875,60 @@ class LateLoadEliminationReducer : public Next {
 
   OpIndex REDUCE_INPUT_GRAPH(Load)(OpIndex ig_index, const LoadOp& load) {
     if (is_wasm_ || v8_flags.turboshaft_load_elimination) {
-      OpIndex ig_replacement_index = analyzer_.Replacement(ig_index);
-      if (ig_replacement_index.valid()) {
-        OpIndex replacement = Asm().MapToNewGraph(ig_replacement_index);
-        DCHECK(Asm()
-                   .output_graph()
-                   .Get(replacement)
-                   .outputs_rep()[0]
-                   .AllowImplicitRepresentationChangeTo(load.outputs_rep()[0]));
-        return replacement;
+      Replacement replacement = analyzer_.GetReplacement(ig_index);
+      if (replacement.IsLoadElimination()) {
+        OpIndex replacement_ig_index = replacement.replacement();
+        OpIndex replacement_idx = Asm().MapToNewGraph(replacement_ig_index);
+        // The replacement might itself be a load that int32-truncated.
+        if (analyzer_.GetReplacement(replacement_ig_index)
+                .IsTaggedLoadToInt32Load()) {
+          DCHECK_EQ(Asm().output_graph().Get(replacement_idx).outputs_rep()[0],
+                    RegisterRepresentation::Word32());
+        } else {
+          DCHECK(
+              Asm()
+                  .output_graph()
+                  .Get(replacement_idx)
+                  .outputs_rep()[0]
+                  .AllowImplicitRepresentationChangeTo(load.outputs_rep()[0]));
+        }
+        return replacement_idx;
+      } else if (replacement.IsTaggedLoadToInt32Load()) {
+        auto loaded_rep = load.loaded_rep;
+        auto result_rep = load.result_rep;
+        DCHECK_EQ(result_rep, RegisterRepresentation::Tagged());
+        loaded_rep = MemoryRepresentation::Int32();
+        result_rep = RegisterRepresentation::Word32();
+        return Asm().Load(Asm().MapToNewGraph(load.base()),
+                          Asm().MapToNewGraph(load.index()), load.kind,
+                          loaded_rep, result_rep, load.offset,
+                          load.element_size_log2);
       }
     }
     return Next::ReduceInputGraphLoad(ig_index, load);
+  }
+
+  OpIndex REDUCE_INPUT_GRAPH(Change)(OpIndex ig_index, const ChangeOp& change) {
+    if (is_wasm_ || v8_flags.turboshaft_load_elimination) {
+      Replacement replacement = analyzer_.GetReplacement(ig_index);
+      if (replacement.IsInt32TruncationElimination()) {
+        DCHECK(
+            IsInt32TruncatedLoadPattern(Asm().input_graph(), ig_index, change));
+        return Asm().MapToNewGraph(replacement.replacement());
+      }
+    }
+    return Next::ReduceInputGraphChange(ig_index, change);
+  }
+
+  OpIndex REDUCE_INPUT_GRAPH(TaggedBitcast)(OpIndex ig_index,
+                                            const TaggedBitcastOp& bitcast) {
+    if (is_wasm_ || v8_flags.turboshaft_load_elimination) {
+      Replacement replacement = analyzer_.GetReplacement(ig_index);
+      if (replacement.IsTaggedBitcastElimination()) {
+        return OpIndex::Invalid();
+      }
+    }
+    return Next::ReduceInputGraphTaggedBitcast(ig_index, bitcast);
   }
 
   OpIndex REDUCE(AssumeMap)(OpIndex, ZoneRefSet<Map>) {
