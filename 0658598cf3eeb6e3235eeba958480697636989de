@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f50f67_15d1a0a7",
+        "filename": "src/base/bounds.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-24T13:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "615388ee_68d1baaf",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d8468d7_c9f7d209",
@@ -92,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d3e9e4_0036ea67",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-24T13:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84ea71e_9ab026c8",
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5ef1562_6b3a6195",
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd29360_c7338f26",
+        "filename": "src/objects/map.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-24T13:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5ef1562_6b3a6195",
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2547cbaf_567a602f",
@@ -122,6 +182,24 @@
       "writtenOn": "2024-01-24T13:07:44Z",
       "side": 1,
       "message": "... and \n```\n// clang-format on\n```\nand move the #undef after the `kVisitorIdCount`.",
+      "revId": "0658598cf3eeb6e3235eeba958480697636989de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f2b052_183ddb01",
+        "filename": "src/objects/map.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-24T13:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2547cbaf_567a602f",
       "revId": "0658598cf3eeb6e3235eeba958480697636989de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
