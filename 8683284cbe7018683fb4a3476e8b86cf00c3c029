@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "146dd192_fe70594b",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3384,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-24T14:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09281cc6_6df17c0c",
+      "range": {
+        "startLine": 3384,
+        "startChar": 6,
+        "endLine": 3384,
+        "endChar": 26
+      },
+      "revId": "8683284cbe7018683fb4a3476e8b86cf00c3c029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96787203_f55e4422",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "357b30e0_2f178bbf",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 5742,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-24T14:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96787203_f55e4422",
+      "revId": "8683284cbe7018683fb4a3476e8b86cf00c3c029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "453d2a02_7539ec33",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-01-24T09:44:12Z",
       "side": 1,
       "message": "Maybe omit this since `type` is always ExternalFloat64Array? Also, a comment in the constructor saying \"don\u0027t forget to update options() is type can ever be something else\" could be useful.",
+      "range": {
+        "startLine": 6314,
+        "startChar": 2,
+        "endLine": 6316,
+        "endChar": 3
+      },
+      "revId": "8683284cbe7018683fb4a3476e8b86cf00c3c029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94117388_de8e1c3c",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6316,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-24T14:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "453d2a02_7539ec33",
       "range": {
         "startLine": 6314,
         "startChar": 2,
