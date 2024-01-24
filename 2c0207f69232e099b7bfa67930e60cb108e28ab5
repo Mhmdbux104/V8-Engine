@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec7328b_74ab1dda",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4477,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T10:36:39Z",
+      "side": 1,
+      "message": "I think this should be `IsHoleyElementsKind(elements_kind) \u0026\u0026 elements_kind !\u003d HOLEY_SMI_ELEMENTS`, otherwise you\u0027ll include packed kinds here.",
+      "range": {
+        "startLine": 4477,
+        "startChar": 42,
+        "endLine": 4477,
+        "endChar": 77
+      },
+      "revId": "2c0207f69232e099b7bfa67930e60cb108e28ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b07330_078a47a2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4481,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T10:36:39Z",
+      "side": 1,
+      "message": "were we emitting this for packed loads btw?",
+      "range": {
+        "startLine": 4481,
+        "startChar": 26,
+        "endLine": 4481,
+        "endChar": 38
+      },
+      "revId": "2c0207f69232e099b7bfa67930e60cb108e28ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6a2120_ceeb2674",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T10:36:39Z",
+      "side": 1,
+      "message": "optional: you could use the \"generalise\" method (i.e. or-ing load modes direct), and keep running track of a load mode rather than two booleans.",
+      "range": {
+        "startLine": 1217,
+        "startChar": 0,
+        "endLine": 1218,
+        "endChar": 47
+      },
+      "revId": "2c0207f69232e099b7bfa67930e60cb108e28ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
