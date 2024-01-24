@@ -5,6 +5,8 @@
 #ifndef INCLUDE_V8_SNAPSHOT_H_
 #define INCLUDE_V8_SNAPSHOT_H_
 
+#include <functional>
+
 #include "v8-internal.h"      // NOLINT(build/include_directory)
 #include "v8-isolate.h"       // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
@@ -13,6 +15,10 @@
 namespace v8 {
 
 class Object;
+
+namespace internal {
+class SnapshotCreatorImpl;
+}  // namespace internal
 
 class V8_EXPORT StartupData {
  public:
@@ -82,6 +88,7 @@ class V8_EXPORT SnapshotCreator {
  public:
   enum class FunctionCodeHandling { kClear, kKeep };
 
+  using IsolateAllocatedCallback = std::function<void(v8::Isolate*)>;
   /**
    * Initialize and enter an isolate, and set it up for serialization.
    * The isolate is either created from scratch or from an existing snapshot.
@@ -119,8 +126,13 @@ class V8_EXPORT SnapshotCreator {
    *                 null-terminated array of external references.
    *               - `params.existing_blob` is an optional snapshot blob from
    *                 which can be used to initialize the new blob.
+   * \param isolate_allocated_callback A callback which is called after
+   *        v8::Isolate is allocated, but before v8::Isolate::Initialize is
+   *        called.
    */
-  explicit SnapshotCreator(const v8::Isolate::CreateParams& params);
+  explicit SnapshotCreator(
+      const v8::Isolate::CreateParams& params,
+      IsolateAllocatedCallback isolate_allocated_callback = nullptr);
 
   /**
    * Initializes an Isolate for serialization and enters it. The creator does
@@ -206,7 +218,8 @@ class V8_EXPORT SnapshotCreator {
   size_t AddData(Local<Context> context, internal::Address object);
   size_t AddData(internal::Address object);
 
-  void* data_;
+  internal::SnapshotCreatorImpl* impl_;
+  friend class internal::SnapshotCreatorImpl;
 };
 
 template <class T>

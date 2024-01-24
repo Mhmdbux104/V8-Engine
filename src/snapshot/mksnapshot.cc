@@ -154,14 +154,14 @@ char* GetExtraCode(char* filename, const char* description) {
   return chars;
 }
 
-v8::StartupData CreateSnapshotDataBlob(i::Isolate* isolate,
+v8::StartupData CreateSnapshotDataBlob(v8::SnapshotCreator& snapshot_creator,
                                        const char* embedded_source) {
   v8::base::ElapsedTimer timer;
   timer.Start();
 
   v8::StartupData result = i::CreateSnapshotDataBlobInternal(
       v8::SnapshotCreator::FunctionCodeHandling::kClear, embedded_source,
-      isolate);
+      snapshot_creator);
 
   if (i::v8_flags.profile_deserialization) {
     i::PrintF("[Creating snapshot took %0.3f ms]\n",
@@ -265,26 +265,31 @@ int main(int argc, char** argv) {
 
     v8::StartupData blob;
     {
-      v8::Isolate* isolate = v8::Isolate::Allocate();
-
-      MaybeSetCounterFunction(isolate);
-
-      // Set code range such that relative jumps for builtins to
-      // builtin calls in the snapshot are possible.
-      i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+      std::unique_ptr<v8::ArrayBuffer::Allocator> array_buffer_allocator(
+          v8::ArrayBuffer::Allocator::NewDefaultAllocator());
+      v8::Isolate::CreateParams create_params;
+      create_params.array_buffer_allocator = array_buffer_allocator.get();
       size_t code_range_size_mb =
           i::kMaximalCodeRangeSize == 0
               ? i::kMaxPCRelativeCodeRangeInMB
               : std::min(i::kMaximalCodeRangeSize / i::MB,
                          i::kMaxPCRelativeCodeRangeInMB);
-      v8::ResourceConstraints constraints;
-      constraints.set_code_range_size_in_bytes(code_range_size_mb * i::MB);
-      i_isolate->heap()->ConfigureHeap(constraints, nullptr);
-      // The isolate contains data from builtin compilation that needs
-      // to be written out if builtins are embedded.
-      i_isolate->RegisterEmbeddedFileWriter(&embedded_writer);
+      create_params.constraints.set_code_range_size_in_bytes(
+          code_range_size_mb * i::MB);
 
-      blob = CreateSnapshotDataBlob(i_isolate, embed_script.get());
+      v8::SnapshotCreator creator(
+          create_params, [&embedded_writer](v8::Isolate* isolate) {
+            // Set code range such that relative jumps for builtins to
+            // builtin calls in the snapshot are possible.
+            i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+            // The isolate contains data from builtin compilation that needs
+            // to be written out if builtins are embedded.
+            i_isolate->RegisterEmbeddedFileWriter(&embedded_writer);
+
+            MaybeSetCounterFunction(isolate);
+          });
+
+      blob = CreateSnapshotDataBlob(creator, embed_script.get());
 
       WriteEmbeddedFile(&embedded_writer);
 
@@ -293,7 +298,6 @@ int main(int argc, char** argv) {
         i::StaticRootsTableGen::write(i_isolate, i::v8_flags.static_roots_src);
       }
 #endif
-      isolate->Dispose();
     }
 
     if (warmup_script) {
