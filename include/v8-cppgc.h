@@ -178,6 +178,16 @@ class V8_EXPORT CppHeap {
       cppgc::EmbedderStackState stack_state);
 
   /**
+   * Performs a stop-the-world garbage collection and generates a heap snapshot
+   * for testing purposes.
+   *
+   * \param stack_state The stack state to assume for the garbage collection.
+   * \param filename The file to which the heap snapshot is written.
+   */
+  void CollectGarbageAndTakeSnapshotToFileForTesting(
+      cppgc::EmbedderStackState stack_state, std::string filename);
+
+  /**
    * \returns the wrapper descriptor of this CppHeap.
    */
   v8::WrapperDescriptor wrapper_descriptor() const;
