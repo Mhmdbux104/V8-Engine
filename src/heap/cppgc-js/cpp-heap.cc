@@ -147,6 +147,12 @@ void CppHeap::CollectGarbageInYoungGenerationForTesting(
       internal::CppHeap::CollectionType::kMinor, stack_state);
 }
 
+void CppHeap::CollectGarbageAndTakeSnapshotToFileForTesting(
+    cppgc::EmbedderStackState stack_state, std::string filename) {
+  return internal::CppHeap::From(this)
+      ->CollectGarbageAndTakeSnapshotToFileForTesting(stack_state, filename);
+}
+
 v8::WrapperDescriptor CppHeap::wrapper_descriptor() const {
   return internal::CppHeap::From(this)->wrapper_descriptor();
 }
@@ -1022,6 +1028,20 @@ void CppHeap::CollectGarbageForTesting(CollectionType collection_type,
     FinishMarkingAndStartSweeping();
     FinishAtomicSweepingIfRunning();
   });
+}
+
+void CppHeap::CollectGarbageAndTakeSnapshotToFileForTesting(
+    StackState stack_state, std::string filename) {
+  CHECK_NOT_NULL(isolate());
+  HeapProfiler* heap_profiler = isolate()->heap_profiler();
+  // Since this API is intended for V8 devs, we do not treat globals as
+  // roots here on purpose.
+  v8::HeapProfiler::HeapSnapshotOptions options;
+  options.stack_state = stack_state;
+  options.numerics_mode = v8::HeapProfiler::NumericsMode::kExposeNumericValues;
+  options.snapshot_mode = v8::HeapProfiler::HeapSnapshotMode::kExposeInternals;
+  // Taking a snapshot will also perform a full GC.
+  heap_profiler->TakeSnapshotToFile(options, filename);
 }
 
 void CppHeap::EnableDetachedGarbageCollectionsForTesting() {

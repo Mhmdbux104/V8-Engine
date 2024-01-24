@@ -189,6 +189,7 @@ class V8_EXPORT_PRIVATE CppHeap final
   // Testing-only APIs.
   void EnableDetachedGarbageCollectionsForTesting();
   void CollectGarbageForTesting(CollectionType, StackState);
+  void CollectGarbageAndTakeSnapshotToFileForTesting(StackState, std::string);
   void UpdateGCCapabilitiesFromFlagsForTesting();
 
  private:
