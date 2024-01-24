@@ -22,7 +22,7 @@ AllocationSpace GetSpaceFromObject(Tagged<Object> object) {
   DCHECK(IsHeapObject(object));
   BasicMemoryChunk* chunk =
       BasicMemoryChunk::FromHeapObject(HeapObject::cast(object));
-  if (chunk->InReadOnlySpace()) return RO_SPACE;
+  if (chunk->GetHeader()->InReadOnlySpace()) return RO_SPACE;
   return chunk->owner()->identity();
 }
 }  // namespace

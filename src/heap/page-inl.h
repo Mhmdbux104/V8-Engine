@@ -21,19 +21,19 @@ void Page::ForAllFreeListCategories(Callback callback) {
 }
 
 void Page::MarkEvacuationCandidate() {
-  DCHECK(!IsFlagSet(NEVER_EVACUATE));
+  DCHECK(!GetHeader()->IsFlagSet(MemoryChunkHeader::NEVER_EVACUATE));
   DCHECK_NULL(slot_set<OLD_TO_OLD>());
   DCHECK_NULL(typed_slot_set<OLD_TO_OLD>());
-  SetFlag(EVACUATION_CANDIDATE);
+  GetHeader()->SetFlag(MemoryChunkHeader::EVACUATION_CANDIDATE);
   reinterpret_cast<PagedSpace*>(owner())->free_list()->EvictFreeListItems(this);
 }
 
 void Page::ClearEvacuationCandidate() {
-  if (!IsFlagSet(COMPACTION_WAS_ABORTED)) {
+  if (!GetHeader()->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED)) {
     DCHECK_NULL(slot_set<OLD_TO_OLD>());
     DCHECK_NULL(typed_slot_set<OLD_TO_OLD>());
   }
-  ClearFlag(EVACUATION_CANDIDATE);
+  GetHeader()->ClearFlag(MemoryChunkHeader::EVACUATION_CANDIDATE);
   InitializeFreeListCategories();
 }
 
