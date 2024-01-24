@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c80b9c9_13fe029d",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-24T17:53:43Z",
+      "side": 1,
+      "message": "Good point, we probably won\u0027t. Technicaly we could, e.g., `JSON.parse(\u0027[{\"a\":1,\"b\":2,\"c\":3},{\"a\":2, \"b\":2, \"b\":2}]\u0027)` but it seems very unlikely :)",
+      "revId": "11d6d4fc8f4edc857b3ae4d7503ae6d2eb744e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b56639b_d654049b",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-24T17:53:43Z",
+      "side": 1,
+      "message": "sentence unfinished on purpose?",
+      "revId": "11d6d4fc8f4edc857b3ae4d7503ae6d2eb744e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
