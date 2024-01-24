@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a52e46_f8a54121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-24T20:06:23Z",
+      "side": 1,
+      "message": "AFAICT this is just an incorrect `CHECK` since both Proxies and shared objects can\u0027t be tracked as prototypes.",
+      "revId": "b59c5ce6f6fd510fba5bed4f0b6df044c01a6d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
