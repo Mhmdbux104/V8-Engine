@@ -365,9 +365,10 @@ void HeapVerification::VerifySpace(BaseSpace* space) {
 
 void HeapVerification::VerifyPage(const BasicMemoryChunk* chunk) {
   CHECK(!current_chunk_.has_value());
-  CHECK(!chunk->IsFlagSet(MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION));
-  CHECK(!chunk->IsFlagSet(MemoryChunkHeader::FROM_PAGE));
-  if (V8_SHARED_RO_HEAP_BOOL && chunk->InReadOnlySpace()) {
+  CHECK(!chunk->GetHeader()->IsFlagSet(
+      MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION));
+  CHECK(!chunk->GetHeader()->IsFlagSet(MemoryChunkHeader::FROM_PAGE));
+  if (V8_SHARED_RO_HEAP_BOOL && chunk->GetHeader()->InReadOnlySpace()) {
     CHECK_NULL(chunk->owner());
   } else {
     CHECK_EQ(chunk->heap(), heap());
