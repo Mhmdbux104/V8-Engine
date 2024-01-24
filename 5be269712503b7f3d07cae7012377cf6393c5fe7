@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "604ec3d4_e0a8a505",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T15:27:58Z",
+      "side": 1,
+      "message": "Done, though I expect to expand this as I add initialisation logic here too.",
+      "parentUuid": "c1aa7217_cff76da1",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91b9097d_1639ee0a",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-01-24T13:28:10Z",
       "side": 1,
       "message": "What about `kind`?",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a22fdf_95e5c1a3",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T15:27:58Z",
+      "side": 1,
+      "message": "lol right. Copying and pasting too hard.",
+      "parentUuid": "91b9097d_1639ee0a",
       "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c20599f_d3dac178",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T15:27:58Z",
+      "side": 1,
+      "message": "yeah that\u0027s true, in which case we could actually try to stay on the fast path. Updated.",
+      "parentUuid": "be00bdf5_a3e32724",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee43d74f_3cdcc34f",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-01-24T13:28:10Z",
       "side": 1,
       "message": "to the...",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006987f7_0636e38a",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T15:27:58Z",
+      "side": 1,
+      "message": "to the.",
+      "parentUuid": "ee43d74f_3cdcc34f",
       "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0bc37f_e151c0e6",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T15:27:58Z",
+      "side": 1,
+      "message": "Nice, that\u0027s much clearer.",
+      "parentUuid": "dbcab669_a0c20145",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ba10f40_ac949f03",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "310dfeed_c241358c",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T15:27:58Z",
+      "side": 1,
+      "message": "Nice idea to document this as an explicit decision -- maybe in the future we could e.g. split the difference by keeping track of \"on the fast path, but needs migration\" and only migrating the final map if we stayed on the fast path all the way through. Future work though.",
+      "parentUuid": "4ba10f40_ac949f03",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27077ee8_6aa1fcd9",
@@ -133,6 +241,24 @@
       "writtenOn": "2024-01-24T13:28:10Z",
       "side": 1,
       "message": "Is there a good reason why this class is split into `allocation` and `allocator`? It took me a minute to realize that `allocation` and `allocator` were different things after wondering why we had 2 of these :) Might make it easier to see if they are allocated right after each other; or even folded into 1 if possible.",
+      "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586575b9_c906d3e3",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-24T15:27:58Z",
+      "side": 1,
+      "message": "There is, it\u0027s that we need to have the allocator inside the no_gc scope, but the allocation outside of it. An alternative design would be to make the no_gc scope part of the allocator, and do the interleaving inside the allocator constructor. WDYT?",
+      "parentUuid": "27077ee8_6aa1fcd9",
       "revId": "5be269712503b7f3d07cae7012377cf6393c5fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
