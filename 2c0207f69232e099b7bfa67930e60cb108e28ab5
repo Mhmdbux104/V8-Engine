@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb08dd68_8b08ed34",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4477,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-24T11:05:56Z",
+      "side": 1,
+      "message": "Ooops... I missed the IsHoleyElementsKind if. Done!",
+      "parentUuid": "eec7328b_74ab1dda",
+      "range": {
+        "startLine": 4477,
+        "startChar": 42,
+        "endLine": 4477,
+        "endChar": 77
+      },
+      "revId": "2c0207f69232e099b7bfa67930e60cb108e28ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55b07330_078a47a2",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "556546e7_f358596c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4481,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-24T11:05:56Z",
+      "side": 1,
+      "message": "Nope, the holey check elements kind was missing in my CL!",
+      "parentUuid": "55b07330_078a47a2",
+      "range": {
+        "startLine": 4481,
+        "startChar": 26,
+        "endLine": 4481,
+        "endChar": 38
+      },
+      "revId": "2c0207f69232e099b7bfa67930e60cb108e28ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b6a2120_ceeb2674",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-24T10:36:39Z",
       "side": 1,
       "message": "optional: you could use the \"generalise\" method (i.e. or-ing load modes direct), and keep running track of a load mode rather than two booleans.",
+      "range": {
+        "startLine": 1217,
+        "startChar": 0,
+        "endLine": 1218,
+        "endChar": 47
+      },
+      "revId": "2c0207f69232e099b7bfa67930e60cb108e28ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae9097b_9da93aa9",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-24T11:05:56Z",
+      "side": 1,
+      "message": "Nice idea, I will need to move the Generalize to globals! But I like it.",
+      "parentUuid": "6b6a2120_ceeb2674",
       "range": {
         "startLine": 1217,
         "startChar": 0,
