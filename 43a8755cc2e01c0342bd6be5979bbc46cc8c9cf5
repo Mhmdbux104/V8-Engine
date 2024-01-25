@@ -16,6 +16,40 @@
       "message": "Nico is the right reviewer here. No need for me :)",
       "revId": "43a8755cc2e01c0342bd6be5979bbc46cc8c9cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ee0912_cbe6bfe5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8586,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-25T10:03:50Z",
+      "side": 1,
+      "message": "Nico, please suggest a better name if necessary.\nAlso, would a comment help here or is it obvious?\n(Explaining that with direct locals we\u0027re passing this directly, otherwise we have to store it on the stack.)",
+      "revId": "43a8755cc2e01c0342bd6be5979bbc46cc8c9cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b485a08_a592ed0a",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-25T10:03:50Z",
+      "side": 1,
+      "message": "This is identical to the method in `effect-control-linearizer`.\nIf there\u0027s a nice way to merge them, let\u0027s do it.",
+      "revId": "43a8755cc2e01c0342bd6be5979bbc46cc8c9cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
