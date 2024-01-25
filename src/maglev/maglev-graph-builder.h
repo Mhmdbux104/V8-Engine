@@ -468,6 +468,12 @@ class MaglevGraphBuilder {
     void set(Variable& var, ValueNode* value);
     ValueNode* get(const Variable& var) const;
 
+    template <typename ControlNodeT, typename FTrue, typename FFalse,
+              typename... Args>
+    static ValueNode* Conditional(
+        MaglevGraphBuilder* builder, FTrue if_true, FFalse if_false,
+        std::initializer_list<ValueNode*> control_inputs, Args&&... args);
+
    private:
     class BorrowParentKnownNodeAspects;
     void TakeKnownNodeAspectsFromParent();
