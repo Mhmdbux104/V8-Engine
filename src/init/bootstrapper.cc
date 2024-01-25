@@ -6562,7 +6562,11 @@ bool Genesis::ConfigureGlobalObject(
     // Configure the global proxy object.
     Handle<ObjectTemplateInfo> global_proxy_data =
         v8::Utils::OpenHandle(*global_proxy_template);
-    if (!ConfigureApiObject(global_proxy, global_proxy_data)) return false;
+    if (!ConfigureApiObject(global_proxy, global_proxy_data)) {
+      std::cerr << "[Error] V8: Failed to configure global_proxy_data"
+                << std::endl;
+      return false;
+    }
 
     // Configure the global object.
     Handle<FunctionTemplateInfo> proxy_constructor(
@@ -6572,7 +6576,11 @@ bool Genesis::ConfigureGlobalObject(
       Handle<ObjectTemplateInfo> global_object_data(
           ObjectTemplateInfo::cast(proxy_constructor->GetPrototypeTemplate()),
           isolate());
-      if (!ConfigureApiObject(global_object, global_object_data)) return false;
+      if (!ConfigureApiObject(global_object, global_object_data)) {
+        std::cerr << "[Error] V8: Failed to configure global_object_data"
+                  << std::endl;
+        return false;
+      }
     }
   }
 
@@ -6595,6 +6603,14 @@ bool Genesis::ConfigureApiObject(Handle<JSObject> object,
   Handle<JSObject> instantiated_template;
   if (!maybe_obj.ToHandle(&instantiated_template)) {
     DCHECK(isolate()->has_exception());
+
+    Handle<String> message =
+        ErrorUtils::ToString(isolate_, handle(isolate_->exception(), isolate_))
+            .ToHandleChecked();
+    std::string message_str(message->ToCString().get());
+    std::cerr << "[Error] V8: Exception in Genesis::ConfigureApiObject: "
+              << message_str << std::endl;
+
     isolate()->clear_exception();
     return false;
   }
