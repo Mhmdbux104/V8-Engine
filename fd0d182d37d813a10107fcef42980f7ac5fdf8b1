@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda39435_9dc0f5ac",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 54
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-25T13:51:28Z",
+      "side": 1,
+      "message": "Good! Done",
+      "parentUuid": "f5e6a8d8_afa445b7",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 815,
+        "endChar": 26
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f3e32fd_74b25e2e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb00bc1_e1dd71e5",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-25T13:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f3e32fd_74b25e2e",
+      "range": {
+        "startLine": 3570,
+        "startChar": 13,
+        "endLine": 3573,
+        "endChar": 47
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8554d33d_33309fb1",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-24T10:09:12Z",
       "side": 1,
       "message": "This has gotten quite complex, let\u0027s move this to a separate helper and clean up all users:\n\n```\nif (Accessor:IsValueInRange(search_value)) {\n  return Just(false);\n}\n```\n\nAnd the implementation\n\n```\n  static bool IsValueInRange(double value) {\n    if (!base::IsValueInRangeForNumericType\u003cElementType\u003e(\n                   search_value)) {\n      // Return false if value can\u0027t be represented in this space.\n      return false;\n    }\n    ElementType typed_search_value;\n    if (IsFloat16TypedArrayElementsKind(Kind)) {\n      typed_search_value \u003d\n          fp16_ieee_from_fp32_value(static_cast\u003cfloat\u003e(search_value));\n      return (static_cast\u003cdouble\u003e(fp16_ieee_to_fp32_value(typed_search_value)) \u003d\u003d\n          search_value);\n    }\n   typed_search_value \u003d static_cast\u003cElementType\u003e(search_value);\n    return static_cast\u003cdouble\u003e(typed_search_value) \u003d\u003d search_value;\n  }\n```",
+      "range": {
+        "startLine": 3590,
+        "startChar": 5,
+        "endLine": 3607,
+        "endChar": 7
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b350532_3d4ed342",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-25T13:51:28Z",
+      "side": 1,
+      "message": "Humm.. It seems this has two responsibilities.\n\n1. check early return case\n2. convert to typed_search_value\n\nBut if we are making that helper that return bool type value will remove the second thing.\n\nMaybe we can use absl::optinal that returns the typed-search value if non-early return case.\n\nHow about that way?\n\nOr we can maybe choose to keep this one..",
+      "parentUuid": "8554d33d_33309fb1",
       "range": {
         "startLine": 3590,
         "startChar": 5,
@@ -106,6 +178,30 @@
       "writtenOn": "2024-01-24T10:09:12Z",
       "side": 1,
       "message": "Some additional cleanup: could you copy the corresponding code snippet from `IndexOfValueImpl` for consistency.",
+      "range": {
+        "startLine": 3710,
+        "startChar": 0,
+        "endLine": 3717,
+        "endChar": 9
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f27454f_1de6fca9",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 3717,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-25T13:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d1141a_e4d84184",
       "range": {
         "startLine": 3710,
         "startChar": 0,
@@ -164,6 +260,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66eccef7_f3cc74cc",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 3899,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-25T13:51:28Z",
+      "side": 1,
+      "message": "It will break computation such as constructing a float32 array from float16.\n\nBecause this function handles two types of templates: SourcType and DestinationType.\n\nTo represent correctly, We should keep this SourcType template specialized function for copying from float16.\n\n\n\n---\nI\u0027ve fixed the wrong conversion to uint_16t and added tc for that",
+      "parentUuid": "c27ab24a_b4846b40",
+      "range": {
+        "startLine": 3867,
+        "startChar": 2,
+        "endLine": 3899,
+        "endChar": 3
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b481ad48_7706107b",
         "filename": "src/objects/elements.cc",
         "patchSetId": 54
@@ -187,6 +307,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "943643b6_d101609f",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 4055,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-25T13:51:28Z",
+      "side": 1,
+      "message": "Replied above.",
+      "parentUuid": "b481ad48_7706107b",
+      "range": {
+        "startLine": 4055,
+        "startChar": 19,
+        "endLine": 4055,
+        "endChar": 44
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f60704d_6cad5312",
         "filename": "src/objects/elements.cc",
         "patchSetId": 54
@@ -198,6 +342,30 @@
       "writtenOn": "2024-01-24T10:09:12Z",
       "side": 1,
       "message": "Why the change to NewHeapNumber (here and above)?\nNewNumber can return a Smi which could potentially be benficial 😊",
+      "range": {
+        "startLine": 4291,
+        "startChar": 29,
+        "endLine": 4291,
+        "endChar": 42
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04e3ae6_162ae4f5",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 4291,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-01-25T13:51:28Z",
+      "side": 1,
+      "message": "Oh wow. for FLOAT32_ELEMENTS was a mistake.\nBut for FLOAT16_ELEMENTS, I thought we must store it as non-smi because it is float16 represented as uint16_t... \nI assumed that would lead to always smi marking that would work unexpectedly.\n\nThanks for the point :0",
+      "parentUuid": "1f60704d_6cad5312",
       "range": {
         "startLine": 4291,
         "startChar": 29,
