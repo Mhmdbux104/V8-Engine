@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8fe1b870_aeeddeb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-25T15:23:24Z",
+      "side": 1,
+      "message": "Thanks, landing.",
+      "revId": "43d6dff892ed9264f6ef01d27f47f8047864a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c9fccfd8_5d879dc8",
         "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
         "patchSetId": 1
@@ -72,6 +89,30 @@
       "side": 1,
       "message": "As far as I see, calling GetEffectiveAddressMemoryOperand might generate MR1I, MR2I, MR4I or MR8I addressing modes. Is that fine for XCHG? (there is a comment above that says that XCHG has fewer mode than MOV, but I\u0027m not sure what modes are and are not available..)",
       "parentUuid": "c9fccfd8_5d879dc8",
+      "range": {
+        "startLine": 1256,
+        "startChar": 24,
+        "endLine": 1256,
+        "endChar": 58
+      },
+      "revId": "43d6dff892ed9264f6ef01d27f47f8047864a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39258431_7a3e26ba",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-25T15:23:24Z",
+      "side": 1,
+      "message": "It seems to be fine (checked against the Intel Instruction Reference manual, and our assembler implementation: they both use generic memory operands). One difference is that we can `mov(operand, register)` but cannot `xchg(operand, register)` (even though the Intel manual suggests that that should be possible as well, so we probably just haven\u0027t implemented it), but that doesn\u0027t bother us here because we\u0027re only interested in `xchg(register, operand)`.",
+      "parentUuid": "1d5d9279_fb86d1b7",
       "range": {
         "startLine": 1256,
         "startChar": 24,
