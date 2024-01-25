@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d528d36_d0133c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-25T23:31:19Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f1f29b380cbad15380ffc567bfaa612e2dce143f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d3efe0_85f0f5ab",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-25T23:31:19Z",
+      "side": 1,
+      "message": "Since we already removed the public API, I wonder if we can directly remove this typedef without going through a deprecation period.",
+      "revId": "f1f29b380cbad15380ffc567bfaa612e2dce143f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
