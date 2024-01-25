@@ -33,6 +33,46 @@
       "message": "lgtm",
       "revId": "764463d8256543dfa90a919eac71b7c09e6f1ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9288f23_e6b8e609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-25T00:51:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "764463d8256543dfa90a919eac71b7c09e6f1ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb09bd26_f237ac68",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5757,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-25T00:51:05Z",
+      "side": 1,
+      "message": "Can we either enable this check or remove this comment (most likely remove the comment)?",
+      "range": {
+        "startLine": 5756,
+        "startChar": 2,
+        "endLine": 5757,
+        "endChar": 64
+      },
+      "revId": "764463d8256543dfa90a919eac71b7c09e6f1ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
