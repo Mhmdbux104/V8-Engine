@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e0ca95_92fa35f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1251176
+      },
+      "writtenOn": "2024-01-25T08:30:44Z",
+      "side": 1,
+      "message": "This caused https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1521680",
+      "revId": "325c326548e435245644d3cb470415eccb5e6557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
