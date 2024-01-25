@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "40fa84e9446a44dc867fc60197b4e21a53c53300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11df433_c9b10af3",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-25T08:49:48Z",
+      "side": 1,
+      "message": "Why do we need an API here at all?\n\n`v8::HeapProfiler` and its options are all public V8 APIs. You can take this snippet and just move it to `ThreadState`.",
+      "range": {
+        "startLine": 1035,
+        "startChar": 2,
+        "endLine": 1035,
+        "endChar": 16
+      },
+      "revId": "40fa84e9446a44dc867fc60197b4e21a53c53300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
