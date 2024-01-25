@@ -24,7 +24,7 @@ namespace internal {
 
 namespace {
 
-enum class GCType { kMinor, kMajor, kMajorWithSnapshot };
+enum class GCType { kMinor, kMajor, kMajorWithSnapshot, kMajorLastResort };
 enum class ExecutionType { kAsync, kSync };
 
 struct GCOptions {
@@ -77,6 +77,11 @@ void ParseType(v8::Isolate* isolate, MaybeLocal<v8::String> maybe_type,
                      .ToLocalChecked())) {
     *found_options_object = true;
     options->type = GCType::kMajorWithSnapshot;
+  } else if (type->StrictEquals(
+                 v8::String::NewFromUtf8(isolate, "major-last-resort")
+                     .ToLocalChecked())) {
+    *found_options_object = true;
+    options->type = GCType::kMajorLastResort;
   }
 }
 
@@ -161,6 +166,9 @@ void InvokeGC(v8::Isolate* isolate, const GCOptions gc_options) {
       heap->PreciseCollectAllGarbage(i::GCFlag::kNoFlags,
                                      i::GarbageCollectionReason::kTesting,
                                      kGCCallbackFlagForced);
+      break;
+    case GCType::kMajorLastResort:
+      heap->CollectAllAvailableGarbage(i::GarbageCollectionReason::kTesting);
       break;
     case GCType::kMajorWithSnapshot:
       heap->PreciseCollectAllGarbage(i::GCFlag::kNoFlags,

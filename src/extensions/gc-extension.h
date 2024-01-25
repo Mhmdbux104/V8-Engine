@@ -28,6 +28,7 @@ namespace internal {
 //     - 'major': Full GC.
 //     - 'minor': Young generation GC.
 //     - 'major-snapshot': Full GC with taking a heap snapshot at the same time.
+//     - 'major-last-resort': Last resort full GC.
 // - execution: 'sync' or 'async' for synchronous and asynchronous
 //   execution, respectively.
 // - filename: Filename for the snapshot in case the type was
