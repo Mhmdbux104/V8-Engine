@@ -73,6 +73,30 @@
       },
       "revId": "764463d8256543dfa90a919eac71b7c09e6f1ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b8766a_69380478",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5757,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-25T09:51:47Z",
+      "side": 1,
+      "message": "If the check is enabled, it crashes (with or without this patch, with or without direct locals):\n```\n# Fatal error in ../../test/cctest/test-debug.cc, line 5756                                                                                                                                        \n# Check failed: *v8::Utils::OpenHandle(*promise-\u003eResult()) \u003d\u003d i::ReadOnlyRoots(CcTest::i_isolate()).exception() (0x326200204259 \u003cString[3]: \"foo\"\u003e vs. 0x326200005c19 \u003cexception\u003e).                \n```\nI\u0027m removing the comment.",
+      "parentUuid": "fb09bd26_f237ac68",
+      "range": {
+        "startLine": 5756,
+        "startChar": 2,
+        "endLine": 5757,
+        "endChar": 64
+      },
+      "revId": "764463d8256543dfa90a919eac71b7c09e6f1ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
