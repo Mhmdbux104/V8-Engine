@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "534de750_78370d2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-25T14:18:16Z",
+      "side": 1,
+      "message": "WDYT? This makes our handling of sandbox-related pointer types a bit more uniform.\n\nAlso Cc Clemens in case you can use these when migrating Wasm objects into trusted space.",
+      "revId": "93589b00380bb009bfd2aeebb5e54ee01bb24bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
