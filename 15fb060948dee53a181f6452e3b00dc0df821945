@@ -16,6 +16,29 @@
       "message": "lgtm",
       "revId": "15fb060948dee53a181f6452e3b00dc0df821945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3b2a116_95569a9c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5393,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-25T15:44:06Z",
+      "side": 1,
+      "message": "I am not sure copy ellision is guaranteed here. In case it\u0027s not `std::move(args)`.",
+      "range": {
+        "startLine": 5393,
+        "startChar": 9,
+        "endLine": 5393,
+        "endChar": 13
+      },
+      "revId": "15fb060948dee53a181f6452e3b00dc0df821945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
