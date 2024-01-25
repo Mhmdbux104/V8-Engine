@@ -190,6 +190,24 @@
       "parentUuid": "c0dafd95_55611885",
       "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73abfd20_12d64650",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-25T23:28:00Z",
+      "side": 1,
+      "message": "I think until we rip out assert clause parsing I\u0027d prefer the name to reflect reality, so something like `ParseImportWithOrAssertClause`.",
+      "parentUuid": "ff3141e7_1d6a9408",
+      "revId": "4923b4bfc6b863f8a4ca095a7e2d467bf60f6390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
