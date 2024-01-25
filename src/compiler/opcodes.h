@@ -439,11 +439,11 @@
   V(CheckClosure)                       \
   V(CheckEqualsInternalizedString)      \
   V(CheckEqualsSymbol)                  \
-  V(CheckFloat64Hole)                   \
   V(CheckHeapObject)                    \
   V(CheckIf)                            \
   V(CheckInternalizedString)            \
   V(CheckMaps)                          \
+  V(CheckNotFloat64Hole)                \
   V(CheckNotTaggedHole)                 \
   V(CheckNumber)                        \
   V(CheckReceiver)                      \

@@ -224,46 +224,6 @@ ConvertReceiverMode ConvertReceiverModeOf(Operator const* op) {
   return OpParameter<ConvertReceiverMode>(op);
 }
 
-size_t hash_value(CheckFloat64HoleMode mode) {
-  return static_cast<size_t>(mode);
-}
-
-std::ostream& operator<<(std::ostream& os, CheckFloat64HoleMode mode) {
-  switch (mode) {
-    case CheckFloat64HoleMode::kAllowReturnHole:
-      return os << "allow-return-hole";
-    case CheckFloat64HoleMode::kNeverReturnHole:
-      return os << "never-return-hole";
-  }
-  UNREACHABLE();
-}
-
-CheckFloat64HoleParameters const& CheckFloat64HoleParametersOf(
-    Operator const* op) {
-  DCHECK_EQ(IrOpcode::kCheckFloat64Hole, op->opcode());
-  return OpParameter<CheckFloat64HoleParameters>(op);
-}
-
-std::ostream& operator<<(std::ostream& os,
-                         CheckFloat64HoleParameters const& params) {
-  return os << params.mode() << ", " << params.feedback();
-}
-
-size_t hash_value(const CheckFloat64HoleParameters& params) {
-  FeedbackSource::Hash feedback_hash;
-  return base::hash_combine(params.mode(), feedback_hash(params.feedback()));
-}
-
-bool operator==(CheckFloat64HoleParameters const& lhs,
-                CheckFloat64HoleParameters const& rhs) {
-  return lhs.mode() == rhs.mode() && lhs.feedback() == rhs.feedback();
-}
-
-bool operator!=(CheckFloat64HoleParameters const& lhs,
-                CheckFloat64HoleParameters const& rhs) {
-  return !(lhs == rhs);
-}
-
 CheckForMinusZeroMode CheckMinusZeroModeOf(const Operator* op) {
   DCHECK(op->opcode() == IrOpcode::kChangeFloat64ToTagged ||
          op->opcode() == IrOpcode::kCheckedInt32Mul);
@@ -915,6 +875,7 @@ bool operator==(AssertNotNullParameters const& lhs,
   V(CheckHeapObject, 1, 1)                \
   V(CheckInternalizedString, 1, 1)        \
   V(CheckNotTaggedHole, 1, 1)             \
+  V(CheckNotFloat64Hole, 1, 1)            \
   V(CheckReceiver, 1, 1)                  \
   V(CheckReceiverOrNullOrUndefined, 1, 1) \
   V(CheckSymbol, 1, 1)                    \
@@ -1193,20 +1154,6 @@ struct SimplifiedOperatorGlobalCache final {
   ConvertReceiverOperator<ConvertReceiverMode::kNotNullOrUndefined>
       kConvertReceiverNotNullOrUndefinedOperator;
 
-  template <CheckFloat64HoleMode kMode>
-  struct CheckFloat64HoleNaNOperator final
-      : public Operator1<CheckFloat64HoleParameters> {
-    CheckFloat64HoleNaNOperator()
-        : Operator1<CheckFloat64HoleParameters>(
-              IrOpcode::kCheckFloat64Hole,
-              Operator::kFoldable | Operator::kNoThrow, "CheckFloat64Hole", 1,
-              1, 1, 1, 1, 0,
-              CheckFloat64HoleParameters(kMode, FeedbackSource())) {}
-  };
-  CheckFloat64HoleNaNOperator<CheckFloat64HoleMode::kAllowReturnHole>
-      kCheckFloat64HoleAllowReturnHoleOperator;
-  CheckFloat64HoleNaNOperator<CheckFloat64HoleMode::kNeverReturnHole>
-      kCheckFloat64HoleNeverReturnHoleOperator;
 
   struct EnsureWritableFastElementsOperator final : public Operator {
     EnsureWritableFastElementsOperator()
@@ -1809,23 +1756,6 @@ const Operator* SimplifiedOperatorBuilder::ConvertReceiver(
       return &cache_.kConvertReceiverNotNullOrUndefinedOperator;
   }
   UNREACHABLE();
-}
-
-const Operator* SimplifiedOperatorBuilder::CheckFloat64Hole(
-    CheckFloat64HoleMode mode, FeedbackSource const& feedback) {
-  if (!feedback.IsValid()) {
-    switch (mode) {
-      case CheckFloat64HoleMode::kAllowReturnHole:
-        return &cache_.kCheckFloat64HoleAllowReturnHoleOperator;
-      case CheckFloat64HoleMode::kNeverReturnHole:
-        return &cache_.kCheckFloat64HoleNeverReturnHoleOperator;
-    }
-    UNREACHABLE();
-  }
-  return zone()->New<Operator1<CheckFloat64HoleParameters>>(
-      IrOpcode::kCheckFloat64Hole, Operator::kFoldable | Operator::kNoThrow,
-      "CheckFloat64Hole", 1, 1, 1, 1, 1, 0,
-      CheckFloat64HoleParameters(mode, feedback));
 }
 
 // TODO(panq): Cache speculative bigint operators.

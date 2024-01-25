@@ -480,7 +480,7 @@ class RepresentationSelector {
                             info->restriction_type(), graph_zone());
         break;
 
-      case IrOpcode::kCheckFloat64Hole:
+      case IrOpcode::kCheckNotFloat64Hole:
         new_type = Type::Intersect(op_typer_.CheckFloat64Hole(input0_type),
                                    info->restriction_type(), graph_zone());
         break;
@@ -4281,22 +4281,8 @@ class RepresentationSelector {
                      MachineRepresentation::kTaggedPointer);
         return;
       }
-      case IrOpcode::kCheckFloat64Hole: {
+      case IrOpcode::kCheckNotFloat64Hole: {
         Type const input_type = TypeOf(node->InputAt(0));
-        CheckFloat64HoleMode mode =
-            CheckFloat64HoleParametersOf(node->op()).mode();
-        if (mode == CheckFloat64HoleMode::kAllowReturnHole) {
-          // If {mode} is allow-return-hole _and_ the {truncation}
-          // identifies NaN and undefined, we can just pass along
-          // the {truncation} and completely wipe the {node}.
-          if (truncation.IsUnused()) return VisitUnused<T>(node);
-          if (truncation.TruncatesOddballAndBigIntToNumber()) {
-            VisitUnop<T>(node, UseInfo::TruncatingFloat64(),
-                         MachineRepresentation::kFloat64);
-            if (lower<T>()) DeferReplacement(node, node->InputAt(0));
-            return;
-          }
-        }
         VisitUnop<T>(
             node, UseInfo(MachineRepresentation::kFloat64, Truncation::Any()),
             MachineRepresentation::kFloat64, Type::Number());

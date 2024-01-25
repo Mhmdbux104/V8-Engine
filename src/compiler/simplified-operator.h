@@ -336,41 +336,6 @@ std::ostream& operator<<(std::ostream&, CheckIfParameters const&);
 CheckIfParameters const& CheckIfParametersOf(Operator const*)
     V8_WARN_UNUSED_RESULT;
 
-enum class CheckFloat64HoleMode : uint8_t {
-  kNeverReturnHole,  // Never return the hole (deoptimize instead).
-  kAllowReturnHole   // Allow to return the hole (signaling NaN).
-};
-
-size_t hash_value(CheckFloat64HoleMode);
-
-std::ostream& operator<<(std::ostream&, CheckFloat64HoleMode);
-
-class CheckFloat64HoleParameters {
- public:
-  CheckFloat64HoleParameters(CheckFloat64HoleMode mode,
-                             FeedbackSource const& feedback)
-      : mode_(mode), feedback_(feedback) {}
-
-  CheckFloat64HoleMode mode() const { return mode_; }
-  FeedbackSource const& feedback() const { return feedback_; }
-
- private:
-  CheckFloat64HoleMode mode_;
-  FeedbackSource feedback_;
-};
-
-CheckFloat64HoleParameters const& CheckFloat64HoleParametersOf(Operator const*)
-    V8_WARN_UNUSED_RESULT;
-
-std::ostream& operator<<(std::ostream&, CheckFloat64HoleParameters const&);
-
-size_t hash_value(CheckFloat64HoleParameters const&);
-
-bool operator==(CheckFloat64HoleParameters const&,
-                CheckFloat64HoleParameters const&);
-bool operator!=(CheckFloat64HoleParameters const&,
-                CheckFloat64HoleParameters const&);
-
 // Parameter for CheckClosure node.
 Handle<FeedbackCell> FeedbackCellOf(const Operator* op);
 
@@ -995,13 +960,13 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* CheckClosure(const Handle<FeedbackCell>& feedback_cell);
   const Operator* CheckEqualsInternalizedString();
   const Operator* CheckEqualsSymbol();
-  const Operator* CheckFloat64Hole(CheckFloat64HoleMode, FeedbackSource const&);
   const Operator* CheckHeapObject();
   const Operator* CheckIf(DeoptimizeReason deoptimize_reason,
                           const FeedbackSource& feedback = FeedbackSource());
   const Operator* CheckInternalizedString();
   const Operator* CheckMaps(CheckMapsFlags, ZoneRefSet<Map>,
                             const FeedbackSource& = FeedbackSource());
+  const Operator* CheckNotFloat64Hole();
   const Operator* CheckNotTaggedHole();
   const Operator* CheckNumber(const FeedbackSource& feedback);
   const Operator* CheckReceiver();

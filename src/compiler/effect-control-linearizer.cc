@@ -207,7 +207,7 @@ class EffectControlLinearizer {
   Node* LowerBigIntLessThan(Node* node);
   Node* LowerBigIntLessThanOrEqual(Node* node);
   Node* LowerBigIntNegate(Node* node);
-  Node* LowerCheckFloat64Hole(Node* node, Node* frame_state);
+  Node* LowerCheckNotFloat64Hole(Node* node, Node* frame_state);
   Node* LowerCheckNotTaggedHole(Node* node, Node* frame_state);
   Node* LowerConvertTaggedHoleToUndefined(Node* node);
   void LowerCheckEqualsInternalizedString(Node* node, Node* frame_state);
@@ -1756,12 +1756,12 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       if (v8_flags.turboshaft) return false;
       result = LowerObjectIsSafeInteger(node);
       break;
-    case IrOpcode::kCheckFloat64Hole:
+    case IrOpcode::kCheckNotFloat64Hole:
       if (v8_flags.turboshaft) {
         gasm()->Checkpoint(FrameState{frame_state});
         return false;
       }
-      result = LowerCheckFloat64Hole(node, frame_state);
+      result = LowerCheckNotFloat64Hole(node, frame_state);
       break;
     case IrOpcode::kCheckNotTaggedHole:
       if (v8_flags.turboshaft) {
@@ -6042,14 +6042,9 @@ Node* EffectControlLinearizer::LowerBigIntNegate(Node* node) {
   return value;
 }
 
-Node* EffectControlLinearizer::LowerCheckFloat64Hole(Node* node,
-                                                     Node* frame_state) {
+Node* EffectControlLinearizer::LowerCheckNotFloat64Hole(Node* node,
+                                                        Node* frame_state) {
   DCHECK(!v8_flags.turboshaft);
-  // If we reach this point w/o eliminating the {node} that's marked
-  // with allow-return-hole, we cannot do anything, so just deoptimize
-  // in case of the hole NaN.
-  CheckFloat64HoleParameters const& params =
-      CheckFloat64HoleParametersOf(node->op());
   Node* value = node->InputAt(0);
 
   auto if_nan = __ MakeDeferredLabel();
@@ -6064,7 +6059,7 @@ Node* EffectControlLinearizer::LowerCheckFloat64Hole(Node* node,
     // check. See http://crbug.com/v8/8264 for details.
     Node* check = __ Word32Equal(__ Float64ExtractHighWord32(value),
                                  __ Int32Constant(kHoleNanUpper32));
-    __ DeoptimizeIf(DeoptimizeReason::kHole, params.feedback(), check,
+    __ DeoptimizeIf(DeoptimizeReason::kHole, FeedbackSource{}, check,
                     frame_state);
     __ Goto(&done);
   }

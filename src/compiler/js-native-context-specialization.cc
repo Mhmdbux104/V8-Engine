@@ -3363,10 +3363,8 @@ JSNativeContextSpecialization::BuildElementAccess(
           value = graph()->NewNode(simplified()->ChangeFloat64HoleToTagged(),
                                    value);
         } else {
-          value = effect = graph()->NewNode(
-              simplified()->CheckFloat64Hole(
-                  CheckFloat64HoleMode::kNeverReturnHole, FeedbackSource()),
-              value, effect, control);
+          value = effect = graph()->NewNode(simplified()->CheckNotFloat64Hole(),
+                                            value, effect, control);
         }
       }
     }
@@ -3427,10 +3425,8 @@ JSNativeContextSpecialization::BuildElementAccess(
           etrue = graph()->NewNode(simplified()->CheckNotTaggedHole(), element,
                                    etrue, if_true);
         } else {
-          etrue = graph()->NewNode(
-              simplified()->CheckFloat64Hole(
-                  CheckFloat64HoleMode::kNeverReturnHole, FeedbackSource()),
-              element, etrue, if_true);
+          etrue = graph()->NewNode(simplified()->CheckNotFloat64Hole(), element,
+                                   etrue, if_true);
         }
 
         vtrue = jsgraph()->TrueConstant();
