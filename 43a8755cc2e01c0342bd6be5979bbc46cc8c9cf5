@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65421722_82d22d28",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8586,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-25T15:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5af7b64_f5979e40",
+      "revId": "43a8755cc2e01c0342bd6be5979bbc46cc8c9cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b485a08_a592ed0a",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Maybe declare it in `fast-api-calls.h`, that should be included in `effect-control-linearizer.cc` already.",
       "parentUuid": "4b485a08_a592ed0a",
+      "revId": "43a8755cc2e01c0342bd6be5979bbc46cc8c9cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0231cd5b_e242ccad",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-25T15:51:28Z",
+      "side": 1,
+      "message": "Done, but it needed the graph assembler as a parameter. PTAL.",
+      "parentUuid": "cef5c499_96e2c48e",
       "revId": "43a8755cc2e01c0342bd6be5979bbc46cc8c9cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
