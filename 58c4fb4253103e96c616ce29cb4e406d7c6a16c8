@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88571fd8_3ff4e1e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-25T10:00:12Z",
+      "side": 1,
+      "message": "I\u0027ll need a new +1 please :)",
+      "revId": "58c4fb4253103e96c616ce29cb4e406d7c6a16c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
