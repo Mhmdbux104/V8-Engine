@@ -6106,8 +6106,9 @@ void BranchIfInt32Compare::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
   Register left = ToRegister(left_input());
   Register right = ToRegister(right_input());
-  __ CompareInt32AndBranch(left, right, ConditionFor(operation_), if_true(),
-                           if_false(), state.next_block());
+  __ CompareInt32AndBranch(left, right,
+                           ConditionFor(operation_, mode_ == kUnsigned),
+                           if_true(), if_false(), state.next_block());
 }
 
 void BranchIfUndefinedOrNull::SetValueLocationConstraints() {
@@ -6710,7 +6711,16 @@ void BranchIfFloat64Compare::PrintParams(
 
 void BranchIfInt32Compare::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << operation_ << ")";
+  os << "(";
+  switch (mode_) {
+    case kSigned:
+      os << "Signed";
+      break;
+    case kUnsigned:
+      os << "Unsigned";
+      break;
+  }
+  os << operation_ << ")";
 }
 
 void BranchIfTypeOf::PrintParams(std::ostream& os,

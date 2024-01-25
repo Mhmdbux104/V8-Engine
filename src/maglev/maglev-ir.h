@@ -629,7 +629,7 @@ enum class TaggedToFloat64ConversionType : uint8_t {
   kNumberOrOddball,
 };
 
-constexpr Condition ConditionFor(Operation cond);
+constexpr Condition ConditionFor(Operation cond, bool is_unsigned = false);
 constexpr Condition ConditionForNaN();
 
 bool FromConstantToBool(LocalIsolate* local_isolate, ValueNode* node);
@@ -8789,10 +8789,20 @@ class BranchIfInt32Compare
   Input& left_input() { return NodeBase::input(kLeftIndex); }
   Input& right_input() { return NodeBase::input(kRightIndex); }
 
+  enum Mode { kSigned, kUnsigned };
+
   explicit BranchIfInt32Compare(uint64_t bitfield, Operation operation,
                                 BasicBlockRef* if_true_refs,
                                 BasicBlockRef* if_false_refs)
-      : Base(bitfield, if_true_refs, if_false_refs), operation_(operation) {}
+      : BranchIfInt32Compare(bitfield, operation, kSigned, if_true_refs,
+                             if_false_refs) {}
+
+  explicit BranchIfInt32Compare(uint64_t bitfield, Operation operation,
+                                Mode mode_, BasicBlockRef* if_true_refs,
+                                BasicBlockRef* if_false_refs)
+      : Base(bitfield, if_true_refs, if_false_refs),
+        operation_(operation),
+        mode_(mode_) {}
 
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kInt32, ValueRepresentation::kInt32};
@@ -8803,6 +8813,7 @@ class BranchIfInt32Compare
 
  private:
   Operation operation_;
+  Mode mode_;
 };
 
 class BranchIfFloat64Compare
