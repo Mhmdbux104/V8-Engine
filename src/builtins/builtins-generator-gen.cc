@@ -106,6 +106,11 @@ void GeneratorBuiltinsAssembler::InnerResume(
       case JSGeneratorObject::kThrow:
         builtin_result = CallRuntime(Runtime::kThrow, context, value);
         break;
+      case JSGeneratorObject::kRethrow:
+        // Currently only async generators use this mode.
+        DCHECK(false);
+        builtin_result = CallRuntime(Runtime::kThrow, context, value);
+        break;
     }
     args->PopAndReturn(builtin_result);
   }
