@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3968469c_292c51b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-01-25T09:48:28Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "859fcbe59753d2ef7cbff48ad8d763afe3fd3b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2bff06_6a59820a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8206,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-01-25T09:48:28Z",
+      "side": 1,
+      "message": "Nit: Maybe `AdaptReceiverArgument`, is better, together with a comment what\u0027s happening here. In the wasm compiler, the meaning of `Local` is different than in the API, because it means a local variable. That\u0027s why I think the current name is misleading.",
+      "range": {
+        "startLine": 8206,
+        "startChar": 8,
+        "endLine": 8206,
+        "endChar": 26
+      },
+      "revId": "859fcbe59753d2ef7cbff48ad8d763afe3fd3b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
