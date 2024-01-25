@@ -1275,11 +1275,25 @@ void Assembler::AddrMode1(Instr instr, Register rd, Register rn,
       // it first to a scratch register and change the original instruction to
       // use it.
       // Re-use the destination register if possible.
-      Register scratch = (rd.is_valid() && rd != rn && rd != pc && rd != sp)
-                             ? rd
-                             : temps.Acquire();
+      Register scratch = rd;
+      bool need_scratch = !(rd.is_valid() && rd != rn && rd != pc && rd != sp);
+      bool spilled = false;
+      if (need_scratch) {
+        if (temps.CanAcquire()) {
+          scratch = temps.Acquire();
+        } else {
+          spilled = true;
+          scratch = rn == r5 ? r6 : r5;
+          push(scratch);
+        }
+      }
+
       mov(scratch, x, LeaveCC, cond);
       AddrMode1(instr, rd, rn, Operand(scratch));
+
+      if (spilled) {
+        pop(scratch);
+      }
     }
     return;
   }
