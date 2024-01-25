@@ -6,12 +6,11 @@
 // with Clusterfuzz.
 
 #include "test/unittests/fuzztest.h"
+#include "testing/gtest-support.h"
 
 #include <iostream>
 #include <string>
 #include <vector>
-
-namespace v8::internal {
 
 #ifdef V8_ENABLE_FUZZTEST
 
@@ -53,5 +52,30 @@ static void SingleString(std::string input) { ASSERT_NE(input, "V8"); }
 
 V8_FUZZ_TEST(SmokeTest, SingleString);
 
+class SomeStatefulTest : public testing::Test {
+ public:
+  explicit SomeStatefulTest() : state(0) {}
+
+  void SharedLogicP(int x) {
+    if (state > 100) {
+      ASSERT_LT(x, 10);
+    } else if (x > 0) {
+      state += x;
+    }
+  }
+
+ //private:
+  int state;
+};
+
+V8_FUZZ_SUITE(SomeStatefulFuzzTest, SomeStatefulTest);
+
+TEST_F(SomeStatefulTest, SharedLogic) {
+  SharedLogicP(0);
+}
+
+V8_FUZZ_TEST_F(SomeStatefulFuzzTest, SharedLogicP)
+    .WithDomains(fuzztest::InRange(0, 1000));
+
+
 #endif  // V8_ENABLE_FUZZTEST
-}  // namespace v8::internal

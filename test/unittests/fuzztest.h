@@ -33,7 +33,6 @@
 
 #ifndef V8_UNITTESTS_FUZZTEST_H_
 #define V8_UNITTESTS_FUZZTEST_H_
-
 #ifdef V8_ENABLE_FUZZTEST
 #include "test/unittests/fuzztest-adapter.h"
 
