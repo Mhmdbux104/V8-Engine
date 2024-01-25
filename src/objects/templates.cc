@@ -295,27 +295,21 @@ Handle<JSObject> DictionaryTemplateInfo::NewInstance(
   Handle<Map> current_map = isolate->factory()->ObjectLiteralMapFromCache(
       context, num_properties_set);
   Handle<JSObject> object = isolate->factory()->NewJSObjectFromMap(current_map);
-  int current_property_index = 0;
   for (int i = 0; i < static_cast<int>(property_values.size()); ++i) {
     Local<Value> property_value;
     if (!property_values[i].ToLocal(&property_value)) {
       continue;
     }
-    Handle<String> name =
-        Handle<String>::cast(handle(property_names->get(i), isolate));
+    auto name = Handle<Name>::cast(handle(property_names->get(i), isolate));
+
+    const PropertyKey key(isolate, name);
+    LookupIterator it(isolate, object, key,
+                      LookupIterator::OWN_SKIP_INTERCEPTOR);
     Handle<Object> value = Utils::OpenHandle(*property_value);
-    constexpr PropertyAttributes attributes = PropertyAttributes::NONE;
-    constexpr PropertyConstness constness = PropertyConstness::kMutable;
-    current_map = Map::TransitionToDataProperty(isolate, current_map, name,
-                                                value, attributes, constness,
-                                                StoreOrigin::kNamed);
-    JSObject::MigrateToMap(isolate, object, current_map);
-    const PropertyDetails details(
-        PropertyKind::kData, attributes, PropertyLocation::kField, constness,
-        Representation::Tagged(), current_property_index);
-    object->WriteToField(InternalIndex(current_property_index), details,
-                         *value);
-    current_property_index++;
+    Maybe<bool> added = Object::TransitionAndWriteDataProperty(
+        &it, value, PropertyAttributes::NONE, Just(i::kDontThrow),
+        StoreOrigin::kNamed);
+    CHECK(added.FromMaybe(false));
   }
   if (can_use_map_cache) {
     self->set_fully_populated_map(
