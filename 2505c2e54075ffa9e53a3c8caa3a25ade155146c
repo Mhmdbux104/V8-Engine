@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13a85df_3798b973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2024-01-25T14:43:42Z",
+      "side": 1,
+      "message": "Added the footers according to our guidelines[1]:\nNo-Try: true\nNo-Presubmit: true\nNo-Tree-Checks: true\n\nhttp://go/chromeos-commercial-lts-projects-v8",
+      "revId": "2505c2e54075ffa9e53a3c8caa3a25ade155146c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
