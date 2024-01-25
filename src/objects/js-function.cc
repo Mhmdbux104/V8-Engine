@@ -637,10 +637,18 @@ void JSFunction::InitializeFeedbackCell(
       // profile and more precise code coverage.
       v8_flags.log_function_events ||
       !isolate->is_best_effort_code_coverage() ||
-      function->shared()->sparkplug_compiled();
+      function->shared()->sparkplug_compiled() ||
+      function->shared()->cached_tiering_decision_by_serialization() ==
+          CachedTieringDecisionBySerialization::kRightNowMaglev ||
+      function->shared()->cached_tiering_decision_by_serialization() ==
+          CachedTieringDecisionBySerialization::kRightNowTurbofan;
 
   if (needs_feedback_vector) {
     CreateAndAttachFeedbackVector(isolate, function, is_compiled_scope);
+    if (function->shared()->cached_tiering_decision_by_serialization() ==
+        CachedTieringDecisionBySerialization::kPending) {
+      function->feedback_vector()->set_profiling(true);
+    }
   } else {
     EnsureClosureFeedbackCellArray(function,
                                    reset_budget_for_feedback_allocation);
@@ -661,18 +669,11 @@ void JSFunction::InitializeFeedbackCell(
   }
 #endif  // V8_ENABLE_SPARKPLUG
 
-  if (v8_flags.profile_guided_optimization &&
-      v8_flags.profile_guided_optimization_for_empty_feedback_vector &&
-      function->feedback_vector()->length() == 0) {
-    if (function->shared()->cached_tiering_decision() ==
-        CachedTieringDecision::kEarlyMaglev) {
-      function->MarkForOptimization(isolate, CodeKind::MAGLEV,
-                                    ConcurrencyMode::kConcurrent);
-    } else if (function->shared()->cached_tiering_decision() ==
-               CachedTieringDecision::kEarlyTurbofan) {
-      function->MarkForOptimization(isolate, CodeKind::TURBOFAN,
-                                    ConcurrencyMode::kConcurrent);
-    }
+  if (function->shared()->cached_tiering_decision_by_serialization() ==
+          CachedTieringDecisionBySerialization::kRightNowMaglev ||
+      function->shared()->cached_tiering_decision_by_serialization() ==
+          CachedTieringDecisionBySerialization::kRightNowTurbofan) {
+    function->feedback_vector()->Deserialize(isolate, *function);
   }
 }
 
