@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0221c1b9_e97cf1dd",
+        "filename": "tools/gdbinit",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-01-25T12:54:42Z",
+      "side": 1,
+      "message": "ups :P",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 13
+      },
+      "revId": "b799c819e50f30bfda9283ee2e8cb718b981112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
