@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6565b424_e7b89a44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-25T15:15:56Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "43d6dff892ed9264f6ef01d27f47f8047864a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c9fccfd8_5d879dc8",
         "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
         "patchSetId": 1
@@ -31,6 +48,30 @@
       "writtenOn": "2024-01-25T14:09:35Z",
       "side": 1,
       "message": "While this function call is now the same as below (line 1272), the rest of the `if (is_seqcst)` block isn\u0027t: in particular, `xchg` takes the value as first input, whereas `mov` takes it as the last input. We could work on unifying that, but I\u0027m not sure it\u0027s worth it, and it\u0027s certainly unrelated ot this bug fix.",
+      "range": {
+        "startLine": 1256,
+        "startChar": 24,
+        "endLine": 1256,
+        "endChar": 58
+      },
+      "revId": "43d6dff892ed9264f6ef01d27f47f8047864a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5d9279_fb86d1b7",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-25T15:15:56Z",
+      "side": 1,
+      "message": "As far as I see, calling GetEffectiveAddressMemoryOperand might generate MR1I, MR2I, MR4I or MR8I addressing modes. Is that fine for XCHG? (there is a comment above that says that XCHG has fewer mode than MOV, but I\u0027m not sure what modes are and are not available..)",
+      "parentUuid": "c9fccfd8_5d879dc8",
       "range": {
         "startLine": 1256,
         "startChar": 24,
