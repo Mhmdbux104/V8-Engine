@@ -2118,8 +2118,13 @@ Tagged<Map> Factory::InitializeMap(Tagged<Map> map, InstanceType type,
     map->SetInObjectPropertiesStartInWords(instance_size / kTaggedSize -
                                            inobject_properties);
     DCHECK_EQ(map->GetInObjectProperties(), inobject_properties);
-    map->set_prototype_validity_cell(roots.invalid_prototype_validity_cell(),
-                                     kRelaxedStore);
+    // We do the real initialization for validity cell in Map::RawCopy later.
+    map->set_prototype_validity_cell(
+        roots.invalid_prototype_uninitialized_toString_validity_cell(),
+        kRelaxedStore);
+    // PrintF("set_prototype_validity_cell as
+    // roots.invalid_prototype_validity_cell()\n"); PrintF("it's %p\n",
+    // reinterpret_cast<void*>(roots.invalid_prototype_validity_cell().address()));
   } else {
     DCHECK_EQ(inobject_properties, 0);
     map->set_inobject_properties_start_or_constructor_function_index(0);
@@ -2137,6 +2142,11 @@ Tagged<Map> Factory::InitializeMap(Tagged<Map> map, InstanceType type,
   DCHECK(!map->is_in_retained_map_list());
   map->clear_padding();
   map->set_elements_kind(elements_kind);
+  // Tagged<Cell> cell = Tagged<Cell>::cast(AllocateRawWithImmortalMap(
+  //     Cell::kSize, AllocationType::kOld, *cell_map()));
+  // cell->set_value(Smi::FromInt(Map::kPrototypeChainInvalid),
+  // WriteBarrierMode::SKIP_WRITE_BARRIER);
+  // map->set_prototype_validity_cell(cell, kRelaxedStore);
   if (v8_flags.log_maps) LOG(isolate(), MapCreate(map));
   return map;
 }

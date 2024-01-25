@@ -288,6 +288,10 @@ RUNTIME_FUNCTION(Runtime_AddDictionaryProperty) {
     if (name->IsInteresting(isolate)) {
       dictionary->set_may_have_interesting_properties(true);
     }
+    if (name->IsToString(isolate)) {
+      dictionary->set_toString_invalidity(true);
+    }
+
     receiver->SetProperties(*dictionary);
   }
 

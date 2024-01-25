@@ -629,13 +629,47 @@ bool Heap::CreateEarlyReadOnlyMapsAndObjects() {
     ALLOCATE_MAP(CELL_TYPE, Cell::kSize, cell);
     {
       // The invalid_prototype_validity_cell is needed for JSObject maps.
-      Tagged<Smi> value = Smi::FromInt(Map::kPrototypeChainInvalid);
-      AllocationResult alloc =
+      Tagged<Smi> value_1 = Smi::FromInt(Map::kToStringBitInitialized |
+                                         Map::kPrototypeChainInvalid |
+                                         Map::kToStringModifiedInvalid);
+      AllocationResult alloc_1 =
           AllocateRaw(Cell::kSize, AllocationType::kReadOnly);
-      if (!alloc.To(&obj)) return false;
+      if (!alloc_1.To(&obj)) return false;
       obj->set_map_after_allocation(roots.cell_map(), SKIP_WRITE_BARRIER);
-      Cell::cast(obj)->set_value(value);
-      set_invalid_prototype_validity_cell(Cell::cast(obj));
+      Cell::cast(obj)->set_value(value_1);
+      set_invalid_prototype_invalid_toString_validity_cell(Cell::cast(obj));
+      // PrintF("Cell::cast(obj)->value() is: %d\n",
+      // Cell::cast(obj)->value().ToSmi().value());
+      // PrintF("invalid_prototype_invalid_toString_validity_cell is: %d\n",
+      // roots.invalid_prototype_invalid_toString_validity_cell()->value().ToSmi().value());
+      // PrintF("invalid_prototype_invalid_toString_validity_cell address is:
+      // %p\n",
+      // (void*)roots.invalid_prototype_invalid_toString_validity_cell().address());
+
+      Tagged<Smi> value_2 = Smi::FromInt(Map::kToStringBitInitialized |
+                                         Map::kPrototypeChainInvalid);
+      AllocationResult alloc_2 =
+          AllocateRaw(Cell::kSize, AllocationType::kReadOnly);
+      if (!alloc_2.To(&obj)) return false;
+      obj->set_map_after_allocation(roots.cell_map(), SKIP_WRITE_BARRIER);
+      Cell::cast(obj)->set_value(value_2);
+      set_invalid_prototype_valid_toString_validity_cell(Cell::cast(obj));
+      // PrintF("Cell::cast(obj)->value() is: %d\n",
+      // Cell::cast(obj)->value().ToSmi().value());
+      // PrintF("invalid_prototype_valid_toString_validity_cell is: %d\n",
+      // roots.invalid_prototype_valid_toString_validity_cell()->value().ToSmi().value());
+      // PrintF("invalid_prototype_valid_toString_validity_cell address is:
+      // %p\n",
+      // (void*)roots.invalid_prototype_valid_toString_validity_cell().address());
+
+      Tagged<Smi> value_3 = Smi::FromInt(Map::kPrototypeChainInvalid);
+      AllocationResult alloc_3 =
+          AllocateRaw(Cell::kSize, AllocationType::kReadOnly);
+      if (!alloc_3.To(&obj)) return false;
+      obj->set_map_after_allocation(roots.cell_map(), SKIP_WRITE_BARRIER);
+      Cell::cast(obj)->set_value(value_3);
+      set_invalid_prototype_uninitialized_toString_validity_cell(
+          Cell::cast(obj));
     }
 
     ALLOCATE_MAP(PROPERTY_CELL_TYPE, PropertyCell::kSize, global_property_cell)

@@ -174,6 +174,7 @@ class StatsCounter;
   V(insert_remembered_set_function, "Heap::InsertIntoRememberedSetFromCode")   \
   V(invalidate_prototype_chains_function,                                      \
     "JSObject::InvalidatePrototypeChains()")                                   \
+  V(initialize_toString_bit_function, "Map::InitializeToStringBit()")          \
   V(invoke_accessor_getter_callback, "InvokeAccessorGetterCallback")           \
   V(invoke_function_callback_generic, "InvokeFunctionCallbackGeneric")         \
   V(invoke_function_callback_optimized, "InvokeFunctionCallbackOptimized")     \
