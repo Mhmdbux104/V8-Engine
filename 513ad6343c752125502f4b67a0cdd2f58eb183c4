@@ -33,6 +33,24 @@
       "message": "Nico, please suggest a better name if necessary.\nAlso, would a comment help here or is it obvious?\n(Explaining that with direct locals we\u0027re passing this directly, otherwise we have to store it on the stack.)",
       "revId": "513ad6343c752125502f4b67a0cdd2f58eb183c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19f0f80_fe19ee06",
+        "filename": "src/compiler/turboshaft/fast-api-call-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-25T15:16:00Z",
+      "side": 1,
+      "message": "Adding a short comment, as discussed in https://crrev.com/c/5235035",
+      "parentUuid": "2d950fa3_c3cd084c",
+      "revId": "513ad6343c752125502f4b67a0cdd2f58eb183c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
