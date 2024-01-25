@@ -63,6 +63,30 @@
       },
       "revId": "40fa84e9446a44dc867fc60197b4e21a53c53300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac3542c_0366f7a6",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-25T09:06:28Z",
+      "side": 1,
+      "message": "Actually, never mind. I see now that `HeapSnapshotJSONSerializer` is exposed via `HeapSnapshot::Serialize` so we don\u0027t actually need any changes in V8.",
+      "parentUuid": "99b2792e_0f85d0ce",
+      "range": {
+        "startLine": 1035,
+        "startChar": 2,
+        "endLine": 1035,
+        "endChar": 16
+      },
+      "revId": "40fa84e9446a44dc867fc60197b4e21a53c53300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
