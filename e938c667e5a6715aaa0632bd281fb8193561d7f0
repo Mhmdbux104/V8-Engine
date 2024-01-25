@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004aae4b_482bccc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-25T17:21:13Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "e938c667e5a6715aaa0632bd281fb8193561d7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd701b1_2e7c1aa5",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-25T17:21:13Z",
+      "side": 1,
+      "message": "or change the message location.",
+      "range": {
+        "startLine": 417,
+        "startChar": 5,
+        "endLine": 417,
+        "endChar": 48
+      },
+      "revId": "e938c667e5a6715aaa0632bd281fb8193561d7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d43c5db_e8a71c2d",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-25T17:21:13Z",
+      "side": 1,
+      "message": "don\u0027t use `DCHECK(false)` like this, especially not followed by an unreachable implementation -- rather drop the implementation and use `UNREACHABLE()`",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "e938c667e5a6715aaa0632bd281fb8193561d7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
