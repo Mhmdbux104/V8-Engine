@@ -16,6 +16,23 @@
       "message": "Nice, makes sense from my POV (even though I have to rewrite some of my not-yet-landed code to use those accessors :) ).",
       "revId": "8a62208eef2fe5b508745204b1c08d48bbbf7562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b00c463_6225e74c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-25T16:30:50Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "8a62208eef2fe5b508745204b1c08d48bbbf7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
