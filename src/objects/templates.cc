@@ -305,14 +305,13 @@ Handle<JSObject> DictionaryTemplateInfo::NewInstance(
         Handle<String>::cast(handle(property_names->get(i), isolate));
     Handle<Object> value = Utils::OpenHandle(*property_value);
     constexpr PropertyAttributes attributes = PropertyAttributes::NONE;
-    constexpr PropertyConstness constness = PropertyConstness::kMutable;
+    constexpr PropertyConstness constness = PropertyConstness::kConst;
     current_map = Map::TransitionToDataProperty(isolate, current_map, name,
                                                 value, attributes, constness,
                                                 StoreOrigin::kNamed);
+    DCHECK(!current_map->is_dictionary_map());
     JSObject::MigrateToMap(isolate, object, current_map);
-    const PropertyDetails details(
-        PropertyKind::kData, attributes, PropertyLocation::kField, constness,
-        Representation::Tagged(), current_property_index);
+    PropertyDetails details = current_map->GetLastDescriptorDetails(isolate);
     object->WriteToField(InternalIndex(current_property_index), details,
                          *value);
     current_property_index++;
