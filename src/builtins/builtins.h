@@ -195,6 +195,9 @@ class Builtins {
 
   static bool IsCpp(Builtin builtin);
 
+  // Whether this builtin is only used internally TODO
+  static bool IsInternal(Builtin builtin);
+
   // True, iff the given code object is a builtin. Note that this does not
   // necessarily mean that its kind is InstructionStream::BUILTIN.
   static bool IsBuiltin(const Tagged<Code> code);

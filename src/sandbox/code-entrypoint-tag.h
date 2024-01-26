@@ -25,6 +25,7 @@ constexpr int kCodeEntrypointTagShift = 48;
 enum CodeEntrypointTag : uint64_t {
   kDefaultCodeEntrypointTag = 0,
   kBytecodeHandlerEntrypointTag = uint64_t{1} << kCodeEntrypointTagShift,
+  kInternalBuiltinEntrypointTag = uint64_t{2} << kCodeEntrypointTagShift,
   // TODO(saelo): create more of these tags. Likely we'll also want to
   // distinguish between Wasm, RegExp, and JavaScript code.
 };
