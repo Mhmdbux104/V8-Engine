@@ -371,7 +371,8 @@ using WasmJSPIEnabledCallback = bool (*)(Local<Context> context);
  * fails (e.g. due to stack overflow), the embedder must propagate
  * that exception by returning an empty MaybeLocal.
  */
-using HostImportModuleDynamicallyWithImportAssertionsCallback =
+using HostImportModuleDynamicallyWithImportAssertionsCallback V8_DEPRECATE_SOON(
+    "Use HostImportModuleDynamicallyCallback instead") =
     MaybeLocal<Promise> (*)(Local<Context> context,
                             Local<ScriptOrModule> referrer,
                             Local<String> specifier,
