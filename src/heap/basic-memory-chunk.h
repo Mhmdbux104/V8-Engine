@@ -142,9 +142,6 @@ class BasicMemoryChunk : public MemoryChunkHeader {
 #endif
 
  protected:
-  // Overall size of the chunk, including the header and guards.
-  size_t size_;
-
   Heap* heap_;
 
   // Start and end of allocatable memory on this chunk.

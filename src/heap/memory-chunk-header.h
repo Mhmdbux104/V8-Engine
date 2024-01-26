@@ -18,7 +18,7 @@ class Tagged;
 
 class V8_EXPORT_PRIVATE MemoryChunkHeader {
  public:
-  MemoryChunkHeader() = default;
+  explicit MemoryChunkHeader(size_t size) : size_(size) {}
 
   // All possible flags that can be set on a page. While the value of flags
   // doesn't matter in principle, keep flags used in the write barrier together
@@ -257,6 +257,9 @@ class V8_EXPORT_PRIVATE MemoryChunkHeader {
   // TODO(sroettger): make this private when we don't inherit from this class
   // anymore.
  protected:
+  // Overall size of the chunk, including the header and guards.
+  size_t size_;
+
   // Flags that are only mutable from the main thread when no concurrent
   // component (e.g. marker, sweeper, compilation, allocation) is running.
   MainThreadFlags main_thread_flags_{NO_FLAGS};

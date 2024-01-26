@@ -38,7 +38,7 @@ constexpr BasicMemoryChunk::MainThreadFlags
 BasicMemoryChunk::BasicMemoryChunk(Heap* heap, BaseSpace* space,
                                    size_t chunk_size, Address area_start,
                                    Address area_end, VirtualMemory reservation)
-    : size_(chunk_size),
+    : MemoryChunkHeader(chunk_size),
       heap_(heap),
       area_start_(area_start),
       area_end_(area_end),
