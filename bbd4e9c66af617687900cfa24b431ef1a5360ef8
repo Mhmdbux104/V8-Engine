@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc55d36_54840b21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-01-26T22:22:24Z",
+      "side": 1,
+      "message": "Rezvan, PTAL. We\u0027re deprecating an older syntax for import assertions in favor of a new one (the old \u0027assert\u0027 clause vs the new \u0027with\u0027 clause). Now that Nicolo has shipped new syntax (https://chromium-review.googlesource.com/c/v8/v8/+/5205091), we are starting the deprecation period for the old syntax.",
+      "revId": "bbd4e9c66af617687900cfa24b431ef1a5360ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
