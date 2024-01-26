@@ -39,6 +39,30 @@
       },
       "revId": "15fb060948dee53a181f6452e3b00dc0df821945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70dade3e_be24659f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5393,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-26T11:37:41Z",
+      "side": 1,
+      "message": "Copy elision indeed works here, no `move` is needed.\nhttps://godbolt.org/z/E167jTGhh\n\nNotice also that this conversion is a temporary solution, until we migrate the various `Execution::Call` methods to accept direct handles. Then, even with CSS (DH+DL), the conversion will be a simple cast.",
+      "parentUuid": "b3b2a116_95569a9c",
+      "range": {
+        "startLine": 5393,
+        "startChar": 9,
+        "endLine": 5393,
+        "endChar": 13
+      },
+      "revId": "15fb060948dee53a181f6452e3b00dc0df821945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
