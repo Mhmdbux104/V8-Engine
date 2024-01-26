@@ -22,6 +22,30 @@
       },
       "revId": "7b5750fe9259815f63c3556198d178cea8db4da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b284517_47b80167",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-26T10:27:13Z",
+      "side": 1,
+      "message": "We only DecompressionOptimization when pointer compression is enabled, and I think that this implies that Smis are 31 bits.",
+      "parentUuid": "8ec67001_babb3527",
+      "range": {
+        "startLine": 245,
+        "startChar": 13,
+        "endLine": 246,
+        "endChar": 60
+      },
+      "revId": "7b5750fe9259815f63c3556198d178cea8db4da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
