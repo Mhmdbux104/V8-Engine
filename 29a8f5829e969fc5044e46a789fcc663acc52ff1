@@ -56,6 +56,30 @@
       },
       "revId": "29a8f5829e969fc5044e46a789fcc663acc52ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de403ad_f4cbf3be",
+        "filename": "include/v8-context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-01-26T13:39:59Z",
+      "side": 1,
+      "message": "It\u0027s an `if` statement with an init-statement and a condition --- case (2) here:\nhttps://en.cppreference.com/w/cpp/language/if\n\nThere\u0027s no way to declare a variable in the condition. It could become:\n```\n  internal::Address* slot;\n  if (slot \u003d GetDataFromSnapshotOnce(index)) { ... }\n```\nbut I think this is better.",
+      "parentUuid": "82b8c101_3bf31bb2",
+      "range": {
+        "startLine": 462,
+        "startChar": 48,
+        "endLine": 462,
+        "endChar": 54
+      },
+      "revId": "29a8f5829e969fc5044e46a789fcc663acc52ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
