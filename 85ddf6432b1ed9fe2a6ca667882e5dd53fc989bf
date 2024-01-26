@@ -50,6 +50,24 @@
       "message": "While this is fine for me, I am curious why you are changing this from MemoryChunkHeader --\u003e MemoryChunk. Wouldn\u0027t the MarkingBitmap be also stored outside the \"cage\" with the rest of the MemoryChunkHeader?",
       "revId": "85ddf6432b1ed9fe2a6ca667882e5dd53fc989bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ec0899_110ba61f",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-01-26T13:15:53Z",
+      "side": 1,
+      "message": "Same here, the Header is what\u0027s living at the beginning of the MemoryChunk data.\nI.e. the old MemoryChunk class has all the metadata that will live outside and the header is what lives inline (at the head of the data area).\nOnce I have the CL chain ready, I\u0027ll need to do some renaming so that all of these names make more sense again.",
+      "parentUuid": "c57c03c9_083381c0",
+      "revId": "85ddf6432b1ed9fe2a6ca667882e5dd53fc989bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

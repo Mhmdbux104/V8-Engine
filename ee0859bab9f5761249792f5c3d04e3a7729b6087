@@ -33,6 +33,24 @@
       "message": "Could this be `MemoryChunk::FromAddress` as well? IIUC getting to the MemoryChunkHeader is a little bit more expensive than to the page start and that\u0027s all we need to do here, isn\u0027t it?",
       "revId": "ee0859bab9f5761249792f5c3d04e3a7729b6087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c062a7_9c18d2b5",
+        "filename": "src/heap/page.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-01-26T13:15:53Z",
+      "side": 1,
+      "message": "It\u0027s the other way round, MemoryChunkHeader::FromAddress is the cheap one.",
+      "parentUuid": "136c2b6d_4bb44520",
+      "revId": "ee0859bab9f5761249792f5c3d04e3a7729b6087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
