@@ -16,6 +16,29 @@
       "message": "I\u0027ll need a new +1 please :)",
       "revId": "58c4fb4253103e96c616ce29cb4e406d7c6a16c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e0a651_bb05764f",
+        "filename": "src/compiler/turboshaft/opmasks.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-26T08:02:04Z",
+      "side": 1,
+      "message": "Should we maybe make this more precise by including the representation fields (from/to). In one of my CLs I have \n```\nusing TaggedBitcastMask \u003d\n    MaskBuilder\u003cTaggedBitcastOp, FIELD(TaggedBitcastOp, from),\n                FIELD(TaggedBitcastOp, to), FIELD(TaggedBitcastOp, kind)\u003e;\nusing kBitcastTaggedToWordPtrForTagAndSmiBits \u003d\n    TaggedBitcastMask::For\u003cRegisterRepresentation::Tagged(),\n                           RegisterRepresentation::PointerSized(),\n                           TaggedBitcastOp::Kind::kTagAndSmiBits\u003e;\n```\n\nI think in your case this could be something like `kBitcastTaggedSignedToWordPtr` or something along those lines or is this too restrictive?",
+      "range": {
+        "startLine": 281,
+        "startChar": 6,
+        "endLine": 281,
+        "endChar": 23
+      },
+      "revId": "58c4fb4253103e96c616ce29cb4e406d7c6a16c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
