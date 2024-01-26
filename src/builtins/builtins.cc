@@ -463,6 +463,20 @@ bool Builtins::IsCpp(Builtin builtin) {
 }
 
 // static
+bool Builtins::IsInternal(Builtin builtin) {
+  // TODO(saelo): consider flipping this around: treat builtins as internal by
+  // default and have a list of explicitly exposed builtins.
+  switch (builtin) {
+#define CASE(Name, ...) case Builtin::k##Name:
+    BUILTIN_LIST_INTERNAL(CASE)
+    return true;
+#undef CASE
+    default:
+      return false;
+  }
+}
+
+// static
 bool Builtins::AllowDynamicFunction(Isolate* isolate, Handle<JSFunction> target,
                                     Handle<JSObject> target_global_proxy) {
   if (v8_flags.allow_unsafe_function_constructor) return true;
