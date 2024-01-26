@@ -2203,11 +2203,53 @@ OpIndex GraphBuilder::Process(
       return __ FindOrderedHashMapEntryForInt32Key(Map(node->InputAt(0)),
                                                    Map(node->InputAt(1)));
 
+#define SPECULATIVE_NUMBER_BINOP(ir_opcode, kind, feedback_kind)              \
+  case IrOpcode::k##ir_opcode:                                                \
+    DCHECK(dominating_frame_state.valid());                                   \
+    return __ SpeculativeNumberBinop(                                         \
+        Map(node->InputAt(0)), Map(node->InputAt(1)), dominating_frame_state, \
+        SpeculativeNumberBinopOp::Kind::k##kind,                              \
+        SpeculativeNumberBinopOp::FeedbackKind::k##feedback_kind);
+      SPECULATIVE_NUMBER_BINOP(SpeculativeSafeIntegerAdd, Add, SafeInteger)
+      SPECULATIVE_NUMBER_BINOP(SpeculativeNumberAdd, Add, Number)
+      SPECULATIVE_NUMBER_BINOP(SpeculativeNumberBitwiseOr, BitwiseOr, Number)
+#undef SPECULATIVE_NUMBER_BINOP
+
+    case IrOpcode::kJSAdd:
+      return __ SpeculativeNumberBinop(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), dominating_frame_state,
+          SpeculativeNumberBinopOp::Kind::kAdd,
+          SpeculativeNumberBinopOp::FeedbackKind::kAny);
+
+    case IrOpcode::kNumberAdd:
+      // TODO(nicohartmann@): Maybe we want a non-speculating version for this.
+      return __ SpeculativeNumberBinop(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), dominating_frame_state,
+          SpeculativeNumberBinopOp::Kind::kAdd,
+          SpeculativeNumberBinopOp::FeedbackKind::kNumber);
+
+    case IrOpcode::kNumberLessThan:
+      return __ JSComparison(Map(node->InputAt(0)), Map(node->InputAt(1)),
+                             JSComparisonOp::Kind::kLessThan,
+                             JSComparisonOp::ObjectKind::kNumber);
+
+#if 0
     case IrOpcode::kSpeculativeSafeIntegerAdd:
       DCHECK(dominating_frame_state.valid());
       return __ SpeculativeNumberBinop(
           Map(node->InputAt(0)), Map(node->InputAt(1)), dominating_frame_state,
           SpeculativeNumberBinopOp::Kind::kSafeIntegerAdd);
+    case IrOpcode::kSpeculativeNumberAdd:
+      DCHECK(dominating_frame_state.valid());
+      return __ SpeculativeNumberBinop(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), dominating_frame_state,
+          SpeculativeNumberBinopOp::Kind::kNumberAdd);
+    case IrOpcode::kSpeculativeNumberBitwiseOr:
+      DCHECK(dominating_frame_state.valid());
+      return __ SpeculativeNumberBinop(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), dominating_frame_state,
+          SpeculativeNumberBinopOp::Kind::kNumberBitwiseOr);
+#endif
 
     case IrOpcode::kBeginRegion:
       inside_region = true;
@@ -2470,10 +2512,18 @@ OpIndex GraphBuilder::Process(
 #endif  // V8_ENABLE_WEBASSEMBLY
 
     case IrOpcode::kJSStackCheck: {
-      DCHECK_EQ(OpParameter<StackCheckKind>(node->op()),
-                StackCheckKind::kJSFunctionEntry);
-      return __ StackCheck(StackCheckOp::CheckOrigin::kFromJS,
-                           StackCheckOp::CheckKind::kFunctionHeaderCheck);
+      switch (OpParameter<StackCheckKind>(node->op())) {
+        case StackCheckKind::kJSFunctionEntry:
+          return __ StackCheck(StackCheckOp::CheckOrigin::kFromJS,
+                               StackCheckOp::CheckKind::kFunctionHeaderCheck);
+        case StackCheckKind::kJSIterationBody:
+          return __ StackCheck(StackCheckOp::CheckOrigin::kFromJS,
+                               StackCheckOp::CheckKind::kFunctionHeaderCheck);
+        case StackCheckKind::kCodeStubAssembler:
+          UNIMPLEMENTED();
+        case StackCheckKind::kWasm:
+          UNREACHABLE();
+      }
     }
 
     default:

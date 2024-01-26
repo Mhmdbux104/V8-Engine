@@ -411,7 +411,12 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const SpeculativeNumberBinopOp& op) {
-    return callback_(op.left(), op.right(), op.frame_state(), op.kind);
+    return callback_(op.left(), op.right(), op.frame_state(), op.kind,
+                     op.feedback_kind);
+  }
+
+  OpIndex operator()(const JSComparisonOp& op) {
+    return callback_(op.left(), op.right(), op.kind, op.object_kind);
   }
 
   OpIndex operator()(const Word32PairBinopOp& op) {

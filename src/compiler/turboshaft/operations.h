@@ -268,7 +268,9 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
 
 // These are operations used in the frontend and are mostly tied to JS
 // semantics.
-#define TURBOSHAFT_JS_OPERATION_LIST(V) V(SpeculativeNumberBinop)
+#define TURBOSHAFT_JS_OPERATION_LIST(V) \
+  V(SpeculativeNumberBinop)             \
+  V(JSComparison)
 
 // These are operations that are not Machine operations and need to be lowered
 // before Instruction Selection, but they are not lowered during the
@@ -746,6 +748,8 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
 // lack of over/underflow is always respected.
 class SaturatedUint8 {
  public:
+  SaturatedUint8() = default;
+
   void Incr() {
     if (V8_LIKELY(val != kMax)) {
       val++;
@@ -765,7 +769,20 @@ class SaturatedUint8 {
   bool IsSaturated() const { return val == kMax; }
   uint8_t Get() const { return val; }
 
+  SaturatedUint8& operator+=(const SaturatedUint8& other) {
+    uint32_t sum = val;
+    sum += other.val;
+    val = static_cast<uint8_t>(std::min<uint32_t>(sum, kMax));
+    return *this;
+  }
+
+  static SaturatedUint8 FromSize(size_t value) {
+    uint8_t val = static_cast<uint8_t>(std::min<size_t>(value, kMax));
+    return SaturatedUint8{val};
+  }
+
  private:
+  explicit SaturatedUint8(uint8_t val) : val(val) {}
   uint8_t val = 0;
   static constexpr uint8_t kMax = std::numeric_limits<uint8_t>::max();
 };
@@ -1948,18 +1965,21 @@ struct BitcastWord32PairToFloat64Op
 struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
   enum class Kind : uint8_t {
     kSmi,  // This is a bitcast from a Word to a Smi or from a Smi to a Word
-    kHeapObject,  // This is a bitcast from or to a Heap Object
+    kHeapObject,     // This is a bitcast from or to a Heap Object
+    kTagAndSmiBits,  // This is a bitcast where only access to the tag and the
+                     // smi bits (if it's a smi) are valid
     kAny
   };
-  Kind kind;
   RegisterRepresentation from;
   RegisterRepresentation to;
+  Kind kind;
 
   OpEffects Effects() const {
     switch (kind) {
       case Kind::kSmi:
         return OpEffects();
       case Kind::kHeapObject:
+      case Kind::kTagAndSmiBits:
       case Kind::kAny:
         // Due to moving GC, converting from or to pointers doesn't commute with
         // GC.
@@ -1980,7 +2000,7 @@ struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
 
   TaggedBitcastOp(OpIndex input, RegisterRepresentation from,
                   RegisterRepresentation to, Kind kind)
-      : Base(input), kind(kind), from(from), to(to) {}
+      : Base(input), from(from), to(to), kind(kind) {}
 
   void Validate(const Graph& graph) const {
     if (kind == Kind::kSmi) {
@@ -2501,16 +2521,6 @@ struct LoadOp : OperationT<LoadOp> {
     return input_count == 2 ? input(1) : OpIndex::Invalid();
   }
 
-  static constexpr bool OffsetIsValid(int32_t offset, bool tagged_base) {
-    if (tagged_base) {
-      // When a Load has the tagged_base Kind, it means that {offset} will
-      // eventually need a "-kHeapObjectTag" eventually. If the {offset} is
-      // min_int, then subtracting kHeapObjectTag will underflow.
-      return offset >= std::numeric_limits<int32_t>::min() + kHeapObjectTag;
-    }
-    return true;
-  }
-
   LoadOp(OpIndex base, OptionalOpIndex index, Kind kind,
          MemoryRepresentation loaded_rep, RegisterRepresentation result_rep,
          int32_t offset, uint8_t element_size_log2)
@@ -2534,7 +2544,6 @@ struct LoadOp : OperationT<LoadOp> {
     DCHECK_IMPLIES(element_size_log2 > 0, index().valid());
     DCHECK_IMPLIES(kind.maybe_unaligned,
                    !SupportedOperations::IsUnalignedLoadSupported(loaded_rep));
-    DCHECK(OffsetIsValid(offset, kind.tagged_base));
   }
   static LoadOp& New(Graph* graph, OpIndex base, OptionalOpIndex index,
                      Kind kind, MemoryRepresentation loaded_rep,
@@ -2920,10 +2929,8 @@ struct StoreOp : OperationT<StoreOp> {
   }
 
   void Validate(const Graph& graph) const {
-    DCHECK_IMPLIES(element_size_log2 > 0, index().valid());
     DCHECK_IMPLIES(kind.maybe_unaligned,
                    !SupportedOperations::IsUnalignedLoadSupported(stored_rep));
-    DCHECK(LoadOp::OffsetIsValid(offset, kind.tagged_base));
   }
   static StoreOp& New(
       Graph* graph, OpIndex base, OptionalOpIndex index, OpIndex value,
@@ -3120,11 +3127,7 @@ struct StackSlotOp : FixedArityOperationT<0, StackSlotOp> {
 // Therefore, they behaves like a constant, even though they are different for
 // every invocation.
 struct FrameConstantOp : FixedArityOperationT<0, FrameConstantOp> {
-  enum class Kind : uint8_t {
-    kStackCheckOffset,
-    kFramePointer,
-    kParentFramePointer
-  };
+  enum class Kind { kStackCheckOffset, kFramePointer, kParentFramePointer };
   Kind kind;
 
   static constexpr OpEffects effects = OpEffects();
@@ -3702,9 +3705,9 @@ struct GotoOp : FixedArityOperationT<0, GotoOp> {
 };
 
 struct BranchOp : FixedArityOperationT<1, BranchOp> {
-  BranchHint hint;
   Block* if_true;
   Block* if_false;
+  BranchHint hint;
 
   static constexpr OpEffects effects = OpEffects().CanChangeControlFlow();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
@@ -3717,7 +3720,7 @@ struct BranchOp : FixedArityOperationT<1, BranchOp> {
   OpIndex condition() const { return input(0); }
 
   BranchOp(OpIndex condition, Block* if_true, Block* if_false, BranchHint hint)
-      : Base(condition), hint(hint), if_true(if_true), if_false(if_false) {}
+      : Base(condition), if_true(if_true), if_false(if_false), hint(hint) {}
 
   void Validate(const Graph& graph) const {
   }
@@ -3726,21 +3729,21 @@ struct BranchOp : FixedArityOperationT<1, BranchOp> {
 
 struct SwitchOp : FixedArityOperationT<1, SwitchOp> {
   struct Case {
-    BranchHint hint;
     int32_t value;
     Block* destination;
+    BranchHint hint;
 
     Case(int32_t value, Block* destination, BranchHint hint)
-        : hint(hint), value(value), destination(destination) {}
+        : value(value), destination(destination), hint(hint) {}
 
     bool operator==(const Case& other) const {
       return value == other.value && destination == other.destination &&
              hint == other.hint;
     }
   };
-  BranchHint default_hint;
   base::Vector<Case> cases;
   Block* default_case;
+  BranchHint default_hint;
 
   static constexpr OpEffects effects = OpEffects().CanChangeControlFlow();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
@@ -3755,9 +3758,9 @@ struct SwitchOp : FixedArityOperationT<1, SwitchOp> {
   SwitchOp(OpIndex input, base::Vector<Case> cases, Block* default_case,
            BranchHint default_hint)
       : Base(input),
-        default_hint(default_hint),
         cases(cases),
-        default_case(default_case) {}
+        default_case(default_case),
+        default_hint(default_hint) {}
 
   void Validate(const Graph& graph) const {
   }
@@ -3997,7 +4000,7 @@ struct ObjectIsNumericValueOp
 };
 
 struct ConvertOp : FixedArityOperationT<1, ConvertOp> {
-  enum class Kind : uint8_t {
+  enum class Kind {
     kObject,
     kBoolean,
     kNumber,
@@ -4402,7 +4405,7 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(
     TruncateJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind kind);
 
 struct ConvertJSPrimitiveToObjectOp
-    : FixedArityOperationT<3, ConvertJSPrimitiveToObjectOp> {
+    : FixedArityOperationT<2, ConvertJSPrimitiveToObjectOp> {
   ConvertReceiverMode mode;
 
   static constexpr OpEffects effects = OpEffects().CanCallAnything();
@@ -4417,12 +4420,11 @@ struct ConvertJSPrimitiveToObjectOp
   }
 
   OpIndex value() const { return Base::input(0); }
-  OpIndex native_context() const { return Base::input(1); }
-  OpIndex global_proxy() const { return Base::input(2); }
+  OpIndex global_proxy() const { return Base::input(1); }
 
-  ConvertJSPrimitiveToObjectOp(OpIndex value, OpIndex native_context,
-                               OpIndex global_proxy, ConvertReceiverMode mode)
-      : Base(value, native_context, global_proxy), mode(mode) {}
+  ConvertJSPrimitiveToObjectOp(OpIndex value, OpIndex global_proxy,
+                               ConvertReceiverMode mode)
+      : Base(value, global_proxy), mode(mode) {}
 
   void Validate(const Graph& graph) const {
   }
@@ -5382,8 +5384,8 @@ struct CompareMapsOp : FixedArityOperationT<1, CompareMapsOp> {
 };
 
 struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
-  CheckMapsFlags flags;
   ZoneRefSet<Map> maps;
+  CheckMapsFlags flags;
   FeedbackSource feedback;
 
   // TODO(tebbi): Map checks without map transitions have less effects.
@@ -5405,8 +5407,8 @@ struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
   CheckMapsOp(OpIndex heap_object, OpIndex frame_state, ZoneRefSet<Map> maps,
               CheckMapsFlags flags, const FeedbackSource& feedback)
       : Base(heap_object, frame_state),
-        flags(flags),
         maps(std::move(maps)),
+        flags(flags),
         feedback(feedback) {}
 
   void Validate(const Graph& graph) const {
@@ -5899,10 +5901,17 @@ struct CommentOp : FixedArityOperationT<0, CommentOp> {
 struct SpeculativeNumberBinopOp
     : FixedArityOperationT<3, SpeculativeNumberBinopOp> {
   enum class Kind : uint8_t {
-    kSafeIntegerAdd,
+    kAdd,
+    kBitwiseOr,
+  };
+  enum class FeedbackKind : uint8_t {
+    kSafeInteger,
+    kNumber,
+    kAny,
   };
 
   Kind kind;
+  FeedbackKind feedback_kind;
 
   static constexpr OpEffects effects = OpEffects().CanDeopt().CanAllocate();
 
@@ -5911,8 +5920,10 @@ struct SpeculativeNumberBinopOp
   OpIndex frame_state() const { return Base::input(2); }
 
   SpeculativeNumberBinopOp(OpIndex left, OpIndex right, OpIndex frame_state,
-                           Kind kind)
-      : Base(left, right, frame_state), kind(kind) {}
+                           Kind kind, FeedbackKind feedback_kind)
+      : Base(left, right, frame_state),
+        kind(kind),
+        feedback_kind(feedback_kind) {}
 
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
@@ -5928,10 +5939,49 @@ struct SpeculativeNumberBinopOp
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
-  auto options() const { return std::tuple{kind}; }
+  auto options() const { return std::tuple{kind, feedback_kind}; }
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
                                            SpeculativeNumberBinopOp::Kind kind);
+
+struct JSComparisonOp : FixedArityOperationT<2, JSComparisonOp> {
+  enum class Kind : uint8_t {
+    kLessThan,
+  };
+  enum class ObjectKind : uint8_t {
+    kNumber,
+  };
+
+  Kind kind;
+  ObjectKind object_kind;
+
+  // TODO(nicohartmann@): Review.
+  static constexpr OpEffects effects = OpEffects();
+
+  OpIndex left() const { return Base::input(0); }
+  OpIndex right() const { return Base::input(1); }
+
+  JSComparisonOp(OpIndex left, OpIndex right, Kind kind, ObjectKind object_kind)
+      : Base(left, right), kind(kind), object_kind(object_kind) {}
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{kind, object_kind}; }
+};
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
+                                           JSComparisonOp::Kind kind);
+V8_EXPORT_PRIVATE std::ostream& operator<<(
+    std::ostream& os, JSComparisonOp::ObjectKind object_kind);
 
 #if V8_ENABLE_WEBASSEMBLY
 
@@ -6250,11 +6300,11 @@ struct ExternConvertAnyOp : FixedArityOperationT<1, ExternConvertAnyOp> {
 };
 
 struct StructGetOp : FixedArityOperationT<1, StructGetOp> {
-  bool is_signed;  // `false` only for unsigned packed type accesses.
-  CheckForNull null_check;
   const wasm::StructType* type;
   uint32_t type_index;
   int field_index;
+  bool is_signed;  // `false` only for unsigned packed type accesses.
+  CheckForNull null_check;
 
   OpEffects Effects() const {
     OpEffects result =
@@ -6272,11 +6322,11 @@ struct StructGetOp : FixedArityOperationT<1, StructGetOp> {
   StructGetOp(OpIndex object, const wasm::StructType* type, uint32_t type_index,
               int field_index, bool is_signed, CheckForNull null_check)
       : Base(object),
-        is_signed(is_signed),
-        null_check(null_check),
         type(type),
         type_index(type_index),
-        field_index(field_index) {}
+        field_index(field_index),
+        is_signed(is_signed),
+        null_check(null_check) {}
 
   OpIndex object() const { return input(0); }
 
@@ -6300,10 +6350,10 @@ struct StructGetOp : FixedArityOperationT<1, StructGetOp> {
 };
 
 struct StructSetOp : FixedArityOperationT<2, StructSetOp> {
-  CheckForNull null_check;
   const wasm::StructType* type;
   uint32_t type_index;
   int field_index;
+  CheckForNull null_check;
 
   OpEffects Effects() const {
     OpEffects result =
@@ -6321,10 +6371,10 @@ struct StructSetOp : FixedArityOperationT<2, StructSetOp> {
   StructSetOp(OpIndex object, OpIndex value, const wasm::StructType* type,
               uint32_t type_index, int field_index, CheckForNull null_check)
       : Base(object, value),
-        null_check(null_check),
         type(type),
         type_index(type_index),
-        field_index(field_index) {}
+        field_index(field_index),
+        null_check(null_check) {}
 
   OpIndex object() const { return input(0); }
   OpIndex value() const { return input(1); }
@@ -6349,8 +6399,8 @@ struct StructSetOp : FixedArityOperationT<2, StructSetOp> {
 };
 
 struct ArrayGetOp : FixedArityOperationT<2, ArrayGetOp> {
-  bool is_signed;
   const wasm::ArrayType* array_type;
+  bool is_signed;
 
   // ArrayGetOp may never trap as it is always protected by a length check.
   static constexpr OpEffects effects =
@@ -6361,7 +6411,7 @@ struct ArrayGetOp : FixedArityOperationT<2, ArrayGetOp> {
 
   ArrayGetOp(OpIndex array, OpIndex index, const wasm::ArrayType* array_type,
              bool is_signed)
-      : Base(array, index), is_signed(is_signed), array_type(array_type) {}
+      : Base(array, index), array_type(array_type), is_signed(is_signed) {}
 
   OpIndex array() const { return input(0); }
   OpIndex index() const { return input(1); }

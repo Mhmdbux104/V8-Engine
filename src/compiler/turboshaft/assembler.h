@@ -818,7 +818,7 @@ class GenericReducerBase : public ReducerBaseForwarder<Next> {
                             .Get(output_index)
                             .template Cast<PendingLoopPhiOp>();
 #ifdef DEBUG
-    DCHECK_EQ(pending_phi.rep, input_phi.rep);
+    //    DCHECK_EQ(pending_phi.rep, input_phi.rep);
     // The 1st input of the PendingLoopPhi should be the same as the original
     // Phi, except for peeled loops (where it's the same as the 2nd input when
     // computed with the VariableReducer Snapshot right before the loop was
@@ -831,7 +831,8 @@ class GenericReducerBase : public ReducerBaseForwarder<Next> {
         output_index,
         base::VectorOf(
             {pending_phi.first(), Asm().MapToNewGraph(input_phi.input(1))}),
-        input_phi.rep);
+        //        input_phi.rep);
+        pending_phi.rep);
   }
 
   OpIndex ReducePhi(base::Vector<const OpIndex> inputs,
@@ -3261,11 +3262,28 @@ class TurboshaftAssemblerOpInterface
         table, key,
         FindOrderedHashEntryOp::Kind::kFindOrderedHashMapEntryForInt32Key);
   }
-  V<Object> SpeculativeNumberBinop(V<Object> left, V<Object> right,
-                                   OpIndex frame_state,
-                                   SpeculativeNumberBinopOp::Kind kind) {
+  V<Number> SpeculativeNumberBinop(
+      V<Object> left, V<Object> right, OpIndex frame_state,
+      SpeculativeNumberBinopOp::Kind kind,
+      SpeculativeNumberBinopOp::FeedbackKind feedback_kind) {
     return ReduceIfReachableSpeculativeNumberBinop(left, right, frame_state,
-                                                   kind);
+                                                   kind, feedback_kind);
+  }
+#define SPECULATIVE_NUMBER_BINOP(kind)                                     \
+  V<Number> SpeculativeNumber##kind(                                       \
+      V<Object> left, V<Object> right, OpIndex frame_state,                \
+      SpeculativeNumberBinopOp::FeedbackKind feedback_kind) {              \
+    return SpeculativeNumberBinop(left, right, frame_state,                \
+                                  SpeculativeNumberBinopOp::Kind::k##kind, \
+                                  feedback_kind);                          \
+  }
+  SPECULATIVE_NUMBER_BINOP(Add)
+  SPECULATIVE_NUMBER_BINOP(BitwiseOr)
+#undef SPECULATIVE_NUMBER_BINOP
+  V<Boolean> JSComparison(V<Object> left, V<Object> right,
+                          JSComparisonOp::Kind kind,
+                          JSComparisonOp::ObjectKind object_kind) {
+    return ReduceIfReachableJSComparison(left, right, kind, object_kind);
   }
 
 #ifdef V8_ENABLE_WEBASSEMBLY

@@ -443,6 +443,18 @@ struct BuiltinCallDescriptor {
         Operator::kNoDeopt | Operator::kNoThrow;
   };
 
+  struct Add_Baseline : public Descriptor<Add_Baseline> {
+    static constexpr auto kFunction = Builtin::kAdd;  //_Baseline;
+    using arguments_t =
+        std::tuple<V<Object>,
+                   V<Object>>;  //, V<WordPtr>>; // Feedback vector slot.
+    using results_t = std::tuple<V<Object>>;
+    static constexpr bool kNeedsFrameState = false;
+    static constexpr bool kNeedsContext = true;
+    static constexpr Operator::Properties kProperties = Operator::kNoProperties;
+    static constexpr OpEffects kEffects = base_effects.CanCallAnything();
+  };
+
 #ifdef V8_ENABLE_WEBASSEMBLY
 
   struct WasmStringAsWtf8 : public Descriptor<WasmStringAsWtf8> {
