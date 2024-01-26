@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec67001_babb3527",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-26T09:44:09Z",
+      "side": 1,
+      "message": "I\u0027m wondering if there is a problem here when Smi values are 32 bit?",
+      "range": {
+        "startLine": 245,
+        "startChar": 13,
+        "endLine": 246,
+        "endChar": 60
+      },
+      "revId": "7b5750fe9259815f63c3556198d178cea8db4da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
