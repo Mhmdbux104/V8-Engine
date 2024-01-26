@@ -69,6 +69,7 @@
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
+#include "src/objects/js-disposable-stack-inl.h"
 #include "src/objects/keys.h"
 #include "src/objects/lookup-inl.h"
 #include "src/objects/map-updater.h"
@@ -6089,6 +6090,14 @@ Handle<JSArray> JSWeakCollection::GetEntries(Handle<JSWeakCollection> holder,
     DCHECK_EQ(max_entries * values_per_entry, count);
   }
   return isolate->factory()->NewJSArrayWithElements(entries);
+}
+
+void JSDisposableStack::Initialize(Handle<JSDisposableStack> disposable_stack,
+                                   Isolate* isolate) {
+  Handle<FixedArray> array = isolate->factory()->NewFixedArray(0);
+  disposable_stack->set_stack(*array);
+  disposable_stack->set_index(0);
+  disposable_stack->set_state(1);  // should pass taggedsmi value
 }
 
 void PropertyCell::ClearAndInvalidate(ReadOnlyRoots roots) {
