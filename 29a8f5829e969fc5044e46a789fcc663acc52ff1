@@ -80,6 +80,30 @@
       },
       "revId": "29a8f5829e969fc5044e46a789fcc663acc52ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfbeefe_2373ec66",
+        "filename": "include/v8-context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-26T13:57:59Z",
+      "side": 1,
+      "message": "`if (auto* slot \u003d GetDataFromSnapshotOnce(index)) { USE(slot); }` should also just work :)",
+      "parentUuid": "9de403ad_f4cbf3be",
+      "range": {
+        "startLine": 462,
+        "startChar": 48,
+        "endLine": 462,
+        "endChar": 54
+      },
+      "revId": "29a8f5829e969fc5044e46a789fcc663acc52ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
