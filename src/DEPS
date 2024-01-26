@@ -113,6 +113,8 @@ specific_include_rules = {
     "-src",
     "+src/base/build_config.h",
     "+src/flags/flags.h",
+    # TODO(sroettger): rm again
+    "+src/heap/memory-chunk-layout.h",
   ],
   "script\.h": [
     "+src/heap/factory.h",

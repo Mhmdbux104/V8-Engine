@@ -43,8 +43,11 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
 #define FIELD(Type, Name) \
   k##Name##Offset, k##Name##End = k##Name##Offset + sizeof(Type) - 1
   enum Header {
-    // BasicMemoryChunk fields:
     FIELD(uintptr_t, Flags),
+    FIELD(uintptr_t, Chunk),
+  };
+  enum Chunk {
+    // BasicMemoryChunk fields:
     FIELD(size_t, Size),
     FIELD(Heap*, Heap),
     FIELD(Address, AreaStart),
