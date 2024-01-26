@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53c5c2b_666e6e95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-26T09:11:36Z",
+      "side": 1,
+      "message": "PTAL :)\n\nThe --turboshaft-machine-lowering-opt flag was mainly introduced because enabling MachineOptimizationReducer during MachineLoweringReducer caused bugs, but we\u0027ve been fuzzing this for a few months now, so it should be stable.\nStill, if we receive Turboshaft crash report in the next few days / weeks, we should keep this CL in mind as a potential culprit.",
+      "revId": "4a964ed80611e564e8138cf83428495049f9e7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
