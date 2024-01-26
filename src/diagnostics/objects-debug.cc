@@ -573,6 +573,9 @@ void Map::MapVerify(Isolate* isolate) {
       Tagged<Map> parent = Map::cast(GetBackPointer());
       CHECK(!parent->is_stable());
       Tagged<DescriptorArray> descriptors = instance_descriptors(isolate);
+      CHECK_EQ(IsInobjectSlackTrackingInProgress(),
+               parent->IsInobjectSlackTrackingInProgress());
+      CHECK_EQ(construction_counter(), 0);
       if (descriptors == parent->instance_descriptors(isolate)) {
         if (NumberOfOwnDescriptors() == parent->NumberOfOwnDescriptors() + 1) {
           // Descriptors sharing through property transitions takes over
@@ -2569,7 +2572,27 @@ bool TransitionsAccessor::IsConsistentWithBackPointers() {
     // Ensure maps belong to the same NativeContext (i.e. have the same
     // meta map).
     DCHECK_EQ(map_->map(), target->map());
-    if (!CheckOneBackPointer(map_, target)) return false;
+    DCHECK_EQ(map_->IsInobjectSlackTrackingInProgress(),
+              target->IsInobjectSlackTrackingInProgress());
+    if (!CheckOneBackPointer(map_, target)) {
+      return false;
+    }
+  }
+  if (encoding_ == Encoding::kFullTransitionArray) {
+    auto proto_transitions = transitions()->GetPrototypeTransitions();
+    for (int i = 0; i < proto_transitions->Size(); ++i) {
+      MaybeObject maybe_target = proto_transitions->get(i);
+      Tagged<Map> target;
+      if (maybe_target->GetHeapObject(&target)) {
+        DCHECK_EQ(map_->map(), target->map());
+        DCHECK_EQ(map_->IsInobjectSlackTrackingInProgress(),
+                  target->IsInobjectSlackTrackingInProgress());
+        DCHECK_LE(map_->construction_counter(), target->construction_counter());
+        if (target->GetBackPointer() != map_->GetBackPointer()) {
+          return false;
+        }
+      }
+    }
   }
   return true;
 }
