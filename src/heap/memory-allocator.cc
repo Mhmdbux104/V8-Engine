@@ -412,9 +412,13 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
   DCHECK(!header->InReadOnlySpace());
   chunk->ReleaseAllAllocatedMemory();
 
-  VirtualMemory* reservation = chunk->reserved_memory();
-  DCHECK(reservation->IsReserved());
-  reservation->Free();
+  DCHECK(chunk->reserved_memory()->IsReserved());
+  DCHECK(!header->InReadOnlySpace());
+  if (header->IsLargePage()) {
+    delete reinterpret_cast<LargePage*>(chunk);
+  } else {
+    delete reinterpret_cast<Page*>(chunk);
+  }
 }
 
 void MemoryAllocator::Free(MemoryAllocator::FreeMode mode, MemoryChunk* chunk) {
@@ -461,9 +465,9 @@ Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
 
   if (!chunk_info) return nullptr;
 
-  Page* page = new (chunk_info->start) Page(
-      isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
-      chunk_info->area_end, std::move(chunk_info->reservation), executable);
+  Page* page = new Page(isolate_->heap(), space, chunk_info->size,
+                        chunk_info->area_start, chunk_info->area_end,
+                        std::move(chunk_info->reservation), executable);
 
   MemoryChunkHeader* header = page->GetHeader();
 
@@ -484,9 +488,10 @@ ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* space,
       AllocateUninitializedChunkAt(space, size, NOT_EXECUTABLE, hint,
                                    PageSize::kRegular);
   if (!chunk_info) return nullptr;
-  return new (chunk_info->start) ReadOnlyPage(
+  ReadOnlyPage* page = new ReadOnlyPage(
       isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
       chunk_info->area_end, std::move(chunk_info->reservation));
+  return page;
 }
 
 std::unique_ptr<::v8::PageAllocator::SharedMemoryMapping>
@@ -504,7 +509,7 @@ LargePage* MemoryAllocator::AllocateLargePage(LargeObjectSpace* space,
 
   if (!chunk_info) return nullptr;
 
-  LargePage* page = new (chunk_info->start) LargePage(
+  LargePage* page = new LargePage(
       isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
       chunk_info->area_end, std::move(chunk_info->reservation), executable);
 
@@ -518,10 +523,10 @@ LargePage* MemoryAllocator::AllocateLargePage(LargeObjectSpace* space,
 
 base::Optional<MemoryAllocator::MemoryChunkAllocationResult>
 MemoryAllocator::AllocateUninitializedPageFromPool(Space* space) {
-  void* chunk = pool()->TryGetPooled();
+  BasicMemoryChunk* chunk = pool()->TryGetPooled();
   if (chunk == nullptr) return {};
   const int size = MemoryChunk::kPageSize;
-  const Address start = reinterpret_cast<Address>(chunk);
+  const Address start = chunk->address();
   const Address area_start =
       start +
       MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space->identity());
