@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33dc174_0c13ebc2",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3311,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-26T14:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7c56560_4d77c75c",
+      "range": {
+        "startLine": 3309,
+        "startChar": 61,
+        "endLine": 3311,
+        "endChar": 21
+      },
+      "revId": "4894b7925873f689a6f54cd1ce9962919e802c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b6261b_68c40360",
