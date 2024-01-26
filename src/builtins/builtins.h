@@ -195,6 +195,13 @@ class Builtins {
 
   static bool IsCpp(Builtin builtin);
 
+  // Whether this builtin is only used internally (e.g. by other builtins).
+  //
+  // When the sandbox is enabled, internal builtins are not exposed through the
+  // code pointer table and so cannot directly be invoked from within the
+  // sandbox. As such they can for example use a different calling convention.
+  static bool IsInternal(Builtin builtin);
+
   // True, iff the given code object is a builtin. Note that this does not
   // necessarily mean that its kind is InstructionStream::BUILTIN.
   static bool IsBuiltin(const Tagged<Code> code);

@@ -53,7 +53,10 @@ namespace internal {
   /* Adaptor for CPP builtins. */                             \
   TFC(AdaptorWithBuiltinExitFrame, CppBuiltinAdaptor)
 
-#define BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM)                  \
+// Internal builtins cannot directly be invoked from JavaScript but are only
+// used internally from other code. This distinction is important for the
+// sandbox: internal builtins are not exposed through the code pointer table.
+#define INTERNAL_BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM)         \
   /* GC write barriers */                                                      \
   TFC(IndirectPointerBarrierSaveFP, IndirectPointerWriteBarrier)               \
   TFC(IndirectPointerBarrierIgnoreFP, IndirectPointerWriteBarrier)             \
@@ -180,26 +183,6 @@ namespace internal {
   /* OrderedHashTable helpers */                                               \
   TFS(OrderedHashTableHealIndex, NeedsContext::kYes, kTable, kIndex)           \
                                                                                \
-  /* Interpreter */                                                            \
-  /* InterpreterEntryTrampoline dispatches to the interpreter to run a */      \
-  /* JSFunction in the form of bytecodes */                                    \
-  ASM(InterpreterEntryTrampoline, JSTrampoline)                                \
-  ASM(InterpreterEntryTrampolineForProfiling, JSTrampoline)                    \
-  ASM(InterpreterForwardAllArgsThenConstruct, ConstructForwardAllArgs)         \
-  ASM(InterpreterPushArgsThenCall, InterpreterPushArgsThenCall)                \
-  ASM(InterpreterPushUndefinedAndArgsThenCall, InterpreterPushArgsThenCall)    \
-  ASM(InterpreterPushArgsThenCallWithFinalSpread, InterpreterPushArgsThenCall) \
-  ASM(InterpreterPushArgsThenConstruct, InterpreterPushArgsThenConstruct)      \
-  ASM(InterpreterPushArgsThenFastConstructFunction,                            \
-      InterpreterPushArgsThenConstruct)                                        \
-  ASM(InterpreterPushArgsThenConstructArrayFunction,                           \
-      InterpreterPushArgsThenConstruct)                                        \
-  ASM(InterpreterPushArgsThenConstructWithFinalSpread,                         \
-      InterpreterPushArgsThenConstruct)                                        \
-  ASM(InterpreterEnterAtBytecode, Void)                                        \
-  ASM(InterpreterEnterAtNextBytecode, Void)                                    \
-  ASM(InterpreterOnStackReplacement, OnStackReplacement)                       \
-                                                                               \
   /* Baseline Compiler */                                                      \
   ASM(BaselineOutOfLinePrologue, BaselineOutOfLinePrologue)                    \
   ASM(BaselineOutOfLinePrologueDeopt, Void)                                    \
@@ -215,12 +198,6 @@ namespace internal {
   ASM(MaglevFunctionEntryStackCheck_WithNewTarget, Void)                       \
   ASM(MaglevOptimizeCodeOrTailCallOptimizedCodeSlot,                           \
       MaglevOptimizeCodeOrTailCallOptimizedCodeSlot)                           \
-                                                                               \
-  /* Code life-cycle */                                                        \
-  TFC(CompileLazy, JSTrampoline)                                               \
-  TFC(CompileLazyDeoptimizedCode, JSTrampoline)                                \
-  TFC(InstantiateAsmJs, JSTrampoline)                                          \
-  ASM(NotifyDeoptimized, Void)                                                 \
                                                                                \
   /* Trampolines called when returning from a deoptimization that expects   */ \
   /* to continue in a JavaScript builtin to finish the functionality of a   */ \
@@ -247,16 +224,6 @@ namespace internal {
   ASM(ContinueToJavaScriptBuiltin, ContinueToBuiltin)                          \
   ASM(ContinueToJavaScriptBuiltinWithResult, ContinueToBuiltin)                \
                                                                                \
-  /* API callback handling */                                                  \
-  ASM(CallApiCallbackGeneric, CallApiCallbackGeneric)                          \
-  ASM(CallApiCallbackOptimizedNoProfiling, CallApiCallbackOptimized)           \
-  ASM(CallApiCallbackOptimized, CallApiCallbackOptimized)                      \
-  ASM(CallApiGetter, ApiGetter)                                                \
-  TFC(HandleApiCallOrConstruct, JSTrampoline)                                  \
-  CPP(HandleApiConstruct)                                                      \
-  CPP(HandleApiCallAsFunctionDelegate)                                         \
-  CPP(HandleApiCallAsConstructorDelegate)                                      \
-                                                                               \
   /* Adapters for Turbofan into runtime */                                     \
   TFC(AllocateInYoungGeneration, Allocate)                                     \
   TFC(AllocateInOldGeneration, Allocate)                                       \
@@ -269,10 +236,6 @@ namespace internal {
   TFS(CopyFastSmiOrObjectElements, NeedsContext::kNo, kObject)                 \
   TFC(GrowFastDoubleElements, GrowArrayElements)                               \
   TFC(GrowFastSmiOrObjectElements, GrowArrayElements)                          \
-                                                                               \
-  /* Debugger */                                                               \
-  TFJ(DebugBreakTrampoline, kDontAdaptArgumentsSentinel)                       \
-  ASM(RestartFrameTrampoline, RestartFrameTrampoline)                          \
                                                                                \
   /* Type conversions */                                                       \
   TFC(ToNumber, TypeConversion)                                                \
@@ -293,6 +256,191 @@ namespace internal {
   TFC(MathCeilContinuation, SingleParameterOnStack)                            \
   TFC(MathFloorContinuation, SingleParameterOnStack)                           \
   TFC(MathRoundContinuation, SingleParameterOnStack)                           \
+                                                                               \
+  /* ICs */                                                                    \
+  TFH(LoadIC, LoadWithVector)                                                  \
+  TFH(LoadIC_Megamorphic, LoadWithVector)                                      \
+  TFH(LoadIC_Noninlined, LoadWithVector)                                       \
+  TFH(LoadICTrampoline, Load)                                                  \
+  TFH(LoadICBaseline, LoadBaseline)                                            \
+  TFH(LoadICTrampoline_Megamorphic, Load)                                      \
+  TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
+  TFH(LoadSuperICBaseline, LoadWithReceiverBaseline)                           \
+  TFH(KeyedLoadIC, KeyedLoadWithVector)                                        \
+  TFH(KeyedLoadIC_Megamorphic, KeyedLoadWithVector)                            \
+  TFH(KeyedLoadICTrampoline, KeyedLoad)                                        \
+  TFH(KeyedLoadICBaseline, KeyedLoadBaseline)                                  \
+  TFH(KeyedLoadICTrampoline_Megamorphic, KeyedLoad)                            \
+  TFH(StoreGlobalIC, StoreGlobalWithVector)                                    \
+  TFH(StoreGlobalICTrampoline, StoreGlobal)                                    \
+  TFH(StoreGlobalICBaseline, StoreGlobalBaseline)                              \
+  TFH(StoreIC, StoreWithVector)                                                \
+  TFH(StoreIC_Megamorphic, StoreWithVector)                                    \
+  TFH(StoreICTrampoline, Store)                                                \
+  TFH(StoreICTrampoline_Megamorphic, Store)                                    \
+  TFH(StoreICBaseline, StoreBaseline)                                          \
+  TFH(DefineNamedOwnIC, StoreWithVector)                                       \
+  TFH(DefineNamedOwnICTrampoline, Store)                                       \
+  TFH(DefineNamedOwnICBaseline, StoreBaseline)                                 \
+  TFH(KeyedStoreIC, StoreWithVector)                                           \
+  TFH(KeyedStoreICTrampoline, Store)                                           \
+  TFH(KeyedStoreICTrampoline_Megamorphic, Store)                               \
+  TFH(KeyedStoreICBaseline, StoreBaseline)                                     \
+  TFH(DefineKeyedOwnIC, DefineKeyedOwnWithVector)                              \
+  TFH(DefineKeyedOwnICTrampoline, DefineKeyedOwn)                              \
+  TFH(DefineKeyedOwnICBaseline, DefineKeyedOwnBaseline)                        \
+  TFH(StoreInArrayLiteralIC, StoreWithVector)                                  \
+  TFH(StoreInArrayLiteralICBaseline, StoreBaseline)                            \
+  TFH(LookupContextTrampoline, LookupTrampoline)                               \
+  TFH(LookupContextBaseline, LookupBaseline)                                   \
+  TFH(LookupContextInsideTypeofTrampoline, LookupTrampoline)                   \
+  TFH(LookupContextInsideTypeofBaseline, LookupBaseline)                       \
+  TFH(LoadGlobalIC, LoadGlobalWithVector)                                      \
+  TFH(LoadGlobalICInsideTypeof, LoadGlobalWithVector)                          \
+  TFH(LoadGlobalICTrampoline, LoadGlobal)                                      \
+  TFH(LoadGlobalICBaseline, LoadGlobalBaseline)                                \
+  TFH(LoadGlobalICInsideTypeofTrampoline, LoadGlobal)                          \
+  TFH(LoadGlobalICInsideTypeofBaseline, LoadGlobalBaseline)                    \
+  TFH(LookupGlobalIC, LookupWithVector)                                        \
+  TFH(LookupGlobalICTrampoline, LookupTrampoline)                              \
+  TFH(LookupGlobalICBaseline, LookupBaseline)                                  \
+  TFH(LookupGlobalICInsideTypeof, LookupWithVector)                            \
+  TFH(LookupGlobalICInsideTypeofTrampoline, LookupTrampoline)                  \
+  TFH(LookupGlobalICInsideTypeofBaseline, LookupBaseline)                      \
+  TFH(CloneObjectIC, CloneObjectWithVector)                                    \
+  TFH(CloneObjectICBaseline, CloneObjectBaseline)                              \
+  TFH(CloneObjectIC_Slow, CloneObjectWithVector)                               \
+  TFH(KeyedHasIC, KeyedHasICWithVector)                                        \
+  TFH(KeyedHasICBaseline, KeyedHasICBaseline)                                  \
+  TFH(KeyedHasIC_Megamorphic, KeyedHasICWithVector)                            \
+                                                                               \
+  /* Binary ops with feedback collection */                                    \
+  TFC(Add_Baseline, BinaryOp_Baseline)                                         \
+  TFC(AddSmi_Baseline, BinarySmiOp_Baseline)                                   \
+  TFC(Subtract_Baseline, BinaryOp_Baseline)                                    \
+  TFC(SubtractSmi_Baseline, BinarySmiOp_Baseline)                              \
+  TFC(Multiply_Baseline, BinaryOp_Baseline)                                    \
+  TFC(MultiplySmi_Baseline, BinarySmiOp_Baseline)                              \
+  TFC(Divide_Baseline, BinaryOp_Baseline)                                      \
+  TFC(DivideSmi_Baseline, BinarySmiOp_Baseline)                                \
+  TFC(Modulus_Baseline, BinaryOp_Baseline)                                     \
+  TFC(ModulusSmi_Baseline, BinarySmiOp_Baseline)                               \
+  TFC(Exponentiate_Baseline, BinaryOp_Baseline)                                \
+  TFC(ExponentiateSmi_Baseline, BinarySmiOp_Baseline)                          \
+  TFC(BitwiseAnd_Baseline, BinaryOp_Baseline)                                  \
+  TFC(BitwiseAndSmi_Baseline, BinarySmiOp_Baseline)                            \
+  TFC(BitwiseOr_Baseline, BinaryOp_Baseline)                                   \
+  TFC(BitwiseOrSmi_Baseline, BinarySmiOp_Baseline)                             \
+  TFC(BitwiseXor_Baseline, BinaryOp_Baseline)                                  \
+  TFC(BitwiseXorSmi_Baseline, BinarySmiOp_Baseline)                            \
+  TFC(ShiftLeft_Baseline, BinaryOp_Baseline)                                   \
+  TFC(ShiftLeftSmi_Baseline, BinarySmiOp_Baseline)                             \
+  TFC(ShiftRight_Baseline, BinaryOp_Baseline)                                  \
+  TFC(ShiftRightSmi_Baseline, BinarySmiOp_Baseline)                            \
+  TFC(ShiftRightLogical_Baseline, BinaryOp_Baseline)                           \
+  TFC(ShiftRightLogicalSmi_Baseline, BinarySmiOp_Baseline)                     \
+                                                                               \
+  TFC(Add_WithFeedback, BinaryOp_WithFeedback)                                 \
+  TFC(Subtract_WithFeedback, BinaryOp_WithFeedback)                            \
+  TFC(Multiply_WithFeedback, BinaryOp_WithFeedback)                            \
+  TFC(Divide_WithFeedback, BinaryOp_WithFeedback)                              \
+  TFC(Modulus_WithFeedback, BinaryOp_WithFeedback)                             \
+  TFC(Exponentiate_WithFeedback, BinaryOp_WithFeedback)                        \
+  TFC(BitwiseAnd_WithFeedback, BinaryOp_WithFeedback)                          \
+  TFC(BitwiseOr_WithFeedback, BinaryOp_WithFeedback)                           \
+  TFC(BitwiseXor_WithFeedback, BinaryOp_WithFeedback)                          \
+  TFC(ShiftLeft_WithFeedback, BinaryOp_WithFeedback)                           \
+  TFC(ShiftRight_WithFeedback, BinaryOp_WithFeedback)                          \
+  TFC(ShiftRightLogical_WithFeedback, BinaryOp_WithFeedback)                   \
+                                                                               \
+  /* Compare ops with feedback collection */                                   \
+  TFC(Equal_Baseline, Compare_Baseline)                                        \
+  TFC(StrictEqual_Baseline, Compare_Baseline)                                  \
+  TFC(LessThan_Baseline, Compare_Baseline)                                     \
+  TFC(GreaterThan_Baseline, Compare_Baseline)                                  \
+  TFC(LessThanOrEqual_Baseline, Compare_Baseline)                              \
+  TFC(GreaterThanOrEqual_Baseline, Compare_Baseline)                           \
+                                                                               \
+  TFC(Equal_WithFeedback, Compare_WithFeedback)                                \
+  TFC(StrictEqual_WithFeedback, Compare_WithFeedback)                          \
+  TFC(LessThan_WithFeedback, Compare_WithFeedback)                             \
+  TFC(GreaterThan_WithFeedback, Compare_WithFeedback)                          \
+  TFC(LessThanOrEqual_WithFeedback, Compare_WithFeedback)                      \
+  TFC(GreaterThanOrEqual_WithFeedback, Compare_WithFeedback)                   \
+                                                                               \
+  /* Unary ops with feedback collection */                                     \
+  TFC(BitwiseNot_Baseline, UnaryOp_Baseline)                                   \
+  TFC(Decrement_Baseline, UnaryOp_Baseline)                                    \
+  TFC(Increment_Baseline, UnaryOp_Baseline)                                    \
+  TFC(Negate_Baseline, UnaryOp_Baseline)                                       \
+  TFC(BitwiseNot_WithFeedback, UnaryOp_WithFeedback)                           \
+  TFC(Decrement_WithFeedback, UnaryOp_WithFeedback)                            \
+  TFC(Increment_WithFeedback, UnaryOp_WithFeedback)                            \
+  TFC(Negate_WithFeedback, UnaryOp_WithFeedback)                               \
+                                                                               \
+  /* String helpers */                                                         \
+  TFS(StringAdd_CheckNone, NeedsContext::kYes, kLeft, kRight)                  \
+  TFS(SubString, NeedsContext::kYes, kString, kFrom, kTo)                      \
+                                                                               \
+  /* Miscellaneous */                                                          \
+  ASM(DoubleToI, Void)                                                         \
+  TFC(GetProperty, GetProperty)                                                \
+  TFS(GetPropertyWithReceiver, NeedsContext::kYes, kObject, kKey, kReceiver,   \
+      kOnNonExistent)                                                          \
+  TFS(SetProperty, NeedsContext::kYes, kReceiver, kKey, kValue)                \
+  TFS(CreateDataProperty, NeedsContext::kYes, kReceiver, kKey, kValue)         \
+  TFS(GetOwnPropertyDescriptor, NeedsContext::kYes, kReceiver, kKey)           \
+  ASM(MemCopyUint8Uint8, CCall)                                                \
+  ASM(MemMove, CCall)                                                          \
+  TFC(FindNonDefaultConstructorOrConstruct,                                    \
+      FindNonDefaultConstructorOrConstruct)                                    \
+  TFS(OrdinaryGetOwnPropertyDescriptor, NeedsContext::kYes, kReceiver, kKey)
+
+// Exposed builtins can be called directly from JavaScript or WebAssembly, for
+// example through a JSFunction. When the sandbox is enabled, this means that
+// they will be exposed through the code pointer table (CPT).
+// TODO(saelo): there are probably more builtins in here that should move to
+// the internal builtin list above.
+#define EXPOSED_BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM)          \
+  /* Interpreter */                                                            \
+  /* InterpreterEntryTrampoline dispatches to the interpreter to run a */      \
+  /* JSFunction in the form of bytecodes */                                    \
+  ASM(InterpreterEntryTrampoline, JSTrampoline)                                \
+  ASM(InterpreterEntryTrampolineForProfiling, JSTrampoline)                    \
+  ASM(InterpreterForwardAllArgsThenConstruct, ConstructForwardAllArgs)         \
+  ASM(InterpreterPushArgsThenCall, InterpreterPushArgsThenCall)                \
+  ASM(InterpreterPushUndefinedAndArgsThenCall, InterpreterPushArgsThenCall)    \
+  ASM(InterpreterPushArgsThenCallWithFinalSpread, InterpreterPushArgsThenCall) \
+  ASM(InterpreterPushArgsThenConstruct, InterpreterPushArgsThenConstruct)      \
+  ASM(InterpreterPushArgsThenFastConstructFunction,                            \
+      InterpreterPushArgsThenConstruct)                                        \
+  ASM(InterpreterPushArgsThenConstructArrayFunction,                           \
+      InterpreterPushArgsThenConstruct)                                        \
+  ASM(InterpreterPushArgsThenConstructWithFinalSpread,                         \
+      InterpreterPushArgsThenConstruct)                                        \
+  ASM(InterpreterEnterAtBytecode, Void)                                        \
+  ASM(InterpreterEnterAtNextBytecode, Void)                                    \
+  ASM(InterpreterOnStackReplacement, OnStackReplacement)                       \
+                                                                               \
+  /* Code life-cycle */                                                        \
+  TFC(CompileLazy, JSTrampoline)                                               \
+  TFC(CompileLazyDeoptimizedCode, JSTrampoline)                                \
+  TFC(InstantiateAsmJs, JSTrampoline)                                          \
+  ASM(NotifyDeoptimized, Void)                                                 \
+                                                                               \
+  /* API callback handling */                                                  \
+  ASM(CallApiCallbackGeneric, CallApiCallbackGeneric)                          \
+  ASM(CallApiCallbackOptimizedNoProfiling, CallApiCallbackOptimized)           \
+  ASM(CallApiCallbackOptimized, CallApiCallbackOptimized)                      \
+  ASM(CallApiGetter, ApiGetter)                                                \
+  TFC(HandleApiCallOrConstruct, JSTrampoline)                                  \
+  CPP(HandleApiConstruct)                                                      \
+  CPP(HandleApiCallAsFunctionDelegate)                                         \
+  CPP(HandleApiCallAsConstructorDelegate)                                      \
+                                                                               \
+  /* Debugger */                                                               \
+  TFJ(DebugBreakTrampoline, kDontAdaptArgumentsSentinel)                       \
+  ASM(RestartFrameTrampoline, RestartFrameTrampoline)                          \
                                                                                \
   /* Handlers */                                                               \
   TFH(KeyedLoadIC_PolymorphicName, LoadWithVector)                             \
@@ -647,63 +795,6 @@ namespace internal {
   CPP(JsonRawJson)                                                             \
   CPP(JsonIsRawJson)                                                           \
                                                                                \
-  /* ICs */                                                                    \
-  TFH(LoadIC, LoadWithVector)                                                  \
-  TFH(LoadIC_Megamorphic, LoadWithVector)                                      \
-  TFH(LoadIC_Noninlined, LoadWithVector)                                       \
-  TFH(LoadICTrampoline, Load)                                                  \
-  TFH(LoadICBaseline, LoadBaseline)                                            \
-  TFH(LoadICTrampoline_Megamorphic, Load)                                      \
-  TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
-  TFH(LoadSuperICBaseline, LoadWithReceiverBaseline)                           \
-  TFH(KeyedLoadIC, KeyedLoadWithVector)                                        \
-  TFH(KeyedLoadIC_Megamorphic, KeyedLoadWithVector)                            \
-  TFH(KeyedLoadICTrampoline, KeyedLoad)                                        \
-  TFH(KeyedLoadICBaseline, KeyedLoadBaseline)                                  \
-  TFH(KeyedLoadICTrampoline_Megamorphic, KeyedLoad)                            \
-  TFH(StoreGlobalIC, StoreGlobalWithVector)                                    \
-  TFH(StoreGlobalICTrampoline, StoreGlobal)                                    \
-  TFH(StoreGlobalICBaseline, StoreGlobalBaseline)                              \
-  TFH(StoreIC, StoreWithVector)                                                \
-  TFH(StoreIC_Megamorphic, StoreWithVector)                                    \
-  TFH(StoreICTrampoline, Store)                                                \
-  TFH(StoreICTrampoline_Megamorphic, Store)                                    \
-  TFH(StoreICBaseline, StoreBaseline)                                          \
-  TFH(DefineNamedOwnIC, StoreWithVector)                                       \
-  TFH(DefineNamedOwnICTrampoline, Store)                                       \
-  TFH(DefineNamedOwnICBaseline, StoreBaseline)                                 \
-  TFH(KeyedStoreIC, StoreWithVector)                                           \
-  TFH(KeyedStoreICTrampoline, Store)                                           \
-  TFH(KeyedStoreICTrampoline_Megamorphic, Store)                               \
-  TFH(KeyedStoreICBaseline, StoreBaseline)                                     \
-  TFH(DefineKeyedOwnIC, DefineKeyedOwnWithVector)                              \
-  TFH(DefineKeyedOwnICTrampoline, DefineKeyedOwn)                              \
-  TFH(DefineKeyedOwnICBaseline, DefineKeyedOwnBaseline)                        \
-  TFH(StoreInArrayLiteralIC, StoreWithVector)                                  \
-  TFH(StoreInArrayLiteralICBaseline, StoreBaseline)                            \
-  TFH(LookupContextTrampoline, LookupTrampoline)                               \
-  TFH(LookupContextBaseline, LookupBaseline)                                   \
-  TFH(LookupContextInsideTypeofTrampoline, LookupTrampoline)                   \
-  TFH(LookupContextInsideTypeofBaseline, LookupBaseline)                       \
-  TFH(LoadGlobalIC, LoadGlobalWithVector)                                      \
-  TFH(LoadGlobalICInsideTypeof, LoadGlobalWithVector)                          \
-  TFH(LoadGlobalICTrampoline, LoadGlobal)                                      \
-  TFH(LoadGlobalICBaseline, LoadGlobalBaseline)                                \
-  TFH(LoadGlobalICInsideTypeofTrampoline, LoadGlobal)                          \
-  TFH(LoadGlobalICInsideTypeofBaseline, LoadGlobalBaseline)                    \
-  TFH(LookupGlobalIC, LookupWithVector)                                        \
-  TFH(LookupGlobalICTrampoline, LookupTrampoline)                              \
-  TFH(LookupGlobalICBaseline, LookupBaseline)                                  \
-  TFH(LookupGlobalICInsideTypeof, LookupWithVector)                            \
-  TFH(LookupGlobalICInsideTypeofTrampoline, LookupTrampoline)                  \
-  TFH(LookupGlobalICInsideTypeofBaseline, LookupBaseline)                      \
-  TFH(CloneObjectIC, CloneObjectWithVector)                                    \
-  TFH(CloneObjectICBaseline, CloneObjectBaseline)                              \
-  TFH(CloneObjectIC_Slow, CloneObjectWithVector)                               \
-  TFH(KeyedHasIC, KeyedHasICWithVector)                                        \
-  TFH(KeyedHasICBaseline, KeyedHasICBaseline)                                  \
-  TFH(KeyedHasIC_Megamorphic, KeyedHasICWithVector)                            \
-                                                                               \
   /* IterableToList */                                                         \
   /* ES #sec-iterabletolist */                                                 \
   TFS(IterableToList, NeedsContext::kYes, kIterable, kIteratorFn)              \
@@ -748,70 +839,6 @@ namespace internal {
   CPP(NumberPrototypeToPrecision)                                              \
   TFC(SameValue, CompareNoContext)                                             \
   TFC(SameValueNumbersOnly, CompareNoContext)                                  \
-                                                                               \
-  /* Binary ops with feedback collection */                                    \
-  TFC(Add_Baseline, BinaryOp_Baseline)                                         \
-  TFC(AddSmi_Baseline, BinarySmiOp_Baseline)                                   \
-  TFC(Subtract_Baseline, BinaryOp_Baseline)                                    \
-  TFC(SubtractSmi_Baseline, BinarySmiOp_Baseline)                              \
-  TFC(Multiply_Baseline, BinaryOp_Baseline)                                    \
-  TFC(MultiplySmi_Baseline, BinarySmiOp_Baseline)                              \
-  TFC(Divide_Baseline, BinaryOp_Baseline)                                      \
-  TFC(DivideSmi_Baseline, BinarySmiOp_Baseline)                                \
-  TFC(Modulus_Baseline, BinaryOp_Baseline)                                     \
-  TFC(ModulusSmi_Baseline, BinarySmiOp_Baseline)                               \
-  TFC(Exponentiate_Baseline, BinaryOp_Baseline)                                \
-  TFC(ExponentiateSmi_Baseline, BinarySmiOp_Baseline)                          \
-  TFC(BitwiseAnd_Baseline, BinaryOp_Baseline)                                  \
-  TFC(BitwiseAndSmi_Baseline, BinarySmiOp_Baseline)                            \
-  TFC(BitwiseOr_Baseline, BinaryOp_Baseline)                                   \
-  TFC(BitwiseOrSmi_Baseline, BinarySmiOp_Baseline)                             \
-  TFC(BitwiseXor_Baseline, BinaryOp_Baseline)                                  \
-  TFC(BitwiseXorSmi_Baseline, BinarySmiOp_Baseline)                            \
-  TFC(ShiftLeft_Baseline, BinaryOp_Baseline)                                   \
-  TFC(ShiftLeftSmi_Baseline, BinarySmiOp_Baseline)                             \
-  TFC(ShiftRight_Baseline, BinaryOp_Baseline)                                  \
-  TFC(ShiftRightSmi_Baseline, BinarySmiOp_Baseline)                            \
-  TFC(ShiftRightLogical_Baseline, BinaryOp_Baseline)                           \
-  TFC(ShiftRightLogicalSmi_Baseline, BinarySmiOp_Baseline)                     \
-                                                                               \
-  TFC(Add_WithFeedback, BinaryOp_WithFeedback)                                 \
-  TFC(Subtract_WithFeedback, BinaryOp_WithFeedback)                            \
-  TFC(Multiply_WithFeedback, BinaryOp_WithFeedback)                            \
-  TFC(Divide_WithFeedback, BinaryOp_WithFeedback)                              \
-  TFC(Modulus_WithFeedback, BinaryOp_WithFeedback)                             \
-  TFC(Exponentiate_WithFeedback, BinaryOp_WithFeedback)                        \
-  TFC(BitwiseAnd_WithFeedback, BinaryOp_WithFeedback)                          \
-  TFC(BitwiseOr_WithFeedback, BinaryOp_WithFeedback)                           \
-  TFC(BitwiseXor_WithFeedback, BinaryOp_WithFeedback)                          \
-  TFC(ShiftLeft_WithFeedback, BinaryOp_WithFeedback)                           \
-  TFC(ShiftRight_WithFeedback, BinaryOp_WithFeedback)                          \
-  TFC(ShiftRightLogical_WithFeedback, BinaryOp_WithFeedback)                   \
-                                                                               \
-  /* Compare ops with feedback collection */                                   \
-  TFC(Equal_Baseline, Compare_Baseline)                                        \
-  TFC(StrictEqual_Baseline, Compare_Baseline)                                  \
-  TFC(LessThan_Baseline, Compare_Baseline)                                     \
-  TFC(GreaterThan_Baseline, Compare_Baseline)                                  \
-  TFC(LessThanOrEqual_Baseline, Compare_Baseline)                              \
-  TFC(GreaterThanOrEqual_Baseline, Compare_Baseline)                           \
-                                                                               \
-  TFC(Equal_WithFeedback, Compare_WithFeedback)                                \
-  TFC(StrictEqual_WithFeedback, Compare_WithFeedback)                          \
-  TFC(LessThan_WithFeedback, Compare_WithFeedback)                             \
-  TFC(GreaterThan_WithFeedback, Compare_WithFeedback)                          \
-  TFC(LessThanOrEqual_WithFeedback, Compare_WithFeedback)                      \
-  TFC(GreaterThanOrEqual_WithFeedback, Compare_WithFeedback)                   \
-                                                                               \
-  /* Unary ops with feedback collection */                                     \
-  TFC(BitwiseNot_Baseline, UnaryOp_Baseline)                                   \
-  TFC(Decrement_Baseline, UnaryOp_Baseline)                                    \
-  TFC(Increment_Baseline, UnaryOp_Baseline)                                    \
-  TFC(Negate_Baseline, UnaryOp_Baseline)                                       \
-  TFC(BitwiseNot_WithFeedback, UnaryOp_WithFeedback)                           \
-  TFC(Decrement_WithFeedback, UnaryOp_WithFeedback)                            \
-  TFC(Increment_WithFeedback, UnaryOp_WithFeedback)                            \
-  TFC(Negate_WithFeedback, UnaryOp_WithFeedback)                               \
                                                                                \
   /* Object */                                                                 \
   /* ES #sec-object-constructor */                                             \
@@ -1123,24 +1150,6 @@ namespace internal {
   ASM(CEntry_Return2_ArgvOnStack_NoBuiltinExit, CEntryDummy)                   \
   ASM(WasmCEntry, CEntryDummy)                                                 \
   ASM(DirectCEntry, CEntryDummy)                                               \
-                                                                               \
-  /* String helpers */                                                         \
-  TFS(StringAdd_CheckNone, NeedsContext::kYes, kLeft, kRight)                  \
-  TFS(SubString, NeedsContext::kYes, kString, kFrom, kTo)                      \
-                                                                               \
-  /* Miscellaneous */                                                          \
-  ASM(DoubleToI, Void)                                                         \
-  TFC(GetProperty, GetProperty)                                                \
-  TFS(GetPropertyWithReceiver, NeedsContext::kYes, kObject, kKey, kReceiver,   \
-      kOnNonExistent)                                                          \
-  TFS(SetProperty, NeedsContext::kYes, kReceiver, kKey, kValue)                \
-  TFS(CreateDataProperty, NeedsContext::kYes, kReceiver, kKey, kValue)         \
-  TFS(GetOwnPropertyDescriptor, NeedsContext::kYes, kReceiver, kKey)           \
-  ASM(MemCopyUint8Uint8, CCall)                                                \
-  ASM(MemMove, CCall)                                                          \
-  TFC(FindNonDefaultConstructorOrConstruct,                                    \
-      FindNonDefaultConstructorOrConstruct)                                    \
-  TFS(OrdinaryGetOwnPropertyDescriptor, NeedsContext::kYes, kReceiver, kKey)   \
                                                                                \
   /* Trace */                                                                  \
   CPP(IsTraceCategoryEnabled)                                                  \
@@ -1750,9 +1759,10 @@ namespace internal {
   TFJ(StringFixedArrayFromIterable, kJSArgcReceiverSlots, kIterable)           \
   TFJ(TemporalInstantFixedArrayFromIterable, kJSArgcReceiverSlots, kIterable)
 
-#define BUILTIN_LIST_BASE(CPP, TFJ, TFC, TFS, TFH, ASM) \
-  BUILTIN_LIST_BASE_TIER0(CPP, TFJ, TFC, TFS, TFH, ASM) \
-  BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM)
+#define BUILTIN_LIST_BASE(CPP, TFJ, TFC, TFS, TFH, ASM)          \
+  BUILTIN_LIST_BASE_TIER0(CPP, TFJ, TFC, TFS, TFH, ASM)          \
+  INTERNAL_BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM) \
+  EXPOSED_BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM)
 
 #ifdef V8_INTL_SUPPORT
 #define BUILTIN_LIST_INTL(CPP, TFJ, TFS)                               \
@@ -1998,10 +2008,11 @@ namespace internal {
 #define BUILTIN_LIST_TIER0(CPP, TFJ, TFC, TFS, TFH, BCH, ASM) \
   BUILTIN_LIST_BASE_TIER0(CPP, TFJ, TFC, TFS, TFH, ASM)
 
-#define BUILTIN_LIST_TIER1(CPP, TFJ, TFC, TFS, TFH, BCH, ASM) \
-  BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM)       \
-  BUILTIN_LIST_FROM_TORQUE(CPP, TFJ, TFC, TFS, TFH, ASM)      \
-  BUILTIN_LIST_INTL(CPP, TFJ, TFS)                            \
+#define BUILTIN_LIST_TIER1(CPP, TFJ, TFC, TFS, TFH, BCH, ASM)    \
+  INTERNAL_BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM) \
+  EXPOSED_BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM)  \
+  BUILTIN_LIST_FROM_TORQUE(CPP, TFJ, TFC, TFS, TFH, ASM)         \
+  BUILTIN_LIST_INTL(CPP, TFJ, TFS)                               \
   BUILTIN_LIST_BYTECODE_HANDLERS(BCH)
 
 // The exception thrown in the following builtins are caught
@@ -2045,6 +2056,9 @@ namespace internal {
 #define BUILTIN_LIST_TFC(V)                                       \
   BUILTIN_LIST(IGNORE_BUILTIN, IGNORE_BUILTIN, V, IGNORE_BUILTIN, \
                IGNORE_BUILTIN, IGNORE_BUILTIN, IGNORE_BUILTIN)
+
+#define BUILTIN_LIST_INTERNAL(V) \
+  INTERNAL_BUILTIN_LIST_BASE_TIER1(V, V, V, V, V, V)
 
 }  // namespace internal
 }  // namespace v8
