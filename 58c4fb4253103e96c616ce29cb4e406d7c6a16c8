@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6906a119_d3f340cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-26T08:18:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "58c4fb4253103e96c616ce29cb4e406d7c6a16c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45e0a651_bb05764f",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "Yea I thought about it, but in my case I don\u0027t particularly care about whether it\u0027s to WordPtr or Word32, and in general, \"TaggedBitcastSmi\" is a useful generic thing to check since it tells you whether eliding/moving is allowed or not (`REDUCE(TaggedBitcast)` in machine-optimizaion-reducer.h for instance could probably use this kTaggedBitcastSmi, although this will be for a subsequent CL). I\u0027d suggest to keep both versions.",
       "parentUuid": "45e0a651_bb05764f",
+      "range": {
+        "startLine": 281,
+        "startChar": 6,
+        "endLine": 281,
+        "endChar": 23
+      },
+      "revId": "58c4fb4253103e96c616ce29cb4e406d7c6a16c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef91864_dfd88fe5",
+        "filename": "src/compiler/turboshaft/opmasks.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-26T08:18:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5c51deb7_4e79b59e",
       "range": {
         "startLine": 281,
         "startChar": 6,
