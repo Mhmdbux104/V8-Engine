@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440588ce_40f00773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-01-26T13:00:40Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "85ddf6432b1ed9fe2a6ca667882e5dd53fc989bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57c03c9_083381c0",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-01-26T13:00:40Z",
+      "side": 1,
+      "message": "While this is fine for me, I am curious why you are changing this from MemoryChunkHeader --\u003e MemoryChunk. Wouldn\u0027t the MarkingBitmap be also stored outside the \"cage\" with the rest of the MemoryChunkHeader?",
+      "revId": "85ddf6432b1ed9fe2a6ca667882e5dd53fc989bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
