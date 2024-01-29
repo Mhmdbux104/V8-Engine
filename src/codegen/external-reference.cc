@@ -969,8 +969,20 @@ FUNCTION_REFERENCE_WITH_TYPE(ieee754_exp_function, base::ieee754::exp,
                              BUILTIN_FP_CALL)
 FUNCTION_REFERENCE_WITH_TYPE(ieee754_expm1_function, base::ieee754::expm1,
                              BUILTIN_FP_CALL)
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+ExternalReference ExternalReference::ieee754_log_function() {
+  static_assert(IsValidExternalReferenceType<
+                decltype(&base::ieee754::fdlibm_log)>::value);
+  static_assert(
+      IsValidExternalReferenceType<decltype(&base::ieee754::libm_log)>::value);
+  auto* f = v8_flags.use_libm_log_functions ? base::ieee754::libm_log
+                                            : base::ieee754::fdlibm_log;
+  return ExternalReference(Redirect(FUNCTION_ADDR(f), BUILTIN_FP_CALL));
+}
+#else
 FUNCTION_REFERENCE_WITH_TYPE(ieee754_log_function, base::ieee754::log,
                              BUILTIN_FP_CALL)
+#endif
 FUNCTION_REFERENCE_WITH_TYPE(ieee754_log1p_function, base::ieee754::log1p,
                              BUILTIN_FP_CALL)
 FUNCTION_REFERENCE_WITH_TYPE(ieee754_log10_function, base::ieee754::log10,
@@ -983,9 +995,20 @@ FUNCTION_REFERENCE_WITH_TYPE(ieee754_tan_function, base::ieee754::tan,
                              BUILTIN_FP_CALL)
 FUNCTION_REFERENCE_WITH_TYPE(ieee754_tanh_function, base::ieee754::tanh,
                              BUILTIN_FP_CALL)
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+ExternalReference ExternalReference::ieee754_pow_function() {
+  static_assert(IsValidExternalReferenceType<
+                decltype(&base::ieee754::fdlibm_pow)>::value);
+  static_assert(
+      IsValidExternalReferenceType<decltype(&base::ieee754::libm_pow)>::value);
+  auto* f = v8_flags.use_libm_pow_functions ? base::ieee754::libm_pow
+                                            : base::ieee754::fdlibm_pow;
+  return ExternalReference(Redirect(FUNCTION_ADDR(f), BUILTIN_FP_CALL));
+}
+#else
 FUNCTION_REFERENCE_WITH_TYPE(ieee754_pow_function, base::ieee754::pow,
                              BUILTIN_FP_FP_CALL)
-
+#endif
 #if defined(V8_USE_LIBM_TRIG_FUNCTIONS)
 ExternalReference ExternalReference::ieee754_sin_function() {
   static_assert(
