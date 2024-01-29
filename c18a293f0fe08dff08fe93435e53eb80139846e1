@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02df3b8_9e908dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-29T08:53:22Z",
+      "side": 1,
+      "message": "I agree, this solution is not pretty. I couldn\u0027t think any solution that\u0027s better when considering all aspects (compilation speed, code cleanness, ...).\n\nWe can move this somewhere else once we find a better place!",
+      "parentUuid": "4b7ff1b7_7bdd9d41",
+      "revId": "c18a293f0fe08dff08fe93435e53eb80139846e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "135e84f0_1a6c3b6c",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be79d324_427ef365",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-29T08:53:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "135e84f0_1a6c3b6c",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "c18a293f0fe08dff08fe93435e53eb80139846e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f6b986_54f0b4cb",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-01-29T07:37:37Z",
       "side": 1,
       "message": "```suggestion\n    // We distinguish a few different cases.\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "revId": "c18a293f0fe08dff08fe93435e53eb80139846e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04199a8e_69ceaae1",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-29T08:53:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f6b986_54f0b4cb",
       "range": {
         "startLine": 75,
         "startChar": 10,
