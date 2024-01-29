@@ -387,4 +387,15 @@ Builtin ExampleBuiltinForTorqueFunctionPointerType(
 #define COS_IMPL(X) base::ieee754::cos(X)
 #endif
 
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+#define LOG_IMPL(X)                                           \
+  v8_flags.use_libm_log_function ? base::ieee754::libm_log(X) \
+                                 : base::ieee754::fdlibm_log(X)
+#define POW_IMPL(X, Y)                                           \
+  v8_flags.use_libm_pow_function ? base::ieee754::libm_pow(X, Y) \
+                                 : base::ieee754::fdlibm_pow(X, Y)
+#else
+#define LOG_IMPL(X) base::ieee754::log(X)
+#define POW_IMPL(X, Y) base::ieee754::pow(X, Y)
+#endif
 #endif  // V8_BUILTINS_BUILTINS_H_
