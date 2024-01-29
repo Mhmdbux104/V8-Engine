@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7ff1b7_7bdd9d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-29T07:37:37Z",
+      "side": 1,
+      "message": "I think that changing the Load kinds would be a bit easier if done before LoadElimination (in particular, no need to keep track of use counts), but \n\n  - for compile-time speed, this might be slightly worse (probably not a lot worse though, since it\u0027s mostly one additional walk over the graph, which is fast)\n  \n  - this would require inserting truncations in LoadElimination (eg, if a Word64 is stored, then loaded as a Word32, I think that we currently don\u0027t load eliminate, but we should instead load eliminate by replacing the Load with a Word64-\u003eWord32 truncation).\n  \n\nStill, it\u0027s not that bad in LateLoadElimination (in particular because it mostly doesn\u0027t interact much with Load Elimination), so I don\u0027t mind keeping this here (at least until we get the builtin pipeline ported; we can then think about refactoring projects to make things cleaner).",
+      "revId": "c18a293f0fe08dff08fe93435e53eb80139846e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135e84f0_1a6c3b6c",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-29T07:37:37Z",
+      "side": 1,
+      "message": "This looks like left-over from a previous version.",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "c18a293f0fe08dff08fe93435e53eb80139846e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f6b986_54f0b4cb",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-29T07:37:37Z",
+      "side": 1,
+      "message": "```suggestion\n    // We distinguish a few different cases.\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "revId": "c18a293f0fe08dff08fe93435e53eb80139846e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
