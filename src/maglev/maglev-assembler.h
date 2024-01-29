@@ -858,19 +858,19 @@ inline Condition ToCondition(AssertCondition cond) {
   }
 }
 
-constexpr Condition ConditionFor(Operation operation) {
+constexpr Condition ConditionFor(Operation operation, bool is_unsigned) {
   switch (operation) {
     case Operation::kEqual:
     case Operation::kStrictEqual:
       return kEqual;
     case Operation::kLessThan:
-      return kLessThan;
+      return is_unsigned ? kUnsignedLessThan : kLessThan;
     case Operation::kLessThanOrEqual:
-      return kLessThanEqual;
+      return is_unsigned ? kUnsignedLessThanEqual : kLessThanEqual;
     case Operation::kGreaterThan:
-      return kGreaterThan;
+      return is_unsigned ? kUnsignedGreaterThan : kGreaterThan;
     case Operation::kGreaterThanOrEqual:
-      return kGreaterThanEqual;
+      return is_unsigned ? kUnsignedGreaterThanEqual : kGreaterThanEqual;
     default:
       UNREACHABLE();
   }
