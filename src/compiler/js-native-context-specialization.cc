@@ -3316,8 +3316,15 @@ JSNativeContextSpecialization::BuildElementAccess(
         } else if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
           // Return the signaling NaN hole directly if all uses are
           // truncating.
-          vtrue = graph()->NewNode(simplified()->ChangeFloat64HoleToTagged(),
-                                   vtrue);
+          if (LoadModeHandlesHoles(keyed_mode.load_mode())) {
+            vtrue = graph()->NewNode(simplified()->ChangeFloat64HoleToTagged(),
+                                     vtrue);
+          } else {
+            vtrue = etrue = graph()->NewNode(
+                simplified()->CheckFloat64Hole(
+                    CheckFloat64HoleMode::kNeverReturnHole, FeedbackSource()),
+                vtrue, etrue, if_true);
+          }
         }
       }
 
@@ -3356,7 +3363,8 @@ JSNativeContextSpecialization::BuildElementAccess(
       } else if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
         // Perform the hole check on the result.
         // Check if we are allowed to return the hole directly.
-        if (CanTreatHoleAsUndefined(receiver_maps)) {
+        if (CanTreatHoleAsUndefined(receiver_maps) &&
+            LoadModeHandlesHoles(keyed_mode.load_mode())) {
           // Return the signaling NaN hole directly if all uses are
           // truncating.
           value = graph()->NewNode(simplified()->ChangeFloat64HoleToTagged(),
