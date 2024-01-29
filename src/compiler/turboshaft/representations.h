@@ -863,8 +863,7 @@ V8_INLINE size_t hash_value(MemoryRepresentation rep) {
   return static_cast<size_t>(rep.value());
 }
 
-V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
-                                           MemoryRepresentation rep);
+std::ostream& operator<<(std::ostream& os, MemoryRepresentation rep);
 
 }  // namespace v8::internal::compiler::turboshaft
 
