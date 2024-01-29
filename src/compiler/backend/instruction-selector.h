@@ -569,6 +569,12 @@ class InstructionSelectorT final : public Adapter {
 
   node_t FindProjection(node_t node, size_t projection_index);
 
+  base::Vector<const turboshaft::OpIndex> turboshaft_uses(
+      turboshaft::OpIndex node) const {
+    DCHECK(turboshaft_use_map_.has_value());
+    return turboshaft_use_map_->uses(node);
+  }
+
  private:
   friend class OperandGeneratorT<Adapter>;
 
@@ -1030,11 +1036,6 @@ class InstructionSelectorT final : public Adapter {
   schedule_t schedule() const { return schedule_; }
   Linkage* linkage() const { return linkage_; }
   InstructionSequence* sequence() const { return sequence_; }
-  base::Vector<const turboshaft::OpIndex> turboshaft_uses(
-      turboshaft::OpIndex node) const {
-    DCHECK(turboshaft_use_map_.has_value());
-    return turboshaft_use_map_->uses(node);
-  }
   Zone* instruction_zone() const { return sequence()->zone(); }
   Zone* zone() const { return zone_; }
 

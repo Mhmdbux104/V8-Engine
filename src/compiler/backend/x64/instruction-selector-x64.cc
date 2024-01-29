@@ -330,9 +330,40 @@ TryMatchBaseWithScaledIndexAndDisplacement64ForWordBinop(
   BaseWithScaledIndexAndDisplacementMatch<TurboshaftAdapter> result;
   result.displacement_mode = kPositiveDisplacement;
 
-  auto OwnedByAddressingOperand = [](OpIndex) {
-    // TODO(nicohartmann@): Consider providing this. For now we just allow
-    // everything to be covered regardless of other uses.
+  // OwnedByAddressingOperand returns true if {node} is only used by operations
+  // that have addressing-style complex operands, which means that it could be
+  // computed using complex memory operands rather than being computed before.
+  // This includes mainly Stores and Loads, but also some Sub and Add that can
+  // be computed with Lea.
+  auto OwnedByAddressingOperand = [&](OpIndex node) {
+    for (OpIndex user_idx : selector->turboshaft_uses(node)) {
+      const Operation& user = selector->turboshaft_graph()->Get(user_idx);
+      if (user.Is<LoadOp>() || user.Is<Opmask::kWord32Add>() ||
+          user.Is<Opmask::kWord64Add>()) {
+        // Skip addressing uses.
+        continue;
+      } else if (user.Is<Opmask::kWord32Sub>() ||
+                 user.Is<Opmask::kWord64Sub>()) {
+        if (const ConstantOp* right_cst =
+                selector->turboshaft_graph()
+                    ->Get(user.Cast<WordBinopOp>().right())
+                    .TryCast<ConstantOp>();
+            !right_cst || !right_cst->IsWord()) {
+          // If the subtrahend is not a constant, it is not an addressing use.
+          return false;
+        }
+        continue;
+      } else if (const StoreOp* store = user.TryCast<StoreOp>()) {
+        // If the stored value is this node, it is not an addressing use.
+        if (store->value() == node) return false;
+        // Otherwise it is used as an address and skipped.
+        continue;
+      } else {
+        // Non-addressing use found.
+        return false;
+      }
+    }
+    // All uses are addressing uses.
     return true;
   };
 
@@ -386,6 +417,11 @@ TryMatchBaseWithScaledIndexAndDisplacement64ForWordBinop(
     result.displacement = 0;
     return result;
   }
+  // MatchScaledIndex might have updated result.index and result.scale before
+  // OwnedByAddressingOperand bailed out of the previous "if"; we reset them
+  // here to be safe.
+  result.index = OpIndex{};
+  result.scale = 0;
 
   // Check ((... + ...) + ...)
   if (const WordBinopOp* left_add = selector->Get(left).TryCast<WordBinopOp>();

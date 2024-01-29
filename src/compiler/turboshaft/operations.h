@@ -2275,6 +2275,8 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
     }
   }
 
+  bool IsWord() const { return kind == Kind::kWord32 || kind == Kind::kWord64; }
+
   bool IsWord(uint64_t value) const {
     switch (kind) {
       case Kind::kWord32:
