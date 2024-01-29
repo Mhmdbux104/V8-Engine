@@ -2032,7 +2032,7 @@ class ConstantPoolPointerForwarder {
     for (Handle<BytecodeArray> bytecode_array : bytecode_arrays_to_update_) {
       local_heap_->Safepoint();
       DisallowGarbageCollection no_gc;
-      Tagged<FixedArray> constant_pool = bytecode_array->constant_pool();
+      Tagged<TrustedFixedArray> constant_pool = bytecode_array->constant_pool();
       IterateConstantPool(constant_pool);
     }
   }
@@ -2040,16 +2040,16 @@ class ConstantPoolPointerForwarder {
   bool HasAnythingToForward() const { return !forwarding_table_.empty(); }
 
  private:
-  void IterateConstantPool(Tagged<FixedArray> constant_pool) {
+  void IterateConstantPool(Tagged<TrustedFixedArray> constant_pool) {
     for (int i = 0, length = constant_pool->length(); i < length; ++i) {
       Tagged<Object> obj = constant_pool->get(i);
       if (IsSmi(obj)) continue;
       Tagged<HeapObject> heap_obj = HeapObject::cast(obj);
-      if (IsFixedArray(heap_obj, cage_base_)) {
+      if (IsTrustedFixedArray(heap_obj, cage_base_)) {
         // Constant pools can have nested fixed arrays, but such relationships
         // are acyclic and never more than a few layers deep, so recursion is
         // fine here.
-        IterateConstantPool(FixedArray::cast(heap_obj));
+        IterateConstantPool(TrustedFixedArray::cast(heap_obj));
       } else if (IsSharedFunctionInfo(heap_obj, cage_base_)) {
         auto it = forwarding_table_.find(
             SharedFunctionInfo::cast(heap_obj)->function_literal_id());
