@@ -16,6 +16,92 @@
       "message": "PTAL.",
       "revId": "65f52b247630a329b58bb855a28b0fa61354dd73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "512fd284_53cc42f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T17:44:55Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "65f52b247630a329b58bb855a28b0fa61354dd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25972669_fb2ae883",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5722,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T17:44:55Z",
+      "side": 1,
+      "message": "I think from here until line 5761, you can just drop these, they don\u0027t make much sense. (I think the checks in the old code are an artifact from an early vision that stringref might be useful without GC.)",
+      "range": {
+        "startLine": 5722,
+        "startChar": 8,
+        "endLine": 5722,
+        "endChar": 42
+      },
+      "revId": "65f52b247630a329b58bb855a28b0fa61354dd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d0269d_70d98c7c",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T17:44:55Z",
+      "side": 1,
+      "message": "nit: can merge these two lines.",
+      "range": {
+        "startLine": 2315,
+        "startChar": 47,
+        "endLine": 2316,
+        "endChar": 18
+      },
+      "revId": "65f52b247630a329b58bb855a28b0fa61354dd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176ae09c_5aceceea",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T17:44:55Z",
+      "side": 1,
+      "message": "Identical to lines 589-591, just drop it.",
+      "range": {
+        "startLine": 633,
+        "startChar": 2,
+        "endLine": 635,
+        "endChar": 64
+      },
+      "revId": "65f52b247630a329b58bb855a28b0fa61354dd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "This is the one place where we still check for \"wasm-gc\" being enabled.\nI think it still makes some sense to not try to inline asm.js functions. We haven\u0027t really tested this and it\u0027s unlikely that it\u0027ll provide any value given that most opcodes shouldn\u0027t be supported.\nI can add a TODO to remove this if we think we\u0027d like to inline asm.js functions into JS.",
       "revId": "8fb9074aa7db6d00f7359e587334ea8040f6414f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186838f0_5882fe81",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T17:44:55Z",
+      "side": 1,
+      "message": "I don\u0027t think we need a TODO. While I think, looked at on its own, supporting inlining of asm.js into JS might be interesting to support, we generally consider asm.js deprecated in favor of Wasm and try to avoid spending time on it.\n\nAn explanatory comment would be nice though, roughly:\n```\n  // Disable inlining for asm.js functions because we haven\u0027t tested it\n  // and most asm.js opcodes aren\u0027t supported anyway.\n```",
+      "parentUuid": "49ed7356_0b7da8bc",
+      "revId": "8fb9074aa7db6d00f7359e587334ea8040f6414f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
