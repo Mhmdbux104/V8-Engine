@@ -16,6 +16,23 @@
       "message": "alexmt@: PTAL from the crash-debugging\u0027s perspective (whether the coverage is sufficient; I manually ruled out some code branches).",
       "revId": "9f35ae9e8e8f3de93044ef9af29122193e0fbd31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d400d542_b2dc89c4",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6556,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2024-01-29T17:58:33Z",
+      "side": 1,
+      "message": "Defer to you, but should we also add logging in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/execution.cc;drc\u003d20cb8070fa5e69291d4a6ae626c55435a8d00802;l\u003d458?",
+      "revId": "9f35ae9e8e8f3de93044ef9af29122193e0fbd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
