@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2217e5e2_08856d80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-29T16:14:42Z",
+      "side": 1,
+      "message": "PTAL! This improves JetStream2 crypto Average-Score by 5-10%.",
+      "revId": "d02f8a3e03e87e99ac9361fbe33b919bdd7114d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
