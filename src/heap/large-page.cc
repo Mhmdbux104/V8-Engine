@@ -31,7 +31,7 @@ LargePage::LargePage(Heap* heap, BaseSpace* space, size_t chunk_size,
     FATAL("Code page is too large.");
   }
 
-  SetFlag(MemoryChunkHeader::LARGE_PAGE);
+  GetHeader()->SetFlag(MemoryChunkHeader::LARGE_PAGE);
   list_node().Initialize();
 }
 
@@ -44,7 +44,7 @@ LargePage* LargePage::Initialize(Heap* heap, MemoryChunk* chunk,
 
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(chunk->area_start(), chunk->area_size());
 
-  chunk->SetFlag(MemoryChunkHeader::LARGE_PAGE);
+  chunk->GetHeader()->SetFlag(MemoryChunkHeader::LARGE_PAGE);
   chunk->list_node().Initialize();
   return LargePage::cast(chunk);
 }

@@ -52,11 +52,14 @@ class MemoryAllocator {
     Pool& operator=(const Pool&) = delete;
 
     void Add(MemoryChunk* chunk) {
+#ifdef DEBUG
       DCHECK_NOT_NULL(chunk);
       DCHECK_EQ(chunk->size(), Page::kPageSize);
-      DCHECK(!chunk->IsLargePage());
-      DCHECK(!chunk->IsTrusted());
-      DCHECK_NE(chunk->executable(), EXECUTABLE);
+      MemoryChunkHeader* header = chunk->GetHeader();
+      DCHECK(!header->IsLargePage());
+      DCHECK(!header->IsTrusted());
+      DCHECK_NE(header->executable(), EXECUTABLE);
+#endif
       chunk->ReleaseAllAllocatedMemory();
       base::MutexGuard guard(&mutex_);
       pooled_chunks_.push_back(chunk);
@@ -378,7 +381,7 @@ class MemoryAllocator {
 #ifdef DEBUG
   void RegisterExecutableMemoryChunk(MemoryChunk* chunk) {
     base::MutexGuard guard(&executable_memory_mutex_);
-    DCHECK(chunk->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE));
+    DCHECK(chunk->GetHeader()->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE));
     DCHECK_EQ(executable_memory_.find(chunk), executable_memory_.end());
     executable_memory_.insert(chunk);
   }

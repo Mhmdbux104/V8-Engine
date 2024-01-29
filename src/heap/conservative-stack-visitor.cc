@@ -37,8 +37,9 @@ Address ConservativeStackVisitor::FindBasePtr(Address maybe_inner_ptr) const {
       allocator_->LookupChunkContainingAddress(maybe_inner_ptr);
   if (chunk == nullptr) return kNullAddress;
   DCHECK(chunk->Contains(maybe_inner_ptr));
+  const MemoryChunkHeader* header = chunk->GetHeader();
   // If it is contained in a large page, we want to mark the only object on it.
-  if (chunk->IsLargePage()) {
+  if (header->IsLargePage()) {
     // This could be simplified if we could guarantee that there are no free
     // space or filler objects in large pages. A few cctests violate this now.
     Tagged<HeapObject> obj(static_cast<const LargePage*>(chunk)->GetObject());
@@ -50,11 +51,11 @@ Address ConservativeStackVisitor::FindBasePtr(Address maybe_inner_ptr) const {
   // If it is not in the young generation and we're only interested in young
   // generation pointers, we must ignore it.
   if (Heap::IsYoungGenerationCollector(collector_) &&
-      !page->InYoungGeneration())
+      !header->InYoungGeneration())
     return kNullAddress;
   // If it is in the young generation "from" semispace, it is not used and we
   // must ignore it, as its markbits may not be clean.
-  if (page->IsFromPage()) return kNullAddress;
+  if (header->IsFromPage()) return kNullAddress;
   // Try to find the address of a previous valid object on this page.
   Address base_ptr =
       MarkingBitmap::FindPreviousValidObject(page, maybe_inner_ptr);
