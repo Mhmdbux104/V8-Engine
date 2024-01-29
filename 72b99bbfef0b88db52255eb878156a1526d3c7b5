@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f911eb_fdc351ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-29T16:11:45Z",
+      "side": 1,
+      "message": "Thanks for the review, Matthias.\n\nJakob, PTAL src/numbers! :)",
+      "revId": "72b99bbfef0b88db52255eb878156a1526d3c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

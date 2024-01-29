@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f865a52_6b16a99b",
+        "filename": "src/compiler/turboshaft/copying-phase.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-29T16:11:45Z",
+      "side": 1,
+      "message": "Not here no (since the input_block probably has multiple predecessor).\n\nI added a `DCHECK_EQ(output_block-\u003ePredecessorCount(), 1);` in DoCloneBlock; it\u0027s a bit harder to check that the predecessor is indeed the current block, but since we emit a Goto here to this block, there really shouldn\u0027t be a way for the destination to have another predecessor.",
+      "parentUuid": "6d8c624d_b639ae6a",
+      "range": {
+        "startLine": 118,
+        "startChar": 56,
+        "endLine": 118,
+        "endChar": 64
+      },
+      "revId": "f59c8e0fb268fb551ead5b8115b15a04a9db827b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d1fc60_10d78f15",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afee8ce9_386d2e18",
+        "filename": "src/compiler/turboshaft/copying-phase.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-29T16:11:45Z",
+      "side": 1,
+      "message": "Phis are not always at the beginning of a block, but indeed they can not depend on non-phi operations of the same block, and the only case where they can depend on Phis in the same block is for the 2nd input (backedge input) or loop phis. \nThus, the reordering is always allowed. I added a comment explaining this.",
+      "parentUuid": "a3d1fc60_10d78f15",
+      "range": {
+        "startLine": 390,
+        "startChar": 8,
+        "endLine": 390,
+        "endChar": 66
+      },
+      "revId": "f59c8e0fb268fb551ead5b8115b15a04a9db827b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0413fee8_7009681b",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-01-29T11:05:55Z",
       "side": 1,
       "message": "Nit: `Control` \u003d operation implying control flow?\nMaybe `VisitBlockTerminator` or something similar?",
+      "range": {
+        "startLine": 452,
+        "startChar": 6,
+        "endLine": 452,
+        "endChar": 18
+      },
+      "revId": "f59c8e0fb268fb551ead5b8115b15a04a9db827b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8174a185_df979398",
+        "filename": "src/compiler/turboshaft/copying-phase.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-29T16:11:45Z",
+      "side": 1,
+      "message": "Good idea. `control` is the name that was used in Turbofan schedules, but BlockTerminator is probably clearer :)",
+      "parentUuid": "0413fee8_7009681b",
       "range": {
         "startLine": 452,
         "startChar": 6,
