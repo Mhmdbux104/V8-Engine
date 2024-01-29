@@ -815,6 +815,18 @@ inline void MaglevAssembler::CompareFloat64AndBranch(
   Branch(cond, if_true, if_false, next_block);
 }
 
+inline void MaglevAssembler::CompareFloat64BitpatternAndBranchIfNotIdentical(
+    DoubleRegister src, uint64_t bitpattern, Label* if_not_identical) {
+  ScratchRegisterScope temps(this);
+  Register scratch1 = temps.Acquire();
+  Register scratch2 = temps.Acquire();
+  vmov(scratch1, scratch2, src);
+  Cmp(scratch1, static_cast<uint32_t>(bitpattern));
+  JumpIf(Condition::kNotEqual, if_not_identical);
+  Cmp(scratch2, static_cast<uint32_t>(bitpattern >> 32));
+  JumpIf(Condition::kNotEqual, if_not_identical);
+}
+
 inline void MaglevAssembler::PrepareCallCFunction(int num_reg_arguments,
                                                   int num_double_registers) {
   MacroAssembler::PrepareCallCFunction(num_reg_arguments, num_double_registers);

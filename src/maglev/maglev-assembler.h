@@ -465,6 +465,9 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
                                       BasicBlock* if_false,
                                       BasicBlock* next_block,
                                       BasicBlock* nan_failed);
+  inline void CompareFloat64BitpatternAndBranchIfNotIdentical(
+      DoubleRegister src, uint64_t bitpattern, Label* not_identical);
+
   inline void PrepareCallCFunction(int num_reg_arguments,
                                    int num_double_registers = 0);
 

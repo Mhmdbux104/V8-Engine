@@ -7396,18 +7396,19 @@ ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
     DCHECK(ref.IsHeapNumber());
     double ref_value = ref.AsHeapNumber().value();
     if (node->Is<Float64Constant>()) {
-      if (node->Cast<Float64Constant>()->value().get_scalar() == ref_value) {
+      if (base::bit_cast<uint64_t>(
+              node->Cast<Float64Constant>()->value().get_scalar()) ==
+          base::bit_cast<uint64_t>(ref_value)) {
         return ReduceResult::Done();
       }
-      // TODO(verwaest): Handle NaN.
       return EmitUnconditionalDeopt(DeoptimizeReason::kUnknown);
     } else if (compiler::OptionalHeapObjectRef constant =
                    TryGetConstant(node)) {
       if (constant.value().IsHeapNumber() &&
-          constant.value().AsHeapNumber().value() == ref_value) {
+          base::bit_cast<uint64_t>(constant.value().AsHeapNumber().value()) ==
+              base::bit_cast<uint64_t>(ref_value)) {
         return ReduceResult::Done();
       }
-      // TODO(verwaest): Handle NaN.
       return EmitUnconditionalDeopt(DeoptimizeReason::kUnknown);
     }
     AddNewNode<CheckValueEqualsFloat64>({GetFloat64(node)}, ref_value);
