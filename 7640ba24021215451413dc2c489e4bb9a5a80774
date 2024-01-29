@@ -16,6 +16,69 @@
       "message": "@jkummerow@chromium.org: PTAL.\n@leszeks@chromium.org: Please component-review `include/*`.",
       "revId": "7640ba24021215451413dc2c489e4bb9a5a80774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2edcd0f4_09d2e864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T14:08:44Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "7640ba24021215451413dc2c489e4bb9a5a80774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867b0d3f_ddd40f1e",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T14:08:44Z",
+      "side": 1,
+      "message": "nit: outdated comment",
+      "range": {
+        "startLine": 652,
+        "startChar": 45,
+        "endLine": 652,
+        "endChar": 47
+      },
+      "revId": "7640ba24021215451413dc2c489e4bb9a5a80774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86951ec_ba7a5b0a",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T14:08:44Z",
+      "side": 1,
+      "message": "I think you can also drop all 100+ occurrences of these (either in this CL or in a follow-up).",
+      "range": {
+        "startLine": 1936,
+        "startChar": 2,
+        "endLine": 1937,
+        "endChar": 25
+      },
+      "revId": "7640ba24021215451413dc2c489e4bb9a5a80774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
