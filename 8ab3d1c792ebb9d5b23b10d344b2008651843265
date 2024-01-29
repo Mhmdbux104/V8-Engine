@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03cb49b8_e5089aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-29T16:18:51Z",
+      "side": 1,
+      "message": "LGTM just some suggestions",
+      "revId": "8ab3d1c792ebb9d5b23b10d344b2008651843265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9867bf5c_3fa5937f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7400,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-29T16:18:51Z",
+      "side": 1,
+      "message": "Nit: float64_cst",
+      "range": {
+        "startLine": 7400,
+        "startChar": 14,
+        "endLine": 7400,
+        "endChar": 15
+      },
+      "revId": "8ab3d1c792ebb9d5b23b10d344b2008651843265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd6d6ad_144319f6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7402,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-29T16:18:51Z",
+      "side": 1,
+      "message": "Nit: overload (\u003d\u003d) operator in the Float64 class?\nOne can even check for hole-ness and nan-ness there as well. Wdyt?",
+      "range": {
+        "startLine": 7402,
+        "startChar": 10,
+        "endLine": 7402,
+        "endChar": 50
+      },
+      "revId": "8ab3d1c792ebb9d5b23b10d344b2008651843265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d329546f_40464b05",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7420,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-29T16:18:51Z",
+      "side": 1,
+      "message": "We could also add a new node CheckValueIsNan:\n```\nif (isnan(ref_value)) {\nAddNewNode\u003cCheckValueIsNan\u003e({GetFloat64(node)});\n} else {\nAddNewNode\u003cCheckValueEqualsFloat64\u003e({GetFloat64(node)}, ref_value);\n}\n```\n\nWe wouldn\u0027t need to pass {ref_value} and we could avoid a jump in CompareFloat64AndJumpIf.\n\nSince I guess CheckValueIsNan would be something like\n```\nUcomisd\njumpif(not a nan)\n```",
+      "range": {
+        "startLine": 7420,
+        "startChar": 0,
+        "endLine": 7420,
+        "endChar": 71
+      },
+      "revId": "8ab3d1c792ebb9d5b23b10d344b2008651843265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2151e017_9947a362",
+        "filename": "src/utils/boxed-float.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-29T16:18:51Z",
+      "side": 1,
+      "message": "Do you really need the bit pattern to be exactly equal in AddNewNodeOrGetEquivalent?\nWouldn\u0027t be enough if we differentiate between NanHole, Nan and all other patterns?\nSomething like:\n```\nif (is_nan()) {\nif (is_hole_nan()) {\n  return other.is_hole_nan();\n}\nreturn other.is_nan() \u0026\u0026 !other.is_hole_nan();\n}\nreturn bit_patter_ \u003d\u003d other.bit_patter_;\n```\nThis would also simplify BuildCheckValue",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "8ab3d1c792ebb9d5b23b10d344b2008651843265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
