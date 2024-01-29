@@ -16,6 +16,69 @@
       "message": "@jkummerow@chromium.org: PTAL.",
       "revId": "559a687949d83323a88721db6e39293b2738225f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3113f432_01b04c20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T12:04:27Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "559a687949d83323a88721db6e39293b2738225f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8291f9f_402cccee",
+        "filename": "test/mjsunit/regress/wasm/regress-1514072-2.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T12:04:27Z",
+      "side": 1,
+      "message": "```suggestion\n      // WasmGCTypeReducer ignores this as the else branch of the if following\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "559a687949d83323a88721db6e39293b2738225f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eaea28b_11ac55d6",
+        "filename": "test/mjsunit/regress/wasm/regress-1514072-2.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T12:04:27Z",
+      "side": 1,
+      "message": "```suggestion\nassertTraps(kTrapIllegalCast, () \u003d\u003e instance.exports.main(1));\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 36,
+        "endLine": 68,
+        "endChar": 41
+      },
+      "revId": "559a687949d83323a88721db6e39293b2738225f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
