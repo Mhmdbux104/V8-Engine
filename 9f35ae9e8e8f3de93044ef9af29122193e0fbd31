@@ -33,6 +33,24 @@
       "message": "Defer to you, but should we also add logging in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/execution.cc;drc\u003d20cb8070fa5e69291d4a6ae626c55435a8d00802;l\u003d458?",
       "revId": "9f35ae9e8e8f3de93044ef9af29122193e0fbd31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3ffba0_1baff7f5",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6556,
+      "author": {
+        "id": 1294707
+      },
+      "writtenOn": "2024-01-29T18:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d400d542_b2dc89c4",
+      "revId": "9f35ae9e8e8f3de93044ef9af29122193e0fbd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
