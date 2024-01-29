@@ -16,6 +16,23 @@
       "message": "CL is ready for review.\nI don\u0027t have permission to \"Commit-Queue\", please run CQ Dry Run to check.",
       "revId": "b6cea2ac029d3a825f0c76c02efdeb43b70c338d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57daafe2_ebbae7c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-29T10:49:36Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "b6cea2ac029d3a825f0c76c02efdeb43b70c338d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
