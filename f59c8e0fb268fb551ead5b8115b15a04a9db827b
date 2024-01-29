@@ -16,6 +16,109 @@
       "message": "PTAL! :)",
       "revId": "f59c8e0fb268fb551ead5b8115b15a04a9db827b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "829a4c30_106a945b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-29T11:05:55Z",
+      "side": 1,
+      "message": "LGTM with a few nits. 😊",
+      "revId": "f59c8e0fb268fb551ead5b8115b15a04a9db827b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8c624d_b639ae6a",
+        "filename": "src/compiler/turboshaft/copying-phase.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-29T11:05:55Z",
+      "side": 1,
+      "message": "Can we assert this here or do we miss any information for it?\n`DCHECK(input_block-\u003ePredecessorCount() \u003d\u003d 1\n        \u0026\u0026 input_block-\u003eLastPredecessor() \u003d\u003d Asm().current_block());`\n        or something similar?",
+      "range": {
+        "startLine": 118,
+        "startChar": 56,
+        "endLine": 118,
+        "endChar": 64
+      },
+      "revId": "f59c8e0fb268fb551ead5b8115b15a04a9db827b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d1fc60_10d78f15",
+        "filename": "src/compiler/turboshaft/copying-phase.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-29T11:05:55Z",
+      "side": 1,
+      "message": "I remember some discussion on whether phis would always be at the beginning of the loop header or not.\nThe code will certainly reorder in such a way. I guess, if such a loose ordering is allowed, a phi cannot depend on any other node of the same block other than another phi?",
+      "range": {
+        "startLine": 390,
+        "startChar": 8,
+        "endLine": 390,
+        "endChar": 66
+      },
+      "revId": "f59c8e0fb268fb551ead5b8115b15a04a9db827b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0413fee8_7009681b",
+        "filename": "src/compiler/turboshaft/copying-phase.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-29T11:05:55Z",
+      "side": 1,
+      "message": "Nit: `Control` \u003d operation implying control flow?\nMaybe `VisitBlockTerminator` or something similar?",
+      "range": {
+        "startLine": 452,
+        "startChar": 6,
+        "endLine": 452,
+        "endChar": 18
+      },
+      "revId": "f59c8e0fb268fb551ead5b8115b15a04a9db827b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993b8c23_7a5fae71",
+        "filename": "src/numbers/conversions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-29T11:05:55Z",
+      "side": 1,
+      "message": "You\u0027re missing an owner for this. 😊",
+      "revId": "f59c8e0fb268fb551ead5b8115b15a04a9db827b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
