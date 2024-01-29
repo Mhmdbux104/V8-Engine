@@ -540,6 +540,10 @@ class MaglevGraphBuilder {
 
     // Copy state.
     current_interpreter_frame_.CopyFrom(*compilation_unit_, merge_state);
+    // Expressions would have to be explicitly preserved across exceptions.
+    // However, at this point we do not know which ones might be used.
+    current_interpreter_frame_.known_node_aspects()
+        ->ClearAvailableExpressions();
 
     // Merges aren't simple fallthroughs, so we should reset the checkpoint
     // validity.
@@ -935,7 +939,7 @@ class MaglevGraphBuilder {
     }
     NodeT* node =
         NodeBase::New<NodeT>(zone(), inputs, std::forward<Args>(args)...);
-    DCHECK_EQ(node->options(), std::tuple{std::forward<Args>(args)...});
+    DCHECK(node->options() == std::tuple{std::forward<Args>(args)...});
     node->value_number = value_number;
     known_node_aspects().available_expressions[value_number] = {
         node, !node->properties().is_pure()
@@ -2384,6 +2388,10 @@ class MaglevGraphBuilder {
   template <typename T>
   static size_t gvn_hash_value(const T& in) {
     return base::hash_value(in);
+  }
+
+  static size_t gvn_hash_value(const Float64& f64) {
+    return base::hash_value(f64.get_bits());
   }
 
   static size_t gvn_hash_value(const compiler::MapRef& map) {
