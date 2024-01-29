@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d475f81e_e942de37",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1294707
+      },
+      "writtenOn": "2024-01-29T19:40:47Z",
+      "side": 1,
+      "message": "Ack. Removed.",
+      "parentUuid": "b9b7fe1c_04c958bf",
+      "range": {
+        "startLine": 486,
+        "startChar": 4,
+        "endLine": 487,
+        "endChar": 27
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3e1618b_7bf2f54f",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-29T19:08:39Z",
       "side": 1,
       "message": "Do you need to change this to `V8 Error: Failed to install ...` to make your regexp catch it?",
+      "range": {
+        "startLine": 6548,
+        "startChar": 26,
+        "endLine": 6548,
+        "endChar": 42
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9b3cfb_67cd0bfc",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6548,
+      "author": {
+        "id": 1294707
+      },
+      "writtenOn": "2024-01-29T19:40:47Z",
+      "side": 1,
+      "message": "There\u0027s an \"OR\" condition in the regexp, and it\u0027s able to catch the current string as well. Do you feel it\u0027s better to change the format to be consistent? I don\u0027t have a strong preference either way.",
+      "parentUuid": "f3e1618b_7bf2f54f",
       "range": {
         "startLine": 6548,
         "startChar": 26,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c95f11b_790c1d13",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6550,
+      "author": {
+        "id": 1294707
+      },
+      "writtenOn": "2024-01-29T19:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f2b94fb_bfc05a36",
+      "range": {
+        "startLine": 6550,
+        "startChar": 4,
+        "endLine": 6550,
+        "endChar": 28
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1e8a34d_8c4dfc10",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-01-29T19:08:39Z",
       "side": 1,
       "message": "Please follow the example from line 6548 and use `base::OS::PrintError`. Then you also won\u0027t need the new `#include \u003ciostream\u003e`.\n\nSame twice more below.",
+      "range": {
+        "startLine": 6569,
+        "startChar": 6,
+        "endLine": 6569,
+        "endChar": 18
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf87df6_f6f27273",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6569,
+      "author": {
+        "id": 1294707
+      },
+      "writtenOn": "2024-01-29T19:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1e8a34d_8c4dfc10",
       "range": {
         "startLine": 6569,
         "startChar": 6,
@@ -146,6 +242,30 @@
       "writtenOn": "2024-01-29T19:08:39Z",
       "side": 1,
       "message": "No need for a `std::string` here, just `base::OS::PrintError(\"... %s ...\", message-\u003eToCString().get())`.",
+      "range": {
+        "startLine": 6613,
+        "startChar": 4,
+        "endLine": 6613,
+        "endChar": 15
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc0de84_c68dc0f2",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1294707
+      },
+      "writtenOn": "2024-01-29T19:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8399ccb7_cbceebd3",
       "range": {
         "startLine": 6613,
         "startChar": 4,
