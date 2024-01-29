@@ -320,8 +320,6 @@ ReadOnlyPage::ReadOnlyPage(Heap* heap, BaseSpace* space, size_t chunk_size,
     : BasicMemoryChunk(heap, space, chunk_size, area_start, area_end,
                        std::move(reservation)) {
   allocated_bytes_ = 0;
-  GetHeader()->SetFlags(MemoryChunkHeader::NEVER_EVACUATE |
-                        MemoryChunkHeader::READ_ONLY_HEAP);
 }
 
 void ReadOnlyPage::MakeHeaderRelocatable() {
@@ -452,7 +450,7 @@ void ReadOnlySpace::Verify(Isolate* isolate,
 
     visitor->VerifyPage(page);
 
-    if (page == Page::FromAllocationAreaAddress(top_)) {
+    if (top_ && page == Page::FromAllocationAreaAddress(top_)) {
       allocation_pointer_found_in_space = true;
     }
     ReadOnlySpaceObjectIterator it(isolate->heap(), this, page);
@@ -752,7 +750,7 @@ size_t ReadOnlySpace::AllocateNextPageAt(Address pos) {
   ReadOnlyPage* page =
       heap_->memory_allocator()->AllocateReadOnlyPage(this, pos);
   // If this fails we probably allocated r/o space too late.
-  CHECK_EQ(reinterpret_cast<void*>(pos), page);
+  CHECK_EQ(pos, page->address());
   capacity_ += AreaSize();
   AccountCommitted(page->size());
   pages_.push_back(page);

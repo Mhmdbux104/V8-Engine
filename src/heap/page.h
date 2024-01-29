@@ -33,7 +33,7 @@ class Page : public MemoryChunk {
           MemoryChunkHeader::INCREMENTAL_MARKING);
 
   Page(Heap* heap, BaseSpace* space, size_t size, Address area_start,
-       Address area_end, VirtualMemory reservation, Executability executable);
+       Address area_end, VirtualMemory reservation);
 
   // Returns the page containing a given address. The address ranges
   // from [page_addr .. page_addr + kPageSize]. This only works if the object
@@ -68,7 +68,8 @@ class Page : public MemoryChunk {
 
   // Checks if address1 and address2 are on the same new space page.
   static bool OnSamePage(Address address1, Address address2) {
-    return Page::FromAddress(address1) == Page::FromAddress(address2);
+    return MemoryChunkHeader::FromAddress(address1) ==
+           MemoryChunkHeader::FromAddress(address2);
   }
 
   // Checks whether an address is page aligned.
