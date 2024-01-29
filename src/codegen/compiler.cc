@@ -611,10 +611,16 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
   counters->turbofan_optimize_total_foreground()->AddSample(
       static_cast<int>(time_foreground.InMicroseconds()));
 
-  if (v8_flags.profile_guided_optimization &&
-      shared->cached_tiering_decision() ==
-          CachedTieringDecision::kEarlyMaglev) {
-    shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyTurbofan);
+  if (v8_flags.profile_guided_optimization) {
+    if (shared->cached_tiering_decision() ==
+        CachedTieringDecision::kEarlyMaglev) {
+      shared->set_cached_tiering_decision(
+          CachedTieringDecision::kEarlyTurbofan);
+    } else if (shared->cached_tiering_decision() ==
+               CachedTieringDecision::kPending) {
+      shared->set_cached_tiering_decision(
+          CachedTieringDecision::kTurbofanSkipMaglev);
+    }
   }
 }
 
@@ -4151,7 +4157,8 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
                                     Handle<AbstractCode>::cast(code));
     job->RecordCompilationStats(isolate);
     if (v8_flags.profile_guided_optimization &&
-        shared->cached_tiering_decision() == CachedTieringDecision::kPending) {
+        shared->cached_tiering_decision() == CachedTieringDecision::kPending &&
+        !function->feedback_vector()->non_early_stable()) {
       shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyMaglev);
     }
     CompilerTracer::TraceFinishMaglevCompile(
