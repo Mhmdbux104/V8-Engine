@@ -87,6 +87,11 @@ class Float64 {
 
   static constexpr Float64 FromBits(uint64_t bits) { return Float64(bits); }
 
+  // Unlike doubles, equality is defined as equal bit-patterns. Even for NaN's.
+  bool operator==(const Float64& other) const {
+    return bit_pattern_ == other.bit_pattern_;
+  }
+
  private:
   uint64_t bit_pattern_ = 0;
 

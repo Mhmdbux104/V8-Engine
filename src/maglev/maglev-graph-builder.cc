@@ -7394,20 +7394,27 @@ ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
     AddNewNode<CheckValueEqualsInt32>({GetInt32(node)}, ref_value);
   } else {
     DCHECK(ref.IsHeapNumber());
-    double ref_value = ref.AsHeapNumber().value();
+    Float64 ref_value = Float64::FromBits(ref.AsHeapNumber().value_as_bits());
+    DCHECK(!ref_value.is_hole_nan());
     if (node->Is<Float64Constant>()) {
-      if (node->Cast<Float64Constant>()->value().get_scalar() == ref_value) {
+      Float64 c = node->Cast<Float64Constant>()->value();
+      DCHECK(!c.is_hole_nan());
+      if (c.get_scalar() == ref_value.get_scalar() ||
+          (c.is_nan() && ref_value.is_nan())) {
         return ReduceResult::Done();
       }
-      // TODO(verwaest): Handle NaN.
       return EmitUnconditionalDeopt(DeoptimizeReason::kUnknown);
     } else if (compiler::OptionalHeapObjectRef constant =
                    TryGetConstant(node)) {
-      if (constant.value().IsHeapNumber() &&
-          constant.value().AsHeapNumber().value() == ref_value) {
-        return ReduceResult::Done();
+      if (constant.value().IsHeapNumber()) {
+        Float64 c =
+            Float64::FromBits(constant.value().AsHeapNumber().value_as_bits());
+        DCHECK(!c.is_hole_nan());
+        if (c.get_scalar() == ref_value.get_scalar() ||
+            (c.is_nan() && ref_value.is_nan())) {
+          return ReduceResult::Done();
+        }
       }
-      // TODO(verwaest): Handle NaN.
       return EmitUnconditionalDeopt(DeoptimizeReason::kUnknown);
     }
     AddNewNode<CheckValueEqualsFloat64>({GetFloat64(node)}, ref_value);
