@@ -16,6 +16,144 @@
       "message": "jkummerow@: PTAL. Thanks!",
       "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b7fe1c_04c958bf",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T19:08:39Z",
+      "side": 1,
+      "message": "I think this is too spammy: execution may well be terminating here, that\u0027s not an error. (This is also what\u0027s causing the tryjob failure.)",
+      "range": {
+        "startLine": 486,
+        "startChar": 4,
+        "endLine": 487,
+        "endChar": 27
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e1618b_7bf2f54f",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6548,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T19:08:39Z",
+      "side": 1,
+      "message": "Do you need to change this to `V8 Error: Failed to install ...` to make your regexp catch it?",
+      "range": {
+        "startLine": 6548,
+        "startChar": 26,
+        "endLine": 6548,
+        "endChar": 42
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2b94fb_bfc05a36",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6550,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T19:08:39Z",
+      "side": 1,
+      "message": "If this is in fact needed, please add it (as `fflush(stderr);`) to `base::OS::PrintError` instead; see `src/base/platform/platform-{posix,win32}.cc`.",
+      "range": {
+        "startLine": 6550,
+        "startChar": 4,
+        "endLine": 6550,
+        "endChar": 28
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e8a34d_8c4dfc10",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6569,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T19:08:39Z",
+      "side": 1,
+      "message": "Please follow the example from line 6548 and use `base::OS::PrintError`. Then you also won\u0027t need the new `#include \u003ciostream\u003e`.\n\nSame twice more below.",
+      "range": {
+        "startLine": 6569,
+        "startChar": 6,
+        "endLine": 6569,
+        "endChar": 18
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7653cba7_222e5765",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6612,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T19:08:39Z",
+      "side": 1,
+      "message": "I suppose crashing here if evaluating `toString()` failed for any reason is just as good as producing a log message, because at least the crash reports will point at this location? Fine 😊",
+      "range": {
+        "startLine": 6612,
+        "startChar": 12,
+        "endLine": 6612,
+        "endChar": 30
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8399ccb7_cbceebd3",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-29T19:08:39Z",
+      "side": 1,
+      "message": "No need for a `std::string` here, just `base::OS::PrintError(\"... %s ...\", message-\u003eToCString().get())`.",
+      "range": {
+        "startLine": 6613,
+        "startChar": 4,
+        "endLine": 6613,
+        "endChar": 15
+      },
+      "revId": "1ec55bedcbfe01e57dfe091325ca60273f32cc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
