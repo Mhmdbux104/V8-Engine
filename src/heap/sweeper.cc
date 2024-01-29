@@ -367,7 +367,7 @@ void Sweeper::LocalSweeper::ParallelSweepSpace(AllocationSpace identity,
   while ((page = sweeper_->GetSweepingPageSafe(identity)) != nullptr) {
     ParallelSweepPage(page, identity, sweeping_mode);
     ++pages_freed;
-    if (page->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE)) {
+    if (page->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE)) {
       // Free list of a never-allocate page will be dropped later on.
       continue;
     }
@@ -1298,7 +1298,7 @@ void Sweeper::SweepEmptyNewSpacePage(Page* page) {
 
   page->ResetAllocationStatistics();
   page->ResetAgeInNewSpace();
-  page->ClearFlag(Page::NEVER_ALLOCATE_ON_PAGE);
+  page->ClearFlag(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE);
   paged_space->FreeDuringSweep(start, size);
   paged_space->IncreaseAllocatedBytes(0, page);
   paged_space->RelinkFreeListCategories(page);

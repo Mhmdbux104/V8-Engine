@@ -6086,8 +6086,8 @@ TEST(YoungGenerationLargeObjectAllocationScavenge) {
   Handle<FixedArray> array_small = isolate->factory()->NewFixedArray(200000);
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array_small);
   CHECK_EQ(NEW_LO_SPACE, chunk->owner_identity());
-  CHECK(chunk->IsFlagSet(MemoryChunk::LARGE_PAGE));
-  CHECK(chunk->IsFlagSet(MemoryChunk::TO_PAGE));
+  CHECK(chunk->IsFlagSet(MemoryChunkHeader::LARGE_PAGE));
+  CHECK(chunk->IsFlagSet(MemoryChunkHeader::TO_PAGE));
 
   Handle<Object> number = isolate->factory()->NewHeapNumber(123.456);
   array_small->set(0, *number);
@@ -6115,8 +6115,8 @@ TEST(YoungGenerationLargeObjectAllocationMarkCompact) {
   Handle<FixedArray> array_small = isolate->factory()->NewFixedArray(200000);
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array_small);
   CHECK_EQ(NEW_LO_SPACE, chunk->owner_identity());
-  CHECK(chunk->IsFlagSet(MemoryChunk::LARGE_PAGE));
-  CHECK(chunk->IsFlagSet(MemoryChunk::TO_PAGE));
+  CHECK(chunk->IsFlagSet(MemoryChunkHeader::LARGE_PAGE));
+  CHECK(chunk->IsFlagSet(MemoryChunkHeader::TO_PAGE));
 
   Handle<Object> number = isolate->factory()->NewHeapNumber(123.456);
   array_small->set(0, *number);
@@ -6146,7 +6146,7 @@ TEST(YoungGenerationLargeObjectAllocationReleaseScavenger) {
       Handle<FixedArray> array_small = isolate->factory()->NewFixedArray(20000);
       MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array_small);
       CHECK_EQ(NEW_LO_SPACE, chunk->owner_identity());
-      CHECK(chunk->IsFlagSet(MemoryChunk::TO_PAGE));
+      CHECK(chunk->IsFlagSet(MemoryChunkHeader::TO_PAGE));
     }
   }
 
