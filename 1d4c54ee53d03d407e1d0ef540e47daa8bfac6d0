@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703b5e8d_56ef5c9e",
+        "filename": "BUILD.gn",
+        "patchSetId": 105
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:38:05Z",
+      "side": 0,
+      "message": "This moved to the strict_warnings config, which we keep on as much as possible.",
+      "revId": "1d4c54ee53d03d407e1d0ef540e47daa8bfac6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2781e9ce_2eb3b1fb",
+        "filename": "test/unittests/compiler/simplified-lowering-unittest.cc",
+        "patchSetId": 105
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:38:05Z",
+      "side": 0,
+      "message": "This sorting bothered me....",
+      "revId": "1d4c54ee53d03d407e1d0ef540e47daa8bfac6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

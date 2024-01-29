@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d11e97_9f84aab9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 105
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:38:05Z",
+      "side": 1,
+      "message": "PTAL, I think this CL is ready to review. Left some hints as CL comments. I already made the CL smaller by chopping off some parts and landing them already. I think what remains should come together.\n\nleszeks: for C++ parts\nliviurau: for Python parts\neveryone: for the remaining files\n\nadetaylor, paulsemel: FYI",
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5681f4d8_d970b63e",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 105
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:38:05Z",
+      "side": 1,
+      "message": "This is a placeholder target, in case we rename or reorganize what\u0027s underneath.",
+      "range": {
+        "startLine": 881,
+        "startChar": 9,
+        "endLine": 881,
+        "endChar": 21
+      },
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9decd3fb_0934daa5",
+        "filename": "test/unittests/PRESUBMIT.py",
+        "patchSetId": 105
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:38:05Z",
+      "side": 1,
+      "message": "Need this to make the new python unit test run as part of presubmit. I also verified breaking it in another patchset.",
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a58bbc9_ec129075",
+        "filename": "test/unittests/compiler/simplified-lowering-unittest.cc",
+        "patchSetId": 105
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:38:05Z",
+      "side": 1,
+      "message": "The old test should have unchanged behavior.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 6
+      },
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2fc4ec_25fdc201",
+        "filename": "test/unittests/gen_fuzztest_configs.py",
+        "patchSetId": 105
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:38:05Z",
+      "side": 1,
+      "message": "This magic is inspired by an older version of Paul\u0027s CL here:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/5033719/14/testing/libfuzzer/gen_fuzztest_fuzzers.py",
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbbc513_600f0746",
+        "filename": "test/unittests/gen_fuzztest_configs.py",
+        "patchSetId": 105
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:38:05Z",
+      "side": 1,
+      "message": "Placing this symlink to centipede with a compilation target defined by GN is a nasty business. See discussion here:\nhttps://groups.google.com/a/chromium.org/g/chromium-dev/c/UEMkqNEkHIo",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 68
+      },
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4101cbbc_50ec5ddb",
+        "filename": "test/unittests/gen_fuzztest_configs_test.py",
+        "patchSetId": 105
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:38:05Z",
+      "side": 1,
+      "message": "This is how the output looks like when we call the executable with --list_fuzz_tests",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8b94b1_2166c24d",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 105
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:38:05Z",
+      "side": 1,
+      "message": "FYI, there\u0027s still a discussion if a fixed seed like this or fresh random seeds are more useful. Time will tell, but for now, I\u0027d leave it fixed, as the two added puzzles trigger too lightly with random seeds.",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 42
+      },
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
