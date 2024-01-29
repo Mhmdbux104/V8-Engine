@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62698f66_61b68c81",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4448,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-29T16:27:25Z",
+      "side": 0,
+      "message": "nit: why remove these (and the ones below)?",
+      "revId": "8282ae867aea04a21786603aaf49d67deb49e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0482e0d_98ea0a44",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4666,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-29T16:27:25Z",
+      "side": 0,
+      "message": "are we sure that all the cases below don\u0027t need to support oob loads? And if yes, is there a way of adding a check that ensures it in the future?\n\ne.g. the generic case in TryBuildPolymorphicElementAccess and TryBuildElementAccessOnString.",
+      "revId": "8282ae867aea04a21786603aaf49d67deb49e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

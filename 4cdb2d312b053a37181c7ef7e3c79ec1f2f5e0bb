@@ -157,6 +157,30 @@
       },
       "revId": "4cdb2d312b053a37181c7ef7e3c79ec1f2f5e0bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f4d39e_cd266088",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8792,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-29T16:27:25Z",
+      "side": 1,
+      "message": "I think I share Patrick\u0027s concerns here. I understand the implementation trick you mention is older than this CL. You are just extending it\u0027s use. What is clear is that there is some documentation missing, e.g. a comment that explains what you wrote above.\n\nWdyt about introducing ArrayIndexInBounds and ArrayIndexInBoundsCheck instructions?",
+      "parentUuid": "b837963f_0a0c9a5f",
+      "range": {
+        "startLine": 8792,
+        "startChar": 7,
+        "endLine": 8792,
+        "endChar": 11
+      },
+      "revId": "4cdb2d312b053a37181c7ef7e3c79ec1f2f5e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
