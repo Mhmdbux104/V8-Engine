@@ -471,7 +471,7 @@ Reduction JSInliner::ReduceJSWasmCall(Node* node) {
   // for wasm gc objects).
   WasmInlineResult inline_result;
   if (inline_wasm_fct_if_supported_ && fct_index != -1 && native_module &&
-      native_module->enabled_features().has_gc()) {
+      native_module->enabled_features() != wasm::WasmFeatures::ForAsmjs()) {
     inline_result = TryWasmInlining(call_node);
   }
 
