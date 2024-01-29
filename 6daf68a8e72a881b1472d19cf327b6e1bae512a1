@@ -98,6 +98,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8bc024_0b0ddf0e",
+        "filename": "test/unittests/gen_fuzztest_configs.py",
+        "patchSetId": 105
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-29T13:56:07Z",
+      "side": 1,
+      "message": "Still discussing the naming in the design doc. Will likely prefix this with v8_ to distinguish the resulting fuzzers, which on Clusterfuzz live in the top-level.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 8
+      },
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8dbbc513_600f0746",
