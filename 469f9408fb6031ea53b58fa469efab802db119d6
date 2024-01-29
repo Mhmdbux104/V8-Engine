@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d207bd2_67a3e6e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-29T09:26:37Z",
+      "side": 1,
+      "message": "Note that there are still lots of `enabled_.has_gc()` and similar checks in the function body decoder which you might also want to remove.",
+      "revId": "469f9408fb6031ea53b58fa469efab802db119d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
