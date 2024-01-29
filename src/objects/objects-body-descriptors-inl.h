@@ -498,7 +498,7 @@ class BytecodeArray::BodyDescriptor final : public BodyDescriptorBase {
                                  int object_size, ObjectVisitor* v) {
     IterateSelfIndirectPointer(obj, kBytecodeArrayIndirectPointerTag, v);
     IterateProtectedPointer(obj, kHandlerTableOffset, v);
-    IteratePointer(obj, kConstantPoolOffset, v);
+    IterateProtectedPointer(obj, kConstantPoolOffset, v);
     IteratePointer(obj, kWrapperOffset, v);
     IteratePointer(obj, kSourcePositionTableOffset, v);
   }

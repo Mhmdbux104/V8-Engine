@@ -1717,6 +1717,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                  CheckBounds::kDebugOnly);
   }
 
+  /*
+  // Same as above, but for trusted fixed arrays.
+  TNode<Object> UnsafeLoadTrustedFixedArrayElement(TNode<FixedArray> object,
+                                            TNode<IntPtrT> index,
+                                            int additional_offset = 0) {
+    return LoadFixedArrayElement(object, index, additional_offset,
+                                 CheckBounds::kDebugOnly);
+  }
+  */
+
   TNode<Object> LoadFixedArrayElement(TNode<FixedArray> object, int index,
                                       int additional_offset = 0) {
     return LoadFixedArrayElement(object, IntPtrConstant(index),

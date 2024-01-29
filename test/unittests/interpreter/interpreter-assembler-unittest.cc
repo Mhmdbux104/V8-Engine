@@ -398,11 +398,12 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadConstantPoolEntry) {
           c::IsParameter(InterpreterDispatchDescriptor::kBytecodeArray),
           c::IsIntPtrConstant(BytecodeArray::kConstantPoolOffset -
                               kHeapObjectTag));
-      EXPECT_THAT(load_constant,
-                  m.IsLoadFromObject(
-                      MachineType::AnyTagged(), constant_pool_matcher,
-                      c::IsIntPtrConstant(FixedArray::OffsetOfElementAt(2) -
-                                          kHeapObjectTag)));
+      EXPECT_THAT(
+          load_constant,
+          m.IsLoadFromObject(
+              MachineType::AnyTagged(), constant_pool_matcher,
+              c::IsIntPtrConstant(TrustedFixedArray::OffsetOfElementAt(2) -
+                                  kHeapObjectTag)));
     }
     {
       c::Node* index = m.UntypedParameter(2);
