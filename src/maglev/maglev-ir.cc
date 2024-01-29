@@ -4,6 +4,7 @@
 
 #include "src/maglev/maglev-ir.h"
 
+#include <cmath>
 #include <limits>
 
 #include "src/base/bounds.h"
@@ -2852,6 +2853,7 @@ void CheckValueEqualsInt32::GenerateCode(MaglevAssembler* masm,
 void CheckValueEqualsFloat64::SetValueLocationConstraints() {
   UseRegister(target_input());
   set_double_temporaries_needed(1);
+  set_temporaries_needed(std::isnan(value()) ? 2 : 0);
 }
 void CheckValueEqualsFloat64::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
@@ -2860,7 +2862,21 @@ void CheckValueEqualsFloat64::GenerateCode(MaglevAssembler* masm,
   DoubleRegister target = ToDoubleRegister(target_input());
   __ Move(scratch, value());
   Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kWrongValue);
-  __ CompareFloat64AndJumpIf(scratch, target, kNotEqual, fail, fail);
+  Label* nan = fail;
+  ZoneLabelRef done(masm);
+  if (std::isnan(value())) {
+    nan = __ MakeDeferredCode(
+        [](MaglevAssembler* masm, CheckValueEqualsFloat64* node,
+           DoubleRegister target, ZoneLabelRef done) {
+          Label* fail = __ GetDeoptLabel(node, DeoptimizeReason::kWrongValue);
+          __ CompareFloat64BitpatternAndBranchIfNotIdentical(
+              target, base::bit_cast<uint64_t>(node->value()), fail);
+          __ Jump(*done);
+        },
+        this, target, done);
+  }
+  __ CompareFloat64AndJumpIf(scratch, target, kNotEqual, fail, nan);
+  __ bind(*done);
 }
 
 void CheckValueEqualsString::SetValueLocationConstraints() {
