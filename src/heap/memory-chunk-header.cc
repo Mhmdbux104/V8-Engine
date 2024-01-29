@@ -33,8 +33,6 @@ bool MemoryChunkHeader::IsTrusted() const {
 
 #endif  // DEBUG
 
-Heap* MemoryChunkHeader::GetHeap() { return MemoryChunk()->heap(); }
-
 void MemoryChunkHeader::SetOldGenerationPageFlags(MarkingMode marking_mode,
                                                   bool in_shared_space) {
   if (marking_mode == MarkingMode::kMajorMarking) {

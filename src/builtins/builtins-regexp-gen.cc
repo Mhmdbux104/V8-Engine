@@ -931,10 +931,14 @@ TF_BUILTIN(RegExpExecAtom, RegExpBuiltinsAssembler) {
     StoreObjectField(match_info,
                      RegExpMatchInfo::kNumberOfCaptureRegistersOffset,
                      SmiConstant(kNumRegisters));
-    StoreObjectField(match_info, RegExpMatchInfo::kLastSubjectOffset,
-                     subject_string);
-    StoreObjectField(match_info, RegExpMatchInfo::kLastInputOffset,
-                     subject_string);
+    // StoreObjectField(match_info, RegExpMatchInfo::kLastSubjectOffset,
+    //                  subject_string);
+    OptimizedStoreFieldUnsafeNoWriteBarrier(
+        MachineRepresentation::kTagged, match_info,
+        RegExpMatchInfo::kLastSubjectOffset, subject_string);
+    OptimizedStoreFieldUnsafeNoWriteBarrier(
+        MachineRepresentation::kTagged, match_info,
+        RegExpMatchInfo::kLastInputOffset, subject_string);
     UnsafeStoreArrayElement(match_info, 0, match_from,
                             UNSAFE_SKIP_WRITE_BARRIER);
     UnsafeStoreArrayElement(match_info, 1, match_to, UNSAFE_SKIP_WRITE_BARRIER);

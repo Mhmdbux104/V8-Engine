@@ -44,9 +44,11 @@ BasicMemoryChunk::BasicMemoryChunk(Heap* heap, BaseSpace* space,
       area_start_(area_start),
       area_end_(area_end),
       allocated_bytes_(area_end - area_start),
-      high_water_mark_(area_start - reinterpret_cast<Address>(this)),
+      high_water_mark_(area_start - address()),
       owner_(space),
-      reservation_(std::move(reservation)) {}
+      reservation_(std::move(reservation)) {
+  new (GetHeader()) MemoryChunkHeader(this);
+}
 
 bool BasicMemoryChunk::InOldSpace() const {
   return owner()->identity() == OLD_SPACE;
@@ -67,10 +69,12 @@ void BasicMemoryChunk::SynchronizedHeapLoad() const {
 
 class BasicMemoryChunkValidator {
   // Computed offsets should match the compiler generated ones.
-  static_assert(MemoryChunkLayout::kSizeOffset ==
-                offsetof(BasicMemoryChunk, size_));
   static_assert(MemoryChunkLayout::kFlagsOffset ==
                 offsetof(MemoryChunkHeader, main_thread_flags_));
+  static_assert(MemoryChunkLayout::kChunkOffset ==
+                offsetof(MemoryChunkHeader, chunk_));
+  static_assert(MemoryChunkLayout::kSizeOffset ==
+                offsetof(BasicMemoryChunk, size_));
   static_assert(MemoryChunkLayout::kHeapOffset ==
                 offsetof(BasicMemoryChunk, heap_));
   static_assert(offsetof(BasicMemoryChunk, size_) ==

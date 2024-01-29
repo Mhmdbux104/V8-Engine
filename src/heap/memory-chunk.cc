@@ -233,45 +233,50 @@ int MemoryChunk::ComputeFreeListsLength() {
 #ifdef DEBUG
 void MemoryChunk::ValidateOffsets(MemoryChunk* chunk) {
   // Note that we cannot use offsetof because MemoryChunk is not a POD.
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->slot_set_) - chunk->address(),
-            MemoryChunkLayout::kSlotSetOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->progress_bar_) - chunk->address(),
-            MemoryChunkLayout::kProgressBarOffset);
   DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->live_byte_count_) - chunk->address(),
-      MemoryChunkLayout::kLiveByteCountOffset);
+      reinterpret_cast<Address>(&chunk->slot_set_) - chunk->real_address(),
+      MemoryChunkLayout::kSlotSetOffset);
   DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->typed_slot_set_) - chunk->address(),
-      MemoryChunkLayout::kTypedSlotSetOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->mutex_) - chunk->address(),
+      reinterpret_cast<Address>(&chunk->progress_bar_) - chunk->real_address(),
+      MemoryChunkLayout::kProgressBarOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->live_byte_count_) -
+                chunk->real_address(),
+            MemoryChunkLayout::kLiveByteCountOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->typed_slot_set_) -
+                chunk->real_address(),
+            MemoryChunkLayout::kTypedSlotSetOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->mutex_) - chunk->real_address(),
             MemoryChunkLayout::kMutexOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->shared_mutex_) - chunk->address(),
-            MemoryChunkLayout::kSharedMutexOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->shared_mutex_) - chunk->real_address(),
+      MemoryChunkLayout::kSharedMutexOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->concurrent_sweeping_) -
-                chunk->address(),
+                chunk->real_address(),
             MemoryChunkLayout::kConcurrentSweepingOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->page_protection_change_mutex_) -
-                chunk->address(),
+                chunk->real_address(),
             MemoryChunkLayout::kPageProtectionChangeMutexOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->external_backing_store_bytes_) -
-                chunk->address(),
+                chunk->real_address(),
             MemoryChunkLayout::kExternalBackingStoreBytesOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->list_node_) - chunk->address(),
-            MemoryChunkLayout::kListNodeOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->categories_) - chunk->address(),
-            MemoryChunkLayout::kCategoriesOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->list_node_) - chunk->real_address(),
+      MemoryChunkLayout::kListNodeOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->categories_) - chunk->real_address(),
+      MemoryChunkLayout::kCategoriesOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->possibly_empty_buckets_) -
-                chunk->address(),
+                chunk->real_address(),
             MemoryChunkLayout::kPossiblyEmptyBucketsOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->active_system_pages_) -
-                chunk->address(),
+                chunk->real_address(),
             MemoryChunkLayout::kActiveSystemPagesOffset);
-  DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->allocated_lab_size_) - chunk->address(),
-      MemoryChunkLayout::kAllocatedLabSizeOffset);
-  DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->age_in_new_space_) - chunk->address(),
-      MemoryChunkLayout::kAgeInNewSpaceOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->allocated_lab_size_) -
+                chunk->real_address(),
+            MemoryChunkLayout::kAllocatedLabSizeOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->age_in_new_space_) -
+                chunk->real_address(),
+            MemoryChunkLayout::kAgeInNewSpaceOffset);
 }
 #endif
 
