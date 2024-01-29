@@ -1253,7 +1253,129 @@ Handle<Map> Map::RawCopy(Isolate* isolate, Handle<Map> src_handle,
   }
   Handle<HeapObject> prototype(src_handle->prototype(), isolate);
   Map::SetPrototype(isolate, result, prototype);
+  // Setup toString in validity cell. We shouldn't use same cell as the src map,
+  // in case we adding toString to new map, it will also validity the cell in
+  // source map.
+  /*Tagged<Object> maybe_cell =
+  src_handle->prototype_validity_cell(kRelaxedLoad); if (IsCell(maybe_cell)) {
+    result->set_prototype_validity_cell(maybe_cell, kRelaxedStore);
+  }*/
+  /*if(InstanceTypeChecker::IsJSObject(result->instance_type())){
+    ReadOnlyRoots roots(isolate);
+    if(Map::IsToStringValid(*result, isolate)){
+      result->set_prototype_validity_cell(roots.invalid_prototype_valid_toString_validity_cell(),
+                                     kRelaxedStore);
+    }
+    else{
+      result->set_prototype_validity_cell(roots.invalid_prototype_invalid_toString_validity_cell(),
+                                     kRelaxedStore);
+    }
+  }*/
   return result;
+}
+
+// The return value is whether this map's toString is invalid after initialized.
+bool Map::InitializeToStringBit(Isolate* isolate) {
+  // DCHECK(!toString_initialized());
+  if (toString_initialized()) {
+    return toString_invalidity();
+  }
+
+  ReadOnlyRoots roots(isolate);
+  Tagged<HeapObject> prototype = this->prototype();
+  bool prototype_toString_bit = true;
+  if (!IsNull(prototype, isolate)) {
+    prototype_toString_bit =
+        Map::cast(prototype->map())->InitializeToStringBit(isolate);
+  }
+  bool receiver_toString_bit = true;
+  if (instance_type() == JS_OBJECT_PROTOTYPE_TYPE) {
+    if (isolate->context()->address() != 0) {
+      HandleScope scope(isolate);
+      Handle<JSReceiver> obj_proto = isolate->initial_object_prototype();
+      Handle<String> toString_name = handle(roots.toString_string(), isolate);
+      MaybeHandle<Object> maybe_tostring_func =
+          JSReceiver::GetProperty(isolate, obj_proto, toString_name);
+      if (!maybe_tostring_func.is_null()) {
+        Handle<Object> tostring_func = maybe_tostring_func.ToHandleChecked();
+        if (isolate->native_context()->object_to_string() == *tostring_func) {
+          receiver_toString_bit = false;
+          // PrintF("init JS_OBJECT_PROTOTYPE_TYPE with valid toString\n");
+        }
+      }
+    }
+  } else if (!is_dictionary_map()) {
+    receiver_toString_bit =
+        instance_descriptors(isolate)
+            ->Search(roots.toString_string(), NumberOfOwnDescriptors())
+            .is_found();
+  }
+
+  bool toString_is_invalid = prototype_toString_bit || receiver_toString_bit;
+  Tagged<Object> maybe_cell = prototype_validity_cell(kRelaxedLoad);
+  if (IsCell(maybe_cell)) {
+    Tagged<Cell> cell = Cell::cast(maybe_cell);
+    if (cell ==
+        roots.invalid_prototype_uninitialized_toString_validity_cell()) {
+      // Read-only cells
+      if (toString_is_invalid) {
+        set_prototype_validity_cell(
+            roots.invalid_prototype_invalid_toString_validity_cell(),
+            kRelaxedStore);
+      } else {
+        set_prototype_validity_cell(
+            roots.invalid_prototype_valid_toString_validity_cell(),
+            kRelaxedStore);
+      }
+    } else {
+      // Read-Write cell, just modify the value in the cell.
+      bool chain_invalid =
+          PrototypeChainInvalidBits::decode(cell->value().ToSmi().value());
+      if (chain_invalid) {
+        if (toString_is_invalid) {
+          cell->set_value(Smi::FromInt(Map::kToStringBitInitialized |
+                                       Map::kPrototypeChainInvalid |
+                                       Map::kToStringModifiedInvalid));
+        } else {
+          cell->set_value(Smi::FromInt(Map::kToStringBitInitialized |
+                                       Map::kPrototypeChainInvalid));
+        }
+      } else {
+        if (toString_is_invalid) {
+          cell->set_value(Smi::FromInt(Map::kToStringBitInitialized |
+                                       Map::kToStringModifiedInvalid));
+        } else {
+          cell->set_value(Smi::FromInt(Map::kToStringBitInitialized));
+        }
+      }
+    }
+    // MapPrint(std::cout);
+    return toString_is_invalid;
+  } else {
+    // should cover smi case?
+    // MapPrint(std::cout);
+    // For some no JSObject, like JS_SHARED_STRUCT_TYPE.
+    // test case: out/opt.debug/d8 --test test/mjsunit/mjsunit.js
+    // test/mjsunit/shared-memory/shared-object-has-instance.js
+    // --random-seed=-409895456 --nohard-abort --testing-d8-test-runner
+    // --shared-string-table --harmony-struct
+    return false;
+    // UNREACHABLE();
+  }
+}
+
+bool Map::toString_initialized() const {
+  Tagged<Object> maybe_cell = prototype_validity_cell(kRelaxedLoad);
+  if (IsSmi(maybe_cell)) {
+    return false;
+  }
+  if (IsCell(maybe_cell)) {
+    Tagged<Cell> cell = Cell::cast(maybe_cell);
+    bool initialized_bit =
+        ToStringBitInitializedBits::decode(cell->value().ToSmi().value());
+    return initialized_bit;
+  }
+  UNREACHABLE();
 }
 
 Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
@@ -1464,6 +1586,9 @@ Handle<Map> Map::ShareDescriptor(Isolate* isolate, Handle<Map> map,
   if (name->IsInteresting(isolate)) {
     result->set_may_have_interesting_properties(true);
   }
+  if (name->IsToString(isolate)) {
+    JSObject::InvalidateToStringValidityCellChainsForMap(*result, isolate);
+  }
 
   // Ensure there's space for the new descriptor in the shared descriptor array.
   if (descriptors->number_of_slack_descriptors() == 0) {
@@ -1531,8 +1656,13 @@ Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
 
   // Properly mark the {result} if the {name} is an "interesting symbol".
   Handle<Name> name;
-  if (maybe_name.ToHandle(&name) && name->IsInteresting(isolate)) {
-    result->set_may_have_interesting_properties(true);
+  if (maybe_name.ToHandle(&name)) {
+    if (name->IsInteresting(isolate)) {
+      result->set_may_have_interesting_properties(true);
+    }
+    if (name->IsToString(isolate)) {
+      JSObject::InvalidateToStringValidityCellChainsForMap(*result, isolate);
+    }
   }
 
   if (map->is_prototype_map()) {
@@ -1621,7 +1751,12 @@ void Map::InstallDescriptors(Isolate* isolate, Handle<Map> parent,
   Handle<Name> name = handle(descriptors->GetKey(new_descriptor), isolate);
   if (parent->may_have_interesting_properties() ||
       name->IsInteresting(isolate)) {
-    child->set_may_have_interesting_properties(true);
+    if (name->IsToString(isolate)) {
+      // JSObject::InvalidateToStringValidityCellChainsForMap(*child, isolate);
+      JSObject::InvalidateToStringValidityCellChainsForMap(*child, isolate);
+    } else {
+      child->set_may_have_interesting_properties(true);
+    }
   }
   ConnectTransition(isolate, parent, child, name, SIMPLE_PROPERTY_TRANSITION);
 }
@@ -2356,15 +2491,84 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
   // Return existing cell if it's still valid.
   if (IsCell(maybe_cell)) {
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    if (cell->value() == Smi::FromInt(Map::kPrototypeChainValid)) {
+    bool prototype_chain_invalid_bit = PrototypeChainInvalidBits::decode(
+        Smi::cast(Cell::cast(maybe_cell)->value()).value());
+    if (!prototype_chain_invalid_bit) {
       return handle(cell, isolate);
     }
   }
   // Otherwise create a new cell.
   Handle<Cell> cell =
       isolate->factory()->NewCell(Smi::FromInt(Map::kPrototypeChainValid));
+  bool tostring_invalid_bit = true;
+  bool tostring_initialized_bit = false;
+
+  if (IsSmi(maybe_cell)) {
+    tostring_invalid_bit =
+        ToStringModifiedInvalidBits::decode(Smi::cast(maybe_cell).value());
+    tostring_initialized_bit =
+        ToStringBitInitializedBits::decode(Smi::cast(maybe_cell).value());
+  } else {
+    tostring_invalid_bit = ToStringModifiedInvalidBits::decode(
+        Smi::cast(Cell::cast(maybe_cell)->value()).value());
+    tostring_initialized_bit = ToStringBitInitializedBits::decode(
+        Smi::cast(Cell::cast(maybe_cell)->value()).value());
+  }
+
+  if (tostring_initialized_bit) {
+    Tagged<Smi> new_invalid_value;
+    if (tostring_invalid_bit) {
+      new_invalid_value = Smi::FromInt(Map::kToStringBitInitialized |
+                                       Map::kToStringModifiedInvalid |
+                                       Map::kPrototypeChainValid);
+    } else {
+      new_invalid_value = Smi::FromInt(Map::kToStringBitInitialized |
+                                       Map::kPrototypeChainValid);
+    }
+    cell->set_value(new_invalid_value);
+  }
+
   prototype->map()->set_prototype_validity_cell(*cell, kRelaxedStore);
   return cell;
+}
+
+bool Map::CheckAndCreatePrototypeChainValidityCellIfSameAsPrototype(
+    Isolate* isolate) {
+  Tagged<Map> current = *this;
+  Handle<Object> maybe_prototype;
+  if (IsJSGlobalObjectMap(current)) {
+    DCHECK(current->is_prototype_map());
+    // Global object is prototype of a global proxy and therefore we can
+    // use its validity cell for guarding global object's prototype change.
+    maybe_prototype = isolate->global_object();
+  } else {
+    maybe_prototype = handle(
+        current->GetPrototypeChainRootMap(isolate)->prototype(), isolate);
+  }
+  if (!IsJSObjectThatCanBeTrackedAsPrototype(*maybe_prototype)) {
+    return false;
+  }
+  Handle<JSObject> prototype = Handle<JSObject>::cast(maybe_prototype);
+  if (prototype->map()->prototype_validity_cell(kRelaxedLoad) ==
+      current->prototype_validity_cell(kRelaxedLoad)) {
+    // Step 1: invalid the cell in both successor and prototype(Otherwise we
+    // could allocate a new cell for prototype).
+    // A      -------------->      Object.prototype.
+    // Cell a(proto invalid)       Cell a(ptoto invalid).
+    JSObject::InvalidatePrototypeChains(current);
+
+    // Step 2: New cell for prototype.
+    //  A      -------------->     Object.prototype
+    //  Cell a(proto invalid)      Cell new(ptoto valid)
+    GetOrCreatePrototypeChainValidityCell(handle(current, isolate), isolate);
+
+    // Step 3: invalid toString bit in successor.
+    //  A      -------------------------------->     Object.prototype
+    //  Cell a(proto invalid, toString invalid)      Cell new(ptoto valid)
+    JSObject::InvalidateToStringValidityCellChainsForMap(current, isolate);
+    return true;
+  }
+  return false;
 }
 
 // static
@@ -2373,7 +2577,11 @@ bool Map::IsPrototypeChainInvalidated(Tagged<Map> map) {
   Tagged<Object> maybe_cell = map->prototype_validity_cell(kRelaxedLoad);
   if (IsCell(maybe_cell)) {
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    return cell->value() != Smi::FromInt(Map::kPrototypeChainValid);
+    bool invalid_bit =
+        PrototypeChainInvalidBits::decode(cell->value().ToSmi().value());
+    // intptr_t invalid_bit = invalid_value.value() &
+    // cell->value().ToSmi().value();
+    return invalid_bit;
   }
   return true;
 }

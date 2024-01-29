@@ -297,8 +297,13 @@ MaybeObjectHandle StoreHandler::StoreTransition(Isolate* isolate,
   } else {
     // Ensure the transition map contains a valid prototype validity cell.
     if (!validity_cell.is_null()) {
-      transition_map->set_prototype_validity_cell(*validity_cell,
-                                                  kRelaxedStore);
+      Tagged<Cell> cell = Cell::cast(*validity_cell);
+      if (Map::ToStringBitInitializedBits::decode(
+              cell->value().ToSmi().value())) {
+        transition_map->InitializeToStringBit(isolate);
+      } else {
+        transition_map->set_prototype_validity_cell(cell, kRelaxedStore);
+      }
     }
     return MaybeObjectHandle::Weak(transition_map);
   }

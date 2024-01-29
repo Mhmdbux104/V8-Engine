@@ -779,6 +779,10 @@ void Map::AppendDescriptor(Isolate* isolate, Descriptor* desc) {
   if (desc->GetKey()->IsInteresting(isolate)) {
     set_may_have_interesting_properties(true);
   }
+  if (desc->GetKey()->IsToString(isolate)) {
+    JSObject::InvalidateToStringValidityCellChainsForMap(Tagged<Map>(*this),
+                                                         isolate);
+  }
   PropertyDetails details = desc->GetDetails();
   if (details.location() == PropertyLocation::kField) {
     DCHECK_GT(UnusedPropertyFields(), 0);
@@ -883,7 +887,38 @@ bool Map::IsPrototypeValidityCellValid() const {
     return true;
   }
   Tagged<Smi> cell_value = Smi::cast(Cell::cast(validity_cell)->value());
-  return cell_value == Smi::FromInt(Map::kPrototypeChainValid);
+  bool invalid_bit = PrototypeChainInvalidBits::decode(cell_value.value());
+  return !invalid_bit;
+  /*Tagged<Object> maybe_cell = prototype_validity_cell(kRelaxedLoad);
+  if (IsCell(maybe_cell)) {
+    Tagged<Cell> cell = Cell::cast(maybe_cell);
+    bool invalid_bit =
+  PrototypeChainInvalidBits::decode(cell->value().ToSmi().value());
+    //intptr_t invalid_bit = invalid_value.value() &
+  cell->value().ToSmi().value(); return invalid_bit;
+  }
+  else{
+    CHECK(!IsSmi(maybe_cell));
+  }
+  return false;*/
+}
+
+bool Map::toString_invalidity() const {
+  Tagged<Object> maybe_cell = prototype_validity_cell(kRelaxedLoad);
+  if (IsSmi(maybe_cell)) {
+    bool invalid_bit1 =
+        ToStringModifiedInvalidBits::decode(Smi::cast(maybe_cell).value());
+    return invalid_bit1;
+  }
+  if (IsCell(maybe_cell)) {
+    Tagged<Cell> cell = Cell::cast(maybe_cell);
+    bool invalid_bit =
+        ToStringModifiedInvalidBits::decode(cell->value().ToSmi().value());
+    // intptr_t invalid_bit = invalid_value.value() &
+    // cell->value().ToSmi().value();
+    return invalid_bit;
+  }
+  UNREACHABLE();
 }
 
 DEF_GETTER(Map, GetConstructorRaw, Tagged<Object>) {

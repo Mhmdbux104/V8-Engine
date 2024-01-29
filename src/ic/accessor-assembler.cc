@@ -1425,11 +1425,15 @@ void AccessorAssembler::HandleStoreICHandlerCase(
 void AccessorAssembler::HandleStoreICTransitionMapHandlerCase(
     const StoreICParameters* p, TNode<Map> transition_map, Label* miss,
     StoreTransitionMapFlags flags) {
+  // Print("HandleStoreICTransitionMapHandlerCase\n");
   DCHECK_EQ(0, flags & ~kStoreTransitionMapFlagsMask);
   if (flags & kCheckPrototypeValidity) {
     TNode<Object> maybe_validity_cell =
         LoadObjectField(transition_map, Map::kPrototypeValidityCellOffset);
+    // Print("before CheckPrototypeValidityCell\n");
+    // Print("transition_map is:\n", transition_map);
     CheckPrototypeValidityCell(maybe_validity_cell, miss);
+    // Print("after CheckPrototypeValidityCell\n");
   }
 
   TNode<Uint32T> bitfield3 = LoadMapBitField3(transition_map);
@@ -1763,16 +1767,25 @@ void AccessorAssembler::StoreJSSharedStructField(
 
 void AccessorAssembler::CheckPrototypeValidityCell(
     TNode<Object> maybe_validity_cell, Label* miss) {
-  Label done(this);
-  GotoIf(
-      TaggedEqual(maybe_validity_cell, SmiConstant(Map::kPrototypeChainValid)),
-      &done);
-  CSA_DCHECK(this, TaggedIsNotSmi(maybe_validity_cell));
+  Label smi(this), cell(this), done(this);
+  Branch(TaggedIsSmi(maybe_validity_cell), &smi, &cell);
+  BIND(&smi);
+  {
+    GotoIf(TaggedEqual(maybe_validity_cell,
+                       SmiConstant(Map::kPrototypeChainValid)),
+           &done);
+    Unreachable();
+  }
 
-  TNode<Object> cell_value =
-      LoadObjectField(CAST(maybe_validity_cell), Cell::kValueOffset);
-  Branch(TaggedEqual(cell_value, SmiConstant(Map::kPrototypeChainValid)), &done,
-         miss);
+  BIND(&cell);
+  {
+    TNode<Smi> cell_smi =
+        LoadObjectField<Smi>(CAST(maybe_validity_cell), Cell::kValueOffset);
+    TNode<Smi> cell_value_bit =
+        SmiAnd(cell_smi, SmiConstant(Map::kPrototypeChainInvalid));
+    Branch(TaggedEqual(cell_value_bit, SmiConstant(Map::kPrototypeChainValid)),
+           &done, miss);
+  }
 
   BIND(&done);
 }

@@ -185,6 +185,19 @@ void LookupIterator::ReloadPropertyInformation() {
 void LookupIterator::InternalUpdateProtector(Isolate* isolate,
                                              Handle<Object> receiver_generic,
                                              Handle<Name> name) {
+  /*if (*name == roots.toString_string()) {
+    // CreatePrivateSymbol will create a symbol object, it will fail when set
+    // interesting bit. Is a non JS receiver here meet expection?
+    // out/opt.release/d8 --test test/mjsunit/mjsunit.js
+    // test/mjsunit/harmony/private.js --random-seed=-1813633241 --nohard-abort
+    // --testing-d8-test-runner --expose-gc --allow-natives-syntax
+    if (IsJSReceiver(*receiver, isolate)) {
+      Handle<JSObject> receiver_obj = Handle<JSObject>::cast(receiver);
+      //receiver_obj->JSObjectPrint(std::cout);
+      JSObject::InvalidateToStringValidityCell(*receiver_obj);
+      //receiver->map()->set_may_have_interesting_properties(true);
+    }
+  }*/
   if (isolate->bootstrapper()->IsActive()) return;
   if (!IsHeapObject(*receiver_generic)) return;
   Handle<HeapObject> receiver = Handle<HeapObject>::cast(receiver_generic);
@@ -337,6 +350,22 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
     if (receiver->map()->is_prototype_map() &&
         (IsJSPrimitiveWrapper(*receiver) || IsJSObjectPrototype(*receiver))) {
       Protectors::InvalidateNumberStringNotRegexpLike(isolate);
+    }
+  } else if (*name == roots.toString_string()) {
+    // CreatePrivateSymbol will create a symbol object, it will fail when set
+    // interesting bit. Is a non JS receiver here meet expection?
+    // out/opt.release/d8 --test test/mjsunit/mjsunit.js
+    // test/mjsunit/harmony/private.js --random-seed=-1813633241 --nohard-abort
+    // --testing-d8-test-runner --expose-gc --allow-natives-syntax
+    if (IsJSReceiver(*receiver, isolate)) {
+      // should check whether there is a cell first, then invalid it, otherwise
+      // we will introduce redundant cell allocation.
+      Handle<JSObject> receiver_obj = Handle<JSObject>::cast(receiver);
+      // receiver_obj->JSObjectPrint(std::cout);
+      // JSObject::InvalidateToStringValidityCellChains(*receiver_obj, isolate);
+      JSObject::InvalidateToStringValidityCellChainsForMap(receiver_obj->map(),
+                                                           isolate);
+      // receiver->map()->set_may_have_interesting_properties(true);
     }
   }
 }
@@ -666,9 +695,19 @@ void LookupIterator::ApplyTransitionToDataProperty(
       !transition->IsPrototypeValidityCellValid()) {
     // Only LookupIterator instances with DEFAULT (full prototype chain)
     // configuration can produce valid transition handler maps.
-    Handle<Object> validity_cell =
-        Map::GetOrCreatePrototypeChainValidityCell(transition, isolate());
-    transition->set_prototype_validity_cell(*validity_cell, kRelaxedStore);
+    // Handle<Object> validity_cell =
+    Map::GetOrCreatePrototypeChainValidityCell(transition, isolate());
+    // Maybe we should modify this validity_cell before call
+    // set_prototype_validity_cell, because
+    // GetOrCreatePrototypeChainValidityCell just consider the bit for toString
+    // on immediate prototype, but not on receiver, if receiver has an invalid
+    // bit, but the immediate prototype has a valid bit, then it may set the bit
+    // with valid in the receiver, it may bring error!
+
+    // The issue mentioned above was occured, tried to eliminate the set for
+    // validity cell in the receiver. So we also remove the defination of
+    // validity_cell in above comment.
+    // transition->set_prototype_validity_cell(*validity_cell, kRelaxedStore);
   }
 
   if (!IsJSProxy(*receiver, isolate_)) {
@@ -707,6 +746,10 @@ void LookupIterator::ApplyTransitionToDataProperty(
       if (name()->IsInteresting(isolate())) {
         dictionary->set_may_have_interesting_properties(true);
       }
+      if (name()->IsToString(isolate())) {
+        dictionary->set_toString_invalidity(true);
+      }
+
       // Reload details containing proper enumeration index value.
       property_details_ = dictionary->DetailsAt(number_);
     }
