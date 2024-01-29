@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabdd7ff_861dbe21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-29T14:06:38Z",
+      "side": 1,
+      "message": "lgtm from my side, please wait for Igor",
+      "revId": "5421763785fa9fd4d1ee6dc8e043b9dbd2e859a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
