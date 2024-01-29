@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2040a06a_11bfe06c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7400,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-29T16:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9867bf5c_3fa5937f",
+      "range": {
+        "startLine": 7400,
+        "startChar": 14,
+        "endLine": 7400,
+        "endChar": 15
+      },
+      "revId": "8ab3d1c792ebb9d5b23b10d344b2008651843265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd6d6ad_144319f6",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-29T16:18:51Z",
       "side": 1,
       "message": "Nit: overload (\u003d\u003d) operator in the Float64 class?\nOne can even check for hole-ness and nan-ness there as well. Wdyt?",
+      "range": {
+        "startLine": 7402,
+        "startChar": 10,
+        "endLine": 7402,
+        "endChar": 50
+      },
+      "revId": "8ab3d1c792ebb9d5b23b10d344b2008651843265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b07c33_19d39404",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7402,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-29T16:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd6d6ad_144319f6",
       "range": {
         "startLine": 7402,
         "startChar": 10,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03386d4a_a38f1b04",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7420,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-29T16:39:00Z",
+      "side": 1,
+      "message": "fair, but otoh this is such a fringe case that I wonder if it\u0027s worth...",
+      "parentUuid": "d329546f_40464b05",
+      "range": {
+        "startLine": 7420,
+        "startChar": 0,
+        "endLine": 7420,
+        "endChar": 71
+      },
+      "revId": "8ab3d1c792ebb9d5b23b10d344b2008651843265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2151e017_9947a362",
         "filename": "src/utils/boxed-float.h",
         "patchSetId": 4
@@ -100,6 +172,30 @@
       "writtenOn": "2024-01-29T16:18:51Z",
       "side": 1,
       "message": "Do you really need the bit pattern to be exactly equal in AddNewNodeOrGetEquivalent?\nWouldn\u0027t be enough if we differentiate between NanHole, Nan and all other patterns?\nSomething like:\n```\nif (is_nan()) {\nif (is_hole_nan()) {\n  return other.is_hole_nan();\n}\nreturn other.is_nan() \u0026\u0026 !other.is_hole_nan();\n}\nreturn bit_patter_ \u003d\u003d other.bit_patter_;\n```\nThis would also simplify BuildCheckValue",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "8ab3d1c792ebb9d5b23b10d344b2008651843265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e63790_06d77902",
+        "filename": "src/utils/boxed-float.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-29T16:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2151e017_9947a362",
       "range": {
         "startLine": 90,
         "startChar": 0,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1159bfd1_6f5e08a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-01-29T16:39:00Z",
+      "side": 1,
+      "message": "Thanks for the comments. I rebased the CL to not include the CSE change, as I want to land this one first and then the CSE changes on top. That makes more sense actually.",
+      "revId": "e3807ec4bd5f88aea94a52c4726aa0b849321886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
