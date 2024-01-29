@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6deb3ad3_2074586f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-29T15:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80ab13a_10b71913",
+      "range": {
+        "startLine": 591,
+        "startChar": 54,
+        "endLine": 591,
+        "endChar": 65
+      },
+      "revId": "4cdb2d312b053a37181c7ef7e3c79ec1f2f5e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62364f7e_28b55cf2",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2972a760_a6cb6012",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4503,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-29T15:34:07Z",
+      "side": 1,
+      "message": "You are right! We don\u0027t need that!",
+      "parentUuid": "62364f7e_28b55cf2",
+      "range": {
+        "startLine": 4503,
+        "startChar": 50,
+        "endLine": 4503,
+        "endChar": 60
+      },
+      "revId": "4cdb2d312b053a37181c7ef7e3c79ec1f2f5e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "475a7b2f_89082330",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-01-25T15:23:48Z",
       "side": 1,
       "message": "I think it would be cleaner to have a separate node `BranchIfUint32Compare`, as naming usually includes the value representation if relevant, and `Uint32` has its own value representation.",
+      "range": {
+        "startLine": 8792,
+        "startChar": 7,
+        "endLine": 8792,
+        "endChar": 11
+      },
+      "revId": "4cdb2d312b053a37181c7ef7e3c79ec1f2f5e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b837963f_0a0c9a5f",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8792,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-29T15:34:07Z",
+      "side": 1,
+      "message": "I don\u0027t think so. BranchIfUint32Compare would mean that I need Uint32 inputs, instead of Int32 inputs. That entails creating nodes to cast the Int32 inputs to uint32, which could fail. So I would need to create a confusing unsafe casting from int32 to uint32.\n\nWhat I want here is to compare 2 Int32 inputs using the machine unsigned comparation.\n\nNote that in my case we don\u0027t care if the index fail. The length would be unsigned, but the index can be negative. We rely on the fact the negative numbers have the last bit 1, so the check will fail for any positive length.",
+      "parentUuid": "475a7b2f_89082330",
       "range": {
         "startLine": 8792,
         "startChar": 7,
