@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547c00b8_646c7593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126912
+      },
+      "writtenOn": "2024-01-29T21:06:28Z",
+      "side": 1,
+      "message": "PTAL! Looks better to stop rolling our own copy of a copy. :)",
+      "revId": "abf0b8381a4a0375378f72215d5aa17b7cf3a934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
