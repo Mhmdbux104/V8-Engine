@@ -260,7 +260,7 @@ class GraphVisitor : public Next {
 #endif
     Asm().Goto(start);
     // Visiting `sub_graph`.
-    for (Block* block : sub_graph) {
+    for (const Block* block : sub_graph) {
       blocks_needing_variables_.Add(block->index().id());
       VisitBlock<false>(block);
     }
