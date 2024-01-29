@@ -16,6 +16,98 @@
       "message": "Hi Leszek, Could you please help take a look at this change of porting libm log and pow to V8? \n\nThis change reduces the execution time of Math.log and Math.pow in micro benchmark below by ~16% and ~56%.\n\ne.g. log-test\n\nfor (let i \u003d 0; i \u003c 5000000; i++) {\n  var result \u003d Math.log(numbers[i]); // random inputs [0, 200)\n  results.push(result);\n}\n\nTests are added to ensure the precision of calculations.",
       "revId": "61649c5891475dd55b94418a7d51a574fef18155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08fa4b0_5d4b640c",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-29T11:14:24Z",
+      "side": 1,
+      "message": "put this next to `v8_use_libm_trig_functions`. Ideally we\u0027d have a single option for both tbh.",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 31
+      },
+      "revId": "61649c5891475dd55b94418a7d51a574fef18155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68134d5_b46badb4",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-29T11:14:24Z",
+      "side": 1,
+      "message": "is this necessary?",
+      "range": {
+        "startLine": 431,
+        "startChar": 6,
+        "endLine": 431,
+        "endChar": 58
+      },
+      "revId": "61649c5891475dd55b94418a7d51a574fef18155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971ada20_1c1de046",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 6546,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-29T11:14:24Z",
+      "side": 1,
+      "message": "can this be `if (x64) { ...include x86/fpu... } else {... include generic... }`?",
+      "range": {
+        "startLine": 6541,
+        "startChar": 0,
+        "endLine": 6546,
+        "endChar": 0
+      },
+      "revId": "61649c5891475dd55b94418a7d51a574fef18155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe35ba3_a692db56",
+        "filename": "third_party/glibc/src/sysdeps/ieee754/dbl-64/libm_math.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-29T11:14:24Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "61649c5891475dd55b94418a7d51a574fef18155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
