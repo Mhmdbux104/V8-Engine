@@ -588,6 +588,8 @@ class WasmGraphBuilder {
       CheckForNull string_null_check);
   Node* WellKnown_StringToLowerCaseStringref(Node* string,
                                              CheckForNull null_check);
+  Node* WellKnown_FastAPICall(uint32_t index, base::Vector<Node*> args,
+                              wasm::WasmCodePosition position);
   Node* WellKnown_ParseFloat(Node* string, CheckForNull null_check);
   Node* WellKnown_DoubleToString(Node* n);
   Node* WellKnown_IntToString(Node* n, Node* radix);

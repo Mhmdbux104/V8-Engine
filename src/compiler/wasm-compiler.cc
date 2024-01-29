@@ -3605,8 +3605,25 @@ Node* WasmGraphBuilder::TableGet(uint32_t table_index, Node* index,
                                  wasm::WasmCodePosition position) {
   const wasm::WasmTable& table = env_->module->tables[table_index];
   bool is_funcref = IsSubtypeOf(table.type, wasm::kWasmFuncRef, env_->module);
-  auto stub =
-      is_funcref ? Builtin::kWasmTableGetFuncRef : Builtin::kWasmTableGet;
+  if (!is_funcref) {
+    Node* tables = LOAD_INSTANCE_FIELD(Tables, MachineType::AnyTagged());
+    Node* table_object = gasm_->LoadImmutableFixedArrayElement(
+        tables, gasm_->IntPtrConstant(table_index));
+    Node* entries_count = gasm_->LoadFromObject(
+        MachineType::AnyTagged(), table_object,
+        wasm::ObjectAccess::ToTagged(WasmTableObject::kCurrentLengthOffset));
+    gasm_->TrapUnless(gasm_->Int32LessThan(index, entries_count),
+                      TrapId::kTrapTableOutOfBounds);
+    Node* table_entries = gasm_->LoadFromObject(
+        MachineType::AnyTagged(), table_object,
+        wasm::ObjectAccess::ToTagged(WasmTableObject::kEntriesOffset));
+
+    Node* entry = gasm_->LoadFixedArrayElement(
+        table_entries, gasm_->BuildChangeInt32ToIntPtr(index));
+
+    return entry;
+  }
+  auto stub = Builtin::kWasmTableGetFuncRef;
 
   return gasm_->CallBuiltinThroughJumptable(
       stub, Operator::kNoThrow, gasm_->IntPtrConstant(table_index), index);
@@ -6857,6 +6874,101 @@ Node* WasmGraphBuilder::WellKnown_StringToLowerCaseStringref(
 #else
   UNREACHABLE();
 #endif
+}
+
+Node* WasmGraphBuilder::WellKnown_FastAPICall(uint32_t func_index,
+                                              base::Vector<Node*> args,
+                                              wasm::WasmCodePosition position) {
+  Node* receiver = args[1];
+  Node* imports_array =
+      LOAD_INSTANCE_FIELD(WellKnownImports, MachineType::TaggedPointer());
+  Node* data = gasm_->LoadFixedArrayElementPtr(imports_array, func_index);
+  Node* cached_map = gasm_->Load(
+      MachineType::TaggedPointer(), data,
+      wasm::ObjectAccess::ToTagged(WasmFastApiCallData::kCachedMapOffset));
+  DCHECK_GE(args.size(), 2);
+  auto if_equal_maps = gasm_->MakeLabel();
+  auto if_unknown_receiver = gasm_->MakeDeferredLabel();
+  gasm_->GotoIf(gasm_->IsSmi(receiver), &if_unknown_receiver);
+
+  Node* map = gasm_->LoadMap(receiver);
+  // Clear the weak bit.
+  cached_map = gasm_->BitcastWordToTagged(
+      gasm_->WordAnd(gasm_->BitcastMaybeObjectToWord(cached_map),
+                     gasm_->IntPtrConstant(~kWeakHeapObjectMask)));
+  gasm_->GotoIf(gasm_->TaggedEqual(map, cached_map), &if_equal_maps);
+  gasm_->Goto(&if_unknown_receiver);
+
+  gasm_->Bind(&if_unknown_receiver);
+  Node* context =
+      LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer());
+  gasm_->CallBuiltin(Builtin::kWasmFastApiCallTypeCheckAndUpdateIC,
+                     Operator::kNoDeopt, data, receiver, context);
+  gasm_->Goto(&if_equal_maps);
+
+  gasm_->Bind(&if_equal_maps);
+  Node* receiver_handle;
+  {
+    constexpr int kAlign = alignof(uintptr_t);
+    constexpr int kSize = sizeof(uintptr_t);
+    receiver_handle = gasm_->StackSlot(kSize, kAlign);
+    gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 receiver_handle, 0, receiver);
+  }
+  Node* options_object;
+  {
+    const int kAlign = alignof(v8::FastApiCallbackOptions);
+    const int kSize = sizeof(v8::FastApiCallbackOptions);
+
+    options_object = gasm_->StackSlot(kSize, kAlign);
+
+    // fallback = 0
+    gasm_->Store(
+        StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
+        options_object, offsetof(v8::FastApiCallbackOptions, fallback),
+        gasm_->Int32Constant((0)));
+
+    gasm_->Store(
+        StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
+        options_object, offsetof(v8::FastApiCallbackOptions, data),
+        gasm_->Int32Constant((0)));
+
+    gasm_->Store(
+        StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
+        options_object, offsetof(v8::FastApiCallbackOptions, wasm_memory),
+        gasm_->Int32Constant((0)));
+  }
+
+  const wasm::FunctionSig* sig = env_->module->functions[func_index].sig;
+  size_t param_count = sig->parameter_count();
+  // The first parameter in the signature is the receiver
+  MachineSignature::Builder builder(graph()->zone(), 1, param_count + 1);
+  builder.AddReturn(sig->GetReturn().machine_type());
+  for (auto wasm_type : sig->parameters()) {
+    builder.AddParam(wasm_type.machine_type());
+  }
+  builder.AddParam(MachineType::Pointer());
+
+  CallDescriptor* call_descriptor =
+      Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
+
+  base::SmallVector<Node*, 16> inputs(param_count + 4);
+  inputs[0] = gasm_->IntPtrConstant(
+      env_->fast_api_targets[func_index].load(std::memory_order_relaxed));
+
+  inputs[1] = receiver_handle;
+
+  if (param_count > 1) {
+    memcpy(&inputs[2], &args[2], param_count * sizeof(Node*));
+  }
+  inputs[param_count + 1] = options_object;
+  inputs[param_count + 2] = effect();
+  inputs[param_count + 3] = control();
+
+  printf("WellKnown_FastAPICall\n");
+  return gasm_->Call(call_descriptor, static_cast<int>(param_count) + 4,
+                     inputs.begin());
 }
 
 Node* WasmGraphBuilder::WellKnown_ParseFloat(Node* string,

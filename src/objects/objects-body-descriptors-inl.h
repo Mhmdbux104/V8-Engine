@@ -761,6 +761,20 @@ class WasmApiFunctionRef::BodyDescriptor final : public BodyDescriptorBase {
   }
 };
 
+class WasmFastApiCallData::BodyDescriptor final : public BodyDescriptorBase {
+ public:
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
+                                 int object_size, ObjectVisitor* v) {
+    IteratePointers(obj, kStartOfStrongFieldsOffset, kEndOfStrongFieldsOffset,
+                    v);
+  }
+
+  static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
+    return kSize;
+  }
+};
+
 class WasmExportedFunctionData::BodyDescriptor final
     : public BodyDescriptorBase {
  public:
@@ -1166,6 +1180,8 @@ auto BodyDescriptorApply(InstanceType type, Args&&... args) {
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_API_FUNCTION_REF_TYPE:
       return CALL_APPLY(WasmApiFunctionRef);
+    case WASM_FAST_API_CALL_DATA_TYPE:
+      return CALL_APPLY(WasmFastApiCallData);
     case WASM_ARRAY_TYPE:
       return CALL_APPLY(WasmArray);
     case WASM_CAPI_FUNCTION_DATA_TYPE:

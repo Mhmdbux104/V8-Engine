@@ -201,29 +201,35 @@ MachineRepresentation NormalizeFastApiRepresentation(const CTypeInfo& info) {
   return t.representation();
 }
 
+enum class ReceiverKind { kFirstParamIsReceiver, kSeparateReceiver };
+
 bool IsSupportedWasmFastApiFunction(Isolate* isolate,
                                     const wasm::FunctionSig* expected_sig,
-                                    Handle<SharedFunctionInfo> shared) {
+                                    Tagged<SharedFunctionInfo> shared,
+                                    ReceiverKind receiver_kind) {
   if (!shared->IsApiFunction()) {
     return false;
   }
   if (shared->api_func_data()->GetCFunctionsCount() == 0) {
     return false;
   }
-  if (!shared->api_func_data()->accept_any_receiver()) {
-    return false;
-  }
-  if (!IsUndefined(shared->api_func_data()->signature())) {
-    // TODO(wasm): CFunctionInfo* signature check.
-    return false;
-  }
+  //   if (!shared->api_func_data()->accept_any_receiver()) {
+  //     return false;
+  //   }
+  // if (!IsUndefined(shared->api_func_data()->signature())) {
+  //   printf("################### Signature ####################\n");
+  //   Print(shared->api_func_data()->signature());
+  //   printf("##################################################\n");
+  //   // TODO(wasm): CFunctionInfo* signature check.
+  //   return false;
+  // }
   const CFunctionInfo* info = shared->api_func_data()->GetCSignature(0);
   if (!compiler::IsFastCallSupportedSignature(info)) {
     return false;
   }
 
-  const auto log_imported_function_mismatch = [&shared,
-                                               isolate](const char* reason) {
+  const auto log_imported_function_mismatch = [isolate,
+                                               &shared](const char* reason) {
     if (v8_flags.trace_opt) {
       CodeTracer::Scope scope(isolate->GetCodeTracer());
       PrintF(scope.file(), "[disabled optimization for ");
@@ -263,18 +269,26 @@ bool IsSupportedWasmFastApiFunction(Isolate* isolate,
       return false;
     }
   }
+  int param_offset =
+      receiver_kind == ReceiverKind::kFirstParamIsReceiver ? 1 : 0;
   // Unsupported if arity doesn't match.
-  if (expected_sig->parameter_count() != info->ArgumentCount() - 1) {
+  if (expected_sig->parameter_count() - param_offset !=
+      info->ArgumentCount() - 1) {
     log_imported_function_mismatch("mismatched arity");
     return false;
   }
   // Unsupported if any argument types don't match.
-  for (unsigned int i = 0; i < expected_sig->parameter_count(); i += 1) {
+  for (unsigned int i = 0; i < expected_sig->parameter_count() - param_offset;
+       ++i) {
+    int sig_index = i + param_offset;
     // Arg 0 is the receiver, skip over it since wasm doesn't
     // have a concept of receivers.
     CTypeInfo arg = info->ArgumentInfo(i + 1);
+    if (!CTypeInfo::IsPrimitive(arg.GetType())) {
+      return false;
+    }
     if (NormalizeFastApiRepresentation(arg) !=
-        expected_sig->GetParam(i).machine_type().representation()) {
+        expected_sig->GetParam(sig_index).machine_type().representation()) {
       log_imported_function_mismatch("parameter type mismatch");
       return false;
     }
@@ -309,7 +323,8 @@ bool ResolveBoundJSFastApiFunction(const wasm::FunctionSig* expected_sig,
 
   Isolate* isolate = target->GetIsolate();
   Handle<SharedFunctionInfo> shared(target->shared(), isolate);
-  return IsSupportedWasmFastApiFunction(isolate, expected_sig, shared);
+  return IsSupportedWasmFastApiFunction(isolate, expected_sig, *shared,
+                                        ReceiverKind::kSeparateReceiver);
 }
 
 bool IsStringRef(wasm::ValueType type) {
@@ -390,6 +405,22 @@ WellKnownImport CheckForWellKnownImport(
   Tagged<Object> bound_this = bound->bound_this();
   if (!IsJSFunction(bound_this)) return kGeneric;
   sfi = JSFunction::cast(bound_this)->shared();
+  Isolate* isolate = JSFunction::cast(bound_this)->GetIsolate();
+  if (IsSupportedWasmFastApiFunction(isolate, sig, sfi,
+                                     ReceiverKind::kFirstParamIsReceiver)) {
+    Tagged<FunctionTemplateInfo> func_data = sfi->api_func_data();
+    NativeModule* native_module =
+        trusted_instance_data->module_object()->native_module();
+    if (!native_module->TrySetFastApiCallTarget(func_index,
+                                                func_data->GetCFunction(0))) {
+      return kGeneric;
+    }
+
+    Handle<HeapObject> js_signature(sfi->api_func_data()->signature(), isolate);
+    trusted_instance_data->well_known_imports()->set(
+        func_index, *isolate->factory()->NewWasmFastApiCallData(js_signature));
+    return WellKnownImport::kFastAPICall;
+  }
   if (!sfi->HasBuiltinId()) return kGeneric;
   switch (sfi->builtin_id()) {
 #if V8_INTL_SUPPORT

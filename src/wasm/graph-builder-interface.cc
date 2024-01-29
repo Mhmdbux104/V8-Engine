@@ -747,8 +747,10 @@ class WasmGraphBuildingInterface {
     return builder_->SetType(rename, target_type);
   }
 
-  bool HandleWellKnownImport(FullDecoder* decoder, uint32_t index,
+  bool HandleWellKnownImport(FullDecoder* decoder,
+                             const CallFunctionImmediate& imm,
                              const Value args[], Value returns[]) {
+    uint32_t index = imm.index;
     if (!decoder->module_) return false;  // Only needed for tests.
     if (index >= decoder->module_->num_imported_functions) return false;
     const WellKnownImportsList& well_known_imports =
@@ -924,6 +926,20 @@ class WasmGraphBuildingInterface {
             args[0].node, NullCheckFor(args[0].type));
         decoder->detected_->Add(kFeature_stringref);
         break;
+      case WKI::kFastAPICall: {
+        DCHECK_EQ(imm.sig->return_count(), 1);
+        size_t param_count = imm.sig->parameter_count();
+        NodeVector arg_nodes(param_count + 1);
+
+        arg_nodes[0] = nullptr;
+        for (size_t i = 0; i < param_count; ++i) {
+          arg_nodes[i + 1] = args[i].node;
+        }
+
+        result = builder_->WellKnown_FastAPICall(
+            index, base::VectorOf(arg_nodes), decoder->position());
+        break;
+      }
         // Not implementing for Turbofan.
       case WKI::kStringIndexOfImported:
       case WKI::kStringToLowerCaseImported:
@@ -968,7 +984,7 @@ class WasmGraphBuildingInterface {
       maybe_call_count = feedback.call_count(0);
     }
     // This must happen after the {next_call_feedback()} call.
-    if (HandleWellKnownImport(decoder, imm.index, args, returns)) return;
+    if (HandleWellKnownImport(decoder, imm, args, returns)) return;
 
     DoCall(decoder, CallInfo::CallDirect(imm.index, maybe_call_count), imm.sig,
            args, returns);
