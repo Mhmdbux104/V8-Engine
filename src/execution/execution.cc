@@ -4,6 +4,8 @@
 
 #include "src/execution/execution.h"
 
+#include <iostream>
+
 #include "src/api/api-inl.h"
 #include "src/debug/debug.h"
 #include "src/execution/frames.h"
@@ -481,6 +483,8 @@ MaybeHandle<Object> InvokeWithTryCatch(Isolate* isolate,
 
   DCHECK(isolate->has_exception());
   if (isolate->is_execution_terminating()) {
+    std::cerr << "V8 Error: isolate execution terminating (InvokeWithTryCatch)"
+              << std::endl;
     return maybe_result;
   }
 
