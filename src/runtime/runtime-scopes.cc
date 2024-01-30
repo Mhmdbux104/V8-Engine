@@ -4,6 +4,7 @@
 
 #include <memory>
 
+#include "src/ast/ast.h"
 #include "src/builtins/accessors.h"
 #include "src/common/message-template.h"
 #include "src/deoptimizer/deoptimizer.h"
@@ -13,6 +14,9 @@
 #include "src/execution/isolate.h"
 #include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
 #include "src/objects/arguments-inl.h"
+#include "src/objects/fixed-array.h"
+#include "src/objects/js-disposable-stack-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/runtime/runtime-utils.h"
 
@@ -223,6 +227,69 @@ RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
   });
 
   return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_InitializeDisposeMethodList) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  Handle<JSDisposableStack> stack = isolate->factory()->NewJSDisposableStack();
+
+  return *stack;
+}
+
+RUNTIME_FUNCTION(Runtime_GetDisposeMethodList) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+
+  Handle<JSDisposableStack> stack = args.at<JSDisposableStack>(0);
+  Handle<Object> initializer = args.at<Object>(1);
+
+  Handle<Object> dispose_method =
+      Object::GetProperty(isolate, initializer,
+                          isolate->factory()->dispose_symbol())
+          .ToHandleChecked();
+
+  JSDisposableStack::Add(isolate, stack, initializer, dispose_method);
+
+  return *initializer;
+}
+
+RUNTIME_FUNCTION(Runtime_CallDisposeMethod) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  Handle<JSDisposableStack> disposable_stack = args.at<JSDisposableStack>(0);
+
+  Tagged<FixedArray> tagged_stack = disposable_stack->stack();
+  Handle<FixedArray> stack(tagged_stack, isolate);
+
+  int index = disposable_stack->index();
+  Handle<Object> exception_obj;
+
+  while (index > 0) {
+    Tagged<Object> tagged_method = stack->get(--index);
+    Handle<Object> method(tagged_method, isolate);
+
+    Tagged<Object> tagged_value = stack->get(--index);
+    Handle<Object> value(tagged_value, isolate);
+
+    // Get the result of call in a MaybeHandle<Object>
+    // Check if it is exception, create/add to a supprussedError, (maybe) return
+    // suppressedError
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, exception_obj,
+        Execution::Call(isolate, method, value, 0, nullptr));
+  }
+
+  disposable_stack->set_index(index);
+
+  // RETURN_RESULT_OR_FAILURE(isolate,
+  //                          Execution::Call(isolate, method, value, 0,
+  //                          nullptr));
+
+  // remember to set the state to diposed when everything is disposed.
+  return *disposable_stack;
 }
 
 namespace {

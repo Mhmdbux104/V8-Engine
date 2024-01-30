@@ -249,6 +249,7 @@ using AstRawStringMap =
   F(done, "done")                                  \
   F(dot, ".")                                      \
   F(dot_default, ".default")                       \
+  F(dot_dispose_methods, ".dispose_methods")       \
   F(dot_for, ".for")                               \
   F(dot_generator_object, ".generator_object")     \
   F(dot_home_object, ".home_object")               \

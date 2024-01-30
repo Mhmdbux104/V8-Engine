@@ -1637,6 +1637,10 @@ enum class OrdinaryToPrimitiveHint { kNumber, kString };
 // implemented according to ES6, section 7.1.1.
 enum class ToPrimitiveHint { kDefault, kNumber, kString };
 
+// Valid states for a DisposableStack.
+// https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-disposablestack-objects
+enum class DisposableStackState { kDisposed, kPending };
+
 // Defines specifics about arguments object or rest parameter creation.
 enum class CreateArgumentsType : uint8_t {
   kMappedArguments,
