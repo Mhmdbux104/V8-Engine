@@ -11,6 +11,10 @@
 #include "third_party/glibc/src/sysdeps/ieee754/dbl-64/trig.h"  // nogncheck
 #endif
 
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+#include "third_party/glibc/src/sysdeps/ieee754/dbl-64/libm_math.h"
+#endif
+
 namespace v8 {
 namespace base {
 namespace ieee754 {
@@ -62,7 +66,12 @@ V8_BASE_EXPORT double exp(double x);
 V8_BASE_EXPORT double atanh(double x);
 
 // Returns the natural logarithm of |x|.
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+V8_BASE_EXPORT double fdlibm_log(double x);
+V8_BASE_EXPORT double libm_log(double x);
+#else
 V8_BASE_EXPORT double log(double x);
+#endif
 
 // Returns a value equivalent to |log(1+x)|, but computed in a way that is
 // accurate even if the value of |x| is near zero.
@@ -86,7 +95,12 @@ V8_BASE_EXPORT double expm1(double x);
 // of ECMAScript specified a result of NaN for this operation, whereas
 // later versions of IEEE 754-2008 specified 1. The historical ECMAScript
 // behaviour is preserved for compatibility reasons.
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+V8_BASE_EXPORT double fdlibm_pow(double x, double y);
+V8_BASE_EXPORT double libm_pow(double x, double y);
+#else
 V8_BASE_EXPORT double pow(double x, double y);
+#endif
 
 // Returns the tangent of |x|, where |x| is given in radians.
 V8_BASE_EXPORT double tan(double x);

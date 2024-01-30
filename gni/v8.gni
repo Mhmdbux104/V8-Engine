@@ -140,6 +140,9 @@ declare_args() {
 
   # TODO: macros for determining endian type are clang specific.
   v8_use_libm_trig_functions = is_clang
+  v8_use_libm_log_pow_functions =
+      (v8_current_cpu == "x64" || v8_current_cpu == "x86") &&
+      (is_clang || !is_win)
 
   # iOS device does not support executable code pages. Not we
   # use target_os == "ios" here because it isn't equivalent
