@@ -784,7 +784,7 @@ intptr_t NewSpacePageEvacuationThreshold() {
 bool ShouldMovePage(Page* p, intptr_t live_bytes, intptr_t wasted_bytes) {
   DCHECK(v8_flags.page_promotion);
   Heap* heap = p->heap();
-  DCHECK(!p->NeverEvacuate());
+  DCHECK(!p->GetHeader()->NeverEvacuate());
   const bool should_move_page =
       ((live_bytes + wasted_bytes) > NewSpacePageEvacuationThreshold() ||
        (p->AllocatedLabSize() == 0)) &&
@@ -804,7 +804,7 @@ bool ShouldMovePage(Page* p, intptr_t live_bytes, intptr_t wasted_bytes) {
     // Don't allocate on old pages so that recently allocated objects on the
     // page get a chance to die young. The page will be force promoted on the
     // next GC because `AllocatedLabSize` will be 0.
-    p->SetFlag(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE);
+    p->GetHeader()->SetFlag(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE);
   }
   return should_move_page;
 }
@@ -880,8 +880,9 @@ bool MinorMarkSweepCollector::SweepNewLargeSpace() {
                                       current);
       continue;
     }
-    current->ClearFlag(MemoryChunkHeader::TO_PAGE);
-    current->SetFlag(MemoryChunkHeader::FROM_PAGE);
+    MemoryChunkHeader* header = current->GetHeader();
+    header->ClearFlag(MemoryChunkHeader::TO_PAGE);
+    header->SetFlag(MemoryChunkHeader::FROM_PAGE);
     current->ProgressBar().ResetIfEnabled();
     old_lo_space->PromoteNewLargeObject(current);
     has_promoted_pages = true;

@@ -614,6 +614,7 @@ TEST_F(InnerPointerResolutionHeapTest, UnusedRegularYoungPages) {
 
   Persistent<v8::FixedArray> weak1, weak2, strong;
   Address inner_ptr1, inner_ptr2, inner_ptr3, outside_ptr1, outside_ptr2;
+  MemoryChunkHeader *header1, *header2;
   Page *page1, *page2;
 
   auto allocator = heap()->memory_allocator();
@@ -636,12 +637,14 @@ TEST_F(InnerPointerResolutionHeapTest, UnusedRegularYoungPages) {
     weak2.SetWeak();
     auto obj1 = *h1;
     auto obj2 = *h2;
+    header1 = MemoryChunkHeader::FromHeapObject(obj1);
     page1 = Page::FromHeapObject(obj1);
-    EXPECT_TRUE(!page1->IsLargePage());
-    EXPECT_TRUE(v8_flags.minor_ms || page1->IsToPage());
+    EXPECT_TRUE(!header1->IsLargePage());
+    EXPECT_TRUE(v8_flags.minor_ms || header1->IsToPage());
+    header2 = MemoryChunkHeader::FromHeapObject(obj2);
     page2 = Page::FromHeapObject(obj2);
-    EXPECT_TRUE(!page2->IsLargePage());
-    EXPECT_TRUE(v8_flags.minor_ms || page2->IsToPage());
+    EXPECT_TRUE(!header2->IsLargePage());
+    EXPECT_TRUE(v8_flags.minor_ms || header2->IsToPage());
     EXPECT_NE(page1, page2);
 
     // Allocate one more object, small enough that it fits in either page1 or
@@ -712,8 +715,8 @@ TEST_F(InnerPointerResolutionHeapTest, UnusedRegularYoungPages) {
   EXPECT_EQ(page2, allocator->LookupChunkContainingAddress(inner_ptr2));
   EXPECT_EQ(AllocationSpace::NEW_SPACE, page1->owner_identity());
   EXPECT_EQ(AllocationSpace::NEW_SPACE, page2->owner_identity());
-  EXPECT_TRUE(v8_flags.minor_ms || page1->IsFromPage());
-  EXPECT_TRUE(v8_flags.minor_ms || page2->IsFromPage());
+  EXPECT_TRUE(v8_flags.minor_ms || header1->IsFromPage());
+  EXPECT_TRUE(v8_flags.minor_ms || header2->IsFromPage());
 
   // Inner pointer resolution should work with pointers to unused young
   // generation pages (in case of the scavenger, the two pages are now in the
@@ -731,8 +734,8 @@ TEST_F(InnerPointerResolutionHeapTest, UnusedRegularYoungPages) {
   // The two pages should still be around, in the new space.
   EXPECT_EQ(page1, allocator->LookupChunkContainingAddress(inner_ptr1));
   EXPECT_EQ(page2, allocator->LookupChunkContainingAddress(inner_ptr2));
-  EXPECT_TRUE(v8_flags.minor_ms || page1->IsToPage());
-  EXPECT_TRUE(v8_flags.minor_ms || page2->IsToPage());
+  EXPECT_TRUE(v8_flags.minor_ms || header1->IsToPage());
+  EXPECT_TRUE(v8_flags.minor_ms || header2->IsToPage());
 
   // Inner pointer resolution should work with pointers to unused young
   // generation pages (in case of the scavenger, the two pages are now in the
@@ -764,10 +767,11 @@ TEST_F(InnerPointerResolutionHeapTest, UnusedLargeYoungPage) {
     weak.Reset(v8_isolate(), Utils::FixedArrayToLocal(h));
     weak.SetWeak();
     auto obj = *h;
-    auto page = Page::FromHeapObject(obj);
-    EXPECT_TRUE(page->IsLargePage());
+    auto header = MemoryChunkHeader::FromHeapObject(obj);
+    Page* page = Page::cast(header->MemoryChunk());
+    EXPECT_TRUE(header->IsLargePage());
     EXPECT_EQ(AllocationSpace::NEW_LO_SPACE, page->owner_identity());
-    EXPECT_TRUE(v8_flags.minor_ms || page->IsToPage());
+    EXPECT_TRUE(v8_flags.minor_ms || header->IsToPage());
 
     // Keep inner pointer.
     inner_ptr = obj.address() + 17 * kTaggedSize;

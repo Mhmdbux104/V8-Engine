@@ -251,7 +251,7 @@ bool InAnySharedSpace(Tagged<HeapObject> obj) {
 }
 
 bool InWritableSharedSpace(Tagged<HeapObject> obj) {
-  return BasicMemoryChunk::FromHeapObject(obj)->InWritableSharedSpace();
+  return MemoryChunkHeader::FromHeapObject(obj)->InWritableSharedSpace();
 }
 
 bool InReadOnlySpace(Tagged<HeapObject> obj) {

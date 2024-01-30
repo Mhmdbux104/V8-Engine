@@ -99,7 +99,7 @@ void EvacuationVerifier::VerifyEvacuation(NewSpace* space) {
 
 void EvacuationVerifier::VerifyEvacuation(PagedSpaceBase* space) {
   for (Page* p : *space) {
-    if (p->IsEvacuationCandidate()) continue;
+    if (p->GetHeader()->IsEvacuationCandidate()) continue;
     VerifyEvacuationOnPage(p->area_start(), p->area_end());
   }
 }
