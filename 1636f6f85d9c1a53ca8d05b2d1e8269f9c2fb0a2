@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5d4d65_80b9e56d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-30T11:04:01Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "1636f6f85d9c1a53ca8d05b2d1e8269f9c2fb0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776a5249_6a1854e3",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-30T11:04:01Z",
+      "side": 1,
+      "message": "Nit: I guess this is not really used?",
+      "range": {
+        "startLine": 950,
+        "startChar": 0,
+        "endLine": 954,
+        "endChar": 1
+      },
+      "revId": "1636f6f85d9c1a53ca8d05b2d1e8269f9c2fb0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
