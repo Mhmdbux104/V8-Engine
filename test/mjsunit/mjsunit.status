@@ -1357,6 +1357,13 @@
 }],  # 'arch == s390x'
 
 ##############################################################################
+['arch in [ppc64, s390x]', {
+
+  # needs maglev implemented.
+  'turboshaft/turboshaft-maglev-frontend': [SKIP],
+}],  # 'arch in [ppc64, s390x]'
+
+##############################################################################
 # TODO(v8:10386): The stress variant has been found to have limited value, and
 # we've already removed its main flag (--stress-opt). We may want to remove it
 # entirely.
