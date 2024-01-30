@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ae478158_d77eebe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 105
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-01-30T21:34:28Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5681f4d8_d970b63e",
         "filename": "test/unittests/BUILD.gn",
         "patchSetId": 105
@@ -132,6 +149,29 @@
         "startLine": 71,
         "startChar": 2,
         "endLine": 71,
+        "endChar": 8
+      },
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25455570_ef8c9fca",
+        "filename": "test/unittests/gen_fuzztest_configs.py",
+        "patchSetId": 105
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-01-30T21:34:28Z",
+      "side": 1,
+      "message": "nit: I would extract a few more functions with names hinting at what the comments explain in detail and reduce the comment verbosity in the main function.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
         "endChar": 8
       },
       "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
