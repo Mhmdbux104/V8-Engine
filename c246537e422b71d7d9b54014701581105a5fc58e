@@ -46,6 +46,30 @@
       },
       "revId": "c246537e422b71d7d9b54014701581105a5fc58e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f0cd9e_644ffcda",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-30T12:30:03Z",
+      "side": 0,
+      "message": "we could still be conditionally setting the field only if !undefined, e.g.\n\n```\nlet v \u003d holey_array[i];\nif (v !\u003d\u003d undefined) {\n  o.smi_field \u003d v;\n}\n```",
+      "parentUuid": "d5d22e19_7475dc1d",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 909,
+        "endChar": 70
+      },
+      "revId": "c246537e422b71d7d9b54014701581105a5fc58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
