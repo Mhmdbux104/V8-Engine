@@ -34,6 +34,7 @@
 #include <sstream>
 #include <string>
 
+#include "src/common/globals.h"
 #include "test/cctest/cctest.h"
 
 #if V8_OS_POSIX
@@ -59,6 +60,7 @@
 #include "src/compiler/globals.h"
 #include "src/execution/execution.h"
 #include "src/execution/futex-emulation.h"
+#include "src/execution/isolate.h"
 #include "src/execution/protectors-inl.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/heap-inl.h"
@@ -27589,10 +27591,11 @@ struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>, void> {
   explicit ApiNumberChecker(
       T value, Behavior raise_exception = Behavior::kNoException,
       FallbackPolicy write_to_fallback = FallbackPolicy::kDontRequestFallback,
-      int args_count = 1)
+      int args_count = 1, i::Isolate* isolate = nullptr)
       : raise_exception_(raise_exception),
         write_to_fallback_(write_to_fallback),
-        args_count_(args_count) {}
+        args_count_(args_count),
+        isolate_(isolate) {}
 
   static void FastCallback(v8::Local<v8::Object> receiver, T argument,
                            v8::FastApiCallbackOptions& options) {
@@ -27603,6 +27606,11 @@ struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>, void> {
     }
     ApiNumberChecker<T>* receiver_ptr =
         GetInternalField<ApiNumberChecker<T>>(receiver_obj);
+    if (receiver_ptr->isolate_) {
+      receiver_ptr->isolate_->heap()->CollectGarbage(
+          i::OLD_SPACE, i::GarbageCollectionReason::kTesting);
+    }
+
     receiver_ptr->SetCallFast();
     receiver_ptr->fast_value_ = argument;
     if (receiver_ptr->write_to_fallback_ == FallbackPolicy::kRequestFallback) {
@@ -27642,6 +27650,7 @@ struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>, void> {
   Behavior raise_exception_ = Behavior::kNoException;
   FallbackPolicy write_to_fallback_ = FallbackPolicy::kDontRequestFallback;
   int args_count_ = 1;
+  i::Isolate* isolate_;
 };
 
 struct UnexpectedObjectChecker
@@ -28074,6 +28083,47 @@ void CallWithMoreArguments() {
             "func(value);"
             "%OptimizeFunctionOnNextCall(func);"
             "func(value);");
+
+  // Passing too many arguments should just ignore the extra ones.
+  CHECK(checker.DidCallFast());
+}
+
+TEST(FastApiCallWithGC) {
+  if (i::v8_flags.jitless) return;
+
+  i::v8_flags.turbofan = true;
+  i::v8_flags.turbo_fast_api_calls = true;
+  i::v8_flags.allow_natives_syntax = true;
+  // Disable --always_turbofan, otherwise we haven't generated the necessary
+  // feedback to go down the "best optimization" path for the fast call.
+  i::v8_flags.always_turbofan = false;
+  i::FlagList::EnforceFlagImplications();
+
+  CcTest::InitializeVM();
+  v8::Isolate* isolate = CcTest::isolate();
+
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i_isolate->set_embedder_wrapper_type_index(kV8WrapperTypeIndex);
+  i_isolate->set_embedder_wrapper_object_index(kV8WrapperObjectIndex);
+
+  v8::HandleScope scope(isolate);
+
+  LocalContext env;
+  v8::Local<v8::Value> initial_value(v8_num(42));
+  ApiNumberChecker<int32_t> checker(42, Behavior::kNoException,
+                                    FallbackPolicy::kDontRequestFallback, 2,
+                                    i_isolate);
+  SetupTest(initial_value, &env, &checker,
+            // "function func(arg,x) { receiver.api_func(arg, arg); if
+            // (x.toString() != \"10\") { throw new Error(\"ouch\"); } }"
+            "function func(arg,x) { receiver.api_func(arg, arg); }"
+            "function wrapper(){"
+            "%PrepareFunctionForOptimization(func);"
+            "let x = BigInt(10);"
+            "func(value, x);"
+            "%OptimizeFunctionOnNextCall(func);"
+            "func(value, x);"
+            "}wrapper();");
 
   // Passing too many arguments should just ignore the extra ones.
   CHECK(checker.DidCallFast());

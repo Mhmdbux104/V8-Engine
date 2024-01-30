@@ -579,8 +579,10 @@ void Isolate::Iterate(RootVisitor* v, ThreadLocalTop* thread) {
                       FullObjectSlot(&thread->exception_));
   v->VisitRootPointer(Root::kStackRoots, nullptr,
                       FullObjectSlot(&thread->pending_message_));
-  v->VisitRootPointer(Root::kStackRoots, nullptr,
-                      FullObjectSlot(&thread->context_));
+  if (isolate_data()->fast_c_call_caller_fp() == kNullAddress) {
+    v->VisitRootPointer(Root::kStackRoots, nullptr,
+                        FullObjectSlot(&thread->context_));
+  }
 
   for (v8::TryCatch* block = thread->try_catch_handler_; block != nullptr;
        block = block->next_) {
@@ -5237,7 +5239,8 @@ bool Isolate::IsLoggingCodeCreation() const {
 }
 
 bool Isolate::AllowsCodeCompaction() const {
-  return v8_flags.compact_code_space && logger()->allows_code_compaction();
+  return v8_flags.compact_code_space && logger()->allows_code_compaction() &&
+         isolate_data()->fast_c_call_caller_fp() == kNullAddress;
 }
 
 bool Isolate::NeedsSourcePositions() const {

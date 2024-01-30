@@ -80,6 +80,10 @@ SafepointEntry SafepointTable::TryFindEntry(Address pc) const {
 
 SafepointEntry SafepointTable::FindEntry(Address pc) const {
   SafepointEntry result = TryFindEntry(pc);
+  if (!result.is_initialized()) {
+    int pc_offset = static_cast<int>(pc - instruction_start_);
+    PrintF("%d / 0x%x\n", pc_offset, pc_offset);
+  }
   CHECK(result.is_initialized());
   return result;
 }

@@ -108,6 +108,13 @@ class FastApiCallReducer : public Next {
         WrapFastCall(call_descriptor, callee, base::VectorOf(args));
     V<Object> fast_call_result = ConvertReturnValue(c_signature, c_call_result);
 
+    for (int i = 0; i < c_arg_count; ++i) {
+      CTypeInfo type = c_signature->ArgumentInfo(i);
+      if (type.GetType() == CTypeInfo::Type::kV8Value) {
+        __ Retain(args[i]);
+      }
+    }
+
     Label<Word32, Object> done(this);
     if (c_signature->HasOptions()) {
       DCHECK(stack_slot.valid());

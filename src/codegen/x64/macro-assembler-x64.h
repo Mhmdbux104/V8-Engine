@@ -117,10 +117,10 @@ class V8_EXPORT_PRIVATE MacroAssembler
     kNo,
     kYes,
   };
-  void CallCFunction(
+  int CallCFunction(
       ExternalReference function, int num_arguments,
       SetIsolateDataSlots set_isolate_data_slots = SetIsolateDataSlots::kYes);
-  void CallCFunction(
+  int CallCFunction(
       Register function, int num_arguments,
       SetIsolateDataSlots set_isolate_data_slots = SetIsolateDataSlots::kYes);
 

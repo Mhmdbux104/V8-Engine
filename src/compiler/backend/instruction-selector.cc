@@ -5081,6 +5081,7 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
       MarkAsTagged(node);
       return VisitOsrValue(node);
     case Opcode::kStackSlot:
+      MarkAsTagged(node);
       return VisitStackSlot(node);
     case Opcode::kFrameState:
       // FrameState is covered as part of calls.
