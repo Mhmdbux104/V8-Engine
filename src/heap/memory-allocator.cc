@@ -465,11 +465,13 @@ Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
       isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
       chunk_info->area_end, std::move(chunk_info->reservation), executable);
 
+  MemoryChunkHeader* header = page->GetHeader();
+
 #ifdef DEBUG
-  if (page->GetHeader()->executable()) RegisterExecutableMemoryChunk(page);
+  if (header->executable()) RegisterExecutableMemoryChunk(page);
 #endif  // DEBUG
 
-  space->InitializePage(page);
+  space->InitializePage(header, page);
   RecordNormalPageCreated(*page);
   return page;
 }
