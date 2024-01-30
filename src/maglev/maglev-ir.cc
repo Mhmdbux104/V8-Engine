@@ -2856,19 +2856,17 @@ void CheckValueEqualsFloat64::SetValueLocationConstraints() {
 }
 void CheckValueEqualsFloat64::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
-  MaglevAssembler::ScratchRegisterScope temps(masm);
-  DoubleRegister scratch = temps.AcquireDouble();
-  DoubleRegister target = ToDoubleRegister(target_input());
-  __ Move(scratch, value());
   Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kWrongValue);
-  Label* nan = fail;
-  Label done;
   if (std::isnan(value())) {
-    nan = &done;
-  }
-  __ CompareFloat64AndJumpIf(scratch, target, kNotEqual, fail, nan);
-  if (std::isnan(value())) {
-    __ bind(&done);
+    DoubleRegister target = ToDoubleRegister(target_input());
+    __ Ucomisd(target, target);
+    __ JumpIf(kEqual, fail);
+  } else {
+    MaglevAssembler::ScratchRegisterScope temps(masm);
+    DoubleRegister scratch = temps.AcquireDouble();
+    DoubleRegister target = ToDoubleRegister(target_input());
+    __ Move(scratch, value());
+    __ CompareFloat64AndJumpIf(scratch, target, kNotEqual, fail, fail);
   }
 }
 
