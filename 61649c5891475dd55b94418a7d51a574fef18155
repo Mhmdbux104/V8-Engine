@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb09b28e_9e692307",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-01-30T05:05:37Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a08fa4b0_5d4b640c",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 31
+      },
+      "revId": "61649c5891475dd55b94418a7d51a574fef18155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e68134d5_b46badb4",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-29T11:14:24Z",
       "side": 1,
       "message": "is this necessary?",
+      "range": {
+        "startLine": 431,
+        "startChar": 6,
+        "endLine": 431,
+        "endChar": 58
+      },
+      "revId": "61649c5891475dd55b94418a7d51a574fef18155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc5a81a_4b495b4c",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-01-30T05:05:37Z",
+      "side": 1,
+      "message": "I expect this change will eventually go to most platforms. But since the optimizing barrier is implemented in inline assembly. And I don\u0027t have access to development environment other than x64. Shall I restrict this change to some of the platforms for the first step?",
+      "parentUuid": "e68134d5_b46badb4",
       "range": {
         "startLine": 431,
         "startChar": 6,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da0a87d3_7000f415",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 6546,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-01-30T05:05:37Z",
+      "side": 1,
+      "message": "I use the current style because the \u0027sysdeps\u0027 directory is structured as a build tool will use a generic version of system-dependent file if the file is not found in the corresponding system-specific subdirectory.\n\nWe can change the current code to `if (x64) { ...include x86/fpu... } else {... include generic... }` by reorganising the source tree. For example, make a copy of the file used by x64 but existing in the \u0027generic\u0027 directory to x64 directory. Shall we make a change like that?",
+      "parentUuid": "971ada20_1c1de046",
+      "range": {
+        "startLine": 6541,
+        "startChar": 0,
+        "endLine": 6546,
+        "endChar": 0
+      },
+      "revId": "61649c5891475dd55b94418a7d51a574fef18155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbe35ba3_a692db56",
         "filename": "third_party/glibc/src/sysdeps/ieee754/dbl-64/libm_math.h",
         "patchSetId": 3
@@ -100,6 +172,30 @@
       "writtenOn": "2024-01-29T11:14:24Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "61649c5891475dd55b94418a7d51a574fef18155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21603f04_bc3f0257",
+        "filename": "third_party/glibc/src/sysdeps/ieee754/dbl-64/libm_math.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-01-30T05:05:37Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "fbe35ba3_a692db56",
       "range": {
         "startLine": 1,
         "startChar": 13,
