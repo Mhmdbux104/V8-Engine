@@ -457,7 +457,7 @@ void ScavengerCollector::CollectGarbage() {
     // going to be unmapped.
     for (Page* p :
          PageRange(semi_space_new_space->from_space().first_page(), nullptr)) {
-      heap_->concurrent_marking()->ClearMemoryChunkData(p);
+      heap_->concurrent_marking()->ClearMemoryChunkData(p->GetHeader());
     }
   }
 

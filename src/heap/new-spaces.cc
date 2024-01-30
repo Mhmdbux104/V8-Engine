@@ -549,7 +549,7 @@ void SemiSpaceNewSpace::ResetCurrentSpace() {
   for (Page* p : to_space_) {
     p->ClearLiveness();
     // Concurrent marking may have local live bytes for this page.
-    heap()->concurrent_marking()->ClearMemoryChunkData(p);
+    heap()->concurrent_marking()->ClearMemoryChunkData(p->GetHeader());
   }
   ResetAllocationTopToCurrentPageStart();
 }

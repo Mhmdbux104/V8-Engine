@@ -26,14 +26,8 @@ size_t MemoryChunkLayout::CodePageGuardSize() {
 
 intptr_t MemoryChunkLayout::ObjectStartOffsetInCodePage() {
   // The first page also includes padding for code alignment.
-  return ObjectPageOffsetInCodePage() +
+  return RoundUp(ObjectStartOffsetInDataPage(), kCodeAlignment) +
          InstructionStream::kCodeAlignmentMinusCodeHeader;
-}
-
-intptr_t MemoryChunkLayout::ObjectPageOffsetInCodePage() {
-  // We are guarding code pages: the first OS page after the header
-  // will be protected as non-writable.
-  return CodePageGuardStartOffset() + CodePageGuardSize();
 }
 
 intptr_t MemoryChunkLayout::ObjectEndOffsetInCodePage() {
