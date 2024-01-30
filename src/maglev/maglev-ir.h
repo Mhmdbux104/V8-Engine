@@ -3390,9 +3390,7 @@ class HoleyFloat64ToTagged
   using Base = FixedInputValueNodeT<1, HoleyFloat64ToTagged>;
 
  public:
-  enum class ConversionMode { kCanonicalizeSmi, kForceHeapNumber };
-  explicit HoleyFloat64ToTagged(uint64_t bitfield, ConversionMode mode)
-      : Base(ConversionModeBitField::update(bitfield, mode)) {}
+  explicit HoleyFloat64ToTagged(uint64_t bitfield) : Base(bitfield) {}
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
@@ -3406,18 +3404,6 @@ class HoleyFloat64ToTagged
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-
-  auto options() const { return std::tuple{conversion_mode()}; }
-
- private:
-  bool canonicalize_smi() {
-    return ConversionModeBitField::decode(bitfield()) ==
-           ConversionMode::kCanonicalizeSmi;
-  }
-  ConversionMode conversion_mode() const {
-    return ConversionModeBitField::decode(bitfield());
-  }
-  using ConversionModeBitField = NextBitField<ConversionMode, 1>;
 };
 
 class CheckedSmiTagFloat64
