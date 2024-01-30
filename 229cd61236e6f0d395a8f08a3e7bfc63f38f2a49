@@ -16,6 +16,29 @@
       "message": "sorry, again ptal.",
       "revId": "229cd61236e6f0d395a8f08a3e7bfc63f38f2a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6db5d98_4e2ae60b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2862,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-30T10:10:16Z",
+      "side": 1,
+      "message": "This is only x64! You need a generic JumpfIfNan. And then implement for arm64 and arm as well.",
+      "range": {
+        "startLine": 2862,
+        "startChar": 7,
+        "endLine": 2862,
+        "endChar": 14
+      },
+      "revId": "229cd61236e6f0d395a8f08a3e7bfc63f38f2a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
