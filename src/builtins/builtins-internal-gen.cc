@@ -319,12 +319,12 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     InYoungGeneration(value, &generational_barrier, &shared_barrier);
 
     BIND(&generational_barrier);
-    CSA_DCHECK(this,
-               IsPageFlagSet(value, MemoryChunk::kIsInYoungGenerationMask));
+    CSA_DCHECK(this, IsPageFlagSet(
+                         value, MemoryChunkHeader::kIsInYoungGenerationMask));
     GenerationalBarrierSlow(slot, next, fp_mode);
 
     BIND(&shared_barrier);
-    CSA_DCHECK(this, IsPageFlagSet(value, MemoryChunk::kInSharedHeap));
+    CSA_DCHECK(this, IsPageFlagSet(value, MemoryChunkHeader::kInSharedHeap));
     SharedBarrierSlow(slot, next, fp_mode);
   }
 
@@ -396,7 +396,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
   void InYoungGeneration(TNode<IntPtrT> object, Label* true_label,
                          Label* false_label) {
     TNode<BoolT> object_is_young =
-        IsPageFlagSet(object, MemoryChunk::kIsInYoungGenerationMask);
+        IsPageFlagSet(object, MemoryChunkHeader::kIsInYoungGenerationMask);
 
     Branch(object_is_young, true_label, false_label);
   }
@@ -404,7 +404,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
   void InSharedHeap(TNode<IntPtrT> object, Label* true_label,
                     Label* false_label) {
     TNode<BoolT> object_is_young =
-        IsPageFlagSet(object, MemoryChunk::kInSharedHeap);
+        IsPageFlagSet(object, MemoryChunkHeader::kInSharedHeap);
 
     Branch(object_is_young, true_label, false_label);
   }
@@ -463,15 +463,15 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
 
     // 2) OnEvacuationCandidate(value) &&
     //    !SkipEvacuationCandidateRecording(value)
-    GotoIfNot(IsPageFlagSet(value, MemoryChunk::kEvacuationCandidateMask),
+    GotoIfNot(IsPageFlagSet(value, MemoryChunkHeader::kEvacuationCandidateMask),
               false_label);
 
     {
       TNode<IntPtrT> object = BitcastTaggedToWord(
           UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
-      Branch(
-          IsPageFlagSet(object, MemoryChunk::kSkipEvacuationSlotsRecordingMask),
-          false_label, true_label);
+      Branch(IsPageFlagSet(
+                 object, MemoryChunkHeader::kSkipEvacuationSlotsRecordingMask),
+             false_label, true_label);
     }
   }
 
@@ -495,7 +495,8 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     // isolates). Now first check whether incremental marking is activated for
     // that particular object's space. Incrementally marking might only be
     // enabled for either local or shared objects on client isolates.
-    GotoIfNot(IsPageFlagSet(object, MemoryChunk::kIncrementalMarking), &next);
+    GotoIfNot(IsPageFlagSet(object, MemoryChunkHeader::kIncrementalMarking),
+              &next);
 
     // We now know that incremental marking is enabled for the given object.
     // Decide whether to run the shared or local incremental marking barrier.

@@ -3900,11 +3900,11 @@ void MacroAssembler::RecordWrite(Register object, Operand offset,
     DCHECK_EQ(0, kSmiTag);
     JumpIfSmi(value, &done);
   }
-  CheckPageFlag(value, MemoryChunk::kPointersToHereAreInterestingMask, eq,
+  CheckPageFlag(value, MemoryChunkHeader::kPointersToHereAreInterestingMask, eq,
                 &done);
 
-  CheckPageFlag(object, MemoryChunk::kPointersFromHereAreInterestingMask, eq,
-                &done);
+  CheckPageFlag(object, MemoryChunkHeader::kPointersFromHereAreInterestingMask,
+                eq, &done);
 
   // Record the actual write.
   if (lr_status == kLRHasNotBeenSaved) {
