@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07232b4_81d66bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-30T11:28:08Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "cab44c390a85e1e7bb47a1ea9973ff5eeb654a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c532c505_8b7d7117",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-30T11:28:08Z",
+      "side": 1,
+      "message": "Here you mean sealing it with `mseal` since it\u0027s already only readable?",
+      "revId": "cab44c390a85e1e7bb47a1ea9973ff5eeb654a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
