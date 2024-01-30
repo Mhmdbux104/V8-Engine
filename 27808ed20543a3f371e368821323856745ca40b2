@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5759ab3b_e374edc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-30T19:28:50Z",
+      "side": 1,
+      "message": "This should rely only on the frontend of Maglev and not on the backend, and thus should work even without having Maglev implemented (for instance, this works on IA32, even though Maglev is not implemented there).\n\nI can +1 the CL if you want, but once I\u0027m done porting the frontend, the plan is to get rid of the Turbofan frontend, which will put PPC in a weird spot if this new frontend doesn\u0027t work there.\n\nSo, I would suggest to look at why it\u0027s not working on PPC exactly, and checking if this can be overcome easily.",
+      "revId": "27808ed20543a3f371e368821323856745ca40b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
