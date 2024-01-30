@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d4c121_45792351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-30T10:11:30Z",
+      "side": 1,
+      "message": "Nit: I think it would be nicer to have a Maglev IR node CheckFloat64IsNan().",
+      "revId": "229cd61236e6f0d395a8f08a3e7bfc63f38f2a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6db5d98_4e2ae60b",
