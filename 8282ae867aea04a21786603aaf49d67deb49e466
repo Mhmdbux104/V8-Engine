@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "269e53ac_9a175515",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4448,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-30T09:07:08Z",
+      "side": 0,
+      "message": "They are confusing now, since we don\u0027t check the boundaries in this line, only in the conditional at line 4511.\n\nSimilarly, we don\u0027t do the load, but only prepare a lambda.\n\nIn any case, I think it is pretty straightforward what is going on. A wrong comment would just be distracting.",
+      "parentUuid": "62698f66_61b68c81",
+      "revId": "8282ae867aea04a21786603aaf49d67deb49e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0482e0d_98ea0a44",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-29T16:27:25Z",
       "side": 0,
       "message": "are we sure that all the cases below don\u0027t need to support oob loads? And if yes, is there a way of adding a check that ensures it in the future?\n\ne.g. the generic case in TryBuildPolymorphicElementAccess and TryBuildElementAccessOnString.",
+      "revId": "8282ae867aea04a21786603aaf49d67deb49e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4468a5_f42637f5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4666,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-30T09:07:08Z",
+      "side": 0,
+      "message": "TryBuildElementAccessOnString has already a check with a TODO.\nBut you are right about TryBuildPolymorphicElementAccess. Thanks!\nAdding a check and a TODO there.",
+      "parentUuid": "f0482e0d_98ea0a44",
       "revId": "8282ae867aea04a21786603aaf49d67deb49e466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
