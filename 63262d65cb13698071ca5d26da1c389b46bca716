@@ -63,6 +63,30 @@
       },
       "revId": "63262d65cb13698071ca5d26da1c389b46bca716",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f1be82_d9f7aeda",
+        "filename": "test/mjsunit/getters-on-elements.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-30T14:35:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875fd310_5870a57b",
+      "range": {
+        "startLine": 225,
+        "startChar": 54,
+        "endLine": 225,
+        "endChar": 60
+      },
+      "revId": "63262d65cb13698071ca5d26da1c389b46bca716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
