@@ -4048,13 +4048,6 @@ void HoleyFloat64ToTagged::GenerateCode(MaglevAssembler* masm,
   ZoneLabelRef done(masm);
   DoubleRegister value = ToDoubleRegister(input());
   Register object = ToRegister(result());
-  Label box;
-  if (canonicalize_smi()) {
-    __ TryTruncateDoubleToInt32(object, value, &box);
-    __ SmiTagInt32AndJumpIfFail(object, &box);
-    __ Jump(*done, Label::kNear);
-    __ bind(&box);
-  }
   // Using return as scratch register.
   __ JumpIfHoleNan(
       value, ToRegister(result()),
