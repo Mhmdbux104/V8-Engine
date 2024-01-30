@@ -12786,15 +12786,18 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   TNode<IntPtrT> memento_last_word = IntPtrAdd(
       object_word, IntPtrConstant(kMementoLastWordOffset - kHeapObjectTag));
   TNode<IntPtrT> memento_last_word_page_header =
+
       PageHeaderFromAddress(memento_last_word);
 
   TNode<IntPtrT> new_space_top = Load<IntPtrT>(new_space_top_address);
   TNode<IntPtrT> new_space_top_page_header =
+
       PageHeaderFromAddress(new_space_top);
 
   // If the object is in new space, we need to check whether respective
   // potential memento object is on the same page as the current top.
   GotoIf(WordEqual(memento_last_word_page_header, new_space_top_page_header),
+
          &top_check);
 
   // The object is on a different page than allocation top. Bail out if the
@@ -12835,7 +12838,10 @@ TNode<IntPtrT> CodeStubAssembler::PageHeaderFromAddress(
 
 TNode<IntPtrT> CodeStubAssembler::PageFromPageHeader(TNode<IntPtrT> address) {
   DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-  return address;
+
+  return Load<IntPtrT>(
+      Load<IntPtrT>(address, IntPtrConstant(MemoryChunkLayout::kChunkOffset)),
+      IntPtrConstant(0));
 }
 
 TNode<IntPtrT> CodeStubAssembler::PageFromAddress(TNode<IntPtrT> address) {

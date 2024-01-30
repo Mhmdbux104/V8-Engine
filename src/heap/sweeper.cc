@@ -384,29 +384,23 @@ void Sweeper::LocalSweeper::ParallelSweepPage(Page* page,
   // The Scavenger may add already swept pages back.
   if (page->SweepingDone()) return;
 
-  base::Optional<CodePageHeaderModificationScope> code_page_scope;
-  if (page->owner_identity() == CODE_SPACE)
-    code_page_scope.emplace("SweepPage needs to write page flags.");
-
-  {
-    base::MutexGuard guard(page->mutex());
-    DCHECK(!page->SweepingDone());
-    DCHECK_EQ(Page::ConcurrentSweepingState::kPending,
-              page->concurrent_sweeping_state());
-    page->set_concurrent_sweeping_state(
-        Page::ConcurrentSweepingState::kInProgress);
-    const FreeSpaceTreatmentMode free_space_treatment_mode =
-        heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
-                                 : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
-    sweeper_->RawSweep(
-        page, free_space_treatment_mode, sweeping_mode,
-        identity == NEW_SPACE
-            ? sweeper_->minor_sweeping_state_.should_reduce_memory()
-            : sweeper_->major_sweeping_state_.should_reduce_memory(),
-        false /* is_promoted_page */);
-    sweeper_->AddSweptPage(page, identity);
-    DCHECK(page->SweepingDone());
-  }
+  base::MutexGuard guard(page->mutex());
+  DCHECK(!page->SweepingDone());
+  DCHECK_EQ(Page::ConcurrentSweepingState::kPending,
+            page->concurrent_sweeping_state());
+  page->set_concurrent_sweeping_state(
+      Page::ConcurrentSweepingState::kInProgress);
+  const FreeSpaceTreatmentMode free_space_treatment_mode =
+      heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
+                               : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
+  sweeper_->RawSweep(
+      page, free_space_treatment_mode, sweeping_mode,
+      identity == NEW_SPACE
+          ? sweeper_->minor_sweeping_state_.should_reduce_memory()
+          : sweeper_->major_sweeping_state_.should_reduce_memory(),
+      false /* is_promoted_page */);
+  sweeper_->AddSweptPage(page, identity);
+  DCHECK(page->SweepingDone());
 }
 
 void Sweeper::LocalSweeper::ParallelIterateAndSweepPromotedPages() {
