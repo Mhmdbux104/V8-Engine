@@ -70,6 +70,30 @@
       },
       "revId": "c246537e422b71d7d9b54014701581105a5fc58e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5729c7_b692ac42",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-30T13:33:07Z",
+      "side": 0,
+      "message": "You are right. I\u0027ll remove the canonicalization in a different CL and just consider the HandleHoles load mode in here.",
+      "parentUuid": "04f0cd9e_644ffcda",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 909,
+        "endChar": 70
+      },
+      "revId": "c246537e422b71d7d9b54014701581105a5fc58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
