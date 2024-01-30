@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab953c38_024938d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-30T15:32:04Z",
+      "side": 1,
+      "message": "Looks good to me, thanks.\nI think we could still improve the code by preloading `indices` in `ForInPrepare`, but that can be done as a separate project. (Leszek told me he has issues with it in Maglev and is having a look what that might have been.)",
+      "revId": "326675bed3601524288ce3b336a5a4099cda7893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc519536_b39442e3",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-30T15:32:04Z",
+      "side": 1,
+      "message": "Please added a comment that `p-\u003eenum_index()` comes from the outer loop\u0027s ForIn state; because for a moment I was afraid that you were perhaps trying to recalculate this and maybe get it wrong?\n\nSame for `cache_type` above I guess?",
+      "revId": "326675bed3601524288ce3b336a5a4099cda7893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d681c46a_0835942d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-30T15:32:04Z",
+      "side": 1,
+      "message": "I don\u0027t particularly like the control-flow of the code below, but since it\u0027s a copy of what the other tiers do, maybe it\u0027s alright... I\u0027d probably just write this as\n```\nv \u003d inobject ? o[decode_io_index(i)] : o.properties[decode_oo_index(i)];\nv \u003d maybe_double \u0026\u0026 isDouble(v) ? rebox(v) : v;\n```",
+      "revId": "326675bed3601524288ce3b336a5a4099cda7893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
