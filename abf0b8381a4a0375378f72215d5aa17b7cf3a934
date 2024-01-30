@@ -16,6 +16,23 @@
       "message": "PTAL! Looks better to stop rolling our own copy of a copy. :)",
       "revId": "abf0b8381a4a0375378f72215d5aa17b7cf3a934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60c3385_b7691cde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-01-30T07:36:01Z",
+      "side": 1,
+      "message": "Thanks, lets try this. I see that the GCC bot also lg, so we should be good.",
+      "revId": "abf0b8381a4a0375378f72215d5aa17b7cf3a934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
