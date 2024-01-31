@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da221793_35f12f81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-31T13:54:51Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "1c63b55dfe2c8b03a513820364219999f9eb4689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0591ee49_6956c448",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5165,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-01-31T13:54:51Z",
+      "side": 1,
+      "message": "This check has to reasons:\n1) Keep the Scavenger case as is\n2) `SizeOfObjects()` for Scavenger is not thread safe and this can be called by concurrent allocations in old space, so this is also avoiding data races.",
+      "range": {
+        "startLine": 5165,
+        "startChar": 6,
+        "endLine": 5165,
+        "endChar": 24
+      },
+      "revId": "1c63b55dfe2c8b03a513820364219999f9eb4689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
