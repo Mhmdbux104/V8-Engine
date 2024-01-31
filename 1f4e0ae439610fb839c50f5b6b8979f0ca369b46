@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3b14a3_52a4e5ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-01-31T09:22:22Z",
+      "side": 1,
+      "message": "Thibaud, can you PTAL as Andreas is out today?",
+      "revId": "1f4e0ae439610fb839c50f5b6b8979f0ca369b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
