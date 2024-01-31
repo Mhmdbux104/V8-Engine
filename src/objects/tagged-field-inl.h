@@ -18,7 +18,9 @@ Address TaggedMember<T, CompressionScheme>::tagged_to_full(
     Tagged_t tagged_value) {
 #ifdef V8_COMPRESS_POINTERS
   if constexpr (std::is_same_v<Smi, T>) {
-    return CompressionScheme::DecompressTaggedSigned(tagged_value);
+    V8_ASSUME(HAS_SMI_TAG(tagged_value));
+    // For runtime code the upper 32-bits of the Smi value do not matter.
+    return static_cast<Address>(tagged_value);
   } else {
     return CompressionScheme::DecompressTagged(GetPtrComprCageBase(),
                                                tagged_value);
@@ -103,10 +105,10 @@ template <typename TOnHeapAddress>
 Address TaggedField<T, kFieldOffset, CompressionScheme>::tagged_to_full(
     TOnHeapAddress on_heap_addr, Tagged_t tagged_value) {
 #ifdef V8_COMPRESS_POINTERS
-  if (kIsSmi) {
-    return CompressionScheme::DecompressTaggedSigned(tagged_value);
-  } else if (kIsHeapObject) {
-    return CompressionScheme::DecompressTagged(on_heap_addr, tagged_value);
+  if constexpr (kIsSmi) {
+    V8_ASSUME(HAS_SMI_TAG(tagged_value));
+    // For runtime code the upper 32-bits of the Smi value do not matter.
+    return static_cast<Address>(tagged_value);
   } else {
     return CompressionScheme::DecompressTagged(on_heap_addr, tagged_value);
   }
@@ -120,7 +122,12 @@ template <typename T, int kFieldOffset, typename CompressionScheme>
 Tagged_t TaggedField<T, kFieldOffset, CompressionScheme>::full_to_tagged(
     Address value) {
 #ifdef V8_COMPRESS_POINTERS
-  return CompressionScheme::CompressObject(value);
+  if constexpr (kIsSmi) {
+    V8_ASSUME(HAS_SMI_TAG(value));
+    return static_cast<Tagged_t>(static_cast<uint32_t>(value));
+  } else {
+    return CompressionScheme::CompressObject(value);
+  }
 #else
   return value;
 #endif

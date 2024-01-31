@@ -91,14 +91,6 @@ Tagged_t V8HeapCompressionSchemeImpl<Cage>::CompressAny(Address tagged) {
 
 // static
 template <typename Cage>
-Address V8HeapCompressionSchemeImpl<Cage>::DecompressTaggedSigned(
-    Tagged_t raw_value) {
-  // For runtime code the upper 32-bits of the Smi value do not matter.
-  return static_cast<Address>(raw_value);
-}
-
-// static
-template <typename Cage>
 template <typename TOnHeapAddress>
 Address V8HeapCompressionSchemeImpl<Cage>::DecompressTagged(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
@@ -206,13 +198,6 @@ Tagged_t ExternalCodeCompressionScheme::CompressAny(Address tagged) {
 }
 
 // static
-Address ExternalCodeCompressionScheme::DecompressTaggedSigned(
-    Tagged_t raw_value) {
-  // For runtime code the upper 32-bits of the Smi value do not matter.
-  return static_cast<Address>(raw_value);
-}
-
-// static
 template <typename TOnHeapAddress>
 Address ExternalCodeCompressionScheme::DecompressTagged(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
@@ -270,13 +255,6 @@ Tagged_t V8HeapCompressionSchemeImpl<Cage>::CompressObject(Address tagged) {
 // static
 template <typename Cage>
 Tagged_t V8HeapCompressionSchemeImpl<Cage>::CompressAny(Address tagged) {
-  UNREACHABLE();
-}
-
-// static
-template <typename Cage>
-Address V8HeapCompressionSchemeImpl<Cage>::DecompressTaggedSigned(
-    Tagged_t raw_value) {
   UNREACHABLE();
 }
 
