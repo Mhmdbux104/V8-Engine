@@ -2163,6 +2163,7 @@ ParserBase<Impl>::ParseExpressionCoverGrammar() {
 
     if (peek() == Token::RPAREN && PeekAhead() == Token::ARROW) {
       // a trailing comma is allowed at the end of an arrow parameter list
+
       break;
     }
 
@@ -4184,6 +4185,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       parsing_result->descriptor.mode = VariableMode::kLet;
       break;
     case Token::USING:
+      if (!v8_flags.js_explicit_resource_management) break;
       Consume(Token::USING);
       DCHECK_NE(var_context, kStatement);
       DCHECK(v8_flags.js_explicit_resource_management);
@@ -4246,12 +4248,16 @@ void ParserBase<Impl>::ParseVariableDeclarations(
 
     ExpressionT value = impl()->NullExpression();
     int value_beg_pos = kNoSourcePosition;
+
     if (Check(Token::ASSIGN)) {
       DCHECK(!impl()->IsNull(pattern));
       {
         value_beg_pos = peek_position();
         AcceptINScope scope(this, var_context != kForStatement);
         value = ParseAssignmentExpression();
+        if (parsing_result->descriptor.mode == VariableMode::kUsing) {
+          value = impl()->GetDisposeMethod(value);
+        }
       }
       variable_loc.end_pos = end_position();
 
@@ -5603,6 +5609,11 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
   }
 
   body->InitializeStatements(statements, zone());
+
+  if (body->scope()->has_using_declaration_) {
+    return impl()->ParseAndRewriteUsingLexicalDeclaration(body);
+  }
+
   return body;
 }
 
@@ -5683,7 +5694,6 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
   //
   // ExpressionStatement[Yield] :
   //   [lookahead notin {{, function, class, let [}] Expression[In, ?Yield] ;
-
   int pos = peek_position();
 
   switch (peek()) {
@@ -5756,7 +5766,9 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
 
   // Parsed expression statement, followed by semicolon.
   ExpectSemicolon();
-  if (expr->IsFailureExpression()) return impl()->NullStatement();
+  if (expr->IsFailureExpression()) {
+    return impl()->NullStatement();
+  }
   return factory()->NewExpressionStatement(expr, pos);
 }
 

@@ -1135,6 +1135,16 @@ class PreParser : public ParserBase<PreParser> {
       int pos, FunctionKind kind, PreParserScopedStatementList* body) {
     ParseStatementList(body, Token::RBRACE);
   }
+
+  V8_INLINE PreParserBlock
+  ParseAndRewriteUsingLexicalDeclaration(PreParserBlock try_block) {
+    return PreParserBlock::Default();
+  }
+
+  V8_INLINE PreParserExpression GetDisposeMethod(PreParserExpression value) {
+    return PreParserExpression::Default();
+  }
+
   V8_INLINE void DeclareFunctionNameVar(const AstRawString* function_name,
                                         FunctionSyntaxKind function_syntax_kind,
                                         DeclarationScope* function_scope) {
