@@ -16,6 +16,69 @@
       "message": "Please take a careful look. Thanks",
       "revId": "956ea183b0d9ab8c1e292a55a3bce524104e155d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0044515_4c604ded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-31T15:26:54Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "956ea183b0d9ab8c1e292a55a3bce524104e155d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde8ddd8_ccb6c2d1",
+        "filename": "src/compiler/turboshaft/load-store-simplification-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-31T15:26:54Z",
+      "side": 1,
+      "message": "I think we can drop this if we port crrev.com/c/5237267 to x64. Please add a TODO for now.",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 59
+      },
+      "revId": "956ea183b0d9ab8c1e292a55a3bce524104e155d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d69ba32_5dc40bc2",
+        "filename": "src/compiler/turboshaft/load-store-simplification-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-31T15:26:54Z",
+      "side": 1,
+      "message": "nit: `modifying`",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 44
+      },
+      "revId": "956ea183b0d9ab8c1e292a55a3bce524104e155d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
