@@ -562,6 +562,12 @@ class CallWithReduceArgsHelper {
     return callback_(op.left(), op.right(), op.shuffle);
   }
 
+#if V8_TARGET_ARCH_X64
+  OpIndex operator()(const Simd256Extract128LaneOp& op) {
+    return callback_(op.input(), op.lane);
+  }
+#endif  // V8_TARGET_ARCH_X64
+
   OpIndex operator()(const StringAsWtf16Op& op) {
     return callback_(op.string());
   }

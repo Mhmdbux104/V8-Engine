@@ -3471,6 +3471,12 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableSimd128Shuffle(left, right, shuffle);
   }
 
+#if V8_TARGET_ARCH_X64
+  OpIndex Simd256Extract128Lane(V<Simd256> source, uint8_t lane) {
+    return ReduceIfReachableSimd256Extract128Lane(source, lane);
+  }
+#endif
+
   V<WasmTrustedInstanceData> WasmInstanceParameter() {
     return Parameter(wasm::kWasmInstanceParameterIndex,
                      RegisterRepresentation::Tagged());
