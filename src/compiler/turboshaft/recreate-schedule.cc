@@ -1042,6 +1042,9 @@ Node* ScheduleBuilder::ProcessOperation(const ConstantOp& op) {
     case ConstantOp::Kind::kWord64:
       return AddNode(common.Int64Constant(static_cast<int64_t>(op.word64())),
                      {});
+    case ConstantOp::Kind::kSmi:
+      return AddNode(common.Int32Constant(static_cast<int32_t>(op.smi().ptr())),
+                     {});
     case ConstantOp::Kind::kExternal:
       return AddNode(common.ExternalConstant(op.external_reference()), {});
     case ConstantOp::Kind::kHeapObject:
