@@ -5361,6 +5361,14 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
       }
     }
 
+    // SIMD256
+#if V8_TARGET_ARCH_X64
+    case Opcode::kSimd256Extract128Lane: {
+      MarkAsSimd128(node);
+      return VisitExtractF128(node);
+    }
+#endif  // V8_TARGET_ARCH_X64
+
     case Opcode::kLoadStackPointer:
       return VisitLoadStackPointer(node);
 

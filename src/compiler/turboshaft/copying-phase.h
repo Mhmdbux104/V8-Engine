@@ -1420,6 +1420,15 @@ class GraphVisitor : public VariableReducer<AfterNext> {
     return Asm().ReduceSimd128Shuffle(MapToNewGraph(op.left()),
                                       MapToNewGraph(op.right()), op.shuffle);
   }
+
+#if V8_ENABLE_WASM_SIMD256_REVEC
+  OpIndex AssembleOutputGraphSimd256Extract128Lane(
+      const Simd256Extract128LaneOp& op) {
+    return Asm().ReduceSimd256Extract128Lane(MapToNewGraph(op.input()),
+                                             op.lane);
+  }
+#endif  // V8_ENABLE_WASM_SIMD256_REVEC
+
   OpIndex AssembleOutputGraphLoadStackPointer(const LoadStackPointerOp& op) {
     return Asm().ReduceLoadStackPointer();
   }
