@@ -1425,11 +1425,15 @@ void AccessorAssembler::HandleStoreICHandlerCase(
 void AccessorAssembler::HandleStoreICTransitionMapHandlerCase(
     const StoreICParameters* p, TNode<Map> transition_map, Label* miss,
     StoreTransitionMapFlags flags) {
+  // Print("HandleStoreICTransitionMapHandlerCase\n");
   DCHECK_EQ(0, flags & ~kStoreTransitionMapFlagsMask);
   if (flags & kCheckPrototypeValidity) {
     TNode<Object> maybe_validity_cell =
         LoadObjectField(transition_map, Map::kPrototypeValidityCellOffset);
+    // Print("before CheckPrototypeValidityCell\n");
+    // Print("transition_map is:\n", transition_map);
     CheckPrototypeValidityCell(maybe_validity_cell, miss);
+    // Print("after CheckPrototypeValidityCell\n");
   }
 
   TNode<Uint32T> bitfield3 = LoadMapBitField3(transition_map);
@@ -1763,18 +1767,57 @@ void AccessorAssembler::StoreJSSharedStructField(
 
 void AccessorAssembler::CheckPrototypeValidityCell(
     TNode<Object> maybe_validity_cell, Label* miss) {
-  Label done(this);
-  GotoIf(
-      TaggedEqual(maybe_validity_cell, SmiConstant(Map::kPrototypeChainValid)),
-      &done);
-  CSA_DCHECK(this, TaggedIsNotSmi(maybe_validity_cell));
+  Label smi(this), cell(this), done(this);
+  Branch(TaggedIsSmi(maybe_validity_cell), &smi, &cell);
+  BIND(&smi);
+  {
+    GotoIf(TaggedEqual(maybe_validity_cell,
+                       SmiConstant(Map::kPrototypeChainValid)),
+           &done);
+    Unreachable();
+  }
 
-  TNode<Object> cell_value =
+  BIND(&cell);
+  {
+    /*TNode<Smi> cell_smi =
+        LoadObjectField<Smi>(CAST(maybe_validity_cell), Cell::kValueOffset);
+    TNode<Smi> cell_value_bit =
+        SmiAnd(cell_smi, SmiConstant(Map::kPrototypeChainInvalid));
+    Branch(TaggedEqual(cell_value_bit, SmiConstant(Map::kPrototypeChainValid)),
+           &done, miss);*/
+
+    TNode<Object> cell_value =
+        LoadObjectField(CAST(maybe_validity_cell), Cell::kValueOffset);
+    TNode<UintPtrT> cell_int = Unsigned(BitcastTaggedToWord(cell_value));
+    // Print("cell is:\n", maybe_validity_cell);
+    // Print("cell_int is:\n", cell_int);
+    //  Print("cell_value is:\n", CAST(cell_value));
+    // TNode<Int32T> cell_value_bit =
+    //     Word32And(cell_value, Int32Constant(Map::kPrototypeChainInvalid));
+    // Print("cell_value_bit is:\n", cell_value_bit);
+
+    // Shouldn't use Map::PrototypeChainInvalidBits::Next<bool, 1> here, but
+    // it's a SMI format number, we should use the sencond last bit, hence we
+    // use ::Next here, but we should avoid it in code clean up.
+    TNode<UintPtrT> cell_value_bit =
+        DecodeWord<Map::PrototypeChainInvalidBits::Next<bool, 1>>(cell_int);
+    // Print("cell_value_bit is:\n", cell_value_bit);
+    Branch(WordEqual(cell_value_bit, IntPtrConstant(Map::kPrototypeChainValid)),
+           &done, miss);
+
+    /*TNode<Object> cell_value =
       LoadObjectField(CAST(maybe_validity_cell), Cell::kValueOffset);
-  Branch(TaggedEqual(cell_value, SmiConstant(Map::kPrototypeChainValid)), &done,
-         miss);
+    TNode<Int32T> cell_int = SmiToInt32(TaggedToSmi(cell_value, miss));
+    TNode<Int32T> cell_value_bit =
+        Word32And(cell_int, Int32Constant(Map::kPrototypeChainInvalid));
+    Branch(Word32Equal(cell_value_bit,
+    Int32Constant(Map::kPrototypeChainValid)), &done, miss);*/
+  }
 
   BIND(&done);
+  //{
+  //  Print("done!\n");
+  //}
 }
 
 void AccessorAssembler::HandleStoreAccessor(const StoreICParameters* p,
