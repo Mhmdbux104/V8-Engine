@@ -381,8 +381,8 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
     // register as well.
     Register second_string = instance_type;
     ldr(second_string, FieldMemOperand(string, offsetof(ConsString, second_)));
-    CompareRoot(second_string, RootIndex::kempty_string);
-    b(ne, deferred_runtime_call);
+    JumpIfNotRoot(second_string, RootIndex::kempty_string,
+                  deferred_runtime_call);
     ldr(string, FieldMemOperand(string, offsetof(ConsString, first_)));
     b(&loop);  // Try again with first string.
   }

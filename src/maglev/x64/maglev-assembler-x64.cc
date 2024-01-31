@@ -224,9 +224,8 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
 
   bind(&cons_string);
   {
-    CompareRoot(FieldOperand(string, offsetof(ConsString, second_)),
-                RootIndex::kempty_string);
-    j(not_equal, deferred_runtime_call);
+    JumpIfNotRoot(FieldOperand(string, offsetof(ConsString, second_)),
+                  RootIndex::kempty_string, deferred_runtime_call);
     LoadTaggedField(string, string, offsetof(ConsString, first_));
     jmp(&loop, Label::kNear);  // Try again with first string.
   }

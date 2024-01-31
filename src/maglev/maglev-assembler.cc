@@ -186,16 +186,13 @@ void MaglevAssembler::ToBoolean(Register value, CheckType check_type,
   JumpIf(kEqual, *is_true);
 #else
   // Check if {{value}} is false.
-  CompareRoot(value, RootIndex::kFalseValue);
-  JumpIf(kEqual, *is_false);
+  JumpIfRoot(value, RootIndex::kFalseValue, *is_false);
 
   // Check if {{value}} is true.
-  CompareRoot(value, RootIndex::kTrueValue);
-  JumpIf(kEqual, *is_true);
+  JumpIfRoot(value, RootIndex::kTrueValue, *is_true);
 
   // Check if {{value}} is empty string.
-  CompareRoot(value, RootIndex::kempty_string);
-  JumpIf(kEqual, *is_false);
+  JumpIfRoot(value, RootIndex::kempty_string, *is_false);
 
   // Only check null and undefined if we're not going to check the
   // undetectable bit.
@@ -204,12 +201,10 @@ void MaglevAssembler::ToBoolean(Register value, CheckType check_type,
           ->dependencies()
           ->DependOnNoUndetectableObjectsProtector()) {
     // Check if {{value}} is undefined.
-    CompareRoot(value, RootIndex::kUndefinedValue);
-    JumpIf(kEqual, *is_false);
+    JumpIfRoot(value, RootIndex::kUndefinedValue, *is_false);
 
     // Check if {{value}} is null.
-    CompareRoot(value, RootIndex::kNullValue);
-    JumpIf(kEqual, *is_false);
+    JumpIfRoot(value, RootIndex::kNullValue, *is_false);
   }
 #endif
 
