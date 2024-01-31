@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30cf99f_af8f9324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-01-31T07:57:16Z",
+      "side": 1,
+      "message": "Ooops.... I forgot this check in my original CL..\nPTAL!",
+      "revId": "db49d6a6c849e3e9f74b40100dce9daae6d3fe20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
