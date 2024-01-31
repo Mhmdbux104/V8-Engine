@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "430bdc13_29d9a746",
+        "filename": "src/compiler/turboshaft/load-store-simplification-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-31T16:45:57Z",
+      "side": 1,
+      "message": "As discussed offline: Solutions are not that great either, so keeping it for now.",
+      "parentUuid": "fb11f17a_efc6c7f5",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "956ea183b0d9ab8c1e292a55a3bce524104e155d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde8ddd8_ccb6c2d1",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "310d81e3_b76b1558",
+        "filename": "src/compiler/turboshaft/load-store-simplification-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-31T16:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde8ddd8_ccb6c2d1",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 59
+      },
+      "revId": "956ea183b0d9ab8c1e292a55a3bce524104e155d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d69ba32_5dc40bc2",
@@ -111,6 +159,30 @@
       "writtenOn": "2024-01-31T15:26:54Z",
       "side": 1,
       "message": "nit: `modifying`",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 44
+      },
+      "revId": "956ea183b0d9ab8c1e292a55a3bce524104e155d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc871fa9_1f3809a0",
+        "filename": "src/compiler/turboshaft/load-store-simplification-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-01-31T16:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d69ba32_5dc40bc2",
       "range": {
         "startLine": 140,
         "startChar": 35,
