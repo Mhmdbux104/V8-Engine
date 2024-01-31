@@ -807,12 +807,16 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         RecordSafepoint(instr->reference_map());
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
+      const SetIsolateDataSlots set_isolate_data_slots =
+          linkage()->GetIncomingDescriptor()->IsWasmCapiFunction()
+              ? SetIsolateDataSlots::kNo
+              : SetIsolateDataSlots::kYes;
       if (instr->InputAt(0)->IsImmediate()) {
         ExternalReference ref = i.InputExternalReference(0);
-        __ CallCFunction(ref, num_parameters);
+        __ CallCFunction(ref, num_parameters, set_isolate_data_slots);
       } else {
         Register func = i.InputRegister(0);
-        __ CallCFunction(func, num_parameters);
+        __ CallCFunction(func, num_parameters, set_isolate_data_slots);
       }
       frame_access_state()->SetFrameAccessToDefault();
       // Ideally, we should decrement SP delta to match the change of stack
