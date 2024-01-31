@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfc8cc9_163bb808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-01-31T07:06:31Z",
+      "side": 1,
+      "message": "ptal - this is the same code than in the other CL.",
+      "revId": "bd9beebe09bb82e84bd63ebde2f35c855dd7ba0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
