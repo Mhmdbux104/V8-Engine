@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3769b475_3c1e28eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-31T08:34:52Z",
+      "side": 1,
+      "message": "PTAL!\n\nI didn\u0027t attach the test because it\u0027s in two parts (.js + .wasm) and I don\u0027t know enough Wasm to write a simplified version of it. If you can write a simplified version, then please do (it\u0027s fine to land it in a different CL), and otherwise, I think we can live without the test.",
+      "revId": "1d1847c6604233541d9545779ee87211a7806020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
