@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d847befe_63da0337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-31T10:31:38Z",
+      "side": 1,
+      "message": "added a DCHECK to guarantee/document the invariant we discussed.",
+      "revId": "a6051c277930f23bb2a7f419ba61fd396b30a0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
