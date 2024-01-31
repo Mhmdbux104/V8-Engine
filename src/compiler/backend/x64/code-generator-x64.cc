@@ -1544,12 +1544,19 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                 kScratchRegister);
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
+      const SetIsolateDataSlots set_isolate_data_slots =
+          linkage()->GetIncomingDescriptor()->IsWasmCapiFunction()
+              ? SetIsolateDataSlots::kNo
+              : SetIsolateDataSlots::kYes;
+      ;
       if (HasImmediateInput(instr, 0)) {
         ExternalReference ref = i.InputExternalReference(0);
-        __ CallCFunction(ref, num_gp_parameters + num_fp_parameters);
+        __ CallCFunction(ref, num_gp_parameters + num_fp_parameters,
+                         set_isolate_data_slots);
       } else {
         Register func = i.InputRegister(0);
-        __ CallCFunction(func, num_gp_parameters + num_fp_parameters);
+        __ CallCFunction(func, num_gp_parameters + num_fp_parameters,
+                         set_isolate_data_slots);
       }
       __ bind(&return_location);
 #if V8_ENABLE_WEBASSEMBLY
