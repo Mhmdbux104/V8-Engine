@@ -221,6 +221,30 @@
       },
       "revId": "580fcd64263bb42d131cf219c397ff81c09af526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23714f11_20a17d54",
+        "filename": "test/mjsunit/regress/wasm/regress-1523313.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-31T19:03:09Z",
+      "side": 1,
+      "message": "OK, in that case you could `assertTraps(kTrapFloatUnrepresentable, () \u003d\u003e instance.exports.main(1, 2, 3));` but also not strictly required.",
+      "parentUuid": "1e57ba95_a8460cab",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "580fcd64263bb42d131cf219c397ff81c09af526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
