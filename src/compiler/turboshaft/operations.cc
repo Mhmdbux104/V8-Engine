@@ -1615,6 +1615,10 @@ void Simd128ShuffleOp::PrintOptions(std::ostream& os) const {
   PrintSimd128Value(os, shuffle);
 }
 
+void Simd256Extract128LaneOp::PrintOptions(std::ostream& os) const {
+  os << "[" << static_cast<int32_t>(lane) << "]";
+}
+
 void WasmAllocateArrayOp::PrintOptions(std::ostream& os) const {
   os << '[' << array_type->element_type() << "]";
 }

@@ -5349,6 +5349,10 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
         return VisitStoreLane(node);
       }
     }
+    case Opcode::kSimd256Extract128Lane: {
+      MarkAsSimd128(node);
+      return VisitExtractF128(node);
+    }
     case Opcode::kSimd128Ternary: {
       const Simd128TernaryOp& ternary = op.Cast<Simd128TernaryOp>();
       MarkAsSimd128(node);

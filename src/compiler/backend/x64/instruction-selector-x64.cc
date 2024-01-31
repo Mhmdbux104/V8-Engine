@@ -6088,7 +6088,11 @@ void InstructionSelectorT<Adapter>::VisitInt64AbsWithOverflow(node_t node) {
 
 template <>
 void InstructionSelectorT<TurboshaftAdapter>::VisitExtractF128(node_t node) {
-  UNIMPLEMENTED();
+  X64OperandGeneratorT<TurboshaftAdapter> g(this);
+  const turboshaft::Simd256Extract128LaneOp& op =
+      this->Get(node).template Cast<turboshaft::Simd256Extract128LaneOp>();
+  Emit(kX64ExtractF128, g.DefineAsRegister(node), g.UseRegister(op.input()),
+       g.UseImmediate(op.lane));
 }
 
 template <>
