@@ -1048,6 +1048,13 @@ MapUpdater::State MapUpdater::ConstructNewMap() {
         isolate_, new_map, new_map->NumberOfEnumerableProperties());
   }
 
+  // The old map has to still point to the old descriptors. This is because we
+  // might have cached the enum indices of the old descriptor array, for
+  // iterating over objects with the old map -- we don't want this descriptor
+  // array to switch ownership to the new branch, because then it might get
+  // trimmed past the old map's field count.
+  DCHECK_EQ(old_map_->instance_descriptors(), *old_descriptors_);
+
   if (has_integrity_level_transition_) {
     target_map_ = new_map;
     state_ = kAtIntegrityLevelSource;
