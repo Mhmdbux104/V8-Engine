@@ -642,11 +642,15 @@ CodeEntrypointTag Code::entrypoint_tag() const {
   // Currently we only distinguish between bytecode handlers and other Code. In
   // the future, we'll probably also want to distinguish between Wasm, RegExp,
   // and JavaScript Code.
+  // TODO(saelo): some of these should never be called through the code pointer
+  // table (e.g. bytecode handlers and internal builtins). Consider not
+  // creating a table entry at all for those.
   if (kind() == CodeKind::BYTECODE_HANDLER) {
     return kBytecodeHandlerEntrypointTag;
-  } else {
-    return kDefaultCodeEntrypointTag;
+  } else if (kind() == CodeKind::BUILTIN) {
+    return Builtins::TagFor(builtin_id());
   }
+  return kDefaultCodeEntrypointTag;
 }
 
 void Code::SetInstructionStreamAndInstructionStart(

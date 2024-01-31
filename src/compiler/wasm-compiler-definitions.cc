@@ -89,8 +89,10 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, const wasm::FunctionSig* fsig,
   CallDescriptor::Flags flags = need_frame_state
                                     ? CallDescriptor::kNeedsFrameState
                                     : CallDescriptor::kNoFlags;
+  // TODO(saelo): here we probably want to use a wasm-specific tag.
   return zone->New<CallDescriptor>(       // --
       descriptor_kind,                    // kind
+      kDefaultCodeEntrypointTag,          // tag
       target_type,                        // target MachineType
       target_loc,                         // target location
       location_sig,                       // location_sig

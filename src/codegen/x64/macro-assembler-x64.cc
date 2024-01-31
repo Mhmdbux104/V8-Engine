@@ -616,7 +616,8 @@ void MacroAssembler::ResolveCodePointerHandle(Register destination,
 }
 
 void MacroAssembler::LoadCodeEntrypointViaCodePointer(Register destination,
-                                                      Operand field_operand) {
+                                                      Operand field_operand,
+                                                      CodeEntrypointTag tag) {
   DCHECK(!AreAliased(destination, kScratchRegister));
   DCHECK(!field_operand.AddressUsesRegister(kScratchRegister));
   LoadAddress(kScratchRegister,
@@ -625,6 +626,11 @@ void MacroAssembler::LoadCodeEntrypointViaCodePointer(Register destination,
   shrl(destination, Immediate(kCodePointerHandleShift));
   shll(destination, Immediate(kCodePointerTableEntrySizeLog2));
   movq(destination, Operand(kScratchRegister, destination, times_1, 0));
+  if (tag != 0) {
+    // Can this be improved?
+    movq(kScratchRegister, Immediate64(tag));
+    xorq(destination, kScratchRegister);
+  }
 }
 #endif  // V8_ENABLE_SANDBOX
 
@@ -2781,23 +2787,26 @@ void MacroAssembler::TailCallBuiltin(Builtin builtin, Condition cc) {
 }
 
 void MacroAssembler::LoadCodeInstructionStart(Register destination,
-                                              Register code_object) {
+                                              Register code_object,
+                                              CodeEntrypointTag tag) {
   ASM_CODE_COMMENT(this);
 #ifdef V8_ENABLE_SANDBOX
   LoadCodeEntrypointViaCodePointer(
-      destination, FieldOperand(code_object, Code::kSelfIndirectPointerOffset));
+      destination, FieldOperand(code_object, Code::kSelfIndirectPointerOffset),
+      tag);
 #else
   movq(destination, FieldOperand(code_object, Code::kInstructionStartOffset));
 #endif
 }
 
 void MacroAssembler::CallCodeObject(Register code_object) {
-  LoadCodeInstructionStart(code_object, code_object);
+  // TODO(saelo): here and in JumpCodeObject, let the caller pass the tag in.
+  LoadCodeInstructionStart(code_object, code_object, kDefaultCodeEntrypointTag);
   call(code_object);
 }
 
 void MacroAssembler::JumpCodeObject(Register code_object, JumpMode jump_mode) {
-  LoadCodeInstructionStart(code_object, code_object);
+  LoadCodeInstructionStart(code_object, code_object, kDefaultCodeEntrypointTag);
   switch (jump_mode) {
     case JumpMode::kJump:
       jmp(code_object);
@@ -2816,7 +2825,8 @@ void MacroAssembler::CallJSFunction(Register function_object) {
   // from the code pointer table instead of going through the Code object. In
   // this way, we avoid one memory load on this code path.
   LoadCodeEntrypointViaCodePointer(
-      rcx, FieldOperand(function_object, JSFunction::kCodeOffset));
+      rcx, FieldOperand(function_object, JSFunction::kCodeOffset),
+      kJSEntrypointTag);
   call(rcx);
 #else
   LoadTaggedField(rcx, FieldOperand(function_object, JSFunction::kCodeOffset));
@@ -2832,7 +2842,8 @@ void MacroAssembler::JumpJSFunction(Register function_object,
   // from the code pointer table instead of going through the Code object. In
   // this way, we avoid one memory load on this code path.
   LoadCodeEntrypointViaCodePointer(
-      rcx, FieldOperand(function_object, JSFunction::kCodeOffset));
+      rcx, FieldOperand(function_object, JSFunction::kCodeOffset),
+      kJSEntrypointTag);
   DCHECK_EQ(jump_mode, JumpMode::kJump);
   jmp(rcx);
 #else
