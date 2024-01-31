@@ -1615,6 +1615,12 @@ void Simd128ShuffleOp::PrintOptions(std::ostream& os) const {
   PrintSimd128Value(os, shuffle);
 }
 
+#if V8_ENABLE_WASM_SIMD256_REVEC
+void Simd256Extract128LaneOp::PrintOptions(std::ostream& os) const {
+  os << "[" << static_cast<int32_t>(lane) << "]";
+}
+#endif  // V8_ENABLE_WASM_SIMD256_REVEC
+
 void WasmAllocateArrayOp::PrintOptions(std::ostream& os) const {
   os << '[' << array_type->element_type() << "]";
 }
