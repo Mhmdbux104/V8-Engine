@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbc5952_5062c82f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-31T11:08:26Z",
+      "side": 1,
+      "message": "Thanks for your comments!\n\nPreloading `indices` seems to be a good choice, we will try it in a future CL. We are also looking at this issue in Turbofan. It was supposed to hoist out loading `indices` by `LoopPeeling` optimization, but the optimization can be blocked by a function call in the loop body like `KeyedStoreIC_MegaMorphic`.",
+      "parentUuid": "ab953c38_024938d3",
+      "revId": "326675bed3601524288ce3b336a5a4099cda7893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc519536_b39442e3",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53aa1f4c_cc8bbdd2",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-31T11:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc519536_b39442e3",
+      "revId": "326675bed3601524288ce3b336a5a4099cda7893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d681c46a_0835942d",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-01-30T15:32:04Z",
       "side": 1,
       "message": "I don\u0027t particularly like the control-flow of the code below, but since it\u0027s a copy of what the other tiers do, maybe it\u0027s alright... I\u0027d probably just write this as\n```\nv \u003d inobject ? o[decode_io_index(i)] : o.properties[decode_oo_index(i)];\nv \u003d maybe_double \u0026\u0026 isDouble(v) ? rebox(v) : v;\n```",
+      "revId": "326675bed3601524288ce3b336a5a4099cda7893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebaff38_61061b10",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-01-31T11:08:26Z",
+      "side": 1,
+      "message": "I guess other tiers did so because `IsMutableDoubleFiled` bit is encoded in field index, so `decode_io_index(i)` and `decode_oo_index(i)` need to shift this bit out. So it might:\n1. need one more shift instruction for non-double field index (maybe it can be folded with smi untag).\n2. increase register pressure.",
+      "parentUuid": "d681c46a_0835942d",
       "revId": "326675bed3601524288ce3b336a5a4099cda7893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
