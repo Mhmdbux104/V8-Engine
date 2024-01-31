@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e04592_b4d99537",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-31T12:00:19Z",
+      "side": 1,
+      "message": "PTAL. I recommend to start reading at `class WasmCompileFuzzer` (change in line 3286), continue to the end of the file, then resume at the beginning.",
+      "revId": "a662773994344eed7f1ba0839a2d5f29406a1c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddceed69_98ce4000",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-01-31T12:00:19Z",
+      "side": 1,
+      "message": "Just an indentation change.",
+      "range": {
+        "startLine": 1731,
+        "startChar": 4,
+        "endLine": 1749,
+        "endChar": 36
+      },
+      "revId": "a662773994344eed7f1ba0839a2d5f29406a1c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
