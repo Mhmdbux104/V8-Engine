@@ -185,7 +185,7 @@ TEST_F(ConcurrentFeedbackVectorTest, CheckLoadICStates) {
       Handle<JSFunction>::cast(Utils::OpenHandle(*result));
   Handle<FeedbackVector> vector(function->feedback_vector(), i_isolate());
   FeedbackSlot slot(0);
-  FeedbackNexus nexus(vector, slot);
+  FeedbackNexus nexus(i_isolate(), vector, slot);
   EXPECT_TRUE(IsLoadICKind(nexus.kind()));
   EXPECT_EQ(InlineCacheState::MONOMORPHIC, nexus.ic_state());
   nexus.ConfigureUninitialized();
@@ -219,8 +219,9 @@ TEST_F(ConcurrentFeedbackVectorTest, CheckLoadICStates) {
       CheckedWait(vector_consumed);
       fprintf(stderr, "Main thread configuring monomorphic\n");
     }
-    nexus.ConfigureMonomorphic(
-        Handle<Name>(), Handle<Map>(o1->map(), i_isolate()), dummy_handler);
+    nexus.ConfigureMonomorphic(i_isolate(), Handle<Name>(),
+                               Handle<Map>(o1->map(), i_isolate()),
+                               dummy_handler);
     EXPECT_EQ(InlineCacheState::MONOMORPHIC, nexus.ic_state());
 
     if (i == (kCycles - 1)) {
@@ -239,7 +240,7 @@ TEST_F(ConcurrentFeedbackVectorTest, CheckLoadICStates) {
         MapAndHandler(Handle<Map>(o3->map(), i_isolate()), dummy_handler));
     map_and_handlers.push_back(
         MapAndHandler(Handle<Map>(o4->map(), i_isolate()), dummy_handler));
-    nexus.ConfigurePolymorphic(Handle<Name>(), map_and_handlers);
+    nexus.ConfigurePolymorphic(i_isolate(), Handle<Name>(), map_and_handlers);
     EXPECT_EQ(InlineCacheState::POLYMORPHIC, nexus.ic_state());
 
     if (i == (kCycles - 1)) {
@@ -249,7 +250,7 @@ TEST_F(ConcurrentFeedbackVectorTest, CheckLoadICStates) {
     }
 
     // Go Megamorphic
-    nexus.ConfigureMegamorphic();
+    nexus.ConfigureMegamorphic(i_isolate());
     EXPECT_EQ(InlineCacheState::MEGAMORPHIC, nexus.ic_state());
 
     if (i == (kCycles - 1)) {

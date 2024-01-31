@@ -24,14 +24,13 @@ LargePage::LargePage(Heap* heap, BaseSpace* space, size_t chunk_size,
                      Address area_start, Address area_end,
                      VirtualMemory reservation, Executability executable)
     : MemoryChunk(heap, space, chunk_size, area_start, area_end,
-                  std::move(reservation), executable, PageSize::kLarge) {
+                  std::move(reservation), PageSize::kLarge) {
   static_assert(LargePage::kMaxCodePageSize <= TypedSlotSet::kMaxOffset);
 
   if (executable && chunk_size > LargePage::kMaxCodePageSize) {
     FATAL("Code page is too large.");
   }
 
-  GetHeader()->SetFlag(MemoryChunkHeader::LARGE_PAGE);
   list_node().Initialize();
 }
 

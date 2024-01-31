@@ -544,10 +544,6 @@ void MarkCompactCollector::CollectEvacuationCandidates(PagedSpace* space) {
   std::vector<LiveBytesPagePair> pages;
   pages.reserve(number_of_pages);
 
-  CodePageHeaderModificationScope rwx_write_scope(
-      "Modification of Code page header flags requires write "
-      "access");
-
   DCHECK(!sweeper_->sweeping_in_progress());
   for (Page* p : *space) {
     MemoryChunkHeader* header = p->GetHeader();
@@ -1323,15 +1319,17 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
           MemoryChunkHeader::FromAddress(value.ptr());
       MemoryChunkHeader* host_chunk_header =
           MemoryChunkHeader::FromHeapObject(host);
-      MemoryChunk* host_chunk =
-          MemoryChunk::cast(host_chunk_header->MemoryChunk());
       if (value_chunk_header->InYoungGeneration()) {
+        MemoryChunk* host_chunk =
+            MemoryChunk::cast(host_chunk_header->MemoryChunk());
         DCHECK_IMPLIES(value_chunk_header->IsToPage(),
                        v8_flags.minor_ms || value_chunk_header->IsLargePage());
         DCHECK(host_chunk->SweepingDone());
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(host_chunk,
                                                                   slot);
       } else if (value_chunk_header->IsEvacuationCandidate()) {
+        MemoryChunk* host_chunk =
+            MemoryChunk::cast(host_chunk_header->MemoryChunk());
         if (value_chunk_header->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE)) {
           RememberedSet<OLD_TO_CODE>::Insert<AccessMode::NON_ATOMIC>(host_chunk,
                                                                      slot);
@@ -1352,6 +1350,8 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
         }
       } else if (value_chunk_header->InWritableSharedSpace() &&
                  !InWritableSharedSpace(host)) {
+        MemoryChunk* host_chunk =
+            MemoryChunk::cast(host_chunk_header->MemoryChunk());
         RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::NON_ATOMIC>(host_chunk,
                                                                      slot);
       }
@@ -2189,9 +2189,6 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
   Isolate* const isolate = heap_->isolate();
   const auto start = v8::base::TimeTicks::Now();
   PtrComprCageBase cage_base(isolate);
-  CodePageHeaderModificationScope rwx_write_scope(
-      "Marking of InstructionStream objects require write access to "
-      "Code page headers");
   if (parallel_marking_ && UseBackgroundThreadsInCycle()) {
     heap_->concurrent_marking()->RescheduleJobIfNeeded(
         GarbageCollector::MARK_COMPACTOR, TaskPriority::kUserBlocking);
@@ -3632,9 +3629,13 @@ MarkCompactCollector::ProcessRelocInfo(Tagged<InstructionStream> host,
     }
   }
 
-  MemoryChunk* const source_chunk = MemoryChunk::FromHeapObject(host);
-  const uintptr_t offset = addr - source_chunk->address();
+  MemoryChunkHeader* const source_chunk_header =
+      MemoryChunkHeader::FromHeapObject(host);
+  MemoryChunk* const source_chunk =
+      MemoryChunk::cast(source_chunk_header->MemoryChunk());
+  const uintptr_t offset = addr - source_chunk_header->address();
   DCHECK_LT(offset, static_cast<uintptr_t>(TypedSlotSet::kMaxOffset));
+  result.memory_chunk_header = source_chunk_header;
   result.memory_chunk = source_chunk;
   result.slot_type = slot_type;
   result.offset = static_cast<uint32_t>(offset);
@@ -4243,9 +4244,6 @@ bool Evacuator::RawEvacuatePage(MemoryChunk* chunk) {
       new_to_old_page_visitor_.account_moved_bytes(chunk->live_bytes());
       break;
     case kObjectsOldToOld: {
-      CodePageHeaderModificationScope rwx_write_scope(
-          "Evacuation of objects in Code space requires write "
-          "access for the current worker thread.");
 #if DEBUG
       old_space_visitor_.SetUpAbortEvacuationAtAddress(chunk);
 #endif  // DEBUG
@@ -4594,7 +4592,12 @@ void MarkCompactCollector::Evacuate() {
       MemoryChunkHeader* header = p->GetHeader();
       if (header->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED)) {
         sweeper_->AddPage(p->owner_identity(), p);
-        header->ClearFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
+        if (header->executable()) {
+          RwxMemoryWriteScope write_scope("TODO");
+          header->ClearFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
+        } else {
+          header->ClearFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
+        }
       }
     }
   }
@@ -4706,8 +4709,6 @@ class RememberedSetUpdatingItem : public UpdatingItem {
   void Process() override {
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                  "RememberedSetUpdatingItem::Process");
-    CodePageHeaderModificationScope memory_modification_scope(
-        "Releasing slot sets requires header write access.");
     UpdateUntypedPointers();
     UpdateTypedPointers();
   }
@@ -5264,7 +5265,12 @@ void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToFlags(
     Address failed_start, Page* page) {
   MemoryChunkHeader* header = page->GetHeader();
   DCHECK(!header->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED));
-  header->SetFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
+  if (header->executable()) {
+    RwxMemoryWriteScope write_scope("TODO");
+    header->SetFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
+  } else {
+    header->SetFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
+  }
   base::MutexGuard guard(&mutex_);
   aborted_evacuation_candidates_due_to_flags_.push_back(
       std::make_pair(failed_start, page));
@@ -5313,7 +5319,12 @@ size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
     Page* page = start_and_page.second;
     MemoryChunkHeader* header = page->GetHeader();
     DCHECK(!header->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED));
-    header->SetFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
+    if (header->executable()) {
+      RwxMemoryWriteScope write_scope("TODO");
+      header->SetFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
+    } else {
+      header->SetFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
+    }
   }
   for (auto start_and_page : aborted_evacuation_candidates_due_to_oom_) {
     ReRecordPage(heap_, start_and_page.first, start_and_page.second);
