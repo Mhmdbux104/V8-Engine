@@ -33,6 +33,7 @@ namespace compiler {
 // JSOperator. This class manages the rewriting of context, control, and effect
 // dependencies during lowering of a binop and contains numerous helper
 // functions for matching the types of inputs to an operation.
+// FIXME: change this?
 class JSBinopReduction final {
  public:
   JSBinopReduction(JSTypedLowering* lowering, Node* node)
@@ -131,6 +132,10 @@ class JSBinopReduction final {
   bool ShouldCreateConsString() {
     DCHECK_EQ(IrOpcode::kJSAdd, node_->opcode());
     DCHECK(OneInputIs(Type::String()));
+    // FIXME: what to do with string wrapper here?
+    // FIXME: make sure we only optimize string wrappers when we have
+    // protectors: String.prototype.valueOf String.prototype.toString maybe
+    // others??
     if (BothInputsAre(Type::String()) ||
         GetBinaryOperationHint(node_) == BinaryOperationHint::kString) {
       HeapObjectBinopMatcher m(node_);
@@ -245,6 +250,26 @@ class JSBinopReduction final {
     }
   }
 
+  // Checks that both inputs are String or string wrapper, and if we don't know
+  // statically that one side is already a String or a string wrapper, insert a
+  // CheckStringOrStringWrapper node.
+  void CheckInputsToStringOrStringWrapper() {
+    if (!left_type().Is(Type::StringOrStringWrapper())) {
+      Node* left_input = graph()->NewNode(
+          simplified()->CheckStringOrStringWrapper(FeedbackSource()), left(),
+          effect(), control());
+      node_->ReplaceInput(0, left_input);
+      update_effect(left_input);
+    }
+    if (!right_type().Is(Type::StringOrStringWrapper())) {
+      Node* right_input = graph()->NewNode(
+          simplified()->CheckStringOrStringWrapper(FeedbackSource()), right(),
+          effect(), control());
+      node_->ReplaceInput(1, right_input);
+      update_effect(right_input);
+    }
+  }
+
   // Checks that both inputs are InternalizedString, and if we don't know
   // statically that one side is already an InternalizedString, insert a
   // CheckInternalizedString node.
@@ -263,6 +288,8 @@ class JSBinopReduction final {
       update_effect(right_input);
     }
   }
+
+  // FIXME: do we need such a check node for string wrappers too?
 
   void ConvertInputsToNumber() {
     DCHECK(left_type().Is(Type::PlainPrimitive()));
@@ -550,7 +577,15 @@ Reduction JSTypedLowering::ReduceJSNegate(Node* node) {
 }
 
 Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
+  printf("JSTypedLowering::ReduceJSAdd ----------------\n");
   JSBinopReduction r(this, node);
+  // FIXME: check if both inputs are string or string wrapper???
+
+  printf("left type\n");
+  r.left_type().Print();
+  printf("right type\n");
+  r.right_type().Print();
+
   if (r.BothInputsAre(Type::Number())) {
     // JSAdd(x:number, y:number) => NumberAdd(x, y)
     return r.ChangeToPureOperator(simplified()->NumberAdd(), Type::Number());
@@ -564,12 +599,14 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
 
   // Strength-reduce if one input is already known to be a string.
   if (r.LeftInputIs(Type::String())) {
+    printf("left input is a string\n");
     // JSAdd(x:string, y) => JSAdd(x, JSToString(y))
     Reduction const reduction = ReduceJSToStringInput(r.right());
     if (reduction.Changed()) {
       NodeProperties::ReplaceValueInput(node, reduction.replacement(), 1);
     }
   } else if (r.RightInputIs(Type::String())) {
+    printf("right input is a string\n");
     // JSAdd(x, y:string) => JSAdd(JSToString(x), y)
     Reduction const reduction = ReduceJSToStringInput(r.left());
     if (reduction.Changed()) {
@@ -577,9 +614,18 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
     }
   }
 
+  printf("Input types:\n");
+  r.left_type().Print();
+  r.right_type().Print();
+
   // Always bake in String feedback into the graph.
+  // FIXME: what if there are protectors, we probably should check them early???
+  // FIXME: also insert a dependency to the protectors (add a test!)
   if (r.GetBinaryOperationHint(node) == BinaryOperationHint::kString) {
     r.CheckInputsToString();
+  } else if (r.GetBinaryOperationHint(node) ==
+             BinaryOperationHint::kStringOrStringWrapper) {
+    r.CheckInputsToStringOrStringWrapper();
   }
 
   // Strength-reduce concatenation of empty strings if both sides are
@@ -605,6 +651,7 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
 
   // Lower to string addition if both inputs are known to be strings.
   if (r.BothInputsAre(Type::String())) {
+    printf("both inputs are strings\n");
     Node* context = NodeProperties::GetContextInput(node);
     Node* frame_state = NodeProperties::GetFrameStateInput(node);
     Node* effect = NodeProperties::GetEffectInput(node);
@@ -678,7 +725,16 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
     Node* value = graph()->NewNode(op, length, r.left(), r.right());
     ReplaceWithValue(node, value, effect, control);
     return Replace(value);
+  } else if (r.BothInputsAre(Type::StringOrStringWrapper())) {
+    printf("both inputs are strings or string wrappers\n");
+
+    // Generate code to unwrap the string wrappers and perform the string
+    // concatenation.
+
+    // FIXME: implement this
   }
+
+  printf("some other stuff than strings\n");
 
   // We never get here when we had String feedback.
   DCHECK_NE(BinaryOperationHint::kString, r.GetBinaryOperationHint(node));
