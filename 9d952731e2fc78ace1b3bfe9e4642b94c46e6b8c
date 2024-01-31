@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d828e31_e85b0ff4",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-01-31T15:35:10Z",
+      "side": 1,
+      "message": "I\u0027m not really happy about this code construct here... Maybe there\u0027s a better way to handle this? Maybe a shared helper function between all the CodeGenerators that determines the tag\u0027s offset based on the opcode and the flags. Would that be a better solution? If so, where would that function go?",
+      "revId": "9d952731e2fc78ace1b3bfe9e4642b94c46e6b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
