@@ -70,6 +70,24 @@
       "parentUuid": "a3b98f74_b84469ce",
       "revId": "27808ed20543a3f371e368821323856745ca40b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a735d080_08e6b5f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-31T13:26:24Z",
+      "side": 1,
+      "message": "Perfect, LGTM :)",
+      "parentUuid": "cdb66439_78924553",
+      "revId": "27808ed20543a3f371e368821323856745ca40b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
