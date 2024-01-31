@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3d4907_6963a315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-31T12:24:54Z",
+      "side": 1,
+      "message": "Leszek has a CL to do this in maglev. If that works it certainly makes sense to port it. He\u0027s manually preloading `indices` in `ForInPrepare`, which avoids accidentally blocking automatic hoisting. It just seems more straightforward.",
+      "parentUuid": "1cbc5952_5062c82f",
+      "revId": "326675bed3601524288ce3b336a5a4099cda7893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc519536_b39442e3",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I guess other tiers did so because `IsMutableDoubleFiled` bit is encoded in field index, so `decode_io_index(i)` and `decode_oo_index(i)` need to shift this bit out. So it might:\n1. need one more shift instruction for non-double field index (maybe it can be folded with smi untag).\n2. increase register pressure.",
       "parentUuid": "d681c46a_0835942d",
+      "revId": "326675bed3601524288ce3b336a5a4099cda7893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a97cce_1a3969d4",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-31T12:24:54Z",
+      "side": 1,
+      "message": "Yeah that\u0027s what Leszek said as well. I\u0027m not sure that would apply here, but maybe. I\u0027m ok with the current structure either way.",
+      "parentUuid": "aebaff38_61061b10",
       "revId": "326675bed3601524288ce3b336a5a4099cda7893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
