@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "837536763c3fe87096b6569a08dfd9e2a2444a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15468918_59afbc8d",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-01-31T15:36:51Z",
+      "side": 1,
+      "message": "This walks back the chain of backpointers; so is not as useful as you may think. It might make sense to bail out in case the `target-\u003eGetBackPointer() \u003d\u003d map_`. (They\u0027ll certainly have the same constructor if the transition trees merge)",
+      "revId": "837536763c3fe87096b6569a08dfd9e2a2444a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
