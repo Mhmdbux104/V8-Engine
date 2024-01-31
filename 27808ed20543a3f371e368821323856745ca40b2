@@ -52,6 +52,24 @@
       "parentUuid": "46f45b38_72dd1260",
       "revId": "27808ed20543a3f371e368821323856745ca40b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb66439_78924553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-01-31T13:24:36Z",
+      "side": 1,
+      "message": "I have added ppc and s390 to the list  instead, thank you for your help.",
+      "parentUuid": "a3b98f74_b84469ce",
+      "revId": "27808ed20543a3f371e368821323856745ca40b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
