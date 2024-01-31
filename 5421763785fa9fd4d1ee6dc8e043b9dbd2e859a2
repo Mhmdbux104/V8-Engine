@@ -16,6 +16,23 @@
       "message": "lgtm from my side, please wait for Igor",
       "revId": "5421763785fa9fd4d1ee6dc8e043b9dbd2e859a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21961548_4db4d89d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-01-31T10:16:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5421763785fa9fd4d1ee6dc8e043b9dbd2e859a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
