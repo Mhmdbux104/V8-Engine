@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d02727a_c7650bb7",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-01-31T23:58:40Z",
+      "side": 1,
+      "message": "Hi Darius,\n\nThis change as well as the one at line 139 is causing a verification failure when running the new test case `regress-crbug-1520774.js` specially on debug pointer compressed builds with the falg `--turboshaft-future`.\n\nI noticed the test is failing on ppc,s390 and the rest of the unofficial platforms:\n```\n# Fatal error in ../../src/compiler/backend/register-allocator-verifier.cc, line 535\n# Check failed: !current_assessments-\u003eIsStaleReferenceStackSlot(op, virtual_register).\n```\n\nWould you know of any files that we need to update?",
+      "revId": "c4a45d99e8cffa807a82d4b94c93ee2a7a37d4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
