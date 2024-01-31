@@ -22,6 +22,30 @@
       },
       "revId": "2e1e039bef7325394042848a739b2e70928c1cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec64be6_181fc0c5",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-01-31T14:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c89b43f0_c52442e7",
+      "range": {
+        "startLine": 1060,
+        "startChar": 42,
+        "endLine": 1060,
+        "endChar": 53
+      },
+      "revId": "2e1e039bef7325394042848a739b2e70928c1cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
