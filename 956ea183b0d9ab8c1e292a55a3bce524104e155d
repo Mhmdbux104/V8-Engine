@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb934e6_43d15de9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-31T16:31:43Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "956ea183b0d9ab8c1e292a55a3bce524104e155d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb11f17a_efc6c7f5",
+        "filename": "src/compiler/turboshaft/load-store-simplification-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-01-31T16:31:43Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s remove these and instead have a `bool kCanEncodeOffset` :)",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "956ea183b0d9ab8c1e292a55a3bce524104e155d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde8ddd8_ccb6c2d1",
