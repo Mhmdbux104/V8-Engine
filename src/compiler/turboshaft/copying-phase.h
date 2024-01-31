@@ -432,15 +432,12 @@ class GraphVisitor : public VariableReducer<AfterNext> {
           CreateOldToNewMapping(index, new_phi_values[phi_num++]);
           continue;
         }
-      } else {
-        // Blocks with a single predecessor can still have phis if they used to
-        // be loop header that were turned into regular blocks.
-        if (op.Is<PhiOp>()) {
-          DCHECK_EQ(op.input_count, 1);
-          CreateOldToNewMapping(index, MapToNewGraph(op.input(0)));
-          continue;
-        }
       }
+      // Blocks with a single predecessor (for which CanHavePhis might be kNo)
+      // can still have phis if they used to be loop header that were turned
+      // into regular blocks.
+      DCHECK_IMPLIES(op.Is<PhiOp>(), op.input_count == 1);
+
       if (!VisitOpAndUpdateMapping<trace_reduction>(index, input_block)) {
         stopped_early = true;
         break;
@@ -672,6 +669,13 @@ class GraphVisitor : public VariableReducer<AfterNext> {
         return MapToNewGraph(op.input(0));
       }
       return Asm().PendingLoopPhi(MapToNewGraph(op.input(0)), op.rep);
+    }
+
+    if (op.input_count == 1) {
+      // If, in the previous CopyingPhase, a loop header was turned into a
+      // regular blocks, its PendingLoopPhis became Phis with a single input. We
+      // can now just get rid of these Phis.
+      return MapToNewGraph(op.input(0));
     }
 
     base::Vector<const OpIndex> old_inputs = op.inputs();
