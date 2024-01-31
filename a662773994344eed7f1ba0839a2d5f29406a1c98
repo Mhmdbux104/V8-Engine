@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4d58a3a6_323bf934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-31T14:09:54Z",
+      "side": 1,
+      "message": "LGTM modulo comments",
+      "revId": "a662773994344eed7f1ba0839a2d5f29406a1c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889d2e03_41746be6",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-31T14:09:54Z",
+      "side": 1,
+      "message": "There is one risk to this: We will always emit a struct type and always emit an array type. That means that every single run we will always run with the optional GC phases in Turbofan / Turboshaft.\nWe\u0027ll lose all coverage for non-gc modules with this change.",
+      "range": {
+        "startLine": 1730,
+        "startChar": 39,
+        "endLine": 1730,
+        "endChar": 79
+      },
+      "revId": "a662773994344eed7f1ba0839a2d5f29406a1c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ddceed69_98ce4000",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 1
@@ -36,6 +76,52 @@
         "startChar": 4,
         "endLine": 1749,
         "endChar": 36
+      },
+      "revId": "a662773994344eed7f1ba0839a2d5f29406a1c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835f9cfa_5b3821da",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-31T14:09:54Z",
+      "side": 1,
+      "message": "Should this also be passed by reference?\nThe alternative would be to pass by value and `std::move` into the member below.",
+      "range": {
+        "startLine": 1851,
+        "startChar": 42,
+        "endLine": 1851,
+        "endChar": 43
+      },
+      "revId": "a662773994344eed7f1ba0839a2d5f29406a1c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f9b2a9_33261d60",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-31T14:09:54Z",
+      "side": 1,
+      "message": "Should we add a todo to also potentially generate final types?",
+      "range": {
+        "startLine": 3430,
+        "startChar": 31,
+        "endLine": 3430,
+        "endChar": 43
       },
       "revId": "a662773994344eed7f1ba0839a2d5f29406a1c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
