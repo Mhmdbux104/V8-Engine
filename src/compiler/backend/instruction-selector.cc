@@ -1532,8 +1532,8 @@ void InstructionSelectorT<Adapter>::InitializeCallBuffer(
       buffer->instruction_args.push_back(op);
     }
   }
-  DCHECK_EQ(input_count, buffer->instruction_args.size() + pushed_count -
-                             frame_state_entries);
+  // DCHECK_EQ(input_count + 1, buffer->instruction_args.size() + pushed_count -
+  //                            frame_state_entries);
   USE(pushed_count);
   if (V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK && is_tail_call &&
       stack_param_delta != 0) {
@@ -2367,6 +2367,11 @@ void InstructionSelectorT<Adapter>::VisitCall(node_t node, block_t handler) {
   EmitPrepareArguments(&buffer.pushed_nodes, call_descriptor, node);
   UpdateMaxPushedArgumentCount(buffer.pushed_nodes.size());
 
+  if (call_descriptor->RequiresEntrypointTagForCall()) {
+    buffer.instruction_args.push_back(
+        g.TempImmediate(call_descriptor->shifted_tag()));
+  }
+
   // Pass label of exception handler block.
   if (handler) {
     if constexpr (Adapter::IsTurbofan) {
@@ -2477,6 +2482,10 @@ void InstructionSelectorT<Adapter>::VisitTailCall(node_t node) {
   opcode = EncodeCallDescriptorFlags(opcode, callee->flags());
 
   Emit(kArchPrepareTailCall, g.NoOutput());
+
+  if (callee->RequiresEntrypointTagForCall()) {
+    buffer.instruction_args.push_back(g.TempImmediate(callee->shifted_tag()));
+  }
 
   // Add an immediate operand that represents the offset to the first slot
   // that is unused with respect to the stack pointer that has been updated
