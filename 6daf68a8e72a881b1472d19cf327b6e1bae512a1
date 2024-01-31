@@ -155,6 +155,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab76ab05_d522ce2d",
+        "filename": "test/unittests/gen_fuzztest_configs.py",
+        "patchSetId": 105
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-31T10:53:38Z",
+      "side": 1,
+      "message": "Will make other fixes in follow up.",
+      "parentUuid": "1b8bc024_0b0ddf0e",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 8
+      },
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25455570_ef8c9fca",
@@ -168,6 +192,30 @@
       "writtenOn": "2024-01-30T21:34:28Z",
       "side": 1,
       "message": "nit: I would extract a few more functions with names hinting at what the comments explain in detail and reduce the comment verbosity in the main function.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 8
+      },
+      "revId": "6daf68a8e72a881b1472d19cf327b6e1bae512a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27fb48f_13e5a70f",
+        "filename": "test/unittests/gen_fuzztest_configs.py",
+        "patchSetId": 105
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-01-31T10:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25455570_ef8c9fca",
       "range": {
         "startLine": 74,
         "startChar": 4,
