@@ -16,6 +16,115 @@
       "message": "PTAL :)",
       "revId": "580fcd64263bb42d131cf219c397ff81c09af526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5119130_a7f04160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-31T14:37:42Z",
+      "side": 1,
+      "message": "LGTM with comments. 😊",
+      "revId": "580fcd64263bb42d131cf219c397ff81c09af526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2884081e_a9cf950e",
+        "filename": "src/compiler/turboshaft/copying-phase.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-31T14:37:42Z",
+      "side": 1,
+      "message": "Could you add a comment how we can end up with `current_block() \u003d\u003d nullptr` in `VisitBlockBody`? If there was a block terminator before?",
+      "range": {
+        "startLine": 449,
+        "startChar": 25,
+        "endLine": 449,
+        "endChar": 57
+      },
+      "revId": "580fcd64263bb42d131cf219c397ff81c09af526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da8831d_b2e07fb7",
+        "filename": "test/mjsunit/regress/wasm/regress-1523313.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-31T14:37:42Z",
+      "side": 1,
+      "message": "Given the simplicity of the function body, I\u0027m very confident that these can all be removed (when you also apply the comment directly below).",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "580fcd64263bb42d131cf219c397ff81c09af526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85c23fa_704be452",
+        "filename": "test/mjsunit/regress/wasm/regress-1523313.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-31T14:37:42Z",
+      "side": 1,
+      "message": "`makeSig([kWasmI32, kWasmI32, kWasmI32], [kWasmI32])`",
+      "range": {
+        "startLine": 25,
+        "startChar": 31,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "580fcd64263bb42d131cf219c397ff81c09af526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47df8605_805d5d05",
+        "filename": "test/mjsunit/regress/wasm/regress-1523313.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-01-31T14:37:42Z",
+      "side": 1,
+      "message": "We convert a float to an int in a pseudo-loop (no backedge), so you should be able to replace it with some:\n`assertEquals(\u003cmagic number\u003e, instance.exports.main(1, 2, 3));`",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "580fcd64263bb42d131cf219c397ff81c09af526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
