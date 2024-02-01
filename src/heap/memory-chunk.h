@@ -49,8 +49,7 @@ class MemoryChunk : public BasicMemoryChunk {
   static const int kPageSize = 1 << kPageSizeBits;
 
   MemoryChunk(Heap* heap, BaseSpace* space, size_t size, Address area_start,
-              Address area_end, VirtualMemory reservation,
-              Executability executable, PageSize page_size);
+              Address area_end, VirtualMemory reservation, PageSize page_size);
 
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
   static MemoryChunk* FromAddress(Address a) {
@@ -77,6 +76,7 @@ class MemoryChunk : public BasicMemoryChunk {
   void SetOldGenerationPageFlags(MarkingMode marking_mode);
   void SetYoungGenerationPageFlags(MarkingMode marking_mode);
   bool InSharedSpace() const;
+  bool InTrustedSpace() const;
 
   static inline void MoveExternalBackingStoreBytes(
       ExternalBackingStoreType type, MemoryChunk* from, MemoryChunk* to,

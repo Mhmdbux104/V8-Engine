@@ -43,10 +43,15 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
 #define FIELD(Type, Name) \
   k##Name##Offset, k##Name##End = k##Name##Offset + sizeof(Type) - 1
   enum Header {
-    // BasicMemoryChunk fields:
     FIELD(uintptr_t, Flags),
+    FIELD(uintptr_t, Chunk),
+  };
+  enum Chunk {
+    // BasicMemoryChunk fields:
+    FIELD(void*, Header),
     FIELD(size_t, Size),
     FIELD(Heap*, Heap),
+    FIELD(Isolate*, isolate),
     FIELD(Address, AreaStart),
     FIELD(Address, AreaEnd),
     FIELD(size_t, AllocatedBytes),
@@ -84,13 +89,9 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
   };
 #undef FIELD
 
-  static size_t CodePageGuardStartOffset();
-  static size_t CodePageGuardSize();
   // Code pages have padding on the first page for code alignment, so the
   // ObjectStartOffset will not be page aligned.
-  static intptr_t ObjectPageOffsetInCodePage();
   static intptr_t ObjectStartOffsetInCodePage();
-  static intptr_t ObjectEndOffsetInCodePage();
   static size_t AllocatableMemoryInCodePage();
   static size_t ObjectStartOffsetInDataPage();
   static size_t AllocatableMemoryInDataPage();
