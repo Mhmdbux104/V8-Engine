@@ -678,6 +678,54 @@ TF_BUILTIN(StringAdd_CheckNone, StringBuiltinsAssembler) {
   Return(StringAdd(context, left, right));
 }
 
+// Is this needed actually???
+TF_BUILTIN(StringWrapperAdd, StringBuiltinsAssembler) {
+  Return(UndefinedConstant());
+  // Parameters can be either strings or string wrappers.
+  /*auto left = Parameter<Object>(Descriptor::kLeft);
+  auto right = Parameter<Object>(Descriptor::kRight);
+
+  TNode<ContextOrEmptyContext> context =
+      UncheckedParameter<ContextOrEmptyContext>(Descriptor::kContext);
+  CSA_DCHECK(this, IsZeroOrContext(context));
+
+  TVARIABLE(String, left_string);
+  Label left_is_stringwrapper(this);
+  Label left_unwrapped(this, &left_string);
+
+  TVARIABLE(String, right_string);
+  Label right_is_stringwrapper(this);
+  Label right_unwrapped(this, &right_string);
+
+  // If left is a string wrapper, unwrap it.
+  GotoIf(IsJSPrimitiveWrapper(left), &left_is_stringwrapper);
+  left_string = CAST(left);
+  Goto(&left_unwrapped);
+
+  BIND(&left_is_stringwrapper);
+  {
+    left_string = CAST(LoadJSPrimitiveWrapperValue(CAST(left)));
+    Goto(&left_unwrapped);
+  }
+
+  BIND(&left_unwrapped);
+
+  // If right is a string wrapper, unwrap it.
+  GotoIf(IsJSPrimitiveWrapper(right), &right_is_stringwrapper);
+  right_string = CAST(right);
+  Goto(&right_unwrapped);
+
+  BIND(&right_is_stringwrapper);
+  {
+    right_string = CAST(LoadJSPrimitiveWrapperValue(CAST(right)));
+    Goto(&right_unwrapped);
+  }
+
+  BIND(&right_unwrapped);
+
+  Return(StringAdd(context, left_string, right_string));*/
+}
+
 TF_BUILTIN(SubString, StringBuiltinsAssembler) {
   auto string = Parameter<String>(Descriptor::kString);
   auto from = Parameter<Smi>(Descriptor::kFrom);

@@ -397,6 +397,7 @@ transitioning macro ToNumericOrPrimitive(
 
 transitioning builtin Add(
     implicit context: Context)(leftArg: JSAny, rightArg: JSAny): JSAny {
+  Print('Add in tq');
   let left: JSAny = leftArg;
   let right: JSAny = rightArg;
   try {

@@ -33,6 +33,7 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
   TVARIABLE(Float64T, var_fadd_rhs);
   TVARIABLE(Smi, var_type_feedback);
   TVARIABLE(Object, var_result);
+  Print("AddWithFeedback");
 
   // Check if the {lhs} is a Smi or a HeapObject.
   Label if_lhsissmi(this);
@@ -140,6 +141,7 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
 
   BIND(&if_lhsisnotnumber);
   {
+    Print("lhs not a number");
     // No checks on rhs are done yet. We just know lhs is not a number or Smi.
     Label if_lhsisoddball(this), if_lhsisnotoddball(this);
     TNode<Uint16T> lhs_instance_type = LoadInstanceType(CAST(lhs));
@@ -182,12 +184,15 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
 
       BIND(&lhs_is_string);
       {
+        Print("lhs is string");
+        Label lhs_is_string_rhs_is_not_string(this);
+
         TNode<Uint16T> rhs_instance_type = LoadInstanceType(rhs_heap_object);
 
-        // Exit unless {rhs} is a string. Since {lhs} is a string we no longer
-        // need an Oddball check.
+        // Fast path where both {lhs} and {rhs} are strings. Since {lhs} is a
+        // string we no longer need an Oddball check.
         GotoIfNot(IsStringInstanceType(rhs_instance_type),
-                  &call_with_any_feedback);
+                  &lhs_is_string_rhs_is_not_string);
 
         var_type_feedback = SmiConstant(BinaryOperationFeedback::kString);
         UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
@@ -196,9 +201,26 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
             CallBuiltin(Builtin::kStringAdd_CheckNone, context(), lhs, rhs);
 
         Goto(&end);
+
+        BIND(&lhs_is_string_rhs_is_not_string);
+
+        GotoIfNot(IsStringWrapper(rhs_heap_object), &call_with_any_feedback);
+
+        // lhs is a string and rhs is a string wrapper.
+        var_type_feedback =
+            SmiConstant(BinaryOperationFeedback::kStringOrStringWrapper);
+        UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
+                       slot_id, update_feedback_mode);
+        Print("lhs strgin, rhs string wrapper yay-----");
+        TNode<String> rhs_string =
+            CAST(LoadJSPrimitiveWrapperValue(CAST(rhs_heap_object)));
+        var_result = CallBuiltin(Builtin::kStringAdd_CheckNone, context(), lhs,
+                                 rhs_string);
+        Goto(&end);
       }
     }
   }
+  // FIXME: support stringwrapper + string too
 
   BIND(&check_rhsisoddball);
   {
@@ -265,6 +287,7 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
 
   BIND(&call_with_any_feedback);
   {
+    Print("call with any feedback");
     var_type_feedback = SmiConstant(BinaryOperationFeedback::kAny);
     Goto(&call_add_stub);
   }

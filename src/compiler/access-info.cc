@@ -515,6 +515,7 @@ PropertyAccessInfo AccessorAccessInfoHelper(
     const AccessInfoFactory* ai_factory, MapRef receiver_map, NameRef name,
     MapRef holder_map, OptionalJSObjectRef holder, AccessMode access_mode,
     AccessorsObjectGetter get_accessors) {
+  // printf("AccessorAccessInfoHelper\n");
   if (holder_map.instance_type() == JS_MODULE_NAMESPACE_TYPE) {
     DCHECK(holder_map.object()->is_prototype_map());
     Handle<PrototypeInfo> proto_info = broker->CanonicalPersistentHandle(
@@ -546,16 +547,32 @@ PropertyAccessInfo AccessorAccessInfoHelper(
                                                     {}, {});
   }
   Handle<Object> maybe_accessors = get_accessors();
+
   if (!IsAccessorPair(*maybe_accessors)) {
+    // printf("IsAccessorPair(*maybe_accessors) is false\n");
+    // Print(*maybe_accessors);
+    /////////////// we're here!!!!!
     return PropertyAccessInfo::Invalid(zone);
   }
+
+  /*Handle<Object> accessor;
+  if (IsAccessorInfo(*maybe_accessors)) {
+    // getter is not a js function... so meh...
+    Handle<AccessorInfo> accessor_info =
+        Handle<AccessorInfo>::cast(maybe_accessors);
+    accessor =  access_mode == AccessMode::kLoad ?
+  accessor_info->getter(isolate) : accessor_info->setter(isolate); } else if
+  (IsAccessorPair(*maybe_accessors)) {*/
   Handle<AccessorPair> accessors = Handle<AccessorPair>::cast(maybe_accessors);
   Handle<Object> accessor = broker->CanonicalPersistentHandle(
       access_mode == AccessMode::kLoad ? accessors->getter(kAcquireLoad)
                                        : accessors->setter(kAcquireLoad));
 
   OptionalObjectRef accessor_ref = TryMakeRef(broker, accessor);
-  if (!accessor_ref.has_value()) return PropertyAccessInfo::Invalid(zone);
+  if (!accessor_ref.has_value()) {
+    // printf("accessor_ref.has_value() is false\n");
+    return PropertyAccessInfo::Invalid(zone);
+  }
 
   OptionalJSObjectRef api_holder_ref;
   if (!IsJSFunction(*accessor)) {
@@ -563,6 +580,7 @@ PropertyAccessInfo AccessorAccessInfoHelper(
     if (!optimization.is_simple_api_call() ||
         optimization.IsCrossContextLazyAccessorPair(
             *broker->target_native_context().object(), *holder_map.object())) {
+      // printf("can't optimize accessor\n");
       return PropertyAccessInfo::Invalid(zone);
     }
     if (DEBUG_BOOL && holder.has_value()) {
@@ -579,6 +597,7 @@ PropertyAccessInfo AccessorAccessInfoHelper(
             broker->local_isolate_or_isolate(), receiver_map.object(),
             &holder_lookup));
     if (holder_lookup == CallOptimization::kHolderNotFound) {
+      // printf("holder not found\n");
       return PropertyAccessInfo::Invalid(zone);
     }
     DCHECK_IMPLIES(holder_lookup == CallOptimization::kHolderIsReceiver,
@@ -588,7 +607,10 @@ PropertyAccessInfo AccessorAccessInfoHelper(
 
     if (!api_holder.is_null()) {
       api_holder_ref = TryMakeRef(broker, api_holder);
-      if (!api_holder_ref.has_value()) return PropertyAccessInfo::Invalid(zone);
+      if (!api_holder_ref.has_value()) {
+        // printf("api_holder_ref.has_value() is false\n");
+        return PropertyAccessInfo::Invalid(zone);
+      }
     }
   }
   if (access_mode == AccessMode::kLoad) {
@@ -621,6 +643,7 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
     MapRef receiver_map, NameRef name, MapRef holder_map,
     OptionalJSObjectRef holder, InternalIndex descriptor,
     AccessMode access_mode) const {
+  // printf("ComputeAccessorDescriptorAccessInfo\n");
   DCHECK(descriptor.is_found());
   Handle<DescriptorArray> descriptors = broker()->CanonicalPersistentHandle(
       holder_map.object()->instance_descriptors(kRelaxedLoad));
@@ -709,6 +732,9 @@ bool AccessInfoFactory::TryLoadPropertyDetails(
 
 PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     MapRef map, NameRef name, AccessMode access_mode) const {
+  printf("ComputePropertyAccessInfo\n");
+  Print(*map.object());
+
   CHECK(name.IsUniqueName());
 
   // Dictionary property const tracking is unsupported with concurrent inlining.
@@ -717,11 +743,13 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
   JSHeapBroker::MapUpdaterGuardIfNeeded mumd_scope(broker());
 
   if (access_mode == AccessMode::kHas && !IsJSReceiverMap(*map.object())) {
+    printf("has and blahblah\n");
     return Invalid();
   }
 
   // Check if it is safe to inline property access for the {map}.
   if (!CanInlinePropertyAccess(map, access_mode)) {
+    printf("Can't inline property access\n");
     return Invalid();
   }
 
@@ -730,6 +758,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     PropertyAccessInfo access_info = LookupSpecialFieldAccessor(map, name);
     if (!access_info.IsInvalid()) return access_info;
   }
+  printf("was not special\n");
 
   // Only relevant if V8_DICT_PROPERTY_CONST_TRACKING enabled.
   bool dictionary_prototype_on_chain = false;
@@ -744,18 +773,25 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
   // Note: Keep sync'd with
   // CompilationDependencies::DependOnStablePrototypeChains.
   if (receiver_map.IsPrimitiveMap()) {
+    printf("is primitive map\n");
     OptionalJSFunctionRef constructor =
         broker()->target_native_context().GetConstructorFunction(broker(),
                                                                  receiver_map);
-    if (!constructor.has_value()) return Invalid();
+    if (!constructor.has_value()) {
+      printf("no constructor\n");
+      return Invalid();
+    }
     map = constructor->initial_map(broker());
     DCHECK(!map.IsPrimitiveMap());
   }
 
   while (true) {
+    printf("loop\n");
+
     PropertyDetails details = PropertyDetails::Empty();
     InternalIndex index = InternalIndex::NotFound();
     if (!TryLoadPropertyDetails(map, holder, name, &index, &details)) {
+      printf("cannot load property details\n");
       return Invalid();
     }
 
@@ -764,7 +800,10 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
         DCHECK(!map.is_dictionary_map());
 
         // Don't bother optimizing stores to read-only properties.
-        if (details.IsReadOnly()) return Invalid();
+        if (details.IsReadOnly()) {
+          printf("is read only\n");
+          return Invalid();
+        }
 
         if (details.kind() == PropertyKind::kData && holder.has_value()) {
           // This is a store to a property not found on the receiver but on a
@@ -776,9 +815,11 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
       }
 
       if (map.is_dictionary_map()) {
+        printf("is dictionary map\n");
         DCHECK(V8_DICT_PROPERTY_CONST_TRACKING_BOOL);
 
         if (fast_mode_prototype_on_chain) {
+          printf("fast mode prototype on chain\n");
           // TODO(v8:11248) While the work on dictionary mode prototypes is in
           // progress, we may still see fast mode objects on the chain prior to
           // reaching a dictionary mode prototype holding the property . Due to
@@ -793,6 +834,8 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
       }
 
       if (dictionary_prototype_on_chain) {
+        printf("dictionary prototype on chain\n");
+
         // If V8_DICT_PROPERTY_CONST_TRACKING_BOOL was disabled, then a
         // dictionary prototype would have caused a bailout earlier.
         DCHECK(V8_DICT_PROPERTY_CONST_TRACKING_BOOL);
@@ -810,15 +853,19 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
         return Invalid();
       }
       if (details.location() == PropertyLocation::kField) {
+        printf("field\n");
         if (details.kind() == PropertyKind::kData) {
+          printf("data\n");
           return ComputeDataFieldAccessInfo(receiver_map, map, name, holder,
                                             index, access_mode);
         } else {
+          printf("accessor, not supported\n");
           DCHECK_EQ(PropertyKind::kAccessor, details.kind());
           // TODO(turbofan): Add support for general accessors?
           return Invalid();
         }
       } else {
+        printf("not field, so, descriptor.. accessor\n");
         DCHECK_EQ(PropertyLocation::kDescriptor, details.location());
         DCHECK_EQ(PropertyKind::kAccessor, details.kind());
         return ComputeAccessorDescriptorAccessInfo(receiver_map, name, map,
@@ -855,6 +902,8 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
 
     // Don't lookup private symbols on the prototype chain.
     if (name.object()->IsPrivate()) {
+      printf("private symbols blah\n");
+
       return Invalid();
     }
 
@@ -880,6 +929,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
       if (!prototype.IsNull()) {
         DCHECK(IsJSProxy(*prototype.object()) ||
                IsWasmObject(*prototype.object()));
+        printf("proxy on prototype chain\n");
         return Invalid();
       }
 
@@ -891,6 +941,8 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
         // with dictionary mode prototypes on the chain, either. This is again
         // just due to how we currently deal with dependencies for dictionary
         // properties during finalization.
+        printf("dictionary prototype on chain\n");
+
         return Invalid();
       }
 
@@ -911,6 +963,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     map = map_prototype_map;
 
     if (!CanInlinePropertyAccess(map, access_mode)) {
+      printf("can't inline property access\n");
       return Invalid();
     }
 
@@ -951,10 +1004,17 @@ void PropertyAccessInfo::RecordDependencies(
 bool AccessInfoFactory::FinalizePropertyAccessInfos(
     ZoneVector<PropertyAccessInfo> access_infos, AccessMode access_mode,
     ZoneVector<PropertyAccessInfo>* result) const {
-  if (access_infos.empty()) return false;
+  printf("FinalizePropertyAccessInfos\n");
+  if (access_infos.empty()) {
+    printf("access_infos.empty()\n");
+    return false;
+  }
   MergePropertyAccessInfos(access_infos, access_mode, result);
   for (PropertyAccessInfo const& info : *result) {
-    if (info.IsInvalid()) return false;
+    if (info.IsInvalid()) {
+      printf("found invalid\n");
+      return false;
+    }
   }
   for (PropertyAccessInfo& info : *result) {
     info.RecordDependencies(dependencies());
