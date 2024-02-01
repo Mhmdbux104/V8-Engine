@@ -10,10 +10,6 @@ namespace internal {
 
 ThreadIsolation::TrustedData ThreadIsolation::trusted_data_;
 
-#if V8_HAS_PTHREAD_JIT_WRITE_PROTECT || V8_HAS_PKU_JIT_WRITE_PROTECT
-thread_local int RwxMemoryWriteScope::code_space_write_nesting_level_ = 0;
-#endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT || V8_HAS_PKU_JIT_WRITE_PROTECT
-
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
 
 // static
@@ -396,17 +392,6 @@ void ThreadIsolation::RegisterJitPage(Address address, size_t size) {
 
 void ThreadIsolation::UnregisterJitPage(Address address, size_t size) {
   RwxMemoryWriteScope write_scope("Removing executable memory.");
-
-#if V8_HAS_PKU_JIT_WRITE_PROTECT
-  if (Enabled()) {
-    // Remove the pkey tag in case this page will be reused later for
-    // non-executable memory. This can happen if a JS large page gets freed and
-    // regular pages get allocated in its place.
-    CHECK(base::MemoryProtectionKey::SetPermissionsAndKey(
-        {address, size}, PageAllocator::Permission::kNoAccess,
-        base::MemoryProtectionKey::kDefaultProtectionKey));
-  }
-#endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 
   JitPage* to_delete;
   {

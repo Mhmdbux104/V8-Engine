@@ -4542,7 +4542,7 @@ void JSArray::Initialize(Handle<JSArray> array, int capacity, int length) {
 
 Maybe<bool> JSArray::SetLength(Handle<JSArray> array, uint32_t new_length) {
   if (array->SetLengthWouldNormalize(new_length)) {
-    JSObject::NormalizeElements(array);
+    JSObject::NormalizeElements(array->GetIsolate(), array);
   }
   return array->GetElementsAccessor()->SetLength(array, new_length);
 }
