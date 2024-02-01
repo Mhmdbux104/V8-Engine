@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca3ebf2_256a2bd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2024-02-01T17:57:04Z",
+      "side": 1,
+      "message": "As mentioned by @syg@chromium.org, `HostImportModuleDynamicallyWithImportAssertionsCallback` was already never used in the public API before this patch, and so it should be safe to remove it.\n\n@cbruni@chromium.org Gerrit kept your +1 for `include/v8-callbacks.h`, but could you confirm that this is ok?",
+      "revId": "99a5a6bca2fe4838a74bd4528fceed3fdbc85146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
