@@ -10,6 +10,7 @@
 #include "src/ast/ast-function-literal-id-reindexer.h"
 #include "src/ast/ast-traversal-visitor.h"
 #include "src/ast/ast.h"
+#include "src/ast/scopes.h"
 #include "src/ast/source-range-ast-visitor.h"
 #include "src/base/ieee754.h"
 #include "src/base/overflowing-math.h"
@@ -26,12 +27,14 @@
 #include "src/objects/scope-info.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/rewriter.h"
+#include "src/parsing/token.h"
 #include "src/runtime/runtime.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-stream.h"
 #include "src/strings/unicode-inl.h"
 #include "src/tracing/trace-event.h"
 #include "src/zone/zone-list-inl.h"
+#include "src/zone/zone-type-traits.h"
 
 namespace v8 {
 namespace internal {
@@ -2196,6 +2199,78 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
 
   body->Add(factory()->NewTryFinallyStatement(try_block, finally_block,
                                               kNoSourcePosition));
+}
+
+Block* Parser::ParseAndRewriteBlocksContainingUsing(Block* try_block) {
+  // Rewrite
+  // {
+  //   using a = 42;
+  // }
+  // to
+  // Try {
+  //   const a = 42;
+  // } catch {
+  //   ThrowError;
+  // } finally {
+  //   Call @disposes;
+  // }
+
+  Block* block = factory()->NewBlock(1, true);
+  ScopedPtrList<Expression> args(pointer_buffer());
+
+  Assignment* assignment = factory()->NewAssignment(
+      Token::ASSIGN,
+      factory()->NewVariableProxy(try_block->scope()->disposable_stack_),
+      factory()->NewCallRuntime(Runtime::kInitializeDisposeMethodList, args,
+                                kNoSourcePosition),
+      kNoSourcePosition);
+
+  block->statements()->Add(
+      factory()->NewExpressionStatement(assignment, kNoSourcePosition), zone());
+
+  // TODO(rezvan): Add error handling in catch block.
+
+  Block* finally_block;
+  {
+    ScopedPtrList<Expression> args(pointer_buffer());
+    args.Add(
+        factory()->NewVariableProxy(try_block->scope()->disposable_stack_));
+
+    Assignment* assignment = factory()->NewAssignment(
+        Token::ASSIGN,
+        factory()->NewVariableProxy(try_block->scope()->disposable_stack_),
+        factory()->NewCallRuntime(Runtime::kCallDisposeMethod, args,
+                                  kNoSourcePosition),
+        kNoSourcePosition);
+
+    ScopedPtrList<Statement> statements(pointer_buffer());
+    statements.Add(
+        factory()->NewExpressionStatement(assignment, kNoSourcePosition));
+
+    finally_block = factory()->NewBlock(false, statements);
+  }
+
+  Statement* try_finally = factory()->NewTryFinallyStatement(
+      try_block, finally_block, kNoSourcePosition);
+
+  block->statements()->Add(try_finally, zone());
+  return block;
+}
+
+Expression* Parser::GetDisposeMethod(Expression* value) {
+  if (scope()->disposable_stack_ == nullptr) {
+    scope()->disposable_stack_ =
+        NewDisposableStack(ast_value_factory()->dot_dispose_methods_string());
+  }
+
+  VariableProxy* disposeMethodList =
+      factory()->NewVariableProxy(scope()->disposable_stack_);
+  ScopedPtrList<Expression> dispose_args(pointer_buffer());
+  dispose_args.Add(disposeMethodList);
+  dispose_args.Add(value);
+
+  return factory()->NewCallRuntime(Runtime::kGetDisposeMethod, dispose_args,
+                                   kNoSourcePosition);
 }
 
 void Parser::DeclareFunctionNameVar(const AstRawString* function_name,

@@ -4184,6 +4184,7 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       parsing_result->descriptor.mode = VariableMode::kLet;
       break;
     case Token::USING:
+      if (!v8_flags.js_explicit_resource_management) break;
       Consume(Token::USING);
       DCHECK_NE(var_context, kStatement);
       DCHECK(v8_flags.js_explicit_resource_management);
@@ -4252,6 +4253,9 @@ void ParserBase<Impl>::ParseVariableDeclarations(
         value_beg_pos = peek_position();
         AcceptINScope scope(this, var_context != kForStatement);
         value = ParseAssignmentExpression();
+        if (parsing_result->descriptor.mode == VariableMode::kUsing) {
+          value = impl()->GetDisposeMethod(value);
+        }
       }
       variable_loc.end_pos = end_position();
 
@@ -5603,6 +5607,12 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
   }
 
   body->InitializeStatements(statements, zone());
+
+  if (v8_flags.js_explicit_resource_management &&
+      body->scope()->has_using_declaration_) {
+    return impl()->ParseAndRewriteBlocksContainingUsing(body);
+  }
+
   return body;
 }
 
