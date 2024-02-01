@@ -33,6 +33,24 @@
       "message": "I think having a separate `CompressionScheme::DecompressTaggedSigned` is still useful because it allows us to group all compression-related implementations together in the source code. Some time ago I was considering changing the compression scheme for ExternalCodeCompressionScheme so that the base is not 4GB-aligned but a 256MB-aligned in such a scheme the upper bits of Smi values could also be corrupted by decompression, so the implementation of `DecompressTaggedSigned` was supposed to DCHECK that the Smi value fits the allowed range. \n\nHow about adding `NoCompressionScheme::DecompressTaggedSigned` and keeping the other `DecompressTaggedSigned` functions?",
       "revId": "0330690d601b5c34ca97240d4dfe60704630edd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b74039_6e7c4f33",
+        "filename": "src/objects/tagged-field-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-01T11:54:43Z",
+      "side": 1,
+      "message": "Ack, that was actually the first version I had locally, and then I thought it\u0027s easier to just remove that redundant function.\nI\u0027ll re-introduce it.",
+      "parentUuid": "f5e8cf46_fed2f8be",
+      "revId": "0330690d601b5c34ca97240d4dfe60704630edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
