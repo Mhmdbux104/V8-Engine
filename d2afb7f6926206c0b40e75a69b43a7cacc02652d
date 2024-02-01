@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adb5536_8a63564c",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-01T10:51:24Z",
+      "side": 1,
+      "message": "I can also introduce a \"NewTrustedFixedArrayWithHoles\" variant to save a Memset (I think this way we first Memset to Smi::zero).\nIt looks like missing entries need to be `the_hole`, or at least when I remove the Memset (and adjust some tests), the node-ci bot fails, so I guess Node somehow relies on that.",
+      "revId": "d2afb7f6926206c0b40e75a69b43a7cacc02652d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
