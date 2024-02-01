@@ -16,6 +16,23 @@
       "message": "+Dominik for src/heap and Igor for src/roots.",
       "revId": "54d1198cef5c5f71e15317e482b1bb1b60944c9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ecf514f_b79a7261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-01T12:15:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "54d1198cef5c5f71e15317e482b1bb1b60944c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
