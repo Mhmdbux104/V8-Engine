@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7f9c0f0_fb9e7d71",
+        "filename": "src/objects/trusted-object.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-01T12:50:55Z",
+      "side": 1,
+      "message": "Huh? Just found this in the code base. Seems to be unused, otherwise someone would have noticed :)",
+      "revId": "89bb35cbe2fcbfffc45fac8396176351790ca396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
