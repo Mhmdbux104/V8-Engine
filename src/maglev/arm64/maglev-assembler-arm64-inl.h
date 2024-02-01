@@ -1088,9 +1088,9 @@ inline void MaglevAssembler::CompareInt32AndJumpIf(Register r1, Register r2,
   CompareAndBranch(r1.W(), r2.W(), cond, target);
 }
 
-void MaglevAssembler::CompareIntPtrAndJumpIf(Register r1, Register r2,
-                                             Condition cond, Label* target,
-                                             Label::Distance distance) {
+void MaglevAssembler::CompareTypedArrayLengthAndJumpIf(
+    Register r1, Register r2, Condition cond, Label* target,
+    Label::Distance distance) {
   CompareAndBranch(r1.X(), r2.X(), cond, target);
 }
 
