@@ -291,6 +291,53 @@ class TrustedFixedArray
       TrustedFixedArray::kMaxRegularCapacity;
 };
 
+class ProtectedArrayShape final : public AllStatic {
+ public:
+  static constexpr int kElementSize = kTaggedSize;
+  // Elements are of type TrustedObject or Smi, so we must declare it as Object
+  // here.
+  using ElementT = Object;
+  using CompressionScheme = TrustedSpaceCompressionScheme;
+  static constexpr RootIndex kMapRootIndex = RootIndex::kProtectedFixedArrayMap;
+  static constexpr bool kLengthEqualsCapacity = true;
+
+#define FIELD_LIST(V)                                                   \
+  V(kCapacityOffset, kTaggedSize)                                       \
+  V(kUnalignedHeaderSize, OBJECT_POINTER_PADDING(kUnalignedHeaderSize)) \
+  V(kHeaderSize, 0)
+  DEFINE_FIELD_OFFSET_CONSTANTS(TrustedObject::kHeaderSize, FIELD_LIST)
+#undef FIELD_LIST
+};
+
+// A FixedArray in trusted space, holding protected pointers (to other trusted
+// objects). ProtectedFixedArray has a unique instance type.
+class ProtectedFixedArray
+    : public TaggedArrayBase<ProtectedFixedArray, ProtectedArrayShape,
+                             TrustedObject> {
+  using Super =
+      TaggedArrayBase<ProtectedFixedArray, ProtectedArrayShape, TrustedObject>;
+  OBJECT_CONSTRUCTORS(ProtectedFixedArray, Super);
+
+ public:
+  // Allocate a new ProtectedFixedArray of the given capacity, initialized with
+  // Smi::zero().
+  template <class IsolateT>
+  static inline Handle<ProtectedFixedArray> New(IsolateT* isolate,
+                                                int capacity);
+
+  DECL_CAST(ProtectedFixedArray)
+  DECL_PRINTER(ProtectedFixedArray)
+  DECL_VERIFIER(ProtectedFixedArray)
+
+  class BodyDescriptor;
+
+  static constexpr int kLengthOffset =
+      ProtectedFixedArray::Shape::kCapacityOffset;
+  static constexpr int kMaxLength = ProtectedFixedArray::kMaxCapacity;
+  static constexpr int kMaxRegularLength =
+      ProtectedFixedArray::kMaxRegularCapacity;
+};
+
 // FixedArray alias added only because of IsFixedArrayExact() predicate, which
 // checks for the exact instance type FIXED_ARRAY_TYPE instead of a range
 // check: [FIRST_FIXED_ARRAY_TYPE, LAST_FIXED_ARRAY_TYPE].
