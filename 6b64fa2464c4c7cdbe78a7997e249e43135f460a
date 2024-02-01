@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2383a5e_da8bce0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-01T09:42:05Z",
+      "side": 1,
+      "message": "Igor, PTAL. This prepares https://crrev.com/c/5252526 and maybe even has the chance to slightly increase performance because of some more `V8_ASSUME`, `constexpr`, and other simplifications.",
+      "revId": "6b64fa2464c4c7cdbe78a7997e249e43135f460a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
