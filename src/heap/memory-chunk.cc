@@ -46,31 +46,13 @@ void MemoryChunk::InitializationMemoryFence() {
 
 MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
                          Address area_start, Address area_end,
-                         VirtualMemory reservation, Executability executable,
-                         PageSize page_size)
+                         VirtualMemory reservation, PageSize page_size)
     : BasicMemoryChunk(heap, space, chunk_size, area_start, area_end,
                        std::move(reservation)),
       mutex_(new base::Mutex()),
       shared_mutex_(new base::SharedMutex()),
       page_protection_change_mutex_(new base::Mutex()) {
   DCHECK_NE(space->identity(), RO_SPACE);
-
-  MemoryChunkHeader* header = GetHeader();
-
-  if (executable == EXECUTABLE) {
-    header->SetFlag(MemoryChunkHeader::IS_EXECUTABLE);
-    // Executable chunks are also trusted as they contain machine code and live
-    // outside the sandbox (when it is enabled). While mostly symbolic, this is
-    // needed for two reasons:
-    // 1. We have the invariant that IsTrustedObject(obj) implies
-    //    IsTrustedSpaceObject(obj), where IsTrustedSpaceObject checks the
-    //    IS_TRUSTED flag on the host chunk. As InstructionStream objects are
-    //    trusted, their host chunks must also be marked as such.
-    // 2. References between trusted objects must use the TRUSTED_TO_TRUSTED
-    //    remembered set. However, that will only be used if both the host
-    //    and the value chunk are marked as IS_TRUSTED.
-    header->SetFlag(MemoryChunkHeader::IS_TRUSTED);
-  }
 
   if (page_size == PageSize::kRegular) {
     active_system_pages_ = new ActiveSystemPages;
@@ -82,25 +64,12 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
     active_system_pages_ = nullptr;
   }
 
-  // All pages of a shared heap need to be marked with this flag.
-  if (InSharedSpace()) {
-    header->SetFlag(MemoryChunkHeader::IN_WRITABLE_SHARED_SPACE);
-  }
-
-  // All pages belonging to a trusted space need to be marked with this flag.
-  if (space->identity() == TRUSTED_SPACE ||
-      space->identity() == TRUSTED_LO_SPACE) {
-    header->SetFlag(MemoryChunkHeader::IS_TRUSTED);
-  }
-
 #ifdef DEBUG
   ValidateOffsets(this);
 #endif
 
-  // "Trusted" chunks should never be located inside the sandbox as they
-  // couldn't be trusted in that case.
-  DCHECK_IMPLIES(header->IsFlagSet(MemoryChunkHeader::IS_TRUSTED),
-                 !InsideSandbox(address()));
+  // DCHECK_IMPLIES(header->IsFlagSet(MemoryChunkHeader::IS_TRUSTED),
+  //                !InsideSandbox(address()));
 }
 
 size_t MemoryChunk::CommittedPhysicalMemory() const {
@@ -109,7 +78,14 @@ size_t MemoryChunk::CommittedPhysicalMemory() const {
 }
 
 void MemoryChunk::SetOldGenerationPageFlags(MarkingMode marking_mode) {
-  GetHeader()->SetOldGenerationPageFlags(marking_mode, InSharedSpace());
+  MemoryChunkHeader* header = GetHeader();
+  bool in_shared_space = InSharedSpace();
+  if (IsAnyCodeSpace(owner_identity())) {
+    RwxMemoryWriteScope write_scope("TODO");
+    header->SetOldGenerationPageFlags(marking_mode, in_shared_space);
+  } else {
+    header->SetOldGenerationPageFlags(marking_mode, in_shared_space);
+  }
 }
 
 void MemoryChunk::SetYoungGenerationPageFlags(MarkingMode marking_mode) {
@@ -119,6 +95,11 @@ void MemoryChunk::SetYoungGenerationPageFlags(MarkingMode marking_mode) {
 bool MemoryChunk::InSharedSpace() const {
   return owner_identity() == SHARED_SPACE ||
          owner_identity() == SHARED_LO_SPACE;
+}
+
+bool MemoryChunk::InTrustedSpace() const {
+  return owner_identity() == TRUSTED_SPACE ||
+         owner_identity() == TRUSTED_LO_SPACE;
 }
 
 // -----------------------------------------------------------------------------
@@ -233,45 +214,50 @@ int MemoryChunk::ComputeFreeListsLength() {
 #ifdef DEBUG
 void MemoryChunk::ValidateOffsets(MemoryChunk* chunk) {
   // Note that we cannot use offsetof because MemoryChunk is not a POD.
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->slot_set_) - chunk->address(),
-            MemoryChunkLayout::kSlotSetOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->progress_bar_) - chunk->address(),
-            MemoryChunkLayout::kProgressBarOffset);
   DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->live_byte_count_) - chunk->address(),
-      MemoryChunkLayout::kLiveByteCountOffset);
+      reinterpret_cast<Address>(&chunk->slot_set_) - chunk->real_address(),
+      MemoryChunkLayout::kSlotSetOffset);
   DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->typed_slot_set_) - chunk->address(),
-      MemoryChunkLayout::kTypedSlotSetOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->mutex_) - chunk->address(),
+      reinterpret_cast<Address>(&chunk->progress_bar_) - chunk->real_address(),
+      MemoryChunkLayout::kProgressBarOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->live_byte_count_) -
+                chunk->real_address(),
+            MemoryChunkLayout::kLiveByteCountOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->typed_slot_set_) -
+                chunk->real_address(),
+            MemoryChunkLayout::kTypedSlotSetOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->mutex_) - chunk->real_address(),
             MemoryChunkLayout::kMutexOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->shared_mutex_) - chunk->address(),
-            MemoryChunkLayout::kSharedMutexOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->shared_mutex_) - chunk->real_address(),
+      MemoryChunkLayout::kSharedMutexOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->concurrent_sweeping_) -
-                chunk->address(),
+                chunk->real_address(),
             MemoryChunkLayout::kConcurrentSweepingOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->page_protection_change_mutex_) -
-                chunk->address(),
+                chunk->real_address(),
             MemoryChunkLayout::kPageProtectionChangeMutexOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->external_backing_store_bytes_) -
-                chunk->address(),
+                chunk->real_address(),
             MemoryChunkLayout::kExternalBackingStoreBytesOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->list_node_) - chunk->address(),
-            MemoryChunkLayout::kListNodeOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->categories_) - chunk->address(),
-            MemoryChunkLayout::kCategoriesOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->list_node_) - chunk->real_address(),
+      MemoryChunkLayout::kListNodeOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->categories_) - chunk->real_address(),
+      MemoryChunkLayout::kCategoriesOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->possibly_empty_buckets_) -
-                chunk->address(),
+                chunk->real_address(),
             MemoryChunkLayout::kPossiblyEmptyBucketsOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->active_system_pages_) -
-                chunk->address(),
+                chunk->real_address(),
             MemoryChunkLayout::kActiveSystemPagesOffset);
-  DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->allocated_lab_size_) - chunk->address(),
-      MemoryChunkLayout::kAllocatedLabSizeOffset);
-  DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->age_in_new_space_) - chunk->address(),
-      MemoryChunkLayout::kAgeInNewSpaceOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->allocated_lab_size_) -
+                chunk->real_address(),
+            MemoryChunkLayout::kAllocatedLabSizeOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->age_in_new_space_) -
+                chunk->real_address(),
+            MemoryChunkLayout::kAgeInNewSpaceOffset);
 }
 #endif
 
