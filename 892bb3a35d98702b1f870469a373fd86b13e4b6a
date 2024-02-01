@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5ab04c_6a3a6697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-01T08:30:48Z",
+      "side": 1,
+      "message": "Leszek, since we\u0027ve discussed doing this a few times now, do you want to review this one?",
+      "revId": "892bb3a35d98702b1f870469a373fd86b13e4b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
