@@ -52,6 +52,24 @@
       "parentUuid": "2024182c_6aefb477",
       "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f887abac_2ee06578",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-02-01T11:07:21Z",
+      "side": 1,
+      "message": "Here are two examples that get benefit in optimizing compilers:\na) Consider the example in my last comments, if `props` finally goes to slow mode, the name access like `props.a0` cannot be reduced to a simple load field but a function call to Builtin_LoadIC. The bytecode can avoid `props` transiting to slow mode because it knows the map of `config`. (This is an issue in EmberJS-Debug-TodoMVC).\n\nb)\n\n```\nfor (var key in obj0) {\n  var value0 \u003d obj0[key];\n  var value1 \u003d obj1[key]; // cannot be optimized even if obj0.map \u003d\u003d\u003d obj1.map\n}\n```\n\nI know that the benefit is not very cleared from pinpoint, so I\u0027m also fine to not land this until we find the evidence that this really help the performance.",
+      "parentUuid": "64b05efa_8b61c691",
+      "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
