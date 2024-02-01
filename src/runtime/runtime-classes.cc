@@ -319,6 +319,14 @@ bool AddDescriptorsByTemplate(
     if (name->IsInteresting(isolate)) {
       map->set_may_have_interesting_properties(true);
     }
+    if (name->IsToString(isolate)) {
+      // JSObject::InvalidateToStringValidityCellChainsForMap(*map, isolate);
+      if (map->is_prototype_map()) {
+        JSObject::InvalidateToStringValidityCellChainsForMap(*map, isolate);
+      } else {
+        map->set_may_have_interesting_properties(true);
+      }
+    }
     DCHECK(IsUniqueName(name));
     PropertyDetails details = descriptors_template->GetDetails(i);
     if (details.location() == PropertyLocation::kDescriptor) {
@@ -438,10 +446,13 @@ bool AddDescriptorsByTemplate(
       name = isolate->factory()->InternalizeName(name);
       ClassBoilerplate::AddToPropertiesTemplate(
           isolate, properties_dictionary, name, key_index, value_kind, value);
-      if (name->IsInteresting(isolate)) {
-        // TODO(pthier): Add flags to swiss dictionaries.
-        if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      // TODO(pthier): Add flags to swiss dictionaries.
+      if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+        if (name->IsInteresting(isolate)) {
           properties_dictionary->set_may_have_interesting_properties(true);
+        }
+        if (name->IsToString(isolate)) {
+          properties_dictionary->set_toString_invalidity(true);
         }
       }
     }
