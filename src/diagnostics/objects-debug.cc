@@ -2178,6 +2178,44 @@ void WasmTrustedInstanceData::WasmTrustedInstanceDataVerify(Isolate* isolate) {
   for (uint16_t offset : kTaggedFieldOffsets) {
     VerifyObjectField(isolate, offset);
   }
+
+  dispatch_tables()->ProtectedFixedArrayVerify(isolate);
+  for (int i = 0; i < dispatch_tables()->length(); ++i) {
+    Tagged<Object> table = dispatch_tables()->get(i);
+    if (table == Smi::zero()) continue;
+    CHECK(IsWasmDispatchTable(table));
+    WasmDispatchTable::cast(table)->WasmDispatchTableVerify(isolate);
+    if (i == 0) CHECK_EQ(table, dispatch_table0());
+  }
+  dispatch_table0()->WasmDispatchTableVerify(isolate);
+
+  // Check that the WasmIndirectFunctionTable and WasmDispatchTable agree.
+  // TODO(14564): Remove this temporary code when the WasmIndirectFunctionTable
+  // is removed.
+  if (dispatch_tables()->length() == 0) {
+    CHECK(!has_indirect_function_tables());
+  } else {
+    CHECK_EQ(dispatch_tables()->length(), indirect_function_tables()->length());
+    for (int i = 0; i < dispatch_tables()->length(); ++i) {
+      if (dispatch_tables()->get(i) == Smi::zero()) {
+        CHECK(IsUndefined(indirect_function_tables()->get(i)));
+        continue;
+      }
+      Tagged<WasmDispatchTable> dispatch_table = this->dispatch_table(i);
+      Tagged<WasmIndirectFunctionTable> indir_func_table =
+          indirect_function_table(i);
+      CHECK_EQ(dispatch_table->length(), indir_func_table->size());
+      for (int k = 0; k < dispatch_table->length(); ++k) {
+        CHECK_EQ(dispatch_table->sig(k),
+                 static_cast<int>(indir_func_table->sig_ids()->get(k)));
+        CHECK_EQ(dispatch_table->ref(k), indir_func_table->refs()->get(k));
+        CHECK_EQ(
+            dispatch_table->target(k),
+            indir_func_table->targets()->get<kWasmIndirectFunctionTargetTag>(
+                k, isolate));
+      }
+    }
+  }
 }
 
 void WasmDispatchTable::WasmDispatchTableVerify(Isolate* isolate) {
