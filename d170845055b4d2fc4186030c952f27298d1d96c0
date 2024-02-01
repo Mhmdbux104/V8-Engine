@@ -16,6 +16,24 @@
       "message": "This test no longer works because the LoadFromObject is now a LoadProtectedPointerFromObject, which is implemented in CSA (load trusted cage base, decompress pointer with that, basically). In case the sandbox is disabled, the test still works though (in that case LoadProtectedPointerFromObject becomes a LoadFromObject), so we could put the test behind `#ifdef V8_ENABLE_SANDBOX` if we think it\u0027s important enough?",
       "revId": "d170845055b4d2fc4186030c952f27298d1d96c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde6450b_15ad505d",
+        "filename": "test/unittests/interpreter/interpreter-assembler-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-01T12:25:27Z",
+      "side": 0,
+      "message": "I think it\u0027s fine, it\u0027s not a big deal IMO",
+      "parentUuid": "503ca25d_541ffdb2",
+      "revId": "d170845055b4d2fc4186030c952f27298d1d96c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
