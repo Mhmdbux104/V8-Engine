@@ -287,7 +287,8 @@ class PerIsolateData {
 
   class V8_NODISCARD RealmScope {
    public:
-    explicit RealmScope(PerIsolateData* data);
+    explicit RealmScope(Isolate* isolate,
+                        const PersistentBase<Context>& context);
     ~RealmScope();
 
    private:

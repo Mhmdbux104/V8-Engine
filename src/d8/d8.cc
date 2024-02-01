@@ -933,12 +933,14 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
     return false;
   }
 
-  MaybeLocal<Value> maybe_result;
+  Global<Value> global_result;
   bool success = true;
+  PerIsolateData* data = PerIsolateData::Get(isolate);
+  Global<Context> global_realm;
   {
-    PerIsolateData* data = PerIsolateData::Get(isolate);
     Local<Context> realm =
         Local<Context>::New(isolate, data->realms_[data->realm_current_]);
+    global_realm.Reset(isolate, realm);
     Context::Scope context_scope(realm);
     Local<Context> context(isolate->GetCurrentContext());
     ScriptOrigin origin =
@@ -977,7 +979,11 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       i_script->set_host_defined_options(i::FixedArray::cast(
           *Utils::OpenDirectHandle(*(origin.GetHostDefinedOptions()))));
     }
-    maybe_result = script->Run(realm);
+    MaybeLocal<Value> maybe_result = script->Run(realm);
+    Local<Value> result;
+    if (maybe_result.ToLocal(&result)) {
+      global_result.Reset(isolate, result);
+    }
     if (options.code_cache_options ==
         ShellOptions::CodeCacheOptions::kProduceCacheAfterExecute) {
       // Serialize and store it in memory for the next execution.
@@ -986,20 +992,24 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       StoreInCodeCache(isolate, source, cached_data);
       delete cached_data;
     }
-    if (process_message_queue) {
-      if (!CompleteMessageLoop(isolate)) success = false;
-      if (!HandleUnhandledPromiseRejections(isolate)) success = false;
-    }
-    data->realm_current_ = data->realm_switch_;
   }
-  Local<Value> result;
-  if (!maybe_result.ToLocal(&result)) {
+  data->realm_current_ = data->realm_switch_;
+  if (process_message_queue) {
+    if (!CompleteMessageLoop(isolate)) success = false;
+    HandleScope scope(isolate);
+    Local<Context> context = global_realm.Get(isolate);
+    Context::Scope context_scope(context);
+    if (!HandleUnhandledPromiseRejections(isolate)) success = false;
+  }
+
+  if (global_result.IsEmpty()) {
     DCHECK(try_catch.HasCaught());
     return false;
   }
   // It's possible that a FinalizationRegistry cleanup task threw an error.
   if (try_catch.HasCaught()) success = false;
   if (print_result) {
+    Local<Value> result = global_result.Get(isolate);
     if (options.test_shell) {
       if (!result->IsUndefined()) {
         // If all went well and the result wasn't undefined then print
@@ -1710,13 +1720,14 @@ void PerIsolateData::SetDomNodeCtor(Local<FunctionTemplate> ctor) {
   dom_node_ctor_.Reset(isolate_, ctor);
 }
 
-PerIsolateData::RealmScope::RealmScope(PerIsolateData* data) : data_(data) {
+PerIsolateData::RealmScope::RealmScope(Isolate* isolate,
+                                       const PersistentBase<Context>& context)
+    : data_(PerIsolateData::Get(isolate)) {
   data_->realm_count_ = 1;
   data_->realm_current_ = 0;
   data_->realm_switch_ = 0;
   data_->realms_ = new Global<Context>[1];
-  data_->realms_[0].Reset(data_->isolate_,
-                          data_->isolate_->GetEnteredOrMicrotaskContext());
+  data_->realms_[0].Reset(data_->isolate_, context);
 }
 
 PerIsolateData::RealmScope::~RealmScope() {
@@ -4089,18 +4100,22 @@ void Shell::WriteChars(const char* name, uint8_t* buffer, size_t buffer_size) {
 }
 
 void Shell::RunShell(Isolate* isolate) {
-  HandleScope outer_scope(isolate);
-  v8::Local<v8::Context> context =
-      v8::Local<v8::Context>::New(isolate, evaluation_context_);
-  v8::Context::Scope context_scope(context);
-  PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
-  Local<String> name = String::NewFromUtf8Literal(isolate, "(d8)");
+  Global<Context> global_context;
+  {
+    HandleScope scope(isolate);
+    Local<Context> context = Local<Context>::New(isolate, evaluation_context_);
+    global_context.Reset(isolate, context);
+  }
+  PerIsolateData::RealmScope realm_scope(isolate, global_context);
   printf("V8 version %s\n", V8::GetVersion());
   while (true) {
-    HandleScope inner_scope(isolate);
+    HandleScope scope(isolate);
+    Local<Context> context = global_context.Get(isolate);
+    Context::Scope context_scope(context);
     printf("d8> ");
     Local<String> input = Shell::ReadFromStdin(isolate);
     if (input.IsEmpty()) break;
+    Local<String> name = String::NewFromUtf8Literal(isolate, "(d8)");
     ExecuteString(isolate, input, name, kPrintResult, kReportExceptions,
                   kProcessMessageQueue);
   }
@@ -4172,9 +4187,11 @@ class InspectorFrontend final : public v8_inspector::V8Inspector::Channel {
 
 class InspectorClient : public v8_inspector::V8InspectorClient {
  public:
-  InspectorClient(Local<Context> context, bool connect) {
+  InspectorClient(Isolate* isolate, const Global<Context>& global_context,
+                  bool connect) {
     if (!connect) return;
-    isolate_ = context->GetIsolate();
+    isolate_ = isolate;
+    Local<Context> context = global_context.Get(isolate);
     channel_.reset(new InspectorFrontend(context));
     inspector_ = v8_inspector::V8Inspector::create(isolate_, this);
     session_ =
@@ -4193,7 +4210,7 @@ class InspectorClient : public v8_inspector::V8InspectorClient {
         isolate_, "send", NewStringType::kInternalized);
     CHECK(context->Global()->Set(context, function_name, function).FromJust());
 
-    context_.Reset(isolate_, context);
+    context_.Reset(isolate_, global_context);
   }
 
   void runMessageLoopOnPause(int contextGroupId) override {
@@ -4372,7 +4389,7 @@ bool SourceGroup::Execute(Isolate* isolate) {
     Shell::update_script_size(source->Length());
     if (!Shell::ExecuteString(isolate, source, file_name, Shell::kNoPrintResult,
                               Shell::kReportExceptions,
-                              Shell::kProcessMessageQueue)) {
+                              Shell::kNoProcessMessageQueue)) {
       success = false;
       break;
     }
@@ -4395,30 +4412,35 @@ void SourceGroup::ExecuteInThread() {
     PerIsolateData data(isolate);
 
     for (int i = 0; i < Shell::options.stress_runs; ++i) {
+      next_semaphore_.ParkedWait(
+          reinterpret_cast<i::Isolate*>(isolate)->main_thread_local_isolate());
       {
-        next_semaphore_.ParkedWait(reinterpret_cast<i::Isolate*>(isolate)
-                                       ->main_thread_local_isolate());
-      }
-      {
+        Global<Context> global_context;
+        HandleScope scope(isolate);
         {
-          HandleScope scope(isolate);
           Local<Context> context;
           if (!Shell::CreateEvaluationContext(isolate).ToLocal(&context)) {
             DCHECK(isolate->IsExecutionTerminating());
             break;
           }
-          {
-            Context::Scope context_scope(context);
-            InspectorClient inspector_client(context,
-                                             Shell::options.enable_inspector);
-            PerIsolateData::RealmScope realm_scope(
-                PerIsolateData::Get(isolate));
-            Execute(isolate);
-            Shell::CompleteMessageLoop(isolate);
-          }
+          global_context.Reset(isolate, context);
         }
-        Shell::CollectGarbage(isolate);
+        PerIsolateData::RealmScope realm_scope(isolate, global_context);
+        InspectorClient inspector_client(isolate, global_context,
+                                         Shell::options.enable_inspector);
+        {
+          Local<Context> context = global_context.Get(isolate);
+          Context::Scope context_scope(context);
+          Execute(isolate);
+        }
+        Shell::CompleteMessageLoop(isolate);
+        {
+          Local<Context> context = global_context.Get(isolate);
+          Context::Scope context_scope(context);
+          Shell::HandleUnhandledPromiseRejections(isolate);
+        }
       }
+      Shell::CollectGarbage(isolate);
       done_semaphore_.Signal();
     }
 
@@ -4677,15 +4699,18 @@ void Worker::ExecuteInThread() {
     for (bool execute = true; execute; execute = false) {
       {
         HandleScope scope(isolate_);
-        Local<Context> context;
-        if (!Shell::CreateEvaluationContext(isolate_).ToLocal(&context)) {
-          DCHECK(isolate_->IsExecutionTerminating());
-          break;
-        }
-        context_.Reset(isolate_, context);
         {
+          Local<Context> context;
+          if (!Shell::CreateEvaluationContext(isolate_).ToLocal(&context)) {
+            DCHECK(isolate_->IsExecutionTerminating());
+            break;
+          }
+          context_.Reset(isolate_, context);
+        }
+        PerIsolateData::RealmScope realm_scope(isolate_, context_);
+        {
+          Local<Context> context = context_.Get(isolate_);
           Context::Scope context_scope(context);
-          PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate_));
 
           Local<Object> global = context->Global();
           Local<Value> this_value = External::New(isolate_, this);
@@ -4709,6 +4734,7 @@ void Worker::ExecuteInThread() {
               String::NewFromUtf8Literal(isolate_, "unnamed");
           Local<String> source =
               String::NewFromUtf8(isolate_, script_).ToLocalChecked();
+          // This is wrong, come back here!!!
           if (Shell::ExecuteString(
                   isolate_, source, file_name, Shell::kNoPrintResult,
                   Shell::kReportExceptions, Shell::kProcessMessageQueue)) {
@@ -5171,25 +5197,36 @@ bool Shell::RunMainIsolate(v8::Isolate* isolate, bool keep_context_alive) {
     debug::Coverage::SelectMode(isolate, debug::CoverageMode::kBlockCount);
   }
   HandleScope scope(isolate);
-  Local<Context> context;
-  if (!CreateEvaluationContext(isolate).ToLocal(&context)) {
-    DCHECK(isolate->IsExecutionTerminating());
-    // We must not exit early here in REPRL mode as that would cause the next
-    // testcase sent by Fuzzilli to be skipped, which will desynchronize the
-    // communication between d8 and Fuzzilli, leading to a crash.
-    DCHECK(!fuzzilli_reprl);
-    return false;
+  Global<Context> global_context;
+  {
+    Local<Context> context;
+    if (!CreateEvaluationContext(isolate).ToLocal(&context)) {
+      DCHECK(isolate->IsExecutionTerminating());
+      // We must not exit early here in REPRL mode as that would cause the next
+      // testcase sent by Fuzzilli to be skipped, which will desynchronize the
+      // communication between d8 and Fuzzilli, leading to a crash.
+      DCHECK(!fuzzilli_reprl);
+      return false;
+    }
+    global_context.Reset(isolate, context);
+    if (keep_context_alive) {
+      evaluation_context_.Reset(isolate, context);
+    }
   }
-  if (keep_context_alive) {
-    evaluation_context_.Reset(isolate, context);
-  }
+  PerIsolateData::RealmScope realm_scope(isolate, global_context);
+  InspectorClient inspector_client(isolate, global_context,
+                                   options.enable_inspector);
   bool success = true;
   {
+    Local<Context> context = global_context.Get(isolate);
     Context::Scope context_scope(context);
-    InspectorClient inspector_client(context, options.enable_inspector);
-    PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
     if (!options.isolate_sources[0].Execute(isolate)) success = false;
-    if (!CompleteMessageLoop(isolate)) success = false;
+  }
+  if (!CompleteMessageLoop(isolate)) success = false;
+  {
+    Local<Context> context = global_context.Get(isolate);
+    Context::Scope context_scope(context);
+    if (!HandleUnhandledPromiseRejections(isolate)) success = false;
   }
   WriteLcovData(isolate, options.lcov_file);
   return success;
