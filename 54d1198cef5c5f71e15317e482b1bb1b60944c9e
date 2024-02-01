@@ -84,6 +84,24 @@
       "message": "Should we reference the TrustedFixedArray here, the same way the TrustedFixedArray references the ProtectedFixedArray?",
       "revId": "54d1198cef5c5f71e15317e482b1bb1b60944c9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5595d1_24169fb9",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-01T13:50:25Z",
+      "side": 1,
+      "message": "Yeah, why not. Done.",
+      "parentUuid": "64e6637a_c6af2d3a",
+      "revId": "54d1198cef5c5f71e15317e482b1bb1b60944c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
