@@ -83,6 +83,8 @@ class CounterCollection {
 
 using CounterMap = std::unordered_map<std::string, Counter*>;
 
+enum class ProcessMessageQueue : bool { kProcess = true, kNoProcess = false };
+
 class SourceGroup {
  public:
   SourceGroup()
@@ -103,7 +105,7 @@ class SourceGroup {
   void End(int offset) { end_offset_ = offset; }
 
   // Returns true on success, false if an uncaught exception was thrown.
-  bool Execute(Isolate* isolate);
+  bool Execute(Isolate* isolate, ProcessMessageQueue process_message_queue);
 
   void StartExecuteInThread();
   void WaitForThread(const i::ParkedScope& parked);
@@ -287,7 +289,8 @@ class PerIsolateData {
 
   class V8_NODISCARD RealmScope {
    public:
-    explicit RealmScope(PerIsolateData* data);
+    explicit RealmScope(Isolate* isolate,
+                        const PersistentBase<Context>& context);
     ~RealmScope();
 
    private:
@@ -493,10 +496,6 @@ class Shell : public i::AllStatic {
   enum ReportExceptions : bool {
     kReportExceptions = true,
     kNoReportExceptions = false
-  };
-  enum ProcessMessageQueue : bool {
-    kProcessMessageQueue = true,
-    kNoProcessMessageQueue = false
   };
   enum class CodeType { kFileName, kString, kFunction, kInvalid, kNone };
 
