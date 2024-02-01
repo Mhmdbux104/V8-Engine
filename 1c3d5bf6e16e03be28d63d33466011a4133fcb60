@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055b0dbd_d0cbee80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-01T12:32:16Z",
+      "side": 1,
+      "message": "as is tradition, please stamp the repro 😊",
+      "revId": "1c3d5bf6e16e03be28d63d33466011a4133fcb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
