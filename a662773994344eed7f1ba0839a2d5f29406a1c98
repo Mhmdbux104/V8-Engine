@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16d61b44_47f4f0d0",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-01T14:26:41Z",
+      "side": 1,
+      "message": "That didn\u0027t change, see old lines 3289/3290: we\u0027ve created at least one struct and one array before.",
+      "parentUuid": "889d2e03_41746be6",
+      "range": {
+        "startLine": 1730,
+        "startChar": 39,
+        "endLine": 1730,
+        "endChar": 79
+      },
+      "revId": "a662773994344eed7f1ba0839a2d5f29406a1c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ddceed69_98ce4000",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 1
@@ -104,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808c8018_192ad53f",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-01T14:26:41Z",
+      "side": 1,
+      "message": "Done. (That was a typo, thanks for spotting it.)\nIn fact, the corresponding member fields should be references too.",
+      "parentUuid": "835f9cfa_5b3821da",
+      "range": {
+        "startLine": 1851,
+        "startChar": 42,
+        "endLine": 1851,
+        "endChar": 43
+      },
+      "revId": "a662773994344eed7f1ba0839a2d5f29406a1c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67f9b2a9_33261d60",
@@ -117,6 +165,30 @@
       "writtenOn": "2024-01-31T14:09:54Z",
       "side": 1,
       "message": "Should we add a todo to also potentially generate final types?",
+      "range": {
+        "startLine": 3430,
+        "startChar": 31,
+        "endLine": 3430,
+        "endChar": 43
+      },
+      "revId": "a662773994344eed7f1ba0839a2d5f29406a1c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07de639a_34c2e04b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-01T14:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67f9b2a9_33261d60",
       "range": {
         "startLine": 3430,
         "startChar": 31,
