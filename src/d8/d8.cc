@@ -884,9 +884,9 @@ void D8WasmAsyncResolvePromiseCallback(
 
 // Executes a string within the current v8 context.
 bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
-                          Local<String> name, PrintResult print_result,
+                          Local<String> name,
                           ReportExceptions report_exceptions,
-                          ProcessMessageQueue process_message_queue) {
+                          Global<Value>* out_result) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   if (i::v8_flags.parse_only) {
     i::VMState<PARSER> state(i_isolate);
@@ -933,88 +933,69 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
     return false;
   }
 
-  MaybeLocal<Value> maybe_result;
-  bool success = true;
-  {
-    PerIsolateData* data = PerIsolateData::Get(isolate);
-    Local<Context> realm =
-        Local<Context>::New(isolate, data->realms_[data->realm_current_]);
-    Context::Scope context_scope(realm);
-    Local<Context> context(isolate->GetCurrentContext());
-    ScriptOrigin origin =
-        CreateScriptOrigin(isolate, name, ScriptType::kClassic);
+  PerIsolateData* data = PerIsolateData::Get(isolate);
+  Local<Context> realm =
+      Local<Context>::New(isolate, data->realms_[data->realm_current_]);
+  Context::Scope context_scope(realm);
+  Local<Context> context(isolate->GetCurrentContext());
+  ScriptOrigin origin = CreateScriptOrigin(isolate, name, ScriptType::kClassic);
 
-    std::shared_ptr<ModuleEmbedderData> module_data =
-        GetModuleDataFromContext(realm);
-    module_data->origin = ToSTLString(isolate, name);
+  std::shared_ptr<ModuleEmbedderData> module_data =
+      GetModuleDataFromContext(realm);
+  module_data->origin = ToSTLString(isolate, name);
 
-    for (int i = 1; i < options.repeat_compile; ++i) {
-      HandleScope handle_scope_for_compiling(isolate);
-      if (CompileString<Script>(isolate, context, source, origin).IsEmpty()) {
-        return false;
-      }
-    }
-    Local<Script> script;
-    if (!CompileString<Script>(isolate, context, source, origin)
-             .ToLocal(&script)) {
+  for (int i = 1; i < options.repeat_compile; ++i) {
+    HandleScope handle_scope_for_compiling(isolate);
+    if (CompileString<Script>(isolate, context, source, origin).IsEmpty()) {
       return false;
     }
-
-    if (options.code_cache_options ==
-        ShellOptions::CodeCacheOptions::kProduceCache) {
-      // Serialize and store it in memory for the next execution.
-      ScriptCompiler::CachedData* cached_data =
-          ScriptCompiler::CreateCodeCache(script->GetUnboundScript());
-      StoreInCodeCache(isolate, source, cached_data);
-      delete cached_data;
-    }
-    if (options.compile_only) return true;
-    if (options.compile_options == ScriptCompiler::kConsumeCodeCache) {
-      i::Handle<i::Script> i_script(
-          i::Script::cast(Utils::OpenDirectHandle(*script)->shared()->script()),
-          i_isolate);
-      // TODO(cbruni, chromium:1244145): remove once context-allocated.
-      i_script->set_host_defined_options(i::FixedArray::cast(
-          *Utils::OpenDirectHandle(*(origin.GetHostDefinedOptions()))));
-    }
-    maybe_result = script->Run(realm);
-    if (options.code_cache_options ==
-        ShellOptions::CodeCacheOptions::kProduceCacheAfterExecute) {
-      // Serialize and store it in memory for the next execution.
-      ScriptCompiler::CachedData* cached_data =
-          ScriptCompiler::CreateCodeCache(script->GetUnboundScript());
-      StoreInCodeCache(isolate, source, cached_data);
-      delete cached_data;
-    }
-    if (process_message_queue) {
-      if (!CompleteMessageLoop(isolate)) success = false;
-      if (!HandleUnhandledPromiseRejections(isolate)) success = false;
-    }
-    data->realm_current_ = data->realm_switch_;
   }
+  Local<Script> script;
+  if (!CompileString<Script>(isolate, context, source, origin)
+           .ToLocal(&script)) {
+    return false;
+  }
+
+  if (options.code_cache_options ==
+      ShellOptions::CodeCacheOptions::kProduceCache) {
+    // Serialize and store it in memory for the next execution.
+    ScriptCompiler::CachedData* cached_data =
+        ScriptCompiler::CreateCodeCache(script->GetUnboundScript());
+    StoreInCodeCache(isolate, source, cached_data);
+    delete cached_data;
+  }
+  if (options.compile_only) return true;
+  if (options.compile_options == ScriptCompiler::kConsumeCodeCache) {
+    i::Handle<i::Script> i_script(
+        i::Script::cast(Utils::OpenDirectHandle(*script)->shared()->script()),
+        i_isolate);
+    // TODO(cbruni, chromium:1244145): remove once context-allocated.
+    i_script->set_host_defined_options(i::FixedArray::cast(
+        *Utils::OpenDirectHandle(*(origin.GetHostDefinedOptions()))));
+  }
+
+  MaybeLocal<Value> maybe_result = script->Run(realm);
+
+  if (options.code_cache_options ==
+      ShellOptions::CodeCacheOptions::kProduceCacheAfterExecute) {
+    // Serialize and store it in memory for the next execution.
+    ScriptCompiler::CachedData* cached_data =
+        ScriptCompiler::CreateCodeCache(script->GetUnboundScript());
+    StoreInCodeCache(isolate, source, cached_data);
+    delete cached_data;
+  }
+  data->realm_current_ = data->realm_switch_;
+
   Local<Value> result;
   if (!maybe_result.ToLocal(&result)) {
     DCHECK(try_catch.HasCaught());
     return false;
+  } else if (out_result != nullptr) {
+    out_result->Reset(isolate, result);
   }
+
   // It's possible that a FinalizationRegistry cleanup task threw an error.
-  if (try_catch.HasCaught()) success = false;
-  if (print_result) {
-    if (options.test_shell) {
-      if (!result->IsUndefined()) {
-        // If all went well and the result wasn't undefined then print
-        // the returned value.
-        v8::String::Utf8Value str(isolate, result);
-        fwrite(*str, sizeof(**str), str.length(), stdout);
-        printf("\n");
-      }
-    } else {
-      v8::String::Utf8Value str(isolate, Stringify(isolate, result));
-      fwrite(*str, sizeof(**str), str.length(), stdout);
-      printf("\n");
-    }
-  }
-  return success;
+  return !try_catch.HasCaught();
 }
 
 namespace {
@@ -1710,13 +1691,14 @@ void PerIsolateData::SetDomNodeCtor(Local<FunctionTemplate> ctor) {
   dom_node_ctor_.Reset(isolate_, ctor);
 }
 
-PerIsolateData::RealmScope::RealmScope(PerIsolateData* data) : data_(data) {
+PerIsolateData::RealmScope::RealmScope(Isolate* isolate,
+                                       const Global<Context>& context)
+    : data_(PerIsolateData::Get(isolate)) {
   data_->realm_count_ = 1;
   data_->realm_current_ = 0;
   data_->realm_switch_ = 0;
   data_->realms_ = new Global<Context>[1];
-  data_->realms_[0].Reset(data_->isolate_,
-                          data_->isolate_->GetEnteredOrMicrotaskContext());
+  data_->realms_[0].Reset(data_->isolate_, context);
 }
 
 PerIsolateData::RealmScope::~RealmScope() {
@@ -2703,9 +2685,7 @@ void Shell::ExecuteFile(const v8::FunctionCallbackInfo<v8::Value>& info) {
     if (!ExecuteString(
             info.GetIsolate(), source,
             String::NewFromUtf8(isolate, *file_name).ToLocalChecked(),
-            kNoPrintResult,
-            options.quiet_load ? kNoReportExceptions : kReportExceptions,
-            kNoProcessMessageQueue)) {
+            options.quiet_load ? kNoReportExceptions : kReportExceptions)) {
       std::ostringstream oss;
       oss << "Error executing file: \"" << *file_name << '"';
       ThrowError(
@@ -4089,20 +4069,55 @@ void Shell::WriteChars(const char* name, uint8_t* buffer, size_t buffer_size) {
 }
 
 void Shell::RunShell(Isolate* isolate) {
-  HandleScope outer_scope(isolate);
-  v8::Local<v8::Context> context =
-      v8::Local<v8::Context>::New(isolate, evaluation_context_);
-  v8::Context::Scope context_scope(context);
-  PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
-  Local<String> name = String::NewFromUtf8Literal(isolate, "(d8)");
+  Global<Context> global_context;
+  {
+    HandleScope scope(isolate);
+    Local<Context> context = Local<Context>::New(isolate, evaluation_context_);
+    global_context.Reset(isolate, context);
+  }
+  PerIsolateData::RealmScope realm_scope(isolate, global_context);
   printf("V8 version %s\n", V8::GetVersion());
   while (true) {
-    HandleScope inner_scope(isolate);
-    printf("d8> ");
-    Local<String> input = Shell::ReadFromStdin(isolate);
-    if (input.IsEmpty()) break;
-    ExecuteString(isolate, input, name, kPrintResult, kReportExceptions,
-                  kProcessMessageQueue);
+    Global<Value> global_result;
+    bool success;
+    {
+      HandleScope scope(isolate);
+      Local<Context> context = global_context.Get(isolate);
+      Context::Scope context_scope(context);
+      printf("d8> ");
+      Local<String> input = Shell::ReadFromStdin(isolate);
+      if (input.IsEmpty()) break;
+      Local<String> name = String::NewFromUtf8Literal(isolate, "(d8)");
+      success = ExecuteString(isolate, input, name, kReportExceptions,
+                              &global_result);
+      CHECK_EQ(success, !global_result.IsEmpty());
+    }
+    if (!CompleteMessageLoop(isolate)) success = false;
+    {
+      HandleScope scope(isolate);
+      Local<Context> context = global_context.Get(isolate);
+      Context::Scope context_scope(context);
+      if (!HandleUnhandledPromiseRejections(isolate)) success = false;
+    }
+    if (success) {
+      HandleScope scope(isolate);
+      Local<Context> context = global_context.Get(isolate);
+      Context::Scope context_scope(context);
+      Local<Value> result = global_result.Get(isolate);
+      if (options.test_shell) {
+        if (!result->IsUndefined()) {
+          // If all went well and the result wasn't undefined then print
+          // the returned value.
+          v8::String::Utf8Value str(isolate, result);
+          fwrite(*str, sizeof(**str), str.length(), stdout);
+          printf("\n");
+        }
+      } else {
+        v8::String::Utf8Value str(isolate, Stringify(isolate, result));
+        fwrite(*str, sizeof(**str), str.length(), stdout);
+        printf("\n");
+      }
+    }
   }
   printf("\n");
 }
@@ -4172,9 +4187,11 @@ class InspectorFrontend final : public v8_inspector::V8Inspector::Channel {
 
 class InspectorClient : public v8_inspector::V8InspectorClient {
  public:
-  InspectorClient(Local<Context> context, bool connect) {
+  InspectorClient(Isolate* isolate, const Global<Context>& global_context,
+                  bool connect) {
     if (!connect) return;
-    isolate_ = context->GetIsolate();
+    isolate_ = isolate;
+    Local<Context> context = global_context.Get(isolate);
     channel_.reset(new InspectorFrontend(context));
     inspector_ = v8_inspector::V8Inspector::create(isolate_, this);
     session_ =
@@ -4193,7 +4210,7 @@ class InspectorClient : public v8_inspector::V8InspectorClient {
         isolate_, "send", NewStringType::kInternalized);
     CHECK(context->Global()->Set(context, function_name, function).FromJust());
 
-    context_.Reset(isolate_, context);
+    context_.Reset(isolate_, global_context);
   }
 
   void runMessageLoopOnPause(int contextGroupId) override {
@@ -4305,9 +4322,8 @@ bool SourceGroup::Execute(Isolate* isolate) {
             .ToLocalChecked();
     delete[] buffer;
     Shell::set_script_executed();
-    if (!Shell::ExecuteString(isolate, source, file_name, Shell::kNoPrintResult,
-                              Shell::kReportExceptions,
-                              Shell::kNoProcessMessageQueue)) {
+    if (!Shell::ExecuteString(isolate, source, file_name,
+                              Shell::kReportExceptions)) {
       return false;
     }
   }
@@ -4322,8 +4338,7 @@ bool SourceGroup::Execute(Isolate* isolate) {
           String::NewFromUtf8(isolate, argv_[i + 1]).ToLocalChecked();
       Shell::set_script_executed();
       if (!Shell::ExecuteString(isolate, source, file_name,
-                                Shell::kNoPrintResult, Shell::kReportExceptions,
-                                Shell::kNoProcessMessageQueue)) {
+                                Shell::kReportExceptions)) {
         success = false;
         break;
       }
@@ -4370,9 +4385,8 @@ bool SourceGroup::Execute(Isolate* isolate) {
     }
     Shell::set_script_executed();
     Shell::update_script_size(source->Length());
-    if (!Shell::ExecuteString(isolate, source, file_name, Shell::kNoPrintResult,
-                              Shell::kReportExceptions,
-                              Shell::kProcessMessageQueue)) {
+    if (!Shell::ExecuteString(isolate, source, file_name,
+                              Shell::kReportExceptions)) {
       success = false;
       break;
     }
@@ -4395,30 +4409,35 @@ void SourceGroup::ExecuteInThread() {
     PerIsolateData data(isolate);
 
     for (int i = 0; i < Shell::options.stress_runs; ++i) {
+      next_semaphore_.ParkedWait(
+          reinterpret_cast<i::Isolate*>(isolate)->main_thread_local_isolate());
       {
-        next_semaphore_.ParkedWait(reinterpret_cast<i::Isolate*>(isolate)
-                                       ->main_thread_local_isolate());
-      }
-      {
+        Global<Context> global_context;
+        HandleScope scope(isolate);
         {
-          HandleScope scope(isolate);
           Local<Context> context;
           if (!Shell::CreateEvaluationContext(isolate).ToLocal(&context)) {
             DCHECK(isolate->IsExecutionTerminating());
             break;
           }
-          {
-            Context::Scope context_scope(context);
-            InspectorClient inspector_client(context,
-                                             Shell::options.enable_inspector);
-            PerIsolateData::RealmScope realm_scope(
-                PerIsolateData::Get(isolate));
-            Execute(isolate);
-            Shell::CompleteMessageLoop(isolate);
-          }
+          global_context.Reset(isolate, context);
         }
-        Shell::CollectGarbage(isolate);
+        PerIsolateData::RealmScope realm_scope(isolate, global_context);
+        InspectorClient inspector_client(isolate, global_context,
+                                         Shell::options.enable_inspector);
+        {
+          Local<Context> context = global_context.Get(isolate);
+          Context::Scope context_scope(context);
+          Execute(isolate);
+        }
+        Shell::CompleteMessageLoop(isolate);
+        {
+          Local<Context> context = global_context.Get(isolate);
+          Context::Scope context_scope(context);
+          Shell::HandleUnhandledPromiseRejections(isolate);
+        }
       }
+      Shell::CollectGarbage(isolate);
       done_semaphore_.Signal();
     }
 
@@ -4672,20 +4691,26 @@ void Worker::ExecuteInThread() {
     D8Console console(isolate_);
     Shell::Initialize(isolate_, &console, false);
     PerIsolateData data(isolate_);
-    // This is not really a loop, but the loop allows us to break out of this
-    // block easily.
-    for (bool execute = true; execute; execute = false) {
-      {
-        HandleScope scope(isolate_);
-        Local<Context> context;
-        if (!Shell::CreateEvaluationContext(isolate_).ToLocal(&context)) {
-          DCHECK(isolate_->IsExecutionTerminating());
-          break;
-        }
+
+    CHECK(context_.IsEmpty());
+
+    {
+      HandleScope scope(isolate_);
+      Local<Context> context;
+      if (Shell::CreateEvaluationContext(isolate_).ToLocal(&context)) {
         context_.Reset(isolate_, context);
+        CHECK(!context_.IsEmpty());
+      }
+    }
+
+    if (!context_.IsEmpty()) {
+      {
+        bool success;
+        PerIsolateData::RealmScope realm_scope(isolate_, context_);
         {
+          HandleScope scope(isolate_);
+          Local<Context> context = context_.Get(isolate_);
           Context::Scope context_scope(context);
-          PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate_));
 
           Local<Object> global = context->Global();
           Local<Value> this_value = External::New(isolate_, this);
@@ -4709,20 +4734,36 @@ void Worker::ExecuteInThread() {
               String::NewFromUtf8Literal(isolate_, "unnamed");
           Local<String> source =
               String::NewFromUtf8(isolate_, script_).ToLocalChecked();
-          if (Shell::ExecuteString(
-                  isolate_, source, file_name, Shell::kNoPrintResult,
-                  Shell::kReportExceptions, Shell::kProcessMessageQueue)) {
+          success = Shell::ExecuteString(isolate_, source, file_name,
+                                         Shell::kReportExceptions);
+        }
+        if (!Shell::CompleteMessageLoop(isolate_)) success = false;
+        {
+          HandleScope scope(isolate_);
+          Local<Context> context = context_.Get(isolate_);
+          Context::Scope context_scope(context);
+          if (!Shell::HandleUnhandledPromiseRejections(isolate_))
+            success = false;
+        }
+        if (success) {
+          bool handler_present;
+          {
+            HandleScope scope(isolate_);
+            Local<Context> context = context_.Get(isolate_);
+            Context::Scope context_scope(context);
+            Local<Object> global = context->Global();
             // Check that there's a message handler
             MaybeLocal<Value> maybe_onmessage = global->Get(
                 context,
                 String::NewFromUtf8Literal(isolate_, "onmessage",
                                            NewStringType::kInternalized));
             Local<Value> onmessage;
-            if (maybe_onmessage.ToLocal(&onmessage) &&
-                onmessage->IsFunction()) {
-              // Now wait for messages.
-              ProcessMessages();
-            }
+            handler_present =
+                maybe_onmessage.ToLocal(&onmessage) && onmessage->IsFunction();
+          }
+          if (handler_present) {
+            // Now wait for messages.
+            ProcessMessages();
           }
         }
       }
@@ -5171,25 +5212,36 @@ bool Shell::RunMainIsolate(v8::Isolate* isolate, bool keep_context_alive) {
     debug::Coverage::SelectMode(isolate, debug::CoverageMode::kBlockCount);
   }
   HandleScope scope(isolate);
-  Local<Context> context;
-  if (!CreateEvaluationContext(isolate).ToLocal(&context)) {
-    DCHECK(isolate->IsExecutionTerminating());
-    // We must not exit early here in REPRL mode as that would cause the next
-    // testcase sent by Fuzzilli to be skipped, which will desynchronize the
-    // communication between d8 and Fuzzilli, leading to a crash.
-    DCHECK(!fuzzilli_reprl);
-    return false;
+  Global<Context> global_context;
+  {
+    Local<Context> context;
+    if (!CreateEvaluationContext(isolate).ToLocal(&context)) {
+      DCHECK(isolate->IsExecutionTerminating());
+      // We must not exit early here in REPRL mode as that would cause the next
+      // testcase sent by Fuzzilli to be skipped, which will desynchronize the
+      // communication between d8 and Fuzzilli, leading to a crash.
+      DCHECK(!fuzzilli_reprl);
+      return false;
+    }
+    global_context.Reset(isolate, context);
+    if (keep_context_alive) {
+      evaluation_context_.Reset(isolate, context);
+    }
   }
-  if (keep_context_alive) {
-    evaluation_context_.Reset(isolate, context);
-  }
+  PerIsolateData::RealmScope realm_scope(isolate, global_context);
+  InspectorClient inspector_client(isolate, global_context,
+                                   options.enable_inspector);
   bool success = true;
   {
+    Local<Context> context = global_context.Get(isolate);
     Context::Scope context_scope(context);
-    InspectorClient inspector_client(context, options.enable_inspector);
-    PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
     if (!options.isolate_sources[0].Execute(isolate)) success = false;
-    if (!CompleteMessageLoop(isolate)) success = false;
+  }
+  if (!CompleteMessageLoop(isolate)) success = false;
+  {
+    Local<Context> context = global_context.Get(isolate);
+    Context::Scope context_scope(context);
+    if (!HandleUnhandledPromiseRejections(isolate)) success = false;
   }
   WriteLcovData(isolate, options.lcov_file);
   return success;
