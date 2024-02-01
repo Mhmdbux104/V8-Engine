@@ -256,9 +256,9 @@ ACCESSORS(WasmTrustedInstanceData, well_known_imports, Tagged<FixedArray>,
 
 void WasmTrustedInstanceData::clear_padding() {
   constexpr int kPaddingBytes = FIELD_SIZE(kOptionalPaddingOffset);
-  static_assert(kPaddingBytes == 0 || kPaddingBytes == kInt32Size);
+  static_assert(kPaddingBytes == 0 || kPaddingBytes == kIntSize);
   if constexpr (kPaddingBytes != 0) {
-    base::Memory<int32_t>(address() + kOptionalPaddingOffset) = 0;
+    WriteField<int>(kOptionalPaddingOffset, 0);
   }
 }
 
@@ -319,10 +319,17 @@ ImportedFunctionEntry::ImportedFunctionEntry(
 CAST_ACCESSOR(WasmDispatchTable)
 OBJECT_CONSTRUCTORS_IMPL(WasmDispatchTable, TrustedObject)
 
-void WasmDispatchTable::clear_padding() {
-  static_assert(kPaddingBytes == 0 || kPaddingBytes == kInt32Size);
+void WasmDispatchTable::clear_header_padding() {
+  static_assert(kPaddingBytes == 0 || kPaddingBytes == kIntSize);
   if constexpr (kPaddingBytes != 0) {
-    base::Memory<int32_t>(address() + kPaddingOffset) = 0;
+    WriteField<int>(kPaddingOffset, 0);
+  }
+}
+
+void WasmDispatchTable::clear_entry_padding(int index) {
+  static_assert(kEntryPaddingBytes == 0 || kEntryPaddingBytes == kIntSize);
+  if constexpr (kEntryPaddingBytes != 0) {
+    WriteField<int>(OffsetOf(index) + kEntryPaddingOffset, 0);
   }
 }
 

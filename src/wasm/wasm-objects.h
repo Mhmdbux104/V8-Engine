@@ -639,11 +639,16 @@ class WasmDispatchTable : public TrustedObject {
   static constexpr size_t kTargetBias = 0;
   static constexpr size_t kRefBias = kTargetBias + kSystemPointerSize;
   static constexpr size_t kSigBias = kRefBias + kTaggedSize;
-  static constexpr size_t kEntrySize = kSigBias + kInt32Size;
+  static constexpr size_t kEntryPaddingOffset = kSigBias + kInt32Size;
+  static constexpr size_t kEntryPaddingBytes =
+      kEntryPaddingOffset % kSystemPointerSize;
+  static_assert(kEntryPaddingBytes == 4 || kEntryPaddingBytes == 0);
+  static constexpr size_t kEntrySize = kEntryPaddingOffset + kEntryPaddingBytes;
 
   // Check alignment.
   static_assert(kEntriesOffset == 16);
   static_assert(IsAligned(kEntriesOffset, kSystemPointerSize));
+  static_assert(IsAligned(kEntrySize, kSystemPointerSize));
   static_assert(IsAligned(kTargetBias, kSystemPointerSize));
   static_assert(IsAligned(kRefBias, kTaggedSize));
 
@@ -662,7 +667,8 @@ class WasmDispatchTable : public TrustedObject {
 
   // Clear uninitialized padding space for deterministic object content.
   // Depending on the V8 build mode there could be no padding.
-  inline void clear_padding();
+  inline void clear_header_padding();
+  inline void clear_entry_padding(int index);
 
   // The current length of this dispatch table. This is always <= the capacity.
   inline int length() const;

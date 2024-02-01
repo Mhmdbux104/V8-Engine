@@ -374,11 +374,12 @@ Handle<WasmDispatchTable> FactoryBase<Impl>::NewWasmDispatchTable(int length) {
   Tagged<WasmDispatchTable> result = WasmDispatchTable::unchecked_cast(
       AllocateRawWithImmortalMap(bytes, AllocationType::kTrusted,
                                  read_only_roots().wasm_dispatch_table_map()));
-  result->clear_padding();
+  result->clear_header_padding();
   result->WriteField<int>(WasmDispatchTable::kLengthOffset, length);
   result->WriteField<int>(WasmDispatchTable::kCapacityOffset, length);
   for (int i = 0; i < length; ++i) {
     result->Clear(i);
+    result->clear_entry_padding(i);
   }
   return handle(result, isolate());
 }
