@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06af3eac_17c72be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2024-02-01T07:02:28Z",
+      "side": 1,
+      "message": "Hi Deepti, we are planning to support revectorization of FMA instructions, and this patch implement the assembler part. PTAL, thanks!",
+      "revId": "decdee4ea9e96fa5add3cc998600a5240581ca7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
