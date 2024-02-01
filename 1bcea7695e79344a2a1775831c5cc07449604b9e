@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999a4be1_c0ff17ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-01T16:56:08Z",
+      "side": 1,
+      "message": "Jakob, PTAL. I did not manage to reproduce this but it looks like a reasonable fix.",
+      "revId": "1bcea7695e79344a2a1775831c5cc07449604b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
