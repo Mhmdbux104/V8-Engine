@@ -33,6 +33,40 @@
       "message": "lgtm",
       "revId": "54d1198cef5c5f71e15317e482b1bb1b60944c9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14f6749_21499545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-01T12:37:44Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "54d1198cef5c5f71e15317e482b1bb1b60944c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e6637a_c6af2d3a",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-01T12:37:44Z",
+      "side": 1,
+      "message": "Should we reference the TrustedFixedArray here, the same way the TrustedFixedArray references the ProtectedFixedArray?",
+      "revId": "54d1198cef5c5f71e15317e482b1bb1b60944c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
