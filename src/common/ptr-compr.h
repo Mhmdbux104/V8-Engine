@@ -85,6 +85,10 @@ using TrustedSpaceCompressionScheme = V8HeapCompressionSchemeImpl<TrustedCage>;
 using TrustedSpaceCompressionScheme = V8HeapCompressionScheme;
 #endif  // V8_ENABLE_SANDBOX
 
+// A compression scheme which can be passed if we never expect to call it (e.g.
+// for {TaggedField<Smi, 0, NoCompressionScheme>}).
+class NoCompressionScheme : public AllStatic {};
+
 #ifdef V8_EXTERNAL_CODE_SPACE
 // Compression scheme used for fields containing InstructionStream objects
 // (namely for the Code::code field). Same as
