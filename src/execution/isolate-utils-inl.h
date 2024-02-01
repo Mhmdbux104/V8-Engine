@@ -20,8 +20,7 @@ V8_INLINE Heap* GetHeapFromWritableObject(Tagged<HeapObject> object) {
 #if defined V8_ENABLE_THIRD_PARTY_HEAP
   return Heap::GetIsolateFromWritableObject(object)->heap();
 #else
-  MemoryChunkHeader* chunk = MemoryChunkHeader::FromHeapObject(object);
-  return chunk->GetHeap();
+  return MemoryChunk::FromHeapObject(object)->heap();
 #endif  // V8_ENABLE_THIRD_PARTY_HEAP
 }
 
@@ -29,7 +28,7 @@ V8_INLINE Isolate* GetIsolateFromWritableObject(Tagged<HeapObject> object) {
 #ifdef V8_ENABLE_THIRD_PARTY_HEAP
   return Heap::GetIsolateFromWritableObject(object);
 #else
-  return Isolate::FromHeap(GetHeapFromWritableObject(object));
+  return MemoryChunk::FromHeapObject(object)->isolate();
 #endif  // V8_ENABLE_THIRD_PARTY_HEAP
 }
 

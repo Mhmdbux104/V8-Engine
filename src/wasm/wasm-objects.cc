@@ -1183,6 +1183,10 @@ const WasmModule* WasmTrustedInstanceData::module() {
   return module_object()->module();
 }
 
+const WasmModule* WasmTrustedInstanceData::module(IsolateForSandbox isolate) {
+  return module_object()->module(isolate);
+}
+
 Handle<WasmTrustedInstanceData> WasmTrustedInstanceData::New(
     Isolate* isolate, Handle<WasmModuleObject> module_object) {
   // Do first allocate all objects that will be stored in instance fields,
