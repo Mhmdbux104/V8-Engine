@@ -106,6 +106,24 @@
       "parentUuid": "97a8af56_b45b99df",
       "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d3b9ce_9c5c2227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-01T15:30:20Z",
+      "side": 1,
+      "message": "a) Ah, yes, I forgot that you\u0027d mentioned in the past that keyed stores have a different fast property limit to named stores. Ok, I can see the benefit then.\n\nb) You\u0027re right here as well, I forgot that we\u0027re talking about the megamorphic case here and don\u0027t have any guarantees around the map checks ending up the same.\n\nIn which case, this all makes sense, thank you for your patience in explaining things multiple times 😊. Do you have a (hacky?) implementation of these followups to evaluate their impact?",
+      "parentUuid": "8bb1c9cc_0b30122b",
+      "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
