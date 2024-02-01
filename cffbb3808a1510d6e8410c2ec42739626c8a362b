@@ -16,6 +16,75 @@
       "message": "Samuel, do you feel comfortable being the main reviewer here?",
       "revId": "cffbb3808a1510d6e8410c2ec42739626c8a362b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5c887e_28ce217f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-01T10:16:12Z",
+      "side": 1,
+      "message": "Sure!",
+      "parentUuid": "631264dc_594e795f",
+      "revId": "cffbb3808a1510d6e8410c2ec42739626c8a362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae505cb3_8bd64476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-01T10:16:12Z",
+      "side": 1,
+      "message": "Very nice! Only questions/nits.",
+      "revId": "cffbb3808a1510d6e8410c2ec42739626c8a362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e607b71_8444b135",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-01T10:16:12Z",
+      "side": 1,
+      "message": "I\u0027m not really familiar with the logic in this file, but it seems like the other verify routines do not recursively verify their members (although I guess in this case it\u0027s guaranteed that we won\u0027t have cycles).",
+      "revId": "cffbb3808a1510d6e8410c2ec42739626c8a362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65ea7e9_0a9af12a",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-01T10:16:12Z",
+      "side": 1,
+      "message": "I guess we can remove/replace this note now :)",
+      "revId": "cffbb3808a1510d6e8410c2ec42739626c8a362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
