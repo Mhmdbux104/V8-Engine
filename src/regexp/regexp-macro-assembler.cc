@@ -323,6 +323,8 @@ int NativeRegExpMacroAssembler::CheckStackGuardState(
   bool is_one_byte = String::IsOneByteRepresentationUnderneath(*subject_handle);
   int return_value = 0;
 
+  CHECK(!isolate->InActiveFastCCall());
+
   {
     DisableGCMole no_gc_mole;
     if (js_has_overflowed) {

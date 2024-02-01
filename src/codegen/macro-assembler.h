@@ -45,6 +45,16 @@ enum class ComparisonMode {
   kFullPointer,
 };
 
+// Calls a C function and cleans up the space for arguments allocated
+// by PrepareCallCFunction. The called function is not allowed to trigger a
+// garbage collection, since that might move the code and invalidate the
+// return address (unless this is somehow accounted for by the called
+// function).
+enum class SetIsolateDataSlots {
+  kNo,
+  kYes,
+};
+
 // This is the only place allowed to include the platform-specific headers.
 #define INCLUDED_FROM_MACRO_ASSEMBLER_H
 #if V8_TARGET_ARCH_IA32
