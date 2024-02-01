@@ -88,6 +88,24 @@
       "parentUuid": "f887abac_2ee06578",
       "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb1c9cc_0b30122b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-02-01T15:18:07Z",
+      "side": 1,
+      "message": "Thanks for your patience with the discussion!\n\nFor a), I do means \"dictionary object\". Repeatedly adding properties to an object in \"fast mode\" can turn it to \"dictionary mode\" when hitting the `Map::TooManyFastProperties` heuristic. So we can tune the heuristic if we know that the key is enumerated.\nhttps://source.chromium.org/chromium/chromium/src/+/81bb412bf974cf088803b52ff51ad3dac9edc98d:v8/src/objects/map-inl.h;l\u003d208\n\nFor b), it seems that the keyed load doesn\u0027t do any may inference if the ic state is Megamorphic. So maybe we need a new a ic state to record the receiver\u0027s map for getting property with \"same receiver map and deferent keys\"?",
+      "parentUuid": "97a8af56_b45b99df",
+      "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
