@@ -16,6 +16,24 @@
       "message": "Are you seeing a benefit from this on pinpoint or local runs? I had a glance over the last few pinpoint jobs and they didn\u0027t seem to move anything.",
       "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2024182c_6aefb477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-02-01T09:09:09Z",
+      "side": 1,
+      "message": "The current CL does not finish the implementation of this optimization. I was planned to enable these bytecodes in Maglev and Turbofan for both get enumerated keyed property and set enumerated keyed property.\n\nMy local test in a few months ago shows a ~0.5% gain to Speedometer2, but the benefit can be affected given that we tier up to optimized code earlier since then https://chromium-review.googlesource.com/c/v8/v8/+/4805332\n\nHowever, I think we can do more optimizations if we have these bytecode. For example:\n\n```\nconst config \u003d {a0: 0, a1: 0, ... an: 0}\nconst props \u003d {};\nfor (var propName in config) {\n  props[propName] \u003d config[propName];\n}\n```\nOn setting property to variable `props`, we can set its in-object property count to be equal to `config`\u0027s. In this way we can share the map of `config` and avoid going to slow properties. This has to be done in Ignition because otherwise we might encounter ic misses.",
+      "parentUuid": "b54a9b29_52eca84c",
+      "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
