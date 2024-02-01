@@ -10,6 +10,7 @@
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/init/heap-symbols.h"
+#include "src/objects/js-disposable-stack.h"
 #include "src/objects/objects-definitions.h"
 #include "src/objects/objects.h"
 #include "src/objects/slots.h"
