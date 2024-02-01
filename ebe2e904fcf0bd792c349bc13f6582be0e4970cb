@@ -34,6 +34,24 @@
       "parentUuid": "b54a9b29_52eca84c",
       "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b05efa_8b61c691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-01T09:54:04Z",
+      "side": 1,
+      "message": "Will we get much benefit from adding special support in the optimizing compilers? They already pattern match the use of the enum indices, so I\u0027d expect them to not get much out of the feedback.\n\nThe pinpoint jobs you ran already disable the optimizing compilers anyway, so they should be a \"best case\" for this optimisation (and unaffected by tiering changes).",
+      "parentUuid": "2024182c_6aefb477",
+      "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
