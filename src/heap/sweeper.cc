@@ -384,29 +384,23 @@ void Sweeper::LocalSweeper::ParallelSweepPage(Page* page,
   // The Scavenger may add already swept pages back.
   if (page->SweepingDone()) return;
 
-  base::Optional<CodePageHeaderModificationScope> code_page_scope;
-  if (page->owner_identity() == CODE_SPACE)
-    code_page_scope.emplace("SweepPage needs to write page flags.");
-
-  {
-    base::MutexGuard guard(page->mutex());
-    DCHECK(!page->SweepingDone());
-    DCHECK_EQ(Page::ConcurrentSweepingState::kPending,
-              page->concurrent_sweeping_state());
-    page->set_concurrent_sweeping_state(
-        Page::ConcurrentSweepingState::kInProgress);
-    const FreeSpaceTreatmentMode free_space_treatment_mode =
-        heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
-                                 : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
-    sweeper_->RawSweep(
-        page, free_space_treatment_mode, sweeping_mode,
-        identity == NEW_SPACE
-            ? sweeper_->minor_sweeping_state_.should_reduce_memory()
-            : sweeper_->major_sweeping_state_.should_reduce_memory(),
-        false /* is_promoted_page */);
-    sweeper_->AddSweptPage(page, identity);
-    DCHECK(page->SweepingDone());
-  }
+  base::MutexGuard guard(page->mutex());
+  DCHECK(!page->SweepingDone());
+  DCHECK_EQ(Page::ConcurrentSweepingState::kPending,
+            page->concurrent_sweeping_state());
+  page->set_concurrent_sweeping_state(
+      Page::ConcurrentSweepingState::kInProgress);
+  const FreeSpaceTreatmentMode free_space_treatment_mode =
+      heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
+                               : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
+  sweeper_->RawSweep(
+      page, free_space_treatment_mode, sweeping_mode,
+      identity == NEW_SPACE
+          ? sweeper_->minor_sweeping_state_.should_reduce_memory()
+          : sweeper_->major_sweeping_state_.should_reduce_memory(),
+      false /* is_promoted_page */);
+  sweeper_->AddSweptPage(page, identity);
+  DCHECK(page->SweepingDone());
 }
 
 void Sweeper::LocalSweeper::ParallelIterateAndSweepPromotedPages() {
@@ -536,10 +530,10 @@ class PromotedPageRecordMigratedSlotVisitor final
 #endif  // THREAD_SANITIZER
     if (value_chunk_header->InYoungGeneration()) {
       RememberedSet<OLD_TO_NEW_BACKGROUND>::Insert<AccessMode::ATOMIC>(
-          host_chunk_, slot);
+          host_chunk_, value_chunk_header->Offset(slot));
     } else if (value_chunk_header->InWritableSharedSpace()) {
-      RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(host_chunk_,
-                                                               slot);
+      RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
+          host_chunk_, value_chunk_header->Offset(slot));
     }
   }
 

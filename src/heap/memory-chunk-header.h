@@ -7,6 +7,7 @@
 
 #include "src/base/build_config.h"
 #include "src/flags/flags.h"
+#include "src/heap/memory-chunk-layout.h"
 
 namespace v8 {
 namespace internal {
@@ -15,12 +16,17 @@ enum class MarkingMode { kNoMarking, kMinorMarking, kMajorMarking };
 
 class Heap;
 class BasicMemoryChunk;
+class MemoryChunk;
+class LargePage;
+class ReadOnlyPage;
 template <typename T>
 class Tagged;
 
 class V8_EXPORT_PRIVATE MemoryChunkHeader final {
  public:
-  MemoryChunkHeader() = default;
+  explicit MemoryChunkHeader(ReadOnlyPage* chunk);
+  explicit MemoryChunkHeader(MemoryChunk* chunk, Executability executable);
+  explicit MemoryChunkHeader(LargePage* chunk, Executability executable);
 
   // All possible flags that can be set on a page. While the value of flags
   // doesn't matter in principle, keep flags used in the write barrier together
@@ -142,13 +148,13 @@ class V8_EXPORT_PRIVATE MemoryChunkHeader final {
   V8_INLINE BasicMemoryChunk* MemoryChunk() {
     // If this changes, we also need to update
     // CodeStubAssembler::PageFromPageHeader
-    return reinterpret_cast<BasicMemoryChunk*>(this);
+    return chunk_;
   }
 
   V8_INLINE const BasicMemoryChunk* MemoryChunk() const {
     // If this changes, we also need to update
     // CodeStubAssembler::PageFromPageHeader
-    return reinterpret_cast<const BasicMemoryChunk*>(this);
+    return chunk_;
   }
 
   V8_INLINE bool IsFlagSet(Flag flag) const {
@@ -194,7 +200,13 @@ class V8_EXPORT_PRIVATE MemoryChunkHeader final {
                                  bool in_shared_space);
   void SetYoungGenerationPageFlags(MarkingMode marking_mode);
 
-  Heap* GetHeap();
+  Heap* GetHeap() {
+    Address memory_chunk = reinterpret_cast<Address>(MemoryChunk());
+    Address heap_address = memory_chunk + MemoryChunkLayout::kHeapOffset;
+    Heap* heap = *reinterpret_cast<Heap**>(heap_address);
+    // DCHECK_NOT_NULL(heap);
+    return heap;
+  }
 
 #ifdef THREAD_SANITIZER
   bool InReadOnlySpace() const;
@@ -256,14 +268,20 @@ class V8_EXPORT_PRIVATE MemoryChunkHeader final {
     return kAlignmentMask;
   }
 
+  // Doesn't work for large pages.
   static constexpr uint32_t AddressToOffset(Address address) {
     return static_cast<uint32_t>(address) & kAlignmentMask;
   }
+
+  // Works for large pages too.
+  size_t Offset(Address object) { return object - address(); }
 
  private:
   // Flags that are only mutable from the main thread when no concurrent
   // component (e.g. marker, sweeper, compilation, allocation) is running.
   MainThreadFlags main_thread_flags_{NO_FLAGS};
+
+  BasicMemoryChunk* chunk_;
 
   static constexpr intptr_t kAlignment =
       (static_cast<uintptr_t>(1) << kPageSizeBits);

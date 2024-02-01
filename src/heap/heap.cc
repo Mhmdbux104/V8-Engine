@@ -2676,8 +2676,6 @@ void Heap::MarkCompact() {
   SetGCState(MARK_COMPACT);
 
   PROFILE(isolate_, CodeMovingGCEvent());
-  CodePageHeaderModificationScope code_modification(
-      "MarkCompact needs to access the marking bitmap in the page header");
 
   UpdateOldGenerationAllocationCounter();
   uint64_t size_of_objects_before_gc = SizeOfObjects();
@@ -5890,7 +5888,12 @@ void Heap::NotifyOldGenerationExpansion(LocalHeap* local_heap,
   // Pages created during bootstrapping may contain immortal immovable objects.
   if (!deserialization_complete()) {
     DCHECK_NE(NEW_SPACE, chunk->owner()->identity());
-    chunk->GetHeader()->MarkNeverEvacuate();
+    if (IsAnyCodeSpace(space)) {
+      RwxMemoryWriteScope write_scope("TODO");
+      chunk->GetHeader()->MarkNeverEvacuate();
+    } else {
+      chunk->GetHeader()->MarkNeverEvacuate();
+    }
   }
   if (IsAnyCodeSpace(space)) {
     isolate()->AddCodeMemoryChunk(chunk);
@@ -6088,14 +6091,9 @@ void Heap::TearDown() {
 
   pretenuring_handler_.reset();
 
-  {
-    CodePageHeaderModificationScope rwx_write_scope(
-        "Deletion of CODE_SPACE and CODE_LO_SPACE requires write access to "
-        "Code page headers");
     for (int i = FIRST_MUTABLE_SPACE; i <= LAST_MUTABLE_SPACE; i++) {
       space_[i].reset();
     }
-  }
 
   isolate()->read_only_heap()->OnHeapTearDown(this);
   read_only_space_ = nullptr;
@@ -6334,7 +6332,8 @@ int Heap::InsertIntoRememberedSetFromCode(MemoryChunk* chunk, Address slot) {
   // This is called during runtime by a builtin, therefore it is run in the main
   // thread.
   DCHECK_NULL(LocalHeap::Current());
-  RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(chunk, slot);
+  RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
+      chunk, chunk->Offset(slot));
   return 0;
 }
 
@@ -7090,19 +7089,23 @@ void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
 
 void Heap::GenerationalBarrierSlow(Tagged<HeapObject> object, Address slot,
                                    Tagged<HeapObject> value) {
-  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(object);
+  MemoryChunk* chunk = MemoryChunk::cast(header->MemoryChunk());
   if (LocalHeap::Current() == nullptr) {
-    RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(chunk, slot);
+    RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
+        chunk, header->Offset(slot));
   } else {
-    RememberedSet<OLD_TO_NEW_BACKGROUND>::Insert<AccessMode::ATOMIC>(chunk,
-                                                                     slot);
+    RememberedSet<OLD_TO_NEW_BACKGROUND>::Insert<AccessMode::ATOMIC>(
+        chunk, header->Offset(slot));
   }
 }
 
 void Heap::SharedHeapBarrierSlow(Tagged<HeapObject> object, Address slot) {
-  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-  DCHECK(!chunk->GetHeader()->InWritableSharedSpace());
-  RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk, slot);
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(object);
+  MemoryChunk* chunk = MemoryChunk::cast(header->MemoryChunk());
+  DCHECK(!header->InWritableSharedSpace());
+  RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
+      chunk, header->Offset(slot));
 }
 
 void Heap::RecordEphemeronKeyWrite(Tagged<EphemeronHashTable> table,
@@ -7379,12 +7382,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
                                    GCTracer::Scope::MC_COMPLETE_SWEEPING),
                                TRACE_EVENT_FLAG_FLOW_IN);
       old_space()->RefillFreeList();
-      {
-        CodePageHeaderModificationScope rwx_write_scope(
-            "Updating per-page stats stored in page headers requires write "
-            "access to Code page headers");
-        code_space()->RefillFreeList();
-      }
+      code_space()->RefillFreeList();
       if (shared_space()) {
         shared_space()->RefillFreeList();
       }

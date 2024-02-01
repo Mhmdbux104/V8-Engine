@@ -114,6 +114,8 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
         "Only FullHeapObjectSlot and HeapObjectSlot are expected here");
     scavenger_->PageMemoryFence(MaybeObject::FromObject(target));
 
+    MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(host);
+
     if (Heap::InFromPage(target)) {
       SlotCallbackResult result = scavenger_->ScavengeObject(slot, target);
       bool success = (*slot).GetHeapObject(&target);
@@ -122,36 +124,36 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
 
       if (result == KEEP_SLOT) {
         SLOW_DCHECK(IsHeapObject(target));
-        MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
+        MemoryChunk* chunk = MemoryChunk::cast(header->MemoryChunk());
 
         // Sweeper is stopped during scavenge, so we can directly
         // insert into its remembered set here.
-        RememberedSet<OLD_TO_NEW>::Insert<AccessMode::ATOMIC>(chunk,
-                                                              slot.address());
+        RememberedSet<OLD_TO_NEW>::Insert<AccessMode::ATOMIC>(
+            chunk, header->Offset(slot.address()));
       }
       DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(target));
     } else if (record_slots_ &&
                MarkCompactCollector::IsOnEvacuationCandidate(target)) {
+      MemoryChunk* chunk = MemoryChunk::cast(header->MemoryChunk());
       // We should never try to record off-heap slots.
       DCHECK((std::is_same<THeapObjectSlot, HeapObjectSlot>::value));
       // InstructionStream slots never appear in new space because
       // Code objects, the only object that can contain code pointers, are
       // always allocated in the old space.
       DCHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL,
-                     !MemoryChunkHeader::FromHeapObject(target)->IsFlagSet(
-                         MemoryChunkHeader::IS_EXECUTABLE));
+                     !header->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE));
 
       // We cannot call MarkCompactCollector::RecordSlot because that checks
       // that the host page is not in young generation, which does not hold
       // for pending large pages.
       RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
-          MemoryChunk::FromHeapObject(host), slot.address());
+          chunk, header->Offset(slot.address()));
     }
 
-    if (InWritableSharedSpace(target)) {
-      MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
-      RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk,
-                                                               slot.address());
+    if (header->InWritableSharedSpace()) {
+      MemoryChunk* chunk = MemoryChunk::cast(header->MemoryChunk());
+      RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
+          chunk, header->Offset(slot.address()));
     }
   }
 
@@ -457,7 +459,7 @@ void ScavengerCollector::CollectGarbage() {
     // going to be unmapped.
     for (Page* p :
          PageRange(semi_space_new_space->from_space().first_page(), nullptr)) {
-      heap_->concurrent_marking()->ClearMemoryChunkData(p);
+      heap_->concurrent_marking()->ClearMemoryChunkData(p->GetHeader());
     }
   }
 
@@ -569,8 +571,10 @@ void ScavengerCollector::HandleSurvivingNewLargeObjects() {
 
     if (is_compacting && marking_state->IsMarked(object) &&
         MarkCompactCollector::IsOnEvacuationCandidate(map)) {
+      MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(object);
       RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
-          MemoryChunk::FromHeapObject(object), object->map_slot().address());
+          MemoryChunk::cast(header->MemoryChunk()),
+          header->Offset(object->map_slot().address()));
     }
     LargePage* page = LargePage::FromHeapObject(object);
     heap_->lo_space()->PromoteNewLargeObject(page);
@@ -683,22 +687,24 @@ void Scavenger::RememberPromotedEphemeron(Tagged<EphemeronHashTable> table,
 void Scavenger::ScavengePage(MemoryChunk* page) {
   const bool record_old_to_shared_slots = heap_->isolate()->has_shared_space();
 
+  MemoryChunkHeader* header = page->GetHeader();
+
   if (page->slot_set<OLD_TO_NEW, AccessMode::ATOMIC>() != nullptr) {
     RememberedSet<OLD_TO_NEW>::IterateAndTrackEmptyBuckets(
         page,
-        [this, page, record_old_to_shared_slots](MaybeObjectSlot slot) {
+        [this, page, header, record_old_to_shared_slots](MaybeObjectSlot slot) {
           SlotCallbackResult result = CheckAndScavengeObject(heap_, slot);
           // A new space string might have been promoted into the shared heap
           // during GC.
           if (result == REMOVE_SLOT && record_old_to_shared_slots) {
-            CheckOldToNewSlotForSharedUntyped(page, slot);
+            CheckOldToNewSlotForSharedUntyped(header, page, slot);
           }
           return result;
         },
         &empty_chunks_local_);
   }
 
-  if (page->GetHeader()->executable()) {
+  if (header->executable()) {
     std::vector<std::tuple<Tagged<HeapObject>, SlotType, Address>> slot_updates;
 
     // The code running write access to executable memory poses CFI attack
@@ -747,12 +753,12 @@ void Scavenger::ScavengePage(MemoryChunk* page) {
   if (page->slot_set<OLD_TO_NEW_BACKGROUND, AccessMode::ATOMIC>() != nullptr) {
     RememberedSet<OLD_TO_NEW_BACKGROUND>::IterateAndTrackEmptyBuckets(
         page,
-        [this, page, record_old_to_shared_slots](MaybeObjectSlot slot) {
+        [this, page, header, record_old_to_shared_slots](MaybeObjectSlot slot) {
           SlotCallbackResult result = CheckAndScavengeObject(heap_, slot);
           // A new space string might have been promoted into the shared heap
           // during GC.
           if (result == REMOVE_SLOT && record_old_to_shared_slots) {
-            CheckOldToNewSlotForSharedUntyped(page, slot);
+            CheckOldToNewSlotForSharedUntyped(header, page, slot);
           }
           return result;
         },
@@ -883,15 +889,15 @@ void Scavenger::AddEphemeronHashTable(Tagged<EphemeronHashTable> table) {
 }
 
 template <typename TSlot>
-void Scavenger::CheckOldToNewSlotForSharedUntyped(MemoryChunk* chunk,
+void Scavenger::CheckOldToNewSlotForSharedUntyped(MemoryChunkHeader* header,
+                                                  MemoryChunk* chunk,
                                                   TSlot slot) {
   MaybeObject object = *slot;
   Tagged<HeapObject> heap_object;
 
-  if (object.GetHeapObject(&heap_object) &&
-      InWritableSharedSpace(heap_object)) {
-    RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk,
-                                                             slot.address());
+  if (object.GetHeapObject(&heap_object) && header->InWritableSharedSpace()) {
+    RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
+        chunk, header->Offset(slot.address()));
   }
 }
 

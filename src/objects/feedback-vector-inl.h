@@ -458,19 +458,17 @@ void NexusConfig::SetFeedback(Tagged<FeedbackVector> vector, FeedbackSlot slot,
   vector->SynchronizedSet(slot, feedback, mode);
 }
 
-MaybeObject FeedbackNexus::UninitializedSentinel() const {
+MaybeObject FeedbackNexus::UninitializedSentinel(Isolate* isolate) const {
   return MaybeObject::FromObject(
-      *FeedbackVector::UninitializedSentinel(GetIsolate()));
+      *FeedbackVector::UninitializedSentinel(isolate));
 }
 
-MaybeObject FeedbackNexus::MegamorphicSentinel() const {
-  return MaybeObject::FromObject(
-      *FeedbackVector::MegamorphicSentinel(GetIsolate()));
+MaybeObject FeedbackNexus::MegamorphicSentinel(Isolate* isolate) const {
+  return MaybeObject::FromObject(*FeedbackVector::MegamorphicSentinel(isolate));
 }
 
-MaybeObject FeedbackNexus::MegaDOMSentinel() const {
-  return MaybeObject::FromObject(
-      *FeedbackVector::MegaDOMSentinel(GetIsolate()));
+MaybeObject FeedbackNexus::MegaDOMSentinel(Isolate* isolate) const {
+  return MaybeObject::FromObject(*FeedbackVector::MegaDOMSentinel(isolate));
 }
 
 MaybeObject FeedbackNexus::FromHandle(MaybeObjectHandle slot) const {
@@ -542,7 +540,6 @@ void FeedbackNexus::SetFeedback(FeedbackType feedback, WriteBarrierMode mode,
   config()->SetFeedbackPair(vector(), slot(), fmo, mode, fmo_extra, mode_extra);
 }
 
-Isolate* FeedbackNexus::GetIsolate() const { return vector()->GetIsolate(); }
 }  // namespace internal
 }  // namespace v8
 
