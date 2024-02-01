@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00afe976_df7059f1",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-01T08:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3831186_deb21dce",
+      "range": {
+        "startLine": 1383,
+        "startChar": 4,
+        "endLine": 1383,
+        "endChar": 10
+      },
+      "revId": "a96bd221b6e022086d8c3cee60acb11401f6741e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "675910e4_4c1f547c",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-25T07:46:13Z",
       "side": 1,
       "message": "nit: I\u0027m slightly concerned that putting tagged values into `IsIntegral` might lead to problems or confusion...",
+      "range": {
+        "startLine": 2340,
+        "startChar": 7,
+        "endLine": 2340,
+        "endChar": 17
+      },
+      "revId": "a96bd221b6e022086d8c3cee60acb11401f6741e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb9bdec_c8c43374",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-01T08:29:44Z",
+      "side": 1,
+      "message": "You\u0027re right. I reviewed the uses of IsIntegral and indeed it makes more sense if Smi is not considered as Integral.",
+      "parentUuid": "675910e4_4c1f547c",
       "range": {
         "startLine": 2340,
         "startChar": 7,

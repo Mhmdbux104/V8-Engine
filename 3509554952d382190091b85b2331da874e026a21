@@ -22,6 +22,30 @@
       },
       "revId": "3509554952d382190091b85b2331da874e026a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488ed78f_4cbc9adf",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-01T08:29:44Z",
+      "side": 0,
+      "message": "They weren\u0027t used, and it\u0027s a bit unclear what it means for a Smi to be one (since a Smi should never be \"one\" but \"two\" instead that means \"one\"...).",
+      "parentUuid": "df8f9571_3e97a5e1",
+      "range": {
+        "startLine": 2321,
+        "startChar": 0,
+        "endLine": 2359,
+        "endChar": 3
+      },
+      "revId": "3509554952d382190091b85b2331da874e026a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
