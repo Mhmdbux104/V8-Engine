@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47bcf68_7916fed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-01T12:06:56Z",
+      "side": 1,
+      "message": "lgtm modulo TF changes (not sure what\u0027s the better way of passing the tag around)",
+      "revId": "e9f6fe283d81217e10859c29111f2ab25c7b331e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
