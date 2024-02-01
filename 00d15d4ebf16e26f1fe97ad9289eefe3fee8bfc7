@@ -16,6 +16,23 @@
       "message": "ptal, just a tiny one.",
       "revId": "00d15d4ebf16e26f1fe97ad9289eefe3fee8bfc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fad7ff_d2708664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-01T11:48:12Z",
+      "side": 1,
+      "message": "LGTM. If possible, please add a repro ;)",
+      "revId": "00d15d4ebf16e26f1fe97ad9289eefe3fee8bfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
