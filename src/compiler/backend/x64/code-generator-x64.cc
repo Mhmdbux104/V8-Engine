@@ -7123,6 +7123,19 @@ void CodeGenerator::AssembleConstructFrame() {
     required_slots -= frame()->GetReturnSlotCount();
     if (required_slots > 0) {
       __ AllocateStackSpace(required_slots * kSystemPointerSize);
+#if 0
+      ReferenceMap* reference_map = zone()->New<ReferenceMap>(zone());
+      for(int i = 0; i < required_slots; ++i) {
+        std::cout << "required_slots[" << i << "]: "
+          << (frame()->IsTaggedSlot(i) ? "tagged" : "not tagged") << std::endl;
+        if(frame()->IsTaggedSlot(i)) {
+          reference_map->RecordReference(AllocatedOperand{LocationOperand::STACK_SLOT, MachineRepresentation::kTagged, i});
+        }
+      }
+      if(!reference_map->reference_operands().empty()) {
+        RecordSafepoint(reference_map);
+      }
+#endif
     }
   }
 

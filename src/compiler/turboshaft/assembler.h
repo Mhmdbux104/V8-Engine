@@ -2282,8 +2282,8 @@ class TurboshaftAssemblerOpInterface
         FrameConstantOp::Kind::kParentFramePointer);
   }
 
-  V<WordPtr> StackSlot(int size, int alignment) {
-    return ReduceIfReachableStackSlot(size, alignment);
+  V<WordPtr> StackSlot(int size, int alignment, bool tagged = false) {
+    return ReduceIfReachableStackSlot(size, alignment, tagged);
   }
 
   OpIndex LoadRootRegister() { return ReduceIfReachableLoadRootRegister(); }

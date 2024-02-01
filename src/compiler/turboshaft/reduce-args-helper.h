@@ -200,7 +200,7 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const StackSlotOp& op) {
-    return callback_(op.size, op.alignment);
+    return callback_(op.size, op.alignment, op.tagged);
   }
 
   OpIndex operator()(const FrameConstantOp& op) { return callback_(op.kind); }

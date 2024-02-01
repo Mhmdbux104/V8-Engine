@@ -874,7 +874,7 @@ class GraphVisitor : public Next {
                                                op.kind);
   }
   OpIndex AssembleOutputGraphStackSlot(const StackSlotOp& op) {
-    return Asm().ReduceStackSlot(op.size, op.alignment);
+    return Asm().ReduceStackSlot(op.size, op.alignment, op.tagged);
   }
   OpIndex AssembleOutputGraphFrameConstant(const FrameConstantOp& op) {
     return Asm().ReduceFrameConstant(op.kind);

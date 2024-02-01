@@ -7,8 +7,10 @@
 
 #include "src/base/bits.h"
 #include "src/codegen/aligned-slot-allocator.h"
+#include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
 #include "src/utils/bit-vector.h"
+#include <set>
 
 namespace v8 {
 namespace internal {
@@ -135,6 +137,16 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
     slot_allocator_.AllocateUnaligned(count);
   }
 
+  int AllocateTaggedSlot() {
+    int slot = AllocateSpillSlot(kTaggedSize, kTaggedSize);
+    tagged_slots_.insert(slot);
+    return slot;
+  }
+
+  bool IsTaggedSlot(int slot) const {
+    return tagged_slots_.contains(slot);
+  }
+
   int AllocateSpillSlot(int width, int alignment = 0) {
     DCHECK_EQ(GetTotalFrameSlotCount(),
               fixed_slot_count_ + spill_slot_count_ + return_slot_count_);
@@ -190,6 +202,8 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   AlignedSlotAllocator slot_allocator_;
   BitVector* allocated_registers_;
   BitVector* allocated_double_registers_;
+public:
+  std::set<int> tagged_slots_;
 #if DEBUG
   bool spill_slots_finished_ = false;
   bool frame_aligned_ = false;
