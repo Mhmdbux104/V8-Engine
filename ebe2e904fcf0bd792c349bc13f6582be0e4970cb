@@ -70,6 +70,24 @@
       "parentUuid": "64b05efa_8b61c691",
       "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a8af56_b45b99df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-01T12:41:13Z",
+      "side": 1,
+      "message": "When you say \"slow mode\", I assume you mean \"out-of-object properties\" rather than \"dictionary mode\"? We\u0027d normally use it to mean the latter. Anyway, your example in a) of pre-sizing objects is orthogonal to this work.\n\nThe optimisation you\u0027re describing in b), I think, should still be detectable via normal map inference, it doesn\u0027t necessarily need this kind of feedback. Is this optimisation missing?",
+      "parentUuid": "f887abac_2ee06578",
+      "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
