@@ -3593,7 +3593,6 @@ void BytecodeGraphBuilder::VisitJumpIfUndefinedOrNullConstant() {
 }
 
 void BytecodeGraphBuilder::VisitJumpLoop() {
-  BuildIterationBodyStackCheck();
   BuildJump();
 }
 
