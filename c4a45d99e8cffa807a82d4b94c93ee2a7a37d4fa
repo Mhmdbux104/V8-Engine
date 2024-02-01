@@ -16,6 +16,24 @@
       "message": "Hi Darius,\n\nThis change as well as the one at line 139 is causing a verification failure when running the new test case `regress-crbug-1520774.js` specially on debug pointer compressed builds with the falg `--turboshaft-future`.\n\nI noticed the test is failing on ppc,s390 and the rest of the unofficial platforms:\n```\n# Fatal error in ../../src/compiler/backend/register-allocator-verifier.cc, line 535\n# Check failed: !current_assessments-\u003eIsStaleReferenceStackSlot(op, virtual_register).\n```\n\nWould you know of any files that we need to update?",
       "revId": "c4a45d99e8cffa807a82d4b94c93ee2a7a37d4fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e339aece_99527041",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-01T13:37:07Z",
+      "side": 1,
+      "message": "This CHECK failing in the register allocator verifier is likely a false positive. We\u0027ve been having issues with this CHECK for a while, but it\u0027s not easy to fix it to avoid such false positives.\n\nThe change line 139 is useful to avoid decompressing Smi loads, so I would prefer not to remove it.\n\nUnfortunately, I can\u0027t build a PPC simulator build locally (I get some Clang failures during the build), so I can\u0027t look at what\u0027s happening on PPC exactly, so I can\u0027t really advise on what to change to fix the CHECK failure... Skipping the test on ppc/s390 wouldn\u0027t be crazy IMO.",
+      "parentUuid": "4d02727a_c7650bb7",
+      "revId": "c4a45d99e8cffa807a82d4b94c93ee2a7a37d4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
