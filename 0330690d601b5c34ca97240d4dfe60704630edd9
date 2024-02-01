@@ -51,6 +51,24 @@
       "parentUuid": "f5e8cf46_fed2f8be",
       "revId": "0330690d601b5c34ca97240d4dfe60704630edd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d6d348_cc1e16e5",
+        "filename": "src/objects/tagged-field-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-01T12:28:58Z",
+      "side": 1,
+      "message": "Done, and I also renamed the `NoCompressionScheme` to `SmiCompressionScheme` now, because it actually provides compression methods, but can be only be used for Smis.",
+      "parentUuid": "58b74039_6e7c4f33",
+      "revId": "0330690d601b5c34ca97240d4dfe60704630edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
