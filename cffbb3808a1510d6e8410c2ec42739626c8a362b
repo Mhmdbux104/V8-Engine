@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e10e59b_604d234b",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-01T10:41:43Z",
+      "side": 1,
+      "message": "Right, let\u0027s remove this then. I\u0027ll just keep the `IsSmi || IsTrustedObject` check.",
+      "parentUuid": "2e607b71_8444b135",
+      "revId": "cffbb3808a1510d6e8410c2ec42739626c8a362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a65ea7e9_0a9af12a",
@@ -83,6 +101,24 @@
       "writtenOn": "2024-02-01T10:16:12Z",
       "side": 1,
       "message": "I guess we can remove/replace this note now :)",
+      "revId": "cffbb3808a1510d6e8410c2ec42739626c8a362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f375b66d_5fd405d7",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-01T10:41:43Z",
+      "side": 1,
+      "message": "Ha, I didn\u0027t even see this comment. Great that we seem to use the same naming conventions :)",
+      "parentUuid": "a65ea7e9_0a9af12a",
       "revId": "cffbb3808a1510d6e8410c2ec42739626c8a362b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
