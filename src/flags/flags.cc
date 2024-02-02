@@ -959,7 +959,6 @@ void FlagList::PrintValues() {
 }
 
 namespace {
-
 class ImplicationProcessor {
  public:
   // Returns {true} if any flag value was changed.
@@ -967,6 +966,7 @@ class ImplicationProcessor {
     bool changed = false;
 #define FLAG_MODE_DEFINE_IMPLICATIONS
 #include "src/flags/flag-definitions.h"  // NOLINT(build/include)
+
 #undef FLAG_MODE_DEFINE_IMPLICATIONS
     CheckForCycle();
     return changed;

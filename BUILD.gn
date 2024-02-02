@@ -7419,6 +7419,15 @@ if (is_component_build) {
   }
 }
 
+v8_executable("v8_flag_processor") {
+  configs = []
+  deps = []
+  sources = [
+    "src/flags/flag-definitions.h",
+    "src/flags/flag-processor.cc",
+  ]
+}
+
 v8_executable("d8") {
   sources = [
     "src/d8/async-hooks-wrapper.cc",
