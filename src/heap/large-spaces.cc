@@ -378,9 +378,9 @@ AllocationResult NewLargeObjectSpace::AllocateRaw(LocalHeap* local_heap,
   capacity_ = std::max(capacity_, SizeOfObjects());
 
   Tagged<HeapObject> result = page->GetObject();
-  page->SetYoungGenerationPageFlags(
-      heap()->incremental_marking()->marking_mode());
   MemoryChunkHeader* header = page->GetHeader();
+  header->SetYoungGenerationPageFlags(
+      heap()->incremental_marking()->marking_mode());
   header->SetFlag(MemoryChunkHeader::TO_PAGE);
   UpdatePendingObject(result);
   if (v8_flags.minor_ms) {
