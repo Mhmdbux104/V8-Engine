@@ -279,4 +279,18 @@ INSTANTIATE_TEST_SUITE_P(ExperimentalFlagImplication,
                          ExperimentalFlagImplicationTest,
                          GetFlagImplicationTestVariants(), FlagNameToTestName);
 
+TEST(FlagContradictionsTest, ResolvesContradictions) {
+  int argc = 4;
+  const char* argv[] = {"Test", "--fuzzing", "--stress-maglev", "--jitless"};
+  FlagList::SetFlagsFromCommandLine(&argc, const_cast<char**>(argv), false);
+  CHECK(v8_flags.fuzzing);
+  CHECK(v8_flags.jitless);
+  CHECK(v8_flags.stress_maglev);
+  FlagList::ResolveContradictionsWhenFuzzing();
+  FlagList::EnforceFlagImplications();
+  CHECK(v8_flags.fuzzing);
+  CHECK(!v8_flags.jitless);
+  CHECK(v8_flags.stress_maglev);
+}
+
 }  // namespace v8::internal
