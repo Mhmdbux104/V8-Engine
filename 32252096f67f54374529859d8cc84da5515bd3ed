@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fd0b9e_3e14ccef",
+        "filename": "test/mjsunit/wasm/module-memory.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-02T19:26:30Z",
+      "side": 0,
+      "message": "Note that 66536 !\u003d 65536. The new version generously includes `offset \u003d\u003d kMemSize`, in return for no longer wasting time on offset values up to `kMemSize + 1000`.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 54
+      },
+      "revId": "32252096f67f54374529859d8cc84da5515bd3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac40f06_7597362e",
+        "filename": "test/mjsunit/wasm/module-memory.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-02T19:26:30Z",
+      "side": 0,
+      "message": "Note how 65533 wasn\u0027t tested; surely we meant to include that in the tested \"partial OOB\" accesses? (65532 is still in-bounds, see above.)",
+      "range": {
+        "startLine": 158,
+        "startChar": 20,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "32252096f67f54374529859d8cc84da5515bd3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
