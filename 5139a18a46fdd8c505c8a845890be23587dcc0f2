@@ -1,0 +1,379 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5341c532_981625ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 49
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Summary seems inaccurate -- this CL does more than a rewrite. It also adds partial runtime support.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b42501_ac3fa521",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 49
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Please expand the long-form commit message as well to explain the rewrite strategy. Should call out parts of this CL that are known to be incomplete (e.g. exception support, DisposableStack).",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fb558c_1941d5d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Reading through this, I\u0027m now thinking it may be even cleaner and easier to understand to do the rewrite at bytecode generation time (inside `bytecode-generator.cc`) instead of at parsing time. This lets us side-step a bunch of complications we\u0027ve had, like having to make temporaries and having to rewrite the initializer to a runtime call that takes the initializer value and returns it.\n\nThe high-level idea is:\n\n- Keep tracking if a `Block` AST node contains `using` declarations.\n- No need to rewrite any other AST nodes.\n- The try-finally \"rewrite\" will be done in `BytecodeGenerator::VisitBlock`.\n- The `using` declaration initializer \"rewrite\" will be done in `BytecodeGenerator::BuildVariableAssignment`.\n\nSo, the basic structure of the rewrite will be the same, but instead of generating AST nodes in order to have the bytecode generator generate the right bytecode, we generate the right bytecode directly.\n\nI\u0027ll fill you in more offline.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de98e26_6494b2f7",
+        "filename": "src/ast/ast-value-factory.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Nit: `.dispose_methods` isn\u0027t quite an accurate name since it contains the objects themselves as well. `.disposables_stack` sounds better to me and matches the named you picked in the parser itself.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbeec947_6a8ee4a9",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Nit: a new temporary variable (not array), since we\u0027re not creating the array during parsing, just a name for it.",
+      "range": {
+        "startLine": 257,
+        "startChar": 29,
+        "endLine": 257,
+        "endChar": 34
+      },
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce165842_ebeaed31",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Please move `disposables_stack_` down to the other private fields.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d5e2c6_a6a0831f",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Nit: `disposables_stack` (plural)",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9e1c0c_573762e7",
+        "filename": "src/common/globals.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Please put this inside `JSDisposableStack`.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82177340_ed2f9c3a",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Please verify additional properties:\n\n- the index (length) is always divisible by 2\n- the stack\u0027s capacity is \u003e\u003d the actual length",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3936437_d1864e8b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 3089,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Please use the `Handle\u003c\u003e` version, `native_context()`.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba82fbc_4c408206",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 5732,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Please rename this `disposable_stack_prototype`. Judging by the code below this is the prototype and the constructor is not part of this CL.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1144a9c2_045a3db2",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 5737,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Is there a reason to install `[Symbol.dispose]` with `kReturnReceiver` in this CL?",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5dbd5b7_bd316b49",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "See other comment about `.disposables_stack`.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc507d35_f10bf342",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "You can do `Handle\u003cFixedArray\u003e stack(disposable_stack-\u003estack(), isolate)` instead of this having a live `Tagged` on the stack, which is easy to misuse when there\u0027s a GC.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e9d080_9a6842ee",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 49
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "`index` is actually `length`, right? (The length of `stack` itself is the capacity.)",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7385697d_c04c81d6",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 49
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "We can combine `index` and `state` into one `Smi` field: 1 bit for the state, and the rest for the length. You can see some examples for packing things into a `SmiTagged` in `js-temporal-objects.tq`.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdca9a4d_f335b9ec",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 6104,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "Please use the enum value to set the state, casting if necessary, so it\u0027s clearer what state is being set.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b930df58_254fc3a2",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2204,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "About the name: this is just a rewrite, not a parse, right?",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1816bba_5cc5fccb",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "This should be called `AddDisposableResource` or `AddDisposableValue`.",
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a57b63_543b611c",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "This is better named as `resource` or `value` (the initializer has already been evaluated at this point).",
+      "range": {
+        "startLine": 246,
+        "startChar": 17,
+        "endLine": 246,
+        "endChar": 28
+      },
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db615642_2f299c20",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-02T01:08:24Z",
+      "side": 1,
+      "message": "This should probably be called `DisposeDisposableStack`.",
+      "range": {
+        "startLine": 258,
+        "startChar": 17,
+        "endLine": 258,
+        "endChar": 42
+      },
+      "revId": "5139a18a46fdd8c505c8a845890be23587dcc0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
