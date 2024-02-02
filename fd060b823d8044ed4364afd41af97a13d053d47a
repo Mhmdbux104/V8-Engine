@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "736aeb09_4d078f87",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-02T14:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31d9d08_87ca02bd",
+      "range": {
+        "startLine": 311,
+        "startChar": 7,
+        "endLine": 311,
+        "endChar": 24
+      },
+      "revId": "fd060b823d8044ed4364afd41af97a13d053d47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e9209a5_b30b855c",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-02-02T13:13:37Z",
       "side": 1,
       "message": "Nit: Now that you added it to `Block`, maybe re-use it in `LoopFinder` instead of the redefinition there?",
+      "range": {
+        "startLine": 422,
+        "startChar": 6,
+        "endLine": 422,
+        "endChar": 23
+      },
+      "revId": "fd060b823d8044ed4364afd41af97a13d053d47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277be7f4_b87239f8",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-02T14:40:30Z",
+      "side": 1,
+      "message": "Oh wow, I completely forgot that I already wrote this for LoopFinder. I\u0027m amazed that I reused the exact same name here. And I\u0027m even more amazed that you remembered that this was already in LoopFinder! :D",
+      "parentUuid": "3e9209a5_b30b855c",
       "range": {
         "startLine": 422,
         "startChar": 6,
