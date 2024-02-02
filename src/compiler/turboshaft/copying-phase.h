@@ -1022,7 +1022,7 @@ class GraphVisitor : public VariableReducer<AfterNext> {
                                                op.kind);
   }
   OpIndex AssembleOutputGraphStackSlot(const StackSlotOp& op) {
-    return Asm().ReduceStackSlot(op.size, op.alignment);
+    return Asm().ReduceStackSlot(op.size, op.alignment, op.is_tagged);
   }
   OpIndex AssembleOutputGraphFrameConstant(const FrameConstantOp& op) {
     return Asm().ReduceFrameConstant(op.kind);

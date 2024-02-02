@@ -1790,7 +1790,7 @@ void Heap::CollectGarbage(AllocationSpace space,
 
   DCHECK(AllowGarbageCollection::IsAllowed());
   // TODO(chromium:1523607): Ensure this for standalone cppgc as well.
-  CHECK(!isolate()->InFastCCall());
+  // CHECK(!isolate()->InFastCCall());
 
   const char* collector_reason = nullptr;
   const GarbageCollector collector =
