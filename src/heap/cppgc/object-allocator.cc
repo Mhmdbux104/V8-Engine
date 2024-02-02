@@ -111,7 +111,11 @@ ObjectAllocator::ObjectAllocator(RawHeap& heap, PageBackend& page_backend,
       stats_collector_(stats_collector),
       prefinalizer_handler_(prefinalizer_handler),
       oom_handler_(oom_handler),
-      garbage_collector_(garbage_collector) {}
+      garbage_collector_(garbage_collector) {
+#ifdef V8_ENABLE_ALLOCATION_TIMEOUT
+  allocation_timeout_ = garbage_collector_.UpdateAllocationTimeout();
+#endif  // V8_ENABLE_ALLOCATION_TIMEOUT
+}
 
 void ObjectAllocator::OutOfLineAllocateGCSafePoint(NormalPageSpace& space,
                                                    size_t size,
@@ -307,6 +311,16 @@ void ObjectAllocator::MarkAllPagesAsYoung() {
 bool ObjectAllocator::in_disallow_gc_scope() const {
   return raw_heap_.heap()->in_disallow_gc_scope();
 }
+
+#ifdef V8_ENABLE_ALLOCATION_TIMEOUT
+void ObjectAllocator::TriggerGCOnAllocationTimeoutIfNeeded() {
+  if (allocation_timeout_ > 0 && --allocation_timeout_ == 0) {
+    garbage_collector_.CollectGarbage(GCConfig::ConservativeAtomicConfig());
+    allocation_timeout_ = garbage_collector_.UpdateAllocationTimeout();
+    DCHECK_GT(allocation_timeout_, 0);
+  }
+}
+#endif  // V8_ENABLE_ALLOCATION_TIMEOUT
 
 }  // namespace internal
 }  // namespace cppgc

@@ -39,6 +39,7 @@ class FakeGarbageCollector : public GarbageCollector {
   const EmbedderStackState* override_stack_state() const override {
     return nullptr;
   }
+  int UpdateAllocationTimeout() override { return 0; }
 
  private:
   StatsCollector* stats_collector_;
@@ -53,6 +54,7 @@ class MockGarbageCollector : public GarbageCollector {
   MOCK_METHOD(size_t, epoch, (), (const, override));
   MOCK_METHOD(const EmbedderStackState*, override_stack_state, (),
               (const, override));
+  MOCK_METHOD(int, UpdateAllocationTimeout, (), (override));
 };
 
 void FakeAllocate(StatsCollector* stats_collector, size_t bytes) {

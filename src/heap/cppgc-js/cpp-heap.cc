@@ -1204,6 +1204,25 @@ void CppHeap::StartIncrementalGarbageCollection(cppgc::internal::GCConfig) {
 
 size_t CppHeap::epoch() const { UNIMPLEMENTED(); }
 
+#ifdef V8_ENABLE_ALLOCATION_TIMEOUT
+int CppHeap::UpdateAllocationTimeout() {
+  if (!v8_flags.cppgc_random_gc_interval) {
+    return 0;
+  }
+  if (!allocation_timeout_rng_) {
+    allocation_timeout_rng_.emplace(v8_flags.fuzzer_random_seed);
+  }
+  const int new_timeout =
+      allocation_timeout_rng_->NextInt(v8_flags.cppgc_random_gc_interval + 1);
+  // Reset the allocation timeout, but make sure to allow at least a few
+  // allocations after a collection. The reason for this is that we have a lot
+  // of allocation sequences and we assume that a garbage collection will
+  // allow the subsequent allocation attempts to go through.
+  static constexpr int kFewAllocationsHeadroom = 6;
+  return std::max(kFewAllocationsHeadroom, new_timeout);
+}
+#endif  // V8_ENABLE_ALLOCATION_TIMEOUT
+
 void CppHeap::ResetCrossHeapRememberedSet() {
   if (!generational_gc_supported()) {
     DCHECK(cross_heap_remembered_set_.IsEmpty());
