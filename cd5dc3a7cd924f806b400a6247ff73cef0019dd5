@@ -39,6 +39,30 @@
       },
       "revId": "cd5dc3a7cd924f806b400a6247ff73cef0019dd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a189cf76_a3f6137a",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-02T19:23:28Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "82742d86_402f53f1",
+      "range": {
+        "startLine": 1070,
+        "startChar": 35,
+        "endLine": 1070,
+        "endChar": 47
+      },
+      "revId": "cd5dc3a7cd924f806b400a6247ff73cef0019dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
