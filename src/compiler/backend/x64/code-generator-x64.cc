@@ -1546,20 +1546,22 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         set_isolate_data_slots = SetIsolateDataSlots::kNo;
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
+      int call_pc_offset;
       if (HasImmediateInput(instr, 0)) {
         ExternalReference ref = i.InputExternalReference(0);
-        __ CallCFunction(ref, num_gp_parameters + num_fp_parameters,
-                         set_isolate_data_slots);
+        call_pc_offset = __ CallCFunction(
+            ref, num_gp_parameters + num_fp_parameters, set_isolate_data_slots);
       } else {
         Register func = i.InputRegister(0);
-        __ CallCFunction(func, num_gp_parameters + num_fp_parameters,
-                         set_isolate_data_slots);
+        call_pc_offset =
+            __ CallCFunction(func, num_gp_parameters + num_fp_parameters,
+                             set_isolate_data_slots);
       }
       __ bind(&return_location);
 #if V8_ENABLE_WEBASSEMBLY
-      if (linkage()->GetIncomingDescriptor()->IsWasmCapiFunction()) {
-        RecordSafepoint(instr->reference_map());
-      }
+      // if (linkage()->GetIncomingDescriptor()->IsWasmCapiFunction()) {
+      RecordSafepoint(instr->reference_map(), call_pc_offset);
+      // }
 #endif  // V8_ENABLE_WEBASSEMBLY
       frame_access_state()->SetFrameAccessToDefault();
       // Ideally, we should decrement SP delta to match the change of stack
