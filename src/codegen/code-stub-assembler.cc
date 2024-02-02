@@ -3599,7 +3599,7 @@ void CodeStubAssembler::StoreSharedObjectField(TNode<HeapObject> object,
       this,
       WordNotEqual(
           WordAnd(LoadBasicMemoryChunkFlags(object),
-                  IntPtrConstant(BasicMemoryChunk::IN_WRITABLE_SHARED_SPACE)),
+                  IntPtrConstant(MemoryChunkHeader::IN_WRITABLE_SHARED_SPACE)),
           IntPtrConstant(0)));
   int const_offset;
   if (TryToInt32Constant(offset, &const_offset)) {
@@ -5032,10 +5032,10 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
         object_page_header, IntPtrConstant(MemoryChunkLayout::kFlagsOffset));
     CSA_DCHECK(
         this,
-        WordNotEqual(
-            WordAnd(page_flags,
-                    IntPtrConstant(MemoryChunk::kIsInYoungGenerationMask)),
-            IntPtrConstant(0)));
+        WordNotEqual(WordAnd(page_flags,
+                             IntPtrConstant(
+                                 MemoryChunkHeader::kIsInYoungGenerationMask)),
+                     IntPtrConstant(0)));
 #endif
 #endif
 
@@ -5433,10 +5433,11 @@ void CodeStubAssembler::JumpIfPointersFromHereAreInteresting(
       Load(MachineType::IntPtr(), object_page_header,
            IntPtrConstant(MemoryChunkLayout::kFlagsOffset)));
   Branch(
-      WordEqual(WordAnd(page_flags,
-                        IntPtrConstant(
-                            MemoryChunk::kPointersFromHereAreInterestingMask)),
-                IntPtrConstant(0)),
+      WordEqual(
+          WordAnd(page_flags,
+                  IntPtrConstant(
+                      MemoryChunkHeader::kPointersFromHereAreInterestingMask)),
+          IntPtrConstant(0)),
       &finished, interesting);
   BIND(&finished);
 }
@@ -12790,16 +12791,17 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   {
     TNode<IntPtrT> page_flags = Load<IntPtrT>(
         object_page_header, IntPtrConstant(MemoryChunkLayout::kFlagsOffset));
-    GotoIf(WordEqual(
-               WordAnd(page_flags,
-                       IntPtrConstant(MemoryChunk::kIsInYoungGenerationMask)),
-               IntPtrConstant(0)),
+    GotoIf(WordEqual(WordAnd(page_flags,
+                             IntPtrConstant(
+                                 MemoryChunkHeader::kIsInYoungGenerationMask)),
+                     IntPtrConstant(0)),
            &no_memento_found);
     // TODO(v8:11799): Support allocation memento for a large object by
     // allocating additional word for the memento after the large object.
-    GotoIf(WordNotEqual(WordAnd(page_flags,
-                                IntPtrConstant(MemoryChunk::kIsLargePageMask)),
-                        IntPtrConstant(0)),
+    GotoIf(WordNotEqual(
+               WordAnd(page_flags,
+                       IntPtrConstant(MemoryChunkHeader::kIsLargePageMask)),
+               IntPtrConstant(0)),
            &no_memento_found);
   }
 
@@ -17662,10 +17664,11 @@ void CodeStubAssembler::SharedValueBarrier(
   // trivially shared.
   CSA_DCHECK(this, BoolConstant(ReadOnlyHeap::IsReadOnlySpaceShared()));
   TNode<IntPtrT> page_flags = LoadBasicMemoryChunkFlags(CAST(value));
-  GotoIf(WordNotEqual(WordAnd(page_flags,
-                              IntPtrConstant(BasicMemoryChunk::READ_ONLY_HEAP)),
-                      IntPtrConstant(0)),
-         &skip_barrier);
+  GotoIf(
+      WordNotEqual(WordAnd(page_flags,
+                           IntPtrConstant(MemoryChunkHeader::READ_ONLY_HEAP)),
+                   IntPtrConstant(0)),
+      &skip_barrier);
 
   // Fast path: Check if the HeapObject is already shared.
   TNode<Uint16T> value_instance_type =
@@ -17678,12 +17681,12 @@ void CodeStubAssembler::SharedValueBarrier(
 
   BIND(&check_in_shared_heap);
   {
-    Branch(
-        WordNotEqual(
-            WordAnd(page_flags,
-                    IntPtrConstant(BasicMemoryChunk::IN_WRITABLE_SHARED_SPACE)),
-            IntPtrConstant(0)),
-        &skip_barrier, &slow);
+    Branch(WordNotEqual(
+               WordAnd(
+                   page_flags,
+                   IntPtrConstant(MemoryChunkHeader::IN_WRITABLE_SHARED_SPACE)),
+               IntPtrConstant(0)),
+           &skip_barrier, &slow);
   }
 
   // Slow path: Call out to runtime to share primitives and to throw on
@@ -17700,9 +17703,10 @@ void CodeStubAssembler::SharedValueBarrier(
     CSA_DCHECK(
         this,
         WordNotEqual(
-            WordAnd(LoadBasicMemoryChunkFlags(CAST(var_shared_value->value())),
-                    IntPtrConstant(BasicMemoryChunk::READ_ONLY_HEAP |
-                                   BasicMemoryChunk::IN_WRITABLE_SHARED_SPACE)),
+            WordAnd(
+                LoadBasicMemoryChunkFlags(CAST(var_shared_value->value())),
+                IntPtrConstant(MemoryChunkHeader::READ_ONLY_HEAP |
+                               MemoryChunkHeader::IN_WRITABLE_SHARED_SPACE)),
             IntPtrConstant(0)));
     Goto(&done);
   }

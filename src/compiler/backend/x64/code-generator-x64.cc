@@ -400,7 +400,7 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
     }
 
     __ CheckPageFlag(value_, scratch0_,
-                     MemoryChunk::kPointersToHereAreInterestingMask, zero,
+                     MemoryChunkHeader::kPointersToHereAreInterestingMask, zero,
                      exit());
 
     __ leaq(scratch1_, operand_);
@@ -1722,7 +1722,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ JumpIfSmi(value, ool->exit());
       }
       __ CheckPageFlag(object, scratch0,
-                       MemoryChunk::kPointersFromHereAreInterestingMask,
+                       MemoryChunkHeader::kPointersFromHereAreInterestingMask,
                        not_zero, ool->entry());
       __ bind(ool->exit());
       break;
@@ -1747,7 +1747,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           zone(), this, masm(), operand, value, i, DetermineStubCallMode(),
           MachineRepresentation::kIndirectPointer, instr);
       __ CheckPageFlag(object, scratch0,
-                       MemoryChunk::kPointersFromHereAreInterestingMask,
+                       MemoryChunkHeader::kPointersFromHereAreInterestingMask,
                        not_zero, ool->entry());
       __ bind(ool->exit());
       break;

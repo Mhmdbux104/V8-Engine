@@ -64,7 +64,7 @@ Page* Page::ConvertNewToOld(Page* old_page) {
   old_page->ResetAgeInNewSpace();
   OldSpace* old_space = old_page->heap()->old_space();
   old_page->set_owner(old_space);
-  old_page->ClearFlags(Page::kAllFlagsMask);
+  old_page->ClearFlags(MemoryChunkHeader::kAllFlagsMask);
   Page* new_page = old_space->InitializePage(old_page);
   old_space->AddPromotedPage(new_page);
   return new_page;
