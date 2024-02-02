@@ -127,6 +127,30 @@
       },
       "revId": "fd060b823d8044ed4364afd41af97a13d053d47a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40224823_7e09bad3",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-02T14:44:52Z",
+      "side": 1,
+      "message": "I reviewed the usage first and was like \"what does UpperBound mean here?\". So I searched for this function, found it, it made sense and then I continued the review just to find the function again. 😊\nSo this wouldn\u0027t have been possible if you didn\u0027t use the exact same name. 👍",
+      "parentUuid": "277be7f4_b87239f8",
+      "range": {
+        "startLine": 422,
+        "startChar": 6,
+        "endLine": 422,
+        "endChar": 23
+      },
+      "revId": "fd060b823d8044ed4364afd41af97a13d053d47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
