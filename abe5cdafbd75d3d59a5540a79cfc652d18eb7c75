@@ -33,6 +33,24 @@
       "message": "Do libm and fdlibm always compute the same results, or does this change mean that V8 behaves differently depending on the hardware platform it runs on?",
       "revId": "abe5cdafbd75d3d59a5540a79cfc652d18eb7c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cecacde_3ae064ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-02-02T06:06:09Z",
+      "side": 1,
+      "message": "Libm and fdlibm don\u0027t always compute the same results. But both have a rounding error within 1 ulp for log and pow.\n\nLibm log and pow may also work on other hardware platforms. But this patch only touches x86 \u0026 x64 since I haven\u0027t tested the platform-dependent code for other hardware yet.",
+      "parentUuid": "5ba237f3_b6945266",
+      "revId": "abe5cdafbd75d3d59a5540a79cfc652d18eb7c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
