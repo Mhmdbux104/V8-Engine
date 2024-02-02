@@ -12808,10 +12808,12 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   TNode<IntPtrT> memento_last_word = IntPtrAdd(
       object_word, IntPtrConstant(kMementoLastWordOffset - kHeapObjectTag));
   TNode<IntPtrT> memento_last_word_page_header =
+
       PageHeaderFromAddress(memento_last_word);
 
   TNode<IntPtrT> new_space_top = Load<IntPtrT>(new_space_top_address);
   TNode<IntPtrT> new_space_top_page_header =
+
       PageHeaderFromAddress(new_space_top);
 
   // If the object is in new space, we need to check whether respective
@@ -12857,7 +12859,30 @@ TNode<IntPtrT> CodeStubAssembler::PageHeaderFromAddress(
 
 TNode<IntPtrT> CodeStubAssembler::PageFromPageHeader(TNode<IntPtrT> address) {
   DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-  return address;
+
+  // asm volatile(
+  //   "mov $0x100, %%rax\n"
+  //   "loop%=:\n"
+  //   "dec %%rax\n"
+  //   "test %%rax, %%rax\n"
+  //   "jnz loop%=\n"
+  //   "" ::
+  //       : "rax", "cc");
+
+  TVARIABLE(Int32T, counter, Int32Constant(0x4000));
+
+  Label done(this), loop(this, &counter);
+
+  Goto(&loop);
+  BIND(&loop);
+  {
+    counter = Int32Sub(counter.value(), Int32Constant(1));
+    Branch(Int32GreaterThan(counter.value(), Int32Constant(1)), &loop, &done);
+  }
+  BIND(&done);
+
+  return Load<IntPtrT>(address,
+                       IntPtrConstant(MemoryChunkLayout::kChunkOffset));
 }
 
 TNode<IntPtrT> CodeStubAssembler::PageFromAddress(TNode<IntPtrT> address) {
