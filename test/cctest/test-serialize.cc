@@ -5714,7 +5714,7 @@ UNINITIALIZED_TEST(BreakPointAccessorContextSnapshot) {
 
       auto accessor_tmpl =
           v8::FunctionTemplate::New(isolate, SerializedCallback);
-      accessor_tmpl->SetClassName(v8_str("get f"));
+      accessor_tmpl->SetClassName(isolate, v8_str("get f"));
       auto object_tmpl = v8::ObjectTemplate::New(isolate);
       object_tmpl->SetAccessorProperty(v8_str("f"), accessor_tmpl);
 

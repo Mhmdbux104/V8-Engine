@@ -3259,7 +3259,7 @@ Local<FunctionTemplate> Shell::CreateNodeTemplates(
       i::Internals::kFirstJSApiObjectType,
       i::Internals::kFirstJSApiObjectType + 3,
       i::Internals::kFirstJSApiObjectType + 5);
-  nodeType->SetAcceptAnyReceiver(false);
+  nodeType->SetAcceptAnyReceiver(isolate, false);
   proto_template->SetAccessorProperty(
       String::NewFromUtf8Literal(isolate, "nodeType"), nodeType);
 
@@ -3350,7 +3350,7 @@ Local<FunctionTemplate> Shell::CreateWorkerTemplate(Isolate* isolate) {
   Local<Signature> worker_signature =
       Signature::New(isolate, worker_fun_template);
   worker_fun_template->SetClassName(
-      String::NewFromUtf8Literal(isolate, "Worker"));
+      isolate, String::NewFromUtf8Literal(isolate, "Worker"));
   worker_fun_template->ReadOnlyPrototype();
   worker_fun_template->PrototypeTemplate()->Set(
       isolate, "terminate",

@@ -556,13 +556,13 @@ class V8_EXPORT FunctionTemplate : public Template {
    * printing objects created with the function created from the
    * FunctionTemplate as its constructor.
    */
-  void SetClassName(Local<String> name);
+  void SetClassName(Isolate* isolate, Local<String> name);
 
   /**
    * When set to true, no access check will be performed on the receiver of a
    * function call.  Currently defaults to true, but this is subject to change.
    */
-  void SetAcceptAnyReceiver(bool value);
+  void SetAcceptAnyReceiver(Isolate* isolate, bool value);
 
   /**
    * Sets the ReadOnly flag in the attributes of the 'prototype' property
@@ -574,7 +574,7 @@ class V8_EXPORT FunctionTemplate : public Template {
    * Removes the prototype property from functions created from this
    * FunctionTemplate.
    */
-  void RemovePrototype();
+  void RemovePrototype(Isolate* isolate);
 
   /**
    * Returns true if the given object is an instance of this function

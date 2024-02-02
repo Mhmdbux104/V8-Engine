@@ -2132,7 +2132,7 @@ THREADED_TEST(ObjectTemplate) {
 
   Local<v8::FunctionTemplate> fun = v8::FunctionTemplate::New(isolate);
   v8::Local<v8::String> class_name = v8_str("the_class_name");
-  fun->SetClassName(class_name);
+  fun->SetClassName(isolate, class_name);
   Local<ObjectTemplate> templ1 = ObjectTemplate::New(isolate, fun);
   templ1->Set(isolate, "x", v8_num(10));
   templ1->Set(isolate, "y", v8_num(13));
@@ -2231,7 +2231,7 @@ static void TestObjectTemplateInheritedWithPrototype(
   v8::HandleScope scope(isolate);
 
   Local<v8::FunctionTemplate> fun_A = v8::FunctionTemplate::New(isolate);
-  fun_A->SetClassName(v8_str("A"));
+  fun_A->SetClassName(isolate, v8_str("A"));
   v8::Local<v8::ObjectTemplate> prototype_templ = fun_A->PrototypeTemplate();
   prototype_templ->Set(isolate, "a", v8_num(113));
   prototype_templ->SetNativeDataProperty(v8_str("nirk"), GetNirk);
@@ -2239,7 +2239,7 @@ static void TestObjectTemplateInheritedWithPrototype(
 
   Local<v8::FunctionTemplate> fun_B = v8::FunctionTemplate::New(isolate);
   v8::Local<v8::String> class_name = v8_str("B");
-  fun_B->SetClassName(class_name);
+  fun_B->SetClassName(isolate, class_name);
   fun_B->Inherit(fun_A);
   prototype_templ = fun_B->PrototypeTemplate();
   prototype_templ->Set(isolate, "c", v8_num(713));
@@ -2316,7 +2316,7 @@ static void TestObjectTemplateInheritedWithoutInstanceTemplate(
   v8::HandleScope scope(isolate);
 
   Local<v8::FunctionTemplate> fun_A = v8::FunctionTemplate::New(isolate);
-  fun_A->SetClassName(v8_str("A"));
+  fun_A->SetClassName(isolate, v8_str("A"));
 
   Local<ObjectTemplate> templ_A = fun_A->InstanceTemplate();
   templ_A->SetNativeDataProperty(v8_str("nirk"), GetNirk);
@@ -2324,7 +2324,7 @@ static void TestObjectTemplateInheritedWithoutInstanceTemplate(
 
   Local<v8::FunctionTemplate> fun_B = v8::FunctionTemplate::New(isolate);
   v8::Local<v8::String> class_name = v8_str("B");
-  fun_B->SetClassName(class_name);
+  fun_B->SetClassName(isolate, class_name);
   fun_B->Inherit(fun_A);
 
   // Perform several iterations to trigger creation from cached boilerplate.
@@ -2440,7 +2440,7 @@ THREADED_TEST(TestObjectTemplateClassInheritance) {
   v8::HandleScope scope(isolate);
 
   Local<v8::FunctionTemplate> fun_A = v8::FunctionTemplate::New(isolate);
-  fun_A->SetClassName(v8_str("A"));
+  fun_A->SetClassName(isolate, v8_str("A"));
 
   Local<ObjectTemplate> templ_A = fun_A->InstanceTemplate();
   templ_A->SetNativeDataProperty(v8_str("nirk"), GetNirk);
@@ -2448,7 +2448,7 @@ THREADED_TEST(TestObjectTemplateClassInheritance) {
 
   Local<v8::FunctionTemplate> fun_B = v8::FunctionTemplate::New(isolate);
   v8::Local<v8::String> class_name = v8_str("B");
-  fun_B->SetClassName(class_name);
+  fun_B->SetClassName(isolate, class_name);
   fun_B->Inherit(fun_A);
 
   v8::Local<v8::String> subclass_name = v8_str("C");
@@ -2495,7 +2495,7 @@ THREADED_TEST(TestObjectTemplateReflectConstruct) {
   fun_B->InstanceTemplate()->SetHandler(
       v8::NamedPropertyHandlerConfiguration(NamedPropertyGetterWhichReturns42));
   v8::Local<v8::String> class_name = v8_str("B");
-  fun_B->SetClassName(class_name);
+  fun_B->SetClassName(isolate, class_name);
 
   v8::Local<v8::String> subclass_name = v8_str("C");
   v8::Local<v8::Object> c_proto;
@@ -2624,35 +2624,35 @@ THREADED_TEST(DescriptorInheritance2) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::FunctionTemplate> fun_A = v8::FunctionTemplate::New(isolate);
-  fun_A->SetClassName(v8_str("A"));
+  fun_A->SetClassName(isolate, v8_str("A"));
   fun_A->InstanceTemplate()->SetNativeDataProperty(v8_str("knurd1"), GetKnurd);
   fun_A->InstanceTemplate()->SetNativeDataProperty(v8_str("nirk1"), GetNirk);
   fun_A->InstanceTemplate()->SetNativeDataProperty(v8_str("rino1"), GetRino);
 
   v8::Local<v8::FunctionTemplate> fun_B = v8::FunctionTemplate::New(isolate);
-  fun_B->SetClassName(v8_str("B"));
+  fun_B->SetClassName(isolate, v8_str("B"));
   fun_B->Inherit(fun_A);
 
   v8::Local<v8::FunctionTemplate> fun_C = v8::FunctionTemplate::New(isolate);
-  fun_C->SetClassName(v8_str("C"));
+  fun_C->SetClassName(isolate, v8_str("C"));
   fun_C->Inherit(fun_B);
   fun_C->InstanceTemplate()->SetNativeDataProperty(v8_str("knurd2"), GetKnurd);
   fun_C->InstanceTemplate()->SetNativeDataProperty(v8_str("nirk2"), GetNirk);
   fun_C->InstanceTemplate()->SetNativeDataProperty(v8_str("rino2"), GetRino);
 
   v8::Local<v8::FunctionTemplate> fun_D = v8::FunctionTemplate::New(isolate);
-  fun_D->SetClassName(v8_str("D"));
+  fun_D->SetClassName(isolate, v8_str("D"));
   fun_D->Inherit(fun_C);
 
   v8::Local<v8::FunctionTemplate> fun_E = v8::FunctionTemplate::New(isolate);
-  fun_E->SetClassName(v8_str("E"));
+  fun_E->SetClassName(isolate, v8_str("E"));
   fun_E->Inherit(fun_D);
   fun_E->InstanceTemplate()->SetNativeDataProperty(v8_str("knurd3"), GetKnurd);
   fun_E->InstanceTemplate()->SetNativeDataProperty(v8_str("nirk3"), GetNirk);
   fun_E->InstanceTemplate()->SetNativeDataProperty(v8_str("rino3"), GetRino);
 
   v8::Local<v8::FunctionTemplate> fun_F = v8::FunctionTemplate::New(isolate);
-  fun_F->SetClassName(v8_str("F"));
+  fun_F->SetClassName(isolate, v8_str("F"));
   fun_F->Inherit(fun_E);
   v8::Local<v8::ObjectTemplate> templ = fun_F->InstanceTemplate();
   const int kDataPropertiesNumber = 100;
@@ -10716,7 +10716,7 @@ THREADED_TEST(ShadowObjectAndDataProperty) {
                                  .ToLocalChecked())));
   CHECK(foo->has_feedback_vector());
   i::FeedbackSlot slot = i::FeedbackVector::ToSlot(0);
-  i::FeedbackNexus nexus(foo->feedback_vector(), slot);
+  i::FeedbackNexus nexus(CcTest::i_isolate(), foo->feedback_vector(), slot);
   CHECK_EQ(i::FeedbackSlotKind::kStoreGlobalSloppy, nexus.kind());
   CompileRun("foo(1)");
   CHECK_EQ(i::InlineCacheState::MONOMORPHIC, nexus.ic_state());
@@ -10766,7 +10766,7 @@ THREADED_TEST(ShadowObjectAndDataPropertyTurbo) {
                                  .ToLocalChecked())));
   CHECK(foo->has_feedback_vector());
   i::FeedbackSlot slot = i::FeedbackVector::ToSlot(0);
-  i::FeedbackNexus nexus(foo->feedback_vector(), slot);
+  i::FeedbackNexus nexus(CcTest::i_isolate(), foo->feedback_vector(), slot);
   CHECK_EQ(i::FeedbackSlotKind::kStoreGlobalSloppy, nexus.kind());
   CompileRun("%OptimizeFunctionOnNextCall(foo); foo(1)");
   CHECK_EQ(i::InlineCacheState::MONOMORPHIC, nexus.ic_state());
@@ -11017,7 +11017,7 @@ THREADED_TEST(FunctionRemovePrototype) {
   v8::HandleScope handle_scope(isolate);
 
   Local<v8::FunctionTemplate> t1 = v8::FunctionTemplate::New(isolate);
-  t1->RemovePrototype();
+  t1->RemovePrototype(isolate);
   Local<v8::Function> fun = t1->GetFunction(context.local()).ToLocalChecked();
   CHECK(!fun->IsConstructor());
   CHECK(context->Global()->Set(context.local(), v8_str("fun"), fun).FromJust());
@@ -11066,7 +11066,7 @@ THREADED_TEST(Constructor) {
   v8::Isolate* isolate = context->GetIsolate();
   v8::HandleScope handle_scope(isolate);
   Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(isolate);
-  templ->SetClassName(v8_str("Fun"));
+  templ->SetClassName(isolate, v8_str("Fun"));
   Local<Function> cons = templ->GetFunction(context.local()).ToLocalChecked();
   CHECK(
       context->Global()->Set(context.local(), v8_str("Fun"), cons).FromJust());
@@ -11083,7 +11083,7 @@ THREADED_TEST(FunctionDescriptorException) {
   v8::Isolate* isolate = context->GetIsolate();
   v8::HandleScope handle_scope(isolate);
   Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(isolate);
-  templ->SetClassName(v8_str("Fun"));
+  templ->SetClassName(isolate, v8_str("Fun"));
   Local<Function> cons = templ->GetFunction(context.local()).ToLocalChecked();
   CHECK(
       context->Global()->Set(context.local(), v8_str("Fun"), cons).FromJust());
@@ -12801,8 +12801,7 @@ THREADED_TEST(ObjectProtoToString) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(isolate);
-  templ->SetClassName(v8_str("MyClass"));
-
+  templ->SetClassName(isolate, v8_str("MyClass"));
 
   Local<String> customized_tostring = v8_str("customized toString");
 
@@ -12852,7 +12851,7 @@ TEST(ObjectProtoToStringES6) {
   Local<v8::Symbol> toStringTag = v8::Symbol::GetToStringTag(isolate);
 
   Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(isolate);
-  templ->SetClassName(v8_str("MyClass"));
+  templ->SetClassName(isolate, v8_str("MyClass"));
   templ->PrototypeTemplate()->Set(
       toStringTag, v8_str("MyClassToStringTag"),
       static_cast<v8::PropertyAttribute>(v8::ReadOnly | v8::DontEnum));
@@ -25193,7 +25192,8 @@ TEST(TemplateIteratorPrototypeIntrinsics) {
   {
     Local<FunctionTemplate> parent_template =
         v8::FunctionTemplate::New(isolate);
-    parent_template->RemovePrototype();  // Remove so there is no name clash.
+    parent_template->RemovePrototype(
+        isolate);  // Remove so there is no name clash.
     parent_template->SetIntrinsicDataProperty(v8_str("prototype"),
                                               v8::kIteratorPrototype);
     Local<FunctionTemplate> func_template = v8::FunctionTemplate::New(isolate);
@@ -25268,7 +25268,8 @@ TEST(TemplateAsyncIteratorPrototypeIntrinsics) {
   {
     Local<FunctionTemplate> parent_template =
         v8::FunctionTemplate::New(isolate);
-    parent_template->RemovePrototype();  // Remove so there is no name clash.
+    parent_template->RemovePrototype(
+        isolate);  // Remove so there is no name clash.
     parent_template->SetIntrinsicDataProperty(v8_str("prototype"),
                                               v8::kAsyncIteratorPrototype);
     Local<FunctionTemplate> func_template = v8::FunctionTemplate::New(isolate);
@@ -25338,7 +25339,8 @@ TEST(TemplateErrorPrototypeIntrinsics) {
   {
     Local<FunctionTemplate> parent_template =
         v8::FunctionTemplate::New(isolate);
-    parent_template->RemovePrototype();  // Remove so there is no name clash.
+    parent_template->RemovePrototype(
+        isolate);  // Remove so there is no name clash.
     parent_template->SetIntrinsicDataProperty(v8_str("prototype"),
                                               v8::kErrorPrototype);
     Local<FunctionTemplate> func_template = v8::FunctionTemplate::New(isolate);
@@ -27428,7 +27430,7 @@ UNINITIALIZED_TEST(NestedIsolates) {
 
     v8::Local<v8::FunctionTemplate> fun_templ =
         v8::FunctionTemplate::New(isolate_1, CallIsolate2);
-    fun_templ->SetClassName(v8_str(isolate_1, "call_isolate_2"));
+    fun_templ->SetClassName(isolate_1, v8_str(isolate_1, "call_isolate_2"));
     Local<Function> fun = fun_templ->GetFunction(context).ToLocalChecked();
     CHECK(context->Global()
               ->Set(context, v8_str(isolate_1, "call_isolate_2"), fun)
@@ -27451,7 +27453,7 @@ UNINITIALIZED_TEST(NestedIsolates) {
 
     v8::Local<v8::FunctionTemplate> fun_templ =
         v8::FunctionTemplate::New(isolate_2, CallIsolate1);
-    fun_templ->SetClassName(v8_str(isolate_2, "call_isolate_1"));
+    fun_templ->SetClassName(isolate_2, v8_str(isolate_2, "call_isolate_1"));
     Local<Function> fun = fun_templ->GetFunction(context).ToLocalChecked();
 
     CHECK(context->Global()
@@ -27829,7 +27831,7 @@ bool SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
       v8::ConstructorBehavior::kThrow, v8::SideEffectType::kHasSideEffect,
       &c_func);
   if (!accept_any_receiver) {
-    checker_templ->SetAcceptAnyReceiver(false);
+    checker_templ->SetAcceptAnyReceiver(isolate, false);
   }
 
   v8::Local<v8::ObjectTemplate> object_template =
@@ -29145,7 +29147,7 @@ void SetupCodeLike(LocalContext* env, const char* name,
   // Setup a JS constructor + object template for testing IsCodeLike.
   v8::Local<FunctionTemplate> constructor =
       v8::FunctionTemplate::New((*env)->GetIsolate());
-  constructor->SetClassName(v8_str(name));
+  constructor->SetClassName((*env)->GetIsolate(), v8_str(name));
   constructor->InstanceTemplate()->Set((*env)->GetIsolate(), "toString",
                                        to_string);
   if (is_code_like) {
@@ -29790,7 +29792,7 @@ TEST(DeepFreezesJSApiObjectWithDelegate) {
         v8::ObjectTemplate::New(isolate);
     v8::Local<v8::FunctionTemplate> v8_template =
         v8::FunctionTemplate::New(isolate, &DoNothingCallback);
-    v8_template->RemovePrototype();
+    v8_template->RemovePrototype(isolate);
     global_template->Set(v8_str("jsApiObject"), v8_template);
 
     LocalContext env(isolate, /*extensions=*/nullptr, global_template);
@@ -29878,7 +29880,7 @@ TEST(DeepFreezeDoesntFreezeJSApiObjectFunctionData) {
       v8::ObjectTemplate::New(isolate);
   v8::Local<v8::FunctionTemplate> v8_template =
       v8::FunctionTemplate::New(isolate, &DoNothingCallback, /*data=*/v8_foo);
-  v8_template->RemovePrototype();
+  v8_template->RemovePrototype(isolate);
   global_template->Set(v8_str("jsApiObject"), v8_template);
 
   LocalContext env(isolate, /*extensions=*/nullptr, global_template);

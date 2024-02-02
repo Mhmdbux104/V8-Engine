@@ -158,7 +158,7 @@ TEST(ReduceCAPICallWithArrayLike) {
 
   Local<v8::FunctionTemplate> fun = v8::FunctionTemplate::New(isolate);
   v8::Local<v8::String> class_name = v8_str("the_class_name");
-  fun->SetClassName(class_name);
+  fun->SetClassName(isolate, class_name);
   Local<ObjectTemplate> templ1 = ObjectTemplate::New(isolate, fun);
   templ1->Set(isolate, "x", v8_num(42));
   templ1->Set(isolate, "foo", sum);
