@@ -16,6 +16,69 @@
       "message": "PTAL! :)",
       "revId": "fd060b823d8044ed4364afd41af97a13d053d47a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb10d4f_9dd43cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-02T13:13:37Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "fd060b823d8044ed4364afd41af97a13d053d47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31d9d08_87ca02bd",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-02T13:13:37Z",
+      "side": 1,
+      "message": "If the `15` was chosen by fair dice roll, maybe add a comment that this number is an arbitrary guess? Otherwise people might return to this later and think \"oh, probably a lot of benchmarking was spent to get to this number, so better not touch it.\" 😊",
+      "range": {
+        "startLine": 311,
+        "startChar": 7,
+        "endLine": 311,
+        "endChar": 24
+      },
+      "revId": "fd060b823d8044ed4364afd41af97a13d053d47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9209a5_b30b855c",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-02T13:13:37Z",
+      "side": 1,
+      "message": "Nit: Now that you added it to `Block`, maybe re-use it in `LoopFinder` instead of the redefinition there?",
+      "range": {
+        "startLine": 422,
+        "startChar": 6,
+        "endLine": 422,
+        "endChar": 23
+      },
+      "revId": "fd060b823d8044ed4364afd41af97a13d053d47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
