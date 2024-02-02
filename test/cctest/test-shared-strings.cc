@@ -914,12 +914,13 @@ UNINITIALIZED_TEST(PromotionScavengeOldToShared) {
     Handle<FixedArray> old_object =
         factory->NewFixedArray(1, AllocationType::kOld);
     MemoryChunk* old_object_chunk = MemoryChunk::FromHeapObject(*old_object);
-    CHECK(!old_object_chunk->InYoungGeneration());
+    CHECK(!old_object_chunk->GetHeader()->InYoungGeneration());
 
     Handle<String> one_byte_seq = factory->NewStringFromAsciiChecked(
         raw_one_byte, AllocationType::kYoung);
     CHECK(String::IsInPlaceInternalizable(*one_byte_seq));
-    CHECK(MemoryChunk::FromHeapObject(*one_byte_seq)->InYoungGeneration());
+    CHECK(
+        MemoryChunkHeader::FromHeapObject(*one_byte_seq)->InYoungGeneration());
 
     old_object->set(0, *one_byte_seq);
     ObjectSlot slot = old_object->RawFieldOfFirstElement();
@@ -965,12 +966,13 @@ UNINITIALIZED_TEST(PromotionMarkCompactNewToShared) {
     Handle<FixedArray> old_object =
         factory->NewFixedArray(1, AllocationType::kOld);
     MemoryChunk* old_object_chunk = MemoryChunk::FromHeapObject(*old_object);
-    CHECK(!old_object_chunk->InYoungGeneration());
+    CHECK(!old_object_chunk->GetHeader()->InYoungGeneration());
 
     Handle<String> one_byte_seq = factory->NewStringFromAsciiChecked(
         raw_one_byte, AllocationType::kYoung);
     CHECK(String::IsInPlaceInternalizable(*one_byte_seq));
-    CHECK(MemoryChunk::FromHeapObject(*one_byte_seq)->InYoungGeneration());
+    CHECK(
+        MemoryChunkHeader::FromHeapObject(*one_byte_seq)->InYoungGeneration());
 
     old_object->set(0, *one_byte_seq);
     ObjectSlot slot = old_object->RawFieldOfFirstElement();
@@ -1019,12 +1021,13 @@ UNINITIALIZED_TEST(PromotionMarkCompactOldToShared) {
     Handle<FixedArray> old_object =
         factory->NewFixedArray(1, AllocationType::kOld);
     MemoryChunk* old_object_chunk = MemoryChunk::FromHeapObject(*old_object);
-    CHECK(!old_object_chunk->InYoungGeneration());
+    CHECK(!old_object_chunk->GetHeader()->InYoungGeneration());
 
     Handle<String> one_byte_seq = factory->NewStringFromAsciiChecked(
         raw_one_byte, AllocationType::kYoung);
     CHECK(String::IsInPlaceInternalizable(*one_byte_seq));
-    CHECK(MemoryChunk::FromHeapObject(*one_byte_seq)->InYoungGeneration());
+    CHECK(
+        MemoryChunkHeader::FromHeapObject(*one_byte_seq)->InYoungGeneration());
 
     std::vector<Handle<FixedArray>> handles;
     // Fill the page and do a full GC. Page promotion should kick in and promote
@@ -1032,7 +1035,8 @@ UNINITIALIZED_TEST(PromotionMarkCompactOldToShared) {
     heap::FillCurrentPage(heap->new_space(), &handles);
     heap::InvokeMajorGC(heap);
     // Make sure 'one_byte_seq' is in old space.
-    CHECK(!MemoryChunk::FromHeapObject(*one_byte_seq)->InYoungGeneration());
+    CHECK(
+        !MemoryChunkHeader::FromHeapObject(*one_byte_seq)->InYoungGeneration());
     CHECK(heap->Contains(*one_byte_seq));
 
     old_object->set(0, *one_byte_seq);

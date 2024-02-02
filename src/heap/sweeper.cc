@@ -367,7 +367,8 @@ void Sweeper::LocalSweeper::ParallelSweepSpace(AllocationSpace identity,
   while ((page = sweeper_->GetSweepingPageSafe(identity)) != nullptr) {
     ParallelSweepPage(page, identity, sweeping_mode);
     ++pages_freed;
-    if (page->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE)) {
+    if (page->GetHeader()->IsFlagSet(
+            MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE)) {
       // Free list of a never-allocate page will be dropped later on.
       continue;
     }
@@ -528,15 +529,15 @@ class PromotedPageRecordMigratedSlotVisitor final
     Tagged<HeapObject> value_heap_object;
     if (!object.GetHeapObject(&value_heap_object)) return;
 
-    BasicMemoryChunk* value_chunk =
-        BasicMemoryChunk::FromHeapObject(value_heap_object);
+    MemoryChunkHeader* value_chunk_header =
+        MemoryChunkHeader::FromHeapObject(value_heap_object);
 #ifdef THREAD_SANITIZER
-    value_chunk->SynchronizedHeapLoad();
+    value_chunk_header->MemoryChunk()->SynchronizedHeapLoad();
 #endif  // THREAD_SANITIZER
-    if (value_chunk->InYoungGeneration()) {
+    if (value_chunk_header->InYoungGeneration()) {
       RememberedSet<OLD_TO_NEW_BACKGROUND>::Insert<AccessMode::ATOMIC>(
           host_chunk_, slot);
-    } else if (value_chunk->InWritableSharedSpace()) {
+    } else if (value_chunk_header->InWritableSharedSpace()) {
       RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(host_chunk_,
                                                                slot);
     }
@@ -570,7 +571,7 @@ void Sweeper::LocalSweeper::ParallelIterateAndSweepPromotedPage(
               chunk->concurrent_sweeping_state());
     chunk->set_concurrent_sweeping_state(
         Page::ConcurrentSweepingState::kInProgress);
-    if (chunk->IsLargePage()) {
+    if (chunk->GetHeader()->IsLargePage()) {
       DCHECK_EQ(LO_SPACE, chunk->owner_identity());
       // Iterate over the page using the live objects and free the memory before
       // the given live object.
@@ -914,7 +915,7 @@ void Sweeper::RawSweep(Page* p,
          space->identity() == SHARED_SPACE ||
          space->identity() == TRUSTED_SPACE ||
          (space->identity() == NEW_SPACE && v8_flags.minor_ms));
-  DCHECK(!p->IsEvacuationCandidate());
+  DCHECK(!p->GetHeader()->IsEvacuationCandidate());
   DCHECK(!p->SweepingDone());
   DCHECK_IMPLIES(space->identity() == NEW_SPACE || is_promoted_page,
                  !heap_->incremental_marking()->IsMinorMarking());
@@ -1169,7 +1170,7 @@ void Sweeper::AddPromotedPage(MemoryChunk* chunk) {
   heap_->IncrementYoungSurvivorsCounter(live_bytes);
   DCHECK_EQ(Page::ConcurrentSweepingState::kDone,
             chunk->concurrent_sweeping_state());
-  if (!chunk->IsLargePage()) {
+  if (!chunk->GetHeader()->IsLargePage()) {
     PrepareToBeSweptPage(chunk->owner_identity(), static_cast<Page*>(chunk));
   } else {
     chunk->set_concurrent_sweeping_state(
@@ -1301,7 +1302,7 @@ void Sweeper::SweepEmptyNewSpacePage(Page* page) {
 
   page->ResetAllocationStatistics();
   page->ResetAgeInNewSpace();
-  page->ClearFlag(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE);
+  page->GetHeader()->ClearFlag(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE);
   paged_space->FreeDuringSweep(start, size);
   paged_space->IncreaseAllocatedBytes(0, page);
   paged_space->RelinkFreeListCategories(page);

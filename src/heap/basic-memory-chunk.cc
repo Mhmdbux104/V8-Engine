@@ -16,23 +16,24 @@ namespace v8 {
 namespace internal {
 
 // static
-constexpr BasicMemoryChunk::MainThreadFlags MemoryChunkHeader::kAllFlagsMask;
+constexpr MemoryChunkHeader::MainThreadFlags MemoryChunkHeader::kAllFlagsMask;
 // static
-constexpr BasicMemoryChunk::MainThreadFlags
+constexpr MemoryChunkHeader::MainThreadFlags
     MemoryChunkHeader::kPointersToHereAreInterestingMask;
 // static
-constexpr BasicMemoryChunk::MainThreadFlags
+constexpr MemoryChunkHeader::MainThreadFlags
     MemoryChunkHeader::kPointersFromHereAreInterestingMask;
 // static
-constexpr BasicMemoryChunk::MainThreadFlags
+constexpr MemoryChunkHeader::MainThreadFlags
     MemoryChunkHeader::kEvacuationCandidateMask;
 // static
-constexpr BasicMemoryChunk::MainThreadFlags
+constexpr MemoryChunkHeader::MainThreadFlags
     MemoryChunkHeader::kIsInYoungGenerationMask;
 // static
-constexpr BasicMemoryChunk::MainThreadFlags MemoryChunkHeader::kIsLargePageMask;
+constexpr MemoryChunkHeader::MainThreadFlags
+    MemoryChunkHeader::kIsLargePageMask;
 // static
-constexpr BasicMemoryChunk::MainThreadFlags
+constexpr MemoryChunkHeader::MainThreadFlags
     MemoryChunkHeader::kSkipEvacuationSlotsRecordingMask;
 
 BasicMemoryChunk::BasicMemoryChunk(Heap* heap, BaseSpace* space,
@@ -60,7 +61,7 @@ void BasicMemoryChunk::SynchronizedHeapLoad() const {
   CHECK(reinterpret_cast<Heap*>(
             base::Acquire_Load(reinterpret_cast<base::AtomicWord*>(
                 &(const_cast<BasicMemoryChunk*>(this)->heap_)))) != nullptr ||
-        IsFlagSet(READ_ONLY_HEAP));
+        GetHeader()->IsFlagSet(MemoryChunkHeader::READ_ONLY_HEAP));
 }
 #endif
 
@@ -69,7 +70,7 @@ class BasicMemoryChunkValidator {
   static_assert(MemoryChunkLayout::kSizeOffset ==
                 offsetof(BasicMemoryChunk, size_));
   static_assert(MemoryChunkLayout::kFlagsOffset ==
-                offsetof(BasicMemoryChunk, main_thread_flags_));
+                offsetof(MemoryChunkHeader, main_thread_flags_));
   static_assert(MemoryChunkLayout::kHeapOffset ==
                 offsetof(BasicMemoryChunk, heap_));
   static_assert(offsetof(BasicMemoryChunk, size_) ==

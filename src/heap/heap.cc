@@ -2554,14 +2554,14 @@ void Heap::CompleteSweepingYoung() {
 void Heap::EnsureSweepingCompletedForObject(Tagged<HeapObject> object) {
   if (!sweeping_in_progress()) return;
 
-  BasicMemoryChunk* basic_chunk = BasicMemoryChunk::FromHeapObject(object);
-  if (basic_chunk->InReadOnlySpace()) return;
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(object);
+  if (header->InReadOnlySpace()) return;
 
-  MemoryChunk* chunk = MemoryChunk::cast(basic_chunk);
+  MemoryChunk* chunk = MemoryChunk::cast(header->MemoryChunk());
   if (chunk->SweepingDone()) return;
 
   // SweepingDone() is always true for large pages.
-  DCHECK(!chunk->IsLargePage());
+  DCHECK(!header->IsLargePage());
 
   Page* page = Page::cast(chunk);
   sweeper()->EnsurePageIsSwept(page);
@@ -2865,7 +2865,7 @@ void Heap::ExternalStringTable::VerifyYoung() {
     Tagged<String> obj =
         Tagged<String>::cast(Tagged<Object>(young_strings_[i]));
     MemoryChunk* mc = MemoryChunk::FromHeapObject(obj);
-    DCHECK(mc->InYoungGeneration());
+    DCHECK(mc->GetHeader()->InYoungGeneration());
     DCHECK(heap_->InYoungGeneration(obj));
     DCHECK(!IsTheHole(obj, heap_->isolate()));
     DCHECK(IsExternalString(obj));
@@ -2889,7 +2889,7 @@ void Heap::ExternalStringTable::Verify() {
   for (size_t i = 0; i < old_strings_.size(); ++i) {
     Tagged<String> obj = Tagged<String>::cast(Tagged<Object>(old_strings_[i]));
     MemoryChunk* mc = MemoryChunk::FromHeapObject(obj);
-    DCHECK(!mc->InYoungGeneration());
+    DCHECK(!mc->GetHeader()->InYoungGeneration());
     DCHECK(!heap_->InYoungGeneration(obj));
     DCHECK(!IsTheHole(obj, heap_->isolate()));
     DCHECK(IsExternalString(obj));
@@ -3294,10 +3294,10 @@ void CreateFillerObjectAtImpl(const WritableFreeSpace& free_space, Heap* heap,
 
 #ifdef DEBUG
 void VerifyNoNeedToClearSlots(Address start, Address end) {
-  BasicMemoryChunk* basic_chunk = BasicMemoryChunk::FromAddress(start);
-  if (basic_chunk->InReadOnlySpace()) return;
-  MemoryChunk* chunk = static_cast<MemoryChunk*>(basic_chunk);
-  if (chunk->InYoungGeneration()) return;
+  MemoryChunkHeader* header = MemoryChunkHeader::FromAddress(start);
+  if (header->InReadOnlySpace()) return;
+  if (header->InYoungGeneration()) return;
+  MemoryChunk* chunk = static_cast<MemoryChunk*>(header->MemoryChunk());
   BaseSpace* space = chunk->owner();
   space->heap()->VerifySlotRangeHasNoRecordedSlots(start, end);
 }
@@ -3319,7 +3319,7 @@ void Heap::CreateFillerObjectAtBackground(const WritableFreeSpace& free_space) {
 void Heap::CreateFillerObjectAt(Address addr, int size,
                                 ClearFreedMemoryMode clear_memory_mode) {
   if (size == 0) return;
-  if (BasicMemoryChunk::FromAddress(addr)->executable()) {
+  if (MemoryChunkHeader::FromAddress(addr)->executable()) {
     WritableJitPage jit_page(addr, size);
     WritableFreeSpace free_space = jit_page.FreeRange(addr, size);
     CreateFillerObjectAtRaw(free_space, clear_memory_mode,
@@ -3386,15 +3386,15 @@ bool Heap::IsImmovable(Tagged<HeapObject> object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL)
     return third_party_heap::Heap::IsImmovable(object);
 
-  BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(object);
-  return chunk->NeverEvacuate() || IsLargeObject(object);
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(object);
+  return header->NeverEvacuate() || header->IsLargePage();
 }
 
 bool Heap::IsLargeObject(Tagged<HeapObject> object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL)
     return third_party_heap::Heap::InLargeObjectSpace(object.address()) ||
            third_party_heap::Heap::InSpace(object.address(), CODE_LO_SPACE);
-  return BasicMemoryChunk::FromHeapObject(object)->IsLargePage();
+  return MemoryChunkHeader::FromHeapObject(object)->IsLargePage();
 }
 
 #ifdef ENABLE_SLOW_DCHECKS
@@ -3440,7 +3440,7 @@ namespace {
 bool MayContainRecordedSlots(Tagged<HeapObject> object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return false;
   // New space object do not have recorded slots.
-  if (BasicMemoryChunk::FromHeapObject(object)->InYoungGeneration()) {
+  if (MemoryChunkHeader::FromHeapObject(object)->InYoungGeneration()) {
     return false;
   }
   // Allowlist objects that definitely do not have pointers.
@@ -5896,7 +5896,7 @@ void Heap::NotifyDeserializationComplete() {
 #ifdef DEBUG
     // All pages right after bootstrapping must be marked as never-evacuate.
     for (Page* p : *s) {
-      DCHECK(p->NeverEvacuate());
+      DCHECK(p->GetHeader()->NeverEvacuate());
     }
 #endif  // DEBUG
   }
@@ -5931,7 +5931,7 @@ void Heap::NotifyOldGenerationExpansion(LocalHeap* local_heap,
   // Pages created during bootstrapping may contain immortal immovable objects.
   if (!deserialization_complete()) {
     DCHECK_NE(NEW_SPACE, chunk->owner()->identity());
-    chunk->MarkNeverEvacuate();
+    chunk->GetHeader()->MarkNeverEvacuate();
   }
   if (IsAnyCodeSpace(space)) {
     isolate()->AddCodeMemoryChunk(chunk);
@@ -6349,8 +6349,9 @@ void Heap::CheckHandleCount() {
 void Heap::ClearRecordedSlot(Tagged<HeapObject> object, ObjectSlot slot) {
 #ifndef V8_DISABLE_WRITE_BARRIERS
   DCHECK(!IsLargeObject(object));
-  Page* page = Page::FromAddress(slot.address());
-  if (!page->InYoungGeneration()) {
+  MemoryChunkHeader* header = MemoryChunkHeader::FromAddress(slot.address());
+  if (!header->InYoungGeneration()) {
+    Page* page = Page::cast(header->MemoryChunk());
     DCHECK_EQ(page->owner_identity(), OLD_SPACE);
 
     // We only need to remove that slot when sweeping is still in progress.
@@ -6391,9 +6392,10 @@ void Heap::VerifySlotRangeHasNoRecordedSlots(Address start, Address end) {
 
 void Heap::ClearRecordedSlotRange(Address start, Address end) {
 #ifndef V8_DISABLE_WRITE_BARRIERS
-  Page* page = Page::FromAddress(start);
-  DCHECK(!page->IsLargePage());
-  if (!page->InYoungGeneration()) {
+  MemoryChunkHeader* header = MemoryChunkHeader::FromAddress(start);
+  DCHECK(!header->IsLargePage());
+  if (!header->InYoungGeneration()) {
+    Page* page = Page::cast(header->MemoryChunk());
     // This method will be invoked on objects in shared space for
     // internalization and string forwarding during GC.
     DCHECK(page->owner_identity() == OLD_SPACE ||
@@ -7098,13 +7100,14 @@ base::Optional<Tagged<Code>> Heap::TryFindCodeForInnerPointerForPrinting(
 void Heap::CombinedGenerationalAndSharedBarrierSlow(Tagged<HeapObject> object,
                                                     Address slot,
                                                     Tagged<HeapObject> value) {
-  MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
+  MemoryChunkHeader* value_chunk_header =
+      MemoryChunkHeader::FromHeapObject(value);
 
-  if (value_chunk->InYoungGeneration()) {
+  if (value_chunk_header->InYoungGeneration()) {
     Heap::GenerationalBarrierSlow(object, slot, value);
 
   } else {
-    DCHECK(value_chunk->InWritableSharedSpace());
+    DCHECK(value_chunk_header->InWritableSharedSpace());
     DCHECK(!InWritableSharedSpace(object));
     Heap::SharedHeapBarrierSlow(object, slot);
   }
@@ -7112,14 +7115,15 @@ void Heap::CombinedGenerationalAndSharedBarrierSlow(Tagged<HeapObject> object,
 
 void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
     Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value) {
-  MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
+  MemoryChunkHeader* value_chunk_header =
+      MemoryChunkHeader::FromHeapObject(value);
 
-  if (value_chunk->InYoungGeneration()) {
+  if (value_chunk_header->InYoungGeneration()) {
     MemoryChunk* table_chunk = MemoryChunk::FromHeapObject(table);
     table_chunk->heap()->RecordEphemeronKeyWrite(table, slot);
 
   } else {
-    DCHECK(value_chunk->InWritableSharedSpace());
+    DCHECK(value_chunk_header->InWritableSharedSpace());
     DCHECK(!InWritableSharedSpace(table));
     Heap::SharedHeapBarrierSlow(table, slot);
   }
@@ -7138,7 +7142,7 @@ void Heap::GenerationalBarrierSlow(Tagged<HeapObject> object, Address slot,
 
 void Heap::SharedHeapBarrierSlow(Tagged<HeapObject> object, Address slot) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-  DCHECK(!chunk->InWritableSharedSpace());
+  DCHECK(!chunk->GetHeader()->InWritableSharedSpace());
   RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk, slot);
 }
 
@@ -7164,7 +7168,7 @@ enum RangeWriteBarrierMode {
 };
 
 template <int kModeMask, typename TSlot>
-void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page,
+void Heap::WriteBarrierForRangeImpl(MemoryChunkHeader* source_page,
                                     Tagged<HeapObject> object, TSlot start_slot,
                                     TSlot end_slot) {
   // At least one of generational or marking write barrier should be requested.
@@ -7180,6 +7184,7 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page,
   }
 
   MarkCompactCollector* collector = this->mark_compact_collector();
+  MemoryChunk* source_chunk = MemoryChunk::cast(source_page->MemoryChunk());
 
   for (TSlot slot = start_slot; slot < end_slot; ++slot) {
     typename TSlot::TObject value = *slot;
@@ -7189,10 +7194,10 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page,
     if (kModeMask & kDoGenerationalOrShared) {
       if (Heap::InYoungGeneration(value_heap_object)) {
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
-            source_page, slot.address());
+            source_chunk, slot.address());
       } else if (InWritableSharedSpace(value_heap_object)) {
         RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
-            source_page, slot.address());
+            source_chunk, slot.address());
       }
     }
 
@@ -7218,7 +7223,7 @@ template <typename TSlot>
 void Heap::WriteBarrierForRange(Tagged<HeapObject> object, TSlot start_slot,
                                 TSlot end_slot) {
   if (v8_flags.disable_write_barriers) return;
-  MemoryChunk* source_page = MemoryChunk::FromHeapObject(object);
+  MemoryChunkHeader* source_page = MemoryChunkHeader::FromHeapObject(object);
   base::Flags<RangeWriteBarrierMode> mode;
 
   if (!source_page->InYoungGeneration() &&
@@ -7284,20 +7289,13 @@ bool Heap::PageFlagsAreConsistent(Tagged<HeapObject> object) {
     return true;
   }
   BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(object);
-  MemoryChunkHeader* slim_chunk = MemoryChunkHeader::FromHeapObject(object);
-
-  // Slim chunk flags consistency.
-  CHECK_EQ(chunk->InYoungGeneration(), slim_chunk->InYoungGeneration());
-  CHECK_EQ(chunk->IsFlagSet(MemoryChunkHeader::INCREMENTAL_MARKING),
-           slim_chunk->IsMarking());
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(object);
 
   AllocationSpace identity = chunk->owner()->identity();
 
   // Generation consistency.
   CHECK_EQ(identity == NEW_SPACE || identity == NEW_LO_SPACE,
-           slim_chunk->InYoungGeneration());
-  // Read-only consistency.
-  CHECK_EQ(chunk->InReadOnlySpace(), slim_chunk->InReadOnlySpace());
+           header->InYoungGeneration());
 
   // Marking consistency.
   if (chunk->IsWritable()) {
@@ -7305,18 +7303,17 @@ bool Heap::PageFlagsAreConsistent(Tagged<HeapObject> object) {
     // find a heap. The exception is when the ReadOnlySpace is writeable, during
     // bootstrapping, so explicitly allow this case.
     Heap* heap = Heap::FromWritableHeapObject(object);
-    if (slim_chunk->InWritableSharedSpace()) {
+    if (header->InWritableSharedSpace()) {
       // The marking bit is not set for chunks in shared spaces during MinorMS
       // concurrent marking.
-      CHECK_EQ(slim_chunk->IsMarking(),
+      CHECK_EQ(header->IsMarking(),
                heap->incremental_marking()->IsMajorMarking());
     } else {
-      CHECK_EQ(slim_chunk->IsMarking(),
-               heap->incremental_marking()->IsMarking());
+      CHECK_EQ(header->IsMarking(), heap->incremental_marking()->IsMarking());
     }
   } else {
     // Non-writable RO_SPACE must never have marking flag set.
-    CHECK(!slim_chunk->IsMarking());
+    CHECK(!header->IsMarking());
   }
   return true;
 }
