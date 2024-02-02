@@ -303,9 +303,20 @@ class BranchEliminationReducer : public Next {
       goto no_change;
     }
 
+    // Maximum size up to which we allow cloning a block. Cloning too large
+    // blocks will lead to increasing the size of the graph too much, which will
+    // lead to slower compile time, and larger generated code.
+    // Note that we don't take this limit into account when cloning blocks
+    // containing Returns, because we assume that this should be fairly rare.
+    static constexpr int kMaxOpCountForCloning = 15;
+
     const Operation& last_op =
         destination_origin->LastOperation(__ input_graph());
     if (const BranchOp* branch = last_op.template TryCast<BranchOp>()) {
+      if (destination_origin->OpCountUpperBound() > kMaxOpCountForCloning) {
+        goto no_change;
+      }
+
       OpIndex condition = __ template MapToNewGraph<true>(branch->condition());
       if (condition.valid()) {
         base::Optional<bool> condition_value = known_conditions_.Get(condition);
