@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ecc7c55_30c08643",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-02T11:39:03Z",
+      "side": 1,
+      "message": "Can we DCHECK here that TRUSTED_TO_TRUSTED is null as well like we do for OLD_TO_OLD?",
+      "revId": "994a5741cfb75fa6c7323d784b18ac4f8800e4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
