@@ -4802,6 +4802,14 @@ void PreProcessUnicodeFilenameArg(char* argv[], int i) {
 
 #endif
 
+#define DISABLE_FLAG(flag)                                                    \
+  if (i::v8_flags.flag) {                                                     \
+    fprintf(stderr,                                                           \
+           "Warning: disabling flag --" #flag " due to conflicting flags\n"); \
+    i::v8_flags.flag = false;                                                 \
+  }
+
+
 bool Shell::SetOptions(int argc, char* argv[]) {
   bool logfile_per_isolate = false;
   options.d8_path = argv[0];
@@ -5050,6 +5058,12 @@ bool Shell::SetOptions(int argc, char* argv[]) {
   i::v8_flags.abort_on_contradictory_flags = true;
   i::FlagList::SetFlagsFromCommandLine(&argc, argv, true,
                                        HelpOptions(HelpOptions::kExit, usage));
+
+  if (i::v8_flags.fuzzing && i::v8_flags.jitless && i::v8_flags.stress_maglev) {
+    DISABLE_FLAG(jitless);
+  }
+  std::cout << "Jitless: " << i::v8_flags.jitless << " Maglev: " << i::v8_flags.maglev << std::endl;
+
   options.mock_arraybuffer_allocator = i::v8_flags.mock_arraybuffer_allocator;
   options.mock_arraybuffer_allocator_limit =
       i::v8_flags.mock_arraybuffer_allocator_limit;
