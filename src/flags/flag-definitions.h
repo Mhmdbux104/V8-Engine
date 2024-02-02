@@ -77,6 +77,14 @@
   changed |= TriggerImplication(!v8_flags.whenflag, "!" #whenflag, \
                                 &v8_flags.thenflag, #thenflag, value, false);
 
+
+#elif defined(FLAG_MODE_TRACK_IMPLICATIONS)
+#define DEFINE_VALUE_IMPLICATION(whenflag, thenflag, value)   \
+  TrackImplication(true, #whenflag, value, #thenflag);
+
+#define DEFINE_NEG_VALUE_IMPLICATION(whenflag, thenflag, value)    \
+  TrackImplication(false, #whenflag, value, #thenflag);
+
 // We apply a generic macro to the flags.
 #elif defined(FLAG_MODE_APPLY)
 
@@ -2472,7 +2480,7 @@ DEFINE_BOOL(freeze_flags_after_init, true,
 
 // mksnapshot.cc
 DEFINE_STRING(embedded_src, nullptr,
-              "Path for the generated embedded data file. (mksnapshot only)")
+              "Path for the generated- embedded data file. (mksnapshot only)")
 DEFINE_STRING(
     embedded_variant, nullptr,
     "Label to disambiguate symbols in embedded data file. (mksnapshot only)")
@@ -2912,6 +2920,8 @@ DEFINE_BOOL(verify_predictable, false,
 DEFINE_IMPLICATION(verify_predictable, predictable)
 DEFINE_INT(dump_allocations_digest_at_alloc, -1,
            "dump allocations digest each n-th allocation")
+
+//#include "src/flags/generated-flag-definitions.h"
 
 // Cleanup...
 #undef FLAG_FULL
