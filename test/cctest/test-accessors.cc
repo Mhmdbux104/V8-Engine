@@ -752,7 +752,7 @@ TEST(PrototypeGetterAccessCheck) {
   v8::HandleScope scope(isolate);
   auto fun_templ = v8::FunctionTemplate::New(isolate);
   auto getter_templ = v8::FunctionTemplate::New(isolate, handle_property);
-  getter_templ->SetAcceptAnyReceiver(false);
+  getter_templ->SetAcceptAnyReceiver(isolate, false);
   fun_templ->InstanceTemplate()->SetAccessorProperty(v8_str("foo"),
                                                      getter_templ);
   auto obj_templ = v8::ObjectTemplate::New(isolate);

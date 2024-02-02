@@ -1923,7 +1923,7 @@ Local<FunctionTemplate> Shell::CreateLeafInterfaceTypeTemplate(
   Local<FunctionTemplate> leaf_object_ctor =
       FunctionTemplate::New(isolate, CreateLeafInterfaceObject);
   leaf_object_ctor->SetClassName(
-      String::NewFromUtf8Literal(isolate, "LeafInterfaceType"));
+      isolate, String::NewFromUtf8Literal(isolate, "LeafInterfaceType"));
   return leaf_object_ctor;
 }
 

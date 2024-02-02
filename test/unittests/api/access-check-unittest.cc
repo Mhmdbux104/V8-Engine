@@ -144,10 +144,10 @@ TEST_F(AccessCheckTest, GetOwnPropertyDescriptor) {
 
   Local<FunctionTemplate> getter_template = FunctionTemplate::New(
       isolate(), [](const FunctionCallbackInfo<Value>& info) { FAIL(); });
-  getter_template->SetAcceptAnyReceiver(false);
+  getter_template->SetAcceptAnyReceiver(isolate(), false);
   Local<FunctionTemplate> setter_template = FunctionTemplate::New(
       isolate(), [](const FunctionCallbackInfo<v8::Value>& info) { FAIL(); });
-  setter_template->SetAcceptAnyReceiver(false);
+  setter_template->SetAcceptAnyReceiver(isolate(), false);
   global_template->SetAccessorProperty(NewString("property"), getter_template,
                                        setter_template);
 

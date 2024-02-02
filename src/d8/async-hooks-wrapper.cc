@@ -61,7 +61,8 @@ AsyncHooks::AsyncHooks(v8::Isolate* v8_isolate) : v8_isolate_(v8_isolate) {
 
   async_hook_ctor.Reset(v8_isolate_, FunctionTemplate::New(v8_isolate_));
   async_hook_ctor.Get(v8_isolate_)
-      ->SetClassName(String::NewFromUtf8Literal(v8_isolate_, "AsyncHook"));
+      ->SetClassName(v8_isolate_,
+                     String::NewFromUtf8Literal(v8_isolate_, "AsyncHook"));
 
   async_hooks_templ.Reset(v8_isolate_,
                           async_hook_ctor.Get(v8_isolate_)->InstanceTemplate());
