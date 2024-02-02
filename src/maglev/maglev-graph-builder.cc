@@ -5728,7 +5728,7 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
   }
 
   compiler::BytecodeArrayRef bytecode = shared.GetBytecodeArray(broker());
-  graph()->inlined_functions().push_back(
+  compilation_unit_->info()->inlined_functions().push_back(
       OptimizedCompilationInfo::InlinedFunctionHolder(
           shared.object(), bytecode.object(), current_source_position_));
   if (v8_flags.profile_guided_optimization &&
@@ -5737,7 +5737,8 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
     shared.object()->set_cached_tiering_decision(
         CachedTieringDecision::kNormal);
   }
-  int inlining_id = static_cast<int>(graph()->inlined_functions().size() - 1);
+  int inlining_id = static_cast<int>(
+      compilation_unit_->info()->inlined_functions().size() - 1);
 
   // Create a new compilation unit and graph builder for the inlined
   // function.
