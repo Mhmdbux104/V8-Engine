@@ -3165,6 +3165,7 @@ struct StackPointerGreaterThanOp
 struct StackSlotOp : FixedArityOperationT<0, StackSlotOp> {
   int size;
   int alignment;
+  bool is_tagged;
 
   // We can freely reorder stack slot operations, but must not de-duplicate
   // them.
@@ -3178,9 +3179,10 @@ struct StackSlotOp : FixedArityOperationT<0, StackSlotOp> {
     return {};
   }
 
-  StackSlotOp(int size, int alignment) : size(size), alignment(alignment) {}
+  StackSlotOp(int size, int alignment, bool is_tagged = false)
+      : size(size), alignment(alignment), is_tagged(is_tagged) {}
   void Validate(const Graph& graph) const {}
-  auto options() const { return std::tuple{size, alignment}; }
+  auto options() const { return std::tuple{size, alignment, is_tagged}; }
 };
 
 // Values that are constant for the current stack frame/invocation.

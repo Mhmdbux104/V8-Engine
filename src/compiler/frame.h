@@ -166,6 +166,8 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
     return slot + slots - 1;
   }
 
+  void AddTaggedStackSlot(int slot) { tagged_slots_.push_back(slot); }
+
   void EnsureReturnSlots(int count) {
     DCHECK(!frame_aligned_);
     return_slot_count_ = std::max(return_slot_count_, count);
@@ -181,6 +183,8 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
     return slot_allocator_.Size() - 1;
   }
 
+  const std::vector<int>& tagged_slots() const { return tagged_slots_; }
+
  private:
   int fixed_slot_count_;
   int spill_slot_count_ = 0;
@@ -190,6 +194,7 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   AlignedSlotAllocator slot_allocator_;
   BitVector* allocated_registers_;
   BitVector* allocated_double_registers_;
+  std::vector<int> tagged_slots_;
 #if DEBUG
   bool spill_slots_finished_ = false;
   bool frame_aligned_ = false;

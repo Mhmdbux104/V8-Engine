@@ -1546,21 +1546,19 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         set_isolate_data_slots = SetIsolateDataSlots::kNo;
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
+      int call_pc_offset;
       if (HasImmediateInput(instr, 0)) {
         ExternalReference ref = i.InputExternalReference(0);
-        __ CallCFunction(ref, num_gp_parameters + num_fp_parameters,
-                         set_isolate_data_slots);
+        call_pc_offset = __ CallCFunction(
+            ref, num_gp_parameters + num_fp_parameters, set_isolate_data_slots);
       } else {
         Register func = i.InputRegister(0);
-        __ CallCFunction(func, num_gp_parameters + num_fp_parameters,
-                         set_isolate_data_slots);
+        call_pc_offset =
+            __ CallCFunction(func, num_gp_parameters + num_fp_parameters,
+                             set_isolate_data_slots);
       }
       __ bind(&return_location);
-#if V8_ENABLE_WEBASSEMBLY
-      if (linkage()->GetIncomingDescriptor()->IsWasmCapiFunction()) {
-        RecordSafepoint(instr->reference_map());
-      }
-#endif  // V8_ENABLE_WEBASSEMBLY
+      RecordSafepoint(instr->reference_map(), call_pc_offset);
       frame_access_state()->SetFrameAccessToDefault();
       // Ideally, we should decrement SP delta to match the change of stack
       // pointer in CallCFunction. However, for certain architectures (e.g.
@@ -7126,6 +7124,18 @@ void CodeGenerator::AssembleConstructFrame() {
       __ AllocateStackSpace(required_slots * kSystemPointerSize);
     }
   }
+
+  __ nop();
+  __ nop();
+
+  for (int spill_slot : frame()->tagged_slots()) {
+    FrameOffset offset = frame_access_state()->GetFrameOffset(spill_slot);
+    Register base = offset.from_stack_pointer() ? rsp : rbp;
+    __ movq(Operand(base, offset.offset()), Immediate(0));
+  }
+
+  __ nop();
+  __ nop();
 
   if (!saves_fp.is_empty()) {  // Save callee-saved XMM registers.
     const uint32_t saves_fp_count = saves_fp.Count();
