@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd31bab4_4dc853f9",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-02T11:50:33Z",
+      "side": 1,
+      "message": "`std::format` would be great here... 😊",
+      "range": {
+        "startLine": 751,
+        "startChar": 22,
+        "endLine": 751,
+        "endChar": 72
+      },
+      "revId": "8d134de9270551b2545eb566409063fe161724c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
