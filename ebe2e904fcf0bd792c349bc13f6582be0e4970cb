@@ -124,6 +124,24 @@
       "parentUuid": "8bb1c9cc_0b30122b",
       "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b96e47_e3627176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-02-02T09:06:26Z",
+      "side": 1,
+      "message": "Yes, I have some hacky implementation of these followups, they works well for microbench but I need some investigation to evaluate the impact for real-world benchmark.\n\nAnd I forget to mention that, one of the most important followup is that we need to make the register type in bytecode survive across a branch. Currently it is flushed after a branch, so for now this CL doesn\u0027t work for the hot loop in React-TodoMVC:\n```\n  // Remaining properties are added to a new props object\n  for (propName in config) {\n    if (\n      hasOwnProperty.call(config, propName) \u0026\u0026\n      !RESERVED_PROPS.hasOwnProperty(propName)\n    ) {\n      props[propName] \u003d config[propName];\n    }\n  }\n```\nI did a profiling of React and found that half of the calls to Builtin_KeyedLoadIC_Megamorphic are from Sparkplug, so we still have something to optimize here.",
+      "parentUuid": "79d3b9ce_9c5c2227",
+      "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
