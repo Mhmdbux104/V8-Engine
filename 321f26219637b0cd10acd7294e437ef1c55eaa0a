@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f8baf82b_3d5d6981",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 29
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-02-03T01:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40757495_fcac2100",
+      "revId": "321f26219637b0cd10acd7294e437ef1c55eaa0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "56c6d25b_6aa37d13",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 29
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e320948a_30c42d44",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-02-03T01:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9c77f02_b6f9b9c8",
+      "revId": "321f26219637b0cd10acd7294e437ef1c55eaa0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea93316e_13fb288b",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-02-01T23:16:18Z",
       "side": 1,
       "message": "Please match the order of the enum values with the C++ definition.",
+      "revId": "321f26219637b0cd10acd7294e437ef1c55eaa0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc790c8e_53c3b605",
+        "filename": "src/objects/scope-info.tq",
+        "patchSetId": 29
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-02-03T01:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea93316e_13fb288b",
       "revId": "321f26219637b0cd10acd7294e437ef1c55eaa0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af49c14_94ea140a",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-02-03T01:03:03Z",
+      "side": 1,
+      "message": "Sure. Added!",
+      "parentUuid": "03667233_8a2f63eb",
+      "revId": "321f26219637b0cd10acd7294e437ef1c55eaa0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a8f4f0_83580ec5",
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7561af3_ef502104",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 4193,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-02-03T01:03:03Z",
+      "side": 1,
+      "message": "Is it enough to add this line as a comment or you mean add a detailed comment?",
+      "parentUuid": "57a8f4f0_83580ec5",
+      "revId": "321f26219637b0cd10acd7294e437ef1c55eaa0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4baf219c_b1cfc5d4",
@@ -116,6 +206,30 @@
       "writtenOn": "2024-02-01T23:16:18Z",
       "side": 1,
       "message": "Consider renaming `starts_with_using` to `starts_with_using_keyword`. Also nit: everything after the first `\u0026\u0026` would be more readable refactored to a helper function like `IsNextUsingKeyword()`, parallel to the `starts_with_let \u0026\u0026 IsNextLetKeyword()` check below.",
+      "range": {
+        "startLine": 6264,
+        "startChar": 0,
+        "endLine": 6265,
+        "endChar": 65
+      },
+      "revId": "321f26219637b0cd10acd7294e437ef1c55eaa0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592d33dd_c3ba93c5",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 6265,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-02-03T01:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4baf219c_b1cfc5d4",
       "range": {
         "startLine": 6264,
         "startChar": 0,

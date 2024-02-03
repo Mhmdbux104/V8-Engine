@@ -16,6 +16,24 @@
       "message": "I\u0027m suspicious of some of these tests, since I feel like they\u0027re testing the fact that `using` is disallowed at script top-levels.\n\nWe should have tests for:\n\n- `using` being disallowed at script top-levels\n- `using` being disallowed due to specific restrictions (what you have here) inside block scopes\n- `using` being allowed when contained inside Block, CaseBlock, ForStatement, ForInOfStatement, FunctionBody, GeneratorBody, AsyncGeneratorBody, AsyncFunctionBody, ClassStaticBlockBody, or ClassBody.",
       "revId": "3ec671bfde25612050fb4efba099e37c8b617530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b51f452_be4fe0b6",
+        "filename": "test/unittests/parser/decls-unittest.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-02-03T01:03:03Z",
+      "side": 1,
+      "message": "That\u0027s a good catch. Now, the first test is `using` being disallowed at script top-level The next 5 are `using` being disallowed due to specific restrictions inside block scopes. The rest are `using` being allowed when contained inside Block, CaseBlock, ForStatement, ForInOfStatement, FunctionBody, GeneratorBody, AsyncGeneratorBody, AsyncFunctionBody, and ClassStaticBlockBody. We ignore ClassBody for now because it seems not applicable.",
+      "parentUuid": "1eea6c8f_3622620c",
+      "revId": "3ec671bfde25612050fb4efba099e37c8b617530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
