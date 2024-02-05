@@ -16,6 +16,40 @@
       "message": "This looks reasonable to me, but I am not an expert in the instruction selector.\nDarius, can you take a look please?",
       "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f4fcfc_17fd3c9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-02-05T16:07:30Z",
+      "side": 1,
+      "message": "Hello!\n\nI just stumbled upon this CL and I was surprised by the code-generator changes, I added a comment in case that\u0027s helpful!\n\nThanks,\nPierre",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82ffbab_140b0de6",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-02-05T16:07:30Z",
+      "side": 1,
+      "message": "Naively, on arm64, I think that the `VisitWordCompareZero` should be able to generate an optimized sequence already, as we already have logic to emit a comparison instruction folded with a shift. That way, we would have a continuation attached to the `cmn` instruction, rather than the shift, which should work without any new code in the code-generator, as it can already generate comparisons which shifts.\n\nDoes this make sense? In particular, I\u0027m thinking the following code path should work:\n\n    VistiWordCompareZero \n      -\u003e VisitWord32Compare \n        -\u003e VisitBinop(kArm64Cmp)\n          -\u003e TryMatchAnyShift()\n  \nWith `TryMatchAnyShift()` adding a `kMode_Operand2_R_LSR_I` to the comparison, to elimitate the `lsr` instruction.\n\nClearly this isn\u0027t happening today though 😊, so something\u0027s up! Maybe related to `CanCover()`? I don\u0027t know exactly that the input graph looks like for wasm64 bound checks, I might be mis-understanding the patterns.",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
