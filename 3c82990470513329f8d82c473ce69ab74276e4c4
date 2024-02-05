@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0b866a_d79415db",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-02-05T08:32:56Z",
+      "side": 1,
+      "message": "Revert before landing and enable in `BUILD.gn` in a separate CL.",
+      "range": {
+        "startLine": 1303,
+        "startChar": 28,
+        "endLine": 1303,
+        "endChar": 32
+      },
+      "revId": "3c82990470513329f8d82c473ce69ab74276e4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
