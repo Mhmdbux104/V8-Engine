@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc3c103_3118c7c9",
+        "filename": "src/base/platform/platform-starboard.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291363
+      },
+      "writtenOn": "2024-02-05T19:00:10Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "3e6164f9_c6054275",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "c030b0e21d08dfea335eb0f8cde25f9325b2cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4098e447_3a98f751",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-05T18:18:19Z",
       "side": 1,
       "message": "`TimeConstants::kMicroSecondsPerSecond`",
+      "range": {
+        "startLine": 90,
+        "startChar": 23,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "c030b0e21d08dfea335eb0f8cde25f9325b2cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50272e5c_4848ba18",
+        "filename": "src/base/platform/platform-starboard.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1291363
+      },
+      "writtenOn": "2024-02-05T19:00:10Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "4098e447_3a98f751",
       "range": {
         "startLine": 90,
         "startChar": 23,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1c7a23_cd522d44",
+        "filename": "src/base/platform/platform-starboard.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291363
+      },
+      "writtenOn": "2024-02-05T19:00:10Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "14d2f174_2a2f8e46",
+      "range": {
+        "startLine": 91,
+        "startChar": 24,
+        "endLine": 91,
+        "endChar": 33
+      },
+      "revId": "c030b0e21d08dfea335eb0f8cde25f9325b2cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65f6cef0_36a2f37c",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9483c997_abc273e4",
+        "filename": "src/base/platform/platform-starboard.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1291363
+      },
+      "writtenOn": "2024-02-05T19:00:10Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "65f6cef0_36a2f37c",
+      "range": {
+        "startLine": 455,
+        "startChar": 29,
+        "endLine": 455,
+        "endChar": 38
+      },
+      "revId": "c030b0e21d08dfea335eb0f8cde25f9325b2cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e6567c_8a440079",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-02-05T18:18:19Z",
       "side": 1,
       "message": "Wrong cast",
+      "range": {
+        "startLine": 456,
+        "startChar": 9,
+        "endLine": 456,
+        "endChar": 16
+      },
+      "revId": "c030b0e21d08dfea335eb0f8cde25f9325b2cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6442ce8_c2d26392",
+        "filename": "src/base/platform/platform-starboard.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1291363
+      },
+      "writtenOn": "2024-02-05T19:00:10Z",
+      "side": 1,
+      "message": "It looks right to me:\nhttps://github.com/youtube/cobalt/blob/d8c0592fa/starboard/client_porting/eztime/eztime.h#L67",
+      "parentUuid": "90e6567c_8a440079",
       "range": {
         "startLine": 456,
         "startChar": 9,
