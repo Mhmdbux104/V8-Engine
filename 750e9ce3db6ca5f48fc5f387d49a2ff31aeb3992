@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "75a3305d_5cd48f03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-05T15:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1469aa45_e929b727",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "848c2e25_ee6662c8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -103,6 +121,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45ace9a_8e1877c0",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-05T15:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e59d7e1_b6854001",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa4c67d_4ed97302",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-05T15:15:51Z",
+      "side": 1,
+      "message": "Humm, interesting idea.  I suspect a RememberedSet is more appropriate because we don\u0027t know what slots to promote until the very end of marking: we just collect record all slots, and at the end promote just those slots on promoted pages.  Having the ability to iterate by page would seem to make RememberedSet a better fit.",
+      "parentUuid": "d30c53e0_a964819b",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeae9252_b53dbca6",
@@ -116,6 +170,24 @@
       "writtenOn": "2024-01-12T08:08:05Z",
       "side": 1,
       "message": "I suspect we don\u0027t have external pointer slots in large objects and even if so in the first kPageSize bytes. I guess we should at least have a CHECK or something to assert this.",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "129c1bc8_1234002b",
+        "filename": "src/sandbox/isolate-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-05T15:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeae9252_b53dbca6",
       "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

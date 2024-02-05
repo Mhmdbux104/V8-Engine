@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2799983c_c91cdbb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-05T15:15:51Z",
+      "side": 1,
+      "message": "Updated patch addresses comments (except for FIXME regarding large objects with external pointer fields; will follow up).  Compiles and fails a bunch of tests.\n\nIn the original patch, I was wondering when / how to evacuate the young external pointer space during a major GC, and relatedly what to do with EPT allocations during concurrent major marking.  My current plan is to do the same thing as with the old EPT space: optionally turn on compacting for the ExternalPointerSpace, and `ExternalPointerTable::Mark` as usual.\n\nIt\u0027s not quite working.  I think minor GC is OK, but I\u0027m still missing some part of how to promote young EPT entries during a major GC.  Will continue tomorrow.",
+      "revId": "870cb319f9c5eabe5e1712b269fbcc606a5340e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
