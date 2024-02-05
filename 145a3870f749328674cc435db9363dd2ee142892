@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb900cd_f6a23699",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-02-05T13:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e1d012e_23589966",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "145a3870f749328674cc435db9363dd2ee142892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec51b9b9_866d447d",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-02-05T12:48:45Z",
       "side": 1,
       "message": "Nit: Let\u0027s capture explicitly (`graph` and `isolate` should be enough?)\n```suggestion\n      return base::any_of(phi-\u003einputs(), [graph, isolate](OpIndex input) {\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 42,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "145a3870f749328674cc435db9363dd2ee142892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff656575_ffca70f2",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-02-05T13:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec51b9b9_866d447d",
       "range": {
         "startLine": 41,
         "startChar": 42,
