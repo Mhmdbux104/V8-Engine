@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "effc54a2_62a2ee60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291363
+      },
+      "writtenOn": "2024-02-05T17:11:00Z",
+      "side": 1,
+      "message": "Is (Google-internal) b/156155426 sufficient?\nEach commit is also related to an internal Cobalt issue\nbut I figured those wouldn\u0027t be relevant here.\nLet me know what you think.",
+      "parentUuid": "3688da86_468595c5",
+      "revId": "ed20ab7c0167c8691237ca8501c0a755a50f2aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0edee8b_9edc256d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2024-02-05T15:15:03Z",
       "side": 1,
       "message": "Also, fwiw, you can combine more deprecations into a single CL if you like. Otherwise, we can just land things individually.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "ed20ab7c0167c8691237ca8501c0a755a50f2aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61215d73_6658be54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291363
+      },
+      "writtenOn": "2024-02-05T17:11:00Z",
+      "side": 1,
+      "message": "I prefer cherry-picking individual commits to preserve their coherence and clarity.\nDo you prefer submitting changes one by one instead of in a relation chain?",
+      "parentUuid": "e0edee8b_9edc256d",
       "range": {
         "startLine": 20,
         "startChar": 6,
