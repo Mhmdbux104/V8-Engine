@@ -68,6 +68,24 @@
       "parentUuid": "f82ffbab_140b0de6",
       "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f2cb20_4d0014c8",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-02-05T16:59:03Z",
+      "side": 1,
+      "message": "\u003e I noticed that you mentioned VisitWord32Compare. Is the first argument to Word64Select treated as a 32-bit boolean value?\n\nAh, yeah I\u0027m a bit confused now, I thought that in TurboFan all boolean inputs were implicitly treated as 32-bit values, which indeed would include Word64Select(). \n    \nIn other words, I thought the graph was implicitly this:\n\n    13:  Int64Constant[17]\n    20:  LoadImmutable[kRepWord64|kTypeUint64](19, 11)\n    21:  Word64Shr(3, 13)\n    21\u0027: Word32Equal(21, #0)\n    22:  Word64Select(21\u0027, 20, 3)\n    \nWhich would be why we generate a 32-bit `tst`, from `Word32Equal(..., #0)`:\n\n    lsr x4, x0, #N\n    tst w4, w4            // \u003c\u003d 32-bit boolean comparison, using a W register\n    csel x3, x3, x0, ne\n\nDoes this mean the above is incorrect code? I might have out-of-date information wrt TurboFan semantics, especially as I\u0027m not so familiar with how it is used for WebAssembly, I have more experience with the JS side of things.",
+      "parentUuid": "e3635e49_12b6f865",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
