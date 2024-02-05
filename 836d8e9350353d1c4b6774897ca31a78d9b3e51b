@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd744548_8e450401",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-05T14:04:15Z",
+      "side": 1,
+      "message": "Nice, so fuzzing works! 😊",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "836d8e9350353d1c4b6774897ca31a78d9b3e51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0e6f5ea3_f6c9e4ee",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -14,6 +37,69 @@
       "writtenOn": "2024-02-05T13:42:17Z",
       "side": 1,
       "message": "PTAL.",
+      "revId": "836d8e9350353d1c4b6774897ca31a78d9b3e51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b04ccf1_f41a5ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-05T14:04:15Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "836d8e9350353d1c4b6774897ca31a78d9b3e51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537cb6f6_1f16ede5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-05T14:04:15Z",
+      "side": 1,
+      "message": "Nit: I\u0027d say that\n```suggestion\n  if(module-\u003enum_imported_functions !\u003d 0) {\n    module-\u003etype_feedback.well_known_imports.Initialize(base::VectorOf(statuses));\n  }\n  return {};\n```\nis easier to read but it seems to be just too much for the 80 char limit? 😄",
+      "range": {
+        "startLine": 1681,
+        "startChar": 2,
+        "endLine": 1683,
+        "endChar": 12
+      },
+      "revId": "836d8e9350353d1c4b6774897ca31a78d9b3e51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c44dae_415e3fee",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3521,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-05T14:04:15Z",
+      "side": 1,
+      "message": "I guess, this means that the builder adds implicit rec groups for every single type? (Because these arrays need to be their own rec group for the imported strings proposal, right?)",
+      "range": {
+        "startLine": 3521,
+        "startChar": 18,
+        "endLine": 3521,
+        "endChar": 38
+      },
       "revId": "836d8e9350353d1c4b6774897ca31a78d9b3e51b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
