@@ -441,6 +441,20 @@ constexpr bool IsCommutativeNode(Opcode opcode) {
       return false;
   }
 }
+constexpr bool CanAllocateHeapNumber(Opcode opcode) {
+  switch (opcode) {
+    case Opcode::kHoleyFloat64ToTagged:
+    case Opcode::kFloat64ToTagged:
+    case Opcode::kUint32ToNumber:
+    case Opcode::kInt32ToNumber:
+    case Opcode::kLoadTaggedFieldByFieldIndex:
+    case Opcode::kLoadPolymorphicTaggedField:
+      return true;
+    default:
+      return false;
+  }
+}
+
 constexpr bool IsGapMoveNode(Opcode opcode) {
   return kFirstGapMoveNodeOpcode <= opcode && opcode <= kLastGapMoveNodeOpcode;
 }
