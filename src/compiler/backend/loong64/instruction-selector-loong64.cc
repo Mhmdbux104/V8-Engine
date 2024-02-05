@@ -3457,6 +3457,13 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitWordCompareZero(
 }
 
 template <typename Adapter>
+bool InstructionSelectorT<Adapter>::VisitWordShiftWithSelect(
+    node_t user, node_t value, FlagsContinuation* cont) {
+  // Not implemented.
+  return false;
+}
+
+template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitSwitch(node_t node,
                                                 const SwitchInfo& sw) {
   Loong64OperandGeneratorT<Adapter> g(this);

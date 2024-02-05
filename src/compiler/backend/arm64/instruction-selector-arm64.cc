@@ -5319,6 +5319,63 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitWordCompareZero(
   }
 }
 
+template <>
+bool InstructionSelectorT<TurboshaftAdapter>::VisitWordShiftWithSelect(
+    node_t user, node_t value, FlagsContinuation* cont) {
+  return false;
+}
+
+template <typename Adapter>
+bool TryVisitWordShiftSelect(InstructionSelectorT<Adapter>* selector,
+                             typename Adapter::node_t node, int bits,
+                             ArchOpcode arch_opcode,
+                             FlagsContinuationT<Adapter>* cont) {
+  Arm64OperandGeneratorT<TurbofanAdapter> g(selector);
+  Node* left = selector->input_at(node, 0);
+  Node* right = selector->input_at(node, 1);
+
+  if (!g.CanBeImmediate(right, bits == 32 ? kShift32Imm : kShift64Imm)) {
+    return false;
+  }
+
+  InstructionOperand inputs[4] = {g.UseRegister(left), g.UseImmediate(right)};
+  inputs[2] = g.Use(cont->true_value());
+  inputs[3] = g.UseRegister(cont->false_value());
+
+  selector->EmitWithContinuation(arch_opcode, 0, nullptr, 4, inputs, cont);
+
+  return true;
+}
+
+// Shared routine for multiple shift operations with select continuation.
+template <>
+bool InstructionSelectorT<TurbofanAdapter>::VisitWordShiftWithSelect(
+    Node* user, Node* value, FlagsContinuation* cont) {
+  DCHECK(cont->IsSelect());
+
+#define FLAG_SHIFT_SELECT_LIST(V) \
+  V(kWord32Shl, 32, kArm64Lsl32)  \
+  V(kWord32Shr, 32, kArm64Lsr32)  \
+  V(kWord64Shl, 64, kArm64Lsl)    \
+  V(kWord64Shr, 64, kArm64Lsr)
+
+#define FLAG_SHIFT_SELECT(code, bits, archOpcode)                       \
+  case IrOpcode::code:                                                  \
+    DCHECK_EQ(user->opcode(), IrOpcode::kWord##bits##Select);           \
+    if (IsOnlyUserOfNode(user, value)) {                                \
+      if (TryVisitWordShiftSelect(this, value, bits, archOpcode, cont)) \
+        return true;                                                    \
+    }                                                                   \
+    break;
+
+  switch (value->opcode()) {
+    FLAG_SHIFT_SELECT_LIST(FLAG_SHIFT_SELECT)
+    default:
+      return false;
+  }
+  return false;
+}
+
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitSwitch(node_t node,
                                                 const SwitchInfo& sw) {
