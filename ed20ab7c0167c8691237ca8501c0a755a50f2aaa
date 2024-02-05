@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3688da86_468595c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-05T15:15:03Z",
+      "side": 1,
+      "message": "Can you open a tracking bug for all of this issues so that they can be related to something?",
+      "revId": "ed20ab7c0167c8691237ca8501c0a755a50f2aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0edee8b_9edc256d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-05T15:15:03Z",
+      "side": 1,
+      "message": "Also, fwiw, you can combine more deprecations into a single CL if you like. Otherwise, we can just land things individually.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "ed20ab7c0167c8691237ca8501c0a755a50f2aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "752dc781_1801b30b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-05T15:15:03Z",
+      "side": 1,
+      "message": "You can la",
+      "revId": "ed20ab7c0167c8691237ca8501c0a755a50f2aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
