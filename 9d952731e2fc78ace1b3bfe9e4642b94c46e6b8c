@@ -34,6 +34,24 @@
       "parentUuid": "5d828e31_e85b0ff4",
       "revId": "9d952731e2fc78ace1b3bfe9e4642b94c46e6b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627002ef_c914e0e6",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-05T09:36:16Z",
+      "side": 1,
+      "message": "I\u0027ve moved into `Instruction` now since we have all necessary information available there and it kind of fits with the existing `HasCallDescriptorFlag` and related routines.",
+      "parentUuid": "b02789aa_37043799",
+      "revId": "9d952731e2fc78ace1b3bfe9e4642b94c46e6b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
