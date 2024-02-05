@@ -83,9 +83,7 @@ class PagedSpaceAllocatorPolicy final : public AllocatorPolicy {
 
   bool TryExpandAndAllocate(size_t size_in_bytes, AllocationOrigin origin);
 
-  V8_WARN_UNUSED_RESULT bool TryExtendLAB(int size_in_bytes);
-
-  void SetLinearAllocationArea(Address top, Address limit, Address end);
+  void SetLinearAllocationArea(Address top, Address limit);
 
   void FreeLinearAllocationAreaUnsynchronized();
 
@@ -181,8 +179,7 @@ class MainAllocator {
   }
 
   void MoveOriginalTopForward();
-  V8_EXPORT_PRIVATE void ResetLab(Address start, Address end,
-                                  Address extended_end);
+  V8_EXPORT_PRIVATE void ResetLab(Address start, Address end);
   V8_EXPORT_PRIVATE bool IsPendingAllocation(Address object_address);
 
   LinearAllocationArea& allocation_info() { return *allocation_info_; }
@@ -246,8 +243,6 @@ class MainAllocator {
   }
 
   V8_EXPORT_PRIVATE void FreeLinearAllocationArea();
-
-  void ExtendLAB(Address limit);
 
   V8_EXPORT_PRIVATE bool EnsureAllocationForTesting(
       int size_in_bytes, AllocationAlignment alignment,
@@ -319,8 +314,6 @@ class MainAllocator {
   // collected in worker isolates).
   bool in_gc_for_space() const;
 
-  bool supports_extending_lab() const { return supports_extending_lab_; }
-
   V8_EXPORT_PRIVATE bool is_main_thread() const;
 
   LocalHeap* local_heap() const { return local_heap_; }
@@ -344,8 +337,6 @@ class MainAllocator {
   LinearAllocationArea owned_allocation_info_;
   base::Optional<LinearAreaOriginalData> linear_area_original_data_;
   std::unique_ptr<AllocatorPolicy> allocator_policy_;
-
-  const bool supports_extending_lab_;
 
   friend class AllocatorPolicy;
   friend class PagedSpaceAllocatorPolicy;
