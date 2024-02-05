@@ -104,6 +104,24 @@
       "parentUuid": "e9f2cb20_4d0014c8",
       "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a638873_cd27756b",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-02-05T17:53:38Z",
+      "side": 1,
+      "message": "I see, but at least the generated code is now correct in doing a 64-bit comparison right? As in, today on the main branch, can the memory index go beyond the allocated memory and still be accepted? Because `tst` only considers the bottom 32-bits of `x4`.\n\nRegarding the optimisation, I suspect the reason is simply that 64-bit patterns are less optimized than the 32-bit ones, because they didn\u0027t use to match any real code, before WebAssemly turned up 😊\n\nFor instance, we have a `VisitWord32Compare()` that includes lots of optimisations, but we don\u0027t have a `VisitWord64Compare()`, instead, `VisitWordCompare()` which just emits a `cmp x4, #0`:\n\n        case IrOpcode::kWord32Equal:\n          cont-\u003eOverwriteAndNegateIfEqual(kEqual);\n          return VisitWord32Compare(this, value, cont);\n        // ...\n        case IrOpcode::kWord64Equal: {\n          cont-\u003eOverwriteAndNegateIfEqual(kEqual);\n          Int64BinopMatcher m(value);\n          if (m.right().Is(0)) {\n            Node* const left \u003d m.left().node();\n            if (CanCover(value, left) \u0026\u0026\n                left-\u003eopcode() \u003d\u003d IrOpcode::kWord64And) {\n              return VisitWordCompare(this, left, kArm64Tst, cont,\n                                      kLogical64Imm);\n            }\n          }\n          return VisitWordCompare(this, value, kArm64Cmp, cont, kArithmeticImm);\n        }\n\nMaybe the `VisitWord32Compare()` logic can be duplicated for 64-bit? It might be too much logic, maybe `VisitBinop\u003cAdapter, Int64BinopMatcher\u003e(selector, kArm64Cmp, ...)` would be enough to merge the `lsr`.\n\nHope this is helpful!",
+      "parentUuid": "4f78fab9_fc6ce104",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
