@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a636fe8_5390af8b",
+        "filename": "samples/shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-05T15:19:55Z",
+      "side": 1,
+      "message": "The piece of code from lines 251-267 is repeated 3 times, in small variations. I can\u0027t think of a way to refactor it without using a lambda, and I think it\u0027s better not to over-complicate this.",
+      "revId": "b2b43e72e2ee2a641c72fb581366165a75348312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
