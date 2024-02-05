@@ -16,6 +16,23 @@
       "message": "PTAL again... forget about Patchset 1, it didn\u0027t make sense! 😊",
       "revId": "69f8bcab29e5e803ddb09e1c1bef02203f48400c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff8f2c5_3ebb4946",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3770,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-05T10:45:25Z",
+      "side": 1,
+      "message": "This should be changed to NodeType::Number too, right?",
+      "revId": "69f8bcab29e5e803ddb09e1c1bef02203f48400c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
