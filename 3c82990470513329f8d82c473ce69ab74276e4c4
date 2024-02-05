@@ -94,6 +94,30 @@
       },
       "revId": "3c82990470513329f8d82c473ce69ab74276e4c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d73e41_9782d26d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-05T14:05:08Z",
+      "side": 1,
+      "message": "Oops, yes, that happens when reviewing deltas between the already reviewed patch set and the latest patch set. 😊",
+      "parentUuid": "5c2e2594_ca0d1cbb",
+      "range": {
+        "startLine": 1303,
+        "startChar": 28,
+        "endLine": 1303,
+        "endChar": 32
+      },
+      "revId": "3c82990470513329f8d82c473ce69ab74276e4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
