@@ -33,6 +33,24 @@
       "message": "This walks back the chain of backpointers; so is not as useful as you may think. It might make sense to bail out in case the `target-\u003eGetBackPointer() \u003d\u003d map_`. (They\u0027ll certainly have the same constructor if the transition trees merge)",
       "revId": "837536763c3fe87096b6569a08dfd9e2a2444a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3aeb06f_2f8e072d",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-05T15:00:05Z",
+      "side": 1,
+      "message": "yeah, in general I found it kinda difficult to find good invariants here. They do not point necessarily point back to the same root map. so this is a very rough sanity check. added your check as well.",
+      "parentUuid": "15468918_59afbc8d",
+      "revId": "837536763c3fe87096b6569a08dfd9e2a2444a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
