@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ad86ff_db4a8a35",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-05T14:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "537cb6f6_1f16ede5",
+      "range": {
+        "startLine": 1681,
+        "startChar": 2,
+        "endLine": 1683,
+        "endChar": 12
+      },
+      "revId": "836d8e9350353d1c4b6774897ca31a78d9b3e51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5c44dae_415e3fee",
@@ -94,6 +118,30 @@
       "writtenOn": "2024-02-05T14:04:15Z",
       "side": 1,
       "message": "I guess, this means that the builder adds implicit rec groups for every single type? (Because these arrays need to be their own rec group for the imported strings proposal, right?)",
+      "range": {
+        "startLine": 3521,
+        "startChar": 18,
+        "endLine": 3521,
+        "endChar": 38
+      },
+      "revId": "836d8e9350353d1c4b6774897ca31a78d9b3e51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32599cdd_95c1f290",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3521,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-05T14:56:51Z",
+      "side": 1,
+      "message": "The Wasm spec itself adds implicit rec groups for types that don\u0027t have one. That said, we actually create explicit recgroups for these types in lines 3483-3487.",
+      "parentUuid": "a5c44dae_415e3fee",
       "range": {
         "startLine": 3521,
         "startChar": 18,
