@@ -70,6 +70,30 @@
       },
       "revId": "3c82990470513329f8d82c473ce69ab74276e4c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2e2594_ca0d1cbb",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-02-05T13:47:55Z",
+      "side": 1,
+      "message": "The CL does not disable it. It is and always has been disabled. I had it enabled only temporarily in this CL to test on all bots.",
+      "parentUuid": "d29d7775_47f5151e",
+      "range": {
+        "startLine": 1303,
+        "startChar": 28,
+        "endLine": 1303,
+        "endChar": 32
+      },
+      "revId": "3c82990470513329f8d82c473ce69ab74276e4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
