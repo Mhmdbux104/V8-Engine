@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a00589d_faa22e74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-05T11:31:46Z",
+      "side": 1,
+      "message": "Nice idea, LGTM.",
+      "revId": "70160c7cab55f30b94e8be506c096d196e530218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ed4ae2_4157a73e",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-05T11:31:46Z",
+      "side": 1,
+      "message": "For convenience, we could include the flag names here (via `flag1-\u003ename()` and `flag2-\u003ename()`).",
+      "revId": "70160c7cab55f30b94e8be506c096d196e530218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
