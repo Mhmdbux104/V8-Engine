@@ -33,6 +33,24 @@
       "message": "This should be changed to NodeType::Number too, right?",
       "revId": "69f8bcab29e5e803ddb09e1c1bef02203f48400c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d41a705_d9ea527a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3770,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-02-05T12:19:02Z",
+      "side": 1,
+      "message": "Nope. The error comes from the fact that we have already loaded the property \"length\" previously (in a comparison `a.length \u003d\u003d\u003d b.length`). We return the result (a int32, not a smi) using the TryReuseKnownPropertyLoad above.\n\nHowever, if we load from a LoadTaggedField(JSArray::kLengthOffset), this is always a smi.\n\nThe GetInt32 will check if the not is int32 and not do anything. Or if it is Smi (according to our hint), emit the UnsafeSmiUntag.",
+      "parentUuid": "8ff8f2c5_3ebb4946",
+      "revId": "69f8bcab29e5e803ddb09e1c1bef02203f48400c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
