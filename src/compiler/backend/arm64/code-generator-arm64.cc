@@ -477,17 +477,24 @@ void EmitFpOrNeonUnop(MacroAssembler* masm, Fn fn, Instruction* instr,
 
 }  // namespace
 
-#define ASSEMBLE_SHIFT(asm_instr, width)                                    \
-  do {                                                                      \
-    if (instr->InputAt(1)->IsRegister()) {                                  \
-      __ asm_instr(i.OutputRegister##width(), i.InputRegister##width(0),    \
-                   i.InputRegister##width(1));                              \
-    } else {                                                                \
-      uint32_t imm =                                                        \
-          static_cast<uint32_t>(i.InputOperand##width(1).ImmediateValue()); \
-      __ asm_instr(i.OutputRegister##width(), i.InputRegister##width(0),    \
-                   imm % (width));                                          \
-    }                                                                       \
+#define ASSEMBLE_SHIFT(asm_instr, width, shift_op)                            \
+  do {                                                                        \
+    FlagsMode mode = FlagsModeField::decode(instr->opcode());                 \
+    if (instr->InputAt(1)->IsRegister()) {                                    \
+      DCHECK_NE(mode, kFlags_select);                                         \
+      __ asm_instr(i.OutputRegister##width(), i.InputRegister##width(0),      \
+                   i.InputRegister##width(1));                                \
+    } else {                                                                  \
+      uint32_t imm =                                                          \
+          static_cast<uint32_t>(i.InputOperand##width(1).ImmediateValue());   \
+      if (mode == kFlags_select && imm < width) {                             \
+        __ Adds(xzr, xzr, Operand(i.InputRegister##width(0), shift_op, imm)); \
+      } else {                                                                \
+        DCHECK_NE(mode, kFlags_select);                                       \
+        __ asm_instr(i.OutputRegister##width(), i.InputRegister##width(0),    \
+                     imm % (width));                                          \
+      }                                                                       \
+    }                                                                         \
   } while (0)
 
 #define ASSEMBLE_ATOMIC_LOAD_INTEGER(asm_instr, reg)                     \
@@ -1544,28 +1551,28 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       break;
     case kArm64Lsl:
-      ASSEMBLE_SHIFT(Lsl, 64);
+      ASSEMBLE_SHIFT(Lsl, 64, LSL);
       break;
     case kArm64Lsl32:
-      ASSEMBLE_SHIFT(Lsl, 32);
+      ASSEMBLE_SHIFT(Lsl, 32, LSL);
       break;
     case kArm64Lsr:
-      ASSEMBLE_SHIFT(Lsr, 64);
+      ASSEMBLE_SHIFT(Lsr, 64, LSR);
       break;
     case kArm64Lsr32:
-      ASSEMBLE_SHIFT(Lsr, 32);
+      ASSEMBLE_SHIFT(Lsr, 32, LSR);
       break;
     case kArm64Asr:
-      ASSEMBLE_SHIFT(Asr, 64);
+      ASSEMBLE_SHIFT(Asr, 64, ASR);
       break;
     case kArm64Asr32:
-      ASSEMBLE_SHIFT(Asr, 32);
+      ASSEMBLE_SHIFT(Asr, 32, ASR);
       break;
     case kArm64Ror:
-      ASSEMBLE_SHIFT(Ror, 64);
+      ASSEMBLE_SHIFT(Ror, 64, ROR);
       break;
     case kArm64Ror32:
-      ASSEMBLE_SHIFT(Ror, 32);
+      ASSEMBLE_SHIFT(Ror, 32, ROR);
       break;
     case kArm64Mov32:
       __ Mov(i.OutputRegister32(), i.InputRegister32(0));
