@@ -72,11 +72,6 @@ class LinearAllocationArea final {
     return false;
   }
 
-  V8_INLINE void SetLimit(Address limit) {
-    limit_ = limit;
-    Verify();
-  }
-
   V8_INLINE Address start() const {
     Verify();
     return start_;
