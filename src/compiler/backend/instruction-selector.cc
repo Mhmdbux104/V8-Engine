@@ -396,6 +396,25 @@ bool InstructionSelectorT<Adapter>::IsOnlyUserOfNodeInSameBlock(
 }
 
 template <typename Adapter>
+bool InstructionSelectorT<Adapter>::IsOnlyUserOfNode(node_t user,
+                                                     node_t node) const {
+  if constexpr (Adapter::IsTurboshaft) {
+    const turboshaft::Operation& node_op = this->turboshaft_graph()->Get(node);
+    if (node_op.saturated_use_count.Get() == 1) return true;
+    for (turboshaft::OpIndex use : turboshaft_uses(node)) {
+      if (use != user) return false;
+    }
+    return true;
+  } else {
+    for (Edge const edge : node->use_edges()) {
+      Node* from = edge.from();
+      if (from != user) return false;
+    }
+  }
+  return true;
+}
+
+template <typename Adapter>
 void InstructionSelectorT<Adapter>::UpdateRenames(Instruction* instruction) {
   for (size_t i = 0; i < instruction->InputCount(); i++) {
     TryRename(instruction->InputAt(i));
@@ -2756,6 +2775,7 @@ void InstructionSelectorT<Adapter>::VisitSelect(node_t node) {
   DCHECK_EQ(this->value_input_count(node), 3);
   FlagsContinuation cont = FlagsContinuation::ForSelect(
       kNotEqual, node, this->input_at(node, 1), this->input_at(node, 2));
+  if (VisitWordShiftWithSelect(node, this->input_at(node, 0), &cont)) return;
   VisitWordCompareZero(node, this->input_at(node, 0), &cont);
 }
 
