@@ -50,6 +50,24 @@
       "message": "Naively, on arm64, I think that the `VisitWordCompareZero` should be able to generate an optimized sequence already, as we already have logic to emit a comparison instruction folded with a shift. That way, we would have a continuation attached to the `cmn` instruction, rather than the shift, which should work without any new code in the code-generator, as it can already generate comparisons which shifts.\n\nDoes this make sense? In particular, I\u0027m thinking the following code path should work:\n\n    VistiWordCompareZero \n      -\u003e VisitWord32Compare \n        -\u003e VisitBinop(kArm64Cmp)\n          -\u003e TryMatchAnyShift()\n  \nWith `TryMatchAnyShift()` adding a `kMode_Operand2_R_LSR_I` to the comparison, to elimitate the `lsr` instruction.\n\nClearly this isn\u0027t happening today though 😊, so something\u0027s up! Maybe related to `CanCover()`? I don\u0027t know exactly that the input graph looks like for wasm64 bound checks, I might be mis-understanding the patterns.",
       "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3635e49_12b6f865",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-02-05T16:26:01Z",
+      "side": 1,
+      "message": "Thanks, Pierre! Here\u0027s the relevant bit of the input graph (from running on x64, but I think it should match):\n\n```\n  3: Parameter[1](0) : Wasm:i64\n  11: Int64Constant[520]\n  19: LoadRootRegister\n  13: Int64Constant[17]\n  20: LoadImmutable[kRepWord64|kTypeUint64](19, 11)\n  21: Word64Shr(3, 13)\n  22: Word64Select(21, 20, 3)\n```\n\nI noticed that you mentioned VisitWord32Compare. Is the first argument to Word64Select treated as a 32-bit boolean value? If so, then we can\u0027t do this optimization in the way it\u0027s done in this CL, because the Word64Shr would set the flags based on whether value 21 is 64-bit equal to zero. (Arguably this is a problem in the input graph; I believe the intent was to check for 64-bit zero. Perhaps if we included an explicit 64-bit equality check, we could get control to flow into TryMatchAnyShift as you suggested.)",
+      "parentUuid": "f82ffbab_140b0de6",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
