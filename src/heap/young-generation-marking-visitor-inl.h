@@ -140,6 +140,28 @@ int YoungGenerationMarkingVisitor<marking_mode>::VisitEphemeronHashTable(
 }
 
 template <YoungGenerationMarkingVisitationMode marking_mode>
+void YoungGenerationMarkingVisitor<marking_mode>::VisitExternalPointer(
+    Tagged<HeapObject> host, ExternalPointerSlot slot) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK(Heap::InYoungGeneration(host));
+  DCHECK_NE(slot.tag(), kExternalPointerNullTag);
+  // FIXME: Can we get shared EPT entries here?
+  DCHECK(!IsSharedExternalPointerType(slot.tag()));
+  ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
+  ExternalPointerTable& table = isolate_->external_pointer_table();
+  auto* space = isolate_->heap()->young_external_pointer_space();
+  if (handle != kNullExternalPointerHandle) {
+    table.Mark(space, handle, slot.address());
+
+    // FIXME: How to know object is in first kPageSize of chunk?
+    MemoryChunk* slot_chunk = MemoryChunk::FromAddress(slot.address());
+    RememberedSet<SURVIVOR_TO_EXTERNAL_POINTER>::Insert<AccessMode::ATOMIC>(
+        slot_chunk, slot.address());
+  }
+#endif  // V8_ENABLE_SANDBOX
+}
+
+template <YoungGenerationMarkingVisitationMode marking_mode>
 template <typename TSlot>
 void YoungGenerationMarkingVisitor<marking_mode>::VisitPointersImpl(
     Tagged<HeapObject> host, TSlot start, TSlot end) {
