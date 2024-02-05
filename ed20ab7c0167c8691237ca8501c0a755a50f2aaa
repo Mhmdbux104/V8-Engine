@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c5e1a36_0badbfc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-05T17:22:24Z",
+      "side": 1,
+      "message": "Chromium is on b/ now since this week. I think the following footer would work:\n\n```\nBug: chromium:156155426\n```",
+      "parentUuid": "effc54a2_62a2ee60",
+      "revId": "ed20ab7c0167c8691237ca8501c0a755a50f2aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0edee8b_9edc256d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "I prefer cherry-picking individual commits to preserve their coherence and clarity.\nDo you prefer submitting changes one by one instead of in a relation chain?",
       "parentUuid": "e0edee8b_9edc256d",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "ed20ab7c0167c8691237ca8501c0a755a50f2aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a36e3f5_9aacad01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-05T17:22:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "61215d73_6658be54",
       "range": {
         "startLine": 20,
         "startChar": 6,
