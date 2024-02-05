@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5425c3bb_4ffce32e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4284,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-02-05T07:54:41Z",
+      "side": 1,
+      "message": "Indeed! This is a hack! 😊",
+      "range": {
+        "startLine": 4282,
+        "startChar": 2,
+        "endLine": 4284,
+        "endChar": 44
+      },
+      "revId": "9b18456bfcbf16b50dad24f7a23ec96db54da8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
