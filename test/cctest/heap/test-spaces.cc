@@ -537,8 +537,7 @@ HEAP_TEST(Regress777177) {
     Tagged<HeapObject> obj = result.ToObjectChecked();
     // Simulate allocation folding moving the top pointer back.
     old_space_allocator->ResetLab(
-        obj.address(), heap->allocator()->old_space_allocator()->limit(),
-        heap->allocator()->old_space_allocator()->limit());
+        obj.address(), heap->allocator()->old_space_allocator()->limit());
   }
 
   {
