@@ -1340,17 +1340,9 @@ OpIndex GraphBuilder::Process(
       return __ Projection(Map(input), index, rep);
     }
 
-    case IrOpcode::kStaticAssert: {
-      if (V8_UNLIKELY(PipelineData::Get().pipeline_kind() ==
-                      TurboshaftPipelineKind::kCSA)) {
-        // TODO(nicohartmann@): CSA code contains some static asserts (even in
-        // release builds) that we cannot prove currently, so we skip them here
-        // for now.
-        return OpIndex::Invalid();
-      }
+    case IrOpcode::kStaticAssert:
       __ StaticAssert(Map(node->InputAt(0)), StaticAssertSourceOf(node->op()));
       return OpIndex::Invalid();
-    }
 
     case IrOpcode::kAllocate: {
       AllocationType allocation = AllocationTypeOf(node->op());
