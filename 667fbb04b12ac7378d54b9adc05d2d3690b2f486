@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c389ec3f_21adac21",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-02-05T13:46:36Z",
+      "side": 1,
+      "message": "Hi Dominik,\n\nThis CHECK has been failing recently on PPC and the issue seems to be originating from this CL.\n\nPrinting the `instruction_stream_map` right before this check prints a long list which starts as such:\n```\n0x136b824a286      20\n0x5564c4aca4a0     1 \u003csymbol Symbol.iterator\u003e\n0x5564c4aca4a0     1 set length\n0x5564c4aca4a0     1 set name\n0x5564c4aca4a0     1 set arguments\n...\n...\n```\n\nI\u0027m not sure what `0x136b824a286    20` is but it doesn\u0027t appear before this CL, notice it has no name and the size is `20` at all times. Problem is on a PPC native machine this entry appears at the **end** of the map rather than the beginning (i\u0027m also not sure what makes this difference). As a result `FindEntry` detects this entry and the CHECK fails. \n\nif multiple `CcTest::CollectAllGarbage();` are used as before then `0x136b824a286      20` isn\u0027t part of the list at all.\n\n\nMy question is, is it normal to have this entry as part of the list and if so would you know why it appears at the wrong end on PPC?",
+      "revId": "667fbb04b12ac7378d54b9adc05d2d3690b2f486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
