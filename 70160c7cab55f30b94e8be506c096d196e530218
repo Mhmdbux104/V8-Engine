@@ -33,6 +33,24 @@
       "message": "For convenience, we could include the flag names here (via `flag1-\u003ename()` and `flag2-\u003ename()`).",
       "revId": "70160c7cab55f30b94e8be506c096d196e530218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf2012b_e9faf175",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-05T12:36:27Z",
+      "side": 1,
+      "message": "I deliberately didn\u0027t do this for two reasons:\n1) We should really never reach this.\n2) In case I\u0027m totally wrong and we do reach this, Clusterfuzz would create new issues for each distinct dcheck text, which can potentially lead to a bug flood.",
+      "parentUuid": "a9ed4ae2_4157a73e",
+      "revId": "70160c7cab55f30b94e8be506c096d196e530218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
