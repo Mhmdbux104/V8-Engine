@@ -3755,18 +3755,34 @@ ValueNode* MaglevGraphBuilder::BuildLoadField(
   return value;
 }
 
-ReduceResult MaglevGraphBuilder::BuildLoadJSArrayLength(ValueNode* js_array) {
+ValueNode* MaglevGraphBuilder::BuildLoadLengthProperty(ValueNode* object,
+                                                       int offset) {
+  DCHECK(offset == JSArray::kLengthOffset ||
+         offset == FixedArray::kLengthOffset);
+
   // TODO(leszeks): JSArray.length is known to be non-constant, don't bother
   // searching the constant values.
-  RETURN_IF_DONE(
-      TryReuseKnownPropertyLoad(js_array, broker()->length_string()));
+  ReduceResult known_length =
+      TryReuseKnownPropertyLoad(object, broker()->length_string());
+  if (known_length.IsDone()) {
+    DCHECK(known_length.IsDoneWithValue());
+    return known_length.value();
+  }
 
-  ValueNode* length =
-      AddNewNode<LoadTaggedField>({js_array}, JSArray::kLengthOffset);
+  ValueNode* length = AddNewNode<LoadTaggedField>({object}, offset);
   known_node_aspects().GetOrCreateInfoFor(length)->CombineType(NodeType::kSmi);
-  RecordKnownProperty(js_array, broker()->length_string(), length, false,
+  RecordKnownProperty(object, broker()->length_string(), length, false,
                       compiler::AccessMode::kLoad);
   return length;
+}
+
+ValueNode* MaglevGraphBuilder::BuildLoadJSArrayLength(ValueNode* js_array) {
+  return BuildLoadLengthProperty(js_array, JSArray::kLengthOffset);
+}
+
+ValueNode* MaglevGraphBuilder::BuildLoadElementsArrayLength(
+    ValueNode* elements_array) {
+  return BuildLoadLengthProperty(elements_array, FixedArray::kLengthOffset);
 }
 
 void MaglevGraphBuilder::BuildStoreReceiverMap(ValueNode* receiver,
@@ -4478,11 +4494,9 @@ ReduceResult MaglevGraphBuilder::TryBuildElementLoadOnJSArrayOrJSObject(
   ValueNode* elements_array =
       AddNewNode<LoadTaggedField>({object}, JSObject::kElementsOffset);
   ValueNode* index = GetInt32ElementIndex(index_object);
-  ValueNode* length_as_smi =
-      is_jsarray ? BuildLoadJSArrayLength(object).value()
-                 : AddNewNode<LoadTaggedField>({elements_array},
-                                               FixedArray::kLengthOffset);
-  ValueNode* length = AddNewNode<UnsafeSmiUntag>({length_as_smi});
+  ValueNode* length =
+      GetInt32(is_jsarray ? BuildLoadJSArrayLength(object)
+                          : BuildLoadElementsArrayLength(elements_array));
 
   auto emit_load = [&] {
     ValueNode* result;
@@ -4567,7 +4581,7 @@ ReduceResult MaglevGraphBuilder::TryBuildElementStoreOnJSArrayOrJSObject(
     ValueNode* elements_array_length = nullptr;
     ValueNode* length;
     if (is_jsarray) {
-      length = GetInt32(BuildLoadJSArrayLength(object).value());
+      length = GetInt32(BuildLoadJSArrayLength(object));
     } else {
       length = elements_array_length =
           AddNewNode<UnsafeSmiUntag>({AddNewNode<LoadTaggedField>(
@@ -6018,7 +6032,7 @@ ReduceResult MaglevGraphBuilder::TryReduceArrayForEach(
   ValueNode* this_arg =
       args.count() > 1 ? args[1] : GetRootConstant(RootIndex::kUndefinedValue);
 
-  ValueNode* original_length = BuildLoadJSArrayLength(receiver).value();
+  ValueNode* original_length = BuildLoadJSArrayLength(receiver);
 
   // Elide the callable check if the node is known callable.
   EnsureType(callback, NodeType::kCallable, [&](NodeType old_type) {
@@ -6213,7 +6227,7 @@ ReduceResult MaglevGraphBuilder::TryReduceArrayForEach(
 
     // Check if the index is still in bounds, in case the callback changed the
     // length.
-    ValueNode* current_length = BuildLoadJSArrayLength(receiver).value();
+    ValueNode* current_length = BuildLoadJSArrayLength(receiver);
     sub_builder.set(var_length, current_length);
 
     // Reference compare the loaded length against the original length. If this
@@ -6663,7 +6677,7 @@ ReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePush(
 
   ValueNode* old_array_length_smi;
   GET_VALUE_OR_ABORT(old_array_length_smi,
-                     GetSmiValue(BuildLoadJSArrayLength(receiver).value()));
+                     GetSmiValue(BuildLoadJSArrayLength(receiver)));
   ValueNode* old_array_length =
       AddNewNode<UnsafeSmiUntag>({old_array_length_smi});
   ValueNode* new_array_length_smi =
@@ -6816,7 +6830,7 @@ ReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePop(
 
   ValueNode* old_array_length_smi;
   GET_VALUE_OR_ABORT(old_array_length_smi,
-                     GetSmiValue(BuildLoadJSArrayLength(receiver).value()));
+                     GetSmiValue(BuildLoadJSArrayLength(receiver)));
 
   // If the array is empty, skip the pop and return undefined.
   sub_graph.GotoIfTrue<BranchIfReferenceEqual>(
