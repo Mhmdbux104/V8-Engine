@@ -91,6 +91,7 @@ v8::Local<v8::Object> WrapperHelper::CreateWrapper(
       v8::FunctionTemplate::New(context->GetIsolate());
   if (strlen(class_name) != 0) {
     function_t->SetClassName(
+        context->GetIsolate(),
         v8::String::NewFromUtf8(v8::Isolate::GetCurrent(), class_name)
             .ToLocalChecked());
   }
