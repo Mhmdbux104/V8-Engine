@@ -18,7 +18,7 @@ class LargePage : public MemoryChunk {
   static constexpr int kMaxCodePageSize = 512 * MB;
 
   static LargePage* cast(MemoryChunk* chunk) {
-    DCHECK_IMPLIES(chunk, chunk->IsLargePage());
+    DCHECK_IMPLIES(chunk, chunk->GetHeader()->IsLargePage());
     return static_cast<LargePage*>(chunk);
   }
 

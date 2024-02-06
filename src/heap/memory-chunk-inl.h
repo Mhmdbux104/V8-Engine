@@ -44,7 +44,7 @@ void MemoryChunk::MoveExternalBackingStoreBytes(ExternalBackingStoreType type,
 }
 
 AllocationSpace MemoryChunk::owner_identity() const {
-  if (InReadOnlySpace()) return RO_SPACE;
+  if (GetHeader()->InReadOnlySpace()) return RO_SPACE;
   return owner()->identity();
 }
 

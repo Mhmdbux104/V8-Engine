@@ -2697,12 +2697,10 @@ TEST(OptimizedPretenuringAllocationFolding) {
   CcTest::InitializeVM();
   if (!CcTest::i_isolate()->use_optimizer() || v8_flags.always_turbofan) return;
   if (v8_flags.gc_global || v8_flags.stress_compaction ||
-      v8_flags.stress_incremental_marking || v8_flags.single_generation ||
-      v8_flags.stress_concurrent_allocation)
+      v8_flags.stress_incremental_marking || v8_flags.single_generation)
     return;
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<v8::Context> ctx = CcTest::isolate()->GetCurrentContext();
-  ManualGCScope manual_gc_scope;
   GrowNewSpaceToMaximumCapacity(CcTest::heap());
 
   base::ScopedVector<char> source(1024);
@@ -6083,10 +6081,11 @@ TEST(YoungGenerationLargeObjectAllocationScavenge) {
 
   // TODO(hpayer): Update the test as soon as we have a tenure limit for LO.
   Handle<FixedArray> array_small = isolate->factory()->NewFixedArray(200000);
-  MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array_small);
-  CHECK_EQ(NEW_LO_SPACE, chunk->owner_identity());
-  CHECK(chunk->IsFlagSet(MemoryChunkHeader::LARGE_PAGE));
-  CHECK(chunk->IsFlagSet(MemoryChunkHeader::TO_PAGE));
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(*array_small);
+  CHECK_EQ(NEW_LO_SPACE,
+           MemoryChunk::cast(header->MemoryChunk())->owner_identity());
+  CHECK(header->IsFlagSet(MemoryChunkHeader::LARGE_PAGE));
+  CHECK(header->IsFlagSet(MemoryChunkHeader::TO_PAGE));
 
   Handle<Object> number = isolate->factory()->NewHeapNumber(123.456);
   array_small->set(0, *number);
@@ -6095,9 +6094,10 @@ TEST(YoungGenerationLargeObjectAllocationScavenge) {
 
   // After the first young generation GC array_small will be in the old
   // generation large object space.
-  chunk = MemoryChunk::FromHeapObject(*array_small);
-  CHECK_EQ(LO_SPACE, chunk->owner_identity());
-  CHECK(!chunk->InYoungGeneration());
+  header = MemoryChunkHeader::FromHeapObject(*array_small);
+  CHECK_EQ(LO_SPACE,
+           MemoryChunk::cast(header->MemoryChunk())->owner_identity());
+  CHECK(!header->InYoungGeneration());
 
   heap::InvokeMemoryReducingMajorGCs(heap);
 }
@@ -6112,10 +6112,11 @@ TEST(YoungGenerationLargeObjectAllocationMarkCompact) {
 
   // TODO(hpayer): Update the test as soon as we have a tenure limit for LO.
   Handle<FixedArray> array_small = isolate->factory()->NewFixedArray(200000);
-  MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array_small);
-  CHECK_EQ(NEW_LO_SPACE, chunk->owner_identity());
-  CHECK(chunk->IsFlagSet(MemoryChunkHeader::LARGE_PAGE));
-  CHECK(chunk->IsFlagSet(MemoryChunkHeader::TO_PAGE));
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(*array_small);
+  CHECK_EQ(NEW_LO_SPACE,
+           MemoryChunk::cast(header->MemoryChunk())->owner_identity());
+  CHECK(header->IsFlagSet(MemoryChunkHeader::LARGE_PAGE));
+  CHECK(header->IsFlagSet(MemoryChunkHeader::TO_PAGE));
 
   Handle<Object> number = isolate->factory()->NewHeapNumber(123.456);
   array_small->set(0, *number);
@@ -6124,9 +6125,10 @@ TEST(YoungGenerationLargeObjectAllocationMarkCompact) {
 
   // After the first full GC array_small will be in the old generation
   // large object space.
-  chunk = MemoryChunk::FromHeapObject(*array_small);
-  CHECK_EQ(LO_SPACE, chunk->owner_identity());
-  CHECK(!chunk->InYoungGeneration());
+  header = MemoryChunkHeader::FromHeapObject(*array_small);
+  CHECK_EQ(LO_SPACE,
+           MemoryChunk::cast(header->MemoryChunk())->owner_identity());
+  CHECK(!header->InYoungGeneration());
 
   heap::InvokeMemoryReducingMajorGCs(heap);
 }
@@ -6143,9 +6145,11 @@ TEST(YoungGenerationLargeObjectAllocationReleaseScavenger) {
     HandleScope new_scope(isolate);
     for (int i = 0; i < 10; i++) {
       Handle<FixedArray> array_small = isolate->factory()->NewFixedArray(20000);
-      MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array_small);
+      MemoryChunkHeader* header =
+          MemoryChunkHeader::FromHeapObject(*array_small);
+      MemoryChunk* chunk = MemoryChunk::cast(header->MemoryChunk());
       CHECK_EQ(NEW_LO_SPACE, chunk->owner_identity());
-      CHECK(chunk->IsFlagSet(MemoryChunkHeader::TO_PAGE));
+      CHECK(header->IsFlagSet(MemoryChunkHeader::TO_PAGE));
     }
   }
 
@@ -6900,7 +6904,7 @@ TEST(Regress8617) {
   heap::ForceEvacuationCandidate(ec_page);
   // Step 4. Start incremental marking.
   heap::SimulateIncrementalMarking(heap, false);
-  CHECK(ec_page->IsEvacuationCandidate());
+  CHECK(ec_page->GetHeader()->IsEvacuationCandidate());
   // Step 5. Install a new descriptor array on the map of the object.
   // This runs the marking barrier for the descriptor array.
   // In the bad case it sets the number of marked descriptors but does not

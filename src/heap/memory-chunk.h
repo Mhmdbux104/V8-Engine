@@ -65,12 +65,12 @@ class MemoryChunk : public BasicMemoryChunk {
   }
 
   static MemoryChunk* cast(BasicMemoryChunk* chunk) {
-    SLOW_DCHECK(!chunk || !chunk->InReadOnlySpace());
+    SLOW_DCHECK(!chunk || !chunk->GetHeader()->InReadOnlySpace());
     return static_cast<MemoryChunk*>(chunk);
   }
 
   static const MemoryChunk* cast(const BasicMemoryChunk* chunk) {
-    SLOW_DCHECK(!chunk->InReadOnlySpace());
+    SLOW_DCHECK(!chunk->GetHeader()->InReadOnlySpace());
     return static_cast<const MemoryChunk*>(chunk);
   }
 
@@ -228,12 +228,12 @@ class MemoryChunk : public BasicMemoryChunk {
   }
 
   MarkingBitmap* marking_bitmap() {
-    DCHECK(!InReadOnlySpace());
+    DCHECK(!GetHeader()->InReadOnlySpace());
     return &marking_bitmap_;
   }
 
   const MarkingBitmap* marking_bitmap() const {
-    DCHECK(!InReadOnlySpace());
+    DCHECK(!GetHeader()->InReadOnlySpace());
     return &marking_bitmap_;
   }
 
