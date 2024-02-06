@@ -195,7 +195,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
     accounting_stats_.IncreaseCapacity(bytes);
   }
 
-  Page* InitializePage(MemoryChunk* chunk) override;
+  Page* InitializePage(MemoryChunkHeader* chunk, Page* page) override;
 
   virtual void ReleasePage(Page* page);
 
