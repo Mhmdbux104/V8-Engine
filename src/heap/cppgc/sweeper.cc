@@ -1103,6 +1103,7 @@ class Sweeper::SweeperImpl final {
               sweeper_.IsConcurrentSweepingDone()
                   ? MutatorThreadSweepingMode::kAll
                   : MutatorThreadSweepingMode::kOnlyFinalizers)) {
+        sweeper_.RescheduleConcurrentSweepingIfNeeded();
         sweeper_.ScheduleIncrementalSweeping();
       }
     }
@@ -1136,6 +1137,17 @@ class Sweeper::SweeperImpl final {
                            std::make_unique<ConcurrentSweepTask>(
                                *heap_.heap(), &space_states_, platform_,
                                config_.free_memory_handling));
+  }
+
+  void RescheduleConcurrentSweepingIfNeeded() {
+    DCHECK(platform_);
+    if (config_.sweeping_type !=
+        SweepingConfig::SweepingType::kIncrementalAndConcurrent) {
+      return;
+    }
+
+    DCHECK(concurrent_sweeper_handle_->IsValid());
+    concurrent_sweeper_handle_->NotifyConcurrencyIncrease();
   }
 
   void CancelSweepers() {
