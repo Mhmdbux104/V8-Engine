@@ -29,12 +29,13 @@
 namespace v8 {
 namespace internal {
 
-Page* SemiSpace::InitializePage(MemoryChunk* chunk) {
+Page* SemiSpace::InitializePage(MemoryChunkHeader* header, Page* page) {
+  DCHECK_EQ(header->MemoryChunk(), page);
   bool in_to_space = (id() != kFromSpace);
-  chunk->GetHeader()->SetFlag(in_to_space ? MemoryChunkHeader::TO_PAGE
-                                          : MemoryChunkHeader::FROM_PAGE);
-  Page* page = static_cast<Page*>(chunk);
-  page->SetYoungGenerationPageFlags(
+  header->SetFlag(in_to_space ? MemoryChunkHeader::TO_PAGE
+                              : MemoryChunkHeader::FROM_PAGE);
+
+  header->SetYoungGenerationPageFlags(
       heap()->incremental_marking()->marking_mode());
   page->list_node().Initialize();
   if (v8_flags.minor_ms) {
@@ -861,16 +862,17 @@ PagedSpaceForNewSpace::PagedSpaceForNewSpace(Heap* heap,
   DCHECK_LE(initial_capacity_, max_capacity_);
 }
 
-Page* PagedSpaceForNewSpace::InitializePage(MemoryChunk* chunk) {
+Page* PagedSpaceForNewSpace::InitializePage(MemoryChunkHeader* header,
+                                            Page* page) {
   DCHECK_EQ(identity(), NEW_SPACE);
-  Page* page = static_cast<Page*>(chunk);
+  DCHECK_EQ(header->MemoryChunk(), page);
   DCHECK_EQ(
       MemoryChunkLayout::AllocatableMemoryInMemoryChunk(page->owner_identity()),
       page->area_size());
   // Make sure that categories are initialized before freeing the area.
   page->ResetAllocationStatistics();
-  page->GetHeader()->SetFlags(MemoryChunkHeader::TO_PAGE);
-  page->SetYoungGenerationPageFlags(
+  header->SetFlags(MemoryChunkHeader::TO_PAGE);
+  header->SetYoungGenerationPageFlags(
       heap()->incremental_marking()->marking_mode());
   page->ClearLiveness();
   page->AllocateFreeListCategories();

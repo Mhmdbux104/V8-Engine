@@ -83,8 +83,7 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
   }
 
   // All pages of a shared heap need to be marked with this flag.
-  if (owner()->identity() == SHARED_SPACE ||
-      owner()->identity() == SHARED_LO_SPACE) {
+  if (InSharedSpace()) {
     header->SetFlag(MemoryChunkHeader::IN_WRITABLE_SHARED_SPACE);
   }
 
@@ -110,41 +109,18 @@ size_t MemoryChunk::CommittedPhysicalMemory() const {
 }
 
 void MemoryChunk::SetOldGenerationPageFlags(MarkingMode marking_mode) {
-  MemoryChunkHeader* header = GetHeader();
-  if (marking_mode == MarkingMode::kMajorMarking) {
-    header->SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
-    header->SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
-    header->SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
-  } else if (owner_identity() == SHARED_SPACE ||
-             owner_identity() == SHARED_LO_SPACE) {
-    // We need to track pointers into the SHARED_SPACE for OLD_TO_SHARED.
-    header->SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
-    // No need to track OLD_TO_NEW or OLD_TO_SHARED within the shared space.
-    header->ClearFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
-    header->ClearFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
-  } else {
-    header->ClearFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
-    header->SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
-    if (marking_mode == MarkingMode::kMinorMarking) {
-      header->SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
-    } else {
-      header->ClearFlags(MemoryChunkHeader::INCREMENTAL_MARKING);
-    }
-  }
+  GetHeader()->SetOldGenerationPageFlags(marking_mode, InSharedSpace());
 }
 
 void MemoryChunk::SetYoungGenerationPageFlags(MarkingMode marking_mode) {
-  // TODO(sroettger): this should be in MemoryChunkHeader
-  MemoryChunkHeader* header = GetHeader();
-  header->SetFlag(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING);
-  if (marking_mode != MarkingMode::kNoMarking) {
-    header->SetFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
-    header->SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
-  } else {
-    header->ClearFlag(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING);
-    header->ClearFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
-  }
+  GetHeader()->SetYoungGenerationPageFlags(marking_mode);
 }
+
+bool MemoryChunk::InSharedSpace() const {
+  return owner_identity() == SHARED_SPACE ||
+         owner_identity() == SHARED_LO_SPACE;
+}
+
 // -----------------------------------------------------------------------------
 // MemoryChunk implementation
 
