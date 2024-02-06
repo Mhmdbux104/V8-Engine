@@ -50,6 +50,23 @@
       "message": "For the record:\ngperf-3.0.3 is 16 years old\ngperf-3.1 is 7 years old\nsee: https://git.savannah.gnu.org/gitweb/?p\u003dgperf.git;a\u003dtags",
       "revId": "699676776fd0123722a12aa7fff09c55a5b646c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20d9cc4_85daeea0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2024-02-06T13:38:18Z",
+      "side": 1,
+      "message": "That is actually true. I\u0027m really sorry for this false negative here, macOS comes with that old gperf version. I\u0027ll proceed to abandon this.\n\nSorry again.",
+      "revId": "699676776fd0123722a12aa7fff09c55a5b646c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
