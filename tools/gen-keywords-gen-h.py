@@ -44,9 +44,9 @@ def checked_sub(pattern: Union[str, re.Pattern[str]],
   return out
 
 
-def change_sizet_to_int(out: str) -> str:
-  # Literal buffer lengths are given as ints, not size_t
-  return checked_sub(r'\bsize_t\b', 'int', out, count=4)
+def remove_register(out: str) -> str:
+  # C++17 won't not compile with register const char* nor register unsigned int
+  return checked_sub(r'\bregister \b', '', out, count=5)
 
 
 def drop_line_directives(out: str) -> str:
@@ -233,7 +233,7 @@ def main():
                                        encoding="UTF-8")
 
     # And now some munging of the generated file.
-    out = change_sizet_to_int(out)
+    out = remove_register(out)
     out = drop_line_directives(out)
     out = trim_and_dcheck_char_table(out)
     out = use_isinrange(out)
