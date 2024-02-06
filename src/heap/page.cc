@@ -21,10 +21,9 @@ static_assert(kClearedWeakHeapObjectLower32 < Page::kHeaderSize);
 constexpr MemoryChunkHeader::MainThreadFlags Page::kCopyOnFlipFlagsMask;
 
 Page::Page(Heap* heap, BaseSpace* space, size_t size, Address area_start,
-           Address area_end, VirtualMemory reservation,
-           Executability executable)
+           Address area_end, VirtualMemory reservation)
     : MemoryChunk(heap, space, size, area_start, area_end,
-                  std::move(reservation), executable, PageSize::kRegular) {}
+                  std::move(reservation), PageSize::kRegular) {}
 
 void Page::AllocateFreeListCategories() {
   DCHECK_NULL(categories_);
