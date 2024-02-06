@@ -1467,10 +1467,11 @@ void TransitiveTypeFeedbackProcessor::ProcessFunction(int func_index) {
   feedback_for_function_[func_index].feedback_vector = std::move(result);
 }
 
-void TriggerTierUp(Tagged<WasmTrustedInstanceData> trusted_instance_data,
+void TriggerTierUp(Isolate* isolate,
+                   Tagged<WasmTrustedInstanceData> trusted_instance_data,
                    int func_index) {
   NativeModule* native_module =
-      trusted_instance_data->module_object()->native_module();
+      trusted_instance_data->module_object()->native_module(isolate);
   CompilationStateImpl* compilation_state =
       Impl(native_module->compilation_state());
   WasmCompilationUnit tiering_unit{func_index, ExecutionTier::kTurbofan,
@@ -1482,7 +1483,7 @@ void TriggerTierUp(Tagged<WasmTrustedInstanceData> trusted_instance_data,
     base::SharedMutexGuard<base::kExclusive> mutex_guard(
         &module->type_feedback.mutex);
     int array_index = wasm::declared_function_index(
-        trusted_instance_data->module(), func_index);
+        trusted_instance_data->module(isolate), func_index);
     trusted_instance_data->tiering_budget_array()[array_index] =
         v8_flags.wasm_tiering_budget;
     int& stored_priority =
