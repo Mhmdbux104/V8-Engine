@@ -16,6 +16,23 @@
       "message": "Currently the keyword tool generation is broken, with this CL everything works again :)",
       "revId": "699676776fd0123722a12aa7fff09c55a5b646c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45eda566_1cfce65a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-06T11:35:07Z",
+      "side": 1,
+      "message": "Maybe update your `gperf` instead? On my machine I have gperf-3.1, and it produces `size_t` but not `register` in the output, so this patch would break things for me.\n\nAnd while my machine runs relatively new packages (approximately Debian Testing), according to https://packages.ubuntu.com/search?keywords\u003dgperf, all still-supported Ubuntu versions (all the way back to 20.04 LTS) also have gperf-3.1.",
+      "revId": "699676776fd0123722a12aa7fff09c55a5b646c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
