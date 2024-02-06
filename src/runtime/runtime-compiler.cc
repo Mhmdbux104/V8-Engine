@@ -345,7 +345,13 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   TimerEventScope<TimerEventDeoptimizeCode> timer(isolate);
   TRACE_EVENT0("v8", "V8.DeoptimizeCode");
   Handle<JSFunction> function = deoptimizer->function();
-  if (v8_flags.profile_guided_optimization) {
+  if (!function->feedback_vector()->profiling() &&
+      (function->shared()->cached_tiering_decision_by_serialization() ==
+           CachedTieringDecisionBySerialization::kRightNowMaglev ||
+       function->shared()->cached_tiering_decision_by_serialization() ==
+           CachedTieringDecisionBySerialization::kRightNowTurbofan)) {
+    function->feedback_vector()->set_profiling(true);
+  } else if (v8_flags.profile_guided_optimization) {
     function->shared()->set_cached_tiering_decision(
         CachedTieringDecision::kNormal);
   }
