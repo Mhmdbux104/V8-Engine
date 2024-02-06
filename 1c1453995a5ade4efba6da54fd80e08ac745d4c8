@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "768afdae_15a6722a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152130
+      },
+      "writtenOn": "2024-02-06T13:58:31Z",
+      "side": 1,
+      "message": "Thanks, LGTM!",
+      "revId": "1c1453995a5ade4efba6da54fd80e08ac745d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "29f26991_20037639",
         "filename": "tools/run_perf.py",
         "patchSetId": 4
