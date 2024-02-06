@@ -336,7 +336,7 @@ TEST_F(LogTest, LogCallbacks) {
 
     v8::Local<v8::FunctionTemplate> obj = v8::Local<v8::FunctionTemplate>::New(
         isolate(), v8::FunctionTemplate::New(isolate()));
-    obj->SetClassName(NewString("Obj"));
+    obj->SetClassName(isolate(), NewString("Obj"));
     v8::Local<v8::ObjectTemplate> proto = obj->PrototypeTemplate();
     v8::Local<v8::Signature> signature = v8::Signature::New(isolate(), obj);
     proto->Set(NewString("method1"),
@@ -382,7 +382,7 @@ TEST_F(LogTest, LogAccessorCallbacks) {
 
     v8::Local<v8::FunctionTemplate> obj = v8::Local<v8::FunctionTemplate>::New(
         isolate(), v8::FunctionTemplate::New(isolate()));
-    obj->SetClassName(NewString("Obj"));
+    obj->SetClassName(isolate(), NewString("Obj"));
     v8::Local<v8::ObjectTemplate> inst = obj->InstanceTemplate();
     inst->SetAccessor(NewString("prop1"), Prop1Getter, Prop1Setter);
     inst->SetAccessor(NewString("prop2"), Prop2Getter);
