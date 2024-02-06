@@ -34,6 +34,24 @@
       "parentUuid": "522ed58f_d63c0173",
       "revId": "2159da0c4eabb171cf5fdc436188cb585970480e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c32e4444_90a35d15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-02-06T19:46:26Z",
+      "side": 1,
+      "message": "I think only 2 other places are directly using std::optional within v8 src which seem harmless right now.\n\nAfter this CL I only had to update the single snippet above to make all the tests pass, luckily this seems to be the only spot (for now) which is effected by the optimiser.\n\nWe will not be upgrading our compilers anytime soon.\nV8 on s390 is mainly used by Node.js, applying the patch also means Node.js community as well as our internal builders will need to rebuild gcc with the same patch which is also not an easy task.",
+      "parentUuid": "eae6eb45_7ee66dea",
+      "revId": "2159da0c4eabb171cf5fdc436188cb585970480e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
