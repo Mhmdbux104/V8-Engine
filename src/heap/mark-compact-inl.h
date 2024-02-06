@@ -51,18 +51,18 @@ void MarkCompactCollector::RecordSlot(MemoryChunkHeader* source_page,
   if (target_page->IsEvacuationCandidate()) {
     MemoryChunk* source_chunk = MemoryChunk::cast(source_page->MemoryChunk());
     if (target_page->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE)) {
-      RememberedSet<OLD_TO_CODE>::Insert<AccessMode::ATOMIC>(source_chunk,
-                                                             slot.address());
+      RememberedSet<OLD_TO_CODE>::Insert<AccessMode::ATOMIC>(
+          source_chunk, source_page->Offset(slot.address()));
     } else if (source_page->IsFlagSet(MemoryChunkHeader::IS_TRUSTED) &&
                target_page->IsFlagSet(MemoryChunkHeader::IS_TRUSTED)) {
       RememberedSet<TRUSTED_TO_TRUSTED>::Insert<AccessMode::ATOMIC>(
-          source_chunk, slot.address());
+          source_chunk, source_page->Offset(slot.address()));
     } else if (V8_LIKELY(!target_page->InWritableSharedSpace()) ||
                source_chunk->heap()->isolate()->is_shared_space_isolate()) {
       DCHECK_EQ(source_chunk->heap(),
                 MemoryChunk::cast(target_page->MemoryChunk())->heap());
-      RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(source_chunk,
-                                                            slot.address());
+      RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
+          source_chunk, source_page->Offset(slot.address()));
     } else {
       // DCHECK here that we only don't record in case of local->shared
       // references in a client GC.

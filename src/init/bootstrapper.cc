@@ -822,14 +822,14 @@ Handle<JSFunction> Genesis::GetThrowTypeErrorIntrinsic() {
   // name property. To redefine it to be non-configurable, use
   // SetOwnPropertyIgnoreAttributes.
   JSObject::SetOwnPropertyIgnoreAttributes(
-      function, factory()->name_string(), factory()->empty_string(),
+      isolate(), function, factory()->name_string(), factory()->empty_string(),
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY))
       .Assert();
 
   // length needs to be non configurable.
   Handle<Object> value(Smi::FromInt(function->length()), isolate());
   JSObject::SetOwnPropertyIgnoreAttributes(
-      function, factory()->length_string(), value,
+      isolate(), function, factory()->length_string(), value,
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY))
       .Assert();
 
@@ -1474,7 +1474,7 @@ void Genesis::HookUpGlobalObject(Handle<JSGlobalObject> global_object) {
 
   TransferNamedProperties(global_object_from_snapshot, global_object);
   if (global_object_from_snapshot->HasDictionaryElements()) {
-    JSObject::NormalizeElements(global_object);
+    JSObject::NormalizeElements(isolate(), global_object);
   }
   DCHECK_EQ(global_object_from_snapshot->GetElementsKind(),
             global_object->GetElementsKind());
@@ -6664,7 +6664,7 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
         Handle<Object> value(descs->GetStrongValue(i), isolate());
         PropertyDetails d(PropertyKind::kAccessor, details.attributes(),
                           PropertyCellType::kMutable);
-        JSObject::SetNormalizedProperty(to, key, value, d);
+        JSObject::SetNormalizedProperty(isolate(), to, key, value, d);
       }
     }
   } else if (IsJSGlobalObject(*from)) {
@@ -6691,7 +6691,7 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
         DCHECK(!to->HasFastProperties());
         PropertyDetails d(PropertyKind::kAccessor, details.attributes(),
                           PropertyCellType::kMutable);
-        JSObject::SetNormalizedProperty(to, key, value, d);
+        JSObject::SetNormalizedProperty(isolate(), to, key, value, d);
       }
     }
 

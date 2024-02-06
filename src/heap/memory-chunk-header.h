@@ -7,6 +7,7 @@
 
 #include "src/base/build_config.h"
 #include "src/flags/flags.h"
+#include "src/heap/memory-chunk-layout.h"
 
 namespace v8 {
 namespace internal {
@@ -15,12 +16,17 @@ enum class MarkingMode { kNoMarking, kMinorMarking, kMajorMarking };
 
 class Heap;
 class BasicMemoryChunk;
+class MemoryChunk;
+class LargePage;
+class ReadOnlyPage;
 template <typename T>
 class Tagged;
 
 class V8_EXPORT_PRIVATE MemoryChunkHeader final {
  public:
-  MemoryChunkHeader() = default;
+  void Initialize(ReadOnlyPage* chunk);
+  void Initialize(MemoryChunk* chunk, Executability executable);
+  // explicit MemoryChunkHeader(LargePage* chunk, Executability executable);
 
   // All possible flags that can be set on a page. While the value of flags
   // doesn't matter in principle, keep flags used in the write barrier together
@@ -194,7 +200,13 @@ class V8_EXPORT_PRIVATE MemoryChunkHeader final {
                                  bool in_shared_space);
   void SetYoungGenerationPageFlags(MarkingMode marking_mode);
 
-  Heap* GetHeap();
+  Heap* GetHeap() {
+    Address memory_chunk = reinterpret_cast<Address>(MemoryChunk());
+    Address heap_address = memory_chunk + MemoryChunkLayout::kHeapOffset;
+    Heap* heap = *reinterpret_cast<Heap**>(heap_address);
+    // DCHECK_NOT_NULL(heap);
+    return heap;
+  }
 
 #ifdef THREAD_SANITIZER
   bool InReadOnlySpace() const;
@@ -259,6 +271,7 @@ class V8_EXPORT_PRIVATE MemoryChunkHeader final {
   static constexpr uint32_t AddressToOffset(Address address) {
     return static_cast<uint32_t>(address) & kAlignmentMask;
   }
+  Address Offset(Address obj) { return obj - address(); }
 
  private:
   // Flags that are only mutable from the main thread when no concurrent
