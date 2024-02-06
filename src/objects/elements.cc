@@ -1127,13 +1127,15 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     UNREACHABLE();
   }
 
-  Handle<NumberDictionary> Normalize(Handle<JSObject> object) final {
+  Handle<NumberDictionary> Normalize(Isolate* isolate,
+                                     Handle<JSObject> object) final {
     return Subclass::NormalizeImpl(
-        object, handle(object->elements(), object->GetIsolate()));
+        isolate, object, handle(object->elements(), object->GetIsolate()));
   }
 
   static Handle<NumberDictionary> NormalizeImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> elements) {
+      Isolate* isolate, Handle<JSObject> object,
+      Handle<FixedArrayBase> elements) {
     UNREACHABLE();
   }
 
@@ -1664,7 +1666,7 @@ class DictionaryElementsAccessor
                             PropertyCellType::kNoCell);
     Handle<NumberDictionary> dictionary =
         object->HasFastElements() || object->HasFastStringWrapperElements()
-            ? JSObject::NormalizeElements(object)
+            ? JSObject::NormalizeElements(object->GetIsolate(), object)
             : handle(NumberDictionary::cast(object->elements()),
                      object->GetIsolate());
     Handle<NumberDictionary> new_dictionary = NumberDictionary::Add(
@@ -2026,9 +2028,9 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
  public:
   using BackingStore = typename KindTraits::BackingStore;
 
-  static Handle<NumberDictionary> NormalizeImpl(Handle<JSObject> object,
+  static Handle<NumberDictionary> NormalizeImpl(Isolate* isolate,
+                                                Handle<JSObject> object,
                                                 Handle<FixedArrayBase> store) {
-    Isolate* isolate = object->GetIsolate();
     ElementsKind kind = Subclass::kind();
 
     // Ensure that notifications fire if the array or object prototypes are
@@ -2154,14 +2156,15 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
         }
       }
     }
-    JSObject::NormalizeElements(obj);
+    JSObject::NormalizeElements(isolate, obj);
   }
 
   static void ReconfigureImpl(Handle<JSObject> object,
                               Handle<FixedArrayBase> store, InternalIndex entry,
                               Handle<Object> value,
                               PropertyAttributes attributes) {
-    Handle<NumberDictionary> dictionary = JSObject::NormalizeElements(object);
+    Handle<NumberDictionary> dictionary =
+        JSObject::NormalizeElements(object->GetIsolate(), object);
     entry = InternalIndex(
         dictionary->FindEntry(object->GetIsolate(), entry.as_uint32()));
     DictionaryElementsAccessor::ReconfigureImpl(
@@ -2812,8 +2815,9 @@ class FastNonextensibleObjectElementsAccessor
     // Transition to DICTIONARY_ELEMENTS.
     // Convert to dictionary mode.
     Handle<NumberDictionary> new_element_dictionary =
-        old_length == 0 ? isolate->factory()->empty_slow_element_dictionary()
-                        : array->GetElementsAccessor()->Normalize(array);
+        old_length == 0
+            ? isolate->factory()->empty_slow_element_dictionary()
+            : array->GetElementsAccessor()->Normalize(isolate, array);
 
     // Migrate map.
     Handle<Map> new_map = Map::Copy(isolate, handle(array->map(), isolate),
@@ -2910,8 +2914,9 @@ class FastSealedObjectElementsAccessor
     // Transition to DICTIONARY_ELEMENTS.
     // Convert to dictionary mode
     Handle<NumberDictionary> new_element_dictionary =
-        old_length == 0 ? isolate->factory()->empty_slow_element_dictionary()
-                        : array->GetElementsAccessor()->Normalize(array);
+        old_length == 0
+            ? isolate->factory()->empty_slow_element_dictionary()
+            : array->GetElementsAccessor()->Normalize(isolate, array);
 
     // Migrate map.
     Handle<Map> new_map = Map::Copy(isolate, handle(array->map(), isolate),
@@ -4951,7 +4956,7 @@ class SlowSloppyArgumentsElementsAccessor
     Handle<NumberDictionary> dictionary =
         IsNumberDictionary(*old_arguments)
             ? Handle<NumberDictionary>::cast(old_arguments)
-            : JSObject::NormalizeElements(object);
+            : JSObject::NormalizeElements(isolate, object);
     PropertyDetails details(PropertyKind::kData, attributes,
                             PropertyCellType::kNoCell);
     Handle<NumberDictionary> new_dictionary =
@@ -5027,26 +5032,28 @@ class FastSloppyArgumentsElementsAccessor
   }
 
   static Handle<NumberDictionary> NormalizeImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> elements) {
+      Isolate* isolate, Handle<JSObject> object,
+      Handle<FixedArrayBase> elements) {
     Handle<FixedArray> arguments =
         GetArguments(object->GetIsolate(), *elements);
-    return FastHoleyObjectElementsAccessor::NormalizeImpl(object, arguments);
+    return FastHoleyObjectElementsAccessor::NormalizeImpl(isolate, object,
+                                                          arguments);
   }
 
   static Handle<NumberDictionary> NormalizeArgumentsElements(
       Handle<JSObject> object, Handle<SloppyArgumentsElements> elements,
       InternalIndex* entry) {
-    Handle<NumberDictionary> dictionary = JSObject::NormalizeElements(object);
+    Isolate* isolate = object->GetIsolate();
+    Handle<NumberDictionary> dictionary =
+        JSObject::NormalizeElements(isolate, object);
     elements->set_arguments(*dictionary);
     // kMaxUInt32 indicates that a context mapped element got deleted. In this
     // case we only normalize the elements (aka. migrate to SLOW_SLOPPY).
     if (entry->is_not_found()) return dictionary;
     uint32_t length = elements->length();
     if (entry->as_uint32() >= length) {
-      *entry =
-          dictionary
-              ->FindEntry(object->GetIsolate(), entry->as_uint32() - length)
-              .adjust_up(length);
+      *entry = dictionary->FindEntry(isolate, entry->as_uint32() - length)
+                   .adjust_up(length);
     }
     return dictionary;
   }
@@ -5328,8 +5335,10 @@ class FastStringWrapperElementsAccessor
           ElementsKindTraits<FAST_STRING_WRAPPER_ELEMENTS>> {
  public:
   static Handle<NumberDictionary> NormalizeImpl(
-      Handle<JSObject> object, Handle<FixedArrayBase> elements) {
-    return FastHoleyObjectElementsAccessor::NormalizeImpl(object, elements);
+      Isolate* isolate, Handle<JSObject> object,
+      Handle<FixedArrayBase> elements) {
+    return FastHoleyObjectElementsAccessor::NormalizeImpl(isolate, object,
+                                                          elements);
   }
 };
 

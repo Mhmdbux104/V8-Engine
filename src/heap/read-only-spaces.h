@@ -39,7 +39,8 @@ class ReadOnlyPage : public BasicMemoryChunk {
 
   // Returns the address for a given offset in this page.
   Address OffsetToAddress(size_t offset) const {
-    Address address_in_page = address() + offset;
+    Address address_in_page =
+        MemoryChunkHeader::FromAddress(real_address())->address() + offset;
     if (V8_SHARED_RO_HEAP_BOOL && COMPRESS_POINTERS_IN_ISOLATE_CAGE_BOOL) {
       // Pointer compression with a per-Isolate cage and shared ReadOnlyPages
       // means that the area_start and area_end cannot be defined since they are
@@ -56,7 +57,7 @@ class ReadOnlyPage : public BasicMemoryChunk {
   // Returns the start area of the page without using area_start() which cannot
   // return the correct result when the page is remapped multiple times.
   Address GetAreaStart() const {
-    return address() +
+    return MemoryChunkHeader::FromAddress(real_address())->address() +
            MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(RO_SPACE);
   }
 
