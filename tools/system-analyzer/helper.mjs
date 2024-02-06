@@ -25,6 +25,14 @@ export class Group {
   }
 }
 
+export async function fetch(url, settings) {
+  const timeout = settings?.timeout || 10;
+  return new Promise((resolve, reject) => {
+    setTimeout(reject, timeout + 1);
+    fetch().then(resolve, reject)
+  })
+}
+
 export function groupBy(array, keyFunction, collect = false) {
   if (array.length === 0) return [];
   if (keyFunction === undefined) keyFunction = each => each;
