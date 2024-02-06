@@ -549,7 +549,7 @@ void SemiSpaceNewSpace::ResetCurrentSpace() {
   for (Page* p : to_space_) {
     p->ClearLiveness();
     // Concurrent marking may have local live bytes for this page.
-    heap()->concurrent_marking()->ClearMemoryChunkData(p);
+    heap()->concurrent_marking()->ClearMemoryChunkData(p->GetHeader());
   }
   ResetAllocationTopToCurrentPageStart();
 }
@@ -696,8 +696,8 @@ bool SemiSpaceNewSpace::ShouldBePromoted(Address address) const {
   MemoryChunkHeader* header = MemoryChunkHeader::FromAddress(address);
   Address current_age_mark = age_mark();
   return header->IsFlagSet(MemoryChunkHeader::NEW_SPACE_BELOW_AGE_MARK) &&
-         (!Page::cast(header->MemoryChunk())->ContainsLimit(current_age_mark) ||
-          address < current_age_mark);
+         (address < current_age_mark ||
+          !header->MemoryChunk()->ContainsLimit(current_age_mark));
 }
 
 std::unique_ptr<ObjectIterator> SemiSpaceNewSpace::GetObjectIterator(

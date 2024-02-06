@@ -109,7 +109,8 @@ void CreateFramePointerGrabberConstructor(v8::Local<v8::Context> context,
                                           const char* constructor_name) {
     Local<v8::FunctionTemplate> constructor_template =
         v8::FunctionTemplate::New(context->GetIsolate(), construct_call);
-    constructor_template->SetClassName(v8_str("FPGrabber"));
+    constructor_template->SetClassName(context->GetIsolate(),
+                                       v8_str("FPGrabber"));
     Local<Function> fun =
         constructor_template->GetFunction(context).ToLocalChecked();
     context->Global()->Set(context, v8_str(constructor_name), fun).FromJust();
