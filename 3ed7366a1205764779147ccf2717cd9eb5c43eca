@@ -16,6 +16,40 @@
       "message": "PTAL.\nI believe this brings us fully in line with the upstream spec.",
       "revId": "3ed7366a1205764779147ccf2717cd9eb5c43eca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cf1025_889406c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-06T14:16:12Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "3ed7366a1205764779147ccf2717cd9eb5c43eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62987a81_490f6c14",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-06T14:16:12Z",
+      "side": 1,
+      "message": "Ideally we\u0027d be able to `result \u003d __AnnotateWasmType(result, i8ArrayType);`.\nCan we get the array type from somewhere?",
+      "revId": "3ed7366a1205764779147ccf2717cd9eb5c43eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
