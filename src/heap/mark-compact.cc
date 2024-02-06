@@ -553,8 +553,8 @@ void MarkCompactCollector::CollectEvacuationCandidates(PagedSpace* space) {
     if (p->NeverEvacuate() || !p->CanAllocate()) continue;
 
     if (p->IsPinned()) {
-      DCHECK(
-          !p->IsFlagSet(MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING));
+      DCHECK(!p->IsFlagSet(
+          MemoryChunkHeader::FORCE_EVACUATION_CANDIDATE_FOR_TESTING));
       continue;
     }
 
@@ -585,10 +585,11 @@ void MarkCompactCollector::CollectEvacuationCandidates(PagedSpace* space) {
   if (v8_flags.manual_evacuation_candidates_selection) {
     for (size_t i = 0; i < pages.size(); i++) {
       Page* p = pages[i].second;
-      if (p->IsFlagSet(MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING)) {
+      if (p->IsFlagSet(
+              MemoryChunkHeader::FORCE_EVACUATION_CANDIDATE_FOR_TESTING)) {
         candidate_count++;
         total_live_bytes += pages[i].first;
-        p->ClearFlag(MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
+        p->ClearFlag(MemoryChunkHeader::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
         AddEvacuationCandidate(p);
       }
     }
@@ -1325,11 +1326,11 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(host_chunk,
                                                                   slot);
       } else if (value_chunk->IsEvacuationCandidate()) {
-        if (value_chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
+        if (value_chunk->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE)) {
           RememberedSet<OLD_TO_CODE>::Insert<AccessMode::NON_ATOMIC>(host_chunk,
                                                                      slot);
-        } else if (value_chunk->IsFlagSet(MemoryChunk::IS_TRUSTED) &&
-                   host_chunk->IsFlagSet(MemoryChunk::IS_TRUSTED)) {
+        } else if (value_chunk->IsFlagSet(MemoryChunkHeader::IS_TRUSTED) &&
+                   host_chunk->IsFlagSet(MemoryChunkHeader::IS_TRUSTED)) {
           // When the sandbox is disabled, we use plain tagged pointers to
           // reference trusted objects from untrusted ones. However, for these
           // references we want to use the OLD_TO_OLD remembered set, so here
@@ -3759,7 +3760,7 @@ static inline void UpdateSlot(PtrComprCageBase cage_base, TSlot slot,
   DCHECK_IMPLIES((!v8_flags.minor_ms && !Heap::InFromPage(heap_obj)),
                  MarkCompactCollector::IsOnEvacuationCandidate(heap_obj) ||
                      Page::FromHeapObject(heap_obj)->IsFlagSet(
-                         Page::COMPACTION_WAS_ABORTED));
+                         MemoryChunkHeader::COMPACTION_WAS_ABORTED));
   typename TSlot::TObject target = MakeSlotValue<TSlot, reference_type>(
       map_word.ToForwardingAddress(heap_obj));
   // Needs to be atomic for map space compaction: This slot could be a map
@@ -4046,7 +4047,7 @@ class Evacuator final : public Malloced {
 
   static inline EvacuationMode ComputeEvacuationMode(MemoryChunk* chunk) {
     // Note: The order of checks is important in this function.
-    if (chunk->IsFlagSet(MemoryChunk::PAGE_NEW_OLD_PROMOTION))
+    if (chunk->IsFlagSet(MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION))
       return kPageNewToOld;
     if (chunk->InYoungGeneration()) return kObjectsNewToOld;
     return kObjectsOldToOld;
@@ -4134,8 +4135,8 @@ void Evacuator::EvacuatePage(MemoryChunk* chunk) {
                  "live_bytes=%" V8PRIdPTR " time=%f success=%d\n",
                  static_cast<void*>(this), static_cast<void*>(chunk),
                  chunk->InNewSpace(),
-                 chunk->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION),
-                 chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE),
+                 chunk->IsFlagSet(MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION),
+                 chunk->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE),
                  heap_->new_space()->IsPromotionCandidate(chunk),
                  saved_live_bytes, evacuation_time, success);
   }
@@ -4431,7 +4432,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     if (ShouldMovePage(page, live_bytes_on_page, memory_reduction_mode) ||
         force_page_promotion) {
       EvacuateNewToOldSpacePageVisitor::Move(page);
-      page->SetFlag(Page::PAGE_NEW_OLD_PROMOTION);
+      page->SetFlag(MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION);
       DCHECK_EQ(heap_->old_space(), page->owner());
       // The move added page->allocated_bytes to the old space, but we are
       // going to sweep the page and add page->live_byte_count.
@@ -4458,7 +4459,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     const double kFraction = 0.05;
 
     for (Page* page : old_space_evacuation_pages_) {
-      if (page->IsFlagSet(Page::COMPACTION_WAS_ABORTED)) continue;
+      if (page->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED)) continue;
 
       if (heap_->isolate()->fuzzer_rng()->NextDouble() < kFraction) {
         ReportAbortedEvacuationCandidateDueToFlags(page->area_start(), page);
@@ -4467,7 +4468,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
   }
 
   for (Page* page : old_space_evacuation_pages_) {
-    if (page->IsFlagSet(Page::COMPACTION_WAS_ABORTED)) continue;
+    if (page->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED)) continue;
 
     live_bytes += page->live_bytes();
     evacuation_items.emplace_back(ParallelWorkItem{}, page);
@@ -4480,7 +4481,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
       Tagged<HeapObject> object = current->GetObject();
       if (marking_state_->IsMarked(object)) {
         heap_->lo_space()->PromoteNewLargeObject(current);
-        current->SetFlag(Page::PAGE_NEW_OLD_PROMOTION);
+        current->SetFlag(MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION);
         promoted_large_pages_.push_back(current);
         evacuation_items.emplace_back(ParallelWorkItem{}, current);
       }
@@ -4541,8 +4542,8 @@ void MarkCompactCollector::Evacuate() {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_EVACUATE_CLEAN_UP);
 
     for (Page* p : new_space_evacuation_pages_) {
-      if (p->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION)) {
-        p->ClearFlag(Page::PAGE_NEW_OLD_PROMOTION);
+      if (p->IsFlagSet(MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION)) {
+        p->ClearFlag(MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION);
         DCHECK_EQ(OLD_SPACE, p->owner_identity());
         sweeper_->AddPage(OLD_SPACE, p);
       } else if (v8_flags.minor_ms) {
@@ -4561,8 +4562,8 @@ void MarkCompactCollector::Evacuate() {
     new_space_evacuation_pages_.clear();
 
     for (LargePage* p : promoted_large_pages_) {
-      DCHECK(p->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION));
-      p->ClearFlag(Page::PAGE_NEW_OLD_PROMOTION);
+      DCHECK(p->IsFlagSet(MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION));
+      p->ClearFlag(MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION);
       Tagged<HeapObject> object = p->GetObject();
       MarkBit::From(object).Clear();
       p->ProgressBar().ResetIfEnabled();
@@ -4571,9 +4572,9 @@ void MarkCompactCollector::Evacuate() {
     promoted_large_pages_.clear();
 
     for (Page* p : old_space_evacuation_pages_) {
-      if (p->IsFlagSet(Page::COMPACTION_WAS_ABORTED)) {
+      if (p->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED)) {
         sweeper_->AddPage(p->owner_identity(), p);
-        p->ClearFlag(Page::COMPACTION_WAS_ABORTED);
+        p->ClearFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
       }
     }
   }
@@ -5239,8 +5240,8 @@ void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToOOM(
 
 void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToFlags(
     Address failed_start, Page* page) {
-  DCHECK(!page->IsFlagSet(Page::COMPACTION_WAS_ABORTED));
-  page->SetFlag(Page::COMPACTION_WAS_ABORTED);
+  DCHECK(!page->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED));
+  page->SetFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
   base::MutexGuard guard(&mutex_);
   aborted_evacuation_candidates_due_to_flags_.push_back(
       std::make_pair(failed_start, page));
@@ -5249,7 +5250,7 @@ void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToFlags(
 namespace {
 
 void ReRecordPage(Heap* heap, Address failed_start, Page* page) {
-  DCHECK(page->IsFlagSet(Page::COMPACTION_WAS_ABORTED));
+  DCHECK(page->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED));
 
   // Aborted compaction page. We have to record slots here, since we
   // might not have recorded them in first place.
@@ -5286,8 +5287,8 @@ void ReRecordPage(Heap* heap, Address failed_start, Page* page) {
 size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
   for (auto start_and_page : aborted_evacuation_candidates_due_to_oom_) {
     Page* page = start_and_page.second;
-    DCHECK(!page->IsFlagSet(Page::COMPACTION_WAS_ABORTED));
-    page->SetFlag(Page::COMPACTION_WAS_ABORTED);
+    DCHECK(!page->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED));
+    page->SetFlag(MemoryChunkHeader::COMPACTION_WAS_ABORTED);
   }
   for (auto start_and_page : aborted_evacuation_candidates_due_to_oom_) {
     ReRecordPage(heap_, start_and_page.first, start_and_page.second);
@@ -5300,7 +5301,7 @@ size_t MarkCompactCollector::PostProcessAbortedEvacuationCandidates() {
       aborted_evacuation_candidates_due_to_flags_.size();
   size_t aborted_pages_verified = 0;
   for (Page* p : old_space_evacuation_pages_) {
-    if (p->IsFlagSet(Page::COMPACTION_WAS_ABORTED)) {
+    if (p->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED)) {
       // Only clear EVACUATION_CANDIDATE flag after all slots were re-recorded
       // on all aborted pages. Necessary since repopulating
       // OLD_TO_OLD still requires the EVACUATION_CANDIDATE flag. After clearing

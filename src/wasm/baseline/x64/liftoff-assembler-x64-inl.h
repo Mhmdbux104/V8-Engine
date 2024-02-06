@@ -479,12 +479,12 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   // use it as scratch register here.
   Label exit;
   CheckPageFlag(dst_addr, kScratchRegister,
-                MemoryChunk::kPointersFromHereAreInterestingMask, zero, &exit,
-                Label::kNear);
+                MemoryChunkHeader::kPointersFromHereAreInterestingMask, zero,
+                &exit, Label::kNear);
   JumpIfSmi(src, &exit, Label::kNear);
   CheckPageFlag(src, kScratchRegister,
-                MemoryChunk::kPointersToHereAreInterestingMask, zero, &exit,
-                Label::kNear);
+                MemoryChunkHeader::kPointersToHereAreInterestingMask, zero,
+                &exit, Label::kNear);
   leaq(kScratchRegister, dst_op);
 
   CallRecordWriteStubSaveRegisters(dst_addr, kScratchRegister,

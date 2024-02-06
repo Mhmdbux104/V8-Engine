@@ -205,7 +205,7 @@ HEAP_TEST(DoNotEvacuatePinnedPages) {
   Page* page = Page::FromHeapObject(*handles.front());
 
   CHECK(heap->InSpace(*handles.front(), OLD_SPACE));
-  page->SetFlag(MemoryChunk::PINNED);
+  page->SetFlag(MemoryChunkHeader::PINNED);
 
   heap::InvokeMajorGC(heap);
   heap->EnsureSweepingCompleted(Heap::SweepingForcedFinalizationMode::kV8Only);
@@ -215,7 +215,7 @@ HEAP_TEST(DoNotEvacuatePinnedPages) {
     CHECK_EQ(page, Page::FromHeapObject(*object));
   }
 
-  page->ClearFlag(MemoryChunk::PINNED);
+  page->ClearFlag(MemoryChunkHeader::PINNED);
 
   heap::InvokeMajorGC(heap);
   heap->EnsureSweepingCompleted(Heap::SweepingForcedFinalizationMode::kV8Only);
