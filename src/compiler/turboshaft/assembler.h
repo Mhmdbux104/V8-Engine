@@ -2333,7 +2333,7 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableStackSlot(size, alignment);
   }
 
-  OpIndex LoadRootRegister() { return ReduceIfReachableLoadRootRegister(); }
+  V<WordPtr> LoadRootRegister() { return ReduceIfReachableLoadRootRegister(); }
 
   OpIndex Select(OpIndex cond, OpIndex vtrue, OpIndex vfalse,
                  RegisterRepresentation rep, BranchHint hint,
