@@ -107,6 +107,7 @@ let b2 = MakeInvalidImporterBuilder();
 let b3 = MakeInvalidImporterBuilder();
 let b4 = MakeInvalidImporterBuilder();
 let b5 = MakeInvalidImporterBuilder();
+let b99 = MakeInvalidImporterBuilder();
 
 let array16ref = wasmRefNullType(array_i16);
 let array8ref = wasmRefNullType(array_i8);
@@ -119,8 +120,10 @@ b3.addImport('wasm:js-string', 'intoCharCodeArray',
              makeSig([kWasmExternRef, array16ref, kWasmI32], [kWasmI32]));
 b4.addImport('wasm:text-encoder', 'encodeStringIntoUTF8Array',
              makeSig([kWasmExternRef, array8ref, kWasmI32], [kWasmI32]));
+b5.addImport('wasm:text-encoder', 'encodeStringToUTF8Array',
+             makeSig([kWasmExternRef], [wasmRefType(array_i8)]));
 // One random example of a non-array-related incorrect type (incorrect result).
-b5.addImport('wasm:js-string', 'charCodeAt',
+b99.addImport('wasm:js-string', 'charCodeAt',
              makeSig([kWasmExternRef, kWasmI32], [kWasmI64]));
 
 let kBuiltins = { builtins: ['js-string', 'text-encoder', 'text-decoder'] };
@@ -128,10 +131,11 @@ assertThrows(() => b1.instantiate({}, kBuiltins), WebAssembly.LinkError);
 assertThrows(() => b2.instantiate({}, kBuiltins), WebAssembly.LinkError);
 assertThrows(() => b3.instantiate({}, kBuiltins), WebAssembly.LinkError);
 assertThrows(() => b4.instantiate({}, kBuiltins), WebAssembly.LinkError);
-assertThrows(() => b4.instantiate({}, kBuiltins), WebAssembly.LinkError);
+assertThrows(() => b5.instantiate({}, kBuiltins), WebAssembly.LinkError);
+assertThrows(() => b99.instantiate({}, kBuiltins), WebAssembly.LinkError);
 
 (function () {
-  let bytes = b5.toBuffer();
+  let bytes = b99.toBuffer();
   assertTrue(WebAssembly.validate(bytes));
   // All ways to specify compile-time imports agree that one import has
   // an invalid signature.
