@@ -473,8 +473,8 @@ bool FeedbackVector::ClearSlots(Isolate* isolate, ClearBehavior behavior) {
 
     MaybeObject obj = Get(slot);
     if (obj != uninitialized_sentinel) {
-      FeedbackNexus nexus(*this, slot);
-      feedback_updated |= nexus.Clear(behavior);
+      FeedbackNexus nexus(isolate, *this, slot);
+      feedback_updated |= nexus.Clear(isolate, behavior);
     }
   }
   return feedback_updated;
@@ -549,19 +549,19 @@ std::pair<MaybeObject, MaybeObject> NexusConfig::GetFeedbackPair(
   return std::make_pair(feedback, feedback_extra);
 }
 
-FeedbackNexus::FeedbackNexus(Handle<FeedbackVector> vector, FeedbackSlot slot)
+FeedbackNexus::FeedbackNexus(Isolate* isolate, Handle<FeedbackVector> vector,
+                             FeedbackSlot slot)
     : vector_handle_(vector),
       slot_(slot),
-      config_(NexusConfig::FromMainThread(
-          vector.is_null() ? nullptr : vector->GetIsolate())) {
+      config_(NexusConfig::FromMainThread(isolate)) {
   kind_ = vector.is_null() ? FeedbackSlotKind::kInvalid : vector->GetKind(slot);
 }
 
-FeedbackNexus::FeedbackNexus(Tagged<FeedbackVector> vector, FeedbackSlot slot)
+FeedbackNexus::FeedbackNexus(Isolate* isolate, Tagged<FeedbackVector> vector,
+                             FeedbackSlot slot)
     : vector_(vector),
       slot_(slot),
-      config_(NexusConfig::FromMainThread(
-          vector.is_null() ? nullptr : vector->GetIsolate())) {
+      config_(NexusConfig::FromMainThread(isolate)) {
   kind_ = vector.is_null() ? FeedbackSlotKind::kInvalid : vector->GetKind(slot);
 }
 
@@ -572,31 +572,30 @@ FeedbackNexus::FeedbackNexus(Handle<FeedbackVector> vector, FeedbackSlot slot,
       kind_(vector->GetKind(slot, kAcquireLoad)),
       config_(config) {}
 
-Handle<WeakFixedArray> FeedbackNexus::CreateArrayOfSize(int length) {
+Handle<WeakFixedArray> FeedbackNexus::CreateArrayOfSize(Isolate* isolate,
+                                                        int length) {
   DCHECK(config()->can_write());
-  Handle<WeakFixedArray> array =
-      GetIsolate()->factory()->NewWeakFixedArray(length);
+  Handle<WeakFixedArray> array = isolate->factory()->NewWeakFixedArray(length);
   return array;
 }
 
-void FeedbackNexus::ConfigureUninitialized() {
-  Isolate* isolate = GetIsolate();
+void FeedbackNexus::ConfigureUninitialized(Isolate* isolate) {
   switch (kind()) {
     case FeedbackSlotKind::kStoreGlobalSloppy:
     case FeedbackSlotKind::kStoreGlobalStrict:
     case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
     case FeedbackSlotKind::kLoadGlobalInsideTypeof:
       SetFeedback(HeapObjectReference::ClearedValue(isolate),
-                  SKIP_WRITE_BARRIER, UninitializedSentinel(),
+                  SKIP_WRITE_BARRIER, UninitializedSentinel(isolate),
                   SKIP_WRITE_BARRIER);
       break;
     case FeedbackSlotKind::kCloneObject:
     case FeedbackSlotKind::kCall:
-      SetFeedback(UninitializedSentinel(), SKIP_WRITE_BARRIER, Smi::zero(),
-                  SKIP_WRITE_BARRIER);
+      SetFeedback(UninitializedSentinel(isolate), SKIP_WRITE_BARRIER,
+                  Smi::zero(), SKIP_WRITE_BARRIER);
       break;
     case FeedbackSlotKind::kInstanceOf:
-      SetFeedback(UninitializedSentinel(), SKIP_WRITE_BARRIER);
+      SetFeedback(UninitializedSentinel(isolate), SKIP_WRITE_BARRIER);
       break;
     case FeedbackSlotKind::kSetNamedSloppy:
     case FeedbackSlotKind::kSetNamedStrict:
@@ -609,8 +608,8 @@ void FeedbackNexus::ConfigureUninitialized() {
     case FeedbackSlotKind::kLoadKeyed:
     case FeedbackSlotKind::kHasKeyed:
     case FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral:
-      SetFeedback(UninitializedSentinel(), SKIP_WRITE_BARRIER,
-                  UninitializedSentinel(), SKIP_WRITE_BARRIER);
+      SetFeedback(UninitializedSentinel(isolate), SKIP_WRITE_BARRIER,
+                  UninitializedSentinel(isolate), SKIP_WRITE_BARRIER);
       break;
     case FeedbackSlotKind::kJumpLoop:
       SetFeedback(HeapObjectReference::ClearedValue(isolate),
@@ -621,7 +620,7 @@ void FeedbackNexus::ConfigureUninitialized() {
   }
 }
 
-bool FeedbackNexus::Clear(ClearBehavior behavior) {
+bool FeedbackNexus::Clear(Isolate* isolate, ClearBehavior behavior) {
   bool feedback_updated = false;
 
   switch (kind()) {
@@ -664,7 +663,7 @@ bool FeedbackNexus::Clear(ClearBehavior behavior) {
     case FeedbackSlotKind::kCloneObject:
     case FeedbackSlotKind::kJumpLoop:
       if (!IsCleared()) {
-        ConfigureUninitialized();
+        ConfigureUninitialized(isolate);
         feedback_updated = true;
       }
       break;
@@ -675,10 +674,9 @@ bool FeedbackNexus::Clear(ClearBehavior behavior) {
   return feedback_updated;
 }
 
-bool FeedbackNexus::ConfigureMegamorphic() {
+bool FeedbackNexus::ConfigureMegamorphic(Isolate* isolate) {
   DisallowGarbageCollection no_gc;
-  Isolate* isolate = GetIsolate();
-  MaybeObject sentinel = MegamorphicSentinel();
+  MaybeObject sentinel = MegamorphicSentinel(isolate);
   if (GetFeedback() != sentinel) {
     SetFeedback(sentinel, SKIP_WRITE_BARRIER,
                 HeapObjectReference::ClearedValue(isolate));
@@ -688,16 +686,18 @@ bool FeedbackNexus::ConfigureMegamorphic() {
   return false;
 }
 
-void FeedbackNexus::ConfigureMegaDOM(const MaybeObjectHandle& handler) {
+void FeedbackNexus::ConfigureMegaDOM(Isolate* isolate,
+                                     const MaybeObjectHandle& handler) {
   DisallowGarbageCollection no_gc;
-  MaybeObject sentinel = MegaDOMSentinel();
+  MaybeObject sentinel = MegaDOMSentinel(isolate);
 
   SetFeedback(sentinel, SKIP_WRITE_BARRIER, *handler, UPDATE_WRITE_BARRIER);
 }
 
-bool FeedbackNexus::ConfigureMegamorphic(IcCheckType property_type) {
+bool FeedbackNexus::ConfigureMegamorphic(Isolate* isolate,
+                                         IcCheckType property_type) {
   DisallowGarbageCollection no_gc;
-  MaybeObject sentinel = MegamorphicSentinel();
+  MaybeObject sentinel = MegamorphicSentinel(isolate);
   MaybeObject maybe_extra =
       MaybeObject::FromSmi(Smi::FromInt(static_cast<int>(property_type)));
 
@@ -720,6 +720,10 @@ Tagged<Map> FeedbackNexus::GetFirstMap() const {
 }
 
 InlineCacheState FeedbackNexus::ic_state() const {
+  return ic_state(config_.isolate());
+}
+
+InlineCacheState FeedbackNexus::ic_state(Isolate* isolate) const {
   MaybeObject feedback, extra;
   std::tie(feedback, extra) = GetFeedbackPair();
 
@@ -736,7 +740,7 @@ InlineCacheState FeedbackNexus::ic_state() const {
       if (IsSmi(feedback)) return InlineCacheState::MONOMORPHIC;
 
       DCHECK(feedback->IsWeakOrCleared());
-      if (!feedback->IsCleared() || extra != UninitializedSentinel()) {
+      if (!feedback->IsCleared() || extra != UninitializedSentinel(isolate)) {
         return InlineCacheState::MONOMORPHIC;
       }
       return InlineCacheState::UNINITIALIZED;
@@ -752,13 +756,13 @@ InlineCacheState FeedbackNexus::ic_state() const {
     case FeedbackSlotKind::kLoadProperty:
     case FeedbackSlotKind::kLoadKeyed:
     case FeedbackSlotKind::kHasKeyed: {
-      if (feedback == UninitializedSentinel()) {
+      if (feedback == UninitializedSentinel(isolate)) {
         return InlineCacheState::UNINITIALIZED;
       }
-      if (feedback == MegamorphicSentinel()) {
+      if (feedback == MegamorphicSentinel(isolate)) {
         return InlineCacheState::MEGAMORPHIC;
       }
-      if (feedback == MegaDOMSentinel()) {
+      if (feedback == MegaDOMSentinel(isolate)) {
         DCHECK(IsLoadICKind(kind()));
         return InlineCacheState::MEGADOM;
       }
@@ -785,7 +789,7 @@ InlineCacheState FeedbackNexus::ic_state() const {
       }
       // TODO(1393773): Remove once the issue is solved.
       Address vector_ptr = vector().ptr();
-      config_.isolate()->PushParamsAndDie(
+      isolate->PushParamsAndDie(
           reinterpret_cast<void*>(feedback.ptr()),
           reinterpret_cast<void*>(extra.ptr()),
           reinterpret_cast<void*>(vector_ptr),
@@ -798,7 +802,7 @@ InlineCacheState FeedbackNexus::ic_state() const {
     }
     case FeedbackSlotKind::kCall: {
       Tagged<HeapObject> heap_object;
-      if (feedback == MegamorphicSentinel()) {
+      if (feedback == MegamorphicSentinel(isolate)) {
         return InlineCacheState::GENERIC;
       } else if (feedback->IsWeakOrCleared()) {
         if (feedback.GetHeapObjectIfWeak(&heap_object)) {
@@ -813,7 +817,7 @@ InlineCacheState FeedbackNexus::ic_state() const {
         return InlineCacheState::MONOMORPHIC;
       }
 
-      CHECK_EQ(feedback, UninitializedSentinel());
+      CHECK_EQ(feedback, UninitializedSentinel(isolate));
       return InlineCacheState::UNINITIALIZED;
     }
     case FeedbackSlotKind::kBinaryOp: {
@@ -846,15 +850,15 @@ InlineCacheState FeedbackNexus::ic_state() const {
       return InlineCacheState::MONOMORPHIC;
     }
     case FeedbackSlotKind::kInstanceOf: {
-      if (feedback == UninitializedSentinel()) {
+      if (feedback == UninitializedSentinel(isolate)) {
         return InlineCacheState::UNINITIALIZED;
-      } else if (feedback == MegamorphicSentinel()) {
+      } else if (feedback == MegamorphicSentinel(isolate)) {
         return InlineCacheState::MEGAMORPHIC;
       }
       return InlineCacheState::MONOMORPHIC;
     }
     case FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral: {
-      if (feedback == UninitializedSentinel()) {
+      if (feedback == UninitializedSentinel(isolate)) {
         return InlineCacheState::UNINITIALIZED;
       } else if (feedback->IsWeakOrCleared()) {
         // Don't check if the map is cleared.
@@ -865,10 +869,10 @@ InlineCacheState FeedbackNexus::ic_state() const {
     }
 
     case FeedbackSlotKind::kCloneObject: {
-      if (feedback == UninitializedSentinel()) {
+      if (feedback == UninitializedSentinel(isolate)) {
         return InlineCacheState::UNINITIALIZED;
       }
-      if (feedback == MegamorphicSentinel()) {
+      if (feedback == MegamorphicSentinel(isolate)) {
         return InlineCacheState::MEGAMORPHIC;
       }
       if (feedback->IsWeakOrCleared()) {
@@ -885,13 +889,15 @@ InlineCacheState FeedbackNexus::ic_state() const {
   return InlineCacheState::UNINITIALIZED;
 }
 
-void FeedbackNexus::ConfigurePropertyCellMode(Handle<PropertyCell> cell) {
+void FeedbackNexus::ConfigurePropertyCellMode(Isolate* isolate,
+                                              Handle<PropertyCell> cell) {
   DCHECK(IsGlobalICKind(kind()));
   SetFeedback(HeapObjectReference::Weak(*cell), UPDATE_WRITE_BARRIER,
-              UninitializedSentinel(), SKIP_WRITE_BARRIER);
+              UninitializedSentinel(isolate), SKIP_WRITE_BARRIER);
 }
 
-bool FeedbackNexus::ConfigureLexicalVarMode(int script_context_index,
+bool FeedbackNexus::ConfigureLexicalVarMode(Isolate* isolate,
+                                            int script_context_index,
                                             int context_slot_index,
                                             bool immutable) {
   DCHECK(IsGlobalICKind(kind()));
@@ -907,19 +913,21 @@ bool FeedbackNexus::ConfigureLexicalVarMode(int script_context_index,
                ImmutabilityBit::encode(immutable);
 
   SetFeedback(Smi::From31BitPattern(config), SKIP_WRITE_BARRIER,
-              UninitializedSentinel(), SKIP_WRITE_BARRIER);
+              UninitializedSentinel(isolate), SKIP_WRITE_BARRIER);
   return true;
 }
 
-void FeedbackNexus::ConfigureHandlerMode(const MaybeObjectHandle& handler) {
+void FeedbackNexus::ConfigureHandlerMode(Isolate* isolate,
+                                         const MaybeObjectHandle& handler) {
   DCHECK(IsGlobalICKind(kind()));
   DCHECK(IC::IsHandler(*handler));
-  SetFeedback(HeapObjectReference::ClearedValue(GetIsolate()),
-              UPDATE_WRITE_BARRIER, *handler, UPDATE_WRITE_BARRIER);
+  SetFeedback(HeapObjectReference::ClearedValue(isolate), UPDATE_WRITE_BARRIER,
+              *handler, UPDATE_WRITE_BARRIER);
 }
 
 void FeedbackNexus::ConfigureCloneObject(
-    Handle<Map> source_map, const MaybeObjectHandle& handler_handle) {
+    Isolate* isolate, Handle<Map> source_map,
+    const MaybeObjectHandle& handler_handle) {
   // TODO(olivf): Introduce a CloneHandler to deal with all the logic of this
   // state machine which is now spread between Runtime_CloneObjectIC_Miss and
   // this method.
@@ -930,7 +938,6 @@ void FeedbackNexus::ConfigureCloneObject(
     return HeapObjectReference::MakeWeak(*handler_handle);
   };
   DCHECK(config()->can_write());
-  Isolate* isolate = GetIsolate();
   Handle<HeapObject> feedback;
   {
     MaybeObject maybe_feedback = GetFeedback();
@@ -954,7 +961,7 @@ void FeedbackNexus::ConfigureCloneObject(
       } else {
         // Transition to POLYMORPHIC.
         Handle<WeakFixedArray> array =
-            CreateArrayOfSize(2 * kCloneObjectPolymorphicEntrySize);
+            CreateArrayOfSize(isolate, 2 * kCloneObjectPolymorphicEntrySize);
         DisallowGarbageCollection no_gc;
         Tagged<WeakFixedArray> raw_array = *array;
         raw_array->set(0, HeapObjectReference::Weak(*feedback));
@@ -983,7 +990,7 @@ void FeedbackNexus::ConfigureCloneObject(
       if (i >= array->length()) {
         if (i == kMaxElements) {
           // Transition to MEGAMORPHIC.
-          MaybeObject sentinel = MegamorphicSentinel();
+          MaybeObject sentinel = MegamorphicSentinel(isolate);
           SetFeedback(sentinel, SKIP_WRITE_BARRIER,
                       HeapObjectReference::ClearedValue(isolate));
           break;
@@ -991,7 +998,7 @@ void FeedbackNexus::ConfigureCloneObject(
 
         // Grow polymorphic feedback array.
         Handle<WeakFixedArray> new_array = CreateArrayOfSize(
-            array->length() + kCloneObjectPolymorphicEntrySize);
+            isolate, array->length() + kCloneObjectPolymorphicEntrySize);
         for (int j = 0; j < array->length(); ++j) {
           new_array->set(j, array->get(j));
         }
@@ -1061,7 +1068,7 @@ float FeedbackNexus::ComputeCallFrequency() {
   return static_cast<float>(call_count / invocation_count);
 }
 
-void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
+void FeedbackNexus::ConfigureMonomorphic(Isolate* isolate, Handle<Name> name,
                                          Handle<Map> receiver_map,
                                          const MaybeObjectHandle& handler) {
   DCHECK(handler.is_null() || IC::IsHandler(*handler));
@@ -1073,7 +1080,7 @@ void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
       SetFeedback(HeapObjectReference::Weak(*receiver_map),
                   UPDATE_WRITE_BARRIER, *handler);
     } else {
-      Handle<WeakFixedArray> array = CreateArrayOfSize(2);
+      Handle<WeakFixedArray> array = CreateArrayOfSize(isolate, 2);
       array->set(0, HeapObjectReference::Weak(*receiver_map));
       array->set(1, *handler);
       SetFeedback(*name, UPDATE_WRITE_BARRIER, *array);
@@ -1082,10 +1089,11 @@ void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
 }
 
 void FeedbackNexus::ConfigurePolymorphic(
-    Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
+    Isolate* isolate, Handle<Name> name,
+    std::vector<MapAndHandler> const& maps_and_handlers) {
   int receiver_count = static_cast<int>(maps_and_handlers.size());
   DCHECK_GT(receiver_count, 1);
-  Handle<WeakFixedArray> array = CreateArrayOfSize(receiver_count * 2);
+  Handle<WeakFixedArray> array = CreateArrayOfSize(isolate, receiver_count * 2);
 
   for (int current = 0; current < receiver_count; ++current) {
     Handle<Map> map = maps_and_handlers[current].first;
@@ -1096,7 +1104,7 @@ void FeedbackNexus::ConfigurePolymorphic(
   }
 
   if (name.is_null()) {
-    SetFeedback(*array, UPDATE_WRITE_BARRIER, UninitializedSentinel(),
+    SetFeedback(*array, UPDATE_WRITE_BARRIER, UninitializedSentinel(isolate),
                 SKIP_WRITE_BARRIER);
   } else {
     SetFeedback(*name, UPDATE_WRITE_BARRIER, *array);
@@ -1204,7 +1212,7 @@ KeyedAccessLoadMode FeedbackNexus::GetKeyedAccessLoadMode() const {
   DCHECK(IsKeyedLoadICKind(kind()) || IsKeyedHasICKind(kind()));
   // TODO(victorgomes): The KeyedAccessLoadMode::kInBounds is doing double duty
   // here. It shouldn't be used for property loads.
-  if (GetKeyType() == IcCheckType::kProperty) {
+  if (GetKeyType(config_.isolate()) == IcCheckType::kProperty) {
     return KeyedAccessLoadMode::kInBounds;
   }
   std::vector<MapAndHandler> maps_and_handlers;
@@ -1273,7 +1281,7 @@ KeyedAccessStoreMode FeedbackNexus::GetKeyedAccessStoreMode() const {
          IsDefineKeyedOwnICKind(kind()));
   KeyedAccessStoreMode mode = KeyedAccessStoreMode::kInBounds;
 
-  if (GetKeyType() == IcCheckType::kProperty) return mode;
+  if (GetKeyType(config_.isolate()) == IcCheckType::kProperty) return mode;
 
   std::vector<MapAndHandler> maps_and_handlers;
   ExtractMapsAndHandlers(&maps_and_handlers);
@@ -1326,14 +1334,14 @@ KeyedAccessStoreMode FeedbackNexus::GetKeyedAccessStoreMode() const {
   return mode;
 }
 
-IcCheckType FeedbackNexus::GetKeyType() const {
+IcCheckType FeedbackNexus::GetKeyType(Isolate* isolate) const {
   DCHECK(IsKeyedStoreICKind(kind()) || IsKeyedLoadICKind(kind()) ||
          IsStoreInArrayLiteralICKind(kind()) || IsKeyedHasICKind(kind()) ||
          IsDefineKeyedOwnPropertyInLiteralKind(kind()) ||
          IsDefineKeyedOwnICKind(kind()));
   auto pair = GetFeedbackPair();
   MaybeObject feedback = pair.first;
-  if (feedback == MegamorphicSentinel()) {
+  if (feedback == MegamorphicSentinel(isolate)) {
     return static_cast<IcCheckType>(
         Smi::ToInt(pair.second->template cast<Object>()));
   }

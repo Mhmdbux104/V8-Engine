@@ -444,7 +444,7 @@ MaybeHandle<JSObject> InstantiateObject(Isolate* isolate,
       JSObject::New(constructor, new_target, Handle<AllocationSite>::null()),
       JSObject);
 
-  if (is_prototype) JSObject::OptimizeAsPrototype(object);
+  if (is_prototype) JSObject::OptimizeAsPrototype(isolate, object);
 
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result, ConfigureInstance(isolate, object, info), JSObject);

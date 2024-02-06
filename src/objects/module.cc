@@ -332,7 +332,7 @@ Handle<JSModuleNamespace> Module::GetModuleNamespace(Isolate* isolate,
   JSObject::NormalizeProperties(isolate, ns, CLEAR_INOBJECT_PROPERTIES,
                                 static_cast<int>(names.size()),
                                 "JSModuleNamespace");
-  JSObject::NormalizeElements(ns);
+  JSObject::NormalizeElements(isolate, ns);
   for (const auto& name : names) {
     uint32_t index = 0;
     if (name->AsArrayIndex(&index)) {
@@ -342,7 +342,8 @@ Handle<JSModuleNamespace> Module::GetModuleNamespace(Isolate* isolate,
                           PropertyCellType::kMutable));
     } else {
       JSObject::SetNormalizedProperty(
-          ns, name, Accessors::MakeModuleNamespaceEntryInfo(isolate, name),
+          isolate, ns, name,
+          Accessors::MakeModuleNamespaceEntryInfo(isolate, name),
           PropertyDetails(PropertyKind::kAccessor, attr,
                           PropertyCellType::kMutable));
     }
@@ -353,7 +354,7 @@ Handle<JSModuleNamespace> Module::GetModuleNamespace(Isolate* isolate,
   // - The object's map is guaranteed not to be shared. ICs rely on this.
   // - We can store a pointer from the map back to the namespace object.
   //   Turbofan can use this for inlining the access.
-  JSObject::OptimizeAsPrototype(ns);
+  JSObject::OptimizeAsPrototype(isolate, ns);
 
   Handle<PrototypeInfo> proto_info =
       Map::GetOrCreatePrototypeInfo(Handle<JSObject>::cast(ns), isolate);
