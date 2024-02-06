@@ -419,11 +419,12 @@ void NewLargeObjectSpace::FreeDeadObjects(
     it++;
     Tagged<HeapObject> object = page->GetObject();
     if (is_dead(object)) {
+      MemoryChunkHeader* header = page->GetHeader();
       RemovePage(page);
       heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
                                        page);
       if (v8_flags.concurrent_marking && is_marking) {
-        heap()->concurrent_marking()->ClearMemoryChunkData(page);
+        heap()->concurrent_marking()->ClearMemoryChunkData(header);
       }
     } else {
       surviving_object_size += static_cast<size_t>(object->Size(cage_base));
@@ -444,8 +445,6 @@ CodeLargeObjectSpace::CodeLargeObjectSpace(Heap* heap)
 AllocationResult CodeLargeObjectSpace::AllocateRaw(LocalHeap* local_heap,
                                                    int object_size) {
   DCHECK(!v8_flags.enable_third_party_heap);
-  CodePageHeaderModificationScope header_modification_scope(
-      "Code allocation needs header access.");
   return OldLargeObjectSpace::AllocateRaw(local_heap, object_size, EXECUTABLE);
 }
 
