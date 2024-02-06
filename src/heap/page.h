@@ -25,9 +25,9 @@ class Page : public MemoryChunk {
  public:
   // Page flags copied from from-space to to-space when flipping semispaces.
   static constexpr MainThreadFlags kCopyOnFlipFlagsMask =
-      MainThreadFlags(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING) |
-      MainThreadFlags(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING) |
-      MainThreadFlags(MemoryChunk::INCREMENTAL_MARKING);
+      MainThreadFlags(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING) |
+      MainThreadFlags(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING) |
+      MainThreadFlags(MemoryChunkHeader::INCREMENTAL_MARKING);
 
   Page(Heap* heap, BaseSpace* space, size_t size, Address area_start,
        Address area_end, VirtualMemory reservation, Executability executable);

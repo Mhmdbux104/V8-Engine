@@ -181,11 +181,11 @@ size_t LargeObjectSpace::CommittedPhysicalMemory() const {
 void OldLargeObjectSpace::PromoteNewLargeObject(LargePage* page) {
   DCHECK_EQ(page->owner_identity(), NEW_LO_SPACE);
   DCHECK(page->IsLargePage());
-  DCHECK(page->IsFlagSet(MemoryChunk::FROM_PAGE));
-  DCHECK(!page->IsFlagSet(MemoryChunk::TO_PAGE));
+  DCHECK(page->IsFlagSet(MemoryChunkHeader::FROM_PAGE));
+  DCHECK(!page->IsFlagSet(MemoryChunkHeader::TO_PAGE));
   PtrComprCageBase cage_base(heap()->isolate());
   static_cast<LargeObjectSpace*>(page->owner())->RemovePage(page);
-  page->ClearFlag(MemoryChunk::FROM_PAGE);
+  page->ClearFlag(MemoryChunkHeader::FROM_PAGE);
   AddPage(page, static_cast<size_t>(page->GetObject()->Size(cage_base)));
 }
 
@@ -378,7 +378,7 @@ AllocationResult NewLargeObjectSpace::AllocateRaw(LocalHeap* local_heap,
   Tagged<HeapObject> result = page->GetObject();
   page->SetYoungGenerationPageFlags(
       heap()->incremental_marking()->marking_mode());
-  page->SetFlag(MemoryChunk::TO_PAGE);
+  page->SetFlag(MemoryChunkHeader::TO_PAGE);
   UpdatePendingObject(result);
   if (v8_flags.minor_ms) {
     page->ClearLiveness();
@@ -398,8 +398,8 @@ size_t NewLargeObjectSpace::Available() const {
 void NewLargeObjectSpace::Flip() {
   for (LargePage* chunk = first_page(); chunk != nullptr;
        chunk = chunk->next_page()) {
-    chunk->SetFlag(MemoryChunk::FROM_PAGE);
-    chunk->ClearFlag(MemoryChunk::TO_PAGE);
+    chunk->SetFlag(MemoryChunkHeader::FROM_PAGE);
+    chunk->ClearFlag(MemoryChunkHeader::TO_PAGE);
   }
 }
 

@@ -114,13 +114,13 @@ TEST_F(SpacesTest, WriteBarrierIsMarking) {
   memset(&memory, 0, kSizeOfMemoryChunk);
   MemoryChunk* chunk = reinterpret_cast<MemoryChunk*>(&memory);
   MemoryChunkHeader* slim_chunk = reinterpret_cast<MemoryChunkHeader*>(&memory);
-  EXPECT_FALSE(chunk->IsFlagSet(MemoryChunk::INCREMENTAL_MARKING));
+  EXPECT_FALSE(chunk->IsFlagSet(MemoryChunkHeader::INCREMENTAL_MARKING));
   EXPECT_FALSE(slim_chunk->IsMarking());
-  chunk->SetFlag(MemoryChunk::INCREMENTAL_MARKING);
-  EXPECT_TRUE(chunk->IsFlagSet(MemoryChunk::INCREMENTAL_MARKING));
+  chunk->SetFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+  EXPECT_TRUE(chunk->IsFlagSet(MemoryChunkHeader::INCREMENTAL_MARKING));
   EXPECT_TRUE(slim_chunk->IsMarking());
-  chunk->ClearFlag(MemoryChunk::INCREMENTAL_MARKING);
-  EXPECT_FALSE(chunk->IsFlagSet(MemoryChunk::INCREMENTAL_MARKING));
+  chunk->ClearFlag(MemoryChunkHeader::INCREMENTAL_MARKING);
+  EXPECT_FALSE(chunk->IsFlagSet(MemoryChunkHeader::INCREMENTAL_MARKING));
   EXPECT_FALSE(slim_chunk->IsMarking());
 }
 
@@ -132,10 +132,10 @@ TEST_F(SpacesTest, WriteBarrierInYoungGenerationToSpace) {
   MemoryChunkHeader* slim_chunk = reinterpret_cast<MemoryChunkHeader*>(&memory);
   EXPECT_FALSE(chunk->InYoungGeneration());
   EXPECT_FALSE(slim_chunk->InYoungGeneration());
-  chunk->SetFlag(MemoryChunk::TO_PAGE);
+  chunk->SetFlag(MemoryChunkHeader::TO_PAGE);
   EXPECT_TRUE(chunk->InYoungGeneration());
   EXPECT_TRUE(slim_chunk->InYoungGeneration());
-  chunk->ClearFlag(MemoryChunk::TO_PAGE);
+  chunk->ClearFlag(MemoryChunkHeader::TO_PAGE);
   EXPECT_FALSE(chunk->InYoungGeneration());
   EXPECT_FALSE(slim_chunk->InYoungGeneration());
 }
@@ -148,10 +148,10 @@ TEST_F(SpacesTest, WriteBarrierInYoungGenerationFromSpace) {
   MemoryChunkHeader* slim_chunk = reinterpret_cast<MemoryChunkHeader*>(&memory);
   EXPECT_FALSE(chunk->InYoungGeneration());
   EXPECT_FALSE(slim_chunk->InYoungGeneration());
-  chunk->SetFlag(MemoryChunk::FROM_PAGE);
+  chunk->SetFlag(MemoryChunkHeader::FROM_PAGE);
   EXPECT_TRUE(chunk->InYoungGeneration());
   EXPECT_TRUE(slim_chunk->InYoungGeneration());
-  chunk->ClearFlag(MemoryChunk::FROM_PAGE);
+  chunk->ClearFlag(MemoryChunkHeader::FROM_PAGE);
   EXPECT_FALSE(chunk->InYoungGeneration());
   EXPECT_FALSE(slim_chunk->InYoungGeneration());
 }

@@ -302,7 +302,7 @@ void MemoryAllocator::PartialFreeMemory(BasicMemoryChunk* chunk,
   DCHECK(reservation->IsReserved());
   chunk->set_size(chunk->size() - bytes_to_free);
   chunk->set_area_end(new_area_end);
-  if (chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
+  if (chunk->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE)) {
     // Add guard page at the end.
     size_t page_size = GetCommitPageSize();
     DCHECK_EQ(0, chunk->area_end() % static_cast<Address>(page_size));
@@ -336,7 +336,7 @@ void MemoryAllocator::UnregisterSharedBasicMemoryChunk(
 
 void MemoryAllocator::UnregisterBasicMemoryChunk(BasicMemoryChunk* chunk,
                                                  Executability executable) {
-  DCHECK(!chunk->IsFlagSet(MemoryChunk::UNREGISTERED));
+  DCHECK(!chunk->IsFlagSet(MemoryChunkHeader::UNREGISTERED));
   VirtualMemory* reservation = chunk->reserved_memory();
   const size_t size =
       reservation->IsReserved() ? reservation->size() : chunk->size();
@@ -357,7 +357,7 @@ void MemoryAllocator::UnregisterBasicMemoryChunk(BasicMemoryChunk* chunk,
     ThreadIsolation::UnregisterJitPage(executable_page_start,
                                        aligned_area_size);
   }
-  chunk->SetFlag(MemoryChunk::UNREGISTERED);
+  chunk->SetFlag(MemoryChunkHeader::UNREGISTERED);
 }
 
 void MemoryAllocator::UnregisterMemoryChunk(MemoryChunk* chunk) {
@@ -370,7 +370,7 @@ void MemoryAllocator::UnregisterReadOnlyPage(ReadOnlyPage* page) {
 }
 
 void MemoryAllocator::FreeReadOnlyPage(ReadOnlyPage* chunk) {
-  DCHECK(!chunk->IsFlagSet(MemoryChunk::PRE_FREED));
+  DCHECK(!chunk->IsFlagSet(MemoryChunkHeader::PRE_FREED));
   LOG(isolate_, DeleteEvent("MemoryChunk", chunk));
 
   UnregisterSharedBasicMemoryChunk(chunk);
@@ -389,12 +389,12 @@ void MemoryAllocator::FreeReadOnlyPage(ReadOnlyPage* chunk) {
 }
 
 void MemoryAllocator::PreFreeMemory(MemoryChunk* chunk) {
-  DCHECK(!chunk->IsFlagSet(MemoryChunk::PRE_FREED));
+  DCHECK(!chunk->IsFlagSet(MemoryChunkHeader::PRE_FREED));
   LOG(isolate_, DeleteEvent("MemoryChunk", chunk));
   UnregisterMemoryChunk(chunk);
   isolate_->heap()->RememberUnmappedPage(reinterpret_cast<Address>(chunk),
                                          chunk->IsEvacuationCandidate());
-  chunk->SetFlag(MemoryChunk::PRE_FREED);
+  chunk->SetFlag(MemoryChunkHeader::PRE_FREED);
 }
 
 void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
@@ -405,8 +405,8 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
         "access to Code page headers");
   }
 
-  DCHECK(chunk->IsFlagSet(MemoryChunk::UNREGISTERED));
-  DCHECK(chunk->IsFlagSet(MemoryChunk::PRE_FREED));
+  DCHECK(chunk->IsFlagSet(MemoryChunkHeader::UNREGISTERED));
+  DCHECK(chunk->IsFlagSet(MemoryChunkHeader::PRE_FREED));
   DCHECK(!chunk->InReadOnlySpace());
   chunk->ReleaseAllAllocatedMemory();
 

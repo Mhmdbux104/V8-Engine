@@ -31,7 +31,8 @@ namespace internal {
 
 Page* SemiSpace::InitializePage(MemoryChunk* chunk) {
   bool in_to_space = (id() != kFromSpace);
-  chunk->SetFlag(in_to_space ? MemoryChunk::TO_PAGE : MemoryChunk::FROM_PAGE);
+  chunk->SetFlag(in_to_space ? MemoryChunkHeader::TO_PAGE
+                             : MemoryChunkHeader::FROM_PAGE);
   Page* page = static_cast<Page*>(chunk);
   page->SetYoungGenerationPageFlags(
       heap()->incremental_marking()->marking_mode());
@@ -75,7 +76,7 @@ bool SemiSpace::EnsureCurrentCapacity() {
       memory_chunk_list_.Remove(current_page);
       // Clear new space flags to avoid this page being treated as a new
       // space page that is potentially being swept.
-      current_page->ClearFlags(Page::kIsInYoungGenerationMask);
+      current_page->ClearFlags(MemoryChunkHeader::kIsInYoungGenerationMask);
       heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool,
                                        current_page);
       current_page = next_current;
@@ -238,12 +239,12 @@ void SemiSpace::FixPagesFlags(Page::MainThreadFlags flags,
     page->set_owner(this);
     page->SetFlags(flags, mask);
     if (id_ == kToSpace) {
-      page->ClearFlag(MemoryChunk::FROM_PAGE);
-      page->SetFlag(MemoryChunk::TO_PAGE);
-      page->ClearFlag(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
+      page->ClearFlag(MemoryChunkHeader::FROM_PAGE);
+      page->SetFlag(MemoryChunkHeader::TO_PAGE);
+      page->ClearFlag(MemoryChunkHeader::NEW_SPACE_BELOW_AGE_MARK);
     } else {
-      page->SetFlag(MemoryChunk::FROM_PAGE);
-      page->ClearFlag(MemoryChunk::TO_PAGE);
+      page->SetFlag(MemoryChunkHeader::FROM_PAGE);
+      page->ClearFlag(MemoryChunkHeader::TO_PAGE);
     }
     DCHECK(page->InYoungGeneration());
   }
@@ -321,7 +322,7 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
   std::swap(from->committed_physical_memory_, to->committed_physical_memory_);
 
   to->FixPagesFlags(saved_to_space_flags, Page::kCopyOnFlipFlagsMask);
-  from->FixPagesFlags(Page::NO_FLAGS, Page::NO_FLAGS);
+  from->FixPagesFlags(MemoryChunkHeader::NO_FLAGS, MemoryChunkHeader::NO_FLAGS);
 }
 
 void SemiSpace::IncrementCommittedPhysicalMemory(size_t increment_value) {
@@ -357,7 +358,7 @@ void SemiSpace::set_age_mark(Address mark) {
   DCHECK_EQ(age_mark_page->owner(), this);
   // Mark all pages up to the one containing mark.
   for (Page* p : *this) {
-    p->SetFlag(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
+    p->SetFlag(MemoryChunkHeader::NEW_SPACE_BELOW_AGE_MARK);
     if (p == age_mark_page) break;
   }
 }
@@ -383,20 +384,21 @@ void SemiSpace::VerifyPageMetadata() const {
   for (const Page* page : *this) {
     CHECK_EQ(page->owner(), this);
     CHECK(page->InNewSpace());
-    CHECK(page->IsFlagSet(is_from_space ? MemoryChunk::FROM_PAGE
-                                        : MemoryChunk::TO_PAGE));
-    CHECK(!page->IsFlagSet(is_from_space ? MemoryChunk::TO_PAGE
-                                         : MemoryChunk::FROM_PAGE));
-    CHECK(page->IsFlagSet(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING));
+    CHECK(page->IsFlagSet(is_from_space ? MemoryChunkHeader::FROM_PAGE
+                                        : MemoryChunkHeader::TO_PAGE));
+    CHECK(!page->IsFlagSet(is_from_space ? MemoryChunkHeader::TO_PAGE
+                                         : MemoryChunkHeader::FROM_PAGE));
+    CHECK(page->IsFlagSet(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING));
     if (!is_from_space) {
       // The pointers-from-here-are-interesting flag isn't updated dynamically
       // on from-space pages, so it might be out of sync with the marking state.
       if (page->heap()->incremental_marking()->IsMarking()) {
         DCHECK(page->heap()->incremental_marking()->IsMajorMarking());
-        CHECK(page->IsFlagSet(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING));
+        CHECK(page->IsFlagSet(
+            MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING));
       } else {
-        CHECK(
-            !page->IsFlagSet(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING));
+        CHECK(!page->IsFlagSet(
+            MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING));
       }
     }
     ForAll<ExternalBackingStoreType>(
@@ -451,7 +453,7 @@ NewSpace::NewSpace(Heap* heap)
     : SpaceWithLinearArea(heap, NEW_SPACE, nullptr) {}
 
 void NewSpace::PromotePageToOldSpace(Page* page) {
-  DCHECK(!page->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION));
+  DCHECK(!page->IsFlagSet(MemoryChunkHeader::PAGE_NEW_OLD_PROMOTION));
   DCHECK(page->InYoungGeneration());
   RemovePage(page);
   Page* new_page = Page::ConvertNewToOld(page);
@@ -685,7 +687,7 @@ void SemiSpaceNewSpace::MakeUnusedPagesInToSpaceIterable() {
 bool SemiSpaceNewSpace::ShouldBePromoted(Address address) const {
   Page* page = Page::FromAddress(address);
   Address current_age_mark = age_mark();
-  return page->IsFlagSet(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK) &&
+  return page->IsFlagSet(MemoryChunkHeader::NEW_SPACE_BELOW_AGE_MARK) &&
          (!page->ContainsLimit(current_age_mark) || address < current_age_mark);
 }
 
@@ -859,7 +861,7 @@ Page* PagedSpaceForNewSpace::InitializePage(MemoryChunk* chunk) {
       page->area_size());
   // Make sure that categories are initialized before freeing the area.
   page->ResetAllocationStatistics();
-  page->SetFlags(Page::TO_PAGE);
+  page->SetFlags(MemoryChunkHeader::TO_PAGE);
   page->SetYoungGenerationPageFlags(
       heap()->incremental_marking()->marking_mode());
   page->ClearLiveness();
