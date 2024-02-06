@@ -29,8 +29,7 @@ class JsonStringifier {
   explicit JsonStringifier(Isolate* isolate);
 
   ~JsonStringifier() {
-    if (one_byte_ptr_ != one_byte_array_) delete[] one_byte_ptr_;
-    if (two_byte_ptr_) delete[] two_byte_ptr_;
+    if (two_byte_ptr_ != two_byte_array_) delete[] two_byte_ptr_;
     DeleteArray(gap_);
   }
 
@@ -71,28 +70,15 @@ class JsonStringifier {
     return Serialize_<true>(object, deferred_comma, deferred_key);
   }
 
-  template <typename SrcChar, typename DestChar>
-  V8_INLINE void Append(SrcChar c) {
-    DCHECK_EQ(encoding_ == String::ONE_BYTE_ENCODING, sizeof(DestChar) == 1);
-    if (sizeof(DestChar) == 1) {
-      DCHECK_EQ(String::ONE_BYTE_ENCODING, encoding_);
-      one_byte_ptr_[current_index_++] = c;
-    } else {
-      DCHECK_EQ(String::TWO_BYTE_ENCODING, encoding_);
-      // Make sure to use unsigned extension even when SrcChar == char.
-      two_byte_ptr_[current_index_++] =
-          static_cast<std::make_unsigned_t<SrcChar>>(c);
-    }
+  template <typename Char>
+  V8_INLINE void Append(Char c) {
+    // Make sure to use unsigned extension even when Char == char.
+    two_byte_ptr_[current_index_++] =
+        static_cast<std::make_unsigned_t<Char>>(c);
     if V8_UNLIKELY (current_index_ == part_length_) Extend();
   }
 
-  V8_INLINE void AppendCharacter(uint8_t c) {
-    if (encoding_ == String::ONE_BYTE_ENCODING) {
-      Append<uint8_t, uint8_t>(c);
-    } else {
-      Append<uint8_t, base::uc16>(c);
-    }
-  }
+  V8_INLINE void AppendCharacter(uint8_t c) { Append<uint8_t>(c); }
 
   template <int N>
   V8_INLINE void AppendCStringLiteral(const char (&literal)[N]) {
@@ -100,25 +86,12 @@ class JsonStringifier {
     const int length = N - 1;
     static_assert(length > 0);
     if (length == 1) return AppendCharacter(literal[0]);
-    if (encoding_ == String::ONE_BYTE_ENCODING && CurrentPartCanFit(N)) {
-      const uint8_t* chars = reinterpret_cast<const uint8_t*>(literal);
-      CopyChars<uint8_t, uint8_t>(one_byte_ptr_ + current_index_, chars,
-                                  length);
-      current_index_ += length;
-      if (current_index_ == part_length_) Extend();
-      DCHECK(HasValidCurrentIndex());
-      return;
-    }
     return AppendCString(literal);
   }
 
-  template <typename SrcChar>
-  V8_INLINE void AppendCString(const SrcChar* s) {
-    if (encoding_ == String::ONE_BYTE_ENCODING) {
-      while (*s != '\0') Append<SrcChar, uint8_t>(*s++);
-    } else {
-      while (*s != '\0') Append<SrcChar, base::uc16>(*s++);
-    }
+  template <typename Char>
+  V8_INLINE void AppendCString(const Char* s) {
+    while (*s != '\0') Append<Char>(*s++);
   }
 
   V8_INLINE bool CurrentPartCanFit(int length) {
@@ -139,31 +112,15 @@ class JsonStringifier {
 
   void AppendStringByCopy(Tagged<String> string,
                           const DisallowGarbageCollection& no_gc) {
-    DCHECK(encoding_ == String::TWO_BYTE_ENCODING ||
-           (string->IsFlat() &&
-            String::IsOneByteRepresentationUnderneath(string)));
     DCHECK(CurrentPartCanFit(string->length()));
-    if (encoding_ == String::ONE_BYTE_ENCODING) {
-      if (String::IsOneByteRepresentationUnderneath(string)) {
-        CopyChars<uint8_t, uint8_t>(
-            one_byte_ptr_ + current_index_,
-            string->GetCharVector<uint8_t>(no_gc).begin(), string->length());
-      } else {
-        ChangeEncoding();
-        CopyChars<uint16_t, uint16_t>(
-            two_byte_ptr_ + current_index_,
-            string->GetCharVector<uint16_t>(no_gc).begin(), string->length());
-      }
+    if (String::IsOneByteRepresentationUnderneath(string)) {
+      CopyChars<uint8_t, uint16_t>(
+          two_byte_ptr_ + current_index_,
+          string->GetCharVector<uint8_t>(no_gc).begin(), string->length());
     } else {
-      if (String::IsOneByteRepresentationUnderneath(string)) {
-        CopyChars<uint8_t, uint16_t>(
-            two_byte_ptr_ + current_index_,
-            string->GetCharVector<uint8_t>(no_gc).begin(), string->length());
-      } else {
-        CopyChars<uint16_t, uint16_t>(
-            two_byte_ptr_ + current_index_,
-            string->GetCharVector<uint16_t>(no_gc).begin(), string->length());
-      }
+      CopyChars<uint16_t, uint16_t>(
+          two_byte_ptr_ + current_index_,
+          string->GetCharVector<uint16_t>(no_gc).begin(), string->length());
     }
     current_index_ += string->length();
     DCHECK(current_index_ <= part_length_);
@@ -171,20 +128,10 @@ class JsonStringifier {
   }
 
   V8_NOINLINE void AppendString(Handle<String> string_handle) {
-    {
-      DisallowGarbageCollection no_gc;
-      Tagged<String> string = *string_handle;
-      const bool representation_ok =
-          encoding_ == String::TWO_BYTE_ENCODING ||
-          (string->IsFlat() &&
-           String::IsOneByteRepresentationUnderneath(string));
-      if (representation_ok) {
-        while (!CurrentPartCanFit(string->length())) Extend();
-        AppendStringByCopy(string, no_gc);
-        return;
-      }
-    }
-    SerializeString<true>(string_handle);
+    DisallowGarbageCollection no_gc;
+    Tagged<String> string = *string_handle;
+    while (!CurrentPartCanFit(string->length())) Extend();
+    AppendStringByCopy(string, no_gc);
   }
 
   bool HasValidCurrentIndex() const { return current_index_ < part_length_; }
@@ -228,16 +175,15 @@ class JsonStringifier {
   template <bool raw_json>
   bool SerializeString(Handle<String> object);
 
-  template <typename DestChar>
   class NoExtendBuilder {
    public:
-    NoExtendBuilder(DestChar* start, int* current_index)
+    NoExtendBuilder(base::uc16* start, int* current_index)
         : current_index_(current_index), start_(start), cursor_(start) {}
     ~NoExtendBuilder() {
       *current_index_ += static_cast<int>(cursor_ - start_);
     }
 
-    V8_INLINE void Append(DestChar c) { *(cursor_++) = c; }
+    V8_INLINE void Append(base::uc16 c) { *(cursor_++) = c; }
     V8_INLINE void AppendCString(const char* s) {
       const uint8_t* u = reinterpret_cast<const uint8_t*>(s);
       while (*u != '\0') Append(*(u++));
@@ -255,8 +201,8 @@ class JsonStringifier {
 
    private:
     int* current_index_;
-    DestChar* start_;
-    DestChar* cursor_;
+    base::uc16* start_;
+    base::uc16* cursor_;
   };
 
   // A cache of recently seen property keys which were simple. Simple means:
@@ -324,18 +270,17 @@ class JsonStringifier {
   };
 
   // Returns whether any escape sequences were used.
-  template <typename SrcChar, typename DestChar, bool raw_json>
-  V8_INLINE static bool SerializeStringUnchecked_(
-      base::Vector<const SrcChar> src, NoExtendBuilder<DestChar>* dest);
+  template <typename Char, bool raw_json>
+  V8_INLINE static bool SerializeStringUnchecked_(base::Vector<const Char> src,
+                                                  NoExtendBuilder* dest);
 
   // Returns whether any escape sequences were used.
-  template <typename SrcChar, typename DestChar, bool raw_json>
+  template <typename Char, bool raw_json>
   V8_INLINE bool SerializeString_(Tagged<String> string,
                                   const DisallowGarbageCollection& no_gc);
 
   // Tries to do fast-path serialization for a property key, and returns whether
   // it was successful.
-  template <typename DestChar>
   bool TrySerializeSimplePropertyKey(Tagged<String> string,
                                      const DisallowGarbageCollection& no_gc);
 
@@ -370,13 +315,10 @@ class JsonStringifier {
   Factory* factory() { return isolate_->factory(); }
 
   V8_NOINLINE void Extend();
-  V8_NOINLINE void ChangeEncoding();
 
   Isolate* isolate_;
-  String::Encoding encoding_;
   Handle<FixedArray> property_list_;
   Handle<JSReceiver> replacer_function_;
-  uint8_t* one_byte_ptr_;
   base::uc16* gap_;
   base::uc16* two_byte_ptr_;
   void* part_ptr_;
@@ -391,7 +333,7 @@ class JsonStringifier {
   std::vector<KeyObject> stack_;
 
   SimplePropertyKeyCache key_cache_;
-  uint8_t one_byte_array_[kInitialPartLength];
+  base::uc16 two_byte_array_[kInitialPartLength];
 
   static const int kJsonEscapeTableEntrySize = 8;
   static const char* const JsonEscapeTable;
@@ -448,9 +390,7 @@ const bool JsonStringifier::JsonDoNotEscapeFlagTable[] = {
 
 JsonStringifier::JsonStringifier(Isolate* isolate)
     : isolate_(isolate),
-      encoding_(String::ONE_BYTE_ENCODING),
       gap_(nullptr),
-      two_byte_ptr_(nullptr),
       indent_(0),
       part_length_(kInitialPartLength),
       current_index_(0),
@@ -459,8 +399,8 @@ JsonStringifier::JsonStringifier(Isolate* isolate)
       need_stack_(false),
       stack_(),
       key_cache_(isolate) {
-  one_byte_ptr_ = one_byte_array_;
-  part_ptr_ = one_byte_ptr_;
+  two_byte_ptr_ = two_byte_array_;
+  part_ptr_ = two_byte_ptr_;
 }
 
 MaybeHandle<Object> JsonStringifier::Stringify(Handle<Object> object,
@@ -485,15 +425,8 @@ MaybeHandle<Object> JsonStringifier::Stringify(Handle<Object> object,
     if (overflowed_ || current_index_ > String::kMaxLength) {
       THROW_NEW_ERROR(isolate_, NewInvalidStringLengthError(), String);
     }
-    if (encoding_ == String::ONE_BYTE_ENCODING) {
-      return isolate_->factory()
-          ->NewStringFromOneByte(base::OneByteVector(
-              reinterpret_cast<char*>(one_byte_ptr_), current_index_))
-          .ToHandleChecked();
-    } else {
-      return isolate_->factory()->NewStringFromTwoByte(
-          base::Vector<const base::uc16>(two_byte_ptr_, current_index_));
-    }
+    return isolate_->factory()->NewStringFromTwoByte(
+        base::Vector<const base::uc16>(two_byte_ptr_, current_index_));
   }
   DCHECK(result == EXCEPTION);
   CHECK(isolate_->has_exception());
@@ -572,12 +505,6 @@ bool JsonStringifier::InitializeGap(Handle<Object> gap) {
       int gap_length = std::min(gap_string->length(), 10);
       gap_ = NewArray<base::uc16>(gap_length + 1);
       String::WriteToFlat(*gap_string, gap_, 0, gap_length);
-      for (int i = 0; i < gap_length; i++) {
-        if (gap_[i] > String::kMaxOneByteCharCode) {
-          ChangeEncoding();
-          break;
-        }
-      }
       gap_[gap_length] = '\0';
     }
   } else if (IsNumber(*gap)) {
@@ -1367,29 +1294,26 @@ JsonStringifier::Result JsonStringifier::SerializeJSProxy(
   return SUCCESS;
 }
 
-template <typename SrcChar, typename DestChar, bool raw_json>
-bool JsonStringifier::SerializeStringUnchecked_(
-    base::Vector<const SrcChar> src, NoExtendBuilder<DestChar>* dest) {
-  // Assert that base::uc16 character is not truncated down to 8 bit.
-  // The <base::uc16, char> version of this method must not be called.
-  DCHECK(sizeof(DestChar) >= sizeof(SrcChar));
+template <typename Char, bool raw_json>
+bool JsonStringifier::SerializeStringUnchecked_(base::Vector<const Char> src,
+                                                NoExtendBuilder* dest) {
   bool required_escaping = false;
   for (int i = 0; i < src.length(); i++) {
-    SrcChar c = src[i];
+    Char c = src[i];
     if (raw_json || DoNotEscape(c)) {
       dest->Append(c);
-    } else if (sizeof(SrcChar) != 1 &&
-               base::IsInRange(c, static_cast<SrcChar>(0xD800),
-                               static_cast<SrcChar>(0xDFFF))) {
+    } else if (sizeof(Char) != 1 &&
+               base::IsInRange(c, static_cast<Char>(0xD800),
+                               static_cast<Char>(0xDFFF))) {
       // The current character is a surrogate.
       required_escaping = true;
       if (c <= 0xDBFF) {
         // The current character is a leading surrogate.
         if (i + 1 < src.length()) {
           // There is a next character.
-          SrcChar next = src[i + 1];
-          if (base::IsInRange(next, static_cast<SrcChar>(0xDC00),
-                              static_cast<SrcChar>(0xDFFF))) {
+          Char next = src[i + 1];
+          if (base::IsInRange(next, static_cast<Char>(0xDC00),
+                              static_cast<Char>(0xDFFF))) {
             // The next character is a trailing surrogate, meaning this is a
             // surrogate pair.
             dest->Append(c);
@@ -1430,42 +1354,42 @@ bool JsonStringifier::SerializeStringUnchecked_(
   return required_escaping;
 }
 
-template <typename SrcChar, typename DestChar, bool raw_json>
+template <typename Char, bool raw_json>
 bool JsonStringifier::SerializeString_(Tagged<String> string,
                                        const DisallowGarbageCollection& no_gc) {
   int length = string->length();
   bool required_escaping = false;
-  if (!raw_json) Append<uint8_t, DestChar>('"');
+  if (!raw_json) AppendCharacter('"');
   // We might be able to fit the whole escaped string in the current string
   // part, or we might need to allocate.
-  base::Vector<const SrcChar> vector = string->GetCharVector<SrcChar>(no_gc);
+  base::Vector<const Char> vector = string->GetCharVector<Char>(no_gc);
   if V8_LIKELY (EscapedLengthIfCurrentPartFits(length)) {
-    NoExtendBuilder<DestChar> no_extend(
-        reinterpret_cast<DestChar*>(part_ptr_) + current_index_,
+    NoExtendBuilder no_extend(
+        reinterpret_cast<base::uc16*>(part_ptr_) + current_index_,
         &current_index_);
-    required_escaping = SerializeStringUnchecked_<SrcChar, DestChar, raw_json>(
-        vector, &no_extend);
+    required_escaping =
+        SerializeStringUnchecked_<Char, raw_json>(vector, &no_extend);
   } else {
     for (int i = 0; i < vector.length(); i++) {
-      SrcChar c = vector.at(i);
+      Char c = vector.at(i);
       if (raw_json || DoNotEscape(c)) {
-        Append<SrcChar, DestChar>(c);
-      } else if (sizeof(SrcChar) != 1 &&
-                 base::IsInRange(c, static_cast<SrcChar>(0xD800),
-                                 static_cast<SrcChar>(0xDFFF))) {
+        Append<Char>(c);
+      } else if (sizeof(Char) != 1 &&
+                 base::IsInRange(c, static_cast<Char>(0xD800),
+                                 static_cast<Char>(0xDFFF))) {
         // The current character is a surrogate.
         required_escaping = true;
         if (c <= 0xDBFF) {
           // The current character is a leading surrogate.
           if (i + 1 < vector.length()) {
             // There is a next character.
-            SrcChar next = vector.at(i + 1);
-            if (base::IsInRange(next, static_cast<SrcChar>(0xDC00),
-                                static_cast<SrcChar>(0xDFFF))) {
+            Char next = vector.at(i + 1);
+            if (base::IsInRange(next, static_cast<Char>(0xDC00),
+                                static_cast<Char>(0xDFFF))) {
               // The next character is a trailing surrogate, meaning this is a
               // surrogate pair.
-              Append<SrcChar, DestChar>(c);
-              Append<SrcChar, DestChar>(next);
+              Append<Char>(c);
+              Append<Char>(next);
               i++;
             } else {
               // The next character is not a trailing surrogate. Thus, the
@@ -1500,11 +1424,10 @@ bool JsonStringifier::SerializeString_(Tagged<String> string,
       }
     }
   }
-  if (!raw_json) Append<uint8_t, DestChar>('"');
+  if (!raw_json) AppendCharacter('"');
   return required_escaping;
 }
 
-template <typename DestChar>
 bool JsonStringifier::TrySerializeSimplePropertyKey(
     Tagged<String> key, const DisallowGarbageCollection& no_gc) {
   ReadOnlyRoots roots(isolate_);
@@ -1516,15 +1439,6 @@ bool JsonStringifier::TrySerializeSimplePropertyKey(
   }
   int length = key->length();
   int copy_length = length;
-  if constexpr (sizeof(DestChar) == 1) {
-    // CopyChars has fast paths for small integer lengths, and is generally a
-    // little faster if we round the length up to the nearest 4. This is still
-    // within the bounds of the object on the heap, because object alignment is
-    // never less than 4 for any build configuration.
-    constexpr int kRounding = 4;
-    static_assert(kRounding <= kObjectAlignment);
-    copy_length = RoundUp(length, kRounding);
-  }
   // Add three for the quote marks and colon, to determine how much output space
   // is needed. We might actually require a little less output space than this,
   // depending on how much rounding happened above, but it's more important to
@@ -1533,8 +1447,9 @@ bool JsonStringifier::TrySerializeSimplePropertyKey(
   if (!CurrentPartCanFit(required_length)) {
     return false;
   }
-  NoExtendBuilder<DestChar> no_extend(
-      reinterpret_cast<DestChar*>(part_ptr_) + current_index_, &current_index_);
+  NoExtendBuilder no_extend(
+      reinterpret_cast<base::uc16*>(part_ptr_) + current_index_,
+      &current_index_);
   no_extend.Append('"');
   base::Vector<const uint8_t> chars(
       SeqOneByteString::cast(key)->GetChars(no_gc), copy_length);
@@ -1551,8 +1466,8 @@ bool JsonStringifier::TrySerializeSimplePropertyKey(
   return true;
 }
 
-template <>
-bool JsonStringifier::DoNotEscape(uint8_t c) {
+template <typename Char>
+bool JsonStringifier::DoNotEscape(Char c) {
   // https://tc39.github.io/ecma262/#table-json-single-character-escapes
   return JsonDoNotEscapeFlagTable[c];
 }
@@ -1586,10 +1501,7 @@ void JsonStringifier::SerializeDeferredKey(bool deferred_comma,
   bool wrote_simple = false;
   {
     DisallowGarbageCollection no_gc;
-    wrote_simple =
-        encoding_ == String::ONE_BYTE_ENCODING
-            ? TrySerializeSimplePropertyKey<uint8_t>(*string_key, no_gc)
-            : TrySerializeSimplePropertyKey<base::uc16>(*string_key, no_gc);
+    wrote_simple = TrySerializeSimplePropertyKey(*string_key, no_gc);
   }
 
   if (!wrote_simple) {
@@ -1608,18 +1520,10 @@ bool JsonStringifier::SerializeString(Handle<String> object) {
   object = String::Flatten(isolate_, object);
   DisallowGarbageCollection no_gc;
   auto string = *object;
-  if (encoding_ == String::ONE_BYTE_ENCODING) {
-    if (String::IsOneByteRepresentationUnderneath(string)) {
-      return SerializeString_<uint8_t, uint8_t, raw_json>(string, no_gc);
-    } else {
-      ChangeEncoding();
-    }
-  }
-  DCHECK_EQ(encoding_, String::TWO_BYTE_ENCODING);
   if (String::IsOneByteRepresentationUnderneath(string)) {
-    return SerializeString_<uint8_t, base::uc16, raw_json>(string, no_gc);
+    return SerializeString_<uint8_t, raw_json>(string, no_gc);
   } else {
-    return SerializeString_<base::uc16, base::uc16, raw_json>(string, no_gc);
+    return SerializeString_<base::uc16, raw_json>(string, no_gc);
   }
 }
 
@@ -1631,32 +1535,13 @@ void JsonStringifier::Extend() {
     return;
   }
   part_length_ *= kPartLengthGrowthFactor;
-  if (encoding_ == String::ONE_BYTE_ENCODING) {
-    uint8_t* tmp_ptr = new uint8_t[part_length_];
-    memcpy(tmp_ptr, one_byte_ptr_, current_index_);
-    if (one_byte_ptr_ != one_byte_array_) delete[] one_byte_ptr_;
-    one_byte_ptr_ = tmp_ptr;
-    part_ptr_ = one_byte_ptr_;
-  } else {
-    base::uc16* tmp_ptr = new base::uc16[part_length_];
-    for (int i = 0; i < current_index_; i++) {
-      tmp_ptr[i] = two_byte_ptr_[i];
-    }
-    delete[] two_byte_ptr_;
-    two_byte_ptr_ = tmp_ptr;
-    part_ptr_ = two_byte_ptr_;
-  }
-}
-
-void JsonStringifier::ChangeEncoding() {
-  encoding_ = String::TWO_BYTE_ENCODING;
-  two_byte_ptr_ = new base::uc16[part_length_];
+  base::uc16* tmp_ptr = new base::uc16[part_length_];
   for (int i = 0; i < current_index_; i++) {
-    two_byte_ptr_[i] = one_byte_ptr_[i];
+    tmp_ptr[i] = two_byte_ptr_[i];
   }
+  if (two_byte_ptr_ != two_byte_array_) delete[] two_byte_ptr_;
+  two_byte_ptr_ = tmp_ptr;
   part_ptr_ = two_byte_ptr_;
-  if (one_byte_ptr_ != one_byte_array_) delete[] one_byte_ptr_;
-  one_byte_ptr_ = nullptr;
 }
 
 }  // namespace internal
