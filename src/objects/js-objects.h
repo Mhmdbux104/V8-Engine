@@ -449,17 +449,17 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
       StoreOrigin store_origin = StoreOrigin::kNamed);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> V8_EXPORT_PRIVATE
-  SetOwnPropertyIgnoreAttributes(Handle<JSObject> object, Handle<Name> name,
-                                 Handle<Object> value,
+  SetOwnPropertyIgnoreAttributes(Isolate* isolate, Handle<JSObject> object,
+                                 Handle<Name> name, Handle<Object> value,
                                  PropertyAttributes attributes);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
-  SetOwnElementIgnoreAttributes(Handle<JSObject> object, size_t index,
-                                Handle<Object> value,
+  SetOwnElementIgnoreAttributes(Isolate* isolate, Handle<JSObject> object,
+                                size_t index, Handle<Object> value,
                                 PropertyAttributes attributes);
 
-  // Equivalent to one of the above depending on whether |name| can be converted
-  // to an array index.
+  // Equivalent to one of the above depending on whether |name| can be
+  // converted to an array index.
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
   DefinePropertyOrElementIgnoreAttributes(Handle<JSObject> object,
                                           Handle<Name> name,
@@ -499,18 +499,18 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   // or returns false if such a map is not yet available.
   static bool TryMigrateInstance(Isolate* isolate, Handle<JSObject> instance);
 
-  // Sets the property value in a normalized object given (key, value, details).
-  // Handles the special representation of JS global objects.
-  static void SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
-                                    Handle<Object> value,
+  // Sets the property value in a normalized object given (key, value,
+  // details). Handles the special representation of JS global objects.
+  static void SetNormalizedProperty(Isolate* isolate, Handle<JSObject> object,
+                                    Handle<Name> name, Handle<Object> value,
                                     PropertyDetails details);
   static void SetNormalizedElement(Handle<JSObject> object, uint32_t index,
                                    Handle<Object> value,
                                    PropertyDetails details);
 
-  static void OptimizeAsPrototype(Handle<JSObject> object,
+  static void OptimizeAsPrototype(Isolate* isolate, Handle<JSObject> object,
                                   bool enable_setup_mode = true);
-  static void ReoptimizeIfPrototype(Handle<JSObject> object);
+  static void ReoptimizeIfPrototype(Isolate* isolate, Handle<JSObject> object);
   static void MakePrototypesFast(Handle<Object> receiver,
                                  WhereToStart where_to_start, Isolate* isolate);
   static void LazyRegisterPrototypeUser(Handle<Map> user, Isolate* isolate);
@@ -566,8 +566,8 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
       Maybe<ShouldThrow> should_throw);
 
   // The result must be checked first for exceptions. If there's no exception,
-  // the output parameter |done| indicates whether the interceptor has a result
-  // or not.
+  // the output parameter |done| indicates whether the interceptor has a
+  // result or not.
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetPropertyWithInterceptor(
       LookupIterator* it, bool* done);
 
@@ -686,7 +686,7 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   // Convert and update the elements backing store to be a
   // NumberDictionary dictionary.  Returns the backing after conversion.
   V8_EXPORT_PRIVATE static Handle<NumberDictionary> NormalizeElements(
-      Handle<JSObject> object);
+      Isolate* isolate, Handle<JSObject> object);
 
   void RequireSlowElements(Tagged<NumberDictionary> dictionary);
 
