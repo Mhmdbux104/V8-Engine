@@ -16,6 +16,24 @@
       "message": "Hi Michael,\n\nTurns out there is optimisation bug in gcc s390 which causes `std::optional has_value()` to potentially return garbage values:\nhttps://gcc.gnu.org/bugzilla/show_bug.cgi?id\u003d106355\n\nThis issue is manifesting itself here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/profiler/heap-snapshot-generator.cc;l\u003d2482\n\nIf I re-order the parameters passed to `SetWeakReference` and place `field_offset` first then the issue goes away as the optimisation doesn\u0027t apply.\n\nSince `Optional\u003c\u003e` is used in many spots in V8 does it make sense for us to keep the deleted implementation under a #if_s390 flag until we eventually upgrade our compilers? or should I apply my parameter reshuffling workaround?",
       "revId": "2159da0c4eabb171cf5fdc436188cb585970480e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae6eb45_7ee66dea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126912
+      },
+      "writtenOn": "2024-02-06T19:37:10Z",
+      "side": 1,
+      "message": "That sounds terrifying. Are you certain that nothing else is using std::optional even if we revert this file?\n\nWould it make sense for you to not apply -O2 until the compiler upgrade or apply the patch listed on the bug? Is that within our powers? Miscompiling std::optional broadly sounds like an all-hands-on-deck situation.",
+      "parentUuid": "522ed58f_d63c0173",
+      "revId": "2159da0c4eabb171cf5fdc436188cb585970480e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
