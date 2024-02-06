@@ -52,6 +52,24 @@
       "parentUuid": "eae6eb45_7ee66dea",
       "revId": "2159da0c4eabb171cf5fdc436188cb585970480e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e51974ee_e8f6630e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126912
+      },
+      "writtenOn": "2024-02-06T19:50:58Z",
+      "side": 1,
+      "message": "I can\u0027t speak for Michael obviously, but I think holding v8 back from using std::optional directly isn\u0027t ideal here. chromium has already removed its base::Optional implementation completely and having v8 carry v8::base::Optional forward isn\u0027t ideal.\n\nI would be afraid to keep this compiler bug in production indefinitely as it may result in security bugs and other undefined behavior.",
+      "parentUuid": "c32e4444_90a35d15",
+      "revId": "2159da0c4eabb171cf5fdc436188cb585970480e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
