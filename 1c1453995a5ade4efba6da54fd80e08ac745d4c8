@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44753b1c_49a041a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-06T13:50:13Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1c1453995a5ade4efba6da54fd80e08ac745d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f26991_20037639",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-06T13:50:13Z",
+      "side": 1,
+      "message": "Previously 0 was not an accepted result. But we allow it now, since 0 might be a reasonable default value.",
+      "range": {
+        "startLine": 481,
+        "startChar": 11,
+        "endLine": 481,
+        "endChar": 29
+      },
+      "revId": "1c1453995a5ade4efba6da54fd80e08ac745d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01db4cf0_ad5f6b37",
+        "filename": "tools/unittests/run_perf_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-06T13:50:13Z",
+      "side": 1,
+      "message": "Mostly a copy of the test case above with some small changes for default values.",
+      "range": {
+        "startLine": 393,
+        "startChar": 6,
+        "endLine": 393,
+        "endChar": 35
+      },
+      "revId": "1c1453995a5ade4efba6da54fd80e08ac745d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
