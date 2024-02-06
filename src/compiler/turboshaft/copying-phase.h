@@ -1333,14 +1333,14 @@ class GraphVisitor : public VariableReducer<AfterNext> {
 
   OpIndex AssembleOutputGraphArrayGet(const ArrayGetOp& op) {
     return Asm().ReduceArrayGet(MapToNewGraph(op.array()),
-                                MapToNewGraph(op.index()), op.array_type,
-                                op.is_signed);
+                                MapToNewGraph(op.index()), op.type_index,
+                                op.array_type, op.is_signed);
   }
 
   OpIndex AssembleOutputGraphArraySet(const ArraySetOp& op) {
-    return Asm().ReduceArraySet(MapToNewGraph(op.array()),
-                                MapToNewGraph(op.index()),
-                                MapToNewGraph(op.value()), op.element_type);
+    return Asm().ReduceArraySet(
+        MapToNewGraph(op.array()), MapToNewGraph(op.index()),
+        MapToNewGraph(op.value()), op.type_index, op.element_type);
   }
 
   OpIndex AssembleOutputGraphArrayLength(const ArrayLengthOp& op) {

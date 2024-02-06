@@ -489,11 +489,13 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const ArrayGetOp& op) {
-    return callback_(op.array(), op.index(), op.array_type, op.is_signed);
+    return callback_(op.array(), op.index(), op.type_index, op.array_type,
+                     op.is_signed);
   }
 
   OpIndex operator()(const ArraySetOp& op) {
-    return callback_(op.array(), op.index(), op.value(), op.element_type);
+    return callback_(op.array(), op.index(), op.value(), op.type_index,
+                     op.element_type);
   }
 
   OpIndex operator()(const ArrayLengthOp& op) {

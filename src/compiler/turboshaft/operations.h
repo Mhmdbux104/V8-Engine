@@ -6422,6 +6422,7 @@ struct StructSetOp : FixedArityOperationT<2, StructSetOp> {
 };
 
 struct ArrayGetOp : FixedArityOperationT<2, ArrayGetOp> {
+  uint32_t type_index;
   bool is_signed;
   const wasm::ArrayType* array_type;
 
@@ -6432,9 +6433,12 @@ struct ArrayGetOp : FixedArityOperationT<2, ArrayGetOp> {
           .CanDependOnChecks()
           .CanReadMemory();
 
-  ArrayGetOp(OpIndex array, OpIndex index, const wasm::ArrayType* array_type,
-             bool is_signed)
-      : Base(array, index), is_signed(is_signed), array_type(array_type) {}
+  ArrayGetOp(OpIndex array, OpIndex index, uint32_t type_index,
+             const wasm::ArrayType* array_type, bool is_signed)
+      : Base(array, index),
+        type_index(type_index),
+        is_signed(is_signed),
+        array_type(array_type) {}
 
   OpIndex array() const { return input(0); }
   OpIndex index() const { return input(1); }
@@ -6452,11 +6456,12 @@ struct ArrayGetOp : FixedArityOperationT<2, ArrayGetOp> {
   void Validate(const Graph& graph) const {
   }
 
-  auto options() const { return std::tuple{array_type, is_signed}; }
+  auto options() const { return std::tuple{type_index, array_type, is_signed}; }
   void PrintOptions(std::ostream& os) const;
 };
 
 struct ArraySetOp : FixedArityOperationT<3, ArraySetOp> {
+  uint32_t type_index;
   wasm::ValueType element_type;
 
   // ArraySetOp may never trap as it is always protected by a length check.
@@ -6466,9 +6471,11 @@ struct ArraySetOp : FixedArityOperationT<3, ArraySetOp> {
           .CanDependOnChecks()
           .CanWriteMemory();
 
-  ArraySetOp(OpIndex array, OpIndex index, OpIndex value,
+  ArraySetOp(OpIndex array, OpIndex index, OpIndex value, uint32_t type_index,
              wasm::ValueType element_type)
-      : Base(array, index, value), element_type(element_type) {}
+      : Base(array, index, value),
+        type_index(type_index),
+        element_type(element_type) {}
 
   OpIndex array() const { return input(0); }
   OpIndex index() const { return input(1); }
@@ -6485,7 +6492,7 @@ struct ArraySetOp : FixedArityOperationT<3, ArraySetOp> {
 
   void Validate(const Graph& graph) const {}
 
-  auto options() const { return std::tuple{element_type}; }
+  auto options() const { return std::tuple{type_index, element_type}; }
 };
 
 struct ArrayLengthOp : FixedArityOperationT<1, ArrayLengthOp> {
