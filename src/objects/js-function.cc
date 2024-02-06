@@ -701,7 +701,7 @@ void SetInstancePrototype(Isolate* isolate, Handle<JSFunction> function,
       function->set_prototype_or_initial_map(*value, kReleaseStore);
       if (IsJSObjectThatCanBeTrackedAsPrototype(*value)) {
         // Optimize as prototype to detach it from its transition tree.
-        JSObject::OptimizeAsPrototype(Handle<JSObject>::cast(value));
+        JSObject::OptimizeAsPrototype(isolate, Handle<JSObject>::cast(value));
       }
     } else {
       Handle<Map> new_map =
@@ -721,7 +721,7 @@ void SetInstancePrototype(Isolate* isolate, Handle<JSFunction> function,
     function->set_prototype_or_initial_map(*value, kReleaseStore);
     if (IsJSObjectThatCanBeTrackedAsPrototype(*value)) {
       // Optimize as prototype to detach it from its transition tree.
-      JSObject::OptimizeAsPrototype(Handle<JSObject>::cast(value));
+      JSObject::OptimizeAsPrototype(isolate, Handle<JSObject>::cast(value));
     }
   }
 }

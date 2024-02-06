@@ -2610,7 +2610,8 @@ void InstanceBuilder::ProcessExports(
                                details.attributes());
     } else {
       // Add a property to the dictionary.
-      JSObject::SetNormalizedProperty(exports_object, name, value, details);
+      JSObject::SetNormalizedProperty(isolate_, exports_object, name, value,
+                                      details);
     }
   }
 
