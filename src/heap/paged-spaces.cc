@@ -118,7 +118,7 @@ void PagedSpaceBase::MergeCompactionSpace(CompactionSpace* other) {
     other->RemovePage(p);
     AddPage(p);
     DCHECK_IMPLIES(
-        !p->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE),
+        !p->GetHeader()->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE),
         p->AvailableInFreeList() == p->AvailableInFreeListFromAllocatedBytes());
 
     // TODO(leszeks): Here we should allocation step, but:
@@ -214,9 +214,9 @@ void PagedSpaceBase::AddPageImpl(Page* page) {
   CHECK(page->SweepingDone());
   page->set_owner(this);
   DCHECK_IMPLIES(identity() == NEW_SPACE,
-                 page->IsFlagSet(MemoryChunkHeader::TO_PAGE));
+                 page->GetHeader()->IsFlagSet(MemoryChunkHeader::TO_PAGE));
   DCHECK_IMPLIES(identity() != NEW_SPACE,
-                 !page->IsFlagSet(MemoryChunkHeader::TO_PAGE));
+                 !page->GetHeader()->IsFlagSet(MemoryChunkHeader::TO_PAGE));
   memory_chunk_list_.PushBack(page);
   AccountCommitted(page->size());
   IncreaseCapacity(page->area_size());
@@ -237,7 +237,7 @@ size_t PagedSpaceBase::AddPage(Page* page) {
 void PagedSpaceBase::RemovePage(Page* page) {
   CHECK(page->SweepingDone());
   DCHECK_IMPLIES(identity() == NEW_SPACE,
-                 page->IsFlagSet(MemoryChunkHeader::TO_PAGE));
+                 page->GetHeader()->IsFlagSet(MemoryChunkHeader::TO_PAGE));
   memory_chunk_list_.Remove(page);
   UnlinkFreeListCategories(page);
   // Pages are only removed from new space when they are promoted to old space
@@ -285,7 +285,7 @@ void PagedSpaceBase::ShrinkImmortalImmovablePages() {
   DCHECK(!heap()->deserialization_complete());
   ResetFreeList();
   for (Page* page : *this) {
-    DCHECK(page->IsFlagSet(MemoryChunkHeader::NEVER_EVACUATE));
+    DCHECK(page->GetHeader()->IsFlagSet(MemoryChunkHeader::NEVER_EVACUATE));
     ShrinkPageToHighWaterMark(page);
   }
 }
@@ -338,7 +338,7 @@ size_t PagedSpaceBase::Available() const {
 }
 
 void PagedSpaceBase::ReleasePage(Page* page) {
-  ReleasePageImpl(page, MemoryAllocator::FreeMode::kPostpone);
+  ReleasePageImpl(page, MemoryAllocator::FreeMode::kImmediately);
 }
 
 void PagedSpaceBase::ReleasePageImpl(Page* page,
@@ -348,7 +348,7 @@ void PagedSpaceBase::ReleasePageImpl(Page* page,
   DCHECK_EQ(page->owner(), this);
 
   DCHECK_IMPLIES(identity() == NEW_SPACE,
-                 page->IsFlagSet(MemoryChunkHeader::TO_PAGE));
+                 page->GetHeader()->IsFlagSet(MemoryChunkHeader::TO_PAGE));
 
   memory_chunk_list().Remove(page);
 
@@ -542,9 +542,10 @@ size_t PagedSpaceBase::RelinkFreeListCategories(Page* page) {
   });
   free_list()->increase_wasted_bytes(page->wasted_memory());
 
-  DCHECK_IMPLIES(!page->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE),
-                 page->AvailableInFreeList() ==
-                     page->AvailableInFreeListFromAllocatedBytes());
+  DCHECK_IMPLIES(
+      !page->GetHeader()->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE),
+      page->AvailableInFreeList() ==
+          page->AvailableInFreeListFromAllocatedBytes());
   return added;
 }
 
@@ -573,7 +574,7 @@ void PagedSpaceBase::RefillFreeList() {
   for (Page* p : heap()->sweeper()->GetAllSweptPagesSafe(this)) {
     // We regularly sweep NEVER_ALLOCATE_ON_PAGE pages. We drop the freelist
     // entries here to make them unavailable for allocations.
-    if (p->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE)) {
+    if (p->GetHeader()->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE)) {
       DropFreeListCategories(p, free_list());
     }
 
@@ -603,7 +604,7 @@ void CompactionSpace::RefillFreeList() {
          (p = sweeper->GetSweptPageSafe(this))) {
     // We regularly sweep NEVER_ALLOCATE_ON_PAGE pages. We drop the freelist
     // entries here to make them unavailable for allocations.
-    if (p->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE)) {
+    if (p->GetHeader()->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE)) {
       DropFreeListCategories(p, free_list());
     }
 

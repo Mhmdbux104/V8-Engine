@@ -18,7 +18,7 @@ static_assert(kClearedWeakHeapObjectLower32 > 0);
 static_assert(kClearedWeakHeapObjectLower32 < Page::kHeaderSize);
 
 // static
-constexpr Page::MainThreadFlags Page::kCopyOnFlipFlagsMask;
+constexpr MemoryChunkHeader::MainThreadFlags Page::kCopyOnFlipFlagsMask;
 
 Page::Page(Heap* heap, BaseSpace* space, size_t size, Address area_start,
            Address area_end, VirtualMemory reservation,
@@ -59,12 +59,13 @@ void Page::ReleaseFreeListCategories() {
 }
 
 Page* Page::ConvertNewToOld(Page* old_page) {
+  MemoryChunkHeader* header = old_page->GetHeader();
   DCHECK(old_page);
-  DCHECK(old_page->InNewSpace());
+  DCHECK(header->InNewSpace());
   old_page->ResetAgeInNewSpace();
   OldSpace* old_space = old_page->heap()->old_space();
   old_page->set_owner(old_space);
-  old_page->ClearFlags(MemoryChunkHeader::kAllFlagsMask);
+  header->ClearFlags(MemoryChunkHeader::kAllFlagsMask);
   Page* new_page = old_space->InitializePage(old_page);
   old_space->AddPromotedPage(new_page);
   return new_page;
@@ -78,10 +79,11 @@ size_t Page::AvailableInFreeList() {
 }
 
 void Page::MarkNeverAllocateForTesting() {
+  MemoryChunkHeader* header = GetHeader();
   DCHECK(this->owner_identity() != NEW_SPACE);
-  DCHECK(!IsFlagSet(NEVER_ALLOCATE_ON_PAGE));
-  SetFlag(NEVER_ALLOCATE_ON_PAGE);
-  SetFlag(NEVER_EVACUATE);
+  DCHECK(!header->IsFlagSet(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE));
+  header->SetFlag(MemoryChunkHeader::NEVER_ALLOCATE_ON_PAGE);
+  header->SetFlag(MemoryChunkHeader::NEVER_EVACUATE);
   reinterpret_cast<PagedSpace*>(owner())->free_list()->EvictFreeListItems(this);
 }
 

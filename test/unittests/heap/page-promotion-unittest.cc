@@ -21,7 +21,7 @@ Page* FindPageInNewSpace(const std::vector<Handle<FixedArray>>& handles) {
   for (auto rit = handles.rbegin(); rit != handles.rend(); ++rit) {
     // One deref gets the Handle, the second deref gets the FixedArray.
     Page* candidate = Page::FromHeapObject(**rit);
-    if (candidate->InNewSpace() &&
+    if (candidate->GetHeader()->InNewSpace() &&
         candidate->heap()->new_space()->IsPromotionCandidate(candidate))
       return candidate;
   }

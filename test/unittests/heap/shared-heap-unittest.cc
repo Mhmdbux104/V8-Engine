@@ -111,7 +111,8 @@ class SharedLargeOldSpaceAllocationThread final : public ParkingThread {
                 i_client_isolate->factory()->NewFixedArray(
                     kMaxRegularHeapObjectSize / kTaggedSize,
                     AllocationType::kSharedOld);
-            CHECK(MemoryChunk::FromHeapObject(*fixed_array)->IsLargePage());
+            CHECK(
+                MemoryChunkHeader::FromHeapObject(*fixed_array)->IsLargePage());
           }
 
           InvokeMajorGC(i_client_isolate);

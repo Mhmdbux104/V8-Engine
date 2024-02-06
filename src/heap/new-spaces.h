@@ -178,7 +178,8 @@ class SemiSpace final : public Space {
   void RewindPages(int num_pages);
 
   // Copies the flags into the masked positions on all pages in the space.
-  void FixPagesFlags(Page::MainThreadFlags flags, Page::MainThreadFlags mask);
+  void FixPagesFlags(MemoryChunkHeader::MainThreadFlags flags,
+                     MemoryChunkHeader::MainThreadFlags mask);
 
   void IncrementCommittedPhysicalMemory(size_t increment_value);
   void DecrementCommittedPhysicalMemory(size_t decrement_value);

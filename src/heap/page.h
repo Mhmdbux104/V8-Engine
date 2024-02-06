@@ -24,10 +24,13 @@ class Heap;
 class Page : public MemoryChunk {
  public:
   // Page flags copied from from-space to to-space when flipping semispaces.
-  static constexpr MainThreadFlags kCopyOnFlipFlagsMask =
-      MainThreadFlags(MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING) |
-      MainThreadFlags(MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING) |
-      MainThreadFlags(MemoryChunkHeader::INCREMENTAL_MARKING);
+  static constexpr MemoryChunkHeader::MainThreadFlags kCopyOnFlipFlagsMask =
+      MemoryChunkHeader::MainThreadFlags(
+          MemoryChunkHeader::POINTERS_TO_HERE_ARE_INTERESTING) |
+      MemoryChunkHeader::MainThreadFlags(
+          MemoryChunkHeader::POINTERS_FROM_HERE_ARE_INTERESTING) |
+      MemoryChunkHeader::MainThreadFlags(
+          MemoryChunkHeader::INCREMENTAL_MARKING);
 
   Page(Heap* heap, BaseSpace* space, size_t size, Address area_start,
        Address area_end, VirtualMemory reservation, Executability executable);
@@ -50,7 +53,7 @@ class Page : public MemoryChunk {
   }
 
   static Page* cast(MemoryChunk* chunk) {
-    DCHECK_IMPLIES(chunk, !chunk->IsLargePage());
+    DCHECK_IMPLIES(chunk, !chunk->GetHeader()->IsLargePage());
     return static_cast<Page*>(chunk);
   }
 

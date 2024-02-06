@@ -24,25 +24,24 @@ namespace internal {
 
 class BaseSpace;
 
-class BasicMemoryChunk : public MemoryChunkHeader {
+class BasicMemoryChunk {
  public:
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
   static BasicMemoryChunk* FromAddress(Address a) {
     DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(a));
+    return MemoryChunkHeader::FromAddress(a)->MemoryChunk();
   }
 
   // Only works if the object is in the first kPageSize of the MemoryChunk.
   static BasicMemoryChunk* FromHeapObject(Tagged<HeapObject> o) {
     DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(o.ptr()));
+    return FromAddress(o.ptr());
   }
 
   // Only works if the object is in the first kPageSize of the MemoryChunk.
   static BasicMemoryChunk* FromHeapObject(const HeapObjectLayout* o) {
     DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<BasicMemoryChunk*>(
-        BaseAddress(reinterpret_cast<Address>(o)));
+    return FromAddress(reinterpret_cast<Address>(o));
   }
 
   static inline void UpdateHighWaterMark(Address mark) {
@@ -97,7 +96,7 @@ class BasicMemoryChunk : public MemoryChunkHeader {
   bool IsWritable() const {
     // If this is a read-only space chunk but heap_ is non-null, it has not yet
     // been sealed and can be written to.
-    return !InReadOnlySpace() || heap_ != nullptr;
+    return !GetHeader()->InReadOnlySpace() || heap_ != nullptr;
   }
 
   bool Contains(Address addr) const {
@@ -134,12 +133,18 @@ class BasicMemoryChunk : public MemoryChunkHeader {
     allocated_bytes_ -= bytes;
   }
 
+  MemoryChunkHeader* GetHeader() { return &header_; }
+  const MemoryChunkHeader* GetHeader() const { return &header_; }
+
 #ifdef THREAD_SANITIZER
   // Perform a dummy acquire load to tell TSAN that there is no data race in
   // mark-bit initialization. See MemoryChunk::Initialize for the corresponding
   // release store.
   void SynchronizedHeapLoad() const;
 #endif
+
+ private:
+  MemoryChunkHeader header_;
 
  protected:
   // Overall size of the chunk, including the header and guards.
@@ -175,8 +180,6 @@ class BasicMemoryChunk : public MemoryChunkHeader {
   friend class MemoryAllocator;
   friend class PagedSpace;
 };
-
-DEFINE_OPERATORS_FOR_FLAGS(BasicMemoryChunk::MainThreadFlags)
 
 }  // namespace internal
 

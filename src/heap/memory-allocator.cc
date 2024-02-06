@@ -302,7 +302,7 @@ void MemoryAllocator::PartialFreeMemory(BasicMemoryChunk* chunk,
   DCHECK(reservation->IsReserved());
   chunk->set_size(chunk->size() - bytes_to_free);
   chunk->set_area_end(new_area_end);
-  if (chunk->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE)) {
+  if (chunk->GetHeader()->IsFlagSet(MemoryChunkHeader::IS_EXECUTABLE)) {
     // Add guard page at the end.
     size_t page_size = GetCommitPageSize();
     DCHECK_EQ(0, chunk->area_end() % static_cast<Address>(page_size));
@@ -336,7 +336,7 @@ void MemoryAllocator::UnregisterSharedBasicMemoryChunk(
 
 void MemoryAllocator::UnregisterBasicMemoryChunk(BasicMemoryChunk* chunk,
                                                  Executability executable) {
-  DCHECK(!chunk->IsFlagSet(MemoryChunkHeader::UNREGISTERED));
+  DCHECK(!chunk->GetHeader()->IsFlagSet(MemoryChunkHeader::UNREGISTERED));
   VirtualMemory* reservation = chunk->reserved_memory();
   const size_t size =
       reservation->IsReserved() ? reservation->size() : chunk->size();
@@ -357,20 +357,20 @@ void MemoryAllocator::UnregisterBasicMemoryChunk(BasicMemoryChunk* chunk,
     ThreadIsolation::UnregisterJitPage(executable_page_start,
                                        aligned_area_size);
   }
-  chunk->SetFlag(MemoryChunkHeader::UNREGISTERED);
+  chunk->GetHeader()->SetFlag(MemoryChunkHeader::UNREGISTERED);
 }
 
 void MemoryAllocator::UnregisterMemoryChunk(MemoryChunk* chunk) {
-  UnregisterBasicMemoryChunk(chunk, chunk->executable());
+  UnregisterBasicMemoryChunk(chunk, chunk->GetHeader()->executable());
 }
 
 void MemoryAllocator::UnregisterReadOnlyPage(ReadOnlyPage* page) {
-  DCHECK(!page->executable());
+  DCHECK(!page->GetHeader()->executable());
   UnregisterBasicMemoryChunk(page, NOT_EXECUTABLE);
 }
 
 void MemoryAllocator::FreeReadOnlyPage(ReadOnlyPage* chunk) {
-  DCHECK(!chunk->IsFlagSet(MemoryChunkHeader::PRE_FREED));
+  DCHECK(!chunk->GetHeader()->IsFlagSet(MemoryChunkHeader::PRE_FREED));
   LOG(isolate_, DeleteEvent("MemoryChunk", chunk));
 
   UnregisterSharedBasicMemoryChunk(chunk);
@@ -389,25 +389,27 @@ void MemoryAllocator::FreeReadOnlyPage(ReadOnlyPage* chunk) {
 }
 
 void MemoryAllocator::PreFreeMemory(MemoryChunk* chunk) {
-  DCHECK(!chunk->IsFlagSet(MemoryChunkHeader::PRE_FREED));
+  MemoryChunkHeader* header = chunk->GetHeader();
+  DCHECK(!header->IsFlagSet(MemoryChunkHeader::PRE_FREED));
   LOG(isolate_, DeleteEvent("MemoryChunk", chunk));
   UnregisterMemoryChunk(chunk);
   isolate_->heap()->RememberUnmappedPage(reinterpret_cast<Address>(chunk),
-                                         chunk->IsEvacuationCandidate());
-  chunk->SetFlag(MemoryChunkHeader::PRE_FREED);
+                                         header->IsEvacuationCandidate());
+  header->SetFlag(MemoryChunkHeader::PRE_FREED);
 }
 
 void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
+  MemoryChunkHeader* header = chunk->GetHeader();
   base::Optional<CodePageHeaderModificationScope> rwx_write_scope;
-  if (chunk->executable() == EXECUTABLE) {
+  if (header->executable() == EXECUTABLE) {
     rwx_write_scope.emplace(
         "We are going to modify the chunk's header, so ensure we have write "
         "access to Code page headers");
   }
 
-  DCHECK(chunk->IsFlagSet(MemoryChunkHeader::UNREGISTERED));
-  DCHECK(chunk->IsFlagSet(MemoryChunkHeader::PRE_FREED));
-  DCHECK(!chunk->InReadOnlySpace());
+  DCHECK(header->IsFlagSet(MemoryChunkHeader::UNREGISTERED));
+  DCHECK(header->IsFlagSet(MemoryChunkHeader::PRE_FREED));
+  DCHECK(!header->InReadOnlySpace());
   chunk->ReleaseAllAllocatedMemory();
 
   VirtualMemory* reservation = chunk->reserved_memory();
@@ -416,7 +418,8 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
 }
 
 void MemoryAllocator::Free(MemoryAllocator::FreeMode mode, MemoryChunk* chunk) {
-  if (chunk->IsLargePage()) {
+  MemoryChunkHeader* header = chunk->GetHeader();
+  if (header->IsLargePage()) {
     RecordLargePageDestroyed(*LargePage::cast(chunk));
   } else {
     RecordNormalPageDestroyed(*Page::cast(chunk));
@@ -433,7 +436,7 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode, MemoryChunk* chunk) {
       break;
     case FreeMode::kPool:
       DCHECK_EQ(chunk->size(), static_cast<size_t>(MemoryChunk::kPageSize));
-      DCHECK_EQ(chunk->executable(), NOT_EXECUTABLE);
+      DCHECK_EQ(header->executable(), NOT_EXECUTABLE);
       PreFreeMemory(chunk);
       // The chunks added to this queue will be cached until memory reducing GC.
       pool()->Add(chunk);
@@ -463,7 +466,7 @@ Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
       chunk_info->area_end, std::move(chunk_info->reservation), executable);
 
 #ifdef DEBUG
-  if (page->executable()) RegisterExecutableMemoryChunk(page);
+  if (page->GetHeader()->executable()) RegisterExecutableMemoryChunk(page);
 #endif  // DEBUG
 
   space->InitializePage(page);
@@ -504,7 +507,7 @@ LargePage* MemoryAllocator::AllocateLargePage(LargeObjectSpace* space,
       chunk_info->area_end, std::move(chunk_info->reservation), executable);
 
 #ifdef DEBUG
-  if (page->executable()) RegisterExecutableMemoryChunk(page);
+  if (page->GetHeader()->executable()) RegisterExecutableMemoryChunk(page);
 #endif  // DEBUG
 
   RecordLargePageCreated(*page);

@@ -16,7 +16,7 @@ class BasicMemoryChunk;
 template <typename T>
 class Tagged;
 
-class V8_EXPORT_PRIVATE MemoryChunkHeader {
+class V8_EXPORT_PRIVATE MemoryChunkHeader final {
  public:
   MemoryChunkHeader() = default;
 
@@ -254,9 +254,7 @@ class V8_EXPORT_PRIVATE MemoryChunkHeader {
     return static_cast<uint32_t>(address) & kAlignmentMask;
   }
 
-  // TODO(sroettger): make this private when we don't inherit from this class
-  // anymore.
- protected:
+ private:
   // Flags that are only mutable from the main thread when no concurrent
   // component (e.g. marker, sweeper, compilation, allocation) is running.
   MainThreadFlags main_thread_flags_{NO_FLAGS};
@@ -264,7 +262,11 @@ class V8_EXPORT_PRIVATE MemoryChunkHeader {
   static constexpr intptr_t kAlignment =
       (static_cast<uintptr_t>(1) << kPageSizeBits);
   static constexpr intptr_t kAlignmentMask = kAlignment - 1;
+
+  friend class BasicMemoryChunkValidator;
 };
+
+DEFINE_OPERATORS_FOR_FLAGS(MemoryChunkHeader::MainThreadFlags)
 
 }  // namespace internal
 }  // namespace v8

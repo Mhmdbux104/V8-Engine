@@ -203,9 +203,9 @@ int WriteBarrier::SharedFromCode(Address raw_host, Address raw_slot) {
 
 #ifdef ENABLE_SLOW_DCHECKS
 bool WriteBarrier::IsImmortalImmovableHeapObject(Tagged<HeapObject> object) {
-  BasicMemoryChunk* basic_chunk = BasicMemoryChunk::FromHeapObject(object);
+  MemoryChunkHeader* header = MemoryChunkHeader::FromHeapObject(object);
   // All objects in readonly space are immortal and immovable.
-  return basic_chunk->InReadOnlySpace();
+  return header->InReadOnlySpace();
 }
 #endif
 
