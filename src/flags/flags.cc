@@ -10,6 +10,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <iomanip>
+#include <map>
 #include <set>
 #include <sstream>
 
@@ -460,6 +461,20 @@ Flag flags[] = {
 
 constexpr size_t kNumFlags = arraysize(flags);
 
+class FlagMapByName : public std::map<const char*, Flag*> {
+ public:
+  FlagMap() {
+    for (size_t i = 0; i < kNumFlags; ++i) {
+      this->emplace(flags[i].name(), &flags[i]);
+    }
+  }
+
+ private:
+  ~FlagMap() {}
+};
+
+[[clang::no_destroy]] FlagMapByName flagMapByName;
+
 bool EqualNames(const char* a, const char* b) {
   for (int i = 0; NormalizeChar(a[i]) == NormalizeChar(b[i]); i++) {
     if (a[i] == '\0') {
@@ -470,6 +485,8 @@ bool EqualNames(const char* a, const char* b) {
 }
 
 Flag* FindFlagByName(const char* name) {
+  Flag* flag = flagMapByName[name];
+  if (flag != nullptr) return flag;
   for (size_t i = 0; i < kNumFlags; ++i) {
     if (EqualNames(name, flags[i].name())) return &flags[i];
   }
