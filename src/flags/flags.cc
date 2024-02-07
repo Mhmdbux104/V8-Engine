@@ -10,10 +10,12 @@
 #include <cstdlib>
 #include <cstring>
 #include <iomanip>
+#include <map>
 #include <set>
 #include <sstream>
 
 #include "src/base/functional.h"
+#include "src/base/lazy-instance.h"
 #include "src/base/logging.h"
 #include "src/base/platform/platform.h"
 #include "src/codegen/cpu-features.h"
@@ -460,6 +462,17 @@ Flag flags[] = {
 
 constexpr size_t kNumFlags = arraysize(flags);
 
+class FlagMapByName : public std::map<const char*, Flag*> {
+ public:
+  FlagMapByName() {
+    for (size_t i = 0; i < kNumFlags; ++i) {
+      this->emplace(flags[i].name(), &flags[i]);
+    }
+  }
+};
+
+base::LazyInstance<FlagMapByName>::type flagMapByName;
+
 bool EqualNames(const char* a, const char* b) {
   for (int i = 0; NormalizeChar(a[i]) == NormalizeChar(b[i]); i++) {
     if (a[i] == '\0') {
@@ -470,6 +483,8 @@ bool EqualNames(const char* a, const char* b) {
 }
 
 Flag* FindFlagByName(const char* name) {
+  Flag* flag = (*flagMapByName.Pointer())[name];
+  if (flag != nullptr) return flag;
   for (size_t i = 0; i < kNumFlags; ++i) {
     if (EqualNames(name, flags[i].name())) return &flags[i];
   }
