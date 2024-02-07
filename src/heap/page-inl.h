@@ -21,19 +21,31 @@ void Page::ForAllFreeListCategories(Callback callback) {
 }
 
 void Page::MarkEvacuationCandidate() {
-  DCHECK(!GetHeader()->IsFlagSet(MemoryChunkHeader::NEVER_EVACUATE));
+  MemoryChunkHeader* header = GetHeader();
+  DCHECK(!header->IsFlagSet(MemoryChunkHeader::NEVER_EVACUATE));
   DCHECK_NULL(slot_set<OLD_TO_OLD>());
   DCHECK_NULL(typed_slot_set<OLD_TO_OLD>());
-  GetHeader()->SetFlag(MemoryChunkHeader::EVACUATION_CANDIDATE);
+  if (header->executable()) {
+    RwxMemoryWriteScope write_scope("TODO");
+    header->SetFlag(MemoryChunkHeader::EVACUATION_CANDIDATE);
+  } else {
+    header->SetFlag(MemoryChunkHeader::EVACUATION_CANDIDATE);
+  }
   reinterpret_cast<PagedSpace*>(owner())->free_list()->EvictFreeListItems(this);
 }
 
 void Page::ClearEvacuationCandidate() {
-  if (!GetHeader()->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED)) {
+  MemoryChunkHeader* header = GetHeader();
+  if (!header->IsFlagSet(MemoryChunkHeader::COMPACTION_WAS_ABORTED)) {
     DCHECK_NULL(slot_set<OLD_TO_OLD>());
     DCHECK_NULL(typed_slot_set<OLD_TO_OLD>());
   }
-  GetHeader()->ClearFlag(MemoryChunkHeader::EVACUATION_CANDIDATE);
+  if (header->executable()) {
+    RwxMemoryWriteScope write_scope("TODO");
+    header->ClearFlag(MemoryChunkHeader::EVACUATION_CANDIDATE);
+  } else {
+    header->ClearFlag(MemoryChunkHeader::EVACUATION_CANDIDATE);
+  }
   InitializeFreeListCategories();
 }
 

@@ -62,7 +62,8 @@ class BasicMemoryChunk {
                    Address area_start, Address area_end,
                    VirtualMemory reservation);
 
-  Address address() const { return reinterpret_cast<Address>(this); }
+  Address real_address() const { return reinterpret_cast<Address>(this); }
+  Address address() const { return reinterpret_cast<Address>(GetHeader()); }
 
   // Returns the offset of a given address to this page.
   inline size_t Offset(Address a) const {
@@ -133,8 +134,8 @@ class BasicMemoryChunk {
     allocated_bytes_ -= bytes;
   }
 
-  MemoryChunkHeader* GetHeader() { return &header_; }
-  const MemoryChunkHeader* GetHeader() const { return &header_; }
+  MemoryChunkHeader* GetHeader() { return header_; }
+  const MemoryChunkHeader* GetHeader() const { return header_; }
 
 #ifdef THREAD_SANITIZER
   // Perform a dummy acquire load to tell TSAN that there is no data race in
@@ -143,10 +144,9 @@ class BasicMemoryChunk {
   void SynchronizedHeapLoad() const;
 #endif
 
- private:
-  MemoryChunkHeader header_;
-
  protected:
+  MemoryChunkHeader* header_;
+
   // Overall size of the chunk, including the header and guards.
   size_t size_;
 
