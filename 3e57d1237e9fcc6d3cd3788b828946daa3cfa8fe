@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e308c92_f8f7b673",
+        "filename": "src/tracing/code-data-source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-07T14:24:31Z",
+      "side": 1,
+      "message": "nit: leftover?",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 3
+      },
+      "revId": "3e57d1237e9fcc6d3cd3788b828946daa3cfa8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3447868f_28476be5",
+        "filename": "src/tracing/perfetto-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-07T14:24:31Z",
+      "side": 1,
+      "message": "`\u003c\u003d 0` ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 23,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "3e57d1237e9fcc6d3cd3788b828946daa3cfa8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9641889f_254fe95e",
+        "filename": "src/tracing/perfetto-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-07T14:24:31Z",
+      "side": 1,
+      "message": "nit: maybe store this as a const for the \u003d\u003d 0 check above and below.",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "3e57d1237e9fcc6d3cd3788b828946daa3cfa8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
