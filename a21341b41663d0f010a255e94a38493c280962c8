@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1727f4b_38b94ade",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-07T15:30:50Z",
+      "side": 1,
+      "message": "nit: `uninhabited`",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "a21341b41663d0f010a255e94a38493c280962c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "544de21c_97eb07c7",
@@ -14,6 +37,46 @@
       "writtenOn": "2024-02-07T15:04:01Z",
       "side": 1,
       "message": "@jkummerow@chromium.org: PTAL. As you can see from the non-existence of test cases, I\u0027m not aware of a concrete pattern where this would break but I\u0027m confident that some `ref.as_non_null nullref` plus some `wasm::Intersection` or `wasm::Union` merging could lead to `bottom` for a type and the reachability tracking didn\u0027t mark the block as unreachable as the original types weren\u0027t `bottom`.",
+      "revId": "a21341b41663d0f010a255e94a38493c280962c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02bc724f_ae4e4ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-07T15:30:50Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "a21341b41663d0f010a255e94a38493c280962c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08986f06_f3c1442d",
+        "filename": "src/compiler/turboshaft/wasm-gc-type-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-07T15:30:50Z",
+      "side": 1,
+      "message": "The refactoring makes it clear that this sequence shouldn\u0027t exist. If we `DCHECK(!foo)`, then we don\u0027t need to handle `if (foo) ...`.",
+      "range": {
+        "startLine": 396,
+        "startChar": 10,
+        "endLine": 397,
+        "endChar": 46
+      },
       "revId": "a21341b41663d0f010a255e94a38493c280962c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
