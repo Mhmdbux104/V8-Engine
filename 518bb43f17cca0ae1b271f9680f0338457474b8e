@@ -90,6 +90,24 @@
       "message": "What\u0027s the advantage of zero-extension compared to sign-extension?",
       "revId": "518bb43f17cca0ae1b271f9680f0338457474b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc16607c_7dd76d4a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5625,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T08:31:40Z",
+      "side": 1,
+      "message": "It\u0027s cheaper, at least on x64. And it\u0027s what TurboFan does, which is how I found it.",
+      "parentUuid": "89c2049c_28734c7d",
+      "revId": "518bb43f17cca0ae1b271f9680f0338457474b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
