@@ -655,13 +655,21 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
 
  public:
   ConcurrentSweepTask(HeapBase& heap, SpaceStates* states, Platform* platform,
+                      std::atomic_bool& is_completed,
                       FreeMemoryHandling free_memory_handling)
       : heap_(heap),
         states_(states),
         platform_(platform),
+        is_completed_(is_completed),
         free_memory_handling_(free_memory_handling),
         sticky_bits_(heap.generational_gc_supported() ? StickyBits::kEnabled
                                                       : StickyBits::kDisabled) {
+    DCHECK(is_completed_.load(std::memory_order_relaxed));
+    is_completed_.store(false, std::memory_order_relaxed);
+  }
+
+  ~ConcurrentSweepTask() {
+    is_completed_.store(true, std::memory_order_relaxed);
   }
 
   void Run(cppgc::JobDelegate* delegate) final {
@@ -729,7 +737,7 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
   HeapBase& heap_;
   SpaceStates* states_;
   Platform* platform_;
-  std::atomic_bool is_completed_{false};
+  std::atomic_bool& is_completed_;
   const FreeMemoryHandling free_memory_handling_;
   const StickyBits sticky_bits_;
 };
@@ -919,15 +927,15 @@ class Sweeper::SweeperImpl final {
   }
 
   bool IsConcurrentSweepingDone() const {
-    return !concurrent_sweeper_handle_ ||
-           (concurrent_sweeper_handle_->IsValid() &&
-            !concurrent_sweeper_handle_->IsActive());
+    DCHECK_IMPLIES(
+        !is_concurrent_sweeping_completed_.load(std::memory_order_relaxed),
+        concurrent_sweeper_handle_ && concurrent_sweeper_handle_->IsValid());
+    return is_concurrent_sweeping_completed_.load(std::memory_order_relaxed);
   }
 
   void FinishIfOutOfWork() {
     if (is_in_progress_ && !is_sweeping_on_mutator_thread_ &&
-        concurrent_sweeper_handle_ && concurrent_sweeper_handle_->IsValid() &&
-        !concurrent_sweeper_handle_->IsActive()) {
+        is_concurrent_sweeping_completed_.load(std::memory_order_relaxed)) {
       StatsCollector::EnabledScope stats_scope(
           stats_collector_, StatsCollector::kSweepFinishIfOutOfWork);
       MutatorThreadSweepingScope sweeping_in_progress(*this);
@@ -1097,10 +1105,12 @@ class Sweeper::SweeperImpl final {
     void Run() override {
       if (handle_.IsCanceled()) return;
 
+      bool is_concurrent_sweeping_done =
+          !sweeper_.RescheduleConcurrentSweepingIfNeeded();
       if (!sweeper_.PerformSweepOnMutatorThread(
               v8::base::TimeDelta::FromMilliseconds(5),
               StatsCollector::kSweepInTask,
-              sweeper_.IsConcurrentSweepingDone()
+              is_concurrent_sweeping_done
                   ? MutatorThreadSweepingMode::kAll
                   : MutatorThreadSweepingMode::kOnlyFinalizers)) {
         sweeper_.ScheduleIncrementalSweeping();
@@ -1131,11 +1141,28 @@ class Sweeper::SweeperImpl final {
     DCHECK_GE(config_.sweeping_type,
               SweepingConfig::SweepingType::kIncrementalAndConcurrent);
 
-    concurrent_sweeper_handle_ =
-        platform_->PostJob(cppgc::TaskPriority::kUserVisible,
-                           std::make_unique<ConcurrentSweepTask>(
-                               *heap_.heap(), &space_states_, platform_,
-                               config_.free_memory_handling));
+    concurrent_sweeper_handle_ = platform_->PostJob(
+        cppgc::TaskPriority::kUserVisible,
+        std::make_unique<ConcurrentSweepTask>(
+            *heap_.heap(), &space_states_, platform_,
+            is_concurrent_sweeping_completed_, config_.free_memory_handling));
+  }
+
+  // Returns true if rescheduling was needed.
+  bool RescheduleConcurrentSweepingIfNeeded() {
+    DCHECK(platform_);
+    if (config_.sweeping_type !=
+        SweepingConfig::SweepingType::kIncrementalAndConcurrent) {
+      return false;
+    }
+    if (IsConcurrentSweepingDone()) {
+      return false;
+    }
+
+    DCHECK_NOT_NULL(concurrent_sweeper_handle_);
+    DCHECK(concurrent_sweeper_handle_->IsValid());
+    concurrent_sweeper_handle_->NotifyConcurrencyIncrease();
+    return true;
   }
 
   void CancelSweepers() {
@@ -1167,6 +1194,7 @@ class Sweeper::SweeperImpl final {
   // Indicates whether whether the sweeper (or its finalization) is currently
   // running on the main thread.
   bool is_sweeping_on_mutator_thread_ = false;
+  std::atomic_bool is_concurrent_sweeping_completed_{true};
 };
 
 Sweeper::Sweeper(HeapBase& heap)
