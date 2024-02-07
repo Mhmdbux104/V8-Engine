@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c86ad7f_7212c886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-07T16:41:47Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c852f8f_910e6840",
@@ -48,6 +65,24 @@
       "writtenOn": "2024-02-07T16:17:50Z",
       "side": 1,
       "message": "This seems like a fairly subtle bug pattern to me :( I guess we can\u0027t annotate that this should produce a tagged value because the output is just a generic OpIndex, or something along those lines?",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79128ebe_ba310ff2",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-07T16:41:47Z",
+      "side": 1,
+      "message": "Afaik the issue is that for Smis in JS this conversion is almost everywhere which is why it is allowed implicitly (otherwise it would require to add nodes to the graph for it and all reducers / analyzers would need to \"skip\" these bitcast when trying to detect certain patterns).\nMaybe @dmercadier@chromium.org can provide more insights here.",
+      "parentUuid": "3c852f8f_910e6840",
       "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
