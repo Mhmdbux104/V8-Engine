@@ -16,6 +16,40 @@
       "message": "Matthias, PTAL\nClemens, Samuel, FYI",
       "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f6ee59_2ee560f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-07T16:17:50Z",
+      "side": 1,
+      "message": "Thanks! Nice work!",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c852f8f_910e6840",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-07T16:17:50Z",
+      "side": 1,
+      "message": "This seems like a fairly subtle bug pattern to me :( I guess we can\u0027t annotate that this should produce a tagged value because the output is just a generic OpIndex, or something along those lines?",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
