@@ -256,9 +256,10 @@ class V8_NODISCARD MaglevGraphBuilder::CallSpeculationScope {
       : builder_(builder) {
     DCHECK(!builder_->current_speculation_feedback_.IsValid());
     if (feedback_source.IsValid()) {
-      DCHECK_EQ(
-          FeedbackNexus(feedback_source.vector, feedback_source.slot).kind(),
-          FeedbackSlotKind::kCall);
+      DCHECK_EQ(FeedbackNexus(feedback_source.vector->GetIsolate(),
+                              feedback_source.vector, feedback_source.slot)
+                    .kind(),
+                FeedbackSlotKind::kCall);
     }
     builder_->current_speculation_feedback_ = feedback_source;
   }
