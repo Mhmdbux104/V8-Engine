@@ -134,9 +134,11 @@ class WasmModuleObject
     : public TorqueGeneratedWasmModuleObject<WasmModuleObject, JSObject> {
  public:
   inline wasm::NativeModule* native_module() const;
+  inline wasm::NativeModule* native_module(IsolateForSandbox isolate) const;
   inline const std::shared_ptr<wasm::NativeModule>& shared_native_module()
       const;
   inline const wasm::WasmModule* module() const;
+  inline const wasm::WasmModule* module(IsolateForSandbox isolate) const;
 
   // Dispatched behavior.
   DECL_PRINTER(WasmModuleObject)
@@ -514,6 +516,7 @@ class V8_EXPORT_PRIVATE WasmTrustedInstanceData : public ExposedTrustedObject {
                 "every field offset needs a name");
 
   const wasm::WasmModule* module();
+  const wasm::WasmModule* module(IsolateForSandbox isolate);
 
   static void EnsureIndirectFunctionTableWithMinimumSize(
       Isolate* isolate, Handle<WasmTrustedInstanceData> trusted_instance_data,

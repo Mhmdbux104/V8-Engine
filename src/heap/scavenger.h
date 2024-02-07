@@ -131,7 +131,8 @@ class Scavenger {
   inline SlotCallbackResult CheckAndScavengeObject(Heap* heap, TSlot slot);
 
   template <typename TSlot>
-  inline void CheckOldToNewSlotForSharedUntyped(MemoryChunk* chunk, TSlot slot);
+  inline void CheckOldToNewSlotForSharedUntyped(MemoryChunkHeader* header,
+                                                MemoryChunk* chunk, TSlot slot);
   inline void CheckOldToNewSlotForSharedTyped(MemoryChunk* chunk,
                                               SlotType slot_type,
                                               Address slot_address,

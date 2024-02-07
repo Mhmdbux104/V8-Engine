@@ -785,8 +785,10 @@ class V8_EXPORT_PRIVATE NexusConfig {
 class V8_EXPORT_PRIVATE FeedbackNexus final {
  public:
   // For use on the main thread. A null {vector} is accepted as well.
-  FeedbackNexus(Handle<FeedbackVector> vector, FeedbackSlot slot);
-  FeedbackNexus(Tagged<FeedbackVector> vector, FeedbackSlot slot);
+  FeedbackNexus(Isolate* isolate, Handle<FeedbackVector> vector,
+                FeedbackSlot slot);
+  FeedbackNexus(Isolate* isolate, Tagged<FeedbackVector> vector,
+                FeedbackSlot slot);
 
   // For use on the main or background thread as configured by {config}.
   // {vector} must be valid.
@@ -810,6 +812,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   }
 
   InlineCacheState ic_state() const;
+  InlineCacheState ic_state(Isolate* isolate) const;
   bool IsUninitialized() const {
     return ic_state() == InlineCacheState::UNINITIALIZED;
   }
@@ -844,26 +847,26 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   }
 
   // Clear() returns true if the state of the underlying vector was changed.
-  bool Clear(ClearBehavior behavior);
-  void ConfigureUninitialized();
+  bool Clear(Isolate* isolate, ClearBehavior behavior);
+  void ConfigureUninitialized(Isolate* isolate);
   // ConfigureMegamorphic() returns true if the state of the underlying vector
   // was changed. Extra feedback is cleared if the 0 parameter version is used.
-  bool ConfigureMegamorphic();
-  bool ConfigureMegamorphic(IcCheckType property_type);
+  bool ConfigureMegamorphic(Isolate* isolate);
+  bool ConfigureMegamorphic(Isolate* isolate, IcCheckType property_type);
 
   inline MaybeObject GetFeedback() const;
   inline MaybeObject GetFeedbackExtra() const;
   inline std::pair<MaybeObject, MaybeObject> GetFeedbackPair() const;
 
-  inline Isolate* GetIsolate() const;
-
-  void ConfigureMonomorphic(Handle<Name> name, Handle<Map> receiver_map,
+  void ConfigureMonomorphic(Isolate* isolate, Handle<Name> name,
+                            Handle<Map> receiver_map,
                             const MaybeObjectHandle& handler);
 
   void ConfigurePolymorphic(
-      Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers);
+      Isolate* isolate, Handle<Name> name,
+      std::vector<MapAndHandler> const& maps_and_handlers);
 
-  void ConfigureMegaDOM(const MaybeObjectHandle& handler);
+  void ConfigureMegaDOM(Isolate* isolate, const MaybeObjectHandle& handler);
   MaybeObjectHandle ExtractMegaDOMHandler();
 
   BinaryOperationHint GetBinaryOperationFeedback() const;
@@ -877,7 +880,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   KeyedAccessStoreMode GetKeyedAccessStoreMode() const;
 
   // For KeyedLoad and KeyedStore ICs.
-  IcCheckType GetKeyType() const;
+  IcCheckType GetKeyType(Isolate* isolate) const;
   Tagged<Name> GetName() const;
 
   // For Call ICs.
@@ -898,15 +901,15 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   MaybeHandle<JSObject> GetConstructorFeedback() const;
 
   // For Global Load and Store ICs.
-  void ConfigurePropertyCellMode(Handle<PropertyCell> cell);
+  void ConfigurePropertyCellMode(Isolate* isolate, Handle<PropertyCell> cell);
   // Returns false if given combination of indices is not allowed.
-  bool ConfigureLexicalVarMode(int script_context_index, int context_slot_index,
-                               bool immutable);
-  void ConfigureHandlerMode(const MaybeObjectHandle& handler);
+  bool ConfigureLexicalVarMode(Isolate* isolate, int script_context_index,
+                               int context_slot_index, bool immutable);
+  void ConfigureHandlerMode(Isolate* isolate, const MaybeObjectHandle& handler);
 
   // For CloneObject ICs
   static constexpr int kCloneObjectPolymorphicEntrySize = 2;
-  void ConfigureCloneObject(Handle<Map> source_map,
+  void ConfigureCloneObject(Isolate* isolate, Handle<Map> source_map,
                             const MaybeObjectHandle& handler);
 
 // Bit positions in a smi that encodes lexical environment variable access.
@@ -930,12 +933,12 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
                           FeedbackExtraType feedback_extra,
                           WriteBarrierMode mode_extra = UPDATE_WRITE_BARRIER);
 
-  inline MaybeObject UninitializedSentinel() const;
-  inline MaybeObject MegamorphicSentinel() const;
-  inline MaybeObject MegaDOMSentinel() const;
+  inline MaybeObject UninitializedSentinel(Isolate* isolate) const;
+  inline MaybeObject MegamorphicSentinel(Isolate* isolate) const;
+  inline MaybeObject MegaDOMSentinel(Isolate* isolate) const;
 
   // Create an array. The caller must install it in a feedback vector slot.
-  Handle<WeakFixedArray> CreateArrayOfSize(int length);
+  Handle<WeakFixedArray> CreateArrayOfSize(Isolate* isolate, int length);
 
   // Helpers to maintain feedback_cache_.
   inline MaybeObject FromHandle(MaybeObjectHandle slot) const;

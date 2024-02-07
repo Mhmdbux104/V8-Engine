@@ -506,7 +506,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
   OptionalNameRef name =
       static_name.has_value() ? static_name : GetNameFeedback(nexus);
 
-  if (nexus.ic_state() == InlineCacheState::MEGADOM) {
+  if (nexus.ic_state(isolate()) == InlineCacheState::MEGADOM) {
     DCHECK(maps.empty());
     MaybeObjectHandle maybe_handler = nexus.ExtractMegaDOMHandler();
     if (!maybe_handler.is_null()) {
@@ -523,7 +523,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
 
   // If no maps were found for a non-megamorphic access, then our maps died
   // and we should soft-deopt.
-  if (maps.empty() && nexus.ic_state() != InlineCacheState::MEGAMORPHIC) {
+  if (maps.empty() &&
+      nexus.ic_state(isolate()) != InlineCacheState::MEGAMORPHIC) {
     return NewInsufficientFeedback(kind);
   }
 
@@ -532,7 +533,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
     DCHECK_IMPLIES(maps.empty(),
                    nexus.ic_state() == InlineCacheState::MEGAMORPHIC);
     return *zone()->New<NamedAccessFeedback>(*name, maps, kind);
-  } else if (nexus.GetKeyType() == IcCheckType::kElement && !maps.empty()) {
+  } else if (nexus.GetKeyType(isolate()) == IcCheckType::kElement &&
+             !maps.empty()) {
     return ProcessFeedbackMapsForElementAccess(
         maps, KeyedAccessMode::FromNexus(nexus), kind);
   } else {
@@ -553,7 +555,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
          nexus.kind() == FeedbackSlotKind::kStoreGlobalSloppy ||
          nexus.kind() == FeedbackSlotKind::kStoreGlobalStrict);
   if (nexus.IsUninitialized()) return NewInsufficientFeedback(nexus.kind());
-  if (nexus.ic_state() != InlineCacheState::MONOMORPHIC ||
+  if (nexus.ic_state(isolate()) != InlineCacheState::MONOMORPHIC ||
       nexus.GetFeedback()->IsCleared()) {
     return *zone()->New<GlobalAccessFeedback>(nexus.kind());
   }

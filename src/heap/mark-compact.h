@@ -83,6 +83,7 @@ class MarkCompactCollector final {
   static bool IsOnEvacuationCandidate(MaybeObject obj);
 
   struct RecordRelocSlotInfo {
+    MemoryChunkHeader* memory_chunk_header;
     MemoryChunk* memory_chunk;
     SlotType slot_type;
     uint32_t offset;

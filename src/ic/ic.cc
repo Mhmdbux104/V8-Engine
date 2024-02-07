@@ -201,9 +201,9 @@ IC::IC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
       kind_(kind),
       target_maps_set_(false),
       slow_stub_reason_(nullptr),
-      nexus_(vector, slot) {
+      nexus_(isolate, vector, slot) {
   DCHECK_IMPLIES(!vector.is_null(), kind_ == nexus_.kind());
-  state_ = (vector.is_null()) ? NO_FEEDBACK : nexus_.ic_state();
+  state_ = (vector.is_null()) ? NO_FEEDBACK : nexus_.ic_state(isolate);
   old_state_ = state_;
 }
 
@@ -348,7 +348,7 @@ bool IC::ConfigureVectorState(IC::State new_state, Handle<Object> key) {
   DCHECK_EQ(MEGAMORPHIC, new_state);
   DCHECK_IMPLIES(!is_keyed(), IsName(*key));
   bool changed = nexus()->ConfigureMegamorphic(
-      IsName(*key) ? IcCheckType::kProperty : IcCheckType::kElement);
+      isolate_, IsName(*key) ? IcCheckType::kProperty : IcCheckType::kElement);
   if (changed) {
     OnFeedbackChanged("Megamorphic");
   }
@@ -363,11 +363,11 @@ void IC::ConfigureVectorState(Handle<Name> name, Handle<Map> map,
 void IC::ConfigureVectorState(Handle<Name> name, Handle<Map> map,
                               const MaybeObjectHandle& handler) {
   if (IsGlobalIC()) {
-    nexus()->ConfigureHandlerMode(handler);
+    nexus()->ConfigureHandlerMode(isolate_, handler);
   } else {
     // Non-keyed ICs don't track the name explicitly.
     if (!is_keyed()) name = Handle<Name>::null();
-    nexus()->ConfigureMonomorphic(name, map, handler);
+    nexus()->ConfigureMonomorphic(isolate_, name, map, handler);
   }
 
   OnFeedbackChanged(IsLoadGlobalIC() ? "LoadGlobal" : "Monomorphic");
@@ -389,7 +389,7 @@ void IC::ConfigureVectorState(
   DCHECK(!IsGlobalIC());
   // Non-keyed ICs don't track the name explicitly.
   if (!is_keyed()) name = Handle<Name>::null();
-  nexus()->ConfigurePolymorphic(name, maps_and_handlers);
+  nexus()->ConfigurePolymorphic(isolate_, name, maps_and_handlers);
 
   OnFeedbackChanged("Polymorphic");
 }
@@ -510,7 +510,8 @@ MaybeHandle<Object> LoadGlobalIC::Load(Handle<Name> name,
         // 'const' Variables are mutable if REPL mode is enabled. This disables
         // compiler inlining for all 'const' variables declared in REPL mode.
         if (nexus()->ConfigureLexicalVarMode(
-                lookup_result.context_index, lookup_result.slot_index,
+                isolate(), lookup_result.context_index,
+                lookup_result.slot_index,
                 (lookup_result.mode == VariableMode::kConst &&
                  !lookup_result.is_repl_mode))) {
           TRACE_HANDLER_STATS(isolate(), LoadGlobalIC_LoadScriptContextField);
@@ -624,7 +625,7 @@ bool IC::UpdateMegaDOMIC(const MaybeObjectHandle& handler, Handle<Name> name) {
 
   Handle<MegaDomHandler> new_handler = isolate()->factory()->NewMegaDomHandler(
       MaybeObjectHandle::Weak(fti), MaybeObjectHandle::Weak(accessor_context));
-  nexus()->ConfigureMegaDOM(MaybeObjectHandle(new_handler));
+  nexus()->ConfigureMegaDOM(isolate(), MaybeObjectHandle(new_handler));
   return true;
 }
 
@@ -816,7 +817,8 @@ void LoadIC::UpdateCaches(LookupIterator* lookup) {
           lookup->GetReceiver().is_identical_to(lookup->GetHolder<Object>())) {
         DCHECK(IsJSGlobalObject(*lookup->GetReceiver()));
         // Now update the cell in the feedback vector.
-        nexus()->ConfigurePropertyCellMode(lookup->GetPropertyCell());
+        nexus()->ConfigurePropertyCellMode(isolate(),
+                                           lookup->GetPropertyCell());
         TraceIC("LoadGlobalIC", lookup->name());
         return;
       }
@@ -1732,7 +1734,7 @@ MaybeHandle<Object> StoreGlobalIC::Store(Handle<Name> name,
     bool use_ic = (state() != NO_FEEDBACK) && v8_flags.use_ic;
     if (use_ic) {
       if (nexus()->ConfigureLexicalVarMode(
-              lookup_result.context_index, lookup_result.slot_index,
+              isolate(), lookup_result.context_index, lookup_result.slot_index,
               lookup_result.mode == VariableMode::kConst)) {
         TRACE_HANDLER_STATS(isolate(), StoreGlobalIC_StoreScriptContextField);
       } else {
@@ -1946,7 +1948,8 @@ void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
           lookup->GetReceiver().is_identical_to(lookup->GetHolder<Object>())) {
         DCHECK(IsJSGlobalObject(*lookup->GetReceiver()));
         // Now update the cell in the feedback vector.
-        nexus()->ConfigurePropertyCellMode(lookup->GetPropertyCell());
+        nexus()->ConfigurePropertyCellMode(isolate(),
+                                           lookup->GetPropertyCell());
         TraceIC("StoreGlobalIC", lookup->GetName());
         return;
       }
@@ -3407,7 +3410,8 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
     if (IsFeedbackVector(*maybe_vector)) {
       int index = args.tagged_index_value_at(2);
       FeedbackSlot slot = FeedbackVector::ToSlot(index);
-      FeedbackNexus nexus(Handle<FeedbackVector>::cast(maybe_vector), slot);
+      FeedbackNexus nexus(isolate, Handle<FeedbackVector>::cast(maybe_vector),
+                          slot);
       if (!IsSmi(*source) && !nexus.IsMegamorphic()) {
         Handle<Map> source_map(Handle<HeapObject>::cast(source)->map(),
                                isolate);
@@ -3415,14 +3419,15 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
             GetCloneModeForMap(source_map, flags, isolate);
         switch (clone_mode) {
           case FastCloneObjectMode::kIdenticalMap: {
-            nexus.ConfigureCloneObject(source_map,
+            nexus.ConfigureCloneObject(isolate, source_map,
                                        MaybeObjectHandle(source_map));
             // When returning a map the IC miss handler re-starts from the top.
             return *source_map;
           }
           case FastCloneObjectMode::kEmptyObject: {
             nexus.ConfigureCloneObject(
-                source_map, MaybeObjectHandle(Tagged<Smi>(0), isolate));
+                isolate, source_map,
+                MaybeObjectHandle(Tagged<Smi>(0), isolate));
             RETURN_RESULT_OR_FAILURE(
                 isolate, CloneObjectSlowPath(isolate, source, flags));
           }
@@ -3440,10 +3445,10 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
                         result_map->GetInObjectProperties());
               DCHECK_GE(source_map->GetInObjectProperties(),
                         result_map->GetInObjectProperties());
-              nexus.ConfigureCloneObject(source_map,
+              nexus.ConfigureCloneObject(isolate, source_map,
                                          MaybeObjectHandle(result_map));
             } else {
-              nexus.ConfigureMegamorphic();
+              nexus.ConfigureMegamorphic(isolate);
             }
             return *res;
           }
@@ -3452,7 +3457,7 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
           }
         }
         DCHECK(clone_mode == FastCloneObjectMode::kNotSupported);
-        nexus.ConfigureMegamorphic();
+        nexus.ConfigureMegamorphic(isolate);
       }
     }
   }

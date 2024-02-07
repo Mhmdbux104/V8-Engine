@@ -60,6 +60,9 @@ class Managed : public Foreign {
 
   // Get a raw pointer to the C++ object.
   V8_INLINE CppType* raw() { return GetSharedPtrPtr()->get(); }
+  V8_INLINE CppType* raw(IsolateForSandbox isolate) {
+    return GetSharedPtrPtr(isolate)->get();
+  }
 
   // Get a reference to the shared pointer to the C++ object.
   V8_INLINE const std::shared_ptr<CppType>& get() { return *GetSharedPtrPtr(); }
@@ -102,6 +105,12 @@ class Managed : public Foreign {
 
   // Internally this {Foreign} object stores a pointer to a new
   // std::shared_ptr<CppType>.
+  std::shared_ptr<CppType>* GetSharedPtrPtr(IsolateForSandbox isolate) {
+    auto destructor =
+        reinterpret_cast<ManagedPtrDestructor*>(foreign_address(isolate));
+    return reinterpret_cast<std::shared_ptr<CppType>*>(
+        destructor->shared_ptr_ptr_);
+  }
   std::shared_ptr<CppType>* GetSharedPtrPtr() {
     auto destructor =
         reinterpret_cast<ManagedPtrDestructor*>(foreign_address());

@@ -955,18 +955,18 @@ RUNTIME_FUNCTION(Runtime_DefineKeyedOwnPropertyInLiteral) {
     DCHECK(IsName(*name));
     DCHECK(IsFeedbackVector(*maybe_vector));
     Handle<FeedbackVector> vector = Handle<FeedbackVector>::cast(maybe_vector);
-    FeedbackNexus nexus(vector, FeedbackVector::ToSlot(index));
-    if (nexus.ic_state() == InlineCacheState::UNINITIALIZED) {
+    FeedbackNexus nexus(isolate, vector, FeedbackVector::ToSlot(index));
+    if (nexus.ic_state(isolate) == InlineCacheState::UNINITIALIZED) {
       if (IsUniqueName(*name)) {
-        nexus.ConfigureMonomorphic(Handle<Name>::cast(name),
+        nexus.ConfigureMonomorphic(isolate, Handle<Name>::cast(name),
                                    handle(object->map(), isolate),
                                    MaybeObjectHandle());
       } else {
-        nexus.ConfigureMegamorphic(IcCheckType::kProperty);
+        nexus.ConfigureMegamorphic(isolate, IcCheckType::kProperty);
       }
-    } else if (nexus.ic_state() == InlineCacheState::MONOMORPHIC) {
+    } else if (nexus.ic_state(isolate) == InlineCacheState::MONOMORPHIC) {
       if (nexus.GetFirstMap() != object->map() || nexus.GetName() != *name) {
-        nexus.ConfigureMegamorphic(IcCheckType::kProperty);
+        nexus.ConfigureMegamorphic(isolate, IcCheckType::kProperty);
       }
     }
   }
@@ -1281,9 +1281,9 @@ RUNTIME_FUNCTION(Runtime_SetOwnPropertyIgnoreAttributes) {
   Handle<Object> value = args.at(2);
   int attributes = args.smi_value_at(3);
 
-  RETURN_RESULT_OR_FAILURE(isolate,
-                           JSObject::SetOwnPropertyIgnoreAttributes(
-                               o, key, value, PropertyAttributes(attributes)));
+  RETURN_RESULT_OR_FAILURE(
+      isolate, JSObject::SetOwnPropertyIgnoreAttributes(
+                   isolate, o, key, value, PropertyAttributes(attributes)));
 }
 
 RUNTIME_FUNCTION(Runtime_GetOwnPropertyDescriptor) {

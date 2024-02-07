@@ -90,6 +90,10 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(WasmTypeInfo)
 wasm::NativeModule* WasmModuleObject::native_module() const {
   return managed_native_module()->raw();
 }
+wasm::NativeModule* WasmModuleObject::native_module(
+    IsolateForSandbox isolate) const {
+  return managed_native_module()->raw(isolate);
+}
 const std::shared_ptr<wasm::NativeModule>&
 WasmModuleObject::shared_native_module() const {
   return managed_native_module()->get();
@@ -97,6 +101,11 @@ WasmModuleObject::shared_native_module() const {
 const wasm::WasmModule* WasmModuleObject::module() const {
   // TODO(clemensb): Remove this helper (inline in callers).
   return native_module()->module();
+}
+const wasm::WasmModule* WasmModuleObject::module(
+    IsolateForSandbox isolate) const {
+  // TODO(clemensb): Remove this helper (inline in callers).
+  return native_module(isolate)->module();
 }
 bool WasmModuleObject::is_asm_js() {
   bool asm_js = is_asmjs_module(module());

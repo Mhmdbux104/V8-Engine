@@ -2318,8 +2318,8 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
       return MaybeHandle<JSObject>();
     }
     Handle<Name> cause_string = isolate_->factory()->cause_string();
-    if (JSObject::SetOwnPropertyIgnoreAttributes(error, cause_string, cause,
-                                                 DONT_ENUM)
+    if (JSObject::SetOwnPropertyIgnoreAttributes(isolate_, error, cause_string,
+                                                 cause, DONT_ENUM)
             .is_null()) {
       return MaybeHandle<JSObject>();
     };

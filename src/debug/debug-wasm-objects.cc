@@ -106,6 +106,7 @@ struct IndexedDebugProxy {
   static v8::Local<v8::FunctionTemplate> CreateTemplate(v8::Isolate* isolate) {
     Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(isolate);
     templ->SetClassName(
+
         v8::String::NewFromUtf8(isolate, T::kClassName).ToLocalChecked());
     templ->InstanceTemplate()->SetInternalFieldCount(T::kFieldCount);
     templ->InstanceTemplate()->SetHandler(

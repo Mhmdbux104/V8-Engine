@@ -33,7 +33,7 @@ class Page : public MemoryChunk {
           MemoryChunkHeader::INCREMENTAL_MARKING);
 
   Page(Heap* heap, BaseSpace* space, size_t size, Address area_start,
-       Address area_end, VirtualMemory reservation, Executability executable);
+       Address area_end, VirtualMemory reservation);
 
   // Returns the page containing a given address. The address ranges
   // from [page_addr .. page_addr + kPageSize]. This only works if the object

@@ -2695,12 +2695,11 @@ Maybe<bool> JSObject::SetPropertyWithFailedAccessCheck(
   UNREACHABLE();
 }
 
-void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
-                                     Handle<Object> value,
+void JSObject::SetNormalizedProperty(Isolate* isolate, Handle<JSObject> object,
+                                     Handle<Name> name, Handle<Object> value,
                                      PropertyDetails details) {
   DCHECK(!object->HasFastProperties());
   DCHECK(IsUniqueName(*name));
-  Isolate* isolate = object->GetIsolate();
 
   uint32_t hash = name->hash();
 
@@ -3451,7 +3450,7 @@ void JSObject::AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map) {
       to_kind = obj_kind;
     }
     if (IsDictionaryElementsKind(to_kind)) {
-      NormalizeElements(object);
+      NormalizeElements(isolate, object);
     } else {
       TransitionElementsKind(object, to_kind);
     }
@@ -3694,19 +3693,17 @@ Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
 }
 
 MaybeHandle<Object> JSObject::SetOwnPropertyIgnoreAttributes(
-    Handle<JSObject> object, Handle<Name> name, Handle<Object> value,
-    PropertyAttributes attributes) {
+    Isolate* isolate, Handle<JSObject> object, Handle<Name> name,
+    Handle<Object> value, PropertyAttributes attributes) {
   DCHECK(!IsTheHole(*value));
-  LookupIterator it(object->GetIsolate(), object, name, object,
-                    LookupIterator::OWN);
+  LookupIterator it(isolate, object, name, object, LookupIterator::OWN);
   return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
 }
 
 MaybeHandle<Object> JSObject::SetOwnElementIgnoreAttributes(
-    Handle<JSObject> object, size_t index, Handle<Object> value,
-    PropertyAttributes attributes) {
+    Isolate* isolate, Handle<JSObject> object, size_t index,
+    Handle<Object> value, PropertyAttributes attributes) {
   DCHECK(!IsJSTypedArray(*object));
-  Isolate* isolate = object->GetIsolate();
   LookupIterator it(isolate, object, index, object, LookupIterator::OWN);
   return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
 }
@@ -3956,9 +3953,9 @@ void JSObject::RequireSlowElements(Tagged<NumberDictionary> dictionary) {
   }
 }
 
-Handle<NumberDictionary> JSObject::NormalizeElements(Handle<JSObject> object) {
+Handle<NumberDictionary> JSObject::NormalizeElements(Isolate* isolate,
+                                                     Handle<JSObject> object) {
   DCHECK(!object->HasTypedArrayOrRabGsabTypedArrayElements());
-  Isolate* isolate = object->GetIsolate();
   bool is_sloppy_arguments = object->HasSloppyArgumentsElements();
   {
     DisallowGarbageCollection no_gc;
@@ -3979,7 +3976,7 @@ Handle<NumberDictionary> JSObject::NormalizeElements(Handle<JSObject> object) {
          object->HasSealedElements() || object->HasNonextensibleElements());
 
   Handle<NumberDictionary> dictionary =
-      object->GetElementsAccessor()->Normalize(object);
+      object->GetElementsAccessor()->Normalize(isolate, object);
 
   // Switch to using the dictionary as the backing storage for elements.
   ElementsKind target_kind =
@@ -4206,7 +4203,7 @@ Maybe<bool> JSObject::PreventExtensions(Isolate* isolate,
   DCHECK(!object->HasTypedArrayOrRabGsabTypedArrayElements());
 
   // Normalize fast elements.
-  Handle<NumberDictionary> dictionary = NormalizeElements(object);
+  Handle<NumberDictionary> dictionary = NormalizeElements(isolate, object);
   DCHECK(object->HasDictionaryElements() || object->HasSlowArgumentsElements());
 
   // Make sure that we never go back to fast case.
@@ -4287,7 +4284,7 @@ Handle<NumberDictionary> CreateElementDictionary(Isolate* isolate,
                      : object->elements()->length();
     new_element_dictionary =
         length == 0 ? isolate->factory()->empty_slow_element_dictionary()
-                    : object->GetElementsAccessor()->Normalize(object);
+                    : object->GetElementsAccessor()->Normalize(isolate, object);
   }
   return new_element_dictionary;
 }
@@ -4804,30 +4801,31 @@ void JSObject::MakePrototypesFast(Handle<Object> receiver,
       if (current_map->should_be_fast_prototype_map()) return;
       Handle<Map> map(current_map, isolate);
       Map::SetShouldBeFastPrototypeMap(map, true, isolate);
-      JSObject::OptimizeAsPrototype(current_obj);
+      JSObject::OptimizeAsPrototype(isolate, current_obj);
     }
   }
 }
 
-static bool PrototypeBenefitsFromNormalization(Tagged<JSObject> object) {
+static bool PrototypeBenefitsFromNormalization(Isolate* isolate,
+                                               Tagged<JSObject> object) {
   DisallowGarbageCollection no_gc;
   if (!object->HasFastProperties()) return false;
   if (IsJSGlobalProxy(object)) return false;
   // TODO(v8:11248) make bootstrapper create dict mode prototypes, too?
-  if (object->GetIsolate()->bootstrapper()->IsActive()) return false;
+  if (isolate->bootstrapper()->IsActive()) return false;
   if (V8_DICT_PROPERTY_CONST_TRACKING_BOOL) return true;
   return !object->map()->is_prototype_map() ||
          !object->map()->should_be_fast_prototype_map();
 }
 
 // static
-void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
+void JSObject::OptimizeAsPrototype(Isolate* isolate, Handle<JSObject> object,
                                    bool enable_setup_mode) {
   DCHECK(IsJSObjectThatCanBeTrackedAsPrototype(*object));
   if (IsJSGlobalObject(*object)) return;
-  Isolate* isolate = object->GetIsolate();
   if (object->map()->is_prototype_map()) {
-    if (enable_setup_mode && PrototypeBenefitsFromNormalization(*object)) {
+    if (enable_setup_mode &&
+        PrototypeBenefitsFromNormalization(isolate, *object)) {
       // This is the only way PrototypeBenefitsFromNormalization can be true:
       DCHECK(!object->map()->should_be_fast_prototype_map());
       // First normalize to ensure all JSFunctions are DATA_CONSTANT.
@@ -4842,7 +4840,8 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
     }
   } else {
     Handle<Map> new_map;
-    if (enable_setup_mode && PrototypeBenefitsFromNormalization(*object)) {
+    if (enable_setup_mode &&
+        PrototypeBenefitsFromNormalization(isolate, *object)) {
 #if DEBUG
       Handle<Map> old_map = handle(object->map(isolate), isolate);
 #endif  // DEBUG
@@ -4919,13 +4918,14 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
 }
 
 // static
-void JSObject::ReoptimizeIfPrototype(Handle<JSObject> object) {
+void JSObject::ReoptimizeIfPrototype(Isolate* isolate,
+                                     Handle<JSObject> object) {
   {
     Tagged<Map> map = object->map();
     if (!map->is_prototype_map()) return;
     if (!map->should_be_fast_prototype_map()) return;
   }
-  OptimizeAsPrototype(object);
+  OptimizeAsPrototype(isolate, object);
 }
 
 // static

@@ -394,7 +394,7 @@ Handle<JSObject> CreateObjectLiteral(
           map, number_of_properties, allocation);
 
   // Normalize the elements of the boilerplate to save space if needed.
-  if (!use_fast_elements) JSObject::NormalizeElements(boilerplate);
+  if (!use_fast_elements) JSObject::NormalizeElements(isolate, boilerplate);
 
   // Add the constant properties to the boilerplate.
   int length = object_boilerplate_description->boilerplate_properties_count();
@@ -424,13 +424,14 @@ Handle<JSObject> CreateObjectLiteral(
       if (IsUninitialized(*value, isolate)) {
         value = handle(Smi::zero(), isolate);
       }
-      JSObject::SetOwnElementIgnoreAttributes(boilerplate, element_index, value,
-                                              NONE)
+      JSObject::SetOwnElementIgnoreAttributes(isolate, boilerplate,
+                                              element_index, value, NONE)
           .Check();
     } else {
       Handle<String> name = Handle<String>::cast(key);
       DCHECK(!name->AsArrayIndex(&element_index));
-      JSObject::SetOwnPropertyIgnoreAttributes(boilerplate, name, value, NONE)
+      JSObject::SetOwnPropertyIgnoreAttributes(isolate, boilerplate, name,
+                                               value, NONE)
           .Check();
     }
   }

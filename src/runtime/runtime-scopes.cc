@@ -319,7 +319,7 @@ Tagged<Object> DeclareEvalHelper(Isolate* isolate, Handle<String> name,
   }
 
   RETURN_FAILURE_ON_EXCEPTION(isolate, JSObject::SetOwnPropertyIgnoreAttributes(
-                                           object, name, value, NONE));
+                                           isolate, object, name, value, NONE));
 
   return ReadOnlyRoots(isolate).undefined_value();
 }

@@ -878,7 +878,7 @@ Handle<Map> Map::GetObjectCreateMap(Isolate* isolate,
   if (IsJSObjectThatCanBeTrackedAsPrototype(*prototype)) {
     Handle<JSObject> js_prototype = Handle<JSObject>::cast(prototype);
     if (!js_prototype->map()->is_prototype_map()) {
-      JSObject::OptimizeAsPrototype(js_prototype);
+      JSObject::OptimizeAsPrototype(isolate, js_prototype);
     }
     Handle<PrototypeInfo> info =
         Map::GetOrCreatePrototypeInfo(js_prototype, isolate);
@@ -912,7 +912,7 @@ Handle<Map> Map::GetDerivedMap(Isolate* isolate, Handle<Map> from,
   if (IsJSObjectThatCanBeTrackedAsPrototype(*prototype)) {
     Handle<JSObject> js_prototype = Handle<JSObject>::cast(prototype);
     if (!js_prototype->map()->is_prototype_map()) {
-      JSObject::OptimizeAsPrototype(js_prototype);
+      JSObject::OptimizeAsPrototype(isolate, js_prototype);
     }
     Handle<PrototypeInfo> info =
         Map::GetOrCreatePrototypeInfo(js_prototype, isolate);
@@ -2380,7 +2380,8 @@ void Map::SetPrototype(Isolate* isolate, Handle<Map> map,
 
   if (IsJSObjectThatCanBeTrackedAsPrototype(*prototype)) {
     Handle<JSObject> prototype_jsobj = Handle<JSObject>::cast(prototype);
-    JSObject::OptimizeAsPrototype(prototype_jsobj, enable_prototype_setup_mode);
+    JSObject::OptimizeAsPrototype(isolate, prototype_jsobj,
+                                  enable_prototype_setup_mode);
   } else {
     DCHECK(IsNull(*prototype, isolate) || IsJSProxy(*prototype) ||
            IsWasmObject(*prototype) || InWritableSharedSpace(*prototype));

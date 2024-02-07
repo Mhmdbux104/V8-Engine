@@ -157,7 +157,8 @@ class ElementsAccessor {
   V8_WARN_UNUSED_RESULT virtual MaybeHandle<Object> Shift(
       Handle<JSArray> receiver) = 0;
 
-  virtual Handle<NumberDictionary> Normalize(Handle<JSObject> object) = 0;
+  virtual Handle<NumberDictionary> Normalize(Isolate* isolate,
+                                             Handle<JSObject> object) = 0;
 
   virtual size_t GetCapacity(Tagged<JSObject> holder,
                              Tagged<FixedArrayBase> backing_store) = 0;

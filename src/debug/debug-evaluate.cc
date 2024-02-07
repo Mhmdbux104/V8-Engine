@@ -137,7 +137,7 @@ MaybeHandle<Object> DebugEvaluate::WithTopmostArguments(Isolate* isolate,
   Handle<JSObject> materialized = factory->NewSlowJSObjectWithNullProto();
   Handle<String> arguments_str = factory->arguments_string();
   JSObject::SetOwnPropertyIgnoreAttributes(
-      materialized, arguments_str,
+      isolate, materialized, arguments_str,
       Accessors::FunctionGetArguments(it.frame(), 0), NONE)
       .Check();
 
@@ -146,8 +146,8 @@ MaybeHandle<Object> DebugEvaluate::WithTopmostArguments(Isolate* isolate,
   DCHECK_EQ(it.frame()->IsConstructor(), IsTheHole(*this_value, isolate));
   if (!IsTheHole(*this_value, isolate)) {
     Handle<String> this_str = factory->this_string();
-    JSObject::SetOwnPropertyIgnoreAttributes(materialized, this_str, this_value,
-                                             NONE)
+    JSObject::SetOwnPropertyIgnoreAttributes(isolate, materialized, this_str,
+                                             this_value, NONE)
         .Check();
   }
 

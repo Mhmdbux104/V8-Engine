@@ -584,7 +584,8 @@ TEST(ReconfigureAccessorToNonExistingDataFieldHeavy) {
       obj->map()->instance_descriptors(isolate)->GetStrongValue(first)));
 
   Handle<Object> value(Smi::FromInt(42), isolate);
-  JSObject::SetOwnPropertyIgnoreAttributes(obj, foo_str, value, NONE).Check();
+  JSObject::SetOwnPropertyIgnoreAttributes(isolate, obj, foo_str, value, NONE)
+      .Check();
 
   // Check that the property contains |value|.
   CHECK_EQ(1, obj->map()->NumberOfOwnDescriptors());

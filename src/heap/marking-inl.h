@@ -149,7 +149,7 @@ inline void MarkingBitmap::ClearRange(MarkBitIndex start_index,
 
 // static
 MarkingBitmap* MarkingBitmap::FromAddress(Address address) {
-  Address page_address = MemoryChunk::FromAddress(address)->address();
+  Address page_address = MemoryChunk::FromAddress(address)->real_address();
   return Cast(page_address + MemoryChunkLayout::kMarkingBitmapOffset);
 }
 
@@ -267,6 +267,7 @@ LiveObjectRange::iterator::iterator() : cage_base_(kNullAddress) {}
 
 LiveObjectRange::iterator::iterator(const Page* page)
     : page_(page),
+      header_(page->GetHeader()),
       cells_(page->marking_bitmap()->cells()),
       cage_base_(page->heap()->isolate()),
       current_cell_index_(MarkingBitmap::IndexToCell(
@@ -332,7 +333,7 @@ bool LiveObjectRange::iterator::AdvanceToNextMarkedObject() {
     if (current_cell_) {
       const auto trailing_zeros = base::bits::CountTrailingZeros(current_cell_);
       Address current_cell_base =
-          page_->address() + MarkingBitmap::CellToBase(current_cell_index_);
+          header_->address() + MarkingBitmap::CellToBase(current_cell_index_);
       Address object_address = current_cell_base + trailing_zeros * kTaggedSize;
       // The object may be a filler which we want to skip.
       current_object_ = HeapObject::FromAddress(object_address);

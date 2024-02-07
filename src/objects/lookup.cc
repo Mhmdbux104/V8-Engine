@@ -742,7 +742,7 @@ void LookupIterator::Delete() {
     }
     JSReceiver::DeleteNormalizedProperty(holder, dictionary_entry());
     if (IsJSObject(*holder, isolate_)) {
-      JSObject::ReoptimizeIfPrototype(Handle<JSObject>::cast(holder));
+      JSObject::ReoptimizeIfPrototype(isolate_, Handle<JSObject>::cast(holder));
     }
   }
   state_ = NOT_FOUND;
@@ -796,7 +796,8 @@ void LookupIterator::TransitionToAccessorProperty(
     // If the component and attributes are identical, nothing has to be done.
     if (pair->Equals(*getter, *setter)) {
       if (property_details().attributes() == attributes) {
-        if (!IsElement(*receiver)) JSObject::ReoptimizeIfPrototype(receiver);
+        if (!IsElement(*receiver))
+          JSObject::ReoptimizeIfPrototype(isolate_, receiver);
         return;
       }
     } else {
@@ -828,7 +829,8 @@ void LookupIterator::TransitionToAccessorPair(Handle<Object> pair,
   if (IsElement(*receiver)) {
     // TODO(verwaest): Move code into the element accessor.
     isolate_->CountUsage(v8::Isolate::kIndexAccessor);
-    Handle<NumberDictionary> dictionary = JSObject::NormalizeElements(receiver);
+    Handle<NumberDictionary> dictionary =
+        JSObject::NormalizeElements(receiver->GetIsolate(), receiver);
 
     dictionary = NumberDictionary::Set(isolate_, dictionary, array_index(),
                                        pair, receiver, details);
@@ -859,8 +861,8 @@ void LookupIterator::TransitionToAccessorPair(Handle<Object> pair,
     JSObject::NormalizeProperties(isolate_, receiver, mode, 0,
                                   "TransitionToAccessorPair");
 
-    JSObject::SetNormalizedProperty(receiver, name_, pair, details);
-    JSObject::ReoptimizeIfPrototype(receiver);
+    JSObject::SetNormalizedProperty(isolate_, receiver, name_, pair, details);
+    JSObject::ReoptimizeIfPrototype(isolate_, receiver);
 
     ReloadPropertyInformation<false>();
   }

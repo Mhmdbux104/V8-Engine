@@ -56,11 +56,13 @@ Tagged<AllocationMemento> PretenuringHandler::FindAllocationMemento(
   }
 
   MemoryChunkHeader* header = MemoryChunkHeader::FromAddress(object_address);
-  Page* object_page = Page::cast(header->MemoryChunk());
   // If the page is being swept, treat it as if the memento was already swept
   // and bail out.
-  if (mode != FindMementoMode::kForGC && !object_page->SweepingDone())
-    return AllocationMemento();
+  if (mode != FindMementoMode::kForGC) {
+    if (!MemoryChunk::cast(header->MemoryChunk())->SweepingDone()) {
+      return AllocationMemento();
+    }
+  }
 
   Tagged<HeapObject> candidate = HeapObject::FromAddress(memento_address);
   ObjectSlot candidate_map_slot = candidate->map_slot();
@@ -76,6 +78,7 @@ Tagged<AllocationMemento> PretenuringHandler::FindAllocationMemento(
   // Bail out if the memento is below the age mark, which can happen when
   // mementos survived because a page got moved within new space.
   if (header->IsFlagSet(MemoryChunkHeader::NEW_SPACE_BELOW_AGE_MARK)) {
+    MemoryChunk* object_page = MemoryChunk::cast(header->MemoryChunk());
     Address age_mark =
         reinterpret_cast<SemiSpace*>(object_page->owner())->age_mark();
     if (!object_page->Contains(age_mark)) {

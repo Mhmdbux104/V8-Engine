@@ -15,6 +15,7 @@
 
 namespace v8::internal {
 
+class MemoryChunkHeader;
 class Page;
 
 class MarkBit final {
@@ -255,6 +256,7 @@ class LiveObjectRange final {
     inline void AdvanceToNextValidObject();
 
     const Page* const page_ = nullptr;
+    const MemoryChunkHeader* const header_ = nullptr;
     const MarkBit::CellType* const cells_ = nullptr;
     const PtrComprCageBase cage_base_;
     MarkingBitmap::CellIndex current_cell_index_ = 0;

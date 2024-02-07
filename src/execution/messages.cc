@@ -220,11 +220,12 @@ MaybeHandle<JSArray> GetStackFrames(Isolate* isolate,
         isolate, site,
         JSObject::New(constructor, constructor, Handle<AllocationSite>::null()),
         JSArray);
-    RETURN_ON_EXCEPTION(isolate,
-                        JSObject::SetOwnPropertyIgnoreAttributes(
-                            site, isolate->factory()->call_site_info_symbol(),
-                            frame, DONT_ENUM),
-                        JSArray);
+    RETURN_ON_EXCEPTION(
+        isolate,
+        JSObject::SetOwnPropertyIgnoreAttributes(
+            isolate, site, isolate->factory()->call_site_info_symbol(), frame,
+            DONT_ENUM),
+        JSArray);
     sites->set(i, *site);
   }
 
@@ -592,11 +593,11 @@ MaybeHandle<JSObject> ErrorUtils::Construct(
     Handle<String> msg_string;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, msg_string,
                                Object::ToString(isolate, message), JSObject);
-    RETURN_ON_EXCEPTION(
-        isolate,
-        JSObject::SetOwnPropertyIgnoreAttributes(
-            err, isolate->factory()->message_string(), msg_string, DONT_ENUM),
-        JSObject);
+    RETURN_ON_EXCEPTION(isolate,
+                        JSObject::SetOwnPropertyIgnoreAttributes(
+                            isolate, err, isolate->factory()->message_string(),
+                            msg_string, DONT_ENUM),
+                        JSObject);
   }
 
   if (!IsUndefined(*options, isolate)) {
@@ -619,7 +620,7 @@ MaybeHandle<JSObject> ErrorUtils::Construct(
             JSObject::GetProperty(isolate, js_options, cause_string), JSObject);
         RETURN_ON_EXCEPTION(isolate,
                             JSObject::SetOwnPropertyIgnoreAttributes(
-                                err, cause_string, cause, DONT_ENUM),
+                                isolate, err, cause_string, cause, DONT_ENUM),
                             JSObject);
       }
     }

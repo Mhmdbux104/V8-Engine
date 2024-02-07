@@ -320,8 +320,6 @@ ReadOnlyPage::ReadOnlyPage(Heap* heap, BaseSpace* space, size_t chunk_size,
     : BasicMemoryChunk(heap, space, chunk_size, area_start, area_end,
                        std::move(reservation)) {
   allocated_bytes_ = 0;
-  GetHeader()->SetFlags(MemoryChunkHeader::NEVER_EVACUATE |
-                        MemoryChunkHeader::READ_ONLY_HEAP);
 }
 
 void ReadOnlyPage::MakeHeaderRelocatable() {
