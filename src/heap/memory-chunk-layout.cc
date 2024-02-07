@@ -8,55 +8,25 @@
 #include "src/heap/marking.h"
 #include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk.h"
+#include "src/heap/read-only-spaces.h"
 #include "src/objects/instruction-stream.h"
 
 namespace v8 {
 namespace internal {
 
-size_t MemoryChunkLayout::CodePageGuardStartOffset() {
-  // We are guarding code pages: the first OS page after the header
-  // will be protected as non-writable.
-  return ::RoundUp(MemoryChunk::kHeaderSize,
-                   MemoryAllocator::GetCommitPageSize());
-}
-
-size_t MemoryChunkLayout::CodePageGuardSize() {
-  return MemoryAllocator::GetCommitPageSize();
-}
-
 intptr_t MemoryChunkLayout::ObjectStartOffsetInCodePage() {
   // The first page also includes padding for code alignment.
-  return ObjectPageOffsetInCodePage() +
+  return RoundUp(ObjectStartOffsetInDataPage(), kCodeAlignment) +
          InstructionStream::kCodeAlignmentMinusCodeHeader;
 }
 
-intptr_t MemoryChunkLayout::ObjectPageOffsetInCodePage() {
-  // We are guarding code pages: the first OS page after the header
-  // will be protected as non-writable.
-  return CodePageGuardStartOffset() + CodePageGuardSize();
-}
-
-intptr_t MemoryChunkLayout::ObjectEndOffsetInCodePage() {
-  // We are guarding code pages: the last OS page will be protected as
-  // non-writable.
-  return MemoryChunk::kPageSize -
-         static_cast<int>(MemoryAllocator::GetCommitPageSize());
-}
-
-size_t MemoryChunkLayout::AllocatableMemoryInCodePage() {
-  size_t memory = ObjectEndOffsetInCodePage() - ObjectStartOffsetInCodePage();
-  return memory;
-}
-
 size_t MemoryChunkLayout::ObjectStartOffsetInDataPage() {
-  return RoundUp(MemoryChunk::kHeaderSize,
-                 ALIGN_TO_ALLOCATION_ALIGNMENT(kDoubleSize));
+  return RoundUp(sizeof(Page), ALIGN_TO_ALLOCATION_ALIGNMENT(kDoubleSize));
 }
 
 intptr_t MemoryChunkLayout::ObjectStartOffsetInReadOnlyPage() {
-  return RoundUp(
-      static_cast<size_t>(MemoryChunkLayout::kBasicMemoryChunkHeaderSize),
-      ALIGN_TO_ALLOCATION_ALIGNMENT(kDoubleSize));
+  return RoundUp(sizeof(ReadOnlyPage),
+                 ALIGN_TO_ALLOCATION_ALIGNMENT(kDoubleSize));
 }
 
 size_t MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(
@@ -68,6 +38,12 @@ size_t MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(
     return ObjectStartOffsetInReadOnlyPage();
   }
   return ObjectStartOffsetInDataPage();
+}
+
+size_t MemoryChunkLayout::AllocatableMemoryInCodePage() {
+  size_t memory = MemoryChunk::kPageSize - ObjectStartOffsetInCodePage();
+  DCHECK_LE(kMaxRegularHeapObjectSize, memory);
+  return memory;
 }
 
 size_t MemoryChunkLayout::AllocatableMemoryInDataPage() {
