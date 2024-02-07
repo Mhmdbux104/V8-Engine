@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e247d14a_3e4ddb53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-07T14:56:38Z",
+      "side": 1,
+      "message": "PTAL. And bare with me... C++ is still not my comfort zone ;) Improvement suggestions welcome.\n\nI also experimented with the implication processor and wondered if we can simply drop enforcing implications at each flag-set. But it might lead to some inconsistencies, since some flags are both set and read during start-up. Also the processor itself could bail out more, but that seems complicated and potentially also unsound.\n\nLastly I also shortly tried to add a reference in the FlagValue class to Flag* to avoid needing a map in the first place, but that might need much more work than probably worth it.",
+      "revId": "9f58c2bbc5b1949df11dfc488b9d9a1d2d56634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af081ea_6251293d",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-07T14:56:38Z",
+      "side": 1,
+      "message": "Using this to avoid an exit-time-destructor clang warning.",
+      "range": {
+        "startLine": 474,
+        "startChar": 6,
+        "endLine": 474,
+        "endChar": 18
+      },
+      "revId": "9f58c2bbc5b1949df11dfc488b9d9a1d2d56634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
