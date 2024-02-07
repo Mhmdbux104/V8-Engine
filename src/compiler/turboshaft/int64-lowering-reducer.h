@@ -145,6 +145,16 @@ class Int64LoweringReducer : public Next {
 
   OpIndex REDUCE(Parameter)(int32_t parameter_index, RegisterRepresentation rep,
                             const char* debug_name = "") {
+    int32_t param_count = static_cast<int32_t>(sig_->parameter_count());
+    // Handle special indices (closure, context).
+    if (parameter_index < 0) {
+      return Next::ReduceParameter(parameter_index, rep, debug_name);
+    }
+    if (parameter_index > param_count) {
+      int param_offset = param_index_map_.size() - 1 - param_count;
+      return Next::ReduceParameter(parameter_index + param_offset, rep,
+                                   debug_name);
+    }
     DCHECK_LE(parameter_index, sig_->parameter_count());
     int32_t new_index = param_index_map_[parameter_index];
     if (rep == RegisterRepresentation::Word64()) {
