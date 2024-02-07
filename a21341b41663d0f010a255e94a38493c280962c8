@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544de21c_97eb07c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-07T15:04:01Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL. As you can see from the non-existence of test cases, I\u0027m not aware of a concrete pattern where this would break but I\u0027m confident that some `ref.as_non_null nullref` plus some `wasm::Intersection` or `wasm::Union` merging could lead to `bottom` for a type and the reachability tracking didn\u0027t mark the block as unreachable as the original types weren\u0027t `bottom`.",
+      "revId": "a21341b41663d0f010a255e94a38493c280962c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
