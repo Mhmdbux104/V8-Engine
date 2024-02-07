@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6191fa_b9f46c62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T17:11:42Z",
+      "side": 1,
+      "message": "Thanks for finding and fixing this!\nJust some nits, otherwise LGTM.",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c852f8f_910e6840",
@@ -83,6 +100,57 @@
       "side": 1,
       "message": "Afaik the issue is that for Smis in JS this conversion is almost everywhere which is why it is allowed implicitly (otherwise it would require to add nodes to the graph for it and all reducers / analyzers would need to \"skip\" these bitcast when trying to detect certain patterns).\nMaybe @dmercadier@chromium.org can provide more insights here.",
       "parentUuid": "3c852f8f_910e6840",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bdea56_06b7eaca",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T17:11:42Z",
+      "side": 1,
+      "message": "The safepoint table entry is already there. We need to mark the spill slot for this node as tagged.",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2467a92a_30a90629",
+        "filename": "test/mjsunit/regress/wasm/regress-323698305.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T17:11:42Z",
+      "side": 1,
+      "message": "nit: 2024",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c1e247_2b6ac73f",
+        "filename": "test/mjsunit/regress/wasm/regress-323698305.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T17:11:42Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t be needed.",
       "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
