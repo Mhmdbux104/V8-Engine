@@ -37,6 +37,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b605af60_8700e2ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T15:07:32Z",
+      "side": 1,
+      "message": "Nice find! Two comments.",
+      "revId": "9f58c2bbc5b1949df11dfc488b9d9a1d2d56634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d461fb0_0573cc70",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T15:07:32Z",
+      "side": 1,
+      "message": "As this map will stay alive as long as the whole process, we could think about storing this in an ordered vector instead, and using binary search for lookups (via the `\u003calgorithm\u003e` helpers).\n\nThinking more about this: Does `std::less\u003cconst char*\u003e` actually compare the strings, or only the pointer values?",
+      "revId": "9f58c2bbc5b1949df11dfc488b9d9a1d2d56634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6af081ea_6251293d",
         "filename": "src/flags/flags.cc",
         "patchSetId": 6
@@ -48,6 +82,30 @@
       "writtenOn": "2024-02-07T14:56:38Z",
       "side": 1,
       "message": "Using this to avoid an exit-time-destructor clang warning.",
+      "range": {
+        "startLine": 474,
+        "startChar": 6,
+        "endLine": 474,
+        "endChar": 18
+      },
+      "revId": "9f58c2bbc5b1949df11dfc488b9d9a1d2d56634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2e183d_2f25bbef",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T15:07:32Z",
+      "side": 1,
+      "message": "I thought `DEFINE_LAZY_LEAKY_OBJECT_GETTER` is the new way to get lazy leaky objects?",
+      "parentUuid": "6af081ea_6251293d",
       "range": {
         "startLine": 474,
         "startChar": 6,
