@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbea0dbc_89c30e48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-07T13:30:13Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL. I\u0027ll also upload a follow-up CL because I\u0027m a bit terrified by the `type \u003d\u003d kWasmBottom` checks. We can end up with types like `ref none` or `ref noextern` that are kind of bottom but aren\u0027t treated like bottom in those checks, so I plan to replace all of them with `Type::is_uninhabited`.",
+      "revId": "b1b02d829b71b88aec3cf6af6e999f1bdfc5a3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e45a5d_5ec0b173",
+        "filename": "src/compiler/turboshaft/wasm-gc-type-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-07T13:30:13Z",
+      "side": 1,
+      "message": "This was imprecise, so no harm done, still we really wanted to check if the non-null type is \"invalid\".",
+      "range": {
+        "startLine": 430,
+        "startChar": 6,
+        "endLine": 430,
+        "endChar": 19
+      },
+      "revId": "b1b02d829b71b88aec3cf6af6e999f1bdfc5a3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
