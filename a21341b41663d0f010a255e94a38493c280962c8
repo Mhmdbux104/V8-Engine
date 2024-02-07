@@ -79,6 +79,30 @@
       },
       "revId": "a21341b41663d0f010a255e94a38493c280962c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f44fbb3_b4b7d1bd",
+        "filename": "src/compiler/turboshaft/wasm-gc-type-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-07T15:36:36Z",
+      "side": 1,
+      "message": "That\u0027s what the comment above is about. It shouldn\u0027t ever happen that\u0027s why we `DCHECK` for it. However, we have seen it in the past, so I kept the `if` to prevent those `DCHECK` failures to become security bugs.\nIf you dislike the approach, we can also convert the `DCHECK` to a `CHECK` which would prevent security issues and instead crash at compile time.",
+      "parentUuid": "08986f06_f3c1442d",
+      "range": {
+        "startLine": 396,
+        "startChar": 10,
+        "endLine": 397,
+        "endChar": 46
+      },
+      "revId": "a21341b41663d0f010a255e94a38493c280962c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
