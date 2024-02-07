@@ -122,6 +122,47 @@
       "parentUuid": "4f78fab9_fc6ce104",
       "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3c258f_3cec6f09",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-07T16:59:48Z",
+      "side": 1,
+      "message": "I would have expected this optimization to be already done by the instruction selector, but indeed it\u0027s not. What I was expecting to happen is:\n\nVisitSelect\n -\u003e VisitWordCompareZero\n   -\u003e VisitCompareZero\n     -\u003e TryVisitWordShift (and here emit the shift with the select continuation)\n     \nExcept that this isn\u0027t happening because VisitCompareZero only tries to fuse binops/shifts with Branch continuation, and here we have a Select continuation. I tried to replace `cont-\u003eIsBranch()` in VisitCompareZero (here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/x64/instruction-selector-x64.cc;l\u003d3966;drc\u003d95f8155029402a21768f3bdb8e88902e508472e4) with `cont-\u003eIsBranch() || cont-\u003eIsSelect()`, which does indeed fuse the shift and the select:\n```\nv4, v3: X64Shr \u0026\u0026 select if not equal v2, #42\n```\n\nbut this fails later in the register allocator on this DCHECK: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/register-allocator.cc;l\u003d1690;drc\u003dfe0a5fade3fffd7eeb77c3a295492d698b719e38.\n\nThis DCHECK fails because both outputs of the fused Shift+Select have a  HasSameAsInputPolicy allocation policy (which is obviously an issue: they can\u0027t share a register).\n\nAnd the reason that your fix is working is that you\u0027re not defining the result of the Shift, which means that the fused Shift+Select has a single output, which can then safely use the SameAsInput policy.\n\n---\n\nActually, this optimization sounds useful, but I think that it could actually be useful any WordBinop, not just shifts. Here is what I suggest: in VisitCompareZero, if `user` is the only user (overall, not just same branch) of `node`, then also allow Select continuation, but pass an additional parameter to VisitBinop/TryVisitWordShift so that the output of the Binop/Shift doesn\u0027t get emitted. Does that sounds reasonable?",
+      "parentUuid": "0a638873_cd27756b",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea6a29b_380c68ac",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4497,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-07T16:59:48Z",
+      "side": 1,
+      "message": "Please also implement this (we\u0027re moving away from Turbofan: the JS backend already uses Turboshaft, the JS x64 instruction selector uses Turboshaft, and the JS Arm64/Arm32/IA32 instruction selector have already been ported and are currently being finched, and the entire Wasm pipeline will also be finched on Turboshaft starting next month).",
+      "range": {
+        "startLine": 4493,
+        "startChar": 0,
+        "endLine": 4497,
+        "endChar": 1
+      },
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
