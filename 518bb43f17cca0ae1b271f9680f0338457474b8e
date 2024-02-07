@@ -50,6 +50,46 @@
       "message": "src/compiler LGTM :)",
       "revId": "518bb43f17cca0ae1b271f9680f0338457474b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7e1dc2_eaa960be",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-07T07:41:19Z",
+      "side": 1,
+      "message": "I guess in principle we would know the map of the field value, wouldn\u0027t we? But I can\u0027t find a case where this `map` field is actually set, and I don\u0027t know what it is good for. @dmercadier@chromium.org, do you know anything about this field?",
+      "range": {
+        "startLine": 1473,
+        "startChar": 20,
+        "endLine": 1473,
+        "endChar": 34
+      },
+      "revId": "518bb43f17cca0ae1b271f9680f0338457474b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c2049c_28734c7d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5625,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-07T07:41:19Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of zero-extension compared to sign-extension?",
+      "revId": "518bb43f17cca0ae1b271f9680f0338457474b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
