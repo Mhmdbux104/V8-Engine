@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e436a49_52b788d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T14:41:29Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "07c73f6420b754561968c3915c8db0fd5221f53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d200f7_2fef02fb",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2361,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T14:41:29Z",
+      "side": 1,
+      "message": "FYI: I sneaked in printing of the two new fields here. This was missing before.",
+      "revId": "07c73f6420b754561968c3915c8db0fd5221f53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
