@@ -226,8 +226,10 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
 
   if (input_reprs.contains(ValueRepresentation::kTagged) ||
       input_reprs.contains(ValueRepresentation::kUint32) ||
+      input_reprs.contains(ValueRepresentation::kTypedArrayLength) ||
       input_reprs.empty()) {
-    TRACE_UNTAGGING("  => Leaving tagged [tagged or uint32 inputs]");
+    TRACE_UNTAGGING(
+        "  => Leaving tagged [tagged, uint32, or typed array length inputs]");
     EnsurePhiInputsTagged(node);
     return default_result;
   }
@@ -353,7 +355,7 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
 
         case ValueRepresentation::kInt32:
         case ValueRepresentation::kTagged:
-        case ValueRepresentation::kIntPtr:
+        case ValueRepresentation::kTypedArrayLength:
           UNREACHABLE();
       }
     case ValueRepresentation::kUint32:
@@ -367,7 +369,7 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
 
         case ValueRepresentation::kUint32:
         case ValueRepresentation::kTagged:
-        case ValueRepresentation::kIntPtr:
+        case ValueRepresentation::kTypedArrayLength:
           UNREACHABLE();
       }
     case ValueRepresentation::kFloat64:
@@ -386,7 +388,7 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
 
         case ValueRepresentation::kFloat64:
         case ValueRepresentation::kTagged:
-        case ValueRepresentation::kIntPtr:
+        case ValueRepresentation::kTypedArrayLength:
           UNREACHABLE();
       }
     case ValueRepresentation::kHoleyFloat64:
@@ -406,12 +408,12 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
 
         case ValueRepresentation::kHoleyFloat64:
         case ValueRepresentation::kTagged:
-        case ValueRepresentation::kIntPtr:
+        case ValueRepresentation::kTypedArrayLength:
           UNREACHABLE();
       }
 
     case ValueRepresentation::kTagged:
-    case ValueRepresentation::kIntPtr:
+    case ValueRepresentation::kTypedArrayLength:
       UNREACHABLE();
   }
   UNREACHABLE();
@@ -626,7 +628,7 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                                block, NewNodePosition::kEnd, deopt_frame);
           }
           break;
-        case ValueRepresentation::kIntPtr:
+        case ValueRepresentation::kTypedArrayLength:
           UNREACHABLE();
       }
       phi->change_input(i, untagged);
@@ -743,7 +745,7 @@ ProcessResult MaglevPhiRepresentationSelector::UpdateNodePhiInput(
       return ProcessResult::kContinue;
 
     case ValueRepresentation::kUint32:
-    case ValueRepresentation::kIntPtr:
+    case ValueRepresentation::kTypedArrayLength:
       UNREACHABLE();
   }
 }
@@ -845,7 +847,7 @@ ProcessResult MaglevPhiRepresentationSelector::UpdateNodePhiInput(
       return ProcessResult::kContinue;
 
     case ValueRepresentation::kUint32:
-    case ValueRepresentation::kIntPtr:
+    case ValueRepresentation::kTypedArrayLength:
       UNREACHABLE();
   }
 }
@@ -923,7 +925,7 @@ ValueNode* MaglevPhiRepresentationSelector::EnsurePhiTagged(
       break;
     case ValueRepresentation::kTagged:
       // Already handled at the begining of this function.
-    case ValueRepresentation::kIntPtr:
+    case ValueRepresentation::kTypedArrayLength:
       UNREACHABLE();
   }
 
