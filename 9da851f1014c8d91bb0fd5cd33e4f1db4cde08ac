@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56544660_aab0389c",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-07T17:44:49Z",
+      "side": 1,
+      "message": "Thank you Darius! I was indeed trying to investigate why that DCHECH fails with `cont-\u003eIsSelect()`... I\u0027ll try to enable it for any WordBinop as you suggested.",
+      "parentUuid": "3d3c258f_3cec6f09",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ea6a29b_380c68ac",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 4
