@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbb292c_222d9d5b",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-07T12:40:36Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a raw Word32. Let\u0027s keep the code as is then :)",
+      "parentUuid": "1f988461_56af5dc8",
+      "range": {
+        "startLine": 1473,
+        "startChar": 20,
+        "endLine": 1473,
+        "endChar": 34
+      },
+      "revId": "518bb43f17cca0ae1b271f9680f0338457474b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89c2049c_28734c7d",
