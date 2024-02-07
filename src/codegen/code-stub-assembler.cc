@@ -11066,7 +11066,7 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
                                 name, if_not_found);
 }
 
-TNode<Object> CodeStubAssembler::GetInterestingProperty(
+/*TNode<Object> CodeStubAssembler::GetInterestingProperty(
     TNode<Context> context, TNode<Object> receiver,
     TVariable<HeapObject>* var_holder, TVariable<Map>* var_holder_map,
     TNode<Name> name, Label* if_not_found) {
@@ -11126,6 +11126,162 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
   return CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
                      (*var_holder).value(), name, receiver,
                      SmiConstant(OnNonExistent::kReturnUndefined));
+}*/
+
+TNode<Object> CodeStubAssembler::GetInterestingProperty(
+    TNode<Context> context, TNode<Object> receiver,
+    TVariable<HeapObject>* var_holder, TVariable<Map>* var_holder_map,
+    TNode<Name> name, Label* if_not_found) {
+  CSA_DCHECK(this, IsInterestingProperty(name));
+
+  TVARIABLE(Object, var_result, UndefinedConstant());
+
+  Label is_prototype(this), not_prototype(this), interesting_properties(this),
+      // try_reset(this),
+      slow_path(this, &var_result);
+
+  // Check whether is_prototype_map, if it is, we could just check validity
+  // cell for itself, otherwise we chehck it for its immediate prototype,
+  // because there is some grammer will allow JSPrimitiveWrapper to call
+  // toString, but if we check its immediate prototype (Object.prototype) it's
+  // cell is validity, but we don't want to take toString as an interesting
+  // property yet. so it's interesting bit is also valid, so we will go fats
+  // path, it will introduce errors.
+  TNode<HeapObject> holder = (*var_holder).value();
+  TNode<Map> holder_map = (*var_holder_map).value();
+  TNode<Uint32T> bitfield3 = LoadMapBitField3(holder_map);
+  Branch(IsSetWord32(bitfield3, Map::Bits3::IsPrototypeMapBit::kMask),
+         &is_prototype, &not_prototype);
+
+  BIND(&is_prototype);
+  {
+    CheckInterestingPropertyValidityCell(holder, &slow_path);
+    Goto(if_not_found);
+  }
+
+  BIND(&not_prototype);
+  {
+    TNode<HeapObject> receiver_proto = LoadMapPrototype(holder_map);
+    CheckInterestingPropertyValidityCell(receiver_proto, &slow_path);
+
+    TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
+    Branch(IsSetWord32<Map::Bits3::MayHaveInterestingPropertiesBit>(
+               holder_bit_field3),
+           &interesting_properties, if_not_found);
+  }
+
+  BIND(&interesting_properties);
+  {
+    /*return CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
+                     (*var_holder).value(), name, receiver,
+                     SmiConstant(OnNonExistent::kReturnUndefined));*/
+    TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
+    // Check flags for dictionary objects.
+    // If we go slow path through here, which means there must be an
+    // interesting property on prototype chian, we may not reset the
+    // validity cell?
+    GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
+           &slow_path);
+    // JSProxy has dictionary properties but has to be handled in runtime.
+    GotoIf(InstanceTypeEqual(LoadMapInstanceType(holder_map), JS_PROXY_TYPE),
+           &slow_path);
+    TNode<Object> properties =
+        LoadObjectField(holder, JSObject::kPropertiesOrHashOffset);
+    CSA_DCHECK(this, TaggedIsNotSmi(properties));
+    // TODO(pthier): Support swiss dictionaries.
+    if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      CSA_DCHECK(this, IsNameDictionary(CAST(properties)));
+      TNode<Smi> flags =
+          GetNameDictionaryFlags<NameDictionary>(CAST(properties));
+      GotoIf(IsSetSmi(flags,
+                      NameDictionary::MayHaveInterestingPropertiesBit::kMask),
+             &slow_path);
+    }
+    Goto(if_not_found);
+  }
+
+  /*BIND(&try_reset);
+  {
+    //Goto(if_not_found);
+    // Call C function to reset here.
+    const TNode<ExternalReference> function = ExternalConstant(
+        ExternalReference::try_reset_interesting_cell_function());
+    TNode<ExternalReference> isolate_ptr =
+        ExternalConstant(ExternalReference::isolate_address(isolate()));
+    CallCFunction(function, MachineType::UintPtr(),
+                  std::make_pair(MachineType::Pointer(), isolate_ptr),
+                  std::make_pair(MachineType::AnyTagged(), receiver));
+    Goto(&return_label);
+  }*/
+
+  BIND(&slow_path);
+  {
+    /*return CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
+                     (*var_holder).value(), name, receiver,
+                     SmiConstant(OnNonExistent::kReturnUndefined));*/
+    TNode<Object> res =
+        CallBuiltin(Builtin::kGetPropertyWithReceiver, context, holder, name,
+                    receiver, SmiConstant(OnNonExistent::kReturnUndefined));
+    // Split next snippet into another block, but it seems it violate some CSA
+    // grammer.
+    const TNode<ExternalReference> function = ExternalConstant(
+        ExternalReference::try_reset_interesting_cell_function());
+    // Print("receiver is:\n", receiver);
+    TNode<ExternalReference> isolate_ptr =
+        ExternalConstant(ExternalReference::isolate_address(isolate()));
+    CallCFunction(function, MachineType::UintPtr(),
+                  std::make_pair(MachineType::Pointer(), isolate_ptr),
+                  std::make_pair(MachineType::AnyTagged(), receiver));
+    return res;
+  }
+  /*return CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
+                     (*var_holder).value(), name, receiver,
+                     SmiConstant(OnNonExistent::kReturnUndefined));*/
+}
+
+void CodeStubAssembler::CheckInterestingPropertyValidityCell(
+    TNode<HeapObject> object, Label* if_invalid) {
+  Label done(this), cell(this);
+  TNode<Map> object_map = LoadMap(object);
+  TNode<Object> maybe_validity_cell =
+      LoadObjectField<Object>(object_map, Map::kPrototypeValidityCellOffset);
+  // If we meet SMI case, we thought it's invalid.
+  Branch(TaggedIsSmi(maybe_validity_cell), if_invalid, &cell);
+
+  BIND(&cell);
+  {
+    TNode<Smi> cell_smi =
+        LoadObjectField<Smi>(CAST(maybe_validity_cell), Cell::kValueOffset);
+    CSA_DCHECK(this, TaggedIsSmi(cell_smi));
+    TNode<Int32T> cell_value = SmiToInt32(cell_smi);
+    TNode<Int32T> cell_value_bit = Word32And(
+        cell_value,
+        Int32Constant(Map::InterestingPropertyMayInvalidBit::encode(true)));
+
+    Branch(
+        Word32NotEqual(
+            cell_value_bit,
+            Int32Constant(Map::InterestingPropertyMayInvalidBit::encode(true))),
+        &done, if_invalid);
+    // TNode<Uint32T> object_bit_field3 = LoadMapBitField3(object_map);
+    // GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(object_bit_field3),
+    //        if_invalid);
+    //  JSProxy has dictionary properties but has to be handled in runtime.
+    // GotoIf(InstanceTypeEqual(LoadMapInstanceType(object_map), JS_PROXY_TYPE),
+    //        if_invalid);
+    //  For dict object, we should keep the semantic of the bit in dictionary
+    //  properties. If there is a diction object on the prototype chain, we have
+    //  to set the bit in validity cell as invalid. Then in the first time we
+    //  try to GetInteresting property, we will find this dict object, and check
+    //  whether there is a interesting propety on it, if not we set the bit in
+    //  validity cell as valid agin. If we adding the interesting property on
+    //  dict later, we should properly propogate the invalid to its successor.
+    //  It may pollute some successor, but it could be fixed in next
+    //  GetInterestingProperty, just like current pullution on prototype chain
+    //  validity cell.
+  }
+
+  BIND(&done);
 }
 
 void CodeStubAssembler::TryLookupElement(

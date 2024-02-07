@@ -2343,7 +2343,8 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
         handle(map->GetPrototypeChainRootMap(isolate)->prototype(), isolate);
   }
   if (!IsJSObjectThatCanBeTrackedAsPrototype(*maybe_prototype)) {
-    return handle(Smi::FromInt(Map::kPrototypeChainValid), isolate);
+    return handle(Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false)),
+                  isolate);
   }
   Handle<JSObject> prototype = Handle<JSObject>::cast(maybe_prototype);
   // Ensure the prototype is registered with its own prototypes so its cell
@@ -2356,13 +2357,26 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
   // Return existing cell if it's still valid.
   if (IsCell(maybe_cell)) {
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    if (cell->value() == Smi::FromInt(Map::kPrototypeChainValid)) {
+    if (!Map::PrototypeChainInvalidBit::decode(
+            Smi::cast(cell->value()).value())) {
       return handle(cell, isolate);
     }
   }
   // Otherwise create a new cell.
-  Handle<Cell> cell =
-      isolate->factory()->NewCell(Smi::FromInt(Map::kPrototypeChainValid));
+  Handle<Cell> cell = isolate->factory()->NewCell(
+      Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false)));
+  bool interesting_invalid_bit = true;
+
+  if (IsCell(maybe_cell)) {
+    Tagged<Cell> cell = Cell::cast(maybe_cell);
+    interesting_invalid_bit = Map::InterestingPropertyMayInvalidBit::decode(
+        Smi::cast(cell->value()).value());
+  }
+
+  Tagged<Smi> new_invalid_value = Smi::FromInt(
+      Map::PrototypeChainInvalidBit::encode(false) |
+      Map::InterestingPropertyMayInvalidBit::encode(interesting_invalid_bit));
+  cell->set_value(new_invalid_value);
   prototype->map()->set_prototype_validity_cell(*cell, kRelaxedStore);
   return cell;
 }
@@ -2373,7 +2387,7 @@ bool Map::IsPrototypeChainInvalidated(Tagged<Map> map) {
   Tagged<Object> maybe_cell = map->prototype_validity_cell(kRelaxedLoad);
   if (IsCell(maybe_cell)) {
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    return cell->value() != Smi::FromInt(Map::kPrototypeChainValid);
+    return Map::PrototypeChainInvalidBit::decode(Smi::ToInt(cell->value()));
   }
   return true;
 }
