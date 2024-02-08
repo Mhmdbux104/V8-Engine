@@ -32,13 +32,18 @@ Handle<DeoptimizationData> DeoptimizationData::New(LocalIsolate* isolate,
 }
 
 Handle<DeoptimizationData> DeoptimizationData::Empty(Isolate* isolate) {
-  // TODO(saelo): once we have a trusted read-only space, we should return a
-  // global constant here and below (i.e. a empty_trusted_fixed_array()).
-  return New(isolate, 0);
+  return handle(
+      DeoptimizationData::cast(isolate->heap()->empty_trusted_fixed_array()),
+      isolate);
 }
 
 Handle<DeoptimizationData> DeoptimizationData::Empty(LocalIsolate* isolate) {
-  return New(isolate, 0);
+  // return
+  // handle(DeoptimizationData::cast(isolate->heap()->empty_trusted_fixed_array()),
+  // isolate);
+  return handle(DeoptimizationData::cast(
+                    isolate->heap()->AsHeap()->empty_trusted_fixed_array()),
+                isolate);
 }
 
 Tagged<SharedFunctionInfo> DeoptimizationData::GetInlinedFunction(int index) {
