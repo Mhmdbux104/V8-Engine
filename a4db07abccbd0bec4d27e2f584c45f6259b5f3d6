@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55bea03d_11a643c7",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-08T16:24:51Z",
+      "side": 1,
+      "message": "I tried several ways today to provide some verification, but I couldn\u0027t make it work.\n\nI ran into the following Smi issue:\nThere is code that first checks for a Smi, and if value is not a Smi, then it loads the map of the value. Therefore the load never happens from a Smi. However, the graph verifier does no know that. In the graph there is still the load from the Smi, which fails validation. You may say that the Smi could be a Tagged, but there seem to be cases where a Smi is a word and it makes sense, e.g. when you want to do arithmetic with it.\n\nThere were other issues where the typing in the graph is wrong. WasmNull is typed as a pointer although it is a Tagged (I guess). CallOp expects the callee to be Tagged, even though for wasm it typically isn\u0027t. The CEntry stub is loaded as a pointer, even though the CallDescriptor says it\u0027s a Tagged (I\u0027m not sure if the CallDescriptor is wrong or the type of the CEntry stub). Sometimes types came from TurboFan, and I was not able to figure out where they are coming from.\n\nAll in all, a verification may or may not be possible, but I couldn\u0027t make it work in one day.\n\nThings I tried:\n1) Don\u0027t allow the base of a LoadOp to be a Word64 if it is marked as a taggedBase;\n2) Don\u0027t allow the implicit conversion from Word64 to Tagged if the input is a LoadOp.",
+      "parentUuid": "f0400751_d1d54dc9",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29bdea56_06b7eaca",
