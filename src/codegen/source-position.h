@@ -180,6 +180,8 @@ struct WasmInliningPosition {
   int inlinee_func_index;
   // Source location of the caller.
   SourcePosition caller_pos;
+  // Whether the call was a tail call.
+  bool was_tail_call;
 };
 
 struct SourcePositionInfo {
