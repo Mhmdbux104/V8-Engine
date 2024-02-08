@@ -88,6 +88,24 @@
       "parentUuid": "e51974ee_e8f6630e",
       "revId": "2159da0c4eabb171cf5fdc436188cb585970480e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e221c3f_cb65ef52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-02-08T19:02:19Z",
+      "side": 1,
+      "message": "Thanks Michael and Peter,\n\nSince Node.js also uses std::Optional we are going to upgrade our compilers instead to include that patch and avoid any undefined behaviour down the road, thanks again for your help.",
+      "parentUuid": "0e5ca2cf_5bef66e7",
+      "revId": "2159da0c4eabb171cf5fdc436188cb585970480e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
