@@ -39,7 +39,6 @@ class Graph final : public ZoneObject {
         parameters_(zone),
         register_inputs_(),
         constants_(zone),
-        inlined_functions_(zone),
         is_osr_(is_osr) {}
 
   BasicBlock* operator[](int i) { return blocks_[i]; }
@@ -103,10 +102,6 @@ class Graph final : public ZoneObject {
   compiler::ZoneRefMap<compiler::ObjectRef, Constant*>& constants() {
     return constants_;
   }
-  ZoneVector<OptimizedCompilationInfo::InlinedFunctionHolder>&
-  inlined_functions() {
-    return inlined_functions_;
-  }
   bool has_recursive_calls() const { return has_recursive_calls_; }
   void set_has_recursive_calls(bool value) { has_recursive_calls_ = value; }
 
@@ -137,8 +132,6 @@ class Graph final : public ZoneObject {
   ZoneVector<InitialValue*> parameters_;
   RegList register_inputs_;
   compiler::ZoneRefMap<compiler::ObjectRef, Constant*> constants_;
-  ZoneVector<OptimizedCompilationInfo::InlinedFunctionHolder>
-      inlined_functions_;
   bool has_recursive_calls_ = false;
   int total_inlined_bytecode_size_ = 0;
   bool is_osr_ = false;
