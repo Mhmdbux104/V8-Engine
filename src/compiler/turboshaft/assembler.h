@@ -2051,6 +2051,29 @@ class TurboshaftAssemblerOpInterface
                 rep.SizeInBytesLog2());
   }
 
+<<<<<<< HEAD   (15126d Version 12.2.281.15)
+=======
+  OpIndex LoadProtectedPointerField(OpIndex base, int32_t offset) {
+#if V8_ENABLE_SANDBOX
+    static_assert(COMPRESS_POINTERS_BOOL);
+    OpIndex tagged = Load(base, LoadOp::Kind::TaggedBase(),
+                          MemoryRepresentation::Uint32(), offset);
+    OpIndex trusted_cage_base =
+        Load(LoadRootRegister(), LoadOp::Kind::RawAligned().Immutable(),
+             MemoryRepresentation::PointerSized(),
+             IsolateData::trusted_cage_base_offset());
+    // The bit cast is needed to change the type of the node to Tagged. This is
+    // necessary so that if this value gets spilled on the stack, then the GC
+    // will process it.
+    return BitcastWordPtrToTagged(
+        WordPtrBitwiseOr(ChangeUint32ToUintPtr(tagged), trusted_cage_base));
+#else
+    return Load(base, LoadOp::Kind::TaggedBase(),
+                MemoryRepresentation::TaggedPointer(), offset);
+#endif  // V8_ENABLE_SANDBOX
+  }
+
+>>>>>>> CHANGE (d53e4f [wasm] Change type of node of the TrustedInstanceData)
   void Store(
       OpIndex base, OptionalOpIndex index, OpIndex value, StoreOp::Kind kind,
       MemoryRepresentation stored_rep, WriteBarrierKind write_barrier,
