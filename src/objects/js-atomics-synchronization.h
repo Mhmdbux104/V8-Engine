@@ -24,6 +24,8 @@ namespace detail {
 class WaiterQueueNode;
 }  // namespace detail
 
+using detail::WaiterQueueNode;
+
 // Base class for JSAtomicsMutex and JSAtomicsCondition
 class JSSynchronizationPrimitive
     : public TorqueGeneratedJSSynchronizationPrimitive<
@@ -34,28 +36,46 @@ class JSSynchronizationPrimitive
   class BodyDescriptor;
 
   TQ_OBJECT_CONSTRUCTORS(JSSynchronizationPrimitive)
+  inline void SetNullWaiterQueueHead();
 
  protected:
-#ifdef V8_COMPRESS_POINTERS
+#if V8_COMPRESS_POINTERS
   using StateT = uint32_t;
   static_assert(sizeof(StateT) == sizeof(ExternalPointerHandle));
 #else
   using StateT = uintptr_t;
 #endif  // V8_COMPRESS_POINTERS
+  static constexpr int kHasWaitersBit = 1 << 0;
 
   inline std::atomic<StateT>* AtomicStatePtr();
+  inline WaiterQueueNode* GetWaiterQueueHead(Isolate* requester);
+  // Store the waiter queue head in the synchronization primitive. If the head
+  // is not null, the returned state has the kHasWaitersBit set.
+  // In case of pointer compression, the waiter queue head is encoded as an
+  // `ExternalPointerHandle`.
+  inline StateT SetWaiterQueueHead(Isolate* requester,
+                                   WaiterQueueNode* waiter_head,
+                                   StateT new_state);
 
   using TorqueGeneratedJSSynchronizationPrimitive<
       JSSynchronizationPrimitive, AlwaysSharedSpaceJSObject>::state;
   using TorqueGeneratedJSSynchronizationPrimitive<
       JSSynchronizationPrimitive, AlwaysSharedSpaceJSObject>::set_state;
+
+ private:
+#if V8_COMPRESS_POINTERS
+  // When pointer compression is enabled, the pointer to the extension is
+  // stored in the external pointer table and the object itself only contains a
+  // 32-bit external pointer handles.
+  inline ExternalPointerHandle* waiter_queue_head_handle_location() const;
+#else
+  inline WaiterQueueNode** waiter_queue_head_location() const;
+#endif
 };
 
 // A non-recursive mutex that is exposed to JS.
 //
 // It has the following properties:
-//   - Slim: 8-12 bytes. Lock state is 4 bytes when V8_COMPRESS_POINTERS, and
-//     sizeof(void*) otherwise. Owner thread is an additional 4 bytes.
 //   - Fast when uncontended: a single weak CAS.
 //   - Possibly unfair under contention.
 //   - Moving GC safe. It uses an index into the shared Isolate's external
@@ -130,42 +150,39 @@ class JSAtomicsMutex
 
  private:
   friend class Factory;
-  friend class detail::WaiterQueueNode;
+  friend class WaiterQueueNode;
 
-  // There are 2 lock bits: whether the lock itself is locked, and whether the
-  // associated waiter queue is locked.
-  static constexpr int kIsLockedBit = 1 << 0;
+  // There are 3 lock bits: wheter the lock there are waiter threads in the
+  // queue (inherited from JSSynchronizationPrimitive), whether the waiter queue
+  // is locked, and whether the lock itself is locked.
+
   static constexpr int kIsWaiterQueueLockedBit = 1 << 1;
-  static constexpr int kLockBitsSize = 2;
+  static constexpr int kIsLockedBit = 1 << 2;
 
-  static constexpr StateT kUnlocked = 0;
-  static constexpr StateT kLockedUncontended = 1;
-
-  static constexpr StateT kQueueMask = ~kLockedUncontended;
-  static constexpr StateT kLockBitsMask = (1 << kLockBitsSize) - 1;
-  static constexpr StateT kWaiterQueueHeadMask = ~kLockBitsMask;
+  static constexpr StateT kUnlockedUncontended = 0;
+  static constexpr StateT kLockedUncontended = kIsLockedBit;
 
   inline void SetCurrentThreadAsOwner();
   inline void ClearOwnerThread();
 
   inline std::atomic<int32_t>* AtomicOwnerThreadIdPtr();
 
+  V8_EXPORT_PRIVATE bool LockSlowPath(Isolate* requester,
+                                      std::atomic<StateT>* state,
+                                      base::Optional<base::TimeDelta> timeout);
+  V8_EXPORT_PRIVATE void UnlockSlowPath(Isolate* requester,
+                                        std::atomic<StateT>* state);
+
+  // Returns true if the JS mutex was taken and false otherwise.
+  bool LockJSMutexOrDequeueTimedOutWaiter(Isolate* requester,
+                                          std::atomic<StateT>* state,
+                                          WaiterQueueNode* timed_out_waiter);
+
   static bool TryLockExplicit(std::atomic<StateT>* state, StateT& expected);
   static bool TryLockWaiterQueueExplicit(std::atomic<StateT>* state,
                                          StateT& expected);
   static void UnlockWaiterQueueWithNewState(std::atomic<StateT>* state,
                                             StateT new_state);
-
-  V8_EXPORT_PRIVATE static bool LockSlowPath(
-      Isolate* requester, Handle<JSAtomicsMutex> mutex,
-      std::atomic<StateT>* state, base::Optional<base::TimeDelta> timeout);
-  V8_EXPORT_PRIVATE void UnlockSlowPath(Isolate* requester,
-                                        std::atomic<StateT>* state);
-
-  // Returns true if the JS mutex was taken and false otherwise.
-  static bool LockJSMutexOrDequeueTimedOutWaiter(
-      Isolate* requester, std::atomic<StateT>* state,
-      detail::WaiterQueueNode* timed_out_waiter);
 
   using TorqueGeneratedJSAtomicsMutex<
       JSAtomicsMutex, JSSynchronizationPrimitive>::owner_thread_id;
@@ -176,8 +193,6 @@ class JSAtomicsMutex
 // A condition variable that is exposed to JS.
 //
 // It has the following properties:
-//   - Slim: 4-8 bytes. Lock state is 4 bytes when V8_COMPRESS_POINTERS, and
-//     sizeof(void*) otherwise.
 //   - Moving GC safe. It uses an index into the shared Isolate's external
 //     pointer table to store a queue of sleeping threads.
 //   - Parks the main thread LocalHeap when waiting. Unparks the main thread
@@ -208,24 +223,21 @@ class JSAtomicsCondition
 
  private:
   friend class Factory;
-  friend class detail::WaiterQueueNode;
+  friend class WaiterQueueNode;
 
-  // There is 1 lock bit: whether the waiter queue is locked.
-  static constexpr int kIsWaiterQueueLockedBit = 1 << 0;
-  static constexpr int kLockBitsSize = 1;
+  // There are 2 lock bit: wheter there are waiter in the queue (inherited from
+  // JSSynchronizationPrimitive), and whether the waiter queue is locked.
+  static constexpr int kIsWaiterQueueLockedBit = 1 << 1;
 
   static constexpr StateT kEmptyState = 0;
-  static constexpr StateT kLockBitsMask = (1 << kLockBitsSize) - 1;
-  static constexpr StateT kWaiterQueueHeadMask = ~kLockBitsMask;
 
   static bool TryLockWaiterQueueExplicit(std::atomic<StateT>* state,
                                          StateT& expected);
 
-  using DequeueAction =
-      std::function<detail::WaiterQueueNode*(detail::WaiterQueueNode**)>;
-  static detail::WaiterQueueNode* DequeueExplicit(
-      Isolate* requester, std::atomic<StateT>* state,
-      const DequeueAction& dequeue_action);
+  using DequeueAction = std::function<WaiterQueueNode*(WaiterQueueNode**)>;
+  WaiterQueueNode* DequeueExplicit(Isolate* requester,
+                                   std::atomic<StateT>* state,
+                                   const DequeueAction& dequeue_action);
 };
 
 }  // namespace internal
