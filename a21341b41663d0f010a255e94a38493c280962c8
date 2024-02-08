@@ -103,6 +103,30 @@
       },
       "revId": "a21341b41663d0f010a255e94a38493c280962c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1900ee3_0dd4ef3d",
+        "filename": "src/compiler/turboshaft/wasm-gc-type-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:21:42Z",
+      "side": 1,
+      "message": "OK, fine. It is a wart of sorts, but I can see that for now it might be better than any of the alternatives.",
+      "parentUuid": "4f44fbb3_b4b7d1bd",
+      "range": {
+        "startLine": 396,
+        "startChar": 10,
+        "endLine": 397,
+        "endChar": 46
+      },
+      "revId": "a21341b41663d0f010a255e94a38493c280962c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
