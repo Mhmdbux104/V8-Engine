@@ -16,6 +16,276 @@
       "message": "Jakob, PTAL.",
       "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cc89d4_77be4de3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "LGTM with superficial comments. Nice work!\n(As always, happy to take another look if you end up making significant changes.)",
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37b17e6_d4441bb1",
+        "filename": "src/codegen/source-position.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "`SourcePosition` is effectively a `uint64_t`, so you get better packing by putting this `bool` next to the `int` above (or putting the `SourcePosition` first).",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 6
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7a0262_4a8ae83e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "nit: move this to line 105 to minimize public/private section switching.",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "945102e1_4ac02fd2",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6699,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "The decision-making over the next ~20 lines is getting pretty complicated; I can\u0027t confidently confirm that it is correct, or that I could debug it if I had to. Here\u0027s an attempt to group related things together; it\u0027s still not exactly simple code but perhaps a little more readable? WDYT? (And do you agree that it models the same logic?)\n\n```\nBlockPhis fresh_return_phis(decoder-\u003ezone_);\n\nMode inlinee_mode;\nTSBlock* callee_catch_block \u003d nullptr;\nTSBlock* callee_return_block;\nBlockPhis* inlinee_return_phis;\n\nif (is_tail_call) {\n  if (mode_ \u003d\u003d kInlinedTailCall || mode_ \u003d\u003d kRegular) {\n    inlinee_mode \u003d kInlinedTailCall;\n    callee_return_block \u003d nullptr;\n    inlinee_return_phis \u003d nullptr;\n  } else {\n    // A tail call inlined inside a regular call inherits its settings,\n    // as any `return` statement returns to the nearest non-tail caller.\n    inlinee_mode \u003d mode_;\n    callee_return_block \u003d return_block_;\n    inlinee_return_phis \u003d return_phis_;\n    if (mode_ \u003d\u003d kInlinedWithCatch) {\n      callee_catch_block \u003d return_catch_block_;\n    }\n  }\n} else {\n  // Regular call (i.e. not a tail call).\n  if (mode_ \u003d\u003d kInlinedWithCatch || decoder-\u003ecurrent_catch() !\u003d -1) {\n    inlinee_mode \u003d kInlinedWithCatch;\n    // TODO(14108): If this is a nested inlining, can we forward the\n    // caller\u0027s catch block instead?\n    callee_catch_block \u003d __ NewBlock();\n  } else {\n    inlinee_mode \u003d kInlinedUnhandled;\n  }\n  callee_return_block \u003d __ NewBlock();\n  inlinee_return_phis \u003d \u0026fresh_return_phis;\n}\n```",
+      "range": {
+        "startLine": 6699,
+        "startChar": 21,
+        "endLine": 6699,
+        "endChar": 22
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0acc3006_dd2676d6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6705,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "Just to double-check: if we first inline a tail-call, and then nested in it  and inside a try-catch we inline a regular call, we\u0027ll come in here with `mode_ \u003d\u003d kInlinedTailCall` and a valid `current_catch()`, and we\u0027ll perform the nested inlining with `kInlinedWithCatch`, which is correct because the nested callee doesn\u0027t care that its direct caller was tail-called. Right?",
+      "range": {
+        "startLine": 6705,
+        "startChar": 14,
+        "endLine": 6705,
+        "endChar": 31
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf131b6_3ed21a9c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6706,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "nit: `tail`",
+      "range": {
+        "startLine": 6706,
+        "startChar": 20,
+        "endLine": 6706,
+        "endChar": 25
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81449117_082e0db9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6709,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "I\u0027ve found even the old version of this comment confusing (did it ask about replacing the `nullptr` or the `__ NewBlock()` with the caller\u0027s catch block, or both?), and now I find it even less clear which of the subsequent cases it\u0027s talking about. Can you clarify?",
+      "range": {
+        "startLine": 6708,
+        "startChar": 4,
+        "endLine": 6709,
+        "endChar": 41
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f201b18c_81509501",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6721,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "Well, yes, that\u0027s what `return` statements generally do. I think the crucial point is that a `return` statement inside the tail-called callee \"skips a level\" and returns to the tail-calling caller\u0027s caller?",
+      "range": {
+        "startLine": 6720,
+        "startChar": 33,
+        "endLine": 6721,
+        "endChar": 14
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a70d16_35bc1baa",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "You could drop this line, because the combination of 886 and 888 provides the same coverage.",
+      "range": {
+        "startLine": 882,
+        "startChar": 4,
+        "endLine": 882,
+        "endChar": 50
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006538fb_5d41e966",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "nit: this comment doesn\u0027t provide any information that the function\u0027s name wouldn\u0027t also provide.",
+      "range": {
+        "startLine": 883,
+        "startChar": 4,
+        "endLine": 883,
+        "endChar": 33
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe8a3a3_cea3bf0b",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "This and line 903 look like debugging leftovers.",
+      "range": {
+        "startLine": 898,
+        "startChar": 4,
+        "endLine": 898,
+        "endChar": 23
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6446a67a_91e93563",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-08T16:20:48Z",
+      "side": 1,
+      "message": "Same comments as above, here and 984 and 989.",
+      "range": {
+        "startLine": 966,
+        "startChar": 4,
+        "endLine": 967,
+        "endChar": 33
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
