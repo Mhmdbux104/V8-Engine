@@ -803,6 +803,15 @@ using underlying_operation_t = typename underlying_operation<T>::type;
 // The `alignas(OpIndex)` is necessary because it is followed by an array of
 // `OpIndex` inputs.
 struct alignas(OpIndex) Operation {
+  struct IdentityMapper {
+    OpIndex Map(OpIndex index) { return index; }
+    OptionalOpIndex Map(OptionalOpIndex index) { return index; }
+    template <size_t N>
+    base::SmallVector<OpIndex, N> Map(base::Vector<const OpIndex> indices) {
+      return base::SmallVector<OpIndex, N>{indices};
+    }
+  };
+
   const Opcode opcode;
 
   // The number of uses of this operation in the current graph.
@@ -1134,6 +1143,22 @@ struct FixedArityOperationT : OperationT<Derived> {
     Derived& result =
         OperationT<Derived>::New(graph, InputCount, std::move(args)...);
     return result;
+  }
+
+  template <typename Fn, typename Mapper, size_t... InputI, size_t... OptionI>
+  V8_INLINE auto ExplodeImpl(Fn fn, Mapper& mapper,
+                             std::index_sequence<InputI...>,
+                             std::index_sequence<OptionI...>) const {
+    auto options = this->derived_this().options();
+    return fn(mapper.Map(this->input(InputI))...,
+              std::get<OptionI>(options)...);
+  }
+
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    return ExplodeImpl(
+        fn, mapper, std::make_index_sequence<input_count>(),
+        std::make_index_sequence<
+            std::tuple_size_v<decltype(this->derived_this().options())>>());
   }
 };
 
@@ -2137,6 +2162,11 @@ struct PhiOp : OperationT<PhiOp> {
   explicit PhiOp(base::Vector<const OpIndex> inputs, RegisterRepresentation rep)
       : Base(inputs), rep(rep) {}
 
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    auto mapped_inputs = mapper.template Map<64>(inputs());
+    return fn(base::VectorOf(mapped_inputs), rep);
+  }
+
   void Validate(const Graph& graph) const { DCHECK_GT(input_count, 0); }
   auto options() const { return std::tuple{rep}; }
 };
@@ -2593,6 +2623,11 @@ struct LoadOp : OperationT<LoadOp> {
     }
   }
 
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    return fn(mapper.Map(base()), mapper.Map(index()), kind, loaded_rep,
+              result_rep, offset, element_size_log2);
+  }
+
   void Validate(const Graph& graph) const {
     DCHECK(loaded_rep.ToRegisterRepresentation() == result_rep ||
            (loaded_rep.IsTagged() &&
@@ -2690,6 +2725,12 @@ struct AtomicRMWOp : OperationT<AtomicRMWOp> {
     if (expected.valid()) {
       input(3) = expected.value();
     }
+  }
+
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    return fn(mapper.Map(base()), mapper.Map(index()), mapper.Map(value()),
+              mapper.Map(expected()), bin_op, result_rep, input_rep,
+              memory_access_kind);
   }
 
   static AtomicRMWOp& New(Graph* graph, OpIndex base, OpIndex index,
@@ -2831,6 +2872,12 @@ struct AtomicWord32PairOp : OperationT<AtomicWord32PairOp> {
         input(4 + has_index) = expected_high.value();
       }
     }
+  }
+
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    return fn(mapper.Map(base()), mapper.Map(index()), mapper.Map(value_low()),
+              mapper.Map(value_high()), mapper.Map(expected_low()),
+              mapper.Map(expected_high()), kind, offset);
   }
 
   static constexpr size_t InputCount(Kind kind, bool has_index) {
@@ -2984,6 +3031,12 @@ struct StoreOp : OperationT<StoreOp> {
     if (index.valid()) {
       input(2) = index.value();
     }
+  }
+
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    return fn(mapper.Map(base()), mapper.Map(index()), mapper.Map(value()),
+              kind, stored_rep, write_barrier, offset, element_size_log2,
+              maybe_initializing_or_transitioning, indirect_pointer_tag());
   }
 
   void Validate(const Graph& graph) const {
@@ -3253,6 +3306,11 @@ struct FrameStateOp : OperationT<FrameStateOp> {
                const FrameStateData* data)
       : Base(inputs), inlined(inlined), data(data) {}
 
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    auto mapped_inputs = mapper.template Map<32>(inputs());
+    return fn(base::VectorOf(mapped_inputs), inlined, data);
+  }
+
   V8_EXPORT_PRIVATE void Validate(const Graph& graph) const;
   V8_EXPORT_PRIVATE void PrintOptions(std::ostream& os) const;
   auto options() const { return std::tuple{inlined, data}; }
@@ -3347,6 +3405,11 @@ struct TrapIfOp : OperationT<TrapIfOp> {
     if (frame_state.valid()) {
       input(1) = frame_state;
     }
+  }
+
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    return fn(mapper.Map(condition()), mapper.Map(frame_state()), negated,
+              trap_id);
   }
 
   static TrapIfOp& New(Graph* graph, OpIndex condition, OpIndex frame_state,
@@ -3528,6 +3591,15 @@ struct CallOp : OperationT<CallOp> {
     inputs.SubVector(1 + frame_state.valid(), inputs.size())
         .OverwriteWith(arguments);
   }
+
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    OpIndex mapped_callee = mapper.Map(callee());
+    OpIndex mapped_frame_state = mapper.Map(frame_state());
+    auto mapped_arguments = mapper.template Map<16>(arguments());
+    return fn(mapped_callee, mapped_frame_state,
+              base::VectorOf(mapped_arguments), descriptor, Effects());
+  }
+
   void Validate(const Graph& graph) const {
     if (frame_state().valid()) {
       DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
@@ -3689,6 +3761,13 @@ struct TailCallOp : OperationT<TailCallOp> {
     inputs[0] = callee;
     inputs.SubVector(1, inputs.size()).OverwriteWith(arguments);
   }
+
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    OpIndex mapped_callee = mapper.Map(callee());
+    auto mapped_arguments = mapper.template Map<16>(arguments());
+    return fn(mapped_callee, base::VectorOf(mapped_arguments), descriptor);
+  }
+
   void Validate(const Graph& graph) const {}
   static TailCallOp& New(Graph* graph, OpIndex callee,
                          base::Vector<const OpIndex> arguments,
@@ -3741,6 +3820,12 @@ struct ReturnOp : OperationT<ReturnOp> {
     inputs.SubVector(1, inputs.size()).OverwriteWith(return_values);
   }
 
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    OpIndex mapped_pop_count = mapper.Map(pop_count());
+    auto mapped_return_values = mapper.template Map<4>(return_values());
+    return fn(mapped_pop_count, base::VectorOf(mapped_return_values));
+  }
+
   void Validate(const Graph& graph) const {
   }
   static ReturnOp& New(Graph* graph, OpIndex pop_count,
@@ -3765,7 +3850,7 @@ struct GotoOp : FixedArityOperationT<0, GotoOp> {
   explicit GotoOp(Block* destination, bool is_backedge)
       : Base(), is_backedge(is_backedge), destination(destination) {}
   void Validate(const Graph& graph) const {}
-  auto options() const { return std::tuple{destination}; }
+  auto options() const { return std::tuple{destination, is_backedge}; }
 };
 
 struct BranchOp : FixedArityOperationT<1, BranchOp> {
@@ -3889,6 +3974,12 @@ struct TupleOp : OperationT<TupleOp> {
   }
 
   explicit TupleOp(base::Vector<const OpIndex> inputs) : Base(inputs) {}
+
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    auto mapped_inputs = mapper.template Map<4>(inputs());
+    return fn(base::VectorOf(mapped_inputs));
+  }
+
   void Validate(const Graph& graph) const {}
   auto options() const { return std::tuple{}; }
 };
@@ -3917,7 +4008,7 @@ struct ProjectionOp : FixedArityOperationT<1, ProjectionOp> {
   void Validate(const Graph& graph) const {
     DCHECK(ValidOpInputRep(graph, input(), rep, index));
   }
-  auto options() const { return std::tuple{index}; }
+  auto options() const { return std::tuple{index, rep}; }
 };
 
 struct CheckTurboshaftTypeOfOp
@@ -5786,6 +5877,13 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
     inputs.SubVector(1, 1 + arguments.size()).OverwriteWith(arguments);
   }
 
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    OpIndex mapped_data_argument = mapper.Map(data_argument());
+    auto mapped_arguments = mapper.template Map<8>(arguments());
+    return fn(mapped_data_argument, base::VectorOf(mapped_arguments),
+              parameters);
+  }
+
   void Validate(const Graph& graph) const {
   }
 
@@ -5880,7 +5978,7 @@ struct MaybeGrowFastElementsOp
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
   }
 
-  auto options() const { return std::tuple{mode}; }
+  auto options() const { return std::tuple{mode, feedback}; }
 };
 
 struct TransitionElementsKindOp
@@ -6179,6 +6277,10 @@ struct WasmTypeCheckOp : OperationT<WasmTypeCheckOp> {
     }
   }
 
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    return fn(mapper.Map(object()), mapper.Map(rtt()), config);
+  }
+
   V<Tagged> object() const { return Base::input(0); }
   V<Tagged> rtt() const {
     return input_count > 1 ? input(1) : OpIndex::Invalid();
@@ -6218,6 +6320,10 @@ struct WasmTypeCastOp : OperationT<WasmTypeCastOp> {
     if (rtt.valid()) {
       input(1) = rtt;
     }
+  }
+
+  V8_INLINE auto Explode(auto fn, auto& mapper) const {
+    return fn(mapper.Map(object()), mapper.Map(rtt()), config);
   }
 
   V<Tagged> object() const { return Base::input(0); }

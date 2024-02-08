@@ -6,6 +6,7 @@
 #define V8_COMPILER_TURBOSHAFT_REDUCE_ARGS_HELPER_H_
 
 #include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/representations.h"
 
 namespace v8::internal::compiler::turboshaft {
 
@@ -20,6 +21,16 @@ class CallWithReduceArgsHelper {
     TURBOSHAFT_OPERATION_LIST(TEST)
 #undef TEST
   }
+
+#define CALL(operation)                         \
+  OpIndex operator()(const operation##Op& op) { \
+    Operation::IdentityMapper mapper;           \
+    return op.Explode(callback_, mapper);       \
+  }
+  TURBOSHAFT_OPERATION_LIST(CALL)
+#undef CALL
+
+#if 0
 
   OpIndex operator()(const GotoOp& op) {
     return callback_(op.destination, op.is_backedge);
@@ -77,8 +88,15 @@ class CallWithReduceArgsHelper {
     return callback_(op.left(), op.right(), op.kind, op.rep);
   }
 
+  //OpIndex operator()(const WordUnaryOp& op) {
+  //  return callback_(op.input(), op.kind, op.rep);
+  //}
+
+  static OpIndex Identity(OpIndex index) { return index; }
+
   OpIndex operator()(const WordUnaryOp& op) {
-    return callback_(op.input(), op.kind, op.rep);
+    IdentityMapper mapper;
+    return op.Explode(this, callback_, mapper);
   }
 
   OpIndex operator()(const FloatUnaryOp& op) {
@@ -425,7 +443,9 @@ class CallWithReduceArgsHelper {
   }
 
   OpIndex operator()(const TupleOp& tuple) {
-    return callback_(const_cast<TupleOp&>(tuple).inputs());
+//    return callback_(const_cast<TupleOp&>(tuple).inputs());
+    return callback_(tuple.inputs());
+
   }
 
   OpIndex operator()(const AtomicRMWOp& op) {
@@ -587,6 +607,8 @@ class CallWithReduceArgsHelper {
   OpIndex operator()(const SetStackPointerOp& op) {
     return callback_(op.value(), op.fp_scope);
   }
+#endif
+
 #endif
 
  private:

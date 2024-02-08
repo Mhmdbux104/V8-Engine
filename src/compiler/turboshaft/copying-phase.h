@@ -22,6 +22,7 @@
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/phase.h"
 #include "src/compiler/turboshaft/reducer-traits.h"
+#include "src/compiler/turboshaft/representations.h"
 #include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/compiler/turboshaft/variable-reducer.h"
 #include "src/zone/zone-containers.h"
@@ -40,8 +41,53 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
 template <typename Next>
 class ReducerBaseForwarder;
 
+template <typename Derived, typename Base>
+class OutputGraphAssembler : public Base {
+  // #define FRIEND(op) friend struct op##Op;
+  //   TURBOSHAFT_OPERATION_LIST(FRIEND)
+  // #undef FRIEND
+ public:
+  template <size_t I, class D>
+  friend struct FixedArityOperationT;
+
+  OpIndex Map(OpIndex index) { return derived_this()->MapToNewGraph(index); }
+
+  OptionalOpIndex Map(OptionalOpIndex index) {
+    return derived_this()->MapToNewGraph(index);
+  }
+
+  template <size_t N>
+  base::SmallVector<OpIndex, N> Map(base::Vector<const OpIndex> indices) {
+    return derived_this()->template MapToNewGraph<N>(indices);
+  }
+
+ public:
+#define ASSEMBLE(operation)                                         \
+  OpIndex AssembleOutputGraph##operation(const operation##Op& op) { \
+    return op.Explode(                                              \
+        [a = assembler()](auto... args) {                           \
+          return a->Reduce##operation(args...);                     \
+        },                                                          \
+        *this);                                                     \
+  }
+  TURBOSHAFT_OPERATION_LIST(ASSEMBLE)
+#undef ASSEMBLE
+
+  //  OpIndex AssembleOutputGraphWordUnary(const WordUnaryOp& op) {
+  //    return op.Explode([a = assembler()](auto... args){ return
+  //    a->ReduceWordUnary(args...); }, *this);
+  //  }
+
+ private:
+  Derived* derived_this() { return static_cast<Derived*>(this); }
+  Assembler<typename Base::ReducerList>* assembler() {
+    return &derived_this()->Asm();
+  }
+};
+
 template <class AfterNext>
-class GraphVisitor : public VariableReducer<AfterNext> {
+class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
+                                                 VariableReducer<AfterNext>> {
   template <typename N>
   friend class ReducerBaseForwarder;
 
@@ -301,7 +347,7 @@ class GraphVisitor : public VariableReducer<AfterNext> {
     return MapToNewGraph<can_be_invalid>(old_index.value(), predecessor_index);
   }
 
- private:
+  // private:
   template <bool trace_reduction>
   void VisitAllBlocks() {
     base::SmallVector<const Block*, 128> visit_stack;
@@ -838,6 +884,7 @@ class GraphVisitor : public VariableReducer<AfterNext> {
     }
     return OpIndex::Invalid();
   }
+#if 0
   OpIndex AssembleOutputGraphCatchBlockBegin(const CatchBlockBeginOp& op) {
     return Asm().ReduceCatchBlockBegin();
   }
@@ -863,9 +910,6 @@ class GraphVisitor : public VariableReducer<AfterNext> {
       const OverflowCheckedBinopOp& op) {
     return Asm().ReduceOverflowCheckedBinop(
         MapToNewGraph(op.left()), MapToNewGraph(op.right()), op.kind, op.rep);
-  }
-  OpIndex AssembleOutputGraphWordUnary(const WordUnaryOp& op) {
-    return Asm().ReduceWordUnary(MapToNewGraph(op.input()), op.kind, op.rep);
   }
   OpIndex AssembleOutputGraphFloatUnary(const FloatUnaryOp& op) {
     return Asm().ReduceFloatUnary(MapToNewGraph(op.input()), op.kind, op.rep);
@@ -1437,6 +1481,8 @@ class GraphVisitor : public VariableReducer<AfterNext> {
     return Asm().ReduceSetStackPointer(MapToNewGraph(op.value()), op.fp_scope);
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+#endif
 
   void CreateOldToNewMapping(OpIndex old_index, OpIndex new_index) {
     DCHECK(old_index.valid());

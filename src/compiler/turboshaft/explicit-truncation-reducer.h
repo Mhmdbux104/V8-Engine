@@ -59,7 +59,7 @@ class ExplicitTruncationReducer
       return Continuation{this}.Reduce(args...);
     }
 
-    return CallWithReduceArgs([this](auto... args) {
+    return CallWithReduceArgs([this](auto... args) -> OpIndex {
       return Continuation{this}.Reduce(args...);
     })(*operation);
   }
