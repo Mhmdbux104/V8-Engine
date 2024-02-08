@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc68eb13_936dd841",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-08T14:10:47Z",
+      "side": 1,
+      "message": "I Darius, I apologize for the noob question.\nI have modified the code to avoid emitting the output of the Binop/Shift instruction. But with this graph:\n```\n  13: Int64Constant[0]\n  22: Parameter[1](0) : Wasm:i64\n  32: Int64Constant[17]\n  40: LoadImmutable[kRepWord64|kTypeUint64](14, 30)\n  41: Word64Shr(22, 32)\n  42: Word64Equal(41, 13)\n  43: Word64Select(42, 22, 40)\n```\nWe get to emit this instruction:\n```\n  16: gap () (v4(R) \u003d v6(-))\n      v4(2) \u003d X64Shr \u0026\u0026 select if equal v5(R) #17 v4(R) v5\n```\nWith the problem that the `shr` modifies `v5` which is then used in the select:\n```\n  shrq rax, 17\n  cmovzq rdx,rax\n```\nIs there a way to emit an additional gap move here? The `(v4(R) \u003d v6(-))` above is not really useful because `v6` is not used again...",
+      "parentUuid": "56544660_aab0389c",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ea6a29b_380c68ac",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 4
