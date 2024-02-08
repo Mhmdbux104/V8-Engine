@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8924b67b_6d0a5179",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-08T17:17:02Z",
+      "side": 1,
+      "message": "These are only needed currently for the accessors in factory-base-inl.h. The alternative would be to change the users of these factory methods to something like `handle(heap()-\u003eAsHeap()-\u003eempty_trusted_byte_array(), isolate())` instead. See PS 1, basically.",
+      "revId": "b93633af48a57c7a000f8411741e38438817aa9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
