@@ -87,12 +87,13 @@ bool CanBeInReadOnlySpace(Factory* factory, Handle<Object> object) {
 // The CHECK_EQ line is there just to ensure that the root is publicly
 // accessible from Heap, but ultimately the factory is used as it provides
 // handles that have the address in the root table.
-#define CHECK_NOT_IN_RO_SPACE(type, name, CamelName)                 \
-  Handle<Object> name = factory->name();                             \
-  CHECK_EQ(*name, heap->name());                                     \
-  if (IsHeapObject(*name) && !CanBeInReadOnlySpace(factory, name) && \
-      !IsUndefined(*name, i_isolate())) {                            \
-    CHECK_NE(RO_SPACE, GetSpaceFromObject(HeapObject::cast(*name))); \
+#define CHECK_NOT_IN_RO_SPACE(type, name, CamelName)                           \
+  Handle<Object> name = factory->name();                                       \
+  CHECK_EQ(*name, heap->name());                                               \
+  if (IsHeapObject(*name) && !IsTrustedSpaceObject(HeapObject::cast(*name)) && \
+      !CanBeInReadOnlySpace(factory, name) &&                                  \
+      !IsUndefined(*name, i_isolate())) {                                      \
+    CHECK_NE(RO_SPACE, GetSpaceFromObject(HeapObject::cast(*name)));           \
   }
 
 // The following tests check that all the roots accessible via public Heap
