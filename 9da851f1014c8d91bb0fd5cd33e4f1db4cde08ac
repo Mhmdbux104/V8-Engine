@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85385ad1_c11fec1f",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-02-08T15:26:02Z",
+      "side": 1,
+      "message": "Hi there,\n\nI\u0027m not 100% sure, but on arm64 we mark the register USE_AT_END when doing a Select with binops, would it solve your issue by marking `v5` as allocated for longer?\n https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/arm64/instruction-selector-arm64.cc;l\u003d768;drc\u003da04b0c422b2825407c33c77e69f121b945fc51e8",
+      "parentUuid": "fc68eb13_936dd841",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ea6a29b_380c68ac",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 4
