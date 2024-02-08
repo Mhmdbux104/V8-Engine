@@ -112,6 +112,7 @@ SecondMacroFusionInstKind GetSecondMacroFusionInstKind(
 bool ShouldAlignForJCCErratum(Instruction* instr,
                               FirstMacroFusionInstKind first_kind) {
   if (!CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION)) return false;
+  if (instr->block()->IsDeferred()) return false;
   FlagsMode mode = FlagsModeField::decode(instr->opcode());
   if (mode == kFlags_branch || mode == kFlags_deoptimize) {
     FlagsCondition condition = FlagsConditionField::decode(instr->opcode());
@@ -6776,7 +6777,8 @@ void CodeGenerator::AssembleArchBranch(Instruction* instr, BranchInfo* branch) {
   __ j(FlagsConditionToCondition(branch->condition), tlabel);
 
   if (!branch->fallthru) {
-    if (CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION)) {
+    if (CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION) &&
+        !instr->block()->IsDeferred()) {
       __ aligned_jmp(flabel, flabel_distance);
     } else {
       __ jmp(flabel, flabel_distance);
@@ -6821,7 +6823,8 @@ void CodeGenerator::AssembleArchDeoptBranch(Instruction* instr,
   }
 
   if (!branch->fallthru) {
-    if (CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION)) {
+    if (CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION) &&
+        !instr->block()->IsDeferred()) {
       __ aligned_jmp(flabel, flabel_distance);
     } else {
       __ jmp(flabel, flabel_distance);
