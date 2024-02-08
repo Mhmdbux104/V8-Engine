@@ -50,6 +50,24 @@
       "message": "One small remark: the \"exploding the options\" part if the same for all operations (fixed arity \u0026 variable arity), so it could be nice if variable-arity operation just have to define an ExplodeInput method rather than Explode. This will also avoid missmatches between options and Explode.\n\nIt\u0027s fine to do this in a later patch though :)",
       "revId": "923c965a2c3cd47c01a00dd5a2862fc7e3abab1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eeaa255_83322439",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-02-08T14:56:04Z",
+      "side": 1,
+      "message": "Yes I quickly thought about that, but I was afraid that this wouldn\u0027t look too pretty and would probably require yet another nested lambda. But I can take another look into this as a follow up.\n\nRegarding verifying options, we can also do this differently. I think I\u0027ll build a static_assert for it.",
+      "parentUuid": "7c530147_c04df0be",
+      "revId": "923c965a2c3cd47c01a00dd5a2862fc7e3abab1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
