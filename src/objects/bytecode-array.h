@@ -53,7 +53,7 @@ class BytecodeArray : public ExposedTrustedObject {
   // * ByteArray (when source positions have been collected for the bytecode)
   // * exception (when an error occurred while explicitly collecting source
   // positions for pre-existing bytecode).
-  DECL_RELEASE_ACQUIRE_ACCESSORS(source_position_table, Tagged<HeapObject>)
+  DECL_RELEASE_ACQUIRE_ACCESSORS(source_position_table, Tagged<ByteArray>)
   DECL_INT32_ACCESSORS(frame_size)
 
   static constexpr int SizeFor(int length) {
@@ -78,7 +78,6 @@ class BytecodeArray : public ExposedTrustedObject {
       interpreter::Register incoming_new_target_or_generator_register);
 
   inline bool HasSourcePositionTable() const;
-  inline bool DidSourcePositionGenerationFail() const;
 
   // If source positions have not been collected or an exception has been thrown
   // this will return empty_byte_array.
@@ -93,7 +92,7 @@ class BytecodeArray : public ExposedTrustedObject {
   // failed most likely due to stack exhaustion. When in this state
   // |SourcePositionTable| will return an empty byte array rather than crashing
   // as it would if no attempt was ever made to collect source positions.
-  inline void SetSourcePositionsFailedToCollect();
+  inline void ClearSourcePositions();
 
   inline int BytecodeArraySize() const;
 
