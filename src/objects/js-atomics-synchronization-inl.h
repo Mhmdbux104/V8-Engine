@@ -22,11 +22,82 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSSynchronizationPrimitive)
 
+using detail::WaiterQueueNode;
+
 std::atomic<JSSynchronizationPrimitive::StateT>*
 JSSynchronizationPrimitive::AtomicStatePtr() {
   StateT* state_ptr = reinterpret_cast<StateT*>(field_address(kStateOffset));
   DCHECK(IsAligned(reinterpret_cast<uintptr_t>(state_ptr), sizeof(StateT)));
   return base::AsAtomicPtr(state_ptr);
+}
+
+#if V8_COMPRESS_POINTERS
+ExternalPointerHandle*
+JSSynchronizationPrimitive::waiter_queue_head_handle_location() const {
+  Address location = field_address(kWaiterQueueHeadOffset);
+  return reinterpret_cast<ExternalPointerHandle*>(location);
+}
+#else
+WaiterQueueNode** JSSynchronizationPrimitive::waiter_queue_head_location()
+    const {
+  Address location = field_address(kWaiterQueueHeadOffset);
+  return reinterpret_cast<WaiterQueueNode**>(location);
+}
+#endif  // V8_COMPRESS_POINTERS
+
+WaiterQueueNode* JSSynchronizationPrimitive::waiter_queue_head(
+    Isolate* requester) {
+#if V8_COMPRESS_POINTERS
+  // We need Acquire semantics here when loading the entry, see below.
+  // Consider adding respective external pointer accessors if non-relaxed
+  // ordering semantics are ever needed in other places as well.
+  ExternalPointerHandle handle =
+      base::AsAtomic32::Acquire_Load(waiter_queue_head_handle_location());
+  if (handle == kNullExternalPointerHandle) return nullptr;
+  // Clear external pointer after decoding as a safeguard, no other thread
+  // should be trying to access though the same non-null handle.
+  WaiterQueueNode* waiter_head = reinterpret_cast<WaiterQueueNode*>(
+      requester->shared_external_pointer_table().Exchange(handle, kNullAddress,
+                                                          kWaiterQueueNodeTag));
+  CHECK_NOT_NULL(waiter_head);
+  return waiter_head;
+#else
+  return base::AsAtomicPointer::Acquire_Load(waiter_queue_head_location());
+#endif  // V8_COMPRESS_POINTERS
+}
+
+void JSSynchronizationPrimitive::set_waiter_queue_head(
+    Isolate* requester, WaiterQueueNode* waiter_head) {
+#if V8_COMPRESS_POINTERS
+  if (waiter_head) {
+    ExternalPointerHandle handle =
+        base::AsAtomic32::Acquire_Load(waiter_queue_head_handle_location());
+    ExternalPointerTable& table = requester->shared_external_pointer_table();
+    if (handle == kNullExternalPointerHandle) {
+      // We need Release semantics here, see above.
+      handle = table.AllocateAndInitializeEntry(
+          requester->shared_external_pointer_space(),
+          reinterpret_cast<Address>(waiter_head), kWaiterQueueNodeTag);
+      base::AsAtomic32::Release_Store(waiter_queue_head_handle_location(),
+                                      handle);
+      return;
+    }
+    if (DEBUG_BOOL) {
+      Address old = requester->shared_external_pointer_table().Exchange(
+          handle, reinterpret_cast<Address>(waiter_head), kWaiterQueueNodeTag);
+      DCHECK_EQ(kNullAddress, old);
+      USE(old);
+    } else {
+      requester->shared_external_pointer_table().Set(
+          handle, reinterpret_cast<Address>(waiter_head), kWaiterQueueNodeTag);
+    }
+  } else {
+    base::AsAtomic32::Release_Store(waiter_queue_head_handle_location(),
+                                    kNullExternalPointerHandle);
+  }
+#else
+  base::AsAtomicPointer::Release_Store(waiter_queue_location(), waiter_head);
+#endif  // V8_COMPRESS_POINTERS
 }
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSAtomicsMutex)
@@ -70,7 +141,7 @@ bool JSAtomicsMutex::Lock(Isolate* requester, Handle<JSAtomicsMutex> mutex,
                                              std::memory_order_relaxed))) {
     locked = true;
   } else {
-    locked = LockSlowPath(requester, mutex, state, timeout);
+    locked = mutex->LockSlowPath(requester, state, timeout);
   }
   if (V8_LIKELY(locked)) {
     mutex->SetCurrentThreadAsOwner();

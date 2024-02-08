@@ -4223,6 +4223,7 @@ Handle<JSAtomicsMutex> Factory::NewJSAtomicsMutex() {
       NewJSObjectFromMap(map, AllocationType::kSharedOld));
   mutex->set_state(JSAtomicsMutex::kUnlocked);
   mutex->set_owner_thread_id(ThreadId::Invalid().ToInteger());
+  mutex->SetNullWaiterQueueHead();
   return mutex;
 }
 
@@ -4232,6 +4233,7 @@ Handle<JSAtomicsCondition> Factory::NewJSAtomicsCondition() {
   Handle<JSAtomicsCondition> cond = Handle<JSAtomicsCondition>::cast(
       NewJSObjectFromMap(map, AllocationType::kSharedOld));
   cond->set_state(JSAtomicsCondition::kEmptyState);
+  cond->SetNullWaiterQueueHead();
   return cond;
 }
 
