@@ -2492,14 +2492,14 @@ bool Compiler::CollectSourcePositions(Isolate* isolate,
   // several times (running out of stack each time) before hitting this limit.
   if (GetCurrentStackPosition() < isolate->stack_guard()->real_climit()) {
     // Stack is already exhausted.
-    bytecode->SetSourcePositionsFailedToCollect();
+    bytecode->ClearSourcePositions();
     return false;
   }
 
   // Unfinalized scripts don't yet have the proper source string attached and
   // thus can't be reparsed.
   if (Script::cast(shared_info->script())->IsMaybeUnfinalized(isolate)) {
-    bytecode->SetSourcePositionsFailedToCollect();
+    bytecode->ClearSourcePositions();
     return false;
   }
 
@@ -2533,7 +2533,7 @@ bool Compiler::CollectSourcePositions(Isolate* isolate,
   if (!parsing::ParseAny(&parse_info, shared_info, isolate,
                          parsing::ReportStatisticsMode::kNo)) {
     // Parsing failed probably as a result of stack exhaustion.
-    bytecode->SetSourcePositionsFailedToCollect();
+    bytecode->ClearSourcePositions();
     return FailAndClearException(isolate);
   }
 
@@ -2552,7 +2552,7 @@ bool Compiler::CollectSourcePositions(Isolate* isolate,
     if (!job || job->ExecuteJob() != CompilationJob::SUCCEEDED ||
         job->FinalizeJob(shared_info, isolate) != CompilationJob::SUCCEEDED) {
       // Recompiling failed probably as a result of stack exhaustion.
-      bytecode->SetSourcePositionsFailedToCollect();
+      bytecode->ClearSourcePositions();
       return FailAndClearException(isolate);
     }
   }
