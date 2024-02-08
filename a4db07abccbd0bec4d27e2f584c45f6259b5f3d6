@@ -104,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0400751_d1d54dc9",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-08T09:27:39Z",
+      "side": 1,
+      "message": "I agree, there should be some kind of check to prevent this kind of bugs. I will try to implement something.",
+      "parentUuid": "79128ebe_ba310ff2",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29bdea56_06b7eaca",
@@ -117,6 +135,24 @@
       "writtenOn": "2024-02-07T17:11:42Z",
       "side": 1,
       "message": "The safepoint table entry is already there. We need to mark the spill slot for this node as tagged.",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ceacb5_65f5d78f",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-08T09:27:39Z",
+      "side": 1,
+      "message": "I thought that the safepoint table at the bottom of a code print out contains safepoints, and the zeros and ones in the safepoints are called safepoint entries. I used this terminology in the comment.\n\nI re-formulated the comment so that it only talks about the GC and not about safepoints.",
+      "parentUuid": "29bdea56_06b7eaca",
       "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +174,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db5e170_f7f880e6",
+        "filename": "test/mjsunit/regress/wasm/regress-323698305.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-08T09:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2467a92a_30a90629",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1c1e247_2b6ac73f",
@@ -151,6 +205,24 @@
       "writtenOn": "2024-02-07T17:11:42Z",
       "side": 1,
       "message": "nit: shouldn\u0027t be needed.",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fadc4d30_caa49d20",
+        "filename": "test/mjsunit/regress/wasm/regress-323698305.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-08T09:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1c1e247_2b6ac73f",
       "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
