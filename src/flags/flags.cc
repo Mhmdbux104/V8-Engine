@@ -3,7 +3,8 @@
 // found in the LICENSE file.
 
 #include "src/flags/flags.h"
-
+#include <chrono>
+#include <algorithm>
 #include <cctype>
 #include <cerrno>
 #include <cinttypes>
@@ -12,8 +13,10 @@
 #include <iomanip>
 #include <set>
 #include <sstream>
+#include <vector>
 
 #include "src/base/functional.h"
+#include "src/base/lazy-instance.h"
 #include "src/base/logging.h"
 #include "src/base/platform/platform.h"
 #include "src/codegen/cpu-features.h"
@@ -460,6 +463,7 @@ Flag flags[] = {
 
 constexpr size_t kNumFlags = arraysize(flags);
 
+
 bool EqualNames(const char* a, const char* b) {
   for (int i = 0; NormalizeChar(a[i]) == NormalizeChar(b[i]); i++) {
     if (a[i] == '\0') {
@@ -469,7 +473,51 @@ bool EqualNames(const char* a, const char* b) {
   return false;
 }
 
+struct less
+{
+    bool operator()(const Flag* a, const Flag* b) const { return strcmp(a->name(), b->name()) < 0; }
+};
+
+class FlagMapByName {
+ public:
+  FlagMapByName() {
+    for (size_t i = 0; i < kNumFlags; ++i) {
+      flags_.push_back(&flags[i]);
+    }
+    sort(flags_.begin(), flags_.end(), less());
+  }
+
+  Flag* GetFlag(const char* name) {
+    long start = 0; 
+    long end = flags_.size();
+    
+    while (start <= end) { 
+      long mid = start + (end - start) / 2;
+      if (EqualNames(name, flags_[mid]->name())) {
+        return flags_[mid];
+      }
+
+      if (strcmp(name, flags_[mid]->name()) < 0) { 
+        end = mid - 1;
+      }
+      else {
+        start = mid + 1;
+      }
+    }
+   
+    return nullptr;
+  }
+
+ private:
+  std::vector<Flag*> flags_;
+};
+
+DEFINE_LAZY_LEAKY_OBJECT_GETTER(FlagMapByName, GetFlagMap)
+
+
 Flag* FindFlagByName(const char* name) {
+  Flag* flag = GetFlagMap()->GetFlag(name);
+  if (flag != nullptr) return flag;
   for (size_t i = 0; i < kNumFlags; ++i) {
     if (EqualNames(name, flags[i].name())) return &flags[i];
   }
@@ -1102,10 +1150,17 @@ void FlagList::ResolveContradictionsWhenFuzzing() {
 
 // static
 void FlagList::EnforceFlagImplications() {
+  std::cout << "Impl" << std::endl;
+  std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
+
   for (ImplicationProcessor proc; proc.EnforceImplications();) {
     // Continue processing (recursive) implications. The processor has an
     // internal limit to avoid endless recursion.
   }
+  std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
+
+std::cout << "Time difference = " << std::chrono::duration_cast<std::chrono::microseconds>(end - begin).count() << "[µs]" << std::endl;
+
 }
 
 // static
