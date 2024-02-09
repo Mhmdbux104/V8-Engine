@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "329036cb_33540f1d",
+        "filename": "src/codegen/source-position.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-09T05:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e37b17e6_d4441bb1",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 6
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc7a0262_4a8ae83e",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6346b71_8c799a20",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-09T05:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc7a0262_4a8ae83e",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "945102e1_4ac02fd2",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-02-08T16:20:48Z",
       "side": 1,
       "message": "The decision-making over the next ~20 lines is getting pretty complicated; I can\u0027t confidently confirm that it is correct, or that I could debug it if I had to. Here\u0027s an attempt to group related things together; it\u0027s still not exactly simple code but perhaps a little more readable? WDYT? (And do you agree that it models the same logic?)\n\n```\nBlockPhis fresh_return_phis(decoder-\u003ezone_);\n\nMode inlinee_mode;\nTSBlock* callee_catch_block \u003d nullptr;\nTSBlock* callee_return_block;\nBlockPhis* inlinee_return_phis;\n\nif (is_tail_call) {\n  if (mode_ \u003d\u003d kInlinedTailCall || mode_ \u003d\u003d kRegular) {\n    inlinee_mode \u003d kInlinedTailCall;\n    callee_return_block \u003d nullptr;\n    inlinee_return_phis \u003d nullptr;\n  } else {\n    // A tail call inlined inside a regular call inherits its settings,\n    // as any `return` statement returns to the nearest non-tail caller.\n    inlinee_mode \u003d mode_;\n    callee_return_block \u003d return_block_;\n    inlinee_return_phis \u003d return_phis_;\n    if (mode_ \u003d\u003d kInlinedWithCatch) {\n      callee_catch_block \u003d return_catch_block_;\n    }\n  }\n} else {\n  // Regular call (i.e. not a tail call).\n  if (mode_ \u003d\u003d kInlinedWithCatch || decoder-\u003ecurrent_catch() !\u003d -1) {\n    inlinee_mode \u003d kInlinedWithCatch;\n    // TODO(14108): If this is a nested inlining, can we forward the\n    // caller\u0027s catch block instead?\n    callee_catch_block \u003d __ NewBlock();\n  } else {\n    inlinee_mode \u003d kInlinedUnhandled;\n  }\n  callee_return_block \u003d __ NewBlock();\n  inlinee_return_phis \u003d \u0026fresh_return_phis;\n}\n```",
+      "range": {
+        "startLine": 6699,
+        "startChar": 21,
+        "endLine": 6699,
+        "endChar": 22
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa840ea0_1fae0b94",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6699,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-09T05:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "945102e1_4ac02fd2",
       "range": {
         "startLine": 6699,
         "startChar": 21,
@@ -150,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a660b1_d2d142a6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6706,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-09T05:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf131b6_3ed21a9c",
+      "range": {
+        "startLine": 6706,
+        "startChar": 20,
+        "endLine": 6706,
+        "endChar": 25
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81449117_082e0db9",
@@ -163,6 +259,30 @@
       "writtenOn": "2024-02-08T16:20:48Z",
       "side": 1,
       "message": "I\u0027ve found even the old version of this comment confusing (did it ask about replacing the `nullptr` or the `__ NewBlock()` with the caller\u0027s catch block, or both?), and now I find it even less clear which of the subsequent cases it\u0027s talking about. Can you clarify?",
+      "range": {
+        "startLine": 6708,
+        "startChar": 4,
+        "endLine": 6709,
+        "endChar": 41
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f584125_ce642bba",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6709,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-09T05:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81449117_082e0db9",
       "range": {
         "startLine": 6708,
         "startChar": 4,
@@ -196,6 +316,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1709bd6_89f27ee1",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6721,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-09T05:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f201b18c_81509501",
+      "range": {
+        "startLine": 6720,
+        "startChar": 33,
+        "endLine": 6721,
+        "endChar": 14
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33a70d16_35bc1baa",
@@ -209,6 +353,30 @@
       "writtenOn": "2024-02-08T16:20:48Z",
       "side": 1,
       "message": "You could drop this line, because the combination of 886 and 888 provides the same coverage.",
+      "range": {
+        "startLine": 882,
+        "startChar": 4,
+        "endLine": 882,
+        "endChar": 50
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c16714b_34b6b428",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-09T05:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a70d16_35bc1baa",
       "range": {
         "startLine": 882,
         "startChar": 4,
@@ -242,6 +410,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd61166d_85461bd6",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-09T05:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006538fb_5d41e966",
+      "range": {
+        "startLine": 883,
+        "startChar": 4,
+        "endLine": 883,
+        "endChar": 33
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fe8a3a3_cea3bf0b",
@@ -265,6 +457,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72985bd_ebfacbb3",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-09T05:02:38Z",
+      "side": 1,
+      "message": "I think we can keep them here as they make inspecting the test\u0027s output easier.",
+      "parentUuid": "2fe8a3a3_cea3bf0b",
+      "range": {
+        "startLine": 898,
+        "startChar": 4,
+        "endLine": 898,
+        "endChar": 23
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6446a67a_91e93563",
@@ -278,6 +494,30 @@
       "writtenOn": "2024-02-08T16:20:48Z",
       "side": 1,
       "message": "Same comments as above, here and 984 and 989.",
+      "range": {
+        "startLine": 966,
+        "startChar": 4,
+        "endLine": 967,
+        "endChar": 33
+      },
+      "revId": "6afcb38ad78e535baa63f692e70fd9bddfe08da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "912da9e5_f6d073c7",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-09T05:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6446a67a_91e93563",
       "range": {
         "startLine": 966,
         "startChar": 4,
