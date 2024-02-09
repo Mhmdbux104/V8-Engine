@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e99c13_8fd3252f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-09T09:22:29Z",
+      "side": 1,
+      "message": "Nice, thanks for CCing me, this is awesome! 1k less lines of boilerplate. 😊",
+      "revId": "e8853bff8b2e632af89fcb10d3f4f5198e587a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
