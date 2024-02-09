@@ -29,6 +29,92 @@ JSSynchronizationPrimitive::AtomicStatePtr() {
   return base::AsAtomicPtr(state_ptr);
 }
 
+void JSSynchronizationPrimitive::SetNullWaiterQueueHead() {
+#if V8_COMPRESS_POINTERS
+  base::AsAtomic32::Release_Store(waiter_queue_head_handle_location(),
+                                  kNullExternalPointerHandle);
+#else
+  base::AsAtomicPointer::Release_Store(waiter_queue_head_location(), nullptr);
+#endif  // V8_COMPRESS_POINTERS
+}
+
+#if V8_COMPRESS_POINTERS
+ExternalPointerHandle*
+JSSynchronizationPrimitive::waiter_queue_head_handle_location() const {
+  Address location = field_address(kWaiterQueueHeadOffset);
+  return reinterpret_cast<ExternalPointerHandle*>(location);
+}
+#else
+WaiterQueueNode** JSSynchronizationPrimitive::waiter_queue_head_location()
+    const {
+  Address location = field_address(kWaiterQueueHeadOffset);
+  return reinterpret_cast<WaiterQueueNode**>(location);
+}
+#endif  // V8_COMPRESS_POINTERS
+
+WaiterQueueNode* JSSynchronizationPrimitive::GetWaiterQueueHead(
+    Isolate* requester) {
+#if V8_COMPRESS_POINTERS
+  // We need Acquire semantics here when loading the entry, see below.
+  // Consider adding respective external pointer accessors if non-relaxed
+  // ordering semantics are ever needed in other places as well.
+  ExternalPointerHandle handle =
+      base::AsAtomic32::Acquire_Load(waiter_queue_head_handle_location());
+  if (handle == kNullExternalPointerHandle) return nullptr;
+  // Clear external pointer after decoding as a safeguard, no other thread
+  // should be trying to access though the same non-null handle.
+  WaiterQueueNode* waiter_head = reinterpret_cast<WaiterQueueNode*>(
+      requester->shared_external_pointer_table().Exchange(handle, kNullAddress,
+                                                          kWaiterQueueNodeTag));
+  CHECK_NOT_NULL(waiter_head);
+  return waiter_head;
+#else
+  return base::AsAtomicPointer::Acquire_Load(waiter_queue_head_location());
+#endif  // V8_COMPRESS_POINTERS
+}
+
+JSSynchronizationPrimitive::StateT
+JSSynchronizationPrimitive::SetWaiterQueueHead(Isolate* requester,
+                                               WaiterQueueNode* waiter_head,
+                                               StateT new_state) {
+#if V8_COMPRESS_POINTERS
+  if (waiter_head) {
+    new_state = new_state | kHasWaitersBit;
+    ExternalPointerHandle handle =
+        base::AsAtomic32::Acquire_Load(waiter_queue_head_handle_location());
+    ExternalPointerTable& table = requester->shared_external_pointer_table();
+    if (handle == kNullExternalPointerHandle) {
+      // We need Release semantics here, see above.
+      handle = table.AllocateAndInitializeEntry(
+          requester->shared_external_pointer_space(),
+          reinterpret_cast<Address>(waiter_head), kWaiterQueueNodeTag);
+      base::AsAtomic32::Release_Store(waiter_queue_head_handle_location(),
+                                      handle);
+      return new_state;
+    }
+    if (DEBUG_BOOL) {
+      Address old = requester->shared_external_pointer_table().Exchange(
+          handle, reinterpret_cast<Address>(waiter_head), kWaiterQueueNodeTag);
+      DCHECK_EQ(kNullAddress, old);
+      USE(old);
+    } else {
+      requester->shared_external_pointer_table().Set(
+          handle, reinterpret_cast<Address>(waiter_head), kWaiterQueueNodeTag);
+    }
+  } else {
+    new_state = new_state & ~kHasWaitersBit;
+    base::AsAtomic32::Release_Store(waiter_queue_head_handle_location(),
+                                    kNullExternalPointerHandle);
+  }
+#else
+  new_state = waiter_head ? (new_state | kHasWaitersBit)
+                          : (new_state & ~kHasWaitersBit);
+  base::AsAtomicPointer::Release_Store(waiter_queue_head_location(),
+                                       waiter_head);
+#endif  // V8_COMPRESS_POINTERS
+  return new_state;
+}
+
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSAtomicsMutex)
 
 CAST_ACCESSOR(JSAtomicsMutex)
@@ -63,14 +149,14 @@ bool JSAtomicsMutex::Lock(Isolate* requester, Handle<JSAtomicsMutex> mutex,
   // The fast path is done using a weak CAS which may fail spuriously on
   // architectures with load-link/store-conditional instructions.
   std::atomic<StateT>* state = mutex->AtomicStatePtr();
-  StateT expected = kUnlocked;
+  StateT expected = kUnlockedUncontended;
   bool locked;
   if (V8_LIKELY(state->compare_exchange_weak(expected, kLockedUncontended,
                                              std::memory_order_acquire,
                                              std::memory_order_relaxed))) {
     locked = true;
   } else {
-    locked = LockSlowPath(requester, mutex, state, timeout);
+    locked = mutex->LockSlowPath(requester, state, timeout);
   }
   if (V8_LIKELY(locked)) {
     mutex->SetCurrentThreadAsOwner();
@@ -80,7 +166,7 @@ bool JSAtomicsMutex::Lock(Isolate* requester, Handle<JSAtomicsMutex> mutex,
 
 bool JSAtomicsMutex::TryLock() {
   DisallowGarbageCollection no_gc;
-  StateT expected = kUnlocked;
+  StateT expected = kUnlockedUncontended;
   if (V8_LIKELY(AtomicStatePtr()->compare_exchange_strong(
           expected, kLockedUncontended, std::memory_order_acquire,
           std::memory_order_relaxed))) {
@@ -102,7 +188,7 @@ void JSAtomicsMutex::Unlock(Isolate* requester) {
   ClearOwnerThread();
   std::atomic<StateT>* state = AtomicStatePtr();
   StateT expected = kLockedUncontended;
-  if (V8_LIKELY(state->compare_exchange_strong(expected, kUnlocked,
+  if (V8_LIKELY(state->compare_exchange_strong(expected, kUnlockedUncontended,
                                                std::memory_order_release,
                                                std::memory_order_relaxed))) {
     return;
