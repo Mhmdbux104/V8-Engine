@@ -16,6 +16,23 @@
       "message": "JetStream2 average score improved a bit (https://chromeperf.appspot.com/report?sid\u003d54d36ac6a143a943e7cbcd9e7fc443f81b47b42574ce26fd02c6be3821ad755b\u0026start_rev\u003d91879\u0026end_rev\u003d92251, hard to say, around 1%), but total score unfortunately did not (which I believe is the mean of first, worst, and average score for most, but not all line items).\n\nSince there were no big regressions, let\u0027s continue testing now via a Finch trial on Chrome.",
       "revId": "48be2e5a1c659464849125bae7635457ac8e7fb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9038aa_6dd4ddf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-09T15:44:38Z",
+      "side": 1,
+      "message": "FYI, I think that it would be reasonable to wait until Monday to revert.",
+      "revId": "48be2e5a1c659464849125bae7635457ac8e7fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
