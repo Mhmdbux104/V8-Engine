@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "769e9261_4e4f5a8e",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-09T08:06:06Z",
+      "side": 1,
+      "message": "less compares pointers, but one can provide an own comparator. I wonder though if there\u0027s a helper in algorithms I can directly use? I\u0027d have a sorted vector of Flag pointers, but the thing to compare against is a name, not a flag. Can that be done with the binary_search and similar helpers?\n\nTo test, I wrote my own binary search in a few lines. Using this, however, is a tad slower than the previous map attempt (only x3ish compared to x6 speed-up).\n\nOne observation: the vast majority of look-ups that make this slow are from implication-triggers:\n1) No need to have all flags (e.g. flags without implications) in the list\n2) No need for more expensive name normalization. All flags with triggers are in underscore name form.\n\nThere are a few flag-by-name look-ups from setting the flags by command line. This potentially needs all flags and needs the name normalization from - to _. But it runs only as often as flags are actually set per command line, which are very few. I\u0027d experiment with making a by-name lookup for implication flags only, which is fast.",
+      "parentUuid": "5d461fb0_0573cc70",
+      "revId": "9f58c2bbc5b1949df11dfc488b9d9a1d2d56634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6af081ea_6251293d",
