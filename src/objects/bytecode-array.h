@@ -47,13 +47,16 @@ class BytecodeArray : public ExposedTrustedObject {
   DECL_ACCESSORS(wrapper, Tagged<BytecodeWrapper>)
 
   // Source position table. Can contain:
-  // * undefined (initial value)
-  // * empty_byte_array (for bytecode generated for functions that will never
-  // have source positions, e.g. native functions).
-  // * ByteArray (when source positions have been collected for the bytecode)
-  // * exception (when an error occurred while explicitly collecting source
-  // positions for pre-existing bytecode).
-  DECL_RELEASE_ACQUIRE_ACCESSORS(source_position_table, Tagged<ByteArray>)
+  // * Smi::zero() (initial value or when an error occurred during source
+  // position collection for pre-existing bytecode)
+  // * empty trusted byte array (for bytecode generated for functions that will
+  // never have source positions, e.g. native functions). TODO(saelo) make this
+  // a global constant?
+  // * TrustedByteArray (when source positions have been collected for the
+  // bytecode)
+  DECL_RELEASE_ACQUIRE_PROTECTED_POINTER_ACCESSORS(source_position_table,
+                                                   TrustedByteArray)
+
   DECL_INT32_ACCESSORS(frame_size)
 
   static constexpr int SizeFor(int length) {
@@ -81,7 +84,7 @@ class BytecodeArray : public ExposedTrustedObject {
 
   // If source positions have not been collected or an exception has been thrown
   // this will return empty_byte_array.
-  DECL_GETTER(SourcePositionTable, Tagged<ByteArray>)
+  DECL_GETTER(SourcePositionTable, Tagged<TrustedByteArray>)
 
   // Raw accessors to access these fields during code cache deserialization.
   DECL_GETTER(raw_constant_pool, Tagged<Object>)

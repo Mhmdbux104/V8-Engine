@@ -21,7 +21,7 @@ namespace v8 {
 namespace internal {
 
 Tagged<ByteArray> Code::raw_position_table() const {
-  return TaggedField<ByteArray, kPositionTableOffset>::load(*this);
+  return RawProtectedPointerField(kPositionTableOffset).load();
 }
 
 Tagged<Object> Code::raw_deoptimization_data_or_interpreter_data(
