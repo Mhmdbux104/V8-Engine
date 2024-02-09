@@ -8,7 +8,7 @@
 #include "src/common/globals.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/builtin-call-descriptors.h"
-#include "src/compiler/turboshaft/dataview-reducer.h"
+#include "src/compiler/turboshaft/dataview-lowering-reducer.h"
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/required-optimization-reducer.h"
 #include "src/compiler/turboshaft/select-lowering-reducer.h"
@@ -33,7 +33,7 @@ namespace v8::internal::wasm {
 
 using Assembler = compiler::turboshaft::TSAssembler<
     compiler::turboshaft::SelectLoweringReducer,
-    compiler::turboshaft::DataViewReducer,
+    compiler::turboshaft::DataViewLoweringReducer,
     compiler::turboshaft::VariableReducer>;
 using compiler::AccessBuilder;
 using compiler::CallDescriptor;
