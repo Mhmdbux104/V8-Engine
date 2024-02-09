@@ -2970,14 +2970,15 @@ class TurboshaftGraphBuildingInterface {
                 const ArrayIndexImmediate& imm, const Value& index,
                 bool is_signed, Value* result) {
     BoundsCheckArray(array_obj.op, index.op, array_obj.type);
-    result->op = __ ArrayGet(array_obj.op, index.op, imm.array_type, is_signed);
+    result->op = __ ArrayGet(array_obj.op, index.op, imm.index, imm.array_type,
+                             is_signed);
   }
 
   void ArraySet(FullDecoder* decoder, const Value& array_obj,
                 const ArrayIndexImmediate& imm, const Value& index,
                 const Value& value) {
     BoundsCheckArray(array_obj.op, index.op, array_obj.type);
-    __ ArraySet(array_obj.op, index.op, value.op,
+    __ ArraySet(array_obj.op, index.op, value.op, imm.index,
                 imm.array_type->element_type());
   }
 
@@ -3001,6 +3002,14 @@ class TurboshaftGraphBuildingInterface {
                                    : compiler::kWithoutNullCheck);
 
     ValueType element_type = src_imm.array_type->element_type();
+    uint32_t src_type_index =
+        src.type.has_index() ? src.type.ref_index() : src_imm.index;
+    // Using {src_imm.index} as a fallback for {dst_type_index} is okay
+    // because the fallback is only taken in unreachable code anyway, e.g.
+    // when the array is statically known to be null, and we'll trap before
+    // actually accessing it.
+    uint32_t dst_type_index =
+        dst.type.has_index() ? dst.type.ref_index() : src_imm.index;
 
     Label<> end(&asm_);
     Label<> builtin(&asm_);
@@ -3043,9 +3052,10 @@ class TurboshaftGraphBuildingInterface {
       LoopLabel<Word32, Word32> loop_label(&asm_);
       GOTO(loop_label, src_index.op, dst_index.op);
       LOOP(loop_label, src_index_loop, dst_index_loop) {
-        OpIndex value =
-            __ ArrayGet(src.op, src_index_loop, src_imm.array_type, true);
-        __ ArraySet(dst.op, dst_index_loop, value, element_type);
+        OpIndex value = __ ArrayGet(src.op, src_index_loop, src_type_index,
+                                    src_imm.array_type, true);
+        __ ArraySet(dst.op, dst_index_loop, value, dst_type_index,
+                    element_type);
 
         V<Word32> condition = __ Uint32LessThan(src_index_loop, src_end_index);
         IF (condition) {
@@ -3065,9 +3075,10 @@ class TurboshaftGraphBuildingInterface {
       LoopLabel<Word32, Word32> loop_label(&asm_);
       GOTO(loop_label, src_end_index, dst_end_index);
       LOOP(loop_label, src_index_loop, dst_index_loop) {
-        OpIndex value =
-            __ ArrayGet(src.op, src_index_loop, src_imm.array_type, true);
-        __ ArraySet(dst.op, dst_index_loop, value, element_type);
+        OpIndex value = __ ArrayGet(src.op, src_index_loop, src_type_index,
+                                    src_imm.array_type, true);
+        __ ArraySet(dst.op, dst_index_loop, value, dst_type_index,
+                    element_type);
 
         V<Word32> condition = __ Uint32LessThan(src_index.op, src_index_loop);
         IF (condition) {
@@ -3107,7 +3118,7 @@ class TurboshaftGraphBuildingInterface {
                                    ? compiler::kWithNullCheck
                                    : compiler::kWithoutNullCheck);
     ArrayFillImpl(array.op, index.op, value.op, length.op, imm.array_type,
-                  emit_write_barrier);
+                  imm.index, emit_write_barrier);
   }
 
   void ArrayNewFixed(FullDecoder* decoder, const ArrayIndexImmediate& array_imm,
@@ -3122,7 +3133,8 @@ class TurboshaftGraphBuildingInterface {
     V<HeapObject> array = __ WasmAllocateArray(rtt, element_count, type);
     // Initialize all elements.
     for (int i = 0; i < element_count; i++) {
-      __ ArraySet(array, __ Word32Constant(i), elements[i].op, element_type);
+      __ ArraySet(array, __ Word32Constant(i), elements[i].op, array_imm.index,
+                  element_type);
     }
     result->op = array;
   }
@@ -6569,15 +6581,15 @@ class TurboshaftGraphBuildingInterface {
     Forward(decoder, object, value_on_fallthrough);
   }
 
-  V<HeapObject> ArrayNewImpl(FullDecoder* decoder, uint32_t index,
+  V<HeapObject> ArrayNewImpl(FullDecoder* decoder, uint32_t type_index,
                              const ArrayType* array_type, OpIndex length,
                              OpIndex initial_value) {
     // Initialize the array header.
-    V<Map> rtt = __ RttCanon(instance_cache_.managed_object_maps(), index);
+    V<Map> rtt = __ RttCanon(instance_cache_.managed_object_maps(), type_index);
     V<HeapObject> array = __ WasmAllocateArray(rtt, length, array_type);
     // Initialize the elements.
     ArrayFillImpl(array, __ Word32Constant(0), initial_value, length,
-                  array_type, false);
+                  array_type, type_index, false);
     return array;
   }
 
@@ -6607,7 +6619,7 @@ class TurboshaftGraphBuildingInterface {
 
   void ArrayFillImpl(V<HeapObject> array, OpIndex index, OpIndex value,
                      OpIndex length, const wasm::ArrayType* type,
-                     bool emit_write_barrier) {
+                     uint32_t type_index, bool emit_write_barrier) {
     wasm::ValueType element_type = type->element_type();
 
     // Initialize the array. Use an external function for large arrays with
@@ -6640,7 +6652,8 @@ class TurboshaftGraphBuildingInterface {
       V<Word32> check =
           __ Uint32LessThan(current_index, __ Word32Add(index, length));
       GOTO_IF_NOT(check, done);
-      __ ArraySet(array, current_index, value, type->element_type());
+      __ ArraySet(array, current_index, value, type_index,
+                  type->element_type());
       current_index = __ Word32Add(current_index, 1);
       GOTO(loop, current_index);
     }

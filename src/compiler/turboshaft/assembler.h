@@ -3403,14 +3403,15 @@ class TurboshaftAssemblerOpInterface
                                null_check);
   }
 
-  OpIndex ArrayGet(V<HeapObject> array, V<Word32> index,
+  OpIndex ArrayGet(V<HeapObject> array, V<Word32> index, uint32_t type_index,
                    const wasm::ArrayType* array_type, bool is_signed) {
-    return ReduceIfReachableArrayGet(array, index, array_type, is_signed);
+    return ReduceIfReachableArrayGet(array, index, type_index, array_type,
+                                     is_signed);
   }
 
   void ArraySet(V<HeapObject> array, V<Word32> index, OpIndex value,
-                wasm::ValueType element_type) {
-    ReduceIfReachableArraySet(array, index, value, element_type);
+                uint32_t type_index, wasm::ValueType element_type) {
+    ReduceIfReachableArraySet(array, index, value, type_index, element_type);
   }
 
   V<Word32> ArrayLength(V<HeapObject> array, CheckForNull null_check) {

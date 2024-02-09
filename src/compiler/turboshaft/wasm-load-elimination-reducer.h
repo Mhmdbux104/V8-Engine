@@ -40,6 +40,12 @@ static constexpr int kStringAsWtf16Index = -3;
 static constexpr int kAnyConvertExternIndex = -4;
 static constexpr int kAssertNotNullIndex = -5;
 
+// This is effectively a sentinel value. The real offset is non-zero
+// (WasmArray::kHeaderSize), but we only need to distinguish dynamically-
+// indexed from fixed-offset entries for our purposes here, so we assign
+// all indexed entries an offset of 0.
+static constexpr int kArrayElementOffset = 0;
+
 // All "load-like" special cases use the same fake size and type. The specific
 // values we use don't matter; for accurate alias analysis, the type should
 // be "unrelated" to any struct type.
@@ -48,6 +54,7 @@ static constexpr int kLoadLikeSize = 4;  // Chosen by fair dice roll.
 
 struct WasmMemoryAddress {
   OpIndex base;
+  OptionalOpIndex index;
   int32_t offset;
   uint32_t type_index;
   uint8_t size;
@@ -55,14 +62,14 @@ struct WasmMemoryAddress {
 
   bool operator==(const WasmMemoryAddress& other) const {
     return base == other.base && offset == other.offset &&
-           type_index == other.type_index && size == other.size &&
-           mutability == other.mutability;
+           index == other.index && type_index == other.type_index &&
+           size == other.size && mutability == other.mutability;
   }
 };
 
 inline size_t hash_value(WasmMemoryAddress const& mem) {
-  return fast_hash_combine(mem.base, mem.offset, mem.type_index, mem.size,
-                           mem.mutability);
+  return fast_hash_combine(mem.base, mem.index, mem.offset, mem.type_index,
+                           mem.size, mem.mutability);
 }
 
 struct KeyData {
@@ -94,6 +101,8 @@ struct BaseData {
   using Key = SnapshotTable<OpIndex, KeyData>::Key;
   // List of every value at this base that has an offset rather than an index.
   v8::base::DoublyThreadedList<Key, BaseListTraits> with_offsets;
+  // List of every value at this base that has a valid index.
+  v8::base::DoublyThreadedList<Key, BaseListTraits> with_indices;
 };
 
 class WasmMemoryContentTable
@@ -165,12 +174,36 @@ class WasmMemoryContentTable
     }
   }
 
+  void Invalidate(const ArraySetOp& set) {
+    OpIndex set_base = set.array();
+    if (non_aliasing_objects_.Get(set_base)) {
+      // Since {base} is non-aliasing, it's enough to invalidate values for
+      // this base.
+      auto base_keys = base_keys_.find(set_base);
+      if (base_keys == base_keys_.end()) return;
+      for (auto it = base_keys->second.with_indices.begin();
+           it != base_keys->second.with_indices.end();) {
+        Key key = *it;
+        if (non_aliasing_objects_.Get(key.data().mem.base) ||
+            TypesUnrelated(set.type_index, key.data().mem.type_index)) {
+          ++it;
+          continue;
+        }
+        it = base_keys->second.with_indices.RemoveAt(it);
+        Set(key, OpIndex::Invalid());
+      }
+    } else {
+      // {base} could alias with other things, so invalidate all array values.
+      InvalidateMaybeAliasing<EntriesWithOffsets::kKeep>();
+    }
+  }
+
   // Invalidates all Keys that are not known as non-aliasing.
   enum class EntriesWithOffsets { kInvalidate, kKeep };
   template <EntriesWithOffsets offsets = EntriesWithOffsets::kInvalidate>
   void InvalidateMaybeAliasing() {
-    // We find current active keys through {base_keys_} so that we can bail out
-    // for whole buckets non-aliasing buckets (if we had gone through
+    // We find current active keys through {base_keys_} so that we can skip
+    // entire buckets for non-aliasing bases (if we had gone through
     // {offset_keys_} instead, then for each key we would've had to check
     // whether it was non-aliasing or not).
     for (auto& base_keys : base_keys_) {
@@ -190,6 +223,25 @@ class WasmMemoryContentTable
           it = base_keys.second.with_offsets.RemoveAt(it);
           Set(key, OpIndex::Invalid());
         }
+      }
+      for (auto it = base_keys.second.with_indices.begin();
+           it != base_keys.second.with_indices.end();) {
+        Key key = *it;
+        if (key.data().mem.mutability == false) {
+          ++it;
+          continue;
+        }
+        // TODO(jkummerow): We could add a concept of "definitely not the same
+        // index" here, and leave those entries alone. For example, stores
+        // to `A[i]` would then not eliminate cached entries for `B[i + 1]`,
+        // and vice versa, because `i` and `i + 1` are definitely not the same
+        // index.
+        // We need to be careful to avoid quadratic worst-case behavior, though,
+        // because this could make us re-check the same entries over and over
+        // again. We could put this finer-grained decision-making behind a
+        // cap on the number of cached entries as a mitigation.
+        it = base_keys.second.with_indices.RemoveAt(it);
+        Set(key, OpIndex::Invalid());
       }
     }
   }
@@ -211,9 +263,20 @@ class WasmMemoryContentTable
     int32_t offset = field_offset(set.type, set.field_index);
     uint8_t size = set.type->field(set.field_index).value_kind_size();
     bool mutability = set.type->mutability(set.field_index);
-    WasmMemoryAddress mem{ResolveBase(set.object()), offset, set.type_index,
-                          size, !mutability};
+    WasmMemoryAddress mem{ResolveBase(set.object()),
+                          OptionalOpIndex::Invalid(),
+                          offset,
+                          set.type_index,
+                          size,
+                          !mutability};
     return all_keys_.find(mem) != all_keys_.end();
+  }
+
+  OpIndex Find(const ArrayGetOp& get) {
+    uint8_t size = get.array_type->element_type().value_kind_size();
+    bool mutability = get.array_type->mutability();
+    return FindImpl(ResolveBase(get.array()), kArrayElementOffset,
+                    get.type_index, size, mutability, get.index());
   }
 
   OpIndex FindLoadLike(OpIndex op_idx, int offset_sentinel) {
@@ -225,7 +288,7 @@ class WasmMemoryContentTable
   OpIndex FindImpl(OpIndex object, int offset, uint32_t type_index,
                    uint8_t size, bool mutability,
                    OptionalOpIndex index = OptionalOpIndex::Invalid()) {
-    WasmMemoryAddress mem{object, offset, type_index, size, mutability};
+    WasmMemoryAddress mem{object, index, offset, type_index, size, mutability};
     auto key = all_keys_.find(mem);
     if (key == all_keys_.end()) return OpIndex::Invalid();
     return Get(key->second);
@@ -247,6 +310,24 @@ class WasmMemoryContentTable
     Insert(base, offset, get.type_index, size, mutability, get_idx);
   }
 
+  void Insert(const ArraySetOp& set) {
+    OpIndex base = ResolveBase(set.array());
+    int32_t offset = kArrayElementOffset;
+    uint8_t size = set.element_type.value_kind_size();
+    bool mutability = true;
+    Insert(base, offset, set.type_index, size, mutability, set.value(),
+           set.index());
+  }
+
+  void Insert(const ArrayGetOp& get, OpIndex get_idx) {
+    OpIndex base = ResolveBase(get.array());
+    int32_t offset = kArrayElementOffset;
+    uint8_t size = get.array_type->element_type().value_kind_size();
+    bool mutability = get.array_type->mutability();
+    Insert(base, offset, get.type_index, size, mutability, get_idx,
+           get.index());
+  }
+
   void InsertLoadLike(OpIndex base_idx, int offset_sentinel,
                       OpIndex value_idx) {
     OpIndex base = ResolveBase(base_idx);
@@ -261,7 +342,13 @@ class WasmMemoryContentTable
     for (const auto& base_keys : base_keys_) {
       for (Key key : base_keys.second.with_offsets) {
         std::cout << "  * " << key.data().mem.base << " - "
-                  << key.data().mem.offset << " ==> " << Get(key) << "\n";
+                  << key.data().mem.index << " - " << key.data().mem.offset
+                  << " ==> " << Get(key) << "\n";
+      }
+      for (Key key : base_keys.second.with_indices) {
+        std::cout << "  * " << key.data().mem.base << " - "
+                  << key.data().mem.index << " - " << key.data().mem.offset
+                  << " ==> " << Get(key) << "\n";
       }
     }
   }
@@ -269,10 +356,11 @@ class WasmMemoryContentTable
 
  private:
   void Insert(OpIndex base, int32_t offset, uint32_t type_index, uint8_t size,
-              bool mutability, OpIndex value) {
+              bool mutability, OpIndex value,
+              OptionalOpIndex index = OptionalOpIndex::Invalid()) {
     DCHECK_EQ(base, ResolveBase(base));
 
-    WasmMemoryAddress mem{base, offset, type_index, size, mutability};
+    WasmMemoryAddress mem{base, index, offset, type_index, size, mutability};
     auto existing_key = all_keys_.find(mem);
     if (existing_key != all_keys_.end()) {
       if (mutability) {
@@ -320,22 +408,35 @@ class WasmMemoryContentTable
     OpIndex base = key.data().mem.base;
     auto base_keys = base_keys_.find(base);
     if (base_keys != base_keys_.end()) {
-      base_keys->second.with_offsets.PushFront(key);
+      if (key.data().mem.index.valid()) {
+        base_keys->second.with_indices.PushFront(key);
+      } else {
+        base_keys->second.with_offsets.PushFront(key);
+      }
     } else {
       BaseData data;
-      data.with_offsets.PushFront(key);
+      if (key.data().mem.index.valid()) {
+        data.with_indices.PushFront(key);
+      } else {
+        data.with_offsets.PushFront(key);
+      }
       base_keys_.insert({base, std::move(data)});
     }
 
-    // Inserting in {offset_keys_}.
-    int offset = key.data().mem.offset;
-    auto offset_keys = offset_keys_.find(offset);
-    if (offset_keys != offset_keys_.end()) {
-      offset_keys->second.PushFront(key);
+    if (key.data().mem.index.valid()) {
+      // Inserting in {index_keys_}.
+      index_keys_.PushFront(key);
     } else {
-      v8::base::DoublyThreadedList<Key, OffsetListTraits> list;
-      list.PushFront(key);
-      offset_keys_.insert({offset, std::move(list)});
+      // Inserting in {offset_keys_}.
+      int offset = key.data().mem.offset;
+      auto offset_keys = offset_keys_.find(offset);
+      if (offset_keys != offset_keys_.end()) {
+        offset_keys->second.PushFront(key);
+      } else {
+        v8::base::DoublyThreadedList<Key, OffsetListTraits> list;
+        list.PushFront(key);
+        offset_keys_.insert({offset, std::move(list)});
+      }
     }
   }
 
@@ -363,6 +464,9 @@ class WasmMemoryContentTable
   // Map from offsets to keys associated with this offset.
   ZoneUnorderedMap<int, v8::base::DoublyThreadedList<Key, OffsetListTraits>>
       offset_keys_;
+
+  // List of all of the keys that have a valid index.
+  v8::base::DoublyThreadedList<Key, OffsetListTraits> index_keys_;
 };
 
 }  // namespace wle
@@ -442,6 +546,8 @@ class WasmLoadEliminationAnalyzer {
   void ProcessBlock(const Block& block, bool compute_start_snapshot);
   void ProcessStructGet(OpIndex op_idx, const StructGetOp& op);
   void ProcessStructSet(OpIndex op_idx, const StructSetOp& op);
+  void ProcessArrayGet(OpIndex op_idx, const ArrayGetOp& op);
+  void ProcessArraySet(OpIndex op_idx, const ArraySetOp& op);
   void ProcessArrayLength(OpIndex op_idx, const ArrayLengthOp& op);
   void ProcessWasmAllocateArray(OpIndex op_idx, const WasmAllocateArrayOp& op);
   void ProcessStringAsWtf16(OpIndex op_idx, const StringAsWtf16Op& op);
@@ -519,6 +625,7 @@ class WasmLoadEliminationReducer : public Next {
   }
 
   EMIT_OP(StructGet)
+  EMIT_OP(ArrayGet)
   EMIT_OP(ArrayLength)
   EMIT_OP(StringAsWtf16)
   EMIT_OP(StringPrepareForGetCodeUnit)
@@ -592,7 +699,11 @@ void WasmLoadEliminationAnalyzer::ProcessBlock(const Block& block,
         // a "load-like" instruction too, to eliminate repeated casts.
         ProcessAssertNotNull(op_idx, op.Cast<AssertNotNullOp>());
         break;
+      case Opcode::kArrayGet:
+        ProcessArrayGet(op_idx, op.Cast<ArrayGetOp>());
+        break;
       case Opcode::kArraySet:
+        ProcessArraySet(op_idx, op.Cast<ArraySetOp>());
         break;
       case Opcode::kAllocate:
         // Create new non-alias.
@@ -695,6 +806,35 @@ void WasmLoadEliminationAnalyzer::ProcessStructSet(OpIndex op_idx,
     return;
   }
 
+  memory_.Invalidate(set);
+  memory_.Insert(set);
+
+  // Updating aliases if the value stored was known as non-aliasing.
+  OpIndex value = set.value();
+  if (non_aliasing_objects_.HasKeyFor(value)) {
+    non_aliasing_objects_.Set(value, false);
+  }
+}
+
+void WasmLoadEliminationAnalyzer::ProcessArrayGet(OpIndex op_idx,
+                                                  const ArrayGetOp& get) {
+  if (OpIndex existing = memory_.Find(get); existing.valid()) {
+    const Operation& replacement = graph_.Get(existing);
+    DCHECK_EQ(replacement.outputs_rep().size(), 1);
+    DCHECK_EQ(get.outputs_rep().size(), 1);
+    uint8_t size = get.array_type->element_type().value_kind_size();
+    if (RepIsCompatible(replacement.outputs_rep()[0], get.outputs_rep()[0],
+                        size)) {
+      replacements_[op_idx] = existing;
+      return;
+    }
+  }
+  replacements_[op_idx] = OpIndex::Invalid();
+  memory_.Insert(get, op_idx);
+}
+
+void WasmLoadEliminationAnalyzer::ProcessArraySet(OpIndex op_idx,
+                                                  const ArraySetOp& set) {
   memory_.Invalidate(set);
   memory_.Insert(set);
 

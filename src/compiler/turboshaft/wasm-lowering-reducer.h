@@ -249,7 +249,7 @@ class WasmLoweringReducer : public Next {
     return OpIndex::Invalid();
   }
 
-  OpIndex REDUCE(ArrayGet)(OpIndex array, OpIndex index,
+  OpIndex REDUCE(ArrayGet)(OpIndex array, OpIndex index, uint32_t type_index,
                            const wasm::ArrayType* array_type, bool is_signed) {
     bool is_mutable = array_type->mutability();
     LoadOp::Kind load_kind = is_mutable
@@ -262,7 +262,7 @@ class WasmLoweringReducer : public Next {
   }
 
   OpIndex REDUCE(ArraySet)(OpIndex array, OpIndex index, OpIndex value,
-                           wasm::ValueType element_type) {
+                           uint32_t type_index, wasm::ValueType element_type) {
     __ Store(array, __ ChangeInt32ToIntPtr(index), value,
              LoadOp::Kind::TaggedBase(), RepresentationFor(element_type, true),
              element_type.is_reference() ? kFullWriteBarrier : kNoWriteBarrier,
