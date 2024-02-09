@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005b79f2_4dcff864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-09T14:46:22Z",
+      "side": 1,
+      "message": "Hooo, this is quite the draft.  Haven\u0027t tried actually co-locating isolates yet.  However Igor should you feel moved to comment, your thoughts are very welcome.  \n\nI\u0027d be happy to draw up a design doc or issue, as appropriate.",
+      "revId": "65033aabbd19b515be20d4bdc05c82654c999dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
