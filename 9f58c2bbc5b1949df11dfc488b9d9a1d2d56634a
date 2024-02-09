@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdcf29f5_268af253",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-09T13:58:58Z",
+      "side": 1,
+      "message": "True. It probably never worked. In the fastest version that works, it still has a speed-up of x3 now.\n\nI used the binary search and sorted vec with specific sorting predicates for flag names.\n\nThe other observations I had didn\u0027t lead to a faster version though. Registering only flags used in implications requires another set to hold all implication flags and then initialize the vector only with those. This was in the end overall too slow.\n\nThere\u0027s not much to win by using strcmp over the comparison with name normalization.\n\nSo the current approach uses the optimized look-up for all flags (cmd line and implication), but it uses two different versions, since for implications, we know the flags exist, but on cmd-line, there might be rare invalid flags.",
+      "parentUuid": "c4c0f139_d38184c8",
+      "revId": "9f58c2bbc5b1949df11dfc488b9d9a1d2d56634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6af081ea_6251293d",
@@ -142,6 +160,30 @@
       "side": 1,
       "message": "I thought `DEFINE_LAZY_LEAKY_OBJECT_GETTER` is the new way to get lazy leaky objects?",
       "parentUuid": "6af081ea_6251293d",
+      "range": {
+        "startLine": 474,
+        "startChar": 6,
+        "endLine": 474,
+        "endChar": 18
+      },
+      "revId": "9f58c2bbc5b1949df11dfc488b9d9a1d2d56634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0340f28_86740c8b",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-09T13:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2e183d_2f25bbef",
       "range": {
         "startLine": 474,
         "startChar": 6,

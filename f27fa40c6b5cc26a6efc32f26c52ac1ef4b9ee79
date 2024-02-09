@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e04368_c0c256f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-09T13:58:58Z",
+      "side": 1,
+      "message": "Overhauled it all. Not much left of the first version. Due to the raised complexity, I wonder though if some specific testing might be useful now. But let\u0027s see what you think first.\n\nI\u0027ll adapt the CL desc text soon.",
+      "revId": "f27fa40c6b5cc26a6efc32f26c52ac1ef4b9ee79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
