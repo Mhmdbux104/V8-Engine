@@ -107,3 +107,35 @@ assertEquals(simple_loop(17), 74);
 %OptimizeFunctionOnNextCall(simple_loop);
 assertEquals(simple_loop(17), 74);
 assertOptimized(simple_loop);
+
+function make_load_arr_fun() {
+  return (arr, idx) => {
+    return arr[1] + arr[idx];
+  }
+}
+{
+  let load_arr = make_load_arr_fun();
+  let smi_arr = [1, 2, 3, 4, {}];
+  %PrepareFunctionForOptimization(load_arr);
+  assertEquals(load_arr(smi_arr, 3), 6);
+  %OptimizeMaglevOnNextCall(load_arr);
+  assertEquals(load_arr(smi_arr, 3), 6);
+  assertOptimized(load_arr);
+
+  // String indices currently work without requiring deopt.
+  assertEquals(load_arr(smi_arr, "2"), 5);
+  assertOptimized(load_arr);
+}
+
+{
+  let load_arr = make_load_arr_fun();
+  let double_arr = [1.552, 2.425, 3.526, 4.596, 5.986, 6.321];
+  assertEquals(load_arr(double_arr, 3), 7.021);
+  %OptimizeMaglevOnNextCall(load_arr);
+  assertEquals(load_arr(double_arr, 3), 7.021);
+  assertOptimized(load_arr);
+
+  // String indices currently work without requiring deopt.
+  assertEquals(load_arr(double_arr, "2"), 5.951);
+  assertOptimized(load_arr);
+}
