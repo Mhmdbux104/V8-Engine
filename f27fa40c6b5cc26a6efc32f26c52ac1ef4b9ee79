@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ffb95c7_b50359d8",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-09T15:02:17Z",
+      "side": 1,
+      "message": "We would have run into the ac \u003c bc case above in the last iteration. Either both ac and bc are \\0 at the same time or we bail out before.",
+      "parentUuid": "eaa40c8b_16a81329",
+      "revId": "f27fa40c6b5cc26a6efc32f26c52ac1ef4b9ee79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75461e0f_e0b98155",
         "filename": "src/flags/flags.cc",
         "patchSetId": 7
@@ -65,6 +83,24 @@
       "writtenOn": "2024-02-09T14:30:39Z",
       "side": 1,
       "message": "This could even just be a `std::array\u003cFlag*, kNumFlags\u003e` to reduce memory footprint more. Or at least reserve the memory for the vector before starting to fill it, which should avoid any dynamic growing and probably also avoids overallocation.",
+      "revId": "f27fa40c6b5cc26a6efc32f26c52ac1ef4b9ee79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e518a4_e6749685",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-09T15:02:17Z",
+      "side": 1,
+      "message": "Will change as soon as I\u0027m back at my workstation.",
+      "parentUuid": "75461e0f_e0b98155",
       "revId": "f27fa40c6b5cc26a6efc32f26c52ac1ef4b9ee79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
