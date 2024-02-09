@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cca4057_b006ace9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-02-09T20:09:48Z",
+      "side": 1,
+      "message": "Liviu and Shu, this is the CL to test test262 export bot. Please take a look! Thanks.",
+      "revId": "e21ac80a1e4977ae74171de478b2273dfb35a185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
