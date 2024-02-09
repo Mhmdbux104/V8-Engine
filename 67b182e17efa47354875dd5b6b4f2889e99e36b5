@@ -16,6 +16,74 @@
       "message": "ptal",
       "revId": "67b182e17efa47354875dd5b6b4f2889e99e36b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca75ab08_6a3f9689",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-09T13:46:36Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "67b182e17efa47354875dd5b6b4f2889e99e36b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13b175f_f54accb2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5998,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-09T13:46:36Z",
+      "side": 1,
+      "message": "nit: ^ (xor)",
+      "revId": "67b182e17efa47354875dd5b6b4f2889e99e36b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dfe2b97_96b1514a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5999,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-09T13:46:36Z",
+      "side": 1,
+      "message": "if (...) node_info-\u003eCombineType(Array)",
+      "revId": "67b182e17efa47354875dd5b6b4f2889e99e36b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a90e942_cc8745ed",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-09T13:46:36Z",
+      "side": 1,
+      "message": "nit: for symmetry explicitly set kAnyHeapObject or remove the flag from Callable too.",
+      "revId": "67b182e17efa47354875dd5b6b4f2889e99e36b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
