@@ -175,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01e0782_5e60c892",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-09T09:12:18Z",
+      "side": 1,
+      "message": "Thanks, the new comment is totally sufficient.\n\nThe terminology is as follows: Each code object has one safepoint table. The table consists of entries, each one associated with one PC. Each safepoint table entries then has a list of \"tagged slots\" (and some more data).\n\nIn the case of this bug, the safepoint table entry was there, but one 0 bit in the \"tagged slots\" should have been a 1.",
+      "parentUuid": "a0ceacb5_65f5d78f",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2467a92a_30a90629",
