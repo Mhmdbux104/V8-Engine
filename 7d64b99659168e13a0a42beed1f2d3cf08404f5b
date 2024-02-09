@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e4cbf3_40931bca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-09T14:28:44Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: PTAL.\nI added the test case for future reference and for any mutating fuzzers.",
+      "revId": "7d64b99659168e13a0a42beed1f2d3cf08404f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
