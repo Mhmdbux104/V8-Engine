@@ -16,6 +16,24 @@
       "message": "Still not quite working for major GC.  Design-complete though; managed to avoid building remsets during major GC.",
       "revId": "85fcf6d007746b4527bd5a2108137868c5cf7b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141a9ad5_b0e49046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-09T15:23:15Z",
+      "side": 1,
+      "message": "Just a quick update here -- the patch does fix v8:13640 but has bugs.  Running into a weird case where in a major GC with the scavenger, incremental marking finds an old object with a new EPT entry.  Still poking around to find why this is the case.",
+      "parentUuid": "47eb2563_6aab11b7",
+      "revId": "85fcf6d007746b4527bd5a2108137868c5cf7b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
