@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "748d77e5_992fc4d7",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-09T09:38:41Z",
+      "side": 1,
+      "message": "I agree that it probably isn\u0027t easy.\n\u003e `WasmNull is typed as a pointer`\n\nThat\u0027s a bug. The high-level `NullOp` is typed correctly. (The `outputs_rep()` is `Tagged()`.\nLet\u0027s just correct that: https://chromium-review.googlesource.com/c/v8/v8/+/5272836",
+      "parentUuid": "55bea03d_11a643c7",
+      "revId": "a4db07abccbd0bec4d27e2f584c45f6259b5f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29bdea56_06b7eaca",
