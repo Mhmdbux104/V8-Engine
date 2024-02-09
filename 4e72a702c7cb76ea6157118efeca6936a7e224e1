@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d78f453_e63c4009",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-09T11:02:52Z",
+      "side": 1,
+      "message": "Hi Igor, just a refactor while investigating to see if isolate groups are feasible.  Seemed a sensible thing but if unwanted, feel free to reject.  Cheers",
+      "revId": "4e72a702c7cb76ea6157118efeca6936a7e224e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
