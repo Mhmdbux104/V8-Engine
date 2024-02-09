@@ -198,6 +198,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bece322_12997caf",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-09T14:11:14Z",
+      "side": 1,
+      "message": "Hi Peter,\nI tried to use g.UseRegisterAtEnd for the select inputs on x64, but they don\u0027t solve the problem.\nI see that USE_AT_END causes `use_pos` to be different in `LiveRangeBuilder::ProcessInstructions`, but this happens later; in `TryVisitWordShift` the instruction is already emitted as:\n```\ngap () ()\n          v4(2) \u003d X64Shr \u0026\u0026 select if equal v5(R) #17 v6(R) v5(R)\n```\nand it does not differentiate the live range for both uses of v5?",
+      "parentUuid": "85385ad1_c11fec1f",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ea6a29b_380c68ac",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 4
