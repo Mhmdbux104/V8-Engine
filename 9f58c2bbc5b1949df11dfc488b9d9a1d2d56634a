@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c0f139_d38184c8",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-09T08:57:08Z",
+      "side": 1,
+      "message": "I think the comparator passed to e.g. `std::lower_bound` work even if the thing you look up is different to the things stored in the range. See https://en.cppreference.com/w/cpp/algorithm/lower_bound: `The type Type1 must be such that an object of type ForwardIt can be dereferenced and then implicitly converted to Type1. The type Type2 must be such that an object of type T can be implicitly converted to Type2.​`.\n\nNote that the current map implementation also only compares pointers (because it\u0027s using `std::less\u003cconst char*\u003e`, so if you implement actual string comparisons then it\u0027s expected to be slower.",
+      "parentUuid": "769e9261_4e4f5a8e",
+      "revId": "9f58c2bbc5b1949df11dfc488b9d9a1d2d56634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6af081ea_6251293d",
