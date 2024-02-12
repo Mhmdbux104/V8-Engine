@@ -238,10 +238,9 @@ void MaglevAssembler::ToBoolean(Register value, CheckType check_type,
              MakeDeferredCode(
                  [](MaglevAssembler* masm, Register value, Register scratch,
                     ZoneLabelRef is_true, ZoneLabelRef is_false) {
-                   __ Move(scratch,
-                           FieldMemOperand(value, offsetof(BigInt, bitfield_)));
                    __ TestInt32AndJumpIfAllClear(
-                       scratch, BigInt::LengthBits::kMask, *is_false);
+                       FieldMemOperand(value, offsetof(BigInt, bitfield_)),
+                       BigInt::LengthBits::kMask, *is_false);
                    __ Jump(*is_true);
                  },
                  value, map, is_true, is_false));
