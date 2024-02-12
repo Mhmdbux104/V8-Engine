@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f458c773_4c0e94ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-12T10:48:44Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db17381_07d7e7a5",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4046,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-12T10:48:44Z",
+      "side": 1,
+      "message": "Note: I introduced a lot of new protected sections here and below for things that I also need in the wrapper builder.\nI can move them in a single dedicated protected section, but I thought I would do it in a separate change to make this one easier to review.",
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "120312b8_45263229",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6042,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-12T10:48:44Z",
+      "side": 1,
+      "message": "Note: I had to add this to pass the regression test that you added there:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5277246",
+      "range": {
+        "startLine": 6042,
+        "startChar": 31,
+        "endLine": 6042,
+        "endChar": 53
+      },
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
