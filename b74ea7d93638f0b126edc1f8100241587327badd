@@ -16,6 +16,92 @@
       "message": "Hi Matthias, I had to make a few changes to the int64 lowering to support the js-to-wasm Turboshaft wrappers, PTAL.",
       "revId": "b74ea7d93638f0b126edc1f8100241587327badd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0dff27_ca41af4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-12T10:47:20Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "b74ea7d93638f0b126edc1f8100241587327badd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4b3520_ca9c34df",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-12T10:47:20Z",
+      "side": 1,
+      "message": "For which kind of parameters is this possible?\nIs there any chance that these paramters could be 64 bit values (and need to be lowered to tuples) themselves?",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 37
+      },
+      "revId": "b74ea7d93638f0b126edc1f8100241587327badd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b531de0_d8bdf21f",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-12T10:47:20Z",
+      "side": 1,
+      "message": "Which cases does this cover? Can you please add a comment?",
+      "range": {
+        "startLine": 672,
+        "startChar": 20,
+        "endLine": 672,
+        "endChar": 45
+      },
+      "revId": "b74ea7d93638f0b126edc1f8100241587327badd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9710adf7_bfe5494b",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-12T10:47:20Z",
+      "side": 1,
+      "message": "I guess, this should\u0027ve been passed by value in the original already.\nAlso let\u0027s rename it as `v` doesn\u0027t make much sense for `MachineRepresentation`.\n```suggestion\n                               [](MachineRepresentation rep) {\n                                 return rep \u003d\u003d MachineRepresentation::kWord64;\n                               });\n```",
+      "range": {
+        "startLine": 768,
+        "startChar": 31,
+        "endLine": 770,
+        "endChar": 34
+      },
+      "revId": "b74ea7d93638f0b126edc1f8100241587327badd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
