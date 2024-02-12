@@ -16,6 +16,41 @@
       "message": "I\u0027ve seen 2% in Android for Speedometer, and pinpoint is reflecting this.",
       "revId": "1044dc830f735bab6d4e869b356ae611215b3cb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7baf5dd_e78bbf2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-12T08:38:28Z",
+      "side": 1,
+      "message": "Thanks, that is really quite interesting.\n\nI also spun up a jetstream and a speedometer 3 pinpoint, so we have these numbers too attached to the cl soon.",
+      "revId": "1044dc830f735bab6d4e869b356ae611215b3cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83919980_c0c5e913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-12T08:38:28Z",
+      "side": 1,
+      "message": "Did you also play with reducing turbofan too? If this is due to congestion, then intuitively it seems we should reduce all tiers similarly.",
+      "parentUuid": "a59abafa_ede498ef",
+      "revId": "1044dc830f735bab6d4e869b356ae611215b3cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
