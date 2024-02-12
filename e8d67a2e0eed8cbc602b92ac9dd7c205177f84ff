@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388062d6_93e41603",
+        "filename": "test/inspector/debugger/break-on-exception-promise-catch-prediction-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-02-12T13:37:00Z",
+      "side": 1,
+      "message": "Looks like this test case doesn\u0027t test what it means to, so I will remove it.",
+      "revId": "e8d67a2e0eed8cbc602b92ac9dd7c205177f84ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
