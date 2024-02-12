@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a80eab5_8e32b423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-12T11:14:19Z",
+      "side": 1,
+      "message": "Thanks for the quick review!",
+      "parentUuid": "8b0dff27_ca41af4a",
+      "revId": "b74ea7d93638f0b126edc1f8100241587327badd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c4b3520_ca9c34df",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-02-12T10:47:20Z",
       "side": 1,
       "message": "For which kind of parameters is this possible?\nIs there any chance that these paramters could be 64 bit values (and need to be lowered to tuples) themselves?",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 37
+      },
+      "revId": "b74ea7d93638f0b126edc1f8100241587327badd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0379e161_1e5daf0b",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-12T11:14:19Z",
+      "side": 1,
+      "message": "There is at least the case of the special context parameter, which is at param_count + 2 and which I needed to support for the js-to-wasm wrapper, see:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/linkage.h;drc\u003d35406c8d4b7301ede262aeedfc6a63e5e3cf555d;l\u003d445\nThere is also the special \"new target\" and \"arg count\" parameters. Arg count seems to be an int32, and the other are tagged, so I think we don\u0027t need any lowering here.",
+      "parentUuid": "2c4b3520_ca9c34df",
       "range": {
         "startLine": 161,
         "startChar": 8,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c23351_c38f831b",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-12T11:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b531de0_d8bdf21f",
+      "range": {
+        "startLine": 672,
+        "startChar": 20,
+        "endLine": 672,
+        "endChar": 45
+      },
+      "revId": "b74ea7d93638f0b126edc1f8100241587327badd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9710adf7_bfe5494b",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-02-12T10:47:20Z",
       "side": 1,
       "message": "I guess, this should\u0027ve been passed by value in the original already.\nAlso let\u0027s rename it as `v` doesn\u0027t make much sense for `MachineRepresentation`.\n```suggestion\n                               [](MachineRepresentation rep) {\n                                 return rep \u003d\u003d MachineRepresentation::kWord64;\n                               });\n```",
+      "range": {
+        "startLine": 768,
+        "startChar": 31,
+        "endLine": 770,
+        "endChar": 34
+      },
+      "revId": "b74ea7d93638f0b126edc1f8100241587327badd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d708a7dd_5acc8185",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-12T11:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9710adf7_bfe5494b",
       "range": {
         "startLine": 768,
         "startChar": 31,
