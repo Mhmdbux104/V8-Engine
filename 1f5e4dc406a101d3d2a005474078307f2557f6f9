@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f351277d_7df247bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-12T18:27:20Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "1f5e4dc406a101d3d2a005474078307f2557f6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5034628_d156e987",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-12T18:27:20Z",
+      "side": 1,
+      "message": "I don\u0027t really like this interface.\nIn the line above we construct an owning pointer and store it in a raw pointer. Returning then would leak the memory. Now here we take a raw pointer and we also take over ownership.\nCan\u0027t we just make this function expect a `std::unique_ptr\u003cItracer\u003e`? You could still pass a default-constructed one if you don\u0027t want to provide it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 68,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "1f5e4dc406a101d3d2a005474078307f2557f6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627db917_035b7900",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-12T18:27:20Z",
+      "side": 1,
+      "message": "Nit: Could we change this to `return {};` and make the `kInvalid` the default value for all the members?\nThen `RecGroup().valid()` would be well-defined.",
+      "range": {
+        "startLine": 677,
+        "startChar": 6,
+        "endLine": 677,
+        "endChar": 44
+      },
+      "revId": "1f5e4dc406a101d3d2a005474078307f2557f6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f12d9e_2de6fa6f",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-12T18:27:20Z",
+      "side": 1,
+      "message": "See above, this would be the main reason to use `std::unique_ptr`.\nSo this function could be:\n```\nstd::unique_ptr\u003cITracer\u003e GetOffsetsProvider() {\n  return std::move(offsets_provider_);`\n}\n```",
+      "range": {
+        "startLine": 1171,
+        "startChar": 4,
+        "endLine": 1173,
+        "endChar": 18
+      },
+      "revId": "1f5e4dc406a101d3d2a005474078307f2557f6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
