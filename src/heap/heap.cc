@@ -7428,11 +7428,11 @@ void Heap::FinishSweepingIfOutOfWork() {
     // to complete sweeping though.
     EnsureSweepingCompleted(SweepingForcedFinalizationMode::kV8Only);
   }
-  if (cpp_heap()) {
-    // Ensure that sweeping is also completed for the C++ managed heap, if one
-    // exists and it's out of work.
-    CppHeap::From(cpp_heap())->FinishSweepingIfOutOfWork();
-  }
+  // if (cpp_heap()) {
+  //   // Ensure that sweeping is also completed for the C++ managed heap, if one
+  //   // exists and it's out of work.
+  //   CppHeap::From(cpp_heap())->FinishSweepingIfOutOfWork();
+  // }
 }
 
 void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
