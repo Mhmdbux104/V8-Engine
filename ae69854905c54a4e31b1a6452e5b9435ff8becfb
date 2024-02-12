@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13aced1_a1cd741a",
+        "filename": "test/inspector/debugger/break-on-exception-promise-catch-prediction-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-02-12T16:35:40Z",
+      "side": 1,
+      "message": "This is an exception in a promise constructor that has already resolved. Note that both the old and new code make the same prediction here as in throwInPromiseConstructor. That case is common and this one is weird, so this is a net improvement. It might be possible to check whether a promise constructor is already fulfilled to fix this in a future cl, but I\u0027m not sure the additional complication would be worth it to fix this case.",
+      "revId": "ae69854905c54a4e31b1a6452e5b9435ff8becfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79fee346_d87de18c",
+        "filename": "test/inspector/debugger/break-on-exception-promise-catch-prediction-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-02-12T16:35:40Z",
+      "side": 1,
+      "message": "This is a tricky test case that the old code gets right for the wrong reason; it thinks a promise will be caught by a try/catch block in a synchronous function when it will actually be caught be a .catch() method.",
+      "revId": "ae69854905c54a4e31b1a6452e5b9435ff8becfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230d1403_08d504a6",
+        "filename": "test/inspector/debugger/break-on-exception-promise-catch-prediction-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-02-12T16:35:40Z",
+      "side": 1,
+      "message": "Unclear to me why a Promise.race() that is already fulfilled is reported as an uncaught exception when a Promise.any() that is already fulfilled is not. Note that both the old code and new code make the same prediction for ignoredPromiseRace and ignoredPromiseAny, and the promises being rejected look the same, so we\u0027ve just traded which one we get wrong. It may be possible to add some special case code for Promise.race, but it\u0027s not clear to me that the behavior of reporting this exception as uncaught is correct.",
+      "revId": "ae69854905c54a4e31b1a6452e5b9435ff8becfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
