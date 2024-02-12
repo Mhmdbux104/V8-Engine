@@ -122,7 +122,7 @@ Correctly predicted as uncaught
 
 Running test: testCase
 > Throwing from throwInPromiseConstructor, handling with awaitAndCreateInTry
-Paused on uncaught promiseRejection
+Paused on caught promiseRejection
 (anonymous) (catch-prediction.js:18:28)
 throwInPromiseConstructor (catch-prediction.js:18:9)
 awaitAndCreateInTry (catch-prediction.js:193:10)
@@ -137,7 +137,7 @@ console: awaiting promise
 console: caught
 console: finished without error
 
-PREDICTION MISMATCH: Exception was caught but was predicted to be uncaught
+Correctly predicted as caught
 ------------------------------------------------------
 
 Running test: testCase
@@ -181,7 +181,7 @@ Correctly predicted as uncaught
 
 Running test: testCase
 > Throwing from rejectInPromiseConstructor, handling with awaitAndCreateInTry
-Paused on uncaught promiseRejection
+Paused on caught promiseRejection
 (anonymous) (catch-prediction.js:23:4)
 rejectInPromiseConstructor (catch-prediction.js:22:9)
 awaitAndCreateInTry (catch-prediction.js:193:10)
@@ -207,7 +207,7 @@ console: awaiting promise
 console: caught
 console: finished without error
 
-PREDICTION MISMATCH: Exception was caught but was predicted to be uncaught
+Correctly predicted as caught
 ------------------------------------------------------
 
 Running test: testCase
@@ -611,7 +611,7 @@ Correctly predicted as uncaught
 
 Running test: testCase
 > Throwing from rejectInGenerator, handling with awaitAndCreateInTry
-Paused on uncaught promiseRejection
+Paused on caught promiseRejection
 promiseReject (catch-prediction.js:14:17)
 gen (catch-prediction.js:91:10)
 rejectInGenerator (catch-prediction.js:93:18)
@@ -627,7 +627,7 @@ console: awaiting promise
 console: caught
 console: finished without error
 
-PREDICTION MISMATCH: Exception was caught but was predicted to be uncaught
+Correctly predicted as caught
 ------------------------------------------------------
 
 Running test: testCase
@@ -920,7 +920,7 @@ Correctly predicted as caught
 
 Running test: testCase
 > Throwing from promiseRejectInTry, handling with dontHandleAsync
-Paused on caught promiseRejection
+Paused on uncaught promiseRejection
 promiseRejectInTry (catch-prediction.js:150:19)
 dontHandleAsync (catch-prediction.js:187:8)
 runWithResolution (catch-prediction.js:431:22)
@@ -941,7 +941,7 @@ runWithResolution (catch-prediction.js:431:22)
 testWrapper (catch-prediction.js:442:8)
 (anonymous) (test_framework.js:0:0)
 
-PREDICTION MISMATCH: Exception was uncaught but was predicted to be caught
+Correctly predicted as uncaught
 ------------------------------------------------------
 
 Running test: testCase
@@ -1120,7 +1120,7 @@ Correctly predicted as uncaught
 Running test: testCase
 > Throwing from throwAfterFulfillInPromiseConstructor, handling with awaitAndCreateInTry
 console: after pass
-Paused on uncaught promiseRejection
+Paused on caught promiseRejection
 (anonymous) (catch-prediction.js:180:4)
 throwAfterFulfillInPromiseConstructor (catch-prediction.js:177:9)
 awaitAndCreateInTry (catch-prediction.js:193:10)
@@ -1143,7 +1143,7 @@ testWrapper (catch-prediction.js:442:8)
 console: awaiting promise
 console: finished without error
 
-Correctly predicted as uncaught
+PREDICTION MISMATCH: Exception was uncaught but was predicted to be caught
 ------------------------------------------------------
 
 Running test: testCase
@@ -1272,7 +1272,7 @@ Correctly predicted as caught
 
 Running test: testCase
 > Throwing from promiseReject, handling with catchMethodInTry
-Paused on caught promiseRejection
+Paused on uncaught promiseRejection
 promiseReject (catch-prediction.js:14:17)
 catchMethodInTry (catch-prediction.js:211:4)
 runWithResolution (catch-prediction.js:431:22)
@@ -1286,7 +1286,7 @@ console: awaiting promise
 console: caught
 console: finished without error
 
-Correctly predicted as caught
+PREDICTION MISMATCH: Exception was caught but was predicted to be uncaught
 ------------------------------------------------------
 
 Running test: testCase
@@ -1469,7 +1469,7 @@ Correctly predicted as uncaught
 
 Running test: testCase
 > Throwing from promiseReject, handling with fireAndForgetInTry
-Paused on caught promiseRejection
+Paused on uncaught promiseRejection
 promiseReject (catch-prediction.js:14:17)
 fireAndForgetInTry (catch-prediction.js:254:4)
 runWithResolution (catch-prediction.js:431:22)
@@ -1490,7 +1490,7 @@ testWrapper (catch-prediction.js:442:8)
 console: awaiting promise
 console: finished without error
 
-PREDICTION MISMATCH: Exception was uncaught but was predicted to be caught
+Correctly predicted as uncaught
 ------------------------------------------------------
 
 Running test: testCase
@@ -1832,7 +1832,7 @@ Running test: testCase
 > Throwing from rejectAfterDelayInPromiseConstructor, handling with ignoredPromiseRaceInTry
 console: awaiting promise
 console: finished without error
-Paused on caught promiseRejection
+Paused on uncaught promiseRejection
 (anonymous) (catch-prediction.js:10:56)
 -- setTimeout --
 (anonymous) (catch-prediction.js:10:39)
@@ -1857,7 +1857,7 @@ runWithResolution (catch-prediction.js:431:22)
 testWrapper (catch-prediction.js:442:8)
 (anonymous) (test_framework.js:0:0)
 
-PREDICTION MISMATCH: Exception was uncaught but was predicted to be caught
+Correctly predicted as uncaught
 ------------------------------------------------------
 
 Running test: testCase
@@ -2109,7 +2109,7 @@ Running test: testCase
 > Throwing from rejectAfterDelayInPromiseConstructor, handling with ignoredPromiseAnyInTry
 console: awaiting promise
 console: finished without error
-Paused on caught promiseRejection
+Paused on uncaught promiseRejection
 (anonymous) (catch-prediction.js:10:56)
 -- setTimeout --
 (anonymous) (catch-prediction.js:10:39)
@@ -2122,7 +2122,7 @@ testWrapper (catch-prediction.js:442:8)
 (anonymous) (test_framework.js:0:0)
 
 
-Correctly predicted as caught
+PREDICTION MISMATCH: Exception was caught but was predicted to be uncaught
 ------------------------------------------------------
 
 Running test: testCase
@@ -2189,7 +2189,7 @@ Running test: testCase
 > Throwing from rejectAfterDelayInPromiseConstructor, handling with ignoredPromiseAnyWithIndirectionInTry
 console: awaiting promise
 console: finished without error
-Paused on caught promiseRejection
+Paused on uncaught promiseRejection
 (anonymous) (catch-prediction.js:10:56)
 -- setTimeout --
 (anonymous) (catch-prediction.js:10:39)
@@ -2203,7 +2203,7 @@ testWrapper (catch-prediction.js:442:8)
 (anonymous) (test_framework.js:0:0)
 
 
-Correctly predicted as caught
+PREDICTION MISMATCH: Exception was caught but was predicted to be uncaught
 ------------------------------------------------------
 
 Running test: testCase
@@ -2362,7 +2362,7 @@ Correctly predicted as uncaught
 
 Running test: testCase
 > Throwing from promiseReject, handling with catchInGenerator
-Paused on caught promiseRejection
+Paused on uncaught promiseRejection
 promiseReject (catch-prediction.js:14:17)
 gen (catch-prediction.js:406:12)
 catchInGenerator (catch-prediction.js:411:18)
@@ -2385,7 +2385,7 @@ runWithResolution (catch-prediction.js:431:22)
 testWrapper (catch-prediction.js:442:8)
 (anonymous) (test_framework.js:0:0)
 
-PREDICTION MISMATCH: Exception was uncaught but was predicted to be caught
+Correctly predicted as uncaught
 ------------------------------------------------------
 
 Running test: testCase
