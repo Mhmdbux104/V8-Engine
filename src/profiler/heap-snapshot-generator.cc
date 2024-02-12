@@ -1871,8 +1871,9 @@ void V8HeapExplorer::ExtractBytecodeArrayReferences(
   RecursivelyTagConstantPool(bytecode->constant_pool(), "(constant pool)",
                              HeapEntry::kCode, 3);
   TagObject(bytecode->handler_table(), "(handler table)", HeapEntry::kCode);
-  TagObject(bytecode->source_position_table(kAcquireLoad),
-            "(source position table)", HeapEntry::kCode);
+  // TODO here and elsewhere, use SourcePositionTable instead?
+  TagObject(bytecode->raw_source_position_table(), "(source position table)",
+            HeapEntry::kCode);
 }
 
 void V8HeapExplorer::ExtractScopeInfoReferences(HeapEntry* entry,

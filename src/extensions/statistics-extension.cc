@@ -165,13 +165,13 @@ void StatisticsExtension::GetCounters(
         maybe_source_positions = code->source_position_table();
       } else if (IsBytecodeArray(obj)) {
         maybe_source_positions =
-            BytecodeArray::cast(obj)->source_position_table(kAcquireLoad);
+            BytecodeArray::cast(obj)->raw_source_position_table();
       } else {
         continue;
       }
-      if (!IsByteArray(maybe_source_positions)) continue;
-      Tagged<ByteArray> source_positions =
-          ByteArray::cast(maybe_source_positions);
+      if (!IsTrustedByteArray(maybe_source_positions)) continue;
+      Tagged<TrustedByteArray> source_positions =
+          TrustedByteArray::cast(maybe_source_positions);
       if (source_positions->length() == 0) continue;
       source_position_table_total += source_positions->AllocatedSize();
     }

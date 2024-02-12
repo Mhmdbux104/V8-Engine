@@ -101,21 +101,37 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
         *options.bytecode_or_interpreter_data.ToHandleChecked();
     DCHECK(IsBytecodeArray(data) || IsInterpreterData(data));
     code->set_bytecode_or_interpreter_data(ExposedTrustedObject::cast(data));
-    code->set_bytecode_offset_table(
-        *options.bytecode_offsets_or_source_position_table);
+    if (options.bytecode_offsets_or_source_position_table.is_null()) {
+      code->set_bytecode_offset_table(*empty_trusted_byte_array());
+    } else {
+      code->set_bytecode_offset_table(
+          *options.bytecode_offsets_or_source_position_table.ToHandleChecked());
+    }
   } else if (options.kind == CodeKind::MAGLEV ||
              options.kind == CodeKind::TURBOFAN) {
     DCHECK(options.bytecode_or_interpreter_data.is_null());
     code->set_deoptimization_data(
         *options.deoptimization_data.ToHandleChecked());
-    code->set_source_position_table(
-        *options.bytecode_offsets_or_source_position_table);
+
+    if (options.bytecode_offsets_or_source_position_table.is_null()) {
+      code->set_source_position_table(*empty_trusted_byte_array());
+    } else {
+      code->set_source_position_table(
+          *options.bytecode_offsets_or_source_position_table.ToHandleChecked());
+    }
   } else {
-    DCHECK(options.deoptimization_data.is_null() &&
-           options.bytecode_or_interpreter_data.is_null());
+    DCHECK(options.deoptimization_data.is_null());
+    DCHECK(options.bytecode_or_interpreter_data.is_null());
+    // TODO investigate why this fails
+    // DCHECK(options.bytecode_offsets_or_source_position_table.is_null());
+    if (options.bytecode_offsets_or_source_position_table.is_null()) {
+      // code->clear_source_position_table();
+      code->set_source_position_table(*empty_trusted_byte_array());
+    } else {
+      code->set_source_position_table(
+          *options.bytecode_offsets_or_source_position_table.ToHandleChecked());
+    }
     code->clear_deoptimization_data_and_interpreter_data();
-    code->set_source_position_table(
-        *options.bytecode_offsets_or_source_position_table);
   }
 
   Handle<InstructionStream> istream;
