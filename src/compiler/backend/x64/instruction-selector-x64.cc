@@ -1036,7 +1036,19 @@ void InstructionSelectorT<Adapter>::VisitTraceInstruction(node_t node) {
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitStackSlot(node_t node) {
   StackSlotRepresentation rep = this->stack_slot_representation_of(node);
+
+  bool is_tagged = false;
+  if constexpr (Adapter::IsTurboshaft) {
+    is_tagged =
+        this->Get(node).template Cast<turboshaft::StackSlotOp>().is_tagged;
+  }
+
   int slot = frame_->AllocateSpillSlot(rep.size(), rep.alignment());
+
+  if (is_tagged) {
+    frame_->AddTaggedStackSlot(slot);
+  }
+
   OperandGenerator g(this);
 
   Emit(kArchStackSlot, g.DefineAsRegister(node),
