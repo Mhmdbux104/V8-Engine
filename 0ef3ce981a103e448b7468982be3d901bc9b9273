@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d1a805_0cdcca3b",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-12T16:53:30Z",
+      "side": 1,
+      "message": "I have a (vague, low-priority) plan to remove the mechanism controlled by this parameter and replace it with the more generic tracer infrastructure.",
+      "range": {
+        "startLine": 130,
+        "startChar": 28,
+        "endLine": 130,
+        "endChar": 59
+      },
+      "revId": "0ef3ce981a103e448b7468982be3d901bc9b9273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4629c7e_f9a31030",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-stringref.wat.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-12T16:53:30Z",
+      "side": 1,
+      "message": "This type was previously not printed because of the `kSkipFunctionTypesInTypeSection` flag (which is legacy behavior taken over from the external `wasmparser` we used to use; it makes sense because signatures are printed later as part of the functions themselves). When we print explicit recgroups though, it would be weird not to print the types in them, even when those are function signatures.",
+      "range": {
+        "startLine": 4,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 3
+      },
+      "revId": "0ef3ce981a103e448b7468982be3d901bc9b9273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
