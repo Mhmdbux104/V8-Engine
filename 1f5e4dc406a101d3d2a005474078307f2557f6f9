@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60eb721_5dcfe9c7",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-12T18:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5034628_d156e987",
+      "range": {
+        "startLine": 38,
+        "startChar": 68,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "1f5e4dc406a101d3d2a005474078307f2557f6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "627db917_035b7900",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c8faa7_f308e351",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-12T18:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "627db917_035b7900",
+      "range": {
+        "startLine": 677,
+        "startChar": 6,
+        "endLine": 677,
+        "endChar": 44
+      },
+      "revId": "1f5e4dc406a101d3d2a005474078307f2557f6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2f12d9e_2de6fa6f",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-02-12T18:27:20Z",
       "side": 1,
       "message": "See above, this would be the main reason to use `std::unique_ptr`.\nSo this function could be:\n```\nstd::unique_ptr\u003cITracer\u003e GetOffsetsProvider() {\n  return std::move(offsets_provider_);`\n}\n```",
+      "range": {
+        "startLine": 1171,
+        "startChar": 4,
+        "endLine": 1173,
+        "endChar": 18
+      },
+      "revId": "1f5e4dc406a101d3d2a005474078307f2557f6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5872d9c6_cfd300c8",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-12T18:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2f12d9e_2de6fa6f",
       "range": {
         "startLine": 1171,
         "startChar": 4,
