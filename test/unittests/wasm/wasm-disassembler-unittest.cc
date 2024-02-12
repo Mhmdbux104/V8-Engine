@@ -36,8 +36,7 @@ void CheckDisassemblerOutput(base::Vector<const uint8_t> module_bytes,
   MultiLineStringBuilder output_sb;
 
   constexpr bool kNoOffsets = false;
-  ModuleDisassembler md(output_sb, module, &names, wire_bytes, &allocator,
-                        kNoOffsets);
+  ModuleDisassembler md(output_sb, module, &names, wire_bytes, &allocator);
   constexpr size_t max_mb = 100;  // Even 1 would be enough.
   md.PrintModule({0, 2}, max_mb);
 

@@ -56,6 +56,7 @@ class ITracer {
   virtual void ElementOffset(uint32_t offset) = 0;
   virtual void DataOffset(uint32_t offset) = 0;
   virtual void StringOffset(uint32_t offset) = 0;
+  virtual void RecGroupOffset(uint32_t offset, uint32_t group_size) = 0;
 
   // Hooks for annotated hex dumps.
   virtual void Bytes(const uint8_t* start, uint32_t count) = 0;
