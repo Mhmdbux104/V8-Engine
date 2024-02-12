@@ -5201,11 +5201,14 @@ Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
   }
 
   // Set the new prototype of the object.
+  // FIXME: maybe change here
 
   isolate->UpdateNoElementsProtectorOnSetPrototype(real_receiver);
   isolate->UpdateTypedArraySpeciesLookupChainProtectorOnSetPrototype(
       real_receiver);
   isolate->UpdateNumberStringNotRegexpLikeProtectorOnSetPrototype(
+      real_receiver);
+  isolate->UpdateStringPrototypeValueOfProtectorOnSetPrototype(
       real_receiver);
 
   Handle<Map> new_map = Map::TransitionToUpdatePrototype(

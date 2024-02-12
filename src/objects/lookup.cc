@@ -338,6 +338,12 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
         (IsJSPrimitiveWrapper(*receiver) || IsJSObjectPrototype(*receiver))) {
       Protectors::InvalidateNumberStringNotRegexpLike(isolate);
     }
+  } else if (*name == roots.valueOf_string()) {
+    if (!Protectors::IsStringPrototypeValueOfIntact(isolate)) return;
+    if (isolate->IsInAnyContext(
+                   *receiver, Context::INITIAL_STRING_PROTOTYPE_INDEX)) {
+      Protectors::InvalidateStringPrototypeValueOf(isolate);
+    }
   }
 }
 
