@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da1897c0_d349d0f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-12T09:37:24Z",
+      "side": 1,
+      "message": "@evih@chromium.org: PTAL. In patchset 2 I removed the update of `fuzztest` as it causes the linker errors reported in PS#1.\nI\u0027ll investigate them separately and try to figure out what\u0027s going on but given that we haven\u0027t rolled since Wednesday last week, let\u0027s unblock the current dependencies first. 😊",
+      "revId": "bba61b70584353ac1d1ffefb4c0b26778766cb20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
