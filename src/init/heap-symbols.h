@@ -464,7 +464,6 @@
   V(_, unit_string, "unit")                                                   \
   V(_, URIError_string, "URIError")                                           \
   V(_, UTC_string, "UTC")                                                     \
-  V(_, valueOf_string, "valueOf")                                             \
   V(_, WeakMap_string, "WeakMap")                                             \
   V(_, WeakRef_string, "WeakRef")                                             \
   V(_, WeakSet_string, "WeakSet")                                             \
@@ -553,7 +552,8 @@
   V(_, constructor_string, "constructor")                      \
   V(_, next_string, "next")                                    \
   V(_, resolve_string, "resolve")                              \
-  V(_, then_string, "then")
+  V(_, then_string, "then") \
+  V(_, valueOf_string, "valueOf")
 
 // Note that the description string should be part of the internalized
 // string roots to make sure we don't accidentally end up allocating the

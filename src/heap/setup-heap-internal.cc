@@ -1115,6 +1115,7 @@ bool Heap::CreateReadOnlyObjects() {
   {
     // All Names that can cause protector invalidation have to be allocated
     // consecutively to allow for fast checks
+    // FIXME: do we need to change this?
 
     // Allocate the symbols's internal strings first, so we don't get
     // interleaved string allocations for the symbols later.
@@ -1362,6 +1363,7 @@ void Heap::CreateInitialMutableObjects() {
   set_set_iterator_protector(*factory->NewProtector());
   set_string_iterator_protector(*factory->NewProtector());
   set_string_length_protector(*factory->NewProtector());
+  set_string_prototype_value_of_protector(*factory->NewProtector());
   set_number_string_not_regexp_like_protector(*factory->NewProtector());
   set_typed_array_species_protector(*factory->NewProtector());
 

@@ -5333,6 +5333,18 @@ void Isolate::UpdateNumberStringNotRegexpLikeProtectorOnSetPrototype(
   }
 }
 
+void Isolate::UpdateStringPrototypeValueOfProtectorOnSetPrototype(
+    Handle<JSObject> object) {
+  if (!Protectors::IsStringPrototypeValueOfIntact(this)) {
+    return;
+  }
+
+  // This overshoots, but should be rare enough.
+  if (IsJSPrimitiveWrapper(*object)) {
+    Protectors::InvalidateStringPrototypeValueOf(this);
+  }
+}
+
 static base::RandomNumberGenerator* ensure_rng_exists(
     base::RandomNumberGenerator** rng, int seed) {
   if (*rng == nullptr) {
