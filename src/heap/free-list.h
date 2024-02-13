@@ -428,7 +428,7 @@ class V8_EXPORT_PRIVATE FreeListManyCachedFastPathBase
       min_block_size_ =
           (v8_flags.minor_ms && (v8_flags.minor_ms_min_lab_size_kb > 0))
               ? (v8_flags.minor_ms_min_lab_size_kb * KB)
-              : kFastPathStart;
+              : 1024;
     }
   }
 
