@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "150b181c_dc4109f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-02-13T14:26:44Z",
+      "side": 1,
+      "message": "Added more detail on cases I\u0027ve fixed. The regressions go away with the change to the inspector test. The one remaining case is one where a try/catch block is used to trick the catch predictor into reporting as caught a promise that will actually be caught by a .caught() method. The previous code only worked by accident there.",
+      "parentUuid": "44ccfae1_eba79c64",
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c7223d3e_469610c1",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1604bbdc_15fe939d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2917,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-02-13T14:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bce80177_a9de94c9",
+      "range": {
+        "startLine": 2917,
+        "startChar": 0,
+        "endLine": 2917,
+        "endChar": 36
+      },
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69209f31_ab52ac8a",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-02-13T06:32:36Z",
       "side": 1,
       "message": "`if (is_promise_rejection \u0026\u0026 frame-\u003eis_java_script()) {`",
+      "range": {
+        "startLine": 2972,
+        "startChar": 0,
+        "endLine": 2973,
+        "endChar": 42
+      },
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b0dece_464685ce",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-02-13T14:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69209f31_ab52ac8a",
       "range": {
         "startLine": 2972,
         "startChar": 0,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b071fc2_c1054798",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-02-13T14:26:44Z",
+      "side": 1,
+      "message": "Done. I assume it\u0027s not a problem that promise might already be set?",
+      "parentUuid": "43a232c1_fcf3474f",
+      "range": {
+        "startLine": 3028,
+        "startChar": 0,
+        "endLine": 3035,
+        "endChar": 16
+      },
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bfb5e3f_19c032b3",
@@ -117,6 +207,30 @@
       "writtenOn": "2024-02-13T06:32:36Z",
       "side": 1,
       "message": "Not sure I follow the question in this comment. The V8 inspector installs the `async event delegate` once we enable async stack traces.\n\nThe `RunPromiseHook` function below will then forward the interesting events to the V8 inspector so we can build the async stack trace tree.",
+      "range": {
+        "startLine": 5936,
+        "startChar": 0,
+        "endLine": 5937,
+        "endChar": 58
+      },
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c48de9_326f33c1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5937,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-02-13T14:26:44Z",
+      "side": 1,
+      "message": "Sorry, this shouldn\u0027t be here. I was stepping through this and it appeared that the call to HasAsyncEventDelegate() was redundant, and I added a comment because I thought I might want to investigate further, but it isn\u0027t a problem as far as I know and isn\u0027t relevant to my cl.",
+      "parentUuid": "7bfb5e3f_19c032b3",
       "range": {
         "startLine": 5936,
         "startChar": 0,
