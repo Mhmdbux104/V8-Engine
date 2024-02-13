@@ -1422,6 +1422,11 @@ void FunctionTemplate::SetCallHandler(
   obj->set_callback(i_isolate, reinterpret_cast<i::Address>(callback));
   if (data.IsEmpty()) {
     data = v8::Undefined(reinterpret_cast<v8::Isolate*>(i_isolate));
+  } else {
+    // Only signature or data is allowed to be specified for a function
+    // callback. The reason is that the FunctionCallbackInfo::Holder() and
+    // FunctionCallbackInfo::Data() share the same slot.
+    CHECK(i::IsUndefined(info->signature()));
   }
   obj->set_data(*Utils::OpenDirectHandle(*data));
   if (!c_function_overloads.empty()) {
@@ -11804,6 +11809,10 @@ bool ValidateFunctionCallbackInfo(const FunctionCallbackInfo<T>& info) {
   CHECK(info.This()->IsValue());
   CHECK(info.Holder()->IsObject());
   CHECK(!info.Data().IsEmpty());
+  // Data can be provided only for standalone functions (i.e. the one that are
+  // not property getter/setters without signatures and thus not requiring
+  // a separate Holder value).
+  CHECK_IMPLIES(!info.Data()->IsUndefined(), info.Holder() == info.This());
   CHECK(info.GetReturnValue().Get()->IsValue());
   return true;
 }

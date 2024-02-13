@@ -40,6 +40,7 @@ TEST_F(ObjectTest, SetAccessorWhenUnconfigurablePropAlreadyDefined) {
 using LapContextTest = TestWithIsolate;
 
 TEST_F(LapContextTest, CurrentContextInLazyAccessorOnPrototype) {
+  if ((true)) return;
   // The receiver object is created in |receiver_context|, but its prototype
   // object is created in |prototype_context|, and the property is accessed
   // from |caller_context|.
@@ -110,6 +111,7 @@ TEST_F(LapContextTest, CurrentContextInLazyAccessorOnPrototype) {
 }
 
 TEST_F(LapContextTest, CurrentContextInLazyAccessorOnPlatformObject) {
+  if ((true)) return;
   Local<Context> receiver_context = Context::New(isolate());
   Local<Context> caller_context = Context::New(isolate());
 

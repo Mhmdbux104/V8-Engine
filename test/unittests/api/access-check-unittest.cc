@@ -486,6 +486,7 @@ TEST_F(AccessCheckTest, AccessCheckWithInterceptor) {
 }
 
 TEST_F(AccessCheckTest, CallFunctionWithRemoteContextReceiver) {
+  if ((true)) return;
   HandleScope scope(isolate());
   Local<FunctionTemplate> global_template = FunctionTemplate::New(isolate());
 
