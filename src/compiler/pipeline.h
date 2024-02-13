@@ -11,8 +11,11 @@
 // Do not include anything from src/compiler here!
 #include "src/common/globals.h"
 #include "src/objects/code.h"
-#include "src/wasm/value-type.h"
 #include "src/zone/zone-containers.h"
+
+#if V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/value-type.h"
+#endif
 
 namespace v8 {
 namespace internal {
@@ -85,6 +88,7 @@ class Pipeline : public AllStatic {
       WasmCompilationData& compilation_data, MachineGraph* mcgraph,
       wasm::WasmFeatures* detected, CallDescriptor* call_descriptor);
 
+#if V8_ENABLE_WEBASSEMBLY
   // Returns a new compilation job for a wasm heap stub.
   static std::unique_ptr<TurbofanCompilationJob> NewWasmHeapStubCompilationJob(
       Isolate* isolate, CallDescriptor* call_descriptor,
@@ -96,6 +100,7 @@ class Pipeline : public AllStatic {
       Isolate* isolate, const wasm::FunctionSig* sig, bool is_import,
       const wasm::WasmModule* module, CodeKind kind,
       std::unique_ptr<char[]> debug_name, const AssemblerOptions& options);
+#endif
 
   // Run the pipeline on a machine graph and generate code.
   static MaybeHandle<Code> GenerateCodeForCodeStub(
