@@ -16,6 +16,46 @@
       "message": "PTAL! :)",
       "revId": "3f1b18bd34d0f1995ee24c2e9b31183db06c9f0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81476d9b_a2ceeb8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-13T17:52:30Z",
+      "side": 1,
+      "message": "LGTM with a nit.\n\nI hope there isn\u0027t some weird corner case where this situation can happen.",
+      "revId": "3f1b18bd34d0f1995ee24c2e9b31183db06c9f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7ea4d0_31afc69a",
+        "filename": "src/compiler/turboshaft/load-store-simplification-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-13T17:52:30Z",
+      "side": 1,
+      "message": "```suggestion\n        // The instruction selector / register allocator don\u0027t handle this very\n        // well, so it\u0027s easier to emit an Unreachable rather than emitting a\n        // weird store that will never be executed.\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 51
+      },
+      "revId": "3f1b18bd34d0f1995ee24c2e9b31183db06c9f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
