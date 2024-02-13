@@ -31,6 +31,7 @@
 #include "src/logging/log.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/debug-objects.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/objects/template-objects.h"
 #include "src/parsing/parse-info.h"
@@ -4205,6 +4206,14 @@ void BytecodeGenerator::BuildVariableAssignment(
           // After initializing a variable it won't be the hole anymore, so
           // elide subsequent checks.
           RememberHoleCheckInCurrentBlock(variable);
+        } else if (mode == VariableMode::kUsing) {
+          Register disposable_stack = register_allocator()->NewRegister();
+
+          RegisterList args = register_allocator()->NewRegisterList(2);
+          builder()
+              ->MoveRegister(, args[0])  // new virtual register
+              .MoveRegister(, args[1])   // from accumulator
+              .CallRuntime(Runtime::kAddDisposableValue, args);
         }
         builder()->StoreAccumulatorInRegister(destination);
       } else if (variable->throw_on_const_assignment(language_mode())) {
