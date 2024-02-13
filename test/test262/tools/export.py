@@ -21,6 +21,12 @@ def main():
       '--config-path',
       help="Absolute path to a project configuration json file.",
       default=(Path(__file__).parent / 'v8configs.json'))
+  parser.add_argument(
+      '--approver',
+      help="Flag indicating that this run will only approve and merge "
+      "exisiting PRs. Approval of these PRs needs to be done by an account "
+      "different from the one that created the PR.",
+      default=False)
   args, exporter_args = parser.parse_known_args(sys.argv)
 
   sys.path.append(args.blink_tools_path)
@@ -33,7 +39,7 @@ def main():
 
   add_depot_tools_dir_to_os_path()
   host = Host(project_config_factory=config_from_file(args.config_path))
-  exporter = V8TestExporter(host)
+  exporter = V8TestExporter(host, approver=args.approver)
   try:
     success = exporter.main(exporter_args[1:])
     host.exit(0 if success else 1)
