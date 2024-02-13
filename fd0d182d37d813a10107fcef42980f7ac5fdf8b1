@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d368621_9ae21040",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-13T20:21:20Z",
+      "side": 1,
+      "message": "Ah we can do it to the classic output-ref trick (see [1] for an existing example):\n\n```\nif (Accessor:ToTypedSearchValue(search_value, \u0026typed_search_value)) {\n  return Just(false);\n}\n```\n\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/objects-inl.h;drc\u003d41e2ef2c4bd403419ee390ec9f543238be29f489;bpv\u003d1;bpt\u003d1;l\u003d1277",
+      "parentUuid": "9b350532_3d4ed342",
+      "range": {
+        "startLine": 3590,
+        "startChar": 5,
+        "endLine": 3607,
+        "endChar": 7
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ef3bb98_d69b994b",
         "filename": "src/objects/elements.cc",
         "patchSetId": 54
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "Replied above.",
       "parentUuid": "b481ad48_7706107b",
+      "range": {
+        "startLine": 4055,
+        "startChar": 19,
+        "endLine": 4055,
+        "endChar": 44
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79da03c2_e345ab43",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 4055,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-13T20:21:20Z",
+      "side": 1,
+      "message": "I guess we could add an explicit conversion template to simplfiy this in the future. Can you add a todo for now?",
+      "parentUuid": "943643b6_d101609f",
       "range": {
         "startLine": 4055,
         "startChar": 19,
