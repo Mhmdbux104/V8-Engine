@@ -142,7 +142,7 @@ class CppEntriesProvider {
     let response;
     let json;
     try {
-      response = await fetch(url, { timeout: 20 });
+      response = await fetch(url, { timeout: 20 * 1000 });
       if (response.status == 404) {
         throw new Error(
           `Local symbol server returned 404: ${await response.text()}`);

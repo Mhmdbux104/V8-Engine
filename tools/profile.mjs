@@ -28,6 +28,7 @@
 import { CodeMap, CodeEntry } from "./codemap.mjs";
 import { ConsArray } from "./consarray.mjs";
 import { WebInspector } from "./sourcemap.mjs";
+import {fetch} from './helper.mjs';
 
 // Used to associate log entries with source positions in scripts.
 // TODO: move to separate modules
@@ -186,7 +187,7 @@ export class Script {
     (async () => {
       try {
         let sourceMapPayload;
-        const options = { timeout: 15 };
+        const options = { timeout: 15 * 1000 };
         try {
           sourceMapPayload = await fetch(sourceMapURL, options);
         } catch (e) {

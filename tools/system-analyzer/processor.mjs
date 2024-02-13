@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import {fetch} from '../helper.mjs';
 import {LogReader, parseString, parseVarArgs} from '../logreader.mjs';
 import {Profile} from '../profile.mjs';
 import {RemoteLinuxCppEntriesProvider, RemoteMacOSCppEntriesProvider} from '../tickprocessor.mjs'
@@ -333,7 +334,7 @@ export class Processor extends LogReader {
     const url = new URL('http://localhost:8000/v8/info/platform')
     let platform = {name: 'linux'};
     try {
-      const response = await fetch(url, {timeout: 1});
+      const response = await fetch(url, {timeout: 1 * 1000});
       if (response.status == 404) {
         throw new Error(
             `Local symbol server returned 404: ${await response.text()}`);
