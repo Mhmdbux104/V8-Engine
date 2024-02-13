@@ -31,6 +31,7 @@
 #include "src/logging/log.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/debug-objects.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/objects/template-objects.h"
 #include "src/parsing/parse-info.h"
@@ -4205,6 +4206,25 @@ void BytecodeGenerator::BuildVariableAssignment(
           // After initializing a variable it won't be the hole anymore, so
           // elide subsequent checks.
           RememberHoleCheckInCurrentBlock(variable);
+        } else if (op == Token::INIT && mode == VariableMode::kUsing) {
+          // Check if it is alreade created
+          // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/bytecode-generator.cc;l=1685;bpv=1?q=bytecode-generat&ss=chromium%2Fchromium%2Fsrc
+          Register disposables_stack_register =
+              register_allocator()->NewRegister();
+          // Call a OutputCallRuntime and put the output in accumulator. and
+          // move it to another register Add a new disposable stack to the
+          // register. Registers are used to store accumulator or move another
+          // register. How to attach a new object
+
+          RegisterList args = register_allocator()->NewRegisterList(2);
+          builder()
+              ->MoveRegister(disposables_stack_register,
+                             args[0])               // new virtual register
+              .StoreAccumulatorInRegister(args[1])  // from accumulator
+              .CallRuntime(Runtime::kAddDisposableValue, args);
+
+          // Save back to accumulator
+          // Probably save the updated disposables stack in the same register
         }
         builder()->StoreAccumulatorInRegister(destination);
       } else if (variable->throw_on_const_assignment(language_mode())) {

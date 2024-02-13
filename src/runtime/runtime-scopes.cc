@@ -13,6 +13,9 @@
 #include "src/execution/isolate.h"
 #include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
 #include "src/objects/arguments-inl.h"
+#include "src/objects/fixed-array.h"
+#include "src/objects/js-disposable-stack-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/runtime/runtime-utils.h"
 
@@ -223,6 +226,60 @@ RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
   });
 
   return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_InitializeDisposeMethodList) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  Handle<JSDisposableStack> stack = isolate->factory()->NewJSDisposableStack();
+
+  return *stack;
+}
+
+RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+
+  Handle<JSDisposableStack> stack = args.at<JSDisposableStack>(0);
+  Handle<Object> value = args.at<Object>(1);
+
+  Handle<Object> dispose_method =
+      Object::GetProperty(isolate, value, isolate->factory()->dispose_symbol())
+          .ToHandleChecked();
+
+  JSDisposableStack::Add(isolate, stack, value, dispose_method);
+
+  return *value;
+}
+
+RUNTIME_FUNCTION(Runtime_DisposeDisposableStack) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  Handle<JSDisposableStack> disposable_stack = args.at<JSDisposableStack>(0);
+
+  Handle<FixedArray> stack(disposable_stack->stack(), isolate);
+
+  int index = disposable_stack->index();
+  Handle<Object> exception_obj;
+
+  while (index > 0) {
+    Tagged<Object> tagged_method = stack->get(--index);
+    Handle<Object> method(tagged_method, isolate);
+
+    Tagged<Object> tagged_value = stack->get(--index);
+    Handle<Object> value(tagged_value, isolate);
+
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, exception_obj,
+        Execution::Call(isolate, method, value, 0, nullptr));
+  }
+
+  disposable_stack->set_index(index);
+  disposable_stack->set_state(0);
+
+  return *disposable_stack;
 }
 
 namespace {
