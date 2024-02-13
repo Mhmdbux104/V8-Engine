@@ -1101,7 +1101,7 @@ struct StackSlotOperator : public Operator1<StackSlotRepresentation> {
       : Operator1<StackSlotRepresentation>(
             IrOpcode::kStackSlot, Operator::kNoDeopt | Operator::kNoThrow,
             "StackSlot", 0, 0, 0, 1, 0, 0,
-            StackSlotRepresentation(size, alignment)) {}
+            StackSlotRepresentation(size, alignment, false)) {}
 };
 
 struct MachineOperatorGlobalCache {

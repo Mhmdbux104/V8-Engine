@@ -3899,6 +3899,10 @@ void MacroAssembler::PrepareCallCFunction(int num_arguments) {
   DCHECK_NE(frame_alignment, 0);
   DCHECK_GE(num_arguments, 0);
 
+  nop();
+  nop();
+  nop();
+
   // Make stack end at alignment and allocate space for arguments and old rsp.
   movq(kScratchRegister, rsp);
   DCHECK(base::bits::IsPowerOfTwo(frame_alignment));
@@ -3960,6 +3964,9 @@ int MacroAssembler::CallCFunction(Register function, int num_arguments,
            kScratchRegister);
       movq(Operand(kRootRegister, IsolateData::fast_c_call_caller_fp_offset()),
            rbp);
+      nop();
+      nop();
+      nop();
     } else {
       DCHECK_NOT_NULL(isolate());
       // Use alternative scratch register in order not to overwrite
