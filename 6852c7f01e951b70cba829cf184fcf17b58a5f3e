@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ccfae1_eba79c64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-02-13T06:32:36Z",
+      "side": 1,
+      "message": "Can we more explicitly call out here which cases we now get right vs which regress slightly? We should be clear that this CL is a net positive and being able to rip out the promise stack is HUGE since we don\u0027t need to worry about keeping it in sync anymore.",
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7223d3e_469610c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-02-13T06:32:36Z",
+      "side": 1,
+      "message": "Great work figuring all this out! Some of the code is hard to follow \u0026 reason about, but I trust in the (now) extensive catch prediction test suite :)\n\nAlso I can\u0027t wait for the follow-up that rips out all the Push/Pop promise calls from all the async builtins!",
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce80177_a9de94c9",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2917,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-02-13T06:32:36Z",
+      "side": 1,
+      "message": "```\nHandle\u003cJSPromise\u003e promise;\nif (rejected_promise.ToHandle(\u0026promise)) {\n```\n\nso we avoid the `ToHandleChecked()` that could get out of sync with this `is_null()` check.",
+      "range": {
+        "startLine": 2917,
+        "startChar": 0,
+        "endLine": 2917,
+        "endChar": 36
+      },
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69209f31_ab52ac8a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-02-13T06:32:36Z",
+      "side": 1,
+      "message": "`if (is_promise_rejection \u0026\u0026 frame-\u003eis_java_script()) {`",
+      "range": {
+        "startLine": 2972,
+        "startChar": 0,
+        "endLine": 2973,
+        "endChar": 42
+      },
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a232c1_fcf3474f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-02-13T06:32:36Z",
+      "side": 1,
+      "message": "```\nif (rejcted_promise.ToHandle(\u0026promise) {\n  return WalkPromiseTreeInternal(this, promise, callback);\n}\nreturn false;  // Nothing caught.\n```",
+      "range": {
+        "startLine": 3028,
+        "startChar": 0,
+        "endLine": 3035,
+        "endChar": 16
+      },
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bfb5e3f_19c032b3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5937,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-02-13T06:32:36Z",
+      "side": 1,
+      "message": "Not sure I follow the question in this comment. The V8 inspector installs the `async event delegate` once we enable async stack traces.\n\nThe `RunPromiseHook` function below will then forward the interesting events to the V8 inspector so we can build the async stack trace tree.",
+      "range": {
+        "startLine": 5936,
+        "startChar": 0,
+        "endLine": 5937,
+        "endChar": 58
+      },
+      "revId": "6852c7f01e951b70cba829cf184fcf17b58a5f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
