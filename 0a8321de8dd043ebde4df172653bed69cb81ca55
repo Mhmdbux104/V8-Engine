@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ba32b1_5eb81eaf",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "83f30065_11ef6ded",
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4afda4a_08b2df30",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-02-12T15:27:15Z",
       "side": 1,
       "message": "Why are these includes needed? Could we introduce an indirection or something to avoid these includes?",
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd19cac_117daf6d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Most of them were unused, sorry about that, I removed them.\nwasm-turboshaft-compiler.h is needed for the TurboshaftCompilationJob.",
+      "parentUuid": "d4afda4a_08b2df30",
       "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de635c55_2b2f8e1d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2490,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1316849_51d560ef",
+      "range": {
+        "startLine": 2490,
+        "startChar": 14,
+        "endLine": 2490,
+        "endChar": 28
+      },
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea5dc589_cf9a2600",
@@ -88,6 +148,30 @@
       "writtenOn": "2024-02-12T15:27:15Z",
       "side": 1,
       "message": "Do you mean `BuildCallWasmFromWrapper`?",
+      "range": {
+        "startLine": 3843,
+        "startChar": 7,
+        "endLine": 3843,
+        "endChar": 31
+      },
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed996b2_ecfc22e7",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3843,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea5dc589_cf9a2600",
       "range": {
         "startLine": 3843,
         "startChar": 7,
@@ -173,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5f04f5_6d56079b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7136,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "I copied this from the turbofan wrappers, but that\u0027s a good question. AFAIK the root register is always available in wasm. I edited it now.",
+      "parentUuid": "d1cb0acf_6fa5567f",
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74330300_18c862ac",
@@ -186,6 +288,30 @@
       "writtenOn": "2024-02-12T15:27:15Z",
       "side": 1,
       "message": "Wouldn\u0027t `OpIndex::Invalid()` be just fine here?",
+      "range": {
+        "startLine": 7179,
+        "startChar": 24,
+        "endLine": 7179,
+        "endChar": 72
+      },
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f571d7a_ceaaad46",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7179,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Not by default, but I added a `using` statement at the beginning of the file now to match OpIndex and the rest.",
+      "parentUuid": "74330300_18c862ac",
       "range": {
         "startLine": 7179,
         "startChar": 24,
@@ -219,6 +345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e45b76d_ce861379",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7379,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd74b54_a8e97959",
+      "range": {
+        "startLine": 7379,
+        "startChar": 51,
+        "endLine": 7379,
+        "endChar": 60
+      },
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "028da9a0_2f36737c",
@@ -232,6 +382,30 @@
       "writtenOn": "2024-02-12T15:27:15Z",
       "side": 1,
       "message": "LOAD_IMMUTABLE_ROOT",
+      "range": {
+        "startLine": 7397,
+        "startChar": 39,
+        "endLine": 7397,
+        "endChar": 48
+      },
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab276f2_a4dad8f0",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7397,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028da9a0_2f36737c",
       "range": {
         "startLine": 7397,
         "startChar": 39,
@@ -265,6 +439,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c34d3d_ca366f6d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7480,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72ee9def_cb85842e",
+      "range": {
+        "startLine": 7480,
+        "startChar": 14,
+        "endLine": 7480,
+        "endChar": 15
+      },
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6437ed6_6e9d9353",
@@ -278,6 +476,30 @@
       "writtenOn": "2024-02-12T15:27:15Z",
       "side": 1,
       "message": "SmiConstant",
+      "range": {
+        "startLine": 7484,
+        "startChar": 26,
+        "endLine": 7484,
+        "endChar": 40
+      },
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a74502_53afbcae",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7484,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6437ed6_6e9d9353",
       "range": {
         "startLine": 7484,
         "startChar": 26,
@@ -313,6 +535,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67005460_280b239e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7547,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Ack, on the other hand the maintenance cost is not that high... Maybe let\u0027s ask the team what would be an acceptable minimum improvement before we consider it worth it.",
+      "parentUuid": "2dec2905_137e7499",
+      "range": {
+        "startLine": 7547,
+        "startChar": 9,
+        "endLine": 7547,
+        "endChar": 26
+      },
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f346286_57c9d7db",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 7
@@ -324,6 +570,30 @@
       "writtenOn": "2024-02-12T15:27:15Z",
       "side": 1,
       "message": "LOAD_IMMUTABLE_ROOT",
+      "range": {
+        "startLine": 7693,
+        "startChar": 18,
+        "endLine": 7693,
+        "endChar": 27
+      },
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4cb2009_7fe1ab59",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7693,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f346286_57c9d7db",
       "range": {
         "startLine": 7693,
         "startChar": 18,
@@ -347,6 +617,24 @@
       "writtenOn": "2024-02-12T15:27:15Z",
       "side": 1,
       "message": "You should probably disable the generic wrappers, otherwise you will get very little test coverage I guess.",
+      "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61538af_78f3b25e",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-13T11:16:19Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "063080ba_f2de6f8a",
       "revId": "0a8321de8dd043ebde4df172653bed69cb81ca55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
