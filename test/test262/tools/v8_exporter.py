@@ -13,9 +13,15 @@ _log = logging.getLogger(__name__)
 
 class V8TestExporter(TestExporter):
 
+    def __init__(self, host, approver=False):
+        super().__init__(host)
+        self.approver = approver
+
     def merge_pull_request(self, pull_request):
-        self.approve(pull_request.number)
-        super().merge_pull_request(pull_request)
+        """Merges a pull request only if in approver mode."""
+        if self.approver:
+            self.approve(pull_request.number)
+            super().merge_pull_request(pull_request)
 
 
     def approve(self, pr_number):
@@ -44,3 +50,10 @@ class V8TestExporter(TestExporter):
         except HTTPError as e:
             response = e.response
             _log.error('Failed to approve PR %d: %s', pr_number, response.text)
+
+    def create_or_update_pr_from_landed_commit(self, commit):
+        """Creates a PR from a landed commit. If in approver mode skip creating
+        any PRs as the current user should not become an owner of any PR."""
+        if self.approver:
+            return
+        super().create_or_update_pr_from_landed_commit(commit)
