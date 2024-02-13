@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35534b4_c7ee1529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-13T15:54:02Z",
+      "side": 1,
+      "message": "Another update... After the fix to JSArrayBuffer iteration, evacuation works.  However!  `Foreign` objects have a visitor ID of `kVisitDataObject`, which is treated as not having pointers (before `kDataOnlyVisitorIdCount`), so these objects never get added to the promotion_list_ for pointer fixup during scavenging, so we don\u0027t have a chance to promote their EPT entries.\n\nI guess... well I can move `kDataOnlyVisitorIdCount` to the beginning, so as to prove that evacuation actually works.  And then, I suppose the best would be to somehow renumber visitor IDs such that if pointer compression is enabled, that we clump objects with only external pointers after `kDataOnlyVisitorIdCount`.",
+      "revId": "c986e83143084d14eab287cd7a3a2b2ea942f768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
