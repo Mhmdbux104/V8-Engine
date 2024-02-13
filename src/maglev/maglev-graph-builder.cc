@@ -8867,6 +8867,8 @@ void MaglevGraphBuilder::VisitCreateEmptyArrayLiteral() {
   compiler::NativeContextRef native_context = broker()->target_native_context();
   compiler::MapRef map = native_context.GetInitialJSArrayMap(broker(), kind);
   FastObject literal(map, zone(), {});
+  // Initial JSArray map shouldn't have any in-object properties.
+  SBXCHECK_EQ(map.GetInObjectProperties(), 0);
   literal.js_array_length = MakeRef(broker(), Object::cast(Smi::zero()));
   SetAccumulator(BuildAllocateFastObject(literal, AllocationType::kYoung));
   // TODO(leszeks): Don't eagerly clear the raw allocation, have the next side
