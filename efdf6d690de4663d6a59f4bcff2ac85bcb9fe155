@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "efdf6d690de4663d6a59f4bcff2ac85bcb9fe155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f2681c_bf0a0d4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-14T10:49:42Z",
+      "side": 1,
+      "message": "LGTM % comment :)",
+      "revId": "efdf6d690de4663d6a59f4bcff2ac85bcb9fe155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecc89c7_07fe9575",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-14T10:49:42Z",
+      "side": 1,
+      "message": "To be safe, you should probably update this to add the `is_tagged`.",
+      "revId": "efdf6d690de4663d6a59f4bcff2ac85bcb9fe155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
