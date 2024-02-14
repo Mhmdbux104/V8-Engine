@@ -50,6 +50,24 @@
       "message": "To be safe, you should probably update this to add the `is_tagged`.",
       "revId": "efdf6d690de4663d6a59f4bcff2ac85bcb9fe155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5b234b_380973dd",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-14T11:58:17Z",
+      "side": 1,
+      "message": "Great catch, thanks!",
+      "parentUuid": "2ecc89c7_07fe9575",
+      "revId": "efdf6d690de4663d6a59f4bcff2ac85bcb9fe155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
