@@ -46,6 +46,30 @@
       },
       "revId": "db065d35b84999abff791df36c3c0ea7c70220c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83a1576_46ef3232",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-14T16:27:01Z",
+      "side": 1,
+      "message": "no worries... we DO have a lot of very old code that pre-dates a lot of best-practicies at chrome... that said, we\u0027re quite happy to accept these cleanup CLs 👍.",
+      "parentUuid": "d764fcfe_6dbbf301",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "db065d35b84999abff791df36c3c0ea7c70220c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
