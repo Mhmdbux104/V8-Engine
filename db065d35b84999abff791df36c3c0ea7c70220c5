@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29332c1a_37c94804",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-14T08:49:22Z",
+      "side": 1,
+      "message": "side-comment: I reduced the commit message to pure technical parts (feel free to re-add more technical details), to keep the communcation productive and positive :) so everybody involved is motivated to keep on fixing things.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "db065d35b84999abff791df36c3c0ea7c70220c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
