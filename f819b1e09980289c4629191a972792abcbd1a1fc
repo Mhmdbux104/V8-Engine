@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4894ef78_d9e913dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-02-14T11:53:46Z",
+      "side": 1,
+      "message": "ptal at this fix\n\nI\u0027m wondering why this wasn\u0027t caught by the existing tests - are there some holes in TF test coverage around this area? Although, looks like just loading something from the outer ctxt is not enough to make this code path trigger. I don\u0027t know enough about TF to know exactly how to make it trigger... oh well, at least we\u0027ll have the regression test now.",
+      "revId": "f819b1e09980289c4629191a972792abcbd1a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
