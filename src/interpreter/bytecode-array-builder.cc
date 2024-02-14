@@ -397,40 +397,40 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::BinaryOperation(Token::Value op,
                                                             Register reg,
                                                             int feedback_slot) {
   switch (op) {
-    case Token::Value::ADD:
+    case Token::Value::kAdd:
       OutputAdd(reg, feedback_slot);
       break;
-    case Token::Value::SUB:
+    case Token::Value::kSub:
       OutputSub(reg, feedback_slot);
       break;
-    case Token::Value::MUL:
+    case Token::Value::kMul:
       OutputMul(reg, feedback_slot);
       break;
-    case Token::Value::DIV:
+    case Token::Value::kDiv:
       OutputDiv(reg, feedback_slot);
       break;
-    case Token::Value::MOD:
+    case Token::Value::kMod:
       OutputMod(reg, feedback_slot);
       break;
-    case Token::Value::EXP:
+    case Token::Value::kExp:
       OutputExp(reg, feedback_slot);
       break;
-    case Token::Value::BIT_OR:
+    case Token::Value::kBitOr:
       OutputBitwiseOr(reg, feedback_slot);
       break;
-    case Token::Value::BIT_XOR:
+    case Token::Value::kBitXor:
       OutputBitwiseXor(reg, feedback_slot);
       break;
-    case Token::Value::BIT_AND:
+    case Token::Value::kBitAnd:
       OutputBitwiseAnd(reg, feedback_slot);
       break;
-    case Token::Value::SHL:
+    case Token::Value::kShl:
       OutputShiftLeft(reg, feedback_slot);
       break;
-    case Token::Value::SAR:
+    case Token::Value::kSar:
       OutputShiftRight(reg, feedback_slot);
       break;
-    case Token::Value::SHR:
+    case Token::Value::kShr:
       OutputShiftRightLogical(reg, feedback_slot);
       break;
     default:
@@ -442,40 +442,40 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::BinaryOperation(Token::Value op,
 BytecodeArrayBuilder& BytecodeArrayBuilder::BinaryOperationSmiLiteral(
     Token::Value op, Tagged<Smi> literal, int feedback_slot) {
   switch (op) {
-    case Token::Value::ADD:
+    case Token::Value::kAdd:
       OutputAddSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::SUB:
+    case Token::Value::kSub:
       OutputSubSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::MUL:
+    case Token::Value::kMul:
       OutputMulSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::DIV:
+    case Token::Value::kDiv:
       OutputDivSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::MOD:
+    case Token::Value::kMod:
       OutputModSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::EXP:
+    case Token::Value::kExp:
       OutputExpSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::BIT_OR:
+    case Token::Value::kBitOr:
       OutputBitwiseOrSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::BIT_XOR:
+    case Token::Value::kBitXor:
       OutputBitwiseXorSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::BIT_AND:
+    case Token::Value::kBitAnd:
       OutputBitwiseAndSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::SHL:
+    case Token::Value::kShl:
       OutputShiftLeftSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::SAR:
+    case Token::Value::kSar:
       OutputShiftRightSmi(literal.value(), feedback_slot);
       break;
-    case Token::Value::SHR:
+    case Token::Value::kShr:
       OutputShiftRightLogicalSmi(literal.value(), feedback_slot);
       break;
     default:
@@ -487,19 +487,19 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::BinaryOperationSmiLiteral(
 BytecodeArrayBuilder& BytecodeArrayBuilder::UnaryOperation(Token::Value op,
                                                            int feedback_slot) {
   switch (op) {
-    case Token::Value::INC:
+    case Token::Value::kInc:
       OutputInc(feedback_slot);
       break;
-    case Token::Value::DEC:
+    case Token::Value::kDec:
       OutputDec(feedback_slot);
       break;
-    case Token::Value::ADD:
+    case Token::Value::kAdd:
       OutputToNumber(feedback_slot);
       break;
-    case Token::Value::SUB:
+    case Token::Value::kSub:
       OutputNegate(feedback_slot);
       break;
-    case Token::Value::BIT_NOT:
+    case Token::Value::kBitNot:
       OutputBitwiseNot(feedback_slot);
       break;
     default:
@@ -538,28 +538,28 @@ BytecodeArrayBuilder::FindNonDefaultConstructorOrConstruct(
 BytecodeArrayBuilder& BytecodeArrayBuilder::CompareOperation(
     Token::Value op, Register reg, int feedback_slot) {
   switch (op) {
-    case Token::Value::EQ:
+    case Token::Value::kEq:
       OutputTestEqual(reg, feedback_slot);
       break;
-    case Token::Value::EQ_STRICT:
+    case Token::Value::kEqStrict:
       OutputTestEqualStrict(reg, feedback_slot);
       break;
-    case Token::Value::LT:
+    case Token::Value::kLt:
       OutputTestLessThan(reg, feedback_slot);
       break;
-    case Token::Value::GT:
+    case Token::Value::kGt:
       OutputTestGreaterThan(reg, feedback_slot);
       break;
-    case Token::Value::LTE:
+    case Token::Value::kLte:
       OutputTestLessThanOrEqual(reg, feedback_slot);
       break;
-    case Token::Value::GTE:
+    case Token::Value::kGte:
       OutputTestGreaterThanOrEqual(reg, feedback_slot);
       break;
-    case Token::Value::INSTANCEOF:
+    case Token::Value::kInstanceOf:
       OutputTestInstanceOf(reg, feedback_slot);
       break;
-    case Token::Value::IN:
+    case Token::Value::kIn:
       OutputTestIn(reg, feedback_slot);
       break;
     default:
@@ -590,10 +590,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CompareNull() {
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::CompareNil(Token::Value op,
                                                        NilValue nil) {
-  if (op == Token::EQ) {
+  if (op == Token::kEq) {
     return CompareUndetectable();
   } else {
-    DCHECK_EQ(Token::EQ_STRICT, op);
+    DCHECK_EQ(Token::kEqStrict, op);
     if (nil == kUndefinedValue) {
       return CompareUndefined();
     } else {
@@ -1256,12 +1256,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNotUndefined(
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNil(BytecodeLabel* label,
                                                       Token::Value op,
                                                       NilValue nil) {
-  if (op == Token::EQ) {
+  if (op == Token::kEq) {
     // TODO(rmcilroy): Implement JumpIfUndetectable.
     return CompareUndetectable().JumpIfTrue(ToBooleanMode::kAlreadyBoolean,
                                             label);
   } else {
-    DCHECK_EQ(Token::EQ_STRICT, op);
+    DCHECK_EQ(Token::kEqStrict, op);
     if (nil == kUndefinedValue) {
       return JumpIfUndefined(label);
     } else {
@@ -1274,12 +1274,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNil(BytecodeLabel* label,
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNotNil(BytecodeLabel* label,
                                                          Token::Value op,
                                                          NilValue nil) {
-  if (op == Token::EQ) {
+  if (op == Token::kEq) {
     // TODO(rmcilroy): Implement JumpIfUndetectable.
     return CompareUndetectable().JumpIfFalse(ToBooleanMode::kAlreadyBoolean,
                                              label);
   } else {
-    DCHECK_EQ(Token::EQ_STRICT, op);
+    DCHECK_EQ(Token::kEqStrict, op);
     if (nil == kUndefinedValue) {
       return JumpIfNotUndefined(label);
     } else {
