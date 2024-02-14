@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c368a4be_3efa494d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-14T12:30:49Z",
+      "side": 1,
+      "message": "PTAL again, I addressed your comments and fixed a few issues found by the bots after disabling the generic wrapper for the turboshaft variant.",
+      "revId": "9c5bfd31f7cacbd94d4d402670b3134aac995261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
