@@ -550,17 +550,52 @@ class ModuleDecoderImpl : public Decoder {
     switch (kind) {
       case kWasmFunctionTypeCode: {
         const FunctionSig* sig = consume_sig(&module_->signature_zone);
-        return {sig, kNoSuperType, is_final};
+        return {sig, kNoSuperType, is_final, false};
       }
       case kWasmStructTypeCode: {
         module_->is_wasm_gc = true;
         const StructType* type = consume_struct(&module_->signature_zone);
-        return {type, kNoSuperType, is_final};
+        return {type, kNoSuperType, is_final, false};
       }
       case kWasmArrayTypeCode: {
         module_->is_wasm_gc = true;
         const ArrayType* type = consume_array(&module_->signature_zone);
-        return {type, kNoSuperType, is_final};
+        return {type, kNoSuperType, is_final, false};
+      }
+      case kWasmFunctionSharedTypeCode: {
+        if (!v8_flags.experimental_wasm_shared) {
+          errorf(
+              pc() - 1,
+              "invalid type form: %d, enable with --experimental-wasm-shared",
+              kind);
+          return {};
+        }
+        const FunctionSig* sig = consume_sig(&module_->signature_zone);
+        return {sig, kNoSuperType, is_final, true};
+      }
+      case kWasmStructSharedTypeCode: {
+        if (!v8_flags.experimental_wasm_shared) {
+          errorf(
+              pc() - 1,
+              "invalid type form: %d, enable with --experimental-wasm-shared",
+              kind);
+          return {};
+        }
+        module_->is_wasm_gc = true;
+        const StructType* type = consume_struct(&module_->signature_zone);
+        return {type, kNoSuperType, is_final, true};
+      }
+      case kWasmArraySharedTypeCode: {
+        if (!v8_flags.experimental_wasm_shared) {
+          errorf(
+              pc() - 1,
+              "invalid type form: %d, enable with --experimental-wasm-shared",
+              kind);
+          return {};
+        }
+        module_->is_wasm_gc = true;
+        const ArrayType* type = consume_array(&module_->signature_zone);
+        return {type, kNoSuperType, is_final, true};
       }
       default:
         if (tracer_) tracer_->NextLine();
@@ -796,7 +831,11 @@ class ModuleDecoderImpl : public Decoder {
           WasmGlobal* global = &module_->globals.back();
           global->type = consume_value_type();
           auto [mutability, shared] = consume_global_flags();
-          if (failed()) break;
+          if (V8_UNLIKELY(failed())) break;
+          if (V8_UNLIKELY(shared && !IsShared(global->type, module_.get()))) {
+            error("shared imported global must have shared type");
+            break;
+          }
           global->mutability = mutability;
           global->shared = shared;
           if (global->mutability) {
@@ -900,7 +939,8 @@ class ModuleDecoderImpl : public Decoder {
                                &table->maximum_size, k32BitLimits);
 
       if (has_initializer) {
-        table->initial_value = consume_init_expr(module_.get(), table_type);
+        table->initial_value =
+            consume_init_expr(module_.get(), table_type, false);
       }
     }
   }
@@ -966,7 +1006,9 @@ class ModuleDecoderImpl : public Decoder {
       ValueType type = consume_value_type();
       auto [mutability, shared] = consume_global_flags();
       if (failed()) break;
-      ConstantExpression init = consume_init_expr(module_.get(), type);
+      // Validation that {type} and {shared} are compatible will happen in
+      // {consume_init_expr}.
+      ConstantExpression init = consume_init_expr(module_.get(), type, shared);
       module_->globals.push_back(
           {type, mutability, init, {0}, shared, false, false});
     }
@@ -1695,7 +1737,8 @@ class ModuleDecoderImpl : public Decoder {
 
     if (!ok()) return FunctionResult{std::move(error_)};
 
-    FunctionBody body{function.sig, off(pc_), pc_, end_};
+    constexpr bool kShared = false;
+    FunctionBody body{function.sig, off(pc_), pc_, end_, kShared};
 
     WasmFeatures unused_detected_features;
     DecodeResult result = ValidateFunctionBody(zone, enabled_features_, module,
@@ -1715,7 +1758,7 @@ class ModuleDecoderImpl : public Decoder {
   }
 
   ConstantExpression DecodeInitExprForTesting(ValueType expected) {
-    return consume_init_expr(module_.get(), expected);
+    return consume_init_expr(module_.get(), expected, false);
   }
 
   // Takes a module as parameter so that wasm-disassembler.cc can pass its own
@@ -1723,7 +1766,7 @@ class ModuleDecoderImpl : public Decoder {
   ConstantExpression consume_element_segment_entry(
       WasmModule* module, const WasmElemSegment& segment) {
     if (segment.element_type == WasmElemSegment::kExpressionElements) {
-      return consume_init_expr(module, segment.type);
+      return consume_init_expr(module, segment.type, false);
     } else {
       return ConstantExpression::RefFunc(
           consume_element_func_index(module, segment.type));
@@ -1989,7 +2032,8 @@ class ModuleDecoderImpl : public Decoder {
     return true;
   }
 
-  ConstantExpression consume_init_expr(WasmModule* module, ValueType expected) {
+  ConstantExpression consume_init_expr(WasmModule* module, ValueType expected,
+                                       bool is_shared) {
     // The error message mimics the one generated by the {WasmFullDecoder}.
 #define TYPE_CHECK(found)                                                \
   if (V8_UNLIKELY(!IsSubtypeOf(found, expected, module))) {              \
@@ -2036,6 +2080,10 @@ class ModuleDecoderImpl : public Decoder {
           }
           ValueType type = ValueType::Ref(module->functions[index].sig_index);
           TYPE_CHECK(type)
+          if (V8_UNLIKELY(is_shared && !IsShared(type, module))) {
+            error(pc(), "ref.func does not have a shared type");
+            return {};
+          }
           module->functions[index].declared = true;
           if (tracer_) {
             tracer_->InitializerExpression(pc_, pc_ + length + 2, type);
@@ -2054,6 +2102,11 @@ class ModuleDecoderImpl : public Decoder {
         if (V8_UNLIKELY(failed())) return {};
         if (V8_LIKELY(lookahead(1 + length, kExprEnd))) {
           TYPE_CHECK(ValueType::RefNull(type))
+          if (V8_UNLIKELY(is_shared &&
+                          !IsShared(ValueType::RefNull(type), module))) {
+            error(pc(), "ref.null does not have a shared type");
+            return {};
+          }
           if (tracer_) {
             tracer_->InitializerExpression(pc_, pc_ + length + 2,
                                            ValueType::RefNull(type));
@@ -2069,7 +2122,7 @@ class ModuleDecoderImpl : public Decoder {
 #undef TYPE_CHECK
 
     auto sig = FixedSizeSignature<ValueType>::Returns(expected);
-    FunctionBody body(&sig, this->pc_offset(), pc_, end_);
+    FunctionBody body(&sig, this->pc_offset(), pc_, end_, is_shared);
     WasmFeatures detected;
     ConstantExpression result;
     {
@@ -2297,7 +2350,7 @@ class ModuleDecoderImpl : public Decoder {
         tracer_->Description(", offset:");
         tracer_->NextLine();
       }
-      offset = consume_init_expr(module_.get(), kWasmI32);
+      offset = consume_init_expr(module_.get(), kWasmI32, false);
       // Failed to parse offset initializer, return early.
       if (failed()) return {};
     }
@@ -2403,7 +2456,7 @@ class ModuleDecoderImpl : public Decoder {
       }
       ValueType expected_type =
           module_->memories[mem_index].is_memory64 ? kWasmI64 : kWasmI32;
-      offset = consume_init_expr(module_.get(), expected_type);
+      offset = consume_init_expr(module_.get(), expected_type, false);
     }
 
     return {is_active, mem_index, offset};
