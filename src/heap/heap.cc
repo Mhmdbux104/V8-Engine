@@ -2324,6 +2324,8 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
     CompleteSweepingFull();
   }
 
+  DCHECK_IMPLIES(IsYoungGenerationCollector(collector), !ShouldReduceMemory());
+
   const base::TimeTicks atomic_pause_start_time = base::TimeTicks::Now();
 
   base::Optional<SafepointScope> safepoint_scope;
