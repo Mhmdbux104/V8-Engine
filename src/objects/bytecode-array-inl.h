@@ -27,12 +27,10 @@ PROTECTED_POINTER_ACCESSORS(BytecodeArray, handler_table, TrustedByteArray,
 PROTECTED_POINTER_ACCESSORS(BytecodeArray, constant_pool, TrustedFixedArray,
                             kConstantPoolOffset)
 ACCESSORS(BytecodeArray, wrapper, Tagged<BytecodeWrapper>, kWrapperOffset)
-RELEASE_ACQUIRE_ACCESSORS(BytecodeArray, source_position_table,
-                          Tagged<ByteArray>, kSourcePositionTableOffset)
-void BytecodeArray::clear_source_position_table() {
-  TaggedField<Object, kSourcePositionTableOffset>::Release_Store(*this,
-                                                                 Smi::zero());
-}
+RELEASE_ACQUIRE_PROTECTED_POINTER_ACCESSORS(BytecodeArray,
+                                            source_position_table,
+                                            TrustedByteArray,
+                                            kSourcePositionTableOffset)
 
 uint8_t BytecodeArray::get(int index) const {
   DCHECK(index >= 0 && index < length());
@@ -107,8 +105,7 @@ Address BytecodeArray::GetFirstBytecodeAddress() {
 }
 
 bool BytecodeArray::HasSourcePositionTable() const {
-  Tagged<Object> maybe_table = raw_source_position_table();
-  return maybe_table != Smi::zero();
+  return has_source_position_table(kAcquireLoad);
 }
 
 void BytecodeArray::SetSourcePositionsFailedToCollect() {
@@ -116,13 +113,16 @@ void BytecodeArray::SetSourcePositionsFailedToCollect() {
                                      Smi::zero());
 }
 
-DEF_GETTER(BytecodeArray, SourcePositionTable, Tagged<ByteArray>) {
+DEF_GETTER(BytecodeArray, SourcePositionTable, Tagged<TrustedByteArray>) {
   // WARNING: This function may be called from a background thread, hence
   // changes to how it accesses the heap can easily lead to bugs.
-  Tagged<Object> maybe_table = source_position_table(cage_base, kAcquireLoad);
-  if (IsByteArray(maybe_table, cage_base)) return ByteArray::cast(maybe_table);
-  DCHECK(maybe_table == Smi::zero());
-  return GetReadOnlyRoots().empty_byte_array();
+  Tagged<Object> maybe_table = raw_source_position_table();
+  if (IsTrustedByteArray(maybe_table))
+    return TrustedByteArray::cast(maybe_table);
+  DCHECK_EQ(maybe_table, Smi::zero());
+  return GetIsolateFromWritableObject(*this)
+      ->heap()
+      ->empty_trusted_byte_array();
 }
 
 DEF_GETTER(BytecodeArray, raw_constant_pool, Tagged<Object>) {
@@ -141,10 +141,10 @@ DEF_GETTER(BytecodeArray, raw_handler_table, Tagged<Object>) {
 
 DEF_GETTER(BytecodeArray, raw_source_position_table, Tagged<Object>) {
   Tagged<Object> value =
-      TaggedField<Object>::load(cage_base, *this, kSourcePositionTableOffset);
+      RawProtectedPointerField(kSourcePositionTableOffset).Acquire_Load();
   // This field might be 0 during deserialization or if source positions have
   // not been (successfully) collected.
-  DCHECK(value == Smi::zero() || IsByteArray(value));
+  DCHECK(value == Smi::zero() || IsTrustedByteArray(value));
   return value;
 }
 

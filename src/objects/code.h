@@ -141,12 +141,13 @@ class Code : public ExposedTrustedObject {
   inline void set_bytecode_or_interpreter_data(
       Tagged<TrustedObject> value,
       WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  // [source_position_table]: ByteArray for the source positions table for
-  // non-baseline code.
-  DECL_ACCESSORS(source_position_table, Tagged<ByteArray>)
-  // [bytecode_offset_table]: ByteArray for the bytecode offset for baseline
-  // code.
-  DECL_ACCESSORS(bytecode_offset_table, Tagged<ByteArray>)
+  // [source_position_table]: TrustedByteArray for the source positions table
+  // for non-baseline code, non-builtin code.
+  DECL_PROTECTED_POINTER_ACCESSORS(source_position_table, TrustedByteArray)
+  // [bytecode_offset_table]: TrustedByteArray for the bytecode offset for
+  // baseline code.
+  DECL_PROTECTED_POINTER_ACCESSORS(bytecode_offset_table, TrustedByteArray)
+
   DECL_PRIMITIVE_ACCESSORS(inlined_bytecode_size, unsigned)
   DECL_PRIMITIVE_ACCESSORS(osr_offset, BytecodeOffset)
   // [code_comments_offset]: Offset of the code comment section.
@@ -203,7 +204,7 @@ class Code : public ExposedTrustedObject {
   // reserved in the code prologue; otherwise 0.
   inline int stack_slots() const;
 
-  inline Tagged<ByteArray> SourcePositionTable(
+  inline Tagged<TrustedByteArray> SourcePositionTable(
       Isolate* isolate, Tagged<SharedFunctionInfo> sfi) const;
 
   inline Address safepoint_table_address() const;
@@ -339,9 +340,13 @@ class Code : public ExposedTrustedObject {
   /*  - A BytecodeArray or InterpreterData for baseline code */               \
   /*  - Smi::zero() for all other types of code (e.g. builtin) */             \
   V(kDeoptimizationDataOrInterpreterDataOffset, kTaggedSize)                  \
+  /* This field contains: */                                                  \
+  /*  - The bytecode offset table (trusted byte array) for baseline code */   \
+  /*  - The source position table (trusted byte array) for optimized code */  \
+  /*  - Smi::zero() for builtin code. */                                      \
+  V(kPositionTableOffset, kTaggedSize)                                        \
   /* Strong pointer fields. */                                                \
   V(kStartOfStrongFieldsOffset, 0)                                            \
-  V(kPositionTableOffset, kTaggedSize)                                        \
   V(kWrapperOffset, kTaggedSize)                                              \
   V(kEndOfStrongFieldsWithMainCageBaseOffset, 0)                              \
   /* The InstructionStream field is special: it uses code_cage_base. */       \
@@ -417,9 +422,8 @@ class Code : public ExposedTrustedObject {
 
   // TODO(jgruber): These field names are incomplete, we've squashed in more
   // overloaded contents in the meantime. Update the field names.
-  Tagged<Object> raw_deoptimization_data_or_interpreter_data(
-      IsolateForSandbox isolate) const;
-  Tagged<ByteArray> raw_position_table() const;
+  Tagged<Object> raw_deoptimization_data_or_interpreter_data() const;
+  Tagged<Object> raw_position_table() const;
 
   enum BytecodeToPCPosition {
     kPcAtStartOfBytecode,

@@ -1075,14 +1075,14 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       return *this;
     }
 
-    CodeBuilder& set_source_position_table(Handle<ByteArray> table) {
+    CodeBuilder& set_source_position_table(Handle<TrustedByteArray> table) {
       DCHECK_NE(kind_, CodeKind::BASELINE);
       DCHECK(!table.is_null());
       position_table_ = table;
       return *this;
     }
 
-    CodeBuilder& set_bytecode_offset_table(Handle<ByteArray> table) {
+    CodeBuilder& set_bytecode_offset_table(Handle<TrustedByteArray> table) {
       DCHECK_EQ(kind_, CodeKind::BASELINE);
       DCHECK(!table.is_null());
       position_table_ = table;
@@ -1137,7 +1137,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     BytecodeOffset osr_offset_ = BytecodeOffset::None();
     // Either source_position_table for non-baseline code or
     // bytecode_offset_table for baseline code.
-    Handle<ByteArray> position_table_;
+    MaybeHandle<TrustedByteArray> position_table_;
     MaybeHandle<DeoptimizationData> deoptimization_data_;
     MaybeHandle<HeapObject> interpreter_data_;
     BasicBlockProfilerData* profiler_data_ = nullptr;
