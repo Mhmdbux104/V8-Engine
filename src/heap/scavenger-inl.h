@@ -98,7 +98,13 @@ bool Scavenger::MigrateObject(Tagged<Map> map, Tagged<HeapObject> source,
                     source.address() + kTaggedSize, size - kTaggedSize);
 
   // This release CAS is paired with the load acquire in ScavengeObject.
-  if (!source->release_compare_and_swap_map_word_forwarded(
+  // Update (14612): the CAS is updated with Acquire/Release semantics cuz we
+  // need to refresh target cache line from the memory before to apply the CAS,
+  // otherwise it may overwrite changes done by concurrent Scavengers to the
+  // same cache line with cached data and so corrupt the memory. The problem
+  // appears on HW with relaxed memory models (RISC-V C910) where CAS does not
+  // have Acquire/Release semantics "by implementation"
+  if (!source->acquire_release_compare_and_swap_map_word_forwarded(
           MapWord::FromMap(map), target)) {
     // Other task migrated the object.
     return false;
@@ -228,7 +234,7 @@ bool Scavenger::HandleLargeObject(Tagged<Map> map, Tagged<HeapObject> object,
           BasicMemoryChunk::FromHeapObject(object)->InNewLargeObjectSpace())) {
     DCHECK_EQ(NEW_LO_SPACE,
               MemoryChunk::FromHeapObject(object)->owner_identity());
-    if (object->release_compare_and_swap_map_word_forwarded(
+    if (object->acquire_release_compare_and_swap_map_word_forwarded(
             MapWord::FromMap(map), object)) {
       surviving_new_large_objects_.insert({object, map});
       promoted_size_ += object_size;

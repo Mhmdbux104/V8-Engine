@@ -284,11 +284,11 @@ void TaggedField<T, kFieldOffset, CompressionScheme>::Release_Store(
 // static
 template <typename T, int kFieldOffset, typename CompressionScheme>
 Tagged_t
-TaggedField<T, kFieldOffset, CompressionScheme>::Release_CompareAndSwap(
+TaggedField<T, kFieldOffset, CompressionScheme>::AcquireRelease_CompareAndSwap(
     Tagged<HeapObject> host, PtrType old, PtrType value) {
   Tagged_t old_value = full_to_tagged(old.ptr());
   Tagged_t new_value = full_to_tagged(value.ptr());
-  Tagged_t result = AsAtomicTagged::Release_CompareAndSwap(
+  Tagged_t result = AsAtomicTagged::AcquireRelease_CompareAndSwap(
       location(host), old_value, new_value);
   return result;
 }
