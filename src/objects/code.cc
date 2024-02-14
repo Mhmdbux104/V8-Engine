@@ -20,12 +20,11 @@
 namespace v8 {
 namespace internal {
 
-Tagged<ByteArray> Code::raw_position_table() const {
-  return TaggedField<ByteArray, kPositionTableOffset>::load(*this);
+Tagged<Object> Code::raw_position_table() const {
+  return RawProtectedPointerField(kPositionTableOffset).load();
 }
 
-Tagged<Object> Code::raw_deoptimization_data_or_interpreter_data(
-    IsolateForSandbox isolate) const {
+Tagged<Object> Code::raw_deoptimization_data_or_interpreter_data() const {
   return RawProtectedPointerField(kDeoptimizationDataOrInterpreterDataOffset)
       .load();
 }
@@ -169,7 +168,7 @@ void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
   if ((name != nullptr) && (name[0] != '\0')) {
     os << "name = " << name << "\n";
   }
-  if (CodeKindIsOptimizedJSFunction(kind) && kind != CodeKind::BASELINE) {
+  if (CodeKindIsOptimizedJSFunction(kind)) {
     os << "stack_slots = " << code->stack_slots() << "\n";
   }
   os << "compiler = "
@@ -200,7 +199,7 @@ void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
   os << "\n";
 
   // TODO(cbruni): add support for baseline code.
-  if (kind != CodeKind::BASELINE) {
+  if (kind != CodeKind::BASELINE && code->has_source_position_table()) {
     {
       SourcePositionTableIterator it(
           code->source_position_table(),

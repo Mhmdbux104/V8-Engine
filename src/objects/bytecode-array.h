@@ -51,9 +51,10 @@ class BytecodeArray : public ExposedTrustedObject {
   // collecting source positions for pre-existing bytecode).
   // * empty_byte_array (for bytecode generated for functions that will never
   // have source positions, e.g. native functions).
-  // * ByteArray (when source positions have been collected for the bytecode)
-  DECL_RELEASE_ACQUIRE_ACCESSORS(source_position_table, Tagged<ByteArray>)
-  inline void clear_source_position_table();
+  // * TrustedByteArray (when source positions have been collected for the
+  // bytecode)
+  DECL_RELEASE_ACQUIRE_PROTECTED_POINTER_ACCESSORS(source_position_table,
+                                                   TrustedByteArray)
 
   DECL_INT32_ACCESSORS(frame_size)
 
@@ -82,7 +83,7 @@ class BytecodeArray : public ExposedTrustedObject {
 
   // If source positions have not been collected or an exception has been thrown
   // this will return empty_byte_array.
-  DECL_GETTER(SourcePositionTable, Tagged<ByteArray>)
+  DECL_GETTER(SourcePositionTable, Tagged<TrustedByteArray>)
 
   // Raw accessors to access these fields during code cache deserialization.
   DECL_GETTER(raw_constant_pool, Tagged<Object>)
