@@ -680,7 +680,7 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
       DCHECK(is_being_lazily_parsed_);
       bool was_added;
       Variable* var = DeclareVariableName(name, VariableMode::kVar, &was_added);
-      if (sloppy_block_function->init() == Token::ASSIGN) {
+      if (sloppy_block_function->init() == Token::kAssign) {
         var->SetMaybeAssigned();
       }
     }
@@ -1286,7 +1286,7 @@ Declaration* DeclarationScope::CheckConflictingVarDeclarations(
         continue;
       // Iterate through all scopes until the declaration scope.
       do {
-        // There is a conflict if there exists a non-VAR binding.
+        // There is a conflict if there exists a non-kVar binding.
         Variable* other_var = current->LookupLocal(decl->var()->raw_name());
         if (current->is_catch_scope()) {
           *allowed_catch_binding_var_redeclaration |= other_var != nullptr;
@@ -1315,7 +1315,7 @@ Declaration* DeclarationScope::CheckConflictingVarDeclarations(
     Scope* current = outer_scope_;
     // Iterate through all scopes until and including the declaration scope.
     do {
-      // There is a conflict if there exists a non-VAR binding up to the
+      // There is a conflict if there exists a non-kVar binding up to the
       // declaration scope in which this sloppy-eval runs.
       //
       // Use the current scope as the cache, since the general cache would be
@@ -1323,7 +1323,7 @@ Declaration* DeclarationScope::CheckConflictingVarDeclarations(
       Variable* other_var =
           current->LookupInScopeOrScopeInfo(decl->var()->raw_name(), current);
       if (other_var != nullptr && !current->is_catch_scope()) {
-        // If this is a VAR, then we know that it doesn't conflict with
+        // If this is a kVar, then we know that it doesn't conflict with
         // anything, so we can't conflict with anything either. The one
         // exception is the binding variable in catch scopes, which is handled
         // by the if above.
