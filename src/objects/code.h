@@ -136,8 +136,7 @@ class Code : public ExposedTrustedObject {
 
   // [bytecode_or_interpreter_data]: BytecodeArray or InterpreterData for
   // baseline code.
-  inline Tagged<TrustedObject> bytecode_or_interpreter_data(
-      IsolateForSandbox isolate) const;
+  inline Tagged<TrustedObject> bytecode_or_interpreter_data() const;
   inline void set_bytecode_or_interpreter_data(
       Tagged<TrustedObject> value,
       WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
