@@ -119,7 +119,7 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
         *options.bytecode_offset_table.ToHandleChecked());
   } else if (CodeKindMayLackSourcePositionTable(options.kind)) {
     DCHECK(options.bytecode_offset_table.is_null());
-    Handle<ByteArray> table;
+    Handle<TrustedByteArray> table;
     if (options.source_position_table.ToHandle(&table)) {
       code->set_source_position_table(*table);
     } else {
@@ -339,7 +339,7 @@ Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
       interpreter::Register::invalid_value());
   instance->set_constant_pool(*constant_pool);
   instance->set_handler_table(*handler_table);
-  instance->clear_source_position_table();
+  instance->clear_source_position_table(kReleaseStore);
   instance->set_wrapper(*wrapper);
   CopyBytes(reinterpret_cast<uint8_t*>(instance->GetFirstBytecodeAddress()),
             raw_bytecodes, length);
