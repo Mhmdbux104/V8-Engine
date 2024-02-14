@@ -77,6 +77,14 @@ class ObjectPreProcessor final {
   }
   void PreProcessCode(Tagged<Code> o) {
     o->ClearInstructionStartForSerialization(isolate_);
+    if (o->has_source_position_table()) {
+      DCHECK_EQ(o->source_position_table()->length(), 0);
+      // The source position table is located in trusted space and we don't
+      // currently support references from read-only objects into trusted space.
+      // However, if we create a trusted RO space and move builtin Code objects
+      // into it, we could support such references.
+      o->clear_source_position_table();
+    }
   }
 
   Isolate* const isolate_;
