@@ -16,6 +16,24 @@
       "message": "I expect that the one red bot will be resolved once https://crrev.com/c/5291676 lands ahead of this CL.",
       "revId": "f33f3d0e3cb9495f42c0af024332d58e91e93c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4414990c_80b9771a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340678
+      },
+      "writtenOn": "2024-02-14T17:54:20Z",
+      "side": 1,
+      "message": "It seems like that bot is taking its time to pick up the latest Chromium and get that landed CL.",
+      "parentUuid": "fbd3394e_d927d955",
+      "revId": "f33f3d0e3cb9495f42c0af024332d58e91e93c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
