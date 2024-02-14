@@ -272,7 +272,8 @@ void EmbeddedFileWriter::PrepareBuiltinSourcePositionMap(Builtins* builtins) {
        ++builtin) {
     // Retrieve the SourcePositionTable and copy it.
     Tagged<Code> code = builtins->code(builtin);
-    Tagged<ByteArray> source_position_table = code->source_position_table();
+    Tagged<TrustedByteArray> source_position_table =
+        code->source_position_table();
     std::vector<unsigned char> data(source_position_table->begin(),
                                     source_position_table->end());
     source_positions_[static_cast<int>(builtin)] = data;
