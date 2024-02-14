@@ -22,6 +22,30 @@
       },
       "revId": "db065d35b84999abff791df36c3c0ea7c70220c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d764fcfe_6dbbf301",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-02-14T16:23:26Z",
+      "side": 1,
+      "message": "Ah, I\u0027m sorry, my tone came across all wrong. Was trying to acknowledge that there was, in fact, no reason to change this before now, so no one did anything wrong -- but I think it read as snark.  Thank you for fixing and I\u0027m sorry!",
+      "parentUuid": "29332c1a_37c94804",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "db065d35b84999abff791df36c3c0ea7c70220c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
