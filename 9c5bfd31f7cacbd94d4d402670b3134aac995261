@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a21696_67bfb9ed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-14T16:07:11Z",
+      "side": 1,
+      "message": "`NewJSToWasmCompilationJob` uses `TurboshaftCompilationJob`, and needs to know that it inherits from `OptimizedCompilationJob`.",
+      "parentUuid": "d609a3f3_b789f7b3",
+      "revId": "9c5bfd31f7cacbd94d4d402670b3134aac995261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3507291_1f226958",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-02-14T13:06:30Z",
       "side": 1,
       "message": "LOAD_IMMUTABLE",
+      "range": {
+        "startLine": 7342,
+        "startChar": 19,
+        "endLine": 7342,
+        "endChar": 28
+      },
+      "revId": "9c5bfd31f7cacbd94d4d402670b3134aac995261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad28451_f9ef13eb",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7342,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-14T16:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3507291_1f226958",
       "range": {
         "startLine": 7342,
         "startChar": 19,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70d00a5_ba0b95aa",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7354,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-14T16:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "113f9666_d2dd639f",
+      "range": {
+        "startLine": 7354,
+        "startChar": 37,
+        "endLine": 7354,
+        "endChar": 46
+      },
+      "revId": "9c5bfd31f7cacbd94d4d402670b3134aac995261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8701c1f4_095c8dda",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44652676_1c16c4b8",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7366,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-14T16:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8701c1f4_095c8dda",
+      "range": {
+        "startLine": 7366,
+        "startChar": 39,
+        "endLine": 7366,
+        "endChar": 48
+      },
+      "revId": "9c5bfd31f7cacbd94d4d402670b3134aac995261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "146c4bab_7ddfa26d",
@@ -117,6 +207,30 @@
       "writtenOn": "2024-02-14T13:06:30Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 7919,
+        "startChar": 33,
+        "endLine": 7919,
+        "endChar": 42
+      },
+      "revId": "9c5bfd31f7cacbd94d4d402670b3134aac995261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd3f0c2_850125cb",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7919,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-14T16:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "146c4bab_7ddfa26d",
       "range": {
         "startLine": 7919,
         "startChar": 33,
