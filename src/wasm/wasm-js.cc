@@ -1551,6 +1551,8 @@ bool GetValueType(Isolate* isolate, MaybeLocal<Value> maybe,
     *type = i::wasm::kWasmI64;
   } else if (string->StringEquals(v8_str(isolate, "f64"))) {
     *type = i::wasm::kWasmF64;
+  } else if (string->StringEquals(v8_str(isolate, "v128"))) {
+    *type = i::wasm::kWasmS128;
   } else if (string->StringEquals(v8_str(isolate, "externref"))) {
     *type = i::wasm::kWasmExternRef;
   } else if (enabled_features.has_type_reflection() &&
