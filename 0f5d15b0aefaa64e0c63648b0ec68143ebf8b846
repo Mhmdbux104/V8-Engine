@@ -33,6 +33,24 @@
       "message": "Unused?",
       "revId": "0f5d15b0aefaa64e0c63648b0ec68143ebf8b846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98a0d37_82805661",
+        "filename": "test/mjsunit/wasm/js-to-wasm-invalid-sig.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-14T15:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b390bae_ee08c17d",
+      "revId": "0f5d15b0aefaa64e0c63648b0ec68143ebf8b846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
