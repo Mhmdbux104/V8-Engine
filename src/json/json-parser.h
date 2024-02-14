@@ -133,20 +133,20 @@ class JsonParseInternalizer {
 };
 
 enum class JsonToken : uint8_t {
-  NUMBER,
-  STRING,
-  LBRACE,
-  RBRACE,
-  LBRACK,
-  RBRACK,
-  TRUE_LITERAL,
-  FALSE_LITERAL,
-  NULL_LITERAL,
-  WHITESPACE,
-  COLON,
-  COMMA,
-  ILLEGAL,
-  EOS
+  kNumber,
+  kString,
+  kLBrace,
+  kRBrace,
+  kLBrack,
+  kRBrack,
+  kTrueLiteral,
+  kFalseLiteral,
+  kNullLiteral,
+  kWhitespace,
+  kColon,
+  kComma,
+  kIllegal,
+  kEos
 };
 
 // A simple json parser.
@@ -284,7 +284,7 @@ class JsonParser final {
     }
 
     DCHECK(is_at_end());
-    ReportUnexpectedToken(JsonToken::EOS);
+    ReportUnexpectedToken(JsonToken::kEos);
   }
 
   // The JSON lexical grammar is specified in the ECMAScript 5 standard,
