@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bd2fa0_01be64a5",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "This is not needed for IRRegexp, only for Experimental if I understand correctly?",
+      "range": {
+        "startLine": 957,
+        "startChar": 33,
+        "endLine": 957,
+        "endChar": 49
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5986ecc5_0fff49aa",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "Since this is only required for Experimental, I think it is time to split Irregexp and Experimental indices.\nI don\u0027t like adding fields to all regular expressions that are only used for experimental (which is not enabled by default).\nSee comment starting on line 224.",
+      "range": {
+        "startLine": 205,
+        "startChar": 23,
+        "endLine": 205,
+        "endChar": 52
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055e2d6e_40cfb515",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "nit: Would prefer this fully spelled out (`SET_QUANTIFIER_TO_CLOCK`) for consistency. Here +methods etc.",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6f0865_1a269439",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `FILTER_CHILD`?",
+      "range": {
+        "startLine": 209,
+        "startChar": 20,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5352e7f1_b11ed160",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "```suggestion\n     * instructions: `FILTER_GROUP`, `FILTER_QUANTIFIER` and `FILTER_CHILD`.\n```",
+      "range": {
+        "startLine": 376,
+        "startChar": 19,
+        "endLine": 376,
+        "endChar": 20
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f668312_ce759289",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "Whay are all these named `max_clock`? They seem to be unused.",
+      "range": {
+        "startLine": 409,
+        "startChar": 56,
+        "endLine": 409,
+        "endChar": 65
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705096d8_5deb9892",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "```suggestion\n     * captures a part of the string, it records the current clock. After a match\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 14
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e6582e_0df4e579",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "```suggestion\n     * is found, the interpreter filters out capture groups that were defined in\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 53,
+        "endLine": 100,
+        "endChar": 58
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6720998a_6cc5de7c",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "This unconditionally increments the pc, so it should be called `IncrementPC`, since there is no `Try`.",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 21
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44fe102a_72533e0a",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "You could get rid of this variable by pushing the first instruction before the loop and then checking for `pc_stack_.empty()` instead.",
+      "range": {
+        "startLine": 152,
+        "startChar": 12,
+        "endLine": 152,
+        "endChar": 22
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661a7079_8bd81f97",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "nit: Introduce a variable for this subexpression that\u0027s used often.",
+      "range": {
+        "startLine": 166,
+        "startChar": 30,
+        "endLine": 166,
+        "endChar": 42
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35efa8f5_552f376d",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "Why not `ZoneStack` for these?",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 39
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247baa9e_3f3d83e2",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "I think all of these don\u0027t need to be members, but can just be arguments to `Run`.",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 0
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54388138_97a4b0ba",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "Why reference?",
+      "range": {
+        "startLine": 224,
+        "startChar": 39,
+        "endLine": 224,
+        "endChar": 40
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0671e0_a6895b74",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "Is all of this necessary? Couldn\u0027t this be simplified to `if (IsFilter(bytecode_[i])) continue;` (simplified) in the loop body?",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 331,
+        "endChar": 0
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2896406e_56400bab",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "It\u0027s not a good idea to re-use a `RecyclingZoneAllocator` for structures with different allocation sizes.",
+      "range": {
+        "startLine": 786,
+        "startChar": 37,
+        "endLine": 786,
+        "endChar": 45
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ce1a48_8cce3452",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "Is it guaranteed that this doesn\u0027t overflow?",
+      "range": {
+        "startLine": 908,
+        "startChar": 2,
+        "endLine": 908,
+        "endChar": 5
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6ea47a_38dc48e4",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-14T10:13:25Z",
+      "side": 1,
+      "message": "Is this correct?\nIt looks like the parser counts all quantifiers (including `?`).",
+      "range": {
+        "startLine": 64,
+        "startChar": 31,
+        "endLine": 64,
+        "endChar": 46
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
