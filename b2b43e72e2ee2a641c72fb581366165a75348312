@@ -68,6 +68,24 @@
       "message": "The piece of code from lines 251-267 is repeated 3 times, in small variations. I can\u0027t think of a way to refactor it without using a lambda, and I think it\u0027s better not to over-complicate this.",
       "revId": "b2b43e72e2ee2a641c72fb581366165a75348312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "791bd050_22186abf",
+        "filename": "samples/shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-14T10:55:17Z",
+      "side": 1,
+      "message": "it\u0027s ok, d8 is a slight mess at times anyway ;)",
+      "parentUuid": "7a636fe8_5390af8b",
+      "revId": "b2b43e72e2ee2a641c72fb581366165a75348312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
