@@ -315,7 +315,7 @@ void HeapVerification::Verify() {
   heap()->IterateRoots(&visitor,
                        base::EnumSet<SkipRoot>{SkipRoot::kConservativeStack});
 
-  if (!isolate()->context().is_null() &&
+  if (!isolate()->InFastCCall() && !isolate()->context().is_null() &&
       !isolate()->raw_native_context().is_null()) {
     Tagged<Object> normalized_map_cache =
         isolate()->raw_native_context()->normalized_map_cache();
