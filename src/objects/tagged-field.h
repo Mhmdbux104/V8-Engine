@@ -200,8 +200,9 @@ class TaggedField : public AllStatic {
                                     Tagged<HeapObject> host, int offset,
                                     PtrType value);
 
-  static inline Tagged_t Release_CompareAndSwap(Tagged<HeapObject> host,
-                                                PtrType old, PtrType value);
+  static inline Tagged_t AcquireRelease_CompareAndSwap(Tagged<HeapObject> host,
+                                                       PtrType old,
+                                                       PtrType value);
   static inline PtrType SeqCst_CompareAndSwap(Tagged<HeapObject> host,
                                               int offset, PtrType old,
                                               PtrType value);

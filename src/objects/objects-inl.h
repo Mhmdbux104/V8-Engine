@@ -1225,9 +1225,9 @@ void HeapObject::set_map_word_forwarded(Tagged<HeapObject> target_object,
       *this, MapWord::FromForwardingAddress(*this, target_object));
 }
 
-bool HeapObject::release_compare_and_swap_map_word_forwarded(
+bool HeapObject::acquire_release_compare_and_swap_map_word_forwarded(
     MapWord old_map_word, Tagged<HeapObject> new_target_object) {
-  Tagged_t result = MapField::Release_CompareAndSwap(
+  Tagged_t result = MapField::AcquireRelease_CompareAndSwap(
       *this, old_map_word,
       MapWord::FromForwardingAddress(*this, new_target_object));
   return result == static_cast<Tagged_t>(old_map_word.ptr());
