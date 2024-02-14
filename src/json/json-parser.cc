@@ -34,23 +34,23 @@ namespace {
 constexpr JsonToken GetOneCharJsonToken(uint8_t c) {
   // clang-format off
   return
-     c == '"' ? JsonToken::STRING :
-     IsDecimalDigit(c) ?  JsonToken::NUMBER :
-     c == '-' ? JsonToken::NUMBER :
-     c == '[' ? JsonToken::LBRACK :
-     c == '{' ? JsonToken::LBRACE :
-     c == ']' ? JsonToken::RBRACK :
-     c == '}' ? JsonToken::RBRACE :
-     c == 't' ? JsonToken::TRUE_LITERAL :
-     c == 'f' ? JsonToken::FALSE_LITERAL :
-     c == 'n' ? JsonToken::NULL_LITERAL :
-     c == ' ' ? JsonToken::WHITESPACE :
-     c == '\t' ? JsonToken::WHITESPACE :
-     c == '\r' ? JsonToken::WHITESPACE :
-     c == '\n' ? JsonToken::WHITESPACE :
-     c == ':' ? JsonToken::COLON :
-     c == ',' ? JsonToken::COMMA :
-     JsonToken::ILLEGAL;
+     c == '"' ? JsonToken::kString :
+     IsDecimalDigit(c) ?  JsonToken::kNumber :
+     c == '-' ? JsonToken::kNumber :
+     c == '[' ? JsonToken::kLBrack :
+     c == '{' ? JsonToken::kLBrace :
+     c == ']' ? JsonToken::kRBrack :
+     c == '}' ? JsonToken::kRBrace :
+     c == 't' ? JsonToken::kTrueLiteral :
+     c == 'f' ? JsonToken::kFalseLiteral :
+     c == 'n' ? JsonToken::kNullLiteral :
+     c == ' ' ? JsonToken::kWhitespace :
+     c == '\t' ? JsonToken::kWhitespace :
+     c == '\r' ? JsonToken::kWhitespace :
+     c == '\n' ? JsonToken::kWhitespace :
+     c == ':' ? JsonToken::kColon :
+     c == ',' ? JsonToken::kComma :
+     JsonToken::kIllegal;
   // clang-format on
 }
 
@@ -360,14 +360,14 @@ bool JsonParser<Char>::IsSpecialString() {
   V("Infinity")        \
   V("NaN")
   switch (length) {
-#define CASE(n)          \
+#define kCase(n)         \
   case arraysize(n) - 1: \
     return CompareCharsEqual(chars_ + offset, n, arraysize(n) - 1);
-    CASES(CASE)
+    CASES(kCase)
     default:
       return false;
   }
-#undef CASE
+#undef kCase
 #undef CASES
 }
 
@@ -417,13 +417,13 @@ MessageTemplate JsonParser<Char>::LookUpErrorMessageForJsonToken(
     JsonToken token, Handle<Object>& arg, Handle<Object>& arg2, int pos) {
   MessageTemplate message;
   switch (token) {
-    case JsonToken::EOS:
+    case JsonToken::kEos:
       message = MessageTemplate::kJsonParseUnexpectedEOS;
       break;
-    case JsonToken::NUMBER:
+    case JsonToken::kNumber:
       message = MessageTemplate::kJsonParseUnexpectedTokenNumber;
       break;
-    case JsonToken::STRING:
+    case JsonToken::kString:
       message = MessageTemplate::kJsonParseUnexpectedTokenString;
       break;
     default:
@@ -515,9 +515,9 @@ void JsonParser<Char>::ReportUnexpectedToken(
 
 template <typename Char>
 void JsonParser<Char>::ReportUnexpectedCharacter(base::uc32 c) {
-  JsonToken token = JsonToken::ILLEGAL;
+  JsonToken token = JsonToken::kIllegal;
   if (c == kEndOfString) {
-    token = JsonToken::EOS;
+    token = JsonToken::kEos;
   } else if (c <= unibrow::Latin1::kMaxChar) {
     token = one_char_json_tokens[c];
   }
@@ -554,7 +554,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJson(Handle<Object> reviver) {
                                ParseJsonValue<false>(reviver), Object);
   }
 
-  if (!Check(JsonToken::EOS)) {
+  if (!Check(JsonToken::kEos)) {
     ReportUnexpectedToken(
         peek(), MessageTemplate::kJsonParseUnexpectedNonWhiteSpaceCharacter);
     return MaybeHandle<Object>();
@@ -572,17 +572,17 @@ namespace {
 template <typename Char>
 JsonToken GetTokenForCharacter(Char c) {
   return V8_LIKELY(c <= unibrow::Latin1::kMaxChar) ? one_char_json_tokens[c]
-                                                   : JsonToken::ILLEGAL;
+                                                   : JsonToken::kIllegal;
 }
 }  // namespace
 
 template <typename Char>
 void JsonParser<Char>::SkipWhitespace() {
-  JsonToken local_next = JsonToken::EOS;
+  JsonToken local_next = JsonToken::kEos;
 
   cursor_ = std::find_if(cursor_, end_, [&](Char c) {
     JsonToken current = GetTokenForCharacter(c);
-    bool result = current != JsonToken::WHITESPACE;
+    bool result = current != JsonToken::kWhitespace;
     if (V8_LIKELY(result)) local_next = current;
     return result;
   });
@@ -1298,24 +1298,24 @@ bool JsonParser<Char>::ParseRawJson() {
   }
   next_ = GetTokenForCharacter(*cursor_);
   switch (peek()) {
-    case JsonToken::STRING:
-      Consume(JsonToken::STRING);
+    case JsonToken::kString:
+      Consume(JsonToken::kString);
       ScanJsonString(false);
       break;
 
-    case JsonToken::NUMBER:
+    case JsonToken::kNumber:
       ParseJsonNumber();
       break;
 
-    case JsonToken::TRUE_LITERAL:
+    case JsonToken::kTrueLiteral:
       ScanLiteral("true");
       break;
 
-    case JsonToken::FALSE_LITERAL:
+    case JsonToken::kFalseLiteral:
       ScanLiteral("false");
       break;
 
-    case JsonToken::NULL_LITERAL:
+    case JsonToken::kNullLiteral:
       ScanLiteral("null");
       break;
 
@@ -1402,8 +1402,8 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
         start_position = position();
       }
       switch (peek()) {
-        case JsonToken::STRING:
-          Consume(JsonToken::STRING);
+        case JsonToken::kString:
+          Consume(JsonToken::kString);
           value = MakeString(ScanJsonString(false));
           if constexpr (should_track_json_source) {
             end_position = position();
@@ -1412,7 +1412,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
           }
           break;
 
-        case JsonToken::NUMBER:
+        case JsonToken::kNumber:
           value = ParseJsonNumber();
           if constexpr (should_track_json_source) {
             end_position = position();
@@ -1421,9 +1421,9 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
           }
           break;
 
-        case JsonToken::LBRACE: {
-          Consume(JsonToken::LBRACE);
-          if (Check(JsonToken::RBRACE)) {
+        case JsonToken::kLBrace: {
+          Consume(JsonToken::kLBrace);
+          if (Check(JsonToken::kRBrace)) {
             // TODO(verwaest): Directly use the map instead.
             value = factory()->NewJSObject(object_constructor_);
             if constexpr (should_track_json_source) {
@@ -1438,23 +1438,23 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
                                   property_stack.size());
 
           // Parse the property key.
-          ExpectNext(JsonToken::STRING,
+          ExpectNext(JsonToken::kString,
                      MessageTemplate::kJsonParseExpectedPropNameOrRBrace);
           property_stack.emplace_back(ScanJsonPropertyKey(&cont));
           if constexpr (should_track_json_source) {
             property_val_node_stack.emplace_back(Handle<Object>());
           }
 
-          ExpectNext(JsonToken::COLON,
+          ExpectNext(JsonToken::kColon,
                      MessageTemplate::kJsonParseExpectedColonAfterPropertyName);
 
           // Continue to start producing the first property value.
           continue;
         }
 
-        case JsonToken::LBRACK:
-          Consume(JsonToken::LBRACK);
-          if (Check(JsonToken::RBRACK)) {
+        case JsonToken::kLBrack:
+          Consume(JsonToken::kLBrack);
+          if (Check(JsonToken::kRBrack)) {
             value = factory()->NewJSArray(0, PACKED_SMI_ELEMENTS);
             if constexpr (should_track_json_source) {
               val_node = factory()->NewFixedArray(0);
@@ -1470,7 +1470,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
           // Continue to start producing the first array element.
           continue;
 
-        case JsonToken::TRUE_LITERAL:
+        case JsonToken::kTrueLiteral:
           ScanLiteral("true");
           value = factory()->true_value();
           if constexpr (should_track_json_source) {
@@ -1478,7 +1478,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
           }
           break;
 
-        case JsonToken::FALSE_LITERAL:
+        case JsonToken::kFalseLiteral:
           ScanLiteral("false");
           value = factory()->false_value();
           if constexpr (should_track_json_source) {
@@ -1486,7 +1486,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
           }
           break;
 
-        case JsonToken::NULL_LITERAL:
+        case JsonToken::kNullLiteral:
           ScanLiteral("null");
           value = factory()->null_value();
           if constexpr (should_track_json_source) {
@@ -1494,12 +1494,12 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
           }
           break;
 
-        case JsonToken::COLON:
-        case JsonToken::COMMA:
-        case JsonToken::ILLEGAL:
-        case JsonToken::RBRACE:
-        case JsonToken::RBRACK:
-        case JsonToken::EOS:
+        case JsonToken::kColon:
+        case JsonToken::kComma:
+        case JsonToken::kIllegal:
+        case JsonToken::kRBrace:
+        case JsonToken::kRBrack:
+        case JsonToken::kEos:
           ReportUnexpectedCharacter(CurrentCharacter());
           // Pop the continuation stack to correctly tear down handle scopes.
           while (!cont_stack.empty()) {
@@ -1508,7 +1508,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
           }
           return MaybeHandle<Object>();
 
-        case JsonToken::WHITESPACE:
+        case JsonToken::kWhitespace:
           UNREACHABLE();
       }
       // Done producing a value, consume it.
@@ -1540,10 +1540,10 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
             property_val_node_stack.back() = val_node;
           }
 
-          if (V8_LIKELY(Check(JsonToken::COMMA))) {
+          if (V8_LIKELY(Check(JsonToken::kComma))) {
             // Parse the property key.
             ExpectNext(
-                JsonToken::STRING,
+                JsonToken::kString,
                 MessageTemplate::kJsonParseExpectedDoubleQuotedPropertyName);
 
             property_stack.emplace_back(ScanJsonPropertyKey(&cont));
@@ -1551,7 +1551,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
               property_val_node_stack.emplace_back(Handle<Object>());
             }
             ExpectNext(
-                JsonToken::COLON,
+                JsonToken::kColon,
                 MessageTemplate::kJsonParseExpectedColonAfterPropertyName);
 
             // Break to start producing the subsequent property value.
@@ -1575,7 +1575,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
             }
           }
           value = BuildJsonObject(cont, property_stack, feedback);
-          Expect(JsonToken::RBRACE,
+          Expect(JsonToken::kRBrace,
                  MessageTemplate::kJsonParseExpectedCommaOrRBrace);
           // Return the object.
           if constexpr (should_track_json_source) {
@@ -1623,10 +1623,10 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue(Handle<Object> reviver) {
             element_val_node_stack.emplace_back(val_node);
           }
           // Break to start producing the subsequent element value.
-          if (V8_LIKELY(Check(JsonToken::COMMA))) break;
+          if (V8_LIKELY(Check(JsonToken::kComma))) break;
 
           value = BuildJsonArray(cont, element_stack);
-          Expect(JsonToken::RBRACK,
+          Expect(JsonToken::kRBrack,
                  MessageTemplate::kJsonParseExpectedCommaOrRBrack);
           // Return the array.
           if constexpr (should_track_json_source) {
@@ -1695,7 +1695,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
           IsNumberPart(character_json_scan_flags[c])) {
         if (V8_UNLIKELY(IsDecimalDigit(c))) {
           AllowGarbageCollection allow_before_exception;
-          ReportUnexpectedToken(JsonToken::NUMBER);
+          ReportUnexpectedToken(JsonToken::kNumber);
           return handle(Smi::FromInt(0), isolate_);
         }
       } else if (sign > 0) {
@@ -1716,7 +1716,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
       if (V8_UNLIKELY(smi_start == cursor_)) {
         AllowGarbageCollection allow_before_exception;
         ReportUnexpectedToken(
-            JsonToken::ILLEGAL,
+            JsonToken::kIllegal,
             MessageTemplate::kJsonParseNoNumberAfterMinusSign);
         return handle(Smi::FromInt(0), isolate_);
       }
@@ -1736,7 +1736,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
       if (!IsDecimalDigit(c)) {
         AllowGarbageCollection allow_before_exception;
         ReportUnexpectedToken(
-            JsonToken::ILLEGAL,
+            JsonToken::kIllegal,
             MessageTemplate::kJsonParseUnterminatedFractionalNumber);
         return handle(Smi::FromInt(0), isolate_);
       }
@@ -1749,7 +1749,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
       if (!IsDecimalDigit(c)) {
         AllowGarbageCollection allow_before_exception;
         ReportUnexpectedToken(
-            JsonToken::ILLEGAL,
+            JsonToken::kIllegal,
             MessageTemplate::kJsonParseExponentPartMissingNumber);
         return handle(Smi::FromInt(0), isolate_);
       }
@@ -1917,7 +1917,7 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
 
     if (V8_UNLIKELY(is_at_end())) {
       AllowGarbageCollection allow_before_exception;
-      ReportUnexpectedToken(JsonToken::ILLEGAL,
+      ReportUnexpectedToken(JsonToken::kIllegal,
                             MessageTemplate::kJsonParseUnterminatedString);
       break;
     }
@@ -1956,7 +1956,7 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
           base::uc32 value = ScanUnicodeCharacter();
           if (value == kInvalidUnicodeCharacter) {
             AllowGarbageCollection allow_before_exception;
-            ReportUnexpectedToken(JsonToken::ILLEGAL,
+            ReportUnexpectedToken(JsonToken::kIllegal,
                                   MessageTemplate::kJsonParseBadUnicodeEscape);
             return JsonString();
           }
@@ -1970,7 +1970,7 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
 
         case EscapeKind::kIllegal:
           AllowGarbageCollection allow_before_exception;
-          ReportUnexpectedToken(JsonToken::ILLEGAL,
+          ReportUnexpectedToken(JsonToken::kIllegal,
                                 MessageTemplate::kJsonParseBadEscapedCharacter);
           return JsonString();
       }
@@ -1981,7 +1981,7 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
 
     DCHECK_LT(*cursor_, 0x20);
     AllowGarbageCollection allow_before_exception;
-    ReportUnexpectedToken(JsonToken::ILLEGAL,
+    ReportUnexpectedToken(JsonToken::kIllegal,
                           MessageTemplate::kJsonParseBadControlCharacter);
     break;
   }
