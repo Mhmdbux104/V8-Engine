@@ -58,7 +58,8 @@ ValueOrError EvaluateConstantExpression(
       const uint8_t* end = module_bytes.begin() + ref.end_offset();
 
       auto sig = FixedSizeSignature<ValueType>::Returns(expected);
-      FunctionBody body(&sig, ref.offset(), start, end);
+      constexpr bool kIsShared = false;  // TODO(14616): Is this correct?
+      FunctionBody body(&sig, ref.offset(), start, end, kIsShared);
       WasmFeatures detected;
       // We use FullValidationTag so we do not have to create another template
       // instance of WasmFullDecoder, which would cost us >50Kb binary code
