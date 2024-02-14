@@ -31,6 +31,7 @@
 #include "src/logging/log.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/debug-objects.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/objects/template-objects.h"
 #include "src/parsing/parse-info.h"
@@ -1200,6 +1201,22 @@ class V8_NODISCARD BytecodeGenerator::LoopScope final {
   BytecodeGenerator* const bytecode_generator_;
   LoopScope* const parent_loop_scope_;
   LoopBuilder* const loop_builder_;
+};
+
+class V8_NODISCARD BytecodeGenerator::UsingScope final {
+ public:
+  explicit UsingScope() : {
+    current_ = register_allocator()->NewRegister();
+    // Call a OutputCallRuntime and put the output in accumulator. and
+    // move it to another register
+    // How to get previous register?
+  }
+
+  ~UsingScope() {}
+
+ private:
+  Register current_;
+  Register prev_;
 };
 
 namespace {
@@ -4205,6 +4222,16 @@ void BytecodeGenerator::BuildVariableAssignment(
           // After initializing a variable it won't be the hole anymore, so
           // elide subsequent checks.
           RememberHoleCheckInCurrentBlock(variable);
+        } else if (op == Token::INIT && mode == VariableMode::kUsing) {
+          RegisterList args = register_allocator()->NewRegisterList(2);
+          builder()
+              ->MoveRegister(disposables_stack_register,
+                             args[0])               // new virtual register
+              .StoreAccumulatorInRegister(args[1])  // from accumulator
+              .CallRuntime(Runtime::kAddDisposableValue, args);
+
+          // Save back to accumulator
+          // Probably save the updated disposables stack in the same register
         }
         builder()->StoreAccumulatorInRegister(destination);
       } else if (variable->throw_on_const_assignment(language_mode())) {
