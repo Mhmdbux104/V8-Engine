@@ -507,7 +507,7 @@ void CallPrinter::VisitSuperCallForwardArgs(SuperCallForwardArgs* node) {
 void CallPrinter::VisitUnaryOperation(UnaryOperation* node) {
   Token::Value op = node->op();
   bool needsSpace =
-      op == Token::DELETE || op == Token::TYPEOF || op == Token::VOID;
+      op == Token::kDelete || op == Token::kTypeOf || op == Token::kVoid;
   Print("(");
   Print(Token::String(op));
   if (needsSpace) Print(" ");
@@ -850,10 +850,10 @@ const char* AstPrinter::PrintProgram(FunctionLiteral* program) {
       Print(" REQUIRES INSTANCE FIELDS INITIALIZER\n");
     }
     if (program->class_scope_has_private_brand()) {
-      Print(" CLASS SCOPE HAS PRIVATE BRAND\n");
+      Print(" kClass SCOPE HAS PRIVATE BRAND\n");
     }
     if (program->has_static_private_methods_or_accessors()) {
-      Print(" HAS STATIC PRIVATE METHODS\n");
+      Print(" HAS kStatic PRIVATE METHODS\n");
     }
     PrintParameters(program->scope());
     PrintDeclarations(program->scope()->declarations());
@@ -881,7 +881,7 @@ void AstPrinter::PrintParameters(DeclarationScope* scope) {
   if (scope->num_parameters() > 0) {
     IndentedScope indent(this, "PARAMS");
     for (int i = 0; i < scope->num_parameters(); i++) {
-      PrintLiteralWithModeIndented("VAR", scope->parameter(i),
+      PrintLiteralWithModeIndented("kVar", scope->parameter(i),
                                    scope->parameter(i)->raw_name());
     }
   }
@@ -917,7 +917,7 @@ void AstPrinter::VisitVariableDeclaration(VariableDeclaration* node) {
 
 // TODO(svenpanne) Start with IndentedScope.
 void AstPrinter::VisitFunctionDeclaration(FunctionDeclaration* node) {
-  PrintIndented("FUNCTION ");
+  PrintIndented("kFunction ");
   PrintLiteral(node->var()->raw_name(), true);
   Print(" = function ");
   PrintLiteral(node->fun()->raw_name(), false);
@@ -943,47 +943,47 @@ void AstPrinter::VisitSloppyBlockFunctionStatement(
 
 
 void AstPrinter::VisitIfStatement(IfStatement* node) {
-  IndentedScope indent(this, "IF", node->position());
+  IndentedScope indent(this, "kIf", node->position());
   PrintIndentedVisit("CONDITION", node->condition());
   PrintIndentedVisit("THEN", node->then_statement());
   if (node->HasElseStatement()) {
-    PrintIndentedVisit("ELSE", node->else_statement());
+    PrintIndentedVisit("kElse", node->else_statement());
   }
 }
 
 
 void AstPrinter::VisitContinueStatement(ContinueStatement* node) {
-  IndentedScope indent(this, "CONTINUE", node->position());
+  IndentedScope indent(this, "kContinue", node->position());
 }
 
 
 void AstPrinter::VisitBreakStatement(BreakStatement* node) {
-  IndentedScope indent(this, "BREAK", node->position());
+  IndentedScope indent(this, "kBreak", node->position());
 }
 
 
 void AstPrinter::VisitReturnStatement(ReturnStatement* node) {
-  IndentedScope indent(this, "RETURN", node->position());
+  IndentedScope indent(this, "kReturn", node->position());
   Visit(node->expression());
 }
 
 
 void AstPrinter::VisitWithStatement(WithStatement* node) {
-  IndentedScope indent(this, "WITH", node->position());
+  IndentedScope indent(this, "kWith", node->position());
   PrintIndentedVisit("OBJECT", node->expression());
   PrintIndentedVisit("BODY", node->statement());
 }
 
 
 void AstPrinter::VisitSwitchStatement(SwitchStatement* node) {
-  IndentedScope switch_indent(this, "SWITCH", node->position());
+  IndentedScope switch_indent(this, "kSwitch", node->position());
   PrintIndentedVisit("TAG", node->tag());
   for (CaseClause* clause : *node->cases()) {
     if (clause->is_default()) {
-      IndentedScope indent(this, "DEFAULT");
+      IndentedScope indent(this, "kDefault");
       PrintStatements(clause->statements());
     } else {
-      IndentedScope indent(this, "CASE");
+      IndentedScope indent(this, "kCase");
       Visit(clause->label());
       PrintStatements(clause->statements());
     }
@@ -992,22 +992,22 @@ void AstPrinter::VisitSwitchStatement(SwitchStatement* node) {
 
 
 void AstPrinter::VisitDoWhileStatement(DoWhileStatement* node) {
-  IndentedScope indent(this, "DO", node->position());
+  IndentedScope indent(this, "kDo", node->position());
   PrintIndentedVisit("BODY", node->body());
   PrintIndentedVisit("COND", node->cond());
 }
 
 
 void AstPrinter::VisitWhileStatement(WhileStatement* node) {
-  IndentedScope indent(this, "WHILE", node->position());
+  IndentedScope indent(this, "kWhile", node->position());
   PrintIndentedVisit("COND", node->cond());
   PrintIndentedVisit("BODY", node->body());
 }
 
 
 void AstPrinter::VisitForStatement(ForStatement* node) {
-  IndentedScope indent(this, "FOR", node->position());
-  if (node->init()) PrintIndentedVisit("INIT", node->init());
+  IndentedScope indent(this, "kFor", node->position());
+  if (node->init()) PrintIndentedVisit("kInit", node->init());
   if (node->cond()) PrintIndentedVisit("COND", node->cond());
   PrintIndentedVisit("BODY", node->body());
   if (node->next()) PrintIndentedVisit("NEXT", node->next());
@@ -1015,34 +1015,34 @@ void AstPrinter::VisitForStatement(ForStatement* node) {
 
 
 void AstPrinter::VisitForInStatement(ForInStatement* node) {
-  IndentedScope indent(this, "FOR IN", node->position());
-  PrintIndentedVisit("FOR", node->each());
-  PrintIndentedVisit("IN", node->subject());
+  IndentedScope indent(this, "kFor kIn", node->position());
+  PrintIndentedVisit("kFor", node->each());
+  PrintIndentedVisit("kIn", node->subject());
   PrintIndentedVisit("BODY", node->body());
 }
 
 
 void AstPrinter::VisitForOfStatement(ForOfStatement* node) {
-  IndentedScope indent(this, "FOR OF", node->position());
+  IndentedScope indent(this, "kFor kOf", node->position());
   const char* for_type;
   switch (node->type()) {
     case IteratorType::kNormal:
-      for_type = "FOR";
+      for_type = "kFor";
       break;
     case IteratorType::kAsync:
-      for_type = "FOR AWAIT";
+      for_type = "kFor kAwait";
       break;
   }
   PrintIndentedVisit(for_type, node->each());
-  PrintIndentedVisit("OF", node->subject());
+  PrintIndentedVisit("kOf", node->subject());
   PrintIndentedVisit("BODY", node->body());
 }
 
 
 void AstPrinter::VisitTryCatchStatement(TryCatchStatement* node) {
-  IndentedScope indent(this, "TRY CATCH", node->position());
-  PrintIndentedVisit("TRY", node->try_block());
-  PrintIndented("CATCH PREDICTION");
+  IndentedScope indent(this, "kTry kCatch", node->position());
+  PrintIndentedVisit("kTry", node->try_block());
+  PrintIndented("kCatch PREDICTION");
   const char* prediction = "";
   switch (node->GetCatchPrediction(HandlerTable::UNCAUGHT)) {
     case HandlerTable::UNCAUGHT:
@@ -1067,17 +1067,17 @@ void AstPrinter::VisitTryCatchStatement(TryCatchStatement* node) {
     PrintLiteralWithModeIndented("CATCHVAR", node->scope()->catch_variable(),
                                  node->scope()->catch_variable()->raw_name());
   }
-  PrintIndentedVisit("CATCH", node->catch_block());
+  PrintIndentedVisit("kCatch", node->catch_block());
 }
 
 void AstPrinter::VisitTryFinallyStatement(TryFinallyStatement* node) {
-  IndentedScope indent(this, "TRY FINALLY", node->position());
-  PrintIndentedVisit("TRY", node->try_block());
-  PrintIndentedVisit("FINALLY", node->finally_block());
+  IndentedScope indent(this, "kTry kFinally", node->position());
+  PrintIndentedVisit("kTry", node->try_block());
+  PrintIndentedVisit("kFinally", node->finally_block());
 }
 
 void AstPrinter::VisitDebuggerStatement(DebuggerStatement* node) {
-  IndentedScope indent(this, "DEBUGGER", node->position());
+  IndentedScope indent(this, "kDebugger", node->position());
 }
 
 
@@ -1096,10 +1096,10 @@ void AstPrinter::VisitFunctionLiteral(FunctionLiteral* node) {
 
 
 void AstPrinter::VisitClassLiteral(ClassLiteral* node) {
-  IndentedScope indent(this, "CLASS LITERAL", node->position());
+  IndentedScope indent(this, "kClass LITERAL", node->position());
   PrintLiteralIndented("NAME", node->constructor()->raw_name(), false);
   if (node->extends() != nullptr) {
-    PrintIndentedVisit("EXTENDS", node->extends());
+    PrintIndentedVisit("kExtends", node->extends());
   }
   Scope* outer = node->constructor()->scope()->outer_scope();
   if (outer->is_class_scope()) {
@@ -1109,7 +1109,7 @@ void AstPrinter::VisitClassLiteral(ClassLiteral* node) {
     }
   }
   if (node->static_initializer() != nullptr) {
-    PrintIndentedVisit("STATIC INITIALIZER", node->static_initializer());
+    PrintIndentedVisit("kStatic INITIALIZER", node->static_initializer());
   }
   if (node->instance_members_initializer_function() != nullptr) {
     PrintIndentedVisit("INSTANCE MEMBERS INITIALIZER",
@@ -1121,13 +1121,13 @@ void AstPrinter::VisitClassLiteral(ClassLiteral* node) {
 
 void AstPrinter::VisitInitializeClassMembersStatement(
     InitializeClassMembersStatement* node) {
-  IndentedScope indent(this, "INITIALIZE CLASS MEMBERS", node->position());
+  IndentedScope indent(this, "INITIALIZE kClass MEMBERS", node->position());
   PrintClassProperties(node->fields());
 }
 
 void AstPrinter::VisitInitializeClassStaticElementsStatement(
     InitializeClassStaticElementsStatement* node) {
-  IndentedScope indent(this, "INITIALIZE CLASS STATIC ELEMENTS",
+  IndentedScope indent(this, "INITIALIZE kClass kStatic ELEMENTS",
                        node->position());
   PrintClassStaticElements(node->elements());
 }
@@ -1149,7 +1149,7 @@ void AstPrinter::PrintClassProperty(ClassLiteral::Property* property) {
       break;
   }
   base::EmbeddedVector<char, 128> buf;
-  SNPrintF(buf, "PROPERTY%s%s - %s", property->is_static() ? " - STATIC" : "",
+  SNPrintF(buf, "PROPERTY%s%s - %s", property->is_static() ? " - kStatic" : "",
            property->is_private() ? " - PRIVATE" : " - PUBLIC", prop_kind);
   IndentedScope prop(this, buf.begin());
   PrintIndentedVisit("KEY", property->key());
@@ -1172,7 +1172,7 @@ void AstPrinter::PrintClassStaticElements(
         PrintClassProperty(element->property());
         break;
       case ClassLiteral::StaticElement::STATIC_BLOCK:
-        PrintIndentedVisit("STATIC BLOCK", element->static_block());
+        PrintIndentedVisit("kStatic BLOCK", element->static_block());
         break;
     }
   }
@@ -1188,18 +1188,18 @@ void AstPrinter::VisitConditionalChain(ConditionalChain* node) {
   PrintIndentedVisit("CONDITION", node->condition_at(0));
   PrintIndentedVisit("THEN", node->then_expression_at(0));
   for (size_t i = 1; i < node->conditional_chain_length(); ++i) {
-    IndentedScope indent(this, "ELSE IF", node->condition_position_at(i));
+    IndentedScope indent(this, "kElse kIf", node->condition_position_at(i));
     PrintIndentedVisit("CONDITION", node->condition_at(i));
     PrintIndentedVisit("THEN", node->then_expression_at(i));
   }
-  PrintIndentedVisit("ELSE", node->else_expression());
+  PrintIndentedVisit("kElse", node->else_expression());
 }
 
 void AstPrinter::VisitConditional(Conditional* node) {
-  IndentedScope indent(this, "CONDITIONAL", node->position());
+  IndentedScope indent(this, "kConditional", node->position());
   PrintIndentedVisit("CONDITION", node->condition());
   PrintIndentedVisit("THEN", node->then_expression());
-  PrintIndentedVisit("ELSE", node->else_expression());
+  PrintIndentedVisit("kElse", node->else_expression());
 }
 
 
@@ -1279,7 +1279,7 @@ void AstPrinter::VisitArrayLiteral(ArrayLiteral* node) {
 
 void AstPrinter::VisitVariableProxy(VariableProxy* node) {
   base::EmbeddedVector<char, 128> buf;
-  int pos = SNPrintF(buf, "VAR PROXY");
+  int pos = SNPrintF(buf, "kVar PROXY");
 
   if (!node->is_resolved()) {
     SNPrintF(buf + pos, " unresolved");
@@ -1326,7 +1326,7 @@ void AstPrinter::VisitCompoundAssignment(CompoundAssignment* node) {
 
 void AstPrinter::VisitYield(Yield* node) {
   base::EmbeddedVector<char, 128> buf;
-  SNPrintF(buf, "YIELD");
+  SNPrintF(buf, "kYield");
   IndentedScope indent(this, buf.begin(), node->position());
   Visit(node->expression());
 }
@@ -1340,13 +1340,13 @@ void AstPrinter::VisitYieldStar(YieldStar* node) {
 
 void AstPrinter::VisitAwait(Await* node) {
   base::EmbeddedVector<char, 128> buf;
-  SNPrintF(buf, "AWAIT");
+  SNPrintF(buf, "kAwait");
   IndentedScope indent(this, buf.begin(), node->position());
   Visit(node->expression());
 }
 
 void AstPrinter::VisitThrow(Throw* node) {
-  IndentedScope indent(this, "THROW", node->position());
+  IndentedScope indent(this, "kThrow", node->position());
   Visit(node->exception());
 }
 
@@ -1409,7 +1409,7 @@ void AstPrinter::VisitCall(Call* node) {
 
 
 void AstPrinter::VisitCallNew(CallNew* node) {
-  IndentedScope indent(this, "CALL NEW", node->position());
+  IndentedScope indent(this, "CALL kNew", node->position());
   Visit(node->expression());
   PrintArguments(node->arguments());
 }
@@ -1470,7 +1470,7 @@ void AstPrinter::VisitEmptyParentheses(EmptyParentheses* node) {
 }
 
 void AstPrinter::VisitGetTemplateObject(GetTemplateObject* node) {
-  IndentedScope indent(this, "GET-TEMPLATE-OBJECT", node->position());
+  IndentedScope indent(this, "kGet-TEMPLATE-OBJECT", node->position());
 }
 
 void AstPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
@@ -1487,7 +1487,7 @@ void AstPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
 }
 
 void AstPrinter::VisitImportCallExpression(ImportCallExpression* node) {
-  IndentedScope indent(this, "IMPORT-CALL", node->position());
+  IndentedScope indent(this, "kImport-CALL", node->position());
   Visit(node->specifier());
   if (node->import_options()) {
     Visit(node->import_options());
@@ -1495,19 +1495,19 @@ void AstPrinter::VisitImportCallExpression(ImportCallExpression* node) {
 }
 
 void AstPrinter::VisitThisExpression(ThisExpression* node) {
-  IndentedScope indent(this, "THIS-EXPRESSION", node->position());
+  IndentedScope indent(this, "kThis-EXPRESSION", node->position());
 }
 
 void AstPrinter::VisitSuperPropertyReference(SuperPropertyReference* node) {
-  IndentedScope indent(this, "SUPER-PROPERTY-REFERENCE", node->position());
+  IndentedScope indent(this, "kSuper-PROPERTY-REFERENCE", node->position());
 }
 
 void AstPrinter::VisitSuperCallReference(SuperCallReference* node) {
-  IndentedScope indent(this, "SUPER-CALL-REFERENCE", node->position());
+  IndentedScope indent(this, "kSuper-CALL-REFERENCE", node->position());
 }
 
 void AstPrinter::VisitSuperCallForwardArgs(SuperCallForwardArgs* node) {
-  IndentedScope indent(this, "SUPER FORWARD-VARARGS", node->position());
+  IndentedScope indent(this, "kSuper FORWARD-VARARGS", node->position());
   Visit(node->expression());
 }
 
