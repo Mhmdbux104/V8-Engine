@@ -160,10 +160,34 @@ StackFrame* StackFrameIterator::Reframe() {
 
 void StackFrameIterator::Reset(ThreadLocalTop* top) {
   StackFrame::State state;
-  StackFrame::Type type =
-      ExitFrame::GetStateForFramePointer(Isolate::c_entry_fp(top), &state);
-  handler_ = StackHandler::FromAddress(Isolate::handler(top));
-  frame_ = SingletonFor(type, &state);
+
+  const Address fast_c_call_caller_fp =
+      isolate_->isolate_data()->fast_c_call_caller_fp();
+  if (fast_c_call_caller_fp != kNullAddress) {
+    // 'Fast C calls' are a special type of C call where we call directly from
+    // JS to C without an exit frame inbetween. The CEntryStub is responsible
+    // for setting Isolate::c_entry_fp, meaning that it won't be set for fast C
+    // calls. To keep the stack iterable, we store the FP and PC of the caller
+    // of the fast C call on the isolate. This is guaranteed to be the topmost
+    // JS frame, because fast C calls cannot call back into JS. We start
+    // iterating the stack from this topmost JS frame.
+    DCHECK_NE(kNullAddress, isolate_->isolate_data()->fast_c_call_caller_pc());
+    state.fp = fast_c_call_caller_fp;
+    state.sp = kNullAddress;
+    state.pc_address = reinterpret_cast<Address*>(
+        isolate_->isolate_data()->fast_c_call_caller_pc_address());
+    state.callee_pc_address = nullptr;
+    state.constant_pool_address = nullptr;
+
+    handler_ = StackHandler::FromAddress(Isolate::handler(top));
+    frame_ = SingletonFor(StackFrame::TURBOFAN, &state);
+
+  } else {
+    StackFrame::Type type =
+        ExitFrame::GetStateForFramePointer(Isolate::c_entry_fp(top), &state);
+    handler_ = StackHandler::FromAddress(Isolate::handler(top));
+    frame_ = SingletonFor(type, &state);
+  }
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -607,10 +631,10 @@ base::Optional<Tagged<GcSafeCode>> GetContainingCode(Isolate* isolate,
 }  // namespace
 
 Tagged<GcSafeCode> StackFrame::GcSafeLookupCode() const {
-  base::Optional<Tagged<GcSafeCode>> result =
-      GetContainingCode(isolate(), pc());
-  DCHECK_GE(pc(), result.value()->InstructionStart(isolate(), pc()));
-  DCHECK_LT(pc(), result.value()->InstructionEnd(isolate(), pc()));
+  const Address pc = maybe_unauthenticated_pc();
+  base::Optional<Tagged<GcSafeCode>> result = GetContainingCode(isolate(), pc);
+  DCHECK_GE(pc, result.value()->InstructionStart(isolate(), pc));
+  DCHECK_LT(pc, result.value()->InstructionEnd(isolate(), pc));
   return result.value();
 }
 
@@ -622,7 +646,8 @@ Tagged<Code> StackFrame::LookupCode() const {
 void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
                            Address* constant_pool_address,
                            Tagged<GcSafeCode> holder) const {
-  const Address old_pc = ReadPC(pc_address);
+  CHECK_EQ(pc_address, this->pc_address());
+  const Address old_pc = maybe_unauthenticated_pc();
   DCHECK_GE(old_pc, holder->InstructionStart(isolate(), old_pc));
   DCHECK_LT(old_pc, holder->InstructionEnd(isolate(), old_pc));
 
@@ -646,6 +671,7 @@ void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
   }
 
   DCHECK(visited_holder->has_instruction_stream());
+  DCHECK_NE(sp(), kNullAddress);
 
   Tagged<InstructionStream> istream =
       InstructionStream::unchecked_cast(visited_istream);
@@ -1956,7 +1982,7 @@ void CommonFrame::IterateTurbofanOptimizedFrame(RootVisitor* v) const {
   //  +-----------------+-----------------------------------------
 
   // Find the code and compute the safepoint information.
-  Address inner_pointer = pc();
+  const Address inner_pointer = maybe_unauthenticated_pc();
   InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry =
       isolate()->inner_pointer_to_code_cache()->GetCacheEntry(inner_pointer);
   CHECK(entry->code.has_value());
@@ -1981,14 +2007,21 @@ void CommonFrame::IterateTurbofanOptimizedFrame(RootVisitor* v) const {
   FullObjectSlot frame_header_base(&Memory<Address>(fp() - frame_header_size));
   FullObjectSlot frame_header_limit(
       &Memory<Address>(fp() - StandardFrameConstants::kCPSlotSize));
-  // Parameters passed to the callee.
-  FullObjectSlot parameters_base(&Memory<Address>(sp()));
+
   FullObjectSlot parameters_limit = frame_header_base - spill_slot_count;
 
-  // Visit the outgoing parameters if they are tagged.
-  if (HasTaggedOutgoingParams(code)) {
-    v->VisitRootPointers(Root::kStackRoots, nullptr, parameters_base,
-                         parameters_limit);
+  if (sp()) {
+    // Parameters passed to the callee.
+    FullObjectSlot parameters_base(&Memory<Address>(sp()));
+
+    // Visit the outgoing parameters if they are tagged.
+    if (HasTaggedOutgoingParams(code)) {
+      v->VisitRootPointers(Root::kStackRoots, nullptr, parameters_base,
+                           parameters_limit);
+    }
+  } else {
+    // In fast C calls we don't have outgoing params.
+    CHECK(isolate()->InFastCCall());
   }
 
   // Spill slots are in the region ]frame_header_base, parameters_limit];

@@ -291,6 +291,11 @@ class StackFrame {
   inline Address unauthenticated_pc() const;
   static inline Address unauthenticated_pc(Address* pc_address);
 
+  // In fast c calls the pc address is not on the stack but unauthenticated in
+  // IsolateData.
+  inline Address maybe_unauthenticated_pc() const;
+  static inline Address maybe_unauthenticated_pc(Address* pc_address);
+
   Address constant_pool() const { return *constant_pool_address(); }
   void set_constant_pool(Address constant_pool) {
     *constant_pool_address() = constant_pool;

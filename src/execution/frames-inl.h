@@ -87,6 +87,15 @@ inline Address StackFrame::unauthenticated_pc(Address* pc_address) {
   return PointerAuthentication::StripPAC(*pc_address);
 }
 
+inline Address StackFrame::maybe_unauthenticated_pc() const {
+  if (sp()) {
+    return ReadPC(pc_address());
+  } else {
+    CHECK(isolate()->InFastCCall());
+    return unauthenticated_pc(pc_address());
+  }
+}
+
 inline Address StackFrame::ReadPC(Address* pc_address) {
   return PointerAuthentication::AuthenticatePC(pc_address, kSystemPointerSize);
 }
