@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7faa34_5588f5f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-14T07:08:17Z",
+      "side": 1,
+      "message": "Yea, we should keep this CL in mind if we suddenly start getting crashes on Unreachable once it lands :)",
+      "parentUuid": "81476d9b_a2ceeb8a",
+      "revId": "3f1b18bd34d0f1995ee24c2e9b31183db06c9f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b7ea4d0_31afc69a",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-02-13T17:52:30Z",
       "side": 1,
       "message": "```suggestion\n        // The instruction selector / register allocator don\u0027t handle this very\n        // well, so it\u0027s easier to emit an Unreachable rather than emitting a\n        // weird store that will never be executed.\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 51
+      },
+      "revId": "3f1b18bd34d0f1995ee24c2e9b31183db06c9f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aca1b89_3ed3ef95",
+        "filename": "src/compiler/turboshaft/load-store-simplification-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-14T07:08:17Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3b7ea4d0_31afc69a",
       "range": {
         "startLine": 77,
         "startChar": 8,
