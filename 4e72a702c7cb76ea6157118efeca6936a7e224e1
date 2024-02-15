@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2873735f_bf0e8a1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-15T13:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20104c98_9aecdae6",
+      "revId": "4e72a702c7cb76ea6157118efeca6936a7e224e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4447d5a_5c7c1107",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Ah, V8 bug tracker is still open, so `Bug: v8:XXX`.",
       "parentUuid": "d4447d5a_5c7c1107",
+      "revId": "4e72a702c7cb76ea6157118efeca6936a7e224e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6180e1b_ba09e3b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-15T13:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb5a6141_ee72ee72",
       "revId": "4e72a702c7cb76ea6157118efeca6936a7e224e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
