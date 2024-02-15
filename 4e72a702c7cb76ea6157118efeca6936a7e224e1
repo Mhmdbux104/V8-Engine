@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5a6141_ee72ee72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T10:47:23Z",
+      "side": 1,
+      "message": "Ah, V8 bug tracker is still open, so `Bug: v8:XXX`.",
+      "parentUuid": "d4447d5a_5c7c1107",
+      "revId": "4e72a702c7cb76ea6157118efeca6936a7e224e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2d78f453_e63c4009",
