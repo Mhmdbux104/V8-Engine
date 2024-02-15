@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "20104c98_9aecdae6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T10:45:49Z",
+      "side": 1,
+      "message": "Adding a \"project tag\" might be useful for navigating across the git log. Something along the lines of `[isolate-groups]` or `[api-groups]`.",
+      "revId": "4e72a702c7cb76ea6157118efeca6936a7e224e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4447d5a_5c7c1107",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T10:45:49Z",
+      "side": 1,
+      "message": "Could you please create a tracking bug for this work and mention it here?\n`Bug: b/XXX`.",
+      "revId": "4e72a702c7cb76ea6157118efeca6936a7e224e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2d78f453_e63c4009",
@@ -14,6 +48,23 @@
       "writtenOn": "2024-02-09T11:02:52Z",
       "side": 1,
       "message": "Hi Igor, just a refactor while investigating to see if isolate groups are feasible.  Seemed a sensible thing but if unwanted, feel free to reject.  Cheers",
+      "revId": "4e72a702c7cb76ea6157118efeca6936a7e224e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33712b25_21d2a76a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T10:45:49Z",
+      "side": 1,
+      "message": "lgtm with nits",
       "revId": "4e72a702c7cb76ea6157118efeca6936a7e224e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
