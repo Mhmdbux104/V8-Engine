@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53816169_814e9e4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-15T11:39:33Z",
+      "side": 1,
+      "message": "(rubber stamp, note that I don\u0027t usually review V8 code changes, little confidence here)",
+      "revId": "bf0c7c3a1145a228490535bba7f6eabdb3bd5c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
