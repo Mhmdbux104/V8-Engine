@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a726d467_49cbcaea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-15T13:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a98b8e3a_46d28722",
+      "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "354be0b4_0ad27d73",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-15T11:42:08Z",
       "side": 1,
       "message": "Please mention a tracking bug here.",
+      "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f1402f_df78851d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-15T13:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "354be0b4_0ad27d73",
       "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2024-02-15T11:42:08Z",
       "side": 1,
       "message": "I\u0027m afraid that this call might delete the global IsolateGroup and there will be no chance to re-initialize it in case the embedder would want to allocate another Isolate afterwards. It might be better to control the lifetime of the groups explicitly.",
+      "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bdf36cb_6cb4b6da",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-15T13:47:37Z",
+      "side": 1,
+      "message": "I believe this is not the case for the global group: this Release is for the refcount added in AcquireGlobal(), but if there is a global group, it started with a refcount of 1 already.\n\nDo you think I should refactor to use a shared_ptr or some other RAII type ? That would lend itself more to C++ ownership idioms.  I wasn\u0027t sure and went simple in this patch, but perhaps that makes it harder to read.",
+      "parentUuid": "e0636f3b_11ad5eee",
       "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
