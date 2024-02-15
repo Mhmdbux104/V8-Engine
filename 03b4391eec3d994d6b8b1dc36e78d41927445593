@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5c780a_591823d2",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-15T12:51:57Z",
+      "side": 1,
+      "message": "We could probably also rename this to `FullPtrEquals` if we wanted to, but no strong opinion.",
+      "range": {
+        "startLine": 462,
+        "startChar": 9,
+        "endLine": 462,
+        "endChar": 21
+      },
+      "revId": "03b4391eec3d994d6b8b1dc36e78d41927445593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
