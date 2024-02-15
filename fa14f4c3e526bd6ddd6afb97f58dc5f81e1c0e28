@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e932d8_287874a5",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3867,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-15T11:00:28Z",
+      "side": 1,
+      "message": "On ARMv7 Assembler::str already seems to handle large immediates.",
+      "revId": "fa14f4c3e526bd6ddd6afb97f58dc5f81e1c0e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f8f4fb_fca5abec",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3409,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-15T11:00:28Z",
+      "side": 1,
+      "message": "Note that I am now using Str instead of str here - to handle large immediates.",
+      "revId": "fa14f4c3e526bd6ddd6afb97f58dc5f81e1c0e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa1db86_78616830",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-15T11:00:28Z",
+      "side": 1,
+      "message": "x86 should be unaffected because the instruction immediate can be 32-bit wide.",
+      "revId": "fa14f4c3e526bd6ddd6afb97f58dc5f81e1c0e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
