@@ -31,6 +31,7 @@
 #include "src/logging/log.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/debug-objects.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/objects/template-objects.h"
 #include "src/parsing/parse-info.h"
@@ -1202,6 +1203,22 @@ class V8_NODISCARD BytecodeGenerator::LoopScope final {
   LoopBuilder* const loop_builder_;
 };
 
+// class V8_NODISCARD BytecodeGenerator::UsingScope final {
+//  public:
+//   explicit UsingScope() : {
+//     current_ = register_allocator()->NewRegister();
+//     // Call a OutputCallRuntime and put the output in accumulator. and
+//     // move it to another register
+//     // How to get previous register?
+//   }
+
+//   ~UsingScope() {}
+
+//  private:
+//   Register current_;
+//   Register prev_;
+// };
+
 namespace {
 
 template <typename PropertyT>
@@ -1733,7 +1750,24 @@ void BytecodeGenerator::VisitBlockDeclarationsAndStatements(Block* stmt) {
   BlockBuilder block_builder(builder(), block_coverage_builder_, stmt);
   ControlScopeForBreakable execution_control(this, stmt, &block_builder);
   if (stmt->scope() != nullptr) {
-    VisitDeclarations(stmt->scope()->declarations());
+    if (v8_flags.js_explicit_resource_management &&
+        stmt->scope()->has_using_declaration_) {
+      BuildTryFinally(
+          // Try block
+          [&]() {
+            // It could be a try/catch inside
+            RegisterAllocationScope allocation_scope(this);
+            VisitDeclarations(stmt->scope()->declarations());
+            printf("Inside try!!\n");
+          },
+          // Finally block
+          [&](Register body_continuation_token) {
+            printf("Inside finally!!\n");
+          },
+          catch_prediction());
+    } else {
+      VisitDeclarations(stmt->scope()->declarations());
+    }
   }
   if (V8_UNLIKELY(stmt->is_breakable())) {
     // Loathsome labeled blocks can be the target of break statements, which
@@ -4206,6 +4240,17 @@ void BytecodeGenerator::BuildVariableAssignment(
           // elide subsequent checks.
           RememberHoleCheckInCurrentBlock(variable);
         }
+        // else if (op == Token::INIT && mode == VariableMode::kUsing) {
+        //   RegisterList args = register_allocator()->NewRegisterList(2);
+        //   builder()
+        //       ->MoveRegister(disposables_stack_register,
+        //                      args[0])               // new virtual register
+        //       .StoreAccumulatorInRegister(args[1])  // from accumulator
+        //       .CallRuntime(Runtime::kAddDisposableValue, args);
+
+        //   // Save back to accumulator
+        //   // Probably save the updated disposables stack in the same register
+        // }
         builder()->StoreAccumulatorInRegister(destination);
       } else if (variable->throw_on_const_assignment(language_mode())) {
         builder()->CallRuntime(Runtime::kThrowConstAssignError);
