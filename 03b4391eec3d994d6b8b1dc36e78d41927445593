@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71d9366_303a804a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-15T13:00:57Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "03b4391eec3d994d6b8b1dc36e78d41927445593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b5c780a_591823d2",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "Also no strong opinions about renaming. Let\u0027s leave it as is then? ))",
       "parentUuid": "9b5c780a_591823d2",
+      "range": {
+        "startLine": 462,
+        "startChar": 9,
+        "endLine": 462,
+        "endChar": 21
+      },
+      "revId": "03b4391eec3d994d6b8b1dc36e78d41927445593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a04792c_ad3fcd6a",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-15T13:00:57Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "381a945f_b1994f59",
       "range": {
         "startLine": 462,
         "startChar": 9,
