@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4768b665_ceea7e93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T13:00:25Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "03b4391eec3d994d6b8b1dc36e78d41927445593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b5c780a_591823d2",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-02-15T12:51:57Z",
       "side": 1,
       "message": "We could probably also rename this to `FullPtrEquals` if we wanted to, but no strong opinion.",
+      "range": {
+        "startLine": 462,
+        "startChar": 9,
+        "endLine": 462,
+        "endChar": 21
+      },
+      "revId": "03b4391eec3d994d6b8b1dc36e78d41927445593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "381a945f_b1994f59",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T13:00:25Z",
+      "side": 1,
+      "message": "Also no strong opinions about renaming. Let\u0027s leave it as is then? ))",
+      "parentUuid": "9b5c780a_591823d2",
       "range": {
         "startLine": 462,
         "startChar": 9,
