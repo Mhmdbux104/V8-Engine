@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0940795b_83892540",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T10:10:10Z",
+      "side": 1,
+      "message": "Bug: v8:11388",
+      "revId": "432f0ed539a1e08f4d079b157cae1adcb5fc290a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "23630c8e_500b1f3e",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-02-15T08:54:41Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "432f0ed539a1e08f4d079b157cae1adcb5fc290a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa20811_9dbb0234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T10:10:10Z",
+      "side": 1,
+      "message": "lgtm with a nit, thanks!",
       "revId": "432f0ed539a1e08f4d079b157cae1adcb5fc290a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
