@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f9c13b_b29530ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-15T11:49:47Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "b6abb479067fae3783e5dd1c114d0a621de481ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42cf2c3_35ce42dd",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-15T11:49:47Z",
+      "side": 1,
+      "message": "I guess, this should probably be passed down? E.g. the constant initializer for a shared global should be shared, while it should be non-shared for a non-shared global?",
+      "range": {
+        "startLine": 61,
+        "startChar": 65,
+        "endLine": 61,
+        "endChar": 72
+      },
+      "revId": "b6abb479067fae3783e5dd1c114d0a621de481ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5d5bf7_96ec4b00",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-15T11:49:47Z",
+      "side": 1,
+      "message": "Can this change once we implement more of the spec? (I assume so.) If yes, let\u0027s add a `constexpr bool kShared \u003d false;` like in other places, so we don\u0027t miss this in the future.",
+      "range": {
+        "startLine": 2329,
+        "startChar": 58,
+        "endLine": 2329,
+        "endChar": 63
+      },
+      "revId": "b6abb479067fae3783e5dd1c114d0a621de481ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f5bd4c_707728bf",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2435,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-15T11:49:47Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 2435,
+        "startChar": 63,
+        "endLine": 2435,
+        "endChar": 68
+      },
+      "revId": "b6abb479067fae3783e5dd1c114d0a621de481ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9322cc75_2b48de3e",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-15T11:49:47Z",
+      "side": 1,
+      "message": "Maybe add a todo here for once we have `shared eqref` etc.?",
+      "range": {
+        "startLine": 170,
+        "startChar": 15,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "revId": "b6abb479067fae3783e5dd1c114d0a621de481ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90dbfcad_49482b58",
+        "filename": "test/mjsunit/wasm/shared-everything/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-15T11:49:47Z",
+      "side": 1,
+      "message": "Why do we need this? The error handling should happen by the validation which we always do eagerly?",
+      "range": {
+        "startLine": 5,
+        "startChar": 37,
+        "endLine": 5,
+        "endChar": 63
+      },
+      "revId": "b6abb479067fae3783e5dd1c114d0a621de481ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f999e811_03c5fe04",
+        "filename": "test/mjsunit/wasm/shared-everything/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-15T11:49:47Z",
+      "side": 1,
+      "message": "Just to clarify: This doesn\u0027t need to be shared, right? A non-shared function can access a shared global.\nWe might want to test this combination as well.",
+      "range": {
+        "startLine": 12,
+        "startChar": 58,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "b6abb479067fae3783e5dd1c114d0a621de481ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
