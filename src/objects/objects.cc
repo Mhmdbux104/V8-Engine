@@ -2175,11 +2175,18 @@ void HeapObject::RehashBasedOnMap(IsolateT* isolate) {
 template void HeapObject::RehashBasedOnMap(Isolate* isolate);
 template void HeapObject::RehashBasedOnMap(LocalIsolate* isolate);
 
-void DescriptorArray::GeneralizeAllFields() {
+void DescriptorArray::GeneralizeAllFields(TransitionKindFlag flag) {
   int length = number_of_descriptors();
   for (InternalIndex i : InternalIndex::Range(length)) {
     PropertyDetails details = GetDetails(i);
     details = details.CopyWithRepresentation(Representation::Tagged());
+    // Since constness is not propagated across proto transitions we must clear
+    // the flag here.
+    // TODO(olivf): Evaluate if we should apply field updates over proto
+    // transitions (either forward only, or forward and backwards).
+    if (flag == PROTOTYPE_TRANSITION) {
+      details = details.CopyWithConstness(PropertyConstness::kMutable);
+    }
     if (details.location() == PropertyLocation::kField) {
       DCHECK_EQ(PropertyKind::kData, details.kind());
       SetValue(i, MaybeObject::FromObject(FieldType::Any()));
