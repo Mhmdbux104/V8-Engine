@@ -145,11 +145,13 @@ class TurboshaftGraphBuildingInterface {
  public:
   // For non-inlined functions.
   TurboshaftGraphBuildingInterface(
-      Zone* zone, Assembler& assembler, AssumptionsJournal* assumptions,
+      Zone* zone, CompilationEnv* env, Assembler& assembler,
+      AssumptionsJournal* assumptions,
       ZoneVector<WasmInliningPosition>* inlining_positions, int func_index,
       const WireBytesStorage* wire_bytes)
       : mode_(kRegular),
         block_phis_(zone),
+        env_(env),
         asm_(assembler),
         owned_instance_cache_(std::make_unique<InstanceCache>(assembler)),
         instance_cache_(*owned_instance_cache_.get()),
@@ -163,7 +165,7 @@ class TurboshaftGraphBuildingInterface {
 
   // For inlined functions.
   TurboshaftGraphBuildingInterface(
-      Zone* zone, Assembler& assembler, Mode mode,
+      Zone* zone, CompilationEnv* env, Assembler& assembler, Mode mode,
       InstanceCache& instance_cache, AssumptionsJournal* assumptions,
       ZoneVector<WasmInliningPosition>* inlining_positions, int func_index,
       const WireBytesStorage* wire_bytes, base::Vector<OpIndex> real_parameters,
@@ -171,6 +173,7 @@ class TurboshaftGraphBuildingInterface {
       bool is_inlined_tail_call)
       : mode_(mode),
         block_phis_(zone),
+        env_(env),
         asm_(assembler),
         instance_cache_(instance_cache),
         assumptions_(assumptions),
@@ -1416,8 +1419,142 @@ class TurboshaftGraphBuildingInterface {
     return __ AnnotateWasmType(value, type);
   }
 
-  bool HandleWellKnownImport(FullDecoder* decoder, uint32_t index,
+  // Adds a wasm type annotation to the graph and replaces any extern type with
+  // the extern string type.
+  V<String> AnnotateAsString(OpIndex value, wasm::ValueType type) {
+    DCHECK(type.is_reference_to(HeapType::kString) ||
+           type.is_reference_to(HeapType::kExternString) ||
+           type.is_reference_to(HeapType::kExtern));
+    if (type.is_reference_to(HeapType::kExtern)) {
+      type =
+          ValueType::RefMaybeNull(HeapType::kExternString, type.nullability());
+    }
+    return __ AnnotateWasmType(value, type);
+  }
+
+  void WellKnown_FastApi(FullDecoder* decoder, const CallFunctionImmediate& imm,
+                         const Value args[], Value returns[]) {
+    uint32_t func_index = imm.index;
+    V<Tagged> receiver = args[0].op;
+    V<FixedArray> imports_array =
+        LOAD_IMMUTABLE_INSTANCE_FIELD(trusted_instance_data(), WellKnownImports,
+                                      MemoryRepresentation::TaggedPointer());
+    V<Tagged> data = __ LoadFixedArrayElement(imports_array, func_index);
+    V<Tagged> cached_map = __ Load(data, LoadOp::Kind::TaggedBase(),
+                                   MemoryRepresentation::TaggedPointer(),
+                                   WasmFastApiCallData::kCachedMapOffset);
+
+    Label<> if_equal_maps(&asm_);
+    Label<> if_unknown_receiver(&asm_);
+    GOTO_IF(__ IsSmi(receiver), if_unknown_receiver);
+
+    V<Map> map = __ LoadMapField(V<Object>::Cast(receiver));
+
+    // Clear the weak bit.
+    cached_map = __ BitcastWordPtrToTagged(
+        __ WordBitwiseAnd(__ BitcastTaggedToWordPtr(cached_map),
+                          __ IntPtrConstant(~kWeakHeapObjectMask),
+                          WordRepresentation::WordPtr()));
+    GOTO_IF(__ TaggedEqual(map, cached_map), if_equal_maps);
+    GOTO(if_unknown_receiver);
+
+    BIND(if_unknown_receiver);
+    V<NativeContext> context =
+        LOAD_IMMUTABLE_INSTANCE_FIELD(trusted_instance_data(), NativeContext,
+                                      MemoryRepresentation::TaggedPointer());
+    CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::WasmFastApiCallTypeCheckAndUpdateIC>(
+        decoder, context, {data, receiver});
+    GOTO(if_equal_maps);
+
+    BIND(if_equal_maps);
+    OpIndex receiver_handle;
+    {
+      constexpr int kAlign = alignof(uintptr_t);
+      constexpr int kSize = sizeof(uintptr_t);
+      receiver_handle = __ StackSlot(kSize, kAlign);
+      __ Store(receiver_handle, __ BitcastTaggedToWordPtr(receiver),
+               StoreOp::Kind::RawAligned(), MemoryRepresentation::UintPtr(),
+               compiler::kNoWriteBarrier);
+    }
+    OpIndex options_object;
+    {
+      const int kAlign = alignof(v8::FastApiCallbackOptions);
+      const int kSize = sizeof(v8::FastApiCallbackOptions);
+
+      options_object = __ StackSlot(kSize, kAlign);
+
+      // fallback = 0
+      __ Store(options_object, __ Word32Constant(0),
+               StoreOp::Kind::RawAligned(), MemoryRepresentation::Uint32(),
+               compiler::kNoWriteBarrier,
+               offsetof(v8::FastApiCallbackOptions, fallback));
+
+      __ Store(options_object, __ Word32Constant(0),
+               StoreOp::Kind::RawAligned(), MemoryRepresentation::Uint32(),
+               compiler::kNoWriteBarrier,
+               offsetof(v8::FastApiCallbackOptions, data));
+
+      __ Store(options_object, __ Word32Constant(0),
+               StoreOp::Kind::RawAligned(), MemoryRepresentation::Uint32(),
+               compiler::kNoWriteBarrier,
+               offsetof(v8::FastApiCallbackOptions, wasm_memory));
+    }
+
+    const wasm::FunctionSig* sig = decoder->module_->functions[func_index].sig;
+    size_t param_count = sig->parameter_count();
+    // All normal parameters + the options as additional parameter at the end.
+    MachineSignature::Builder builder(decoder->zone(), 1, param_count + 1);
+    builder.AddReturn(sig->GetReturn().machine_type());
+    builder.AddParam(MachineType::Pointer());
+    for (size_t i = 1; i < sig->parameter_count(); ++i) {
+      builder.AddParam(sig->GetParam(i).machine_type());
+    }
+    builder.AddParam(MachineType::Pointer());
+
+    base::SmallVector<OpIndex, 16> inputs(param_count + 1);
+
+    inputs[0] = receiver_handle;
+
+    for (size_t i = 1; i < param_count; ++i) {
+      inputs[i] = args[i].op;
+    }
+
+    inputs[param_count] = options_object;
+
+    printf("WellKnown_FastAPICall\n");
+    const CallDescriptor* call_descriptor =
+        compiler::Linkage::GetSimplifiedCDescriptor(__ graph_zone(),
+                                                    builder.Get());
+    const TSCallDescriptor* ts_call_descriptor = TSCallDescriptor::Create(
+        call_descriptor, compiler::CanThrow::kNo, __ graph_zone());
+    Variable result =
+        __ NewVariable(RegisterRepresentation::FromMachineRepresentation(
+            sig->GetReturn().machine_representation()));
+    OpIndex ret_val = __ Call(
+        __ IntPtrConstant(
+            env_->fast_api_targets[func_index].load(std::memory_order_relaxed)),
+        OpIndex::Invalid(), base::VectorOf(inputs), ts_call_descriptor);
+
+    IF (__ Load(options_object, LoadOp::Kind::RawAligned(),
+                MemoryRepresentation::Uint32(),
+                offsetof(v8::FastApiCallbackOptions, fallback))) {
+      auto [target, ref] = BuildImportedFunctionTargetAndRef(imm.index);
+      BuildWasmCall(decoder, imm.sig, target, ref, args, returns);
+      __ SetVariable(result, returns[0].op);
+    }
+    ELSE {
+      __ SetVariable(result, ret_val);
+    }
+    END_IF
+    returns[0].op = __ GetVariable(result);
+    __ SetVariable(result, OpIndex::Invalid());
+  }
+
+  bool HandleWellKnownImport(FullDecoder* decoder,
+                             const CallFunctionImmediate& imm,
                              const Value args[], Value returns[]) {
+    uint32_t index = imm.index;
     if (!decoder->module_) return false;  // Only needed for tests.
     const WellKnownImportsList& well_known_imports =
         decoder->module_->type_feedback.well_known_imports;
@@ -1766,7 +1903,7 @@ class TurboshaftGraphBuildingInterface {
       case WKI::kDataViewSetUint32:
         DataViewSetter(decoder, args, DataViewOp::kSetUint32);
         break;
-      case WKI::kDataViewByteLength:
+      case WKI::kDataViewByteLength: {
         V<Tagged> dataview = args[0].op;
 
         V<WordPtr> view_byte_length =
@@ -1779,6 +1916,11 @@ class TurboshaftGraphBuildingInterface {
               __ TruncateWordPtrToWord32(view_byte_length));
         }
         break;
+      }
+      case WKI::kFastAPICall: {
+        WellKnown_FastApi(decoder, imm, args, returns);
+        result = returns[0].op;
+      }
     }
     if (v8_flags.trace_wasm_inlining) {
       PrintF("[function %d: call to %d is well-known %s]\n", func_index_, index,
@@ -1793,7 +1935,7 @@ class TurboshaftGraphBuildingInterface {
                   const Value args[], Value returns[]) {
     feedback_slot_++;
     if (imm.index < decoder->module_->num_imported_functions) {
-      if (HandleWellKnownImport(decoder, imm.index, args, returns)) {
+      if (HandleWellKnownImport(decoder, imm, args, returns)) {
         return;
       }
       auto [target, ref] = BuildImportedFunctionTargetAndRef(imm.index);
@@ -6871,11 +7013,12 @@ class TurboshaftGraphBuildingInterface {
     WasmFullDecoder<Decoder::FullValidationTag,
                     TurboshaftGraphBuildingInterface>
         inlinee_decoder(decoder->zone_, decoder->module_, decoder->enabled_,
-                        decoder->detected_, inlinee_body, decoder->zone_, asm_,
-                        inlinee_mode, instance_cache_, assumptions_,
-                        inlining_positions_, func_index, wire_bytes_,
-                        base::VectorOf(inlinee_args), callee_return_block,
-                        inlinee_return_phis, callee_catch_block, is_tail_call);
+                        decoder->detected_, inlinee_body, decoder->zone_,
+                        nullptr, asm_, inlinee_mode, instance_cache_,
+                        assumptions_, inlining_positions_, func_index,
+                        wire_bytes_, base::VectorOf(inlinee_args),
+                        callee_return_block, inlinee_return_phis,
+                        callee_catch_block, is_tail_call);
     SourcePosition call_position =
         SourcePosition(decoder->position(), inlining_id_ == kNoInliningId
                                                 ? SourcePosition::kNotInlined
@@ -7082,6 +7225,7 @@ class TurboshaftGraphBuildingInterface {
  private:
   Mode mode_;
   ZoneAbslFlatHashMap<TSBlock*, BlockPhis> block_phis_;
+  CompilationEnv* env_;
   Assembler& asm_;
   // Only used for "top-level" instantiations, not for inlining.
   std::unique_ptr<InstanceCache> owned_instance_cache_;
@@ -7126,16 +7270,16 @@ class TurboshaftGraphBuildingInterface {
 };
 
 V8_EXPORT_PRIVATE bool BuildTSGraph(
-    AccountingAllocator* allocator, WasmFeatures enabled,
-    const WasmModule* module, WasmFeatures* detected, Graph& graph,
-    const FunctionBody& func_body, const WireBytesStorage* wire_bytes,
-    AssumptionsJournal* assumptions,
+    AccountingAllocator* allocator, CompilationEnv* env, WasmFeatures* detected,
+    Graph& graph, const FunctionBody& func_body,
+    const WireBytesStorage* wire_bytes, AssumptionsJournal* assumptions,
     ZoneVector<WasmInliningPosition>* inlining_positions, int func_index) {
   Zone zone(allocator, ZONE_NAME);
   Assembler assembler(graph, graph, &zone);
   WasmFullDecoder<Decoder::FullValidationTag, TurboshaftGraphBuildingInterface>
-      decoder(&zone, module, enabled, detected, func_body, &zone, assembler,
-              assumptions, inlining_positions, func_index, wire_bytes);
+      decoder(&zone, env->module, env->enabled_features, detected, func_body,
+              &zone, env, assembler, assumptions, inlining_positions,
+              func_index, wire_bytes);
   decoder.Decode();
   // Turboshaft runs with validation, but the function should already be
   // validated, so graph building must always succeed, unless we bailed out.
@@ -7149,7 +7293,8 @@ class WasmWrapperTSGraphBuilder : public TurboshaftGraphBuildingInterface {
                             const WasmModule* module,
                             const wasm::FunctionSig* sig,
                             StubCallMode stub_mode)
-      : TurboshaftGraphBuildingInterface(zone, assembler, nullptr, {}, 0, {}),
+      : TurboshaftGraphBuildingInterface(zone, nullptr, assembler, nullptr, {},
+                                         0, {}),
         module_(module),
         sig_(sig),
         stub_mode_(stub_mode) {}
