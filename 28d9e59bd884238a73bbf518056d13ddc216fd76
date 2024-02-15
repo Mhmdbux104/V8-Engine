@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98b8e3a_46d28722",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T11:42:08Z",
+      "side": 1,
+      "message": "Please add a \"project tag\".",
+      "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354be0b4_0ad27d73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T11:42:08Z",
+      "side": 1,
+      "message": "Please mention a tracking bug here.",
+      "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "265823c5_0ddd59bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T11:42:08Z",
+      "side": 1,
+      "message": "looks good modulo the group lifetime management",
+      "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0636f3b_11ad5eee",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-15T11:42:08Z",
+      "side": 1,
+      "message": "I\u0027m afraid that this call might delete the global IsolateGroup and there will be no chance to re-initialize it in case the embedder would want to allocate another Isolate afterwards. It might be better to control the lifetime of the groups explicitly.",
+      "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
