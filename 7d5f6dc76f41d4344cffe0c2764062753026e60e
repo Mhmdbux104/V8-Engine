@@ -20,6 +20,41 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d32b170a_c8c57a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Re worth it: sure, the test is simple enough, so why not.\n\nRe downside of flags.h: Good question. In general, our compile times are too long because we have too much stuff in widely-used headers, and this CL is making that slightly worse. The additions are so small that it\u0027s probably not a noticeable regression -- but that still makes it one of a thousand paper cuts. I do think that we should, in general, add more small headers, especially for things that are only used in a few places; so these helpers would be a great candidate for that pattern. OTOH they\u0027re also so small that it\u0027s probably not worth the effort, so I\u0027m not asking you to do that here.",
+      "parentUuid": "dd4b1882_9d9b030b",
+      "revId": "7d5f6dc76f41d4344cffe0c2764062753026e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f5b715_41ba4f92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-15T14:41:11Z",
+      "side": 1,
+      "message": "LGTM with a repeated style nit.",
+      "revId": "7d5f6dc76f41d4344cffe0c2764062753026e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3b4a0602_9c6183b4",
         "filename": "src/flags/flags.cc",
         "patchSetId": 2
@@ -31,6 +66,75 @@
       "writtenOn": "2024-02-15T14:16:45Z",
       "side": 1,
       "message": "This code just moved up.",
+      "revId": "7d5f6dc76f41d4344cffe0c2764062753026e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2b3b69_f5916c5d",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-15T14:41:11Z",
+      "side": 1,
+      "message": "nit: `{}` around the loop body please.\n\n(Only when the *entire* loop fits on one line, like the old version did, do we skip the braces. The same rule applies to `if`. In this detail, V8\u0027s style differs from Chromium\u0027s: Chromium disallows putting everything onto one line, but does allow braceless single-line bodies on their own line. V8 likes concise early returns (like you have in lines 61/62) too much to adopt Chromium\u0027s style here 😊)",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 41
+      },
+      "revId": "7d5f6dc76f41d4344cffe0c2764062753026e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec492459_e5bb48b8",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-15T14:41:11Z",
+      "side": 1,
+      "message": "`{}` please",
+      "range": {
+        "startLine": 538,
+        "startChar": 4,
+        "endLine": 538,
+        "endChar": 16
+      },
+      "revId": "7d5f6dc76f41d4344cffe0c2764062753026e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f309e2_b4d50e32",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-15T14:41:11Z",
+      "side": 1,
+      "message": "`{}` please",
+      "range": {
+        "startLine": 737,
+        "startChar": 8,
+        "endLine": 737,
+        "endChar": 42
+      },
       "revId": "7d5f6dc76f41d4344cffe0c2764062753026e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
