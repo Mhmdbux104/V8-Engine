@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3225531e_6e89f26d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-15T11:21:42Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe merge CL does not contain the Turboshaft changes, because the Turboshaft code does not exist yet in 12.2.",
+      "revId": "6929c573772bb97cc3ffc95345267f8dd736b76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
