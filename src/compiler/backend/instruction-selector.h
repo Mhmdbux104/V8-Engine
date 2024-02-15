@@ -533,6 +533,11 @@ class InstructionSelectorT final : public Adapter {
   // the add before we have defined it.
   bool IsOnlyUserOfNodeInSameBlock(node_t user, node_t node) const;
 
+  // Used in pattern matching during code generation.
+  // This function checks that {user} is the only user of {node} in this basic
+  // block.
+  bool IsOnlyUserOfNode(node_t user, node_t node) const;
+
   // Checks if {node} was already defined, and therefore code was already
   // generated for it.
   bool IsDefined(node_t node) const;

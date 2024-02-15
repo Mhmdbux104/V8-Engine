@@ -718,24 +718,8 @@ void VisitBinop(InstructionSelectorT<Adapter>* selector,
   bool must_commute_cond = MustCommuteCondField::decode(properties);
   bool is_add_sub = IsAddSubField::decode(properties);
 
-  if (g.CanBeImmediate(right_node, operand_mode)) {
-    inputs[input_count++] = g.UseRegister(left_node);
-    inputs[input_count++] = g.UseImmediate(right_node);
-  } else if (can_commute && g.CanBeImmediate(left_node, operand_mode)) {
-    if (must_commute_cond) cont->Commute();
-    inputs[input_count++] = g.UseRegister(right_node);
-    inputs[input_count++] = g.UseImmediate(left_node);
-  } else if (is_add_sub &&
-             TryMatchAnyExtend(&g, selector, node, left_node, right_node,
-                               &inputs[0], &inputs[1], &opcode)) {
-    input_count += 2;
-  } else if (is_add_sub && can_commute &&
-             TryMatchAnyExtend(&g, selector, node, right_node, left_node,
-                               &inputs[0], &inputs[1], &opcode)) {
-    if (must_commute_cond) cont->Commute();
-    input_count += 2;
-  } else if (TryMatchAnyShift(selector, node, right_node, &opcode, !is_add_sub,
-                              Matcher::representation)) {
+  if (TryMatchAnyShift(selector, node, right_node, &opcode, !is_add_sub,
+                       Matcher::representation)) {
     Matcher m_shift(right_node);
     inputs[input_count++] = g.UseRegisterOrImmediateZero(left_node);
     inputs[input_count++] = g.UseRegister(m_shift.left().node());
@@ -752,6 +736,22 @@ void VisitBinop(InstructionSelectorT<Adapter>* selector,
     // We only need at most the last 6 bits of the shift.
     inputs[input_count++] = g.UseImmediate(static_cast<int>(
         g.GetIntegerConstantValue(m_shift.right().node()) & 0x3F));
+  } else if (g.CanBeImmediate(right_node, operand_mode)) {
+    inputs[input_count++] = g.UseRegister(left_node);
+    inputs[input_count++] = g.UseImmediate(right_node);
+  } else if (can_commute && g.CanBeImmediate(left_node, operand_mode)) {
+    if (must_commute_cond) cont->Commute();
+    inputs[input_count++] = g.UseRegister(right_node);
+    inputs[input_count++] = g.UseImmediate(left_node);
+  } else if (is_add_sub &&
+             TryMatchAnyExtend(&g, selector, node, left_node, right_node,
+                               &inputs[0], &inputs[1], &opcode)) {
+    input_count += 2;
+  } else if (is_add_sub && can_commute &&
+             TryMatchAnyExtend(&g, selector, node, right_node, left_node,
+                               &inputs[0], &inputs[1], &opcode)) {
+    if (must_commute_cond) cont->Commute();
+    input_count += 2;
   } else {
     inputs[input_count++] = g.UseRegisterOrImmediateZero(left_node);
     inputs[input_count++] = g.UseRegister(right_node);
@@ -4070,7 +4070,7 @@ FlagsCondition MapForFlagSettingBinop(FlagsCondition cond) {
 // where <ops> is the flag setting version of <op>, and if so,
 // updates {node}, {opcode} and {cont} accordingly.
 template <typename Adapter>
-void MaybeReplaceCmpZeroWithFlagSettingBinop(
+void MaybeReplaceCmpZeroWithFlagSettingBinop32(
     InstructionSelectorT<Adapter>* selector, typename Adapter::node_t* node,
     typename Adapter::node_t binop, ArchOpcode* opcode, FlagsCondition cond,
     FlagsContinuationT<Adapter>* cont, ImmediateMode* immediate_mode) {
@@ -4102,6 +4102,68 @@ void MaybeReplaceCmpZeroWithFlagSettingBinop(
         binop_opcode = kArm64And32;
         no_output_opcode = kArm64Tst32;
         binop_immediate_mode = kLogical32Imm;
+        break;
+      default:
+        UNREACHABLE();
+    }
+  }
+  if (selector->CanCover(*node, binop)) {
+    // The comparison is the only user of the add or and, so we can generate
+    // a cmn or tst instead.
+    cont->Overwrite(MapForFlagSettingBinop(cond));
+    *opcode = no_output_opcode;
+    *node = binop;
+    *immediate_mode = binop_immediate_mode;
+  } else if (selector->IsOnlyUserOfNodeInSameBlock(*node, binop)) {
+    // We can also handle the case where the add and the compare are in the
+    // same basic block, and the compare is the only use of add in this basic
+    // block (the add has users in other basic blocks).
+    cont->Overwrite(MapForFlagSettingBinop(cond));
+    *opcode = binop_opcode;
+    *node = binop;
+    *immediate_mode = binop_immediate_mode;
+  }
+}
+
+// This function checks if we can perform the transformation:
+// ((a <op> b) cmp 0), b.<cond>
+// to:
+// (a <ops> b), b.<cond'>
+// where <ops> is the flag setting version of <op>, and if so,
+// updates {node}, {opcode} and {cont} accordingly.
+template <typename Adapter>
+void MaybeReplaceCmpZeroWithFlagSettingBinop64(
+    InstructionSelectorT<Adapter>* selector, typename Adapter::node_t* node,
+    typename Adapter::node_t binop, ArchOpcode* opcode, FlagsCondition cond,
+    FlagsContinuationT<Adapter>* cont, ImmediateMode* immediate_mode) {
+  ArchOpcode binop_opcode;
+  ArchOpcode no_output_opcode;
+  ImmediateMode binop_immediate_mode;
+  if constexpr (Adapter::IsTurboshaft) {
+    using namespace turboshaft;  // NOLINT(build/namespaces)
+    const Operation& op = selector->Get(binop);
+    if (op.Is<Opmask::kWord64Add>()) {
+      binop_opcode = kArm64Add;
+      no_output_opcode = kArm64Cmn;
+      binop_immediate_mode = kArithmeticImm;
+    } else if (op.Is<Opmask::kWord64BitwiseAnd>()) {
+      binop_opcode = kArm64And;
+      no_output_opcode = kArm64Tst;
+      binop_immediate_mode = kLogical64Imm;
+    } else {
+      UNREACHABLE();
+    }
+  } else {
+    switch (binop->opcode()) {
+      case IrOpcode::kInt64Add:
+        binop_opcode = kArm64Add;
+        no_output_opcode = kArm64Cmn;
+        binop_immediate_mode = kArithmeticImm;
+        break;
+      case IrOpcode::kWord64And:
+        binop_opcode = kArm64And;
+        no_output_opcode = kArm64Tst;
+        binop_immediate_mode = kLogical64Imm;
         break;
       default:
         UNREACHABLE();
@@ -4370,8 +4432,8 @@ void VisitWord32Compare(InstructionSelectorT<Adapter>* selector,
       // Emit flag setting add/and instructions for comparisons against zero.
       if (CanUseFlagSettingBinop(cond)) {
         Node* binop = m.left().node();
-        MaybeReplaceCmpZeroWithFlagSettingBinop(selector, &node, binop, &opcode,
-                                                cond, cont, &immediate_mode);
+        MaybeReplaceCmpZeroWithFlagSettingBinop32(
+            selector, &node, binop, &opcode, cond, cont, &immediate_mode);
       }
     } else if (m.left().Is(0) &&
                (m.right().IsInt32Add() || m.right().IsWord32And())) {
@@ -4380,9 +4442,9 @@ void VisitWord32Compare(InstructionSelectorT<Adapter>* selector,
       FlagsCondition commuted_cond = CommuteFlagsCondition(cond);
       if (CanUseFlagSettingBinop(commuted_cond)) {
         Node* binop = m.right().node();
-        MaybeReplaceCmpZeroWithFlagSettingBinop(selector, &node, binop, &opcode,
-                                                commuted_cond, cont,
-                                                &immediate_mode);
+        MaybeReplaceCmpZeroWithFlagSettingBinop32(selector, &node, binop,
+                                                  &opcode, commuted_cond, cont,
+                                                  &immediate_mode);
       }
     } else if (m.right().IsInt32Sub() &&
                (cond == kEqual || cond == kNotEqual)) {
@@ -4408,6 +4470,75 @@ void VisitWord32Compare(InstructionSelectorT<Adapter>* selector,
       }
     }
     VisitBinop<Adapter, Int32BinopMatcher>(selector, node, opcode,
+                                           immediate_mode, cont);
+  }
+}
+
+template <typename Adapter>
+void VisitWord64Compare(InstructionSelectorT<Adapter>* selector,
+                        typename Adapter::node_t node,
+                        FlagsContinuationT<Adapter>* cont) {
+  {
+    Int64BinopMatcher m(node);
+    FlagsCondition cond = cont->condition();
+    if (m.right().HasResolvedValue()) {
+      if (TryEmitCbzOrTbz<Adapter, 64>(selector, m.left().node(),
+                                       m.right().ResolvedValue(), node, cond,
+                                       cont)) {
+        return;
+      }
+    } else if (m.left().HasResolvedValue()) {
+      FlagsCondition commuted_cond = CommuteFlagsCondition(cond);
+      if (TryEmitCbzOrTbz<Adapter, 64>(selector, m.right().node(),
+                                       m.left().ResolvedValue(), node,
+                                       commuted_cond, cont)) {
+        return;
+      }
+    }
+    ArchOpcode opcode = kArm64Cmp;
+    ImmediateMode immediate_mode = kArithmeticImm;
+    if (m.right().Is(0) && (m.left().IsInt64Add() || m.left().IsWord64And())) {
+      // Emit flag setting add/and instructions for comparisons against zero.
+      if (CanUseFlagSettingBinop(cond)) {
+        Node* binop = m.left().node();
+        MaybeReplaceCmpZeroWithFlagSettingBinop64(
+            selector, &node, binop, &opcode, cond, cont, &immediate_mode);
+      }
+    } else if (m.left().Is(0) &&
+               (m.right().IsInt64Add() || m.right().IsWord64And())) {
+      // Same as above, but we need to commute the condition before we
+      // continue with the rest of the checks.
+      FlagsCondition commuted_cond = CommuteFlagsCondition(cond);
+      if (CanUseFlagSettingBinop(commuted_cond)) {
+        Node* binop = m.right().node();
+        MaybeReplaceCmpZeroWithFlagSettingBinop64(selector, &node, binop,
+                                                  &opcode, commuted_cond, cont,
+                                                  &immediate_mode);
+      }
+    } else if (m.right().IsInt64Sub() &&
+               (cond == kEqual || cond == kNotEqual)) {
+      // Select negated compare for comparisons with negated right input.
+      // Only do this for kEqual and kNotEqual, which do not depend on the
+      // C and V flags, as those flags will be different with CMN when the
+      // right-hand side of the original subtraction is INT_MIN.
+      Node* sub = m.right().node();
+      Int64BinopMatcher msub(sub);
+      if (msub.left().Is(0)) {
+        bool can_cover = selector->CanCover(node, sub);
+        node->ReplaceInput(1, msub.right().node());
+        // Even if the comparison node covers the subtraction, after the input
+        // replacement above, the node still won't cover the input to the
+        // subtraction; the subtraction still uses it.
+        // In order to get shifted operations to work, we must remove the rhs
+        // input to the subtraction, as TryMatchAnyShift requires this node to
+        // cover the input shift. We do this by setting it to the lhs input,
+        // as we know it's zero, and the result of the subtraction isn't used by
+        // any other node.
+        if (can_cover) sub->ReplaceInput(1, msub.left().node());
+        opcode = kArm64Cmn;
+      }
+    }
+    VisitBinop<Adapter, Int64BinopMatcher>(selector, node, opcode,
                                            immediate_mode, cont);
   }
 }
@@ -4445,8 +4576,8 @@ void VisitWord32Compare(InstructionSelectorT<TurboshaftAdapter>* selector,
       (left.Is<Opmask::kWord32Add>() || left.Is<Opmask::kWord32BitwiseAnd>())) {
     // Emit flag setting add/and instructions for comparisons against zero.
     if (CanUseFlagSettingBinop(cond)) {
-      MaybeReplaceCmpZeroWithFlagSettingBinop(selector, &node, lhs, &opcode,
-                                              cond, cont, &immediate_mode);
+      MaybeReplaceCmpZeroWithFlagSettingBinop32(selector, &node, lhs, &opcode,
+                                                cond, cont, &immediate_mode);
     }
   } else if (selector->MatchIntegralZero(lhs) &&
              (right.Is<Opmask::kWord32Add>() ||
@@ -4455,7 +4586,7 @@ void VisitWord32Compare(InstructionSelectorT<TurboshaftAdapter>* selector,
     // continue with the rest of the checks.
     FlagsCondition commuted_cond = CommuteFlagsCondition(cond);
     if (CanUseFlagSettingBinop(commuted_cond)) {
-      MaybeReplaceCmpZeroWithFlagSettingBinop(
+      MaybeReplaceCmpZeroWithFlagSettingBinop32(
           selector, &node, rhs, &opcode, commuted_cond, cont, &immediate_mode);
     }
   } else if (right.Is<Opmask::kWord32Sub>() &&
@@ -4915,14 +5046,20 @@ void InstructionSelectorT<TurbofanAdapter>::VisitWordCompareZero(
     node_t user, node_t value, FlagsContinuation* cont) {
   {
     Arm64OperandGeneratorT<TurbofanAdapter> g(this);
-    // Try to combine with comparisons against 0 by simply inverting the branch.
-    while (value->opcode() == IrOpcode::kWord32Equal && CanCover(user, value)) {
-      Int32BinopMatcher m(value);
-      if (!m.right().Is(0)) break;
+    bool is_select_continuation =
+        cont->IsSelect() && IsOnlyUserOfNode(user, value);
+    if (!is_select_continuation) {
+      // Try to combine with comparisons against 0 by simply inverting the
+      // branch.
+      while (value->opcode() == IrOpcode::kWord32Equal &&
+             CanCover(user, value)) {
+        Int32BinopMatcher m(value);
+        if (!m.right().Is(0)) break;
 
-      user = value;
-      value = m.left().node();
-      cont->Negate();
+        user = value;
+        value = m.left().node();
+        cont->Negate();
+      }
     }
 
     // Try to match bit checks to create TBZ/TBNZ instructions.
@@ -4985,6 +5122,9 @@ void InstructionSelectorT<TurbofanAdapter>::VisitWordCompareZero(
         case IrOpcode::kWord32Equal:
           cont->OverwriteAndNegateIfEqual(kEqual);
           return VisitWord32Compare(this, value, cont);
+        case IrOpcode::kWord64Equal:
+          cont->OverwriteAndNegateIfEqual(kEqual);
+          return VisitWord64Compare(this, value, cont);
         case IrOpcode::kInt32LessThan:
           cont->OverwriteAndNegateIfEqual(kSignedLessThan);
           return VisitWord32Compare(this, value, cont);
@@ -4997,19 +5137,6 @@ void InstructionSelectorT<TurbofanAdapter>::VisitWordCompareZero(
         case IrOpcode::kUint32LessThanOrEqual:
           cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
           return VisitWord32Compare(this, value, cont);
-        case IrOpcode::kWord64Equal: {
-          cont->OverwriteAndNegateIfEqual(kEqual);
-          Int64BinopMatcher m(value);
-          if (m.right().Is(0)) {
-            Node* const left = m.left().node();
-            if (CanCover(value, left) &&
-                left->opcode() == IrOpcode::kWord64And) {
-              return VisitWordCompare(this, left, kArm64Tst, cont,
-                                      kLogical64Imm);
-            }
-          }
-          return VisitWordCompare(this, value, kArm64Cmp, cont, kArithmeticImm);
-        }
         case IrOpcode::kInt64LessThan:
           cont->OverwriteAndNegateIfEqual(kSignedLessThan);
           return VisitWordCompare(this, value, kArm64Cmp, cont, kArithmeticImm);

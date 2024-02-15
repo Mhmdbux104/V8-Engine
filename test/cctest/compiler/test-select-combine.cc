@@ -233,6 +233,11 @@ constexpr IrOpcode::Value int32_bin_opcodes[] = {
     IrOpcode::kInt32Add,  IrOpcode::kInt32Sub, IrOpcode::kInt32Mul,
     IrOpcode::kWord32And, IrOpcode::kWord32Or, IrOpcode::kWord32Xor,
 };
+constexpr IrOpcode::Value int32_shift_opcodes[] = {
+    IrOpcode::kWord32Shl,
+    IrOpcode::kWord32Shr,
+    IrOpcode::kWord32Ror,
+};
 
 TEST(Word32SelectCombineInt32CompareZero) {
   RawMachineAssemblerTester<int32_t> features(MachineType::Uint32());
@@ -360,6 +365,38 @@ TEST(Float64SelectCombineInt32CompareZero) {
   }
 }
 
+TEST(Word32SelectCombineShiftCompareZero) {
+  RawMachineAssemblerTester<int32_t> features(MachineType::Int32());
+  if (!features.machine()->Word64Select().IsSupported()) {
+    return;
+  }
+
+  for (auto config : graph_configs) {
+    for (auto cmp : int32_cmp_opcodes) {
+      for (auto bin : int32_shift_opcodes) {
+        BufferedRawMachineAssemblerTester<uint32_t> m(MachineType::Uint32(),
+                                                      MachineType::Uint32(),
+                                                      MachineType::Uint32());
+        UInt32ConditionalSelectGen<uint32_t> gen(m, config, cmp, bin);
+        Node* lhs = m.Parameter(0);
+        const uint32_t b = 11;
+        Node* rhs = m.Int32Constant(b);
+        Node* tval = m.Parameter(1);
+        Node* fval = m.Parameter(2);
+        gen.BuildGraph(m.machine()->Word32Select().op(), lhs, rhs, tval, fval);
+
+        FOR_UINT32_INPUTS(a) {
+          uint32_t c = 2;
+          uint32_t d = 1;
+          uint32_t expected = gen.expected(a, b, c, d);
+          uint32_t actual = m.Call(a, c, d);
+          CHECK_EQ(expected, actual);
+        }
+      }
+    }
+  }
+}
+
 constexpr IrOpcode::Value int64_bin_opcodes[] = {
     IrOpcode::kInt64Add,  IrOpcode::kInt64Sub, IrOpcode::kInt64Mul,
     IrOpcode::kWord64And, IrOpcode::kWord64Or, IrOpcode::kWord64Xor,
@@ -368,6 +405,11 @@ constexpr IrOpcode::Value int64_cmp_opcodes[] = {
     IrOpcode::kWord64Equal, IrOpcode::kInt64LessThan,
     IrOpcode::kInt64LessThanOrEqual, IrOpcode::kUint64LessThan,
     IrOpcode::kUint64LessThanOrEqual};
+constexpr IrOpcode::Value int64_shift_opcodes[] = {
+    IrOpcode::kWord64Shl,
+    IrOpcode::kWord64Shr,
+    IrOpcode::kWord64Ror,
+};
 
 TEST(Word32SelectCombineInt64CompareZero) {
   RawMachineAssemblerTester<int32_t> features(MachineType::Int32());
@@ -489,6 +531,38 @@ TEST(Float64SelectCombineInt64CompareZero) {
             double actual = m.Call(a, b, 2.0, 1.0);
             CHECK_DOUBLE_EQ(expected, actual);
           }
+        }
+      }
+    }
+  }
+}
+
+TEST(Word64SelectCombineShiftCompareZero) {
+  RawMachineAssemblerTester<uint32_t> features(MachineType::Uint32());
+  if (!features.machine()->Word64Select().IsSupported()) {
+    return;
+  }
+
+  for (auto config : graph_configs) {
+    for (auto cmp : int64_cmp_opcodes) {
+      for (auto bin : int64_shift_opcodes) {
+        BufferedRawMachineAssemblerTester<uint64_t> m(MachineType::Uint64(),
+                                                      MachineType::Uint64(),
+                                                      MachineType::Uint64());
+        UInt64ConditionalSelectGen<uint64_t> gen(m, config, cmp, bin);
+        Node* lhs = m.Parameter(0);
+        const uint64_t b = 11;
+        Node* rhs = m.Int64Constant(b);
+        Node* tval = m.Parameter(1);
+        Node* fval = m.Parameter(2);
+        gen.BuildGraph(m.machine()->Word64Select().op(), lhs, rhs, tval, fval);
+
+        FOR_UINT64_INPUTS(a) {
+          uint64_t c = 2;
+          uint64_t d = 1;
+          uint64_t expected = gen.expected(a, b, c, d);
+          uint64_t actual = m.Call(a, c, d);
+          CHECK_EQ(expected, actual);
         }
       }
     }
