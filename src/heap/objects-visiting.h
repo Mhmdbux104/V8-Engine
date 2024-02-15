@@ -75,6 +75,7 @@ namespace internal {
   V(TransitionArray)                   \
   V(WeakCell)                          \
   IF_WASM(V, WasmApiFunctionRef)       \
+  IF_WASM(V, WasmFastApiCallData)      \
   IF_WASM(V, WasmArray)                \
   IF_WASM(V, WasmCapiFunctionData)     \
   IF_WASM(V, WasmContinuationObject)   \
