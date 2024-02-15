@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nThe merge CL does not contain the Turboshaft changes, because the Turboshaft code does not exist yet in 12.2.",
       "revId": "6929c573772bb97cc3ffc95345267f8dd736b76b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f883809c_395a1a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-15T11:26:50Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6929c573772bb97cc3ffc95345267f8dd736b76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
