@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4b1882_9d9b030b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-15T14:16:45Z",
+      "side": 1,
+      "message": "PTAL Jakob (Clemens is OOO, who mainly reviewed the CL where the code was added).\n\nI don\u0027t know if it\u0027s worth the effort of testing something rather trivial like this, but I\u0027m exercising ;).\n\nIs there any downside of moving more declarations into flags.h, since flags.h is included in a gazillion of places? Does it make sense for some implementation details like this to have an extra private header that\u0027s just included in the cc file and the test?\n\nTesting also the FlagMapByName that I introduced, seems much more complicated. Looks like I\u0027d need to expose the Flag type in a header (which is currently private to flags.cc).",
+      "revId": "7d5f6dc76f41d4344cffe0c2764062753026e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4a0602_9c6183b4",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-15T14:16:45Z",
+      "side": 1,
+      "message": "This code just moved up.",
+      "revId": "7d5f6dc76f41d4344cffe0c2764062753026e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
