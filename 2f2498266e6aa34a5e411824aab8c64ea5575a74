@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "314fbe51_8a6ccede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-16T16:58:10Z",
+      "side": 1,
+      "message": "Generally lgtm. Just a few questions/suggestions.",
+      "revId": "2f2498266e6aa34a5e411824aab8c64ea5575a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd45820_24c1b257",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-16T16:58:10Z",
+      "side": 1,
+      "message": "Where do we assume that?\nGenerally speaking, GC after a single allocation should not crash anywhere in production afaict.\nIf this is only a concern in tests, could we instead just bail out of the problematic tests when `cppgc_random_gc_interval` is enabled?",
+      "range": {
+        "startLine": 1222,
+        "startChar": 36,
+        "endLine": 1222,
+        "endChar": 42
+      },
+      "revId": "2f2498266e6aa34a5e411824aab8c64ea5575a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec45dbf_2537b313",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-16T16:58:10Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t this method be marked with `final`?\n(even though the whole class is final)",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "2f2498266e6aa34a5e411824aab8c64ea5575a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6b0d1f_3c3aab6c",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-16T16:58:10Z",
+      "side": 1,
+      "message": "nit: You could always define this method and have the `#ifdef` in the method body. That way you need fewer `#ifdef`s in the rest of the code and when `V8_ENABLE_ALLOCATION_TIMEOUT` is disabled the compiler should be able to optimize away the empty method.\n(and since it\u0027s named `IfNeeded` then calling it when allocation timeouts are not used still preserves the semantics)",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 43
+      },
+      "revId": "2f2498266e6aa34a5e411824aab8c64ea5575a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec84c39_4d18d0bc",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-16T16:58:10Z",
+      "side": 1,
+      "message": "nit nit: Would it make sense to use `base::optional\u003cint\u003e` for the timeout such that no timeout is represented by no value instead of 0? I\u0027m wondering if it might be clearer than having 0 implicitly mean no timeout.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 5
+      },
+      "revId": "2f2498266e6aa34a5e411824aab8c64ea5575a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
