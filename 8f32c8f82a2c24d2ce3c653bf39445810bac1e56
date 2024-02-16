@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f853764c_e72739aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-16T03:52:03Z",
+      "side": 1,
+      "message": "It failed on my Mac M1 Pro machine... Now I try to run on my old Ubuntu laptop. I\u0027ll check that after the compilation is done.",
+      "parentUuid": "23157a52_7c295376",
+      "revId": "8f32c8f82a2c24d2ce3c653bf39445810bac1e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c9d9ff4_c4f964c5",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-02-13T20:21:20Z",
       "side": 1,
       "message": "nit: you can now use TruncateFloat64ToFloat16 directly here.",
+      "range": {
+        "startLine": 12237,
+        "startChar": 10,
+        "endLine": 12237,
+        "endChar": 59
+      },
+      "revId": "8f32c8f82a2c24d2ce3c653bf39445810bac1e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ab225b_a21d588c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 12237,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-16T03:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c9d9ff4_c4f964c5",
       "range": {
         "startLine": 12237,
         "startChar": 10,

@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8e3f9aa_edc53627",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-16T03:52:03Z",
+      "side": 1,
+      "message": "Wow. Why I could not think about it this way? Thanks :) \n\nRefactored as you\u0027ve mentioned.\nIt seems much cleaner!\n\nBut I feel function naming is a bit awkward.\n\nPersonally, I cannot catch the responsibility of \"checking validation range if it is finite value\" from the `ToTypedSearchValue` name. \n\nHow about changing the function name (I cannot assume easily.. can you suggest me?) or leaving the previous if-else `!base::IsValueInRangeForNumericType\u003cElementType\u003e` statement for checking `IsValueInRangeForNumericType` instead of keeping that responsibility?",
+      "parentUuid": "6d368621_9ae21040",
+      "range": {
+        "startLine": 3590,
+        "startChar": 5,
+        "endLine": 3607,
+        "endChar": 7
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ef3bb98_d69b994b",
         "filename": "src/objects/elements.cc",
         "patchSetId": 54
@@ -179,6 +203,30 @@
       "writtenOn": "2024-01-24T10:09:12Z",
       "side": 1,
       "message": "dito: also replace with the new helper",
+      "range": {
+        "startLine": 3662,
+        "startChar": 0,
+        "endLine": 3678,
+        "endChar": 7
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccae3884_4820ec8d",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 3678,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-16T03:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ef3bb98_d69b994b",
       "range": {
         "startLine": 3662,
         "startChar": 0,
@@ -259,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fc1b00_1f2058ec",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 3733,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-16T03:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c92b57b6_5d78928c",
+      "range": {
+        "startLine": 3718,
+        "startChar": 2,
+        "endLine": 3733,
+        "endChar": 9
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c27ab24a_b4846b40",
@@ -296,6 +368,30 @@
       "side": 1,
       "message": "It will break computation such as constructing a float32 array from float16.\n\nBecause this function handles two types of templates: SourcType and DestinationType.\n\nTo represent correctly, We should keep this SourcType template specialized function for copying from float16.\n\n\n\n---\nI\u0027ve fixed the wrong conversion to uint_16t and added tc for that",
       "parentUuid": "c27ab24a_b4846b40",
+      "range": {
+        "startLine": 3867,
+        "startChar": 2,
+        "endLine": 3899,
+        "endChar": 3
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da260100_8a26ca58",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 3899,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-16T03:52:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "66eccef7_f3cc74cc",
       "range": {
         "startLine": 3867,
         "startChar": 2,
@@ -367,6 +463,30 @@
       "side": 1,
       "message": "I guess we could add an explicit conversion template to simplfiy this in the future. Can you add a todo for now?",
       "parentUuid": "943643b6_d101609f",
+      "range": {
+        "startLine": 4055,
+        "startChar": 19,
+        "endLine": 4055,
+        "endChar": 44
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bedeed84_900d7bc0",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 4055,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-16T03:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79da03c2_e345ab43",
       "range": {
         "startLine": 4055,
         "startChar": 19,
