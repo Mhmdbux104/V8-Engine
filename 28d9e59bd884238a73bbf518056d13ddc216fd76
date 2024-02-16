@@ -121,6 +121,24 @@
       "parentUuid": "e0636f3b_11ad5eee",
       "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef33b306_49ee7d24",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-16T15:58:12Z",
+      "side": 1,
+      "message": "Ah, right.\nI\u0027d suggest to remove deletion of the group object from the Release method until we figure out how the API for Isolate groups would look like (we might want to let the embedder decide whether to free resources when the last Isolate is deleted).",
+      "parentUuid": "1bdf36cb_6cb4b6da",
+      "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
