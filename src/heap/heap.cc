@@ -3915,7 +3915,7 @@ void Heap::InvokeIncrementalMarkingEpilogueCallbacks() {
 namespace {
 thread_local Address pending_layout_change_object_address = kNullAddress;
 
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_COMPRESS_POINTERS
 class ExternalPointerSlotInvalidator : public ObjectVisitor {
  public:
   explicit ExternalPointerSlotInvalidator(Isolate* isolate)
@@ -3932,9 +3932,16 @@ class ExternalPointerSlotInvalidator : public ObjectVisitor {
   void VisitExternalPointer(Tagged<HeapObject> host,
                             ExternalPointerSlot slot) override {
     DCHECK_EQ(target_, host);
+#ifdef V8_ENABLE_SANDBOX
     ExternalPointerTable::Space* space =
         IsolateForSandbox(isolate_).GetExternalPointerTableSpaceFor(
             slot.tag(), slot.address());
+#else
+    DCHECK_EQ(slot.tag(), kArrayBufferExtensionTag);
+    DCHECK(!IsSharedExternalPointerType(slot.tag()));
+    ExternalPointerTable::Space* space =
+        isolate_->heap()->external_pointer_space();
+#endif  // V8_ENABLE_SANDBOX
     space->NotifyExternalPointerFieldInvalidated(slot.address());
     num_invalidated_slots++;
   }
@@ -3951,7 +3958,7 @@ class ExternalPointerSlotInvalidator : public ObjectVisitor {
   Tagged<HeapObject> target_;
   int num_invalidated_slots = 0;
 };
-#endif  // V8_ENABLE_SANDBOX
+#endif  // V8_COMPRESS_POINTERS
 
 }  // namespace
 
@@ -3996,12 +4003,16 @@ void Heap::NotifyObjectLayoutChange(
     }
   }
 
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_COMPRESS_POINTERS
   // During external pointer table compaction, the external pointer table
-  // records addresses of fields containing external pointers. As such, it
-  // needs to be informed when such a field is invalidated.
+  // records addresses of fields that index into the external pointer table. As
+  // such, it needs to be informed when such a field is invalidated.
   if (invalidate_external_pointer_slots ==
-      InvalidateExternalPointerSlots::kYes) {
+          InvalidateExternalPointerSlots::kYes &&
+      // When the sandbox is enabled, all external pointer slots use the
+      // ExternalPointerTable.  If only pointer compression is enabled, only
+      // array buffers use EPT entries, for their extension slots.
+      (V8_ENABLE_SANDBOX_BOOL || IsJSArrayBuffer(object))) {
     ExternalPointerSlotInvalidator external_pointer_slot_invalidator(isolate());
     int num_invalidated_slots = external_pointer_slot_invalidator.Visit(object);
     USE(num_invalidated_slots);

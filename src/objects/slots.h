@@ -299,7 +299,7 @@ class ExternalPointerSlot
  public:
   ExternalPointerSlot()
       : SlotBase(kNullAddress)
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_COMPRESS_POINTERS
         ,
         tag_(kExternalPointerNullTag)
 #endif
@@ -308,7 +308,7 @@ class ExternalPointerSlot
 
   explicit ExternalPointerSlot(Address ptr, ExternalPointerTag tag)
       : SlotBase(ptr)
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_COMPRESS_POINTERS
         ,
         tag_(tag)
 #endif
@@ -318,7 +318,7 @@ class ExternalPointerSlot
   template <ExternalPointerTag tag>
   explicit ExternalPointerSlot(ExternalPointerMember<tag>* member)
       : SlotBase(member->storage_address())
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_COMPRESS_POINTERS
         ,
         tag_(tag)
 #endif
@@ -327,17 +327,17 @@ class ExternalPointerSlot
 
   inline void init(IsolateForSandbox isolate, Address value);
 
-#ifdef V8_ENABLE_SANDBOX
-  // When the external pointer is sandboxed, its slot stores a handle to an
-  // entry in an ExternalPointerTable. These methods allow access to the
-  // underlying handle while the load/store methods below resolve the handle to
-  // the real pointer.
+#ifdef V8_COMPRESS_POINTERS
+  // When the external pointer is sandboxed, or for array buffer extensions when
+  // pointer compression is on, its slot stores a handle to an entry in an
+  // ExternalPointerTable. These methods allow access to the underlying handle
+  // while the load/store methods below resolve the handle to the real pointer.
   // Handles should generally be accessed atomically as they may be accessed
   // from other threads, for example GC marking threads.
   inline ExternalPointerHandle Relaxed_LoadHandle() const;
   inline void Relaxed_StoreHandle(ExternalPointerHandle handle) const;
   inline void Release_StoreHandle(ExternalPointerHandle handle) const;
-#endif  // V8_ENABLE_SANDBOX
+#endif  // V8_COMPRESS_POINTERS
 
   inline Address load(IsolateForSandbox isolate);
   inline void store(IsolateForSandbox isolate, Address value);
@@ -361,17 +361,29 @@ class ExternalPointerSlot
   inline uint32_t GetContentAsIndexAfterDeserialization(
       const DisallowGarbageCollection& no_gc);
 
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_COMPRESS_POINTERS
   ExternalPointerTag tag() const { return tag_; }
 #else
   ExternalPointerTag tag() const { return kExternalPointerNullTag; }
-#endif  // V8_ENABLE_SANDBOX
+#endif  // V8_COMPRESS_POINTERS
 
  private:
+#ifdef V8_COMPRESS_POINTERS
 #ifdef V8_ENABLE_SANDBOX
+  ExternalPointerHandle* handle_location() const { return location(); }
+#else
+  // With pointer compression but no sandboxing, external pointer slots are
+  // mostly stored directly.  However array buffer extensions do allocate
+  // ExternalPointerTable entries and need to treat ExternalPointerSlot as
+  // storing a handle (index into the EPT).
+  ExternalPointerHandle* handle_location() const {
+    return reinterpret_cast<ExternalPointerHandle*>(location());
+  }
+#endif  // V8_ENABLE_SANDBOX
+
   // The tag associated with this slot.
   ExternalPointerTag tag_;
-#endif  // V8_ENABLE_SANDBOX
+#endif  // V8_COMPRESS_POINTERS
 };
 
 // An IndirectPointerSlot instance describes a 32-bit field ("slot") containing
