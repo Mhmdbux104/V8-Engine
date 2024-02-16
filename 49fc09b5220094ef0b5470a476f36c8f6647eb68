@@ -52,6 +52,24 @@
       "parentUuid": "ac5854a0_cc589218",
       "revId": "49fc09b5220094ef0b5470a476f36c8f6647eb68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e73453_24a68911",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-16T13:30:35Z",
+      "side": 1,
+      "message": "google_benchmark in chrome is rolled manually - the v8 one is then automatically kept in sync (when everything works)\n\nLanding https://crrev.com/c/5296034 now and then trying to trigger a new roll.",
+      "parentUuid": "3f370e16_a4ea1877",
+      "revId": "49fc09b5220094ef0b5470a476f36c8f6647eb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
