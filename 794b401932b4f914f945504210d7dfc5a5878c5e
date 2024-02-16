@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454dc8e3_915bfe02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-16T09:54:11Z",
+      "side": 1,
+      "message": "Sorry, Michael is OOO right now.",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24835e5_e53d8066",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-16T09:54:11Z",
+      "side": 1,
+      "message": "I am not sure I understand the reasoning here. I even had troubles understanding why we have release semantics here at all - that\u0027s why I added comments here: https://chromium-review.googlesource.com/c/v8/v8/+/2944436. IIRC TSAN quickly found this when I switched to relaxed. We only need release semantics for accessing page flags - but if we would just keep the slot and not invoke `Heap::InYoungGeneration` we shouldn\u0027t even need release semantics here.\n\nCould you explain which data gets overwritten here? It feels like what you are saying is that updating the map word might undo stores to the memory next to it?\n\n\u003e The problem appears on HW with relaxed memory models (RISC-V C910) where CAS does not have Acquire/Release semantics \"by implementation\"\n\nIsn\u0027t this also the case on ARM/ARM64? And we don\u0027t seem to have this issue there.",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
