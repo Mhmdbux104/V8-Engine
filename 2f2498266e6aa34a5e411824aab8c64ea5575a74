@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56a99b4_4da479e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-02-16T17:20:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "2f2498266e6aa34a5e411824aab8c64ea5575a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd45820_24c1b257",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-02-16T16:58:10Z",
       "side": 1,
       "message": "Where do we assume that?\nGenerally speaking, GC after a single allocation should not crash anywhere in production afaict.\nIf this is only a concern in tests, could we instead just bail out of the problematic tests when `cppgc_random_gc_interval` is enabled?",
+      "range": {
+        "startLine": 1222,
+        "startChar": 36,
+        "endLine": 1222,
+        "endChar": 42
+      },
+      "revId": "2f2498266e6aa34a5e411824aab8c64ea5575a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0bb077_f0a75b78",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-02-16T17:20:31Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s keep it more generic for now, i.e. minimal value to be 1. If there are timeouts on the fuzzer infra, we can fix the minimal value later.",
+      "parentUuid": "8cd45820_24c1b257",
       "range": {
         "startLine": 1222,
         "startChar": 36,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d7e4b7_6d8c8983",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-02-16T17:20:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dec45dbf_2537b313",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "2f2498266e6aa34a5e411824aab8c64ea5575a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b6b0d1f_3c3aab6c",
@@ -87,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d47219a_8ccd7dda",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-02-16T17:20:31Z",
+      "side": 1,
+      "message": "(discussed offline, let\u0027s keep it to not regress non-lto release build)",
+      "parentUuid": "9b6b0d1f_3c3aab6c",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 43
+      },
+      "revId": "2f2498266e6aa34a5e411824aab8c64ea5575a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec84c39_4d18d0bc",
@@ -100,6 +189,30 @@
       "writtenOn": "2024-02-16T16:58:10Z",
       "side": 1,
       "message": "nit nit: Would it make sense to use `base::optional\u003cint\u003e` for the timeout such that no timeout is represented by no value instead of 0? I\u0027m wondering if it might be clearer than having 0 implicitly mean no timeout.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 5
+      },
+      "revId": "2f2498266e6aa34a5e411824aab8c64ea5575a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9094916a_d797334a",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-02-16T17:20:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec84c39_4d18d0bc",
       "range": {
         "startLine": 104,
         "startChar": 2,
