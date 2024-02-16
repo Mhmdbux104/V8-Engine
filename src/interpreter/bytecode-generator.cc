@@ -31,6 +31,7 @@
 #include "src/logging/log.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/debug-objects.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/objects/template-objects.h"
 #include "src/parsing/parse-info.h"
@@ -1202,6 +1203,22 @@ class V8_NODISCARD BytecodeGenerator::LoopScope final {
   LoopBuilder* const loop_builder_;
 };
 
+// class V8_NODISCARD BytecodeGenerator::UsingScope final {
+//  public:
+//   explicit UsingScope() : {
+//     current_ = register_allocator()->NewRegister();
+//     // Call a OutputCallRuntime and put the output in accumulator. and
+//     // move it to another register
+//     // How to get previous register?
+//   }
+
+//   ~UsingScope() {}
+
+//  private:
+//   Register current_;
+//   Register prev_;
+// };
+
 namespace {
 
 template <typename PropertyT>
@@ -1531,6 +1548,7 @@ void BytecodeGenerator::GenerateBytecode(uintptr_t stack_limit) {
     BuildLocalActivationContextInitialization();
     GenerateBytecodeBody();
   } else {
+    printf("Inside GenerateBytecode\n");
     GenerateBytecodeBody();
   }
 
@@ -1607,6 +1625,7 @@ void BytecodeGenerator::GenerateBytecodeBody() {
       }
     }
   } else {
+    printf("Inside GenerateBytecodeBody\n");
     GenerateBytecodeBodyWithoutImplicitFinalReturn();
 
     // Emit an implicit return instruction in case control flow can fall off the
@@ -1673,7 +1692,7 @@ void BytecodeGenerator::GenerateBytecodeBodyWithoutImplicitFinalReturn() {
                                         builder()->Receiver());
     }
   }
-
+  printf("Inside GenerateBytecodeBodyWithoutImplicitFinalReturn\n");
   // Visit statements in the function body.
   VisitStatements(literal->body());
 }
@@ -1725,7 +1744,34 @@ void BytecodeGenerator::VisitBlock(Block* stmt) {
     ContextScope scope(this, stmt->scope());
     VisitBlockDeclarationsAndStatements(stmt);
   } else {
-    VisitBlockDeclarationsAndStatements(stmt);
+    printf("Inside VisitBlock\n");
+    if (v8_flags.js_explicit_resource_management && stmt->scope() != nullptr &&
+        stmt->scope()->has_using_declaration_) {
+      printf("Inside VisitBlock first if\n");
+      RegisterAllocationScope allocation_scope(this);
+      Register disposables_stack = register_allocator()->NewRegister();
+      builder()->CallRuntime(Runtime::kInitializeDisposableStack);
+      builder()->StoreAccumulatorInRegister(disposables_stack);
+
+      BuildTryFinally(
+          // Try block
+          [&]() {
+            // It could be a try/catch inside
+
+            VisitBlockDeclarationsAndStatements(stmt);
+            printf("Inside try!!\n");
+          },
+          // Finally block
+          [&](Register body_continuation_token) {
+            printf("Inside finally!!\n");
+
+            builder()->CallRuntime(Runtime::kDisposeDisposableStack,
+                                   disposables_stack);
+          },
+          catch_prediction());
+    } else {
+      VisitBlockDeclarationsAndStatements(stmt);
+    }
   }
 }
 
@@ -1748,6 +1794,7 @@ void BytecodeGenerator::VisitBlockDeclarationsAndStatements(Block* stmt) {
     HoleCheckElisionScope elider(this);
     VisitStatements(stmt->statements());
   } else {
+    printf("Inside VisitBlockDeclarationsAndStatements\n");
     VisitStatements(stmt->statements());
   }
 }
@@ -1800,6 +1847,7 @@ void BytecodeGenerator::VisitVariableDeclaration(VariableDeclaration* decl) {
 
 void BytecodeGenerator::VisitFunctionDeclaration(FunctionDeclaration* decl) {
   Variable* variable = decl->var();
+  printf("Inside VisitFunctionDeclaration\n");
   DCHECK(variable->mode() == VariableMode::kLet ||
          variable->mode() == VariableMode::kVar ||
          variable->mode() == VariableMode::kDynamic);
@@ -1936,6 +1984,7 @@ void BytecodeGenerator::VisitStatements(
     // Allocate an outer register allocations scope for the statement.
     RegisterAllocationScope allocation_scope(this);
     Statement* stmt = statements->at(i);
+    printf("Inside VisitStatements\n");
     Visit(stmt);
     if (builder()->RemainderOfBlockIsDead()) break;
   }
@@ -1943,6 +1992,7 @@ void BytecodeGenerator::VisitStatements(
 
 void BytecodeGenerator::VisitExpressionStatement(ExpressionStatement* stmt) {
   builder()->SetStatementPosition(stmt);
+  printf("Inside VisitExpressionStatement\n");
   VisitForEffect(stmt->expression());
 }
 
@@ -4205,6 +4255,18 @@ void BytecodeGenerator::BuildVariableAssignment(
           // After initializing a variable it won't be the hole anymore, so
           // elide subsequent checks.
           RememberHoleCheckInCurrentBlock(variable);
+        } else if (op == Token::INIT && mode == VariableMode::kUsing) {
+          printf("Inside check of Using and INIT\n");
+          // It is in a different RegisterAllocationScope
+          // RegisterList args = register_allocator()->NewRegisterList(2);
+          // builder()
+          //     ->MoveRegister(disposables_stack_register,
+          //                    args[0])               // new virtual register
+          //     .StoreAccumulatorInRegister(args[1])  // from accumulator
+          //     .CallRuntime(Runtime::kAddDisposableValue, args);
+
+          // Save back to accumulator
+          // Probably save the updated disposables stack in the same register
         }
         builder()->StoreAccumulatorInRegister(destination);
       } else if (variable->throw_on_const_assignment(language_mode())) {
@@ -4963,6 +5025,7 @@ void BytecodeGenerator::BuildAssignment(
       } else {
         DCHECK(lhs_data.expr()->IsVariableProxy());
         VariableProxy* proxy = lhs_data.expr()->AsVariableProxy();
+        printf("Inside BuildAssignment\n");
         BuildVariableAssignment(proxy->var(), op, proxy->hole_check_mode(),
                                 lookup_hoisting_mode);
       }
@@ -5045,6 +5108,7 @@ void BytecodeGenerator::VisitAssignment(Assignment* expr) {
   VisitForAccumulatorValue(expr->value());
 
   builder()->SetExpressionPosition(expr);
+  printf("Inside VisitAssignment\n");
   BuildAssignment(lhs_data, expr->op(), expr->lookup_hoisting_mode());
 }
 
@@ -7831,6 +7895,7 @@ void BytecodeGenerator::VisitForAccumulatorValueOrTheHole(Expression* expr) {
 // Visits the expression |expr| and discards the result.
 void BytecodeGenerator::VisitForEffect(Expression* expr) {
   EffectResultScope effect_scope(this);
+  printf("Inside VisitForEffect\n");
   Visit(expr);
 }
 

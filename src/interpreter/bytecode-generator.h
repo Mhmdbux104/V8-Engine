@@ -99,6 +99,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class RegisterAllocationScope;
   class TestResultScope;
   class TopLevelDeclarationsBuilder;
+  class UsingScope;
   class ValueResultScope;
 
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
