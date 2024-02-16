@@ -25,6 +25,10 @@ class GarbageCollector {
 
   // Returns a non-null state if the stack state if overriden.
   virtual const EmbedderStackState* override_stack_state() const = 0;
+
+#ifdef V8_ENABLE_ALLOCATION_TIMEOUT
+  virtual int UpdateAllocationTimeout() = 0;
+#endif  // V8_ENABLE_ALLOCATION_TIMEOUT
 };
 
 }  // namespace internal

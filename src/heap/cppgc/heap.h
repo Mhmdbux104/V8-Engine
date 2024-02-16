@@ -41,6 +41,10 @@ class V8_EXPORT_PRIVATE Heap final : public HeapBase,
     return HeapBase::override_stack_state();
   }
 
+#ifdef V8_ENABLE_ALLOCATION_TIMEOUT
+  int UpdateAllocationTimeout() { return 0; }
+#endif  // V8_ENABLE_ALLOCATION_TIMEOUT
+
   void EnableGenerationalGC();
 
   void DisableHeapGrowingForTesting();
