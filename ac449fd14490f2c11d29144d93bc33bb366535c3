@@ -34,6 +34,24 @@
       "parentUuid": "00814526_bd055e6f",
       "revId": "ac449fd14490f2c11d29144d93bc33bb366535c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214920e0_deb810a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-16T19:40:04Z",
+      "side": 1,
+      "message": "The `Bug:` line in https://chromium-review.googlesource.com/c/v8/v8/+/5300308 (which I could only upload thanks to this fix) is linkified correctly on Gerrit.",
+      "parentUuid": "41cb3339_9d9c1fbd",
+      "revId": "ac449fd14490f2c11d29144d93bc33bb366535c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
