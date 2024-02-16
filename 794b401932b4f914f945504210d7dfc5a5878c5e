@@ -33,6 +33,24 @@
       "message": "I am not sure I understand the reasoning here. I even had troubles understanding why we have release semantics here at all - that\u0027s why I added comments here: https://chromium-review.googlesource.com/c/v8/v8/+/2944436. IIRC TSAN quickly found this when I switched to relaxed. We only need release semantics for accessing page flags - but if we would just keep the slot and not invoke `Heap::InYoungGeneration` we shouldn\u0027t even need release semantics here.\n\nCould you explain which data gets overwritten here? It feels like what you are saying is that updating the map word might undo stores to the memory next to it?\n\n\u003e The problem appears on HW with relaxed memory models (RISC-V C910) where CAS does not have Acquire/Release semantics \"by implementation\"\n\nIsn\u0027t this also the case on ARM/ARM64? And we don\u0027t seem to have this issue there.",
       "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c95091f_7c049574",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2024-02-16T15:13:34Z",
+      "side": 1,
+      "message": "The problem is that applying new value by CAS with Release semantics you in reality force the core to flush to the memory not only the value but whole cache-line (64 bytes for the most of actual CPU\u0027s), and even more, you force the core to process the writing queue (a super-cache that buffers writings) and flush all affected cache lines. This is how\n\nA store operation with this memory order performs the release operation:\nno reads or writes in the current thread can be reordered after this store.\nAll writes in the current thread are visible in other threads that ACQUIRE\nthe same atomic variable\n\nprovided.\n\nThere are two threads A and B each processing separate values in the same cache line. Both acquire the value from memory (Acquire semantics does guarantee that the values are synced with memory) and now the cores share the cache line, i.e. both of them have own private copy of the cache line. Then thread A moves an object, and finally applies new value by CAS with Release. This causes the core to flush all affected cache lines to the memory and send Invalidation requests for each flushed cache line to other cores and this is still Ok. Now all other cores CAN see the changes... if they wish.\n\nThen thread B in turn applies CAS to the same cache line without explicit Acquire. Generally this means that there is no need to process Invalidation queue (another super-cache buffering Invalidation requests from other cores) and sync the cache line from the memory. So thread B just applies the changes to own private copy of the cache line that does not contain changes from thread A, then flushes it, and so corrupts the memory.\n\nFor x86 CAS is implemented by lock cmpxchg that forces the cache line to EXCLUSIVE state. This assures that other cores do not have a private copy of the cache line and will read it from memory later, on need. This provides Acquire semantics from the box. The same for ARM that implements CAS as a loop of LDREX/STREX. But in general way we must explicitly say Acquire to assure that private local cache is synced with public memory.\n\nThe issue appears as countless warnings about bigint and number incompatibility upon BigInt benchmarks, cuz few values in large array of BigInt\u0027s mysteriously convert into Smi right after the second Scavenging. I could not reproduce the issue nor for in-order SiFive neither for our out-of-order HTG bitstream, only for C910, but RISC-V is just a set of guidelines, not strict laws.",
+      "parentUuid": "c24835e5_e53d8066",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
