@@ -16,6 +16,138 @@
       "message": "PTAL! :)",
       "revId": "839376158220d7cce13a7167f295aaab578d62b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484a1531_1d6163d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-16T15:40:08Z",
+      "side": 1,
+      "message": "LGTM with very minor nits, thanks for adding this!",
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b95afb3_601eb5ff",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-16T15:40:08Z",
+      "side": 1,
+      "message": "I really love the competing ways of printing something in C++ here.\n\nI guess, you could get the spacing done in the ostream way as well with some `std::setw(Asm().intermediate_tracing_depth()) \u003c\u003c \u0027 \u0027` but there is a risk that it might be 10x slower... 😄",
+      "range": {
+        "startLine": 732,
+        "startChar": 57,
+        "endLine": 732,
+        "endChar": 63
+      },
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1318bbe2_d78ad37e",
+        "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-16T15:40:08Z",
+      "side": 1,
+      "message": "I just wanted to comment how noisy this will be above but now I realize it\u0027ll be actually 2x as noisy as (in most caess) we go at least twice through the reducer stack. 😊\nLet\u0027s see, I might feel encouraged at some point to split the assembler tracing from the reducer tracing. Independently, great to have this!",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbe48be_67b7b3ef",
+        "filename": "src/compiler/turboshaft/wasm-gc-type-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-16T15:40:08Z",
+      "side": 1,
+      "message": "Nit: Aaaaah, the naming inconsistency with the other reducers! On the other hand `WasmGCType` sounds weird as well...\nWe could adapt the name (`WasmGCTypeInferenceReducer` -\u003e `WasmGCTypeInference`) to be more in line with the other reducers. Doesn\u0027t have to be in this CL though. :)",
+      "range": {
+        "startLine": 124,
+        "startChar": 43,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d019e3a_28a19b51",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-16T15:40:08Z",
+      "side": 1,
+      "message": "Nit: `WasmLowering` to fit to the rest? Sounds fine to me as a sub-phase name.",
+      "range": {
+        "startLine": 31,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d75ff7_97ef5347",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-16T15:40:08Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 156,
+        "startChar": 33,
+        "endLine": 156,
+        "endChar": 49
+      },
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
