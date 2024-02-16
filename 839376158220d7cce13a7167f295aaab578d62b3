@@ -84,6 +84,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5069bd12_82d50f3c",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-16T16:30:40Z",
+      "side": 1,
+      "message": "I had to look it up when reviewing it, I didn\u0027t understand what the `*` does and it was also weird to have 2 arguments there with one `%` format... 😄",
+      "parentUuid": "4fb90f45_c83a128a",
+      "range": {
+        "startLine": 732,
+        "startChar": 57,
+        "endLine": 732,
+        "endChar": 63
+      },
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1318bbe2_d78ad37e",
         "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
         "patchSetId": 8
