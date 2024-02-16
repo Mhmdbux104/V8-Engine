@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4fb90f45_c83a128a",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-16T16:18:08Z",
+      "side": 1,
+      "message": "Whups, my poor C++ skills are to blame: coming from C, I know printf(\"%*\") pretty well, but std::setw only sounds like a vague memory :D \nI\u0027ve used your std::setw suggestion, it\u0027s cleaner to avoid mixing printing styles imo, thanks :)\n\n(and speed is of no concern since this is debug-only)",
+      "parentUuid": "8b95afb3_601eb5ff",
+      "range": {
+        "startLine": 732,
+        "startChar": 57,
+        "endLine": 732,
+        "endChar": 63
+      },
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1318bbe2_d78ad37e",
         "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
         "patchSetId": 8
@@ -104,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fa27ef_c36ef692",
+        "filename": "src/compiler/turboshaft/wasm-gc-type-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-16T16:18:08Z",
+      "side": 1,
+      "message": "Yea I just got lazy on the WasmGCTypeReducer. I\u0027ve now renamed it to WasmGCTypedOptimizationReducer ;)",
+      "parentUuid": "8bbe48be_67b7b3ef",
+      "range": {
+        "startLine": 124,
+        "startChar": 43,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d019e3a_28a19b51",
@@ -127,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5140263_139428eb",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-16T16:18:08Z",
+      "side": 1,
+      "message": "Yup indeed :)",
+      "parentUuid": "2d019e3a_28a19b51",
+      "range": {
+        "startLine": 31,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96d75ff7_97ef5347",
@@ -140,6 +212,30 @@
       "writtenOn": "2024-02-16T15:40:08Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 156,
+        "startChar": 33,
+        "endLine": 156,
+        "endChar": 49
+      },
+      "revId": "839376158220d7cce13a7167f295aaab578d62b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8944ea85_fab75383",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-16T16:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96d75ff7_97ef5347",
       "range": {
         "startLine": 156,
         "startChar": 33,
