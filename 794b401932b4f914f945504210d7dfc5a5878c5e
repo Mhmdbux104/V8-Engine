@@ -51,6 +51,24 @@
       "parentUuid": "c24835e5_e53d8066",
       "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3200e86b_48defa2e",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-16T20:34:31Z",
+      "side": 1,
+      "message": "It sounds like this behavior would not be cache-coherent. Can you provide documentation for this?",
+      "parentUuid": "7c95091f_7c049574",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
