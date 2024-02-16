@@ -70,6 +70,24 @@
       "parentUuid": "3f370e16_a4ea1877",
       "revId": "49fc09b5220094ef0b5470a476f36c8f6647eb68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8081b9_d2f63550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-16T13:33:04Z",
+      "side": 1,
+      "message": "Thanks! Abandoning this now but it should hint that at least for V8 rolling google_benchmark to a recent version should work just fine with the updated `BUILD.gn` in chromium. 😊",
+      "parentUuid": "26e73453_24a68911",
+      "revId": "49fc09b5220094ef0b5470a476f36c8f6647eb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
