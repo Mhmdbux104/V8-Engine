@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ad4961_a73aa07d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7005,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-02-16T15:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "893c5889_409e60f8",
+      "range": {
+        "startLine": 7005,
+        "startChar": 27,
+        "endLine": 7005,
+        "endChar": 31
+      },
+      "revId": "029d0cda5964fe82a77cba00b9a9c35c671ce2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56438f7d_316b2374",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-02-16T07:33:36Z",
       "side": 1,
       "message": "A bit borderline whether this should be just \"lparen\".",
+      "range": {
+        "startLine": 2803,
+        "startChar": 68,
+        "endLine": 2803,
+        "endChar": 75
+      },
+      "revId": "029d0cda5964fe82a77cba00b9a9c35c671ce2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5114128a_6ba282ce",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-02-16T15:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56438f7d_316b2374",
       "range": {
         "startLine": 2803,
         "startChar": 68,
