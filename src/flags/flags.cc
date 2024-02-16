@@ -206,9 +206,15 @@ struct Flag {
 
   void set_string_value(const char* new_value, bool owns_new_value,
                         SetBy set_by) {
+    std::cout << "setting " << name() << std::endl;
     DCHECK_EQ(TYPE_STRING, type_);
     DCHECK_IMPLIES(owns_new_value, new_value != nullptr);
+    std::cout << "stats " << owns_new_value << " " << (new_value != nullptr) << std::endl;
+    //std::cout << "new " << new_value << std::endl;
+    std::cout << "val ptr " << valptr_ << " " << (string_value() != nullptr) << std::endl;
     auto* flag_value = reinterpret_cast<FlagValue<const char*>*>(valptr_);
+    std::cout << "stats " << owns_ptr_ << " " << (flag_value != nullptr) << " " << (set_by_ == SetBy::kDefault) << std::endl;
+    std::cout << "old " << flag_value << std::endl;
     const char* old_value = *flag_value;
     DCHECK_IMPLIES(owns_ptr_, old_value != nullptr);
     bool change_flag =
@@ -1029,6 +1035,11 @@ void FlagList::PrintValues() {
   for (const Flag& f : flags) {
     os << f << "\n";
   }
+}
+
+// static
+void FlagList::ResetDefaults() {
+  for (Flag& f : flags) f.Reset();
 }
 
 namespace {

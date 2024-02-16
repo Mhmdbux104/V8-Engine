@@ -29,6 +29,7 @@
 
 #include "src/flags/flags.h"
 #include "src/init/v8.h"
+#include "test/unittests/fuzztest.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -220,6 +221,19 @@ TEST_F(FlagDefinitionsTest, FreezeFlags) {
   CHECK_EQ(42, *direct_testing_int_ptr);
 }
 
+// Stress implications after setting a flag. We only set one flag, as multiple
+// might just lead to known flag contradictions.
+void StressFlagImplications(const std::string& s1) {
+  int result = FlagList::SetFlagsFromString(s1.c_str(), s1.length());
+  // Only process implications if a flag was set successfully (which happens
+  // only in a small portion of fuzz runs).
+  if (result == 0) FlagList::EnforceFlagImplications();
+  FlagList::ResetDefaults();
+}
+
+V8_FUZZ_TEST(FlagDefinitionsFuzzTest, StressFlagImplications)
+    .WithDomains(fuzztest::InRegexp("^--(\\w|\\-){1,50}(=\\w{1,5})?$"));
+
 struct FlagAndName {
   FlagValue<bool>* value;
   const char* name;
@@ -319,5 +333,17 @@ TEST(FlagHelpersTest, CompareSameFlags) {
   CheckEqualFlags("--a-b-c", "--a_b_c");
   CheckEqualFlags("--a-b-c", "--a-b-c");
 }
+
+void CheckFlagInvariants(const std::string& s1, const std::string& s2) {
+  const char* f1 = s1.c_str();
+  const char* f2 = s2.c_str();
+  CHECK_EQ(-FlagHelpers::FlagNamesCmp(f1, f2),
+           FlagHelpers::FlagNamesCmp(f2, f1));
+  CHECK(FlagHelpers::EqualNames(f1, f1));
+  CHECK(FlagHelpers::EqualNames(f2, f2));
+}
+
+V8_FUZZ_TEST(FlagHelpersFuzzTest, CheckFlagInvariants)
+    .WithDomains(fuzztest::AsciiString(), fuzztest::AsciiString());
 
 }  // namespace v8::internal

@@ -142,6 +142,9 @@ class V8_EXPORT_PRIVATE FlagList {
 
   static void PrintValues();
 
+  // Restore default values of all flags.
+  static void ResetDefaults();
+
   // Reset some contradictory flags provided on the command line during
   // fuzzing.
   static void ResolveContradictionsWhenFuzzing();
