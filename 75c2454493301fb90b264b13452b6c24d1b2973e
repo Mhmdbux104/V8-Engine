@@ -33,6 +33,46 @@
       "message": "src/debug LGTM!",
       "revId": "75c2454493301fb90b264b13452b6c24d1b2973e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03553f6f_7b660d62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-16T19:44:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "75c2454493301fb90b264b13452b6c24d1b2973e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31331a75_a6c2248c",
+        "filename": "src/parsing/token.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-16T19:44:45Z",
+      "side": 1,
+      "message": "More of a note to self for a followup. These operators look more cryptic in camel case than all caps, would read better if expanded like `kLessThan`, `kLessThanEqual`, etc.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "75c2454493301fb90b264b13452b6c24d1b2973e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
