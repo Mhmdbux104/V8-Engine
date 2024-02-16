@@ -16,6 +16,24 @@
       "message": "Hmm, second thought: This syntax is accepted by git watcher now. But in Gerrit it doesn\u0027t work. I.e. a prefix-less number isn\u0027t directed to buganizer. It\u0027s not even linkified in V8.",
       "revId": "ac449fd14490f2c11d29144d93bc33bb366535c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41cb3339_9d9c1fbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-16T17:58:07Z",
+      "side": 1,
+      "message": "What do you mean by that? At least for chromium CLs this seems to work just fine: https://chromium-review.googlesource.com/c/chromium/src/+/4651239",
+      "parentUuid": "00814526_bd055e6f",
+      "revId": "ac449fd14490f2c11d29144d93bc33bb366535c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
