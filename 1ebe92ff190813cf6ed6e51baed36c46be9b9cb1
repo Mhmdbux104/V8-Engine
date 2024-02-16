@@ -16,6 +16,23 @@
       "message": "THANK YOU LGTM",
       "revId": "1ebe92ff190813cf6ed6e51baed36c46be9b9cb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54ed82c_8556b638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-16T10:20:14Z",
+      "side": 1,
+      "message": "@machenbach@chromium.org: PTAL.",
+      "revId": "1ebe92ff190813cf6ed6e51baed36c46be9b9cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
