@@ -16,6 +16,24 @@
       "message": "@machenbach@chromium.org: PTAL. It seems we aren\u0027t rolling `google_benchmark_chrome` (without `/src` at the end)?",
       "revId": "49fc09b5220094ef0b5470a476f36c8f6647eb68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5854a0_cc589218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-16T11:44:33Z",
+      "side": 1,
+      "message": "This was still blocked on the fix that I was holding off. Could that land by now? Note though that when it lands, we will roll to the revision where Chrome is (not forward).",
+      "parentUuid": "15a7a266_c66505bd",
+      "revId": "49fc09b5220094ef0b5470a476f36c8f6647eb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
