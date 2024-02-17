@@ -103,6 +103,24 @@
       "parentUuid": "7c95091f_7c049574",
       "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618e3676_e14a7d08",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2024-02-17T03:35:45Z",
+      "side": 1,
+      "message": "IMHO the beet explanation: \n\nhttps://www.researchgate.net/publication/228824849_Memory_Barriers_a_Hardware_View_for_Software_Hackers",
+      "parentUuid": "3200e86b_48defa2e",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
