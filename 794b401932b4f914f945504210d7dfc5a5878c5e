@@ -139,6 +139,24 @@
       "parentUuid": "618e3676_e14a7d08",
       "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acde0cf_1e13fb6c",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-17T10:51:50Z",
+      "side": 1,
+      "message": "I think your main claim is basically that we have two separate memory locations X and Y and if we update e.g. X with a relaxed CAS (and not make it acquire), we could overwrite the value of Y by accident if X and Y happen to be on the same cache line. AFAIU this would violate cache coherency because location Y would change its value without any stores to it. I don\u0027t think this is compatible with C++ or RISC-V and would result in a lot of surprising behavior.\n\nI have already seen that document. I agree it\u0027s nice but I believe it supports my view that this shouldn\u0027t be possible. Can you cite a particular sentence? Where is this allowed in the C++ memory model?",
+      "parentUuid": "d639d9d5_67ae45da",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
