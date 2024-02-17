@@ -121,6 +121,24 @@
       "parentUuid": "3200e86b_48defa2e",
       "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d639d9d5_67ae45da",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2024-02-17T08:29:25Z",
+      "side": 1,
+      "message": "The paper describes the common principles using by modern CPU\u0027s to work with shared memory. The author Paul McKenney is the key person in C++ committee who took a part in developing of modern C++ memory model (all these Acquire/Release)",
+      "parentUuid": "618e3676_e14a7d08",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
