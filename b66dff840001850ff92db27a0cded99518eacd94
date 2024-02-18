@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6652c122_0c581642",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-02-18T18:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0355c202_ce838bf6",
+      "range": {
+        "startLine": 1218,
+        "startChar": 2,
+        "endLine": 1218,
+        "endChar": 25
+      },
+      "revId": "b66dff840001850ff92db27a0cded99518eacd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9133c169_ed5f3628",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-02-16T17:31:52Z",
       "side": 1,
       "message": "This part should not be needed anymore imo.\nI think you should be able to rewrite the conditions here as `allocation_timeout_ \u0026\u0026 --*allocation_timeout_ \u003d\u003d 0` (because you\u0027re guaranteed that `UpdateAllocationTimeout` always returns value greater than 0)",
+      "range": {
+        "startLine": 318,
+        "startChar": 6,
+        "endLine": 318,
+        "endChar": 34
+      },
+      "revId": "b66dff840001850ff92db27a0cded99518eacd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b93bd2_91a760a9",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-02-18T18:04:22Z",
+      "side": 1,
+      "message": "True, we can rather dcheck it here.",
+      "parentUuid": "bebad49e_54dd974a",
       "range": {
         "startLine": 318,
         "startChar": 6,
