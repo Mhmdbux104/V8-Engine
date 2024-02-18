@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd44eb7_43b9b512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-18T21:06:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "21869f7f6f3e8f5a58a0b2e61e0f7412480230b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cacfbeb_40d799bc",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-18T21:06:26Z",
+      "side": 1,
+      "message": "In case you missed it (tree is closed), it appears this tests should bailout when using various stressing modes that can trigger GC before the allocation timeout.",
+      "range": {
+        "startLine": 809,
+        "startChar": 7,
+        "endLine": 809,
+        "endChar": 42
+      },
+      "revId": "21869f7f6f3e8f5a58a0b2e61e0f7412480230b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
