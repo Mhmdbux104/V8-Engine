@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc01521d_b421f402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-19T09:23:37Z",
+      "side": 1,
+      "message": "Thanks! This is indeed a bug...\n\nI\u0027m a bit concerned about the high-level approach though. IIUC, this would basically mean that on no-sandbox-but-ptr-compr builds, an ExternalPointerSlot no longer simply contains an ExternalPointer_t but now, depending on the tag, contains either an ExternalPointer_t (a raw pointer) or an ExternalPointerHandle. As such, we now need a number of \"if (tag \u003d\u003d XyzTag)\" to figure out what the slot actually contains (e.g. `if (V8_ENABLE_SANDBOX_BOOL || slot.tag() \u003d\u003d kArrayBufferExtensionTag)`)\n\nI\u0027m not sure what a good alternative would be though. We could probably create two external pointer slot variants, one always containing a handle, the other always containing a raw pointer. Then we\u0027d probably also need two visitor functions, and generally would need some code duplication I assume, so maybe it\u0027s not a great solution after all. Alternatively, maybe the logic needed to determine whether a slot contains a handle or raw pointer could fully be moved into the ExternalPointerSlot class to at least be transparent for the user?",
+      "revId": "5e9d88c893f71458fa5a9d89fb873d8c12a3c3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f148a4e0_a1344f87",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3940,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-19T09:23:37Z",
+      "side": 1,
+      "message": "I don\u0027t think this can currently happen (we only on-place convert strings), so it could probably also just be a check that we don\u0027t get here at all.",
+      "revId": "5e9d88c893f71458fa5a9d89fb873d8c12a3c3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
