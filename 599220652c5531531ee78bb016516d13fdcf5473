@@ -16,6 +16,40 @@
       "message": "gentle ping",
       "revId": "599220652c5531531ee78bb016516d13fdcf5473",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee01e07e_68acb9e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-19T16:26:04Z",
+      "side": 1,
+      "message": "here\u0027s a first comment.\nI\u0027m still trying to resolve my worries about `maybe_unauthenticated_pc()` approach...",
+      "revId": "599220652c5531531ee78bb016516d13fdcf5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069bd748_78f47238",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-19T16:26:04Z",
+      "side": 1,
+      "message": "Given that we still unconditionally visit the other fields, I think we should visit the archived threads\u0027 context too regardless of whether current thread is executing a fast C call or not.\nAlso, IIUC the value stored in the context field should still be a valid Object (either Context or Smi::zero()) even when the thread is executing a fast C call.",
+      "revId": "599220652c5531531ee78bb016516d13fdcf5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
