@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c4b6b9_2d0d528b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-19T18:48:18Z",
+      "side": 1,
+      "message": "PTAL. This is effectively a +0 -1 line change, see comment below 😊",
+      "revId": "1217b55532920ee3f413804b40d1281d7b9287a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca44b1b1_2afbe8e7",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-19T18:48:18Z",
+      "side": 1,
+      "message": "Everything added here was just pulled up from the subclass. No further changes.\n\nThere is one very minor resulting change in behavior: in the unlikely case where no `args.gn` exists yet, `ManagedConfig.build()` will create it, and then `RawConfig.build()` will check whether it needs to be updated (which it won\u0027t); the old code had an `else` in between these steps (old line 577) which in the new version would be inconvenient to express. Oh well.",
+      "range": {
+        "startLine": 417,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 43
+      },
+      "revId": "1217b55532920ee3f413804b40d1281d7b9287a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
