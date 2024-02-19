@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da1e5426_17aa9035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-19T13:45:48Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "796dc4f187455160dee5365a8f3e7ed171fb8af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf963f3e_4f0d90e0",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-19T13:45:48Z",
+      "side": 1,
+      "message": "This is the crucial line that the CL is all about.",
+      "range": {
+        "startLine": 572,
+        "startChar": 8,
+        "endLine": 572,
+        "endChar": 71
+      },
+      "revId": "796dc4f187455160dee5365a8f3e7ed171fb8af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328d5e10_0eee969c",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-19T13:45:48Z",
+      "side": 1,
+      "message": "This is the existing logic, factored out from its four copies below.",
+      "range": {
+        "startLine": 578,
+        "startChar": 4,
+        "endLine": 585,
+        "endChar": 5
+      },
+      "revId": "796dc4f187455160dee5365a8f3e7ed171fb8af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
