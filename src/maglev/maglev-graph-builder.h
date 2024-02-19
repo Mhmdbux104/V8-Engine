@@ -1993,6 +1993,7 @@ class MaglevGraphBuilder {
       ValueNode* value);
 
   ValueNode* BuildLoadJSArrayLength(ValueNode* js_array);
+  ValueNode* BuildLoadElements(ValueNode* object);
 
   ReduceResult TryBuildPropertyLoad(
       ValueNode* receiver, ValueNode* lookup_start_object,
