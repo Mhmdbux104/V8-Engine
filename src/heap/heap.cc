@@ -578,8 +578,7 @@ void Heap::SetGCState(HeapState state) {
 }
 
 bool Heap::IsGCWithStack() const {
-  return embedder_stack_state_ ==
-         cppgc::EmbedderStackState::kMayContainHeapPointers;
+  return embedder_stack_state_ == StackState::kMayContainHeapPointers;
 }
 
 bool Heap::CanShortcutStringsDuringGC(GarbageCollector collector) const {
@@ -5978,9 +5977,14 @@ void Heap::DetachCppHeap() {
   cpp_heap_ = nullptr;
 }
 
-const cppgc::EmbedderStackState* Heap::overriden_stack_state() const {
-  const auto* cpp_heap = CppHeap::From(cpp_heap_);
-  return cpp_heap ? cpp_heap->override_stack_state() : nullptr;
+std::optional<StackState> Heap::overriden_stack_state() const {
+  if (overriden_stack_state_) return overriden_stack_state_;
+  if (cpp_heap_) {
+    const auto* cpp_heap = CppHeap::From(cpp_heap_);
+    if (const auto* stack_state = cpp_heap->override_stack_state())
+      return *stack_state;
+  }
+  return {};
 }
 
 void Heap::SetStackStart(void* stack_start) {
@@ -7522,12 +7526,12 @@ void Heap::EnsureYoungSweepingCompleted() {
 
 EmbedderStackStateScope::EmbedderStackStateScope(Heap* heap, Origin origin,
                                                  StackState stack_state)
-    : heap_(heap), old_stack_state_(heap_->embedder_stack_state_) {
+    : heap_(heap), old_stack_state_(heap->embedder_stack_state_) {
   if (origin == kImplicitThroughTask && heap->overriden_stack_state()) {
-    stack_state = *heap->overriden_stack_state();
+    stack_state = heap->overriden_stack_state().value();
   }
 
-  heap_->embedder_stack_state_ = stack_state;
+  heap->embedder_stack_state_ = stack_state;
 }
 
 // static
@@ -7539,6 +7543,17 @@ EmbedderStackStateScope EmbedderStackStateScope::ExplicitScopeForTesting(
 
 EmbedderStackStateScope::~EmbedderStackStateScope() {
   heap_->embedder_stack_state_ = old_stack_state_;
+}
+
+OverrideEmbedderStackStateScope::OverrideEmbedderStackStateScope(
+    Heap* heap, StackState stack_state)
+    : heap_(heap) {
+  CHECK(!heap->overriden_stack_state_);
+  heap->overriden_stack_state_ = stack_state;
+}
+
+OverrideEmbedderStackStateScope::~OverrideEmbedderStackStateScope() {
+  heap_->overriden_stack_state_.reset();
 }
 
 CppClassNamesAsHeapObjectNameScope::CppClassNamesAsHeapObjectNameScope(

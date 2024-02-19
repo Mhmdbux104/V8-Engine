@@ -1098,7 +1098,7 @@ class Heap final {
 
   v8::CppHeap* cpp_heap() const { return cpp_heap_; }
 
-  const cppgc::EmbedderStackState* overriden_stack_state() const;
+  std::optional<StackState> overriden_stack_state() const;
 
   V8_EXPORT_PRIVATE void SetStackStart(void* stack_start);
 
@@ -2274,8 +2274,8 @@ class Heap final {
   EmbedderRootsHandler* embedder_roots_handler_ =
       nullptr;  // Owned by the embedder.
 
-  cppgc::EmbedderStackState embedder_stack_state_ =
-      cppgc::EmbedderStackState::kMayContainHeapPointers;
+  StackState embedder_stack_state_ = StackState::kMayContainHeapPointers;
+  std::optional<StackState> overriden_stack_state_;
 
   StrongRootsEntry* strong_roots_head_ = nullptr;
   base::Mutex strong_roots_mutex_;
@@ -2409,6 +2409,7 @@ class Heap final {
   friend class NewLargeObjectSpace;
   friend class NewSpace;
   friend class ObjectStatsCollector;
+  friend class OverrideEmbedderStackStateScope;
   friend class Page;
   friend class PagedNewSpaceAllocatorPolicy;
   friend class PagedSpaceAllocatorPolicy;
@@ -2697,11 +2698,20 @@ class V8_EXPORT_PRIVATE V8_NODISCARD EmbedderStackStateScope final {
   const StackState old_stack_state_;
 };
 
+class V8_EXPORT_PRIVATE V8_NODISCARD OverrideEmbedderStackStateScope final {
+ public:
+  OverrideEmbedderStackStateScope(Heap* heap, StackState stack_state);
+  ~OverrideEmbedderStackStateScope();
+
+ private:
+  Heap* const heap_;
+};
+
 class V8_NODISCARD DisableConservativeStackScanningScopeForTesting {
  public:
   explicit inline DisableConservativeStackScanningScopeForTesting(Heap* heap)
       : embedder_scope_(EmbedderStackStateScope::ExplicitScopeForTesting(
-            heap, cppgc::EmbedderStackState::kNoHeapPointers)) {}
+            heap, StackState::kNoHeapPointers)) {}
 
  private:
   EmbedderStackStateScope embedder_scope_;
