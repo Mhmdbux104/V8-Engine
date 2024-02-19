@@ -1570,6 +1570,24 @@ class MaglevGraphBuilder {
 
   template <typename NodeT>
   void MarkPossibleSideEffect(NodeT* node) {
+    // Clear Elements cache if MaybeGrowAndEnsureWritableFastElements.
+    if constexpr (std::is_same_v<NodeT,
+                                 MaybeGrowAndEnsureWritableFastElements>) {
+      auto& loaded_properties = known_node_aspects().loaded_properties;
+      auto elements_properties = known_node_aspects().loaded_properties.find(
+          KnownNodeAspects::LoadedPropertyMapKey::Elements());
+      if (elements_properties == loaded_properties.end()) return;
+      MaybeGrowAndEnsureWritableFastElements* ensure_elements =
+          node->template Cast<MaybeGrowAndEnsureWritableFastElements>();
+      ValueNode* object = ensure_elements->object_input().node();
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  * Removing non-constant cached [Elements] for "
+                  << PrintNode(graph_labeller(), object);
+      }
+      elements_properties->second.erase(object);
+      return;
+    }
+
     // Don't do anything for nodes without side effects.
     if constexpr (!NodeT::kProperties.can_write()) return;
 
@@ -1993,6 +2011,7 @@ class MaglevGraphBuilder {
       ValueNode* value);
 
   ValueNode* BuildLoadJSArrayLength(ValueNode* js_array);
+  ValueNode* BuildLoadElements(ValueNode* object);
 
   ReduceResult TryBuildPropertyLoad(
       ValueNode* receiver, ValueNode* lookup_start_object,
