@@ -70,6 +70,24 @@
       "parentUuid": "214920e0_deb810a3",
       "revId": "ac449fd14490f2c11d29144d93bc33bb366535c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a623029a_44370663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-19T09:22:17Z",
+      "side": 1,
+      "message": "Hm, maybe that could be reported to the gerrit team to get them \"linkified\" in all cases? I have never tried to use `Bugs`.",
+      "parentUuid": "07c336da_3472b6d0",
+      "revId": "ac449fd14490f2c11d29144d93bc33bb366535c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
