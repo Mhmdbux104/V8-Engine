@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "590ea549_ce50267a",
+        "filename": "test/mjsunit/regress/wasm/regress-324747822.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-19T10:58:56Z",
+      "side": 1,
+      "message": "I guess, the `makeSig` is pre-defined, the `addType` is still needed.\nSo I\u0027ll still need the line and this way it\u0027s more consistent given that the signature below is not pre-defined. 😊",
+      "parentUuid": "83799df7_4779e4eb",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "d287ffee729974774f6dd679314335fac88bc9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9c21f39a_a71c490c",
         "filename": "test/mjsunit/regress/wasm/regress-324747822.js",
         "patchSetId": 1
