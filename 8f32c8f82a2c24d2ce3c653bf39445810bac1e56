@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d16d3f4e_0115755c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-19T11:44:34Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird. \nLike a famous meme, It worked well on my ubuntu laptop. 🤯\n\nI attempted two ways but neither did not error occur:\n\n1. `tools/gcmole/gcmole.py collect --v8-build-dir\u003dout/x64.release --output ../test.json`\n2. Execute independent compile command start with `tools/gcmole/bootstrap/build/bin/clang++ -std\u003dc++20 -c -Xclang -load -Xclang /home/seokho/projects/v8/v8/tools/gcmole/libgcmole.so` for elements.o \n\nCould you please get some help with this?",
+      "parentUuid": "f853764c_e72739aa",
+      "revId": "8f32c8f82a2c24d2ce3c653bf39445810bac1e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c9d9ff4_c4f964c5",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 57

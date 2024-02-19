@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88828a14_a4dec48a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 4345,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-19T11:44:34Z",
+      "side": 1,
+      "message": "Done 😳",
+      "parentUuid": "2ef35a0d_b6000911",
+      "range": {
+        "startLine": 4345,
+        "startChar": 47,
+        "endLine": 4345,
+        "endChar": 70
+      },
+      "revId": "2c2317f812ab4cce7be702b4e0731b1e4f428735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05ff99e8_03a43029",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-16T22:23:57Z",
       "side": 1,
       "message": "`\"Float16Array::New\"`",
+      "range": {
+        "startLine": 9186,
+        "startChar": 47,
+        "endLine": 9186,
+        "endChar": 70
+      },
+      "revId": "2c2317f812ab4cce7be702b4e0731b1e4f428735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b8f875_cf305911",
+        "filename": "src/api/api.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 9186,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-19T11:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05ff99e8_03a43029",
       "range": {
         "startLine": 9186,
         "startChar": 47,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a23dff_b547038e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 9205,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-19T11:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e496cc0_632d4487",
+      "revId": "2c2317f812ab4cce7be702b4e0731b1e4f428735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9335a4c0_87ba7970",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-02-16T22:23:57Z",
       "side": 1,
       "message": "Nit: since the rest of the help message is API names, please also capitalize Float16Array here.",
+      "range": {
+        "startLine": 257,
+        "startChar": 5,
+        "endLine": 257,
+        "endChar": 17
+      },
+      "revId": "2c2317f812ab4cce7be702b4e0731b1e4f428735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1461144b_7f2beb22",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-19T11:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9335a4c0_87ba7970",
       "range": {
         "startLine": 257,
         "startChar": 5,
