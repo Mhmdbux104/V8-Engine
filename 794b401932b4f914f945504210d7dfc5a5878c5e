@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "917bcbaa_54f7a6a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-19T08:18:43Z",
+      "side": 1,
+      "message": "-1 here so that this doesn\u0027t get accidentally through\n\n1. The C++ memory model doesn\u0027t know anything about cache lines, so there should be no need argue for acq/rel to avoid corrupting cache lines.\n2. Echoing Dominik\u0027s comment: Cache coherence seems broken if relaxed CAS on disjoint memory locations X and Y can corrupt memory on the same cache line.",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c24835e5_e53d8066",
