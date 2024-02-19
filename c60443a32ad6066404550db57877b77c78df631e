@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6139333f_a5cca982",
+        "filename": "src/objects/map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-19T09:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f20d081_fe2e1b10",
+      "range": {
+        "startLine": 992,
+        "startChar": 63,
+        "endLine": 992,
+        "endChar": 74
+      },
+      "revId": "c60443a32ad6066404550db57877b77c78df631e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6247ed9_38074eab",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-02-16T16:21:20Z",
       "side": 1,
       "message": "Please move this inside the the `kField` case. Constness makes sense only for fields.",
+      "revId": "c60443a32ad6066404550db57877b77c78df631e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc7ca290_b2d66b91",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-19T09:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6247ed9_38074eab",
       "revId": "c60443a32ad6066404550db57877b77c78df631e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
