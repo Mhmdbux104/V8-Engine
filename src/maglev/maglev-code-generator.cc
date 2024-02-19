@@ -1313,9 +1313,49 @@ class MaglevFrameTranslationBuilder {
     }
   }
 
+  void BuildFastValue(const FastValue& value) {
+    switch (value.type) {
+      case FastValue::kFastObject: {
+        translation_array_builder_->BeginCapturedObject(4);
+        translation_array_builder_->StoreLiteral(
+            GetDeoptLiteral(*value.object.map.object()));
+        translation_array_builder_->StoreLiteral(
+            GetDeoptLiteral(ReadOnlyRoots(local_isolate_).empty_fixed_array()));
+        FastValue elements(value.object.elements);
+        BuildFastValue(elements);
+        if (value.object.js_array_length.has_value()) {
+          translation_array_builder_->StoreLiteral(
+              GetDeoptLiteral(*value.object.js_array_length->object()));
+        }
+        break;
+      }
+      case FastValue::kNumber:
+        // TODO(victorgomes):
+        UNREACHABLE();
+      case FastValue::kFastFixedArray:
+        switch (value.fixed_array.type) {
+          case FastFixedArray::kCoW:
+            translation_array_builder_->StoreLiteral(
+                GetDeoptLiteral(*value.fixed_array.cow_value.object()));
+            break;
+          default:
+            // TODO(victorgomes):
+            UNREACHABLE();
+        }
+        break;
+    }
+  }
+
   void BuildDeoptFrameSingleValue(const ValueNode* value,
                                   const InputLocation*& input_location) {
     DCHECK(!value->Is<Identity>());
+    if (const InlinedAllocation* alloc = value->TryCast<InlinedAllocation>()) {
+      if (!alloc->HasEscaped()) {
+        BuildFastValue(alloc->value());
+        input_location++;
+        return;
+      }
+    }
     if (input_location->operand().IsConstant()) {
       translation_array_builder_->StoreLiteral(
           GetDeoptLiteral(*value->Reify(local_isolate_)));

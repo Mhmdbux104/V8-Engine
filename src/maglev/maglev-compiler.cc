@@ -184,18 +184,43 @@ class AnyUseMarkingProcessor {
         return ProcessResult::kRemove;
       }
     }
+    if constexpr (NodeT::kProperties.is_initialization()) {
+      // First input must be an InlinedAllocation.
+      DCHECK(node->input(0).node()->template Is<InlinedAllocation>());
+      InlinedAllocation* alloc =
+          node->input(0).node()->template Cast<InlinedAllocation>();
+      if (!alloc->HasEscaped()) {
+        // Make sure to remove the uses of the other inputs.
+        // for (int i = 1; i < node->input_count(); i++) {
+        //   DropInputUses(node->input(i));
+        // }
+        return ProcessResult::kRemove;
+      }
+    }
+    return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(InlinedAllocation* node, const ProcessingState& state) {
+    if (!node->HasEscaped()) {
+      DropInputUses(node->input(0));
+      return ProcessResult::kRemove;
+    }
     return ProcessResult::kContinue;
   }
 
  private:
+  void DropInputUses(Input& input) {
+    ValueNode* input_node = input.node();
+    if (input_node->is_required_when_unused()) return;
+    input_node->remove_use();
+    if (!input_node->is_used() && !input_node->unused_inputs_were_visited()) {
+      DropInputUses(input_node);
+    }
+  }
+
   void DropInputUses(ValueNode* node) {
     for (Input& input : *node) {
-      ValueNode* input_node = input.node();
-      if (input_node->properties().is_required_when_unused()) continue;
-      input_node->remove_use();
-      if (!input_node->is_used() && !input_node->unused_inputs_were_visited()) {
-        DropInputUses(input_node);
-      }
+      DropInputUses(input);
     }
     DCHECK(!node->properties().can_eager_deopt());
     DCHECK(!node->properties().can_lazy_deopt());
@@ -214,7 +239,7 @@ class DeadNodeSweepingProcessor {
   }
 
   ProcessResult Process(ValueNode* node, const ProcessingState& state) {
-    if (!node->is_used() && !node->properties().is_required_when_unused()) {
+    if (!node->is_used() && !node->is_required_when_unused()) {
       // The UseMarkingProcessor will clear dead forward jump Phis eagerly, so
       // the only dead phis that should remain are loop and exception phis.
       DCHECK_IMPLIES(node->Is<Phi>(),
@@ -394,6 +419,13 @@ class LiveRangeAndNextUseProcessor {
   void MarkUse(ValueNode* node, uint32_t use_id, InputLocation* input,
                LoopUsedNodes* loop_used_nodes) {
     DCHECK(!node->Is<Identity>());
+    if (InlinedAllocation* alloc = node->TryCast<InlinedAllocation>()) {
+      if (!alloc->HasEscaped()) {
+        // No need to mark use. The allocation has survived as a deopt input.
+        return;
+      }
+    }
+
     node->record_next_use(use_id, input);
 
     // If we are in a loop, loop_used_nodes is non-null. In this case, check if

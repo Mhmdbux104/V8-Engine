@@ -101,84 +101,6 @@ class V8_NODISCARD ReduceResult {
   base::PointerWithPayload<ValueNode, Kind, 3> payload_;
 };
 
-struct FastField;
-
-// Encoding of a fast allocation site object's element fixed array.
-struct FastFixedArray {
-  FastFixedArray() : type(kUninitialized) {}
-  explicit FastFixedArray(compiler::ObjectRef cow_value)
-      : type(kCoW), cow_value(cow_value) {}
-  explicit FastFixedArray(int length, Zone* zone)
-      : type(kTagged),
-        length(length),
-        values(zone->AllocateArray<FastField>(length)) {}
-  explicit FastFixedArray(int length, Zone* zone, double)
-      : type(kDouble),
-        length(length),
-        double_values(zone->AllocateArray<Float64>(length)) {}
-
-  enum { kUninitialized, kCoW, kTagged, kDouble } type;
-
-  union {
-    char uninitialized_marker;
-
-    compiler::ObjectRef cow_value;
-
-    struct {
-      int length;
-      union {
-        FastField* values;
-        Float64* double_values;
-      };
-    };
-  };
-};
-
-// Encoding of a fast allocation site boilerplate object.
-struct FastObject {
-  FastObject(compiler::MapRef map, Zone* zone, FastFixedArray elements)
-      : map(map),
-        inobject_properties(map.GetInObjectProperties()),
-        instance_size(map.instance_size()),
-        fields(zone->AllocateArray<FastField>(inobject_properties)),
-        elements(elements) {
-    DCHECK(!map.is_dictionary_map());
-    DCHECK(!map.IsInobjectSlackTrackingInProgress());
-  }
-  FastObject(compiler::JSFunctionRef constructor, Zone* zone,
-             compiler::JSHeapBroker* broker);
-
-  void ClearFields();
-
-  compiler::MapRef map;
-  int inobject_properties;
-  int instance_size;
-  FastField* fields;
-  FastFixedArray elements;
-  compiler::OptionalObjectRef js_array_length;
-};
-
-// Encoding of a fast allocation site literal value.
-struct FastField {
-  FastField() : type(kUninitialized) {}
-  explicit FastField(FastObject object) : type(kObject), object(object) {}
-  explicit FastField(Float64 mutable_double_value)
-      : type(kMutableDouble), mutable_double_value(mutable_double_value) {}
-  explicit FastField(compiler::ObjectRef constant_value)
-      : type(kConstant), constant_value(constant_value) {}
-
-  enum { kUninitialized, kObject, kMutableDouble, kConstant } type;
-
-  bool IsInitialized();
-
-  union {
-    char uninitialized_marker;
-    FastObject object;
-    Float64 mutable_double_value;
-    compiler::ObjectRef constant_value;
-  };
-};
-
 #define RETURN_IF_DONE(result)   \
   do {                           \
     ReduceResult res = (result); \
@@ -257,6 +179,13 @@ enum class UseReprHintRecording { kRecord, kDoNotRecord };
 
 NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
                            LocalIsolate* isolate, ValueNode* node);
+
+inline void AddDeoptUse(ValueNode* node) {
+  if (InlinedAllocation* alloc = node->TryCast<InlinedAllocation>()) {
+    alloc->add_deopt_use();
+  }
+  node->add_use();
+}
 
 class MaglevGraphBuilder {
  public:
@@ -990,6 +919,7 @@ class MaglevGraphBuilder {
     AttachEagerDeoptInfo(node);
     AttachLazyDeoptInfo(node);
     AttachExceptionHandlerInfo(node);
+    AddInitializeUsesIfNeeded(node);
     MarkPossibleSideEffect(node);
     AddInitializedNodeToGraph(node);
     return node;
@@ -1075,7 +1005,8 @@ class MaglevGraphBuilder {
   void BuildStoreScriptContextSlot(ValueNode* context, size_t depth,
                                    int slot_index, ValueNode* value);
 
-  void BuildStoreReceiverMap(ValueNode* receiver, compiler::MapRef map);
+  void BuildStoreReceiverMap(ValueNode* receiver, compiler::MapRef map,
+                             bool is_initialization = false);
 
   template <Builtin kBuiltin>
   CallBuiltin* BuildCallBuiltin(std::initializer_list<ValueNode*> inputs) {
@@ -1569,6 +1500,17 @@ class MaglevGraphBuilder {
   InterpretedDeoptFrame GetDeoptFrameForEntryStackCheck();
 
   template <typename NodeT>
+  void AddInitializeUsesIfNeeded(NodeT* node) {
+    if constexpr (NodeT::kProperties.is_initialization()) {
+      // First input should be an InlinedAllocation.
+      DCHECK(node->input(0).node()->template Is<InlinedAllocation>());
+      InlinedAllocation* alloc =
+          node->input(0).node()->template Cast<InlinedAllocation>();
+      alloc->add_initialize_use_count();
+    }
+  }
+
+  template <typename NodeT>
   void MarkPossibleSideEffect(NodeT* node) {
     // Don't do anything for nodes without side effects.
     if constexpr (!NodeT::kProperties.can_write()) return;
@@ -1951,6 +1893,8 @@ class MaglevGraphBuilder {
                                            int offset);
   void BuildStoreFixedArrayElement(ValueNode* elements, ValueNode* index,
                                    ValueNode* value);
+  void BuildInitializeTaggedField(ValueNode* object, ValueNode* value,
+                                  int offset);
 
   ValueNode* GetInt32ElementIndex(interpreter::Register reg) {
     ValueNode* index_object = current_interpreter_frame_.get(reg);
@@ -2088,9 +2032,9 @@ class MaglevGraphBuilder {
       ValueNode* object, ValueNode* callable,
       compiler::FeedbackSource feedback_source);
 
-  ValueNode* ExtendOrReallocateCurrentRawAllocation(
-      int size, AllocationType allocation_type);
-  void ClearCurrentRawAllocation();
+  ValueNode* ExtendOrReallocateCurrentAllocationBlock(
+      int size, AllocationType allocation_type, FastValue value);
+  void ClearCurrentAllocationBlock();
 
   ReduceResult TryBuildFastCreateObjectOrArrayLiteral(
       const compiler::LiteralFeedback& feedback);
@@ -2347,7 +2291,7 @@ class MaglevGraphBuilder {
   // TODO(leszeks): Allow having a stack of these.
   ForInState current_for_in_state = ForInState();
 
-  AllocateRaw* current_raw_allocation_ = nullptr;
+  AllocationBlock* current_allocation_block_ = nullptr;
 
   float call_frequency_;
 
