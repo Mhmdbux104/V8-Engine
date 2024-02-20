@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2e15e4a_ba615ca6",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "To my understanding, it is not directly required by Irregexp, but the execution may result in falling back to the experimental engine (`src/regexp/regexp.cc:809`), so the value needs to be present for that case.",
+      "parentUuid": "f1bd2fa0_01be64a5",
+      "range": {
+        "startLine": 957,
+        "startChar": 33,
+        "endLine": 957,
+        "endChar": 49
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5986ecc5_0fff49aa",
         "filename": "src/objects/js-regexp.h",
         "patchSetId": 2
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec553e9_71ee6cf8",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "055e2d6e_40cfb515",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b6f0865_1a269439",
@@ -83,6 +131,30 @@
       "writtenOn": "2024-02-14T10:13:25Z",
       "side": 1,
       "message": "Shouldn\u0027t this be `FILTER_CHILD`?",
+      "range": {
+        "startLine": 209,
+        "startChar": 20,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3061a3d4_92acdaf0",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b6f0865_1a269439",
       "range": {
         "startLine": 209,
         "startChar": 20,
@@ -116,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4c7e2b_ce55d389",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5352e7f1_b11ed160",
+      "range": {
+        "startLine": 376,
+        "startChar": 19,
+        "endLine": 376,
+        "endChar": 20
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f668312_ce759289",
@@ -129,6 +225,30 @@
       "writtenOn": "2024-02-14T10:13:25Z",
       "side": 1,
       "message": "Whay are all these named `max_clock`? They seem to be unused.",
+      "range": {
+        "startLine": 409,
+        "startChar": 56,
+        "endLine": 409,
+        "endChar": 65
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1adeb1_ffcae7fc",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "It is a relicta from a previous implementation.",
+      "parentUuid": "4f668312_ce759289",
       "range": {
         "startLine": 409,
         "startChar": 56,
@@ -162,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d4990b_b9c177d5",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "705096d8_5deb9892",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 14
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15e6582e_0df4e579",
@@ -175,6 +319,30 @@
       "writtenOn": "2024-02-14T10:13:25Z",
       "side": 1,
       "message": "```suggestion\n     * is found, the interpreter filters out capture groups that were defined in\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 53,
+        "endLine": 100,
+        "endChar": 58
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd6d9b3_9510b8a0",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e6582e_0df4e579",
       "range": {
         "startLine": 100,
         "startChar": 53,
@@ -208,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8c5743_1f470ff9",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6720998a_6cc5de7c",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 21
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44fe102a_72533e0a",
@@ -221,6 +413,30 @@
       "writtenOn": "2024-02-14T10:13:25Z",
       "side": 1,
       "message": "You could get rid of this variable by pushing the first instruction before the loop and then checking for `pc_stack_.empty()` instead.",
+      "range": {
+        "startLine": 152,
+        "startChar": 12,
+        "endLine": 152,
+        "endChar": 22
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a613b7_cdfb2f68",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44fe102a_72533e0a",
       "range": {
         "startLine": 152,
         "startChar": 12,
@@ -254,6 +470,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588c5d18_275d6672",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "661a7079_8bd81f97",
+      "range": {
+        "startLine": 166,
+        "startChar": 30,
+        "endLine": 166,
+        "endChar": 42
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35efa8f5_552f376d",
@@ -267,6 +507,30 @@
       "writtenOn": "2024-02-14T10:13:25Z",
       "side": 1,
       "message": "Why not `ZoneStack` for these?",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 39
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0247dc18_fa74b9b7",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35efa8f5_552f376d",
       "range": {
         "startLine": 212,
         "startChar": 2,
@@ -300,6 +564,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "681e8b22_ae64944d",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "247baa9e_3f3d83e2",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 0
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54388138_97a4b0ba",
@@ -313,6 +601,30 @@
       "writtenOn": "2024-02-14T10:13:25Z",
       "side": 1,
       "message": "Why reference?",
+      "range": {
+        "startLine": 224,
+        "startChar": 39,
+        "endLine": 224,
+        "endChar": 40
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5d3907_87ddf1e2",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "I did not know that `base::Vector` does not own its content.",
+      "parentUuid": "54388138_97a4b0ba",
       "range": {
         "startLine": 224,
         "startChar": 39,
@@ -348,6 +660,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5c35f24_8142f2ab",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "I did simplify this part, but I do not understand your proposition. We need to find the first `FILTER_*` instruction, as well as the first instruction after the `FILTER_*` section or `ACCEPT`.",
+      "parentUuid": "6d0671e0_a6895b74",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 331,
+        "endChar": 0
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2896406e_56400bab",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 2
@@ -359,6 +695,30 @@
       "writtenOn": "2024-02-14T10:13:25Z",
       "side": 1,
       "message": "It\u0027s not a good idea to re-use a `RecyclingZoneAllocator` for structures with different allocation sizes.",
+      "range": {
+        "startLine": 786,
+        "startChar": 37,
+        "endLine": 786,
+        "endChar": 45
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cffde6f7_d9d7c54c",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2896406e_56400bab",
       "range": {
         "startLine": 786,
         "startChar": 37,
@@ -394,6 +754,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c27b9a0e_992eda16",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "The clock may overflow, but as I updated to use `uint64_t`, this outcome is very unlikely - since the clock is only incremented by 1 at each instruction, the it can only overflow in cases where Experimental itself would take years to find a match. For correctness, I still added a return value to `RunActiveThread` and `RunActiveThreads` to handle that case. \n\nDo you think it is enough ? Or perhaps it should fall back to the default engine in that case ?",
+      "parentUuid": "e9ce1a48_8cce3452",
+      "range": {
+        "startLine": 908,
+        "startChar": 2,
+        "endLine": 908,
+        "endChar": 5
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b6ea47a_38dc48e4",
         "filename": "src/regexp/regexp.h",
         "patchSetId": 2
@@ -405,6 +789,30 @@
       "writtenOn": "2024-02-14T10:13:25Z",
       "side": 1,
       "message": "Is this correct?\nIt looks like the parser counts all quantifiers (including `?`).",
+      "range": {
+        "startLine": 64,
+        "startChar": 31,
+        "endLine": 64,
+        "endChar": 46
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5420f84_26b1361a",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-20T20:59:57Z",
+      "side": 1,
+      "message": "I does indeed.",
+      "parentUuid": "1b6ea47a_38dc48e4",
       "range": {
         "startLine": 64,
         "startChar": 31,
