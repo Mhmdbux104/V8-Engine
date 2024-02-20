@@ -5333,6 +5333,17 @@ void Isolate::UpdateNumberStringNotRegexpLikeProtectorOnSetPrototype(
   }
 }
 
+void Isolate::UpdateStringWrapperValueOfProtectorOnSetPrototype(
+    Handle<JSObject> object) {
+  if (!Protectors::IsStringWrapperValueOfIntact(this)) {
+    return;
+  }
+
+  if (IsStringWrapper(*object)) {
+    Protectors::InvalidateStringWrapperValueOf(this);
+  }
+}
+
 static base::RandomNumberGenerator* ensure_rng_exists(
     base::RandomNumberGenerator** rng, int seed) {
   if (*rng == nullptr) {

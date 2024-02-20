@@ -338,8 +338,16 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
         (IsJSPrimitiveWrapper(*receiver) || IsJSObjectPrototype(*receiver))) {
       Protectors::InvalidateNumberStringNotRegexpLike(isolate);
     }
+  } else if (*name == roots.valueOf_string()) {
+    if (!Protectors::IsStringWrapperValueOfIntact(isolate)) return;
+    if (isolate->IsInAnyContext(
+                   *receiver, Context::INITIAL_STRING_PROTOTYPE_INDEX) || IsStringWrapper(*receiver)) {
+      Protectors::InvalidateStringWrapperValueOf(isolate);
+    }
   }
 }
+
+// FIXME: toPrimitive too
 
 void LookupIterator::PrepareForDataProperty(Handle<Object> value) {
   DCHECK(state_ == DATA || state_ == ACCESSOR);
