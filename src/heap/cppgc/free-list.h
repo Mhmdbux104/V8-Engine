@@ -70,6 +70,7 @@ class V8_EXPORT_PRIVATE FreeList {
   std::array<Entry*, kPageSizeLog2> free_list_heads_;
   std::array<Entry*, kPageSizeLog2> free_list_tails_;
   size_t biggest_free_list_index_ = 0;
+  v8::base::Mutex mutex_;
 };
 
 // static
