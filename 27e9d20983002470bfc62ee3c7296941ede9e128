@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a75d1c_b7167a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-20T13:02:04Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "27e9d20983002470bfc62ee3c7296941ede9e128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38fc2118_a5948847",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-20T13:02:04Z",
+      "side": 1,
+      "message": "This will reschedule only if we didn\u0027t fail the allocation (which should trigger a GC).",
+      "range": {
+        "startLine": 548,
+        "startChar": 40,
+        "endLine": 548,
+        "endChar": 61
+      },
+      "revId": "27e9d20983002470bfc62ee3c7296941ede9e128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
