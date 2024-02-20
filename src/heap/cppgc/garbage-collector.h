@@ -23,8 +23,8 @@ class GarbageCollector {
   // GC invocation.
   virtual size_t epoch() const = 0;
 
-  // Returns a non-null state if the stack state if overriden.
-  virtual const EmbedderStackState* override_stack_state() const = 0;
+  // Returns if the stack state if overriden.
+  virtual std::optional<EmbedderStackState> overriden_stack_state() const = 0;
 };
 
 }  // namespace internal

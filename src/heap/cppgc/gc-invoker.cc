@@ -24,8 +24,8 @@ class GCInvoker::GCInvokerImpl final : public GarbageCollector {
   void CollectGarbage(GCConfig) final;
   void StartIncrementalGarbageCollection(GCConfig) final;
   size_t epoch() const final { return collector_->epoch(); }
-  const EmbedderStackState* override_stack_state() const final {
-    return collector_->override_stack_state();
+  std::optional<EmbedderStackState> overriden_stack_state() const final {
+    return collector_->overriden_stack_state();
   }
 
  private:
@@ -50,7 +50,7 @@ class GCInvoker::GCInvokerImpl final : public GarbageCollector {
 
    private:
     void Run() final {
-      CHECK_NULL(collector_->override_stack_state());
+      CHECK(!collector_->overriden_stack_state());
 
       if (handle_.IsCanceled() || (collector_->epoch() != saved_epoch_)) return;
 
@@ -140,8 +140,8 @@ void GCInvoker::StartIncrementalGarbageCollection(GCConfig config) {
 
 size_t GCInvoker::epoch() const { return impl_->epoch(); }
 
-const EmbedderStackState* GCInvoker::override_stack_state() const {
-  return impl_->override_stack_state();
+std::optional<EmbedderStackState> GCInvoker::overriden_stack_state() const {
+  return impl_->overriden_stack_state();
 }
 
 }  // namespace internal
