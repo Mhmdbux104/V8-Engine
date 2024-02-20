@@ -16,6 +16,133 @@
       "message": "I have implemented the suggested changes for arm64 and x64, only for TurboFan at the moment. If it is ok for you, I would complete the work for Turboshaft in a separate PR.",
       "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130f48b9_58fd360a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-20T08:05:31Z",
+      "side": 1,
+      "message": "A few initial comments. Some tests are failing locally; I\u0027ve triggered the CQ so that you see which ones and I\u0027ll finish reviewing once they are fixed ;)",
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a6ecc15_1b7b3ec3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-20T08:05:31Z",
+      "side": 1,
+      "message": "I\u0027m sorry but it would be best to implement it for both Turbofan and Turboshaft in the same CL.\n\nThe entirety of the instruction selectors have already been ported to Turboshaft, and if we introduce new features in Turbofan, there is a risk that we forget them when switching to Turboshaft.\n\nI\u0027d be happy to assist with the port to Turboshaft if you have difficulties, just let me know ;)",
+      "parentUuid": "da0fe0a6_b62db900",
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5ce18b_49ecc657",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-20T08:05:31Z",
+      "side": 1,
+      "message": "Why do you need this?",
+      "range": {
+        "startLine": 1652,
+        "startChar": 4,
+        "endLine": 1659,
+        "endChar": 5
+      },
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d375db_e811a6de",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-20T08:05:31Z",
+      "side": 1,
+      "message": "same question: what does this do?",
+      "range": {
+        "startLine": 2006,
+        "startChar": 4,
+        "endLine": 2013,
+        "endChar": 5
+      },
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45e9d5c_1ad20534",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4090,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-20T08:05:31Z",
+      "side": 1,
+      "message": "A little bit more verbose, but I propose to rename these to `can_cover_for_branch_continuation` and `can_cover_for_select_continuation`.\n(or feel free to suggest other names, but `is_branch_continuation` sounds like it is equivalent to `cont-\u003eIsBranch()`, except that it isn\u0027t)",
+      "range": {
+        "startLine": 4087,
+        "startChar": 0,
+        "endLine": 4090,
+        "endChar": 65
+      },
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77c7e82_3b42ec6b",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4094,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-20T08:05:31Z",
+      "side": 1,
+      "message": "I don\u0027t see why, could you explain?",
+      "range": {
+        "startLine": 4093,
+        "startChar": 4,
+        "endLine": 4094,
+        "endChar": 12
+      },
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
