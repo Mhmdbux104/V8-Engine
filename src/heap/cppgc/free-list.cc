@@ -91,10 +91,13 @@ std::pair<Address, Address> FreeList::AddReturningUnusedBounds(Block block) {
 
   Entry& entry = Entry::CreateAt(block.address, size);
   const size_t index = BucketIndexForSize(static_cast<uint32_t>(size));
-  entry.Link(&free_list_heads_[index]);
-  biggest_free_list_index_ = std::max(biggest_free_list_index_, index);
-  if (!entry.Next()) {
-    free_list_tails_[index] = &entry;
+  {
+    v8::base::LockGuard<v8::base::Mutex> lock(&mutex_);
+    entry.Link(&free_list_heads_[index]);
+    biggest_free_list_index_ = std::max(biggest_free_list_index_, index);
+    if (!entry.Next()) {
+      free_list_tails_[index] = &entry;
+    }
   }
   DCHECK_EQ(entry.ObjectEnd(), reinterpret_cast<Address>(&entry) + size);
   return {reinterpret_cast<Address>(&entry + 1),
@@ -103,6 +106,7 @@ std::pair<Address, Address> FreeList::AddReturningUnusedBounds(Block block) {
 
 void FreeList::Append(FreeList&& other) {
   DCHECK_NE(this, &other);
+  v8::base::LockGuard<v8::base::Mutex> lock(&mutex_);
 #if DEBUG
   const size_t expected_size = Size() + other.Size();
 #endif
@@ -137,6 +141,7 @@ FreeList::Block FreeList::Allocate(size_t allocation_size) {
   // service this block and let following allocations be serviced quickly
   // by bump allocation.
   // bucket_size represents minimal size of entries in a bucket.
+  v8::base::LockGuard<v8::base::Mutex> lock(&mutex_);
   size_t bucket_size = static_cast<size_t>(1) << biggest_free_list_index_;
   size_t index = biggest_free_list_index_;
   for (; index > 0; --index, bucket_size >>= 1) {

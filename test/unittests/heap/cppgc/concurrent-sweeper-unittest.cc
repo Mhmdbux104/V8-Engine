@@ -169,9 +169,9 @@ TEST_F(ConcurrentSweeperTest, BackgroundSweepOfNormalPage) {
   }
 
   // Check that free list entries are created right away for non-finalizable
-  // objects, but not immediately returned to the space's freelist.
+  // objects, and are immediately returned to the space's freelist.
   CheckFreeListEntries({unmarked_object});
-  EXPECT_FALSE(FreeListContains(space, {unmarked_object}));
+  EXPECT_TRUE(FreeListContains(space, {unmarked_object}));
 
   FinishSweeping();
 

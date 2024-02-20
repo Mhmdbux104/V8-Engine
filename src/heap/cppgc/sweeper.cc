@@ -436,7 +436,7 @@ class SweepFinalizer final {
 
   void FinalizeSpace(SpaceState* space_state) {
     while (auto page_state = space_state->swept_unfinalized_pages.Pop()) {
-      FinalizePage(&*page_state);
+      FinalizePage(*page_state);
     }
   }
 
@@ -445,7 +445,7 @@ class SweepFinalizer final {
     DCHECK(platform_);
     DeadlineChecker deadline_check(deadline);
     while (auto page_state = space_state->swept_unfinalized_pages.Pop()) {
-      FinalizePage(&*page_state);
+      FinalizePage(*page_state);
 
       if (deadline_check.Check()) return false;
     }
@@ -453,10 +453,9 @@ class SweepFinalizer final {
     return true;
   }
 
-  void FinalizePage(SpaceState::SweptPageState* page_state) {
-    DCHECK(page_state);
-    DCHECK(page_state->page);
-    BasePage* page = page_state->page;
+  void FinalizePage(SpaceState::SweptPageState& page_state) {
+    DCHECK(page_state.page);
+    BasePage* page = page_state.page;
 
     // Call finalizers.
     const auto finalize_header = [](HeapObjectHeader* header) {
@@ -468,20 +467,20 @@ class SweepFinalizer final {
     const uint64_t cage_base = CagedHeapBase::GetBase();
     HeapObjectHeader* next_unfinalized = nullptr;
 
-    for (auto* unfinalized_header = page_state->unfinalized_objects_head;
+    for (auto* unfinalized_header = page_state.unfinalized_objects_head;
          unfinalized_header; unfinalized_header = next_unfinalized) {
       next_unfinalized = unfinalized_header->GetNextUnfinalized(cage_base);
       finalize_header(unfinalized_header);
     }
 #else   // !defined(CPPGC_CAGED_HEAP)
     for (HeapObjectHeader* unfinalized_header :
-         page_state->unfinalized_objects) {
+         page_state.unfinalized_objects) {
       finalize_header(unfinalized_header);
     }
 #endif  // !defined(CPPGC_CAGED_HEAP)
 
     // Unmap page if empty.
-    if (page_state->is_empty) {
+    if (page_state.is_empty) {
       if (empty_page_handling_ == EmptyPageHandling::kDestroy ||
           page->is_large()) {
         BasePage::Destroy(page, free_memory_handling_);
@@ -492,33 +491,33 @@ class SweepFinalizer final {
       // page and return it right away.
       auto* normal_page = NormalPage::From(page);
 
-      page_state->cached_free_list.Clear();
-      page_state->cached_free_list.Add(
+      page_state.cached_free_list.Clear();
+      page_state.cached_free_list.Add(
           {normal_page->PayloadStart(), normal_page->PayloadSize()});
 
-      page_state->unfinalized_free_list.clear();
-      page_state->largest_new_free_list_entry = normal_page->PayloadSize();
+      page_state.unfinalized_free_list.clear();
+      page_state.largest_new_free_list_entry = normal_page->PayloadSize();
     }
 
     DCHECK(!page->is_large());
 
     // Merge freelists without finalizers.
     FreeList& space_freelist = NormalPageSpace::From(page->space()).free_list();
-    space_freelist.Append(std::move(page_state->cached_free_list));
+    space_freelist.Append(std::move(page_state.cached_free_list));
 
     // Merge freelist with finalizers.
-    if (!page_state->unfinalized_free_list.empty()) {
+    if (!page_state.unfinalized_free_list.empty()) {
       std::unique_ptr<FreeHandlerBase> handler =
           (free_memory_handling_ == FreeMemoryHandling::kDiscardWherePossible)
               ? std::unique_ptr<FreeHandlerBase>(new DiscardingFreeHandler(
                     *platform_->GetPageAllocator(), space_freelist, *page))
               : std::unique_ptr<FreeHandlerBase>(new RegularFreeHandler(
                     *platform_->GetPageAllocator(), space_freelist, *page));
-      handler->FreeFreeList(page_state->unfinalized_free_list);
+      handler->FreeFreeList(page_state.unfinalized_free_list);
     }
 
     largest_new_free_list_entry_ = std::max(
-        page_state->largest_new_free_list_entry, largest_new_free_list_entry_);
+        page_state.largest_new_free_list_entry, largest_new_free_list_entry_);
 
     // After the page was fully finalized and freelists have been merged, verify
     // that the bitmap is consistent.
@@ -659,6 +658,8 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
       : heap_(heap),
         states_(states),
         platform_(platform),
+        sweep_finalizer_(platform_, free_memory_handling,
+                         SweepFinalizer::EmptyPageHandling::kDestroy),
         free_memory_handling_(free_memory_handling),
         sticky_bits_(heap.generational_gc_supported() ? StickyBits::kEnabled
                                                       : StickyBits::kDisabled) {
@@ -693,10 +694,19 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
                   &page, *platform_->GetPageAllocator(), sticky_bits_)
             : SweepNormalPage<DeferredFinalizationBuilder<RegularFreeHandler>>(
                   &page, *platform_->GetPageAllocator(), sticky_bits_);
-    const size_t space_index = page.space().index();
-    DCHECK_GT(states_->size(), space_index);
-    SpaceState& space_state = (*states_)[space_index];
-    space_state.swept_unfinalized_pages.Push(std::move(sweep_result));
+#if defined(CPPGC_CAGED_HEAP)
+    if (sweep_result.unfinalized_objects_head) {
+#else   // !defined(CPPGC_CAGED_HEAP)
+    if (!sweep_result.unfinalized_objects.empty()) {
+#endif  // !defined(CPPGC_CAGED_HEAP)
+      const size_t space_index = page.space().index();
+      DCHECK_GT(states_->size(), space_index);
+      SpaceState& space_state = (*states_)[space_index];
+      space_state.swept_unfinalized_pages.Push(std::move(sweep_result));
+    } else {
+      DCHECK(sweep_result.unfinalized_free_list.empty());
+      sweep_finalizer_.FinalizePage(sweep_result);
+    }
     return true;
   }
 
@@ -729,6 +739,7 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
   HeapBase& heap_;
   SpaceStates* states_;
   Platform* platform_;
+  SweepFinalizer sweep_finalizer_;
   std::atomic_bool is_completed_{false};
   const FreeMemoryHandling free_memory_handling_;
   const StickyBits sticky_bits_;
@@ -864,7 +875,7 @@ class Sweeper::SweeperImpl final {
       SweepFinalizer finalizer(platform_, config_.free_memory_handling,
                                SweepFinalizer::EmptyPageHandling::kReturn);
       while (auto page = space_state.swept_unfinalized_pages.Pop()) {
-        finalizer.FinalizePage(&*page);
+        finalizer.FinalizePage(*page);
         if (size <= finalizer.largest_new_free_list_entry()) {
           return true;
         }
