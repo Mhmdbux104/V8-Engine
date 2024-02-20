@@ -16,6 +16,24 @@
       "message": "Can you point me to implicit scope you mentioned and is preventing us from just using a regular `EmbedderStackStateScope` here?",
       "revId": "5d34c4664fcdcf06bdf44787f4bbe959468d4bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3cec161_6cba3d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-20T08:41:39Z",
+      "side": 1,
+      "message": "Here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/incremental-marking-job.cc;drc\u003d475c8cdf9a951bb06da3084794a0f659f8ef36c2;l\u003d109\nThis is installed when the job runs, which is when we pump the queue.\nIf they\u0027re both `EmbedderStackStateScope`s and this one comes last, it won\u0027t work.",
+      "parentUuid": "cb14e5a2_213bbae7",
+      "revId": "5d34c4664fcdcf06bdf44787f4bbe959468d4bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
