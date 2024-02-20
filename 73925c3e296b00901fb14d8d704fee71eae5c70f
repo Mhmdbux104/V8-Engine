@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "73925c3e296b00901fb14d8d704fee71eae5c70f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc85a43f_e9fe3af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-20T14:58:55Z",
+      "side": 1,
+      "message": "ptal, re-assigning since I guess nico is ooo.",
+      "revId": "73925c3e296b00901fb14d8d704fee71eae5c70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
