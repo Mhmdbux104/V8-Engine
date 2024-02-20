@@ -612,10 +612,17 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
     int table_count = trusted_data->indirect_function_tables()->length();
     // We have to find the table which contains the correct entry.
     for (int table_index = 0; table_index < table_count; ++table_index) {
+<<<<<<< HEAD   (d5c515 Version 12.2.281.19)
       Tagged<WasmIndirectFunctionTable> table =
           trusted_data->indirect_function_table(table_index);
       if (table->refs()->get(entry_index) == *ref) {
         canonical_sig_index = table->sig_ids()->get(entry_index);
+=======
+      Tagged<WasmDispatchTable> table =
+          trusted_data->dispatch_table(table_index);
+      if (entry_index < table->length() && table->ref(entry_index) == *ref) {
+        canonical_sig_index = table->sig(entry_index);
+>>>>>>> CHANGE (7330f4 [wasm] Add bounds check in tier-up of wasm-to-js wrapper)
         break;
       }
     }
@@ -683,12 +690,19 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
     int table_count = trusted_data->indirect_function_tables()->length();
     // We have to find the table which contains the correct entry.
     for (int table_index = 0; table_index < table_count; ++table_index) {
+<<<<<<< HEAD   (d5c515 Version 12.2.281.19)
       Tagged<WasmIndirectFunctionTable> table =
           trusted_data->indirect_function_table(table_index);
       if (table->refs()->get(entry_index) == *ref) {
         table->targets()
             ->set<ExternalPointerTag::kWasmIndirectFunctionTargetTag>(
                 entry_index, isolate, wasm_code->instruction_start());
+=======
+      Tagged<WasmDispatchTable> table =
+          trusted_data->dispatch_table(table_index);
+      if (entry_index < table->length() && table->ref(entry_index) == *ref) {
+        table->SetTarget(entry_index, wasm_code->instruction_start());
+>>>>>>> CHANGE (7330f4 [wasm] Add bounds check in tier-up of wasm-to-js wrapper)
         // {ref} is used in at most one table.
         break;
       }
