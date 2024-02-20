@@ -359,6 +359,12 @@ class IntBinopWrapper {
         return machine->Word32Or();
       case IrOpcode::kWord32Xor:
         return machine->Word32Xor();
+      case IrOpcode::kWord32Shl:
+        return machine->Word32Shl();
+      case IrOpcode::kWord32Shr:
+        return machine->Word32Shr();
+      case IrOpcode::kWord32Ror:
+        return machine->Word32Ror();
       case IrOpcode::kInt64Add:
         return machine->Int64Add();
       case IrOpcode::kInt64Sub:
@@ -371,6 +377,12 @@ class IntBinopWrapper {
         return machine->Word64Or();
       case IrOpcode::kWord64Xor:
         return machine->Word64Xor();
+      case IrOpcode::kWord64Shl:
+        return machine->Word64Shl();
+      case IrOpcode::kWord64Shr:
+        return machine->Word64Shr();
+      case IrOpcode::kWord64Ror:
+        return machine->Word64Ror();
       default:
         UNREACHABLE();
     }
@@ -396,6 +408,17 @@ class IntBinopWrapper {
       case IrOpcode::kWord32Xor:
       case IrOpcode::kWord64Xor:
         return a ^ b;
+      case IrOpcode::kWord32Shl:
+      case IrOpcode::kWord64Shl:
+        return a << b;
+      case IrOpcode::kWord32Shr:
+      case IrOpcode::kWord64Shr:
+        return a >> b;
+      case IrOpcode::kWord32Ror:
+        return ((uint32_t)a >> b) | ((uint32_t)a << (32 - b));
+      case IrOpcode::kWord64Ror:
+        return (T)(((uint64_t)a >> (uint64_t)b) |
+                   ((uint64_t)a << (64 - (uint64_t)b)));
       default:
         UNREACHABLE();
     }
