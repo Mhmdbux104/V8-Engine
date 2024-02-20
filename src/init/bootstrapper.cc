@@ -1203,6 +1203,7 @@ void Genesis::CreateJSProxyMaps() {
       JS_PROXY_TYPE, JSProxy::kSize, TERMINAL_FAST_ELEMENTS_KIND);
   proxy_map->set_is_dictionary_map(true);
   proxy_map->set_may_have_interesting_properties(true);
+  // JSObject::InvalidateInterestingChains(*map, isolate);
   native_context()->set_proxy_map(*proxy_map);
   proxy_map->SetConstructor(native_context()->object_function());
 

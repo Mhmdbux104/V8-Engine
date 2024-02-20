@@ -664,11 +664,29 @@ void LookupIterator::ApplyTransitionToDataProperty(
 
   if (configuration_ == DEFAULT && !transition->is_dictionary_map() &&
       !transition->IsPrototypeValidityCellValid()) {
+    bool child_may_have_interesting =
+        !transition->IsInterestingBitValidityCellValid();
     // Only LookupIterator instances with DEFAULT (full prototype chain)
     // configuration can produce valid transition handler maps.
     Handle<Object> validity_cell =
         Map::GetOrCreatePrototypeChainValidityCell(transition, isolate());
     transition->set_prototype_validity_cell(*validity_cell, kRelaxedStore);
+
+    if (child_may_have_interesting &&
+        transition->IsInterestingBitValidityCellValid()) {
+      // In that case the proto chain like: A -> B.
+      // A has an interesting property, but B not, and we will share a same cell
+      // for A and B. We have to set the cell with a invalid interesting bit
+      // validity cell. It bring a wrong semantic for cell in immediate proto B,
+      // but it will be reset in JSObject::TryResetInterestingCell.
+      if (IsCell(*validity_cell)) {
+        Tagged<Cell> cell = Cell::cast(*validity_cell);
+        Tagged<Smi> new_invalid_value =
+            Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false) |
+                         Map::InterestingPropertyMayInvalidBit::encode(true));
+        cell->set_value(new_invalid_value);
+      }
+    }
   }
 
   if (!IsJSProxy(*receiver, isolate_)) {
