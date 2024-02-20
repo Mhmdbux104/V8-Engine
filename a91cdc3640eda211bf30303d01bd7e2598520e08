@@ -46,6 +46,30 @@
       },
       "revId": "a91cdc3640eda211bf30303d01bd7e2598520e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fccdf21_aa532ed4",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 5285,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-20T17:05:54Z",
+      "side": 1,
+      "message": "keep the implementation in the cc file -\u003e can that be done with a struct? Or should I turn Flags into a class? I assume there is no performance or significant memory cost in doing so, right?",
+      "parentUuid": "9a88387a_60bc5d30",
+      "range": {
+        "startLine": 5285,
+        "startChar": 4,
+        "endLine": 5285,
+        "endChar": 29
+      },
+      "revId": "a91cdc3640eda211bf30303d01bd7e2598520e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
