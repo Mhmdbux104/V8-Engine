@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38db73a5_bb460c3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-20T14:56:24Z",
+      "side": 1,
+      "message": "ptal, yet another obvious issue with hoisting...\n\nI must admit my \"solution\" is a bit uninspiring, but I didn\u0027t manage to come up with something more clever. suggestions welcome, otoh I guess it doesn\u0027t really matter.",
+      "revId": "77816de91f73d566254b1b128e8bbe504ff9d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
