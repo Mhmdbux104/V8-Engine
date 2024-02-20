@@ -228,6 +228,30 @@
       },
       "revId": "0362209fbd447cde0483bafe2c17c21fadb48e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "654084ec_bc2a15db",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4748,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-02-20T14:04:12Z",
+      "side": 1,
+      "message": "I\u0027ve added an the object map as optional, so for polymorphic element access we should have the same behaviour as before.",
+      "parentUuid": "00abfe40_949e3398",
+      "range": {
+        "startLine": 4746,
+        "startChar": 0,
+        "endLine": 4748,
+        "endChar": 68
+      },
+      "revId": "0362209fbd447cde0483bafe2c17c21fadb48e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
