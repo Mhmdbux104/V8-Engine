@@ -38,6 +38,9 @@ bool IsJSCompatibleSignature(const FunctionSig* sig) {
         case HeapType::kStringViewWtf8:
         case HeapType::kStringViewWtf16:
         case HeapType::kStringViewIter:
+        case HeapType::kStringViewWtf8Shared:
+        case HeapType::kStringViewWtf16Shared:
+        case HeapType::kStringViewIterShared:
           return false;
         default:
           break;

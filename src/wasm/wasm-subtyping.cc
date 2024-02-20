@@ -121,9 +121,33 @@ HeapType::Representation NullSentinelImpl(HeapType type,
     case HeapType::kFunc:
     case HeapType::kNoFunc:
       return HeapType::kNoFunc;
-    default:
-      return module->has_signature(type.ref_index()) ? HeapType::kNoFunc
-                                                     : HeapType::kNone;
+    case HeapType::kI31Shared:
+    case HeapType::kNoneShared:
+    case HeapType::kEqShared:
+    case HeapType::kStructShared:
+    case HeapType::kArrayShared:
+    case HeapType::kAnyShared:
+    case HeapType::kStringShared:
+    case HeapType::kStringViewWtf8Shared:
+    case HeapType::kStringViewWtf16Shared:
+    case HeapType::kStringViewIterShared:
+      return HeapType::kNoneShared;
+    case HeapType::kExternShared:
+    case HeapType::kNoExternShared:
+    case HeapType::kExternStringShared:
+      return HeapType::kNoExternShared;
+    case HeapType::kExnShared:
+    case HeapType::kNoExnShared:
+      return HeapType::kNoExnShared;
+    case HeapType::kFuncShared:
+    case HeapType::kNoFuncShared:
+      return HeapType::kNoFuncShared;
+    default: {
+      bool is_shared = module->types[type.ref_index()].is_shared;
+      return module->has_signature(type.ref_index())
+                 ? (is_shared ? HeapType::kNoFuncShared : HeapType::kNoFunc)
+                 : (is_shared ? HeapType::kNoneShared : HeapType::kNone);
+    }
   }
 }
 
@@ -132,6 +156,11 @@ bool IsNullSentinel(HeapType type) {
     case HeapType::kNone:
     case HeapType::kNoExtern:
     case HeapType::kNoFunc:
+    case HeapType::kNoExn:
+    case HeapType::kNoneShared:
+    case HeapType::kNoExternShared:
+    case HeapType::kNoFuncShared:
+    case HeapType::kNoExnShared:
       return true;
     default:
       return false;
@@ -161,16 +190,56 @@ bool ValidSubtypeDefinition(uint32_t subtype_index, uint32_t supertype_index,
   }
 }
 
+namespace {
+bool IsShared(HeapType type, const WasmModule* module) {
+  switch (type.representation()) {
+    case HeapType::kFunc:
+    case HeapType::kEq:
+    case HeapType::kI31:
+    case HeapType::kStruct:
+    case HeapType::kArray:
+    case HeapType::kAny:
+    case HeapType::kExtern:
+    case HeapType::kExternString:
+    case HeapType::kExn:
+    case HeapType::kString:
+    case HeapType::kStringViewWtf8:
+    case HeapType::kStringViewWtf16:
+    case HeapType::kStringViewIter:
+    case HeapType::kNone:
+    case HeapType::kNoFunc:
+    case HeapType::kNoExtern:
+    case HeapType::kNoExn:
+      return false;
+    case HeapType::kFuncShared:
+    case HeapType::kEqShared:
+    case HeapType::kI31Shared:
+    case HeapType::kStructShared:
+    case HeapType::kArrayShared:
+    case HeapType::kAnyShared:
+    case HeapType::kExternShared:
+    case HeapType::kExternStringShared:
+    case HeapType::kExnShared:
+    case HeapType::kStringShared:
+    case HeapType::kStringViewWtf8Shared:
+    case HeapType::kStringViewWtf16Shared:
+    case HeapType::kStringViewIterShared:
+    case HeapType::kNoneShared:
+    case HeapType::kNoFuncShared:
+    case HeapType::kNoExternShared:
+    case HeapType::kNoExnShared:
+      return true;
+    default:
+      return module->types[type.ref_index()].is_shared;
+  }
+}
+}  // namespace
+
 V8_EXPORT_PRIVATE bool IsShared(ValueType type, const WasmModule* module) {
   switch (type.kind()) {
     case kRef:
     case kRefNull:
-      if (type.has_index()) {
-        return module->types[type.ref_index()].is_shared;
-      } else {
-        // TODO(14616): Extend this once we have shared abstract types.
-        return false;
-      }
+      return IsShared(type.heap_type(), module);
     default:
       return true;
   }
@@ -223,54 +292,102 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsHeapSubtypeOfImpl(
     const WasmModule* super_module) {
   switch (sub_heap.representation()) {
     case HeapType::kFunc:
+    case HeapType::kFuncShared:
+    case HeapType::kAny:
+    case HeapType::kAnyShared:
+    case HeapType::kExtern:
+    case HeapType::kExternShared:
+    case HeapType::kExn:
+    case HeapType::kExnShared:
+    case HeapType::kStringViewWtf8:
+    case HeapType::kStringViewWtf8Shared:
+    case HeapType::kStringViewWtf16:
+    case HeapType::kStringViewWtf16Shared:
+    case HeapType::kStringViewIter:
+    case HeapType::kStringViewIterShared:
       return sub_heap == super_heap;
     case HeapType::kEq:
+    case HeapType::kString:
       return sub_heap == super_heap || super_heap == HeapType::kAny;
-    case HeapType::kAny:
-      return super_heap == HeapType::kAny;
-    case HeapType::kExtern:
-      return super_heap == HeapType::kExtern;
+    case HeapType::kEqShared:
+    case HeapType::kStringShared:
+      return sub_heap == super_heap || super_heap == HeapType::kAnyShared;
     case HeapType::kExternString:
       return super_heap == sub_heap || super_heap == HeapType::kExtern;
-    case HeapType::kExn:
-      return super_heap == HeapType::kExn;
+    case HeapType::kExternStringShared:
+      return super_heap == sub_heap || super_heap == HeapType::kExternShared;
     case HeapType::kI31:
     case HeapType::kStruct:
     case HeapType::kArray:
       return super_heap == sub_heap || super_heap == HeapType::kEq ||
              super_heap == HeapType::kAny;
-    case HeapType::kString:
-      // stringref is a subtype of anyref.
-      return sub_heap == super_heap || super_heap == HeapType::kAny;
-    case HeapType::kStringViewWtf8:
-    case HeapType::kStringViewWtf16:
-    case HeapType::kStringViewIter:
-      return sub_heap == super_heap;
+    case HeapType::kI31Shared:
+    case HeapType::kStructShared:
+    case HeapType::kArrayShared:
+      return super_heap == sub_heap || super_heap == HeapType::kEqShared ||
+             super_heap == HeapType::kAnyShared;
     case HeapType::kBottom:
       UNREACHABLE();
     case HeapType::kNone:
       // none is a subtype of every non-func, non-extern and non-exn reference
       // type under wasm-gc.
       if (super_heap.is_index()) {
-        return !super_module->has_signature(super_heap.ref_index());
+        return !super_module->has_signature(super_heap.ref_index()) &&
+               !super_module->types[super_heap.ref_index()].is_shared;
       }
-      return super_heap != HeapType::kFunc && super_heap != HeapType::kNoFunc &&
-             super_heap != HeapType::kExtern &&
-             super_heap != HeapType::kExternString &&
-             super_heap != HeapType::kNoExtern &&
-             super_heap != HeapType::kExn && super_heap != HeapType::kNoExn;
+      return super_heap == HeapType::kAny || super_heap == HeapType::kEq ||
+             super_heap == HeapType::kI31 || super_heap == HeapType::kArray ||
+             super_heap == HeapType::kStruct ||
+             super_heap == HeapType::kString ||
+             super_heap == HeapType::kStringViewWtf16 ||
+             super_heap == HeapType::kStringViewWtf8 ||
+             super_heap == HeapType::kStringViewIter ||
+             super_heap == HeapType::kNone;
+    case HeapType::kNoneShared:
+      // none is a subtype of every non-func, non-extern and non-exn reference
+      // type under wasm-gc.
+      if (super_heap.is_index()) {
+        return !super_module->has_signature(super_heap.ref_index()) &&
+               super_module->types[super_heap.ref_index()].is_shared;
+      }
+      return super_heap == HeapType::kAnyShared ||
+             super_heap == HeapType::kEqShared ||
+             super_heap == HeapType::kI31Shared ||
+             super_heap == HeapType::kArrayShared ||
+             super_heap == HeapType::kStructShared ||
+             super_heap == HeapType::kStringShared ||
+             super_heap == HeapType::kStringViewWtf16Shared ||
+             super_heap == HeapType::kStringViewWtf8Shared ||
+             super_heap == HeapType::kStringViewIterShared ||
+             super_heap == HeapType::kNoneShared;
     case HeapType::kNoExtern:
       return super_heap == HeapType::kNoExtern ||
              super_heap == HeapType::kExtern ||
              super_heap == HeapType::kExternString;
+    case HeapType::kNoExternShared:
+      return super_heap == HeapType::kNoExternShared ||
+             super_heap == HeapType::kExternShared ||
+             super_heap == HeapType::kExternStringShared;
     case HeapType::kNoExn:
       return super_heap == HeapType::kExn || super_heap == HeapType::kNoExn;
+    case HeapType::kNoExnShared:
+      return super_heap == HeapType::kExnShared ||
+             super_heap == HeapType::kNoExnShared;
     case HeapType::kNoFunc:
       // nofunc is a subtype of every funcref type under wasm-gc.
       if (super_heap.is_index()) {
-        return super_module->has_signature(super_heap.ref_index());
+        return super_module->has_signature(super_heap.ref_index()) &&
+               !super_module->types[super_heap.ref_index()].is_shared;
       }
       return super_heap == HeapType::kNoFunc || super_heap == HeapType::kFunc;
+    case HeapType::kNoFuncShared:
+      // nofunc is a subtype of every funcref type under wasm-gc.
+      if (super_heap.is_index()) {
+        return super_module->has_signature(super_heap.ref_index()) &&
+               super_module->types[super_heap.ref_index()].is_shared;
+      }
+      return super_heap == HeapType::kNoFuncShared ||
+             super_heap == HeapType::kFuncShared;
     default:
       break;
   }
@@ -293,25 +410,46 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsHeapSubtypeOfImpl(
     case HeapType::kArray:
       return sub_module->has_array(sub_index) &&
              !sub_module->types[sub_index].is_shared;
+    case HeapType::kFuncShared:
+      return sub_module->has_signature(sub_index) &&
+             sub_module->types[sub_index].is_shared;
+    case HeapType::kStructShared:
+      return sub_module->has_struct(sub_index) &&
+             sub_module->types[sub_index].is_shared;
+    case HeapType::kEqShared:
+    case HeapType::kAnyShared:
+      return !sub_module->has_signature(sub_index) &&
+             sub_module->types[sub_index].is_shared;
+    case HeapType::kArrayShared:
+      return sub_module->has_array(sub_index) &&
+             sub_module->types[sub_index].is_shared;
     case HeapType::kI31:
-      return false;
     case HeapType::kExtern:
     case HeapType::kExternString:
     case HeapType::kExn:
-      return false;
     case HeapType::kString:
     case HeapType::kStringViewWtf8:
     case HeapType::kStringViewWtf16:
     case HeapType::kStringViewIter:
-      return false;
-    case HeapType::kBottom:
-      UNREACHABLE();
     case HeapType::kNone:
     case HeapType::kNoExtern:
     case HeapType::kNoFunc:
     case HeapType::kNoExn:
-      // Abstract null types are not supertypes for any index type.
+    case HeapType::kI31Shared:
+    case HeapType::kExternShared:
+    case HeapType::kExternStringShared:
+    case HeapType::kExnShared:
+    case HeapType::kStringShared:
+    case HeapType::kStringViewWtf8Shared:
+    case HeapType::kStringViewWtf16Shared:
+    case HeapType::kStringViewIterShared:
+    case HeapType::kNoneShared:
+    case HeapType::kNoExternShared:
+    case HeapType::kNoFuncShared:
+    case HeapType::kNoExnShared:
       return false;
+    case HeapType::kBottom:
+      UNREACHABLE();
     default:
       break;
   }
@@ -350,6 +488,10 @@ HeapType::Representation CommonAncestor(uint32_t type_index1,
                                         const WasmModule* module2) {
   TypeDefinition::Kind kind1 = module1->types[type_index1].kind;
   TypeDefinition::Kind kind2 = module2->types[type_index2].kind;
+  bool both_shared = module1->types[type_index1].is_shared &&
+                     module2->types[type_index2].is_shared;
+  bool both_non_shared = !module1->types[type_index1].is_shared &&
+                         !module2->types[type_index2].is_shared;
   {
     int depth1 = GetSubtypingDepth(module1, type_index1);
     int depth2 = GetSubtypingDepth(module2, type_index2);
@@ -378,7 +520,9 @@ HeapType::Representation CommonAncestor(uint32_t type_index1,
     case TypeDefinition::kFunction:
       switch (kind2) {
         case TypeDefinition::kFunction:
-          return HeapType::kFunc;
+          return both_shared       ? HeapType::kFuncShared
+                 : both_non_shared ? HeapType::kFunc
+                                   : HeapType::kBottom;
         case TypeDefinition::kStruct:
         case TypeDefinition::kArray:
           return HeapType::kBottom;
@@ -388,28 +532,40 @@ HeapType::Representation CommonAncestor(uint32_t type_index1,
         case TypeDefinition::kFunction:
           return HeapType::kBottom;
         case TypeDefinition::kStruct:
-          return HeapType::kStruct;
+          return both_shared       ? HeapType::kStructShared
+                 : both_non_shared ? HeapType::kStruct
+                                   : HeapType::kBottom;
         case TypeDefinition::kArray:
-          return HeapType::kEq;
+          return both_shared       ? HeapType::kEqShared
+                 : both_non_shared ? HeapType::kEq
+                                   : HeapType::kBottom;
       }
     case TypeDefinition::kArray:
       switch (kind2) {
         case TypeDefinition::kFunction:
           return HeapType::kBottom;
         case TypeDefinition::kStruct:
-          return HeapType::kEq;
+          return both_shared       ? HeapType::kEqShared
+                 : both_non_shared ? HeapType::kEq
+                                   : HeapType::kBottom;
         case TypeDefinition::kArray:
-          return HeapType::kArray;
+          return both_shared       ? HeapType::kArrayShared
+                 : both_non_shared ? HeapType::kArray
+                                   : HeapType::kBottom;
       }
   }
 }
 
-// Returns the least common ancestor of a generic HeapType {heap1}, and
+// Returns the least common ancestor of a abstract HeapType {heap1}, and
 // another HeapType {heap2}.
-HeapType::Representation CommonAncestorWithGeneric(HeapType heap1,
-                                                   HeapType heap2,
-                                                   const WasmModule* module2) {
-  DCHECK(heap1.is_generic());
+HeapType::Representation CommonAncestorWithAbstract(HeapType heap1,
+                                                    HeapType heap2,
+                                                    const WasmModule* module2) {
+  DCHECK(heap1.is_abstract());
+  // Passing {module2} with {heap1} below is fine since {heap1} is abstract.
+  if (IsShared(heap1, module2) != IsShared(heap2, module2)) {
+    return HeapType::kBottom;
+  }
   switch (heap1.representation()) {
     case HeapType::kFunc: {
       if (heap2 == HeapType::kFunc || heap2 == HeapType::kNoFunc ||
@@ -649,6 +805,250 @@ HeapType::Representation CommonAncestorWithGeneric(HeapType heap1,
     case HeapType::kStringViewWtf16:
     case HeapType::kStringViewWtf8:
       return heap1 == heap2 ? heap1.representation() : HeapType::kBottom;
+    case HeapType::kFuncShared: {
+      if (heap2 == HeapType::kFuncShared || heap2 == HeapType::kNoFuncShared ||
+          (heap2.is_index() && module2->has_signature(heap2.ref_index()))) {
+        return HeapType::kFuncShared;
+      } else {
+        return HeapType::kBottom;
+      }
+    }
+    case HeapType::kAnyShared: {
+      switch (heap2.representation()) {
+        case HeapType::kI31Shared:
+        case HeapType::kNoneShared:
+        case HeapType::kEqShared:
+        case HeapType::kStructShared:
+        case HeapType::kArrayShared:
+        case HeapType::kAnyShared:
+        case HeapType::kStringShared:
+          return HeapType::kAnyShared;
+        case HeapType::kFuncShared:
+        case HeapType::kExternShared:
+        case HeapType::kExternStringShared:
+        case HeapType::kNoExternShared:
+        case HeapType::kNoFuncShared:
+        case HeapType::kStringViewIterShared:
+        case HeapType::kStringViewWtf8Shared:
+        case HeapType::kStringViewWtf16Shared:
+        case HeapType::kExnShared:
+        case HeapType::kNoExnShared:
+        case HeapType::kBottom:
+          return HeapType::kBottom;
+        default:
+          return module2->has_signature(heap2.ref_index())
+                     ? HeapType::kBottom
+                     : HeapType::kAnyShared;
+      }
+    }
+    case HeapType::kEqShared: {
+      switch (heap2.representation()) {
+        case HeapType::kI31Shared:
+        case HeapType::kNoneShared:
+        case HeapType::kEqShared:
+        case HeapType::kStructShared:
+        case HeapType::kArrayShared:
+          return HeapType::kEqShared;
+        case HeapType::kAnyShared:
+        case HeapType::kStringShared:
+          return HeapType::kAnyShared;
+        case HeapType::kFuncShared:
+        case HeapType::kExternShared:
+        case HeapType::kExternStringShared:
+        case HeapType::kNoExternShared:
+        case HeapType::kNoFuncShared:
+        case HeapType::kStringViewIterShared:
+        case HeapType::kStringViewWtf8Shared:
+        case HeapType::kStringViewWtf16Shared:
+        case HeapType::kExnShared:
+        case HeapType::kNoExnShared:
+        case HeapType::kBottom:
+          return HeapType::kBottom;
+        default:
+          return module2->has_signature(heap2.ref_index())
+                     ? HeapType::kBottom
+                     : HeapType::kEqShared;
+      }
+    }
+    case HeapType::kI31Shared:
+      switch (heap2.representation()) {
+        case HeapType::kI31Shared:
+        case HeapType::kNoneShared:
+          return HeapType::kI31Shared;
+        case HeapType::kEqShared:
+        case HeapType::kStructShared:
+        case HeapType::kArrayShared:
+          return HeapType::kEqShared;
+        case HeapType::kAnyShared:
+        case HeapType::kStringShared:
+          return HeapType::kAnyShared;
+        case HeapType::kFuncShared:
+        case HeapType::kExternShared:
+        case HeapType::kExternStringShared:
+        case HeapType::kNoExternShared:
+        case HeapType::kNoFuncShared:
+        case HeapType::kStringViewIterShared:
+        case HeapType::kStringViewWtf8Shared:
+        case HeapType::kStringViewWtf16Shared:
+        case HeapType::kExnShared:
+        case HeapType::kNoExnShared:
+        case HeapType::kBottom:
+          return HeapType::kBottom;
+        default:
+          return module2->has_signature(heap2.ref_index())
+                     ? HeapType::kBottom
+                     : HeapType::kEqShared;
+      }
+    case HeapType::kStructShared:
+      switch (heap2.representation()) {
+        case HeapType::kStructShared:
+        case HeapType::kNoneShared:
+          return HeapType::kStructShared;
+        case HeapType::kArrayShared:
+        case HeapType::kI31Shared:
+        case HeapType::kEqShared:
+          return HeapType::kEqShared;
+        case HeapType::kAnyShared:
+        case HeapType::kStringShared:
+          return HeapType::kAnyShared;
+        case HeapType::kFuncShared:
+        case HeapType::kExternShared:
+        case HeapType::kExternStringShared:
+        case HeapType::kNoExternShared:
+        case HeapType::kNoFuncShared:
+        case HeapType::kStringViewIterShared:
+        case HeapType::kStringViewWtf8Shared:
+        case HeapType::kStringViewWtf16Shared:
+        case HeapType::kExnShared:
+        case HeapType::kNoExnShared:
+        case HeapType::kBottom:
+          return HeapType::kBottom;
+        default:
+          return module2->has_struct(heap2.ref_index())
+                     ? HeapType::kStructShared
+                 : module2->has_array(heap2.ref_index()) ? HeapType::kEqShared
+                                                         : HeapType::kBottom;
+      }
+    case HeapType::kArrayShared:
+      switch (heap2.representation()) {
+        case HeapType::kArrayShared:
+        case HeapType::kNoneShared:
+          return HeapType::kArrayShared;
+        case HeapType::kStructShared:
+        case HeapType::kI31Shared:
+        case HeapType::kEqShared:
+          return HeapType::kEqShared;
+        case HeapType::kAnyShared:
+        case HeapType::kStringShared:
+          return HeapType::kAnyShared;
+        case HeapType::kFuncShared:
+        case HeapType::kExternShared:
+        case HeapType::kExternStringShared:
+        case HeapType::kNoExternShared:
+        case HeapType::kNoFuncShared:
+        case HeapType::kStringViewIterShared:
+        case HeapType::kStringViewWtf8Shared:
+        case HeapType::kStringViewWtf16Shared:
+        case HeapType::kExnShared:
+        case HeapType::kNoExnShared:
+        case HeapType::kBottom:
+          return HeapType::kBottom;
+        default:
+          return module2->has_array(heap2.ref_index()) ? HeapType::kArrayShared
+                 : module2->has_struct(heap2.ref_index()) ? HeapType::kEqShared
+                                                          : HeapType::kBottom;
+      }
+    case HeapType::kNoneShared:
+      switch (heap2.representation()) {
+        case HeapType::kArrayShared:
+        case HeapType::kNoneShared:
+        case HeapType::kStructShared:
+        case HeapType::kI31Shared:
+        case HeapType::kEqShared:
+        case HeapType::kAnyShared:
+        case HeapType::kStringShared:
+          return heap2.representation();
+        case HeapType::kExternShared:
+        case HeapType::kExternStringShared:
+        case HeapType::kNoExternShared:
+        case HeapType::kNoFuncShared:
+        case HeapType::kFuncShared:
+        case HeapType::kStringViewIterShared:
+        case HeapType::kStringViewWtf8Shared:
+        case HeapType::kStringViewWtf16Shared:
+        case HeapType::kExnShared:
+        case HeapType::kNoExnShared:
+        case HeapType::kBottom:
+          return HeapType::kBottom;
+        default:
+          return module2->has_signature(heap2.ref_index())
+                     ? HeapType::kBottom
+                     : heap2.representation();
+      }
+    case HeapType::kNoFuncShared:
+      return (heap2 == HeapType::kNoFuncShared ||
+              heap2 == HeapType::kFuncShared ||
+              (heap2.is_index() && module2->has_signature(heap2.ref_index())))
+                 ? heap2.representation()
+                 : HeapType::kBottom;
+    case HeapType::kNoExternShared:
+      return heap2 == HeapType::kExternShared ||
+                     heap2 == HeapType::kNoExternShared ||
+                     heap2 == HeapType::kExternStringShared
+                 ? heap2.representation()
+                 : HeapType::kBottom;
+    case HeapType::kExternShared:
+      return heap2 == HeapType::kExternShared ||
+                     heap2 == HeapType::kNoExternShared ||
+                     heap2 == HeapType::kExternStringShared
+                 ? HeapType::kExtern
+                 : HeapType::kBottom;
+    case HeapType::kExternStringShared:
+      return heap2 == HeapType::kExternShared ? HeapType::kExternShared
+             : (heap2 == HeapType::kNoExternShared ||
+                heap2 == HeapType::kExternStringShared)
+                 ? HeapType::kExternStringShared
+                 : HeapType::kBottom;
+    case HeapType::kNoExnShared:
+      return heap2 == HeapType::kExnShared || heap2 == HeapType::kNoExnShared
+                 ? heap1.representation()
+                 : HeapType::kBottom;
+    case HeapType::kExnShared:
+      return heap2 == HeapType::kExnShared || heap2 == HeapType::kNoExnShared
+                 ? HeapType::kExnShared
+                 : HeapType::kBottom;
+    case HeapType::kStringShared: {
+      switch (heap2.representation()) {
+        case HeapType::kI31Shared:
+        case HeapType::kEqShared:
+        case HeapType::kStructShared:
+        case HeapType::kArrayShared:
+        case HeapType::kAnyShared:
+          return HeapType::kAnyShared;
+        case HeapType::kNoneShared:
+        case HeapType::kStringShared:
+          return HeapType::kStringShared;
+        case HeapType::kFuncShared:
+        case HeapType::kExternShared:
+        case HeapType::kExternStringShared:
+        case HeapType::kNoExternShared:
+        case HeapType::kNoFuncShared:
+        case HeapType::kStringViewIterShared:
+        case HeapType::kStringViewWtf8Shared:
+        case HeapType::kStringViewWtf16Shared:
+        case HeapType::kExnShared:
+        case HeapType::kBottom:
+          return HeapType::kBottom;
+        default:
+          return module2->has_signature(heap2.ref_index())
+                     ? HeapType::kBottom
+                     : HeapType::kAnyShared;
+      }
+    }
+    case HeapType::kStringViewIterShared:
+    case HeapType::kStringViewWtf16Shared:
+    case HeapType::kStringViewWtf8Shared:
+      return heap1 == heap2 ? heap1.representation() : HeapType::kBottom;
     default:
       UNREACHABLE();
   }
@@ -672,11 +1072,11 @@ V8_EXPORT_PRIVATE TypeInModule Union(ValueType type1, ValueType type2,
   }
   HeapType::Representation result_repr;
   const WasmModule* result_module;
-  if (heap1.is_generic()) {
-    result_repr = CommonAncestorWithGeneric(heap1, heap2, module2);
+  if (heap1.is_abstract()) {
+    result_repr = CommonAncestorWithAbstract(heap1, heap2, module2);
     result_module = module2;
-  } else if (heap2.is_generic()) {
-    result_repr = CommonAncestorWithGeneric(heap2, heap1, module1);
+  } else if (heap2.is_abstract()) {
+    result_repr = CommonAncestorWithAbstract(heap2, heap1, module1);
     result_module = module1;
   } else {
     result_repr =

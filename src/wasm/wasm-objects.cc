@@ -332,9 +332,25 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
     case wasm::HeapType::kNoExtern:
     case wasm::HeapType::kExn:
     case wasm::HeapType::kNoExn:
+    case wasm::HeapType::kExternShared:
+    case wasm::HeapType::kStringShared:
+    case wasm::HeapType::kStringViewWtf8Shared:
+    case wasm::HeapType::kStringViewWtf16Shared:
+    case wasm::HeapType::kStringViewIterShared:
+    case wasm::HeapType::kEqShared:
+    case wasm::HeapType::kStructShared:
+    case wasm::HeapType::kArrayShared:
+    case wasm::HeapType::kAnyShared:
+    case wasm::HeapType::kI31Shared:
+    case wasm::HeapType::kNoneShared:
+    case wasm::HeapType::kNoFuncShared:
+    case wasm::HeapType::kNoExternShared:
+    case wasm::HeapType::kExnShared:
+    case wasm::HeapType::kNoExnShared:
       entries->set(entry_index, *entry);
       return;
     case wasm::HeapType::kFunc:
+    case wasm::HeapType::kFuncShared:
       SetFunctionTableEntry(isolate, table, entries, entry_index, entry);
       return;
     case wasm::HeapType::kBottom:
@@ -384,8 +400,24 @@ Handle<Object> WasmTableObject::Get(Isolate* isolate,
     case wasm::HeapType::kNoExtern:
     case wasm::HeapType::kExn:
     case wasm::HeapType::kNoExn:
+    case wasm::HeapType::kStringViewWtf8Shared:
+    case wasm::HeapType::kStringViewWtf16Shared:
+    case wasm::HeapType::kStringViewIterShared:
+    case wasm::HeapType::kExternShared:
+    case wasm::HeapType::kStringShared:
+    case wasm::HeapType::kEqShared:
+    case wasm::HeapType::kI31Shared:
+    case wasm::HeapType::kStructShared:
+    case wasm::HeapType::kArrayShared:
+    case wasm::HeapType::kAnyShared:
+    case wasm::HeapType::kNoneShared:
+    case wasm::HeapType::kNoFuncShared:
+    case wasm::HeapType::kNoExternShared:
+    case wasm::HeapType::kExnShared:
+    case wasm::HeapType::kNoExnShared:
       return entry;
     case wasm::HeapType::kFunc:
+    case wasm::HeapType::kFuncShared:
       if (IsWasmInternalFunction(*entry)) return entry;
       break;
     case wasm::HeapType::kBottom:
@@ -2553,7 +2585,8 @@ MaybeHandle<Object> JSToWasmObject(Isolate* isolate, Handle<Object> value,
   }
 
   switch (expected_canonical.heap_representation()) {
-    case HeapType::kFunc: {
+    case HeapType::kFunc:
+    case HeapType::kFuncShared: {
       if (!(WasmExternalFunction::IsWasmExternalFunction(*value) ||
             WasmCapiFunction::IsWasmCapiFunction(*value))) {
         *error_message =
@@ -2567,12 +2600,14 @@ MaybeHandle<Object> JSToWasmObject(Isolate* isolate, Handle<Object> value,
                                      ->internal(),
                                  isolate);
     }
-    case HeapType::kExtern: {
+    case HeapType::kExtern:
+    case HeapType::kExternShared: {
       if (!IsNull(*value, isolate)) return value;
       *error_message = "null is not allowed for (ref extern)";
       return {};
     }
-    case HeapType::kAny: {
+    case HeapType::kAny:
+    case HeapType::kAnyShared: {
       if (IsSmi(*value)) return CanonicalizeSmi(value, isolate);
       if (IsHeapNumber(*value)) {
         return CanonicalizeHeapNumber(value, isolate);
@@ -2582,10 +2617,12 @@ MaybeHandle<Object> JSToWasmObject(Isolate* isolate, Handle<Object> value,
       return {};
     }
     case HeapType::kExn:
+    case HeapType::kExnShared:
       if (!IsNull(*value, isolate)) return value;
       *error_message = "null is not allowed for (ref exn)";
       return {};
-    case HeapType::kStruct: {
+    case HeapType::kStruct:
+    case HeapType::kStructShared: {
       if (IsWasmStruct(*value)) {
         return value;
       }
@@ -2593,7 +2630,8 @@ MaybeHandle<Object> JSToWasmObject(Isolate* isolate, Handle<Object> value,
           "structref object must be null (if nullable) or a wasm struct";
       return {};
     }
-    case HeapType::kArray: {
+    case HeapType::kArray:
+    case HeapType::kArrayShared: {
       if (IsWasmArray(*value)) {
         return value;
       }
@@ -2601,7 +2639,8 @@ MaybeHandle<Object> JSToWasmObject(Isolate* isolate, Handle<Object> value,
           "arrayref object must be null (if nullable) or a wasm array";
       return {};
     }
-    case HeapType::kEq: {
+    case HeapType::kEq:
+    case HeapType::kEqShared: {
       if (IsSmi(*value)) {
         Handle<Object> truncated = CanonicalizeSmi(value, isolate);
         if (IsSmi(*truncated)) return truncated;
@@ -2616,7 +2655,8 @@ MaybeHandle<Object> JSToWasmObject(Isolate* isolate, Handle<Object> value,
           "struct/array, or a Number that fits in i31ref range";
       return {};
     }
-    case HeapType::kI31: {
+    case HeapType::kI31:
+    case HeapType::kI31Shared: {
       if (IsSmi(*value)) {
         Handle<Object> truncated = CanonicalizeSmi(value, isolate);
         if (IsSmi(*truncated)) return truncated;
@@ -2630,22 +2670,30 @@ MaybeHandle<Object> JSToWasmObject(Isolate* isolate, Handle<Object> value,
       return {};
     }
     case HeapType::kString:
+    case HeapType::kStringShared:
       if (IsString(*value)) return value;
       *error_message = "wrong type (expected a string)";
       return {};
     case HeapType::kStringViewWtf8:
+    case HeapType::kStringViewWtf8Shared:
       *error_message = "stringview_wtf8 has no JS representation";
       return {};
     case HeapType::kStringViewWtf16:
+    case HeapType::kStringViewWtf16Shared:
       *error_message = "stringview_wtf16 has no JS representation";
       return {};
     case HeapType::kStringViewIter:
+    case HeapType::kStringViewIterShared:
       *error_message = "stringview_iter has no JS representation";
       return {};
     case HeapType::kNoFunc:
     case HeapType::kNoExtern:
     case HeapType::kNoExn:
-    case HeapType::kNone: {
+    case HeapType::kNone:
+    case HeapType::kNoFuncShared:
+    case HeapType::kNoExternShared:
+    case HeapType::kNoExnShared:
+    case HeapType::kNoneShared: {
       *error_message = "only null allowed for null types";
       return {};
     }

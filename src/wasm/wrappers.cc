@@ -210,15 +210,32 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
           case wasm::HeapType::kNoExtern:
           case wasm::HeapType::kExn:
           case wasm::HeapType::kNoExn:
+          case wasm::HeapType::kEqShared:
+          case wasm::HeapType::kI31Shared:
+          case wasm::HeapType::kStructShared:
+          case wasm::HeapType::kArrayShared:
+          case wasm::HeapType::kAnyShared:
+          case wasm::HeapType::kExternShared:
+          case wasm::HeapType::kStringShared:
+          case wasm::HeapType::kNoneShared:
+          case wasm::HeapType::kNoFuncShared:
+          case wasm::HeapType::kNoExternShared:
+          case wasm::HeapType::kExnShared:
+          case wasm::HeapType::kNoExnShared:
             return ret;
           case wasm::HeapType::kBottom:
           case wasm::HeapType::kStringViewWtf8:
           case wasm::HeapType::kStringViewWtf16:
           case wasm::HeapType::kStringViewIter:
+          case wasm::HeapType::kStringViewWtf8Shared:
+          case wasm::HeapType::kStringViewWtf16Shared:
+          case wasm::HeapType::kStringViewIterShared:
             UNREACHABLE();
           case wasm::HeapType::kFunc:
+          case wasm::HeapType::kFuncShared:
           default:
             if (type.heap_representation() == wasm::HeapType::kFunc ||
+                type.heap_representation() == wasm::HeapType::kFuncShared ||
                 module_->has_signature(type.ref_index())) {
               // Typed function. Extract the external function.
               Variable maybe_external =
@@ -246,16 +263,28 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
           case wasm::HeapType::kNoExtern:
           case wasm::HeapType::kExn:
           case wasm::HeapType::kNoExn:
+          case wasm::HeapType::kExternShared:
+          case wasm::HeapType::kNoExternShared:
+          case wasm::HeapType::kExnShared:
+          case wasm::HeapType::kNoExnShared:
             return ret;
           case wasm::HeapType::kNone:
           case wasm::HeapType::kNoFunc:
+          case wasm::HeapType::kNoneShared:
+          case wasm::HeapType::kNoFuncShared:
             return LOAD_ROOT(NullValue);
           case wasm::HeapType::kEq:
           case wasm::HeapType::kStruct:
           case wasm::HeapType::kArray:
           case wasm::HeapType::kString:
           case wasm::HeapType::kI31:
-          case wasm::HeapType::kAny: {
+          case wasm::HeapType::kAny:
+          case wasm::HeapType::kEqShared:
+          case wasm::HeapType::kStructShared:
+          case wasm::HeapType::kArrayShared:
+          case wasm::HeapType::kStringShared:
+          case wasm::HeapType::kI31Shared:
+          case wasm::HeapType::kAnyShared: {
             Variable result = __ NewVariable(RegisterRepresentation::Tagged());
             IF_NOT (__ IsNull(ret, type)) {
               __ SetVariable(result, ret);
@@ -265,8 +294,10 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
             return __ GetVariable(result);
           }
           case wasm::HeapType::kFunc:
+          case wasm::HeapType::kFuncShared:
           default: {
-            if (type == wasm::kWasmFuncRef ||
+            if (type.heap_representation() == wasm::HeapType::kFunc ||
+                type.heap_representation() == wasm::HeapType::kFuncShared ||
                 module_->has_signature(type.ref_index())) {
               Variable result =
                   __ NewVariable(RegisterRepresentation::Tagged());
@@ -710,13 +741,14 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
           // TODO(14034): Add more fast paths?
           case wasm::HeapType::kExtern:
           case wasm::HeapType::kNoExtern:
+          case wasm::HeapType::kExternShared:
+          case wasm::HeapType::kNoExternShared:
             if (type.kind() == wasm::kRef) {
               IF (__ TaggedEqual(input, LOAD_IMMUTABLE_ROOT(NullValue))) {
                 CallRuntime(__ phase_zone(), Runtime::kWasmThrowJSTypeError, {},
                             context);
                 __ Unreachable();
               }
-              return input;
             }
             return input;
           case wasm::HeapType::kString:
