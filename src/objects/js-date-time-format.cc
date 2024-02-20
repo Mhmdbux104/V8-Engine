@@ -2318,8 +2318,9 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::CreateDateTimeFormat(
       }
       // b. Else,
     } else {
-      // ii. If hcDefault is "h11" or "h23", then
-      if (hc_default == HourCycle::kH11 || hc_default == HourCycle::kH23) {
+      // ii. If hcDefault is "h11" or "h23" or "h12", then
+      if (hc_default == HourCycle::kH11 || hc_default == HourCycle::kH23 ||
+          hc_default == HourCycle::kH12) {
         // 1. Set hc to "h23".
         hc = HourCycle::kH23;
         // iii. Else,
