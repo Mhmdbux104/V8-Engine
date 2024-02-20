@@ -69,6 +69,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adaef65a_a514672d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2024-02-20T16:10:59Z",
+      "side": 1,
+      "message": "Sorry, for wrong patchset, I\u0027m a new in V8 community and still learning Gerrit.",
+      "parentUuid": "917bcbaa_54f7a6a6",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0fd416_231c36d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2024-02-20T16:10:59Z",
+      "side": 1,
+      "message": "Guys, let\u0027s relax a bit, take a deep breath, and try again.\n\nA little introduction: as I said I a new to V8 community, and this is my very first patch. But before I\u0027ve been working on Java for years, both on OpenJDK and on Azul Prime (aka Low Latency Java) that powers the most loaded backends in the world. So, I\u0027m not a new in runtimes, I\u0027m not a new in GC, and I\u0027m not a new in Concurrent Programming. I cannot say that I\u0027m an expert (at least because if you\u0027re already on the top then you have the only way down), but I still have some expertise in the area. So, please take me a little bit serious\n\nYou\u0027re absolutely right saying \"C++ memory model does not state anything for cache lines\". Indeed it states nothing about caches at all just because it\u0027s absolutely abstract. Who knows what tomorrow brings? I have no idea how multiprocessor systems will operate in ten years, may be caching will use absolutely different principles, may be systems will be cacheless at all. The model just states how a software must access the memory to stay working in the future. Let\u0027s postpone this for awhile.\n\nThen, I definitely confused the terms saying \"cache coherence\", mea culpa, I meant \"cache consistency\".\n\nhttps://en.wikipedia.org/wiki/CPU_cache#Cache_entries\n\n\n\u003e Data is transferred between memory and cache in blocks of fixed size,\n\u003e called cache lines or cache blocks. When a cache line is copied from\n\u003e memory into the cache, a cache entry is created. The cache entry will\n\u003e include the copied data as well as the requested memory location\n\u003e (called a tag).\n\u003e\n\u003e When the processor needs to read or write a location in memory, it first\n\u003e checks for a corresponding entry in the cache. The cache checks for the\n\u003e contents of the requested memory location in any cache lines that might\n\u003e contain that address. If the processor finds that the memory location is\n\u003e in the cache, a cache hit has occurred. However, if the processor does not\n\u003e find the memory location in the cache, a cache miss has occurred. In the\n\u003e case of a cache hit, the processor immediately reads or writes the data in\n\u003e the cache line. For a cache miss, the cache allocates a new entry and copies\n\u003e data from main memory, then the request is fulfilled from the contents of the\n\u003e cache\n\n\nDo you agree with this? The are two important facts:\n\n1) Data is transferred between memory and cache in blocks of fixed size, called cache lines or cache blocks;\n2) In the case of a cache hit, the processor immediately reads or writes the data in the cache line... then the request is fulfilled from the contents of the cache\n\nCorrect?\n\nIn the example with threads A \u0026 B this means that thread B must *somehow* drop affected cache line from the cache, get the cache miss, reload the cache line from the memory along with the changes from thread A, and only after that it can apply own value. Otherwise changes from thread A will be lost. And this is how real HW works in general way. Right?\n\nNow the question is who exactly is responsible for this sequence, and so we\u0027ve come to\n\nhttps://en.wikipedia.org/wiki/Consistency_model\n\n\n\u003e In computer science, a consistency model specifies a **contract between\n\u003e the programmer and a system**, wherein the system guarantees that **if the\n\u003e programmer follows the rules** for operations on memory, memory will be\n\u003e consistent and the results of reading, writing, or updating memory will be\n\u003e predictable.\n\n\nhttps://en.wikipedia.org/wiki/Consistency_model#Weak_memory_consistency_models\n\n\u003e The following models require specific synchronization by programmers.\n\n\n\u003e Weak ordering classifies memory operations into two categories: data\n\u003e operations and synchronization operations. To enforce program order, a\n\u003e programmer needs to find at least one synchronization operation in a\n\u003e program. Synchronization operations signal the processor to make sure it\n\u003e has completed and seen all previous operations done by all processors.\n\u003e Program order and atomicity is maintained only on synchronization\n\u003e operations and not on all reads and writes. This was derived from the\n\u003e understanding that certain memory operations – such as those conducted\n\u003e in a critical section - need not be seen by all processors until after\n\u003e all operations in the critical section are completed. It assumes\n\u003e reordering memory operations to data regions between synchronization\n\u003e operations does not affect the outcome of the program. This exploits\n\u003e the fact that programs written to be executed on a multi-processor\n\u003e system contain the required synchronization to make sure that data races\n\u003e do not occur and SC (sequential consistency) outcomes are produced always\n\n\n\u003e There is high reliance on explicit synchronization in the program. For\n\u003e weak ordering models, the programmer must use atomic locking instructions\n\u003e such as test-and-set, fetch-and-op, store conditional, load linked or\n\u003e must label synchronization variables or use fences.\n\nSo, generally this is OUR responsibility to sync with memory by PROPER atomic primitives. Still correct?\n\nAnd finally we can back to\n\nhttps://en.cppreference.com/w/cpp/atomic/memory_order\n\nSo we apply the value by read(Relaxed)-modify-write(Release) operation. Let\u0027s see\n\n**memory_order_relaxed**\n\n\u003e Relaxed operation: there are no synchronization or ordering constraints\n\u003e imposed on other reads or writes, only this operation\u0027s atomicity is guaranteed\n\n\nSounds like it does not provide any sync. After all, why CAS? It seems like we absolutely do not care about current value, then why not exchange(), why not just store()?\n\n**memory_order_release**\n\n\u003e A store operation with this memory order performs the release operation:\n\u003e no reads or writes in the current thread can be reordered after this store.\n\u003e All writes in the current thread are visible in other threads that\n\u003e **ACQUIRE** the same atomic variable (see Release-Acquire ordering below)\n\u003e and writes that carry a dependency into the atomic variable become visible\n\u003e in other threads that consume the same atomic (see Release-Consume ordering\n\u003e below).\n\n\nLooks like if we want thread B to see changes from thread A it should Acquire exactly the value that thread A has written. If I only could use *cache line* concept here then I would say that it\u0027s quite enough to read any value in the same cache line. I also would say that any Acquire operation is enough if the system provides cache coherence guarantee\n\nhttps://www.riscfive.com/2023/03/09/t-head-xuantie-c910-risc-v/\n\nBut I cannot. So\n\n**memory_order_seq_cst**\n\n\u003e A load operation with this memory order performs an acquire operation,\n\u003e a store performs a release operation, and read-modify-write performs\n\u003e both an acquire operation and a release operation, plus a single total\n\u003e order exists in which all threads observe all modifications in the same\n\u003e order (see Sequentially-consistent ordering below).\n\n\u003e Atomic operations tagged memory_order_seq_cst not only order memory the\n\u003e same way as release/acquire ordering (**everything that happened-before a\n\u003e store in one thread becomes a visible side effect in the thread that did\n\u003e a load**), but also establish a single total modification order of all\n\u003e atomic operations that are so tagged.\n\n\nOk, I agree, let\u0027s use **memory_order_seq_cst**.\n\nBut why did work before?\n\nhttps://en.cppreference.com/w/cpp/atomic/memory_order#Release-Acquire_ordering\n\n\n\u003e On strongly-ordered systems — x86, SPARC TSO, IBM mainframe, etc. —\n\u003e release-acquire ordering is automatic for the majority of operations.\n\u003e No additional CPU instructions are issued for this synchronization\n\u003e mode; only certain compiler optimizations are affected (e.g., the\n\u003e compiler is prohibited from moving non-atomic stores past the atomic\n\u003e store-release or performing non-atomic loads earlier than the atomic\n\u003e load-acquire). On weakly-ordered systems (ARM, Itanium, PowerPC), special\n\u003e CPU load or memory fence instructions are used.\n\n\nIt seems like for some platforms caches are always consistent, and for the rest *special CPU load or memory fence* somehow provide required semantics by default, e.g. in arm7 CAS is implemented as LR/SC sequence and so it always provides full memory barrier.\n\nBut RISC-V is more flexible, it provides partial memory barriers for RMW-operations\n\n```\n0x0000000000eab922 \u003c+202\u003e:\tlr.d.aq\ta1,(a0) ; LOAD (Acquire)\n0x0000000000eab926 \u003c+206\u003e:\tbne\ta1,s5,0xeab88e \u003c_ZN2v88internal9Scavenger17HandleLargeObjectENS0_6TaggedINS0_3MapEEENS2_INS0_10HeapObjectEEEiNS0_12ObjectFieldsE+54\u003e\n0x0000000000eab92a \u003c+210\u003e:\tsc.d.rl\ta2,a0,(a0) ; STORE (Release)\n0x0000000000eab92e \u003c+214\u003e:\tbnez\ta2,0xeab922 \u003c_ZN2v88internal9Scavenger17HandleLargeObjectENS0_6TaggedINS0_3MapEEENS2_INS0_10He\n```\n\nCombining of memory ordering for Load/Store covers all possible C++ variants\n\nBTW: ARM do not lag\n\nhttps://developer.arm.com/documentation/dui0801/h/A64-Data-Transfer-Instructions/CASA--CASAL--CAS--CASL--CASAL--CAS--CASL\n\nSo if we compiled the code into arm8v1 instruction set we highly likely would see the same effect.",
+      "parentUuid": "e0cbc0f6_5e4ea0f9",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c24835e5_e53d8066",
@@ -172,6 +208,24 @@
       "side": 1,
       "message": "I think your main claim is basically that we have two separate memory locations X and Y and if we update e.g. X with a relaxed CAS (and not make it acquire), we could overwrite the value of Y by accident if X and Y happen to be on the same cache line. AFAIU this would violate cache coherency because location Y would change its value without any stores to it. I don\u0027t think this is compatible with C++ or RISC-V and would result in a lot of surprising behavior.\n\nI have already seen that document. I agree it\u0027s nice but I believe it supports my view that this shouldn\u0027t be possible. Can you cite a particular sentence? Where is this allowed in the C++ memory model?",
       "parentUuid": "d639d9d5_67ae45da",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed67cd7_3874c4eb",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2024-02-20T16:10:59Z",
+      "side": 1,
+      "message": "Dominik, it\u0027s exactly you who",
+      "parentUuid": "3acde0cf_1e13fb6c",
       "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
