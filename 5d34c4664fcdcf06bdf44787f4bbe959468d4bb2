@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b853a822_6e3c3c68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-20T08:52:06Z",
+      "side": 1,
+      "message": "That scope is marked as explicit. Would it make sense to say that explicit scopes get precedence and mark the new scope as explicit? Essentially you would keep the scope origin as well as the stack state and only override with an implicit scope if the current one is not explicit. I think that way we wouldn\u0027t need 2 types of scopes for the same thing?\nWdyt? Does it make sense?",
+      "parentUuid": "f3cec161_6cba3d77",
+      "revId": "5d34c4664fcdcf06bdf44787f4bbe959468d4bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe61d388_30cd53cd",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
