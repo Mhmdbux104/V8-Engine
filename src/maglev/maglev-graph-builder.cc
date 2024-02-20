@@ -297,7 +297,7 @@ class V8_NODISCARD MaglevGraphBuilder::DeoptFrameScope {
         data_(DeoptFrame::BuiltinContinuationFrameData{
             continuation, {}, builder->GetContext(), maybe_js_target}) {
     builder_->current_deopt_scope_ = this;
-    data_.get<DeoptFrame::BuiltinContinuationFrameData>().context->add_use();
+    AddDeoptUse(data_.get<DeoptFrame::BuiltinContinuationFrameData>().context);
     DCHECK(data_.get<DeoptFrame::BuiltinContinuationFrameData>()
                .parameters.empty());
   }
@@ -311,10 +311,10 @@ class V8_NODISCARD MaglevGraphBuilder::DeoptFrameScope {
             continuation, builder->zone()->CloneVector(parameters),
             builder->GetContext(), maybe_js_target}) {
     builder_->current_deopt_scope_ = this;
-    data_.get<DeoptFrame::BuiltinContinuationFrameData>().context->add_use();
+    AddDeoptUse(data_.get<DeoptFrame::BuiltinContinuationFrameData>().context);
     for (ValueNode* node :
          data_.get<DeoptFrame::BuiltinContinuationFrameData>().parameters) {
-      node->add_use();
+      AddDeoptUse(node);
     }
   }
 
@@ -325,8 +325,8 @@ class V8_NODISCARD MaglevGraphBuilder::DeoptFrameScope {
             *builder->compilation_unit(), builder->current_source_position_,
             receiver, builder->GetContext()}) {
     builder_->current_deopt_scope_ = this;
-    data_.get<DeoptFrame::ConstructInvokeStubFrameData>().receiver->add_use();
-    data_.get<DeoptFrame::ConstructInvokeStubFrameData>().context->add_use();
+    AddDeoptUse(data_.get<DeoptFrame::ConstructInvokeStubFrameData>().receiver);
+    AddDeoptUse(data_.get<DeoptFrame::ConstructInvokeStubFrameData>().context);
   }
 
   ~DeoptFrameScope() {
@@ -1014,9 +1014,9 @@ DeoptFrame* MaglevGraphBuilder::GetParentDeoptFrame() {
       parent_deopt_frame_ = zone()->New<InlinedArgumentsDeoptFrame>(
           *compilation_unit_, caller_bytecode_offset_, GetClosure(),
           *inlined_arguments_, parent_deopt_frame_);
-      GetClosure()->add_use();
+      AddDeoptUse(GetClosure());
       for (ValueNode* arg : *inlined_arguments_) {
-        arg->add_use();
+        AddDeoptUse(arg);
       }
     }
   }
@@ -1037,8 +1037,8 @@ DeoptFrame MaglevGraphBuilder::GetLatestCheckpointedFrame() {
 
     latest_checkpointed_frame_->as_interpreted().frame_state()->ForEachValue(
         *compilation_unit_,
-        [](ValueNode* node, interpreter::Register) { node->add_use(); });
-    latest_checkpointed_frame_->as_interpreted().closure()->add_use();
+        [](ValueNode* node, interpreter::Register) { AddDeoptUse(node); });
+    AddDeoptUse(latest_checkpointed_frame_->as_interpreted().closure());
 
     if (current_deopt_scope_ != nullptr) {
       // Support exactly one eager deopt builtin continuation. This can be
@@ -1104,10 +1104,10 @@ DeoptFrame MaglevGraphBuilder::GetDeoptFrameForLazyDeoptHelper(
           if (result_size == 0 ||
               !base::IsInRange(reg.index(), result_location.index(),
                                result_location.index() + result_size - 1)) {
-            node->add_use();
+            AddDeoptUse(node);
           }
         });
-    ret.closure()->add_use();
+    AddDeoptUse(ret.closure());
     return ret;
   }
 
@@ -1165,8 +1165,8 @@ InterpretedDeoptFrame MaglevGraphBuilder::GetDeoptFrameForEntryStackCheck() {
       .frame_state()
       ->ForEachValue(
           *compilation_unit_,
-          [](ValueNode* node, interpreter::Register) { node->add_use(); });
-  (*entry_stack_check_frame_).closure()->add_use();
+          [](ValueNode* node, interpreter::Register) { AddDeoptUse(node); });
+  AddDeoptUse((*entry_stack_check_frame_).closure());
   return *entry_stack_check_frame_;
 }
 
@@ -3031,8 +3031,8 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
       return NodeType::kNumber;
     case Opcode::kHoleyFloat64ToTagged:
       return NodeType::kNumberOrOddball;
-    case Opcode::kAllocateRaw:
-    case Opcode::kFoldedAllocation:
+    case Opcode::kAllocationBlock:
+    case Opcode::kInlinedAllocation:
       return NodeType::kAnyHeapObject;
     case Opcode::kRootConstant: {
       RootConstant* constant = node->Cast<RootConstant>();
@@ -3550,12 +3550,12 @@ ReduceResult MaglevGraphBuilder::BuildTransitionElementsKindAndCompareMaps(
 }
 
 namespace {
-AllocateRaw* GetAllocation(ValueNode* object) {
-  if (object->Is<FoldedAllocation>()) {
-    object = object->Cast<FoldedAllocation>()->input(0).node();
+AllocationBlock* GetAllocation(ValueNode* object) {
+  if (object->Is<InlinedAllocation>()) {
+    object = object->Cast<InlinedAllocation>()->input(0).node();
   }
-  if (object->Is<AllocateRaw>()) {
-    return object->Cast<AllocateRaw>();
+  if (object->Is<AllocationBlock>()) {
+    return object->Cast<AllocationBlock>();
   }
   return nullptr;
 }
@@ -3569,7 +3569,7 @@ bool MaglevGraphBuilder::CanElideWriteBarrier(ValueNode* object,
 
   // No need for a write barrier if both object and value are part of the same
   // folded young allocation.
-  AllocateRaw* allocation = GetAllocation(object);
+  AllocationBlock* allocation = GetAllocation(object);
   if (allocation != nullptr &&
       allocation->allocation_type() == AllocationType::kYoung &&
       allocation == GetAllocation(value)) {
@@ -3581,6 +3581,28 @@ bool MaglevGraphBuilder::CanElideWriteBarrier(ValueNode* object,
 
 void MaglevGraphBuilder::BuildStoreTaggedField(ValueNode* object,
                                                ValueNode* value, int offset) {
+  if (InlinedAllocation* inlined_object =
+          object->TryCast<InlinedAllocation>()) {
+    if (InlinedAllocation* inlined_value =
+            value->TryCast<InlinedAllocation>()) {
+      // TODO(victorgomes): we actually need to add dependency to the object.
+      inlined_value->add_store_use_count();
+    }
+    // // TODO(victorgomes): we don't need to do this during the initialising
+    // // stores.
+    // if (inlined_object->value().type == FastValue::kFastFixedArray) {
+    //   FastFixedArray& elements = inlined_object->value().fixed_array;
+    //   // TODO(victorgomes): What happens with CoW fixed arrays?
+    //   if (offset < elements.length) {
+    //     if (Constant* cst = value->TryCast<Constant>()) {
+    //       elements.values[offset] = FastField(cst->object());
+    //     }
+    //   } else {
+    //     // TODO(victorgomes): We should escape the value! The build will be
+    //     // emitted.
+    //   }
+    // }
+  }
   if (CanElideWriteBarrier(object, value)) {
     AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset);
   } else {
@@ -3598,6 +3620,33 @@ void MaglevGraphBuilder::BuildStoreTaggedFieldNoWriteBarrier(ValueNode* object,
 void MaglevGraphBuilder::BuildStoreFixedArrayElement(ValueNode* elements,
                                                      ValueNode* index,
                                                      ValueNode* value) {
+  if (InlinedAllocation* inlined_object =
+          elements->TryCast<InlinedAllocation>()) {
+    if (InlinedAllocation* inlined_value =
+            value->TryCast<InlinedAllocation>()) {
+      // TODO(victorgomes): we actually need to add dependency to the object.
+      inlined_value->add_store_use_count();
+    }
+    // TODO(victorgomes): we don't need to do this during the initialising
+    // stores.
+    if (inlined_object->value().type == FastValue::kFastFixedArray) {
+      // TODO: Do this better
+      if (Int32Constant* offset = index->TryCast<Int32Constant>()) {
+        FastFixedArray& elements = inlined_object->value().fixed_array;
+        // TODO(victorgomes): What happens with CoW fixed arrays?
+        if (offset->value() < elements.length) {
+          if (RootConstant* cst = value->TryCast<RootConstant>()) {
+            elements.values[offset->value()] =
+                FastField(MakeRefAssumeMemoryFence(
+                    broker(), ReadOnlyRoots(local_isolate_).undefined_value()));
+          }
+        } else {
+          // TODO(victorgomes): We should escape the value! The build will be
+          // emitted.
+        }
+      }
+    }
+  }
   if (CanElideWriteBarrier(elements, value)) {
     AddNewNode<StoreFixedArrayElementNoWriteBarrier>({elements, index, value});
   } else {
@@ -5728,7 +5777,7 @@ bool MaglevGraphBuilder::TryBuildFindNonDefaultConstructorOrConstruct(
           object = BuildAllocateFastObject(
               FastObject(new_target_function->AsJSFunction(), zone(), broker()),
               AllocationType::kYoung);
-          ClearCurrentRawAllocation();
+          ClearCurrentAllocationBlock();
         } else {
           object = BuildCallBuiltin<Builtin::kFastNewObject>(
               {GetConstant(current_function), new_target});
@@ -5736,7 +5785,7 @@ bool MaglevGraphBuilder::TryBuildFindNonDefaultConstructorOrConstruct(
           // has to store result.second. Also mark result.first as being used,
           // since the lazy deopt frame won't have marked it since it used to be
           // a result register.
-          current_interpreter_frame_.get(result.first)->add_use();
+          AddDeoptUse(current_interpreter_frame_.get(result.first));
           object->lazy_deopt_info()->UpdateResultLocation(result.second, 1);
         }
         StoreRegister(result.second, object);
@@ -8205,7 +8254,7 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
               FastObject(function, zone(), broker()), AllocationType::kYoung);
           // TODO(leszeks): Don't eagerly clear the raw allocation, have the
           // next side effect clear it.
-          ClearCurrentRawAllocation();
+          ClearCurrentAllocationBlock();
         }
       }
       if (implicit_receiver == nullptr) {
@@ -8944,7 +8993,7 @@ void MaglevGraphBuilder::VisitCreateEmptyArrayLiteral() {
   SetAccumulator(BuildAllocateFastObject(literal, AllocationType::kYoung));
   // TODO(leszeks): Don't eagerly clear the raw allocation, have the next side
   // effect clear it.
-  ClearCurrentRawAllocation();
+  ClearCurrentAllocationBlock();
 }
 
 base::Optional<FastObject> MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
@@ -9144,30 +9193,31 @@ base::Optional<FastObject> MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
   return fast_literal;
 }
 
-ValueNode* MaglevGraphBuilder::ExtendOrReallocateCurrentRawAllocation(
-    int size, AllocationType allocation_type) {
-  if (!current_raw_allocation_ ||
-      current_raw_allocation_->allocation_type() != allocation_type ||
+ValueNode* MaglevGraphBuilder::ExtendOrReallocateCurrentAllocationBlock(
+    int size, AllocationType allocation_type, FastValue value) {
+  DCHECK_LT(size, kMaxRegularHeapObjectSize);
+  if (!current_allocation_block_ ||
+      current_allocation_block_->allocation_type() != allocation_type ||
       !v8_flags.inline_new) {
-    current_raw_allocation_ =
-        AddNewNode<AllocateRaw>({}, allocation_type, size);
-    return current_raw_allocation_;
+    current_allocation_block_ =
+        AddNewNode<AllocationBlock>({}, allocation_type);
   }
 
-  int current_size = current_raw_allocation_->size();
+  int current_size = current_allocation_block_->estimated_size();
   if (current_size + size > kMaxRegularHeapObjectSize) {
-    return current_raw_allocation_ =
-               AddNewNode<AllocateRaw>({}, allocation_type, size);
+    current_allocation_block_ =
+        AddNewNode<AllocationBlock>({}, allocation_type);
   }
 
-  DCHECK_GT(current_size, 0);
-  int previous_end = current_size;
-  current_raw_allocation_->extend(size);
-  return AddNewNode<FoldedAllocation>({current_raw_allocation_}, previous_end);
+  DCHECK_GE(current_size, 0);
+  InlinedAllocation* allocation =
+      AddNewNode<InlinedAllocation>({current_allocation_block_}, size, value);
+  current_allocation_block_->Add(allocation);
+  return allocation;
 }
 
-void MaglevGraphBuilder::ClearCurrentRawAllocation() {
-  current_raw_allocation_ = nullptr;
+void MaglevGraphBuilder::ClearCurrentAllocationBlock() {
+  current_allocation_block_ = nullptr;
 }
 
 bool FastField::IsInitialized() {
@@ -9179,6 +9229,7 @@ bool FastField::IsInitialized() {
 
 ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
     FastObject object, AllocationType allocation_type) {
+  InitializingFastObjectScope initializing_scope(this);
   SmallZoneVector<ValueNode*, 8> properties(object.inobject_properties, zone());
   for (int i = 0; i < object.inobject_properties; ++i) {
     properties[i] = BuildAllocateFastObject(object.fields[i], allocation_type);
@@ -9188,8 +9239,8 @@ ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
 
   DCHECK(object.map.IsJSObjectMap());
   // TODO(leszeks): Fold allocations.
-  ValueNode* allocation = ExtendOrReallocateCurrentRawAllocation(
-      object.instance_size, allocation_type);
+  ValueNode* allocation = ExtendOrReallocateCurrentAllocationBlock(
+      object.instance_size, allocation_type, FastValue(object));
   BuildStoreReceiverMap(allocation, object.map);
   AddNewNode<StoreTaggedFieldNoWriteBarrier>(
       {allocation, GetRootConstant(RootIndex::kEmptyFixedArray)},
@@ -9236,8 +9287,9 @@ ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
     case FastField::kObject:
       return BuildAllocateFastObject(value.object, allocation_type);
     case FastField::kMutableDouble: {
-      ValueNode* new_alloc = ExtendOrReallocateCurrentRawAllocation(
-          sizeof(HeapNumber), allocation_type);
+      ValueNode* new_alloc = ExtendOrReallocateCurrentAllocationBlock(
+          sizeof(HeapNumber), allocation_type,
+          FastValue(value.mutable_double_value));
       AddNewNode<StoreMap>(
           {new_alloc},
           MakeRefAssumeMemoryFence(
@@ -9265,8 +9317,8 @@ ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
       for (int i = 0; i < value.length; ++i) {
         elements[i] = BuildAllocateFastObject(value.values[i], allocation_type);
       }
-      ValueNode* allocation = ExtendOrReallocateCurrentRawAllocation(
-          FixedArray::SizeFor(value.length), allocation_type);
+      ValueNode* allocation = ExtendOrReallocateCurrentAllocationBlock(
+          FixedArray::SizeFor(value.length), allocation_type, FastValue(value));
       AddNewNode<StoreMap>(
           {allocation},
           MakeRefAssumeMemoryFence(
@@ -9283,8 +9335,9 @@ ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
       return allocation;
     }
     case FastFixedArray::kDouble: {
-      ValueNode* allocation = ExtendOrReallocateCurrentRawAllocation(
-          FixedDoubleArray::SizeFor(value.length), allocation_type);
+      ValueNode* allocation = ExtendOrReallocateCurrentAllocationBlock(
+          FixedDoubleArray::SizeFor(value.length), allocation_type,
+          FastValue(value));
       AddNewNode<StoreMap>(
           {allocation},
           MakeRefAssumeMemoryFence(
@@ -9330,7 +9383,7 @@ ReduceResult MaglevGraphBuilder::TryBuildFastCreateObjectOrArrayLiteral(
   ReduceResult result = BuildAllocateFastObject(*maybe_value, allocation_type);
   // TODO(leszeks): Don't eagerly clear the raw allocation, have the next side
   // effect clear it.
-  ClearCurrentRawAllocation();
+  ClearCurrentAllocationBlock();
   return result;
 }
 
@@ -9378,7 +9431,7 @@ void MaglevGraphBuilder::VisitCreateEmptyObjectLiteral() {
   SetAccumulator(BuildAllocateFastObject(literal, AllocationType::kYoung));
   // TODO(leszeks): Don't eagerly clear the raw allocation, have the next side
   // effect clear it.
-  ClearCurrentRawAllocation();
+  ClearCurrentAllocationBlock();
 }
 
 void MaglevGraphBuilder::VisitCloneObject() {

@@ -139,7 +139,7 @@ class MergePointInterpreterFrameState;
 
 #define VALUE_NODE_LIST(V)                          \
   V(Identity)                                       \
-  V(AllocateRaw)                                    \
+  V(AllocationBlock)                                \
   V(Call)                                           \
   V(CallBuiltin)                                    \
   V(CallCPPBuiltin)                                 \
@@ -166,7 +166,7 @@ class MergePointInterpreterFrameState;
   V(CreateRegExpLiteral)                            \
   V(DeleteProperty)                                 \
   V(EnsureWritableFastElements)                     \
-  V(FoldedAllocation)                               \
+  V(InlinedAllocation)                              \
   V(ForInPrepare)                                   \
   V(ForInNext)                                      \
   V(GeneratorRestoreRegister)                       \
@@ -855,6 +855,99 @@ class BasicBlockRef {
 #endif  // DEBUG
 };
 
+struct FastField;
+
+// Encoding of a fast allocation site object's element fixed array.
+struct FastFixedArray {
+  FastFixedArray() : type(kUninitialized) {}
+  explicit FastFixedArray(compiler::ObjectRef cow_value)
+      : type(kCoW), cow_value(cow_value) {}
+  explicit FastFixedArray(int length, Zone* zone)
+      : type(kTagged),
+        length(length),
+        values(zone->AllocateArray<FastField>(length)) {}
+  explicit FastFixedArray(int length, Zone* zone, double)
+      : type(kDouble),
+        length(length),
+        double_values(zone->AllocateArray<Float64>(length)) {}
+
+  enum { kUninitialized, kCoW, kTagged, kDouble } type;
+
+  union {
+    char uninitialized_marker;
+
+    compiler::ObjectRef cow_value;
+
+    struct {
+      int length;
+      union {
+        FastField* values;
+        Float64* double_values;
+      };
+    };
+  };
+};
+
+// Encoding of a fast allocation site boilerplate object.
+struct FastObject {
+  FastObject(compiler::MapRef map, Zone* zone, FastFixedArray elements)
+      : map(map),
+        inobject_properties(map.GetInObjectProperties()),
+        instance_size(map.instance_size()),
+        fields(zone->AllocateArray<FastField>(inobject_properties)),
+        elements(elements) {
+    DCHECK(!map.is_dictionary_map());
+    DCHECK(!map.IsInobjectSlackTrackingInProgress());
+  }
+  FastObject(compiler::JSFunctionRef constructor, Zone* zone,
+             compiler::JSHeapBroker* broker);
+
+  void ClearFields();
+
+  compiler::MapRef map;
+  int inobject_properties;
+  int instance_size;
+  FastField* fields;
+  FastFixedArray elements;
+  compiler::OptionalObjectRef js_array_length;
+};
+
+// Encoding of a fast allocation site literal value.
+// TODO: Add root constants! Or generic ValueNodes!
+struct FastField {
+  FastField() : type(kUninitialized) {}
+  explicit FastField(FastObject object) : type(kObject), object(object) {}
+  explicit FastField(Float64 mutable_double_value)
+      : type(kMutableDouble), mutable_double_value(mutable_double_value) {}
+  explicit FastField(compiler::ObjectRef constant_value)
+      : type(kConstant), constant_value(constant_value) {}
+
+  enum { kUninitialized, kObject, kMutableDouble, kConstant } type;
+
+  bool IsInitialized();
+
+  union {
+    char uninitialized_marker;
+    FastObject object;
+    Float64 mutable_double_value;
+    compiler::ObjectRef constant_value;
+  };
+};
+
+// Either a fast object, a number or a fast fixed array.
+struct FastValue {
+  explicit FastValue(FastObject object) : type(kFastObject), object(object) {}
+  explicit FastValue(Float64 number) : type(kNumber), number(number) {}
+  explicit FastValue(FastFixedArray fixed_array)
+      : type(kFastFixedArray), fixed_array(fixed_array) {}
+  enum { kFastObject, kNumber, kFastFixedArray } type;
+  union {
+    FastObject object;
+    Float64 number;
+    FastFixedArray fixed_array;
+  };
+};
+
 class OpProperties {
  public:
   constexpr bool is_call() const {
@@ -886,6 +979,7 @@ class OpProperties {
   constexpr bool can_allocate() const {
     return kCanAllocateBit::decode(bitfield_);
   }
+  constexpr bool is_store() const { return kIsStoreBit::decode(bitfield_); }
   // Only for ValueNodes, indicates that the instruction might return something
   // new every time it is executed. For example it creates an object that is
   // unique with regards to strict equality comparison or it reads a value that
@@ -953,6 +1047,9 @@ class OpProperties {
   }
   static constexpr OpProperties CanAllocate() {
     return OpProperties(kCanAllocateBit::encode(true));
+  }
+  static constexpr OpProperties IsStore() {
+    return OpProperties(kIsStoreBit::encode(true));
   }
   static constexpr OpProperties NotIdempotent() {
     return OpProperties(kNotIdempotentBit::encode(true));
@@ -1030,7 +1127,8 @@ class OpProperties {
   using kCanReadBit = kCanThrowBit::Next<bool, 1>;
   using kCanWriteBit = kCanReadBit::Next<bool, 1>;
   using kCanAllocateBit = kCanWriteBit::Next<bool, 1>;
-  using kNotIdempotentBit = kCanAllocateBit::Next<bool, 1>;
+  using kIsStoreBit = kCanAllocateBit::Next<bool, 1>;
+  using kNotIdempotentBit = kIsStoreBit::Next<bool, 1>;
   using kValueRepresentationBits =
       kNotIdempotentBit::Next<ValueRepresentation, 3>;
   using kIsConversionBit = kValueRepresentationBits::Next<bool, 1>;
@@ -1587,15 +1685,16 @@ class NodeBase : public ZoneObject {
   static_assert(OpcodeField::is_valid(kLastOpcode));
   using OpPropertiesField =
       OpcodeField::Next<OpProperties, OpProperties::kSize>;
-  using NumTemporariesNeededField = OpPropertiesField::Next<uint8_t, 2>;
+  using AvailableBitsField = OpPropertiesField::Next<uint8_t, 2>;
+  using InputCountField = AvailableBitsField::Next<size_t, 17>;
+  static_assert(InputCountField::kShift == 32);
+  using NumTemporariesNeededField = InputCountField::Next<uint8_t, 2>;
   using NumDoubleTemporariesNeededField =
       NumTemporariesNeededField::Next<uint8_t, 1>;
-  using InputCountField = NumDoubleTemporariesNeededField::Next<size_t, 17>;
-  static_assert(InputCountField::kShift == 32);
 
  protected:
   // Reserved for intermediate superclasses such as ValueNode.
-  using ReservedField = InputCountField::Next<bool, 1>;
+  using ReservedField = NumDoubleTemporariesNeededField::Next<bool, 1>;
   // Subclasses may use the remaining bitfield bits.
   template <class T, int size>
   using NextBitField = ReservedField::Next<T, size>;
@@ -1657,6 +1756,11 @@ class NodeBase : public ZoneObject {
   template <class T>
   constexpr T* TryCast() {
     return Is<T>() ? static_cast<T*>(this) : nullptr;
+  }
+
+  template <class T>
+  constexpr const T* TryCast() const {
+    return Is<T>() ? static_cast<const T*>(this) : nullptr;
   }
 
   constexpr bool has_inputs() const { return input_count() > 0; }
@@ -2076,6 +2180,11 @@ class ValueNode : public Node {
   void mark_unused_inputs_visited() {
     DCHECK_EQ(use_count_, 0);
     use_count_ = -1;
+  }
+
+  bool is_required_when_unused() const {
+    if (opcode() == Opcode::kAllocationBlock) return false;
+    return properties().is_required_when_unused();
   }
 
   void SetHint(compiler::InstructionOperand hint);
@@ -4755,45 +4864,16 @@ class CreateShallowObjectLiteral
   const int flags_;
 };
 
-class AllocateRaw : public FixedInputValueNodeT<0, AllocateRaw> {
-  using Base = FixedInputValueNodeT<0, AllocateRaw>;
+class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
+  using Base = FixedInputValueNodeT<1, InlinedAllocation>;
 
  public:
-  explicit AllocateRaw(uint64_t bitfield, AllocationType allocation_type,
-                       int size)
-      : Base(bitfield), allocation_type_(allocation_type), size_(size) {}
+  using List = base::ThreadedList<InlinedAllocation>;
 
-  static constexpr OpProperties kProperties = OpProperties::CanAllocate() |
-                                              OpProperties::DeferredCall() |
-                                              OpProperties::NotIdempotent();
+  explicit InlinedAllocation(uint64_t bitfield, int size, FastValue value)
+      : Base(bitfield), size_(size), value_(value) {}
 
-  int MaxCallStackArgs() const { return 0; }
-  void SetValueLocationConstraints();
-  void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
-
-  AllocationType allocation_type() const { return allocation_type_; }
-  int size() const { return size_; }
-
-  // Allow increasing the size for allocation folding.
-  void extend(int size) {
-    DCHECK_GT(size, 0);
-    size_ += size;
-  }
-
- private:
-  AllocationType allocation_type_;
-  int size_;
-};
-
-class FoldedAllocation : public FixedInputValueNodeT<1, FoldedAllocation> {
-  using Base = FixedInputValueNodeT<1, FoldedAllocation>;
-
- public:
-  explicit FoldedAllocation(uint64_t bitfield, int offset)
-      : Base(bitfield), offset_(offset) {}
-
-  Input& raw_allocation() { return input(0); }
+  Input& allocation_block() { return input(0); }
 
   static constexpr OpProperties kProperties = OpProperties::NotIdempotent();
   static constexpr
@@ -4805,10 +4885,69 @@ class FoldedAllocation : public FixedInputValueNodeT<1, FoldedAllocation> {
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
 
-  int offset() const { return offset_; }
+  int size() const { return size_; }
+  const FastValue& value() const { return value_; }
+  FastValue& value() { return value_; }
+
+  int offset() const {
+    DCHECK_NE(offset_, -1);
+    return offset_;
+  }
+  void set_offset(int offset) { offset_ = offset; }
+
+  void add_store_use_count() { store_use_count_++; }
+  int store_use_count() const { return store_use_count_; }
+
+  void add_deopt_use() { deopt_use_count_++; }
+  int deopt_use_count() const { return deopt_use_count_; }
+
+  bool HasEscaped() const {
+    return use_count_ > store_use_count_ + deopt_use_count_;
+  }
 
  private:
-  int offset_;
+  int size_;
+  FastValue value_;
+  int offset_ = -1;  // Set by AllocationBlock during codegen.
+  int store_use_count_ = 0;
+  int deopt_use_count_ = 0;
+
+  InlinedAllocation* next_ = nullptr;
+  InlinedAllocation** next() { return &next_; }
+
+  friend List;
+  friend base::ThreadedListTraits<InlinedAllocation>;
+};
+
+class AllocationBlock : public FixedInputValueNodeT<0, AllocationBlock> {
+  using Base = FixedInputValueNodeT<0, AllocationBlock>;
+
+ public:
+  explicit AllocationBlock(uint64_t bitfield, AllocationType allocation_type)
+      : Base(bitfield), allocation_type_(allocation_type) {}
+
+  static constexpr OpProperties kProperties = OpProperties::CanAllocate() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::NotIdempotent();
+
+  int MaxCallStackArgs() const { return 0; }
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  AllocationType allocation_type() const { return allocation_type_; }
+  int estimated_size() const { return estimated_size_; }
+
+  void Add(InlinedAllocation* alloc) {
+    allocation_list_.Add(alloc);
+    estimated_size_ += alloc->size();
+  }
+
+ private:
+  AllocationType allocation_type_;
+  // Total size of the allocation block if all the InlinedAllocations escape.
+  int estimated_size_ = 0;
+  InlinedAllocation::List allocation_list_;
 };
 
 class CreateFunctionContext
@@ -6253,8 +6392,9 @@ class StoreFixedArrayElementWithWriteBarrier
   explicit StoreFixedArrayElementWithWriteBarrier(uint64_t bitfield)
       : Base(bitfield) {}
 
-  static constexpr OpProperties kProperties =
-      OpProperties::CanWrite() | OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties = OpProperties::CanWrite() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::IsStore();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kInt32,
       ValueRepresentation::kTagged};
@@ -6286,8 +6426,9 @@ class StoreFixedArrayElementNoWriteBarrier
   explicit StoreFixedArrayElementNoWriteBarrier(uint64_t bitfield)
       : Base(bitfield) {}
 
-  static constexpr OpProperties kProperties =
-      OpProperties::CanWrite() | OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties = OpProperties::CanWrite() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::IsStore();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kInt32,
       ValueRepresentation::kTagged};
@@ -6386,7 +6527,8 @@ class StoreFixedDoubleArrayElement
  public:
   explicit StoreFixedDoubleArrayElement(uint64_t bitfield) : Base(bitfield) {}
 
-  static constexpr OpProperties kProperties = OpProperties::CanWrite();
+  static constexpr OpProperties kProperties =
+      OpProperties::CanWrite() | OpProperties::IsStore();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kInt32,
       ValueRepresentation::kHoleyFloat64};
@@ -6552,11 +6694,13 @@ LOAD_TYPED_ARRAY(LoadDoubleTypedArrayElement, OpProperties::Float64(),
     ElementsKind elements_kind_;                                           \
   };
 
-STORE_TYPED_ARRAY(StoreIntTypedArrayElement, OpProperties::CanWrite(),
+STORE_TYPED_ARRAY(StoreIntTypedArrayElement,
+                  OpProperties::CanWrite() | OpProperties::IsStore(),
                   ValueRepresentation::kInt32, INT8_ELEMENTS, INT16_ELEMENTS,
                   INT32_ELEMENTS, UINT8_ELEMENTS, UINT8_CLAMPED_ELEMENTS,
                   UINT16_ELEMENTS, UINT16_ELEMENTS, UINT32_ELEMENTS)
-STORE_TYPED_ARRAY(StoreDoubleTypedArrayElement, OpProperties::CanWrite(),
+STORE_TYPED_ARRAY(StoreDoubleTypedArrayElement,
+                  OpProperties::CanWrite() | OpProperties::IsStore(),
                   ValueRepresentation::kHoleyFloat64, FLOAT32_ELEMENTS,
                   FLOAT64_ELEMENTS)
 #undef STORE_TYPED_ARRAY
@@ -6574,7 +6718,8 @@ class StoreSignedIntDataViewElement
            type == ExternalArrayType::kExternalInt32Array);
   }
 
-  static constexpr OpProperties kProperties = OpProperties::CanWrite();
+  static constexpr OpProperties kProperties =
+      OpProperties::CanWrite() | OpProperties::IsStore();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kInt32,
       ValueRepresentation::kInt32, ValueRepresentation::kTagged};
@@ -6610,7 +6755,8 @@ class StoreDoubleDataViewElement
     DCHECK_EQ(type, ExternalArrayType::kExternalFloat64Array);
   }
 
-  static constexpr OpProperties kProperties = OpProperties::CanWrite();
+  static constexpr OpProperties kProperties =
+      OpProperties::CanWrite() | OpProperties::IsStore();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kInt32,
       ValueRepresentation::kHoleyFloat64, ValueRepresentation::kTagged};
@@ -6640,7 +6786,8 @@ class StoreDoubleField : public FixedInputNodeT<2, StoreDoubleField> {
   explicit StoreDoubleField(uint64_t bitfield, int offset)
       : Base(bitfield), offset_(offset) {}
 
-  static constexpr OpProperties kProperties = OpProperties::CanWrite();
+  static constexpr OpProperties kProperties =
+      OpProperties::CanWrite() | OpProperties::IsStore();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kFloat64};
 
@@ -6666,7 +6813,8 @@ class StoreFloat64 : public FixedInputNodeT<2, StoreFloat64> {
   explicit StoreFloat64(uint64_t bitfield, int offset)
       : Base(bitfield), offset_(offset) {}
 
-  static constexpr OpProperties kProperties = OpProperties::CanWrite();
+  static constexpr OpProperties kProperties =
+      OpProperties::CanWrite() | OpProperties::IsStore();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kFloat64};
 
@@ -6699,8 +6847,9 @@ class StoreTaggedFieldNoWriteBarrier
   // thus need the register snapshot. We thus set the DeferredCall property in
   // StoreTaggedFieldNoWriteBarrier so that it's allocated with enough space for
   // the register snapshot.
-  static constexpr OpProperties kProperties =
-      OpProperties::CanWrite() | OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties = OpProperties::CanWrite() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::IsStore();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
@@ -6737,8 +6886,9 @@ class StoreMap : public FixedInputNodeT<1, StoreMap> {
   explicit StoreMap(uint64_t bitfield, compiler::MapRef map)
       : Base(bitfield), map_(map) {}
 
-  static constexpr OpProperties kProperties =
-      OpProperties::CanWrite() | OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties = OpProperties::CanWrite() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::IsStore();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
@@ -6762,8 +6912,9 @@ class StoreTaggedFieldWithWriteBarrier
   explicit StoreTaggedFieldWithWriteBarrier(uint64_t bitfield, int offset)
       : Base(bitfield), offset_(offset) {}
 
-  static constexpr OpProperties kProperties =
-      OpProperties::CanWrite() | OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties = OpProperties::CanWrite() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::IsStore();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
@@ -6860,7 +7011,8 @@ class UpdateJSArrayLength
  public:
   explicit UpdateJSArrayLength(uint64_t bitfield) : Base(bitfield) {}
 
-  static constexpr OpProperties kProperties = OpProperties::CanWrite();
+  static constexpr OpProperties kProperties =
+      OpProperties::CanWrite() | OpProperties::IsStore();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kInt32, ValueRepresentation::kTagged,
       ValueRepresentation::kInt32};

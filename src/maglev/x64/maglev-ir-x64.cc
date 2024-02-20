@@ -26,15 +26,24 @@ namespace maglev {
 // Nodes
 // ---
 
-void FoldedAllocation::SetValueLocationConstraints() {
-  UseRegister(raw_allocation());
+void InlinedAllocation::SetValueLocationConstraints() {
+  UseRegister(allocation_block());
+  // NOT IDEAL!
+  // if (offset() == 0) {
+  // DefineSameAsFirst(this);
+  // } else {
   DefineAsRegister(this);
+  // }
 }
 
-void FoldedAllocation::GenerateCode(MaglevAssembler* masm,
-                                    const ProcessingState& state) {
-  __ leaq(ToRegister(result()),
-          Operand(ToRegister(raw_allocation()), offset()));
+void InlinedAllocation::GenerateCode(MaglevAssembler* masm,
+                                     const ProcessingState& state) {
+  if (offset() != 0) {
+    __ leaq(ToRegister(result()),
+            Operand(ToRegister(allocation_block()), offset()));
+  } else {
+    __ movq(ToRegister(result()), ToRegister(allocation_block()));
+  }
 }
 
 void LoadTypedArrayLength::SetValueLocationConstraints() {
