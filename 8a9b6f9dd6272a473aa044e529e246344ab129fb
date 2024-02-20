@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28155619_fac30a60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-20T14:55:43Z",
+      "side": 1,
+      "message": "Oops, it should\u0027ve been in the `wasm` folder, `--jitless` doesn\u0027t make sense for wasm.",
+      "parentUuid": "873182d7_3052aa90",
+      "revId": "8a9b6f9dd6272a473aa044e529e246344ab129fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b153c09_b4ea9435",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-02-20T14:51:08Z",
       "side": 1,
       "message": "Shouldn\u0027t you also bail out around here? Currently you\u0027re still calling CreateMergeSnapshot afterwards, which is a bit weird given that we know that the loop is unreachable, no?",
+      "revId": "8a9b6f9dd6272a473aa044e529e246344ab129fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3bddbd_02abeee4",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-20T14:55:43Z",
+      "side": 1,
+      "message": "Currently we still create snapshots for unreachable code paths.\nWe would certainly be able to safe some computing and memory not doing that but the current code writes to the snapshot even in unreachable code paths. Changing that wouldn\u0027t be a one-liner and also has a certain risk.",
+      "parentUuid": "9b153c09_b4ea9435",
       "revId": "8a9b6f9dd6272a473aa044e529e246344ab129fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
