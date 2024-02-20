@@ -16,6 +16,40 @@
       "message": "@dmercadier@chromium.org: PTAL.",
       "revId": "8a9b6f9dd6272a473aa044e529e246344ab129fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "873182d7_3052aa90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-20T14:51:08Z",
+      "side": 1,
+      "message": "LGTM, but the bots don\u0027t seem happy 😭",
+      "revId": "8a9b6f9dd6272a473aa044e529e246344ab129fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b153c09_b4ea9435",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-20T14:51:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you also bail out around here? Currently you\u0027re still calling CreateMergeSnapshot afterwards, which is a bit weird given that we know that the loop is unreachable, no?",
+      "revId": "8a9b6f9dd6272a473aa044e529e246344ab129fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
