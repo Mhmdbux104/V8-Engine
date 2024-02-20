@@ -284,6 +284,7 @@ namespace internal {
   V(Undetectable)                               \
   V(UniqueName)                                 \
   IF_WASM(V, WasmApiFunctionRef)                \
+  IF_WASM(V, WasmFastApiCallData)               \
   IF_WASM(V, WasmArray)                         \
   IF_WASM(V, WasmCapiFunctionData)              \
   IF_WASM(V, WasmContinuationObject)            \
