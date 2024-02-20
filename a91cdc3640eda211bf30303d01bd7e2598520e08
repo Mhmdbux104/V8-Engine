@@ -22,6 +22,30 @@
       },
       "revId": "a91cdc3640eda211bf30303d01bd7e2598520e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a88387a_60bc5d30",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 5285,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-20T15:39:38Z",
+      "side": 1,
+      "message": "I think ideally we would only pull some definitions into the header and keep the implementation in the cc file. At least for the more heavy-weight methods.\nAnd we should probably restrict the inclusion of `flags-impl.h` to `flags.cc` and the unit tests. I think we can do this via the `include_rules` in the `src/DEPS` file.",
+      "parentUuid": "9fdc5bf9_02ae60a4",
+      "range": {
+        "startLine": 5285,
+        "startChar": 4,
+        "endLine": 5285,
+        "endChar": 29
+      },
+      "revId": "a91cdc3640eda211bf30303d01bd7e2598520e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
