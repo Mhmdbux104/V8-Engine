@@ -602,7 +602,8 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
     for (int table_index = 0; table_index < table_count; ++table_index) {
       Handle<WasmIndirectFunctionTable> table =
           instance->GetIndirectFunctionTable(isolate, table_index);
-      if (table->refs()->get(entry_index) == *ref) {
+      if (entry_index < static_cast<int>(table->size()) &&
+          table->refs()->get(entry_index) == *ref) {
         table->targets()
             ->set<ExternalPointerTag::kWasmIndirectFunctionTargetTag>(
                 entry_index, isolate, wasm_code->instruction_start());
@@ -625,7 +626,7 @@ RUNTIME_FUNCTION(Runtime_WasmTriggerTierUp) {
 
     FrameFinder<WasmFrame> frame_finder(isolate);
     int func_index = frame_finder.frame()->function_index();
-    DCHECK_EQ(instance, frame_finder.frame()->wasm_instance());
+    CHECK_EQ(instance, frame_finder.frame()->wasm_instance());
 
     wasm::TriggerTierUp(instance, func_index);
   }
