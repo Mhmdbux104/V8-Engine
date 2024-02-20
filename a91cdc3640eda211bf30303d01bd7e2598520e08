@@ -70,6 +70,30 @@
       },
       "revId": "a91cdc3640eda211bf30303d01bd7e2598520e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67954bd8_9598712d",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 5285,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-20T17:15:35Z",
+      "side": 1,
+      "message": "The only difference between a class and a struct is that a struct starts with an implicit `public:` section and class with `private:`. So forward-declaring methods works just the same.",
+      "parentUuid": "1fccdf21_aa532ed4",
+      "range": {
+        "startLine": 5285,
+        "startChar": 4,
+        "endLine": 5285,
+        "endChar": 29
+      },
+      "revId": "a91cdc3640eda211bf30303d01bd7e2598520e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
