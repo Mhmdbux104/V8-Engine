@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4860df9_17673e05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-20T09:34:10Z",
+      "side": 1,
+      "message": "Did you verify locally that this fixes the timeout?",
+      "revId": "55ba4956e40dfba8d557ece3c85e484b90793a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8616f6fb_031d7d73",
@@ -14,6 +31,40 @@
       "writtenOn": "2024-02-19T18:54:31Z",
       "side": 1,
       "message": "PTAL.\n\nThe test case we looked at earlier now takes 1.4 seconds in Debug mode (0.7 in Release) to realize that it is long-running.",
+      "revId": "55ba4956e40dfba8d557ece3c85e484b90793a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bc5d38_9bf9374c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-20T09:34:10Z",
+      "side": 1,
+      "message": "Nice, LGTM with a question and nit.",
+      "revId": "55ba4956e40dfba8d557ece3c85e484b90793a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633e0a4d_a16774dc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-20T09:34:10Z",
+      "side": 1,
+      "message": "nit: `max_steps_ !\u003d nullptr` implies `for_debugging_`, so the first condition can be removed. There is an existing `DCHECK` for this implication in `StartFunctionBody`, we could also put it in the `LiftoffCompiler` constructor.",
       "revId": "55ba4956e40dfba8d557ece3c85e484b90793a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
