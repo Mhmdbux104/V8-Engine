@@ -439,6 +439,10 @@ class MaglevGraphBuilder {
     }
   }
 
+  bool any_exception_handler_merged() const {
+    return any_exception_handler_merged_;
+  }
+
  private:
   // Helper class for building a subgraph with its own control flow, that is not
   // attached to any bytecode.
@@ -787,6 +791,7 @@ class MaglevGraphBuilder {
           HandlerTableEntry& entry = catch_block_stack_.top();
           if (offset < entry.end) break;
           catch_block_stack_.pop();
+          any_exception_handler_merged_ = true;
         }
       }
       // Push new entries from interpreter handler table where offset >= start
@@ -2381,6 +2386,7 @@ class MaglevGraphBuilder {
   };
   ZoneStack<HandlerTableEntry> catch_block_stack_;
   int next_handler_table_index_ = 0;
+  bool any_exception_handler_merged_ = false;
 
 #ifdef DEBUG
   bool IsNodeCreatedForThisBytecode(ValueNode* node) const {
