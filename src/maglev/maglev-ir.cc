@@ -2591,7 +2591,7 @@ void EmitPolymorphicAccesses(MaglevAssembler* masm, NodeT* node,
     auto& maps = access_info.maps();
 
     bool has_number_map = false;
-    if (HasOnlyStringMaps(base::VectorOf(maps))) {
+    if (compiler::HasOnlyStringMaps(base::VectorOf(maps))) {
       __ JumpIfStringMap(object_map, &next, Label::kFar, false);
       // Fallthrough... to map_found.
     } else {

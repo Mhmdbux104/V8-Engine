@@ -8,6 +8,7 @@
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/machine-optimization-reducer.h"
+#include "src/compiler/turboshaft/maglev-graph-building-early-reducer.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/representations.h"
 #include "src/compiler/turboshaft/required-optimization-reducer.h"
@@ -50,8 +51,9 @@ MachineType MachineTypeFor(maglev::ValueRepresentation repr) {
 class GraphBuilder {
  public:
   using AssemblerT =
-      TSAssembler<MachineOptimizationReducer, VariableReducer,
-                  RequiredOptimizationReducer, ValueNumberingReducer>;
+      TSAssembler<MaglevGraphBuildingEarlyReducer, MachineOptimizationReducer,
+                  VariableReducer, RequiredOptimizationReducer,
+                  ValueNumberingReducer>;
 
   GraphBuilder(Graph& graph, Zone* temp_zone,
                maglev::MaglevCompilationUnit* maglev_compilation_unit)
@@ -254,6 +256,25 @@ class GraphBuilder {
     SetMap(node, __ LoadFixedDoubleArrayElement(
                      Map(node->elements_input()),
                      __ ChangeInt32ToIntPtr(Map(node->index_input()))));
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::LoadPolymorphicTaggedField* node,
+                                const maglev::ProcessingState& state) {
+    OpIndex frame_state = BuildFrameState(node->eager_deopt_info());
+    SetMap(node, __ LoadPolymorphicTaggedField(
+                     Map(node->object_input()), frame_state,
+                     node->eager_deopt_info()->feedback_to_update(),
+                     node->access_infos()));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::LoadPolymorphicDoubleField* node,
+                                const maglev::ProcessingState& state) {
+    OpIndex frame_state = BuildFrameState(node->eager_deopt_info());
+    SetMap(node, __ LoadPolymorphicDoubleField(
+                     Map(node->object_input()), frame_state,
+                     node->eager_deopt_info()->feedback_to_update(),
+                     node->access_infos()));
     return maglev::ProcessResult::kContinue;
   }
 

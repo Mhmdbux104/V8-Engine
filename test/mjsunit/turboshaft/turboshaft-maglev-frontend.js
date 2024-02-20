@@ -246,3 +246,56 @@ function load_double_arr(arr, idx) {
   assertEquals(113.93, f(2.36, 5, 6.54));
   assertUnoptimized(f);
 }
+
+// Testing polymorphic load for kDataLoad, kStringLength and kNotFound
+{
+  function load_property(o) {
+    return o.length;
+  }
+
+  let o1 = { length : 42 };
+  let o2 = "abcdef";
+  let o3 = { x : 17 };
+
+  %PrepareFunctionForOptimization(load_property);
+  assertEquals(42, load_property(o1));
+  assertEquals(6, load_property(o2));
+  %OptimizeFunctionOnNextCall(load_property);
+  assertEquals(42, load_property(o1));
+  assertEquals(6, load_property(o2));
+  assertOptimized(load_property);
+  // Causing a deopt (because wrong heap map)
+  assertEquals(undefined, load_property(o3));
+  assertUnoptimized(load_property);
+  // Reoptimizing with more feedback
+  %OptimizeFunctionOnNextCall(load_property);
+  assertEquals(42, load_property(o1));
+  assertEquals(6, load_property(o2));
+  assertEquals(undefined, load_property(o3));
+  assertOptimized(load_property);
+
+  // Causing another deopt (because Smi)
+  assertEquals(undefined, load_property(42));
+  assertUnoptimized(load_property);
+}
+
+// Testing double polymorphic for kDataLoad and kStringLength
+{
+  function load_property(o) {
+    return o.length;
+  }
+
+  let o1 = { length : 42.5 };
+  let o3 = "abcdef";
+
+  %PrepareFunctionForOptimization(load_property);
+  assertEquals(42.5, load_property(o1));
+  assertEquals(6, load_property(o3));
+  %OptimizeFunctionOnNextCall(load_property);
+  assertEquals(42.5, load_property(o1));
+  assertEquals(6, load_property(o3));
+  assertOptimized(load_property);
+
+  assertEquals(undefined, load_property({}));
+  assertUnoptimized(load_property);
+}

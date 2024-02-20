@@ -170,6 +170,7 @@ class LabelBase {
   Block* block() { return data_.block; }
 
   bool has_incoming_jump() const { return has_incoming_jump_; }
+  bool is_bound() const { return data_.block->IsBound(); }
 
   template <typename A>
   void Goto(A& assembler, const values_t& values) {
@@ -1496,6 +1497,10 @@ class TurboshaftAssemblerOpInterface
     return ObjectIs(object, ObjectIsOp::Kind::kSmi,
                     ObjectIsOp::InputAssumptions::kNone);
   }
+  V<Word32> HeapObjectIsString(V<Object> object) {
+    return ObjectIs(object, ObjectIsOp::Kind::kString,
+                    ObjectIsOp::InputAssumptions::kHeapObject);
+  }
 
   V<Word32> FloatIs(OpIndex input, NumericKind kind,
                     FloatRepresentation input_rep) {
@@ -1551,6 +1556,8 @@ class TurboshaftAssemblerOpInterface
   CONVERT_PRIMITIVE_TO_OBJECT(ConvertInt32ToNumber, Number, Word32, Signed)
   CONVERT_PRIMITIVE_TO_OBJECT(ConvertUint32ToNumber, Number, Word32, Unsigned)
   CONVERT_PRIMITIVE_TO_OBJECT(ConvertWord32ToBoolean, Boolean, Word32, Signed)
+  CONVERT_PRIMITIVE_TO_OBJECT(ConvertFloat64ToHeapNumber, HeapNumber, Float64,
+                              Signed)
 #undef CONVERT_PRIMITIVE_TO_OBJECT
   V<Number> ConvertFloat64ToNumber(V<Float64> input,
                                    CheckForMinusZeroMode minus_zero_mode) {
@@ -2174,6 +2181,15 @@ class TurboshaftAssemblerOpInterface
 
   V<Word32> LoadInstanceTypeField(V<Map> map) {
     return LoadField<Word32>(map, AccessBuilder::ForMapInstanceType());
+  }
+
+  V<Float64> LoadHeapNumberValue(V<HeapNumber> number) {
+    return LoadField<Float64>(number, AccessBuilder::ForHeapNumberValue());
+  }
+
+  V<Tagged> LoadTaggedField(V<Object> object, int field_offset) {
+    return Load(object, LoadOp::Kind::TaggedBase(),
+                MemoryRepresentation::AnyTagged(), field_offset);
   }
 
   V<Word32> HasInstanceType(V<Tagged> object, InstanceType instance_type) {

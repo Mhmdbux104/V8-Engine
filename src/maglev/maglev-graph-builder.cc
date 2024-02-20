@@ -4118,12 +4118,12 @@ ReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
     compiler::PropertyAccessInfo access_info = access_infos.front();
     base::Vector<const compiler::MapRef> maps =
         base::VectorOf(access_info.lookup_start_object_maps());
-    if (HasOnlyStringMaps(maps)) {
+    if (compiler::HasOnlyStringMaps(maps)) {
       // Check for string maps before checking if we need to do an access
       // check. Primitive strings always get the prototype from the native
       // context they're operated on, so they don't need the access check.
       BuildCheckString(lookup_start_object);
-    } else if (HasOnlyNumberMaps(maps)) {
+    } else if (compiler::HasOnlyNumberMaps(maps)) {
       BuildCheckNumber(lookup_start_object);
     } else {
       RETURN_IF_ABORT(BuildCheckMaps(lookup_start_object, maps));
@@ -4461,7 +4461,7 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccessOnTypedArray(
     ValueNode* object, ValueNode* index_object,
     const compiler::ElementAccessInfo& access_info,
     compiler::KeyedAccessMode const& keyed_mode) {
-  DCHECK(HasOnlyJSTypedArrayMaps(
+  DCHECK(compiler::HasOnlyJSTypedArrayMaps(
       base::VectorOf(access_info.lookup_start_object_maps())));
   ElementsKind elements_kind = access_info.elements_kind();
   if (elements_kind == BIGUINT64_ELEMENTS ||
@@ -4522,8 +4522,8 @@ ReduceResult MaglevGraphBuilder::TryBuildElementLoadOnJSArrayOrJSObject(
   base::Vector<const compiler::MapRef> maps =
       base::VectorOf(access_info.lookup_start_object_maps());
 
-  bool is_jsarray = HasOnlyJSArrayMaps(maps);
-  DCHECK(is_jsarray || HasOnlyJSObjectMaps(maps));
+  bool is_jsarray = compiler::HasOnlyJSArrayMaps(maps);
+  DCHECK(is_jsarray || compiler::HasOnlyJSObjectMaps(maps));
 
   ValueNode* elements_array =
       AddNewNode<LoadTaggedField>({object}, JSObject::kElementsOffset);
@@ -4600,8 +4600,8 @@ ReduceResult MaglevGraphBuilder::TryBuildElementStoreOnJSArrayOrJSObject(
     const compiler::KeyedAccessMode& keyed_mode) {
   DCHECK(IsFastElementsKind(elements_kind));
 
-  const bool is_jsarray = HasOnlyJSArrayMaps(maps);
-  DCHECK(is_jsarray || HasOnlyJSObjectMaps(maps));
+  const bool is_jsarray = compiler::HasOnlyJSArrayMaps(maps);
+  DCHECK(is_jsarray || compiler::HasOnlyJSObjectMaps(maps));
 
   // Get the elements array.
   ValueNode* elements_array =
