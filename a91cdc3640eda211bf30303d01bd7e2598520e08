@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fdc5bf9_02ae60a4",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 5285,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-20T15:32:47Z",
+      "side": 1,
+      "message": "This header depends on headers not in v8_shared_internal_headers. Though it\u0027s a bit odd that this is the only header file here with this source files. Though, in several other source sets it\u0027s mixed.\n\nAn alternative might be to turn Flag into a proper class and keep the method definitions in flags.cc.",
+      "range": {
+        "startLine": 5285,
+        "startChar": 4,
+        "endLine": 5285,
+        "endChar": 29
+      },
+      "revId": "a91cdc3640eda211bf30303d01bd7e2598520e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
