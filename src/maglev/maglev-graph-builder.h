@@ -1576,6 +1576,7 @@ class MaglevGraphBuilder {
     // Simple field stores are stores which do nothing but change a field value
     // (i.e. no map transitions or calls into user code).
     static constexpr bool is_simple_field_store =
+        std::is_same_v<NodeT, MaybeGrowAndEnsureWritableFastElements> ||
         std::is_same_v<NodeT, StoreTaggedFieldWithWriteBarrier> ||
         std::is_same_v<NodeT, StoreTaggedFieldNoWriteBarrier> ||
         std::is_same_v<NodeT, StoreDoubleField> ||
@@ -1583,6 +1584,23 @@ class MaglevGraphBuilder {
         std::is_same_v<NodeT, StoreFixedArrayElementWithWriteBarrier> ||
         std::is_same_v<NodeT, StoreFixedArrayElementNoWriteBarrier> ||
         std::is_same_v<NodeT, StoreFixedDoubleArrayElement>;
+
+    static constexpr bool is_elements_array_write =
+        std::is_same_v<NodeT, MaybeGrowAndEnsureWritableFastElements>;
+
+    if constexpr (is_elements_array_write) {
+      // Clear Elements cache.
+      auto& loaded_properties = known_node_aspects().loaded_properties;
+      auto elements_properties = known_node_aspects().loaded_properties.find(
+          KnownNodeAspects::LoadedPropertyMapKey::Elements());
+      if (elements_properties == loaded_properties.end()) return;
+      ValueNode* object = node->object_input().node();
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout << "  * Removing non-constant cached [Elements] for "
+                  << PrintNode(graph_labeller(), object);
+      }
+      elements_properties->second.erase(object);
+    }
 
     // Don't change known node aspects for:
     //
@@ -1993,6 +2011,7 @@ class MaglevGraphBuilder {
       ValueNode* value);
 
   ValueNode* BuildLoadJSArrayLength(ValueNode* js_array);
+  ValueNode* BuildLoadElements(ValueNode* object);
 
   ReduceResult TryBuildPropertyLoad(
       ValueNode* receiver, ValueNode* lookup_start_object,
