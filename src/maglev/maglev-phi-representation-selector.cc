@@ -57,17 +57,25 @@ void MaglevPhiRepresentationSelector::PreProcessBasicBlock(BasicBlock* block) {
   }
 }
 
-namespace {
-
-bool CanHoistUntaggingTo(BasicBlock* block) {
+bool MaglevPhiRepresentationSelector::CanHoistUntaggingTo(BasicBlock* block) {
   if (block->successors().size() != 1) return false;
-  if (!block->successors()[0]->is_loop()) return true;
+  BasicBlock* next = block->successors()[0];
   // To be able to hoist above resumable loops we would have to be able to
   // convert during resumption.
-  return !block->successors()[0]->state()->is_resumable_loop();
+  if (next->is_loop() && next->state()->is_resumable_loop()) return false;
+  // (Conservatively) ensure that there is no exception handler between the
+  // current location and the BB where we want to hoist to.
+  if (!builder_->any_exception_handler_merged()) {
+    return true;
+  }
+  BasicBlock* pos = block;
+  while (pos->successors().size() == 1) {
+    pos = pos->successors()[0];
+    if (!pos->is_loop() && pos->predecessor_count() > 1) return false;
+    if (pos == current_block_) return true;
+  }
+  return false;
 }
-
-}  // namespace
 
 MaglevPhiRepresentationSelector::ProcessPhiResult
 MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
@@ -144,8 +152,15 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
           v8_flags.maglev_hoist_osr_value_phi_untagging &&
           input->Is<InitialValue>() &&
           CanHoistUntaggingTo(*builder_->graph()->begin())) {
-        hoist_untagging = HoistType::kPrologue;
-        continue;
+        // In case of a hole float64 or a non-truncating i32 we can end up
+        // deoptimizing more than required, since the hoisted untagging is not
+        // allowed to do a lossy conversion.
+        if (!node->get_uses_repr_hints().contains_any(
+                {UseRepresentation::kFloat64, UseRepresentation::kUint32,
+                 UseRepresentation::kInt32})) {
+          hoist_untagging = HoistType::kPrologue;
+          continue;
+        }
       }
       if (node->is_loop_phi()) {
         BasicBlock* dominator = node->merge_state()->predecessor_at(0);
@@ -585,7 +600,6 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
       }
       ValueNode* untagged;
       switch (repr) {
-        case ValueRepresentation::kUint32:
         case ValueRepresentation::kInt32:
           if (!deopt_frame) {
             DCHECK(
@@ -606,8 +620,6 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                                block, NewNodePosition::kEnd, deopt_frame);
           }
           break;
-        case ValueRepresentation::kTagged:
-          UNREACHABLE();
         case ValueRepresentation::kFloat64:
         case ValueRepresentation::kHoleyFloat64:
           if (!deopt_frame) {
@@ -624,8 +636,13 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                                    builder_->zone(), {input},
                                    TaggedToFloat64ConversionType::kOnlyNumber),
                                block, NewNodePosition::kEnd, deopt_frame);
+            untagged = AddNode(NodeBase::New<CheckedHoleyFloat64ToFloat64>(
+                                   builder_->zone(), {untagged}),
+                               block, NewNodePosition::kEnd, deopt_frame);
           }
           break;
+        case ValueRepresentation::kTagged:
+        case ValueRepresentation::kUint32:
         case ValueRepresentation::kIntPtr:
           UNREACHABLE();
       }
