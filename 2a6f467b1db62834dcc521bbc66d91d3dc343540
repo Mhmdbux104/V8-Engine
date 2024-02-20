@@ -16,6 +16,24 @@
       "message": "To fix the g++ compilation, I changed here to make template specialization. PTAL",
       "revId": "2a6f467b1db62834dcc521bbc66d91d3dc343540",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df13d369_57aed9a8",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 61
+      },
+      "lineNbr": 3079,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-20T08:50:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "10f41edc_68f76201",
+      "revId": "2a6f467b1db62834dcc521bbc66d91d3dc343540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
