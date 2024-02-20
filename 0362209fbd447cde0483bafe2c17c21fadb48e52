@@ -204,6 +204,30 @@
       },
       "revId": "0362209fbd447cde0483bafe2c17c21fadb48e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00abfe40_949e3398",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4748,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-20T12:12:01Z",
+      "side": 1,
+      "message": "we do another load in `BuildTransitionElementsKindAndCompareMaps`, but we don\u0027t do another load in `BuildCompareMaps` -- so if `access_infos[0]` does `handle_transitions` but `access_infos[1]` doesn\u0027t, it can transition the map of `object`, fail the comparison, continue through to `BuildCompareMaps` for `access_infos[0]`, and now `BuildCompareMaps` is using a stale map.\n\nThat said, I guess `BuildTransitionElementsKindOrCompareMaps` is guaranteed to only transition the map if the compare will succeed, so maybe it\u0027s actually fine. Would be nice to assert somehow that this map still matches the object map...",
+      "parentUuid": "3da8c411_2757c6a3",
+      "range": {
+        "startLine": 4746,
+        "startChar": 0,
+        "endLine": 4748,
+        "endChar": 68
+      },
+      "revId": "0362209fbd447cde0483bafe2c17c21fadb48e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

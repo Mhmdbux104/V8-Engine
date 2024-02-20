@@ -16,6 +16,29 @@
       "message": "PTAL again!",
       "revId": "ba22a15a4be64303f1a4169208f1178e4a443a27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc943a2_5b6e94df",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-20T12:12:01Z",
+      "side": 1,
+      "message": "this is to prevent `TryBuildPropertyLoad` from failing, right? It\u0027s a bit fragile, let\u0027s get this TODO done soon. You\u0027re also missing a case for `kDictionaryProtoDataConstant`, if `TryFoldLoadDictPrototypeConstant` fails, and for API calls where the ref creation for the API object fails.",
+      "range": {
+        "startLine": 4089,
+        "startChar": 6,
+        "endLine": 4089,
+        "endChar": 8
+      },
+      "revId": "ba22a15a4be64303f1a4169208f1178e4a443a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
