@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb14e5a2_213bbae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-20T08:24:09Z",
+      "side": 1,
+      "message": "Can you point me to implicit scope you mentioned and is preventing us from just using a regular `EmbedderStackStateScope` here?",
+      "revId": "5d34c4664fcdcf06bdf44787f4bbe959468d4bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
