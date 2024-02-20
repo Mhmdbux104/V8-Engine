@@ -3145,7 +3145,6 @@ v8_header_set("v8_flags") {
 
   sources = [
     "src/flags/flag-definitions.h",
-    "src/flags/flags-impl.h",
     "src/flags/flags.h",
   ]
 
@@ -5283,6 +5282,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/extensions/ignition-statistics-extension.cc",
     "src/extensions/statistics-extension.cc",
     "src/extensions/trigger-failure-extension.cc",
+    "src/flags/flags-impl.h",
     "src/flags/flags.cc",
     "src/handles/global-handles.cc",
     "src/handles/handles.cc",
