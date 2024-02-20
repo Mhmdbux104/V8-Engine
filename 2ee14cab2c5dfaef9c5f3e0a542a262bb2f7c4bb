@@ -39,6 +39,30 @@
       },
       "revId": "2ee14cab2c5dfaef9c5f3e0a542a262bb2f7c4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c25e0f6_d632b545",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-20T15:13:46Z",
+      "side": 1,
+      "message": "`while (true) {}` ? Or can\u0027t we have non-terminating loops in maglev?",
+      "parentUuid": "9ddb959b_ed3ee1b6",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 44
+      },
+      "revId": "2ee14cab2c5dfaef9c5f3e0a542a262bb2f7c4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
