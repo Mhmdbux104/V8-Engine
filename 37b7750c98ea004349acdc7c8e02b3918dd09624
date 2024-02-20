@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6a9205_bb57f2e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-20T21:32:22Z",
+      "side": 1,
+      "message": "Implemented also for Turboshaft, as suggested.",
+      "parentUuid": "1a6ecc15_1b7b3ec3",
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc5ce18b_49ecc657",
@@ -66,6 +84,30 @@
       "writtenOn": "2024-02-20T08:05:31Z",
       "side": 1,
       "message": "Why do you need this?",
+      "range": {
+        "startLine": 1652,
+        "startChar": 4,
+        "endLine": 1659,
+        "endChar": 5
+      },
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2761562_34558416",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-20T21:32:22Z",
+      "side": 1,
+      "message": "See below.",
+      "parentUuid": "cc5ce18b_49ecc657",
       "range": {
         "startLine": 1652,
         "startChar": 4,
@@ -101,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbc1d111_f894e856",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-20T21:32:22Z",
+      "side": 1,
+      "message": "I could not find a better way to avoid instructions like the following:\n```\nv4(2) \u003d X64Shr \u0026\u0026 select if equal v5(R) #IMM v4(R) v5(R)\n```\nthat would become:\n```\nshrq rax, IMM\ncmovzq rdx, rax\n```\nwhich doesn\u0027t work because the shift instruction modifies the same register that is used in the `cmovq`.",
+      "parentUuid": "01d375db_e811a6de",
+      "range": {
+        "startLine": 2006,
+        "startChar": 4,
+        "endLine": 2013,
+        "endChar": 5
+      },
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f45e9d5c_1ad20534",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 5
@@ -112,6 +178,30 @@
       "writtenOn": "2024-02-20T08:05:31Z",
       "side": 1,
       "message": "A little bit more verbose, but I propose to rename these to `can_cover_for_branch_continuation` and `can_cover_for_select_continuation`.\n(or feel free to suggest other names, but `is_branch_continuation` sounds like it is equivalent to `cont-\u003eIsBranch()`, except that it isn\u0027t)",
+      "range": {
+        "startLine": 4087,
+        "startChar": 0,
+        "endLine": 4090,
+        "endChar": 65
+      },
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "677c5a8b_87d41de8",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4090,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-20T21:32:22Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "f45e9d5c_1ad20534",
       "range": {
         "startLine": 4087,
         "startChar": 0,
@@ -135,6 +225,30 @@
       "writtenOn": "2024-02-20T08:05:31Z",
       "side": 1,
       "message": "I don\u0027t see why, could you explain?",
+      "range": {
+        "startLine": 4093,
+        "startChar": 4,
+        "endLine": 4094,
+        "endChar": 12
+      },
+      "revId": "37b7750c98ea004349acdc7c8e02b3918dd09624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a910de_2e0d048b",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4094,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-20T21:32:22Z",
+      "side": 1,
+      "message": "This was supposed to cover the case of an instruction like:\n```\nv4(2) \u003d X64Shr \u0026\u0026 select if equal v5(R) #IMM v4(R) v4(R)\n```\nthat would become something like:\n```\nshrq rax, IMM\ncmovzq rax, rax\n```\nwhich is useless, admittedly, but also wrong because v4 gets modified by the shift instruction before the cmove.",
+      "parentUuid": "d77c7e82_3b42ec6b",
       "range": {
         "startLine": 4093,
         "startChar": 4,
