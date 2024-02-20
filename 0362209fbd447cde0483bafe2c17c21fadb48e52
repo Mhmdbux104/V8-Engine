@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d33a2c4_fec35b3c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4073,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-02-20T09:41:26Z",
+      "side": 1,
+      "message": "Right, I think it is possible... but I would like to land separately first, check that everything works. I think it is easier to cleanup later once it sticks. For instance, it currently does not have the number map treatment. We also cannot fail which is nice to state that.\nBut I\u0027ll add a todo!",
+      "parentUuid": "220e7c37_98821cdc",
+      "range": {
+        "startLine": 4073,
+        "startChar": 7,
+        "endLine": 4073,
+        "endChar": 51
+      },
+      "revId": "0362209fbd447cde0483bafe2c17c21fadb48e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d82c9b_a7ec4943",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-19T12:41:03Z",
       "side": 1,
       "message": "optional: you could cache the index of the access_info that holds the map in the `has_number_map` loop above, and check it here (rather than checking all maps for IsHeapNumberMap twice). Alternatively, at least check `has_number_map` here to avoid searching for `HasNumberMap` when we know there aren\u0027t any.",
+      "range": {
+        "startLine": 4128,
+        "startChar": 10,
+        "endLine": 4128,
+        "endChar": 22
+      },
+      "revId": "0362209fbd447cde0483bafe2c17c21fadb48e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f85363_1519f84e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4128,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-02-20T09:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d82c9b_a7ec4943",
       "range": {
         "startLine": 4128,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea030ea4_ce79fe10",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4135,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-02-20T09:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4a79f44_bbaab73f",
+      "range": {
+        "startLine": 4135,
+        "startChar": 6,
+        "endLine": 4135,
+        "endChar": 24
+      },
+      "revId": "0362209fbd447cde0483bafe2c17c21fadb48e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f935ba8f_a73cbe17",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-02-19T12:41:03Z",
       "side": 1,
       "message": "this isn\u0027t strictly the same as the previous code, since we are allowed to transition the elements kind and then compare maps later",
+      "range": {
+        "startLine": 4746,
+        "startChar": 0,
+        "endLine": 4748,
+        "endChar": 68
+      },
+      "revId": "0362209fbd447cde0483bafe2c17c21fadb48e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da8c411_2757c6a3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4748,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-02-20T09:41:26Z",
+      "side": 1,
+      "message": "You are correct, but if we fall into BuildTransitionElementsKindAndCompareMaps, we do another load (see line 3471). The first load of the loop would then be deduplicated by CSE quite straightforwardly.\n\nIf we keep falling into BuildCompareMaps, we don\u0027t need to re-load the map.",
+      "parentUuid": "f935ba8f_a73cbe17",
       "range": {
         "startLine": 4746,
         "startChar": 0,
