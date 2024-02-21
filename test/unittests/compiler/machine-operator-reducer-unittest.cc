@@ -2979,7 +2979,7 @@ TEST_F(MachineOperatorReducerTest, Float64LogWithConstant) {
         Reduce(graph()->NewNode(machine()->Float64Log(), Float64Constant(x)));
     ASSERT_TRUE(r.Changed());
     EXPECT_THAT(r.replacement(),
-                IsFloat64Constant(NanSensitiveDoubleEq(base::ieee754::log(x))));
+                IsFloat64Constant(NanSensitiveDoubleEq(LOG_IMPL(x))));
   }
 }
 
@@ -3006,9 +3006,8 @@ TEST_F(MachineOperatorReducerTest, Float64PowWithConstant) {
       Reduction const r = Reduce(graph()->NewNode(
           machine()->Float64Pow(), Float64Constant(x), Float64Constant(y)));
       ASSERT_TRUE(r.Changed());
-      EXPECT_THAT(
-          r.replacement(),
-          IsFloat64Constant(NanSensitiveDoubleEq(base::ieee754::pow(x, y))));
+      EXPECT_THAT(r.replacement(),
+                  IsFloat64Constant(NanSensitiveDoubleEq(POW_IMPL(x, y))));
     }
   }
 }
