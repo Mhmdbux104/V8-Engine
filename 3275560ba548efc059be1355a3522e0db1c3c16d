@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34cce0e_178974b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-21T14:16:33Z",
+      "side": 1,
+      "message": "Could you also add the trybot v8_linux64_sandbox_testing_compile_rel you added in the v8 CL? Should be in try.star.",
+      "revId": "3275560ba548efc059be1355a3522e0db1c3c16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2447698b_6ff3f9c2",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-02-21T13:52:03Z",
       "side": 1,
       "message": "I\u0027m not sure about this one. This isn\u0027t an ASan build, but I don\u0027t see any non-asan (or tsan, etc.) bucket?",
+      "range": {
+        "startLine": 129,
+        "startChar": 74,
+        "endLine": 129,
+        "endChar": 81
+      },
+      "revId": "3275560ba548efc059be1355a3522e0db1c3c16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9504e2f1_b41120fe",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-21T14:16:33Z",
+      "side": 1,
+      "message": "Yes this is fine. It\u0027s just a formality into which GS bucket we\u0027re putting things. In principle it could be all in one big bucket, since creating new ones is a bit tedious. The names are just historical.",
+      "parentUuid": "2447698b_6ff3f9c2",
       "range": {
         "startLine": 129,
         "startChar": 74,
