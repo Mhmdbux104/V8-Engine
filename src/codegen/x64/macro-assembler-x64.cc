@@ -3959,6 +3959,9 @@ int MacroAssembler::CallCFunction(Register function, int num_arguments,
            kScratchRegister);
       movq(Operand(kRootRegister, IsolateData::fast_c_call_caller_fp_offset()),
            rbp);
+#if DEBUG
+      movq(Operand(kRootRegister, IsolateData::context_offset()), Immediate(0));
+#endif
     } else {
       DCHECK_NOT_NULL(isolate());
       // Use alternative scratch register in order not to overwrite
@@ -3973,7 +3976,11 @@ int MacroAssembler::CallCFunction(Register function, int num_arguments,
       movq(ExternalReferenceAsOperand(
                ExternalReference::fast_c_call_caller_fp_address(isolate())),
            rbp);
-
+#if DEBUG
+      movq(ExternalReferenceAsOperand(
+               ExternalReference::context_address(isolate()), kScratchRegister),
+           Immediate(0));
+#endif
       popq(scratch);
     }
   }

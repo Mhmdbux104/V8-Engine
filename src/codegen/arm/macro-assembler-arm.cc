@@ -2782,6 +2782,10 @@ int MacroAssembler::CallCFunction(Register function, int num_reg_arguments,
                                  IsolateData::fast_c_call_caller_pc_offset()));
       str(fp, MemOperand(kRootRegister,
                          IsolateData::fast_c_call_caller_fp_offset()));
+#if DEBUG
+      mov(pc_scratch, Operand(0));
+      str(pc_scratch, MemOperand(kRootRegister, IsolateData::context_offset()));
+#endif
     } else {
       DCHECK_NOT_NULL(isolate());
       Register addr_scratch = r4;
@@ -2793,7 +2797,12 @@ int MacroAssembler::CallCFunction(Register function, int num_reg_arguments,
       Move(addr_scratch,
            ExternalReference::fast_c_call_caller_fp_address(isolate()));
       str(fp, MemOperand(addr_scratch));
-
+#if DEBUG
+      mov(pc_scratch, Operand(0));
+      str(pc_scratch,
+          ExternalReferenceAsOperand(
+              ExternalReference::context_address(isolate()), addr_scratch));
+#endif
       Pop(addr_scratch);
     }
 

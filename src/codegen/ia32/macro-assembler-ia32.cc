@@ -1997,6 +1997,14 @@ int MacroAssembler::CallCFunction(Register function, int num_arguments,
                   ExternalReference::fast_c_call_caller_fp_address(isolate()),
                   scratch),
         ebp);
+
+#if DEBUG
+    mov(root_array_available()
+            ? Operand(kRootRegister, IsolateData::context_offset())
+            : ExternalReferenceAsOperand(
+                  ExternalReference::context_address(isolate()), scratch),
+        Immediate(0));
+#endif
   }
 
   call(function);
