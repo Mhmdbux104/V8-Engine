@@ -1997,6 +1997,12 @@ int MacroAssembler::CallCFunction(Register function, int num_arguments,
                   ExternalReference::fast_c_call_caller_fp_address(isolate()),
                   scratch),
         ebp);
+
+#if DEBUG
+    ExternalReference context_address =
+        ExternalReference::Create(IsolateAddressId::kContextAddress, isolate());
+    mov(ExternalReferenceAsOperand(context_address, scratch), Immediate(0));
+#endif
   }
 
   call(function);
