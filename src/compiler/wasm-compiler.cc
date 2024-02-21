@@ -3703,9 +3703,10 @@ std::pair<Node*, BoundsCheckResult> WasmGraphBuilder::BoundsCheckMem(
                                IsolateData::wasm64_oob_offset_offset());
       Node* cond = gasm_->Word64Shr(
           converted_index, Int64Constant(memory->GetMemory64GuardsShift()));
+      Node* cmp_zero = gasm_->Word64Equal(cond, Int64Constant(0));
       Node* modified_index =
           mcgraph()->graph()->NewNode(mcgraph()->machine()->Word64Select().op(),
-                                      cond, true_node, converted_index);
+                                      cmp_zero, converted_index, true_node);
       return {modified_index, BoundsCheckResult::kTrapHandler};
     } else {
       return {converted_index, BoundsCheckResult::kTrapHandler};

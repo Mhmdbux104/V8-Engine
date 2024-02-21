@@ -5637,13 +5637,14 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
             compiler::EnforceBoundsCheck::kCanOmitBoundsCheck) {
       if (memory->is_memory64) {
         converted_index = __ Select(
-            __ Word64ShiftRightLogical(
-                V<Word64>::Cast(converted_index),
-                memory->GetMemory64GuardsShift()),  // cond
+            __ Word64Equal(
+                __ Word64ShiftRightLogical(V<Word64>::Cast(converted_index),
+                                           memory->GetMemory64GuardsShift()),
+                0),                            // cond
+            V<Word64>::Cast(converted_index),  // vtrue
             __ Load(__ LoadRootRegister(), LoadOp::Kind::RawAligned(),
                     MemoryRepresentation::UintPtr(),
-                    IsolateData::wasm64_oob_offset_offset()),  // vtrue
-            V<Word64>::Cast(converted_index),                  // vfalse
+                    IsolateData::wasm64_oob_offset_offset()),  // vfalse
             RegisterRepresentation::Word64(), BranchHint::kNone,
             Implementation::kCMove);
       }
