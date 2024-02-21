@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b79efa_e823e44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-21T09:27:13Z",
+      "side": 1,
+      "message": "I changed it entirely, as we agreed offline.",
+      "parentUuid": "b853a822_6e3c3c68",
+      "revId": "5d34c4664fcdcf06bdf44787f4bbe959468d4bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe61d388_30cd53cd",
@@ -67,6 +85,30 @@
       "writtenOn": "2024-02-20T08:44:37Z",
       "side": 1,
       "message": "Since this is already used in `CppHeap`, can we just have a single override state that is stored on `Heap` and that both components set. (With CHECKs that the set state makes sense)",
+      "range": {
+        "startLine": 5984,
+        "startChar": 44,
+        "endLine": 5984,
+        "endChar": 64
+      },
+      "revId": "5d34c4664fcdcf06bdf44787f4bbe959468d4bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885bc853_d5aa86cb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5984,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-21T09:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe61d388_30cd53cd",
       "range": {
         "startLine": 5984,
         "startChar": 44,

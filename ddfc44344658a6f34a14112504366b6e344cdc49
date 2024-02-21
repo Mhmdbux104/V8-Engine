@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b7f46d_5b4a8744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-21T09:27:13Z",
+      "side": 1,
+      "message": "The bots seem to be happy now, PTAL.",
+      "revId": "ddfc44344658a6f34a14112504366b6e344cdc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
