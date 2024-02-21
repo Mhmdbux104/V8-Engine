@@ -862,6 +862,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
     TNode<Uint16T> instance_type, const StoreICParameters* p,
     ExitPoint* exit_point, Label* slow, Maybe<LanguageMode> maybe_language_mode,
     UseStubCache use_stub_cache) {
+  // Print("EmitGenericPropertyStore\n");
   CSA_DCHECK(this, IsSimpleObjectMap(receiver_map));
   // TODO(rmcilroy) Type as Struct once we use a trimmed down
   // LoadAccessorFromFastObject instead of LoadPropertyFromFastObject.
@@ -876,6 +877,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 
   BIND(&fast_properties);
   {
+    // Print("fast_properties\n");
     Comment("fast property store");
     TNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
     Label descriptor_found(this), lookup_transition(this);
@@ -889,6 +891,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
     if (!IsAnyDefineOwn()) {
       BIND(&descriptor_found);
       {
+        // Print("descriptor_found\n");
         TNode<IntPtrT> name_index = var_name_index.value();
         TNode<Uint32T> details = LoadDetailsByKeyIndex(descriptors, name_index);
         Label data_property(this);
@@ -910,6 +913,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 
         BIND(&data_property);
         {
+          // Print("data_property\n");
           Label shared(this);
           GotoIf(IsJSSharedStructInstanceType(instance_type), &shared);
 
@@ -921,6 +925,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 
           BIND(&shared);
           {
+            // Print("shared\n");
             StoreJSSharedStructField(p->context(), receiver, receiver_map,
                                      descriptors, name_index, details,
                                      p->value());
@@ -932,6 +937,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 
     BIND(&lookup_transition);
     {
+      // Print("lookup_transition\n");
       Comment("lookup transition");
       CheckForAssociatedProtector(name, slow);
 
@@ -1061,6 +1067,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
   if (ShouldCallSetter()) {
     BIND(&accessor);
     {
+      // Print("accessor\n");
       Label not_callable(this);
       TNode<HeapObject> accessor_pair = CAST(var_accessor_pair.value());
       GotoIf(IsAccessorInfo(accessor_pair), slow);
@@ -1100,6 +1107,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
   if (!ShouldReconfigureExisting() && !IsAnyDefineOwn()) {
     BIND(&readonly);
     {
+      // Print("readonly\n");
       LanguageMode language_mode;
       if (maybe_language_mode.To(&language_mode)) {
         if (language_mode == LanguageMode::kStrict) {
@@ -1110,6 +1118,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
           exit_point->Return(p->value());
         }
       } else {
+        // Print("CallRuntime(Runtime::kThrowTypeErrorIfStrict\n");
         CallRuntime(Runtime::kThrowTypeErrorIfStrict, p->context(),
                     SmiConstant(MessageTemplate::kStrictReadOnlyProperty), name,
                     Typeof(p->receiver()), p->receiver());

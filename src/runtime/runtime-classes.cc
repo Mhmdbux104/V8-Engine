@@ -318,6 +318,7 @@ bool AddDescriptorsByTemplate(
     // "has_interesting_properties".
     if (name->IsInteresting(isolate)) {
       map->set_may_have_interesting_properties(true);
+      JSObject::InvalidateInterestingChains(*map, isolate);
     }
     DCHECK(IsUniqueName(name));
     PropertyDetails details = descriptors_template->GetDetails(i);
@@ -516,6 +517,7 @@ bool InitClassPrototype(Isolate* isolate,
     map->set_is_dictionary_map(true);
     map->set_is_migration_target(false);
     map->set_may_have_interesting_properties(true);
+    JSObject::InvalidateInterestingChains(*map, isolate);
     map->set_construction_counter(Map::kNoSlackTracking);
 
     Handle<PropertyDictionary> properties_dictionary_template =
@@ -565,6 +567,7 @@ bool InitClassConstructor(Isolate* isolate,
                                ReadOnlyRoots(isolate).empty_descriptor_array());
     map->set_is_migration_target(false);
     map->set_may_have_interesting_properties(true);
+    JSObject::InvalidateInterestingChains(*map, isolate);
     map->set_construction_counter(Map::kNoSlackTracking);
 
     if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
