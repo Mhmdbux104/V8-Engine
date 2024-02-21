@@ -280,7 +280,7 @@ class MachineOptimizationReducer : public Next {
           DCHECK_EQ(std::nearbyint(2.5), 2);
           return __ Float32Constant(std::nearbyint(k));
         case FloatUnaryOp::Kind::kLog:
-          return __ Float32Constant(base::ieee754::log(k));
+          return __ Float32Constant(LOG_IMPL(k));
         case FloatUnaryOp::Kind::kSqrt:
           return __ Float32Constant(std::sqrt(k));
         case FloatUnaryOp::Kind::kExp:
@@ -344,7 +344,7 @@ class MachineOptimizationReducer : public Next {
           DCHECK_EQ(std::nearbyint(2.5), 2);
           return __ Float64Constant(std::nearbyint(k));
         case FloatUnaryOp::Kind::kLog:
-          return __ Float64Constant(base::ieee754::log(k));
+          return __ Float64Constant(LOG_IMPL(k));
         case FloatUnaryOp::Kind::kSqrt:
           return __ Float64Constant(std::sqrt(k));
         case FloatUnaryOp::Kind::kExp:
@@ -464,7 +464,7 @@ class MachineOptimizationReducer : public Next {
         case Kind::kDiv:
           return __ Float32Constant(k1 / k2);
         case Kind::kPower:
-          return __ Float32Constant(base::ieee754::pow(k1, k2));
+          return __ Float32Constant(POW_IMPL(k1, k2));
         case Kind::kAtan2:
           return __ Float32Constant(base::ieee754::atan2(k1, k2));
         case Kind::kMod:
@@ -490,7 +490,7 @@ class MachineOptimizationReducer : public Next {
         case Kind::kMod:
           return __ Float64Constant(Modulo(k1, k2));
         case Kind::kPower:
-          return __ Float64Constant(base::ieee754::pow(k1, k2));
+          return __ Float64Constant(POW_IMPL(k1, k2));
         case Kind::kAtan2:
           return __ Float64Constant(base::ieee754::atan2(k1, k2));
       }

@@ -2918,6 +2918,11 @@ DEFINE_BOOL(single_threaded_gc_in_background, false,
 DEFINE_BOOL(use_libm_trig_functions, true, "use libm trig functions")
 #endif
 
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+DEFINE_BOOL(use_libm_log_function, true, "use libm log functions")
+DEFINE_BOOL(use_libm_pow_function, true, "use libm pow functions")
+#endif
+
 #undef FLAG
 
 #ifdef VERIFY_PREDICTABLE

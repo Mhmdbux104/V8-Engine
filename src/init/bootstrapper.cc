@@ -3599,10 +3599,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     double const kE = base::ieee754::exp(1.0);
     double const kPI = 3.1415926535897932;
     InstallConstant(isolate_, math, "E", factory->NewNumber(kE));
-    InstallConstant(isolate_, math, "LN10",
-                    factory->NewNumber(base::ieee754::log(10.0)));
-    InstallConstant(isolate_, math, "LN2",
-                    factory->NewNumber(base::ieee754::log(2.0)));
+    InstallConstant(isolate_, math, "LN10", factory->NewNumber(LOG_IMPL(10.0)));
+    InstallConstant(isolate_, math, "LN2", factory->NewNumber(LOG_IMPL(2.0)));
     InstallConstant(isolate_, math, "LOG10E",
                     factory->NewNumber(base::ieee754::log10(kE)));
     InstallConstant(isolate_, math, "LOG2E",

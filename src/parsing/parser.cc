@@ -208,7 +208,7 @@ bool Parser::ShortcutNumericLiteralBinaryExpression(Expression** x,
         return true;
       }
       case Token::kExp:
-        *x = factory()->NewNumberLiteral(base::ieee754::pow(x_val, y_val), pos);
+        *x = factory()->NewNumberLiteral(POW_IMPL(x_val, y_val), pos);
         return true;
       default:
         break;
