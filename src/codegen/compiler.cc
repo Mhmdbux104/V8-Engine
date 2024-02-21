@@ -616,6 +616,21 @@ void TurbofanCompilationJob::RecordCompilationStats(ConcurrencyMode mode,
           CachedTieringDecision::kEarlyMaglev) {
     shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyTurbofan);
   }
+  if (compilation_info()->closure()->feedback_vector()->profiling()) {
+    if (compilation_info()->closure()->feedback_vector()->Serialize(
+            isolate, *compilation_info()->closure(),
+            compilation_info()->inlined_functions(),
+            compilation_info()->code()->instruction_size())) {
+      shared->set_cached_tiering_decision_by_serialization(
+          CachedTieringDecisionBySerialization::kRightNowTurbofan);
+    } else {
+      compilation_info()->closure()->feedback_vector()->set_profiling(false);
+      shared->set_cached_tiering_decision_by_serialization(
+          CachedTieringDecisionBySerialization::kNormal);
+      shared->set_feedback_data(*isolate->factory()->undefined_value(),
+                                kReleaseStore);
+    }
+  }
 }
 
 void TurbofanCompilationJob::RecordFunctionCompilation(
@@ -4184,6 +4199,23 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     if (v8_flags.profile_guided_optimization &&
         shared->cached_tiering_decision() == CachedTieringDecision::kPending) {
       shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyMaglev);
+    }
+    if (function->feedback_vector()->profiling()) {
+      if (function->feedback_vector()->Serialize(isolate, *function,
+                                                 job->inlined_functions(),
+                                                 code->instruction_size())) {
+        if (shared->cached_tiering_decision_by_serialization() !=
+            CachedTieringDecisionBySerialization::kRightNowTurbofan) {
+          shared->set_cached_tiering_decision_by_serialization(
+              CachedTieringDecisionBySerialization::kRightNowMaglev);
+        }
+      } else {
+        function->feedback_vector()->set_profiling(false);
+        shared->set_cached_tiering_decision_by_serialization(
+            CachedTieringDecisionBySerialization::kNormal);
+        shared->set_feedback_data(*isolate->factory()->undefined_value(),
+                                  kReleaseStore);
+      }
     }
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),

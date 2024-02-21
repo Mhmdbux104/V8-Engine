@@ -10,6 +10,7 @@
 #include "src/base/bit-field.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/codegen/optimized-compilation-info.h"
 #include "src/common/globals.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/feedback-cell.h"
@@ -245,6 +246,12 @@ class FeedbackVector
   DECL_GETTER(metadata, Tagged<FeedbackMetadata>)
   DECL_ACQUIRE_GETTER(metadata, Tagged<FeedbackMetadata>)
 
+  bool Serialize(
+      Isolate* isolate, Tagged<JSFunction> function,
+      OptimizedCompilationInfo::InlinedFunctionList& inlined_functions,
+      int instruction_size);
+  void Deserialize(Isolate* isolate, Tagged<JSFunction> function);
+
   // Forward declare the non-atomic accessors.
   using TorqueGeneratedFeedbackVector::invocation_count;
   using TorqueGeneratedFeedbackVector::set_invocation_count;
@@ -311,6 +318,9 @@ class FeedbackVector
 
   inline bool interrupt_budget_reset_by_ic_change() const;
   inline void set_interrupt_budget_reset_by_ic_change(bool value);
+
+  inline bool profiling() const;
+  inline void set_profiling(bool value);
 
   void reset_flags();
 
@@ -919,7 +929,6 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   // Make sure we don't overflow the smi.
   static_assert(LEXICAL_MODE_BIT_FIELDS_Ranges::kBitsCount <= kSmiValueSize);
 
- private:
   template <typename FeedbackType>
   inline void SetFeedback(Tagged<FeedbackType> feedback,
                           WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
@@ -928,6 +937,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
                           Tagged<FeedbackExtraType> feedback_extra,
                           WriteBarrierMode mode_extra = UPDATE_WRITE_BARRIER);
 
+ private:
   inline Tagged<MaybeObject> UninitializedSentinel() const;
   inline Tagged<MaybeObject> MegamorphicSentinel() const;
   inline Tagged<MaybeObject> MegaDOMSentinel() const;
