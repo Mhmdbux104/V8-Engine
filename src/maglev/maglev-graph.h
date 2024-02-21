@@ -10,6 +10,7 @@
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/compiler/heap-refs.h"
 #include "src/maglev/maglev-basic-block.h"
+#include "src/maglev/maglev-ir.h"
 
 namespace v8 {
 namespace internal {
@@ -40,6 +41,7 @@ class Graph final : public ZoneObject {
         register_inputs_(),
         constants_(zone),
         inlined_functions_(zone),
+        allocation_blocks_(zone),
         is_osr_(is_osr) {}
 
   BasicBlock* operator[](int i) { return blocks_[i]; }
@@ -107,6 +109,9 @@ class Graph final : public ZoneObject {
   inlined_functions() {
     return inlined_functions_;
   }
+  ZoneVector<AllocationBlock*>& allocation_blocks() {
+    return allocation_blocks_;
+  }
   bool has_recursive_calls() const { return has_recursive_calls_; }
   void set_has_recursive_calls(bool value) { has_recursive_calls_ = value; }
 
@@ -139,6 +144,7 @@ class Graph final : public ZoneObject {
   compiler::ZoneRefMap<compiler::ObjectRef, Constant*> constants_;
   ZoneVector<OptimizedCompilationInfo::InlinedFunctionHolder>
       inlined_functions_;
+  ZoneVector<AllocationBlock*> allocation_blocks_;
   bool has_recursive_calls_ = false;
   int total_inlined_bytecode_size_ = 0;
   bool is_osr_ = false;
