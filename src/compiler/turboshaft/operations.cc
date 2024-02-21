@@ -1478,6 +1478,16 @@ std::ostream& operator<<(std::ostream& os, Simd128UnaryOp::Kind kind) {
 #undef PRINT_KIND
 }
 
+std::ostream& operator<<(std::ostream& os, Simd256UnaryOp::Kind kind) {
+  switch (kind) {
+#define PRINT_KIND(kind)              \
+  case Simd256UnaryOp::Kind::k##kind: \
+    return os << #kind;
+    FOREACH_SIMD_256_UNARY_OPCODE(PRINT_KIND)
+  }
+#undef PRINT_KIND
+}
+
 std::ostream& operator<<(std::ostream& os, Simd128ShiftOp::Kind kind) {
   switch (kind) {
 #define PRINT_KIND(kind)              \

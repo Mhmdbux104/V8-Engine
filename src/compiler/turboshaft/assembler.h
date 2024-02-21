@@ -3412,6 +3412,10 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableSimd128Unary(input, kind);
   }
 
+  V<Simd256> Simd256Unary(V<Simd256> input, Simd256UnaryOp::Kind kind) {
+    return ReduceIfReachableSimd256Unary(input, kind);
+  }
+
   V<Simd128> Simd128Shift(V<Simd128> input, V<Word32> shift,
                           Simd128ShiftOp::Kind kind) {
     return ReduceIfReachableSimd128Shift(input, shift, kind);
