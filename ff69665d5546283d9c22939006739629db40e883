@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6659f6d_ba421d66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2024-02-21T02:38:19Z",
+      "side": 1,
+      "message": "Hi, Michael!\nWe are now working for enabling v8 on Android RISC-V. We have tried the build and test flow, the document is here (https://github.com/riscv-collab/v8/wiki/How-to-Run-v8-on-Android-RISCV). There are two keys to make it. The first thing is adding android_riscv64 build support in v8\u0027s gm.py. The second thing is making android_toolchain (other than android_toolchain_canary) to support RISCV64. This CL relates to the first issue. I\u0027m afraid the auto CI jobs can\u0027t be set up until the second issue is done, because it always needs manually download the android_toolchain_canary ndk package.\nPls let us know if there is any thing we have neglected for the task. Thanks!",
+      "revId": "ff69665d5546283d9c22939006739629db40e883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
