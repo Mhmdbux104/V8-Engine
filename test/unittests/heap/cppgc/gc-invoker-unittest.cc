@@ -21,7 +21,7 @@ class MockGarbageCollector : public GarbageCollector {
   MOCK_METHOD(void, CollectGarbage, (GCConfig), (override));
   MOCK_METHOD(void, StartIncrementalGarbageCollection, (GCConfig), (override));
   MOCK_METHOD(size_t, epoch, (), (const, override));
-  MOCK_METHOD(const EmbedderStackState*, override_stack_state, (),
+  MOCK_METHOD(std::optional<EmbedderStackState>, overridden_stack_state, (),
               (const, override));
 };
 

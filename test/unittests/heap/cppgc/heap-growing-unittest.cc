@@ -36,8 +36,8 @@ class FakeGarbageCollector : public GarbageCollector {
   }
 
   size_t epoch() const override { return callcount_; }
-  const EmbedderStackState* override_stack_state() const override {
-    return nullptr;
+  std::optional<EmbedderStackState> overridden_stack_state() const override {
+    return {};
   }
 
  private:
@@ -51,7 +51,7 @@ class MockGarbageCollector : public GarbageCollector {
   MOCK_METHOD(void, CollectGarbage, (GCConfig), (override));
   MOCK_METHOD(void, StartIncrementalGarbageCollection, (GCConfig), (override));
   MOCK_METHOD(size_t, epoch, (), (const, override));
-  MOCK_METHOD(const EmbedderStackState*, override_stack_state, (),
+  MOCK_METHOD(std::optional<EmbedderStackState>, overridden_stack_state, (),
               (const, override));
 };
 
