@@ -46,6 +46,30 @@
       },
       "revId": "a39023167a6dfd5d6b67064d4a09e63eb29413a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44180b6_b0b92e62",
+        "filename": "builders/try.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-21T16:33:38Z",
+      "side": 1,
+      "message": "We use EXP_100_PERCENT only for a transitional period for most builders. E.g. the asan one should probably soon switch to BLOCK. There are few builders that just stay experimental forever.\n\nOnly with BLOCK it will actually block CLs. While in both modes it runs on all CLs. The experiment percentage can also be lower for making trials with new builders.\n\nSo, if the builder with EXP_100_PERCENT is green and stable, please just change it to BLOCK in a follow up.",
+      "parentUuid": "0bb2a7a0_eef55341",
+      "range": {
+        "startLine": 230,
+        "startChar": 23,
+        "endLine": 230,
+        "endChar": 38
+      },
+      "revId": "a39023167a6dfd5d6b67064d4a09e63eb29413a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
