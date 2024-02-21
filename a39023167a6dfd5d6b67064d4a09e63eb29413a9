@@ -22,6 +22,30 @@
       },
       "revId": "a39023167a6dfd5d6b67064d4a09e63eb29413a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb2a7a0_eef55341",
+        "filename": "builders/try.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-21T15:12:16Z",
+      "side": 1,
+      "message": "Yes sounds good. I\u0027ve made the non-ASAN one optional now. If anything we\u0027d expect compile failures in the ASAN-enabled one as we have some custom ASAN hooks in that code.\n\nOut of curiosity, what is the difference between `EXP_100_PERCENT` and `BLOCK`?",
+      "parentUuid": "f06687ca_2d706809",
+      "range": {
+        "startLine": 230,
+        "startChar": 23,
+        "endLine": 230,
+        "endChar": 38
+      },
+      "revId": "a39023167a6dfd5d6b67064d4a09e63eb29413a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
