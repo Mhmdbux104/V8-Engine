@@ -50,6 +50,24 @@
       "message": "Given that we still unconditionally visit the other fields, I think we should visit the archived threads\u0027 context too regardless of whether current thread is executing a fast C call or not.\nAlso, IIUC the value stored in the context field should still be a valid Object (either Context or Smi::zero()) even when the thread is executing a fast C call.",
       "revId": "599220652c5531531ee78bb016516d13fdcf5473",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5be578_5e832b9d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-21T16:04:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "069bd748_78f47238",
+      "revId": "599220652c5531531ee78bb016516d13fdcf5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
