@@ -16,6 +16,63 @@
       "message": "PTAL.",
       "revId": "358130df122f3de7cd06d6faba9ca775cae49e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ec15eb_d4017467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-21T16:55:11Z",
+      "side": 1,
+      "message": "Nice, LGTM with a question and nit.",
+      "revId": "358130df122f3de7cd06d6faba9ca775cae49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf1f9bd_803919fd",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-21T16:55:11Z",
+      "side": 1,
+      "message": "nit: `DCHECK_EQ` (three times)",
+      "range": {
+        "startLine": 1225,
+        "startChar": 0,
+        "endLine": 1231,
+        "endChar": 5
+      },
+      "revId": "358130df122f3de7cd06d6faba9ca775cae49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a153ee_b5ba6fcc",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-21T16:55:11Z",
+      "side": 1,
+      "message": "Isn\u0027t the logic shared by different fuzzers, including ones that don\u0027t have this guarantee? Or does the same argument as three lines below apply (\"it was compiled by the caller before\")?",
+      "revId": "358130df122f3de7cd06d6faba9ca775cae49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
