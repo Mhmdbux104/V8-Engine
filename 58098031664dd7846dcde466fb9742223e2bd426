@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f069631_03d2891a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-21T14:40:25Z",
+      "side": 1,
+      "message": "See my comments. I don\u0027t think that +400 lines of hard-coded subtyping relationships are great for maintainability as we need to extend all these cases whenever we need to add a new abstract heap type. And any missed case can lead to potential type confusions.",
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba6e3368_233a9709",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7196,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-21T14:40:25Z",
+      "side": 1,
+      "message": "Looking at the pure line count of this CL:\nIn many cases we do not care about sharedness.\nIf we reorder the `HeapType`s, so that the shared-variant is the unshared variant plus an extra bit, we could do `switch (type.unshared_heap_representation()`.\nAnd `unshared_heap_representation()` would do sth. like:\n```\nHeapType::Representation repr \u003d \n    static_cast\u003cHeapType::Representation\u003e(HeapTypeField::decode(bit_field_));\nreturn repr \u003c kV8MaxWasmTypes ? repr : repr \u0026 unshared_bitmask;\n```\n(I\u0027m aware that this will probably be a case where we care but even then it might be simpler code if we first extracted a `bool is_shared` variable at the beginning and switch case over non-shared.)\n\nThis would also reduce the amount of cases that tests would have to cover to make sure we didn\u0027t miss a case here or put it in the wrong block of cases.",
+      "range": {
+        "startLine": 7196,
+        "startChar": 31,
+        "endLine": 7196,
+        "endChar": 43
+      },
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f1336a_1d83dfe3",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-21T14:40:25Z",
+      "side": 1,
+      "message": "If we did the reshuffling of heap types, this could be `kFunc + is_shared`.",
+      "range": {
+        "startLine": 106,
+        "startChar": 24,
+        "endLine": 106,
+        "endChar": 55
+      },
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22ed5da_44ab97bc",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-21T14:40:25Z",
+      "side": 1,
+      "message": "If we had a bit, this could be be is_abstract() followed by checking the bit.\nI\u0027m a bit worried that when adding a new abstract heap type, we\u0027ll miss at least one of these switches.",
+      "range": {
+        "startLine": 181,
+        "startChar": 17,
+        "endLine": 181,
+        "endChar": 35
+      },
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6a7ec2_6234d7ee",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-21T14:40:25Z",
+      "side": 1,
+      "message": "Similar to above I\u0027d rather have an `if (is_shared(sub_heap) !\u003d is_shared(super_heap)) return false;` and then doing all the stuff on non-shared variants.",
+      "range": {
+        "startLine": 290,
+        "startChar": 35,
+        "endLine": 290,
+        "endChar": 54
+      },
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabc3181_7723bbab",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-21T14:40:25Z",
+      "side": 1,
+      "message": "Can\u0027t we simplify all the cases below by replacing this with:\n```suggestion\n  if (module1-\u003etypes[type_index1].is_shared !\u003d\n      module2-\u003etypes[type_index2].is_shared) {\n      return kBottom;\n  }\n  bool are_shared \u003d module1-\u003etypes[type_index1].is_shared;\n```\nand removing all the shared inconsistency checks below.",
+      "range": {
+        "startLine": 491,
+        "startChar": 2,
+        "endLine": 494,
+        "endChar": 64
+      },
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88a674a_47a485e5",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-21T14:40:25Z",
+      "side": 1,
+      "message": "If you disagree on simplifying all the switch cases by handling sharedness outside then we\u0027d need to have test cases for all the combination in those switch cases.\n`UNION(ValueType::Ref(HeapType::kEq), ValueType::Ref(HeapType::kEqShared));` is handled by different code paths than `UNION(ValueType::Ref(HeapType::kAny), ValueType::Ref(HeapType::kAnyShared));`\nSo this test file would need to almost double in size to keep the same level of coverage as before.\nWe can argue whether those tests only duplicate what\u0027s in the code but this duplication might still be worthwhile as these are static, never-changing information parts that we want to make sure that nobody unintentionally breaks when refactoring our subtyping implementation.",
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
