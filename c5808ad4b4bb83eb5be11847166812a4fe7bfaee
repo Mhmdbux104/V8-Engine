@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7db82b_406d9cbb",
+        "filename": "src/regexp/experimental/experimental-bytecode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "```suggestion\n      os \u003c\u003c \"SET_QUANTIFIER_TO_CLOCK \" \u003c\u003c inst.payload.quantifier_id;\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "c5808ad4b4bb83eb5be11847166812a4fe7bfaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358c3f0a_fa216a08",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "```suggestion\n    // Payload of SET_QUANTIFIER_TO_CLOCK and FILTER_QUANTIFIER:\n```",
+      "range": {
+        "startLine": 261,
+        "startChar": 18,
+        "endLine": 261,
+        "endChar": 36
+      },
+      "revId": "c5808ad4b4bb83eb5be11847166812a4fe7bfaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5dec9f3_114e24a2",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "Leftover comments.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 58
+      },
+      "revId": "c5808ad4b4bb83eb5be11847166812a4fe7bfaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02c5782_4b29ef1e",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "nit: `quantifier_count_` (-s) for consistency.",
+      "range": {
+        "startLine": 278,
+        "startChar": 8,
+        "endLine": 278,
+        "endChar": 26
+      },
+      "revId": "c5808ad4b4bb83eb5be11847166812a4fe7bfaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91396b4_6becb3f8",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why skipping the last instruction was changed?\nWith skipping the last instruction the loop body would be simpler.",
+      "range": {
+        "startLine": 305,
+        "startChar": 41,
+        "endLine": 305,
+        "endChar": 43
+      },
+      "revId": "c5808ad4b4bb83eb5be11847166812a4fe7bfaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646994b5_b803784e",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "This part of the comment is outdated.",
+      "range": {
+        "startLine": 407,
+        "startChar": 65,
+        "endLine": 408,
+        "endChar": 52
+      },
+      "revId": "c5808ad4b4bb83eb5be11847166812a4fe7bfaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0acc73d3_5625bdd2",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "I would change this into `DCHECK_GT(clock, 0)` as suggested on your comment about changing the clock to `uint64_t`. This way we still get some safety but avoid the runtime overhead for release builds.",
+      "range": {
+        "startLine": 601,
+        "startChar": 4,
+        "endLine": 601,
+        "endChar": 21
+      },
+      "revId": "c5808ad4b4bb83eb5be11847166812a4fe7bfaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72360864_9b59a458",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "nit: Remove this empty line comment.",
+      "range": {
+        "startLine": 929,
+        "startChar": 0,
+        "endLine": 929,
+        "endChar": 4
+      },
+      "revId": "c5808ad4b4bb83eb5be11847166812a4fe7bfaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a6fce3_3b26b1a5",
+        "filename": "test/mjsunit/regexp-experimental.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "can you add a couple more tests with other quantifiers as well please?",
+      "range": {
+        "startLine": 119,
+        "startChar": 22,
+        "endLine": 119,
+        "endChar": 33
+      },
+      "revId": "c5808ad4b4bb83eb5be11847166812a4fe7bfaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

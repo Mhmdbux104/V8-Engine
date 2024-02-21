@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6752fc1_9d46fc25",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "Hmmm yes you are right. This is how it currently works. That is really unfortunate though.\nDo I understand correctly, that the count is only required to allocate the clock arrays? In that case it might be a better idea (for now at least) to use a dynamic vector instead of a pre-allocated array for the clocks and get rid of this field.",
+      "parentUuid": "b2e15e4a_ba615ca6",
+      "range": {
+        "startLine": 957,
+        "startChar": 33,
+        "endLine": 957,
+        "endChar": 49
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5986ecc5_0fff49aa",
         "filename": "src/objects/js-regexp.h",
         "patchSetId": 2
@@ -682,6 +706,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6180fed_b0633c93",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "Yeah my original suggestion doesn\u0027t really work I think. I did miss the part that filter instructions between `ACCEPT` and the lookbehind record should be skipped.",
+      "parentUuid": "b5c35f24_8142f2ab",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 331,
+        "endChar": 0
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2896406e_56400bab",
@@ -766,6 +814,30 @@
       "side": 1,
       "message": "The clock may overflow, but as I updated to use `uint64_t`, this outcome is very unlikely - since the clock is only incremented by 1 at each instruction, the it can only overflow in cases where Experimental itself would take years to find a match. For correctness, I still added a return value to `RunActiveThread` and `RunActiveThreads` to handle that case. \n\nDo you think it is enough ? Or perhaps it should fall back to the default engine in that case ?",
       "parentUuid": "e9ce1a48_8cce3452",
+      "range": {
+        "startLine": 908,
+        "startChar": 2,
+        "endLine": 908,
+        "endChar": 5
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af04b283_e493331c",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-21T10:08:39Z",
+      "side": 1,
+      "message": "I think changing the clock to `uint64_t` is good enough and not worth adding runtime checks in addition (`DCHECK`s are always nice though).",
+      "parentUuid": "c27b9a0e_992eda16",
       "range": {
         "startLine": 908,
         "startChar": 2,
