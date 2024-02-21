@@ -85,6 +85,30 @@
       },
       "revId": "5f1f2b71737de0ee46917e5361edb9f9d1f87e5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf61ff8_53f9bb2e",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-21T14:59:40Z",
+      "side": 1,
+      "message": "My bad. These are the one you replaced. Sorry.",
+      "parentUuid": "35d221b6_a455710e",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 51
+      },
+      "revId": "5f1f2b71737de0ee46917e5361edb9f9d1f87e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
