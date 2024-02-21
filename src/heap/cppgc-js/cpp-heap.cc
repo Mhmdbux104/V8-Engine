@@ -1192,8 +1192,21 @@ void CppHeap::CollectGarbage(cppgc::internal::GCConfig config) {
       flags, GarbageCollectionReason::kCppHeapAllocationFailure);
 }
 
-const cppgc::EmbedderStackState* CppHeap::override_stack_state() const {
-  return HeapBase::override_stack_state();
+std::optional<cppgc::EmbedderStackState> CppHeap::overriden_stack_state()
+    const {
+  if (!isolate_) return {};
+  return isolate_->heap()->overriden_stack_state();
+}
+
+void CppHeap::set_override_stack_state(cppgc::EmbedderStackState state) {
+  if (!isolate_) return;
+  CHECK(!override_stack_state_scope_);
+  override_stack_state_scope_ = std::make_unique<EmbedderStackStateScope>(
+      isolate_->heap(), EmbedderStackStateOrigin::kExplicitInvocation, state);
+}
+
+void CppHeap::clear_overriden_stack_state() {
+  override_stack_state_scope_.reset();
 }
 
 void CppHeap::StartIncrementalGarbageCollection(cppgc::internal::GCConfig) {
