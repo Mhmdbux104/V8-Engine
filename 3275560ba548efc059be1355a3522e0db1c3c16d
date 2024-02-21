@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe4f2bb_0b164653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-21T13:52:03Z",
+      "side": 1,
+      "message": "PTAL! I just edited clusterfuzz.star, then ran `./main.star` and it generated all the other files",
+      "revId": "3275560ba548efc059be1355a3522e0db1c3c16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2447698b_6ff3f9c2",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-21T13:52:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this one. This isn\u0027t an ASan build, but I don\u0027t see any non-asan (or tsan, etc.) bucket?",
+      "range": {
+        "startLine": 129,
+        "startChar": 74,
+        "endLine": 129,
+        "endChar": 81
+      },
+      "revId": "3275560ba548efc059be1355a3522e0db1c3c16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
