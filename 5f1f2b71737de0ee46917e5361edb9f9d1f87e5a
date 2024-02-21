@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d283c9_eaf46e90",
+        "filename": "src/heap/cppgc/gc-invoker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-21T15:10:26Z",
+      "side": 1,
+      "message": "I\u0027m adding the scope here, as you suggested, with the changes that we discussed offline.",
+      "parentUuid": "398a0a8d_ad449e6c",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "5f1f2b71737de0ee46917e5361edb9f9d1f87e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db00f473_14136403",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-21T12:24:56Z",
       "side": 1,
       "message": "Is this method still needed? (I think there\u0027s a single usage and we could just inline it there)",
+      "range": {
+        "startLine": 7537,
+        "startChar": 49,
+        "endLine": 7537,
+        "endChar": 72
+      },
+      "revId": "5f1f2b71737de0ee46917e5361edb9f9d1f87e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73eb54cc_54442479",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7537,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-21T15:10:26Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "db00f473_14136403",
       "range": {
         "startLine": 7537,
         "startChar": 49,
@@ -100,6 +148,30 @@
       "writtenOn": "2024-02-21T14:59:40Z",
       "side": 1,
       "message": "My bad. These are the one you replaced. Sorry.",
+      "parentUuid": "35d221b6_a455710e",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 51
+      },
+      "revId": "5f1f2b71737de0ee46917e5361edb9f9d1f87e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec26ee5b_737752d3",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-21T15:10:26Z",
+      "side": 1,
+      "message": "There are no more direct instances of `EmbedderStackStateScope` in `test/`. Thanks!",
       "parentUuid": "35d221b6_a455710e",
       "range": {
         "startLine": 181,
