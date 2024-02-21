@@ -94,6 +94,10 @@ class Protectors : public AllStatic {
     string_iterator_protector)                                                \
   V(StringLengthOverflowLookupChain, StringLengthProtector,                   \
     string_length_protector)                                                  \
+  V(StringWrapperToPrimitive, StringWrapperToPrimitiveProtector,              \
+    string_wrapper_to_primitive_protector)                                    \
+  V(StringWrapperValueOf, StringWrapperValueOfProtector,                      \
+    string_wrapper_value_of_protector)                                        \
   V(TypedArraySpeciesLookupChain, TypedArraySpeciesProtector,                 \
     typed_array_species_protector)
 
@@ -103,6 +107,10 @@ class Protectors : public AllStatic {
   DECLARED_PROTECTORS_ON_ISOLATE(DECLARE_PROTECTOR_ON_ISOLATE)
 #undef DECLARE_PROTECTOR_ON_ISOLATE
 };
+
+// FIXME: test the protector
+// FIXME: also test setting String.prototype.__proto__ and putting the value
+// there
 
 }  // namespace internal
 }  // namespace v8
