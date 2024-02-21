@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "05686131_9d5051ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-21T11:30:48Z",
+      "side": 1,
+      "message": "Nice, LGTM!",
+      "revId": "339aa96e1c1845f9f54a3b4c863b1938e378d236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f3a0b95e_8c295a62",
         "filename": "src/flags/flags.cc",
         "patchSetId": 6
