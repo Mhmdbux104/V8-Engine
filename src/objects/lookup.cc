@@ -669,6 +669,18 @@ void LookupIterator::ApplyTransitionToDataProperty(
     Handle<Object> validity_cell =
         Map::GetOrCreatePrototypeChainValidityCell(transition, isolate());
     transition->set_prototype_validity_cell(*validity_cell, kRelaxedStore);
+    if (transition->may_have_interesting_properties() &&
+        transition->IsInterestingBitValidityCellValid()) {
+      // In that case the proto chain like: A -> B.
+      // A has an interesting property, but B not, and we will share a same cell
+      // for A and B. We have to set a new cell for A.
+      Handle<Cell> new_cell = isolate()->factory()->NewCell(
+          Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false) |
+                       Map::InterestingPropertyMayInvalidBit::encode(true)));
+      transition->set_prototype_validity_cell(*new_cell, kRelaxedStore);
+
+      JSObject::LazyRegisterPrototypeUser(transition, isolate());
+    }
   }
 
   if (!IsJSProxy(*receiver, isolate_)) {
