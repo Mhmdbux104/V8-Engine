@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c7c293_0f2d7d81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-21T09:58:57Z",
+      "side": 1,
+      "message": "I added a fix for the (improbable) case where we attach an isolate after we have overridden the state.",
+      "revId": "5f1f2b71737de0ee46917e5361edb9f9d1f87e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
