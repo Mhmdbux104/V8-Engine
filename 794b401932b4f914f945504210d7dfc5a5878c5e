@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "889ca97a_89ec5415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-21T08:52:13Z",
+      "side": 1,
+      "message": "I am sorry that you got the feeling that we don\u0027t take you seriously. I believe the fact that I am replying here shows that this is not the case.\n\nOk, so here I have a citation from the C++ standard which I believe should help: \"Atomic read-modify-write operations shall always read the last value (in the modification order) written before the write associated with the read-modify-write operation.\"\n\nThis also applies to a relaxed CAS. So we shouldn\u0027t need acquire just to avoid stale values. And this relaxed (or release) CAS shouldn\u0027t invalidate other memory locations in the same cache line, I am no expert myself but I interpret this sentence from the C++ standard such that it would prohibit this:\n\n\"If a value computation A of an atomic object M happens before a value computation B of M, and A takes its value from a side effect X on M, then the value computed by B shall either be the value stored by X or the value stored by a side effect Y on M, where Y follows X in the modification order of M. [ Note: This requirement is known as read-read coherence. — end note ]\"\n\nThe value needs to come from some store on M - not a store \"close\" to M. This is why I believe that the scenario you described in one of your earlier comments would violate cache-coherence. Wikipedia lists the rules that need to hold for cache-coherency and they are very similar to the sentence above.\n\nThis here is already architecture-specific but maybe worth discussing as well: Aarch64/Arm64 has both CAS and LL/SC instructions. The LL/SC instructions do not have barriers by default either and can optionally be used. This seems very similar to RISC-V and both use RCsc as consistency model by default afaik. So I am not sure how RISC-V would be different here. And I am not aware of any such issues on ARM64. Chrome ships ARM64 builds both on Android and Mac. I also ran your repro locally on my M1 laptop and did not observe any crashes.",
+      "parentUuid": "5e0fd416_231c36d1",
+      "revId": "794b401932b4f914f945504210d7dfc5a5878c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c24835e5_e53d8066",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 2
