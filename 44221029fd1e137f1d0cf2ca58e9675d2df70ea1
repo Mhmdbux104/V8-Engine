@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eecd65bf_ebc5fcc8",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-21T15:07:09Z",
+      "side": 1,
+      "message": "Sounds like this should be a `// comment` in the code?",
+      "parentUuid": "889dba53_4a22daa6",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "44221029fd1e137f1d0cf2ca58e9675d2df70ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37196518_889ca7b8",
         "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-15T16:34:34Z",
       "side": 1,
       "message": "Change here to `add_all_no_options` for calls without fallback.",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "44221029fd1e137f1d0cf2ca58e9675d2df70ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657e3c8c_2df3d847",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-21T15:07:09Z",
+      "side": 1,
+      "message": "Sounds like this should be a `// comment` in the code?",
+      "parentUuid": "37196518_889ca7b8",
       "range": {
         "startLine": 58,
         "startChar": 17,
