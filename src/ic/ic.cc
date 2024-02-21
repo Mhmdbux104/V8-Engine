@@ -56,6 +56,7 @@ constexpr InlineCacheState RECOMPUTE_HANDLER =
 constexpr InlineCacheState POLYMORPHIC = InlineCacheState::POLYMORPHIC;
 constexpr InlineCacheState MEGAMORPHIC = InlineCacheState::MEGAMORPHIC;
 constexpr InlineCacheState MEGADOM = InlineCacheState::MEGADOM;
+constexpr InlineCacheState MEGATRANSITION = InlineCacheState::MEGATRANSITION;
 constexpr InlineCacheState GENERIC = InlineCacheState::GENERIC;
 
 char IC::TransitionMarkFromState(IC::State state) {
@@ -74,6 +75,8 @@ char IC::TransitionMarkFromState(IC::State state) {
       return 'N';
     case MEGADOM:
       return 'D';
+    case MEGATRANSITION:
+      return 'T';
     case GENERIC:
       return 'G';
   }
@@ -394,6 +397,14 @@ void IC::ConfigureVectorState(
   OnFeedbackChanged("Polymorphic");
 }
 
+void IC::ConfigureVectorState(IC::State new_state) {
+  DCHECK_EQ(MEGATRANSITION, new_state);
+  bool changed = nexus()->ConfigureMegaTransition();
+  if (changed) {
+    OnFeedbackChanged("MegaTransition");
+  }
+}
+
 MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name,
                                  bool update_feedback,
                                  Handle<Object> receiver) {
@@ -628,6 +639,18 @@ bool IC::UpdateMegaDOMIC(const MaybeObjectHandle& handler, Handle<Name> name) {
   return true;
 }
 
+bool IC::UpdateMegaTransitionIC(const MaybeObjectHandle& handler) {
+  // if (!v8_flags.mega_transition_ic) return false;
+  if (!IsKeyedStoreIC()) return false;
+
+  if (!IsStoreTransitionHandler(*handler)) return false;
+
+  ConfigureVectorState(MEGATRANSITION);
+  vector_set_ = true;
+
+  return true;
+}
+
 bool IC::UpdatePolymorphicIC(Handle<Name> name,
                              const MaybeObjectHandle& handler) {
   DCHECK(IsHandler(*handler));
@@ -774,6 +797,22 @@ void IC::SetCache(Handle<Name> name, const MaybeObjectHandle& handler) {
       if (!is_keyed() || state() == RECOMPUTE_HANDLER) {
         CopyICToMegamorphicCache(name);
       }
+      V8_FALLTHROUGH;
+    case MEGATRANSITION:
+      // if (IsKeyedStoreIC()) {
+      //   if (IsStoreTransitionHandler(*handler)) {
+      //     ConfigureVectorState(MEGATRANSITION);
+      //     vector_set_ = true;
+      //     break;
+      //   }
+      //   // } else if (state() == MEGATRANSITION) {
+      //   //   if (nexus()->vector()->has_optimized_code()) {
+      //   //     nexus()->vector()->SetMarkedForDeoptimization(
+      //   //         isolate(), "not transitioning store");
+      //   //   }
+      //   // }
+      // }
+      if (UpdateMegaTransitionIC(handler)) break;
       V8_FALLTHROUGH;
     case MEGADOM:
       ConfigureVectorState(MEGAMORPHIC, name);
