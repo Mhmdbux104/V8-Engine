@@ -760,19 +760,19 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kintl_fallback_symbol = 0x5ef5;
   static constexpr Tagged_t kmatch_symbol = 0x5f2d;
   static constexpr Tagged_t ksearch_symbol = 0x5f55;
-  static constexpr Tagged_t kto_primitive_symbol = 0x5f81;
-  static constexpr Tagged_t kunscopables_symbol = 0x5fb1;
-  static constexpr Tagged_t khas_instance_symbol = 0x5fe1;
-  static constexpr Tagged_t kto_string_tag_symbol = 0x6011;
-  static constexpr Tagged_t kconstructor_string = 0x6069;
-  static constexpr Tagged_t knext_string = 0x6081;
-  static constexpr Tagged_t kresolve_string = 0x6091;
-  static constexpr Tagged_t kthen_string = 0x60a5;
-  static constexpr Tagged_t kiterator_symbol = 0x60b5;
-  static constexpr Tagged_t kmatch_all_symbol = 0x60c5;
-  static constexpr Tagged_t kreplace_symbol = 0x60d5;
-  static constexpr Tagged_t kspecies_symbol = 0x60e5;
-  static constexpr Tagged_t ksplit_symbol = 0x60f5;
+  static constexpr Tagged_t kunscopables_symbol = 0x5f81;
+  static constexpr Tagged_t khas_instance_symbol = 0x5fb1;
+  static constexpr Tagged_t kto_string_tag_symbol = 0x5fe1;
+  static constexpr Tagged_t kconstructor_string = 0x6059;
+  static constexpr Tagged_t knext_string = 0x6071;
+  static constexpr Tagged_t kresolve_string = 0x6081;
+  static constexpr Tagged_t kthen_string = 0x6095;
+  static constexpr Tagged_t kiterator_symbol = 0x60a5;
+  static constexpr Tagged_t kmatch_all_symbol = 0x60b5;
+  static constexpr Tagged_t kreplace_symbol = 0x60c5;
+  static constexpr Tagged_t kspecies_symbol = 0x60d5;
+  static constexpr Tagged_t ksplit_symbol = 0x60e5;
+  static constexpr Tagged_t kto_primitive_symbol = 0x60f5;
   static constexpr Tagged_t kis_concat_spreadable_symbol = 0x6105;
   static constexpr Tagged_t kEmptySlowElementDictionary = 0x6115;
   static constexpr Tagged_t kEmptySymbolTable = 0x6139;
@@ -1456,7 +1456,6 @@ static constexpr std::array<Tagged_t, 760> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kintl_fallback_symbol,
     StaticReadOnlyRoot::kmatch_symbol,
     StaticReadOnlyRoot::ksearch_symbol,
-    StaticReadOnlyRoot::kto_primitive_symbol,
     StaticReadOnlyRoot::kunscopables_symbol,
     StaticReadOnlyRoot::khas_instance_symbol,
     StaticReadOnlyRoot::kto_string_tag_symbol,
@@ -1544,6 +1543,7 @@ static constexpr std::array<Tagged_t, 760> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kreplace_symbol,
     StaticReadOnlyRoot::kspecies_symbol,
     StaticReadOnlyRoot::ksplit_symbol,
+    StaticReadOnlyRoot::kto_primitive_symbol,
     StaticReadOnlyRoot::kis_concat_spreadable_symbol,
     StaticReadOnlyRoot::kLoadHandler1Map,
     StaticReadOnlyRoot::kLoadHandler2Map,

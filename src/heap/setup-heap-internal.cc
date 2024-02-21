@@ -1112,7 +1112,6 @@ bool Heap::CreateReadOnlyObjects() {
 
     // Mark "Interesting Symbols" appropriately.
     to_string_tag_symbol->set_is_interesting_symbol(true);
-    to_primitive_symbol->set_is_interesting_symbol(true);
   }
 
   {
@@ -1128,6 +1127,8 @@ bool Heap::CreateReadOnlyObjects() {
 
     SYMBOL_FOR_PROTECTOR_LIST_GENERATOR(ALLOCATE_SYMBOL_STRING,
                                         /* not used */)
+    PUBLIC_SYMBOL_FOR_PROTECTOR_LIST_GENERATOR(ALLOCATE_SYMBOL_STRING,
+                                        /* not used */)
     WELL_KNOWN_SYMBOL_FOR_PROTECTOR_LIST_GENERATOR(ALLOCATE_SYMBOL_STRING,
                                                    /* not used */)
 #undef ALLOCATE_SYMBOL_STRING
@@ -1140,8 +1141,12 @@ bool Heap::CreateReadOnlyObjects() {
                                                      /* not used */)
     SYMBOL_FOR_PROTECTOR_LIST_GENERATOR(PUBLIC_SYMBOL_INIT,
                                         /* not used */)
+    PUBLIC_SYMBOL_FOR_PROTECTOR_LIST_GENERATOR(PUBLIC_SYMBOL_INIT,
+                                        /* not used */)
     WELL_KNOWN_SYMBOL_FOR_PROTECTOR_LIST_GENERATOR(WELL_KNOWN_SYMBOL_INIT,
                                                    /* not used */)
+
+    to_primitive_symbol->set_is_interesting_symbol(true);
 
 #ifdef DEBUG
     roots.VerifyNameForProtectors();
