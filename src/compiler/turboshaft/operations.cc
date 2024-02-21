@@ -1478,6 +1478,18 @@ std::ostream& operator<<(std::ostream& os, Simd128UnaryOp::Kind kind) {
 #undef PRINT_KIND
 }
 
+#if V8_ENABLE_WASM_SIMD256_REVEC
+std::ostream& operator<<(std::ostream& os, Simd256UnaryOp::Kind kind) {
+  switch (kind) {
+#define PRINT_KIND(kind)              \
+  case Simd256UnaryOp::Kind::k##kind: \
+    return os << #kind;
+    FOREACH_SIMD_256_UNARY_OPCODE(PRINT_KIND)
+  }
+#undef PRINT_KIND
+}
+#endif
+
 std::ostream& operator<<(std::ostream& os, Simd128ShiftOp::Kind kind) {
   switch (kind) {
 #define PRINT_KIND(kind)              \
