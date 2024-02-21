@@ -892,6 +892,18 @@ class WasmApiFunctionRef
   TQ_OBJECT_CONSTRUCTORS(WasmApiFunctionRef)
 };
 
+class WasmFastApiCallData
+    : public TorqueGeneratedWasmFastApiCallData<WasmFastApiCallData,
+                                                HeapObject> {
+ public:
+  // Dispatched behavior.
+  DECL_PRINTER(WasmFastApiCallData)
+
+  class BodyDescriptor;
+
+  TQ_OBJECT_CONSTRUCTORS(WasmFastApiCallData)
+};
+
 class WasmInternalFunction
     : public TorqueGeneratedWasmInternalFunction<WasmInternalFunction,
                                                  HeapObject> {
