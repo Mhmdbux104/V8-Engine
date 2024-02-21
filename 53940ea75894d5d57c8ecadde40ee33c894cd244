@@ -16,6 +16,120 @@
       "message": "PTALA, I hope I addressed all your comments so far.",
       "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eede4bcb_bf1f3c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-21T16:21:59Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ea5225_dc3abde8",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-21T16:21:59Z",
+      "side": 1,
+      "message": "Here and below: `Context::kNoContext`.",
+      "range": {
+        "startLine": 2789,
+        "startChar": 30,
+        "endLine": 2789,
+        "endChar": 31
+      },
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73d04ff_78d0a2d1",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-21T16:21:59Z",
+      "side": 1,
+      "message": "Please use `StoreRootRelative(pc_scratch, IsolateData::context_offset());` where possible.",
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54e27db_ff106043",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-21T16:21:59Z",
+      "side": 1,
+      "message": "static_assert(Context::kNoContext \u003d\u003d 0);",
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4946f7a7_cb3becd0",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2128,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-21T16:21:59Z",
+      "side": 1,
+      "message": "static_assert(Context::kNoContext \u003d\u003d 0);",
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045bf5b9_5f3ad062",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-21T16:21:59Z",
+      "side": 1,
+      "message": "Here and below: please consider introducing a predicate for this in StackFrame class (something along the lines of InFastCCall).",
+      "range": {
+        "startLine": 2015,
+        "startChar": 6,
+        "endLine": 2015,
+        "endChar": 10
+      },
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
