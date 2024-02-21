@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8aa063_42f9fb6e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-21T17:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bf1f9bd_803919fd",
+      "range": {
+        "startLine": 1225,
+        "startChar": 0,
+        "endLine": 1231,
+        "endChar": 5
+      },
+      "revId": "358130df122f3de7cd06d6faba9ca775cae49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12a153ee_b5ba6fcc",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-02-21T16:55:11Z",
       "side": 1,
       "message": "Isn\u0027t the logic shared by different fuzzers, including ones that don\u0027t have this guarantee? Or does the same argument as three lines below apply (\"it was compiled by the caller before\")?",
+      "revId": "358130df122f3de7cd06d6faba9ca775cae49e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdcef78_8754fce4",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-21T17:06:27Z",
+      "side": 1,
+      "message": "Done (changed the comment -- I think both lines of reasoning hold, with the exception of the simple fuzzer where the entire module is random).",
+      "parentUuid": "12a153ee_b5ba6fcc",
       "revId": "358130df122f3de7cd06d6faba9ca775cae49e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
