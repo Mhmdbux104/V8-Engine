@@ -56,6 +56,30 @@
       },
       "revId": "86e761a190b41cbc041c23b6cbfa6938889b1ca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f43967_423c2351",
+        "filename": "src/objects/trusted-object-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-21T18:16:48Z",
+      "side": 1,
+      "message": "Ack, that\u0027s much shorter. Done.",
+      "parentUuid": "996ea459_9f74d963",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "86e761a190b41cbc041c23b6cbfa6938889b1ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
