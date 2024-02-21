@@ -1635,7 +1635,11 @@ double atanh(double x) {
  * compiler will convert from decimal to binary accurately enough
  * to produce the hexadecimal values shown.
  */
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+double fdlibm_log(double x) {
+#else
 double log(double x) {
+#endif
   static const double                      /* -- */
       ln2_hi = 6.93147180369123816490e-01, /* 3fe62e42 fee00000 */
       ln2_lo = 1.90821492927058770002e-10, /* 3dea39ef 35793c76 */
@@ -1715,6 +1719,10 @@ double log(double x) {
       return dk * ln2_hi - ((s * (f - R) - dk * ln2_lo) - f);
   }
 }
+
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+double libm_log(double x) { return glibc_log(x); }
+#endif
 
 /* double log1p(double x)
  *
@@ -2641,8 +2649,11 @@ double cosh(double x) {
  *     compiler will convert from decimal to binary accurately enough
  *     to produce the hexadecimal values shown.
  */
-
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+double fdlibm_pow(double x, double y) {
+#else
 double pow(double x, double y) {
+#endif
   static const double
       bp[] = {1.0, 1.5},
       dp_h[] = {0.0, 5.84962487220764160156e-01},  // 0x3FE2B803, 0x40000000
@@ -2904,6 +2915,28 @@ double pow(double x, double y) {
   }
   return s * z;
 }
+
+#if defined(V8_USE_LIBM_LOG_POW_FUNCTIONS)
+double libm_pow(double x, double y) {
+  if (y == 0.0) {
+    return 1.0;
+  }
+
+  if (std::isnan(y) || ((x == 1 || x == -1) && std::isinf(y))) {
+    return std::numeric_limits<double>::quiet_NaN();
+  }
+
+  if (y == 1.0) {
+    return x;
+  } else if (y == -1.0) {
+    return base::Divide(1.0, x);
+  } else if (y == 2.0) {
+    return x * x;
+  }
+
+  return glibc_pow(x, y);
+}
+#endif
 
 /*
  * ES6 draft 09-27-13, section 20.2.2.30.

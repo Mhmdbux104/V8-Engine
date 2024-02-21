@@ -39,10 +39,10 @@ function math_float(x, y) {
   return h;
 }
 %PrepareFunctionForOptimization(math_float);
-assertEquals(-42.56563728706824, math_float(4.21, 3.56));
-assertEquals(-42.56563728706824, math_float(4.21, 3.56));
+assertEquals(-31.835124475546987, math_float(4.23, 3.56));
+assertEquals(-31.835124475546987, math_float(4.23, 3.56));
 %OptimizeFunctionOnNextCall(math_float);
-assertEquals(-42.56563728706824, math_float(4.21, 3.56));
+assertEquals(-31.835124475546987, math_float(4.23, 3.56));
 assertOptimized(math_float);
 
 function cmp(which, a, b) {
