@@ -216,6 +216,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b92f4ca2_bb76212f",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-02-21T20:30:06Z",
+      "side": 1,
+      "message": "Ah I see, sorry I did quite understand the issue before. I don\u0027t see an obvious solution, other than maybe creating an additional temporary (with `g.TempRegister()`) with an extra move instruction, calling `Emit(...)` twice, so that v5 is split into two live ranges?",
+      "parentUuid": "3bece322_12997caf",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ea6a29b_380c68ac",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 4

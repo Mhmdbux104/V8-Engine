@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a997091_6f0d7350",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-02-21T20:30:06Z",
+      "side": 1,
+      "message": "I believe the changes in the code-generator are no longer needed right? IIUC, we now emit a `kArm64Cmn` opcode, generating `cmn xzr, input SHIFT #imm`. \n\nOtherwise it\u0027s surprising to have a flag-setting shift operating in the arm64 code-generator. It\u0027s technically possible to emit such an instruction, but the generated instruction\u0027s opcode isn\u0027t actually a shift, and just happens to support a shift operand (not supporting ROR, the macro-assembler will generate two instructions in this case). For such cases, it\u0027s better for the low-level IR to encode this as and operand, and keep the `kArchOpcode` more-or-less mapping to instruction opcodes. This way, when looking at disassembly, it\u0027s easier to link it back to the code-generator opcode. If we don\u0027t do that, it may be confusing to read `cmn` in the disassembly, not realising that\u0027s actually an alias for `adds` emitted here, as part of a shift opcode.",
+      "revId": "923aac4d5226f107831d953ff103b2a5280dd3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f02d4f2_563da324",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5132,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-02-21T20:30:06Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why we need to disable folding `Word32Equal(Word32Equal(..., 0), 0)` chains, why is select different from other continuations?\n\nThis probably deserves a comment in the code, especially if it\u0027s generating incorrect code.\n\nYou might have explained already, sorry if I\u0027m missing something obvious!",
+      "revId": "923aac4d5226f107831d953ff103b2a5280dd3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e775f63a_3c915a12",
+        "filename": "test/cctest/compiler/test-select-combine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-02-21T20:30:06Z",
+      "side": 1,
+      "message": "While these tests are good, I worry that we\u0027re missing unittest that match the before/after transformations on the IR, like the Turbofan unittests that we have: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc;l\u003d4286;drc\u003d7330f46163e8a2c10a3d40ecbf554656f0ac55e8\n\nThe idea being that we can catch regressions when a pattern accidentality stops matching, even if the semantics are preserved by the slower paths.\n\nIt would be great to extent those test to cover the new transformations, which would also make easier to review the CL, by giving a summary of the before/after changes.\n\nAll that being said, I\u0027m not sure if it\u0027s possible to port these tests over to TurboShaft, and if there is a plan for this. @Daris, is this on your radar? It would be a shame to lose these tests after switching to TurboShaft.",
+      "revId": "923aac4d5226f107831d953ff103b2a5280dd3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
