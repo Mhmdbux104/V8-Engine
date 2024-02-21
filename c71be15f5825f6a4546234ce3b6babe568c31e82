@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56614c2f_bc4f2a4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-21T12:24:56Z",
+      "side": 1,
+      "message": "Something about creating and destroying scope in CppHeap bothers me, but I think the alternatives I thought of aren\u0027t better.\n\nlgtm.",
+      "revId": "c71be15f5825f6a4546234ce3b6babe568c31e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
