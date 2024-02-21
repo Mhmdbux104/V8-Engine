@@ -184,18 +184,71 @@ class AnyUseMarkingProcessor {
         return ProcessResult::kRemove;
       }
     }
+
+    constexpr bool is_initializing_stores =
+        std::is_same_v<NodeT, StoreMap> ||
+        std::is_same_v<NodeT, StoreTaggedFieldWithWriteBarrier> ||
+        std::is_same_v<NodeT, StoreTaggedFieldNoWriteBarrier> ||
+        std::is_same_v<NodeT, StoreFloat64>;
+
+    if constexpr (is_initializing_stores) {
+      DCHECK_GT(node->input_count(), 0);
+      // Remove the node if the the first input is an InlinedAllocation that has
+      // not escaped.
+      if (InlinedAllocation* object =
+              node->input(0).node()->template TryCast<InlinedAllocation>()) {
+        if (!object->HasEscaped()) {
+          // Make sure to remove the uses of the other inputs.
+          for (int i = 1; i < node->input_count(); i++) {
+            DropInputUses(node->input(i));
+            // Since these are initializing stores, if we see InlinedAllocation
+            // as an input value, we should also remove a non escaping use. This
+            // can happen for instance in `[a];`. The JSArray is non-escaping,
+            // but the elements array currently escape, due to a
+            // StoreTaggedField with value `a`.
+            // TODO(victorgomes): Extend the escape analysis to omit arbitrary
+            // stores to inlined allocated objects. This would also omit the
+            // elements array in the example above.
+            if (InlinedAllocation* inlined_value =
+                    node->input(i)
+                        .node()
+                        ->template TryCast<InlinedAllocation>()) {
+              inlined_value->RemoveNonEscapingUse();
+              // This can only happens if we have a dependency to the object.
+              DCHECK_EQ(inlined_value->dependency(), object);
+              // We can also remove the dependency.
+              inlined_value->RemoveDepedency();
+            }
+          }
+          return ProcessResult::kRemove;
+        }
+      }
+    }
+    return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(InlinedAllocation* node, const ProcessingState& state) {
+    if (!node->HasEscaped()) {
+      DCHECK_EQ(node->input(0).node()->opcode(), Opcode::kAllocationBlock);
+      node->input(0).node()->remove_use();
+      return ProcessResult::kRemove;
+    }
     return ProcessResult::kContinue;
   }
 
  private:
+  void DropInputUses(Input& input) {
+    ValueNode* input_node = input.node();
+    if (input_node->properties().is_required_when_unused()) return;
+    input_node->remove_use();
+    if (!input_node->is_used() && !input_node->unused_inputs_were_visited()) {
+      DropInputUses(input_node);
+    }
+  }
+
   void DropInputUses(ValueNode* node) {
     for (Input& input : *node) {
-      ValueNode* input_node = input.node();
-      if (input_node->properties().is_required_when_unused()) continue;
-      input_node->remove_use();
-      if (!input_node->is_used() && !input_node->unused_inputs_were_visited()) {
-        DropInputUses(input_node);
-      }
+      DropInputUses(input);
     }
     DCHECK(!node->properties().can_eager_deopt());
     DCHECK(!node->properties().can_lazy_deopt());
@@ -210,6 +263,24 @@ class DeadNodeSweepingProcessor {
   void PreProcessBasicBlock(BasicBlock* block) {}
 
   ProcessResult Process(NodeBase* node, const ProcessingState& state) {
+    return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(AllocationBlock* node, const ProcessingState& state) {
+    if (!node->is_used()) {
+      return ProcessResult::kRemove;
+    }
+    // Non-escaped InlinedAllocations were already removed. We can now set the
+    // offsets of the escaped ones.
+    int size = 0;
+    for (auto alloc : node->allocation_list()) {
+      if (alloc->HasEscaped()) {
+        alloc->set_offset(size);
+        size += alloc->size();
+      }
+    }
+    // ... and update its size.
+    node->set_size(size);
     return ProcessResult::kContinue;
   }
 
@@ -394,6 +465,13 @@ class LiveRangeAndNextUseProcessor {
   void MarkUse(ValueNode* node, uint32_t use_id, InputLocation* input,
                LoopUsedNodes* loop_used_nodes) {
     DCHECK(!node->Is<Identity>());
+    if (InlinedAllocation* alloc = node->TryCast<InlinedAllocation>()) {
+      if (!alloc->HasEscaped()) {
+        // No need to mark use. The allocation has survived as a deopt input.
+        return;
+      }
+    }
+
     node->record_next_use(use_id, input);
 
     // If we are in a loop, loop_used_nodes is non-null. In this case, check if
