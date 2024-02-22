@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca38669b_a34d934b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-02-22T13:27:28Z",
+      "side": 1,
+      "message": "Hi! I am uploading this CL in its current state to get some early feedback on the implementation. Here is an overview of the changes,\n\n* Added new ExternalPointerTableFatEntry which pretty much mirrors ExternalPointerTableEntry, only difference is the Payload that now supports 16 bytes (pointer and size). I have mixed uint64_t and size_t types in some places when passing the size parameter. What is the preferred type in this case ? \n\n* Removed ExternalEntityTable specialization over Entry type, since the table now needs to support multiple spaces with different Entry types. Entry detail is now obtained from ExternalEntityTable::Space which also meant the base_ information of the table needs to be shared so that operations like `at(index)` can be converted to `space-\u003eat(index)`. Given space already owns the segments, it made sense to make this change. But downside is some of the table member functions had to be templatized over Space type to avoid duplications and the downside is some checks now become runtime rather than compile time. Let me know if you had another approach in mind.\n\n* CL only created a new space in the Shared pointer table as POC with ExternalStrings. Also I have not linked the read part from the table for the size payload, currently it only demonstrates writing the resource_data_ and its length into the new space. The end result in the table structure looks like https://gist.github.com/deepak1556/4dd8533d90c7ba3a44a683bb879ab5b0?permalink_comment_id\u003d4925822#gistcomment-4925822\n\n* Most of the changes in this CL are adjusting existing classes to support multiple spaces, there was no core behavior change in how the segment allocates, freelist behavior. All exisiting implementations were shared for the new types. However CL is too big to review, let me know how you would like to break this up for easier review.\n\nThanks for taking your time to review this CL!",
+      "revId": "13b704ba019facfffb9157e1b8ee02cde2da554c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
