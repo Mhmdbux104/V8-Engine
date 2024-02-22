@@ -4984,7 +4984,6 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 #endif  // defined(V8_USE_PERFETTO)
 
   initialized_ = true;
-
   return true;
 }
 
@@ -5355,6 +5354,28 @@ void Isolate::UpdateNumberStringNotRegexpLikeProtectorOnSetPrototype(
   DCHECK(!IsJSObjectPrototype(*object));
   if (object->map()->is_prototype_map() && (IsJSPrimitiveWrapper(*object))) {
     Protectors::InvalidateNumberStringNotRegexpLike(this);
+  }
+}
+
+void Isolate::UpdateStringWrapperToPrimitiveProtectorOnSetPrototype(
+    Handle<JSObject> object) {
+  if (!Protectors::IsStringWrapperToPrimitiveIntact(this)) {
+    return;
+  }
+
+  if (IsStringWrapper(*object)) {
+    Protectors::InvalidateStringWrapperToPrimitive(this);
+  }
+}
+
+void Isolate::UpdateStringWrapperValueOfProtectorOnSetPrototype(
+    Handle<JSObject> object) {
+  if (!Protectors::IsStringWrapperValueOfIntact(this)) {
+    return;
+  }
+
+  if (IsStringWrapper(*object)) {
+    Protectors::InvalidateStringWrapperValueOf(this);
   }
 }
 
