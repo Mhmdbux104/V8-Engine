@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd64a1dd_81dadd78",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-22T21:20:46Z",
+      "side": 1,
+      "message": "This change is not present anymore, so we can resolve this I think. This problem should only occur on x64 and it was solved in `TryVisitWordShift` there, by swapping the select operands and negating the continuation, when inputs[0] \u003d\u003d inputs[3].\nMaybe introducing an additional temporary would be a better solution?",
+      "parentUuid": "b92f4ca2_bb76212f",
+      "revId": "9da851f1014c8d91bb0fd5cd33e4f1db4cde08ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ea6a29b_380c68ac",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 4

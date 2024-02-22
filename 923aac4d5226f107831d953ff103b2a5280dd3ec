@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a78ca3_7243713c",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-22T21:20:46Z",
+      "side": 1,
+      "message": "You are right, this change should not be necessary.",
+      "parentUuid": "9a997091_6f0d7350",
+      "revId": "923aac4d5226f107831d953ff103b2a5280dd3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f02d4f2_563da324",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bd555a2_329585e5",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5132,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-22T21:20:46Z",
+      "side": 1,
+      "message": "I disabled folding here because it seems to prevent this optimization. With:\n```\n  13: Int32Constant[0]\n  22: Parameter[1](0)\n  37: LoadImmutable[...]\n  38: Int32Constant[17]\n  39: Word32Shr(22, 38)\n  40: Word32Equal(39, 13)\n  41: Word32Select(40, 22, 37)\n```\nWhen we get here from `VisitSelect` we have `user\u003d\u003dWord32Select` and `value\u003d\u003dWord32Equal` and `m.right().Is(0)` and then `user` becomes `Word32Equal`, `value` becomes `Word32Shr` and we do not call `VisitWord32Compare` -\u003e `VisitBinop` -\u003e `TryMatchAnyShift`.\n\nMaybe I am missing something here?",
+      "parentUuid": "7f02d4f2_563da324",
+      "revId": "923aac4d5226f107831d953ff103b2a5280dd3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e775f63a_3c915a12",
         "filename": "test/cctest/compiler/test-select-combine.cc",
         "patchSetId": 8
@@ -48,6 +84,24 @@
       "writtenOn": "2024-02-21T20:30:06Z",
       "side": 1,
       "message": "While these tests are good, I worry that we\u0027re missing unittest that match the before/after transformations on the IR, like the Turbofan unittests that we have: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc;l\u003d4286;drc\u003d7330f46163e8a2c10a3d40ecbf554656f0ac55e8\n\nThe idea being that we can catch regressions when a pattern accidentality stops matching, even if the semantics are preserved by the slower paths.\n\nIt would be great to extent those test to cover the new transformations, which would also make easier to review the CL, by giving a summary of the before/after changes.\n\nAll that being said, I\u0027m not sure if it\u0027s possible to port these tests over to TurboShaft, and if there is a plan for this. @Daris, is this on your radar? It would be a shame to lose these tests after switching to TurboShaft.",
+      "revId": "923aac4d5226f107831d953ff103b2a5280dd3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2a732b_6df90b4c",
+        "filename": "test/cctest/compiler/test-select-combine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-02-22T21:20:46Z",
+      "side": 1,
+      "message": "Added unit tests.",
+      "parentUuid": "e775f63a_3c915a12",
       "revId": "923aac4d5226f107831d953ff103b2a5280dd3ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
