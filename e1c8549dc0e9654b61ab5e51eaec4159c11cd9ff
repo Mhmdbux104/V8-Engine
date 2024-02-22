@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29ad3f8_f67d32d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-22T16:21:42Z",
+      "side": 1,
+      "message": "Merge to 12.2 (not approved yet). Feel free to LGTM already.",
+      "revId": "e1c8549dc0e9654b61ab5e51eaec4159c11cd9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
