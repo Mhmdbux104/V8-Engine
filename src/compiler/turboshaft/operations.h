@@ -3877,7 +3877,7 @@ struct SwitchOp : FixedArityOperationT<1, SwitchOp> {
     int32_t value;
     Block* destination;
 
-    Case(int32_t value, Block* destination, BranchHint hint)
+    Case(int32_t value, Block* destination, BranchHint hint = BranchHint::kNone)
         : hint(hint), value(value), destination(destination) {}
 
     bool operator==(const Case& other) const {

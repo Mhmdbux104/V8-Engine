@@ -4,6 +4,9 @@
 
 #include "src/compiler/turboshaft/maglev-graph-building-phase.h"
 
+#include "src/codegen/external-reference.h"
+#include "src/common/globals.h"
+#include "src/compiler/frame-states.h"
 #include "src/compiler/globals.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/turboshaft/assembler.h"
@@ -137,6 +140,20 @@ class GraphBuilder {
            __ Parameter(index, RegisterRepresentation::Tagged(), debug_name));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::RegisterInput* node,
+                                const maglev::ProcessingState& state) {
+    // RegisterInput should only be used for the state register of resumable
+    // functions.
+    DCHECK(maglev_compilation_unit_->bytecode()
+               .incoming_new_target_or_generator_register()
+               .is_valid());
+    DCHECK_EQ(node->input(), kJavaScriptCallNewTargetRegister);
+    int new_target_index = Linkage::GetJSCallNewTargetParamIndex(
+        maglev_compilation_unit_->parameter_count());
+    SetMap(node, __ Parameter(new_target_index,
+                              RegisterRepresentation::Tagged(), "%new.target"));
+    return maglev::ProcessResult::kContinue;
+  }
 
   maglev::ProcessResult Process(maglev::FunctionEntryStackCheck* node,
                                 const maglev::ProcessingState& state) {
@@ -225,6 +242,36 @@ class GraphBuilder {
     }
 
     SetMap(node, __ Call(stub_code, frame_state, base::VectorOf(arguments),
+                         TSCallDescriptor::Create(
+                             call_descriptor, CanThrow::kYes, graph_zone())));
+
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::CallRuntime* node,
+                                const maglev::ProcessingState& state) {
+    ThrowingScope throwing_scope(this, node);
+
+    OpIndex frame_state = BuildFrameState(node->lazy_deopt_info());
+    // TODO(dmercadier): could we refine properties of the call descriptor?
+    auto call_descriptor = Linkage::GetRuntimeCallDescriptor(
+        graph_zone(), node->function_id(), node->num_args(),
+        Operator::kNoProperties, CallDescriptor::kNeedsFrameState);
+    const int result_size =
+        Runtime::FunctionForId(node->function_id())->result_size;
+    V<Tagged> callee = __ CEntryStubConstant(
+        isolate_->GetMainThreadIsolateUnsafe(), result_size);
+
+    base::SmallVector<OpIndex, 32> inputs;
+    for (int i = 0; i < node->num_args(); i++) {
+      inputs.push_back(Map(node->input(i)));
+    }
+
+    inputs.push_back(
+        __ ExternalConstant(ExternalReference::Create(node->function_id())));
+    inputs.push_back(__ Word32Constant(node->num_args()));
+    inputs.push_back(Map(node->context()));
+
+    SetMap(node, __ Call(callee, frame_state, base::VectorOf(inputs),
                          TSCallDescriptor::Create(
                              call_descriptor, CanThrow::kYes, graph_zone())));
 
@@ -481,6 +528,42 @@ class GraphBuilder {
     __ Branch(condition, Map(node->if_true()), Map(node->if_false()));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::BranchIfRootConstant* node,
+                                const maglev::ProcessingState& state) {
+    RootIndex root = node->root_index();
+    V<Word32> condition = __ TaggedEqual(
+        Map(node->condition_input()),
+        __ HeapConstant(Handle<HeapObject>::cast(isolate_->root_handle(root))));
+    __ Branch(condition, Map(node->if_true()), Map(node->if_false()));
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::Switch* node,
+                                const maglev::ProcessingState& state) {
+    compiler::turboshaft::SwitchOp::Case* cases =
+        __ output_graph().graph_zone()
+            -> AllocateArray<compiler::turboshaft::SwitchOp::Case>(
+                             node->size());
+    int case_value_base = node->value_base();
+    for (int i = 0; i < node->size(); i++) {
+      cases[i] = {i - case_value_base, Map(node->targets()[i].block_ptr())};
+    }
+    Block* default_block;
+    bool emit_default_block = false;
+    if (node->has_fallthrough()) {
+      default_block = Map(state.next_block());
+    } else {
+      default_block = __ NewBlock();
+      emit_default_block = true;
+    }
+    __ Switch(Map(node->value()), base::VectorOf(cases, node->size()),
+              default_block);
+    if (emit_default_block) {
+      __ Bind(default_block);
+      __ Unreachable();
+    }
+    return maglev::ProcessResult::kContinue;
+  }
 
   maglev::ProcessResult Process(maglev::CheckedSmiUntag* node,
                                 const maglev::ProcessingState& state) {
@@ -725,6 +808,43 @@ class GraphBuilder {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::Abort* node,
+                                const maglev::ProcessingState& state) {
+    __ CallRuntime_Abort(
+        isolate_->GetMainThreadIsolateUnsafe(), __ NoContextConstant(),
+        __ SmiConstant(Smi::FromInt(static_cast<int>(node->reason()))));
+    __ Unreachable();
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::GeneratorStore* node,
+                                const maglev::ProcessingState& state) {
+    base::SmallVector<OpIndex, 32> parameters_and_registers;
+    int num_parameters_and_registers = node->num_parameters_and_registers();
+    for (int i = 0; i < num_parameters_and_registers; i++) {
+      parameters_and_registers.push_back(
+          Map(node->parameters_and_registers(i)));
+    }
+    __ GeneratorStore(Map(node->context_input()), Map(node->generator_input()),
+                      parameters_and_registers, num_parameters_and_registers,
+                      node->suspend_id(), node->bytecode_offset());
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::GeneratorRestoreRegister* node,
+                                const maglev::ProcessingState& state) {
+    V<Tagged> array = Map(node->array_input());
+    OpIndex result =
+        __ LoadTaggedField(array, FixedArray::OffsetOfElementAt(node->index()));
+    __ Store(array, Map(node->stale_input()), StoreOp::Kind::TaggedBase(),
+             MemoryRepresentation::TaggedSigned(),
+             WriteBarrierKind::kNoWriteBarrier,
+             FixedArray::OffsetOfElementAt(node->index()));
+
+    SetMap(node, result);
+
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::ReduceInterruptBudgetForReturn*,
                                 const maglev::ProcessingState&) {
     // No need to update the interrupt budget once we reach Turboshaft.
@@ -761,13 +881,23 @@ class GraphBuilder {
               maglev::DeoptFrame::FrameType::kInterpretedFrame);
     maglev::InterpretedDeoptFrame& frame =
         lazy_deopt_info->top_frame().as_interpreted();
-    // TODO(dmercadier): handle cases where the following DCHECK doesn't hold
-    // (ie, cases where the return value is not the accumulator, and where there
-    // are multiple return values).
-    DCHECK(lazy_deopt_info->result_location() ==
-               interpreter::Register::virtual_accumulator() &&
-           lazy_deopt_info->result_size() == 1);
-    return BuildFrameState(frame, OutputFrameStateCombine::PokeAt(0), true);
+    int result_location;
+    if (lazy_deopt_info->result_location() ==
+            interpreter::Register::virtual_accumulator() &&
+        lazy_deopt_info->result_size() == 1) {
+      result_location = 0;
+    } else if (lazy_deopt_info->result_size() == 0) {
+      result_location = -1;
+    } else {
+      // TODO(dmercadier): handle the case where the return value is not the
+      // accumulator, and/or where there are multiple return values.
+      UNIMPLEMENTED();
+    }
+    OutputFrameStateCombine combine =
+        result_location == -1
+            ? OutputFrameStateCombine::Ignore()
+            : OutputFrameStateCombine::PokeAt(result_location);
+    return BuildFrameState(frame, combine, true);
   }
 
   OpIndex BuildFrameState(maglev::InterpretedDeoptFrame& frame,

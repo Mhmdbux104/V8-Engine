@@ -653,7 +653,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       if (i == imm.table_count) {
         default_case = intermediate;
       } else {
-        cases[i] = {static_cast<int>(i), intermediate, BranchHint::kNone};
+        cases[i] = {static_cast<int>(i), intermediate};
       }
       new_block_iterator.next();
     }
