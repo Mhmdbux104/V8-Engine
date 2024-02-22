@@ -128,6 +128,30 @@
       },
       "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b15d7ab_6e642933",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-22T17:23:47Z",
+      "side": 1,
+      "message": "We can have GCs on detached heaps in testing scenarions (Blink unittests). I think these do use scopes, no?",
+      "parentUuid": "975b4b9d_53597885",
+      "range": {
+        "startLine": 583,
+        "startChar": 2,
+        "endLine": 583,
+        "endChar": 4
+      },
+      "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
