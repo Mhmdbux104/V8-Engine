@@ -16,6 +16,46 @@
       "message": "Thanks. lgtm",
       "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3df5c9_0e303ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-22T16:04:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b5a5480_4b83e3e0",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-22T16:04:54Z",
+      "side": 1,
+      "message": "Is this necessary for passing the CQ? I would have hoped that this could all be just a CHECK.",
+      "range": {
+        "startLine": 583,
+        "startChar": 2,
+        "endLine": 583,
+        "endChar": 4
+      },
+      "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
