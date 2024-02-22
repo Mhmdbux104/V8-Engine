@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2609a2_dfa0c1ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-02-22T10:11:10Z",
+      "side": 1,
+      "message": "PTAL, I\u0027ve included the deduplication as we discussed offline (and a simple test).",
+      "revId": "5e7e0e30004a1cf60de9272cab24fc9e61fcef5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
