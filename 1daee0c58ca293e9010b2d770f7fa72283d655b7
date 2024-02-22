@@ -67,6 +67,23 @@
       "message": "Hi Leszek, would you please take a look?",
       "revId": "1daee0c58ca293e9010b2d770f7fa72283d655b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7110052f_f05f0e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-22T13:33:42Z",
+      "side": 1,
+      "message": "seems reasonable",
+      "revId": "1daee0c58ca293e9010b2d770f7fa72283d655b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
