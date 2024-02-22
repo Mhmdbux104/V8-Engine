@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503b3b39_6ee57c15",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-22T14:28:36Z",
+      "side": 0,
+      "message": "I wonder if attaching the `Entry` to the Space rather than the Table is really necessary as it seems to require quite a lot of changes. I also think that semantically, the Entry type is still a property of the table, even with fat entries: we have to assume that an attacker can index any 8-byte Entry in the table (an attacker can freely modify the \"handles\" stored inside the sandbox), regardless of whether it\u0027s in the \"fat\" space or in a regular one.\n\nInstead, I think we should keep the Entry as a property of the table, then treat the \"fat\" space simply as using Entry tuples, where each element is still a valid Entry in itself (i.e. requires its own ExternalPointerTag). The freelist of that space would then only contain one entry per tuple, basically.\n\nIf that doesn\u0027t work, then I think we need to consider instead creating a dedicated \"FatExternalPointerTable\" where all entries are 16-bytes large.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
