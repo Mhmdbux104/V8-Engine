@@ -46,6 +46,30 @@
       },
       "revId": "0af23081771c47bbf0ce95a76801d4519d216ee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2222a886_06f19dae",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-02-22T14:34:21Z",
+      "side": 1,
+      "message": "Ah, right, it was only added to d8.",
+      "parentUuid": "0454356d_53ea8704",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "0af23081771c47bbf0ce95a76801d4519d216ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
