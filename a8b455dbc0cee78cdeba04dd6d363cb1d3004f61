@@ -16,6 +16,46 @@
       "message": "Hi Darius, this patch is ready for review, PTAL, thanks!",
       "revId": "a8b455dbc0cee78cdeba04dd6d363cb1d3004f61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be3f76b_5aa55aee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-22T13:27:57Z",
+      "side": 1,
+      "message": "LGTM % small nit :)",
+      "revId": "a8b455dbc0cee78cdeba04dd6d363cb1d3004f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc05578_da47cc68",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-22T13:27:57Z",
+      "side": 1,
+      "message": "nit: what do you think about renaming this function to `IsSameOpAndKind`?",
+      "range": {
+        "startLine": 240,
+        "startChar": 5,
+        "endLine": 240,
+        "endChar": 24
+      },
+      "revId": "a8b455dbc0cee78cdeba04dd6d363cb1d3004f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
