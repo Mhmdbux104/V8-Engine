@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c57efc5_70b4c05f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-22T15:26:56Z",
+      "side": 1,
+      "message": "Thanks, comments addressed, also the offline comment that only the first \"--\" should be skipped.",
+      "revId": "c1228bbd2bfa64e9d48208b0d8fcdc67ba5a84d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "903a440e_22754708",
@@ -75,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d850790_6d0a75d6",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-22T15:26:56Z",
+      "side": 1,
+      "message": "Ack, removed.",
+      "parentUuid": "903a440e_22754708",
+      "range": {
+        "startLine": 556,
+        "startChar": 4,
+        "endLine": 556,
+        "endChar": 20
+      },
+      "revId": "c1228bbd2bfa64e9d48208b0d8fcdc67ba5a84d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "379049d7_b8e44d28",
@@ -88,6 +129,30 @@
       "writtenOn": "2024-02-22T15:22:14Z",
       "side": 1,
       "message": "This (and line 594) could also do with some capitalization, for consistency.",
+      "range": {
+        "startLine": 585,
+        "startChar": 2,
+        "endLine": 585,
+        "endChar": 20
+      },
+      "revId": "c1228bbd2bfa64e9d48208b0d8fcdc67ba5a84d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91bca9ee_563e338a",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-22T15:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "379049d7_b8e44d28",
       "range": {
         "startLine": 585,
         "startChar": 2,
