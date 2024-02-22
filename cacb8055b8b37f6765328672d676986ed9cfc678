@@ -176,6 +176,30 @@
       },
       "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfde6cc1_06c50e50",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-22T18:17:42Z",
+      "side": 1,
+      "message": "The scope is used in Blink only to enable CSS. Since patchset 6 passed the CQ (including linux-rel which runs chromium tests), and disabling the scope would replace a conservative GC with a precise one, I don\u0027t expect tests to start flakily failing now. I suppose this means the existing tests in Blink either don\u0027t really require the scope anymore, or the tests that do need it are not detached.",
+      "parentUuid": "7840180a_8d865b8a",
+      "range": {
+        "startLine": 583,
+        "startChar": 2,
+        "endLine": 583,
+        "endChar": 4
+      },
+      "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
