@@ -158,6 +158,16 @@ int MicrotaskQueue::RunMicrotasks(Isolate* isolate) {
     return 0;
   }
 
+  // The continuation preserved data stored on the reaction isn't restored if
+  // it's undefined. Clear this to prevent leaking data set before the microtask
+  // checkpoint.
+  Tagged<Object> isolate_continuation_preserved_embedder_data =
+      isolate->isolate_data()->continuation_preserved_embedder_data();
+  if (!IsUndefined(isolate_continuation_preserved_embedder_data)) {
+    isolate->isolate_data()->set_continuation_preserved_embedder_data(
+        ReadOnlyRoots(isolate).undefined_value());
+  }
+
   // We should not enter V8 if it's marked for termination.
   DCHECK_IMPLIES(v8_flags.strict_termination_checks,
                  !isolate->is_execution_terminating());
@@ -193,6 +203,12 @@ int MicrotaskQueue::RunMicrotasks(Isolate* isolate) {
     OnCompleted(isolate);
     return -1;
   }
+
+  if (!IsUndefined(isolate_continuation_preserved_embedder_data)) {
+    isolate->isolate_data()->set_continuation_preserved_embedder_data(
+        isolate_continuation_preserved_embedder_data);
+  }
+
   DCHECK_EQ(0, size());
   OnCompleted(isolate);
 
