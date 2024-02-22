@@ -587,6 +587,9 @@ int FlagList::SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags,
     int j = i;  // j > 0
     const char* arg = argv[i++];
 
+    // Stop processing flags on '--'.
+    if (arg[0] == '-' && arg[1] == '-' && arg[2] == '\0') break;
+
     // split arg into flag components
     char buffer[1 * KB];
     const char* name;
@@ -594,109 +597,109 @@ int FlagList::SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags,
     bool negated;
     SplitArgument(arg, buffer, sizeof buffer, &name, &value, &negated);
 
-    if (name != nullptr) {
-      // lookup the flag
-      Flag* flag = FindFlagByName(name);
-      if (flag == nullptr) {
-        if (remove_flags) {
-          // We don't recognize this flag but since we're removing
-          // the flags we recognize we assume that the remaining flags
-          // will be processed somewhere else so this flag might make
-          // sense there.
-          continue;
-        } else {
-          PrintF(stderr, "Error: unrecognized flag %s\n", arg);
-          return_code = j;
-          break;
-        }
-      }
+    if (name == nullptr) continue;
 
-      // if we still need a flag value, use the next argument if available
-      if (flag->type() != Flag::TYPE_BOOL &&
-          flag->type() != Flag::TYPE_MAYBE_BOOL && value == nullptr) {
-        if (i < *argc) {
-          value = argv[i++];
-        }
-        if (!value) {
-          PrintF(stderr, "Error: missing value for flag %s of type %s\n", arg,
-                 Type2String(flag->type()));
-          return_code = j;
-          break;
-        }
-      }
-
-      // set the flag
-      char* endp = const_cast<char*>("");  // *endp is only read
-      switch (flag->type()) {
-        case Flag::TYPE_BOOL:
-          flag->set_bool_variable(!negated, Flag::SetBy::kCommandLine);
-          break;
-        case Flag::TYPE_MAYBE_BOOL:
-          flag->set_maybe_bool_variable(!negated, Flag::SetBy::kCommandLine);
-          break;
-        case Flag::TYPE_INT:
-          flag->set_int_variable(static_cast<int>(strtol(value, &endp, 10)),
-                                 Flag::SetBy::kCommandLine);
-          break;
-        case Flag::TYPE_UINT: {
-          unsigned int parsed_value;
-          if (TryParseUnsigned(flag, arg, value, &endp, &parsed_value)) {
-            flag->set_uint_variable(parsed_value, Flag::SetBy::kCommandLine);
-          } else {
-            return_code = j;
-          }
-          break;
-        }
-        case Flag::TYPE_UINT64: {
-          uint64_t parsed_value;
-          if (TryParseUnsigned(flag, arg, value, &endp, &parsed_value)) {
-            flag->set_uint64_variable(parsed_value, Flag::SetBy::kCommandLine);
-          } else {
-            return_code = j;
-          }
-          break;
-        }
-        case Flag::TYPE_FLOAT:
-          flag->set_float_variable(strtod(value, &endp),
-                                   Flag::SetBy::kCommandLine);
-          break;
-        case Flag::TYPE_SIZE_T: {
-          size_t parsed_value;
-          if (TryParseUnsigned(flag, arg, value, &endp, &parsed_value)) {
-            flag->set_size_t_variable(parsed_value, Flag::SetBy::kCommandLine);
-          } else {
-            return_code = j;
-          }
-          break;
-        }
-        case Flag::TYPE_STRING:
-          flag->set_string_value(value ? StrDup(value) : nullptr, true,
-                                 Flag::SetBy::kCommandLine);
-          break;
-      }
-
-      // handle errors
-      bool is_bool_type = flag->type() == Flag::TYPE_BOOL ||
-                          flag->type() == Flag::TYPE_MAYBE_BOOL;
-      if ((is_bool_type && value != nullptr) || (!is_bool_type && negated) ||
-          *endp != '\0') {
-        // TODO(neis): TryParseUnsigned may return with {*endp == '\0'} even in
-        // an error case.
-        PrintF(stderr, "Error: illegal value for flag %s of type %s\n", arg,
-               Type2String(flag->type()));
-        if (is_bool_type) {
-          PrintF(stderr,
-                 "To set or unset a boolean flag, use --flag or --no-flag.\n");
-        }
+    // Lookup the flag.
+    Flag* flag = FindFlagByName(name);
+    if (flag == nullptr) {
+      if (remove_flags) {
+        // We don't recognize this flag but since we're removing
+        // the flags we recognize we assume that the remaining flags
+        // will be processed somewhere else so this flag might make
+        // sense there.
+        continue;
+      } else {
+        PrintF(stderr, "Error: unrecognized flag %s\n", arg);
         return_code = j;
         break;
       }
+    }
 
-      // remove the flag & value from the command
-      if (remove_flags) {
-        while (j < i) {
-          argv[j++] = nullptr;
+    // If we still need a flag value, use the next argument if available.
+    if (flag->type() != Flag::TYPE_BOOL &&
+        flag->type() != Flag::TYPE_MAYBE_BOOL && value == nullptr) {
+      if (i < *argc) {
+        value = argv[i++];
+      }
+      if (!value) {
+        PrintF(stderr, "Error: missing value for flag %s of type %s\n", arg,
+               Type2String(flag->type()));
+        return_code = j;
+        break;
+      }
+    }
+
+    // Set the flag.
+    char* endp = const_cast<char*>("");  // *endp is only read
+    switch (flag->type()) {
+      case Flag::TYPE_BOOL:
+        flag->set_bool_variable(!negated, Flag::SetBy::kCommandLine);
+        break;
+      case Flag::TYPE_MAYBE_BOOL:
+        flag->set_maybe_bool_variable(!negated, Flag::SetBy::kCommandLine);
+        break;
+      case Flag::TYPE_INT:
+        flag->set_int_variable(static_cast<int>(strtol(value, &endp, 10)),
+                               Flag::SetBy::kCommandLine);
+        break;
+      case Flag::TYPE_UINT: {
+        unsigned int parsed_value;
+        if (TryParseUnsigned(flag, arg, value, &endp, &parsed_value)) {
+          flag->set_uint_variable(parsed_value, Flag::SetBy::kCommandLine);
+        } else {
+          return_code = j;
         }
+        break;
+      }
+      case Flag::TYPE_UINT64: {
+        uint64_t parsed_value;
+        if (TryParseUnsigned(flag, arg, value, &endp, &parsed_value)) {
+          flag->set_uint64_variable(parsed_value, Flag::SetBy::kCommandLine);
+        } else {
+          return_code = j;
+        }
+        break;
+      }
+      case Flag::TYPE_FLOAT:
+        flag->set_float_variable(strtod(value, &endp),
+                                 Flag::SetBy::kCommandLine);
+        break;
+      case Flag::TYPE_SIZE_T: {
+        size_t parsed_value;
+        if (TryParseUnsigned(flag, arg, value, &endp, &parsed_value)) {
+          flag->set_size_t_variable(parsed_value, Flag::SetBy::kCommandLine);
+        } else {
+          return_code = j;
+        }
+        break;
+      }
+      case Flag::TYPE_STRING:
+        flag->set_string_value(value ? StrDup(value) : nullptr, true,
+                               Flag::SetBy::kCommandLine);
+        break;
+    }
+
+    // Handle errors.
+    bool is_bool_type = flag->type() == Flag::TYPE_BOOL ||
+                        flag->type() == Flag::TYPE_MAYBE_BOOL;
+    if ((is_bool_type && value != nullptr) || (!is_bool_type && negated) ||
+        *endp != '\0') {
+      // TODO(neis): TryParseUnsigned may return with {*endp == '\0'} even in
+      // an error case.
+      PrintF(stderr, "Error: illegal value for flag %s of type %s\n", arg,
+             Type2String(flag->type()));
+      if (is_bool_type) {
+        PrintF(stderr,
+               "To set or unset a boolean flag, use --flag or --no-flag.\n");
+      }
+      return_code = j;
+      break;
+    }
+
+    // Remove the flag & value from the command.
+    if (remove_flags) {
+      while (j < i) {
+        argv[j++] = nullptr;
       }
     }
   }
@@ -712,7 +715,7 @@ int FlagList::SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags,
   }
 
   if (remove_flags) {
-    // shrink the argument list
+    // Shrink the argument list.
     int j = 1;
     for (int i = 1; i < *argc; i++) {
       if (argv[i] != nullptr) argv[j++] = argv[i];
