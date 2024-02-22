@@ -200,6 +200,30 @@
       },
       "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b479972_d504a799",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-22T18:23:09Z",
+      "side": 1,
+      "message": "Yes but, if the assumption is wrong or if ever this is not true anymore, we\u0027ll have no way of knowing. In any case, I\u0027m happy to go back to patchset 6 if you both agree on this.",
+      "parentUuid": "dfde6cc1_06c50e50",
+      "range": {
+        "startLine": 583,
+        "startChar": 2,
+        "endLine": 583,
+        "endChar": 4
+      },
+      "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
