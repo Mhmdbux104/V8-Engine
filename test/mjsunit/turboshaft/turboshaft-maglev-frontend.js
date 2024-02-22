@@ -521,3 +521,39 @@ assertOptimized(simple_loop);
   assertEquals(45, f("abcdefghijklmno", "abcde" + "fghijklmno"));
   assertUnoptimized(f);
 }
+
+// Testing simple generators
+{
+  function* f(a, b) {
+    yield 25;
+    yield a;
+    yield 17;
+    yield b;
+  }
+
+  %PrepareFunctionForOptimization(f);
+  let it = f("x", "y");
+  assertEquals(25, it.next().value);
+  assertEquals("x", it.next().value);
+  assertEquals(17, it.next().value);
+  assertEquals("y", it.next().value);
+  assertEquals(undefined, it.next().value);
+
+  %OptimizeMaglevOnNextCall(f);
+  it = f("x", "y");
+  assertEquals(25, it.next().value);
+  assertEquals("x", it.next().value);
+  assertEquals(17, it.next().value);
+  assertEquals("y", it.next().value);
+  assertEquals(undefined, it.next().value);
+
+
+  %OptimizeFunctionOnNextCall(f);
+  it = f("x", "y");
+  assertEquals(25, it.next().value);
+  assertEquals("x", it.next().value);
+  assertEquals(17, it.next().value);
+  assertEquals("y", it.next().value);
+  assertEquals(undefined, it.next().value);
+  assertOptimized(f);
+}

@@ -73,6 +73,33 @@ class MaglevEarlyLoweringReducer : public Next {
     }
   }
 
+  void GeneratorStore(OpIndex context, OpIndex generator,
+                      base::SmallVector<OpIndex, 32> parameters_and_registers,
+                      int num_parameters_and_registers, int suspend_id,
+                      int bytecode_offset) {
+    V<Tagged> array = __ LoadTaggedField(
+        generator, JSGeneratorObject::kParametersAndRegistersOffset);
+    for (int i = 0; i < num_parameters_and_registers; i++) {
+      __ Store(array, parameters_and_registers[i], StoreOp::Kind::TaggedBase(),
+               MemoryRepresentation::AnyTagged(),
+               WriteBarrierKind::kFullWriteBarrier,
+               FixedArray::OffsetOfElementAt(i));
+    }
+    __ Store(generator, __ SmiConstant(Smi::FromInt(suspend_id)),
+             StoreOp::Kind::TaggedBase(), MemoryRepresentation::TaggedSigned(),
+             WriteBarrierKind::kNoWriteBarrier,
+             JSGeneratorObject::kContinuationOffset);
+    __ Store(generator, __ SmiConstant(Smi::FromInt(bytecode_offset)),
+             StoreOp::Kind::TaggedBase(), MemoryRepresentation::TaggedSigned(),
+             WriteBarrierKind::kNoWriteBarrier,
+             JSGeneratorObject::kInputOrDebugPosOffset);
+
+    __ Store(generator, context, StoreOp::Kind::TaggedBase(),
+             MemoryRepresentation::AnyTagged(),
+             WriteBarrierKind::kFullWriteBarrier,
+             JSGeneratorObject::kContextOffset);
+  }
+
   LocalIsolate* isolate_ = PipelineData::Get().isolate()->AsLocalIsolate();
   JSHeapBroker* broker_ = PipelineData::Get().broker();
   LocalFactory* factory_ = isolate_->factory();
