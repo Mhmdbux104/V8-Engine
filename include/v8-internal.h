@@ -433,7 +433,8 @@ constexpr uint64_t kAllExternalPointerTypeTags[] = {
   V(kWasmExportedFunctionDataSignatureTag,      TAG(19)) \
   V(kWasmContinuationJmpbufTag,                 TAG(20)) \
   V(kWasmIndirectFunctionTargetTag,             TAG(21)) \
-  V(kArrayBufferExtensionTag,                   TAG(22))
+  V(kArrayBufferExtensionTag,                   TAG(22)) \
+  V(kExternalPointerSizeTag,                    TAG(23))
 
 // All external pointer tags.
 #define ALL_EXTERNAL_POINTER_TAGS(V) \
@@ -470,6 +471,13 @@ enum ExternalPointerTag : uint64_t {
 V8_INLINE static constexpr bool IsSharedExternalPointerType(
     ExternalPointerTag tag) {
   return tag >= kFirstSharedTag && tag <= kLastSharedTag;
+}
+
+// True if the external pointer must be accessed from the shared isolate's
+// external pointer table.
+V8_INLINE static constexpr bool IsSharedExternalPointerTypeWithSize(
+    ExternalPointerTag tag) {
+  return tag == kExternalStringResourceDataTag;
 }
 
 // True if the external pointer may live in a read-only object, in which case

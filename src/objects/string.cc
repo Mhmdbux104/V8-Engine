@@ -182,7 +182,7 @@ void ExternalString::InitExternalPointerFieldsDuringExternalization(
   bool is_uncached = (new_map->instance_type() & kUncachedExternalStringMask) ==
                      kUncachedExternalStringTag;
   if (!is_uncached) {
-    resource_data_.Init(isolate, kNullAddress);
+    resource_data_.Init(isolate, kNullAddress, 0);
   }
 }
 

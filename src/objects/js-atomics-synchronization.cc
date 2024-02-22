@@ -78,12 +78,14 @@ class V8_NODISCARD WaiterQueueNode final {
     if (DEBUG_BOOL) {
       // See invariant 3 above.
       Address old = requester->shared_external_pointer_table().Exchange(
+          requester->shared_external_pointer_space(),
           head->external_pointer_handle_, reinterpret_cast<Address>(head),
           kWaiterQueueNodeTag);
       DCHECK_EQ(kNullAddress, old);
       USE(old);
     } else {
       requester->shared_external_pointer_table().Set(
+          requester->shared_external_pointer_space(),
           head->external_pointer_handle_, reinterpret_cast<Address>(head),
           kWaiterQueueNodeTag);
     }
@@ -111,7 +113,8 @@ class V8_NODISCARD WaiterQueueNode final {
     // multiple synchronization primitives in case of heap corruption.
     return reinterpret_cast<WaiterQueueNode*>(
         requester->shared_external_pointer_table().Exchange(
-            handle, kNullAddress, kWaiterQueueNodeTag));
+            requester->shared_external_pointer_space(), handle, kNullAddress,
+            kWaiterQueueNodeTag));
 #else
     return reinterpret_cast<WaiterQueueNode*>(state & T::kWaiterQueueHeadMask);
 #endif  // V8_COMPRESS_POINTERS

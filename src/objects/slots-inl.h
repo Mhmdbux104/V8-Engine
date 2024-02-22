@@ -203,7 +203,8 @@ Address ExternalPointerSlot::load(IsolateForSandbox isolate) {
 #ifdef V8_ENABLE_SANDBOX
   const ExternalPointerTable& table = isolate.GetExternalPointerTableFor(tag_);
   ExternalPointerHandle handle = Relaxed_LoadHandle();
-  return table.Get(handle, tag_);
+  auto* space = isolate.GetExternalPointerTableSpaceFor(tag_, address());
+  return table.Get(space, handle, tag_);
 #else
   return ReadMaybeUnalignedValue<Address>(address());
 #endif  // V8_ENABLE_SANDBOX
@@ -213,7 +214,8 @@ void ExternalPointerSlot::store(IsolateForSandbox isolate, Address value) {
 #ifdef V8_ENABLE_SANDBOX
   ExternalPointerTable& table = isolate.GetExternalPointerTableFor(tag_);
   ExternalPointerHandle handle = Relaxed_LoadHandle();
-  table.Set(handle, value, tag_);
+  auto* space = isolate.GetExternalPointerTableSpaceFor(tag_, address());
+  table.Set(space, handle, value, tag_);
 #else
   WriteMaybeUnalignedValue<Address>(address(), value);
 #endif  // V8_ENABLE_SANDBOX

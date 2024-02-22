@@ -113,21 +113,19 @@ static_assert(sizeof(CodePointerTableEntry) == kCodePointerTableEntrySize);
  * the sandbox.
  */
 class V8_EXPORT_PRIVATE CodePointerTable
-    : public ExternalEntityTable<CodePointerTableEntry,
-                                 kCodePointerTableReservationSize> {
+    : public ExternalEntityTable<kCodePointerTableReservationSize> {
  public:
   // Size of a CodePointerTable, for layout computation in IsolateData.
   static int constexpr kSize = 2 * kSystemPointerSize;
-  static_assert(kMaxCodePointers == kMaxCapacity);
+  // static_assert(kMaxCodePointers == kMaxCapacity);
 
   CodePointerTable() = default;
   CodePointerTable(const CodePointerTable&) = delete;
   CodePointerTable& operator=(const CodePointerTable&) = delete;
 
   // The Spaces used by a CodePointerTable.
-  using Space = ExternalEntityTable<
-      CodePointerTableEntry,
-      kCodePointerTableReservationSize>::SpaceWithBlackAllocationSupport;
+  using Space = ExternalEntityTable<kCodePointerTableReservationSize>::
+      SpaceWithBlackAllocationSupport<CodePointerTableEntry>;
 
   //
   // This method is atomic and can be called from background threads.

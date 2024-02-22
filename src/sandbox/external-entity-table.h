@@ -43,31 +43,31 @@ class Isolate;
  * - void MakeFreelistEntry(uint32_t next_entry_index)
  * - uint32_t GetNextFreelistEntry()
  */
-template <typename Entry, size_t size>
+template <size_t size>
 class V8_EXPORT_PRIVATE ExternalEntityTable {
  protected:
-  static constexpr int kEntrySize = sizeof(Entry);
   static constexpr size_t kReservationSize = size;
-  static constexpr size_t kMaxCapacity = kReservationSize / kEntrySize;
+  // static constexpr size_t kMaxCapacity = kReservationSize / kEntrySize;
 
   // For managing the table's backing memory, the table is partitioned into
   // segments of this size. Segments can then be allocated and freed using the
   // AllocateTableSegment() and FreeTableSegment() routines.
   static constexpr size_t kSegmentSize = 64 * KB;
-  static constexpr size_t kEntriesPerSegment = kSegmentSize / kEntrySize;
 
   // Struct representing a segment of the table.
   struct Segment {
    public:
     // Initialize a segment given its number.
-    explicit Segment(uint32_t number) : number_(number) {}
+    explicit Segment(uint32_t number, uint32_t entries_per_segment)
+        : number_(number), entries_per_segment_(entries_per_segment) {}
 
     // Returns the segment starting at the specified offset from the base of the
     // table.
-    static Segment At(uint32_t offset);
+    static Segment At(uint32_t offset, uint32_t entries_per_segment);
 
     // Returns the segment containing the entry at the given index.
-    static Segment Containing(uint32_t entry_index);
+    static Segment Containing(uint32_t entry_index,
+                              uint32_t entries_per_segment);
 
     // The segments of a table are numbered sequentially. This method returns
     // the number of this segment.
@@ -77,11 +77,11 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
     uint32_t offset() const { return number_ * kSegmentSize; }
 
     // Returns the index of the first entry in this segment.
-    uint32_t first_entry() const { return number_ * kEntriesPerSegment; }
+    uint32_t first_entry() const { return number_ * entries_per_segment_; }
 
     // Return the index of the last entry in this segment.
     uint32_t last_entry() const {
-      return first_entry() + kEntriesPerSegment - 1;
+      return first_entry() + entries_per_segment_ - 1;
     }
 
     // Segments are ordered by their id/offset.
@@ -93,6 +93,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
     // A segment is identified by its number, which is its offset from the base
     // of the table divided by the segment size.
     const uint32_t number_;
+    const uint32_t entries_per_segment_;
   };
 
   // Struct representing the head of the freelist.
@@ -137,6 +138,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   //   contains only double-width entries)
   // * Sharing one table between multiple isolates that perform GC independently
   //   (each Isolate owns one space)
+  template <typename Entry>
   struct Space {
    public:
     Space() = default;
@@ -167,6 +169,9 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
     // Returns true if this space contains the entry with the given index.
     bool Contains(uint32_t index);
 
+    Entry& at(uint32_t index);
+    const Entry& at(uint32_t index) const;
+
     // Whether this space is attached to a table's internal read-only segment.
     bool is_internal_read_only_space() const {
       return is_internal_read_only_space_;
@@ -178,7 +183,10 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
 #endif  // DEBUG
 
    protected:
-    friend class ExternalEntityTable<Entry, size>;
+    friend class ExternalEntityTable;
+
+    static constexpr int kEntrySize = sizeof(Entry);
+    static constexpr size_t kEntriesPerSegment = kSegmentSize / kEntrySize;
 
 #ifdef DEBUG
     // In debug builds we keep track of which table a space belongs to to be
@@ -204,12 +212,19 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
     // - the segment's lifecycle is managed by `owning_table_`.
     bool is_internal_read_only_space_ = false;
 
+    // The pointer to the base of the virtual address space backing this table.
+    // All entry accesses happen through this pointer.
+    // It is equivalent to |vas_->base()| and is effectively const after
+    // initialization since the backing memory is never reallocated.
+    Entry* base_ = nullptr;
+
     // Mutex guarding access to the segments_ set.
     base::Mutex mutex_;
   };
 
   // A Space that supports black allocations.
-  struct SpaceWithBlackAllocationSupport : public Space {
+  template <typename Entry>
+  struct SpaceWithBlackAllocationSupport : public Space<Entry> {
     bool allocate_black() { return allocate_black_; }
     void set_allocate_black(bool allocate_black) {
       allocate_black_ = allocate_black;
@@ -224,7 +239,9 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   ExternalEntityTable& operator=(const ExternalEntityTable&) = delete;
 
   // Access the entry at the specified index.
+  template <typename Entry>
   Entry& at(uint32_t index);
+  template <typename Entry>
   const Entry& at(uint32_t index) const;
 
   // Returns true if this table has been initialized.
@@ -238,28 +255,32 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   // If there are no free entries, then this will extend the space by
   // allocating a new segment.
   // This method is atomic and can be called from background threads.
-  uint32_t AllocateEntry(Space* space);
+  template <typename Entry>
+  uint32_t AllocateEntry(Space<Entry>* space);
 
   // Attempts to allocate an entry in the given space below the specified index.
   //
   // If there are no free entries at a lower index, this method will fail and
   // return zero. This method will therefore never allocate a new segment.
   // This method is atomic and can be called from background threads.
-  uint32_t AllocateEntryBelow(Space* space, uint32_t threshold_index);
+  template <typename Entry>
+  uint32_t AllocateEntryBelow(Space<Entry>* space, uint32_t threshold_index);
 
   // Try to allocate the first entry of the freelist.
   //
   // This method is mostly a wrapper around an atomic compare-and-swap which
   // replaces the current freelist head with the next entry in the freelist,
   // thereby allocating the entry at the start of the freelist.
-  bool TryAllocateEntryFromFreelist(Space* space, FreelistHead freelist);
+  template <typename Entry>
+  bool TryAllocateEntryFromFreelist(Space<Entry>* space, FreelistHead freelist);
 
   // Allocate a new segment and add it to the given space.
   //
   // This should only be called when the freelist of the space is currently
   // empty. It will then refill the freelist with all entries in the newly
   // allocated segment.
-  FreelistHead Extend(Space* space);
+  template <typename Entry>
+  FreelistHead Extend(Space<Entry>* space);
 
   // Sweeps the given space.
   //
@@ -273,13 +294,15 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   // - void Unmark()
   //
   // Returns the number of live entries after sweeping.
-  uint32_t GenericSweep(Space* space);
+  template <typename Entry>
+  uint32_t GenericSweep(Space<Entry>* space);
 
   // Allocate a new segment in this table.
   //
   // The memory of the newly allocated segment is guaranteed to be
   // zero-initialized.
-  Segment AllocateTableSegment();
+  template <typename Entry>
+  Segment AllocateTableSegment(Space<Entry>* space);
 
   // Free the specified segment of this table.
   //
@@ -290,8 +313,8 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   //
   // The callback function will be invoked for every entry and be passed the
   // index of that entry as argument.
-  template <typename Callback>
-  void IterateEntriesIn(Space* space, Callback callback);
+  template <typename Callback, typename Entry>
+  void IterateEntriesIn(Space<Entry>* space, Callback callback);
 
   // Marker value for the freelist_head_ member to indicate that entry
   // allocation is currently forbidden, for example because the table is being
@@ -310,21 +333,25 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   void TearDown();
 
   // Initializes the given space for use with this table.
-  void InitializeSpace(Space* space);
+  template <typename Entry>
+  void InitializeSpace(Space<Entry>* space);
 
   // Deallocates all segments owned by the given space.
-  void TearDownSpace(Space* space);
+  template <typename Entry>
+  void TearDownSpace(Space<Entry>* space);
 
   // Attaches/detaches the given space to the internal read-only segment. Note
   // the lifetime of the underlying segment itself is managed by the table.
-  void AttachSpaceToReadOnlySegment(Space* space);
-  void DetachSpaceFromReadOnlySegment(Space* space);
+  template <typename Entry>
+  void AttachSpaceToReadOnlySegment(Space<Entry>* space);
+  template <typename Entry>
+  void DetachSpaceFromReadOnlySegment(Space<Entry>* space);
 
   // Use this scope to temporarily unseal the read-only segment (i.e. change
   // permissions to RW).
   class UnsealReadOnlySegmentScope final {
    public:
-    explicit UnsealReadOnlySegmentScope(ExternalEntityTable<Entry, size>* table)
+    explicit UnsealReadOnlySegmentScope(ExternalEntityTable* table)
         : table_(table) {
       table_->UnsealReadOnlySegment();
     }
@@ -332,7 +359,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
     ~UnsealReadOnlySegmentScope() { table_->SealReadOnlySegment(); }
 
    private:
-    ExternalEntityTable<Entry, size>* const table_;
+    ExternalEntityTable* const table_;
   };
 
  private:
@@ -348,13 +375,14 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   void SealReadOnlySegment();
 
   // Extends the given space with the given segment.
-  FreelistHead Extend(Space* space, Segment segment);
+  template <typename Entry>
+  FreelistHead Extend(Space<Entry>* space, Segment segment);
 
   // The pointer to the base of the virtual address space backing this table.
   // All entry accesses happen through this pointer.
   // It is equivalent to |vas_->base()| and is effectively const after
   // initialization since the backing memory is never reallocated.
-  Entry* base_ = nullptr;
+  void* base_ = nullptr;
 
   // The virtual address space backing this table.
   // This is used to manage the underlying OS pages, in particular to allocate

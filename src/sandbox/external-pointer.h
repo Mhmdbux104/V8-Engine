@@ -17,9 +17,13 @@ class ExternalPointerMember {
   ExternalPointerMember() = default;
 
   void Init(IsolateForSandbox isolate, Address value);
+  void Init(IsolateForSandbox isolate, Address value, size_t size);
 
   inline Address load(const IsolateForSandbox isolate) const;
+  inline std::tuple<Address, size_t> loadWithSize(
+      const IsolateForSandbox isolate) const;
   inline void store(IsolateForSandbox isolate, Address value);
+  inline void store(IsolateForSandbox isolate, Address value, size_t len);
 
   inline ExternalPointer_t load_encoded() const;
   inline void store_encoded(ExternalPointer_t value);
@@ -36,6 +40,10 @@ template <ExternalPointerTag tag>
 V8_INLINE void InitExternalPointerField(Address field_address,
                                         IsolateForSandbox isolate,
                                         Address value);
+template <ExternalPointerTag tag>
+V8_INLINE void InitExternalPointerField(Address field_address,
+                                        IsolateForSandbox isolate,
+                                        Address value, size_t size);
 
 // If the sandbox is enabled: reads the ExternalPointerHandle from the field and
 // loads the corresponding external pointer from the external pointer table. If
@@ -48,6 +56,9 @@ V8_INLINE void InitExternalPointerField(Address field_address,
 template <ExternalPointerTag tag>
 V8_INLINE Address ReadExternalPointerField(Address field_address,
                                            IsolateForSandbox isolate);
+template <ExternalPointerTag tag>
+V8_INLINE std::tuple<Address, size_t> ReadExternalPointerFieldWithSize(
+    Address field_address, IsolateForSandbox isolate);
 
 // If the sandbox is enabled: reads the ExternalPointerHandle from the field and
 // stores the external pointer to the corresponding entry in the external
@@ -57,6 +68,10 @@ template <ExternalPointerTag tag>
 V8_INLINE void WriteExternalPointerField(Address field_address,
                                          IsolateForSandbox isolate,
                                          Address value);
+template <ExternalPointerTag tag>
+V8_INLINE void WriteExternalPointerField(Address field_address,
+                                         IsolateForSandbox isolate,
+                                         Address value, size_t len);
 
 // Writes and possibly initializes a lazily-initialized external pointer field.
 // When the sandbox is enabled, a lazily initialized external pointer field

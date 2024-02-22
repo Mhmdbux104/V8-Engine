@@ -17,71 +17,91 @@
 namespace v8 {
 namespace internal {
 
-template <typename Entry, size_t size>
-typename ExternalEntityTable<Entry, size>::Segment
-ExternalEntityTable<Entry, size>::Segment::At(uint32_t offset) {
+template <size_t size>
+ExternalEntityTable<size>::Segment ExternalEntityTable<size>::Segment::At(
+    uint32_t offset, uint32_t entries_per_segment) {
   DCHECK(IsAligned(offset, kSegmentSize));
   uint32_t number = offset / kSegmentSize;
-  return Segment(number);
+  return Segment(number, entries_per_segment);
 }
 
-template <typename Entry, size_t size>
-typename ExternalEntityTable<Entry, size>::Segment
-ExternalEntityTable<Entry, size>::Segment::Containing(uint32_t entry_index) {
-  uint32_t number = entry_index / kEntriesPerSegment;
-  return Segment(number);
+template <size_t size>
+ExternalEntityTable<size>::Segment
+ExternalEntityTable<size>::Segment::Containing(uint32_t entry_index,
+                                               uint32_t entries_per_segment) {
+  uint32_t number = entry_index / entries_per_segment;
+  return Segment(number, entries_per_segment);
 }
 
-template <typename Entry, size_t size>
-ExternalEntityTable<Entry, size>::Space::~Space() {
+template <size_t size>
+template <typename Entry>
+ExternalEntityTable<size>::Space<Entry>::~Space() {
   // The segments belonging to this space must have already been deallocated
   // (through TearDownSpace()), otherwise we may leak memory.
   DCHECK(segments_.empty());
 }
 
-template <typename Entry, size_t size>
-uint32_t ExternalEntityTable<Entry, size>::Space::freelist_length() const {
+template <size_t size>
+template <typename Entry>
+uint32_t ExternalEntityTable<size>::Space<Entry>::freelist_length() const {
   auto freelist = freelist_head_.load(std::memory_order_relaxed);
   return freelist.length();
 }
 
-template <typename Entry, size_t size>
-uint32_t ExternalEntityTable<Entry, size>::Space::num_segments() {
+template <size_t size>
+template <typename Entry>
+uint32_t ExternalEntityTable<size>::Space<Entry>::num_segments() {
   mutex_.AssertHeld();
   return static_cast<uint32_t>(segments_.size());
 }
 
-template <typename Entry, size_t size>
-bool ExternalEntityTable<Entry, size>::Space::Contains(uint32_t index) {
+template <size_t size>
+template <typename Entry>
+bool ExternalEntityTable<size>::Space<Entry>::Contains(uint32_t index) {
   base::MutexGuard guard(&mutex_);
-  Segment segment = Segment::Containing(index);
+  Segment segment =
+      Segment::Containing(index, Space<Entry>::kEntriesPerSegment);
   return segments_.find(segment) != segments_.end();
 }
 
-template <typename Entry, size_t size>
-Entry& ExternalEntityTable<Entry, size>::at(uint32_t index) {
+template <size_t size>
+template <typename Entry>
+Entry& ExternalEntityTable<size>::Space<Entry>::at(uint32_t index) {
   return base_[index];
 }
 
-template <typename Entry, size_t size>
-const Entry& ExternalEntityTable<Entry, size>::at(uint32_t index) const {
+template <size_t size>
+template <typename Entry>
+const Entry& ExternalEntityTable<size>::Space<Entry>::at(uint32_t index) const {
   return base_[index];
 }
 
-template <typename Entry, size_t size>
-bool ExternalEntityTable<Entry, size>::is_initialized() const {
+template <size_t size>
+template <typename Entry>
+Entry& ExternalEntityTable<size>::at(uint32_t index) {
+  return reinterpret_cast<Entry*>(base_)[index];
+}
+
+template <size_t size>
+template <typename Entry>
+const Entry& ExternalEntityTable<size>::at(uint32_t index) const {
+  return reinterpret_cast<Entry*>(base_)[index];
+}
+
+template <size_t size>
+bool ExternalEntityTable<size>::is_initialized() const {
   DCHECK(!base_ || reinterpret_cast<Address>(base_) == vas_->base());
   return base_ != nullptr;
 }
 
-template <typename Entry, size_t size>
-Address ExternalEntityTable<Entry, size>::base() const {
+template <size_t size>
+Address ExternalEntityTable<size>::base() const {
   DCHECK(is_initialized());
   return reinterpret_cast<Address>(base_);
 }
 
-template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::Initialize() {
+template <size_t size>
+void ExternalEntityTable<size>::Initialize() {
   DCHECK(!is_initialized());
   DCHECK_EQ(vas_, nullptr);
 
@@ -109,7 +129,7 @@ void ExternalEntityTable<Entry, size>::Initialize() {
     V8::FatalProcessOutOfMemory(
         nullptr, "ExternalEntityTable::InitializeTable (subspace allocation)");
   }
-  base_ = reinterpret_cast<Entry*>(vas_->base());
+  base_ = reinterpret_cast<void*>(vas_->base());
 
   // Allocate the read-only segment of the table. This segment is always
   // located at offset 0, and contains the null entry (pointing at
@@ -125,8 +145,8 @@ void ExternalEntityTable<Entry, size>::Initialize() {
   DCHECK_EQ(first_segment - vas_->base(), kInternalReadOnlySegmentOffset);
 }
 
-template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::TearDown() {
+template <size_t size>
+void ExternalEntityTable<size>::TearDown() {
   DCHECK(is_initialized());
 
   // Deallocate the (read-only) first segment.
@@ -137,16 +157,19 @@ void ExternalEntityTable<Entry, size>::TearDown() {
   vas_ = nullptr;
 }
 
-template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::InitializeSpace(Space* space) {
+template <size_t size>
+template <typename Entry>
+void ExternalEntityTable<size>::InitializeSpace(Space<Entry>* space) {
 #ifdef DEBUG
   DCHECK_EQ(space->owning_table_, nullptr);
   space->owning_table_ = this;
 #endif
+  space->base_ = reinterpret_cast<Entry*>(base_);
 }
 
-template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::TearDownSpace(Space* space) {
+template <size_t size>
+template <typename Entry>
+void ExternalEntityTable<size>::TearDownSpace(Space<Entry>* space) {
   DCHECK(is_initialized());
   DCHECK(space->BelongsTo(this));
   for (auto segment : space->segments_) {
@@ -155,9 +178,10 @@ void ExternalEntityTable<Entry, size>::TearDownSpace(Space* space) {
   space->segments_.clear();
 }
 
-template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::AttachSpaceToReadOnlySegment(
-    Space* space) {
+template <size_t size>
+template <typename Entry>
+void ExternalEntityTable<size>::AttachSpaceToReadOnlySegment(
+    Space<Entry>* space) {
   DCHECK(is_initialized());
   DCHECK(space->BelongsTo(this));
 
@@ -171,7 +195,8 @@ void ExternalEntityTable<Entry, size>::AttachSpaceToReadOnlySegment(
   {
     base::MutexGuard guard(&space->mutex_);
     DCHECK_EQ(space->segments_.size(), 0);
-    freelist = Extend(space, Segment::At(kInternalReadOnlySegmentOffset));
+    freelist = Extend(space, Segment::At(kInternalReadOnlySegmentOffset,
+                                         space->kEntriesPerSegment));
   }
 
   DCHECK(!freelist.is_empty());
@@ -179,9 +204,10 @@ void ExternalEntityTable<Entry, size>::AttachSpaceToReadOnlySegment(
   DCHECK(space->Contains(freelist.next()));
 }
 
-template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::DetachSpaceFromReadOnlySegment(
-    Space* space) {
+template <size_t size>
+template <typename Entry>
+void ExternalEntityTable<size>::DetachSpaceFromReadOnlySegment(
+    Space<Entry>* space) {
   DCHECK(is_initialized());
   DCHECK(space->BelongsTo(this));
   // Remove the RO segment from the space's segment list without freeing it.
@@ -191,24 +217,25 @@ void ExternalEntityTable<Entry, size>::DetachSpaceFromReadOnlySegment(
   space->segments_.clear();
 }
 
-template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::UnsealReadOnlySegment() {
+template <size_t size>
+void ExternalEntityTable<size>::UnsealReadOnlySegment() {
   DCHECK(is_initialized());
   bool success = vas_->SetPagePermissions(vas_->base(), kSegmentSize,
                                           PagePermissions::kReadWrite);
   CHECK(success);
 }
 
-template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::SealReadOnlySegment() {
+template <size_t size>
+void ExternalEntityTable<size>::SealReadOnlySegment() {
   DCHECK(is_initialized());
   bool success = vas_->SetPagePermissions(vas_->base(), kSegmentSize,
                                           PagePermissions::kRead);
   CHECK(success);
 }
 
-template <typename Entry, size_t size>
-uint32_t ExternalEntityTable<Entry, size>::AllocateEntry(Space* space) {
+template <size_t size>
+template <typename Entry>
+uint32_t ExternalEntityTable<size>::AllocateEntry(Space<Entry>* space) {
   DCHECK(is_initialized());
   DCHECK(space->BelongsTo(this));
 
@@ -240,7 +267,7 @@ uint32_t ExternalEntityTable<Entry, size>::AllocateEntry(Space* space) {
         // Freelist is (still) empty so extend this space by another segment.
         freelist = Extend(space);
         // Extend() adds one segment to the space and so to its freelist.
-        DCHECK_EQ(freelist.length(), kEntriesPerSegment);
+        DCHECK_EQ(freelist.length(), space->kEntriesPerSegment);
       }
     }
 
@@ -253,9 +280,10 @@ uint32_t ExternalEntityTable<Entry, size>::AllocateEntry(Space* space) {
   return allocated_entry;
 }
 
-template <typename Entry, size_t size>
-uint32_t ExternalEntityTable<Entry, size>::AllocateEntryBelow(
-    Space* space, uint32_t threshold_index) {
+template <size_t size>
+template <typename Entry>
+uint32_t ExternalEntityTable<size>::AllocateEntryBelow(
+    Space<Entry>* space, uint32_t threshold_index) {
   DCHECK(is_initialized());
 
   FreelistHead freelist;
@@ -275,13 +303,14 @@ uint32_t ExternalEntityTable<Entry, size>::AllocateEntryBelow(
   return allocated_entry;
 }
 
-template <typename Entry, size_t size>
-bool ExternalEntityTable<Entry, size>::TryAllocateEntryFromFreelist(
-    Space* space, FreelistHead freelist) {
+template <size_t size>
+template <typename Entry>
+bool ExternalEntityTable<size>::TryAllocateEntryFromFreelist(
+    Space<Entry>* space, FreelistHead freelist) {
   DCHECK(!freelist.is_empty());
   DCHECK(space->Contains(freelist.next()));
 
-  Entry& freelist_entry = at(freelist.next());
+  Entry& freelist_entry = space->at(freelist.next());
   uint32_t next_freelist_entry = freelist_entry.GetNextFreelistEntryIndex();
   FreelistHead new_freelist(next_freelist_entry, freelist.length() - 1);
   bool success = space->freelist_head_.compare_exchange_strong(
@@ -297,9 +326,10 @@ bool ExternalEntityTable<Entry, size>::TryAllocateEntryFromFreelist(
   return success;
 }
 
-template <typename Entry, size_t size>
-typename ExternalEntityTable<Entry, size>::FreelistHead
-ExternalEntityTable<Entry, size>::Extend(Space* space) {
+template <size_t size>
+template <typename Entry>
+typename ExternalEntityTable<size>::FreelistHead
+ExternalEntityTable<size>::Extend(Space<Entry>* space) {
   // Freelist should be empty when calling this method.
   DCHECK_EQ(space->freelist_length(), 0);
   // The caller must lock the space's mutex before extending it.
@@ -308,13 +338,14 @@ ExternalEntityTable<Entry, size>::Extend(Space* space) {
   DCHECK(!space->is_internal_read_only_space());
 
   // Allocate the new segment.
-  Segment segment = AllocateTableSegment();
+  Segment segment = AllocateTableSegment(space);
   return Extend(space, segment);
 }
 
-template <typename Entry, size_t size>
-typename ExternalEntityTable<Entry, size>::FreelistHead
-ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment) {
+template <size_t size>
+template <typename Entry>
+typename ExternalEntityTable<size>::FreelistHead
+ExternalEntityTable<size>::Extend(Space<Entry>* space, Segment segment) {
   // Freelist should be empty when calling this method.
   DCHECK_EQ(space->freelist_length(), 0);
   // The caller must lock the space's mutex before extending it.
@@ -334,16 +365,16 @@ ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment) {
     // therefore already initialized.
 #ifdef DEBUG
     CHECK_EQ(first, kInternalNullEntryIndex);
-    static constexpr uint8_t kNullBytes[kEntrySize] = {0};
-    CHECK_EQ(memcmp(&at(first), kNullBytes, kEntrySize), 0);
+    // static constexpr uint8_t kNullBytes[kEntrySize] = {0};
+    // CHECK_EQ(memcmp(&at(first), kNullBytes, kEntrySize), 0);
 #endif  // DEBUG
     first = kInternalNullEntryIndex + 1;
   }
   for (uint32_t i = first; i < last; i++) {
     uint32_t next_free_entry = i + 1;
-    at(i).MakeFreelistEntry(next_free_entry);
+    space->at(i).MakeFreelistEntry(next_free_entry);
   }
-  at(last).MakeFreelistEntry(0);
+  space->at(last).MakeFreelistEntry(0);
 
   // This must be a release store to prevent reordering of the preceeding
   // stores to the freelist from being reordered past this store. See
@@ -354,8 +385,9 @@ ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment) {
   return new_freelist_head;
 }
 
-template <typename Entry, size_t size>
-uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space) {
+template <size_t size>
+template <typename Entry>
+uint32_t ExternalEntityTable<size>::GenericSweep(Space<Entry>* space) {
   DCHECK(space->BelongsTo(this));
 
   // Lock the space. Technically this is not necessary since no other thread can
@@ -382,18 +414,18 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space) {
 
     // Process every entry in this segment, again going top to bottom.
     for (uint32_t i = segment.last_entry(); i >= segment.first_entry(); i--) {
-      if (!at(i).IsMarked()) {
-        at(i).MakeFreelistEntry(current_freelist_head);
+      if (!space->at(i).IsMarked()) {
+        space->at(i).MakeFreelistEntry(current_freelist_head);
         current_freelist_head = i;
         current_freelist_length++;
       } else {
-        at(i).Unmark();
+        space->at(i).Unmark();
       }
     }
 
     // If a segment is completely empty, free it.
     uint32_t free_entries = current_freelist_length - previous_freelist_length;
-    bool segment_is_empty = free_entries == kEntriesPerSegment;
+    bool segment_is_empty = free_entries == space->kEntriesPerSegment;
     if (segment_is_empty) {
       segments_to_deallocate.push_back(segment);
       // Restore the state of the freelist before this segment.
@@ -417,9 +449,10 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space) {
   return num_live_entries;
 }
 
-template <typename Entry, size_t size>
-typename ExternalEntityTable<Entry, size>::Segment
-ExternalEntityTable<Entry, size>::AllocateTableSegment() {
+template <size_t size>
+template <typename Entry>
+ExternalEntityTable<size>::Segment
+ExternalEntityTable<size>::AllocateTableSegment(Space<Entry>* space) {
   Address start =
       vas_->AllocatePages(VirtualAddressSpace::kNoHint, kSegmentSize,
                           kSegmentSize, PagePermissions::kReadWrite);
@@ -428,21 +461,21 @@ ExternalEntityTable<Entry, size>::AllocateTableSegment() {
                                 "ExternalEntityTable::AllocateSegment");
   }
   uint32_t offset = static_cast<uint32_t>((start - vas_->base()));
-  return Segment::At(offset);
+  return Segment::At(offset, space->kEntriesPerSegment);
 }
 
-template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::FreeTableSegment(Segment segment) {
+template <size_t size>
+void ExternalEntityTable<size>::FreeTableSegment(Segment segment) {
   // Segment zero is reserved.
   DCHECK_NE(segment.number(), 0);
   Address segment_start = vas_->base() + segment.offset();
   vas_->FreePages(segment_start, kSegmentSize);
 }
 
-template <typename Entry, size_t size>
-template <typename Callback>
-void ExternalEntityTable<Entry, size>::IterateEntriesIn(Space* space,
-                                                        Callback callback) {
+template <size_t size>
+template <typename Callback, typename Entry>
+void ExternalEntityTable<size>::IterateEntriesIn(Space<Entry>* space,
+                                                 Callback callback) {
   DCHECK(space->BelongsTo(this));
 
   base::MutexGuard guard(&space->mutex_);

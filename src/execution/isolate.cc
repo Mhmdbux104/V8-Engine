@@ -3977,11 +3977,15 @@ void Isolate::Deinit() {
   if (owns_shareable_data()) {
     shared_external_pointer_table().TearDownSpace(
         shared_external_pointer_space());
+    shared_external_pointer_table().TearDownSpace(
+        shared_external_pointer_fat_space());
     shared_external_pointer_table().TearDown();
     delete isolate_data_.shared_external_pointer_table_;
     isolate_data_.shared_external_pointer_table_ = nullptr;
     delete shared_external_pointer_space_;
     shared_external_pointer_space_ = nullptr;
+    delete shared_external_pointer_fat_space_;
+    shared_external_pointer_fat_space_ = nullptr;
   }
 #endif  // V8_COMPRESS_POINTERS
 
@@ -4780,15 +4784,20 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   if (owns_shareable_data()) {
     isolate_data_.shared_external_pointer_table_ = new ExternalPointerTable();
     shared_external_pointer_space_ = new ExternalPointerTable::Space();
+    shared_external_pointer_fat_space_ = new ExternalPointerTable::FatSpace();
     shared_external_pointer_table().Initialize();
     shared_external_pointer_table().InitializeSpace(
         shared_external_pointer_space());
+    shared_external_pointer_table().InitializeSpace(
+        shared_external_pointer_fat_space());
   } else {
     DCHECK(has_shared_space());
     isolate_data_.shared_external_pointer_table_ =
         shared_space_isolate()->isolate_data_.shared_external_pointer_table_;
     shared_external_pointer_space_ =
         shared_space_isolate()->shared_external_pointer_space_;
+    shared_external_pointer_fat_space_ =
+        shared_space_isolate()->shared_external_pointer_fat_space_;
   }
 #endif  // V8_COMPRESS_POINTERS
 

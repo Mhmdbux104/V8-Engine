@@ -175,10 +175,15 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitExternalPointer(
   ExternalPointerTable* table = IsSharedExternalPointerType(slot.tag())
                                     ? shared_external_pointer_table_
                                     : external_pointer_table_;
-  ExternalPointerTable::Space* space = IsSharedExternalPointerType(slot.tag())
-                                           ? shared_external_pointer_space_
-                                           : heap_->external_pointer_space();
-  table->Mark(space, handle, slot.address());
+  if (IsSharedExternalPointerTypeWithSize(slot.tag())) {
+    table->Mark<ExternalPointerTable::FatSpace>(
+        shared_external_pointer_fat_space_, handle, slot.address());
+  } else {
+    ExternalPointerTable::Space* space = IsSharedExternalPointerType(slot.tag())
+                                             ? shared_external_pointer_space_
+                                             : heap_->external_pointer_space();
+    table->Mark<ExternalPointerTable::Space>(space, handle, slot.address());
+  }
 #endif  // V8_ENABLE_SANDBOX
 }
 

@@ -96,8 +96,11 @@ ArrayBufferExtension* JSArrayBuffer::extension() const {
   Isolate* isolate = GetIsolateFromWritableObject(*this);
   ExternalPointerHandle handle =
       base::AsAtomic32::Acquire_Load(extension_handle_location());
+  if (handle == kNullExternalPointerHandle) return nullptr;
   return reinterpret_cast<ArrayBufferExtension*>(
-      isolate->external_pointer_table().Get(handle, kArrayBufferExtensionTag));
+      isolate->external_pointer_table().Get(
+          isolate->heap()->external_pointer_space(), handle,
+          kArrayBufferExtensionTag));
 #else
   return base::AsAtomicPointer::Acquire_Load(extension_location());
 #endif  // V8_COMPRESS_POINTERS

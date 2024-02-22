@@ -2068,6 +2068,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return shared_external_pointer_space_;
   }
 
+  ExternalPointerTable::FatSpace* shared_external_pointer_fat_space() {
+    return shared_external_pointer_fat_space_;
+  }
+
   Address shared_external_pointer_table_address_address() {
     return reinterpret_cast<Address>(
         &isolate_data_.shared_external_pointer_table_);
@@ -2664,6 +2668,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Stores the external pointer table space for the shared external pointer
   // table.
   ExternalPointerTable::Space* shared_external_pointer_space_ = nullptr;
+  // Stores the external pointer table space for the shared external pointer
+  // table where each entry is two pointer-sized words.
+  ExternalPointerTable::FatSpace* shared_external_pointer_fat_space_ = nullptr;
 
   // The external pointer handle to the Isolate's main thread's WaiterQueueNode.
   // It is used to wait for JS-exposed mutex or condition variable.

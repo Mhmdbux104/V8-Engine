@@ -1140,7 +1140,8 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
       DCHECK_NE(slot.tag(), kExternalPointerNullTag);
       DCHECK(IsSharedExternalPointerType(slot.tag()));
       ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
-      table_->Mark(space_, handle, slot.address());
+      table_->Mark<ExternalPointerTable::Space>(space_, handle, slot.address());
+      // TODO: need to mark the resource data entry in FAT space here.
     }
     void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
                        ObjectSlot end) override {
@@ -2906,6 +2907,8 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     if (isolate->owns_shareable_data()) {
       isolate->shared_external_pointer_table().SweepAndCompact(
           isolate->shared_external_pointer_space(), isolate->counters());
+      isolate->shared_external_pointer_table().SweepAndCompact(
+          isolate->shared_external_pointer_fat_space(), isolate->counters());
     }
   }
 #endif  // V8_ENABLE_SANDBOX

@@ -77,7 +77,7 @@ bool TrustedPointerTableEntry::IsMarked() const {
 
 Address TrustedPointerTable::Get(TrustedPointerHandle handle) const {
   uint32_t index = HandleToIndex(handle);
-  return at(index).GetContent();
+  return at<TrustedPointerTableEntry>(index).GetContent();
 }
 
 void TrustedPointerTable::Set(TrustedPointerHandle handle, Address pointer,
@@ -85,7 +85,7 @@ void TrustedPointerTable::Set(TrustedPointerHandle handle, Address pointer,
   DCHECK_NE(kNullTrustedPointerHandle, handle);
   Validate(pointer, tag);
   uint32_t index = HandleToIndex(handle);
-  at(index).SetContent(pointer);
+  at<TrustedPointerTableEntry>(index).SetContent(pointer);
 }
 
 TrustedPointerHandle TrustedPointerTable::AllocateAndInitializeEntry(
@@ -93,7 +93,8 @@ TrustedPointerHandle TrustedPointerTable::AllocateAndInitializeEntry(
   DCHECK(space->BelongsTo(this));
   Validate(pointer, tag);
   uint32_t index = AllocateEntry(space);
-  at(index).MakeTrustedPointerEntry(pointer, space->allocate_black());
+  at<TrustedPointerTableEntry>(index).MakeTrustedPointerEntry(
+      pointer, space->allocate_black());
   return IndexToHandle(index);
 }
 
@@ -105,15 +106,16 @@ void TrustedPointerTable::Mark(Space* space, TrustedPointerHandle handle) {
   uint32_t index = HandleToIndex(handle);
   DCHECK(space->Contains(index));
 
-  at(index).Mark();
+  at<TrustedPointerTableEntry>(index).Mark();
 }
 
 template <typename Callback>
 void TrustedPointerTable::IterateActiveEntriesIn(Space* space,
                                                  Callback callback) {
   IterateEntriesIn(space, [&](uint32_t index) {
-    if (!at(index).IsFreelistEntry()) {
-      callback(IndexToHandle(index), at(index).GetContent());
+    if (!at<TrustedPointerTableEntry>(index).IsFreelistEntry()) {
+      callback(IndexToHandle(index),
+               at<TrustedPointerTableEntry>(index).GetContent());
     }
   });
 }

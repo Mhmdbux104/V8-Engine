@@ -101,21 +101,19 @@ static_assert(sizeof(TrustedPointerTableEntry) ==
  * collector needs to be aware of the table indirection.
  */
 class V8_EXPORT_PRIVATE TrustedPointerTable
-    : public ExternalEntityTable<TrustedPointerTableEntry,
-                                 kTrustedPointerTableReservationSize> {
+    : public ExternalEntityTable<kTrustedPointerTableReservationSize> {
  public:
   // Size of a TrustedPointerTable, for layout computation in IsolateData.
   static int constexpr kSize = 2 * kSystemPointerSize;
-  static_assert(kMaxTrustedPointers == kMaxCapacity);
+  // static_assert(kMaxTrustedPointers == kMaxCapacity);
 
   TrustedPointerTable() = default;
   TrustedPointerTable(const TrustedPointerTable&) = delete;
   TrustedPointerTable& operator=(const TrustedPointerTable&) = delete;
 
   // The Spaces used by a TrustedPointerTable.
-  using Space = ExternalEntityTable<
-      TrustedPointerTableEntry,
-      kTrustedPointerTableReservationSize>::SpaceWithBlackAllocationSupport;
+  using Space = ExternalEntityTable<kTrustedPointerTableReservationSize>::
+      SpaceWithBlackAllocationSupport<TrustedPointerTableEntry>;
 
   // Retrieves the content of the entry referenced by the given handle.
   //

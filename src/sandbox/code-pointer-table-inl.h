@@ -98,33 +98,33 @@ bool CodePointerTableEntry::IsMarked() const {
 Address CodePointerTable::GetEntrypoint(CodePointerHandle handle,
                                         CodeEntrypointTag tag) const {
   uint32_t index = HandleToIndex(handle);
-  return at(index).GetEntrypoint(tag);
+  return at<CodePointerTableEntry>(index).GetEntrypoint(tag);
 }
 
 Address CodePointerTable::GetCodeObject(CodePointerHandle handle) const {
   uint32_t index = HandleToIndex(handle);
-  return at(index).GetCodeObject();
+  return at<CodePointerTableEntry>(index).GetCodeObject();
 }
 
 void CodePointerTable::SetEntrypoint(CodePointerHandle handle, Address value,
                                      CodeEntrypointTag tag) {
   DCHECK_NE(kNullCodePointerHandle, handle);
   uint32_t index = HandleToIndex(handle);
-  at(index).SetEntrypoint(value, tag);
+  at<CodePointerTableEntry>(index).SetEntrypoint(value, tag);
 }
 
 void CodePointerTable::SetCodeObject(CodePointerHandle handle, Address value) {
   DCHECK_NE(kNullCodePointerHandle, handle);
   uint32_t index = HandleToIndex(handle);
-  at(index).SetCodeObject(value);
+  at<CodePointerTableEntry>(index).SetCodeObject(value);
 }
 
 CodePointerHandle CodePointerTable::AllocateAndInitializeEntry(
     Space* space, Address code, Address entrypoint, CodeEntrypointTag tag) {
   DCHECK(space->BelongsTo(this));
   uint32_t index = AllocateEntry(space);
-  at(index).MakeCodePointerEntry(code, entrypoint, tag,
-                                 space->allocate_black());
+  at<CodePointerTableEntry>(index).MakeCodePointerEntry(
+      code, entrypoint, tag, space->allocate_black());
   return IndexToHandle(index);
 }
 
@@ -136,14 +136,15 @@ void CodePointerTable::Mark(Space* space, CodePointerHandle handle) {
   uint32_t index = HandleToIndex(handle);
   DCHECK(space->Contains(index));
 
-  at(index).Mark();
+  at<CodePointerTableEntry>(index).Mark();
 }
 
 template <typename Callback>
 void CodePointerTable::IterateActiveEntriesIn(Space* space, Callback callback) {
   IterateEntriesIn(space, [&](uint32_t index) {
-    if (!at(index).IsFreelistEntry()) {
-      callback(IndexToHandle(index), at(index).GetCodeObject());
+    if (!at<CodePointerTableEntry>(index).IsFreelistEntry()) {
+      callback(IndexToHandle(index),
+               at<CodePointerTableEntry>(index).GetCodeObject());
     }
   });
 }

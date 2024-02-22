@@ -27,12 +27,16 @@ class V8_EXPORT_PRIVATE IsolateForSandbox final {
       ExternalPointerTag tag);
   inline ExternalPointerTable::Space* GetExternalPointerTableSpaceFor(
       ExternalPointerTag tag, Address owning_slot);
+  inline ExternalPointerTable::FatSpace* GetExternalPointerTableFatSpaceFor(
+      ExternalPointerTag tag, Address owning_slot);
 
   inline CodePointerTable::Space* GetCodePointerTableSpaceFor(
       Address owning_slot);
 
   inline TrustedPointerTable& GetTrustedPointerTable();
   inline TrustedPointerTable::Space* GetTrustedPointerTableSpace();
+
+  Isolate* isolate() const { return isolate_; }
 #endif  // V8_ENABLE_SANDBOX
 
  private:

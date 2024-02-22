@@ -46,6 +46,19 @@ ExternalPointerTable::Space* IsolateForSandbox::GetExternalPointerTableSpaceFor(
   return isolate_->heap()->external_pointer_space();
 }
 
+ExternalPointerTable::FatSpace*
+IsolateForSandbox::GetExternalPointerTableFatSpaceFor(ExternalPointerTag tag,
+                                                      Address owning_slot) {
+  DCHECK_NE(tag, kExternalPointerNullTag);
+
+  if (V8_UNLIKELY(IsSharedExternalPointerTypeWithSize(tag))) {
+    DCHECK(!ReadOnlyHeap::Contains(owning_slot));
+    return isolate_->shared_external_pointer_fat_space();
+  }
+
+  return nullptr;
+}
+
 CodePointerTable::Space* IsolateForSandbox::GetCodePointerTableSpaceFor(
     Address owning_slot) {
   return ReadOnlyHeap::Contains(owning_slot)

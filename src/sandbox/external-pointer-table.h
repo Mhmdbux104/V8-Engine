@@ -182,12 +182,159 @@ struct ExternalPointerTableEntry {
 #endif  // LEAK_SANITIZER
 };
 
+struct ExternalPointerTableFatEntry {
+  // Make this entry an external pointer entry containing the given pointer
+  // tagged with the given tag.
+  inline void MakeExternalPointerEntry(Address value, uint64_t size,
+                                       ExternalPointerTag tag);
+
+  // Load and untag the external pointer stored in this entry.
+  // This entry must be an external pointer entry.
+  // If the specified tag doesn't match the actual tag of this entry, the
+  // resulting pointer will be invalid and cannot be dereferenced.
+  inline std::tuple<Address, uint64_t> GetExternalPointer(
+      ExternalPointerTag tag) const;
+
+  // Tag and store the given external pointer in this entry.
+  // This entry must be an external pointer entry.
+  inline void SetExternalPointer(Address value, uint64_t size,
+                                 ExternalPointerTag tag);
+
+  // Returns true if this entry contains an external pointer with the given tag.
+  inline bool HasExternalPointer(ExternalPointerTag tag) const;
+
+  // Exchanges the external pointer stored in this entry with the provided one.
+  // Returns the old external pointer. This entry must be an external pointer
+  // entry. If the provided tag doesn't match the tag of the old entry, the
+  // returned pointer will be invalid.
+  inline std::tuple<Address, uint64_t> ExchangeExternalPointer(
+      Address value, uint64_t size, ExternalPointerTag tag);
+
+  // Make this entry a freelist entry, containing the index of the next entry
+  // on the freelist.
+  inline void MakeFreelistEntry(uint32_t next_entry_index);
+
+  // Get the index of the next entry on the freelist. This method may be
+  // called even when the entry is not a freelist entry. However, the result
+  // is only valid if this is a freelist entry. This behaviour is required
+  // for efficient entry allocation, see TryAllocateEntryFromFreelist.
+  inline uint32_t GetNextFreelistEntryIndex() const;
+
+  // Make this entry an evacuation entry containing the address of the handle to
+  // the entry being evacuated.
+  inline void MakeEvacuationEntry(Address handle_location);
+
+  // Returns true if this entry contains an evacuation entry.
+  inline bool HasEvacuationEntry() const;
+
+  // Move the content of this entry into the provided entry while also clearing
+  // the marking bit. Used during table compaction. This invalidates the entry.
+  inline void UnmarkAndMigrateInto(ExternalPointerTableFatEntry& other);
+
+  // Mark this entry as alive during table garbage collection.
+  inline void Mark();
+
+ private:
+  friend class ExternalPointerTable;
+
+  // ExternalPointerTable entries consist of a single pointer-sized word
+  // containing a tag and marking bit together with the actual content (e.g. an
+  // external pointer).
+  struct Payload {
+    Payload(Address pointer, uint64_t size, ExternalPointerTag tag) {
+      encoded_double_word_.encoded_word = pointer | tag;
+      encoded_double_word_.size = size | kExternalPointerSizeTag;
+    }
+
+    std::tuple<Address, uint64_t> Untag(ExternalPointerTag tag) const {
+      return std::make_tuple(
+          encoded_double_word_.encoded_word & ~tag,
+          encoded_double_word_.size & ~kExternalPointerSizeTag);
+    }
+
+    static Address Tag(Address pointer, ExternalPointerTag tag) {
+      return pointer | tag;
+    }
+
+    bool IsTaggedWith(ExternalPointerTag tag) const {
+      // We have to explicitly ignore the marking bit (which is part of the
+      // tag) since an unmarked entry with tag kXyzTag is still considered to
+      // be tagged with kXyzTag.
+      uint64_t expected = tag & ~kExternalPointerMarkBit;
+      uint64_t actual = encoded_double_word_.encoded_word &
+                        kExternalPointerTagMaskWithoutMarkBit;
+      return expected == actual;
+    }
+
+    void SetMarkBit() {
+      encoded_double_word_.encoded_word |= kExternalPointerMarkBit;
+    }
+
+    void ClearMarkBit() {
+      encoded_double_word_.encoded_word &= ~kExternalPointerMarkBit;
+    }
+
+    bool HasMarkBitSet() const {
+      return (encoded_double_word_.encoded_word & kExternalPointerMarkBit) != 0;
+    }
+
+    bool ContainsFreelistLink() const {
+      return IsTaggedWith(kExternalPointerFreeEntryTag);
+    }
+
+    uint32_t ExtractFreelistLink() const {
+      return static_cast<uint32_t>(encoded_double_word_.encoded_word);
+    }
+
+    bool ContainsEvacuationEntry() const {
+      return IsTaggedWith(kExternalPointerEvacuationEntryTag);
+    }
+
+    Address ExtractEvacuationEntryHandleLocation() const {
+      return std::get<0>(Untag(kExternalPointerEvacuationEntryTag));
+    }
+
+    bool ContainsExternalPointer() const {
+      return !ContainsFreelistLink() && !ContainsEvacuationEntry();
+    }
+
+    bool operator==(Payload other) const {
+      return encoded_double_word_ == other.encoded_double_word_;
+    }
+    bool operator!=(Payload other) const {
+      return encoded_double_word_ != other.encoded_double_word_;
+    }
+
+   private:
+    struct EncodedDoubleWord {
+      Address encoded_word;
+      uint64_t size;
+      bool operator==(EncodedDoubleWord other) const {
+        return encoded_word == other.encoded_word && size == other.size;
+      }
+      bool operator!=(EncodedDoubleWord other) const {
+        return encoded_word != other.encoded_word && size != other.size;
+      }
+    } encoded_double_word_;
+  };
+
+  inline Payload GetRawPayload() {
+    return payload_.load(std::memory_order_relaxed);
+  }
+  inline void SetRawPayload(Payload new_payload) {
+    return payload_.store(new_payload, std::memory_order_relaxed);
+  }
+
+  std::atomic<Payload> payload_;
+};
+
 #if defined(LEAK_SANITIZER)
 //  When LSan is active, we need "fat" entries, see above.
 static_assert(sizeof(ExternalPointerTableEntry) == 16);
 #else
 //  We expect ExternalPointerTable entries to consist of a single 64-bit word.
 static_assert(sizeof(ExternalPointerTableEntry) == 8);
+static_assert(sizeof(ExternalPointerTableFatEntry) == 16);
 #endif
 
 /**
@@ -291,14 +438,13 @@ static_assert(sizeof(ExternalPointerTableEntry) == 8);
  * guarded by write barriers to avoid this scenario.
  */
 class V8_EXPORT_PRIVATE ExternalPointerTable
-    : public ExternalEntityTable<ExternalPointerTableEntry,
-                                 kExternalPointerTableReservationSize> {
-#if defined(LEAK_SANITIZER)
-  //  When LSan is active, we use "fat" entries, see above.
-  static_assert(kMaxExternalPointers == kMaxCapacity * 2);
-#else
-  static_assert(kMaxExternalPointers == kMaxCapacity);
-#endif
+    : public ExternalEntityTable<kExternalPointerTableReservationSize> {
+  /*#if defined(LEAK_SANITIZER)
+    //  When LSan is active, we use "fat" entries, see above.
+    static_assert(kMaxExternalPointers == kMaxCapacity * 2);
+  #else
+    static_assert(kMaxExternalPointers == kMaxCapacity);
+  #endif*/
 
  public:
   // Size of an ExternalPointerTable, for layout computation in IsolateData.
@@ -308,30 +454,16 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   ExternalPointerTable(const ExternalPointerTable&) = delete;
   ExternalPointerTable& operator=(const ExternalPointerTable&) = delete;
 
-  // The Spaces used by an ExternalPointerTable also contain the state related
-  // to compaction.
-  struct Space : public ExternalEntityTable<
-                     ExternalPointerTableEntry,
-                     kExternalPointerTableReservationSize>::Space {
+  struct Space;
+  struct FatSpace;
+
+  struct BaseSpace {
    public:
-    Space() : start_of_evacuation_area_(kNotCompactingMarker) {}
-
-    // Determine if compaction is needed and if so start the compaction.
-    // This is expected to be called at the start of the GC marking phase.
-    void StartCompactingIfNeeded();
-
-    // During table compaction, we may record the addresses of fields
-    // containing external pointer handles (if they are evacuation candidates).
-    // As such, if such a field is invalidated (for example because the host
-    // object is converted to another object type), we need to be notified of
-    // that. Note that we do not need to care about "re-validated" fields here:
-    // if an external pointer field is first converted to different kind of
-    // field, then again converted to a external pointer field, then it will be
-    // re-initialized, at which point it will obtain a new entry in the
-    // external pointer table which cannot be a candidate for evacuation.
-    inline void NotifyExternalPointerFieldInvalidated(Address field_address);
+    BaseSpace() : start_of_evacuation_area_(kNotCompactingMarker) {}
 
    private:
+    friend struct ExternalPointerTable::Space;
+    friend struct ExternalPointerTable::FatSpace;
     friend class ExternalPointerTable;
 
     // Routines for compaction. See the comment about table compaction above.
@@ -383,6 +515,62 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
     base::Mutex invalidated_fields_mutex_;
   };
 
+  // The Spaces used by an ExternalPointerTable also contain the state related
+  // to compaction.
+  struct Space
+      : public ExternalEntityTable<kExternalPointerTableReservationSize>::Space<
+            ExternalPointerTableEntry>,
+        public BaseSpace {
+   public:
+    Space() = default;
+
+    // Determine if compaction is needed and if so start the compaction.
+    // This is expected to be called at the start of the GC marking phase.
+    void StartCompactingIfNeeded();
+
+    // During table compaction, we may record the addresses of fields
+    // containing external pointer handles (if they are evacuation candidates).
+    // As such, if such a field is invalidated (for example because the host
+    // object is converted to another object type), we need to be notified of
+    // that. Note that we do not need to care about "re-validated" fields here:
+    // if an external pointer field is first converted to different kind of
+    // field, then again converted to a external pointer field, then it will be
+    // re-initialized, at which point it will obtain a new entry in the
+    // external pointer table which cannot be a candidate for evacuation.
+    inline void NotifyExternalPointerFieldInvalidated(Address field_address);
+
+   private:
+    friend class ExternalPointerTable;
+  };
+
+  // The Spaces used by an ExternalPointerTable also contain the state related
+  // to compaction.
+  struct FatSpace
+      : public ExternalEntityTable<kExternalPointerTableReservationSize>::Space<
+            ExternalPointerTableFatEntry>,
+        public BaseSpace {
+   public:
+    FatSpace() = default;
+
+    // Determine if compaction is needed and if so start the compaction.
+    // This is expected to be called at the start of the GC marking phase.
+    void StartCompactingIfNeeded();
+
+    // During table compaction, we may record the addresses of fields
+    // containing external pointer handles (if they are evacuation candidates).
+    // As such, if such a field is invalidated (for example because the host
+    // object is converted to another object type), we need to be notified of
+    // that. Note that we do not need to care about "re-validated" fields here:
+    // if an external pointer field is first converted to different kind of
+    // field, then again converted to a external pointer field, then it will be
+    // re-initialized, at which point it will obtain a new entry in the
+    // external pointer table which cannot be a candidate for evacuation.
+    inline void NotifyExternalPointerFieldInvalidated(Address field_address);
+
+   private:
+    friend class ExternalPointerTable;
+  };
+
   // Initializes all slots in the RO space from pre-existing artifacts.
   void SetUpFromReadOnlyArtifacts(Space* read_only_space,
                                   const ReadOnlyArtifacts* artifacts);
@@ -390,22 +578,31 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   // Retrieves the entry referenced by the given handle.
   //
   // This method is atomic and can be called from background threads.
-  inline Address Get(ExternalPointerHandle handle,
+  inline Address Get(Space* space, ExternalPointerHandle handle,
                      ExternalPointerTag tag) const;
+  inline std::tuple<Address, uint64_t> Get(FatSpace* space,
+                                           ExternalPointerHandle handle,
+                                           ExternalPointerTag tag) const;
 
   // Sets the entry referenced by the given handle.
   //
   // This method is atomic and can be called from background threads.
-  inline void Set(ExternalPointerHandle handle, Address value,
+  inline void Set(Space* space, ExternalPointerHandle handle, Address value,
                   ExternalPointerTag tag);
+  inline void Set(FatSpace* space, ExternalPointerHandle handle, Address value,
+                  uint64_t size, ExternalPointerTag tag);
 
   // Exchanges the entry referenced by the given handle with the given value,
   // returning the previous value. The same tag is applied both to decode the
   // previous value and encode the given value.
   //
   // This method is atomic and can be called from background threads.
-  inline Address Exchange(ExternalPointerHandle handle, Address value,
-                          ExternalPointerTag tag);
+  inline Address Exchange(Space* space, ExternalPointerHandle handle,
+                          Address value, ExternalPointerTag tag);
+  inline std::tuple<Address, uint64_t> Exchange(FatSpace* space,
+                                                ExternalPointerHandle handle,
+                                                Address value, uint64_t size,
+                                                ExternalPointerTag tag);
 
   // Allocates a new entry in the given space. The caller must provide the
   // initial value and tag for the entry.
@@ -413,6 +610,9 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   // This method is atomic and can be called from background threads.
   inline ExternalPointerHandle AllocateAndInitializeEntry(
       Space* space, Address initial_value, ExternalPointerTag tag);
+  inline ExternalPointerHandle AllocateAndInitializeEntry(
+      FatSpace* space, Address initial_value, size_t size,
+      ExternalPointerTag tag);
 
   // Marks the specified entry as alive.
   //
@@ -422,7 +622,8 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   // more details.
   //
   // This method is atomic and can be called from background threads.
-  inline void Mark(Space* space, ExternalPointerHandle handle,
+  template <typename T>
+  inline void Mark(T* space, ExternalPointerHandle handle,
                    Address handle_location);
 
   // Frees unmarked entries and finishes space compaction (if running).
@@ -431,18 +632,27 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   // not safe to allocate table entries while the table is being swept.
   //
   // Returns the number of live entries after sweeping.
-  uint32_t SweepAndCompact(Space* space, Counters* counters);
+  template <typename T>
+  uint32_t SweepAndCompact(T* space, Counters* counters);
 
  private:
   static inline bool IsValidHandle(ExternalPointerHandle handle);
-  static inline uint32_t HandleToIndex(ExternalPointerHandle handle);
-  static inline ExternalPointerHandle IndexToHandle(uint32_t index);
+  static inline uint32_t HandleToIndex(Space* space,
+                                       ExternalPointerHandle handle);
+  static inline uint32_t HandleToIndex(FatSpace* space,
+                                       ExternalPointerHandle handle);
+  static inline ExternalPointerHandle IndexToHandle(Space* space,
+                                                    uint32_t index);
+  static inline ExternalPointerHandle IndexToHandle(FatSpace* space,
+                                                    uint32_t index);
 
-  inline void MaybeCreateEvacuationEntry(Space* space, uint32_t index,
+  template <typename T>
+  inline void MaybeCreateEvacuationEntry(T* space, uint32_t index,
                                          Address handle_location);
 
+  template <typename T>
   bool TryResolveEvacuationEntryDuringSweeping(
-      uint32_t index, ExternalPointerHandle* handle_location,
+      T* space, uint32_t index, ExternalPointerHandle* handle_location,
       uint32_t start_of_evacuation_area);
 
   // Outcome of external pointer table compaction to use for the
