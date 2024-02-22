@@ -166,6 +166,18 @@ int MicrotaskQueue::RunMicrotasks(Isolate* isolate) {
   HandleScope handle_scope(isolate);
   MaybeHandle<Object> maybe_result;
 
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  // The continuation preserved embedder data won't be set when running a
+  // microtask if the associated promise reaction's stored continuation data is
+  // undefined. Clear it here to avoid leaking the current value.
+  Handle<Object> isolate_continuation_preserved_embedder_data = Handle<Object>(
+      isolate->isolate_data()->continuation_preserved_embedder_data(), isolate);
+  if (!IsUndefined(*isolate_continuation_preserved_embedder_data)) {
+    isolate->isolate_data()->set_continuation_preserved_embedder_data(
+        ReadOnlyRoots(isolate).undefined_value());
+  }
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+
   int processed_microtask_count;
   {
     HandleScopeImplementer::EnteredContextRewindScope rewind_scope(
@@ -193,6 +205,16 @@ int MicrotaskQueue::RunMicrotasks(Isolate* isolate) {
     OnCompleted(isolate);
     return -1;
   }
+
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  // The isolate's continuation preserved embedder data is set to undefined if
+  // it was changed prior to running a microtask.
+  if (!IsUndefined(*isolate_continuation_preserved_embedder_data)) {
+    isolate->isolate_data()->set_continuation_preserved_embedder_data(
+        *isolate_continuation_preserved_embedder_data);
+  }
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+
   DCHECK_EQ(0, size());
   OnCompleted(isolate);
 
