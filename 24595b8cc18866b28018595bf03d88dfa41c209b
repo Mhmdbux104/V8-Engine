@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c617aa7d_644059cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-22T09:49:56Z",
+      "side": 1,
+      "message": "Following up on your comment on the other CL about EXP_100_PERCENT :)",
+      "revId": "24595b8cc18866b28018595bf03d88dfa41c209b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
