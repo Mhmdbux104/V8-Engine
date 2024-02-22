@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16ee4a3_673afb82",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-22T07:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30ea5225_dc3abde8",
+      "range": {
+        "startLine": 2789,
+        "startChar": 30,
+        "endLine": 2789,
+        "endChar": 31
+      },
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a73d04ff_78d0a2d1",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-02-21T16:21:59Z",
       "side": 1,
       "message": "Please use `StoreRootRelative(pc_scratch, IsolateData::context_offset());` where possible.",
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8859d985_cab23c9d",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-22T07:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a73d04ff_78d0a2d1",
       "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ab4bf6_deceb52a",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-22T07:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54e27db_ff106043",
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4946f7a7_cb3becd0",
@@ -109,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562e4973_b775f3ae",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2128,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-22T07:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4946f7a7_cb3becd0",
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "045bf5b9_5f3ad062",
@@ -122,6 +200,30 @@
       "writtenOn": "2024-02-21T16:21:59Z",
       "side": 1,
       "message": "Here and below: please consider introducing a predicate for this in StackFrame class (something along the lines of InFastCCall).",
+      "range": {
+        "startLine": 2015,
+        "startChar": 6,
+        "endLine": 2015,
+        "endChar": 10
+      },
+      "revId": "53940ea75894d5d57c8ecadde40ee33c894cd244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c30a050_d07d28e4",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-22T07:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "045bf5b9_5f3ad062",
       "range": {
         "startLine": 2015,
         "startChar": 6,

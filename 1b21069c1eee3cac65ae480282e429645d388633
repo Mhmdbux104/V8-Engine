@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532e1f6c_5d6abc40",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-02-22T07:14:52Z",
+      "side": 1,
+      "message": "I did not switch to a if+StoreRootRelative() here to keep the mov() in the same style as above. Could change this if you want.",
+      "revId": "1b21069c1eee3cac65ae480282e429645d388633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
