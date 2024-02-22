@@ -22,10 +22,8 @@ int main(int argc, char* argv[]) {
 
   for (int arg_idx = 1; arg_idx < argc; ++arg_idx) {
     const char* const arg = argv[arg_idx];
-    if (arg[0] == '-' && arg[1] == '-') {
-      fprintf(stderr, "Unrecognized flag %s\n", arg);
-      continue;
-    }
+    // Ignore '--'.
+    if (strcmp(arg, "--") == 0) continue;
 
     FILE* input = fopen(arg, "rb");
     if (!input) {
