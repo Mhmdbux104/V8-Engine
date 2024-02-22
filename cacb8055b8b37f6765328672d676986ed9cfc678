@@ -104,6 +104,30 @@
       },
       "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "975b4b9d_53597885",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-22T17:21:55Z",
+      "side": 1,
+      "message": "Should we maybe revert back to what you had in patchset 6?\nIIRC that one assumed there are scopes when the CppHeap is detached and would fail otherwise, and IIRC it passed the CQ.",
+      "parentUuid": "205ec101_cd7d505c",
+      "range": {
+        "startLine": 583,
+        "startChar": 2,
+        "endLine": 583,
+        "endChar": 4
+      },
+      "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
