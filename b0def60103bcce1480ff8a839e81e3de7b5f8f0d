@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28c622f1_bb0af7e7",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-22T17:17:57Z",
+      "side": 1,
+      "message": "If we want to avoid storing this value in the regex, we could instead compute it from the `FILTER_QUANTIFIER` instructions while iterating on the instructions (in the `NafInterpreter` constructor).\n\nWhat do you think about this ?",
+      "parentUuid": "f6752fc1_9d46fc25",
+      "range": {
+        "startLine": 957,
+        "startChar": 33,
+        "endLine": 957,
+        "endChar": 49
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5986ecc5_0fff49aa",
         "filename": "src/objects/js-regexp.h",
         "patchSetId": 2
@@ -838,6 +862,30 @@
       "side": 1,
       "message": "I think changing the clock to `uint64_t` is good enough and not worth adding runtime checks in addition (`DCHECK`s are always nice though).",
       "parentUuid": "c27b9a0e_992eda16",
+      "range": {
+        "startLine": 908,
+        "startChar": 2,
+        "endLine": 908,
+        "endChar": 5
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdab894f_1bccd7cb",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-22T17:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af04b283_e493331c",
       "range": {
         "startLine": 908,
         "startChar": 2,
