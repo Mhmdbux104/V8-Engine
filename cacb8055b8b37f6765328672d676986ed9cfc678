@@ -152,6 +152,30 @@
       },
       "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7840180a_8d865b8a",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-22T18:15:43Z",
+      "side": 1,
+      "message": "In patchset 6 the override scope did not do anything, in the case of a detached heap. It was indeed working, but I think this one is safer.",
+      "parentUuid": "1b15d7ab_6e642933",
+      "range": {
+        "startLine": 583,
+        "startChar": 2,
+        "endLine": 583,
+        "endChar": 4
+      },
+      "revId": "cacb8055b8b37f6765328672d676986ed9cfc678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
