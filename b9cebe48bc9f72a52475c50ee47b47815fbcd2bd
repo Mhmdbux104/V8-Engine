@@ -380,6 +380,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32752a8_6ec65499",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 38
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-22T22:44:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "715151e0_dafa83cc",
+      "revId": "b9cebe48bc9f72a52475c50ee47b47815fbcd2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ccc92ca_508f0a41",
