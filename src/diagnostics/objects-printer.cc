@@ -2478,6 +2478,14 @@ void WasmInternalFunction::WasmInternalFunctionPrint(std::ostream& os) {
   os << "\n";
 }
 
+void WasmInternalFunctionWrapper::WasmInternalFunctionWrapperPrint(
+    std::ostream& os) {
+  PrintHeader(os, "WasmInternalFunctionWrapper");
+  Isolate* isolate = GetIsolateForSandbox(*this);
+  os << "\n - internal: " << Brief(internal(isolate));
+  os << "\n";
+}
+
 void WasmCapiFunctionData::WasmCapiFunctionDataPrint(std::ostream& os) {
   PrintHeader(os, "WasmCapiFunctionData");
   WasmFunctionDataPrint(os);

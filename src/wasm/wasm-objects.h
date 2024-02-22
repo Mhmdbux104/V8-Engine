@@ -193,7 +193,7 @@ class WasmTableObject
   V8_EXPORT_PRIVATE static Handle<WasmTableObject> New(
       Isolate* isolate, Handle<WasmInstanceObject> instance_object,
       wasm::ValueType type, uint32_t initial, bool has_maximum,
-      uint32_t maximum, Handle<Object> initial_value);
+      uint32_t maximum, Handle<HeapObject> initial_value);
 
   // Store that a specific instance uses this table, in order to update the
   // instance's dispatch table when this table grows (and hence needs to
@@ -257,8 +257,7 @@ class WasmTableObject
   // {entry} is either {Null} or a {WasmInternalFunction}.
   static void SetFunctionTableEntry(Isolate* isolate,
                                     Handle<WasmTableObject> table,
-                                    Handle<FixedArray> entries, int entry_index,
-                                    Handle<Object> entry);
+                                    int entry_index, Handle<Object> entry);
 
   TQ_OBJECT_CONSTRUCTORS(WasmTableObject)
 };
@@ -896,7 +895,8 @@ class WasmApiFunctionRef
       Handle<WasmInstanceObject> instance_object, int entry_index);
 
   static void SetInternalFunctionAsCallOrigin(
-      Handle<WasmApiFunctionRef> ref, Handle<WasmInternalFunction> internal);
+      Isolate* isolate, Handle<WasmApiFunctionRef> ref,
+      Handle<WasmInternalFunction> internal);
 
   class BodyDescriptor;
 
@@ -929,6 +929,19 @@ class WasmInternalFunction
   // Make this private so it is not use by accident. Use {GetOrCreateExternal}
   // instead.
   Tagged<HeapObject> external();
+};
+
+class WasmInternalFunctionWrapper
+    : public TorqueGeneratedWasmInternalFunctionWrapper<
+          WasmInternalFunctionWrapper, HeapObject> {
+ public:
+  DECL_ACCESSORS(internal, Tagged<WasmInternalFunction>)
+
+  DECL_PRINTER(WasmInternalFunctionWrapper)
+
+  class BodyDescriptor;
+
+  TQ_OBJECT_CONSTRUCTORS(WasmInternalFunctionWrapper)
 };
 
 // Information for a WasmJSFunction which is referenced as the function data of

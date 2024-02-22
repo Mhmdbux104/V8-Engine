@@ -399,6 +399,8 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
       return kVisitWasmApiFunctionRef;
     case WASM_EXPORTED_FUNCTION_DATA_TYPE:
       return kVisitWasmExportedFunctionData;
+    case WASM_INTERNAL_FUNCTION_WRAPPER_TYPE:
+      return kVisitWasmInternalFunctionWrapper;
     case WASM_CAPI_FUNCTION_DATA_TYPE:
       return kVisitWasmCapiFunctionData;
     case WASM_SUSPENDER_OBJECT_TYPE:

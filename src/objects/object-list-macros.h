@@ -293,6 +293,7 @@ namespace internal {
   IF_WASM(V, WasmGlobalObject)                  \
   IF_WASM(V, WasmInstanceObject)                \
   IF_WASM(V, WasmInternalFunction)              \
+  IF_WASM(V, WasmInternalFunctionWrapper)       \
   IF_WASM(V, WasmJSFunctionData)                \
   IF_WASM(V, WasmMemoryObject)                  \
   IF_WASM(V, WasmModuleObject)                  \

@@ -690,6 +690,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<WasmInternalFunction> NewWasmInternalFunction(
       Address opt_call_target, DirectHandle<HeapObject> ref,
       DirectHandle<Map> rtt, int function_index);
+  Handle<WasmInternalFunctionWrapper> NewWasmInternalFunctionWrapper(
+      DirectHandle<WasmInternalFunction> internal_function);
   Handle<WasmCapiFunctionData> NewWasmCapiFunctionData(
       Address call_target, DirectHandle<Foreign> embedder_data,
       DirectHandle<Code> wrapper_code, DirectHandle<Map> rtt,

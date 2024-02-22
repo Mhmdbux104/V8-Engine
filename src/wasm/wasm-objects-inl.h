@@ -46,6 +46,8 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(WasmFunctionData)
 TQ_OBJECT_CONSTRUCTORS_IMPL(WasmGlobalObject)
 TQ_OBJECT_CONSTRUCTORS_IMPL(WasmInstanceObject)
 TQ_OBJECT_CONSTRUCTORS_IMPL(WasmInternalFunction)
+TQ_OBJECT_CONSTRUCTORS_IMPL(WasmInternalFunctionWrapper)
+TQ_OBJECT_CONSTRUCTORS_IMPL(WasmJSFunctionData)
 TQ_OBJECT_CONSTRUCTORS_IMPL(WasmMemoryObject)
 TQ_OBJECT_CONSTRUCTORS_IMPL(WasmModuleObject)
 TQ_OBJECT_CONSTRUCTORS_IMPL(WasmNull)
@@ -373,6 +375,10 @@ EXTERNAL_POINTER_ACCESSORS(WasmInternalFunction, call_target, Address,
 
 CODE_POINTER_ACCESSORS(WasmInternalFunction, code, kCodeOffset)
 
+// WasmInternalFunctionWrapper
+ACCESSORS(WasmInternalFunctionWrapper, internal, Tagged<WasmInternalFunction>,
+          kInternalOffset)
+
 // WasmFunctionData
 CODE_POINTER_ACCESSORS(WasmFunctionData, wrapper_code, kWrapperCodeOffset)
 
@@ -391,9 +397,6 @@ WasmJSFunction::WasmJSFunction(Address ptr) : JSFunction(ptr) {
   SLOW_DCHECK(IsWasmJSFunction(*this));
 }
 CAST_ACCESSOR(WasmJSFunction)
-
-// WasmJSFunctionData
-TQ_OBJECT_CONSTRUCTORS_IMPL(WasmJSFunctionData)
 
 // WasmCapiFunction
 WasmCapiFunction::WasmCapiFunction(Address ptr) : JSFunction(ptr) {

@@ -1688,6 +1688,17 @@ Handle<WasmInternalFunction> Factory::NewWasmInternalFunction(
   return handle(result, isolate());
 }
 
+Handle<WasmInternalFunctionWrapper> Factory::NewWasmInternalFunctionWrapper(
+    DirectHandle<WasmInternalFunction> internal_function) {
+  Tagged<Map> map = *wasm_internal_function_wrapper_map();
+  DCHECK_EQ(map->instance_size(), WasmInternalFunctionWrapper::kSize);
+  Tagged<WasmInternalFunctionWrapper> result =
+      Tagged<WasmInternalFunctionWrapper>::cast(AllocateRawWithImmortalMap(
+          WasmInternalFunctionWrapper::kSize, AllocationType::kOld, map));
+  result->set_internal(*internal_function);
+  return handle(result, isolate());
+}
+
 Handle<WasmJSFunctionData> Factory::NewWasmJSFunctionData(
     Address opt_call_target, DirectHandle<JSReceiver> callable,
     DirectHandle<PodArray<wasm::ValueType>> serialized_sig,
@@ -1698,7 +1709,7 @@ Handle<WasmJSFunctionData> Factory::NewWasmJSFunctionData(
 
   Handle<WasmInternalFunction> internal =
       NewWasmInternalFunction(opt_call_target, ref, rtt, -1);
-  WasmApiFunctionRef::SetInternalFunctionAsCallOrigin(ref, internal);
+  WasmApiFunctionRef::SetInternalFunctionAsCallOrigin(isolate(), ref, internal);
   Tagged<Map> map = *wasm_js_function_data_map();
   Tagged<WasmJSFunctionData> result =
       Tagged<WasmJSFunctionData>::cast(AllocateRawWithImmortalMap(
@@ -1760,7 +1771,7 @@ Handle<WasmCapiFunctionData> Factory::NewWasmCapiFunctionData(
       undefined_value(), wasm::kNoSuspend, undefined_value(), serialized_sig);
   Handle<WasmInternalFunction> internal =
       NewWasmInternalFunction(call_target, ref, rtt, -1);
-  WasmApiFunctionRef::SetInternalFunctionAsCallOrigin(ref, internal);
+  WasmApiFunctionRef::SetInternalFunctionAsCallOrigin(isolate(), ref, internal);
   Tagged<Map> map = *wasm_capi_function_data_map();
   Tagged<WasmCapiFunctionData> result =
       Tagged<WasmCapiFunctionData>::cast(AllocateRawWithImmortalMap(

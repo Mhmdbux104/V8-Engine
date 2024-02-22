@@ -30,7 +30,7 @@ extern class WasmApiFunctionRef extends HeapObject {
   instance: WasmInstanceObject|Undefined;
   suspend: Smi;  // Boolean.
   wrapper_budget: Smi;
-  call_origin: Smi|WasmInternalFunction|Tuple2;
+  call_origin: Smi|WasmInternalFunctionWrapper|Tuple2;
   // The signature is needed for the generic wasm-to-js wrapper.
   sig: PodArrayOfWasmValueType;
 }
@@ -40,10 +40,9 @@ extern class WasmApiFunctionRef extends HeapObject {
 extern class WasmInternalFunction extends HeapObject {
   // This is the "reference" value that must be passed along in the "instance"
   // register when calling the given function. It is either the target instance
-  // (for wasm functions), or a WasmApiFunctionRef object (for functions defined
-  // through the JS or C APIs).
-  // For imported functions, this value equals the respective entry in
-  // the module's imported_function_refs array.
+  // data (for wasm functions), or a WasmApiFunctionRef object (for functions
+  // defined through the JS or C APIs). For imported functions, this value
+  // equals the respective entry in the module's imported_function_refs array.
   ref: WasmInstanceObject|WasmApiFunctionRef;
   // The external (JS) representation of this function reference.
   external: JSFunction|Undefined;
@@ -58,6 +57,14 @@ extern class WasmInternalFunction extends HeapObject {
 
 extern operator '.call_target_ptr' macro LoadWasmInternalFunctionCallTargetPtr(
     WasmInternalFunction): RawPtr;
+
+// A wrapper for WasmInternalFunction which can be stored in tables (on the JS
+// heap).
+extern class WasmInternalFunctionWrapper extends HeapObject {
+  // TODO(14564): Move the WasmInternalFunction to the trusted space and store a
+  // trusted pointer here.
+  internal: WasmInternalFunction;
+}
 
 extern class WasmFunctionData extends HeapObject {
   // Used for calling this function from JavaScript.
@@ -147,7 +154,7 @@ extern class WasmTableObject extends JSObject {
   // The entries array is at least as big as {current_length()}, but might be
   // bigger to make future growth more efficient.
   // Each element is either
-  //   - a WasmInternalFunction (Wasm function added from Wasm),
+  //   - a WasmInternalFunctionWrapper (Wasm function added from Wasm),
   //   - a WasmExportedFunction (exported Wasm function added from JS),
   //   - a WasmJSFunction (WebAssembly.Function created from JS), or
   //   - a Tuple2 (placeholder for lazy initialization), holding a
