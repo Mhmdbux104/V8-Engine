@@ -31,6 +31,7 @@ enum ImmediateMode {
   kLoadStoreImm16,
   kLoadStoreImm32,
   kLoadStoreImm64,
+  kConditionalCompareImm,
   kNoImmediate
 };
 
@@ -178,6 +179,8 @@ class Arm64OperandGeneratorT final : public OperandGeneratorT<Adapter> {
         return IsLoadStoreImmediate(value, 3);
       case kNoImmediate:
         return false;
+      case kConditionalCompareImm:
+        return Assembler::IsImmConditionalCompare(value);
       case kShift32Imm:  // Fall through.
       case kShift64Imm:
         // Shift operations only observe the bottom 5 or 6 bits of the value.
@@ -723,7 +726,13 @@ void VisitBinop(InstructionSelectorT<Adapter>* selector,
                 typename Adapter::node_t node, InstructionCode opcode,
                 ImmediateMode operand_mode, FlagsContinuationT<Adapter>* cont) {
   Arm64OperandGeneratorT<Adapter> g(selector);
-  InstructionOperand inputs[5];
+  constexpr uint32_t kMaxFlagSetInputs = 3;
+  constexpr uint32_t kMaxCcmpOperands =
+      FlagsContinuationT<Adapter>::kMaxCompareChainSize * 5;
+  constexpr uint32_t kExtraCcmpInputs = 2;
+  constexpr uint32_t kMaxInputs =
+      kMaxFlagSetInputs + kMaxCcmpOperands + kExtraCcmpInputs;
+  InstructionOperand inputs[kMaxInputs];
   size_t input_count = 0;
   InstructionOperand outputs[1];
   size_t output_count = 0;
@@ -735,6 +744,12 @@ void VisitBinop(InstructionSelectorT<Adapter>* selector,
   bool can_commute = CanCommuteField::decode(properties);
   bool must_commute_cond = MustCommuteCondField::decode(properties);
   bool is_add_sub = IsAddSubField::decode(properties);
+
+  // Don't swap operands here, we already try when we are finding the
+  // conditional chain.
+  if (cont->IsConditionalSet() || cont->IsConditionalBranch()) {
+    can_commute = false;
+  }
 
   if (g.CanBeImmediate(right_node, operand_mode)) {
     inputs[input_count++] = g.UseRegister(left_node);
@@ -775,6 +790,8 @@ void VisitBinop(InstructionSelectorT<Adapter>* selector,
     inputs[input_count++] = g.UseRegister(right_node);
   }
 
+  DCHECK_LE(input_count, kMaxFlagSetInputs);
+
   if (!IsComparisonField::decode(properties)) {
     outputs[output_count++] = g.DefineAsRegister(node);
   }
@@ -787,6 +804,26 @@ void VisitBinop(InstructionSelectorT<Adapter>* selector,
         g.UseRegisterAtEndOrImmediateZero(cont->true_value());
     inputs[input_count++] =
         g.UseRegisterAtEndOrImmediateZero(cont->false_value());
+  }
+
+  if (cont->IsConditionalSet() || cont->IsConditionalBranch()) {
+    DCHECK_LE(input_count, kMaxInputs);
+    auto& compares = cont->compares();
+    for (unsigned i = 0; i < cont->num_conditional_compares(); ++i) {
+      auto compare = compares[i];
+      inputs[input_count++] = g.TempImmediate(compare.code);
+      inputs[input_count++] = g.UseRegisterAtEnd(compare.lhs);
+      if (g.CanBeImmediate(compare.rhs, kConditionalCompareImm)) {
+        inputs[input_count++] = g.UseImmediate(compare.rhs);
+      } else {
+        inputs[input_count++] = g.UseRegisterAtEnd(compare.rhs);
+      }
+      inputs[input_count++] = g.TempImmediate(compare.default_flags);
+      inputs[input_count++] = g.TempImmediate(compare.compare_condition);
+    }
+    inputs[input_count++] = g.TempImmediate(cont->final_condition());
+    inputs[input_count++] =
+        g.TempImmediate(static_cast<int32_t>(cont->num_conditional_compares()));
   }
 
   DCHECK_NE(0u, input_count);
@@ -1913,10 +1950,372 @@ void InstructionSelectorT<Adapter>::VisitUnalignedStore(node_t node) {
   UNREACHABLE();
 }
 
+template <typename Adapter>
+struct CompareSequence {
+  Node* cmp = nullptr;
+  FlagsContinuationT<Adapter>::compare_chain_t ccmps;
+  uint32_t num_ccmps = 0;
+
+  static InstructionCode GetOpcode(Node* value) {
+    switch (value->opcode()) {
+      default:
+        UNREACHABLE();
+      case IrOpcode::kWord32Equal:
+      case IrOpcode::kInt32LessThan:
+      case IrOpcode::kInt32LessThanOrEqual:
+      case IrOpcode::kUint32LessThan:
+      case IrOpcode::kUint32LessThanOrEqual:
+        return kArm64Cmp32;
+      case IrOpcode::kWord64Equal:
+      case IrOpcode::kInt64LessThan:
+      case IrOpcode::kInt64LessThanOrEqual:
+      case IrOpcode::kUint64LessThan:
+      case IrOpcode::kUint64LessThanOrEqual:
+        return kArm64Cmp;
+    }
+  }
+
+  void CommuteFirstCmp() {
+    auto& ccmp = ccmps[0];
+    ccmp.compare_condition = CommuteFlagsCondition(ccmp.compare_condition);
+  }
+
+  void SetFinalDefaultFlags(FlagsCondition condition) {
+    auto& ccmp = ccmps[num_ccmps];
+    ccmp.default_flags = NegateFlagsCondition(ccmp.default_flags);
+  }
+};
+
+class CompareChainNode final : public ZoneObject {
+ public:
+  enum NodeKind { kFlagSetting, kLogicalCombine };
+
+  explicit CompareChainNode(Node* n, FlagsCondition condition)
+      : node_kind_(kFlagSetting), node_(n), user_condition_(condition) {}
+
+  explicit CompareChainNode(Node* n, CompareChainNode* l, CompareChainNode* r)
+      : node_kind_(kLogicalCombine), node_(n), lhs_(l), rhs_(r) {
+    // Canonicalise the chain with cmps on the right.
+    if (lhs_->IsFlagSetting() && !rhs_->IsFlagSetting()) {
+      std::swap(lhs_, rhs_);
+    }
+  }
+  void SetCondition(FlagsCondition condition) {
+    DCHECK_EQ(node_kind_, kLogicalCombine);
+    user_condition_ = condition;
+    if (requires_negation_) {
+      NegateFlags();
+    }
+  }
+  void MarkRequiresNegation() {
+    if (IsFlagSetting()) {
+      NegateFlags();
+    } else {
+      requires_negation_ = true;
+    }
+  }
+  void NegateFlags() {
+    user_condition_ = NegateFlagsCondition(user_condition_);
+    requires_negation_ = false;
+  }
+  void CommuteFlags() {
+    user_condition_ = CommuteFlagsCondition(user_condition_);
+  }
+  bool IsLegalFirstCombine() const {
+    // We need two cmps feeding the first logic op.
+    return IsLogicalCombine() && lhs_->IsFlagSetting() && rhs_->IsFlagSetting();
+  }
+  bool IsFlagSetting() const { return node_kind_ == kFlagSetting; }
+  bool IsLogicalCombine() const { return node_kind_ == kLogicalCombine; }
+  Node* node() const { return node_; }
+  FlagsCondition user_condition() const { return user_condition_; }
+  CompareChainNode* lhs() const {
+    DCHECK_EQ(node_kind_, kLogicalCombine);
+    return lhs_;
+  }
+  CompareChainNode* rhs() const {
+    DCHECK_EQ(node_kind_, kLogicalCombine);
+    return rhs_;
+  }
+  IrOpcode::Value opcode() const {
+    DCHECK_EQ(node_kind_, kLogicalCombine);
+    return node_->opcode();
+  }
+
+ private:
+  NodeKind node_kind_;
+  Node* node_ = nullptr;
+  CompareChainNode* lhs_ = nullptr;
+  CompareChainNode* rhs_ = nullptr;
+  FlagsCondition user_condition_;
+  bool requires_negation_ = false;
+};
+
+// Search through AND, OR and comparisons.
+template <typename Adapter>
+static base::Optional<CompareChainNode*> FindCompareChain(
+    Node* user, Node* node, InstructionSelectorT<Adapter>* selector, Zone* zone,
+    ZoneVector<CompareChainNode*>& nodes) {
+  if (node->opcode() == IrOpcode::kWord32Or ||
+      node->opcode() == IrOpcode::kWord32And) {
+    auto maybe_lhs =
+        FindCompareChain(node, node->InputAt(0), selector, zone, nodes);
+    auto maybe_rhs =
+        FindCompareChain(node, node->InputAt(1), selector, zone, nodes);
+    if (maybe_lhs.has_value() && maybe_rhs.has_value()) {
+      CompareChainNode* lhs = maybe_lhs.value();
+      CompareChainNode* rhs = maybe_rhs.value();
+      // Ensure we don't try to combine a logic operation with two logic inputs.
+      if (lhs->IsFlagSetting() || rhs->IsFlagSetting()) {
+        nodes.push_back(std::move(zone->New<CompareChainNode>(node, lhs, rhs)));
+        return nodes.back();
+      }
+    }
+    return base::nullopt;
+  }
+  if (user && selector->CanCover(user, node)) {
+    FlagsCondition user_condition;
+    switch (node->opcode()) {
+      default:
+        return base::nullopt;
+      case IrOpcode::kWord32Equal:
+      case IrOpcode::kWord64Equal:
+        user_condition = FlagsCondition::kEqual;
+        break;
+      case IrOpcode::kInt32LessThan:
+      case IrOpcode::kInt64LessThan:
+        user_condition = FlagsCondition::kSignedLessThan;
+        break;
+      case IrOpcode::kInt32LessThanOrEqual:
+      case IrOpcode::kInt64LessThanOrEqual:
+        user_condition = FlagsCondition::kSignedLessThanOrEqual;
+        break;
+      case IrOpcode::kUint32LessThan:
+      case IrOpcode::kUint64LessThan:
+        user_condition = FlagsCondition::kUnsignedLessThan;
+        break;
+      case IrOpcode::kUint32LessThanOrEqual:
+      case IrOpcode::kUint64LessThanOrEqual:
+        user_condition = FlagsCondition::kUnsignedLessThanOrEqual;
+        break;
+    }
+    Int32BinopMatcher m(node);
+    if (m.IsWord32Equal() && m.right().Is(0)) {
+      auto maybe_negated =
+          FindCompareChain(node, node->InputAt(0), selector, zone, nodes);
+      if (maybe_negated.has_value()) {
+        CompareChainNode* negated = maybe_negated.value();
+        negated->MarkRequiresNegation();
+        return negated;
+      }
+    }
+    nodes.push_back(
+        std::move(zone->New<CompareChainNode>(node, user_condition)));
+    DCHECK(nodes.back()->IsFlagSetting());
+    return nodes.back();
+  }
+  return base::nullopt;
+}
+
+// Chaining compares, including with OR, needs to be equivalent to
+// combining all the results with AND, and NOT.
+//  cmpA      cmpB
+//   |         |
+// condA     condB
+//   |         |
+//   --- AND ---
+//
+// cmpA
+// ccmpB not(condB), condA
+// cset condB
+//
+//  cmpA      cmpB
+//   |         |
+// condA     condB
+//   |         |
+//   --- OR  ---
+//
+//                    cmpA          cmpB
+//   equivalent ->     |             |
+//                    not(condA)  not(condB)
+//                     |             |
+//                     ----- AND -----
+//                            |
+//                           NOT
+//
+// cmpA
+// ccmpB condB, not(condA)
+// cset condB
+template <typename Adapter>
+void CombineFlagSettingOps(CompareChainNode* logic_node,
+                           InstructionSelectorT<Adapter>* selector,
+                           CompareSequence<Adapter>* sequence) {
+  CompareChainNode* lhs = logic_node->lhs();
+  CompareChainNode* rhs = logic_node->rhs();
+  IrOpcode::Value logic_opcode = logic_node->opcode();
+
+  Arm64OperandGeneratorT<Adapter> g(selector);
+  if (!sequence->cmp) {
+    // This is the beginning of the conditional compare chain.
+    DCHECK(lhs->IsFlagSetting());
+    DCHECK(rhs->IsFlagSetting());
+    Node* cmp = lhs->node();
+    Node* ccmp = rhs->node();
+    // ccmp has a much smaller immediate range than cmp, so swap the
+    // operations if possible.
+    if ((g.CanBeImmediate(cmp->InputAt(0), kConditionalCompareImm) ||
+         g.CanBeImmediate(cmp->InputAt(1), kConditionalCompareImm)) &&
+        (!g.CanBeImmediate(ccmp->InputAt(0), kConditionalCompareImm) &&
+         !g.CanBeImmediate(ccmp->InputAt(1), kConditionalCompareImm))) {
+      std::swap(lhs, rhs);
+    }
+    if (g.CanBeImmediate(lhs->node()->InputAt(0), kArithmeticImm)) {
+      cmp = lhs->node();
+      Node* cmp_lhs = cmp->InputAt(0);
+      Node* cmp_rhs = cmp->InputAt(1);
+      cmp->ReplaceInput(0, cmp_rhs);
+      cmp->ReplaceInput(1, cmp_lhs);
+      lhs->CommuteFlags();
+    }
+    // Initialize chain with the compare which will hold the continuation.
+    sequence->cmp = lhs->node();
+  }
+
+  FlagsCondition ccmp_condition =
+      logic_opcode == IrOpcode::kWord32Or
+          ? NegateFlagsCondition(lhs->user_condition())
+          : lhs->user_condition();
+  FlagsCondition default_flags =
+      logic_opcode == IrOpcode::kWord32Or
+          ? rhs->user_condition()
+          : NegateFlagsCondition(rhs->user_condition());
+
+  // We canonicalise the chain so that the rhs is always a cmp, whereas lhs
+  // will either be the initial cmp or the previous logic, now ccmp, op and
+  // only provides ccmp_condition.
+  FlagsCondition user_condition = rhs->user_condition();
+  Node* ccmp = rhs->node();
+  Node* ccmp_lhs = ccmp->InputAt(0);
+  Node* ccmp_rhs = ccmp->InputAt(1);
+
+  // Switch ccmp lhs/rhs if lhs is a small immediate.
+  if (g.CanBeImmediate(ccmp_lhs, kConditionalCompareImm)) {
+    user_condition = CommuteFlagsCondition(user_condition);
+    default_flags = CommuteFlagsCondition(default_flags);
+    std::swap(ccmp_lhs, ccmp_rhs);
+  }
+
+  InstructionCode code = CompareSequence<Adapter>::GetOpcode(ccmp);
+  sequence->ccmps.at(sequence->num_ccmps) =
+      typename FlagsContinuationT<Adapter>::ConditionalCompare(
+          code, ccmp_condition, default_flags, ccmp_lhs, ccmp_rhs);
+  ++sequence->num_ccmps;
+  // Ensure the user_condition is kept up-to-date for the next ccmp/cset.
+  logic_node->SetCondition(user_condition);
+}
+
 template <typename Adapter, typename Matcher>
-static void VisitLogical(InstructionSelectorT<Adapter>* selector, Node* node,
-                         Matcher* m, ArchOpcode opcode, bool left_can_cover,
-                         bool right_can_cover, ImmediateMode imm_mode) {
+static base::Optional<FlagsCondition> TryMatchConditionalCompareChainShared(
+    InstructionSelectorT<Adapter>* selector, Zone* zone, Node* node,
+    CompareSequence<Adapter>* sequence) {
+  // Instead of:
+  //  cmp x0, y0
+  //  cset cc0
+  //  cmp x1, y1
+  //  cset cc1
+  //  and/orr
+  // Try to merge logical combinations of flags into:
+  //  cmp x0, y0
+  //  ccmp x1, y1 ..
+  //  cset ..
+  // So, for AND:
+  //  (cset cc1 (ccmp x1 y1 !cc1 cc0 (cmp x0, y0)))
+  // and for ORR:
+  //  (cset cc1 (ccmp x1 y1 cc1 !cc0 (cmp x0, y0))
+
+  // Look for a potential chain.
+  ZoneVector<CompareChainNode*> nodes(zone);
+  auto root = FindCompareChain(nullptr, node, selector, zone, nodes);
+  if (!root.has_value()) return base::nullopt;
+
+  // Collect all the ANDs and ORs in the chain.
+  ZoneVector<CompareChainNode*> logic_nodes(zone);
+  for (auto* node : nodes) {
+    if (node->IsLogicalCombine()) {
+      logic_nodes.push_back(node);
+    }
+  }
+
+  if (logic_nodes.size() > FlagsContinuationT<Adapter>::kMaxCompareChainSize) {
+    return base::nullopt;
+  }
+  if (!logic_nodes.front()->IsLegalFirstCombine()) {
+    return base::nullopt;
+  }
+
+  for (auto* logic_node : logic_nodes) {
+    CombineFlagSettingOps(logic_node, selector, sequence);
+  }
+  DCHECK_LE(sequence->num_ccmps,
+            FlagsContinuationT<Adapter>::kMaxCompareChainSize);
+  return logic_nodes.back()->user_condition();
+}
+
+template <typename Adapter, typename Matcher>
+static bool TryMatchConditionalCompareChainBranch(
+    InstructionSelectorT<Adapter>* selector, Zone* zone, Node* node,
+    FlagsContinuationT<Adapter>* cont) {
+  if (!cont->IsBranch()) return false;
+  DCHECK(cont->condition() == kNotEqual || cont->condition() == kEqual);
+
+  CompareSequence<Adapter> sequence;
+  auto final_cond = TryMatchConditionalCompareChainShared<Adapter, Matcher>(
+      selector, zone, node, &sequence);
+  if (final_cond.has_value()) {
+    FlagsCondition condition = cont->condition() == kNotEqual
+                                   ? final_cond.value()
+                                   : NegateFlagsCondition(final_cond.value());
+    FlagsContinuationT<Adapter> new_cont =
+        FlagsContinuationT<Adapter>::ForConditionalBranch(
+            sequence.ccmps, sequence.num_ccmps, condition, cont->true_block(),
+            cont->false_block());
+    VisitBinop<Adapter, Matcher>(
+        selector, sequence.cmp,
+        CompareSequence<Adapter>::GetOpcode(sequence.cmp), kArithmeticImm,
+        &new_cont);
+
+    return true;
+  }
+  return false;
+}
+
+template <typename Adapter, typename Matcher>
+static bool TryMatchConditionalCompareChainSet(
+    InstructionSelectorT<Adapter>* selector, Zone* zone, Node* node) {
+  // Create the cmp + ccmp ... sequence.
+  CompareSequence<Adapter> sequence;
+  auto final_cond = TryMatchConditionalCompareChainShared<Adapter, Matcher>(
+      selector, zone, node, &sequence);
+  if (final_cond.has_value()) {
+    // The continuation performs the conditional compare and cset.
+    FlagsContinuationT<Adapter> cont =
+        FlagsContinuationT<Adapter>::ForConditionalSet(
+            sequence.ccmps, sequence.num_ccmps, final_cond.value(), node);
+
+    VisitBinop<Adapter, Matcher>(
+        selector, sequence.cmp,
+        CompareSequence<Adapter>::GetOpcode(sequence.cmp), kArithmeticImm,
+        &cont);
+    return true;
+  }
+  return false;
+}
+
+template <typename Adapter, typename Matcher>
+static void VisitLogical(InstructionSelectorT<Adapter>* selector, Zone* zone,
+                         Node* node, Matcher* m, ArchOpcode opcode,
+                         bool left_can_cover, bool right_can_cover,
+                         ImmediateMode imm_mode) {
   Arm64OperandGeneratorT<Adapter> g(selector);
 
   // Map instruction to equivalent operation with inverted right input.
@@ -1967,6 +2366,11 @@ static void VisitLogical(InstructionSelectorT<Adapter>* selector, Node* node,
                      g.UseRegister(mright.left().node()));
       return;
     }
+  }
+
+  if (TryMatchConditionalCompareChainSet<Adapter, Matcher>(selector, zone,
+                                                           node)) {
+    return;
   }
 
   if (m->IsWord32Xor() && m->right().Is(-1)) {
@@ -2144,7 +2548,7 @@ void InstructionSelectorT<TurbofanAdapter>::VisitWord32And(Node* node) {
     }
   }
   VisitLogical<TurbofanAdapter, Int32BinopMatcher>(
-      this, node, &m, kArm64And32, CanCover(node, m.left().node()),
+      this, zone(), node, &m, kArm64And32, CanCover(node, m.left().node()),
       CanCover(node, m.right().node()), kLogical32Imm);
 }
 
@@ -2232,7 +2636,7 @@ void InstructionSelectorT<TurbofanAdapter>::VisitWord64And(Node* node) {
     }
   }
   VisitLogical<TurbofanAdapter, Int64BinopMatcher>(
-      this, node, &m, kArm64And, CanCover(node, m.left().node()),
+      this, zone(), node, &m, kArm64And, CanCover(node, m.left().node()),
       CanCover(node, m.right().node()), kLogical64Imm);
 }
 
@@ -2246,7 +2650,7 @@ void InstructionSelectorT<Adapter>::VisitWord32Or(node_t node) {
   } else {
     Int32BinopMatcher m(node);
     VisitLogical<Adapter, Int32BinopMatcher>(
-        this, node, &m, kArm64Or32, CanCover(node, m.left().node()),
+        this, zone(), node, &m, kArm64Or32, CanCover(node, m.left().node()),
         CanCover(node, m.right().node()), kLogical32Imm);
   }
 }
@@ -2261,7 +2665,7 @@ void InstructionSelectorT<Adapter>::VisitWord64Or(node_t node) {
   } else {
     Int64BinopMatcher m(node);
     VisitLogical<Adapter, Int64BinopMatcher>(
-        this, node, &m, kArm64Or, CanCover(node, m.left().node()),
+        this, zone(), node, &m, kArm64Or, CanCover(node, m.left().node()),
         CanCover(node, m.right().node()), kLogical64Imm);
   }
 }
@@ -2276,7 +2680,7 @@ void InstructionSelectorT<Adapter>::VisitWord32Xor(node_t node) {
   } else {
     Int32BinopMatcher m(node);
     VisitLogical<Adapter, Int32BinopMatcher>(
-        this, node, &m, kArm64Eor32, CanCover(node, m.left().node()),
+        this, zone(), node, &m, kArm64Eor32, CanCover(node, m.left().node()),
         CanCover(node, m.right().node()), kLogical32Imm);
   }
 }
@@ -2291,7 +2695,7 @@ void InstructionSelectorT<Adapter>::VisitWord64Xor(node_t node) {
   } else {
     Int64BinopMatcher m(node);
     VisitLogical<Adapter, Int64BinopMatcher>(
-        this, node, &m, kArm64Eor, CanCover(node, m.left().node()),
+        this, zone(), node, &m, kArm64Eor, CanCover(node, m.left().node()),
         CanCover(node, m.right().node()), kLogical64Imm);
   }
 }
@@ -5118,7 +5522,19 @@ void InstructionSelectorT<TurbofanAdapter>::VisitWordCompareZero(
                                   kArithmeticImm);
         case IrOpcode::kInt32Sub:
           return VisitWord32Compare(this, value, cont);
+        case IrOpcode::kWord32Or:
+          if (TryMatchConditionalCompareChainBranch<TurbofanAdapter,
+                                                    Int32BinopMatcher>(
+                  this, zone(), value, cont)) {
+            return;
+          }
+          break;
         case IrOpcode::kWord32And:
+          if (TryMatchConditionalCompareChainBranch<TurbofanAdapter,
+                                                    Int32BinopMatcher>(
+                  this, zone(), value, cont)) {
+            return;
+          }
           return VisitWordCompare(this, value, kArm64Tst32, cont,
                                   kLogical32Imm);
         case IrOpcode::kWord64And:
