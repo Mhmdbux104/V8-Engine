@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a849ab4_d02d5a6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-02-23T05:24:10Z",
+      "side": 1,
+      "message": "Huge thanks @syg, finally it passed..",
+      "parentUuid": "c41f1a5d_c3cc2153",
+      "revId": "8f32c8f82a2c24d2ce3c653bf39445810bac1e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c9d9ff4_c4f964c5",
