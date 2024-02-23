@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1fbe8e_04c2cbd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c8199d_5e59306a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 2
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0ccc88f_675cd2d5",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c5ac10_dcb8333a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ccc88f_675cd2d5",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f97e92e4_d68cc0eb",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-21T15:07:09Z",
       "side": 1,
       "message": "nit: there are five bullet points below.",
+      "range": {
+        "startLine": 62,
+        "startChar": 50,
+        "endLine": 62,
+        "endChar": 53
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f7eebc_51d09f9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f97e92e4_d68cc0eb",
       "range": {
         "startLine": 62,
         "startChar": 50,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f1812c_bede3cb9",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "739692a2_a6273629",
+      "range": {
+        "startLine": 1436,
+        "startChar": 2,
+        "endLine": 1436,
+        "endChar": 59
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88639496_4aeb0163",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-02-21T15:07:09Z",
       "side": 1,
       "message": "It\u0027s a bit surprising to call a `GetSomething()` function and ignore its result. I\u0027d appreciate a comment like:\n```\n  // We don\u0027t care about the actual compatible receiver; we just rely\n  // on this helper throwing an exception when there isn\u0027t one.\n```",
+      "range": {
+        "startLine": 1438,
+        "startChar": 2,
+        "endLine": 1438,
+        "endChar": 23
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991ca496_260d2faa",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88639496_4aeb0163",
       "range": {
         "startLine": 1438,
         "startChar": 2,
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3aba57c_684e442e",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c50d9ab_5b65125d",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 341,
+        "endChar": 11
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b72877c_f4a385b8",
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff27849b_e3ba8e00",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b72877c_f4a385b8",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 289,
+        "endChar": 35
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7a7e062_98994b4d",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-02-21T15:07:09Z",
       "side": 1,
       "message": "`instance_cache_.native_context()`",
+      "range": {
+        "startLine": 1606,
+        "startChar": 8,
+        "endLine": 1607,
+        "endChar": 76
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edf9c23_537bd09c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7a7e062_98994b4d",
       "range": {
         "startLine": 1606,
         "startChar": 8,
@@ -248,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f557796c_f3c610c8",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7b9b02_8107ce26",
+      "range": {
+        "startLine": 1630,
+        "startChar": 6,
+        "endLine": 1630,
+        "endChar": 21
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5133b856_c92ee0e7",
@@ -261,6 +477,30 @@
       "writtenOn": "2024-02-21T15:07:09Z",
       "side": 1,
       "message": "I think this should write a full `UintPtr`, since `v8::FastApiCallbackOptions::data` has full pointer width. Maybe add a `static_assert` to document the connection?\n\nSame for `wasm_memory` below.",
+      "range": {
+        "startLine": 1637,
+        "startChar": 66,
+        "endLine": 1637,
+        "endChar": 72
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18891880_ac4b4464",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5133b856_c92ee0e7",
       "range": {
         "startLine": 1637,
         "startChar": 66,
@@ -294,6 +534,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d920e2_11b5daca",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc3b3a5_ae6b0a5d",
+      "range": {
+        "startLine": 1652,
+        "startChar": 44,
+        "endLine": 1652,
+        "endChar": 45
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16568d1a_171143fd",
@@ -307,6 +571,30 @@
       "writtenOn": "2024-02-21T15:07:09Z",
       "side": 1,
       "message": "Please add a comment: `// Options object.`",
+      "range": {
+        "startLine": 1656,
+        "startChar": 44,
+        "endLine": 1656,
+        "endChar": 45
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8874aca3_e84b0f62",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16568d1a_171143fd",
       "range": {
         "startLine": 1656,
         "startChar": 44,
@@ -340,6 +628,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "759cc56f_e9a09857",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ba3ea15_51755143",
+      "range": {
+        "startLine": 2452,
+        "startChar": 46,
+        "endLine": 2452,
+        "endChar": 74
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d636ab85_54855dee",
@@ -353,6 +665,30 @@
       "writtenOn": "2024-02-21T15:07:09Z",
       "side": 1,
       "message": "If you drop the `extern` keyword here, then all the C++ side changes related to this class (the class definition, the body visitors, ...) should get auto-generated. See `class WasmStringViewIter` for precedent.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092b47eb_bb8c861d",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d636ab85_54855dee",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -386,6 +722,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3727f4e_2dc070f5",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "I removed the benchmarking code now from this test file.",
+      "parentUuid": "baeaff95_2d89fc7a",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 39
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65536dcc_7dad40b9",
@@ -399,6 +759,30 @@
       "writtenOn": "2024-02-21T15:07:09Z",
       "side": 1,
       "message": "This seems unused?",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a099eed2_dc1b80d3",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "I removed the benchmarking code now from this test file.",
+      "parentUuid": "65536dcc_7dad40b9",
       "range": {
         "startLine": 79,
         "startChar": 2,
@@ -432,6 +816,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7f22c7_7ed34b30",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "This allows to make nicer indentations with a code formatter tool.",
+      "parentUuid": "ab694737_d24bbbd8",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 8
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64b84707_e75b8849",
@@ -455,6 +863,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4057c58a_6cbccfa1",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "I removed the benchmarking code now from this test file.",
+      "parentUuid": "64b84707_e75b8849",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7007feac_9291f4d1",
@@ -468,6 +900,30 @@
       "writtenOn": "2024-02-21T15:07:09Z",
       "side": 1,
       "message": "This is almost the same as `measureWebAssembly1` above. Several thoughts:\n(1) I\u0027m not sure we need two slightly different microbenchmarks running as continuous tests? Maybe just settle for one of them, whichever you find more relevant/useful?\n(2) If we do need both, how about merging them, and simply defining two functions in the same module? You could even emit the Wasm function using a JS helper function that takes a parameter `table_get_inside_loop`, to make it even clearer that most of the function body is the same.\n(3) Perhaps `test/js-perf-test` would be a better place for this than `test/mjsunit`?",
+      "range": {
+        "startLine": 114,
+        "startChar": 10,
+        "endLine": 114,
+        "endChar": 29
+      },
+      "revId": "68f53707740db9ee190acbe03869335252d50755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c481d32c_b493cd07",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "I removed the benchmarking code now from this test file.",
+      "parentUuid": "7007feac_9291f4d1",
       "range": {
         "startLine": 114,
         "startChar": 10,

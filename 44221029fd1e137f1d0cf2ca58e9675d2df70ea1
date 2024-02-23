@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceaca451_ed5cb92f",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "I removed the benchmarking part from this test.",
+      "parentUuid": "eecd65bf_ebc5fcc8",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "44221029fd1e137f1d0cf2ca58e9675d2df70ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37196518_889ca7b8",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Sounds like this should be a `// comment` in the code?",
       "parentUuid": "37196518_889ca7b8",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "44221029fd1e137f1d0cf2ca58e9675d2df70ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8721e4f9_3640dd65",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-23T08:14:45Z",
+      "side": 1,
+      "message": "Same.",
+      "parentUuid": "657e3c8c_2df3d847",
       "range": {
         "startLine": 58,
         "startChar": 17,
