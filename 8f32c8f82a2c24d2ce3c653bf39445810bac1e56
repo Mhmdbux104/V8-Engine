@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c41f1a5d_c3cc2153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:07:59Z",
+      "side": 1,
+      "message": "I think the issue here is that you need to teach `tools/gcmole/BUILD.gn` about the new third_party headers. The following two paths need to be added:\n\n- `\"../../third_party/fp16/\"`\n- `\"../../third_party/v8/codegen/\"`",
+      "parentUuid": "1cdfb187_4eff94ac",
+      "revId": "8f32c8f82a2c24d2ce3c653bf39445810bac1e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c9d9ff4_c4f964c5",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 57
