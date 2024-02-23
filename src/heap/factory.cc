@@ -2138,13 +2138,15 @@ Tagged<Map> Factory::InitializeMap(Tagged<Map> map, InstanceType type,
     map->SetInObjectPropertiesStartInWords(instance_size / kTaggedSize -
                                            inobject_properties);
     DCHECK_EQ(map->GetInObjectProperties(), inobject_properties);
-    map->set_prototype_validity_cell(roots.invalid_prototype_validity_cell(),
-                                     kRelaxedStore);
+    map->set_prototype_validity_cell(
+        roots.invalid_prototype_uninitialized_interesting_validity_cell(),
+        kRelaxedStore);
   } else {
     DCHECK_EQ(inobject_properties, 0);
     map->set_inobject_properties_start_or_constructor_function_index(0);
-    map->set_prototype_validity_cell(Smi::FromInt(Map::kPrototypeChainValid),
-                                     kRelaxedStore, SKIP_WRITE_BARRIER);
+    map->set_prototype_validity_cell(
+        Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false)),
+        kRelaxedStore, SKIP_WRITE_BARRIER);
   }
   map->set_dependent_code(DependentCode::empty_dependent_code(roots),
                           SKIP_WRITE_BARRIER);
@@ -2793,6 +2795,7 @@ Handle<JSGlobalObject> Factory::NewJSGlobalObject(
   Handle<Map> new_map = Map::CopyDropDescriptors(isolate(), map);
   Tagged<Map> raw_map = *new_map;
   raw_map->set_may_have_interesting_properties(true);
+  JSObject::InvalidateInterestingChains(*raw_map, isolate());
   raw_map->set_is_dictionary_map(true);
   LOG(isolate(), MapDetails(raw_map));
 
@@ -3479,6 +3482,7 @@ Handle<JSGlobalProxy> Factory::NewUninitializedJSGlobalProxy(int size) {
     Tagged<Map> raw = *map;
     raw->set_is_access_check_needed(true);
     raw->set_may_have_interesting_properties(true);
+    JSObject::InvalidateInterestingChains(raw, isolate());
     LOG(isolate(), MapDetails(raw));
   }
   Handle<JSGlobalProxy> proxy = Handle<JSGlobalProxy>::cast(

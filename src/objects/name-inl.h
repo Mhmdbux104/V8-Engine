@@ -259,8 +259,7 @@ bool Name::IsInteresting(Isolate* isolate) {
   // TODO(ishell): consider using ReadOnlyRoots::IsNameForProtector() trick for
   // these strings and interesting symbols.
   return (IsSymbol(this) && Symbol::cast(this)->is_interesting_symbol()) ||
-         this == *isolate->factory()->toJSON_string() ||
-         this == *isolate->factory()->get_string();
+         this == *isolate->factory()->toJSON_string();
 }
 
 bool Name::IsPrivate() {

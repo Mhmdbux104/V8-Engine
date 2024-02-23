@@ -3791,6 +3791,7 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   // old bit because turning a map into dictionary always sets this bit.
   new_map->set_may_have_interesting_properties(
       new_map->has_named_interceptor() || new_map->is_access_check_needed());
+  JSObject::InvalidateInterestingChains(*new_map, isolate);
   new_map->set_is_dictionary_map(false);
 
   NotifyMapChange(old_map, new_map, isolate);
@@ -3863,6 +3864,7 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
     // Properly mark the {new_map} if the {key} is an "interesting symbol".
     if (key->IsInteresting(isolate)) {
       new_map->set_may_have_interesting_properties(true);
+      JSObject::InvalidateInterestingChains(*new_map, isolate);
     }
 
     DCHECK_EQ(PropertyLocation::kField, details.location());
@@ -5012,9 +5014,11 @@ void InvalidateOnePrototypeValidityCellInternal(Tagged<Map> map) {
   if (IsCell(maybe_cell)) {
     // Just set the value; the cell will be replaced lazily.
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    Tagged<Smi> invalid_value = Smi::FromInt(Map::kPrototypeChainInvalid);
-    if (cell->value() != invalid_value) {
-      cell->set_value(invalid_value);
+    if (!Map::PrototypeChainInvalidBit::decode(cell->value().ToSmi().value())) {
+      Tagged<Smi> new_invalid_value =
+          Smi::FromInt(cell->value().ToSmi().value() |
+                       Map::PrototypeChainInvalidBit::encode(true));
+      cell->set_value(new_invalid_value);
     }
   }
   Tagged<PrototypeInfo> prototype_info;
@@ -5038,6 +5042,43 @@ void InvalidateOnePrototypeValidityCellInternal(Tagged<Map> map) {
     Isolate* isolate = GetIsolateFromWritableObject(map);
     DependentCode::DeoptimizeDependencyGroups(
         isolate, map, DependentCode::kPrototypeCheckGroup);
+  }
+}
+
+void InvalidateOneInterestingValidityCellInternal(Tagged<Map> map,
+                                                  Isolate* isolate) {
+  Tagged<Object> maybe_cell = map->prototype_validity_cell(kRelaxedLoad);
+  if (IsCell(maybe_cell)) {
+    Tagged<Cell> cell = Cell::cast(maybe_cell);
+    ReadOnlyRoots roots(isolate);
+
+    // If there is a pre-defined cell, we could not allocate a new cell.
+    if (cell == roots.invalid_prototype_valid_interesting_validity_cell() ||
+        cell == roots.invalid_prototype_invalid_interesting_validity_cell() ||
+        cell ==
+            roots.invalid_prototype_uninitialized_interesting_validity_cell()) {
+      map->set_prototype_validity_cell(
+          *(roots.invalid_prototype_invalid_interesting_validity_cell()),
+          kRelaxedStore);
+      return;
+    }
+
+    bool is_interesting = Map::InterestingPropertyMayInvalidBit::decode(
+        cell->value().ToSmi().value());
+    if (!is_interesting) {
+      // Not check if the the child map share a same cell with its immediate,
+      // because we will reset this bit in immediate prototype on next
+      // interesting property lookup.
+      // map->CheckAndCreatePrototypeChainValidityCellIfSameAsPrototype(isolate);
+      Tagged<Smi> new_invalid_value =
+          Smi::FromInt(Map::InterestingPropertyMayInvalidBit::encode(true) |
+                       Map::InterestingPropertyInitializedBit::encode(true) |
+                       cell->value().ToSmi().value());
+      cell->set_value(new_invalid_value);
+    }
+  } else {
+    // Smi
+    UNREACHABLE();
   }
 }
 
@@ -5075,13 +5116,294 @@ void InvalidatePrototypeChainsInternal(Tagged<Map> map) {
   }
 }
 
+void InvalidateInterestingChainsInternal(Tagged<Map> map, Isolate* isolate) {
+  // We handle linear prototype chains by looping, and multiple children
+  // by recursion, in order to reduce the likelihood of running into stack
+  // overflows. So, conceptually, the outer loop iterates the depth of the
+  // prototype tree, and the inner loop iterates the breadth of a node.
+  if (!map->is_prototype_map()) return;
+  Tagged<Map> next_map;
+  for (; !map.is_null(); map = next_map, next_map = Map()) {
+    InvalidateOneInterestingValidityCellInternal(map, isolate);
+
+    Tagged<PrototypeInfo> proto_info;
+    if (!map->TryGetPrototypeInfo(&proto_info)) return;
+    if (!IsWeakArrayList(proto_info->prototype_users())) {
+      return;
+    }
+    Tagged<WeakArrayList> prototype_users =
+        WeakArrayList::cast(proto_info->prototype_users());
+    // For now, only maps register themselves as users.
+    for (int i = PrototypeUsers::kFirstIndex; i < prototype_users->length();
+         ++i) {
+      Tagged<HeapObject> heap_object;
+      if (prototype_users->Get(i).GetHeapObjectIfWeak(&heap_object) &&
+          IsMap(heap_object)) {
+        // Walk the prototype chain (backwards, towards leaf objects) if
+        // necessary.
+        if (next_map.is_null()) {
+          next_map = Map::cast(heap_object);
+        } else {
+          InvalidateInterestingChainsInternal(Map::cast(heap_object), isolate);
+        }
+      }
+    }
+  }
+}
+
+inline bool CheckInterestingPropertyExist(Isolate* isolate,
+                                          Handle<JSObject> object,
+                                          Handle<Name> name) {
+  // For some test enviroment, like:
+  // out/opt.dcheck/cctest test-api/AccessCheckedToStringTag
+  // --random-seed=889702929 --nohard-abort --testing-d8-test-runner
+  if (isolate->context()->ptr() == 1) return true;
+  LookupIterator it(isolate, object, name, object);
+  Maybe<bool> has_property = JSObject::HasProperty(&it);
+  if (has_property.IsNothing() || has_property.FromJust() == false) {
+    return false;
+  }
+  return true;
+}
+
+bool CheckAllInterestingPropertyExist(Isolate* isolate, Tagged<Object> obj) {
+  bool existed = false;
+  // out/opt.debug/d8 --test test/mjsunit/mjsunit.js
+  // test/mjsunit/regress/regress-5780.js --random-seed=1001136922
+  // --nohard-abort --testing-d8-test-runner
+  if (IsSmi(obj) || IsJSGlobalProxy(obj, isolate) ||
+      !IsJSReceiver(obj, isolate))
+    return true;
+  Handle<JSObject> js_object = handle(JSObject::cast(obj), isolate);
+  existed = existed ||
+            CheckInterestingPropertyExist(
+                isolate, js_object, isolate->factory()->to_string_tag_symbol());
+  existed = existed ||
+            CheckInterestingPropertyExist(
+                isolate, js_object, isolate->factory()->to_primitive_symbol());
+  existed =
+      existed || CheckInterestingPropertyExist(
+                     isolate, js_object, isolate->factory()->toJSON_string());
+  return existed;
+}
+
+void ResetValidityCellInternal(Isolate* isolate, Tagged<HeapObject> obj) {
+  ReadOnlyRoots roots(isolate);
+  Tagged<Map> obj_map = obj->map();
+  Tagged<Object> maybe_cell = obj_map->prototype_validity_cell(kRelaxedLoad);
+  if (IsCell(maybe_cell)) {
+    Tagged<Cell> cell = Cell::cast(maybe_cell);
+    // PrintF("reset for cell:\n");
+    // cell->CellPrint(std::cout);
+    if (cell == roots.invalid_prototype_invalid_interesting_validity_cell() ||
+        cell == roots.invalid_prototype_valid_interesting_validity_cell()) {
+      // Read-only cells
+      obj_map->set_prototype_validity_cell(
+          roots.invalid_prototype_valid_interesting_validity_cell(),
+          kRelaxedStore);
+    } else {
+      // Read-Write cell, just modify the value in the cell.
+
+      // Check whether share cell with its immediate prototype, if they are
+      // same, we should allocate a new cell.
+      Handle<Object> maybe_prototype;
+      if (IsJSGlobalObjectMap(obj_map)) {
+        DCHECK(obj_map->is_prototype_map());
+        // Global object is prototype of a global proxy and therefore we can
+        // use its validity cell for guarding global object's prototype change.
+        maybe_prototype = isolate->global_object();
+      } else {
+        maybe_prototype = handle(
+            obj_map->GetPrototypeChainRootMap(isolate)->prototype(), isolate);
+      }
+      if (IsJSObjectThatCanBeTrackedAsPrototype(*maybe_prototype)) {
+        Handle<JSObject> prototype = Handle<JSObject>::cast(maybe_prototype);
+        if (prototype->map()->prototype_validity_cell(kRelaxedLoad) == cell) {
+          // share a cell with its immediate prototype, we should allocate a new
+          // cell.
+
+          // 1. invalid the current cell first, like such a case A -> B -> C.
+          // all of A, B and C may share a same cell, if we invalid cell for B,
+          // we have to set a new cell for B later, than we should invalid the
+          // current cell for B, in case the cell store in some proto IC handler
+          // for A, and we couldn't invalid throught prototype chain later.
+          // JSObject::InvalidatePrototypeChains(obj_map);
+          if (obj_map->is_prototype_map()) {
+            JSObject::InvalidatePrototypeChains(obj_map);
+          }
+
+          // 2. new a cell and set it.
+          Handle<Cell> new_cell = isolate->factory()->NewCell(Smi::FromInt(
+              Map::PrototypeChainInvalidBit::encode(false) |
+              Map::InterestingPropertyMayInvalidBit::encode(true)));
+          obj->map()->set_prototype_validity_cell(*new_cell, kRelaxedStore);
+          return;
+        }
+      }
+
+      bool chain_invalid =
+          Map::PrototypeChainInvalidBit::decode(cell->value().ToSmi().value());
+      cell->set_value(
+          Smi::FromInt(Map::PrototypeChainInvalidBit::encode(chain_invalid) |
+                       Map::InterestingPropertyMayInvalidBit::encode(false)));
+    }
+    // MapPrint(std::cout);
+  }
+}
+
+void TryResetInterestingCellInternal(Isolate* isolate, Tagged<Object> obj) {
+  HandleScope scope(isolate);
+  bool exist = CheckAllInterestingPropertyExist(isolate, obj);
+  if (exist) return;
+  Tagged<HeapObject> heap_obj = HeapObject::cast(obj);
+  Handle<Map> user(heap_obj->map(), isolate);
+  // PrintF("TryResetInterestingCellInternal for:\n");
+  if (!heap_obj->map()->is_dictionary_map()) {
+    ResetValidityCellInternal(isolate, heap_obj);
+  }
+  for (PrototypeIterator iter(isolate, user); !iter.IsAtEnd(); iter.Advance()) {
+    Handle<Object> maybe_proto = PrototypeIterator::GetCurrent(iter);
+    // This checks for both proxies and shared objects.
+    //
+    // Proxies on the prototype chain are not supported. They make it
+    // impossible to make any assumptions about the prototype chain anyway.
+    //
+    // Objects in the shared heap have fixed layouts and their maps never
+    // change, so they don't need to be tracked as prototypes
+    // anyway. Additionally, registering users of shared objects is not
+    // threadsafe.
+    if (!IsJSObjectThatCanBeTrackedAsPrototype(*maybe_proto)) continue;
+    Handle<JSObject> proto = Handle<JSObject>::cast(maybe_proto);
+    // For dict obj in prototype chain, we could init validity cell for dict map
+    // when MigrateFastToSlow, them monitor all the modification for object with
+    // such a dict map, it should not happen in spd2.1, so we couldn't reset it
+    // here.
+    if (proto->map()->is_dictionary_map()) continue;
+    // reset interesting bit in validity cell here.
+    ResetValidityCellInternal(isolate, *proto);
+  }
+}
+
+void InitializeOneInterestingCellInternal(Isolate* isolate,
+                                          Tagged<HeapObject> obj, bool exist) {
+  // PrintF("InitializeOneInterestingCellInternal\n");
+  ReadOnlyRoots roots(isolate);
+  Tagged<Map> obj_map = obj->map();
+  Tagged<Object> maybe_cell = obj_map->prototype_validity_cell(kRelaxedLoad);
+  // obj->HeapObjectPrint(std::cout);
+  // obj_map->MapPrint(std::cout);
+  if (IsCell(maybe_cell)) {
+    // PrintF("IsCell\n");
+    Tagged<Cell> cell = Cell::cast(maybe_cell);
+    // PrintF("reset for cell:\n");
+    // cell->CellPrint(std::cout);
+    if (cell == roots.invalid_prototype_invalid_interesting_validity_cell() ||
+        cell == roots.invalid_prototype_valid_interesting_validity_cell() ||
+        cell ==
+            roots.invalid_prototype_uninitialized_interesting_validity_cell()) {
+      // Read-only cells
+      if (exist) {
+        // PrintF("exist\n");
+        obj_map->set_prototype_validity_cell(
+            roots.invalid_prototype_invalid_interesting_validity_cell(),
+            kRelaxedStore);
+      } else {
+        // PrintF("not exist\n");
+        obj_map->set_prototype_validity_cell(
+            roots.invalid_prototype_valid_interesting_validity_cell(),
+            kRelaxedStore);
+      }
+    } else {
+      // Read-Write cell.
+
+      // Check whether share cell with its immediate prototype, if they are
+      // same, we should allocate a new cell.
+      Handle<Object> maybe_prototype;
+      if (IsJSGlobalObjectMap(obj_map)) {
+        DCHECK(obj_map->is_prototype_map());
+        // Global object is prototype of a global proxy and therefore we can
+        // use its validity cell for guarding global object's prototype change.
+        maybe_prototype = isolate->global_object();
+      } else {
+        maybe_prototype = handle(
+            obj_map->GetPrototypeChainRootMap(isolate)->prototype(), isolate);
+      }
+      if (IsJSObjectThatCanBeTrackedAsPrototype(*maybe_prototype)) {
+        Handle<JSObject> prototype = Handle<JSObject>::cast(maybe_prototype);
+        if (prototype->map()->prototype_validity_cell(kRelaxedLoad) == cell) {
+          // share a cell with its immediate prototype, we should allocate a new
+          // cell.
+
+          // 1. invalid the current cell first, like such a case A -> B -> C.
+          // all of A, B and C may share a same cell, if we invalid cell for B,
+          // we have to set a new cell for B later, than we should invalid the
+          // current cell for B, in case the cell store in some proto IC handler
+          // for A, and we couldn't invalid throught prototype chain later.
+          // JSObject::InvalidatePrototypeChains(obj_map);
+          if (obj_map->is_prototype_map()) {
+            JSObject::InvalidatePrototypeChains(obj_map);
+          }
+
+          // 2. new a cell and set it.
+          Handle<Cell> new_cell = isolate->factory()->NewCell(Smi::FromInt(
+              Map::PrototypeChainInvalidBit::encode(false) |
+              Map::InterestingPropertyMayInvalidBit::encode(exist) |
+              Map::InterestingPropertyInitializedBit::encode(true)));
+          obj->map()->set_prototype_validity_cell(*new_cell, kRelaxedStore);
+          return;
+        }
+      }
+
+      bool chain_invalid =
+          Map::PrototypeChainInvalidBit::decode(cell->value().ToSmi().value());
+      cell->set_value(
+          Smi::FromInt(Map::PrototypeChainInvalidBit::encode(chain_invalid) |
+                       Map::InterestingPropertyMayInvalidBit::encode(exist) |
+                       Map::InterestingPropertyInitializedBit::encode(true)));
+    }
+    // MapPrint(std::cout);
+  }
+}
+
+bool InitializeInterestingCellInternal(Isolate* isolate, Tagged<Object> obj) {
+  Tagged<HeapObject> heap_obj = HeapObject::cast(obj);
+  Handle<Map> user(heap_obj->map(), isolate);
+  if (heap_obj->map()->IsInterestingCellInitialized()) {
+    return heap_obj->map()->IsInterestingBitValidityCellValid();
+  }
+
+  ReadOnlyRoots roots(isolate);
+  bool exist = CheckAllInterestingPropertyExist(isolate, obj);
+  InitializeOneInterestingCellInternal(isolate, heap_obj, exist);
+
+  return exist;
+}
+
 }  // namespace
+
+// The return value is whether this map's toString is invalid after initialized.
+void JSObject::InitializeInterestingCell(Isolate* isolate, Tagged<Object> obj) {
+  InitializeInterestingCellInternal(isolate, obj);
+}
 
 // static
 Tagged<Map> JSObject::InvalidatePrototypeChains(Tagged<Map> map) {
   DisallowGarbageCollection no_gc;
   InvalidatePrototypeChainsInternal(map);
   return map;
+}
+
+Tagged<Map> JSObject::InvalidateInterestingChains(Tagged<Map> map,
+                                                  Isolate* isolate) {
+  DisallowGarbageCollection no_gc;
+  InvalidateInterestingChainsInternal(map, isolate);
+  return map;
+}
+
+void JSObject::TryResetInterestingCell(Isolate* isolate, Tagged<Object> obj) {
+  // DisallowGarbageCollection no_gc;
+  // should allow GC? Because we may allocate a new cell?
+  TryResetInterestingCellInternal(isolate, obj);
 }
 
 // We also invalidate global objects validity cell when a new lexical

@@ -286,8 +286,9 @@ void InitializePartialMap(Tagged<Map> map, Tagged<Map> meta_map,
   map->set_visitor_id(Map::GetVisitorId(map));
   map->set_inobject_properties_start_or_constructor_function_index(0);
   DCHECK(!IsJSObjectMap(map));
-  map->set_prototype_validity_cell(Smi::FromInt(Map::kPrototypeChainValid),
-                                   kRelaxedStore);
+  map->set_prototype_validity_cell(
+      Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false)),
+      kRelaxedStore);
   map->SetInObjectUnusedPropertyFields(0);
   map->set_bit_field(0);
   map->set_bit_field2(0);
@@ -632,13 +633,37 @@ bool Heap::CreateEarlyReadOnlyMapsAndObjects() {
     ALLOCATE_MAP(CELL_TYPE, Cell::kSize, cell);
     {
       // The invalid_prototype_validity_cell is needed for JSObject maps.
-      Tagged<Smi> value = Smi::FromInt(Map::kPrototypeChainInvalid);
-      AllocationResult alloc =
+      Tagged<Smi> value_1 =
+          Smi::FromInt(Map::PrototypeChainInvalidBit::encode(true) |
+                       Map::InterestingPropertyInitializedBit::encode(true));
+      AllocationResult alloc_1 =
           AllocateRaw(Cell::kSize, AllocationType::kReadOnly);
-      if (!alloc.To(&obj)) return false;
+      if (!alloc_1.To(&obj)) return false;
       obj->set_map_after_allocation(roots.cell_map(), SKIP_WRITE_BARRIER);
-      Cell::cast(obj)->set_value(value);
-      set_invalid_prototype_validity_cell(Cell::cast(obj));
+      Cell::cast(obj)->set_value(value_1);
+      set_invalid_prototype_valid_interesting_validity_cell(Cell::cast(obj));
+
+      Tagged<Smi> value_2 =
+          Smi::FromInt(Map::PrototypeChainInvalidBit::encode(true) |
+                       Map::InterestingPropertyMayInvalidBit::encode(true) |
+                       Map::InterestingPropertyInitializedBit::encode(true));
+      AllocationResult alloc_2 =
+          AllocateRaw(Cell::kSize, AllocationType::kReadOnly);
+      if (!alloc_2.To(&obj)) return false;
+      obj->set_map_after_allocation(roots.cell_map(), SKIP_WRITE_BARRIER);
+      Cell::cast(obj)->set_value(value_2);
+      set_invalid_prototype_invalid_interesting_validity_cell(Cell::cast(obj));
+
+      Tagged<Smi> value_3 =
+          Smi::FromInt(Map::PrototypeChainInvalidBit::encode(true) |
+                       Map::InterestingPropertyInitializedBit::encode(false));
+      AllocationResult alloc_3 =
+          AllocateRaw(Cell::kSize, AllocationType::kReadOnly);
+      if (!alloc_3.To(&obj)) return false;
+      obj->set_map_after_allocation(roots.cell_map(), SKIP_WRITE_BARRIER);
+      Cell::cast(obj)->set_value(value_3);
+      set_invalid_prototype_uninitialized_interesting_validity_cell(
+          Cell::cast(obj));
     }
 
     ALLOCATE_MAP(PROPERTY_CELL_TYPE, PropertyCell::kSize, global_property_cell)
