@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "0a6b40f155a95d744a3661dac7d7ebe026b2a2e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4ecfe2_568a898a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:11:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0a6b40f155a95d744a3661dac7d7ebe026b2a2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b11661_9af7ed38",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:11:28Z",
+      "side": 1,
+      "message": "Nit: newline after this function",
+      "revId": "0a6b40f155a95d744a3661dac7d7ebe026b2a2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

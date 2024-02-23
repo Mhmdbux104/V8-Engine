@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a840059_0e943eec",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1d8fef_963d9c59",
+      "revId": "759bf2be067f886f8995bf78f3af068bf63ec6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5d58420_01fed84c",
@@ -189,6 +207,24 @@
       "side": 1,
       "message": "no. This is on the else when the hour12 (not hc) is undefined. hour12 is a bool which could be true/false or undefined if the user does not set it.",
       "parentUuid": "d5d58420_01fed84c",
+      "revId": "759bf2be067f886f8995bf78f3af068bf63ec6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a125f2_953fd525",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2335,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:11:28Z",
+      "side": 1,
+      "message": "I\u0027m confused. What\u0027s the difference between\n\n```\nif (maybe_get_hour12.FromJust()) {\n  ...\n} else {\n  if (hc \u003d\u003d HourCycle::kUndefined) {\n    hc \u003d hc_default;\n  }\n}\n```\n\nand\n\n```\nif (maybe_get_hour12.FromJust()) {\n  ...\n} else if (hc \u003d\u003d HourCycle::kUndefined) {\n  hc \u003d hc_default;\n}\n```",
+      "parentUuid": "9a09ad52_dcc263c4",
       "revId": "759bf2be067f886f8995bf78f3af068bf63ec6f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
