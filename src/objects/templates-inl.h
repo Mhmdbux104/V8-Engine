@@ -105,8 +105,8 @@ RARE_ACCESSORS(c_function_overloads, CFunctionOverloads, FixedArray,
 int FunctionTemplateInfo::InstanceType() const {
   int type = instance_type();
   DCHECK(type == kNoJSApiObjectType ||
-         (type >= Internals::kFirstJSApiObjectType &&
-          type <= Internals::kLastJSApiObjectType));
+         base::IsInRange(type, Internals::kFirstJSApiObjectType,
+                         Internals::kLastJSApiObjectType));
   return type;
 }
 
@@ -114,12 +114,20 @@ void FunctionTemplateInfo::SetInstanceType(int instance_type) {
   if (instance_type == 0) {
     set_instance_type(kNoJSApiObjectType);
   } else {
-    DCHECK_GT(instance_type, 0);
-    DCHECK_LT(Internals::kFirstJSApiObjectType + instance_type,
-              Internals::kLastJSApiObjectType);
-    set_instance_type(Internals::kFirstJSApiObjectType + instance_type);
+    DCHECK(base::IsInRange(instance_type, Internals::kFirstJSApiObjectType,
+                           Internals::kLastJSApiObjectType));
+    set_instance_type(instance_type);
   }
 }
+
+// Ensure that instance type fields in FunctionTemplateInfo are big enough
+// to fit the whole JsApiObject type range.
+static_assert(
+    FunctionTemplateInfo::AllowedReceiverInstanceTypeRangeStartBits::is_valid(
+        Internals::kLastJSApiObjectType));
+static_assert(
+    FunctionTemplateInfo::AllowedReceiverInstanceTypeRangeEndBits::is_valid(
+        Internals::kLastJSApiObjectType));
 
 bool TemplateInfo::should_cache() const {
   return serial_number() != kDoNotCache;
