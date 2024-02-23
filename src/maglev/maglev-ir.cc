@@ -6010,9 +6010,9 @@ void TryOnStackReplacement::GenerateCode(MaglevAssembler* masm,
   static_assert(FeedbackVector::MaybeHasTurbofanOsrCodeBit::encode(true) >
                 FeedbackVector::kMaxOsrUrgency);
   __ CompareInt32AndJumpIf(
-      osr_state, loop_depth_, kUnsignedGreaterThan,
+      osr_state, loop_depth_ + 1, kUnsignedGreaterThan,
       __ MakeDeferredCode(AttemptOnStackReplacement, no_code_for_osr, this,
-                          scratch0, scratch1, loop_depth_, feedback_slot_,
+                          scratch0, scratch1, loop_depth_ + 1, feedback_slot_,
                           osr_offset_));
   __ bind(*no_code_for_osr);
 }
@@ -6752,12 +6752,10 @@ void TestTypeOf::PrintParams(std::ostream& os,
 
 void ReduceInterruptBudgetForLoop::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << amount() << ")";
 }
 
 void ReduceInterruptBudgetForReturn::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << amount() << ")";
 }
 
 void Deopt::PrintParams(std::ostream& os,

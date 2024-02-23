@@ -603,11 +603,12 @@ INTRINSICS_LIST(DECLARE_VISITOR)
 #undef DECLARE_VISITOR
 
 void BaselineCompiler::UpdateInterruptBudgetAndJumpToLabel(
-    int weight, Label* label, Label* skip_interrupt_label,
-    StackCheckBehavior stack_check_behavior) {
+    ReduceInterruptBudgetType type, int weight, Label* label,
+    Label* skip_interrupt_label, StackCheckBehavior stack_check_behavior) {
   if (weight != 0) {
     ASM_CODE_COMMENT(&masm_);
-    __ AddToInterruptBudgetAndJumpIfNotExceeded(weight, skip_interrupt_label);
+    __ AddToInterruptBudgetAndJumpIfNotExceeded(type, weight,
+                                                skip_interrupt_label);
 
     DCHECK_LT(weight, 0);
     CallRuntime(stack_check_behavior == kEnableStackCheck
@@ -1989,7 +1990,7 @@ void BaselineCompiler::VisitJumpLoop() {
   using D = OnStackReplacementDescriptor;
   Register feedback_vector = Register::no_reg();
   Register osr_state = Register::no_reg();
-  const int loop_depth = iterator().GetImmediateOperand(1);
+  const int loop_depth = iterator().GetImmediateOperand(1) + 2;
   {
     ASM_CODE_COMMENT_STRING(&masm_, "OSR Check Armed");
     BaselineAssembler::ScratchRegisterScope temps(&basm_);
@@ -2009,12 +2010,12 @@ void BaselineCompiler::VisitJumpLoop() {
   __ Bind(&osr_not_armed);
 #endif  // !V8_JITLESS
   Label* label = labels_[iterator().GetJumpTargetOffset()].GetPointer();
-  int weight = iterator().GetRelativeJumpTargetOffset() -
-               iterator().current_bytecode_size_without_prefix();
+  int weight = 1;
   // We can pass in the same label twice since it's a back edge and thus already
   // bound.
   DCHECK(label->is_bound());
-  UpdateInterruptBudgetAndJumpToLabel(weight, label, label, kEnableStackCheck);
+  UpdateInterruptBudgetAndJumpToLabel(ReduceInterruptBudgetType::kLoop, -weight,
+                                      label, label, kEnableStackCheck);
 
 #ifndef V8_JITLESS
   {
@@ -2046,14 +2047,16 @@ void BaselineCompiler::VisitJumpLoop() {
 
     __ Bind(&osr);
     Label do_osr;
-    int weight = bytecode_->length() * v8_flags.osr_to_tierup;
+    int weight = v8_flags.osr_to_tierup;
     __ Push(maybe_target_code);
-    UpdateInterruptBudgetAndJumpToLabel(-weight, nullptr, &do_osr,
+    UpdateInterruptBudgetAndJumpToLabel(ReduceInterruptBudgetType::kReturn,
+                                        -weight, nullptr, &do_osr,
                                         kDisableStackCheck);
     __ Bind(&do_osr);
     __ Pop(maybe_target_code);
     CallBuiltin<Builtin::kBaselineOnStackReplacement>(maybe_target_code);
-    __ AddToInterruptBudgetAndJumpIfNotExceeded(weight, nullptr);
+    __ AddToInterruptBudgetAndJumpIfNotExceeded(
+        ReduceInterruptBudgetType::kReturn, weight, nullptr);
     __ Jump(&osr_not_armed, Label::kNear);
 
 #ifdef DEBUG
@@ -2245,12 +2248,9 @@ void BaselineCompiler::VisitReThrow() {
 
 void BaselineCompiler::VisitReturn() {
   ASM_CODE_COMMENT_STRING(&masm_, "Return");
-  int profiling_weight = iterator().current_offset() +
-                         iterator().current_bytecode_size_without_prefix();
   int parameter_count = bytecode_->parameter_count();
 
-  TailCallBuiltin<Builtin::kBaselineLeaveFrame>(parameter_count,
-                                                -profiling_weight);
+  TailCallBuiltin<Builtin::kBaselineLeaveFrame>(parameter_count, -1);
 }
 
 void BaselineCompiler::VisitThrowReferenceErrorIfHole() {

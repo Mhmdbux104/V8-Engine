@@ -827,9 +827,9 @@ DEFINE_INT(invocation_count_for_feedback_allocation, 8,
            "invocation count required for allocating feedback vectors")
 
 // Tiering: Maglev.
-DEFINE_INT(invocation_count_for_maglev, 400,
+DEFINE_INT(invocation_count_for_maglev, 300,
            "invocation count required for optimizing with Maglev")
-DEFINE_INT(invocation_count_for_maglev_osr, 100,
+DEFINE_INT(loop_count_for_maglev_osr, 100,
            "invocation count required for maglev OSR")
 DEFINE_BOOL(osr_from_maglev, false,
             "whether we try to OSR to Turbofan from OSR'd Maglev")
@@ -840,13 +840,17 @@ DEFINE_VALUE_IMPLICATION(always_osr_from_maglev, osr_from_maglev, true)
 // Tiering: Turbofan.
 DEFINE_INT(invocation_count_for_turbofan, 3000,
            "invocation count required for optimizing with TurboFan")
-DEFINE_INT(invocation_count_for_osr, 500, "invocation count required for OSR")
+DEFINE_INT(loop_count_for_turbofan_osr, 500,
+           "invocation count required for OSR")
 DEFINE_INT(osr_to_tierup, 1,
            "number to decrease the invocation budget by when we follow OSR")
 DEFINE_INT(minimum_invocations_after_ic_update, 500,
            "How long to minimally wait after IC update before tier up")
 DEFINE_INT(minimum_invocations_before_optimization, 2,
            "Minimum number of invocations we need before non-OSR optimization")
+
+DEFINE_INT(invocation_count_for_hot_loops, 100,
+           "invocation count required after a hot loop is detected")
 
 // Tiering: JIT fuzzing.
 //
@@ -865,8 +869,8 @@ DEFINE_VALUE_IMPLICATION(jit_fuzzing, invocation_count_for_maglev, 10)
 // And tier up to Turbofan should happen after a couple dozen or so executions.
 DEFINE_VALUE_IMPLICATION(jit_fuzzing, invocation_count_for_turbofan, 20)
 // Additionally, some other JIT-related thresholds should also be lowered.
-DEFINE_VALUE_IMPLICATION(jit_fuzzing, invocation_count_for_osr, 5)
-DEFINE_VALUE_IMPLICATION(jit_fuzzing, invocation_count_for_maglev_osr, 1)
+DEFINE_VALUE_IMPLICATION(jit_fuzzing, loop_count_for_turbofan_osr, 5)
+DEFINE_VALUE_IMPLICATION(jit_fuzzing, loop_count_for_maglev_osr, 1)
 DEFINE_VALUE_IMPLICATION(jit_fuzzing, minimum_invocations_after_ic_update, 5)
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -1033,7 +1037,7 @@ DEFINE_BOOL(maglev_overwrite_osr_budget, false,
 DEFINE_WEAK_IMPLICATION(maglev_osr, maglev_overwrite_osr_budget)
 DEFINE_NEG_IMPLICATION(stress_concurrent_inlining, maglev_overwrite_osr_budget)
 DEFINE_WEAK_VALUE_IMPLICATION(maglev_overwrite_osr_budget,
-                              invocation_count_for_osr, 800)
+                              loop_count_for_turbofan_osr, 800)
 DEFINE_BOOL(stress_concurrent_inlining_attach_code, false,
             "create additional concurrent optimization jobs")
 DEFINE_IMPLICATION(stress_concurrent_inlining_attach_code,

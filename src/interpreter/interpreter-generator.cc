@@ -2257,7 +2257,7 @@ IGNITION_HANDLER(JumpLoop, InterpreterAssembler) {
 
   TNode<FeedbackVector> feedback_vector = CAST(maybe_feedback_vector.value());
   TNode<Int8T> osr_state = LoadOsrState(feedback_vector);
-  TNode<Int32T> loop_depth = BytecodeOperandImm(1);
+  TNode<Int32T> loop_depth = Int32Add(BytecodeOperandImm(1), Int32Constant(1));
 
   Label maybe_osr_because_osr_state(this, Label::kDeferred);
   // The quick initial OSR check. If it passes, we proceed on to more expensive
