@@ -52,6 +52,24 @@
       "parentUuid": "a1da43af_a2e3dfaf",
       "revId": "c3ac338bb9d81c411aa5829b4a1faf1f28765b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c813803d_ca142a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-23T09:11:52Z",
+      "side": 1,
+      "message": "It was some gdb bug that I didn\u0027t look into too hard. An opt-in method could work yeah -- though maybe like I say in the revert, fixing gdb is the right approach.",
+      "parentUuid": "b3ab5bc3_5a401839",
+      "revId": "c3ac338bb9d81c411aa5829b4a1faf1f28765b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
