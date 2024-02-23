@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39ad4ce_9c00130b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-23T11:34:03Z",
+      "side": 1,
+      "message": "LGTM with a final nit.",
+      "revId": "eea859888688fc1ff123bc1cc9fa600dc99e9a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d387af44_675bd6f3",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-23T11:34:03Z",
+      "side": 1,
+      "message": "nit: `wasm_memory`",
+      "range": {
+        "startLine": 1645,
+        "startChar": 24,
+        "endLine": 1645,
+        "endChar": 28
+      },
+      "revId": "eea859888688fc1ff123bc1cc9fa600dc99e9a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
