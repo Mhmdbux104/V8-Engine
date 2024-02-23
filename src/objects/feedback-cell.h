@@ -48,7 +48,8 @@ class FeedbackCell : public TorqueGeneratedFeedbackCell<FeedbackCell, Struct> {
   inline void IncrementClosureCount(Isolate* isolate);
 
   using BodyDescriptor =
-      FixedBodyDescriptor<kValueOffset, kInterruptBudgetOffset, kAlignedSize>;
+      FixedBodyDescriptor<kValueOffset, kEntryInterruptBudgetOffset,
+                          kAlignedSize>;
 
   TQ_OBJECT_CONSTRUCTORS(FeedbackCell)
 };

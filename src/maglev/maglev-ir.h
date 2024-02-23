@@ -8307,24 +8307,16 @@ class ReduceInterruptBudgetForLoop
   using Base = FixedInputNodeT<0, ReduceInterruptBudgetForLoop>;
 
  public:
-  explicit ReduceInterruptBudgetForLoop(uint64_t bitfield, int amount)
-      : Base(bitfield), amount_(amount) {
-    DCHECK_GT(amount, 0);
-  }
+  explicit ReduceInterruptBudgetForLoop(uint64_t bitfield) : Base(bitfield) {}
 
   static constexpr OpProperties kProperties = OpProperties::DeferredCall() |
                                               OpProperties::LazyDeopt() |
                                               OpProperties::NotIdempotent();
 
-  int amount() const { return amount_; }
-
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
-
- private:
-  const int amount_;
 };
 
 class ReduceInterruptBudgetForReturn
@@ -8332,23 +8324,15 @@ class ReduceInterruptBudgetForReturn
   using Base = FixedInputNodeT<0, ReduceInterruptBudgetForReturn>;
 
  public:
-  explicit ReduceInterruptBudgetForReturn(uint64_t bitfield, int amount)
-      : Base(bitfield), amount_(amount) {
-    DCHECK_GT(amount, 0);
-  }
+  explicit ReduceInterruptBudgetForReturn(uint64_t bitfield) : Base(bitfield) {}
 
   static constexpr OpProperties kProperties =
       OpProperties::DeferredCall() | OpProperties::NotIdempotent();
-
-  int amount() const { return amount_; }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
-
- private:
-  const int amount_;
 };
 
 class ThrowReferenceErrorIfHole
