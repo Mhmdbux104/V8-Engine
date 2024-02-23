@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc10af6_0969d091",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-23T15:58:10Z",
+      "side": 1,
+      "message": "With my previous comment about simplifying the loop body I was thinking about changing this block from looking back (`i-1`) to looking at the current instruction (and forward if necessary).\nThis is simpler as you can get rid of the `i \u003e 0` branch, and `i + 1 \u003c bytecode_.length()` is guaranteed with the changed condition.",
+      "range": {
+        "startLine": 310,
+        "startChar": 6,
+        "endLine": 315,
+        "endChar": 44
+      },
+      "revId": "70617f26de452bab599b16013e594a2df110bc75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
