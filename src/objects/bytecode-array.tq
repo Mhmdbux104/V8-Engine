@@ -14,6 +14,7 @@ extern class BytecodeArray extends ExposedTrustedObject {
   frame_size: int32;
   parameter_size: int32;
   incoming_new_target_or_generator_register: int32;
+  current_disposable_stack: JSDisposableStack;
   @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
   @ifnot(TAGGED_SIZE_8_BYTES) optional_padding: void;
   bytes[length]: uint8;

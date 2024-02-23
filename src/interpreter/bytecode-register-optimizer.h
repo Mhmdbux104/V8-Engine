@@ -58,6 +58,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   }
   void DoStar(Register output) {
     RegisterInfo* output_info = GetRegisterInfo(output);
+    printf("After getting reg info\n");
     RegisterTransfer(accumulator_info_, output_info);
   }
   void DoMov(Register input, Register output) {
