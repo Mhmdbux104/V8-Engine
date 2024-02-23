@@ -337,6 +337,7 @@ MaybeHandle<Object> RegExp::Exec(Isolate* isolate, Handle<JSRegExp> regexp,
       return ExperimentalRegExp::Exec(isolate, regexp, subject, index,
                                       last_match_info, exec_quirks);
   }
+  UNREACHABLE();
 }
 
 // RegExp Atom implementation: Simple string search using indexOf.
