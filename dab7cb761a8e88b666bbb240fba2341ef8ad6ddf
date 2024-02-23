@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09d3eeb_1d0b5075",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "Nit: some lines very long in commit message.",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "98e57bb4_46edd05c",
@@ -14,6 +31,257 @@
       "writtenOn": "2024-02-09T18:35:06Z",
       "side": 1,
       "message": "syg@ PTAL. Thanks!",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc75dc68_b7e46136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "Still chewing on the algorithm, posting some questions.",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf68a98_10dc8f77",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "This is still a destructive operation, so I\u0027d prefer to keep `Destructive` in the method name somewhere.",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 63
+      },
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8faabd3a_49e31ab0",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "To make sure I understand, I don\u0027t see anything below that explains why the rel/acq is needed here. Is it because when this thread sees a non-null handle, we must also ensure that all writes to the shared external pointer table are visible in this thread?",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3e97fb_a1d655a9",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "This is no longer GC safe if accessed through `this`, since we can\u0027t move `this`.",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecf5578_d0af63f9",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "We need a big paragraph explanation of the new algorithm somewhere.\n\nDo I understand correctly the following:\n\n- The `kHasWaiterBit` isn\u0027t a lock bit, meaning that if this bit is 1, that doesn\u0027t imply that some thread has exclusive write access to lock state\n- This bit is a metadata bit that\u0027s only written with the queue lock bit held\n- This bit is set iff the external pointer is non-null\n- This bit can be read without holding any lock bit\n- The point of this bit is for fast and threadsafe checking if there is a waiter, as trying to deref the waiter queue requires taking a lock",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9724924_72365180",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "Nit: Add newline above comment.",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da441a5a_f3dd761a",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "\"extension\"?",
+      "range": {
+        "startLine": 62,
+        "startChar": 61,
+        "endLine": 62,
+        "endChar": 70
+      },
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b07b18a_8775e854",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "Booo :)",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5ca6c6_a98c42b9",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "Nit: stray -",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7384cc57_b0fea311",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "Please reword comment, something\u0027s garbled.",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc8ba02_698c3a69",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "Why this rename? It seems to suggest there\u0027s an \"unlocked but contended state\".",
+      "range": {
+        "startLine": 160,
+        "startChar": 26,
+        "endLine": 160,
+        "endChar": 46
+      },
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc41912d_f60742d2",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "At least `LockSlowPath` must remain `static` because `Handle\u003cJSAtomicsMutex\u003e mutex` as an argument is moving GC safe, while `this` is not GC safe. If a GC happens while waiting, the `this` pointer when the wait wakes up can be pointing to garbage.",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9653c7c0_08424415",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:28:36Z",
+      "side": 1,
+      "message": "Typo: whether",
+      "range": {
+        "startLine": 228,
+        "startChar": 27,
+        "endLine": 228,
+        "endChar": 33
+      },
       "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
