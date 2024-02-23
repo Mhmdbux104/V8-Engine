@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87741f3_095118d4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7196,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-23T09:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba6e3368_233a9709",
+      "range": {
+        "startLine": 7196,
+        "startChar": 31,
+        "endLine": 7196,
+        "endChar": 43
+      },
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92f1336a_1d83dfe3",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-21T14:40:25Z",
       "side": 1,
       "message": "If we did the reshuffling of heap types, this could be `kFunc + is_shared`.",
+      "range": {
+        "startLine": 106,
+        "startChar": 24,
+        "endLine": 106,
+        "endChar": 55
+      },
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae3a935_b1da574a",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-23T09:55:39Z",
+      "side": 1,
+      "message": "As discussed, we are not reshuffling.",
+      "parentUuid": "92f1336a_1d83dfe3",
       "range": {
         "startLine": 106,
         "startChar": 24,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ce32ee_b3a6395f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-23T09:55:39Z",
+      "side": 1,
+      "message": "As discussed, we are not adding a bit.",
+      "parentUuid": "b22ed5da_44ab97bc",
+      "range": {
+        "startLine": 181,
+        "startChar": 17,
+        "endLine": 181,
+        "endChar": 35
+      },
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab6a7ec2_6234d7ee",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-02-21T14:40:25Z",
       "side": 1,
       "message": "Similar to above I\u0027d rather have an `if (is_shared(sub_heap) !\u003d is_shared(super_heap)) return false;` and then doing all the stuff on non-shared variants.",
+      "range": {
+        "startLine": 290,
+        "startChar": 35,
+        "endLine": 290,
+        "endChar": 54
+      },
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f696791_21eef2c9",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-23T09:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab6a7ec2_6234d7ee",
       "range": {
         "startLine": 290,
         "startChar": 35,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c10698_1e29f248",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-23T09:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabc3181_7723bbab",
+      "range": {
+        "startLine": 491,
+        "startChar": 2,
+        "endLine": 494,
+        "endChar": 64
+      },
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b88a674a_47a485e5",
@@ -146,6 +266,24 @@
       "writtenOn": "2024-02-21T14:40:25Z",
       "side": 1,
       "message": "If you disagree on simplifying all the switch cases by handling sharedness outside then we\u0027d need to have test cases for all the combination in those switch cases.\n`UNION(ValueType::Ref(HeapType::kEq), ValueType::Ref(HeapType::kEqShared));` is handled by different code paths than `UNION(ValueType::Ref(HeapType::kAny), ValueType::Ref(HeapType::kAnyShared));`\nSo this test file would need to almost double in size to keep the same level of coverage as before.\nWe can argue whether those tests only duplicate what\u0027s in the code but this duplication might still be worthwhile as these are static, never-changing information parts that we want to make sure that nobody unintentionally breaks when refactoring our subtyping implementation.",
+      "revId": "58098031664dd7846dcde466fb9742223e2bd426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d868df_f4c24898",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-23T09:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88a674a_47a485e5",
       "revId": "58098031664dd7846dcde466fb9742223e2bd426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
