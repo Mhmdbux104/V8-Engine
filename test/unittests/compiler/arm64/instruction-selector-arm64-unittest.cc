@@ -941,6 +941,82 @@ TEST_F(InstructionSelectorTest, AddSignedExtendHalfwordOnLeft) {
   }
 }
 
+TEST_F(InstructionSelectorTest, SelectShiftImmediateEqualZero) {
+  TRACED_FOREACH(Shift, shift, kShiftInstructions) {
+    // Only test relevant shifted operands.
+    if (shift.mi.machine_type != MachineType::Int32()) continue;
+    if (shift.mi.arch_opcode == kArm64Ror32) continue;
+
+    TRACED_FOREACH(int32_t, imm, kLogical32Immediates) {
+      StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
+      m.Return(m.Word32Select(
+          m.Word32Equal(
+              (m.*shift.mi.constructor)(m.Parameter(0), m.Int32Constant(imm)),
+              m.Int32Constant(0)),
+          m.Int32Constant(1), m.Int32Constant(2)));
+      Stream s = m.Build();
+      ASSERT_EQ(1U, s.size());
+      EXPECT_EQ(kArm64Cmp32, s[0]->arch_opcode());
+      EXPECT_EQ(shift.mode, s[0]->addressing_mode());
+      ASSERT_EQ(5U, s[0]->InputCount());
+      EXPECT_EQ(imm & 0x1f, s.ToInt32(s[0]->InputAt(2)) & 0x1f);
+      ASSERT_EQ(1U, s[0]->OutputCount());
+    }
+  }
+  TRACED_FOREACH(int64_t, imm, kLogical64Immediates) {
+    TRACED_FOREACH(Shift, shift, kShiftInstructions) {
+      // Only test relevant shifted operands.
+      if (shift.mi.machine_type != MachineType::Int64()) continue;
+      if (shift.mi.arch_opcode == kArm64Ror) continue;
+
+      TRACED_FOREACH(int32_t, imm, kLogical32Immediates) {
+        StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
+        m.Return(m.Word64Select(
+            m.Word64Equal(
+                (m.*shift.mi.constructor)(m.Parameter(0), m.Int64Constant(imm)),
+                m.Int64Constant(0)),
+            m.Int64Constant(1), m.Int64Constant(2)));
+        Stream s = m.Build();
+        ASSERT_EQ(1U, s.size());
+        EXPECT_EQ(kArm64Cmp, s[0]->arch_opcode());
+        EXPECT_EQ(shift.mode, s[0]->addressing_mode());
+        ASSERT_EQ(5U, s[0]->InputCount());
+        EXPECT_EQ(imm & 0x3f, s.ToInt64(s[0]->InputAt(2)) & 0x3f);
+        ASSERT_EQ(1U, s[0]->OutputCount());
+      }
+    }
+  }
+}
+
+TEST_F(InstructionSelectorTest, SelectAddEqualZero) {
+  {
+    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
+                    MachineType::Int32());
+    m.Return(
+        m.Word32Select(m.Word32Equal(m.Int32Add(m.Parameter(0), m.Parameter(1)),
+                                     m.Int32Constant(0)),
+                       m.Int32Constant(1), m.Int32Constant(2)));
+    Stream s = m.Build();
+    ASSERT_EQ(1U, s.size());
+    EXPECT_EQ(kArm64Cmn32, s[0]->arch_opcode());
+    ASSERT_EQ(4U, s[0]->InputCount());
+    ASSERT_EQ(1U, s[0]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
+                    MachineType::Int64());
+    m.Return(
+        m.Word64Select(m.Word64Equal(m.Int64Add(m.Parameter(0), m.Parameter(1)),
+                                     m.Int64Constant(0)),
+                       m.Int64Constant(1), m.Int64Constant(2)));
+    Stream s = m.Build();
+    ASSERT_EQ(1U, s.size());
+    EXPECT_EQ(kArm64Cmn, s[0]->arch_opcode());
+    ASSERT_EQ(4U, s[0]->InputCount());
+    ASSERT_EQ(1U, s[0]->OutputCount());
+  }
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 enum PairwiseAddSide { LEFT, RIGHT };
 

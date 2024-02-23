@@ -968,21 +968,26 @@ void EmitTSANRelaxedLoadOOLIfNeeded(Zone* zone, CodeGenerator* codegen,
     }                                                         \
   } while (false)
 
-#define ASSEMBLE_SHIFT(asm_instr, width)                                   \
-  do {                                                                     \
-    if (HasImmediateInput(instr, 1)) {                                     \
-      if (instr->Output()->IsRegister()) {                                 \
-        __ asm_instr(i.OutputRegister(), Immediate(i.InputInt##width(1))); \
-      } else {                                                             \
-        __ asm_instr(i.OutputOperand(), Immediate(i.InputInt##width(1)));  \
-      }                                                                    \
-    } else {                                                               \
-      if (instr->Output()->IsRegister()) {                                 \
-        __ asm_instr##_cl(i.OutputRegister());                             \
-      } else {                                                             \
-        __ asm_instr##_cl(i.OutputOperand());                              \
-      }                                                                    \
-    }                                                                      \
+#define ASSEMBLE_SHIFT(asm_instr, width)                                       \
+  do {                                                                         \
+    FlagsMode mode = FlagsModeField::decode(instr->opcode());                  \
+    if (HasImmediateInput(instr, 1)) {                                         \
+      if (instr->Output()->IsRegister()) {                                     \
+        auto output =                                                          \
+            (mode == kFlags_select) ? i.InputRegister(0) : i.OutputRegister(); \
+        __ asm_instr(output, Immediate(i.InputInt##width(1)));                 \
+      } else {                                                                 \
+        DCHECK_NE(mode, kFlags_select);                                        \
+        __ asm_instr(i.OutputOperand(), Immediate(i.InputInt##width(1)));      \
+      }                                                                        \
+    } else {                                                                   \
+      DCHECK_NE(mode, kFlags_select);                                          \
+      if (instr->Output()->IsRegister()) {                                     \
+        __ asm_instr##_cl(i.OutputRegister());                                 \
+      } else {                                                                 \
+        __ asm_instr##_cl(i.OutputOperand());                                  \
+      }                                                                        \
+    }                                                                          \
   } while (false)
 
 #define ASSEMBLE_MOVX(asm_instr)                            \
