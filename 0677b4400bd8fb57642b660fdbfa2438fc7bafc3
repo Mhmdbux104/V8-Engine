@@ -16,6 +16,74 @@
       "message": "Addressed the comments. Posted some doubts about the correct memory ordering for the ExternalPointerHandle loads/writes.",
       "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d696003_7952777f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:44:48Z",
+      "side": 1,
+      "message": "Mostly lgtm. I think I\u0027m convinced it\u0027s correct.",
+      "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725555db_fd4bad05",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:44:48Z",
+      "side": 1,
+      "message": "Thanks for writing out this comment!",
+      "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff726237_18503811",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:44:48Z",
+      "side": 1,
+      "message": "```suggestion\n  // There are 3 state bits: whether there are waiter threads in the queue,\n```",
+      "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ece74d1_dc7e040f",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:44:48Z",
+      "side": 1,
+      "message": "Now that there\u0027s no logic to encode pointers into the state field and it\u0027s just 3 bools, I think we can use the `BitField` class for the 3 bits for more readability.",
+      "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

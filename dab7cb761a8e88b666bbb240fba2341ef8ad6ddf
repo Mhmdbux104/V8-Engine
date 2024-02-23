@@ -172,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb31cf5a_8e7fadfe",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:44:48Z",
+      "side": 1,
+      "message": "In general, rel/acq is the right ordering here. In this particular case, since the waiter queue is controlled by the queue lock bit, which is already accessed with rel/acq semantics on the state word. So I wasn\u0027t sure if this was necessary. If all the cases where we access the node is already dominated by either a preceding acquire load on the state word or post-dominated by a release store, then I think we don\u0027t need it.\n\nIt\u0027s certainly correct to just also use rel/acq here. It\u0027s also nice to get fast locks, but since this is only for the slow path for putting a thread to sleep under contention, I\u0027m also not sure how much it matters.",
+      "parentUuid": "d3f56734_16fa9899",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f3e97fb_a1d655a9",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 8
@@ -254,6 +272,24 @@
       "side": 1,
       "message": "Also moved the waiter queue lock bit up here.",
       "parentUuid": "625bb669_81bc63ae",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd511f3_1366f1aa",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c988ef11_cb77df94",
       "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -476,6 +512,30 @@
       "side": 1,
       "message": "Because of that. When there are multiple waiters, there is an \"unlocked but contended state\" between the time one thread releases the lock and notifies the next waiter and the time the next thread acquires the lock. Our fast path has always handled only the Unlocked and uncontended case, so I renamed it to make that clear.",
       "parentUuid": "5cc8ba02_698c3a69",
+      "range": {
+        "startLine": 160,
+        "startChar": 26,
+        "endLine": 160,
+        "endChar": 46
+      },
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c491a8_89f72ba4",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T22:44:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a957afc_7efc53ce",
       "range": {
         "startLine": 160,
         "startChar": 26,
