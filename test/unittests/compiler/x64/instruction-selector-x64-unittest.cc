@@ -2087,6 +2087,79 @@ TEST_F(InstructionSelectorTest, LoadAndWord64ShiftRight32) {
   }
 }
 
+struct ShiftOperation {
+  Constructor constructor;
+  ArchOpcode opcode;
+};
+
+TEST_F(InstructionSelectorTest, SelectShiftImmediateEqualZero) {
+  const ShiftOperation kWord32ShiftOperations[] = {
+      {&RawMachineAssembler::Word32Shl, kX64Shl32},
+      {&RawMachineAssembler::Word32Shr, kX64Shr32}};
+  const ShiftOperation kWord64ShiftOperations[] = {
+      {&RawMachineAssembler::Word64Shl, kX64Shl},
+      {&RawMachineAssembler::Word64Shr, kX64Shr}};
+  const uint32_t kImm = 17;
+
+  for (ShiftOperation shift : kWord32ShiftOperations) {
+    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
+    m.Return(m.Word32Select(
+        m.Word32Equal(
+            (m.*shift.constructor)(m.Parameter(0), m.Int32Constant(kImm)),
+            m.Int32Constant(0)),
+        m.Int32Constant(1), m.Int32Constant(2)));
+    Stream s = m.Build();
+    ASSERT_EQ(1U, s.size());
+    EXPECT_EQ(shift.opcode, s[0]->arch_opcode());
+    ASSERT_EQ(4U, s[0]->InputCount());
+    EXPECT_EQ(kImm, s.ToInt32(s[0]->InputAt(1)));
+    ASSERT_EQ(1U, s[0]->OutputCount());
+  }
+  for (ShiftOperation shift : kWord64ShiftOperations) {
+    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
+    m.Return(m.Word64Select(
+        m.Word64Equal(
+            (m.*shift.constructor)(m.Parameter(0), m.Int64Constant(kImm)),
+            m.Int64Constant(0)),
+        m.Int64Constant(1), m.Int64Constant(2)));
+    Stream s = m.Build();
+    ASSERT_EQ(1U, s.size());
+    EXPECT_EQ(shift.opcode, s[0]->arch_opcode());
+    ASSERT_EQ(4U, s[0]->InputCount());
+    EXPECT_EQ(kImm, s.ToInt64(s[0]->InputAt(1)));
+    ASSERT_EQ(1U, s[0]->OutputCount());
+  }
+}
+
+TEST_F(InstructionSelectorTest, SelectAddEqualZero) {
+  {
+    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
+                    MachineType::Int32());
+    m.Return(
+        m.Word32Select(m.Word32Equal(m.Int32Add(m.Parameter(0), m.Parameter(1)),
+                                     m.Int32Constant(0)),
+                       m.Int32Constant(1), m.Int32Constant(2)));
+    Stream s = m.Build();
+    ASSERT_EQ(1U, s.size());
+    EXPECT_EQ(kX64Add32, s[0]->arch_opcode());
+    ASSERT_EQ(4U, s[0]->InputCount());
+    ASSERT_EQ(1U, s[0]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
+                    MachineType::Int64());
+    m.Return(
+        m.Word64Select(m.Word64Equal(m.Int64Add(m.Parameter(0), m.Parameter(1)),
+                                     m.Int64Constant(0)),
+                       m.Int64Constant(1), m.Int64Constant(2)));
+    Stream s = m.Build();
+    ASSERT_EQ(1U, s.size());
+    EXPECT_EQ(kX64Add, s[0]->arch_opcode());
+    ASSERT_EQ(4U, s[0]->InputCount());
+    ASSERT_EQ(1U, s[0]->OutputCount());
+  }
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 // -----------------------------------------------------------------------------
 // SIMD.

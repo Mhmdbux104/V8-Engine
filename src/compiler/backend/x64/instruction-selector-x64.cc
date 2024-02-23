@@ -1640,6 +1640,29 @@ static void VisitBinop(InstructionSelectorT<Adapter>* selector,
   if (cont->IsBranch()) {
     inputs[input_count++] = g.Label(cont->true_block());
     inputs[input_count++] = g.Label(cont->false_block());
+  } else if (cont->IsSelect()) {
+    if (cont->condition() == kUnorderedEqual) {
+      cont->Negate();
+      inputs[input_count++] = g.UseRegisterAtEnd(cont->true_value());
+      inputs[input_count++] = g.UseRegisterAtEnd(cont->false_value());
+    } else {
+      inputs[input_count++] = g.UseRegisterAtEnd(cont->false_value());
+      inputs[input_count++] = g.UseRegisterAtEnd(cont->true_value());
+    }
+
+    if (inputs[0].IsUnallocated() && inputs[3].IsUnallocated()) {
+      UnallocatedOperand* in0 = UnallocatedOperand::cast(&inputs[0]);
+      UnallocatedOperand* in3 = UnallocatedOperand::cast(&inputs[3]);
+      if (in0->virtual_register() == in3->virtual_register()) {
+        cont->Negate();
+        std::swap(inputs[2], inputs[3]);
+      }
+    }
+
+    DCHECK_EQ(input_count, 4);
+    selector->EmitWithContinuation(opcode, 0, nullptr, input_count, inputs,
+                                   cont);
+    return;
   }
 
   outputs[output_count++] = g.DefineSameAsFirst(node);
@@ -1968,11 +1991,37 @@ bool TryVisitWordShift(InstructionSelectorT<Adapter>* selector,
       (g.GetImmediateIntegerValue(right) & (bits - 1)) == 0) {
     return false;
   }
-  InstructionOperand output = g.DefineSameAsFirst(node);
-  InstructionOperand inputs[2];
-  inputs[0] = g.UseRegister(left);
-  inputs[1] = g.UseImmediate(right);
-  selector->EmitWithContinuation(opcode, 1, &output, 2, inputs, cont);
+  if (cont->IsSelect()) {
+    InstructionOperand inputs[4];
+    inputs[0] = g.UseRegister(left);
+    inputs[1] = g.UseImmediate(right);
+    if (cont->condition() == kUnorderedEqual) {
+      cont->Negate();
+      inputs[2] = g.UseRegisterAtEnd(cont->true_value());
+      inputs[3] = g.UseRegisterAtEnd(cont->false_value());
+    } else {
+      inputs[2] = g.UseRegisterAtEnd(cont->false_value());
+      inputs[3] = g.UseRegisterAtEnd(cont->true_value());
+    }
+
+    if (inputs[0].IsUnallocated() && inputs[3].IsUnallocated()) {
+      UnallocatedOperand* in0 = UnallocatedOperand::cast(&inputs[0]);
+      UnallocatedOperand* in3 = UnallocatedOperand::cast(&inputs[3]);
+      if (in0->virtual_register() == in3->virtual_register()) {
+        cont->Negate();
+        std::swap(inputs[2], inputs[3]);
+      }
+    }
+
+    selector->EmitWithContinuation(opcode, 0, nullptr, 4, inputs, cont);
+  } else {
+    DCHECK(cont->IsBranch());
+    InstructionOperand inputs[2];
+    inputs[0] = g.UseRegister(left);
+    inputs[1] = g.UseImmediate(right);
+    InstructionOperand output = g.DefineSameAsFirst(node);
+    selector->EmitWithContinuation(opcode, 1, &output, 2, inputs, cont);
+  }
   return true;
 }
 
@@ -3963,43 +4012,47 @@ void VisitCompareZero(InstructionSelectorT<TurboshaftAdapter>* selector,
   using namespace turboshaft;  // NOLINT(build/namespaces)
   X64OperandGeneratorT<TurboshaftAdapter> g(selector);
   const Operation& op = selector->turboshaft_graph()->Get(node);
-  if (cont->IsBranch() &&
+  bool can_cover_for_branch_continuation =
+      cont->IsBranch() && selector->IsOnlyUserOfNodeInSameBlock(user, node);
+  bool can_cover_for_select_continuation =
+      cont->IsSelect() && selector->IsOnlyUserOfNode(user, node);
+
+  if ((can_cover_for_branch_continuation ||
+       can_cover_for_select_continuation) &&
       (cont->condition() == kNotEqual || cont->condition() == kEqual)) {
     if (const WordBinopOp* binop = op.TryCast<WordBinopOp>()) {
-      if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) {
-        const bool is64 = binop->rep == WordRepresentation::Word64();
-        switch (binop->kind) {
-          case WordBinopOp::Kind::kAdd:
-            return VisitBinop(selector, node, is64 ? kX64Add : kX64Add32, cont);
-          case WordBinopOp::Kind::kSub:
-            return VisitBinop(selector, node, is64 ? kX64Sub : kX64Sub32, cont);
-          case WordBinopOp::Kind::kBitwiseAnd:
-            return VisitBinop(selector, node, is64 ? kX64And : kX64And32, cont);
-          case WordBinopOp::Kind::kBitwiseOr:
-            return VisitBinop(selector, node, is64 ? kX64Or : kX64Or32, cont);
-          default:
-            break;
-        }
+      const bool is64 = binop->rep == WordRepresentation::Word64();
+      switch (binop->kind) {
+        case WordBinopOp::Kind::kAdd:
+          return VisitBinop(selector, node, is64 ? kX64Add : kX64Add32, cont);
+        case WordBinopOp::Kind::kSub:
+          return VisitBinop(selector, node, is64 ? kX64Sub : kX64Sub32, cont);
+        case WordBinopOp::Kind::kBitwiseAnd:
+          return VisitBinop(selector, node, is64 ? kX64And : kX64And32, cont);
+        case WordBinopOp::Kind::kBitwiseOr:
+          return VisitBinop(selector, node, is64 ? kX64Or : kX64Or32, cont);
+        case WordBinopOp::Kind::kBitwiseXor:
+          return VisitBinop(selector, node, is64 ? kX64Xor : kX64Xor32, cont);
+        default:
+          break;
       }
     } else if (const ShiftOp* shift = op.TryCast<ShiftOp>()) {
-      if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) {
-        const bool is64 = shift->rep == WordRepresentation::Word64();
-        switch (shift->kind) {
-          case ShiftOp::Kind::kShiftLeft:
-            if (TryVisitWordShift(selector, node, is64 ? 64 : 32,
-                                  is64 ? kX64Shl : kX64Shl32, cont)) {
-              return;
-            }
-            break;
-          case ShiftOp::Kind::kShiftRightLogical:
-            if (TryVisitWordShift(selector, node, is64 ? 64 : 32,
-                                  is64 ? kX64Shr : kX64Shr32, cont)) {
-              return;
-            }
-            break;
-          default:
-            break;
-        }
+      const bool is64 = shift->rep == WordRepresentation::Word64();
+      switch (shift->kind) {
+        case ShiftOp::Kind::kShiftLeft:
+          if (TryVisitWordShift(selector, node, is64 ? 64 : 32,
+                                is64 ? kX64Shl : kX64Shl32, cont)) {
+            return;
+          }
+          break;
+        case ShiftOp::Kind::kShiftRightLogical:
+          if (TryVisitWordShift(selector, node, is64 ? 64 : 32,
+                                is64 ? kX64Shr : kX64Shr32, cont)) {
+            return;
+          }
+          break;
+        default:
+          break;
       }
     }
   }
@@ -4035,7 +4088,13 @@ void VisitCompareZero(InstructionSelectorT<TurbofanAdapter>* selector,
                       Node* user, Node* node, InstructionCode opcode,
                       FlagsContinuationT<TurbofanAdapter>* cont) {
   X64OperandGeneratorT<TurbofanAdapter> g(selector);
-  if (cont->IsBranch() &&
+  bool can_cover_for_branch_continuation =
+      cont->IsBranch() && selector->IsOnlyUserOfNodeInSameBlock(user, node);
+  bool can_cover_for_select_continuation =
+      cont->IsSelect() && selector->IsOnlyUserOfNode(user, node);
+
+  if ((can_cover_for_branch_continuation ||
+       can_cover_for_select_continuation) &&
       (cont->condition() == kNotEqual || cont->condition() == kEqual)) {
     switch (node->opcode()) {
 #define FLAGS_SET_BINOP_LIST(V)        \
@@ -4043,16 +4102,15 @@ void VisitCompareZero(InstructionSelectorT<TurbofanAdapter>* selector,
   V(kInt32Sub, VisitBinop, kX64Sub32)  \
   V(kWord32And, VisitBinop, kX64And32) \
   V(kWord32Or, VisitBinop, kX64Or32)   \
+  V(kWord32Xor, VisitBinop, kX64Xor32) \
   V(kInt64Add, VisitBinop, kX64Add)    \
   V(kInt64Sub, VisitBinop, kX64Sub)    \
   V(kWord64And, VisitBinop, kX64And)   \
-  V(kWord64Or, VisitBinop, kX64Or)
-#define FLAGS_SET_BINOP(opcode, Visit, archOpcode)           \
-  case IrOpcode::opcode:                                     \
-    if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) { \
-      return Visit(selector, node, archOpcode, cont);        \
-    }                                                        \
-    break;
+  V(kWord64Or, VisitBinop, kX64Or)     \
+  V(kWord64Xor, VisitBinop, kX64Xor)
+#define FLAGS_SET_BINOP(opcode, Visit, archOpcode) \
+  case IrOpcode::opcode:                           \
+    return Visit(selector, node, archOpcode, cont);
       FLAGS_SET_BINOP_LIST(FLAGS_SET_BINOP)
 #undef FLAGS_SET_BINOP_LIST
 #undef FLAGS_SET_BINOP
@@ -4063,11 +4121,9 @@ void VisitCompareZero(InstructionSelectorT<TurbofanAdapter>* selector,
   V(kWord32Shr, 32, kX64Shr32)  \
   V(kWord64Shl, 64, kX64Shl)    \
   V(kWord64Shr, 64, kX64Shr)
-#define FLAGS_SET_SHIFT(opcode, bits, archOpcode)                            \
-  case IrOpcode::opcode:                                                     \
-    if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) {                 \
-      if (TryVisitWordShift(selector, node, bits, archOpcode, cont)) return; \
-    }                                                                        \
+#define FLAGS_SET_SHIFT(opcode, bits, archOpcode)                          \
+  case IrOpcode::opcode:                                                   \
+    if (TryVisitWordShift(selector, node, bits, archOpcode, cont)) return; \
     break;
       FLAGS_SET_SHIFT_LIST(FLAGS_SET_SHIFT)
 #undef TRY_VISIT_WORD32_SHIFT
