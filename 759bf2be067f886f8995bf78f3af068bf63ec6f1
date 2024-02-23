@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe5ffa5_dc2fa9f0",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:35:53Z",
+      "side": 1,
+      "message": "This default is a little too clever for my taste. Given there are only 4 cases, I\u0027d prefer them all spelled out.",
+      "revId": "759bf2be067f886f8995bf78f3af068bf63ec6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85839183_4203a86f",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:35:53Z",
+      "side": 1,
+      "message": "Similar here.",
+      "revId": "759bf2be067f886f8995bf78f3af068bf63ec6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c38ca4_2c511003",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:35:53Z",
+      "side": 1,
+      "message": "Could you explain where the spec gets its [[hourCycle12]] and [[hourCycle24]] values from?",
+      "revId": "759bf2be067f886f8995bf78f3af068bf63ec6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42da4737_2a2e3c64",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:35:53Z",
+      "side": 1,
+      "message": "```suggestion\n      hc \u003d ToHourCycle12(default_hour_cycle);\n```\n\nI don\u0027t see a reason to make an alias ahead of time if there\u0027s a single use.",
+      "revId": "759bf2be067f886f8995bf78f3af068bf63ec6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1d8fef_963d9c59",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:35:53Z",
+      "side": 1,
+      "message": "```suggestion\n      hc \u003d ToHourCycle24(default_hour_cycle);\n```",
+      "revId": "759bf2be067f886f8995bf78f3af068bf63ec6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d58420_01fed84c",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2335,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-23T00:35:53Z",
+      "side": 1,
+      "message": "This can now be collapsed into `else if (hc \u003d\u003d HourCycle::kUndefined) {`",
+      "revId": "759bf2be067f886f8995bf78f3af068bf63ec6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
