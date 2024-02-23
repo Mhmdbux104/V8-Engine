@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d36991d_d74b8286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-23T10:14:20Z",
+      "side": 1,
+      "message": "PTAL @mliedtke@chromium.org! :)",
+      "revId": "5dd0ac2c2e29713e187bc52012999072f2b23a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74b95e7_8b78df11",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-23T10:14:20Z",
+      "side": 1,
+      "message": "@V8 porters: If this line causes compile-time error on your architecture, please handle your architecture in the `#if`/`#elif`. Concretely, if the Turbofan/Turboshaft instruction selector / code generator supports Float64Round on your architecture, you should return `true` and otherwise return `false` (if you\u0027re not sure, returning `false` is a safe default).\n\nFYI, even if Maglev is not supported on your architecture, the Maglev-to-Turboshaft graph builder should work (for instance, it now works on IA32, which the Maglev backend doesn\u0027t support). I encourage you to remove the SKIPs for turboshaft/turboshaft-maglev-frontend that you added in mjsunit.js.\nIf something doesn\u0027t work when you remove these SKIPs, please let me know.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 47
+      },
+      "revId": "5dd0ac2c2e29713e187bc52012999072f2b23a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
