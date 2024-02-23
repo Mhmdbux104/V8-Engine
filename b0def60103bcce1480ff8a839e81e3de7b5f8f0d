@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c0cad9_6d729ca9",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-23T21:44:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c13e60f_03c7493e",
+      "range": {
+        "startLine": 957,
+        "startChar": 33,
+        "endLine": 957,
+        "endChar": 49
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5986ecc5_0fff49aa",
@@ -133,6 +157,30 @@
       "writtenOn": "2024-02-14T10:13:25Z",
       "side": 1,
       "message": "Since this is only required for Experimental, I think it is time to split Irregexp and Experimental indices.\nI don\u0027t like adding fields to all regular expressions that are only used for experimental (which is not enabled by default).\nSee comment starting on line 224.",
+      "range": {
+        "startLine": 205,
+        "startChar": 23,
+        "endLine": 205,
+        "endChar": 52
+      },
+      "revId": "b0def60103bcce1480ff8a839e81e3de7b5f8f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c04248_f2e25ae0",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-23T21:44:19Z",
+      "side": 1,
+      "message": "Marking this as done as https://chromium-review.googlesource.com/c/v8/v8/+/5258237/comment/f1bd2fa0_01be64a5/",
+      "parentUuid": "5986ecc5_0fff49aa",
       "range": {
         "startLine": 205,
         "startChar": 23,
