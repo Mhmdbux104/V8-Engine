@@ -22,6 +22,30 @@
       },
       "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea932cf_9ac35c14",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-02-23T12:22:04Z",
+      "side": 0,
+      "message": "\u003e I think we should keep the Entry as a property of the table, then treat the \"fat\" space simply as using Entry tuples\n\nIIUC, in this modal we don\u0027t change the shape of the table (i-e) it will assume the size of each Entry is 8 bytes. We would instead have changes in the allocation, read and write operations of freelist to assume 16 bytes when the space is \"fat\" (a boolean to indicate this space). Does this mean read/write operations of pointer and size, to/from \"fat\" space will be two separate atomic operations instead of one since each Entry is still 8 bytes. Sorry if I am still misunderstanding the idea.",
+      "parentUuid": "503b3b39_6ee57c15",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
