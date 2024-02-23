@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e5111f_0978588f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-23T14:37:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99fe8eae_a960c409",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 47
+      },
+      "revId": "a0c49ce2d274528cc5df1778a923f061a5c0f8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97db8243_229954ac",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87c90e5_29bbbc86",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-23T14:37:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97db8243_229954ac",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 315,
+        "endChar": 14
+      },
+      "revId": "a0c49ce2d274528cc5df1778a923f061a5c0f8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c13852ef_a47960ac",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-02-23T10:31:02Z",
       "side": 1,
       "message": "Due to the default label it\u0027s easy to forget to add new types here.\nWe could add:\n```suggestion\n        DCHECK(is_abstract_non_shared());\n        return false;\n```\nThen we should very quickly notice it if it happens.\nUnfortunately, we can only add it to one of the two functions without causing a potential stack overflow in the `DCHECK` (or with optdebug there\u0027d even be the risk of an infinite loop).",
+      "range": {
+        "startLine": 381,
+        "startChar": 8,
+        "endLine": 381,
+        "endChar": 21
+      },
+      "revId": "a0c49ce2d274528cc5df1778a923f061a5c0f8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ec6a56_0f6eda82",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-23T14:37:08Z",
+      "side": 1,
+      "message": "This might also be an index at this point. Adding the check anyway.",
+      "parentUuid": "c13852ef_a47960ac",
       "range": {
         "startLine": 381,
         "startChar": 8,
