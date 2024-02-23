@@ -976,6 +976,7 @@ class BytecodeArrayRef : public HeapObjectRef {
   int register_count() const;
   int parameter_count() const;
   interpreter::Register incoming_new_target_or_generator_register() const;
+  interpreter::Register current_disposable_stack() const;
 
   Handle<ByteArray> SourcePositionTable(JSHeapBroker* broker) const;
 
