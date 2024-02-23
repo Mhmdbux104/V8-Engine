@@ -457,19 +457,21 @@ void BaselineAssembler::TryLoadOptimizedOsrCode(Register scratch_and_result,
 }
 
 void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
-    int32_t weight, Label* skip_interrupt_label) {
+    ReduceInterruptBudgetType type, int32_t weight,
+    Label* skip_interrupt_label) {
   ASM_CODE_COMMENT(masm_);
   ScratchRegisterScope scratch_scope(this);
   Register feedback_cell = scratch_scope.AcquireScratch();
   LoadFeedbackCell(feedback_cell);
 
+  auto offset = type == ReduceInterruptBudgetType::kLoop
+                    ? FeedbackCell::kLoopInterruptBudgetOffset
+                    : FeedbackCell::kEntryInterruptBudgetOffset;
   Register interrupt_budget = scratch_scope.AcquireScratch().W();
-  __ Ldr(interrupt_budget,
-         FieldMemOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset));
+  __ Ldr(interrupt_budget, FieldMemOperand(feedback_cell, offset));
   // Remember to set flags as part of the add!
   __ Adds(interrupt_budget, interrupt_budget, weight);
-  __ Str(interrupt_budget,
-         FieldMemOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset));
+  __ Str(interrupt_budget, FieldMemOperand(feedback_cell, offset));
   if (skip_interrupt_label) {
     // Use compare flags set by Adds
     DCHECK_LT(weight, 0);
@@ -478,19 +480,21 @@ void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
 }
 
 void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
-    Register weight, Label* skip_interrupt_label) {
+    ReduceInterruptBudgetType type, Register weight,
+    Label* skip_interrupt_label) {
   ASM_CODE_COMMENT(masm_);
   ScratchRegisterScope scratch_scope(this);
   Register feedback_cell = scratch_scope.AcquireScratch();
   LoadFeedbackCell(feedback_cell);
 
+  auto offset = type == ReduceInterruptBudgetType::kLoop
+                    ? FeedbackCell::kLoopInterruptBudgetOffset
+                    : FeedbackCell::kEntryInterruptBudgetOffset;
   Register interrupt_budget = scratch_scope.AcquireScratch().W();
-  __ Ldr(interrupt_budget,
-         FieldMemOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset));
+  __ Ldr(interrupt_budget, FieldMemOperand(feedback_cell, offset));
   // Remember to set flags as part of the add!
   __ Adds(interrupt_budget, interrupt_budget, weight.W());
-  __ Str(interrupt_budget,
-         FieldMemOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset));
+  __ Str(interrupt_budget, FieldMemOperand(feedback_cell, offset));
   if (skip_interrupt_label) __ B(ge, skip_interrupt_label);
 }
 
@@ -611,7 +615,8 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
     ASM_CODE_COMMENT_STRING(masm, "Update Interrupt Budget");
 
     Label skip_interrupt_label;
-    __ AddToInterruptBudgetAndJumpIfNotExceeded(weight, &skip_interrupt_label);
+    __ AddToInterruptBudgetAndJumpIfNotExceeded(
+        ReduceInterruptBudgetType::kReturn, weight, &skip_interrupt_label);
     __ masm()->SmiTag(params_size);
     __ masm()->Push(params_size, kInterpreterAccumulatorRegister);
 

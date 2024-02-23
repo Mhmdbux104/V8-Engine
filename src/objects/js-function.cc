@@ -239,8 +239,12 @@ void JSFunction::MarkForOptimization(Isolate* isolate, CodeKind target_kind,
 
 void JSFunction::SetInterruptBudget(
     Isolate* isolate, base::Optional<CodeKind> override_active_tier) {
-  raw_feedback_cell()->set_interrupt_budget(
-      TieringManager::InterruptBudgetFor(isolate, *this, override_active_tier));
+  raw_feedback_cell()->set_entry_interrupt_budget(
+      TieringManager::EntryInterruptBudgetFor(isolate, *this,
+                                              override_active_tier));
+  raw_feedback_cell()->set_loop_interrupt_budget(
+      TieringManager::LoopInterruptBudgetFor(isolate, *this,
+                                             override_active_tier));
 }
 
 // static

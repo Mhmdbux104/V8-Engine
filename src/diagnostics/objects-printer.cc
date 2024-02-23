@@ -1293,7 +1293,8 @@ void FeedbackCell::FeedbackCellPrint(std::ostream& os) {
     os << "\n - Invalid FeedbackCell map";
   }
   os << "\n - value: " << Brief(value());
-  os << "\n - interrupt_budget: " << interrupt_budget();
+  os << "\n - entry_interrupt_budget: " << entry_interrupt_budget();
+  os << "\n - loop_interrupt_budget: " << loop_interrupt_budget();
   os << "\n";
 }
 
