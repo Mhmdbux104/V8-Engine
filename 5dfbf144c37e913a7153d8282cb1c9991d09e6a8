@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b601c4b_b5392e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-23T12:34:53Z",
+      "side": 1,
+      "message": "`builtin-call-descriptors.h`: LGTM",
+      "revId": "5dfbf144c37e913a7153d8282cb1c9991d09e6a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
