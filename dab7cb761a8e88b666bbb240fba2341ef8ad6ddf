@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cd2165_388cfa06",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf68a98_10dc8f77",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 63
+      },
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8faabd3a_49e31ab0",
@@ -130,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3f56734_16fa9899",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "So, my current understanding is that we need the reads and writes to be atomic because the marking threads can access them, as mentioned in [this comment](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/slots.h;l\u003d337;drc\u003df4a00cc248dd2dc8ec8759fb51620d47b5114090#:~:text\u003d//%20When%20the%20external,GC%20marking%20threads.). They do it with relaxed loads, so at a first glance doing everything with relaxed memory ordering should be fine, but judging by [this comment](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-inl.h;l\u003d60?q\u003dExternalPointerHandle#:~:text\u003d//%20Use%20a%20Release_Store,entry%20and%20crash.), it might be better to use a release store after creating the handle, just to be on the safe side. Not sure if the atomicity is needed in the non-compressed pointers case.\n\nWDYT?",
+      "parentUuid": "39194920_5fd64e9e",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f3e97fb_a1d655a9",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 8
@@ -141,6 +183,24 @@
       "writtenOn": "2024-02-23T00:28:36Z",
       "side": 1,
       "message": "This is no longer GC safe if accessed through `this`, since we can\u0027t move `this`.",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037ae8e3_c0eac116",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3e97fb_a1d655a9",
       "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -182,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c988ef11_cb77df94",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "Also moved the waiter queue lock bit up here.",
+      "parentUuid": "625bb669_81bc63ae",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9724924_72365180",
         "filename": "src/objects/js-atomics-synchronization.h",
         "patchSetId": 8
@@ -193,6 +271,24 @@
       "writtenOn": "2024-02-23T00:28:36Z",
       "side": 1,
       "message": "Nit: Add newline above comment.",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f541cea_39449fd3",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9724924_72365180",
       "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -210,6 +306,30 @@
       "writtenOn": "2024-02-23T00:28:36Z",
       "side": 1,
       "message": "\"extension\"?",
+      "range": {
+        "startLine": 62,
+        "startChar": 61,
+        "endLine": 62,
+        "endChar": 70
+      },
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d03f04_2fead00e",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "Copy-paste error.",
+      "parentUuid": "da441a5a_f3dd761a",
       "range": {
         "startLine": 62,
         "startChar": 61,
@@ -260,6 +380,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6322c3_3f7a9f15",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac5ca6c6_a98c42b9",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7384cc57_b0fea311",
@@ -273,6 +417,24 @@
       "writtenOn": "2024-02-23T00:28:36Z",
       "side": 1,
       "message": "Please reword comment, something\u0027s garbled.",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b52ba7_1c5b94c7",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7384cc57_b0fea311",
       "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -359,6 +521,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb53fb2_60e0d8e2",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62e077ad_b5122808",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9653c7c0_08424415",
@@ -372,6 +552,30 @@
       "writtenOn": "2024-02-23T00:28:36Z",
       "side": 1,
       "message": "Typo: whether",
+      "range": {
+        "startLine": 228,
+        "startChar": 27,
+        "endLine": 228,
+        "endChar": 33
+      },
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2dc9ca_8d8a4e5b",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9653c7c0_08424415",
       "range": {
         "startLine": 228,
         "startChar": 27,

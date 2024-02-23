@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78a3f11_bb136e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T21:49:48Z",
+      "side": 1,
+      "message": "Addressed the comments. Posted some doubts about the correct memory ordering for the ExternalPointerHandle loads/writes.",
+      "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
