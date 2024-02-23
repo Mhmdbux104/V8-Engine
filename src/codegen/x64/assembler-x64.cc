@@ -1810,10 +1810,34 @@ void Assembler::emit_mov(Register dst, Immediate value, int size) {
 
 void Assembler::emit_mov(Operand dst, Immediate value, int size) {
   EnsureSpace ensure_space(this);
+  // mri_imm_movl example: movl [r8+0x3],0x6a5
+  const bool is_mri_imm_movl = MovInfo::IsMovImmToMem32(dst, value, size);
+  if (is_mri_imm_movl & last_mri_imm_movl_.IsValid() &&
+      pc_ == last_mri_imm_movl_.end_pc &&
+      MovInfo::IsContinousOperand(dst, last_mri_imm_movl_.dst)) {
+    // current movl can be fold with last_mri_imm_movl
+    pc_ = last_mri_imm_movl_.start_pc;
+
+    int64_t packed = make_uint64(value.value(), last_mri_imm_movl_.imm);
+    movq_imm64(kScratchRegister, packed);
+    emit_mov(last_mri_imm_movl_.dst, kScratchRegister, kInt64Size);
+    // printf("hit\n");
+    return;
+  }
+  last_mri_imm_movl_.SetInvalid();
+  uint8_t* start_pc = pc_;
+
   emit_rex(dst, size);
   emit(0xC7);
   emit_operand(0x0, dst);
   emit(value);
+
+  if (is_mri_imm_movl && !last_mri_imm_movl_.IsValid()) {
+    last_mri_imm_movl_.start_pc = start_pc;
+    last_mri_imm_movl_.end_pc = pc_;
+    last_mri_imm_movl_.dst = dst;
+    last_mri_imm_movl_.imm = value.value_;
+  }
 }
 
 void Assembler::emit_mov(Register dst, Immediate64 value, int size) {

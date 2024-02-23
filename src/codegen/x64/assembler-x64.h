@@ -218,6 +218,8 @@ class V8_EXPORT_PRIVATE Operand {
   static_assert(offsetof(MemoryOperand, len) % kSystemPointerSize == 0,
                 "Length must be aligned for fast access.");
 
+  V8_INLINE constexpr Operand() = default;
+
   // [base + disp/r]
   V8_INLINE constexpr Operand(Register base, int32_t disp) {
     if (base == rsp || base == r12) {
@@ -3012,6 +3014,56 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   std::deque<int> internal_reference_positions_;
 
   ConstPool constpool_;
+
+  struct MovInfo {
+    uint8_t* start_pc = nullptr;
+    uint8_t* end_pc = nullptr;
+    Operand dst;
+    int32_t imm = 0;
+
+    MovInfo() = default;
+    MovInfo(uint8_t* start, uint8_t* end, Operand dst, int32_t imm)
+        : start_pc(start), end_pc(end), dst(dst), imm(imm) {}
+
+    // Check if the mov store a 32-bits immediate to 32-bits memory and the
+    // addressing mode is MRI ([%reg + imm8]).
+    // For example: movl [r8+0x3],0x6a5
+    static bool IsMovImmToMem32(Operand dst, Immediate value, int size) {
+      if (size != kInt32Size || dst.is_label_operand() ||
+          value.rmode() != RelocInfo::NO_INFO) {
+        return false;
+      }
+      const uint8_t modrm = dst.memory().buf[0];
+      const int mod = (modrm >> 6) & 3;
+      if (mod != 1) return false;
+      const int rm = modrm & 7;
+      // no sib
+      return rm != 4;
+    }
+
+    static bool IsContinousOperand(const Operand& back, const Operand& front) {
+      // same Register, no SIB, Disp differs by kInt32Size
+      if (back.memory().buf[0] == front.memory().buf[0] &&
+          back.memory().rex == front.memory().rex) {
+        Address p = reinterpret_cast<Address>(&back.memory().buf[1]);
+        int disp_back = ReadUnalignedValue<int>(p);
+        p = reinterpret_cast<Address>(&front.memory().buf[1]);
+        int disp_front = ReadUnalignedValue<int>(p);
+
+        if (int diff;
+            !base::bits::SignedSubOverflow32(disp_back, disp_front, &diff) &&
+            diff == kInt32Size) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    bool IsValid() const { return end_pc != nullptr; }
+    void SetInvalid() { end_pc = nullptr; }
+  };
+
+  MovInfo last_mri_imm_movl_;
 
   friend class ConstPool;
 
