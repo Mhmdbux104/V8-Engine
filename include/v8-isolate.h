@@ -134,6 +134,10 @@ class V8_EXPORT ResourceConstraints {
   size_t max_young_generation_size_in_bytes() const {
     return max_young_generation_size_;
   }
+  size_t max_young_generation_size_in_bytes2() const {
+    return max_young_generation_size_;
+  }
+
   void set_max_young_generation_size_in_bytes(size_t limit) {
     max_young_generation_size_ = limit;
   }
