@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "966fd73a_6ec75db9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T01:39:47Z",
+      "side": 1,
+      "message": "Got fooled by the UI 😞",
+      "parentUuid": "c09d3eeb_1d0b5075",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "98e57bb4_46edd05c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -94,6 +112,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39194920_5fd64e9e",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T01:39:47Z",
+      "side": 1,
+      "message": "No, sorry. I adapted the code from the js-array-buffer code and kept the comment accidentally. Looking at it closely I\u0027m not 100% sure if we even need this to be atomic (since in our case write/reads are protected by the queue lock bit); Maybe we need it for the marking to be thread safe? I\u0027ll take a deeper look.",
+      "parentUuid": "8faabd3a_49e31ab0",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f3e97fb_a1d655a9",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 8
@@ -122,6 +158,24 @@
       "writtenOn": "2024-02-23T00:28:36Z",
       "side": 1,
       "message": "We need a big paragraph explanation of the new algorithm somewhere.\n\nDo I understand correctly the following:\n\n- The `kHasWaiterBit` isn\u0027t a lock bit, meaning that if this bit is 1, that doesn\u0027t imply that some thread has exclusive write access to lock state\n- This bit is a metadata bit that\u0027s only written with the queue lock bit held\n- This bit is set iff the external pointer is non-null\n- This bit can be read without holding any lock bit\n- The point of this bit is for fast and threadsafe checking if there is a waiter, as trying to deref the waiter queue requires taking a lock",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625bb669_81bc63ae",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T01:39:47Z",
+      "side": 1,
+      "message": "This is correct. I\u0027ll add a the comments.",
+      "parentUuid": "7ecf5578_d0af63f9",
       "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -248,6 +302,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a957afc_7efc53ce",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T01:39:47Z",
+      "side": 1,
+      "message": "Because of that. When there are multiple waiters, there is an \"unlocked but contended state\" between the time one thread releases the lock and notifies the next waiter and the time the next thread acquires the lock. Our fast path has always handled only the Unlocked and uncontended case, so I renamed it to make that clear.",
+      "parentUuid": "5cc8ba02_698c3a69",
+      "range": {
+        "startLine": 160,
+        "startChar": 26,
+        "endLine": 160,
+        "endChar": 46
+      },
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc41912d_f60742d2",
         "filename": "src/objects/js-atomics-synchronization.h",
         "patchSetId": 8
@@ -259,6 +337,24 @@
       "writtenOn": "2024-02-23T00:28:36Z",
       "side": 1,
       "message": "At least `LockSlowPath` must remain `static` because `Handle\u003cJSAtomicsMutex\u003e mutex` as an argument is moving GC safe, while `this` is not GC safe. If a GC happens while waiting, the `this` pointer when the wait wakes up can be pointing to garbage.",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e077ad_b5122808",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-23T01:39:47Z",
+      "side": 1,
+      "message": "Thanks! the why of the static wasn\u0027t clear to me.",
+      "parentUuid": "dc41912d_f60742d2",
       "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
