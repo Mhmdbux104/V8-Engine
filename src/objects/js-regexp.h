@@ -42,6 +42,7 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
     ATOM,          // A simple string match.
     IRREGEXP,      // Compiled with Irregexp (code or bytecode).
     EXPERIMENTAL,  // Compiled to use the experimental linear time engine.
+    LAST_TYPE = EXPERIMENTAL,
   };
   DEFINE_TORQUE_GENERATED_JS_REG_EXP_FLAGS()
 

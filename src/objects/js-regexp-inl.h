@@ -31,7 +31,11 @@ JSRegExp::Type JSRegExp::type_tag() const {
   Tagged<Object> data = this->data();
   if (IsUndefined(data)) return JSRegExp::NOT_COMPILED;
   Tagged<Smi> smi = Smi::cast(FixedArray::cast(data)->get(kTagIndex));
-  return static_cast<JSRegExp::Type>(smi.value());
+  uint32_t value = smi.value();
+  // The raw value is loaded from the heap, so must be assumed to be
+  // attacker-controlled in the context of the sandbox.
+  SBXCHECK_LE(value, LAST_TYPE);
+  return static_cast<JSRegExp::Type>(value);
 }
 
 int JSRegExp::capture_count() const {
