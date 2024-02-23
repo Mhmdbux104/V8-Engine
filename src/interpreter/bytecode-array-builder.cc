@@ -4,6 +4,8 @@
 
 #include "src/interpreter/bytecode-array-builder.h"
 
+#include <cstdio>
+
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/interpreter/bytecode-array-writer.h"
@@ -699,12 +701,17 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadAccumulatorWithRegister(
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreAccumulatorInRegister(
     Register reg) {
+  printf("Inside StoreAcc\n");
   if (register_optimizer_) {
     // Defer source info so that if we elide the bytecode transfer, we attach
     // the source info to a subsequent bytecode if it exists.
+    printf("Inside StoreAcc -- with optimizer 1\n");
     SetDeferredSourceInfo(CurrentSourcePosition(Bytecode::kStar));
+    printf("Inside StoreAcc -- with optimizer 2\n");
     register_optimizer_->DoStar(reg);
+    printf("Inside StoreAcc -- with optimizer 3\n");
   } else {
+    printf("Inside StoreAcc -- without optimizer\n");
     OutputStarRaw(reg);
   }
   return *this;
