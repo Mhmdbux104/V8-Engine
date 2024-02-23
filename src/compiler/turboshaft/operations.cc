@@ -1642,6 +1642,18 @@ void ArrayGetOp::PrintOptions(std::ostream& os) const {
      << array_type->element_type() << "]";
 }
 
+#ifdef V8_ENABLE_WASM_SIMD256_REVEC
+std::ostream& operator<<(std::ostream& os, Simd256BinopOp::Kind kind) {
+  switch (kind) {
+#define PRINT_KIND(kind)              \
+  case Simd256BinopOp::Kind::k##kind: \
+    return os << #kind;
+    FOREACH_SIMD_256_BINARY_OPCODE(PRINT_KIND)
+  }
+#undef PRINT_KIND
+}
+#endif  //  V8_ENABLE_WASM_SIMD256_REVEC
+
 #endif  // V8_ENABLE_WEBASSEBMLY
 
 std::string Operation::ToString() const {

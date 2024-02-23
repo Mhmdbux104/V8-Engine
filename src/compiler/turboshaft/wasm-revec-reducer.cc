@@ -370,6 +370,11 @@ PackNode* SLPTree::BuildTreeRec(const NodeGroup& node_group,
       }
 #undef UNARY_CASE
     }
+    case Opcode::kSimd128Binop: {
+      PackNode* pnode =
+          NewPackNodeAndRecurs(node_group, 0, value_in_count, recursion_depth);
+      return pnode;
+    }
 
     default:
       TRACE("Default branch #%d:%s\n", node0.id(),
