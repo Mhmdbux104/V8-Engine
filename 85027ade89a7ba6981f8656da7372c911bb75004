@@ -16,6 +16,24 @@
       "message": "Note, gcc is not so happy: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20gcc%20-%20builder/7096/overview",
       "revId": "85027ade89a7ba6981f8656da7372c911bb75004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b17932_83718839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-23T09:50:32Z",
+      "side": 1,
+      "message": "Oops, will upload a follow-up fix.",
+      "parentUuid": "1445084d_087120ee",
+      "revId": "85027ade89a7ba6981f8656da7372c911bb75004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
