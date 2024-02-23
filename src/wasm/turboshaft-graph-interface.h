@@ -95,9 +95,7 @@ class V8_EXPORT_PRIVATE WasmGraphBuilderBase {
       V<WordPtr> func_index, V<WasmTrustedInstanceData> trusted_instance_data);
   OpIndex AnnotateResultIfReference(OpIndex result, wasm::ValueType type);
   RegisterRepresentation RepresentationFor(ValueType type);
-#if V8_ENABLE_SANDBOX
-  V<HeapObject> DecodeTrustedPointer(V<Word32> handle, IndirectPointerTag tag);
-#endif
+
   V<WasmTrustedInstanceData> LoadTrustedDataFromInstanceObject(
       V<HeapObject> instance_object);
 

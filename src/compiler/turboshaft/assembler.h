@@ -2044,23 +2044,61 @@ class TurboshaftAssemblerOpInterface
                 rep.SizeInBytesLog2());
   }
 
-  OpIndex LoadProtectedPointerField(OpIndex base, int32_t offset) {
+  V<Object> LoadProtectedPointerField(V<HeapObject> base,
+                                      ConstOrV<Word32> offset) {
 #if V8_ENABLE_SANDBOX
     static_assert(COMPRESS_POINTERS_BOOL);
-    OpIndex tagged = Load(base, LoadOp::Kind::TaggedBase(),
-                          MemoryRepresentation::Uint32(), offset);
-    OpIndex trusted_cage_base =
+    V<Word32> tagged =
+        offset.is_constant()
+            ? Load(base, LoadOp::Kind::TaggedBase(),
+                   MemoryRepresentation::Uint32(), offset.constant_value())
+            : Load(base, offset.value(), LoadOp::Kind::TaggedBase(),
+                   MemoryRepresentation::Uint32());
+    V<WordPtr> trusted_cage_base =
         Load(LoadRootRegister(), LoadOp::Kind::RawAligned().Immutable(),
              MemoryRepresentation::UintPtr(),
              IsolateData::trusted_cage_base_offset());
-    // The bit cast is needed to change the type of the node to Tagged. This is
-    // necessary so that if this value gets spilled on the stack, then the GC
-    // will process it.
+    // The bit cast is needed to change the type of the node to
+    // Tagged. This is necessary so that if this value gets spilled
+    // on the stack, then the GC will process it.
     return BitcastWordPtrToTagged(
         WordPtrBitwiseOr(ChangeUint32ToUintPtr(tagged), trusted_cage_base));
 #else
     return Load(base, LoadOp::Kind::TaggedBase(),
                 MemoryRepresentation::TaggedPointer(), offset);
+#endif  // V8_ENABLE_SANDBOX
+  }
+
+  V<TrustedObject> LoadTrustedPointerField(
+      V<HeapObject> base, ConstOrV<Word32> offset, IndirectPointerTag tag,
+      LoadOp::Kind kind = LoadOp::Kind::TaggedBase()) {
+#if V8_ENABLE_SANDBOX
+    static_assert(COMPRESS_POINTERS_BOOL);
+    V<Word32> handle =
+        offset.is_constant()
+            ? Load(base, kind, MemoryRepresentation::Uint32(),
+                   offset.constant_value())
+            : Load(base, offset.value(), kind, MemoryRepresentation::Uint32());
+    V<Word32> index =
+        __ Word32ShiftRightLogical(handle, kTrustedPointerHandleShift);
+    V<Word64> table_offset = __ ChangeUint32ToUint64(
+        __ Word32ShiftLeft(index, kTrustedPointerTableEntrySizeLog2));
+    V<WordPtr> table =
+        __ Load(__ LoadRootRegister(), LoadOp::Kind::RawAligned().Immutable(),
+                MemoryRepresentation::UintPtr(),
+                IsolateData::trusted_pointer_table_offset() +
+                    Internals::kTrustedPointerTableBasePointerOffset);
+    V<WordPtr> decoded_ptr =
+        __ Load(table, table_offset, LoadOp::Kind::RawAligned(),
+                MemoryRepresentation::UintPtr());
+    // TODO(saelo): Mask out the tag once we encode it in the table.
+    USE(tag);
+
+    // Always set the tagged bit, used as a marking bit in that table.
+    decoded_ptr = __ Word64BitwiseOr(decoded_ptr, kHeapObjectTag);
+    return V<TrustedObject>::Cast(__ BitcastWordPtrToTagged(decoded_ptr));
+#else
+    return Load(base, kind, MemoryRepresentation::TaggedPointer(), offset);
 #endif  // V8_ENABLE_SANDBOX
   }
 
