@@ -34,6 +34,24 @@
       "parentUuid": "91f78962_f0a04b87",
       "revId": "c3ac338bb9d81c411aa5829b4a1faf1f28765b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ab5bc3_5a401839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-23T08:55:49Z",
+      "side": 1,
+      "message": "Do we know what the issue was that broke gdb? From comments on the revert CL it sounds kind of complicated...\nHow about we wrap the `gdb.unwinder.register_unwinder(None, V8Unwinder(), replace\u003dTrue)` call inside some other function (\"enable_experimental_unwinding()\" or so) so that you still have to explicitly enable it first? Then we can just have a comment that it may break gdb, so use at your own risk... :)",
+      "parentUuid": "a1da43af_a2e3dfaf",
+      "revId": "c3ac338bb9d81c411aa5829b4a1faf1f28765b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
