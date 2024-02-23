@@ -80,6 +80,30 @@
       },
       "revId": "a8b455dbc0cee78cdeba04dd6d363cb1d3004f61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b60ebc_ef305c5b",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2024-02-23T06:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2abd3981_5f91401b",
+      "range": {
+        "startLine": 240,
+        "startChar": 5,
+        "endLine": 240,
+        "endChar": 24
+      },
+      "revId": "a8b455dbc0cee78cdeba04dd6d363cb1d3004f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
