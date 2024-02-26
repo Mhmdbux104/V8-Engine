@@ -1,0 +1,21 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --turbofan --nosparkplug --loop-count-for-turbofan-osr=10 --invocation-count-for-feedback-allocation=10 --allow-natives-syntax --nomaglev --minimum-invocations-before-optimization=0
+
+function f() {
+  let s = 0;
+  for (let i = 0; i < 10; i++) {
+    s += i;
+  }
+  return s;
+}
+
+%EnsureFeedbackVectorForFunction(f);
+// OSR interrupt marks function for tierup.
+f();
+f();
+f();
+%FinalizeOptimization();
+assertOptimized(f);
