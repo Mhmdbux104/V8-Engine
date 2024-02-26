@@ -16,6 +16,23 @@
       "message": "Due to the votes are removed, PTAL :)",
       "revId": "3baf99894fa7f5c3733b5215accf0366db89a25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c930590_df1372c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 62
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-26T17:17:52Z",
+      "side": 1,
+      "message": "I think this is LGTM! Thanks you very much!",
+      "revId": "3baf99894fa7f5c3733b5215accf0366db89a25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
