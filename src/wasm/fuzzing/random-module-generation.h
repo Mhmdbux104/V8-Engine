@@ -17,11 +17,16 @@ class Zone;
 
 namespace v8::internal::wasm::fuzzing {
 
+struct ModuleConfig {
+  bool fuzz_initializers = true;
+  bool fuzz_function_bodies = true;
+};
+
 // Generate a valid Wasm module based on the give input bytes.
 // Returns en empty buffer on failure, valid module wire bytes otherwise.
 // The bytes will be allocated in the zone.
 V8_EXPORT_PRIVATE base::Vector<uint8_t> GenerateRandomWasmModule(
-    Zone*, base::Vector<const uint8_t> data);
+    Zone*, base::Vector<const uint8_t> data, ModuleConfig config = {});
 
 }  // namespace v8::internal::wasm::fuzzing
 

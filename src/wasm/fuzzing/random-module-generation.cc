@@ -3515,8 +3515,9 @@ WasmInitExpr GenerateInitExpr(Zone* zone, DataRange& range,
 
 // TODO(14637): Replace this by an empty implementation in release builds to
 // reduce binary size.
-base::Vector<uint8_t> GenerateRandomWasmModule(
-    Zone* zone, base::Vector<const uint8_t> data) {
+base::Vector<uint8_t> GenerateRandomWasmModule(Zone* zone,
+                                               base::Vector<const uint8_t> data,
+                                               ModuleConfig config) {
   WasmModuleBuilder builder(zone);
 
   // Split input data in two parts:
@@ -3525,7 +3526,8 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
   // This prevents using a too large portion on the module resulting in
   // uninteresting function bodies.
   DataRange module_range(data);
-  DataRange functions_range = module_range.split();
+  DataRange functions_range =
+      config.fuzz_function_bodies ? module_range.split() : DataRange{{}};
   std::vector<uint32_t> function_signatures;
   std::vector<uint32_t> array_types;
   std::vector<uint32_t> struct_types;
@@ -3793,13 +3795,15 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
   globals.reserve(num_globals);
   mutable_globals.reserve(num_globals);
 
+  DataRange dummy_range{{}};
+  DataRange& init_range = config.fuzz_initializers ? module_range : dummy_range;
+
   for (int i = 0; i < num_globals; ++i) {
     ValueType type = GetValueType(&module_range, num_types);
     // 1/8 of globals are immutable.
     const bool mutability = (module_range.get<uint8_t>() % 8) != 0;
-
     builder.AddGlobal(type, mutability,
-                      GenerateInitExpr(zone, module_range, &builder, type,
+                      GenerateInitExpr(zone, init_range, &builder, type,
                                        struct_types, array_types, 0));
     globals.push_back(type);
     if (mutability) mutable_globals.push_back(static_cast<uint8_t>(i));
@@ -3827,12 +3831,11 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
                                  kAlwaysIncludeAllGenerics);
     bool use_initializer = !type.is_defaultable() || module_range.get<bool>();
     uint32_t table_index =
-        use_initializer
-            ? builder.AddTable(
-                  type, min_size, max_size,
-                  GenerateInitExpr(zone, module_range, &builder, type,
-                                   struct_types, array_types, 0))
-            : builder.AddTable(type, min_size, max_size);
+        use_initializer ? builder.AddTable(
+                              type, min_size, max_size,
+                              GenerateInitExpr(zone, init_range, &builder, type,
+                                               struct_types, array_types, 0))
+                        : builder.AddTable(type, min_size, max_size);
     if (type.is_reference_to(HeapType::kFunc)) {
       // For function tables, initialize them with functions from the program.
       // Currently, the fuzzer assumes that every funcref/(ref func) table
