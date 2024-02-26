@@ -10,6 +10,8 @@
 
 #include "include/cppgc/allocation.h"
 #include "include/cppgc/cross-thread-persistent.h"
+#include "include/cppgc/dynamically-sized-garbage-collected.h"
+#include "include/cppgc/garbage-collected.h"
 #include "include/cppgc/heap-consistency.h"
 #include "include/cppgc/heap-state.h"
 #include "include/cppgc/persistent.h"
@@ -37,14 +39,20 @@ class GCHeapTest : public testing::TestWithHeap {
 
 class GCHeapDeathTest : public GCHeapTest {};
 
-class Foo : public GarbageCollected<Foo> {
+class Foo final : public DynamicallySizedGarbageCollected<Foo, uint8_t> {
  public:
   static size_t destructor_callcount;
 
-  Foo() { destructor_callcount = 0; }
+  Foo() {
+    destructor_callcount = 0;
+    USE(non_empty_object_);
+  }
   ~Foo() { destructor_callcount++; }
 
   void Trace(cppgc::Visitor*) const {}
+
+ private:
+  int non_empty_object_ = 0;
 };
 
 size_t Foo::destructor_callcount;
@@ -176,15 +184,16 @@ TEST_F(GCHeapTest, AllocateWithAdditionalBytes) {
     EXPECT_LE(kBaseSize, HeapObjectHeader::FromObject(object).AllocatedSize());
   }
   {
-    Foo* object = MakeGarbageCollected<Foo>(GetAllocationHandle(),
-                                            AdditionalBytes(kAdditionalBytes));
+    Foo* object = MakeGarbageCollected<Foo>(
+        GetAllocationHandle(),
+        Foo::AdditionalBytesForDynamicFields(kAdditionalBytes));
     EXPECT_LE(kBaseSize + kAdditionalBytes,
               HeapObjectHeader::FromObject(object).AllocatedSize());
   }
   {
     Foo* object = MakeGarbageCollected<Foo>(
-        GetAllocationHandle(),
-        AdditionalBytes(kAdditionalBytes * kAdditionalBytes));
+        GetAllocationHandle(), Foo::AdditionalBytesForDynamicFields(
+                                   kAdditionalBytes * kAdditionalBytes));
     EXPECT_LE(kBaseSize + kAdditionalBytes * kAdditionalBytes,
               HeapObjectHeader::FromObject(object).AllocatedSize());
   }
@@ -194,10 +203,11 @@ TEST_F(GCHeapTest, AllocatedSizeDependOnAdditionalBytes) {
   static constexpr size_t kAdditionalBytes = 10u * kAllocationGranularity;
   Foo* object = MakeGarbageCollected<Foo>(GetAllocationHandle());
   Foo* object_with_bytes = MakeGarbageCollected<Foo>(
-      GetAllocationHandle(), AdditionalBytes(kAdditionalBytes));
-  Foo* object_with_more_bytes = MakeGarbageCollected<Foo>(
       GetAllocationHandle(),
-      AdditionalBytes(kAdditionalBytes * kAdditionalBytes));
+      Foo::AdditionalBytesForDynamicFields(kAdditionalBytes));
+  Foo* object_with_more_bytes = MakeGarbageCollected<Foo>(
+      GetAllocationHandle(), Foo::AdditionalBytesForDynamicFields(
+                                 kAdditionalBytes * kAdditionalBytes));
   EXPECT_LT(HeapObjectHeader::FromObject(object).AllocatedSize(),
             HeapObjectHeader::FromObject(object_with_bytes).AllocatedSize());
   EXPECT_LT(
