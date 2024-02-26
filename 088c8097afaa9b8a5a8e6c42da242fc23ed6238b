@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "330d011a_8974587d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-26T08:40:31Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "088c8097afaa9b8a5a8e6c42da242fc23ed6238b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f17eb43_9b0c8786",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-26T08:40:31Z",
+      "side": 1,
+      "message": "You might also want to remove this, but it\u0027s also fine if you want to do it in a later CL ;)",
+      "range": {
+        "startLine": 972,
+        "startChar": 2,
+        "endLine": 973,
+        "endChar": 50
+      },
+      "revId": "088c8097afaa9b8a5a8e6c42da242fc23ed6238b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
