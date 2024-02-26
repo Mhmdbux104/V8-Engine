@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a78390_91455fe9",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-26T17:17:01Z",
+      "side": 1,
+      "message": "thanks for fixes.",
+      "parentUuid": "b8e3f9aa_edc53627",
+      "range": {
+        "startLine": 3590,
+        "startChar": 5,
+        "endLine": 3607,
+        "endChar": 7
+      },
+      "revId": "fd0d182d37d813a10107fcef42980f7ac5fdf8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ef3bb98_d69b994b",
