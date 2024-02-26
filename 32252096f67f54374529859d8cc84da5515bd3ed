@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38050645_d660b73b",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-26T19:12:05Z",
+      "side": 0,
+      "message": "I\u0027d prefer all the methods that are currently static remain static, for the same moving GC safety reasons. My rule of thumb is that only methods that are obviously moving GC safe should be non-static, like trivial getters and the such.",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 8
+      },
+      "revId": "32252096f67f54374529859d8cc84da5515bd3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

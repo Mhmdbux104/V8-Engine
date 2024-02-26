@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "00d69c56_d54541af",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-26T19:12:05Z",
+      "side": 1,
+      "message": "Oh interesting, ack.",
+      "parentUuid": "8e3a1f47_ed427358",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 67
+      },
+      "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "725555db_fd4bad05",
         "filename": "src/objects/js-atomics-synchronization.h",
         "patchSetId": 10
@@ -141,6 +165,24 @@
       "side": 1,
       "message": "I change them to use bitifield and update/decode/encode operations instead of plain bit operations. Is this what you had in mind, or do you want the state itself to be an enum or a tagged SMI instead of a uint32? It would be great if you can point me to an example.",
       "parentUuid": "0ece74d1_dc7e040f",
+      "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d661d619_023c7407",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-26T19:12:05Z",
+      "side": 1,
+      "message": "I think the best example is how `AstNode`s use them. See `src/ast/ast.h`. In particular, the way how super class does a\n```\ntemplate \u003cclass T, int size\u003e\nusing NextBitField \u003d TheLastBitFieldInThisClass::Next\u003cT, size\u003e;\n```\nis really nice.",
+      "parentUuid": "b047fc23_d93ccb07",
       "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

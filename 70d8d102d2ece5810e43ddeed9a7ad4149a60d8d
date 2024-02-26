@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae4eecb_c6ef1944",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-26T19:12:05Z",
+      "side": 1,
+      "message": "Can this method `DCHECK` that the Q bit is set on the state?",
+      "revId": "70d8d102d2ece5810e43ddeed9a7ad4149a60d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ebf2f5a_f9377214",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-26T19:12:05Z",
+      "side": 1,
+      "message": "Similarly can this method also ``DCHECK` that the Q bit is set?",
+      "revId": "70d8d102d2ece5810e43ddeed9a7ad4149a60d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a0ca08_c1a877bb",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-26T19:12:05Z",
+      "side": 1,
+      "message": "nit: Lowercase bitfield?",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "70d8d102d2ece5810e43ddeed9a7ad4149a60d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f2c184_b074a6c3",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-26T19:12:05Z",
+      "side": 1,
+      "message": "nit: Lowercase bitfield?",
+      "range": {
+        "startLine": 60,
+        "startChar": 36,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "70d8d102d2ece5810e43ddeed9a7ad4149a60d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09875c4e_48fa1ec7",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-26T19:12:05Z",
+      "side": 1,
+      "message": "Typo: missing space",
+      "range": {
+        "startLine": 206,
+        "startChar": 24,
+        "endLine": 206,
+        "endChar": 31
+      },
+      "revId": "70d8d102d2ece5810e43ddeed9a7ad4149a60d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
