@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70348a5f_0c37ce86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-26T15:54:01Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\n(The test could be minimized even more by dropping unused types and imports, but it\u0027s also fine as-is.)",
+      "revId": "2abb7d4eea0b666a9ef238e18b378e23ae50d0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
