@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1894e2d1_8dff9ec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-26T13:27:19Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "7eeaca5908df7b19ab110ea072acbff0691fcaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e90f64_fa181df9",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-02-26T13:18:11Z",
       "side": 1,
       "message": "do we still need this then?",
+      "range": {
+        "startLine": 3401,
+        "startChar": 17,
+        "endLine": 3401,
+        "endChar": 43
+      },
+      "revId": "7eeaca5908df7b19ab110ea072acbff0691fcaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747e1e0e_789fb4f7",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-02-26T13:27:19Z",
+      "side": 1,
+      "message": "yes, the slow runtime function is the fallback for the slow builtin, which is the fallback for he megamorphic case.",
+      "parentUuid": "29e90f64_fa181df9",
       "range": {
         "startLine": 3401,
         "startChar": 17,
