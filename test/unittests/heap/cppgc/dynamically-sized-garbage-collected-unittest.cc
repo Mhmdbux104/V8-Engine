@@ -1,0 +1,247 @@
+// Copyright 2024 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "include/cppgc/dynamically-sized-garbage-collected.h"
+
+#include <type_traits>
+
+#include "include/cppgc/allocation.h"
+#include "include/cppgc/garbage-collected.h"
+#include "include/cppgc/persistent.h"
+#include "include/cppgc/type-traits.h"
+#include "src/heap/cppgc/object-allocator.h"
+#include "test/unittests/heap/cppgc/tests.h"
+#include "testing/gtest/include/gtest/gtest.h"
+
+namespace cppgc::internal {
+
+namespace {
+
+class DynamicallySizedGarbageCollectedTest : public testing::TestWithHeap {};
+
+class GCed : public GarbageCollected<GCed> {
+ public:
+  static size_t destructor_count;
+
+  ~GCed() { ++destructor_count; }
+
+  void Trace(Visitor*) const {}
+};
+
+size_t GCed::destructor_count = 0;
+
+class NotGCed {};
+
+class Mixin : public GarbageCollectedMixin {
+ public:
+  void Trace(Visitor*) const override {}
+};
+
+class NonEmptyDynamicGCed final
+    : public DynamicallySizedGarbageCollected<NonEmptyDynamicGCed,
+                                              Member<GCed>> {
+ public:
+  void Trace(Visitor* v) const {
+    USE(num_);
+    DynamicallySizedGarbageCollected::Trace(v);
+  }
+
+ private:
+  int num_ = 0;
+};
+
+class EmptyDynamicGCed final
+    : public DynamicallySizedGarbageCollected<EmptyDynamicGCed, Member<GCed>> {
+ public:
+  void Trace(Visitor* v) const { DynamicallySizedGarbageCollected::Trace(v); }
+};
+
+class VirtualDynamicGCed final
+    : public DynamicallySizedGarbageCollected<VirtualDynamicGCed, Member<GCed>>,
+      public Mixin {
+ public:
+  void Trace(Visitor* v) const final {
+    DynamicallySizedGarbageCollected::Trace(v);
+  }
+};
+
+static constexpr size_t kNumDynamicFields = 10;
+
+}  // namespace
+
+TEST_F(DynamicallySizedGarbageCollectedTest, Traits) {
+  static_assert(IsGarbageCollectedTypeV<NonEmptyDynamicGCed>);
+  static_assert(IsGarbageCollectedTypeV<EmptyDynamicGCed>);
+  static_assert(IsGarbageCollectedTypeV<VirtualDynamicGCed>);
+
+  static_assert(!IsGarbageCollectedMixinTypeV<NonEmptyDynamicGCed>);
+  static_assert(!IsGarbageCollectedMixinTypeV<EmptyDynamicGCed>);
+  static_assert(!IsGarbageCollectedMixinTypeV<VirtualDynamicGCed>);
+
+  static_assert(IsTraceableV<NonEmptyDynamicGCed>);
+  static_assert(IsTraceableV<EmptyDynamicGCed>);
+  static_assert(IsTraceableV<VirtualDynamicGCed>);
+}
+
+TEST_F(DynamicallySizedGarbageCollectedTest, AdditionalBytesForDynamicFields) {
+  EXPECT_EQ(std::alignment_of_v<Member<GCed>> - sizeof(NonEmptyDynamicGCed),
+            NonEmptyDynamicGCed::AdditionalBytesForDynamicFields(0).value);
+  EXPECT_EQ(0u, EmptyDynamicGCed::AdditionalBytesForDynamicFields(0).value);
+  EXPECT_EQ(0u, VirtualDynamicGCed::AdditionalBytesForDynamicFields(0).value);
+
+  EXPECT_EQ(
+      std::alignment_of_v<Member<GCed>> - sizeof(NonEmptyDynamicGCed) +
+          sizeof(Member<GCed>) * kNumDynamicFields,
+      NonEmptyDynamicGCed::AdditionalBytesForDynamicFields(kNumDynamicFields)
+          .value);
+  EXPECT_EQ(sizeof(Member<GCed>) * kNumDynamicFields - sizeof(EmptyDynamicGCed),
+            EmptyDynamicGCed::AdditionalBytesForDynamicFields(kNumDynamicFields)
+                .value);
+  EXPECT_EQ(
+      sizeof(Member<GCed>) * kNumDynamicFields,
+      VirtualDynamicGCed::AdditionalBytesForDynamicFields(kNumDynamicFields)
+          .value);
+}
+
+namespace {
+
+class GCedWithFieldAndArray final
+    : public GarbageCollected<GCedWithFieldAndArray> {
+ public:
+  void Trace(Visitor* v) const {}
+
+  int num_ = 0;
+  Member<GCed> members_[kNumDynamicFields];
+};
+
+class GCedWithArray final : public GarbageCollected<GCedWithArray> {
+ public:
+  void Trace(Visitor* v) const {}
+
+  Member<GCed> members_[kNumDynamicFields];
+};
+
+class VirtualGCedWithArray final
+    : public GarbageCollected<VirtualGCedWithArray>,
+      public Mixin {
+ public:
+  void Trace(Visitor* v) const final {}
+
+  Member<GCed> members_[kNumDynamicFields];
+};
+
+template <typename DynamicType, typename StaticType>
+void CheckObjectSizes(AllocationHandle& allocation_handle) {
+  EXPECT_EQ(RoundUp<kAllocationGranularity>(sizeof(DynamicType)),
+            subtle::ObjectSizeTrait<DynamicType>::GetSize(
+                *MakeGarbageCollected<DynamicType>(
+                    allocation_handle,
+                    DynamicType::AdditionalBytesForDynamicFields(0))));
+  EXPECT_EQ(
+      RoundUp<kAllocationGranularity>(
+          sizeof(Member<GCed>) * kNumDynamicFields +
+          ((std::is_empty_v<DynamicType> && !std::is_polymorphic_v<DynamicType>)
+               ? 0
+               : sizeof(DynamicType))),
+      subtle::ObjectSizeTrait<DynamicType>::GetSize(
+          *MakeGarbageCollected<DynamicType>(
+              allocation_handle, DynamicType::AdditionalBytesForDynamicFields(
+                                     kNumDynamicFields))));
+  EXPECT_EQ(
+      subtle::ObjectSizeTrait<StaticType>::GetSize(
+          *MakeGarbageCollected<StaticType>(allocation_handle)),
+      subtle::ObjectSizeTrait<DynamicType>::GetSize(
+          *MakeGarbageCollected<DynamicType>(
+              allocation_handle, DynamicType::AdditionalBytesForDynamicFields(
+                                     kNumDynamicFields))));
+}
+
+}  // namespace
+
+TEST_F(DynamicallySizedGarbageCollectedTest, ObjectSize) {
+  CheckObjectSizes<NonEmptyDynamicGCed, GCedWithFieldAndArray>(
+      GetAllocationHandle());
+  CheckObjectSizes<EmptyDynamicGCed, GCedWithArray>(GetAllocationHandle());
+  CheckObjectSizes<VirtualDynamicGCed, VirtualGCedWithArray>(
+      GetAllocationHandle());
+}
+
+namespace {
+
+template <typename T>
+void CheckDynamicFieldCount(AllocationHandle& allocation_handle) {
+  EXPECT_EQ(0u, MakeGarbageCollected<T>(allocation_handle,
+                                        T::AdditionalBytesForDynamicFields(0))
+                    ->DynamicFieldsCount());
+  EXPECT_EQ(kNumDynamicFields,
+            MakeGarbageCollected<T>(
+                allocation_handle,
+                T::AdditionalBytesForDynamicFields(kNumDynamicFields))
+                ->DynamicFieldsCount());
+}
+
+}  // namespace
+TEST_F(DynamicallySizedGarbageCollectedTest, DynamicFieldsCount) {
+  CheckDynamicFieldCount<NonEmptyDynamicGCed>(GetAllocationHandle());
+  CheckDynamicFieldCount<EmptyDynamicGCed>(GetAllocationHandle());
+  CheckDynamicFieldCount<VirtualDynamicGCed>(GetAllocationHandle());
+}
+
+namespace {
+
+template <typename DynamicType, typename StaticType>
+void CheckMemberEquivalence(AllocationHandle& allocation_handle) {
+  const DynamicType* const dynamic_obj = MakeGarbageCollected<DynamicType>(
+      allocation_handle,
+      DynamicType::AdditionalBytesForDynamicFields(kNumDynamicFields));
+  const StaticType* const static_obj =
+      MakeGarbageCollected<StaticType>(allocation_handle);
+  for (size_t i = 0; i < kNumDynamicFields; ++i) {
+    EXPECT_EQ(
+        reinterpret_cast<const uint8_t*>(&dynamic_obj->DynamicFieldAt(i)) -
+            reinterpret_cast<const uint8_t*>(dynamic_obj),
+        reinterpret_cast<const uint8_t*>(&static_obj->members_[i]) -
+            reinterpret_cast<const uint8_t*>(static_obj));
+  }
+}
+
+}  // namespace
+
+TEST_F(DynamicallySizedGarbageCollectedTest, DynamicFieldAt) {
+  CheckMemberEquivalence<NonEmptyDynamicGCed, GCedWithFieldAndArray>(
+      GetAllocationHandle());
+  CheckMemberEquivalence<EmptyDynamicGCed, GCedWithArray>(
+      GetAllocationHandle());
+  CheckMemberEquivalence<VirtualDynamicGCed, VirtualGCedWithArray>(
+      GetAllocationHandle());
+}
+
+namespace {
+
+template <typename T>
+void CheckTrace(testing::TestWithHeap& test,
+                AllocationHandle& allocation_handle) {
+  GCed::destructor_count = 0;
+  Persistent<T> obj = MakeGarbageCollected<T>(
+      allocation_handle, T::AdditionalBytesForDynamicFields(kNumDynamicFields));
+  for (Member<GCed>& member : obj->DynamicFields()) {
+    member = MakeGarbageCollected<GCed>(allocation_handle);
+  }
+  EXPECT_EQ(0u, GCed::destructor_count);
+  test.PreciseGC();
+  EXPECT_EQ(0u, GCed::destructor_count);
+  obj.Clear();
+  test.PreciseGC();
+  EXPECT_EQ(kNumDynamicFields, GCed::destructor_count);
+}
+
+}  // namespace
+
+TEST_F(DynamicallySizedGarbageCollectedTest, Trace) {
+  CheckTrace<NonEmptyDynamicGCed>(*this, GetAllocationHandle());
+  CheckTrace<EmptyDynamicGCed>(*this, GetAllocationHandle());
+  CheckTrace<VirtualDynamicGCed>(*this, GetAllocationHandle());
+}
+
+}  // namespace cppgc::internal

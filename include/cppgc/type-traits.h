@@ -83,6 +83,19 @@ struct HasGarbageCollectedTypeMarker<
   static_assert(sizeof(T), "T must be fully defined");
 };
 
+template <typename T, typename = void>
+struct HasUsingAdditionalBytesMarker : std::false_type {
+  static_assert(sizeof(T), "T must be fully defined");
+};
+
+template <typename T>
+struct HasUsingAdditionalBytesMarker<
+    T,
+    std::void_t<typename std::remove_const_t<T>::IsUsingAdditionalBytesMarker>>
+    : std::true_type {
+  static_assert(sizeof(T), "T must be fully defined");
+};
+
 template <typename T, bool = HasGarbageCollectedTypeMarker<T>::value,
           bool = HasGarbageCollectedMixinTypeMarker<T>::value>
 struct IsGarbageCollectedMixinType : std::false_type {

@@ -8,10 +8,12 @@
 #include <vector>
 
 #include "include/cppgc/allocation.h"
+#include "include/cppgc/dynamically-sized-garbage-collected.h"
 #include "include/cppgc/explicit-management.h"
 #include "include/cppgc/heap-consistency.h"
 #include "include/cppgc/internal/caged-heap-local-data.h"
 #include "include/cppgc/persistent.h"
+#include "include/cppgc/visitor.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/heap.h"
@@ -481,27 +483,36 @@ TYPED_TEST(MinorGCTestForType, RememberedSetInvalidationOnPromptlyFree) {
   TestRememberedSetInvalidation<Type1, Type2>(*this);
 }
 
+namespace {
+class GCedWithAdditionalBytes final
+    : public DynamicallySizedGarbageCollected<GCedWithAdditionalBytes,
+                                              Member<GCedWithAdditionalBytes>> {
+ public:
+  void Trace(Visitor* v) const { DynamicallySizedGarbageCollected::Trace(v); }
+
+  char array[64];
+};
+}  // namespace
+
 TEST_F(MinorGCTest, RememberedSetInvalidationOnShrink) {
-  using Member = Member<Small>;
+  using Member = Member<GCedWithAdditionalBytes>;
 
   static constexpr size_t kTrailingMembers = 64;
-  static constexpr size_t kBytesToAllocate = kTrailingMembers * sizeof(Member);
 
   static constexpr size_t kFirstMemberToInvalidate = kTrailingMembers / 2;
   static constexpr size_t kLastMemberToInvalidate = kTrailingMembers;
 
   // Create an object with additional kBytesToAllocate bytes.
-  Persistent<Small> old = MakeGarbageCollected<Small>(
-      this->GetAllocationHandle(), AdditionalBytes(kBytesToAllocate));
-
-  auto get_member = [&old](size_t i) -> Member& {
-    return *reinterpret_cast<Member*>(reinterpret_cast<uint8_t*>(old.Get()) +
-                                      sizeof(Small) + i * sizeof(Member));
-  };
+  Persistent<GCedWithAdditionalBytes> old =
+      MakeGarbageCollected<GCedWithAdditionalBytes>(
+          this->GetAllocationHandle(),
+          GCedWithAdditionalBytes::AdditionalBytesForDynamicFields(
+              kTrailingMembers));
 
   CollectMinor();
 
-  auto* young = MakeGarbageCollected<Small>(GetAllocationHandle());
+  auto* young =
+      MakeGarbageCollected<GCedWithAdditionalBytes>(GetAllocationHandle());
 
   const size_t remembered_set_size_before_barrier =
       RememberedSetExtractor::Extract(GetHeap()).size();
@@ -509,9 +520,9 @@ TEST_F(MinorGCTest, RememberedSetInvalidationOnShrink) {
   // Issue the generational barriers.
   for (size_t i = kFirstMemberToInvalidate; i < kLastMemberToInvalidate; ++i) {
     // Construct the member.
-    new (&get_member(i)) Member;
+    new (&old->DynamicFieldAt(i)) Member;
     // Issue the barrier.
-    get_member(i) = young;
+    old->DynamicFieldAt(i) = young;
   }
 
   const auto remembered_set_size_after_barrier =
@@ -524,7 +535,8 @@ TEST_F(MinorGCTest, RememberedSetInvalidationOnShrink) {
             remembered_set_size_after_barrier);
 
   // Shrink the buffer for old object.
-  subtle::Resize(*old, AdditionalBytes(kBytesToAllocate / 2));
+  subtle::Resize(*old, GCedWithAdditionalBytes::AdditionalBytesForDynamicFields(
+                           kTrailingMembers / 2));
 
   const auto remembered_set_after_shrink =
       RememberedSetExtractor::Extract(GetHeap()).size();
