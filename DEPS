@@ -272,7 +272,7 @@ deps = {
     'url': Var('chromium_url') + '/chromium/src/third_party/google_benchmark.git' + '@' + 'c300add93460c31efe53fa71e61427fa1bc09e6a',
   },
   'third_party/google_benchmark_chrome/src': {
-    'url': Var('chromium_url') + '/external/github.com/google/benchmark.git' + '@' + '7f7c96a26497a380b63259be928bbe29394ef2ae',
+    'url': Var('chromium_url') + '/external/github.com/google/benchmark.git' + '@' + '1576991177ba97a4b2ff6c45950f1fa6e9aa678c',
   },
   'third_party/fuzztest':
     Var('chromium_url') + '/chromium/src/third_party/fuzztest.git' + '@' + '9fc64e5930915bfb5a593b7e12487d78283e8221',
