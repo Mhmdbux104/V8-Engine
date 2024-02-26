@@ -218,8 +218,13 @@ class MakeGarbageCollectedTraitBase
  * \endcode
  */
 struct AdditionalBytes {
-  constexpr explicit AdditionalBytes(size_t bytes) : value(bytes) {}
   const size_t value;
+
+ private:
+  constexpr explicit AdditionalBytes(size_t bytes) : value(bytes) {}
+
+  template <typename T, typename U>
+  friend class DynamicallySizedGarbageCollected;
 };
 
 /**
@@ -296,6 +301,7 @@ template <typename T, typename... Args>
 V8_INLINE T* MakeGarbageCollected(AllocationHandle& handle,
                                   AdditionalBytes additional_bytes,
                                   Args&&... args) {
+  static_assert(internal::HasUsingAdditionalBytesMarker<T>::value);
   T* object = MakeGarbageCollectedTrait<T>::Call(handle, additional_bytes,
                                                  std::forward<Args>(args)...);
   PostConstructionCallbackTrait<T>::Call(object);

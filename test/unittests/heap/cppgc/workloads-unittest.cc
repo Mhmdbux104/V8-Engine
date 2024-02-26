@@ -7,6 +7,7 @@
 #include <numeric>
 
 #include "include/cppgc/allocation.h"
+#include "include/cppgc/dynamically-sized-garbage-collected.h"
 #include "include/cppgc/heap-consistency.h"
 #include "include/cppgc/persistent.h"
 #include "include/cppgc/prefinalizer.h"
@@ -181,17 +182,17 @@ TEST_F(WorkloadsTest, Transition) {
 namespace {
 
 class DynamicallySizedObject final
-    : public GarbageCollected<DynamicallySizedObject> {
+    : public DynamicallySizedGarbageCollected<DynamicallySizedObject, uint8_t> {
  public:
   static DynamicallySizedObject* Create(AllocationHandle& allocation_handle,
                                         size_t size) {
     CHECK_GT(size, sizeof(DynamicallySizedObject));
     return MakeGarbageCollected<DynamicallySizedObject>(
         allocation_handle,
-        AdditionalBytes(size - sizeof(DynamicallySizedObject)));
+        DynamicallySizedObject::AdditionalBytesForDynamicFields(size));
   }
 
-  uint8_t Get(int i) { return *(reinterpret_cast<uint8_t*>(this) + i); }
+  uint8_t Get(int i) { return DynamicFieldAt(i); }
 
   void Trace(Visitor* visitor) const {}
 };
