@@ -1408,19 +1408,6 @@ FieldAccess AccessBuilder::ForNameDictionaryFlagsIndex() {
 }
 
 // static
-FieldAccess AccessBuilder::ForFeedbackCellInterruptBudget() {
-  FieldAccess access = {kTaggedBase,
-                        FeedbackCell::kInterruptBudgetOffset,
-                        Handle<Name>(),
-                        OptionalMapRef(),
-                        TypeCache::Get()->kInt32,
-                        MachineType::Int32(),
-                        kNoWriteBarrier,
-                        "FeedbackCellInterruptBudget"};
-  return access;
-}
-
-// static
 FieldAccess AccessBuilder::ForFeedbackVectorInvocationCount() {
   FieldAccess access = {kTaggedBase,
                         FeedbackVector::kInvocationCountOffset,
