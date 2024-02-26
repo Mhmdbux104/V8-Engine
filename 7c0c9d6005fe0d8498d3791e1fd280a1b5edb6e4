@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "974529f8_84afe523",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-26T12:49:39Z",
+      "side": 1,
+      "message": "some initial comments",
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee827a2_d70d9795",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-26T12:49:39Z",
+      "side": 1,
+      "message": "how do you guarantee that the deoptimizer object ID matches the FastObject id? Seems like they could get out of sync if some objects escape but others don\u0027t, I would have expected you to need a mapping of object.id -\u003e deopt id.",
+      "range": {
+        "startLine": 1346,
+        "startChar": 50,
+        "endLine": 1346,
+        "endChar": 56
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929b852c_f3bca64a",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-26T12:49:39Z",
+      "side": 1,
+      "message": "optional: you could also compare against `opcode_of\u003cNodeT\u003e`",
+      "range": {
+        "startLine": 171,
+        "startChar": 15,
+        "endLine": 171,
+        "endChar": 34
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4985940f_630c8881",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-26T12:49:39Z",
+      "side": 1,
+      "message": "these aren\u0027t guaranteed to be initialising stores? did you mean something more like \"CanBeInitializingStore\", and it\u0027s an initializing store if it has an `InlinedAllocation` target? Though this isn\u0027t even necessarily initializing...",
+      "range": {
+        "startLine": 173,
+        "startChar": 31,
+        "endLine": 173,
+        "endChar": 63
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
