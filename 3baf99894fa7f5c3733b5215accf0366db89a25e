@@ -33,6 +33,46 @@
       "message": "I think this is LGTM! Thanks you very much!",
       "revId": "3baf99894fa7f5c3733b5215accf0366db89a25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3465aa2_876837ca",
+        "filename": "include/v8-value-serializer-version.h",
+        "patchSetId": 62
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-26T19:50:41Z",
+      "side": 1,
+      "message": "Camillo, I see that you requested this version be bumped. I\u0027m missing where the backwards incompatibility is. AFAIU our guarantee is that old IndexedDB payloads on disk can still be loaded in new Chrome. This CL adds a new `ArrayBufferViewTag::Float16Array`, but this doesn\u0027t affect any older serialized values.\n\nIt does affect older _invalid_ serialized values. Judging by [1], if an unknown tag is encountered, deserialization fails. So if an older payload invalidly had the `Float16Array` tag, it would\u0027ve failed before but would try to deserialize as a `Float16Array` with this CL. Is that a case that we care about though? If changing from failure -\u003e non-failure is backwards incompatible, then we should be bumping the version number every time we add any new tag, which I don\u0027t think is the case.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/value-serializer.cc;l\u003d2150-2176;drc\u003da34be67351534cdff8ec04847630615eac9c057d",
+      "revId": "3baf99894fa7f5c3733b5215accf0366db89a25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e03bcb_8c6a0ec7",
+        "filename": "src/deoptimizer/deoptimize-reason.h",
+        "patchSetId": 62
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-26T19:50:41Z",
+      "side": 1,
+      "message": "Typo: `NotYetSupported`",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "3baf99894fa7f5c3733b5215accf0366db89a25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
