@@ -16,6 +16,24 @@
       "message": "Hi Darius, could you take a look at this one and see what you think? See the linked bug for more context, or feel free to reach out offline!",
       "revId": "d61e8738770ed0cf5ae277513849708aee0a13a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5caffab_78bec463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-26T13:02:54Z",
+      "side": 1,
+      "message": "Looks good. Thanks for the detailed explanations on the bug, in the commit message and in the comment in the code! :)",
+      "parentUuid": "2abf798e_6b075275",
+      "revId": "d61e8738770ed0cf5ae277513849708aee0a13a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
