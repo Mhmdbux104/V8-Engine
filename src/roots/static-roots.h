@@ -747,50 +747,51 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kshared_struct_map_registry_key_symbol = 0x5e15;
   static constexpr Tagged_t kstrict_function_transition_symbol = 0x5e25;
   static constexpr Tagged_t ktemplate_literal_function_literal_id_symbol =
-      0x5e35;
-  static constexpr Tagged_t ktemplate_literal_slot_id_symbol = 0x5e45;
-  static constexpr Tagged_t kwasm_exception_tag_symbol = 0x5e55;
-  static constexpr Tagged_t kwasm_exception_values_symbol = 0x5e65;
-  static constexpr Tagged_t kwasm_uncatchable_symbol = 0x5e75;
-  static constexpr Tagged_t kwasm_wrapped_object_symbol = 0x5e85;
-  static constexpr Tagged_t kwasm_debug_proxy_cache_symbol = 0x5e95;
-  static constexpr Tagged_t kwasm_debug_proxy_names_symbol = 0x5ea5;
-  static constexpr Tagged_t kasync_iterator_symbol = 0x5eb5;
-  static constexpr Tagged_t kintl_fallback_symbol = 0x5ee5;
-  static constexpr Tagged_t kmatch_symbol = 0x5f1d;
-  static constexpr Tagged_t ksearch_symbol = 0x5f45;
-  static constexpr Tagged_t kto_primitive_symbol = 0x5f71;
-  static constexpr Tagged_t kunscopables_symbol = 0x5fa1;
-  static constexpr Tagged_t khas_instance_symbol = 0x5fd1;
-  static constexpr Tagged_t kto_string_tag_symbol = 0x6001;
-  static constexpr Tagged_t kconstructor_string = 0x6059;
-  static constexpr Tagged_t knext_string = 0x6071;
-  static constexpr Tagged_t kresolve_string = 0x6081;
-  static constexpr Tagged_t kthen_string = 0x6095;
-  static constexpr Tagged_t kiterator_symbol = 0x60a5;
-  static constexpr Tagged_t kmatch_all_symbol = 0x60b5;
-  static constexpr Tagged_t kreplace_symbol = 0x60c5;
-  static constexpr Tagged_t kspecies_symbol = 0x60d5;
-  static constexpr Tagged_t ksplit_symbol = 0x60e5;
-  static constexpr Tagged_t kis_concat_spreadable_symbol = 0x60f5;
-  static constexpr Tagged_t kEmptySlowElementDictionary = 0x6105;
-  static constexpr Tagged_t kEmptySymbolTable = 0x6129;
-  static constexpr Tagged_t kEmptyOrderedHashMap = 0x6145;
-  static constexpr Tagged_t kEmptyOrderedHashSet = 0x6159;
-  static constexpr Tagged_t kEmptyFeedbackMetadata = 0x616d;
-  static constexpr Tagged_t kGlobalThisBindingScopeInfo = 0x6179;
-  static constexpr Tagged_t kEmptyFunctionScopeInfo = 0x6199;
-  static constexpr Tagged_t kNativeScopeInfo = 0x61bd;
-  static constexpr Tagged_t kShadowRealmScopeInfo = 0x61d5;
-  static constexpr Tagged_t kEmptyExternalPointerArray = 0x61ed;
-  static constexpr Tagged_t kWasmNullPadding = 0x61f5;
+      0x5e45;
+  static constexpr Tagged_t ktemplate_literal_slot_id_symbol = 0x5e55;
+  static constexpr Tagged_t kwasm_exception_tag_symbol = 0x5e65;
+  static constexpr Tagged_t kwasm_exception_values_symbol = 0x5e75;
+  static constexpr Tagged_t kwasm_uncatchable_symbol = 0x5e85;
+  static constexpr Tagged_t kwasm_wrapped_object_symbol = 0x5e95;
+  static constexpr Tagged_t kwasm_debug_proxy_cache_symbol = 0x5ea5;
+  static constexpr Tagged_t kwasm_debug_proxy_names_symbol = 0x5eb5;
+  static constexpr Tagged_t kasync_iterator_symbol = 0x5ec5;
+  static constexpr Tagged_t kintl_fallback_symbol = 0x5ef5;
+  static constexpr Tagged_t kmatch_symbol = 0x5f2d;
+  static constexpr Tagged_t ksearch_symbol = 0x5f55;
+  static constexpr Tagged_t kto_primitive_symbol = 0x5f81;
+  static constexpr Tagged_t kunscopables_symbol = 0x5fb1;
+  static constexpr Tagged_t kdispose_symbol = 0x5fe1;
+  static constexpr Tagged_t khas_instance_symbol = 0x600d;
+  static constexpr Tagged_t kto_string_tag_symbol = 0x603d;
+  static constexpr Tagged_t kconstructor_string = 0x6095;
+  static constexpr Tagged_t knext_string = 0x60ad;
+  static constexpr Tagged_t kresolve_string = 0x60bd;
+  static constexpr Tagged_t kthen_string = 0x60d1;
+  static constexpr Tagged_t kiterator_symbol = 0x60e1;
+  static constexpr Tagged_t kmatch_all_symbol = 0x60f1;
+  static constexpr Tagged_t kreplace_symbol = 0x6101;
+  static constexpr Tagged_t kspecies_symbol = 0x6111;
+  static constexpr Tagged_t ksplit_symbol = 0x6121;
+  static constexpr Tagged_t kis_concat_spreadable_symbol = 0x6131;
+  static constexpr Tagged_t kEmptySlowElementDictionary = 0x6141;
+  static constexpr Tagged_t kEmptySymbolTable = 0x6165;
+  static constexpr Tagged_t kEmptyOrderedHashMap = 0x6181;
+  static constexpr Tagged_t kEmptyOrderedHashSet = 0x6195;
+  static constexpr Tagged_t kEmptyFeedbackMetadata = 0x61a9;
+  static constexpr Tagged_t kGlobalThisBindingScopeInfo = 0x61b5;
+  static constexpr Tagged_t kEmptyFunctionScopeInfo = 0x61d5;
+  static constexpr Tagged_t kNativeScopeInfo = 0x61f9;
+  static constexpr Tagged_t kShadowRealmScopeInfo = 0x6211;
+  static constexpr Tagged_t kEmptyExternalPointerArray = 0x6229;
+  static constexpr Tagged_t kWasmNullPadding = 0x6231;
   static constexpr Tagged_t kWasmNull = 0xfffd;
   static constexpr Tagged_t kJSSharedArrayMap = 0x20001;
   static constexpr Tagged_t kJSAtomicsMutexMap = 0x20045;
   static constexpr Tagged_t kJSAtomicsConditionMap = 0x2006d;
 };
 
-static constexpr std::array<Tagged_t, 759> StaticReadOnlyRootsPointerTable = {
+static constexpr std::array<Tagged_t, 761> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kFreeSpaceMap,
     StaticReadOnlyRoot::kOnePointerFillerMap,
     StaticReadOnlyRoot::kTwoPointerFillerMap,
@@ -1456,6 +1457,7 @@ static constexpr std::array<Tagged_t, 759> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::ksearch_symbol,
     StaticReadOnlyRoot::kto_primitive_symbol,
     StaticReadOnlyRoot::kunscopables_symbol,
+    StaticReadOnlyRoot::kdispose_symbol,
     StaticReadOnlyRoot::khas_instance_symbol,
     StaticReadOnlyRoot::kto_string_tag_symbol,
     StaticReadOnlyRoot::kPromiseFulfillReactionJobTaskMap,

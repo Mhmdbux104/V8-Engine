@@ -93,6 +93,27 @@ void BytecodeArray::set_incoming_new_target_or_generator_register(
   }
 }
 
+interpreter::Register BytecodeArray::current_disposables_stack() const {
+  int32_t register_operand = ReadField<int32_t>(kCurrentDisposablesStackOffset);
+  if (register_operand == 0) {
+    return interpreter::Register::invalid_value();
+  } else {
+    return interpreter::Register::FromOperand(register_operand);
+  }
+}
+
+void BytecodeArray::set_current_disposables_stack(
+    interpreter::Register current_disposables_stack) {
+  if (!current_disposables_stack.is_valid()) {
+    WriteField<int32_t>(kCurrentDisposablesStackOffset, 0);
+  } else {
+    DCHECK(current_disposables_stack.index() < register_count());
+    DCHECK_NE(0, current_disposables_stack.ToOperand());
+    WriteField<int32_t>(kCurrentDisposablesStackOffset,
+                        current_disposables_stack.ToOperand());
+  }
+}
+
 int32_t BytecodeArray::parameter_count() const {
   // Parameter count is stored as the size on stack of the parameters to allow
   // it to be used directly by generated code.

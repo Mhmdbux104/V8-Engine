@@ -81,6 +81,10 @@ class BytecodeArray : public ExposedTrustedObject {
   inline void set_incoming_new_target_or_generator_register(
       interpreter::Register incoming_new_target_or_generator_register);
 
+  inline interpreter::Register current_disposables_stack() const;
+  inline void set_current_disposables_stack(
+      interpreter::Register current_disposables_stack);
+
   inline bool HasSourcePositionTable() const;
 
   // If source positions have not been collected or an exception has been thrown
@@ -139,7 +143,8 @@ class BytecodeArray : public ExposedTrustedObject {
   V(kOptionalPaddingOffset, 0)                                          \
   V(kUnalignedHeaderSize, OBJECT_POINTER_PADDING(kUnalignedHeaderSize)) \
   V(kHeaderSize, 0)                                                     \
-  V(kBytesOffset, 0)
+  V(kBytesOffset, 0)                                                    \
+  V(kCurrentDisposablesStackOffset, kTaggedSize)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(ExposedTrustedObject::kHeaderSize, FIELD_LIST)
 #undef FIELD_LIST

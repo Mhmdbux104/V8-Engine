@@ -99,6 +99,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class RegisterAllocationScope;
   class TestResultScope;
   class TopLevelDeclarationsBuilder;
+  class UsingScope;
   class ValueResultScope;
 
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
@@ -560,6 +561,11 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     current_loop_scope_ = loop_scope;
   }
 
+  UsingScope* current_using_scope() const { return current_using_scope_; }
+  void set_current_using_scope(UsingScope* using_scope) {
+    current_using_scope_ = using_scope;
+  }
+
   LocalIsolate* local_isolate_;
   Zone* zone_;
   BytecodeArrayBuilder builder_;
@@ -592,6 +598,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   ExpressionResultScope* execution_result_;
 
   Register incoming_new_target_or_generator_;
+  Register current_disposables_stack_;
 
   BytecodeLabels* optional_chaining_null_labels_;
 
@@ -609,6 +616,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   Variable::HoleCheckBitmap hole_check_bitmap_;
 
   LoopScope* current_loop_scope_;
+  UsingScope* current_using_scope_;
 
   HandlerTable::CatchPrediction catch_prediction_;
 };
