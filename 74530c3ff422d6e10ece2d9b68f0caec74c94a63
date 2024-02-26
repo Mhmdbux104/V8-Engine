@@ -46,6 +46,30 @@
       },
       "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c0057f_c61fc03d",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-02-26T05:50:56Z",
+      "side": 0,
+      "message": "Latest commit demonstrates the above modal with external strings, definitely improves the reuse of Entry and Space functions but read, write and mark functions now need to explicitly consider the size entry as being connected to the previous pointer entry which makes the table logic a bit complex. Feels like having a separate FatExternalPointerTable would be better. Let me know your thoughts on this. Thanks!",
+      "parentUuid": "bea932cf_9ac35c14",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
