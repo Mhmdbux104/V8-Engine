@@ -3410,8 +3410,43 @@ void Map::MapPrint(std::ostream& os) {
   } else {
     os << "\n - back pointer: " << Brief(GetBackPointer());
   }
-  os << "\n - prototype_validity cell: "
-     << Brief(prototype_validity_cell(kRelaxedLoad));
+  os << "\n - prototype_validity cell: ";
+  if (IsSmi(prototype_validity_cell(kRelaxedLoad))) {
+    os << "SMI,";
+    /*os << "SMI: 0x" << std::hex;
+    Tagged<Smi> smi = Smi::cast(prototype_validity_cell(kRelaxedLoad));
+    os << smi.value() << std::dec << ", ";*/
+  } else {
+    os << "Cell,";
+    Tagged<Cell> cell = Cell::cast(prototype_validity_cell(kRelaxedLoad));
+    ReadOnlyRoots roots = GetReadOnlyRoots();
+    if (cell == roots.ip_ii_vt_validity_cell() ||
+        cell == roots.ip_ii_it_validity_cell() ||
+        cell == roots.ip_vi_vt_validity_cell() ||
+        cell == roots.ip_vi_it_validity_cell()) {
+      os << " defult one,";
+    }
+    /*os << " <" << Brief(prototype_validity_cell(kRelaxedLoad)) << ">" <<": 0x"
+    << std::hex; Tagged<Cell> cell =
+    Cell::cast(prototype_validity_cell(kRelaxedLoad)); Tagged<Smi> smi =
+    Smi::cast(cell->value()); os << smi.value() << std::dec << ", ";*/
+  }
+  os << " [" << Brief(prototype_validity_cell(kRelaxedLoad)) << "], ";
+  if (IsPrototypeValidityCellValid()) {
+    os << "prototype: valid, ";
+  } else {
+    os << "prototype: invalid, ";
+  }
+  if (IsInterestingBitValidityCellValid()) {
+    os << "interesting: valid, ";
+  } else {
+    os << "interesting: invalid, ";
+  }
+  if (IsToStringValidityCellValid()) {
+    os << "toString: valid, ";
+  } else {
+    os << "toString: invalid, ";
+  }
   os << "\n - instance descriptors " << (owns_descriptors() ? "(own) " : "")
      << "#" << NumberOfOwnDescriptors() << ": "
      << Brief(instance_descriptors());
