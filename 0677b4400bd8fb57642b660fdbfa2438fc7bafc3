@@ -35,6 +35,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3a1f47_ed427358",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-26T17:54:07Z",
+      "side": 1,
+      "message": "This is the comment I mentioned above.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 67
+      },
+      "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "725555db_fd4bad05",
@@ -69,6 +92,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d776ca65_7fc1565d",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-26T17:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff726237_18503811",
+      "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ece74d1_dc7e040f",
@@ -82,6 +123,24 @@
       "writtenOn": "2024-02-23T22:44:48Z",
       "side": 1,
       "message": "Now that there\u0027s no logic to encode pointers into the state field and it\u0027s just 3 bools, I think we can use the `BitField` class for the 3 bits for more readability.",
+      "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b047fc23_d93ccb07",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-26T17:54:07Z",
+      "side": 1,
+      "message": "I change them to use bitifield and update/decode/encode operations instead of plain bit operations. Is this what you had in mind, or do you want the state itself to be an enum or a tagged SMI instead of a uint32? It would be great if you can point me to an example.",
+      "parentUuid": "0ece74d1_dc7e040f",
       "revId": "0677b4400bd8fb57642b660fdbfa2438fc7bafc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

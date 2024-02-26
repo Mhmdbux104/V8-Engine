@@ -190,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42974580_c7af5803",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-26T17:54:07Z",
+      "side": 1,
+      "message": "Yes, the queue lock bit should protect all the accesses except for interactions with the GC, where the weird reordering mentioned in the comment below could happen. So, I left that call as `Release_Store` and turned all the others into Relaxed operations.",
+      "parentUuid": "fb31cf5a_8e7fadfe",
+      "revId": "dab7cb761a8e88b666bbb240fba2341ef8ad6ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f3e97fb_a1d655a9",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 8
