@@ -57,6 +57,19 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     }
   }
 
+  void BuildModifyThreadInWasmFlag(bool new_value) {
+    if (!trap_handler::IsTrapHandlerEnabled()) return;
+    OpIndex isolate_root = __ LoadRootRegister();
+
+    OpIndex thread_in_wasm_flag_address =
+        __ Load(isolate_root, LoadOp::Kind::TaggedBase(),
+                MemoryRepresentation::UintPtr(),
+                Isolate::thread_in_wasm_flag_address_offset());
+
+    BuildModifyThreadInWasmFlagHelper(__ phase_zone(),
+                                      thread_in_wasm_flag_address, new_value);
+  }
+
   class ModifyThreadInWasmFlagScope {
    public:
     ModifyThreadInWasmFlagScope(
@@ -797,7 +810,6 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
 #endif
 
   V<Map> LoadMap(V<Tagged> object) {
-    // TODO(thibaudm): Handle map packing.
     OpIndex map_word = __ Load(object, LoadOp::Kind::TaggedBase(),
                                MemoryRepresentation::TaggedPointer(), 0);
 #ifdef V8_MAP_PACKING
@@ -820,8 +832,11 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         __ GotoIf(__ IsSmi(input), done);
         V<Map> map = LoadMap(input);
         V<Map> heap_number_map = LOAD_ROOT(HeapNumberMap);
-        // TODO(thibaudm): Handle map packing.
+#ifdef V8_MAP_PACKING
+        V<Word32> is_heap_number = __ WordEqual(heap_number_map, map);
+#else
         V<Word32> is_heap_number = __ TaggedEqual(heap_number_map, map);
+#endif
         __ GotoIf(is_heap_number, done);
         __ Goto(slow_path);
         __ Bind(done);
@@ -847,18 +862,19 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
 };
 
 void BuildWasmWrapper(AccountingAllocator* allocator,
-                      compiler::turboshaft::Graph& graph, CodeKind code_kind,
-                      const wasm::FunctionSig* sig, bool is_import,
+                      compiler::turboshaft::Graph& graph,
+                      const wasm::FunctionSig* sig,
+                      WrapperCompilationInfo wrapper_info,
                       const WasmModule* module) {
   Zone zone(allocator, ZONE_NAME);
   WasmGraphBuilderBase::Assembler assembler(graph, graph, &zone);
   WasmWrapperTSGraphBuilder builder(&zone, assembler, module, sig,
                                     StubCallMode::kCallBuiltinPointer);
-  if (code_kind == CodeKind::JS_TO_WASM_FUNCTION) {
-    builder.BuildJSToWasmWrapper(is_import);
+  if (wrapper_info.code_kind == CodeKind::JS_TO_WASM_FUNCTION) {
+    builder.BuildJSToWasmWrapper(wrapper_info.is_import);
   } else {
     // TODO(thibaudm): Port remaining wrappers.
-    UNREACHABLE();
+    UNIMPLEMENTED();
   }
 }
 

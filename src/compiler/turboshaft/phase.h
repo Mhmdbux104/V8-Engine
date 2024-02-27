@@ -30,7 +30,7 @@ namespace v8::internal::compiler::turboshaft {
 template <typename P>
 struct produces_printable_graph : public std::true_type {};
 
-enum class TurboshaftPipelineKind { kJS, kWasm, kCSA, kJSToWasm };
+enum class TurboshaftPipelineKind { kJS, kWasm, kCSA, kJSToWasm, kWasmToJS };
 
 class LoopUnrollingAnalyzer;
 class WasmRevecAnalyzer;
