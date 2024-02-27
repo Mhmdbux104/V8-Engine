@@ -63,6 +63,30 @@
       },
       "revId": "47ce7c31af39d85ce5c166dd73359c121c2d53b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694ae89c_7892e932",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-27T12:57:23Z",
+      "side": 1,
+      "message": "Sure, sounds good. If any fuzzer does complain, we can reconsider our options.",
+      "parentUuid": "1e160079_044b615f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "47ce7c31af39d85ce5c166dd73359c121c2d53b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
