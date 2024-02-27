@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "076bdd45_a4801831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-27T13:05:12Z",
+      "side": 1,
+      "message": "PTAL. This is all dead code for now, and will be enabled in the next CL when the wasm-to-js graph is implemented.",
+      "revId": "96bbe64f80134f03770dd6abd42fcaeaafac8dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

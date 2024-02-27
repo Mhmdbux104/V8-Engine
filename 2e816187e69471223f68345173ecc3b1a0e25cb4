@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9ecdf0_d95a82af",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-27T13:05:12Z",
+      "side": 1,
+      "message": "For `WrapperCompilationInfo`.",
+      "revId": "2e816187e69471223f68345173ecc3b1a0e25cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
