@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "47ce7c31af39d85ce5c166dd73359c121c2d53b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e50b0f_fe0734ad",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-27T12:52:26Z",
+      "side": 1,
+      "message": "WDYT about hiding this (and maybe wasm-result.h) behind `#ifndef OFFICIAL_BUILD` as well, to guard against accidental future uses creeping in that aren\u0027t ifdef\u0027ed? Or is that overly paranoid?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "47ce7c31af39d85ce5c166dd73359c121c2d53b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
