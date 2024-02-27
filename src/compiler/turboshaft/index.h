@@ -211,8 +211,8 @@ using Float64 = FloatWithBits<64>;
 using Simd128 = WordWithBits<128>;
 using Simd256 = WordWithBits<256>;
 
-// TODO(nicohartmann@): Replace all uses of `V<Tagged>` by `V<Object>`.
-using Tagged = Object;
+// TODO(nicohartmann@): Replace all uses of `V<Object>` by `V<Object>`.
+// using Tagged = Object;
 
 struct Compressed : public Any {};
 
