@@ -81,11 +81,11 @@ macro NewPromiseFulfillReactionJobTask(
     const nativeContext = LoadNativeContext(handlerContext);
     return new PromiseFulfillReactionJobTask{
       map: PromiseFulfillReactionJobTaskMapConstant(),
+      isolate_continuation_preserved_embedder_data: isolateContinuationData,
       argument,
       context: handlerContext,
       handler,
       promise_or_capability: promiseOrCapability,
-      isolate_continuation_preserved_embedder_data: isolateContinuationData,
       context_continuation_preserved_embedder_data:
           *ContextSlot(
           nativeContext,
@@ -114,11 +114,11 @@ macro NewPromiseRejectReactionJobTask(
     const nativeContext = LoadNativeContext(handlerContext);
     return new PromiseRejectReactionJobTask{
       map: PromiseRejectReactionJobTaskMapConstant(),
+      isolate_continuation_preserved_embedder_data: isolateContinuationData,
       argument,
       context: handlerContext,
       handler,
       promise_or_capability: promiseOrCapability,
-      isolate_continuation_preserved_embedder_data: isolateContinuationData,
       context_continuation_preserved_embedder_data:
           *ContextSlot(
           nativeContext,
@@ -315,11 +315,11 @@ macro NewPromiseReaction(
     const nativeContext = LoadNativeContext(handlerContext);
     return new PromiseReaction{
       map: PromiseReactionMapConstant(),
+      isolate_continuation_preserved_embedder_data: isolateContinuationData,
       next: next,
       reject_handler: rejectHandler,
       fulfill_handler: fulfillHandler,
       promise_or_capability: promiseOrCapability,
-      isolate_continuation_preserved_embedder_data: isolateContinuationData,
       context_continuation_preserved_embedder_data:
           *ContextSlot(
           nativeContext,
@@ -360,13 +360,27 @@ macro NewPromiseResolveThenableJobTask(
   // 1. Let job be a new Job abstract closure with no parameters that
   //    captures promiseToResolve, thenable, and then...
   // 5. Return { [[Job]]: job, [[Realm]]: thenRealm }.
-  return new PromiseResolveThenableJobTask{
-    map: PromiseResolveThenableJobTaskMapConstant(),
-    context: nativeContext,
-    promise_to_resolve: promiseToResolve,
-    thenable,
-    then
-  };
+  @if(V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA) {
+    const isolateContinuationData = GetContinuationPreservedEmbedderData();
+    return new PromiseResolveThenableJobTask{
+      map: PromiseResolveThenableJobTaskMapConstant(),
+      isolate_continuation_preserved_embedder_data: isolateContinuationData,
+      context: nativeContext,
+      promise_to_resolve: promiseToResolve,
+      thenable,
+      then
+    };
+  }
+
+  @ifnot(V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA) {
+    return new PromiseResolveThenableJobTask{
+      map: PromiseResolveThenableJobTaskMapConstant(),
+      context: nativeContext,
+      promise_to_resolve: promiseToResolve,
+      thenable,
+      then
+    };
+  }
 }
 
 struct InvokeThenOneArgFunctor {
