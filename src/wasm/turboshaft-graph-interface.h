@@ -46,9 +46,23 @@ V8_EXPORT_PRIVATE bool BuildTSGraph(
     const WireBytesStorage* wire_bytes, AssumptionsJournal* assumptions,
     ZoneVector<WasmInliningPosition>* inlining_positions, int func_index);
 
+// A union tagged on the code-kind for wrapper graph building. The rest of the
+// wrapper compilation pipeline is independent of the code kind.
+struct WrapperCompilationInfo {
+  CodeKind code_kind;
+  union {
+    bool is_import;
+    struct {
+      wasm::ImportCallKind import_kind;
+      int expected_arity;
+      wasm::Suspend suspend;
+    } import_info;
+  };
+};
+
 void BuildWasmWrapper(AccountingAllocator* allocator,
-                      compiler::turboshaft::Graph& graph, CodeKind code_kind,
-                      const wasm::FunctionSig* sig, bool is_import,
+                      compiler::turboshaft::Graph& graph,
+                      const wasm::FunctionSig* sig, WrapperCompilationInfo,
                       const WasmModule* module);
 
 // Base class for the decoder graph builder interface and for the wrapper
