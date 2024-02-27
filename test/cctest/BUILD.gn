@@ -178,6 +178,7 @@ v8_source_set("cctest_sources") {
       "compiler/test-calls-with-arraylike-or-spread.cc",
       "compiler/test-code-assembler.cc",
       "compiler/test-code-generator.cc",
+      "compiler/test-compare-combine.cc",
       "compiler/test-concurrent-shared-function-info.cc",
       "compiler/test-gap-resolver.cc",
       "compiler/test-graph-visualizer.cc",
