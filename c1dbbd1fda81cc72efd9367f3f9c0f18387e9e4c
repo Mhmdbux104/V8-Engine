@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "329799c2_7fbb80d3",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T13:20:25Z",
+      "side": 1,
+      "message": "Good point :)",
+      "parentUuid": "f273c3ae_862360c9",
+      "range": {
+        "startLine": 727,
+        "startChar": 40,
+        "endLine": 727,
+        "endChar": 44
+      },
+      "revId": "c1dbbd1fda81cc72efd9367f3f9c0f18387e9e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0622762_822b4527",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-02-27T13:14:16Z",
       "side": 1,
       "message": "On another CL there was a comment that the increment / decrement need to happen at the end as they changed the feedback for the variable `a`.\nIs this not a concern here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "c1dbbd1fda81cc72efd9367f3f9c0f18387e9e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba7b3ae_61efdf6e",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T13:20:25Z",
+      "side": 1,
+      "message": "Good remark, but it\u0027s fine here. \n\nAfter `a++`, `a` is a Smi (or possibly a HeapNumber), regardless of what `a` was before. The other CL you mention was about generic operations, where we wanted to have generic feedback everywhere, so as soon as we did `a++`, we would lose the generic feedback and start having Smi feedback for subsequent uses of `a`. Here, we\u0027re just checking Smi operations, so we want Smi feedback everywhere, so it doesn\u0027t matter where `a++` is (since anyways, `a` was already a Smi before this `a++`).",
+      "parentUuid": "a0622762_822b4527",
       "range": {
         "startLine": 19,
         "startChar": 2,
