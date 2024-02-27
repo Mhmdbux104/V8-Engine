@@ -16,12 +16,14 @@ class Zone;
 }
 
 namespace v8::internal::wasm::fuzzing {
-
 // Generate a valid Wasm module based on the give input bytes.
 // Returns en empty buffer on failure, valid module wire bytes otherwise.
 // The bytes will be allocated in the zone.
 V8_EXPORT_PRIVATE base::Vector<uint8_t> GenerateRandomWasmModule(
     Zone*, base::Vector<const uint8_t> data);
+
+V8_EXPORT_PRIVATE base::Vector<uint8_t> GenerateWasmModuleForInitExpressions(
+    Zone*, base::Vector<const uint8_t> data, size_t* count);
 
 }  // namespace v8::internal::wasm::fuzzing
 
