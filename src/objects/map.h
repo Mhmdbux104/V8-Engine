@@ -805,7 +805,8 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // Returns a copy of the map, prepared for inserting into the transition
   // tree as a prototype transition.
   static Handle<Map> CopyForPrototypeTransition(Isolate* isolate,
-                                                Handle<Map> map);
+                                                Handle<Map> map,
+                                                Handle<HeapObject> prototype);
 
   // Returns a copy of the map, with all transitions dropped from the
   // instance descriptors.
@@ -881,9 +882,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
                : ObjectFields::kMaybePointers;
   }
 
-  V8_EXPORT_PRIVATE static Handle<Map> TransitionRootMapToPrototypeForNewObject(
-      Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype);
-  V8_EXPORT_PRIVATE static Handle<Map> TransitionToUpdatePrototype(
+  V8_EXPORT_PRIVATE static Handle<Map> TransitionRootMapToPrototype(
       Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype);
 
   static Handle<Map> TransitionToImmutableProto(Isolate* isolate,

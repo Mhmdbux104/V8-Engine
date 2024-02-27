@@ -63,6 +63,8 @@ class V8_EXPORT_PRIVATE MapUpdater {
   // Prepares for reconfiguring elements kind and performs the steps 1-6.
   Handle<Map> ReconfigureElementsKind(ElementsKind elements_kind);
 
+  Handle<Map> ApplyProtoTransition(Handle<HeapObject> prototype);
+
   // Prepares for updating deprecated map to most up-to-date non-deprecated
   // version and performs the steps 1-6.
   Handle<Map> Update();
@@ -214,6 +216,7 @@ class V8_EXPORT_PRIVATE MapUpdater {
   Handle<Map> root_map_;
   Handle<Map> target_map_;
   Handle<Map> result_map_;
+  Handle<HeapObject> prototype_;
   int old_nof_;
 
   // Information about integrity level transitions.
