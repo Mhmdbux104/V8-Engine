@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8c40ceb_60183fb2",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5132,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T14:31:35Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of this. \n\nIn the x64 instruction selector, VisitWordCompareZero ends with a call to VisitCompareZero, whose main purpose is to optimize Add/Sub/Or/And/Shift + Branch (which relaxed constraints on CanCover compared to VisitWordCompareZero). If these optimizations don\u0027t apply, then VisitCompare is called.\nI think that a similar thing could be done for the Arm64 instruction selector. As far as I know, Add/Sub/Or/And/Shift can set the Zero flag on Arm64, so these optimizations would work (and would be useful). (assuming that Arm64 does indeed have flag-settings shifts and that we have them in V8)",
+      "parentUuid": "0bd555a2_329585e5",
+      "revId": "923aac4d5226f107831d953ff103b2a5280dd3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e775f63a_3c915a12",
         "filename": "test/cctest/compiler/test-select-combine.cc",
         "patchSetId": 8
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Added unit tests.",
       "parentUuid": "e775f63a_3c915a12",
+      "revId": "923aac4d5226f107831d953ff103b2a5280dd3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a483130_7bd9194b",
+        "filename": "test/cctest/compiler/test-select-combine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T14:31:35Z",
+      "side": 1,
+      "message": "@Pierre: I agree with you that these tests are useful, and we have plans to migrate the unittests. It\u0027s unfortunately not very high priority (\u003d\u003d\u003e it\u0027s more important for us to migrate the front-end from Turbofan to Turboshaft), but hopefully I can port the StreamBuilder (for instruction selector tests) in the next few weeks, and then we\u0027ll slowly migrate the instruction selector tests to Turboshaft.",
+      "parentUuid": "2b2a732b_6df90b4c",
       "revId": "923aac4d5226f107831d953ff103b2a5280dd3ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

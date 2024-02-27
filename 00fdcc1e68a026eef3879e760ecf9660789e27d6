@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dde7fcc_6f1837de",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4498,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T14:31:35Z",
+      "side": 1,
+      "message": "Let\u0027s make this a TurbofanAdapter since it\u0027s the only one with which this function will work.",
+      "range": {
+        "startLine": 4498,
+        "startChar": 45,
+        "endLine": 4498,
+        "endChar": 52
+      },
+      "revId": "00fdcc1e68a026eef3879e760ecf9660789e27d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e705d8_b629b752",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4637,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T14:31:35Z",
+      "side": 1,
+      "message": "Let\u0027s write this as\n```\nconst ComparisonOp\u0026 compare \u003d selector-\u003eGet(node).Cast\u003cComparisonOp\u003e();\nOpIndex lhs \u003d compare.left();\nOpIndex rhs \u003d compare.right();\n```\n(in particular, I want to avoid the `.input(0)`/`.input(1)` and use named getters instead)",
+      "range": {
+        "startLine": 4634,
+        "startChar": 2,
+        "endLine": 4637,
+        "endChar": 33
+      },
+      "revId": "00fdcc1e68a026eef3879e760ecf9660789e27d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94e2df5_0db82fc4",
+        "filename": "src/compiler/backend/instruction-selector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T14:31:35Z",
+      "side": 1,
+      "message": "nit: in the whole graph.",
+      "range": {
+        "startLine": 537,
+        "startChar": 65,
+        "endLine": 538,
+        "endChar": 11
+      },
+      "revId": "00fdcc1e68a026eef3879e760ecf9660789e27d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3ef33d_06da213f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3709,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T14:31:35Z",
+      "side": 1,
+      "message": "I don\u0027t like this. First, I\u0027m a bit surprised that MachineOptimizationReducer doesn\u0027t optimize `Select(a \u003d\u003d 0, b, c)` to `Select(a, c, b)`, and it looks like an oversight (since it optimizes `Branch(a \u003d\u003d 0, b, c)` to `Branch(a, c, b)`).\n\nI think that if you need this, it should come towards the end of the pipeline, where you can be sure that it\u0027s not going to be undone by other optimizations. In Turboshaft, this would be probably in DuplicationOptimizationReducer; Turbofan doesn\u0027t have a nice equivalent, but BranchConditionDuplicator would make sense.\n\nEdit after looking at the x64 part of the CL: why do you need this? I think that this useless \"\u003d\u003d 0\" will just be removed by the initial loop of VisitWordCompareZero, and shouldn\u0027t change anything in the end.\n\nEdit after looking at the arm64 part of the CL: as mentioned over there, I\u0027d prefer if we didn\u0027t need this additional `\u003d\u003d 0`.",
+      "range": {
+        "startLine": 3706,
+        "startChar": 6,
+        "endLine": 3709,
+        "endChar": 76
+      },
+      "revId": "00fdcc1e68a026eef3879e760ecf9660789e27d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db660d89_af8d9bc4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5643,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T14:31:35Z",
+      "side": 1,
+      "message": "Same comment as wasm-compiler.cc: can we avoid doing this?",
+      "range": {
+        "startLine": 5640,
+        "startChar": 12,
+        "endLine": 5643,
+        "endChar": 22
+      },
+      "revId": "00fdcc1e68a026eef3879e760ecf9660789e27d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
