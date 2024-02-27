@@ -87,6 +87,30 @@
       },
       "revId": "47ce7c31af39d85ce5c166dd73359c121c2d53b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b82dd77_48fa2b40",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-27T13:05:12Z",
+      "side": 1,
+      "message": "Ack, landing this CL then and uploading a follow-up to make `GenerateRandomWasmModule` `UNIMPLEMENTED` in official builds.",
+      "parentUuid": "694ae89c_7892e932",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "47ce7c31af39d85ce5c166dd73359c121c2d53b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
