@@ -90,6 +90,7 @@ template <typename T>
 bool Resize(T& object, AdditionalBytes additional_bytes) {
   static_assert(IsGarbageCollectedTypeV<T>,
                 "Object must be of type GarbageCollected.");
+  static_assert(internal::HasUsingAdditionalBytesMarker<T>::value);
   return internal::ExplicitManagementImpl::Resize(
       &object, sizeof(T) + additional_bytes.value);
 }
