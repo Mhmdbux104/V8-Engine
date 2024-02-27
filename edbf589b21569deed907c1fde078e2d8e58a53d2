@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0663fd0c_fb750195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-27T13:11:10Z",
+      "side": 1,
+      "message": "PTAL. The build failures are from the no-wasm configs, which I fixed in the parent CL already. The other bots are green.",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
