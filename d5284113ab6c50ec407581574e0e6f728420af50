@@ -16,6 +16,138 @@
       "message": "PTAL! :)",
       "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce07981_bbf4b510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-27T09:47:44Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32b85bf_cbb2004e",
+        "filename": "src/compiler/turboshaft/js-generic-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-27T09:47:44Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f5326e_ba3a24f4",
+        "filename": "src/compiler/turboshaft/js-generic-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-27T09:47:44Z",
+      "side": 1,
+      "message": "Nit: `hopefully already replaced` or `should have already replaced`.",
+      "range": {
+        "startLine": 19,
+        "startChar": 49,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab16affd_c4095346",
+        "filename": "src/compiler/turboshaft/js-generic-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-27T09:47:44Z",
+      "side": 1,
+      "message": "Nit: missing period.\n\nWhat is the distinction between `V\u003cObject\u003e` and `V\u003cTagged\u003e`?",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe01aafc_bcd43753",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-27T09:47:44Z",
+      "side": 1,
+      "message": "`get`? 😊",
+      "range": {
+        "startLine": 687,
+        "startChar": 26,
+        "endLine": 687,
+        "endChar": 32
+      },
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf41dc3e_18bd0775",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-27T09:47:44Z",
+      "side": 1,
+      "message": "What about pre-increment and -decrement?",
+      "range": {
+        "startLine": 646,
+        "startChar": 4,
+        "endLine": 647,
+        "endChar": 18
+      },
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
