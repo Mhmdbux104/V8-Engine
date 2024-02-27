@@ -183,20 +183,21 @@ bool TiersUpToMaglev(base::Optional<CodeKind> code_kind) {
 }
 
 int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
-                       TieringState tiering_state,
+                       CodeKind osr_code_kind, TieringState tiering_state,
                        CachedTieringDecision cached_tiering_decision,
                        int bytecode_length) {
   if (IsRequestTurbofan(tiering_state) ||
+      (IsRequestMaglev(tiering_state) && osr_code_kind > CodeKind::MAGLEV) ||
       (code_kind.has_value() && code_kind.value() == CodeKind::TURBOFAN)) {
-    return v8_flags.invocation_count_for_osr * bytecode_length;
+    return v8_flags.invocation_count_for_turbofan_osr * bytecode_length;
   }
-  // TODO(olivf) In case we are currently executing below Maglev and have
-  // CodeKind::MAGLEV waiting we should also OSR. But currently we cannot know
-  // if this helper is called from Maglev code or below.
-  if (maglev::IsMaglevOsrEnabled() && IsRequestMaglev(tiering_state)) {
+  if (maglev::IsMaglevOsrEnabled() &&
+      (IsRequestMaglev(tiering_state) ||
+       (code_kind.has_value() && code_kind.value() == CodeKind::MAGLEV))) {
     return v8_flags.invocation_count_for_maglev_osr * bytecode_length;
   }
-  if (TiersUpToMaglev(code_kind) && tiering_state == TieringState::kNone) {
+  if (TiersUpToMaglev(code_kind) && tiering_state == TieringState::kNone &&
+      osr_code_kind != CodeKind::TURBOFAN) {
     if (v8_flags.profile_guided_optimization &&
         (cached_tiering_decision == CachedTieringDecision::kEarlyMaglev ||
          cached_tiering_decision == CachedTieringDecision::kEarlyTurbofan)) {
@@ -231,6 +232,11 @@ int TieringManager::InterruptBudgetFor(
   return ::i::InterruptBudgetFor(
       override_active_tier ? override_active_tier
                            : function->GetActiveTier(isolate),
+      function->feedback_vector()->maybe_has_turbofan_osr_code()
+          ? CodeKind::TURBOFAN
+      : function->feedback_vector()->maybe_has_maglev_osr_code()
+          ? CodeKind::MAGLEV
+          : CodeKind::INTERPRETED_FUNCTION,
       function->tiering_state(), function->shared()->cached_tiering_decision(),
       bytecode_length);
 }
