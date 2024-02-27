@@ -16,6 +16,98 @@
       "message": "Hi Leszek, could you PTAL? Thanks.",
       "revId": "a12517750c46b7784cf6fc4b2789a75d9ce8366b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28eeb6fb_10269a06",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-27T15:21:08Z",
+      "side": 1,
+      "message": "why a macro and not a helper function?",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "a12517750c46b7784cf6fc4b2789a75d9ce8366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c6a9be_2001fd96",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-27T15:21:08Z",
+      "side": 1,
+      "message": "why do we only care about doing this for the isolate CPED, and not the context one?",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 37
+      },
+      "revId": "a12517750c46b7784cf6fc4b2789a75d9ce8366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a23a31_c54cd448",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-27T15:21:08Z",
+      "side": 1,
+      "message": "I wonder if preserving this on a microtask level is the right approach -- should we ever have a non-undefined CPED while processing the microtask queue? What would happen if we cleared it at the start of `RunMicrotasks`? Maybe we\u0027d need to also clear it after each microtask, but still that could be an unconditional clear. I\u0027m likely missing something though.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "a12517750c46b7784cf6fc4b2789a75d9ce8366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f690a1_6b4ed78e",
+        "filename": "src/objects/promise.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-27T15:21:08Z",
+      "side": 1,
+      "message": "why move this?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "a12517750c46b7784cf6fc4b2789a75d9ce8366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
