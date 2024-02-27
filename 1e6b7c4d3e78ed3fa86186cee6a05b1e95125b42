@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "721528f2_5ac34ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-27T09:15:05Z",
+      "side": 1,
+      "message": "Thanks! Just a last couple of comments (leftover code from previous versions still existing).",
+      "revId": "1e6b7c4d3e78ed3fa86186cee6a05b1e95125b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9f647c_912567a8",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-27T09:15:05Z",
+      "side": 1,
+      "message": "Not needed anymore.",
+      "range": {
+        "startLine": 589,
+        "startChar": 6,
+        "endLine": 589,
+        "endChar": 12
+      },
+      "revId": "1e6b7c4d3e78ed3fa86186cee6a05b1e95125b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cded0717_cbcad5b8",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-27T09:15:05Z",
+      "side": 1,
+      "message": "Also not needed anymore (together with other changes in this file).",
+      "range": {
+        "startLine": 643,
+        "startChar": 6,
+        "endLine": 643,
+        "endChar": 23
+      },
+      "revId": "1e6b7c4d3e78ed3fa86186cee6a05b1e95125b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
