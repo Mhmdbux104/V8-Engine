@@ -16,6 +16,24 @@ namespace internal {
 
 using compiler::ScopedExceptionHandler;
 
+#define SETUP_ISOLATE_CONTINUATION_DATA(field)                           \
+  TNode<Object> isolate_preserved_embedder_data =                        \
+      LoadObjectField(microtask, field);                                 \
+  Label isolate_preserved_data_done(this);                               \
+  GotoIf(IsUndefined(isolate_preserved_embedder_data),                   \
+         &isolate_preserved_data_done);                                  \
+  SetContinuationPreservedEmbedderData(isolate_preserved_embedder_data); \
+  Goto(&isolate_preserved_data_done);                                    \
+  BIND(&isolate_preserved_data_done);
+
+#define RESET_ISOLATE_CONTINUATION_DATA()                    \
+  Label isolate_preserved_data_reset_done(this);             \
+  GotoIf(IsUndefined(isolate_preserved_embedder_data),       \
+         &isolate_preserved_data_reset_done);                \
+  SetContinuationPreservedEmbedderData(UndefinedConstant()); \
+  Goto(&isolate_preserved_data_reset_done);                  \
+  BIND(&isolate_preserved_data_reset_done);
+
 class MicrotaskQueueBuiltinsAssembler : public CodeStubAssembler {
  public:
   explicit MicrotaskQueueBuiltinsAssembler(compiler::CodeAssemblerState* state)
@@ -152,6 +170,10 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     TNode<NativeContext> native_context = LoadNativeContext(microtask_context);
     PrepareForContext(native_context, &done);
 
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+    SETUP_ISOLATE_CONTINUATION_DATA(
+        CallableTask::kIsolateContinuationPreservedEmbedderDataOffset)
+#endif
     TNode<JSReceiver> callable =
         LoadObjectField<JSReceiver>(microtask, CallableTask::kCallableOffset);
     {
@@ -160,6 +182,9 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     }
     RewindEnteredContext(saved_entered_context_count);
     SetCurrentContext(current_context);
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+    RESET_ISOLATE_CONTINUATION_DATA()
+#endif
     Goto(&done);
   }
 
@@ -169,6 +194,10 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         LoadObjectField(microtask, CallbackTask::kCallbackOffset);
     const TNode<Object> microtask_data =
         LoadObjectField(microtask, CallbackTask::kDataOffset);
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+    SETUP_ISOLATE_CONTINUATION_DATA(
+        CallbackTask::kIsolateContinuationPreservedEmbedderDataOffset)
+#endif
 
     // If this turns out to become a bottleneck because of the calls
     // to C++ via CEntry, we can choose to speed them up using a
@@ -185,6 +214,9 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
       CallRuntime(Runtime::kRunMicrotaskCallback, current_context,
                   microtask_callback, microtask_data);
     }
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+    RESET_ISOLATE_CONTINUATION_DATA()
+#endif
     Goto(&done);
   }
 
@@ -202,7 +234,11 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         LoadObjectField(microtask, PromiseResolveThenableJobTask::kThenOffset);
     const TNode<Object> thenable = LoadObjectField(
         microtask, PromiseResolveThenableJobTask::kThenableOffset);
-
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+    SETUP_ISOLATE_CONTINUATION_DATA(
+        PromiseResolveThenableJobTask::
+            kIsolateContinuationPreservedEmbedderDataOffset);
+#endif
     RunAllPromiseHooks(PromiseHookType::kBefore, microtask_context,
                    CAST(promise_to_resolve));
 
@@ -217,6 +253,9 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
 
     RewindEnteredContext(saved_entered_context_count);
     SetCurrentContext(current_context);
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+    RESET_ISOLATE_CONTINUATION_DATA()
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
     Goto(&done);
   }
 
@@ -236,15 +275,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset));
 
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
-    TNode<Object> isolate_preserved_embedder_data = LoadObjectField(
-        microtask, PromiseReactionJobTask::
-                       kIsolateContinuationPreservedEmbedderDataOffset);
-    Label isolate_preserved_data_done(this);
-    GotoIf(IsUndefined(isolate_preserved_embedder_data),
-           &isolate_preserved_data_done);
-    SetContinuationPreservedEmbedderData(isolate_preserved_embedder_data);
-    Goto(&isolate_preserved_data_done);
-    BIND(&isolate_preserved_data_done);
+    SETUP_ISOLATE_CONTINUATION_DATA(
+        PromiseReactionJobTask::kIsolateContinuationPreservedEmbedderDataOffset)
 
     TNode<Object> context_preserved_embedder_data = LoadObjectField(
         microtask, PromiseReactionJobTask::
@@ -274,12 +306,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
                        promise_or_capability);
 
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
-    Label isolate_preserved_data_reset_done(this);
-    GotoIf(IsUndefined(isolate_preserved_embedder_data),
-           &isolate_preserved_data_reset_done);
-    SetContinuationPreservedEmbedderData(UndefinedConstant());
-    Goto(&isolate_preserved_data_reset_done);
-    BIND(&isolate_preserved_data_reset_done);
+    RESET_ISOLATE_CONTINUATION_DATA()
 
     Label context_preserved_data_reset_done(this);
     GotoIf(IsUndefined(context_preserved_embedder_data),
@@ -312,15 +339,9 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset));
 
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
-    TNode<Object> isolate_preserved_embedder_data = LoadObjectField(
-        microtask, PromiseReactionJobTask::
-                       kIsolateContinuationPreservedEmbedderDataOffset);
-    Label isolate_preserved_data_done(this);
-    GotoIf(IsUndefined(isolate_preserved_embedder_data),
-           &isolate_preserved_data_done);
-    SetContinuationPreservedEmbedderData(isolate_preserved_embedder_data);
-    Goto(&isolate_preserved_data_done);
-    BIND(&isolate_preserved_data_done);
+    SETUP_ISOLATE_CONTINUATION_DATA(
+        PromiseReactionJobTask::
+            kIsolateContinuationPreservedEmbedderDataOffset);
 
     TNode<Object> context_preserved_embedder_data = LoadObjectField(
         microtask, PromiseReactionJobTask::
@@ -350,12 +371,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
                        promise_or_capability);
 
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
-    Label isolate_preserved_data_reset_done(this);
-    GotoIf(IsUndefined(isolate_preserved_embedder_data),
-           &isolate_preserved_data_reset_done);
-    SetContinuationPreservedEmbedderData(UndefinedConstant());
-    Goto(&isolate_preserved_data_reset_done);
-    BIND(&isolate_preserved_data_reset_done);
+    RESET_ISOLATE_CONTINUATION_DATA()
 
     Label context_preserved_data_reset_done(this);
     GotoIf(IsUndefined(context_preserved_embedder_data),
