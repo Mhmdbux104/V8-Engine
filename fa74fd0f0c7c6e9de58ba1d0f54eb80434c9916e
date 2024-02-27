@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b8cca0_f2ca1218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-27T14:36:34Z",
+      "side": 1,
+      "message": "lgtm with a nit modulo redness",
+      "revId": "fa74fd0f0c7c6e9de58ba1d0f54eb80434c9916e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b7a7379_f85fc262",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-27T14:36:34Z",
+      "side": 1,
+      "message": "Nit: `created so far`?",
+      "range": {
+        "startLine": 926,
+        "startChar": 13,
+        "endLine": 926,
+        "endChar": 30
+      },
+      "revId": "fa74fd0f0c7c6e9de58ba1d0f54eb80434c9916e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
