@@ -26,11 +26,6 @@ namespace internal {
 namespace compiler {
 namespace test_field_type_tracking {
 
-// TODO(ishell): fix this once TransitionToPrototype stops generalizing
-// all field representations (similar to crbug/448711 where elements kind
-// and observed transitions caused generalization of all fields).
-const bool IS_PROTO_TRANS_ISSUE_FIXED = false;
-
 // TODO(ishell): fix this once TransitionToAccessorProperty is able to always
 // keep map in fast mode.
 const bool IS_ACCESSOR_FIELD_SUPPORTED = false;
@@ -2158,12 +2153,6 @@ static void TestGeneralizeFieldWithSpecialTransition(
   CHECK(!map->is_deprecated());
   CHECK(expectations.Check(*map));
 
-  if (config->generalizes_representations()) {
-    for (int i = 0; i < kPropCount; i++) {
-      expectations2.GeneralizeField(i);
-    }
-  }
-
   CHECK(!map2->is_deprecated());
   CHECK(map2->is_stable());
   CHECK(expectations2.Check(*map2));
@@ -2219,9 +2208,6 @@ static void TestGeneralizeFieldWithSpecialTransition(
       }
       case kFieldOwnerDependency: {
         CHECK(!map->is_deprecated());
-        // TODO(ishell): Review expectations once IS_PROTO_TRANS_ISSUE_FIXED is
-        // removed.
-        CHECK(!IS_PROTO_TRANS_ISSUE_FIXED);
         CHECK_EQ(*map, *new_map);
         CHECK(expectations.Check(*new_map));
 
@@ -2272,8 +2258,6 @@ TEST(ElementsKindTransitionFromMapOwningDescriptor) {
       return Map::CopyForPreventExtensions(CcTest::i_isolate(), map, attributes,
                                            symbol, "CopyForPreventExtensions");
     }
-    // TODO(ishell): remove once IS_PROTO_TRANS_ISSUE_FIXED is removed.
-    bool generalizes_representations() const { return false; }
     bool is_non_equivalent_transition() const { return false; }
 
     PropertyAttributes attributes;
@@ -2401,10 +2385,6 @@ TEST(PrototypeTransitionFromMapOwningDescriptor) {
       return Map::TransitionToUpdatePrototype(CcTest::i_isolate(), map,
                                               prototype_);
     }
-    // TODO(ishell): remove once IS_PROTO_TRANS_ISSUE_FIXED is removed.
-    bool generalizes_representations() const {
-      return !IS_PROTO_TRANS_ISSUE_FIXED;
-    }
     bool is_non_equivalent_transition() const { return true; }
   };
   TestConfig config;
@@ -2454,10 +2434,6 @@ TEST(PrototypeTransitionFromMapNotOwningDescriptor) {
       CHECK(!map->owns_descriptors());
 
       return Map::TransitionToUpdatePrototype(isolate, map, prototype_);
-    }
-    // TODO(ishell): remove once IS_PROTO_TRANS_ISSUE_FIXED is removed.
-    bool generalizes_representations() const {
-      return !IS_PROTO_TRANS_ISSUE_FIXED;
     }
     bool is_non_equivalent_transition() const { return true; }
   };
