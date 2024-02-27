@@ -469,7 +469,7 @@ class Simulator : public SimulatorBase {
   bool c_flag_FPSCR_;
   bool v_flag_FPSCR_;
 
-  // VFP rounding mode. See ARM DDI 0406B Page A2-29.
+  // VFP rounding mode. See ARM DDI 0406B PageMetadata A2-29.
   VFPRoundingMode FPSCR_rounding_mode_;
   bool FPSCR_default_NaN_mode_;
 

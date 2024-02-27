@@ -291,7 +291,7 @@ class VirtualMemory final {
   }
 
  private:
-  // Page allocator that controls the virtual memory.
+  // PageMetadata allocator that controls the virtual memory.
   v8::PageAllocator* page_allocator_ = nullptr;
   base::AddressRegion region_;
 };

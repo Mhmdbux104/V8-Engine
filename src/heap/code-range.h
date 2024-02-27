@@ -58,14 +58,15 @@ class CodeRangeAddressHint {
 //
 // The start of the reservation may include reserved page with read-write access
 // as required by some platforms (Win64) followed by an unmapped region which
-// make allocatable base MemoryChunk::kAlignment-aligned. The cage's page
-// allocator explicitly marks the optional reserved page as occupied, so it's
-// excluded from further allocations.
+// make allocatable base MutablePageMetadata::kAlignment-aligned. The cage's
+// page allocator explicitly marks the optional reserved page as occupied, so
+// it's excluded from further allocations.
 //
 // The following conditions hold:
 // 1) |reservation()->region()| == [base(), base() + size()[,
 // 2) if optional RW pages are not necessary, then |base| == |allocatable base|,
-// 3) both |base| and |allocatable base| are MemoryChunk::kAlignment-aligned.
+// 3) both |base| and |allocatable base| are
+// MutablePageMetadata::kAlignment-aligned.
 class CodeRange final : public VirtualMemoryCage {
  public:
   V8_EXPORT_PRIVATE ~CodeRange() override;

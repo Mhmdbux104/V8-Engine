@@ -1371,7 +1371,7 @@ void VisitSpillSlot(Isolate* isolate, RootVisitor* v,
         if (is_self_forwarded) {
           // The object might be in a self-forwarding state if it's located
           // in new large object space. GC will fix this at a later stage.
-          CHECK(BasicMemoryChunk::FromHeapObject(forwarded)
+          CHECK(MemoryChunkMetadata::FromHeapObject(forwarded)
                     ->InNewLargeObjectSpace());
         } else {
           Tagged<HeapObject> forwarded_map = forwarded->map(cage_base);
@@ -3495,7 +3495,7 @@ void InternalFrame::Iterate(RootVisitor* v) const {
 namespace {
 
 // Predictably converts PC to uint32 by calculating offset of the PC in
-// from the embedded builtins start or from respective MemoryChunk.
+// from the embedded builtins start or from respective MutablePageMetadata.
 uint32_t PcAddressForHashing(Isolate* isolate, Address address) {
   uint32_t hashable_address;
   if (OffHeapInstructionStream::TryGetAddressForHashing(isolate, address,

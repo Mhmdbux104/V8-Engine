@@ -363,7 +363,7 @@ class MultiMappedAllocator : public ArrayBufferAllocatorBase {
   }
 
  private:
-  // Aiming for a "Huge Page" (2M on Linux x64) to go easy on the TLB.
+  // Aiming for a "Huge PageMetadata" (2M on Linux x64) to go easy on the TLB.
   static constexpr size_t kChunkSize = 2 * 1024 * 1024;
 
   std::unordered_map<void*, void*> regions_;

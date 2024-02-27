@@ -323,7 +323,7 @@ class CompactionState final {
 
   NormalPageSpace* space_;
   MovableReferences& movable_references_;
-  // Page into which compacted object will be written to.
+  // PageMetadata into which compacted object will be written to.
   NormalPage* current_page_ = nullptr;
   // Offset into |current_page_| to the next free address.
   size_t used_bytes_in_current_page_ = 0;

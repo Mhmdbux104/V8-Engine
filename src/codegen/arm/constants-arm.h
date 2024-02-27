@@ -396,7 +396,7 @@ constexpr uint32_t kVFPZConditionFlagBit = 1 << 30;
 constexpr uint32_t kVFPCConditionFlagBit = 1 << 29;
 constexpr uint32_t kVFPVConditionFlagBit = 1 << 28;
 
-// VFP rounding modes. See ARM DDI 0406B Page A2-29.
+// VFP rounding modes. See ARM DDI 0406B PageMetadata A2-29.
 using VFPRoundingMode = int;
 constexpr VFPRoundingMode RN = 0 << 22;  // Round to Nearest.
 constexpr VFPRoundingMode RP = 1 << 22;  // Round towards Plus Infinity.

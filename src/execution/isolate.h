@@ -640,7 +640,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
                                   ReadOnlyHeap* ro_heap);
   void set_read_only_heap(ReadOnlyHeap* ro_heap) { read_only_heap_ = ro_heap; }
 
-  // Page allocator that must be used for allocating V8 heap pages.
+  // PageMetadata allocator that must be used for allocating V8 heap pages.
   v8::PageAllocator* page_allocator() const;
 
   // Returns the PerIsolateThreadData for the current thread (or nullptr if one
@@ -2015,8 +2015,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // before such a mode change to ensure that this cannot happen.
   void CollectSourcePositionsForAllBytecodeArrays();
 
-  void AddCodeMemoryChunk(MemoryChunk* chunk);
-  void RemoveCodeMemoryChunk(MemoryChunk* chunk);
+  void AddCodeMemoryChunk(MutablePageMetadata* chunk);
+  void RemoveCodeMemoryChunk(MutablePageMetadata* chunk);
   void AddCodeRange(Address begin, size_t length_in_bytes);
 
   bool RequiresCodeRange() const;

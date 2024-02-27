@@ -43,7 +43,7 @@ class V8_EXPORT_PRIVATE BaseSpace {
   RawHeap* raw_heap() { return heap_; }
   const RawHeap* raw_heap() const { return heap_; }
 
-  // Page manipulation functions.
+  // PageMetadata manipulation functions.
   void AddPage(BasePage*);
   void RemovePage(BasePage*);
   Pages RemoveAllPages();

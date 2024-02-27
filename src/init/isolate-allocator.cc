@@ -27,7 +27,7 @@ struct PtrComprCageReservationParams
     base_alignment = kPtrComprCageBaseAlignment;
 
     // Simplify BoundedPageAllocator's life by configuring it to use same page
-    // size as the Heap will use (MemoryChunk::kPageSize).
+    // size as the Heap will use (MutablePageMetadata::kPageSize).
     page_size =
         RoundUp(size_t{1} << kPageSizeBits, page_allocator->AllocatePageSize());
     requested_start_hint = RoundDown(

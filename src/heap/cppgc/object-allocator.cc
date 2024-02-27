@@ -83,7 +83,8 @@ void ReplaceLinearAllocationBuffer(NormalPageSpace& space,
 void* TryAllocateLargeObject(PageBackend& page_backend, LargePageSpace& space,
                              StatsCollector& stats_collector, size_t size,
                              GCInfoIndex gcinfo) {
-  LargePage* page = LargePage::TryCreate(page_backend, space, size);
+  LargePageMetadata* page =
+      LargePageMetadata::TryCreate(page_backend, space, size);
   if (!page) return nullptr;
 
   space.AddPage(page);
@@ -144,7 +145,7 @@ void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace& space,
   if (size >= kLargeObjectSizeThreshold) {
     auto& large_space = LargePageSpace::From(
         *raw_heap_.Space(RawHeap::RegularSpaceType::kLarge));
-    // LargePage has a natural alignment that already satisfies
+    // LargePageMetadata has a natural alignment that already satisfies
     // `kMaxSupportedAlignment`.
     void* result = TryAllocateLargeObject(page_backend_, large_space,
                                           stats_collector_, size, gcinfo);
@@ -292,7 +293,7 @@ void ObjectAllocator::MarkAllPagesAsYoung() {
       return true;
     }
 
-    bool VisitLargePage(LargePage& page) {
+    bool VisitLargePage(LargePageMetadata& page) {
       MarkRangeAsYoung(page, page.PayloadStart(), page.PayloadEnd());
       return true;
     }

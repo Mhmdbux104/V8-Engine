@@ -12,7 +12,7 @@
 #include "src/base/build_config.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
-#include "src/heap/memory-chunk.h"
+#include "src/heap/mutable-page.h"
 
 namespace v8 {
 namespace internal {
@@ -46,10 +46,10 @@ class CodeSpaceWriteScope;
 // Alignment macros.
 // Adapted from partition_allocator/thread_isolation/alignment.h.
 
-// Page size is not a compile time constant, but we need it for alignment and
-// padding of our global memory.
-// We use the maximum expected value here (currently x64 only) and test in
-// ThreadIsolation::Initialize() that it's a multiple of the real pagesize.
+// PageMetadata size is not a compile time constant, but we need it for
+// alignment and padding of our global memory. We use the maximum expected value
+// here (currently x64 only) and test in ThreadIsolation::Initialize() that it's
+// a multiple of the real pagesize.
 #define THREAD_ISOLATION_ALIGN_SZ 0x1000
 #define THREAD_ISOLATION_ALIGN alignas(THREAD_ISOLATION_ALIGN_SZ)
 #define THREAD_ISOLATION_ALIGN_OFFSET_MASK (THREAD_ISOLATION_ALIGN_SZ - 1)

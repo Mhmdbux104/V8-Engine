@@ -6438,8 +6438,8 @@ void Isolate::AddCodeMemoryRange(MemoryRange range) {
   SetCodePages(new_code_pages);
 }
 
-// |chunk| is either a Page or an executable LargePage.
-void Isolate::AddCodeMemoryChunk(MemoryChunk* chunk) {
+// |chunk| is either a PageMetadata or an executable LargePageMetadata.
+void Isolate::AddCodeMemoryChunk(MutablePageMetadata* chunk) {
   // We only keep track of individual code pages/allocations if we are on arm32,
   // because on x64 and arm64 we have a code range which makes this unnecessary.
 #if defined(V8_TARGET_ARCH_ARM)
@@ -6523,8 +6523,8 @@ LocalHeap* Isolate::CurrentLocalHeap() {
   return main_thread_local_heap();
 }
 
-// |chunk| is either a Page or an executable LargePage.
-void Isolate::RemoveCodeMemoryChunk(MemoryChunk* chunk) {
+// |chunk| is either a PageMetadata or an executable LargePageMetadata.
+void Isolate::RemoveCodeMemoryChunk(MutablePageMetadata* chunk) {
   // We only keep track of individual code pages/allocations if we are on arm32,
   // because on x64 and arm64 we have a code range which makes this unnecessary.
 #if defined(V8_TARGET_ARCH_ARM)

@@ -143,7 +143,7 @@ class InstructionStream : public TrustedObject {
   static_assert(kCodeAlignment >= kHeaderSize);
   // We do two things to ensure kCodeAlignment of the entry address:
   // 1) Add kCodeAlignmentMinusCodeHeader padding once in the beginning of every
-  //    MemoryChunk.
+  //    MutablePageMetadata.
   // 2) Round up all IStream allocations to a multiple of kCodeAlignment, see
   //    TrailingPaddingSizeFor.
   // Together, the IStream object itself will always start at offset

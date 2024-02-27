@@ -362,7 +362,7 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateAndPartiallyCommitMemory(
     return allocation_base != nullptr;
   };
   if (!gc_retry(allocate_pages)) {
-    // Page allocator could not reserve enough pages.
+    // PageMetadata allocator could not reserve enough pages.
     if (isolate != nullptr) {
       RecordStatus(isolate, AllocationStatus::kOtherFailure);
     }
