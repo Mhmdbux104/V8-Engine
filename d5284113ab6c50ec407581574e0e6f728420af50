@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8d91ee_acb02b57",
+        "filename": "src/compiler/turboshaft/js-generic-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T13:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32b85bf_cbb2004e",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84f5326e_ba3a24f4",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-02-27T09:47:44Z",
       "side": 1,
       "message": "Nit: `hopefully already replaced` or `should have already replaced`.",
+      "range": {
+        "startLine": 19,
+        "startChar": 49,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094f0b7c_f3b87868",
+        "filename": "src/compiler/turboshaft/js-generic-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T13:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84f5326e_ba3a24f4",
       "range": {
         "startLine": 19,
         "startChar": 49,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec720486_f4cf2078",
+        "filename": "src/compiler/turboshaft/js-generic-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T13:06:44Z",
+      "side": 1,
+      "message": "V\u003cObject\u003e and V\u003cTagged\u003e are the same, but I think that we should in general use `V\u003cObject\u003e` rather than `V\u003cTagged\u003e` (there is a TODO saying \"replace all uses of V\u003cTagged\u003e by V\u003cObject\u003e somewhere; we should do this at some point).\n\nI\u0027ve replaced this V\u003cTagged\u003e with a V\u003cObject\u003e accordingly ;)",
+      "parentUuid": "ab16affd_c4095346",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe01aafc_bcd43753",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3c461e_7ddff099",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T13:06:44Z",
+      "side": 1,
+      "message": "Whups :D",
+      "parentUuid": "fe01aafc_bcd43753",
+      "range": {
+        "startLine": 687,
+        "startChar": 26,
+        "endLine": 687,
+        "endChar": 32
+      },
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf41dc3e_18bd0775",
@@ -140,6 +236,30 @@
       "writtenOn": "2024-02-27T09:47:44Z",
       "side": 1,
       "message": "What about pre-increment and -decrement?",
+      "range": {
+        "startLine": 646,
+        "startChar": 4,
+        "endLine": 647,
+        "endChar": 18
+      },
+      "revId": "d5284113ab6c50ec407581574e0e6f728420af50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81142a0e_14029902",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-27T13:06:44Z",
+      "side": 1,
+      "message": "This is already handled at the bytecode level: a++/++a both produce a Inc bytecode. Nevertheless, I added post-decrement to make sure that there are no surprises :)",
+      "parentUuid": "bf41dc3e_18bd0775",
       "range": {
         "startLine": 646,
         "startChar": 4,
