@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4508b7be_6871c9af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-27T16:17:11Z",
+      "side": 1,
+      "message": "Thanks for skipping. I opened an issue for this, because I think we should actually fix this by always generating a valid module: https://crbug.com/v8/14639",
+      "revId": "b1423d50e0d49a445b61902b73c73e8e917fb22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
