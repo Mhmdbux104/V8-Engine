@@ -136,6 +136,20 @@ class FastCApiObject {
            static_cast<double>(arg_f32) + arg_f64;
   }
 
+  static void NoopMaybeFastFastCallback(Local<Object> receiver,
+                                        FastApiCallbackOptions& options) {
+    options.fallback = false;
+  }
+
+  static void NoopMaybeFastSlowCallback(
+      const FunctionCallbackInfo<Value>& info) {
+    // Do nothing.
+  }
+
+  static void NoopAlwaysSlow(const FunctionCallbackInfo<Value>& info) {
+    // Do nothing.
+  }
+
 #ifdef V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS
   static AnyCType AddAllFastCallbackNoOptionsPatch(
       AnyCType receiver, AnyCType should_fallback, AnyCType arg_i32,
@@ -1472,6 +1486,21 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
                               Local<Value>(), signature, 1,
                               ConstructorBehavior::kThrow,
                               SideEffectType::kHasSideEffect, &add_all_c_func));
+
+    CFunction noop_maybe_fast_func =
+        CFunction::Make(FastCApiObject::NoopMaybeFastFastCallback);
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "noop_maybe_fast",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::NoopMaybeFastSlowCallback, Local<Value>(),
+            signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &noop_maybe_fast_func));
+
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "noop_always_slow",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::NoopAlwaysSlow, Local<Value>(), signature,
+            1, ConstructorBehavior::kThrow, SideEffectType::kHasSideEffect));
 
     CFunction add_all_seq_c_func = CFunction::Make(
         FastCApiObject::AddAllSequenceFastCallback V8_IF_USE_SIMULATOR(
