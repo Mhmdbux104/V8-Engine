@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "0be57f27_17aca86e",
         "filename": "src/base/bits.h",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Calling CountTrailingZeros directly doesn\u0027t work?\n\nIf not, s/ZerosSize/ZerosSizet/ and you could #ifdef V8_TARGET_ARCH_64_BIT",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7a46a4c4_3aa778d5",
         "filename": "src/builtins/base.tq",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "Please clarify if 0 is included",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a03af222_1e73eb76",
         "filename": "src/builtins/builtins-typed-array-gen.cc",
@@ -48,10 +49,10 @@
       "side": 1,
       "message": "bit simpler: SmiUntag(SmiShl(length, esl))\n\nIs this guaranteed to not overflow?",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "087fc800_fec53de6",
         "filename": "src/builtins/builtins-typed-array-gen.cc",
@@ -65,10 +66,10 @@
       "side": 1,
       "message": "Same here, can this not overflow the uintptr range?",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4cd266c2_e6aaf7b1",
         "filename": "src/builtins/builtins-typed-array-gen.cc",
@@ -82,10 +83,10 @@
       "side": 1,
       "message": "nit: kOnHeapThreshold",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "ecc0ec82_c17f7255",
         "filename": "src/builtins/builtins-typed-array-gen.cc",
@@ -99,10 +100,10 @@
       "side": 1,
       "message": "To 0? What about ChangeNonnegativeNTUP below?",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "c364c636_57868f6f",
         "filename": "src/builtins/builtins-typed-array-gen.cc",
@@ -116,10 +117,10 @@
       "side": 1,
       "message": "If necessary we could be smarter at some point and replace this by an indexed load.",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4fda2ca7_59394129",
         "filename": "src/builtins/builtins-typed-array-gen.cc",
@@ -133,10 +134,10 @@
       "side": 1,
       "message": "memcpy",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "6ad63601_b4472141",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
@@ -150,10 +151,10 @@
       "side": 1,
       "message": "Could you give an overview of what changed here? Would it be easy to revert to the original state (in tq) and then make the larger changes (if they exist) in a separate CL? If possible I\u0027d like to avoid comparing all of this line by line :)",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "164f2c4b_aa1b0abe",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
@@ -167,10 +168,10 @@
       "side": 1,
       "message": "We need to throw invalid length here.",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d50eab81_d8d907de",
         "filename": "src/code-stub-assembler.cc",
@@ -184,8 +185,139 @@
       "side": 1,
       "message": "What should happen for NaNs, Infinity etc?",
       "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
+  "submitRequirementResults": [
+    {
+      "submitRequirement": {
+        "name": "Code-Owners",
+        "description": {
+          "value": "User with the code owner override approved the change"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "has:enabled_code-owners"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "has:approval_code-owners"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Owners-Override\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:enabled_code-owners"],"failingAtoms":[]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:approval_code-owners"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["has:approval_code-owners"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Owners-Override=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Owners-Override=+1"]}
+      },
+      "patchSetCommitId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Code-Review",
+        "description": {
+          "value": "Submit requirement for the \u0027Code-Review\u0027 label"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Code-Review\u003dMAX,user\u003dnon_uploader -label:Code-Review\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1 AND -label:Code-Review\u003dMIN"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MAX,user=non_uploader","label:Code-Review=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1 AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1","label:Code-Review=MIN"]}
+      },
+      "patchSetCommitId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Review-Enforcement",
+        "description": {
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:review-enforced_gerrit"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:review-enforcement-satisfied_gerrit"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforcement-satisfied_gerrit"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Verified",
+        "description": {
+          "value": "Submit requirement for the \u0027Verified\u0027 label"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:false"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:true"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:false"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:false"]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:true"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
     }
   ]
 }
