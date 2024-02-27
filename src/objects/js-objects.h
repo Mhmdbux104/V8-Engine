@@ -142,6 +142,9 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
 
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetProperty(
       Isolate* isolate, Handle<JSReceiver> receiver, const char* key);
+  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object>
+  GetPropertyIfNotAccessor(Isolate* isolate, Handle<JSReceiver> receiver,
+                           Handle<Name> name);
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetProperty(
       Isolate* isolate, Handle<JSReceiver> receiver, Handle<Name> name);
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetElement(
@@ -519,6 +522,12 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
                                               Isolate* isolate);
   static bool UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate);
   static Tagged<Map> InvalidatePrototypeChains(Tagged<Map> map);
+  static Tagged<Map> InvalidateInterestingChains(Tagged<Map> map,
+                                                 Isolate* isolate);
+  static Tagged<Map> InvalidateToStringChains(Tagged<Map> map,
+                                              Isolate* isolate);
+  static void TryResetInterestingCell(Isolate* isolate, Tagged<Object> obj);
+  static void TryResetToStringCell(Isolate* isolate, Tagged<Object> obj);
   static void InvalidatePrototypeValidityCell(Tagged<JSGlobalObject> global);
 
   // Updates prototype chain tracking information when an object changes its

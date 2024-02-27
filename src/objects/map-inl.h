@@ -778,6 +778,7 @@ void Map::AppendDescriptor(Isolate* isolate, Descriptor* desc) {
   // Properly mark the map if the {desc} is an "interesting symbol".
   if (desc->GetKey()->IsInteresting(isolate)) {
     set_may_have_interesting_properties(true);
+    JSObject::InvalidateInterestingChains(Tagged<Map>(*this), isolate);
   }
   PropertyDetails details = desc->GetDetails();
   if (details.location() == PropertyLocation::kField) {
@@ -890,11 +891,32 @@ bool Map::IsPrototypeValidityCellValid() const {
   Tagged<Object> validity_cell = prototype_validity_cell(kRelaxedLoad);
   if (IsSmi(validity_cell)) {
     // Smi validity cells should always be considered valid.
-    DCHECK_EQ(Smi::cast(validity_cell).value(), Map::kPrototypeChainValid);
+    DCHECK_EQ(Smi::cast(validity_cell).value(),
+              Map::PrototypeChainInvalidBit::encode(false));
     return true;
   }
   Tagged<Smi> cell_value = Smi::cast(Cell::cast(validity_cell)->value());
-  return cell_value == Smi::FromInt(Map::kPrototypeChainValid);
+  return !Map::PrototypeChainInvalidBit::decode(Smi::ToInt(cell_value));
+}
+
+bool Map::IsInterestingBitValidityCellValid() const {
+  Tagged<Object> validity_cell = prototype_validity_cell(kRelaxedLoad);
+  if (IsSmi(validity_cell)) {
+    // Smi validity cells should always be considered invalid.
+    return false;
+  }
+  Tagged<Smi> cell_value = Smi::cast(Cell::cast(validity_cell)->value());
+  return !Map::InterestingPropertyMayInvalidBit::decode(Smi::ToInt(cell_value));
+}
+
+bool Map::IsToStringValidityCellValid() const {
+  Tagged<Object> validity_cell = prototype_validity_cell(kRelaxedLoad);
+  if (IsSmi(validity_cell)) {
+    // Smi validity cells should always be considered invalid.
+    return false;
+  }
+  Tagged<Smi> cell_value = Smi::cast(Cell::cast(validity_cell)->value());
+  return !Map::ToStringMayInvalidBit::decode(Smi::ToInt(cell_value));
 }
 
 DEF_GETTER(Map, GetConstructorRaw, Tagged<Object>) {

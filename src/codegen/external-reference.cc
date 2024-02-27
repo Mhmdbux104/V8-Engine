@@ -1406,6 +1406,22 @@ static Address InvalidatePrototypeChainsWrapper(Address raw_map) {
 FUNCTION_REFERENCE(invalidate_prototype_chains_function,
                    InvalidatePrototypeChainsWrapper)
 
+static void TryResetInterestingCellWrapper(Isolate* isolate, Address raw_obj) {
+  Tagged<Object> obj = HeapObject::cast(Tagged<Object>(raw_obj));
+  JSObject::TryResetInterestingCell(isolate, obj);
+}
+
+FUNCTION_REFERENCE(try_reset_interesting_cell_function,
+                   TryResetInterestingCellWrapper)
+
+static void TryResetToStringCellWrapper(Isolate* isolate, Address raw_obj) {
+  Tagged<Object> obj = HeapObject::cast(Tagged<Object>(raw_obj));
+  JSObject::TryResetToStringCell(isolate, obj);
+}
+
+FUNCTION_REFERENCE(try_reset_tostring_cell_function,
+                   TryResetToStringCellWrapper)
+
 double modulo_double_double(double x, double y) { return Modulo(x, y); }
 
 FUNCTION_REFERENCE_WITH_TYPE(mod_two_doubles_operation, modulo_double_double,

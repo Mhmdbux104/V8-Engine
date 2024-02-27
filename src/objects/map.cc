@@ -1521,6 +1521,7 @@ Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
   Handle<Name> name;
   if (maybe_name.ToHandle(&name) && name->IsInteresting(isolate)) {
     result->set_may_have_interesting_properties(true);
+    JSObject::InvalidateInterestingChains(*result, isolate);
   }
 
   if (map->is_prototype_map()) {
@@ -2333,6 +2334,7 @@ void Map::SetShouldBeFastPrototypeMap(Handle<Map> map, bool value,
 Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
                                                           Isolate* isolate) {
   Handle<Object> maybe_prototype;
+  // PrintF("GetOrCreatePrototypeChainValidityCell\n");
   if (IsJSGlobalObjectMap(*map)) {
     DCHECK(map->is_prototype_map());
     // Global object is prototype of a global proxy and therefore we can
@@ -2343,7 +2345,8 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
         handle(map->GetPrototypeChainRootMap(isolate)->prototype(), isolate);
   }
   if (!IsJSObjectThatCanBeTrackedAsPrototype(*maybe_prototype)) {
-    return handle(Smi::FromInt(Map::kPrototypeChainValid), isolate);
+    return handle(Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false)),
+                  isolate);
   }
   Handle<JSObject> prototype = Handle<JSObject>::cast(maybe_prototype);
   // Ensure the prototype is registered with its own prototypes so its cell
@@ -2356,13 +2359,32 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
   // Return existing cell if it's still valid.
   if (IsCell(maybe_cell)) {
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    if (cell->value() == Smi::FromInt(Map::kPrototypeChainValid)) {
+    if (!Map::PrototypeChainInvalidBit::decode(
+            Smi::cast(cell->value()).value())) {
       return handle(cell, isolate);
     }
   }
   // Otherwise create a new cell.
-  Handle<Cell> cell =
-      isolate->factory()->NewCell(Smi::FromInt(Map::kPrototypeChainValid));
+  Handle<Cell> cell = isolate->factory()->NewCell(
+      Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false)));
+  // PrintF("allocate a new cell!\n");
+  // cell->HeapObjectPrint(std::cout);
+  bool interesting_invalid_bit = true;
+  bool toString_invalid_bit = true;
+
+  if (IsCell(maybe_cell)) {
+    Tagged<Cell> cur_cell = Cell::cast(maybe_cell);
+    interesting_invalid_bit = Map::InterestingPropertyMayInvalidBit::decode(
+        Smi::cast(cur_cell->value()).value());
+    toString_invalid_bit = Map::ToStringMayInvalidBit::decode(
+        Smi::cast(cur_cell->value()).value());
+  }
+
+  Tagged<Smi> new_invalid_value = Smi::FromInt(
+      Map::PrototypeChainInvalidBit::encode(false) |
+      Map::InterestingPropertyMayInvalidBit::encode(interesting_invalid_bit) |
+      Map::ToStringMayInvalidBit::encode(toString_invalid_bit));
+  cell->set_value(new_invalid_value);
   prototype->map()->set_prototype_validity_cell(*cell, kRelaxedStore);
   return cell;
 }
@@ -2373,7 +2395,7 @@ bool Map::IsPrototypeChainInvalidated(Tagged<Map> map) {
   Tagged<Object> maybe_cell = map->prototype_validity_cell(kRelaxedLoad);
   if (IsCell(maybe_cell)) {
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    return cell->value() != Smi::FromInt(Map::kPrototypeChainValid);
+    return Map::PrototypeChainInvalidBit::decode(Smi::ToInt(cell->value()));
   }
   return true;
 }

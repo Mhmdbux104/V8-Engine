@@ -207,10 +207,21 @@ transitioning builtin NonPrimitiveToPrimitive_Number(
 
 transitioning macro NonPrimitiveToPrimitive_String_Inline(
     implicit context: Context)(input: JSReceiver): JSPrimitive {
-  const exoticToPrimitive: JSAny = TryGetExoticToPrimitive(input)
-      otherwise return OrdinaryToPrimitive_String_Inline(input);
-  return CallExoticToPrimitive(
-      input, exoticToPrimitive, StringStringConstant());
+  try {
+    if (CanUseFastObjectToString(context, input)) {
+      // Print("fast path");
+      // Print(input);
+      return kObjectToString;
+    }
+    // Print("slow path");
+    // Print(input);
+    const exoticToPrimitive: JSAny = TryGetExoticToPrimitive(input)
+        otherwise goto ToString;
+    return CallExoticToPrimitive(
+        input, exoticToPrimitive, StringStringConstant());
+  } label ToString {
+    return OrdinaryToPrimitive_String_Inline(input);
+  }
 }
 
 transitioning builtin NonPrimitiveToPrimitive_String(
