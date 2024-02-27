@@ -1682,7 +1682,50 @@ TEST_F(InstructionSelectorTest, EqualZeroAndBranch) {
     EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(0)));
   }
 }
-
+/*
+TEST_F(InstructionSelectorTest, ConditionalCompares) {
+  {
+    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
+                    MachineType::Int32(), MachineType::Int32());
+    Node* lt = m.Int32LessThan(m.Parameter(0), m.Parameter(1));
+    Node* gt = m.Int32LessThan(m.Parameter(0), m.Parameter(2));
+    m.Return(m.Word32And(lt, gt));
+    Stream s = m.Build();
+    EXPECT_EQ(kArm64Cmp32, s[0]->arch_opcode());
+    EXPECT_EQ(kFlags_conditional_set, s[0]->flags_mode());
+    EXPECT_EQ(9U, s[0]->InputCount());
+    EXPECT_EQ(1U, s[0]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Int32(), MachineType::Int64(),
+                    MachineType::Int64(), MachineType::Int64());
+    Node* a = m.Word64Equal(m.Parameter(0), m.Parameter(1));
+    Node* b = m.Word64Equal(m.Parameter(0), m.Parameter(2));
+    Node* c = m.Word64NotEqual(m.Parameter(0), m.Int64Constant(42));
+    m.Return(m.Word32Or(m.Word32Or(a, b), c));
+    Stream s = m.Build();
+    EXPECT_EQ(kArm64Cmp, s[0]->arch_opcode());
+    EXPECT_EQ(kFlags_conditional_set, s[0]->flags_mode());
+    EXPECT_EQ(14U, s[0]->InputCount());
+    EXPECT_EQ(1U, s[0]->OutputCount());
+  }
+  {
+    StreamBuilder m(this, MachineType::Int32(), MachineType::Int64(),
+                    MachineType::Int64(), MachineType::Int64());
+    Node* a = m.Word64Equal(m.Parameter(0), m.Int64Constant(30));
+    Node* b = m.Word64Equal(m.Parameter(0), m.Int64Constant(50));
+    Node* c = m.Uint64LessThanOrEqual(m.Parameter(0), m.Parameter(1));
+    Node* d = m.Uint64GreaterThanOrEqual(m.Parameter(0), m.Parameter(2));
+    m.Return(m.Word32And(m.Word32And(m.Word32Or(a, b), c), d));
+    Stream s = m.Build();
+    EXPECT_EQ(kArm64Cmp, s[0]->arch_opcode());
+    EXPECT_EQ(50, s.ToInt64(s[0]->InputAt(1)));
+    EXPECT_EQ(kFlags_conditional_set, s[0]->flags_mode());
+    EXPECT_EQ(19U, s[0]->InputCount());
+    EXPECT_EQ(1U, s[0]->OutputCount());
+  }
+}
+*/
 // -----------------------------------------------------------------------------
 // Add and subtract instructions with overflow.
 

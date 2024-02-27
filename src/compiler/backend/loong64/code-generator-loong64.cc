@@ -2345,6 +2345,11 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
   }
 }
 
+void CodeGenerator::AssembleArchConditionalBoolean(
+    Instruction* instr, FlagsCondition compare_condition) {
+  UNREACHABLE();
+}
+
 void CodeGenerator::AssembleArchBinarySearchSwitch(Instruction* instr) {
   Loong64OperandConverter i(this, instr);
   Register input = i.InputRegister(0);
