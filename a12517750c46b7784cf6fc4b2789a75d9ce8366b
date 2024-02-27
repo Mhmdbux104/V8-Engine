@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c035c18e_bdd96c6d",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2024-02-27T18:40:53Z",
+      "side": 1,
+      "message": "Because it defines labels and has gotos - I don\u0027t think a helper function would work for that? I thought it was a bit better than duplicating the code everywhere, but happy to consider alternatives. If this is being done for each microtask type, and the CPED is stored at the same spot in each microtask object, maybe this can just happen once before the switch.",
+      "parentUuid": "28eeb6fb_10269a06",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "a12517750c46b7784cf6fc4b2789a75d9ce8366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62c6a9be_2001fd96",
         "filename": "src/builtins/builtins-microtask-queue-gen.cc",
         "patchSetId": 10
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-27T15:21:08Z",
       "side": 1,
       "message": "why do we only care about doing this for the isolate CPED, and not the context one?",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 37
+      },
+      "revId": "a12517750c46b7784cf6fc4b2789a75d9ce8366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84895b79_1c085964",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2024-02-27T18:40:53Z",
+      "side": 1,
+      "message": "Briefly mentioned in the CL description: the Context one is V8_DEPRECATE_SOON, so I didn\u0027t think making changes to it was necessary. I need to check the deprecation policy, but I think enough time might have elapsed to transition to V8_DEPRECATED.",
+      "parentUuid": "62c6a9be_2001fd96",
       "range": {
         "startLine": 24,
         "startChar": 10,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c7e071d_a57dcc22",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2024-02-27T18:40:53Z",
+      "side": 1,
+      "message": "The way it works in blink is we create a `TaskScope` prior to executing script. The `TaskScope` sets the Isolate\u0027s CPED and restores it to the previous value once it\u0027s destroyed. We might create these when:\n 1. dispatching an event (runs N \u003e\u003d 0 v8 callbacks + RunMicrotasks (depending on nesting level))\n 2. invoking a v8 callback (1 v8 callback + RunMicrotasks)\n 3. invoking \u003cscript\u003e (+ RunMicrotasks)\n\nSince `TaskScope`s are on the callback (or higher) level, CPED might be non-undefined at the start of RunMicrotasks. Most of the time it\u0027s okay to unconditionally clear CPED after each microtask, but (1) is a problem because during event dispatch we might run multiple callbacks under the same `TaskScope`. I started with a fix on the Blink side, but it\u0027s much more involved [1] -- and it doesn\u0027t prevent leaking due to not setting CPED to undefined.\n\nThe requirements as I see it are:\n 1. At the start of a microtask, we need to guarantee the Isolate\u0027s CPED is set to the microtask\u0027s CPED\u0027s -- whether or not it\u0027s defined.\n \n 2. The value of CPED should be the same before and after RunMicrotasks (if we don\u0027t want to provide that guarantee in v8, we could do something like [1] in blink).\n\nThe CL\u0027s approach is to leave the only-set-if-not-undefined behavior and ensure the precondition that CPED is undefined by clearing it in RunMicrotasks. This assumes CPED isn\u0027t leaked during the microtask (set and not reset), which is true for blink anyway since a `TaskScope` can\u0027t be created in a microtask in a way that spans multiple microtasks.\n\nBut alternatively, we could change store the Isolate\u0027s CPED at the start of the microtask and set the Isolate\u0027s CPED to the one in the Microtask object, and then restore the previous value after the microtask runs. This would probably be cleaner, but I was worried about introducing removing the only-set-if-not-undefined behavior (although it\u0027s not clear to me how much that helps).\n\n[1]https://chromium-review.googlesource.com/c/chromium/src/+/5274131",
+      "parentUuid": "54a23a31_c54cd448",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "a12517750c46b7784cf6fc4b2789a75d9ce8366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42f690a1_6b4ed78e",
         "filename": "src/objects/promise.tq",
         "patchSetId": 10
@@ -100,6 +172,30 @@
       "writtenOn": "2024-02-27T15:21:08Z",
       "side": 1,
       "message": "why move this?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "a12517750c46b7784cf6fc4b2789a75d9ce8366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1479f96_654fee4f",
+        "filename": "src/objects/promise.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2024-02-27T18:40:53Z",
+      "side": 1,
+      "message": "The PromiseReaction and PromiseReactionJobTask layouts need to match exactly since the former gets cast to the latter (there are a bunch of static asserts that the offsets match); so, lifting the field into Microtask requires it. We could alternatively not lift it and replicate it in each class.",
+      "parentUuid": "42f690a1_6b4ed78e",
       "range": {
         "startLine": 41,
         "startChar": 2,
