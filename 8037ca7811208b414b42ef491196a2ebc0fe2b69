@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d1a0e4_c175ce8a",
+        "filename": "test/mjsunit/wasm/generate-random-module.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-27T15:33:07Z",
+      "side": 1,
+      "message": "Note that I\u0027ll be excluding this test case on non-simd as any change to the module generation can cause this test case to change and generate simd instructions (happening on mine):\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5324481/comment/e46360dd_997e4567/",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "8037ca7811208b414b42ef491196a2ebc0fe2b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
