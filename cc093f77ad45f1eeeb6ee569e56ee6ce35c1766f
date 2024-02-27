@@ -33,6 +33,24 @@
       "message": "Depending on the seed we might or might not generate simd.\nAny changes to the module generation can change what is generated for a given seed.",
       "revId": "cc093f77ad45f1eeeb6ee569e56ee6ce35c1766f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98913e7_5b0e62fd",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 10
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-27T15:38:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e46360dd_997e4567",
+      "revId": "cc093f77ad45f1eeeb6ee569e56ee6ce35c1766f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
