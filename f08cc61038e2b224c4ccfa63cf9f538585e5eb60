@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84a373c_60f9fc88",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-27T13:36:22Z",
+      "side": 0,
+      "message": "I didn\u0027t spend any energy on trying to make this work with the macro. 😊",
+      "range": {
+        "startLine": 1484,
+        "startChar": 22,
+        "endLine": 1484,
+        "endChar": 28
+      },
+      "revId": "f08cc61038e2b224c4ccfa63cf9f538585e5eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
