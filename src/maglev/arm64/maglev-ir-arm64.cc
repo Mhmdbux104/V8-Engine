@@ -730,16 +730,17 @@ void GenerateReduceInterruptBudget(MaglevAssembler* masm, Node* node,
   Register scratch = temps.Acquire();
   Register feedback_cell = scratch;
   Register budget = temps.Acquire().W();
+  auto offset = type == ReduceInterruptBudgetType::kLoop
+                    ? FeedbackCell::kLoopInterruptBudgetOffset
+                    : FeedbackCell::kEntryInterruptBudgetOffset;
   __ Ldr(feedback_cell,
          MemOperand(fp, StandardFrameConstants::kFunctionOffset));
   __ LoadTaggedField(
       feedback_cell,
       FieldMemOperand(feedback_cell, JSFunction::kFeedbackCellOffset));
-  __ Ldr(budget,
-         FieldMemOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset));
+  __ Ldr(budget, FieldMemOperand(feedback_cell, offset));
   __ Subs(budget, budget, Immediate(amount));
-  __ Str(budget,
-         FieldMemOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset));
+  __ Str(budget, FieldMemOperand(feedback_cell, offset));
   ZoneLabelRef done(masm);
   __ JumpToDeferredIf(lt, HandleInterruptsAndTiering, done, node, type,
                       scratch);
@@ -755,7 +756,7 @@ void ReduceInterruptBudgetForLoop::SetValueLocationConstraints() {
 void ReduceInterruptBudgetForLoop::GenerateCode(MaglevAssembler* masm,
                                                 const ProcessingState& state) {
   GenerateReduceInterruptBudget(masm, this, ReduceInterruptBudgetType::kLoop,
-                                amount());
+                                1);
 }
 
 int ReduceInterruptBudgetForReturn::MaxCallStackArgs() const { return 1; }
@@ -765,7 +766,7 @@ void ReduceInterruptBudgetForReturn::SetValueLocationConstraints() {
 void ReduceInterruptBudgetForReturn::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   GenerateReduceInterruptBudget(masm, this, ReduceInterruptBudgetType::kReturn,
-                                amount());
+                                1);
 }
 
 // ---

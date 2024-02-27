@@ -399,12 +399,16 @@ void BaselineAssembler::TryLoadOptimizedOsrCode(Register scratch_and_result,
 }
 
 void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
-    int32_t weight, Label* skip_interrupt_label) {
+    ReduceInterruptBudgetType type, int32_t weight,
+    Label* skip_interrupt_label) {
   ASM_CODE_COMMENT(masm_);
   ScratchRegisterScope scratch_scope(this);
   Register feedback_cell = scratch_scope.AcquireScratch();
   LoadFeedbackCell(feedback_cell);
-  __ addl(FieldOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset),
+  __ addl(FieldOperand(feedback_cell,
+                       type == ReduceInterruptBudgetType::kLoop
+                           ? FeedbackCell::kLoopInterruptBudgetOffset
+                           : FeedbackCell::kEntryInterruptBudgetOffset),
           Immediate(weight));
   if (skip_interrupt_label) {
     DCHECK_LT(weight, 0);
@@ -413,12 +417,16 @@ void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
 }
 
 void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
-    Register weight, Label* skip_interrupt_label) {
+    ReduceInterruptBudgetType type, Register weight,
+    Label* skip_interrupt_label) {
   ASM_CODE_COMMENT(masm_);
   ScratchRegisterScope scratch_scope(this);
   Register feedback_cell = scratch_scope.AcquireScratch();
   LoadFeedbackCell(feedback_cell);
-  __ addl(FieldOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset),
+  __ addl(FieldOperand(feedback_cell,
+                       type == ReduceInterruptBudgetType::kLoop
+                           ? FeedbackCell::kLoopInterruptBudgetOffset
+                           : FeedbackCell::kEntryInterruptBudgetOffset),
           weight);
   if (skip_interrupt_label) __ j(greater_equal, skip_interrupt_label);
 }
@@ -557,7 +565,8 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
     ASM_CODE_COMMENT_STRING(masm, "Update Interrupt Budget");
 
     Label skip_interrupt_label;
-    __ AddToInterruptBudgetAndJumpIfNotExceeded(weight, &skip_interrupt_label);
+    __ AddToInterruptBudgetAndJumpIfNotExceeded(
+        ReduceInterruptBudgetType::kReturn, weight, &skip_interrupt_label);
     {
       __ masm()->SmiTag(params_size);
       __ Push(params_size, kInterpreterAccumulatorRegister);

@@ -43,7 +43,7 @@ extern class ClosureFeedbackCellArray extends HeapObject {
 extern class FeedbackVector extends HeapObject {
   const length: int32;
   invocation_count: int32;
-  @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
+  deopt_count: uint32;
   invocation_count_before_stable: uint8;
   osr_state: OsrState;
   flags: FeedbackVectorFlags;
