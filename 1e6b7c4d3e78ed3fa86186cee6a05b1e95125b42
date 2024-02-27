@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a8c6061_5b3e2a50",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-02-27T13:38:24Z",
+      "side": 1,
+      "message": "It is still used to generate the `FILTER_QUANTIFIER` and `SET_QUANTIFIER_TO_CLOCK` instructions ([here](https://chromium-review.googlesource.com/c/v8/v8/+/5258237/6/src/regexp/experimental/experimental-compiler.cc#447) and [here](https://chromium-review.googlesource.com/c/v8/v8/+/5258237/6/src/regexp/experimental/experimental-compiler.cc#894)).\n\nCounting the quantifiers during the AST\u0027s compilation would probably be quite hard and clumsy, since `CompileVisitor` and `FilterGroupsCompileVisitor` do not traverse the tree in the same order - the former uses pre-order traversal, while the latter uses level-order traversal.",
+      "parentUuid": "4e9f647c_912567a8",
+      "range": {
+        "startLine": 589,
+        "startChar": 6,
+        "endLine": 589,
+        "endChar": 12
+      },
+      "revId": "1e6b7c4d3e78ed3fa86186cee6a05b1e95125b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cded0717_cbcad5b8",
         "filename": "src/regexp/regexp-parser.cc",
         "patchSetId": 6
