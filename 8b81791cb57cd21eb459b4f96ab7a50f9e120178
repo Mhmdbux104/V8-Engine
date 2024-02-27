@@ -34,6 +34,23 @@
       "parentUuid": "34f779d1_e181d274",
       "revId": "8b81791cb57cd21eb459b4f96ab7a50f9e120178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8f2ad0_0a5f5220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-27T12:44:50Z",
+      "side": 1,
+      "message": "LGTM (it doesn\u0027t stick if you remove files from the CL)",
+      "revId": "8b81791cb57cd21eb459b4f96ab7a50f9e120178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
