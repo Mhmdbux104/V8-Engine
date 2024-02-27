@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64dcdc2c_f1e910bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2024-02-27T02:56:00Z",
+      "side": 1,
+      "message": "Hi Leszek, could you PTAL? Thanks.",
+      "revId": "a12517750c46b7784cf6fc4b2789a75d9ce8366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
