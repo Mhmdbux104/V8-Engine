@@ -9693,15 +9693,12 @@ void MaglevGraphBuilder::PeelLoop() {
 }
 
 void MaglevGraphBuilder::VisitJumpLoop() {
-  const uint32_t relative_jump_bytecode_offset =
-      iterator_.GetUnsignedImmediateOperand(0);
   const int32_t loop_offset = iterator_.GetImmediateOperand(1);
   const FeedbackSlot feedback_slot = iterator_.GetSlotOperand(2);
   int target = iterator_.GetJumpTargetOffset();
 
   if (ShouldEmitInterruptBudgetChecks()) {
-    AddNewNode<ReduceInterruptBudgetForLoop>(
-        {}, relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1);
+    AddNewNode<ReduceInterruptBudgetForLoop>({});
   } else {
     AddNewNode<HandleNoHeapWritesInterrupt>({});
   }
@@ -10403,10 +10400,8 @@ void MaglevGraphBuilder::VisitReThrow() {
 
 void MaglevGraphBuilder::VisitReturn() {
   // See also: InterpreterAssembler::UpdateInterruptBudgetOnReturn.
-  const uint32_t relative_jump_bytecode_offset = iterator_.current_offset();
-  if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
-    AddNewNode<ReduceInterruptBudgetForReturn>({},
-                                               relative_jump_bytecode_offset);
+  if (ShouldEmitInterruptBudgetChecks()) {
+    AddNewNode<ReduceInterruptBudgetForReturn>({});
   }
 
   if (!is_inline()) {

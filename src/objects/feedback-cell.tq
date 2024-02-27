@@ -4,5 +4,7 @@
 
 extern class FeedbackCell extends Struct {
   value: Undefined|FeedbackVector|ClosureFeedbackCellArray;
-  interrupt_budget: int32;
+  // TODO(olivf): Reduce to int16
+  entry_interrupt_budget: int32;
+  loop_interrupt_budget: int32;
 }
