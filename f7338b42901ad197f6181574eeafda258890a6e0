@@ -16,6 +16,40 @@
       "message": "PTAL; not 100% sure where to place this check, but other factory methods have such logic, so I put it there.",
       "revId": "f7338b42901ad197f6181574eeafda258890a6e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e44bd81_f47a647a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-28T17:29:25Z",
+      "side": 1,
+      "message": "Ah nice, thanks! Looks good with a suggestion",
+      "revId": "f7338b42901ad197f6181574eeafda258890a6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf4772a_a26ae49a",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-28T17:29:25Z",
+      "side": 1,
+      "message": "The other types of fixed arrays have this check in their ::New methods, but that doesn\u0027t work here for the reason you\u0027re describing above (it\u0027s called during initialization). However, it should work if we ever have a trusted RO space. Maybe leave a comment here that these could move into ::New once/if we have trusted RO space?",
+      "revId": "f7338b42901ad197f6181574eeafda258890a6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
