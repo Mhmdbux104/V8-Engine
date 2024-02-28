@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4606e4cd_42c6a2a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-28T07:31:05Z",
+      "side": 1,
+      "message": "@mliedtke@chromium.org I don\u0027t see in turboshaft-graph-interface.cc the equivalent of the wasm-compiler.cc code that was modified in this CL: https://chromium-review.googlesource.com/c/v8/v8/+/5321466. Was this part not ported, or is it done differently now, or.. ?",
+      "revId": "2bd5d4743a733ee81271a33bd02ecf25dd69201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4abeadb1_c6777bcc",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-28T07:31:05Z",
+      "side": 1,
+      "message": "Let\u0027s make this a `V\u003cWordPtr\u003e`",
+      "range": {
+        "startLine": 2359,
+        "startChar": 2,
+        "endLine": 2359,
+        "endChar": 9
+      },
+      "revId": "2bd5d4743a733ee81271a33bd02ecf25dd69201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add20497_39701cf7",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-28T07:31:05Z",
+      "side": 1,
+      "message": "And this a `V\u003cObject\u003e`",
+      "range": {
+        "startLine": 2359,
+        "startChar": 29,
+        "endLine": 2359,
+        "endChar": 36
+      },
+      "revId": "2bd5d4743a733ee81271a33bd02ecf25dd69201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
