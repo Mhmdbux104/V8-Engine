@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e42746_43598c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2024-02-28T04:54:38Z",
+      "side": 1,
+      "message": "Hi Leszek - per comments on https://crrev.com/c/5316657, I\u0027m removing the Context APIs. I discussed the process w/ Michael today in office, and he suggested an exception since it has been at the deprecate-soon stage for an extended amount of time (since I\u0027ve been slow about moving things along), and this in (now) on the critical path for performance work (which the other CL unblocks). PTAL.",
+      "revId": "f4c55e1380f0782917fd01438382cd553d08ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
