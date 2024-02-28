@@ -118,6 +118,30 @@
       },
       "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e2f57a_73d8346c",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-02-28T23:42:23Z",
+      "side": 0,
+      "message": "Thanks for summarizing the differences, pretty much captured what I had seen as well. This is also my first decent contribution to V8 and I am learning a lot about various parts of the engine through this issue, thanks for taking the time to guide me through it!\n\nMy additional +1 for fat-table approach is based on the fact that table gc operations can be shared in this approach without any modifications since the Entry shapes are opaque to the gc functions whereas in the fat-space approach we would need changes to ensure the Entry are considered as pairs. I also saw there might be new gc logic changes to EPT based on https://chromium-review.googlesource.com/c/v8/v8/+/5185345 , so seems complexity would increase in the fat-space approach. The remaining table operations read, write and allocate are primarily dependent on the individual Entry so there will be some duplication in the helper methods.\n\nI am also not sure if the pointer dependent attributes size and in the future embedder field types will ever be need to be read separately (given there is no trust for these entries by themselves) so having them in a single entry makes the accessor implementations simpler.\n\nShould I start a design doc if this needs more discussion or abstract the compaction details to the base class `ExternalEntityTableWithCompaction` as next step ?",
+      "parentUuid": "3af7d942_b06e0db7",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
