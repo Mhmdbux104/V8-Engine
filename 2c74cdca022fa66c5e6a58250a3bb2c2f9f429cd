@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94976c7f_46bf61ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-28T21:55:04Z",
+      "side": 1,
+      "message": "@syg@chromium.org [My last CL](https://chromium-review.googlesource.com/c/v8/v8/+/5274251) is causing [failures](https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/30672/overview) because of unhandled snapshot serialization for the external pointers in the synchronization primitives.\n\nI think it should be ok to just add it to the \"not supported\" cases, WDYT?",
+      "revId": "2c74cdca022fa66c5e6a58250a3bb2c2f9f429cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
