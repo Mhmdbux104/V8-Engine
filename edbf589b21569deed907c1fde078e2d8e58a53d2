@@ -16,6 +16,160 @@
       "message": "PTAL. The build failures are from the no-wasm configs, which I fixed in the parent CL already. The other bots are green.",
       "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46aa380_70267e80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:14:18Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a391d0_09840a96",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2753,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:14:18Z",
+      "side": 1,
+      "message": "This change is just a cleanup, isn\u0027t it?",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7caae1_3ab87006",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:14:18Z",
+      "side": 1,
+      "message": "I introduced a generic wrapper for `kRuntimeTypeError` recently, I think it always gets used, and this code path here should be unreachable. If not, I think we should always use the generic wrapper, and make this code path here unreachable.",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d983e5e0_042dd387",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:14:18Z",
+      "side": 1,
+      "message": "Maybe add a comment about the +4 here.",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707c7a10_148c4d94",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:14:18Z",
+      "side": 1,
+      "message": "Is this `wasm_count - suspend`? Your code may be correct, but with all the `wasm_count - suspsend` around here, it looks suspicious if there is a lonely `wasm_count` for once. In any case, comments explaining the counts here would be nice.",
+      "range": {
+        "startLine": 564,
+        "startChar": 54,
+        "endLine": 564,
+        "endChar": 64
+      },
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96745d1a_0e26e2a3",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:14:18Z",
+      "side": 1,
+      "message": "I think you have to reset the variable after the last use, otherwise it remains active for the rest of the wrapper.\n\n```\nOpIndex result \u003d __ GetVariable(strict_d);\n__ SetVariable(strict_d, OpIndex::Invalid());\nreturn result;\n```",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5a87f3_d47509de",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:14:18Z",
+      "side": 1,
+      "message": "same here. You have to reset the variable.",
+      "range": {
+        "startLine": 1105,
+        "startChar": 11,
+        "endLine": 1105,
+        "endChar": 33
+      },
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194990be_7c5d723e",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:14:18Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1175,
+        "startChar": 11,
+        "endLine": 1175,
+        "endChar": 33
+      },
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
