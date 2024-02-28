@@ -33,11 +33,11 @@
 namespace v8 {
 namespace internal {
 
+#ifdef OBJECT_PRINT
+
 namespace {
 constexpr char kUnavailableString[] = "unavailable";
 }  // namespace
-
-#ifdef OBJECT_PRINT
 
 void Print(Tagged<Object> obj) {
   // Output into debugger's command window if a debugger is attached.
@@ -978,6 +978,72 @@ void AccessorInfo::AccessorInfoPrint(std::ostream& os) {
     os << "\n - maybe_redirected_getter: " << kUnavailableString;
     os << "\n - setter: " << kUnavailableString;
   }
+  os << '\n';
+}
+
+// void CallHandlerInfo::CallHandlerInfoPrint(std::ostream& os) {
+//   PrintHeader(os, "CallHandlerInfo");
+//   Isolate* isolate;
+//   if (GetIsolateFromHeapObject(*this, &isolate)) {
+//     os << "\n - callback: " << reinterpret_cast<void*>(callback(isolate));
+//     if (USE_SIMULATOR_BOOL) {
+//       os << "\n - maybe_redirected_callback: "
+//          << reinterpret_cast<void*>(maybe_redirected_callback(isolate));
+//     }
+//   } else {
+//     os << "\n - callback: " << kUnavailableString;
+//     os << "\n - maybe_redirected_callback: " << kUnavailableString;
+//   }
+//   os << "\n - data: " << Brief(data());
+//   os << "\n - side_effect_free: "
+//      << (IsSideEffectFreeCallHandlerInfo() ? "true" : "false");
+//   os << "\n - owner_template: " << Brief(owner_template());
+//   os << "\n";
+// }
+
+void FunctionTemplateInfo::FunctionTemplateInfoPrint(std::ostream& os) {
+  TorqueGeneratedFunctionTemplateInfo<
+      FunctionTemplateInfo, TemplateInfo>::FunctionTemplateInfoPrint(os);
+
+  os << " - is_object_template_call_handler: "
+     << is_object_template_call_handler();
+  os << "\n - has_side_effects: " << has_side_effects();
+
+  os << "\n - undetectable: " << undetectable();
+  os << "\n - needs_access_check: " << needs_access_check();
+  os << "\n - read_only_prototype: " << read_only_prototype();
+  os << "\n - remove_prototype: " << remove_prototype();
+  os << "\n - accept_any_receiver: " << accept_any_receiver();
+  os << "\n - published: " << published();
+
+  if (allowed_receiver_instance_type_range_start() ||
+      allowed_receiver_instance_type_range_end()) {
+    os << "\n - allowed_receiver_instance_type_range: ["
+       << allowed_receiver_instance_type_range_start() << ", "
+       << allowed_receiver_instance_type_range_end() << "]";
+  }
+
+  // os << " - is_special_data_property: " << is_special_data_property();
+  // os << "\n - is_sloppy: " << is_sloppy();
+  // os << "\n - replace_on_access: " << replace_on_access();
+  // os << "\n - getter_side_effect_type: "
+  //    << SideEffectType2String(getter_side_effect_type());
+  // os << "\n - setter_side_effect_type: "
+  //    << SideEffectType2String(setter_side_effect_type());
+  // os << "\n - initial_attributes: " << initial_property_attributes();
+  // Isolate* isolate;
+  // if (GetIsolateFromHeapObject(*this, &isolate)) {
+  //   os << "\n - getter: " << reinterpret_cast<void*>(getter(isolate));
+  //   if (USE_SIMULATOR_BOOL) {
+  //     os << "\n - maybe_redirected_getter: "
+  //        << reinterpret_cast<void*>(maybe_redirected_getter(isolate));
+  //   }
+  //   os << "\n - setter: " << reinterpret_cast<void*>(setter(isolate));
+  // } else {
+  //   os << "\n - getter: " << kUnavailableString;
+  //   os << "\n - maybe_redirected_getter: " << kUnavailableString;
+  //   os << "\n - setter: " << kUnavailableString;
+  // }
   os << '\n';
 }
 
@@ -2557,26 +2623,6 @@ void StoreHandler::StoreHandlerPrint(std::ostream& os) {
   os << "\n";
 }
 
-void CallHandlerInfo::CallHandlerInfoPrint(std::ostream& os) {
-  PrintHeader(os, "CallHandlerInfo");
-  Isolate* isolate;
-  if (GetIsolateFromHeapObject(*this, &isolate)) {
-    os << "\n - callback: " << reinterpret_cast<void*>(callback(isolate));
-    if (USE_SIMULATOR_BOOL) {
-      os << "\n - maybe_redirected_callback: "
-         << reinterpret_cast<void*>(maybe_redirected_callback(isolate));
-    }
-  } else {
-    os << "\n - callback: " << kUnavailableString;
-    os << "\n - maybe_redirected_callback: " << kUnavailableString;
-  }
-  os << "\n - data: " << Brief(data());
-  os << "\n - side_effect_free: "
-     << (IsSideEffectFreeCallHandlerInfo() ? "true" : "false");
-  os << "\n - owner_template: " << Brief(owner_template());
-  os << "\n";
-}
-
 void AllocationSite::AllocationSitePrint(std::ostream& os) {
   PrintHeader(os, "AllocationSite");
   if (this->HasWeakNext()) os << "\n - weak_next: " << Brief(weak_next());
@@ -3262,23 +3308,24 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
       os << ">";
       break;
     }
-    case CALL_HANDLER_INFO_TYPE: {
-      Tagged<CallHandlerInfo> info = CallHandlerInfo::cast(*this);
-      os << "<CallHandlerInfo ";
-      Isolate* isolate;
-      if (GetIsolateFromHeapObject(*this, &isolate)) {
-        os << "callback= " << reinterpret_cast<void*>(info->callback(isolate));
-      } else {
-        os << "callback= " << kUnavailableString;
-      }
-      os << ", data= " << Brief(info->data());
-      if (info->IsSideEffectFreeCallHandlerInfo()) {
-        os << ", side_effect_free= true>";
-      } else {
-        os << ", side_effect_free= false>";
-      }
-      break;
-    }
+    // case CALL_HANDLER_INFO_TYPE: {
+    //   Tagged<CallHandlerInfo> info = CallHandlerInfo::cast(*this);
+    //   os << "<CallHandlerInfo ";
+    //   Isolate* isolate;
+    //   if (GetIsolateFromHeapObject(*this, &isolate)) {
+    //     os << "callback= " <<
+    //     reinterpret_cast<void*>(info->callback(isolate));
+    //   } else {
+    //     os << "callback= " << kUnavailableString;
+    //   }
+    //   os << ", data= " << Brief(info->data());
+    //   if (info->IsSideEffectFreeCallHandlerInfo()) {
+    //     os << ", side_effect_free= true>";
+    //   } else {
+    //     os << ", side_effect_free= false>";
+    //   }
+    //   break;
+    // }
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_DISPATCH_TABLE_TYPE:
       os << "<WasmDispatchTable[" << WasmDispatchTable::cast(*this)->length()

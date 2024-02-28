@@ -74,7 +74,7 @@ StartupSerializer::~StartupSerializer() {
   for (Handle<AccessorInfo> info : accessor_infos_) {
     RestoreExternalReferenceRedirector(isolate(), *info);
   }
-  for (Handle<CallHandlerInfo> info : call_handler_infos_) {
+  for (Handle<FunctionTemplateInfo> info : call_handler_infos_) {
     RestoreExternalReferenceRedirector(isolate(), *info);
   }
   OutputStatistics("StartupSerializer");
@@ -110,8 +110,8 @@ void StartupSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
     Handle<AccessorInfo> info = Handle<AccessorInfo>::cast(obj);
     info->remove_getter_redirection(isolate());
     accessor_infos_.Push(*info);
-  } else if (USE_SIMULATOR_BOOL && IsCallHandlerInfo(*obj, cage_base)) {
-    Handle<CallHandlerInfo> info = Handle<CallHandlerInfo>::cast(obj);
+  } else if (USE_SIMULATOR_BOOL && IsFunctionTemplateInfo(*obj, cage_base)) {
+    Handle<FunctionTemplateInfo> info = Handle<FunctionTemplateInfo>::cast(obj);
     info->remove_callback_redirection(isolate());
     call_handler_infos_.Push(*info);
   } else if (IsScript(*obj, cage_base) &&

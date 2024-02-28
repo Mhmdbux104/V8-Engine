@@ -438,8 +438,8 @@ class ObjectStatsCollectorImpl {
   void RecordVirtualContext(Tagged<Context> context);
   void RecordVirtualFeedbackVectorDetails(Tagged<FeedbackVector> vector);
   void RecordVirtualFixedArrayDetails(Tagged<FixedArray> array);
-  void RecordVirtualFunctionTemplateInfoDetails(
-      Tagged<FunctionTemplateInfo> fti);
+  // void RecordVirtualFunctionTemplateInfoDetails(
+  //     Tagged<FunctionTemplateInfo> fti);
   void RecordVirtualJSGlobalObjectDetails(Tagged<JSGlobalObject> object);
   void RecordVirtualJSObjectDetails(Tagged<JSObject> object);
   void RecordVirtualMapDetails(Tagged<Map> map);
@@ -558,22 +558,22 @@ void ObjectStatsCollectorImpl::RecordVirtualAllocationSiteDetails(
                                  ObjectStats::BOILERPLATE_ELEMENTS_TYPE);
 }
 
-void ObjectStatsCollectorImpl::RecordVirtualFunctionTemplateInfoDetails(
-    Tagged<FunctionTemplateInfo> fti) {
-  // named_property_handler and indexed_property_handler are recorded as
-  // INTERCEPTOR_INFO_TYPE.
-  Tagged<HeapObject> call_code = fti->call_code(kAcquireLoad);
-  if (!IsUndefined(call_code, isolate())) {
-    RecordSimpleVirtualObjectStats(
-        fti, CallHandlerInfo::cast(call_code),
-        ObjectStats::FUNCTION_TEMPLATE_INFO_ENTRIES_TYPE);
-  }
-  if (!IsUndefined(fti->GetInstanceCallHandler(), isolate())) {
-    RecordSimpleVirtualObjectStats(
-        fti, CallHandlerInfo::cast(fti->GetInstanceCallHandler()),
-        ObjectStats::FUNCTION_TEMPLATE_INFO_ENTRIES_TYPE);
-  }
-}
+// void ObjectStatsCollectorImpl::RecordVirtualFunctionTemplateInfoDetails(
+//     Tagged<FunctionTemplateInfo> fti) {
+//   // named_property_handler and indexed_property_handler are recorded as
+//   // INTERCEPTOR_INFO_TYPE.
+//   Tagged<HeapObject> call_code = fti->call_code(kAcquireLoad);
+//   if (!IsUndefined(call_code, isolate())) {
+//     RecordSimpleVirtualObjectStats(
+//         fti, CallHandlerInfo::cast(call_code),
+//         ObjectStats::FUNCTION_TEMPLATE_INFO_ENTRIES_TYPE);
+//   }
+//   if (!IsUndefined(fti->GetInstanceCallHandler(), isolate())) {
+//     RecordSimpleVirtualObjectStats(
+//         fti, CallHandlerInfo::cast(fti->GetInstanceCallHandler()),
+//         ObjectStats::FUNCTION_TEMPLATE_INFO_ENTRIES_TYPE);
+//   }
+// }
 
 void ObjectStatsCollectorImpl::RecordVirtualJSGlobalObjectDetails(
     Tagged<JSGlobalObject> object) {
@@ -767,9 +767,10 @@ void ObjectStatsCollectorImpl::CollectStatistics(
         RecordVirtualBytecodeArrayDetails(BytecodeArray::cast(obj));
       } else if (InstanceTypeChecker::IsInstructionStream(instance_type)) {
         RecordVirtualCodeDetails(InstructionStream::cast(obj));
-      } else if (InstanceTypeChecker::IsFunctionTemplateInfo(instance_type)) {
-        RecordVirtualFunctionTemplateInfoDetails(
-            FunctionTemplateInfo::cast(obj));
+        // } else if
+        // (InstanceTypeChecker::IsFunctionTemplateInfo(instance_type)) {
+        //   RecordVirtualFunctionTemplateInfoDetails(
+        //       FunctionTemplateInfo::cast(obj));
       } else if (InstanceTypeChecker::IsJSGlobalObject(instance_type)) {
         RecordVirtualJSGlobalObjectDetails(JSGlobalObject::cast(obj));
       } else if (InstanceTypeChecker::IsJSObject(instance_type)) {

@@ -267,9 +267,10 @@ void AccessorAssembler::HandleLoadCallbackProperty(
 }
 
 void AccessorAssembler::HandleLoadAccessor(
-    const LazyLoadICParameters* p, TNode<CallHandlerInfo> call_handler_info,
-    TNode<Word32T> handler_word, TNode<DataHandler> handler,
-    TNode<Uint32T> handler_kind, ExitPoint* exit_point) {
+    const LazyLoadICParameters* p,
+    TNode<FunctionTemplateInfo> call_handler_info, TNode<Word32T> handler_word,
+    TNode<DataHandler> handler, TNode<Uint32T> handler_kind,
+    ExitPoint* exit_point) {
   Comment("api_getter");
   // Context is stored either in data2 or data3 field depending on whether
   // the access check is enabled for this handler or not.
@@ -1912,7 +1913,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
     {
       Comment("api_setter");
       CSA_DCHECK(this, TaggedIsNotSmi(handler));
-      TNode<CallHandlerInfo> call_handler_info = CAST(holder);
+      TNode<FunctionTemplateInfo> call_handler_info = CAST(holder);
 
       // Context is stored either in data2 or data3 field depending on whether
       // the access check is enabled for this handler or not.
