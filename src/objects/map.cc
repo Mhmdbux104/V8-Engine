@@ -176,8 +176,8 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
     case ACCESSOR_INFO_TYPE:
       return kVisitAccessorInfo;
 
-    case CALL_HANDLER_INFO_TYPE:
-      return kVisitCallHandlerInfo;
+    case FUNCTION_TEMPLATE_INFO_TYPE:
+      return kVisitFunctionTemplateInfo;
 
     case OBJECT_TEMPLATE_INFO_TYPE:
       return kVisitStruct;
