@@ -640,6 +640,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   void ForceDynamicLookup(VariableProxy* proxy);
 
+  // if declarations include any `using` declarations
+  bool has_using_declaration_ : 1;
+
  protected:
   explicit Scope(Zone* zone);
 
@@ -655,6 +658,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     Variable* result = variables_.Declare(
         zone, this, name, mode, kind, initialization_flag, maybe_assigned_flag,
         IsStaticFlag::kNotStatic, was_added);
+    if (mode == VariableMode::kUsing) has_using_declaration_ = true;
     if (*was_added) locals_.Add(result);
     return result;
   }
