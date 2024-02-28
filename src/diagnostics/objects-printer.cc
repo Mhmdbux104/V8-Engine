@@ -3410,8 +3410,29 @@ void Map::MapPrint(std::ostream& os) {
   } else {
     os << "\n - back pointer: " << Brief(GetBackPointer());
   }
-  os << "\n - prototype_validity cell: "
-     << Brief(prototype_validity_cell(kRelaxedLoad));
+  os << "\n - prototype_validity cell: ";
+  if (IsSmi(prototype_validity_cell(kRelaxedLoad))) {
+    os << "SMI,";
+  } else {
+    os << "Cell,";
+    Tagged<Cell> cell = Cell::cast(prototype_validity_cell(kRelaxedLoad));
+    ReadOnlyRoots roots = GetReadOnlyRoots();
+    if (cell == roots.invalid_prototype_valid_interesting_validity_cell() ||
+        cell == roots.invalid_prototype_invalid_interesting_validity_cell()) {
+      os << " defult one,";
+    }
+  }
+  os << " [" << Brief(prototype_validity_cell(kRelaxedLoad)) << "], ";
+  if (IsPrototypeValidityCellValid()) {
+    os << "prototype: valid, ";
+  } else {
+    os << "prototype: invalid, ";
+  }
+  if (IsInterestingBitValidityCellValid()) {
+    os << "interesting: valid, ";
+  } else {
+    os << "interesting: invalid, ";
+  }
   os << "\n - instance descriptors " << (owns_descriptors() ? "(own) " : "")
      << "#" << NumberOfOwnDescriptors() << ": "
      << Brief(instance_descriptors());

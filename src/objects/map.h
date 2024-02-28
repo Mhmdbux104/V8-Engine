@@ -498,8 +498,10 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // |kPrototypeChainValid| sentinel value.
   static Handle<Object> GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
                                                               Isolate* isolate);
-  static const int kPrototypeChainValid = 0;
-  static const int kPrototypeChainInvalid = 1;
+
+  using PrototypeChainInvalidBit = base::BitField<bool, 0, 1>;
+  using InterestingPropertyMayInvalidBit =
+      PrototypeChainInvalidBit::Next<bool, 1>;
 
   static bool IsPrototypeChainInvalidated(Tagged<Map> map);
 
@@ -676,6 +678,8 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // Returns true if prototype validity cell value represents "valid" prototype
   // chain state.
   inline bool IsPrototypeValidityCellValid() const;
+
+  inline bool IsInterestingBitValidityCellValid() const;
 
   inline Tagged<Name> GetLastDescriptorName(Isolate* isolate) const;
   inline PropertyDetails GetLastDescriptorDetails(Isolate* isolate) const;
