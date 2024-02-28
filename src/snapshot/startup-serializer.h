@@ -54,7 +54,8 @@ class V8_EXPORT_PRIVATE StartupSerializer : public RootsSerializer {
 
   SharedHeapSerializer* const shared_heap_serializer_;
   GlobalHandleVector<AccessorInfo> accessor_infos_;
-  GlobalHandleVector<CallHandlerInfo> call_handler_infos_;
+  // TODO(ishell): rename to function_template_infos_.
+  GlobalHandleVector<FunctionTemplateInfo> call_handler_infos_;
 };
 
 class SerializedHandleChecker : public RootVisitor {

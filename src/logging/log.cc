@@ -2594,14 +2594,17 @@ void ExistingCodeLogger::LogExistingFunction(Handle<SharedFunctionInfo> shared,
     // API function.
     Handle<FunctionTemplateInfo> fun_data =
         handle(shared->api_func_data(), isolate_);
-    Tagged<Object> raw_call_data = fun_data->call_code(kAcquireLoad);
-    if (!IsUndefined(raw_call_data, isolate_)) {
-      Tagged<CallHandlerInfo> call_data = CallHandlerInfo::cast(raw_call_data);
-      Address entry_point = call_data->callback(isolate_);
+    if (fun_data->has_callback(isolate_)) {
+      Address entry_point = fun_data->callback(isolate_);
 #if USES_FUNCTION_DESCRIPTORS
       entry_point = *FUNCTION_ENTRYPOINT_ADDRESS(entry_point);
 #endif
       Handle<String> fun_name = SharedFunctionInfo::DebugName(isolate_, shared);
+      // if (!fun_data->has_callback(isolate_)) {
+      //   static int count = 0;
+      //   PrintF("LogExistingFunction: %s, #%d\n", fun_name->ToCString().get(),
+      //          count++);
+      // }
       CALL_CODE_EVENT_HANDLER(CallbackEvent(fun_name, entry_point))
 
       // Fast API function.

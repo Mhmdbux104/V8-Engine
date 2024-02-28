@@ -3109,23 +3109,22 @@ bool Debug::PerformSideEffectCheckForAccessor(
 }
 
 void Debug::IgnoreSideEffectsOnNextCallTo(
-    Handle<CallHandlerInfo> call_handler_info) {
-  DCHECK(call_handler_info->IsSideEffectCallHandlerInfo());
+    Handle<FunctionTemplateInfo> function) {
+  DCHECK(function->has_side_effects());
   // There must be only one such call handler info.
   CHECK(ignore_side_effects_for_call_handler_info_.is_null());
-  ignore_side_effects_for_call_handler_info_ = call_handler_info;
+  ignore_side_effects_for_call_handler_info_ = function;
 }
 
 bool Debug::PerformSideEffectCheckForCallback(
-    Handle<CallHandlerInfo> call_handler_info) {
+    Handle<FunctionTemplateInfo> call_handler_info) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
 
   // If an empty |call_handler_info| handle is passed here then it means that
   // the callback IS side-effectful (see CallApiCallbackWithSideEffects
   // builtin).
-  if (!call_handler_info.is_null() &&
-      call_handler_info->IsSideEffectFreeCallHandlerInfo()) {
+  if (!call_handler_info.is_null() && !call_handler_info->has_side_effects()) {
     return true;
   }
   if (!ignore_side_effects_for_call_handler_info_.is_null()) {
@@ -3138,7 +3137,7 @@ bool Debug::PerformSideEffectCheckForCallback(
   }
 
   if (v8_flags.trace_side_effect_free_debug_evaluate) {
-    PrintF("[debug-evaluate] API CallHandlerInfo may cause side effect.\n");
+    PrintF("[debug-evaluate] FunctionTemplateInfo may cause side effect.\n");
   }
 
   side_effect_check_failed_ = true;

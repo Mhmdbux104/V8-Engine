@@ -25,7 +25,6 @@ namespace internal {
   V(AllocationSite)                    \
   V(BigInt)                            \
   V(BytecodeWrapper)                   \
-  V(CallHandlerInfo)                   \
   V(CallSiteInfo)                      \
   V(Cell)                              \
   V(CodeWrapper)                       \
@@ -40,6 +39,7 @@ namespace internal {
   V(ExternalString)                    \
   V(FeedbackCell)                      \
   V(FeedbackMetadata)                  \
+  V(FunctionTemplateInfo)              \
   V(Hole)                              \
   V(JSArrayBuffer)                     \
   V(JSDataViewOrRabGsabDataView)       \
