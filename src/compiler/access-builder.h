@@ -366,9 +366,6 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to NameDictionary fields.
   static FieldAccess ForNameDictionaryFlagsIndex();
 
-  // Provides access to FeedbackCell fields.
-  static FieldAccess ForFeedbackCellInterruptBudget();
-
   // Provides access to a FeedbackVector fields.
   static FieldAccess ForFeedbackVectorInvocationCount();
   static FieldAccess ForFeedbackVectorFlags();

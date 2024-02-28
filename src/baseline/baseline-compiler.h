@@ -103,8 +103,8 @@ class BaselineCompiler {
     kDisableStackCheck,
   };
   void UpdateInterruptBudgetAndJumpToLabel(
-      int weight, Label* label, Label* skip_interrupt_label,
-      StackCheckBehavior stack_check_behavior);
+      ReduceInterruptBudgetType type, int weight, Label* label,
+      Label* skip_interrupt_label, StackCheckBehavior stack_check_behavior);
   void JumpIfRoot(RootIndex root);
   void JumpIfNotRoot(RootIndex root);
 

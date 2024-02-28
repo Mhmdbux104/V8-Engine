@@ -36,7 +36,10 @@ class TieringManager {
   void RequestOsrAtNextOpportunity(Tagged<JSFunction> function);
 
   // For use when a JSFunction is available.
-  static int InterruptBudgetFor(
+  static int EntryInterruptBudgetFor(
+      Isolate* isolate, Tagged<JSFunction> function,
+      base::Optional<CodeKind> override_active_tier = {});
+  static int LoopInterruptBudgetFor(
       Isolate* isolate, Tagged<JSFunction> function,
       base::Optional<CodeKind> override_active_tier = {});
 
