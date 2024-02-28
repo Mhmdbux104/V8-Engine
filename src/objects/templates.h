@@ -25,7 +25,8 @@ namespace internal {
 
 #include "torque-generated/src/objects/templates-tq.inc"
 
-class TemplateInfo : public TorqueGeneratedTemplateInfo<TemplateInfo, Struct> {
+class TemplateInfo
+    : public TorqueGeneratedTemplateInfo<TemplateInfo, HeapObject> {
  public:
   static const int kFastTemplateInstantiationsCacheSize = 1 * KB;
 
@@ -112,7 +113,13 @@ class FunctionTemplateInfo
   DECL_RARE_ACCESSORS(c_function_overloads, CFunctionOverloads, FixedArray)
 #undef DECL_RARE_ACCESSORS
 
+  DECL_RELAXED_UINT32_ACCESSORS(flag)
+
   // Begin flag bits ---------------------
+
+  // This FunctionTemplateInfo is just a wrapper for
+  DECL_BOOLEAN_ACCESSORS(is_object_template_call_handler)
+
   DECL_BOOLEAN_ACCESSORS(undetectable)
 
   // If set, object instances created by this function
@@ -190,7 +197,7 @@ class FunctionTemplateInfo
   // Bit position in the flag, from least significant bit position.
   DEFINE_TORQUE_GENERATED_FUNCTION_TEMPLATE_INFO_FLAGS()
 
-  using BodyDescriptor = StructBodyDescriptor;
+  class BodyDescriptor;
 
  private:
   // For ease of use of the BITFIELD macro.
