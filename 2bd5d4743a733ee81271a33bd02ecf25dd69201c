@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d306d190_9b6321ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-28T09:35:09Z",
+      "side": 1,
+      "message": "Nevermind, this is done in a separate CL (https://chromium-review.googlesource.com/c/v8/v8/+/5327550), so all good :)",
+      "parentUuid": "4606e4cd_42c6a2a2",
+      "revId": "2bd5d4743a733ee81271a33bd02ecf25dd69201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397f84b6_8af32c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-28T09:35:09Z",
+      "side": 1,
+      "message": "LGTM % comments :)",
+      "revId": "2bd5d4743a733ee81271a33bd02ecf25dd69201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4abeadb1_c6777bcc",
