@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f5cf14_161cc950",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1879,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-28T17:50:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5ad6c3d4_897f2939",
+      "range": {
+        "startLine": 1879,
+        "startChar": 52,
+        "endLine": 1879,
+        "endChar": 53
+      },
+      "revId": "a2f08679f5e255e2e81f08c2a701348686489046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eca7ef9f_a58141d1",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3429c1c_0f7371ae",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-28T17:50:24Z",
+      "side": 1,
+      "message": "The `call_code` field is defined as `@cppAcquireLoad @cppReleaseStore`, so it\u0027s the only way to load the value. IIUC Acquire/Release semantics is necessary in order to ensure that the background compilation thread will \"see\" the data written into the CallHandlerInfo object.\nThis load will be removed in the following CL.",
+      "parentUuid": "eca7ef9f_a58141d1",
+      "range": {
+        "startLine": 242,
+        "startChar": 29,
+        "endLine": 242,
+        "endChar": 41
+      },
+      "revId": "a2f08679f5e255e2e81f08c2a701348686489046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d22742e4_1a1baba3",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-02-28T17:08:45Z",
       "side": 1,
       "message": "nit: Incomplete comment.",
+      "range": {
+        "startLine": 120,
+        "startChar": 49,
+        "endLine": 120,
+        "endChar": 52
+      },
+      "revId": "a2f08679f5e255e2e81f08c2a701348686489046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e334cc92_27dd00b0",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-02-28T17:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d22742e4_1a1baba3",
       "range": {
         "startLine": 120,
         "startChar": 49,
