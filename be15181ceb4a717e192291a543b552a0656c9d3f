@@ -16,6 +16,24 @@
       "message": "Note that this CL causes test failures on an FYI bot: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/30658/overview",
       "revId": "be15181ceb4a717e192291a543b552a0656c9d3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1595e2b_22702145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-28T10:50:14Z",
+      "side": 1,
+      "message": "Reverting.\n\n@Ludovic: zero-length quantifiers (e.g. `x{0,0}` are not handled correctly).",
+      "parentUuid": "b7dd66b6_deacd763",
+      "revId": "be15181ceb4a717e192291a543b552a0656c9d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
