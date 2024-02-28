@@ -389,6 +389,8 @@ void TransitionsAccessor::PutPrototypeTransition(Isolate* isolate,
                                                  Handle<Map> map,
                                                  Handle<Object> prototype,
                                                  Handle<Map> target_map) {
+  DCHECK_IMPLIES(!Map::kPrototypeTransitionCreateAttachedMaps,
+                 IsUndefined(map->GetBackPointer()));
   DCHECK(IsMap(HeapObject::cast(*prototype)->map()));
   // Don't cache prototype transition if this map is either shared, or a map of
   // a prototype.
@@ -498,6 +500,19 @@ int TransitionsAccessor::NumberOfTransitions() {
       return 1;
     case kFullTransitionArray:
       return transitions()->number_of_transitions();
+  }
+  UNREACHABLE();
+}
+
+bool TransitionsAccessor::HasPrototypeTransitions() {
+  switch (encoding()) {
+    case kPrototypeInfo:
+    case kUninitialized:
+    case kMigrationTarget:
+    case kWeakRef:
+      return false;
+    case kFullTransitionArray:
+      return transitions()->HasPrototypeTransitions();
   }
   UNREACHABLE();
 }
