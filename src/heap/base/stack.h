@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_BASE_STACK_H_
 #define V8_HEAP_BASE_STACK_H_
 
+#include <map>
 #include <vector>
 
 #include "src/base/macros.h"
@@ -46,22 +47,45 @@ class V8_EXPORT_PRIVATE Stack final {
   void AddStackSegment(const void* start, const void* top);
   void ClearStackSegments();
 
+  // Iterate just the background stacks, if any.
+  void IterateBackgroundStacks(StackVisitor* visitor) const;
+
   // Push callee-saved registers to the stack, set the stack marker to the
   // current stack top and invoke the callback.
   template <typename Callback>
   V8_INLINE void SetMarkerAndCallback(Callback callback) {
-    SetMarkerAndCallbackHelper(static_cast<void*>(&callback),
-                               &SetMarkerAndCallbackImpl<Callback>);
+    TrampolineCallbackHelper(static_cast<void*>(&callback),
+                             &SetMarkerAndCallbackImpl<Callback>);
   }
 
   template <typename Callback>
   V8_INLINE void SetMarkerIfNeededAndCallback(Callback callback) {
     if (stack_marker_ == nullptr) {
-      SetMarkerAndCallbackHelper(static_cast<void*>(&callback),
-                                 &SetMarkerAndCallbackImpl<Callback>);
+      TrampolineCallbackHelper(static_cast<void*>(&callback),
+                               &SetMarkerAndCallbackImpl<Callback>);
     } else {
       DCHECK(IsOnCurrentStack(stack_marker_));
       callback();
+    }
+  }
+
+  using ThreadId = int;
+  template <typename Callback>
+  V8_INLINE void SetMarkerForBackgroundThreadAndCallback(ThreadId thread,
+                                                         Callback callback) {
+    std::pair<StackSegments*, Callback*> info;
+    {
+      v8::base::MutexGuard guard(&lock_);
+      DCHECK_EQ(background_stacks_.end(), background_stacks_.find(thread));
+      StackSegments* segment = &background_stacks_[thread];
+      info = {segment, &callback};
+    }
+    TrampolineCallbackHelper(
+        static_cast<void*>(&info),
+        &SetMarkerForBackgroundThreadAndCallbackImpl<Callback>);
+    {
+      v8::base::MutexGuard guard(&lock_);
+      background_stacks_.erase(thread);
     }
   }
 
@@ -74,17 +98,15 @@ class V8_EXPORT_PRIVATE Stack final {
   void IteratePointersForTesting(StackVisitor* visitor);
 
   bool IsMarkerSet() const { return stack_marker_ != nullptr; }
+  bool HasBackgroundStacks() const { return !background_stacks_.empty(); }
 
  private:
 #ifdef DEBUG
   static bool IsOnCurrentStack(const void* ptr);
 #endif
 
-  static void IteratePointersImpl(const Stack* stack, void* argument,
-                                  const void* stack_end);
-
-  V8_NOINLINE void SetMarkerAndCallbackHelper(void* argument,
-                                              IterateStackCallback callback);
+  V8_NOINLINE void TrampolineCallbackHelper(void* argument,
+                                            IterateStackCallback callback);
 
   template <typename Callback>
   static void SetMarkerAndCallbackImpl(Stack* stack, void* argument,
@@ -108,6 +130,19 @@ class V8_EXPORT_PRIVATE Stack final {
     const void* top;
   };
   std::vector<StackSegments> inactive_stacks_;
+
+  mutable v8::base::Mutex lock_;
+  std::map<ThreadId, StackSegments> background_stacks_;
+
+  template <typename Callback>
+  static void SetMarkerForBackgroundThreadAndCallbackImpl(
+      Stack* stack, void* info, const void* stack_end) {
+    DCHECK(IsOnCurrentStack(stack_end));
+    auto typed_info = (std::pair<StackSegments*, Callback*>*)info;
+    typed_info->first->start = v8::base::Stack::GetStackStart();
+    typed_info->first->top = stack_end;
+    (*typed_info->second)();
+  }
 };
 
 }  // namespace heap::base

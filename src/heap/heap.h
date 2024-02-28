@@ -569,7 +569,7 @@ class Heap final {
   }
 
   bool IsGCWithStack() const;
-  V8_EXPORT_PRIVATE void ForceSharedGCWithEmptyStackForTesting();
+  bool IsGCWithMainStack() const;
 
   bool CanShortcutStringsDuringGC(GarbageCollector collector) const;
 
@@ -1117,6 +1117,7 @@ class Heap final {
 
   // Stack information of the main thread.
   V8_EXPORT_PRIVATE ::heap::base::Stack& stack();
+  V8_EXPORT_PRIVATE const ::heap::base::Stack& stack() const;
 
   // ===========================================================================
   // Embedder roots optimizations. =============================================
