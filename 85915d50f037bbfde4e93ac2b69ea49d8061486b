@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "85915d50f037bbfde4e93ac2b69ea49d8061486b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74336dd_c0bc44fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-02-28T09:55:45Z",
+      "side": 1,
+      "message": "Rubber-stamp, as this only touches externally maintained files.",
+      "revId": "85915d50f037bbfde4e93ac2b69ea49d8061486b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
