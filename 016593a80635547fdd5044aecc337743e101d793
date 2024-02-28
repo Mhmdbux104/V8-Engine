@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724c6e4c_f78a63c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:23:01Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "016593a80635547fdd5044aecc337743e101d793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2832e7_2373a8b6",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:23:01Z",
+      "side": 1,
+      "message": "To use the Torque-generated boiler plate code I mention below you probably have to move this function to `factory.h|.cc`, and also move the `State` enum above to somewhere else.",
+      "revId": "016593a80635547fdd5044aecc337743e101d793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c58087_e3de4e4c",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-28T15:23:01Z",
+      "side": 1,
+      "message": "If you didn\u0027t use the `extern` keyword here, Torque would generate all the boiler plate code for you. I did that for `WasmFastApiCallData` above, and it works nicely. Maybe you should do it in another CL though.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 6
+      },
+      "revId": "016593a80635547fdd5044aecc337743e101d793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
