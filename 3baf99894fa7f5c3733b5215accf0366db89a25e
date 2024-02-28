@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b1df92d_62c310ce",
+        "filename": "include/v8-value-serializer-version.h",
+        "patchSetId": 62
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-28T00:38:23Z",
+      "side": 1,
+      "message": "We chatted about this offline, and are agreed you don\u0027t actually need to bump the version number here. Please unbump it. :)",
+      "parentUuid": "e3465aa2_876837ca",
+      "revId": "3baf99894fa7f5c3733b5215accf0366db89a25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92e03bcb_8c6a0ec7",
         "filename": "src/deoptimizer/deoptimize-reason.h",
         "patchSetId": 62

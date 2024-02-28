@@ -16,6 +16,23 @@
       "message": "src/compiler still LGTM, although we\u0027ll still need proper support there before shipping (instead of the current deopt loop).",
       "revId": "08bf00515dffe9c020d91ade083acdc96968b83d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaedcadd_7fbe3d8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 64
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-28T00:38:23Z",
+      "side": 1,
+      "message": "lgtm % unbumping the value-serializer version number.",
+      "revId": "08bf00515dffe9c020d91ade083acdc96968b83d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
