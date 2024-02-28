@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f844cc4a_e4665087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-28T08:53:05Z",
+      "side": 1,
+      "message": "WDYT? I assume these CHECKs should be cheap enough? I haven\u0027t looked too closely at why this happens, but I assume the unique_id somehow maps to a Script object, and the Script object\u0027s flags determine the kind of scope that should be used, or something like that?",
+      "revId": "a288f2f04b7153ad323412f0f3c579c83f823a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
