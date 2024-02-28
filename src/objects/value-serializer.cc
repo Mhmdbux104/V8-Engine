@@ -79,6 +79,7 @@ namespace internal {
 //             unknown tags)
 // Version 14: flags for JSArrayBufferViews
 // Version 15: support for shared objects with an explicit tag
+// Version 16: support for Float16Array
 //
 // WARNING: Increasing this value is a change which cannot safely be rolled
 // back without breaking compatibility with data stored on disk. It is
@@ -252,6 +253,7 @@ enum class ArrayBufferViewTag : uint8_t {
   kUint16Array = 'W',
   kInt32Array = 'd',
   kUint32Array = 'D',
+  kFloat16Array = 'h',
   kFloat32Array = 'f',
   kFloat64Array = 'F',
   kBigInt64Array = 'q',
@@ -2345,7 +2347,7 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
                                                  DONT_ENUM)
             .is_null()) {
       return MaybeHandle<JSObject>();
-    };
+    }
     READ_NEXT_ERROR_TAG();
   }
 
