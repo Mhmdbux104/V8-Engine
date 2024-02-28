@@ -1146,7 +1146,10 @@ void Serializer::ObjectSerializer::VisitExternalPointer(
         InstanceTypeChecker::IsNativeContext(instance_type) ||
         // See ContextSerializer::SerializeJSObjectWithEmbedderFields().
         (InstanceTypeChecker::IsJSObject(instance_type) &&
-         JSObject::cast(host)->GetEmbedderFieldCount() > 0));
+         JSObject::cast(host)->GetEmbedderFieldCount() > 0) ||
+        // Serialization of external pointers stored in
+        // JSSynchronizationPrimitive is not supported.
+        InstanceTypeChecker::IsJSSynchronizationPrimitive(instance_type));
   }
 }
 
