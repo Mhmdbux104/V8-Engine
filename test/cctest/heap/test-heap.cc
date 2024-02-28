@@ -5315,6 +5315,11 @@ TEST(Regress3877) {
       "var a = { };"
       "a.x = new cls();"
       "cls.prototype = null;");
+  if (Map::kPrototypeTransitionCreateAttachedMaps) {
+    // Detach the map of a.x (by promoting it to a prototype) to clear its map
+    // back pointer to the map holding the old cls.prototype.
+    CompileRun("var b = {}; b.__proto__ = a.x;");
+  }
   for (int i = 0; i < 4; i++) {
     heap::InvokeMajorGC(heap);
   }
