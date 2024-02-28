@@ -16,6 +16,23 @@
       "message": "PTAL. This only fixes some of the flakes, I am still investigating the others (invalid index on global.get).",
       "revId": "d5f3dadba2f35ecf5a37243c25b6652835e0593b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8903e271_3a553251",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-28T12:44:29Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "d5f3dadba2f35ecf5a37243c25b6652835e0593b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
