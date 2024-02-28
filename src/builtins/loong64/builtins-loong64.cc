@@ -301,8 +301,8 @@ static void GetSharedFunctionInfoData(MacroAssembler* masm, Register data,
   DCHECK(!AreAliased(sfi, scratch));
   // Use trusted_function_data if non-empy, otherwise the regular function_data.
   Label use_tagged_field, done;
-  __ Ld_wu(scratch, FieldMemOperand(
-                        sfi, SharedFunctionInfo::kTrustedFunctionDataOffset));
+  __ Lwu(scratch,
+         FieldMemOperand(sfi, SharedFunctionInfo::kTrustedFunctionDataOffset));
 
   __ Branch(&use_tagged_field, eq, scratch, Operand(zero_reg));
   __ ResolveIndirectPointerHandle(data, scratch, kUnknownIndirectPointerTag);
