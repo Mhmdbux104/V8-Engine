@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b4457e7_40e2e063",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2753,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-28T20:57:08Z",
+      "side": 1,
+      "message": "Not really, the old code used `GetJSCallDescriptor`, and we have to use `GetWasmCallDescriptor` for the wasm-to-js wrapper. Since the logic becomes non-trivial I moved it inside the constructor instead of during member initialization.",
+      "parentUuid": "20a391d0_09840a96",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf7caae1_3ab87006",
         "filename": "src/wasm/wrappers.cc",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2024-02-28T15:14:18Z",
       "side": 1,
       "message": "I introduced a generic wrapper for `kRuntimeTypeError` recently, I think it always gets used, and this code path here should be unreachable. If not, I think we should always use the generic wrapper, and make this code path here unreachable.",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8276504b_e63e7344",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-28T20:57:08Z",
+      "side": 1,
+      "message": "I see, because the invalid sig builtin won\u0027t trigger a tier-up. Done.",
+      "parentUuid": "bf7caae1_3ab87006",
       "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "690622fc_81167baa",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-28T20:57:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d983e5e0_042dd387",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "707c7a10_148c4d94",
@@ -99,6 +153,30 @@
       "writtenOn": "2024-02-28T15:14:18Z",
       "side": 1,
       "message": "Is this `wasm_count - suspend`? Your code may be correct, but with all the `wasm_count - suspsend` around here, it looks suspicious if there is a lonely `wasm_count` for once. In any case, comments explaining the counts here would be nice.",
+      "range": {
+        "startLine": 564,
+        "startChar": 54,
+        "endLine": 564,
+        "endChar": 64
+      },
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41bc6c93_6335a9c1",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-28T20:57:08Z",
+      "side": 1,
+      "message": "Places that use `wasm_count - suspend` refer to the target param count. Here the `wasm_count` refers to the incoming param count, which includes the suspender, so it is expected.\nThis is one of the many things that will be simplified once we move to the new API. :)",
+      "parentUuid": "707c7a10_148c4d94",
       "range": {
         "startLine": 564,
         "startChar": 54,
@@ -128,6 +206,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "848737a7_fbc2589e",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-28T20:57:08Z",
+      "side": 1,
+      "message": "Done (also in a few other places) but I don\u0027t really understand what \"active\" means here and why it\u0027s a problem. From my understanding of the snapshot table, the variable would not be affected either way since we don\u0027t modify it later, so we are just giving it a different value which happens to be \"Invalid\".",
+      "parentUuid": "96745d1a_0e26e2a3",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf5a87f3_d47509de",
         "filename": "src/wasm/wrappers.cc",
         "patchSetId": 3
@@ -139,6 +235,30 @@
       "writtenOn": "2024-02-28T15:14:18Z",
       "side": 1,
       "message": "same here. You have to reset the variable.",
+      "range": {
+        "startLine": 1105,
+        "startChar": 11,
+        "endLine": 1105,
+        "endChar": 33
+      },
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ad505a_c2785637",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-28T20:57:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf5a87f3_d47509de",
       "range": {
         "startLine": 1105,
         "startChar": 11,
@@ -162,6 +282,30 @@
       "writtenOn": "2024-02-28T15:14:18Z",
       "side": 1,
       "message": "same here.",
+      "range": {
+        "startLine": 1175,
+        "startChar": 11,
+        "endLine": 1175,
+        "endChar": 33
+      },
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf8380d_868f03c5",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-02-28T20:57:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "194990be_7c5d723e",
       "range": {
         "startLine": 1175,
         "startChar": 11,
