@@ -94,6 +94,30 @@
       },
       "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af7d942_b06e0db7",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-28T18:08:47Z",
+      "side": 0,
+      "message": "Sorry for the slow reply! I was trying to think this through a bit more and then my laptop broke :( And thanks again for working on this!\n\nOverall it\u0027s not super clear to me which option is best. Some observations:\n\n1. I think in either case, we\u0027ll need new accessor routines like `ReadExternalPointerPair` and `WriteExternalPointerPair` (and probably some other stuff like `ExternalPointerPairMember`). In the fat-space case, these will have to access two entries at the same time, in the fat-table case these will have to select the correct table then load one entry.\n\n2. In the fat-space case, we\u0027ll need a custom tag for the size, in the fat-table case we probably don\u0027t. In both cases, however, we shouldn\u0027t trust the size if we\u0027re not also using the pointer since the tagging mechanism only really works for pointers (it leaves the top bits set, but that isn\u0027t a problem for something that\u0027s not a pointer). This is probably ok though, at least I can\u0027t think of a scenario where this would be problem.\n\n3. I\u0027m not sure about atomicity here. The table generally has to be robust in the face of concurrent accesses/modifications. This works fine for 64-bit words as they are loaded and stored atomically. I\u0027m not sure if anything would break for 128-bit entries, but afaik, we would still be able to access those atomically if necessary.\n\n4. The fat-space case needs modifications in the base classes (ExternalEntityTable) to make it work (as your CL demonstrates) while the fat-table case might require duplicating some logic from the regular table, but probably wouldn\u0027t need any changes to the ExternalEntityTable class, which is nice. Maybe the way to do it would be to first introduce a `ExternalEntityTableWithCompaction` so that at least the compaction logic can be shared (which is probably the main part).\n\n5. In the future, we _may_ need additional dedicated external pointer tables anyway. In particular, for Embedder fields we may need entry tuples of the form (pointer, type) because we need to support more than just a few dozen different types. So this may be an argument in favor of supporting multiple tables.\n\nI think all this considered, the only drawback of a fat-table approach that I currently see is that it may require some code duplication. So if there\u0027s a reasonably good way to avoid that (e.g. the `ExternalEntityTableWithCompaction` base class), maybe that\u0027d be the better approach then. WDYT? Anything else I\u0027m missing?\n\nAlso Cc @ishell@chromium.org and @mlippautz@chromium.org in case you have opinions here.",
+      "parentUuid": "a2e6bb82_52b46bdd",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
