@@ -642,6 +642,22 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   inline bool TryGetBackPointer(PtrComprCageBase cage_base,
                                 Tagged<Map>* back_pointer) const;
 
+  // TODO(olivf): Decide if prototype transitions should create attached or
+  // detached maps. This is a tricky trade-off.
+  // The main difference is that with attached maps we can generalize fields
+  // back across prototype transitions. E.g., in
+  // `x.a = 1.1; x.__proto__ = p; x.a = {}`, the next similar object already
+  // starts with a tagged field representation.
+  // Pros:
+  // * avoids instance migrations on UpdatePrototype,
+  // * instance descriptors can be shared,
+  // * re-ordering multiple prototype transitions yields the same result map.
+  // Cons:
+  // * we strongly hold a back-pointer to the root map before the prototype
+  //   transition, which can leak the previous prototype in case this is the
+  //   only such object constructed.
+  constexpr static bool kPrototypeTransitionCreateAttachedMaps = true;
+
   // [instance descriptors]: describes the object.
   DECL_ACCESSORS(instance_descriptors, Tagged<DescriptorArray>)
   DECL_RELAXED_ACCESSORS(instance_descriptors, Tagged<DescriptorArray>)
@@ -805,7 +821,8 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // Returns a copy of the map, prepared for inserting into the transition
   // tree as a prototype transition.
   static Handle<Map> CopyForPrototypeTransition(Isolate* isolate,
-                                                Handle<Map> map);
+                                                Handle<Map> map,
+                                                Handle<HeapObject> prototype);
 
   // Returns a copy of the map, with all transitions dropped from the
   // instance descriptors.
