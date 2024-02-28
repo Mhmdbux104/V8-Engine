@@ -1365,6 +1365,8 @@ auto BodyDescriptorApply(InstanceType type, Args&&... args) {
       return CALL_APPLY(AccessorInfo);
     case CALL_HANDLER_INFO_TYPE:
       return CALL_APPLY(CallHandlerInfo);
+    case OBJECT_TEMPLATE_INFO_TYPE:
+      return CALL_APPLY(ObjectTemplateInfo);
     case LOAD_HANDLER_TYPE:
       return CALL_APPLY(LoadHandler);
     case STORE_HANDLER_TYPE:

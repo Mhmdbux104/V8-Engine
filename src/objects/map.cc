@@ -179,6 +179,9 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
     case CALL_HANDLER_INFO_TYPE:
       return kVisitCallHandlerInfo;
 
+    case OBJECT_TEMPLATE_INFO_TYPE:
+      return kVisitStruct;
+
     case JS_PROXY_TYPE:
       return kVisitStruct;
 
