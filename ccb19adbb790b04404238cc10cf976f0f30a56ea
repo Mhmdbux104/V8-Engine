@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62134e5e_c4b5a5a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-28T20:54:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ccb19adbb790b04404238cc10cf976f0f30a56ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eecb6de2_04b91d64",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6943,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-28T20:54:49Z",
+      "side": 1,
+      "message": "Is this why you need to disable CSS here? To keep the heap limits the same as before?\nI wonder if we could update this test to relax the heap limits check such that the scope is no longer needed.",
+      "range": {
+        "startLine": 6943,
+        "startChar": 45,
+        "endLine": 6943,
+        "endChar": 63
+      },
+      "revId": "ccb19adbb790b04404238cc10cf976f0f30a56ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
