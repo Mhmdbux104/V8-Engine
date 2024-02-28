@@ -536,7 +536,8 @@
   V(_, match_symbol, Symbol.match)                        \
   V(_, search_symbol, Symbol.search)                      \
   V(_, to_primitive_symbol, Symbol.toPrimitive)           \
-  V(_, unscopables_symbol, Symbol.unscopables)
+  V(_, unscopables_symbol, Symbol.unscopables)            \
+  V(_, dispose_symbol, Symbol.dispose)
 
 // Well-Known Symbols are "Public" symbols, which have a bit set which causes
 // them to produce an undefined value when a load results in a failed access
