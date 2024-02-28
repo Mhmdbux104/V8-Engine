@@ -16,6 +16,92 @@
       "message": "Dominik, PTAL @ heap\nPatrick, PTAL @ all",
       "revId": "a2f08679f5e255e2e81f08c2a701348686489046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6af87f5_dd96885c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-28T17:08:45Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "a2f08679f5e255e2e81f08c2a701348686489046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad6c3d4_897f2939",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1879,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-28T17:08:45Z",
+      "side": 1,
+      "message": "nit: Introducing a variable for length would make this easier to read.",
+      "range": {
+        "startLine": 1879,
+        "startChar": 52,
+        "endLine": 1879,
+        "endChar": 53
+      },
+      "revId": "a2f08679f5e255e2e81f08c2a701348686489046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca7ef9f_a58141d1",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-28T17:08:45Z",
+      "side": 1,
+      "message": "Why do we need an aquire load here? Can `FunctionTemplate::SetCallHandler()` be invoked on some other thread? If so, can you add a comment?",
+      "range": {
+        "startLine": 242,
+        "startChar": 29,
+        "endLine": 242,
+        "endChar": 41
+      },
+      "revId": "a2f08679f5e255e2e81f08c2a701348686489046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22742e4_1a1baba3",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-02-28T17:08:45Z",
+      "side": 1,
+      "message": "nit: Incomplete comment.",
+      "range": {
+        "startLine": 120,
+        "startChar": 49,
+        "endLine": 120,
+        "endChar": 52
+      },
+      "revId": "a2f08679f5e255e2e81f08c2a701348686489046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
