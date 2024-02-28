@@ -16,6 +16,29 @@
       "message": "Comments addressed; thanks for reviewing! PTAL.",
       "revId": "21d05634e8929b59ac0937d66f3b62a2208ffe53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6737a98_5ba842d9",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1323632
+      },
+      "writtenOn": "2024-02-28T22:20:36Z",
+      "side": 1,
+      "message": "Note: I discovered these weren\u0027t being used (neither isolate nor context versions), so I\u0027m fixing that as well.",
+      "range": {
+        "startLine": 133,
+        "startChar": 10,
+        "endLine": 133,
+        "endChar": 65
+      },
+      "revId": "21d05634e8929b59ac0937d66f3b62a2208ffe53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
