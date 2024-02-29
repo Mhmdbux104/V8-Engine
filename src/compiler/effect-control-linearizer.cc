@@ -8574,15 +8574,16 @@ Node* EffectControlLinearizer::BuildAllocateJSExternalObject(Node* pointer) {
     builder.AddReturn(MachineType::Uint32());
     builder.AddParam(MachineType::Pointer());
     builder.AddParam(MachineType::Pointer());
-    Node* allocate_and_initialize_external_pointer_table_entry =
+    Node* allocate_and_initialize_young_external_pointer_table_entry =
         __ ExternalConstant(
             ExternalReference::
-                allocate_and_initialize_external_pointer_table_entry());
+                allocate_and_initialize_young_external_pointer_table_entry());
     auto call_descriptor =
         Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
-    Node* handle = __ Call(common()->Call(call_descriptor),
-                           allocate_and_initialize_external_pointer_table_entry,
-                           isolate_ptr, pointer);
+    Node* handle =
+        __ Call(common()->Call(call_descriptor),
+                allocate_and_initialize_young_external_pointer_table_entry,
+                isolate_ptr, pointer);
 
     __ StoreField(AccessBuilder::ForJSExternalObjectPointerHandle(), external,
                   handle);
