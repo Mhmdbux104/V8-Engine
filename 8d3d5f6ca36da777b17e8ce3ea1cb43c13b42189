@@ -16,6 +16,46 @@
       "message": "lgtm",
       "revId": "8d3d5f6ca36da777b17e8ce3ea1cb43c13b42189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f63a321_8d927117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-29T20:49:31Z",
+      "side": 1,
+      "message": "lgtm, cool!",
+      "revId": "8d3d5f6ca36da777b17e8ce3ea1cb43c13b42189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c721d41d_771d9b02",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-29T20:49:31Z",
+      "side": 1,
+      "message": "nit: `auto\u0026 background_stacks \u003d stack-\u003ebackground_stacks_` and then use subsequently.",
+      "range": {
+        "startLine": 129,
+        "startChar": 13,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "8d3d5f6ca36da777b17e8ce3ea1cb43c13b42189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
