@@ -249,7 +249,7 @@ class FastApiCallLoweringReducer : public Next {
               return AdaptLocalArgument(argument);
             }
             case CTypeInfo::Type::kFloat32: {
-              return __ ChangeFloat64ToFloat32(argument);
+              return __ TruncateFloat64ToFloat32(argument);
             }
             case CTypeInfo::Type::kPointer: {
               // Check that the value is a HeapObject.
