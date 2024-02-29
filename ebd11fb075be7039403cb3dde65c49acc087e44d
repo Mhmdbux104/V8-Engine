@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25659b7_4edc5bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-29T00:45:54Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "07ec3633_13fcda91",
+      "revId": "ebd11fb075be7039403cb3dde65c49acc087e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa9b522_3931090a",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-29T00:17:53Z",
       "side": 1,
       "message": "Please move this up above the `IsJSObject` catch-all.",
+      "revId": "ebd11fb075be7039403cb3dde65c49acc087e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f482957c_de972d15",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-29T00:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa9b522_3931090a",
       "revId": "ebd11fb075be7039403cb3dde65c49acc087e44d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
