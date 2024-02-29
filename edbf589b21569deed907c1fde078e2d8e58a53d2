@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f62e01_be0ff1a3",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2753,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-29T04:55:29Z",
+      "side": 1,
+      "message": "I admit, I made the comment because I did not see the difference, and thought this code is just a cleanup. Now that you point out the `GetJSCallDescriptor`, I see the difference.",
+      "parentUuid": "9b4457e7_40e2e063",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf7caae1_3ab87006",
@@ -218,6 +236,24 @@
       "side": 1,
       "message": "Done (also in a few other places) but I don\u0027t really understand what \"active\" means here and why it\u0027s a problem. From my understanding of the snapshot table, the variable would not be affected either way since we don\u0027t modify it later, so we are just giving it a different value which happens to be \"Invalid\".",
       "parentUuid": "96745d1a_0e26e2a3",
+      "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817a84ff_c6518fe1",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-02-29T04:55:29Z",
+      "side": 1,
+      "message": "I admit, I\u0027m not 100% how it works. I was surprised in my last CL that when I didn\u0027t reset the variable, I got a graph validation in a later loop phi. You don\u0027t have any loops, so it may not be a problem in your case. Maybe it\u0027s just good practice, when other people copy your code?\n\nI wonder if the variable would keep operations alive longer than necessary if you don\u0027t reset it.",
+      "parentUuid": "848737a7_fbc2589e",
       "revId": "edbf589b21569deed907c1fde078e2d8e58a53d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
