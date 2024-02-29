@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9bbd95_23f8593f",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "5feab196_0878b996",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 1
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7778f317_b5c65eb9",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-29T09:13:35Z",
       "side": 1,
       "message": "This is not new, and used to be at line 341",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 48
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "235e421e_336e1000",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7778f317_b5c65eb9",
       "range": {
         "startLine": 295,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd3a5bd_fa9853f2",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8e6f6943_a5ad71e3",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 27
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31189016_5c0eff80",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-02-29T09:13:35Z",
       "side": 1,
       "message": "These 3 functions used to be defined in the class itself, they are now just declared in the class and defined in the .cc file.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 67
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd72d95a_91e35219",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31189016_5c0eff80",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f98bb93_d50d7215",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a0626f50_c8bb2083",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75285dd8_ad162d3d",
@@ -150,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38521cb6_0695ba76",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "75285dd8_ad162d3d",
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "384eef97_51f22f05",
@@ -163,6 +301,30 @@
       "writtenOn": "2024-02-29T09:13:35Z",
       "side": 1,
       "message": "This whole thing is not completely new, but create the Instruction Sequence from the TF graph and the TS graph doesn\u0027t work exactly the same way, so it\u0027s a bit different than what was done in TF. This is inspired by instruction-selection-phase.cc.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43e9ed5_a78dcc06",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "384eef97_51f22f05",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -196,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "897e19fd_30f3a5c6",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "07231706_4d4fc0ae",
+      "range": {
+        "startLine": 189,
+        "startChar": 12,
+        "endLine": 189,
+        "endChar": 14
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e56e79a3_99a7fa3f",
@@ -209,6 +395,24 @@
       "writtenOn": "2024-02-29T09:13:35Z",
       "side": 1,
       "message": "There was a test for FinishRegion here; I didn\u0027t port it since this doesn\u0027t make sense in Turboshaft.",
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a527bf42_caf43f65",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e56e79a3_99a7fa3f",
       "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -230,6 +434,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e172da_eac4724b",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a10f161e_cbbbd7c7",
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a051813_4b128a35",
@@ -247,6 +469,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "990db81f_4747cf59",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0a051813_4b128a35",
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57306284_db2f54bd",
@@ -260,6 +500,30 @@
       "writtenOn": "2024-02-29T09:13:35Z",
       "side": 1,
       "message": "This is new",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92de62ab_06c8fc3a",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "57306284_db2f54bd",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -293,6 +557,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f800b31_9357f1a7",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6448fff6_d3749945",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 5
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb67894a_2af8950b",
@@ -306,6 +594,30 @@
       "writtenOn": "2024-02-29T09:13:35Z",
       "side": 1,
       "message": "This is new",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 65
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "647375ed_1db3b031",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bb67894a_2af8950b",
       "range": {
         "startLine": 375,
         "startChar": 0,

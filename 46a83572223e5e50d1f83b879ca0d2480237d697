@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "804f9169_dfbe5cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "LGTM with one potential refactoring.",
+      "revId": "46a83572223e5e50d1f83b879ca0d2480237d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0564c03e_f6c8392b",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "That\u0027s what I want for the `AnalyzerIterator`. 😄",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "46a83572223e5e50d1f83b879ca0d2480237d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ccad0b_e4003adc",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:39:18Z",
+      "side": 1,
+      "message": "Could all of this be replaced with a more generic:\n```\n    template \u003ctypename... ParamT\u003e\n    CallDescriptor* MakeCallDescriptor(Zone* zone, MachineType return_type,\n                                       ParamT... parameter_type) {\n      MachineSignature::Builder builder(zone, 1, sizeof...(ParamT));\n      builder.AddReturn(return_type);\n      (builder.AddParam(parameter_type), ...);\n      return MakeSimpleCallDescriptor(zone, builder.Build());\n    }\n```",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 5
+      },
+      "revId": "46a83572223e5e50d1f83b879ca0d2480237d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
