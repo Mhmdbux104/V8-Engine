@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee0c8cc_858035e5",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-29T11:52:50Z",
+      "side": 1,
+      "message": "worth printing one or two more things here? Maybe the same stuff as the CallHandlerInfo was printing?",
+      "range": {
+        "startLine": 3284,
+        "startChar": 14,
+        "endLine": 3284,
+        "endChar": 34
+      },
+      "revId": "89c9c92d99e3a545712cec3e634eb5a5db2a0ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
