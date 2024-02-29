@@ -16,6 +16,24 @@
       "message": "Looks like this CL causes test failures on the Linux64-debug-fyi bot:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/30672/overview\n\nFlako bisect: http://ci.chromium.org/b/8754818791737226049",
       "revId": "88f24f5ae17dd6c90aef6b4d15fdb014aaf548c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc72928c_0b05b780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-02-29T00:46:19Z",
+      "side": 1,
+      "message": "Should be fixed once https://chromium-review.googlesource.com/c/v8/v8/+/5331288 lands",
+      "parentUuid": "cbacb551_2c168df7",
+      "revId": "88f24f5ae17dd6c90aef6b4d15fdb014aaf548c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
