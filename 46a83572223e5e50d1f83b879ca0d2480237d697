@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd01ef55_cc3b5494",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T10:52:32Z",
+      "side": 1,
+      "message": "Yes :)",
+      "parentUuid": "9ea7d6f0_531e7c29",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 5
+      },
+      "revId": "46a83572223e5e50d1f83b879ca0d2480237d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0ccad0b_e4003adc",
@@ -77,6 +101,30 @@
       "writtenOn": "2024-02-29T10:39:18Z",
       "side": 1,
       "message": "Could all of this be replaced with a more generic:\n```\n    template \u003ctypename... ParamT\u003e\n    CallDescriptor* MakeCallDescriptor(Zone* zone, MachineType return_type,\n                                       ParamT... parameter_type) {\n      MachineSignature::Builder builder(zone, 1, sizeof...(ParamT));\n      builder.AddReturn(return_type);\n      (builder.AddParam(parameter_type), ...);\n      return MakeSimpleCallDescriptor(zone, builder.Build());\n    }\n```",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 5
+      },
+      "revId": "46a83572223e5e50d1f83b879ca0d2480237d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731e5865_82808d31",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T10:52:32Z",
+      "side": 1,
+      "message": "Good idea indeed :)",
+      "parentUuid": "f0ccad0b_e4003adc",
       "range": {
         "startLine": 207,
         "startChar": 4,
