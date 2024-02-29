@@ -1,0 +1,319 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f332d4d3_1493353d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "PTAL! Probably not super easy to review, sorry about that. I\u0027ve left a bunch of comment to help you reviewing, and I\u0027m happy to go through the CL with you if needed ;)",
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5feab196_0878b996",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This is just copy-paste from what\u0027s on the left, but the indentation is one less (because these used to be in the class definition and they now are declared in the class and defined here)",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 1
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7778f317_b5c65eb9",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This is not new, and used to be at line 341",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 48
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6f6943_a5ad71e3",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This used to be inlined and I\u0027ve now moved it to a function.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 27
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31189016_5c0eff80",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "These 3 functions used to be defined in the class itself, they are now just declared in the class and defined in the .cc file.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 67
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0626f50_c8bb2083",
+        "filename": "src/compiler/turboshaft/instruction-selection-phase.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This is just copy-paste from what was in the .cc file.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75285dd8_ad162d3d",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This is copy-pasted from test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc. I\u0027ve annotated most of my changes.",
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "384eef97_51f22f05",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This whole thing is not completely new, but create the Instruction Sequence from the TF graph and the TS graph doesn\u0027t work exactly the same way, so it\u0027s a bit different than what was done in TF. This is inspired by instruction-selection-phase.cc.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07231706_4d4fc0ae",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This used to be 3U because Turbofan has a final End instruction that is compiled to a kArchNop. (same thing for the `ASSERT_EQ(.., s.size())` of all of the subsequent tests)",
+      "range": {
+        "startLine": 189,
+        "startChar": 12,
+        "endLine": 189,
+        "endChar": 14
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56e79a3_99a7fa3f",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "There was a test for FinishRegion here; I didn\u0027t port it since this doesn\u0027t make sense in Turboshaft.",
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10f161e_cbbbd7c7",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "There was a test for BeginRegion here; I didn\u0027t port it either because that makes no sense in Turboshaft.",
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a051813_4b128a35",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This whole file is copy-pasted from test/unittests/compiler/backend/instruction-selector-unittest.h. The main changes are done a replacing Node* by OpIndex, the RawMachineAssembler by a TSAssembler, and a few other small things that I\u0027ve annotated.",
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57306284_db2f54bd",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This is new",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6448fff6_d3749945",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This is new",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 5
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb67894a_2af8950b",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:13:35Z",
+      "side": 1,
+      "message": "This is new",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 65
+      },
+      "revId": "d42ad2cba63beb796593af1db3e91f2893c9a35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
