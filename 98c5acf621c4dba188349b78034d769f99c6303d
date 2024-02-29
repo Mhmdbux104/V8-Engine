@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0702de9_f02041ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-29T13:22:45Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c309837a_93c126ef",
@@ -37,6 +54,30 @@
       "writtenOn": "2024-02-29T09:16:16Z",
       "side": 1,
       "message": "nit: Delegate to `IterateBackgroundStacks`?",
+      "range": {
+        "startLine": 183,
+        "startChar": 41,
+        "endLine": 183,
+        "endChar": 59
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11f54d3_4fff9b88",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-29T13:22:45Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "8891e9ae_5e5f4fb4",
       "range": {
         "startLine": 183,
         "startChar": 41,
@@ -88,6 +129,53 @@
         "startChar": 61,
         "endLine": 141,
         "endChar": 65
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8064803e_008c71a5",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-29T13:22:45Z",
+      "side": 1,
+      "message": "+1, all of this is raceful until we are in the safepoint.",
+      "parentUuid": "4f2d93b8_cebd4a7c",
+      "range": {
+        "startLine": 141,
+        "startChar": 61,
+        "endLine": 141,
+        "endChar": 65
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddef87ae_aeebccad",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-02-29T13:22:45Z",
+      "side": 1,
+      "message": "wrong cast",
+      "range": {
+        "startLine": 141,
+        "startChar": 22,
+        "endLine": 141,
+        "endChar": 23
       },
       "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
