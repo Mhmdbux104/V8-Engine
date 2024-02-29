@@ -7,7 +7,7 @@
 
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
-#include "src/heap/basic-memory-chunk.h"
+#include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/read-only-heap.h"
 #include "src/objects/map.h"
 

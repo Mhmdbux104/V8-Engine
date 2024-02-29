@@ -10,7 +10,7 @@
 
 #include "src/base/functional.h"
 #include "src/base/macros.h"
-#include "src/heap/basic-memory-chunk.h"
+#include "src/heap/memory-chunk-metadata.h"
 
 namespace v8 {
 namespace internal {

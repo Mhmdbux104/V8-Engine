@@ -5,7 +5,7 @@
 #include "heap-constants.h"
 
 #include "src/common/globals.h"
-#include "src/heap/memory-chunk-header.h"
+#include "src/heap/memory-chunk.h"
 
 namespace d = v8::debug_helper;
 

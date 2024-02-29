@@ -10,7 +10,7 @@
 
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/marking-barrier.h"
-#include "src/heap/memory-chunk-header.h"
+#include "src/heap/memory-chunk.h"
 #include "src/objects/compressed-slots-inl.h"
 #include "src/objects/maybe-object-inl.h"
 

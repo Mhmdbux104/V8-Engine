@@ -5,7 +5,7 @@
 #ifndef V8_HEAP_OBJECT_LOCK_H_
 #define V8_HEAP_OBJECT_LOCK_H_
 
-#include "src/heap/memory-chunk.h"
+#include "src/heap/mutable-page.h"
 #include "src/objects/heap-object.h"
 
 namespace v8::internal {

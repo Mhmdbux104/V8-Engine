@@ -7,7 +7,7 @@
 
 #include "src/heap/marking-inl.h"
 #include "src/heap/marking-state.h"
-#include "src/heap/memory-chunk.h"
+#include "src/heap/mutable-page.h"
 
 namespace v8 {
 namespace internal {

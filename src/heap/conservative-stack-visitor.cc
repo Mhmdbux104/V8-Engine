@@ -5,8 +5,8 @@
 #include "src/heap/conservative-stack-visitor.h"
 
 #include "src/execution/isolate-inl.h"
-#include "src/heap/basic-memory-chunk.h"
 #include "src/heap/marking-inl.h"
+#include "src/heap/memory-chunk-metadata.h"
 #include "src/objects/visitors.h"
 
 #ifdef V8_COMPRESS_POINTERS

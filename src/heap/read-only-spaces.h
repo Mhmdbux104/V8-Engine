@@ -14,10 +14,10 @@
 #include "src/heap/allocation-result.h"
 #include "src/heap/allocation-stats.h"
 #include "src/heap/base-space.h"
-#include "src/heap/basic-memory-chunk.h"
 #include "src/heap/heap-verifier.h"
 #include "src/heap/list.h"
-#include "src/heap/memory-chunk.h"
+#include "src/heap/memory-chunk-metadata.h"
+#include "src/heap/mutable-page.h"
 
 namespace v8 {
 namespace internal {

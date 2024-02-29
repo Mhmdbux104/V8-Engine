@@ -7,10 +7,10 @@
 
 #include "src/base/build_config.h"
 #include "src/base/macros.h"
-#include "src/heap/basic-memory-chunk.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/marking.h"
 #include "src/heap/memory-chunk-layout.h"
+#include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/spaces.h"
 #include "src/objects/instance-type-inl.h"
 
