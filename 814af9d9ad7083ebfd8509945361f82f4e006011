@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e66530_af0b45d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T09:26:18Z",
+      "side": 1,
+      "message": "FYI: This is fine, the max number stored in this size_t is `64`. Still fine to increase the buffer size, even more if it creates compiler warnings. 😊",
+      "revId": "814af9d9ad7083ebfd8509945361f82f4e006011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7350a1_5cd6ebfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T09:26:18Z",
+      "side": 1,
+      "message": "wasm-init-expr, function-compiler and control-flow-unittest: LGTM, thanks!",
+      "revId": "814af9d9ad7083ebfd8509945361f82f4e006011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
