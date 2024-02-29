@@ -16,6 +16,23 @@
       "message": "PTAL. Super boring and useless-looking CL, but this will make reviewing the next CL much easier for you ;)",
       "revId": "af93eacadb1a61dc6edd4d57cae0c6053d09247f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6cde4e_73d5c3a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T10:44:08Z",
+      "side": 1,
+      "message": "LGTM, quickest review ever. 😊\nRemoving CQ+2 as the previous CL hasn\u0027t landed.",
+      "revId": "af93eacadb1a61dc6edd4d57cae0c6053d09247f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
