@@ -228,14 +228,20 @@ V8_OBJECT class String : public Name {
 
   // Returns the address of the character at an offset into this string.
   // Requires: this->IsFlat()
-  const uint8_t* AddressOfCharacterAt(int start_index,
+  const uint8_t* AddressOfCharacterAt(unsigned start_index,
                                       const DisallowGarbageCollection& no_gc);
 
-  inline int32_t length() const;
-  inline int32_t length(AcquireLoadTag) const;
+  inline uint32_t length() const;
+  inline uint32_t length(AcquireLoadTag) const;
 
-  inline void set_length(int32_t hash);
-  inline void set_length(int32_t hash, ReleaseStoreTag);
+  // The length as a signed integer.
+  // Prefer to use the unsigned length as it can avoid sandbox violations due
+  // to signed integer comparisons if an attacker corrupts the on-heap lengths
+  // and turns it into a negative number.
+  inline int32_t signed_length() const;
+
+  inline void set_length(uint32_t hash);
+  inline void set_length(uint32_t hash, ReleaseStoreTag);
 
   // Returns whether this string has only one-byte chars, i.e. all of them can
   // be one-byte encoded.  This might be the case even if the string is
@@ -251,19 +257,20 @@ V8_OBJECT class String : public Name {
   static inline bool IsOneByteRepresentationUnderneath(Tagged<String> string);
 
   // Get and set individual two byte chars in the string.
-  inline void Set(int index, uint16_t value);
+  inline void Set(unsigned index, uint16_t value);
   // Get individual two byte char in the string.  Repeated calls
   // to this method are not efficient unless the string is flat.
   // If it is called from a background thread, the LocalIsolate version should
   // be used.
-  V8_INLINE uint16_t Get(int index) const;
-  V8_INLINE uint16_t Get(int index, Isolate* isolate) const;
-  V8_INLINE uint16_t Get(int index, LocalIsolate* local_isolate) const;
+  V8_INLINE uint16_t Get(unsigned index) const;
+  V8_INLINE uint16_t Get(unsigned index, Isolate* isolate) const;
+  V8_INLINE uint16_t Get(unsigned index, LocalIsolate* local_isolate) const;
   // Method to pass down the access_guard. Useful for recursive calls such as
   // ThinStrings where we go String::Get into ThinString::Get into String::Get
   // again for the internalized string.
   V8_INLINE uint16_t
-  Get(int index, const SharedStringAccessGuardIfNeeded& access_guard) const;
+  Get(unsigned index,
+      const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   // ES6 section 7.1.3.1 ToNumber Applied to the String Type
   static Handle<Object> ToNumber(Isolate* isolate, Handle<String> subject);
@@ -332,7 +339,7 @@ V8_OBJECT class String : public Name {
   // Caller must ensure that 0 <= start_index <= sub->length(), as this does not
   // check any arguments.
   static int IndexOf(Isolate* isolate, Handle<String> receiver,
-                     Handle<String> search, int start_index);
+                     Handle<String> search, unsigned start_index);
 
   static Tagged<Object> LastIndexOf(Isolate* isolate, Handle<Object> receiver,
                                     Handle<Object> search,
@@ -416,12 +423,13 @@ V8_OBJECT class String : public Name {
   // handles unexpected data without causing assert failures and it does not
   // do any heap allocations.  This is useful when printing stack traces.
   std::unique_ptr<char[]> ToCString(AllowNullsFlag allow_nulls,
-                                    RobustnessFlag robustness_flag, int offset,
-                                    int length, int* length_output = nullptr);
+                                    RobustnessFlag robustness_flag,
+                                    unsigned offset, unsigned length,
+                                    unsigned* length_output = nullptr);
   V8_EXPORT_PRIVATE std::unique_ptr<char[]> ToCString(
       AllowNullsFlag allow_nulls = DISALLOW_NULLS,
       RobustnessFlag robustness_flag = FAST_STRING_TRAVERSAL,
-      int* length_output = nullptr);
+      unsigned* length_output = nullptr);
 
   // Externalization.
   template <typename T>
@@ -617,7 +625,8 @@ V8_OBJECT class String : public Name {
 
   // Implementation of the Get() public methods. Do not use directly.
   V8_INLINE uint16_t
-  GetImpl(int index, const SharedStringAccessGuardIfNeeded& access_guard) const;
+  GetImpl(unsigned index,
+          const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   // Implementation of the IsEqualTo() public methods. Do not use directly.
   template <EqualityType kEqType, typename Char>
@@ -666,7 +675,7 @@ V8_OBJECT class String : public Name {
   V8_EXPORT_PRIVATE uint32_t
   ComputeAndSetRawHash(const SharedStringAccessGuardIfNeeded&);
 
-  int32_t length_;
+  uint32_t length_;
 } V8_OBJECT_END;
 
 template <>
@@ -767,11 +776,11 @@ V8_OBJECT class SeqOneByteString : public SeqString {
   // Dispatched behavior. The non SharedStringAccessGuardIfNeeded method is also
   // defined for convenience and it will check that the access guard is not
   // needed.
-  inline uint8_t Get(int index) const;
-  inline uint8_t Get(int index,
+  inline uint8_t Get(unsigned index) const;
+  inline uint8_t Get(unsigned index,
                      const SharedStringAccessGuardIfNeeded& access_guard) const;
-  inline void SeqOneByteStringSet(int index, uint16_t value);
-  inline void SeqOneByteStringSetChars(int index, const uint8_t* string,
+  inline void SeqOneByteStringSet(unsigned index, uint16_t value);
+  inline void SeqOneByteStringSetChars(unsigned index, const uint8_t* string,
                                        int length);
 
   // Get the address of the characters in this string.
@@ -842,8 +851,9 @@ V8_OBJECT class SeqTwoByteString : public SeqString {
 
   // Dispatched behavior.
   inline uint16_t Get(
-      int index, const SharedStringAccessGuardIfNeeded& access_guard) const;
-  inline void SeqTwoByteStringSet(int index, uint16_t value);
+      unsigned index,
+      const SharedStringAccessGuardIfNeeded& access_guard) const;
+  inline void SeqTwoByteStringSet(unsigned index, uint16_t value);
 
   // Get the address of the characters in this string.
   inline Address GetCharsAddress() const;
@@ -933,7 +943,8 @@ V8_OBJECT class ConsString : public String {
 
   // Dispatched behavior.
   V8_EXPORT_PRIVATE uint16_t
-  Get(int index, const SharedStringAccessGuardIfNeeded& access_guard) const;
+  Get(unsigned index,
+      const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   // Minimum length for a cons string.
   static const int kMinLength = 13;
@@ -981,7 +992,8 @@ V8_OBJECT class ThinString : public String {
   inline Tagged<HeapObject> unchecked_actual() const;
 
   V8_EXPORT_PRIVATE uint16_t
-  Get(int index, const SharedStringAccessGuardIfNeeded& access_guard) const;
+  Get(unsigned index,
+      const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   DECL_CAST(ThinString)
   DECL_VERIFIER(ThinString)
@@ -1032,7 +1044,8 @@ V8_OBJECT class SlicedString : public String {
 
   // Dispatched behavior.
   V8_EXPORT_PRIVATE uint16_t
-  Get(int index, const SharedStringAccessGuardIfNeeded& access_guard) const;
+  Get(unsigned index,
+      const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   // Minimum length for a sliced string.
   static const int kMinLength = 13;
@@ -1150,7 +1163,7 @@ V8_OBJECT class ExternalOneByteString : public ExternalString {
   inline const uint8_t* GetChars() const;
 
   // Dispatched behavior.
-  inline uint8_t Get(int index,
+  inline uint8_t Get(unsigned index,
                      const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   DECL_CAST(ExternalOneByteString)
@@ -1190,7 +1203,8 @@ V8_OBJECT class ExternalTwoByteString : public ExternalString {
 
   // Dispatched behavior.
   inline uint16_t Get(
-      int index, const SharedStringAccessGuardIfNeeded& access_guard) const;
+      unsigned index,
+      const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   // For regexp code.
   inline const uint16_t* ExternalTwoByteStringGetData(unsigned start);
