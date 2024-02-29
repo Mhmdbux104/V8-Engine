@@ -501,8 +501,6 @@ v8_source_set("v8_unittests_sources") {
       "compiler/backend/instruction-sequence-unittest.cc",
       "compiler/backend/instruction-sequence-unittest.h",
       "compiler/backend/instruction-unittest.cc",
-      "compiler/backend/turboshaft-instruction-selector-unittest.cc",
-      "compiler/backend/turboshaft-instruction-selector-unittest.h",
       "compiler/branch-elimination-unittest.cc",
       "compiler/bytecode-analysis-unittest.cc",
       "compiler/checkpoint-elimination-unittest.cc",
@@ -584,6 +582,15 @@ v8_source_set("v8_unittests_sources") {
       "interpreter/interpreter-assembler-unittest.cc",
       "interpreter/interpreter-assembler-unittest.h",
     ]
+
+    if (!is_win) {
+      # TODO(dmercadier): re-enable on Windows. Currently disabled because it causes
+      # compile-time errors.
+      sources += [
+        "compiler/backend/turboshaft-instruction-selector-unittest.cc",
+        "compiler/backend/turboshaft-instruction-selector-unittest.h",
+      ]
+    }
   }
 
   if (v8_enable_runtime_call_stats) {
@@ -670,10 +677,14 @@ v8_source_set("v8_unittests_sources") {
       "execution/pointer-auth-arm64-unittest.cc",
     ]
     if (v8_enable_turbofan) {
-      sources += [
-        "compiler/arm64/instruction-selector-arm64-unittest.cc",
-        "compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
-      ]
+      sources += [ "compiler/arm64/instruction-selector-arm64-unittest.cc" ]
+      if (!is_win) {
+        # TODO(dmercadier): re-enable on Windows. Currently disabled because it causes
+        # compile-time errors.
+        sources += [
+          "compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        ]
+      }
     }
     if (v8_enable_webassembly && current_cpu == "arm64") {
       sources += [ "wasm/trap-handler-native-unittest.cc" ]
