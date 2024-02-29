@@ -16,6 +16,178 @@
       "message": "PTAL! :)",
       "revId": "08fd0ca87279518f340632930b2dabd5b261497c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfb6119_ad54d26a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T11:32:18Z",
+      "side": 1,
+      "message": "LGTM with a few comments.",
+      "revId": "08fd0ca87279518f340632930b2dabd5b261497c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ad4c43_1e7503d4",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T11:32:18Z",
+      "side": 1,
+      "message": "Just to clarify, this is the main difference to the previous implementation of the matcher, right?",
+      "range": {
+        "startLine": 569,
+        "startChar": 34,
+        "endLine": 569,
+        "endChar": 53
+      },
+      "revId": "08fd0ca87279518f340632930b2dabd5b261497c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e059e7f_efc9e5ec",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T11:32:18Z",
+      "side": 1,
+      "message": "This  is completely fine even if it\u0027s only as an extra safety net to not miss the optimization, but I do think that the constant should always be on the right?\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/machine-optimization-reducer.h;l\u003d628\nThis was something I relied on quite a bit when porting this over and back then we seemed to all agree that it should be fine. 😊",
+      "range": {
+        "startLine": 579,
+        "startChar": 4,
+        "endLine": 583,
+        "endChar": 5
+      },
+      "revId": "08fd0ca87279518f340632930b2dabd5b261497c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7b5a37_5808ede1",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T11:32:18Z",
+      "side": 1,
+      "message": "Similar to above, I think this is fine but I\u0027d hope it isn\u0027t needed.",
+      "range": {
+        "startLine": 976,
+        "startChar": 0,
+        "endLine": 976,
+        "endChar": 30
+      },
+      "revId": "08fd0ca87279518f340632930b2dabd5b261497c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b87861_0acaa579",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3893,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T11:32:18Z",
+      "side": 1,
+      "message": "The difference to the left side would be things like `Uint8` etc., right?",
+      "range": {
+        "startLine": 3893,
+        "startChar": 44,
+        "endLine": 3893,
+        "endChar": 50
+      },
+      "revId": "08fd0ca87279518f340632930b2dabd5b261497c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0036b0c_7c1fcf28",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T11:32:18Z",
+      "side": 1,
+      "message": "Thanks for the preparation CL, this is so much easier to review! 😊",
+      "revId": "08fd0ca87279518f340632930b2dabd5b261497c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fdbde19_d0b7b79a",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T11:32:18Z",
+      "side": 1,
+      "message": "Just to confirm: These conversions were implicit / optional in TF, right?",
+      "range": {
+        "startLine": 550,
+        "startChar": 13,
+        "endLine": 550,
+        "endChar": 31
+      },
+      "revId": "08fd0ca87279518f340632930b2dabd5b261497c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407444fa_e38e1547",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T11:32:18Z",
+      "side": 1,
+      "message": "Was this an implicit extension from 32 bit to 64 bit for the index(?) or why did the type change?",
+      "range": {
+        "startLine": 3182,
+        "startChar": 33,
+        "endLine": 3182,
+        "endChar": 40
+      },
+      "revId": "08fd0ca87279518f340632930b2dabd5b261497c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
