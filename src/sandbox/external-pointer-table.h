@@ -239,6 +239,21 @@ static_assert(sizeof(ExternalPointerTableEntry) == 8);
  *    while the mutator is stopped and builds a freelist from all dead entries
  *    while also removing the marking bit from any live entry.
  *
+ * Generational collection for tables:
+ * -----------------------------------
+ * Young-generation objects with external pointer slots allocate their
+ * ExternalPointerTable entries in a spatially partitioned young external
+ * pointer space.  There are two different mechanisms:
+ *  - When using the semi-space nursery, promoting an object evacuates its EPT
+ *    entries to the old external pointer space.
+ *  - For the in-place MinorMS nursery, possibly-concurrent marking populates
+ *    the SURVIVOR_TO_EXTERNAL_POINTER remembered sets.  In the pause, promoted
+ *    objects use this remembered set to evacuate their EPT entries to the old
+ *    external pointer space.  Survivors have their EPT entries are left in
+ *    place.
+ * In a full collection, segments from the young EPT space are eagerly promoted
+ * during the pause, leaving the young generation empty.
+ *
  * Table compaction:
  * -----------------
  * The table's spaces are to some degree self-compacting: since the freelists
@@ -300,6 +315,9 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   static_assert(kMaxExternalPointers == kMaxCapacity);
 #endif
 
+  using super = ExternalEntityTable<ExternalPointerTableEntry,
+                                    kExternalPointerTableReservationSize>;
+
  public:
   // Size of an ExternalPointerTable, for layout computation in IsolateData.
   static int constexpr kSize = 2 * kSystemPointerSize;
@@ -310,9 +328,7 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
 
   // The Spaces used by an ExternalPointerTable also contain the state related
   // to compaction.
-  struct Space : public ExternalEntityTable<
-                     ExternalPointerTableEntry,
-                     kExternalPointerTableReservationSize>::Space {
+  struct Space : public super::Space {
    public:
     Space() : start_of_evacuation_area_(kNotCompactingMarker) {}
 
@@ -387,6 +403,12 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   void SetUpFromReadOnlyArtifacts(Space* read_only_space,
                                   const ReadOnlyArtifacts* artifacts);
 
+  // Chains up to ExternalEntityTable::AllocateEntry, but additionally aborts
+  // compaction if the new index is in the evacuation region.
+  //
+  // This method is atomic and can be called from background threads.
+  inline uint32_t AllocateEntry(Space* space);
+
   // Retrieves the entry referenced by the given handle.
   //
   // This method is atomic and can be called from background threads.
@@ -425,19 +447,42 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   inline void Mark(Space* space, ExternalPointerHandle handle,
                    Address handle_location);
 
+  // Evacuate the specified entry from one space to another, updating the handle
+  // location in place.
+  //
+  // This method is not atomic and can be called only when the mutator is
+  // paused.
+  inline void Evacuate(Space* from_space, Space* to_space,
+                       ExternalPointerHandle handle, Address handle_location);
+
   // Frees unmarked entries and finishes space compaction (if running).
   //
   // This method must only be called while mutator threads are stopped as it is
   // not safe to allocate table entries while the table is being swept.
   //
   // Returns the number of live entries after sweeping.
-  uint32_t SweepAndCompact(Space* space, Counters* counters);
+  inline uint32_t SweepAndCompact(Space* space, Counters* counters);
+
+  // Run SweepAndCompact on to_space, but before doing so, evacuate all segments
+  // from from_space, leaving from_space empty with an empty free list.
+  //
+  // This method must only be called while mutator threads are stopped as it is
+  // not safe to allocate table entries while the table is being swept.
+  //
+  // Returns the number of live entries after sweeping.
+  uint32_t EvacuateAndSweepAndCompact(Space* to_space, Space* from_space,
+                                      Counters* counters);
 
  private:
   static inline bool IsValidHandle(ExternalPointerHandle handle);
   static inline uint32_t HandleToIndex(ExternalPointerHandle handle);
   static inline ExternalPointerHandle IndexToHandle(uint32_t index);
 
+  struct CompactionResult {
+    uint32_t start_of_evacuation_area;
+    bool success;
+  };
+  CompactionResult FinishCompaction(Space* space, Counters* counters);
   inline void MaybeCreateEvacuationEntry(Space* space, uint32_t index,
                                          Address handle_location);
 

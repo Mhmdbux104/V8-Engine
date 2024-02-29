@@ -43,7 +43,13 @@ ExternalPointerTable::Space* IsolateForSandbox::GetExternalPointerTableSpaceFor(
     return isolate_->heap()->read_only_external_pointer_space();
   }
 
-  return isolate_->heap()->external_pointer_space();
+  // FIXME: what guarantees that the slot is in the first kPageSize of the
+  // memory chunk?
+  if (BasicMemoryChunk::FromAddress(owning_slot)->InYoungGeneration()) {
+    return isolate_->heap()->young_external_pointer_space();
+  }
+
+  return isolate_->heap()->old_external_pointer_space();
 }
 
 CodePointerTable::Space* IsolateForSandbox::GetCodePointerTableSpaceFor(
