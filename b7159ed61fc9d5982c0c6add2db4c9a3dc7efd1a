@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce08b300_c3c97df2",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3173,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T09:24:24Z",
+      "side": 1,
+      "message": "This is a copy-paste of the test right above, but that deals with multi-output operations.",
+      "range": {
+        "startLine": 3152,
+        "startChar": 0,
+        "endLine": 3173,
+        "endChar": 67
+      },
+      "revId": "b7159ed61fc9d5982c0c6add2db4c9a3dc7efd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
