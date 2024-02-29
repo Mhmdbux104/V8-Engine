@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a0496a_0c66c631",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-02-29T12:05:14Z",
+      "side": 1,
+      "message": "The first patchset only renames the files and the second patchset performs the class renames.\nIt should be easier to review when you diff patchset1 \u003c\u003d\u003e latest.\n\nMost of the CL is generated with sed renames, but I had to revert a few cases manually, for example when the word Page appears in comments or strings.",
+      "revId": "1fcaaf2b4254f109caef2aeaed7c9ffff4d0e09b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
