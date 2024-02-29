@@ -16,6 +16,24 @@
       "message": "Emitting blue text is not exactly \"easier to read\" for dark terminal backgrounds.\nThanks for honoring the `--nolog-colour` flag.",
       "revId": "8f1356bf56373cd8f068727550561beaab5b33cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafee785_078d010b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-02-29T12:57:23Z",
+      "side": 1,
+      "message": "yeah the idea was that it\u0027s a subdued colour, so that the assembly is the more immediately visible text. Happy to change the colour though if you want, though I\u0027d expect terminal colour schemes to be set up so that all the ansi colours are at least fairly readable on them (certainly my blue on my dark terminal is pretty readable).",
+      "parentUuid": "df93e02c_4cad3024",
+      "revId": "8f1356bf56373cd8f068727550561beaab5b33cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
