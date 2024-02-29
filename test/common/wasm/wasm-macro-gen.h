@@ -529,6 +529,10 @@ inline uint16_t ExtractPrefixedOpcodeBytes(WasmOpcode opcode) {
       static_cast<uint8_t>(                                    \
           v8::internal::wasm::LoadStoreOpcodeOf(type, false)), \
       ZERO_ALIGNMENT, ZERO_OFFSET
+#define WASM_F16_LOAD_MEM(index) \
+  index, WASM_NUMERIC_OP(kExprF32LoadMemF16), ZERO_ALIGNMENT, ZERO_OFFSET
+#define WASM_F16_STORE_MEM(index, val) \
+  index, val, WASM_NUMERIC_OP(kExprF32StoreMemF16), ZERO_ALIGNMENT, ZERO_OFFSET
 #define WASM_STORE_MEM(type, index, val)                                       \
   index, val,                                                                  \
       static_cast<uint8_t>(v8::internal::wasm::LoadStoreOpcodeOf(type, true)), \
