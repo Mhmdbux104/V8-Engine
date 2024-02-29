@@ -142,6 +142,30 @@
       },
       "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea1a286_7a80edad",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-02-29T09:07:40Z",
+      "side": 0,
+      "message": "Sounds good, yes I think a short design doc would be great! Thanks!",
+      "parentUuid": "f5e2f57a_73d8346c",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
