@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0acc2d_48468b78",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-29T09:43:06Z",
+      "side": 1,
+      "message": "nit: Could you try moving this out and see if you get a tiny speed up from loading before doing the branch check? (for the cases with length \u003c\u003d 3)\n\n```\n  const a \u003d Convert\u003cNumber\u003e(\n        Float64Abs(Convert\u003cfloat64\u003e(ToNumber_Inline(arguments[0]))));\n        \n  if (length \u003d\u003d 1) return a;\n\n  let max: float64 \u003d 0;\n  const b \u003d Float64Abs(Convert\u003cfloat64\u003e(ToNumber_Inline(arguments[1])));\n  if (length \u003d\u003d 2) {\n   ...\n  }\n  \n  if (length \u003d\u003d 3) {\n    const c \u003d Float64Abs(Convert\u003cfloat64\u003e(ToNumber_Inline(arguments[2])));\n    ...\n  }\n   \n```",
+      "range": {
+        "startLine": 399,
+        "startChar": 11,
+        "endLine": 400,
+        "endChar": 69
+      },
+      "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714cfbf0_0d789d91",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-02-29T09:43:06Z",
+      "side": 1,
+      "message": "Here and below: \nQ1: Can\u0027t you do the NaN and INFINITY check after FloatMax?\nQ2: Could we just drop the NaN check (and safe a branch) and go ahead with the math below assuming NaNs will just propagate through (once you have NaN you\u0027re kinda already off the common case I would say)?",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 5
+      },
+      "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
