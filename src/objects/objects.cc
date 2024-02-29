@@ -4432,7 +4432,7 @@ bool Script::GetPositionInfo(int position, PositionInfo* info,
     if (info->line_end > 0) {
       DCHECK(IsString(source()));
       Tagged<String> src = String::cast(source());
-      if (src->length() >= info->line_end &&
+      if (src->signed_length() >= info->line_end &&
           src->Get(info->line_end - 1) == '\r') {
         info->line_end--;
       }
