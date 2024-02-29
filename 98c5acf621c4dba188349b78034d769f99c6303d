@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c309837a_93c126ef",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-29T09:16:16Z",
+      "side": 1,
+      "message": "nit: use \u0027_\u0027 since you don\u0027t need this variable (here and below).",
+      "range": {
+        "startLine": 183,
+        "startChar": 22,
+        "endLine": 183,
+        "endChar": 28
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8891e9ae_5e5f4fb4",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-29T09:16:16Z",
+      "side": 1,
+      "message": "nit: Delegate to `IterateBackgroundStacks`?",
+      "range": {
+        "startLine": 183,
+        "startChar": 41,
+        "endLine": 183,
+        "endChar": 59
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0c4524_63bc32c2",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-29T09:16:16Z",
+      "side": 1,
+      "message": "nit: Add comment that this is only safe when in a safepoint. Otherwise you may get races with other threads.",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2d93b8_cebd4a7c",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-29T09:16:16Z",
+      "side": 1,
+      "message": "Could we initialize a new StackSegments here and then insert it into the map?\nInstead of creating an empty StackSegments and updating it later.\nI think this might be better because 1) all changes to the map are under the lock rather than creating under the lock and then initializing outside of it, and 2) the map can then hold a const StackSegments.\nYou could move the deletion from the map here as well such that the insertion and deletion remain close to each other.",
+      "range": {
+        "startLine": 141,
+        "startChar": 61,
+        "endLine": 141,
+        "endChar": 65
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9f220b_38299f40",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4908,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-29T09:16:16Z",
+      "side": 1,
+      "message": "Why wouldn\u0027t you need to call this one when you have a stack for the main thread?\nI think it should be called always.",
+      "range": {
+        "startLine": 4908,
+        "startChar": 12,
+        "endLine": 4908,
+        "endChar": 35
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3296b7_7e27d51b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-29T09:16:16Z",
+      "side": 1,
+      "message": "rename to `IsGCWithMainThreadStack`",
+      "range": {
+        "startLine": 572,
+        "startChar": 7,
+        "endLine": 572,
+        "endChar": 24
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
