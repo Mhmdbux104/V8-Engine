@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696c273f_63547b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-02-29T09:22:37Z",
+      "side": 1,
+      "message": "Another update!  Fixed Foreign to have its own VisitorId; easier than I was thinking it would be.  Then I realized that I had put a call to ExternalPointerTable::SweepAndCompact in Scavenger::Finalize, but that method (can) run in parallel; fixed to run when scavengers were stopped, to avoid running concurrently with evacuation.\n\nCurrent status is, debug-mode checks are failing 4 tests, and release-mode fails 1 test.  Seems to work with both scavenger and MinorMS.  Still tracking down those failures.\n\nThanks for reviewer patience; am fitting this in between other tasks.  Will ping when it is ready to go but code review is welcome in any case.",
+      "revId": "79dd4b9dae5c1842a4a29f1e0b18a8f20b498edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
