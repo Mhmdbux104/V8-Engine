@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa285f1_21dcef9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T13:25:25Z",
+      "side": 1,
+      "message": "Overall LGTM % small comments\n\nI\u0027m not super familiar with the internals in protectors in general, so it wouldn\u0027t hurt to have someone review this part of the code imo :)\n\nIt\u0027s a bit sad that there are no tests checking that the optimization from JSTypedLowering does indeed happen. This could be achieved with either a performance test in js-perf-test/Strings, or with a %ObserveNode (I think). That being said, the assertUnoptimized at the end of the mjsunit test is a good indication that the optimization happens, since the fact that we deopted when invalidating the protector kinda indicates that the optimization did kick in.\n\n(and sorry for the long review time :x )",
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a559844_cb60467b",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T13:25:25Z",
+      "side": 1,
+      "message": "Could you omit the Word332ShiftRightLogical and instead use `FAST_STRING_WRAPPER_ELEMENTS \u003c\u003c Map::Bits2::ElementsKindBits::kShift` in the Word32Equal?",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 25
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d90f103_71cc0cef",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T13:25:25Z",
+      "side": 1,
+      "message": "nit: I\u0027d vote for `V\u003cWord32\u003e` rather than `auto`.",
+      "range": {
+        "startLine": 472,
+        "startChar": 8,
+        "endLine": 472,
+        "endChar": 12
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a009491f_0fd69fad",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-02-29T13:25:25Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
