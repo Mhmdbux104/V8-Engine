@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "1ea06ec9e18f12616941f37924cbce929aa8d36f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726665fc_52de95be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-29T14:25:49Z",
+      "side": 1,
+      "message": "Thanks! LGTM with a nit.",
+      "revId": "1ea06ec9e18f12616941f37924cbce929aa8d36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9ce5d8_99c0c574",
+        "filename": "test/fuzzer/wasm-init-expr.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-02-29T14:25:49Z",
+      "side": 1,
+      "message": "nit: Why not check for subtyping with kWasmFuncRef?",
+      "range": {
+        "startLine": 197,
+        "startChar": 12,
+        "endLine": 198,
+        "endChar": 53
+      },
+      "revId": "1ea06ec9e18f12616941f37924cbce929aa8d36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
