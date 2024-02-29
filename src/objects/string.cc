@@ -841,8 +841,8 @@ String::FlatContent String::SlowGetFlatContent(
 
 std::unique_ptr<char[]> String::ToCString(AllowNullsFlag allow_nulls,
                                           RobustnessFlag robust_flag,
-                                          int offset, int length,
-                                          int* length_return) {
+                                          unsigned offset, unsigned length,
+                                          unsigned* length_return) {
   if (robust_flag == ROBUST_STRING_TRAVERSAL && !LooksValid()) {
     return std::unique_ptr<char[]>();
   }
@@ -851,9 +851,9 @@ std::unique_ptr<char[]> String::ToCString(AllowNullsFlag allow_nulls,
 
   // Compute the size of the UTF-8 string. Start at the specified offset.
   StringCharacterStream stream(this, offset);
-  int character_position = offset;
-  int utf8_bytes = 0;
-  int last = unibrow::Utf16::kNoPreviousCharacter;
+  unsigned character_position = offset;
+  unsigned utf8_bytes = 0;
+  unsigned last = unibrow::Utf16::kNoPreviousCharacter;
   while (stream.HasMore() && character_position++ < offset + length) {
     uint16_t character = stream.GetNext();
     utf8_bytes += unibrow::Utf8::Length(character, last);
@@ -886,7 +886,7 @@ std::unique_ptr<char[]> String::ToCString(AllowNullsFlag allow_nulls,
 
 std::unique_ptr<char[]> String::ToCString(AllowNullsFlag allow_nulls,
                                           RobustnessFlag robust_flag,
-                                          int* length_return) {
+                                          unsigned* length_return) {
   return ToCString(allow_nulls, robust_flag, 0, -1, length_return);
 }
 
@@ -1078,7 +1078,7 @@ bool String::SlowEquals(
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   DisallowGarbageCollection no_gc;
   // Fast check: negative check with lengths.
-  int len = length();
+  unsigned len = length();
   if (len != other->length()) return false;
   if (len == 0) return true;
 
@@ -1102,7 +1102,7 @@ bool String::SlowEquals(
     if (v8_flags.enable_slow_asserts) {
       if (this_hash != other_hash) {
         bool found_difference = false;
-        for (int i = 0; i < len; i++) {
+        for (unsigned i = 0; i < len; i++) {
           if (Get(i) != other->Get(i)) {
             found_difference = true;
             break;
@@ -1135,7 +1135,7 @@ bool String::SlowEquals(
 bool String::SlowEquals(Isolate* isolate, Handle<String> one,
                         Handle<String> two) {
   // Fast check: negative check with lengths.
-  const int one_length = one->length();
+  const unsigned one_length = one->length();
   if (one_length != two->length()) return false;
   if (one_length == 0) return true;
 
@@ -1160,7 +1160,7 @@ bool String::SlowEquals(Isolate* isolate, Handle<String> one,
     if (v8_flags.enable_slow_asserts) {
       if (one_hash != two_hash) {
         bool found_difference = false;
-        for (int i = 0; i < one_length; i++) {
+        for (unsigned i = 0; i < one_length; i++) {
           if (one->Get(i) != two->Get(i)) {
             found_difference = true;
             break;
@@ -1226,7 +1226,7 @@ ComparisonResult String::Compare(Isolate* isolate, Handle<String> x,
 
   DisallowGarbageCollection no_gc;
   ComparisonResult result = ComparisonResult::kEqual;
-  int prefix_length = x->length();
+  unsigned prefix_length = x->length();
   if (y->length() < prefix_length) {
     prefix_length = y->length();
     result = ComparisonResult::kGreaterThan;
@@ -1314,7 +1314,7 @@ int SearchString(Isolate* isolate, String::FlatContent receiver_content,
 }  // namespace
 
 int String::IndexOf(Isolate* isolate, Handle<String> receiver,
-                    Handle<String> search, int start_index) {
+                    Handle<String> search, unsigned start_index) {
   DCHECK_LE(0, start_index);
   DCHECK(start_index <= receiver->length());
 
@@ -1856,7 +1856,7 @@ void SeqString::ClearPadding() {
 }
 
 uint16_t ConsString::Get(
-    int index, const SharedStringAccessGuardIfNeeded& access_guard) const {
+    unsigned index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   DCHECK(index >= 0 && index < this->length());
 
   // Check for a flattened cons string
@@ -1886,12 +1886,12 @@ uint16_t ConsString::Get(
 }
 
 uint16_t ThinString::Get(
-    int index, const SharedStringAccessGuardIfNeeded& access_guard) const {
+    unsigned index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   return actual()->Get(index, access_guard);
 }
 
 uint16_t SlicedString::Get(
-    int index, const SharedStringAccessGuardIfNeeded& access_guard) const {
+    unsigned index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   return parent()->Get(offset() + index, access_guard);
 }
 
@@ -2057,7 +2057,7 @@ Tagged<String> ConsStringIterator::NextLeaf(bool* blew_stack) {
 }
 
 const uint8_t* String::AddressOfCharacterAt(
-    int start_index, const DisallowGarbageCollection& no_gc) {
+    unsigned start_index, const DisallowGarbageCollection& no_gc) {
   DCHECK(IsFlat());
   Tagged<String> subject = this;
   StringShape shape(subject);

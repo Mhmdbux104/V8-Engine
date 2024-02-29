@@ -119,7 +119,7 @@ TEST_F(ConcurrentStringTest, InspectOneByteExternalizing) {
   Handle<String> persistent_string = ph->NewHandle(one_byte_string);
 
   std::vector<uint16_t> chars;
-  for (int i = 0; i < one_byte_string->length(); ++i) {
+  for (unsigned i = 0; i < one_byte_string->length(); ++i) {
     chars.push_back(one_byte_string->Get(i));
   }
 
@@ -170,7 +170,7 @@ TEST_F(ConcurrentStringTest, InspectTwoByteExternalizing) {
 
   Handle<String> persistent_string = ph->NewHandle(two_bytes_string);
   std::vector<uint16_t> chars;
-  for (int i = 0; i < two_bytes_string->length(); ++i) {
+  for (unsigned i = 0; i < two_bytes_string->length(); ++i) {
     chars.push_back(two_bytes_string->Get(i));
   }
   base::Semaphore sema_started(0);
