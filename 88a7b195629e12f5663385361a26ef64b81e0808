@@ -16,6 +16,24 @@
       "message": "Hey, thanks for the CL :) I\u0027ll need a bit of time to review unfortunately. \n\nOne thing that I can say right away: this is Turbofan only and I would really prefer if it also worked for Turboshaft.\n\nYou can\u0027t currently write unit tests for Turboshaft, but I\u0027ve ported the instruction-selector-unittest framework to Turboshaft (cf https://crrev.com/c/5328569, https://crrev.com/c/5331548 and https://crrev.com/c/5331549). Once these 3 CLs land, you\u0027ll be able to write instruction selector unit tests for Turboshaft.\n(note that I didn\u0027t port all of the Arm64 instruction selector unit tests, but I think that I ported enough to show that the Turboshaft framework for these unit tests work; we\u0027ll port the rest later when we have more time)\n\nOf course the majority of the tests you wrote is cctest rather than unit tests 😭 I\u0027ll try to port the framework (the RawMachineAssemblerTester mainly I think) next week.\n\nOne more thing: did someone else from ARM already review this? If not, would you mind adding asking a colleague of yours (maybe Pierre Langlois?) to review as well? This CL doesn\u0027t look trivial so I wouldn\u0027t mind the additional pair of eyes :)",
       "revId": "88a7b195629e12f5663385361a26ef64b81e0808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54925ee_7460a774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-02-29T10:37:12Z",
+      "side": 1,
+      "message": "Work on the testing infrastructure is great news! But yes, cctest is the really helpful thing, it would be awesome to get turbhoshaft support 😊 Please shout when the necessary patches land and I will update this accordingly.\n\nAnd yes, we review everything downstream before pushing here.",
+      "parentUuid": "4350c307_a10420ec",
+      "revId": "88a7b195629e12f5663385361a26ef64b81e0808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
