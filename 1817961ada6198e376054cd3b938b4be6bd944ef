@@ -34,6 +34,24 @@
       "parentUuid": "f34029e2_68ecfa0a",
       "revId": "1817961ada6198e376054cd3b938b4be6bd944ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff42c46_1422b6cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-02-29T13:24:21Z",
+      "side": 1,
+      "message": "Oops. Yeah, that\u0027s not intentional.\nI prepared a CL to undo the cppgc change again.\n\n\u003e I am wondering now if we should align? I guess it\u0027s simpler long term to have similar naming?\n\nThe naming already differs since in cppgc, there\u0027s a LargePage and a NormalPage. So to align it, I guess we\u0027d want to rename the NormalPage too.",
+      "parentUuid": "431f33d1_22a96367",
+      "revId": "1817961ada6198e376054cd3b938b4be6bd944ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
