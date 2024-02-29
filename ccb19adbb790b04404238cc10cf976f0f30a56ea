@@ -87,6 +87,30 @@
       },
       "revId": "ccb19adbb790b04404238cc10cf976f0f30a56ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29989c6_885f88c5",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6943,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-29T13:11:40Z",
+      "side": 1,
+      "message": "Actually, no, I was wrong --- I tried it again now without the scope.\nThe problem I see is not that the heap limits do not match.\nIt\u0027s that the heap limit is reached.\nIUIC, the test uses a small heap limit and with CSS we sometimes cannot reclaim the allocated fixed arrays, so we run OOM.\nI suggest we leave it with the disable CSS scope.",
+      "parentUuid": "7fced8b6_97bc110c",
+      "range": {
+        "startLine": 6943,
+        "startChar": 45,
+        "endLine": 6943,
+        "endChar": 63
+      },
+      "revId": "ccb19adbb790b04404238cc10cf976f0f30a56ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
