@@ -50,7 +50,8 @@ void FeedbackCell::reset_feedback_vector(
 
 void FeedbackCell::clear_interrupt_budget() {
   // This value is always reset to a proper budget before it's used.
-  set_interrupt_budget(0);
+  set_loop_interrupt_budget(0);
+  set_entry_interrupt_budget(0);
 }
 
 void FeedbackCell::IncrementClosureCount(Isolate* isolate) {

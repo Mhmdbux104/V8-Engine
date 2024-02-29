@@ -447,6 +447,7 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   vector->set_maybe_optimized_code(ClearedValue(isolate()));
   vector->set_length(length);
   vector->set_invocation_count(0);
+  vector->set_deopt_count(0);
   vector->set_invocation_count_before_stable(0);
   vector->reset_osr_state();
   vector->reset_flags();

@@ -815,7 +815,7 @@ void ReduceInterruptBudgetForLoop::SetValueLocationConstraints() {
 void ReduceInterruptBudgetForLoop::GenerateCode(MaglevAssembler* masm,
                                                 const ProcessingState& state) {
   GenerateReduceInterruptBudget(masm, this, ReduceInterruptBudgetType::kLoop,
-                                amount());
+                                v8_flags.interrupt_budget_per_maglev_loop);
 }
 
 int ReduceInterruptBudgetForReturn::MaxCallStackArgs() const { return 1; }
@@ -825,7 +825,7 @@ void ReduceInterruptBudgetForReturn::SetValueLocationConstraints() {
 void ReduceInterruptBudgetForReturn::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   GenerateReduceInterruptBudget(masm, this, ReduceInterruptBudgetType::kReturn,
-                                amount());
+                                v8_flags.interrupt_budget_per_invocation);
 }
 
 // ---

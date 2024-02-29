@@ -18,6 +18,7 @@
 #include "src/objects/all-objects-inl.h"
 #include "src/objects/code-kind.h"
 #include "src/objects/instance-type.h"
+#include "src/objects/js-function-inl.h"
 #include "src/regexp/regexp.h"
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/strings/string-stream.h"
@@ -1293,7 +1294,8 @@ void FeedbackCell::FeedbackCellPrint(std::ostream& os) {
     os << "\n - Invalid FeedbackCell map";
   }
   os << "\n - value: " << Brief(value());
-  os << "\n - interrupt_budget: " << interrupt_budget();
+  os << "\n - entry_interrupt_budget: " << entry_interrupt_budget();
+  os << "\n - loop_interrupt_budget: " << loop_interrupt_budget();
   os << "\n";
 }
 
@@ -1908,6 +1910,7 @@ void JSFunction::JSFunctionPrint(std::ostream& os) {
       os << "\n - bytecode: " << shared()->GetBytecodeArray(isolate);
     }
   }
+  raw_feedback_cell()->Print();
 #if V8_ENABLE_WEBASSEMBLY
   if (WasmExportedFunction::IsWasmExportedFunction(*this)) {
     Tagged<WasmExportedFunction> function = WasmExportedFunction::cast(*this);

@@ -198,9 +198,11 @@ class BaselineAssembler {
   // Loads the feedback cell from the function, and sets flags on add so that
   // we can compare afterward.
   inline void AddToInterruptBudgetAndJumpIfNotExceeded(
-      int32_t weight, Label* skip_interrupt_label);
+      ReduceInterruptBudgetType type, int32_t weight,
+      Label* skip_interrupt_label);
   inline void AddToInterruptBudgetAndJumpIfNotExceeded(
-      Register weight, Label* skip_interrupt_label);
+      ReduceInterruptBudgetType type, Register weight,
+      Label* skip_interrupt_label);
 
   inline void LdaContextSlot(Register context, uint32_t index, uint32_t depth);
   inline void StaContextSlot(Register context, Register value, uint32_t index,

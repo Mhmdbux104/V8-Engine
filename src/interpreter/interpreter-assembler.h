@@ -263,14 +263,17 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
 
   // Adjusts the interrupt budget by the provided weight. Returns the new
   // budget.
-  TNode<Int32T> UpdateInterruptBudget(TNode<Int32T> weight);
+  enum class ReduceInterruptBudgetType { kLoop, kReturn };
+  TNode<Int32T> UpdateInterruptBudget(ReduceInterruptBudgetType type,
+                                      TNode<Int32T> weight);
   // Decrements the bytecode array's interrupt budget by a 32-bit unsigned
   // |weight| and calls Runtime::kInterrupt if counter reaches zero.
   enum StackCheckBehavior {
     kEnableStackCheck,
     kDisableStackCheck,
   };
-  void DecreaseInterruptBudget(TNode<Int32T> weight,
+  void DecreaseInterruptBudget(ReduceInterruptBudgetType type,
+                               TNode<Int32T> weight,
                                StackCheckBehavior stack_check_behavior);
 
   TNode<Int8T> LoadOsrState(TNode<FeedbackVector> feedback_vector);
