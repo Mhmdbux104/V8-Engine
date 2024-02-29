@@ -350,6 +350,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f21e9ab_e94ece47",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4908,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-29T20:45:06Z",
+      "side": 1,
+      "message": "Oilpan (cppgc and cppgc-js) doesn\u0027t support background threads. Anything found on a background thread would just be false positives. It\u0027s better for Oilpan to not scan background thread stacks.",
+      "parentUuid": "3780e77f_8645d338",
+      "range": {
+        "startLine": 4908,
+        "startChar": 12,
+        "endLine": 4908,
+        "endChar": 35
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc3296b7_7e27d51b",
         "filename": "src/heap/heap.h",
         "patchSetId": 1
