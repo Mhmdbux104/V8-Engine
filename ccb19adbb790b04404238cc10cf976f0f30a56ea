@@ -39,6 +39,30 @@
       },
       "revId": "ccb19adbb790b04404238cc10cf976f0f30a56ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b8087ed_840e6aac",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6943,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-29T10:02:15Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the reason.\nI didn\u0027t want to change what the test intended to do.",
+      "parentUuid": "eecb6de2_04b91d64",
+      "range": {
+        "startLine": 6943,
+        "startChar": 45,
+        "endLine": 6943,
+        "endChar": 63
+      },
+      "revId": "ccb19adbb790b04404238cc10cf976f0f30a56ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
