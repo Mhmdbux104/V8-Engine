@@ -16,6 +16,41 @@
       "message": "lgtm, thanks\n\nWe are discussing on the side whether we should keep some of that names though. I guess it can be nice to similarly split Metadata and then just have inlined metadata for cppgc.",
       "revId": "656abae8aced7a12a71e58495424da0cfc1b723a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b625b7d_b14df165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-29T13:43:28Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "656abae8aced7a12a71e58495424da0cfc1b723a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07219597_be124b1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-29T13:43:28Z",
+      "side": 1,
+      "message": "If we decide to go that route, there will be more renamings needed in cppgc (as Stephen mentioned offline), so let\u0027s revert for now and reland with the other renamings if we decide we want it.",
+      "parentUuid": "2f5423e6_d4e2322f",
+      "revId": "656abae8aced7a12a71e58495424da0cfc1b723a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
