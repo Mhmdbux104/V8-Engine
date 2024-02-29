@@ -82,8 +82,9 @@ const char* StringsStorage::GetSymbol(Tagged<Symbol> sym) {
     return "<symbol>";
   }
   Tagged<String> description = String::cast(sym->description());
-  int length = std::min(v8_flags.heap_snapshot_string_limit.value(),
-                        description->length());
+  unsigned length = std::min(
+      static_cast<unsigned>(v8_flags.heap_snapshot_string_limit.value()),
+      description->length());
   auto data = description->ToCString(DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL, 0,
                                      length, &length);
   if (sym->is_private_name()) {
@@ -98,9 +99,10 @@ const char* StringsStorage::GetSymbol(Tagged<Symbol> sym) {
 const char* StringsStorage::GetName(Tagged<Name> name) {
   if (IsString(name)) {
     Tagged<String> str = String::cast(name);
-    int length =
-        std::min(v8_flags.heap_snapshot_string_limit.value(), str->length());
-    int actual_length = 0;
+    unsigned length = std::min(
+        static_cast<unsigned>(v8_flags.heap_snapshot_string_limit.value()),
+        str->length());
+    unsigned actual_length = 0;
     std::unique_ptr<char[]> data = str->ToCString(
         DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL, 0, length, &actual_length);
     return AddOrDisposeString(data.release(), actual_length);
@@ -117,9 +119,10 @@ const char* StringsStorage::GetName(int index) {
 const char* StringsStorage::GetConsName(const char* prefix, Tagged<Name> name) {
   if (IsString(name)) {
     Tagged<String> str = String::cast(name);
-    int length =
-        std::min(v8_flags.heap_snapshot_string_limit.value(), str->length());
-    int actual_length = 0;
+    unsigned length = std::min(
+        static_cast<unsigned>(v8_flags.heap_snapshot_string_limit.value()),
+        str->length());
+    unsigned actual_length = 0;
     std::unique_ptr<char[]> data = str->ToCString(
         DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL, 0, length, &actual_length);
 
