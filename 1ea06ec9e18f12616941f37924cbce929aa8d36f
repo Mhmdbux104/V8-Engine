@@ -56,6 +56,30 @@
       },
       "revId": "1ea06ec9e18f12616941f37924cbce929aa8d36f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12acb1b5_60a3c2cb",
+        "filename": "test/fuzzer/wasm-init-expr.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-02-29T14:28:46Z",
+      "side": 1,
+      "message": "I want to know if something is supposed to be a function. Is there an easier way to check that?",
+      "parentUuid": "8a9ce5d8_99c0c574",
+      "range": {
+        "startLine": 197,
+        "startChar": 12,
+        "endLine": 198,
+        "endChar": 53
+      },
+      "revId": "1ea06ec9e18f12616941f37924cbce929aa8d36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
