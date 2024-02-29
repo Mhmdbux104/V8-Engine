@@ -997,7 +997,7 @@ class StringToBigIntHelper : public StringToIntHelper {
     base::SmallVector<bigint::digit_t, 8> digit_storage(num_digits);
     bigint::RWDigits digits(digit_storage.data(), num_digits);
     processor->FromString(digits, &accumulator_);
-    int num_chars = bigint::ToStringResultLength(digits, 10, false);
+    unsigned num_chars = bigint::ToStringResultLength(digits, 10, false);
     std::unique_ptr<char[]> out(new char[num_chars + 1]);
     processor->ToString(out.get(), &num_chars, digits, 10, false);
     out[num_chars] = '\0';
