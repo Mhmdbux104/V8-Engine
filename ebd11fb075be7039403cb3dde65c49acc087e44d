@@ -16,6 +16,23 @@
       "message": "lgtm as a spot fix though I think ideally, JSSynchronizationPrimitives should also be sanitized to always be serialized in an unlocked state.",
       "revId": "ebd11fb075be7039403cb3dde65c49acc087e44d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa9b522_3931090a",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-02-29T00:17:53Z",
+      "side": 1,
+      "message": "Please move this up above the `IsJSObject` catch-all.",
+      "revId": "ebd11fb075be7039403cb3dde65c49acc087e44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
