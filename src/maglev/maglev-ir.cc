@@ -6668,12 +6668,10 @@ void TestTypeOf::PrintParams(std::ostream& os,
 
 void ReduceInterruptBudgetForLoop::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << amount() << ")";
 }
 
 void ReduceInterruptBudgetForReturn::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << amount() << ")";
 }
 
 void Deopt::PrintParams(std::ostream& os,
