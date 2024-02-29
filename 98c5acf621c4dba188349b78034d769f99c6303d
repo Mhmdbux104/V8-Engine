@@ -88,6 +88,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5241b0f_2f428d34",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-29T19:36:20Z",
+      "side": 1,
+      "message": "Following the suggestion in a subsequent comment, this is indeed delegated to `IterateBackgroundStacks` and removed from this method. I\u0027m introducing `IteratePointers` for combining both.",
+      "parentUuid": "b11f54d3_4fff9b88",
+      "range": {
+        "startLine": 183,
+        "startChar": 41,
+        "endLine": 183,
+        "endChar": 59
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27e73d4_c3d1f15d",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-29T19:36:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c309837a_93c126ef",
+      "range": {
+        "startLine": 183,
+        "startChar": 22,
+        "endLine": 183,
+        "endChar": 28
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd0c4524_63bc32c2",
@@ -101,6 +149,30 @@
       "writtenOn": "2024-02-29T09:16:16Z",
       "side": 1,
       "message": "nit: Add comment that this is only safe when in a safepoint. Otherwise you may get races with other threads.",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d3d15f_e3c314a8",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-29T19:36:20Z",
+      "side": 1,
+      "message": "Done. I also added the same comment to `Heap::IsGCWithStack`.",
+      "parentUuid": "cd0c4524_63bc32c2",
       "range": {
         "startLine": 101,
         "startChar": 7,
@@ -181,6 +253,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90a0e29_ccbd43ae",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-29T19:36:20Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "ddef87ae_aeebccad",
+      "range": {
+        "startLine": 141,
+        "startChar": 22,
+        "endLine": 141,
+        "endChar": 23
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0686dcde_70dc49f6",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-29T19:36:20Z",
+      "side": 1,
+      "message": "Done. Thank you, much better now!",
+      "parentUuid": "8064803e_008c71a5",
+      "range": {
+        "startLine": 141,
+        "startChar": 61,
+        "endLine": 141,
+        "endChar": 65
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad9f220b_38299f40",
@@ -206,6 +326,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3780e77f_8645d338",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4908,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-29T19:36:20Z",
+      "side": 1,
+      "message": "As it is, `IteratePointersUntilMarker` calls this one.\nMaybe it\u0027s better to separate them and I\u0027m doing it.\nThis means that at three places in `src/heap/cppgc` and `src/heap/cppgc-js` we\u0027ll not scan the background stacks (even if they exist). I suppose this is OK, but please confirm.",
+      "parentUuid": "ad9f220b_38299f40",
+      "range": {
+        "startLine": 4908,
+        "startChar": 12,
+        "endLine": 4908,
+        "endChar": 35
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc3296b7_7e27d51b",
         "filename": "src/heap/heap.h",
         "patchSetId": 1
@@ -217,6 +361,30 @@
       "writtenOn": "2024-02-29T09:16:16Z",
       "side": 1,
       "message": "rename to `IsGCWithMainThreadStack`",
+      "range": {
+        "startLine": 572,
+        "startChar": 7,
+        "endLine": 572,
+        "endChar": 24
+      },
+      "revId": "98c5acf621c4dba188349b78034d769f99c6303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33be1a45_d74fa01b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-02-29T19:36:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3296b7_7e27d51b",
       "range": {
         "startLine": 572,
         "startChar": 7,
