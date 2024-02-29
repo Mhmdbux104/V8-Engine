@@ -63,6 +63,30 @@
       },
       "revId": "ccb19adbb790b04404238cc10cf976f0f30a56ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fced8b6_97bc110c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6943,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-02-29T10:27:32Z",
+      "side": 1,
+      "message": "Downgrading to nit.\nDo you recall how that limits change if you have CSS enabled?\nWe could for example have a check that the current limit is within some ratio of the initial limit (assuming the ratio is narrow enough).",
+      "parentUuid": "4b8087ed_840e6aac",
+      "range": {
+        "startLine": 6943,
+        "startChar": 45,
+        "endLine": 6943,
+        "endChar": 63
+      },
+      "revId": "ccb19adbb790b04404238cc10cf976f0f30a56ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
