@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df93e02c_4cad3024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-02-29T12:55:01Z",
+      "side": 1,
+      "message": "Emitting blue text is not exactly \"easier to read\" for dark terminal backgrounds.\nThanks for honoring the `--nolog-colour` flag.",
+      "revId": "8f1356bf56373cd8f068727550561beaab5b33cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
