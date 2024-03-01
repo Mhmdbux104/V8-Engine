@@ -56,6 +56,30 @@
       },
       "revId": "8d3d5f6ca36da777b17e8ce3ea1cb43c13b42189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5df2478_c3817848",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-03-01T09:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c721d41d_771d9b02",
+      "range": {
+        "startLine": 129,
+        "startChar": 13,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "8d3d5f6ca36da777b17e8ce3ea1cb43c13b42189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
