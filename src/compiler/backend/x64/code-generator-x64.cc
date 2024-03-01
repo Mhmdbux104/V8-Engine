@@ -844,9 +844,14 @@ void EmitTSANAwareStore(Zone* zone, CodeGenerator* codegen,
   DCHECK(order == std::memory_order_relaxed ||
          order == std::memory_order_seq_cst);
   int store_instr_off = EmitStore<order>(masm, operand, value, rep);
+
   if (instr->HasMemoryAccessMode()) {
-    RecordTrapInfoIfNeeded(zone, codegen, instr->opcode(), instr,
-                           store_instr_off);
+    const MemoryAccessMode access_mode = instr->memory_access_mode();
+    if (access_mode == kMemoryAccessProtectedMemOutOfBounds ||
+        access_mode == kMemoryAccessProtectedNullDereference) {
+      codegen->RecordProtectedInstruction(store_instr_off);
+      masm->last_movl_info().SetInvalid();
+    }
   }
 }
 
