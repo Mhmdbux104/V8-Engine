@@ -56,6 +56,7 @@ constexpr InlineCacheState RECOMPUTE_HANDLER =
 constexpr InlineCacheState POLYMORPHIC = InlineCacheState::POLYMORPHIC;
 constexpr InlineCacheState MEGAMORPHIC = InlineCacheState::MEGAMORPHIC;
 constexpr InlineCacheState MEGADOM = InlineCacheState::MEGADOM;
+constexpr InlineCacheState MEGATRANSITION = InlineCacheState::MEGATRANSITION;
 constexpr InlineCacheState GENERIC = InlineCacheState::GENERIC;
 
 char IC::TransitionMarkFromState(IC::State state) {
@@ -74,6 +75,8 @@ char IC::TransitionMarkFromState(IC::State state) {
       return 'N';
     case MEGADOM:
       return 'D';
+    case MEGATRANSITION:
+      return 'T';
     case GENERIC:
       return 'G';
   }
@@ -394,6 +397,15 @@ void IC::ConfigureVectorState(
   OnFeedbackChanged("Polymorphic");
 }
 
+void IC::ConfigureVectorState(IC::State new_state) {
+  DCHECK_EQ(MEGATRANSITION, new_state);
+  nexus()->ConfigureMegaTransition();
+  bool changed = nexus()->ConfigureMegaTransition();
+  if (changed) {
+    OnFeedbackChanged("MegaTransition");
+  }
+}
+
 MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name,
                                  bool update_feedback,
                                  Handle<Object> receiver) {
@@ -628,6 +640,19 @@ bool IC::UpdateMegaDOMIC(const MaybeObjectHandle& handler, Handle<Name> name) {
   return true;
 }
 
+bool IC::UpdateMegaTransitionIC(const MaybeObjectHandle& handler) {
+  if (!v8_flags.mega_transition_ic) return false;
+
+  if (!IsKeyedStoreIC()) return false;
+
+  if (!IsStoreTransitionHandler(*handler)) return false;
+
+  ConfigureVectorState(MEGATRANSITION);
+  vector_set_ = true;
+
+  return true;
+}
+
 bool IC::UpdatePolymorphicIC(Handle<Name> name,
                              const MaybeObjectHandle& handler) {
   DCHECK(IsHandler(*handler));
@@ -775,6 +800,36 @@ void IC::SetCache(Handle<Name> name, const MaybeObjectHandle& handler) {
         CopyICToMegamorphicCache(name);
       }
       V8_FALLTHROUGH;
+    case MEGATRANSITION: {
+      if (UpdateMegaTransitionIC(handler)) break;
+      JavaScriptStackFrameIterator it(isolate());
+      while (!it.done()) {
+        if (it.frame()->is_java_script()) {
+          JavaScriptFrame* frame = it.frame();
+          if (frame->is_optimized()) {
+            Tagged<JSFunction> function = frame->function();
+            Tagged<Code> code = function->abstract_code(isolate())->GetCode();
+            code->SetMarkedForDeoptimization(isolate(),
+                                             "not transitioning store");
+          }
+          break;
+        }
+      }
+    }
+      V8_FALLTHROUGH;
+      // if (IsKeyedStoreIC()) {
+      //   if (IsStoreTransitionHandler(*handler)) {
+      //     ConfigureVectorState(MEGATRANSITION);
+      //     vector_set_ = true;
+      //     break;
+      //   }
+      //   // } else if (state() == MEGATRANSITION) {
+      //   //   if (nexus()->vector()->has_optimized_code()) {
+      //   //     nexus()->vector()->SetMarkedForDeoptimization(
+      //   //         isolate(), "not transitioning store");
+      //   //   }
+      //   // }
+      // }
     case MEGADOM:
       ConfigureVectorState(MEGAMORPHIC, name);
       V8_FALLTHROUGH;
