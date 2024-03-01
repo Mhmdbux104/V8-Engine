@@ -20,6 +20,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b88c2f33_4da968fb",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-01T00:48:22Z",
+      "side": 1,
+      "message": "Please move this field below next to the other boolean bitfields.",
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf4be28_c81b3f11",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5741,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-01T00:48:22Z",
+      "side": 1,
+      "message": "You can leave out these last 2 arguments since they\u0027re the default parameter values anyway.",
+      "range": {
+        "startLine": 5741,
+        "startChar": 9,
+        "endLine": 5741,
+        "endChar": 40
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "662fb0a3_01c56410",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-01T00:48:22Z",
+      "side": 1,
+      "message": "Nit: `UsingScope` might be a bit obscure. Perhaps `DisposableStackScope` to be more explicit?",
+      "range": {
+        "startLine": 1206,
+        "startChar": 38,
+        "endLine": 1206,
+        "endChar": 48
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b95eec3_e04aed86",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-01T00:48:22Z",
+      "side": 1,
+      "message": "What is this `StoreAccumulatorInRegister` for? That is, what\u0027s the value in the accumulator at this point?",
+      "range": {
+        "startLine": 1215,
+        "startChar": 0,
+        "endLine": 1216,
+        "endChar": 60
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02c88981_9e9ce54e",
         "filename": "src/objects/js-disposable-stack.h",
         "patchSetId": 28
@@ -37,6 +123,126 @@
         "endLine": 32,
         "endChar": 47
       },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6469f74_9a92a88b",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 28
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-01T00:48:22Z",
+      "side": 1,
+      "message": "I guess this can be 31 bits now that the the status is 32 bits.",
+      "range": {
+        "startLine": 9,
+        "startChar": 17,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eca1df9_0b6d1ebe",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-01T00:48:22Z",
+      "side": 1,
+      "message": "Nit: specifically it\u0027s the value that the initializer evaluates to, not the initializer itself.",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae9d973_eec48224",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 4213,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-01T00:48:22Z",
+      "side": 1,
+      "message": "Ah, I imagine there was a bug here (in for loops or something?)\n\nIf so, please remove the `DCHECK(v8_flags.js_explicit_resource_management);` below.",
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b686b7b_efb8d7e5",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-01T00:48:22Z",
+      "side": 1,
+      "message": "This method would eventually be exposed to user code as a prototype method anyway, so to save the trouble of moving it later, please move the implementation to `JSDisposableStack::Dispose` and call it from within this runtime.",
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecdd8c3f_dd8b1940",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-01T00:48:22Z",
+      "side": 1,
+      "message": "This is always 0, right? Would be clearer as `set_length(0)`.",
+      "range": {
+        "startLine": 278,
+        "startChar": 31,
+        "endLine": 278,
+        "endChar": 37
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b27eed_a97ab7f1",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-01T00:48:22Z",
+      "side": 1,
+      "message": "Can this return undefined?",
       "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
