@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f81c50_59def006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-03-01T12:29:01Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nWhile reviewing generated wasm code, I noticed we could optimise C calls slightly, WDYT?\n\nThanks,\nPierre",
+      "revId": "c441ec2eda05b728a97fa860f4ef41af5850cdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
