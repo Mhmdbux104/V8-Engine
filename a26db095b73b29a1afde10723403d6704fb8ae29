@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd169594_456d364d",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-03-03T22:10:20Z",
+      "side": 1,
+      "message": "Done. Nice!",
+      "parentUuid": "6f0acc2d_48468b78",
+      "range": {
+        "startLine": 399,
+        "startChar": 11,
+        "endLine": 400,
+        "endChar": 69
+      },
+      "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "714cfbf0_0d789d91",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-29T09:43:06Z",
       "side": 1,
       "message": "Here and below: \nQ1: Can\u0027t you do the NaN and INFINITY check after FloatMax?\nQ2: Could we just drop the NaN check (and safe a branch) and go ahead with the math below assuming NaNs will just propagate through (once you have NaN you\u0027re kinda already off the common case I would say)?",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 5
+      },
+      "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9e20fc_11e1b5a8",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-03-03T22:10:20Z",
+      "side": 1,
+      "message": "A1: I assumed this was the fast path for specific values. But It seems like no significant performance difference on arm64. Should we move it?\nA2: Yes, I think that is possible. But I think early return will be faster. There are `~120ms` slower than early returns for the same testcases.",
+      "parentUuid": "714cfbf0_0d789d91",
       "range": {
         "startLine": 408,
         "startChar": 0,
