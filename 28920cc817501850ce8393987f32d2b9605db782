@@ -50,6 +50,24 @@
       "message": "This comment is now stale.",
       "revId": "28920cc817501850ce8393987f32d2b9605db782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6277b12_0fc0739d",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-03-03T07:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ae0378_31e11ae9",
+      "revId": "28920cc817501850ce8393987f32d2b9605db782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

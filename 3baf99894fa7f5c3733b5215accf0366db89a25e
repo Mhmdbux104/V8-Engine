@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fcdcad_f6f25cc8",
+        "filename": "include/v8-value-serializer-version.h",
+        "patchSetId": 62
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-03-03T07:58:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b1df92d_62c310ce",
+      "revId": "3baf99894fa7f5c3733b5215accf0366db89a25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92e03bcb_8c6a0ec7",
