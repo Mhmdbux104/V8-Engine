@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c51bd9_7373c1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-04T15:25:49Z",
+      "side": 1,
+      "message": "ptal again",
+      "revId": "9183dd3f8a8b0c6d40d7abc56fb9e9926b5f1b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "242f5061_941e4f8e",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0b31fe_0f5d2f29",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-04T15:25:49Z",
+      "side": 1,
+      "message": "Oops, yes, you\u0027re right. Thanks. Fixed that.",
+      "parentUuid": "242f5061_941e4f8e",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 830,
+        "endChar": 10
+      },
+      "revId": "9183dd3f8a8b0c6d40d7abc56fb9e9926b5f1b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4600d61f_de0aa90b",
@@ -54,6 +95,30 @@
       "writtenOn": "2024-03-04T14:46:41Z",
       "side": 1,
       "message": "worth adding strict mode versions of this test, since you\u0027re explicitly excluding strict mode?",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "9183dd3f8a8b0c6d40d7abc56fb9e9926b5f1b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7b1520_1fbbb371",
+        "filename": "test/mjsunit/const-tracking-let-invalidate-storelookupslot-baseline.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-04T15:25:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4600d61f_de0aa90b",
       "range": {
         "startLine": 22,
         "startChar": 9,
