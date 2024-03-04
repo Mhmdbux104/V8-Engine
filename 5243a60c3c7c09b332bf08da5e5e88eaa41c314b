@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0585c8e7_7c070054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-04T14:46:11Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "5243a60c3c7c09b332bf08da5e5e88eaa41c314b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881b2a32_e8bc591f",
+        "filename": "test/mjsunit/regress/wasm/regress-327517308.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-04T14:46:11Z",
+      "side": 1,
+      "message": "Is this a sneak peek of the new wami generator? 😮",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "5243a60c3c7c09b332bf08da5e5e88eaa41c314b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
