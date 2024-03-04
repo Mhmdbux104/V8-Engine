@@ -141,6 +141,30 @@
       },
       "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78128f19_8a99cfc7",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-03-04T11:12:25Z",
+      "side": 1,
+      "message": "Personally, I think for the NaN case making a fast path is effective since skipping the arithmetic operation by the parameters. (for about A2) 😊",
+      "parentUuid": "fcae756e_78ee122b",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 5
+      },
+      "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
