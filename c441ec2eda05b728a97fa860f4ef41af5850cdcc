@@ -16,6 +16,23 @@
       "message": "Hi Clemens,\n\nWhile reviewing generated wasm code, I noticed we could optimise C calls slightly, WDYT?\n\nThanks,\nPierre",
       "revId": "c441ec2eda05b728a97fa860f4ef41af5850cdcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3370b8d_ddd8a590",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-04T10:39:57Z",
+      "side": 1,
+      "message": "Nice find! LGTM.",
+      "revId": "c441ec2eda05b728a97fa860f4ef41af5850cdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
