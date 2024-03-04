@@ -56,6 +56,30 @@
       },
       "revId": "69ca8c38c26381afbf353497c1cf18591605f367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dac7db2_df90cd10",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-03-04T11:12:43Z",
+      "side": 1,
+      "message": "I initially wanted to do that, but then figured that doing this in a right way, i.e. providing a proper `__span_compatible_range` [1], would be tricky, so I decided to drop the idea. I think it\u0027d be worth revisiting this and fixing the callsites once we switch to C++20\u0027s `std::span`.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/third_party/dawn/third_party/angle/third_party/dawn/third_party/angle/third_party/libc++/src/include/span;l\u003d186?q\u003d__span_compatible_range\u0026ss\u003dchromium",
+      "parentUuid": "14035282_dd49ab1b",
+      "range": {
+        "startLine": 836,
+        "startChar": 10,
+        "endLine": 836,
+        "endChar": 24
+      },
+      "revId": "69ca8c38c26381afbf353497c1cf18591605f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
