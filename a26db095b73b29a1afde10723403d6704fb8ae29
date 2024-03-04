@@ -117,6 +117,30 @@
       },
       "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcae756e_78ee122b",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-03-04T11:09:33Z",
+      "side": 1,
+      "message": "About A1, \n\nI thought like this:\n\n```\n    max \u003d Float64Max(a, b);\n\n    if (a \u003d\u003d V8_INFINITY || b \u003d\u003d V8_INFINITY) {\n      return V8_INFINITY;\n    }\n\n    if (Float64IsNaN(a) || Float64IsNaN(b)) {\n      return kNaN;\n    }\n```\n\nCould you explain about fewer instructions if you don\u0027t mind?\nMaybe I misunderstand here? \n\nA2, I think for non-NaN cases will not have a difference. \n\nSo ... your preference might be like below?\n\n```\n    max \u003d Float64Max(a, b);\n\n    if (a \u003d\u003d V8_INFINITY || b \u003d\u003d V8_INFINITY) {\n      return V8_INFINITY;\n    }\n\n    if (max \u003d\u003d 0) {\n      return 0;\n    }\n// ...Same below\n```",
+      "parentUuid": "4755408a_2ca076f9",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 5
+      },
+      "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
