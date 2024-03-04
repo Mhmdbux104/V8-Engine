@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e67a379_c84ad1b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-04T09:57:56Z",
+      "side": 1,
+      "message": "LGTM, see comment regarding mjunit test.",
+      "revId": "593addfb465cb027310d5ada0af6aaf4dda9484e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a99e21_ff69985f",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2982,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-04T09:57:56Z",
+      "side": 1,
+      "message": "I am not very familiar with the code generator and it looks like all the tests only assert the ISel output / generated code but none of them executes it.\nCould you add a wasm `mjsunit` test that uses the correct shuffle indices to generate a `32x4Reverse`?",
+      "revId": "593addfb465cb027310d5ada0af6aaf4dda9484e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
