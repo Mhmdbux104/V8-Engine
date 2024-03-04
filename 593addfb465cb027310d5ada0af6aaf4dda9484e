@@ -51,6 +51,24 @@
       "parentUuid": "c9a99e21_ff69985f",
       "revId": "593addfb465cb027310d5ada0af6aaf4dda9484e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dff136_5d943768",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2982,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-04T10:25:59Z",
+      "side": 1,
+      "message": "Yeah, I have seen that there isn\u0027t much simd in `mjsunit`.\nI think it\u0027s a matter of personal preference if people write C++ tests or mjsunit tests.\nI prefer the writing the latter, but your mileage may vary. Feel free to extend the cctest for this CL. 😊",
+      "parentUuid": "9bc0dc18_21c3c66c",
+      "revId": "593addfb465cb027310d5ada0af6aaf4dda9484e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
