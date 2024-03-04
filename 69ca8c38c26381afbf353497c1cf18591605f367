@@ -80,6 +80,30 @@
       },
       "revId": "69ca8c38c26381afbf353497c1cf18591605f367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10332715_2e81a99e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-04T12:11:29Z",
+      "side": 1,
+      "message": "I figured doing it in the wrong way (i.e. a straight up std::vector overload) would be close enough, and backwards compatible, but this is probably safer.",
+      "parentUuid": "2dac7db2_df90cd10",
+      "range": {
+        "startLine": 836,
+        "startChar": 10,
+        "endLine": 836,
+        "endChar": 24
+      },
+      "revId": "69ca8c38c26381afbf353497c1cf18591605f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
