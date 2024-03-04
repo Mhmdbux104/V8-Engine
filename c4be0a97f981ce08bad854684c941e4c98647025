@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc922023_07a64b3b",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-04T13:56:08Z",
+      "side": 1,
+      "message": "Why is this case needed? All declared enum values are handled in the switch, we usually do not include a `default` case then. This guarantees that we get a warning if we ever extend the switch but do not handle it here.",
+      "revId": "c4be0a97f981ce08bad854684c941e4c98647025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
