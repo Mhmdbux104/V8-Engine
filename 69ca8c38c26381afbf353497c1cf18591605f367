@@ -33,6 +33,29 @@
       "message": "Looks good, let\u0027s use more local owners",
       "revId": "69ca8c38c26381afbf353497c1cf18591605f367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14035282_dd49ab1b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-04T10:37:22Z",
+      "side": 1,
+      "message": "maybe worth adding a constructor from `std::vector` to `MapHandlesSpan`? `std::span` has one for the contiguous range concept, which includes `std::vector`.",
+      "range": {
+        "startLine": 836,
+        "startChar": 10,
+        "endLine": 836,
+        "endChar": 24
+      },
+      "revId": "69ca8c38c26381afbf353497c1cf18591605f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
