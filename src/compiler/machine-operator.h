@@ -848,6 +848,8 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* F32x4NearestInt();
   const Operator* F32x4DemoteF64x2Zero();
 
+  const Operator* F16x8Splat();
+
   const Operator* I64x2Splat();
   const Operator* I64x2SplatI32Pair();
   const Operator* I64x2ExtractLane(int32_t);

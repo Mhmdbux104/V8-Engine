@@ -3787,6 +3787,8 @@ void InstructionSelectorT<TurbofanAdapter>::VisitNode(Node* node) {
       return MarkAsSimd128(node), VisitF32x4NearestInt(node);
     case IrOpcode::kF32x4DemoteF64x2Zero:
       return MarkAsSimd128(node), VisitF32x4DemoteF64x2Zero(node);
+    case IrOpcode::kF16x8Splat:
+      return MarkAsSimd128(node), VisitF16x8Splat(node);
     case IrOpcode::kI64x2Splat:
       return MarkAsSimd128(node), VisitI64x2Splat(node);
     case IrOpcode::kI64x2SplatI32Pair:

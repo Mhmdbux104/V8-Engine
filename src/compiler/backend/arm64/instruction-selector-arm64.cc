@@ -1073,6 +1073,11 @@ std::tuple<InstructionCode, ImmediateMode> GetStoreOpcodeAndImmediate(
   InstructionCode opcode = kArchNop;
   ImmediateMode immediate_mode = kNoImmediate;
   switch (rep) {
+    case MachineRepresentation::kFloat16:
+      CHECK(!paired);
+      opcode = kArm64StrH;
+      immediate_mode = kLoadStoreImm32;
+      break;
     case MachineRepresentation::kFloat32:
       CHECK(!paired);
       opcode = kArm64StrS;
@@ -1599,6 +1604,10 @@ void InstructionSelectorT<Adapter>::VisitLoad(node_t node) {
   LoadRepresentation load_rep = load.loaded_rep();
   MachineRepresentation rep = load_rep.representation();
   switch (rep) {
+    case MachineRepresentation::kFloat16:
+      opcode = kArm64LdrH;
+      immediate_mode = kLoadStoreImm16;
+      break;
     case MachineRepresentation::kFloat32:
       opcode = kArm64LdrS;
       immediate_mode = kLoadStoreImm32;
@@ -6363,6 +6372,7 @@ void InstructionSelectorT<Adapter>::VisitInt64AbsWithOverflow(node_t node) {
   V(F32x4Abs, kArm64FAbs, 32)       \
   V(F32x4Sqrt, kArm64FSqrt, 32)     \
   V(F32x4Neg, kArm64FNeg, 32)       \
+  V(F16x8Splat, kArm64FSplat, 16)   \
   V(I64x2Splat, kArm64ISplat, 64)   \
   V(I64x2Abs, kArm64IAbs, 64)       \
   V(I64x2Neg, kArm64INeg, 64)       \

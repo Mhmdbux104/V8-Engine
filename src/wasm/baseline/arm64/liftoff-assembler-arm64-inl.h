@@ -726,6 +726,10 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
     case LoadType::kF32Load:
       Ldr(dst.fp().S(), src_op);
       break;
+    case LoadType::kF32LoadF16:
+      Ldr(dst.fp().H(), src_op);
+      Fcvt(dst.fp().S(), dst.fp().H());
+      break;
     case LoadType::kF64Load:
       Ldr(dst.fp().D(), src_op);
       break;
@@ -764,6 +768,10 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
       break;
     case StoreType::kF32Store:
       Str(src.fp().S(), dst_op);
+      break;
+    case StoreType::kF32StoreF16:
+      Fcvt(src.fp().H(), src.fp().S());
+      Str(src.fp().H(), dst_op);
       break;
     case StoreType::kF64Store:
       Str(src.fp().D(), dst_op);
@@ -2446,6 +2454,12 @@ void LiftoffAssembler::emit_f64x2_convert_low_i32x4_u(LiftoffRegister dst,
 void LiftoffAssembler::emit_f64x2_promote_low_f32x4(LiftoffRegister dst,
                                                     LiftoffRegister src) {
   Fcvtl(dst.fp().V2D(), src.fp().V2S());
+}
+
+void LiftoffAssembler::emit_f16x8_splat(LiftoffRegister dst,
+                                        LiftoffRegister src) {
+  Fcvt(dst.fp().H(), src.fp().S());
+  Dup(dst.fp().V8H(), dst.fp().H(), 0);
 }
 
 void LiftoffAssembler::emit_f32x4_splat(LiftoffRegister dst,
