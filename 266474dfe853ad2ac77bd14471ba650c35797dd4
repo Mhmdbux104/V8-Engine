@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "266474dfe853ad2ac77bd14471ba650c35797dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f32812_e0eca478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-04T20:13:06Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this CL. Why does the initialization of `has_js_frames` matter, but the initialization of other fields does not matter? If `has_js_frames` is tagged and gets scanned, then it should be the same as other fields like `reject`. If it\u0027s not tagged, then why does the initialization matter?\n\nIt feels like the suspender object should only be allocated after all inner objects are allocated. However, I guess that\u0027s not possible, because for some inner objects like `resume_data` there is a reference in both directions. I guess the cleaner solution would be to allocate and initialize the inner objects that reference back to the suspender only after the suspender object is completed.\n\nIf I miss something, then please add a comment why `has_js_frames` has to be initialized in the beginning, and why other fields don\u0027t matter.",
+      "revId": "266474dfe853ad2ac77bd14471ba650c35797dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
