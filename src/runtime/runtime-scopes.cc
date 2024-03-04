@@ -812,13 +812,28 @@ MaybeHandle<Object> StoreLookupSlot(
   }
   // The property was found in a context slot.
   if (index != Context::kNotFound) {
+    auto holder_context = Handle<Context>::cast(holder);
     if (flag == kNeedsInitialization &&
-        IsTheHole(Handle<Context>::cast(holder)->get(index), isolate)) {
+        IsTheHole(holder_context->get(index), isolate)) {
       THROW_NEW_ERROR(isolate,
                       NewReferenceError(MessageTemplate::kNotDefined, name),
                       Object);
     }
     if ((attributes & READ_ONLY) == 0) {
+      // Strict mode doesn't need const tracking let invalidating code, since
+      // the ambiguity about whether we're writing into a context slot or an
+      // eval-defined variable doesn't exist.
+      // let a = 0;
+      // function sloppy() {
+      //   eval(...); // Might introduce a variable called "a".
+      //   a = 1; // Might write into the global "a" or not.
+      // }
+      if (v8_flags.const_tracking_let &&
+          language_mode == LanguageMode::kSloppy &&
+          holder_context->IsScriptContext()) {
+        Context::UpdateConstTrackingLetSideData(holder_context, index, value,
+                                                isolate);
+      }
       Handle<Context>::cast(holder)->set(index, *value);
     } else if (!is_sloppy_function_name || is_strict(language_mode)) {
       THROW_NEW_ERROR(
