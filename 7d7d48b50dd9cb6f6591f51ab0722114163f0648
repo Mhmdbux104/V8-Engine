@@ -16,6 +16,24 @@
       "message": "I\u0027ve located and fixed the issue, thanks for your tip !\nSorry this happened (again...). \n\nI\u0027ve also encountered another issue with this [test](https://chromium-review.googlesource.com/c/v8/v8/+/5331030/5/test/mjsunit/regexp.js#415). The engine takes up huge amount of memory, which causes my computer to crash. I\u0027m a bit puzzled about how to tackle that issue. The test seems to be designed for the backtracking engine, expecting a stack overflow exception that cannot arise from the experimental engine. Right now, the only thing I can think of is to have an arbitrary limit on the number of threads for the interpreter, throwing an exception if it is exceeded. Would that be a satisfying solution ?\n\nI also shipped with this CL a few fixes for typos in the experimental engine\u0027s documentation (patchset 5). Is it ok ?",
       "revId": "7d7d48b50dd9cb6f6591f51ab0722114163f0648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3f91c6_00dd5730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-04T16:10:22Z",
+      "side": 1,
+      "message": "Thanks!\nFixing typos as drive-by is always welcome 😊\n\nRegarding the test you linked: This test was added a long time ago, when stack checks were introduced to IRRegExp compilation.\nDoes this test cause problems now but ran without problems before your CL? I can only imagine that the newly introduced clock vectors create a lot of overhead for this particular case. But this is just a guess. Can you try and verify what consumes all of your memory?",
+      "parentUuid": "4533502c_5aa6d0dd",
+      "revId": "7d7d48b50dd9cb6f6591f51ab0722114163f0648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
