@@ -33,6 +33,24 @@
       "message": "I am not very familiar with the code generator and it looks like all the tests only assert the ISel output / generated code but none of them executes it.\nCould you add a wasm `mjsunit` test that uses the correct shuffle indices to generate a `32x4Reverse`?",
       "revId": "593addfb465cb027310d5ada0af6aaf4dda9484e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc0dc18_21c3c66c",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2982,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-03-04T10:18:38Z",
+      "side": 1,
+      "message": "There aren\u0027t any existing wasm shuffle mjsunit tests, so I can\u0027t help but feel that\u0027s the wrong place to add a run test. How about if I add one here: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/wasm/test-run-wasm-simd.cc;drc\u003da8ed33877b95fafd0f7ec9fb1227c1ea7173f354;l\u003d3282",
+      "parentUuid": "c9a99e21_ff69985f",
+      "revId": "593addfb465cb027310d5ada0af6aaf4dda9484e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
