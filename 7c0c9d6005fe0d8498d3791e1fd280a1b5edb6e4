@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "361a1a5c_672b8bf3",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-04T12:48:02Z",
+      "side": 1,
+      "message": "bit worried about the quadratic complexity here, could we e.g. keep the list sorted and do a binary search? Or use a map?",
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163d8619_ef9579bc",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-04T12:48:02Z",
+      "side": 1,
+      "message": "I don\u0027t understand this reasoning -- if you call `GetDuplicatedId` N times for the same object, you\u0027ll end up with N copies of the object id in the object_ids_ vector? And then the N+1 object, if different, will have index N+1 instead of index 1?",
+      "range": {
+        "startLine": 1321,
+        "startChar": 0,
+        "endLine": 1324,
+        "endChar": 32
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ee827a2_d70d9795",
         "filename": "src/maglev/maglev-code-generator.cc",
         "patchSetId": 16
@@ -55,6 +95,30 @@
       "side": 1,
       "message": "They are different. I do have this map (kind of implicit) from object IDs (assigned in the graph build) to deopt ids (index in the object_ids_ vector). The function GetDuplicatedId is doing the mapping. The deoptimizer only keep tracks of the ids of the objects it has visited when iterating the frames. So we mimic the same behaviour there (see object_ids_).",
       "parentUuid": "5ee827a2_d70d9795",
+      "range": {
+        "startLine": 1346,
+        "startChar": 50,
+        "endLine": 1346,
+        "endChar": 56
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f65a74b_e0ec071a",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-04T12:48:02Z",
+      "side": 1,
+      "message": "I don\u0027t understand, `GetDuplicatedId` returns the found iterator\u0027s value, which is the object id, not the index in the vector (afaik).",
+      "parentUuid": "d5268615_6a8ee421",
       "range": {
         "startLine": 1346,
         "startChar": 50,
