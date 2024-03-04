@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b0bd73_12142a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-04T20:34:46Z",
+      "side": 1,
+      "message": "PTAL.\nI believe this will cause no observable differences in behavior. It will make our internally-generated Wasm modules for asm.js code slightly smaller in some cases, by bringing them closer to the Wasm spec. This came up when round-tripping testcases in test/mjsunit/ through my new Wasm-module-to-mjsunit converter.",
+      "revId": "b98a6f157ffd833586ea4bc56c40f4acf8759903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
