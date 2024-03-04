@@ -1698,8 +1698,20 @@ Handle<WasmFastApiCallData> Factory::NewWasmFastApiCallData(
 Handle<WasmInternalFunction> Factory::NewWasmInternalFunction(
     Address opt_call_target, DirectHandle<HeapObject> ref,
     DirectHandle<Map> rtt, int function_index) {
+  // Do first allocate the wrapper so that we can set up the
+  // WasmInternalFunction afterwards without another allocation in between.
+  Handle<HeapObject> raw_wrapper{
+      AllocateRawWithImmortalMap(WasmInternalFunctionWrapper::kSize,
+                                 AllocationType::kOld,
+                                 *wasm_internal_function_wrapper_map()),
+      isolate()};
+  Handle<WasmInternalFunctionWrapper> wrapper =
+      Handle<WasmInternalFunctionWrapper>::cast(raw_wrapper);
+
+  DCHECK_EQ(WASM_INTERNAL_FUNCTION_TYPE, rtt->instance_type());
+  DCHECK_EQ(WasmInternalFunction::kSize, rtt->instance_size());
   Tagged<HeapObject> raw =
-      AllocateRaw(rtt->instance_size(), AllocationType::kOld);
+      AllocateRaw(WasmInternalFunction::kSize, AllocationType::kOld);
   raw->set_map_after_allocation(*rtt);
   Tagged<WasmInternalFunction> result = Tagged<WasmInternalFunction>::cast(raw);
   DisallowGarbageCollection no_gc;
@@ -1710,6 +1722,9 @@ Handle<WasmInternalFunction> Factory::NewWasmInternalFunction(
   result->set_code(*BUILTIN_CODE(isolate(), Abort));
   result->set_function_index(function_index);
   result->set_external(*undefined_value());
+  result->set_wrapper(*wrapper);
+
+  wrapper->set_internal(*result);
   return handle(result, isolate());
 }
 
