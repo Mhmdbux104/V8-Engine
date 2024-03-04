@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da7c981_07f5cf43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-03-04T16:25:06Z",
+      "side": 1,
+      "message": "This enables DL for CSS configurations.\nThe CSS bot remains green --- no visible timeouts.\nI suggest that we keep the flags separate for a couple of weeks, then clean up.",
+      "revId": "28e3ed684228f41653ca4a8a43986a122b30d9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
