@@ -16,6 +16,23 @@
       "message": "+Omer for src/heap/setup-heap-internal.cc.",
       "revId": "7e3f28a1ef4e430d3e6b36c2443a47f73db75502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344a6ab0_b146d4f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-04T12:21:07Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7e3f28a1ef4e430d3e6b36c2443a47f73db75502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
