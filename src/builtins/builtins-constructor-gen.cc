@@ -305,6 +305,7 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   TNode<Code> lazy_builtin =
       HeapConstantNoHole(BUILTIN_CODE(isolate(), CompileLazy));
   StoreCodePointerField(result, JSFunction::kCodeOffset, lazy_builtin);
+  CallRuntime(Runtime::kPostFastNewClosure, context, result);
   Return(result);
 }
 

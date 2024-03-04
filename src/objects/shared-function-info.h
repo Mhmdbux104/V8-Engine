@@ -499,6 +499,10 @@ class SharedFunctionInfo
   inline Tagged<HeapObject> script(PtrComprCageBase cage_base) const;
   inline bool has_script(AcquireLoadTag tag) const;
 
+  DECL_RELEASE_ACQUIRE_ACCESSORS(feedback_data, Tagged<HeapObject>)
+  inline Tagged<HeapObject> feedback_data() const;
+  inline Tagged<HeapObject> feedback_data(PtrComprCageBase cage_base) const;
+
   // True if the underlying script was parsed and compiled in REPL mode.
   inline bool is_repl_mode() const;
 
@@ -537,6 +541,11 @@ class SharedFunctionInfo
 
   CachedTieringDecision cached_tiering_decision();
   void set_cached_tiering_decision(CachedTieringDecision decision);
+
+  CachedTieringDecisionBySerialization
+  cached_tiering_decision_by_serialization();
+  void set_cached_tiering_decision_by_serialization(
+      CachedTieringDecisionBySerialization decision);
 
   // Is this function a top-level function (scripts, evals).
   DECL_BOOLEAN_ACCESSORS(is_toplevel)
@@ -833,9 +842,9 @@ class SharedFunctionInfo
 #ifdef V8_ENABLE_SANDBOX
 // When the sandbox is enabled, the data field is split into a trusted pointer
 // part and a tagged part.
-static constexpr int kStaticRootsSFISize = 48;
+static constexpr int kStaticRootsSFISize = 52;
 #else
-static constexpr int kStaticRootsSFISize = 44;
+static constexpr int kStaticRootsSFISize = 48;
 #endif
 #ifdef V8_STATIC_ROOTS
 static_assert(SharedFunctionInfo::kSize == kStaticRootsSFISize);

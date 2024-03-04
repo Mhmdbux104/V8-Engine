@@ -67,6 +67,8 @@ class MaglevCodeGenerator final {
   Handle<DeoptimizationData> deopt_data_;
   MaybeHandle<Code> code_;
   GlobalHandleVector<Map> retained_maps_;
+  std::vector<OptimizedCompilationInfo::InlinedFunctionHolder>
+      inlined_functions_;
 };
 
 }  // namespace maglev

@@ -560,6 +560,18 @@ RUNTIME_FUNCTION(Runtime_NewRestParameter) {
   return *result;
 }
 
+RUNTIME_FUNCTION(Runtime_PostFastNewClosure) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  if (IsScript(function->shared()->script())) {
+    Script::cast(function->shared()->script())
+        ->closures()
+        ->set(function->shared()->function_literal_id(), MakeWeak(*function));
+  }
+  return args[0];
+}
+
 RUNTIME_FUNCTION(Runtime_NewClosure) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());

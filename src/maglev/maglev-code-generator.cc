@@ -1430,7 +1430,8 @@ MaglevCodeGenerator::MaglevCodeGenerator(
       masm_(isolate->GetMainThreadIsolateUnsafe(), &code_gen_state_),
       graph_(graph),
       deopt_literals_(isolate->heap()->heap()),
-      retained_maps_(isolate->heap()) {
+      retained_maps_(isolate->heap()),
+      inlined_functions_(compilation_info->inlined_functions()) {
   DCHECK(maglev::IsMaglevEnabled());
   DCHECK_IMPLIES(compilation_info->toplevel_is_osr(),
                  maglev::IsMaglevOsrEnabled());
@@ -1510,7 +1511,7 @@ void MaglevCodeGenerator::RecordInlinedFunctions() {
   // The inlined functions should be the first literals.
   DCHECK_EQ(0u, deopt_literals_.size());
   for (OptimizedCompilationInfo::InlinedFunctionHolder& inlined :
-       graph_->inlined_functions()) {
+       inlined_functions_) {
     IdentityMapFindResult<int> res =
         deopt_literals_.FindOrInsert(inlined.shared_info);
     if (!res.already_exists) {
@@ -1711,8 +1712,7 @@ Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
                                          .object());
   }
 
-  int inlined_functions_size =
-      static_cast<int>(graph_->inlined_functions().size());
+  int inlined_functions_size = static_cast<int>(inlined_functions_.size());
   Handle<DeoptimizationLiteralArray> literals =
       local_isolate->factory()->NewDeoptimizationLiteralArray(
           deopt_literals_.size() + inlined_functions_size + 1);
@@ -1737,7 +1737,7 @@ Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
   deopt_literals_.Clear();
 
   for (int i = 0; i < inlined_functions_size; i++) {
-    auto inlined_function_info = graph_->inlined_functions()[i];
+    auto inlined_function_info = inlined_functions_[i];
     inlining_positions->set(i, inlined_function_info.position);
     raw_literals->set(literal_offsets++, *inlined_function_info.bytecode_array);
   }
