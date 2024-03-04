@@ -50,6 +50,24 @@
       "message": "The other types of fixed arrays have this check in their ::New methods, but that doesn\u0027t work here for the reason you\u0027re describing above (it\u0027s called during initialization). However, it should work if we ever have a trusted RO space. Maybe leave a comment here that these could move into ::New once/if we have trusted RO space?",
       "revId": "f7338b42901ad197f6181574eeafda258890a6e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb66609_74066975",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-04T12:14:18Z",
+      "side": 1,
+      "message": "Yes, this is a bit inconsistent. I wonder if the initialization logic should fully move to the factory methods, but again, this only works nicely once we have the RO space and do not need to call this method to initialize the empty arrays.\n\nI left a TODO for now.",
+      "parentUuid": "7cf4772a_a26ae49a",
+      "revId": "f7338b42901ad197f6181574eeafda258890a6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
