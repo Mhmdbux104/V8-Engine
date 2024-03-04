@@ -705,7 +705,9 @@ void Sweeper::StartMinorSweeperTasks() {
             heap_->tracer()->GetCurrentCollector());
   DCHECK(!promoted_page_iteration_in_progress_);
   if (promoted_pages_for_iteration_count_ > 0) {
-    should_iterate_promoted_pages_ = ShouldUpdateRememberedSets(heap_);
+    DCHECK(!should_iterate_promoted_pages_.load(std::memory_order_relaxed));
+    should_iterate_promoted_pages_.store(ShouldUpdateRememberedSets(heap_),
+                                         std::memory_order_relaxed);
     promoted_page_iteration_in_progress_.store(true, std::memory_order_release);
   }
   minor_sweeping_state_.StartConcurrentSweeping();
@@ -987,9 +989,11 @@ void Sweeper::RawSweep(PageMetadata* p,
   // the given live object.
   Address free_start = p->area_start();
   PtrComprCageBase cage_base(heap_->isolate());
+  const bool should_iterate_promoted_pages =
+      should_iterate_promoted_pages_.load(std::memory_order_relaxed);
   for (auto [object, size] : LiveObjectRange(p)) {
     DCHECK(marking_state_->IsMarked(object));
-    if (is_promoted_page && should_iterate_promoted_pages_) {
+    if (is_promoted_page && should_iterate_promoted_pages) {
       promoted_object_visitor->Process(object);
     }
     Address free_end = object.address();
@@ -1056,6 +1060,7 @@ void Sweeper::NotifyPromotedPagesIterationFinished() {
             promoted_pages_for_iteration_count_);
   base::MutexGuard guard(&promoted_pages_iteration_notification_mutex_);
   promoted_page_iteration_in_progress_.store(false, std::memory_order_release);
+  should_iterate_promoted_pages_.store(false, std::memory_order_relaxed);
   promoted_pages_iteration_notification_variable_.NotifyAll();
 }
 
@@ -1064,7 +1069,7 @@ size_t Sweeper::ConcurrentMinorSweepingPageCount() {
   base::MutexGuard guard(&mutex_);
   size_t promoted_pages_count =
       sweeping_list_for_promoted_page_iteration_.size();
-  size_t count = should_iterate_promoted_pages_
+  size_t count = should_iterate_promoted_pages_.load(std::memory_order_relaxed)
                      ? promoted_pages_count
                      : std::min(static_cast<size_t>(1), promoted_pages_count);
   count += sweeping_list_[GetSweepSpaceIndex(NEW_SPACE)].size();

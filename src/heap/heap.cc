@@ -1949,10 +1949,9 @@ void Heap::CollectGarbage(AllocationSpace space,
         static_cast<size_t>(v8_flags.heap_snapshot_on_gc) == ms_count_) {
       isolate()->heap_profiler()->WriteSnapshotToDiskAfterGC();
     }
-  } else if (collector == GarbageCollector::SCAVENGER) {
-    DCHECK(!v8_flags.minor_ms);
+  } else {
     // Start incremental marking for the next cycle. We do this only for
-    // scavenger to avoid a loop where mark-compact causes another mark-compact.
+    // minor GCs to avoid a loop where mark-compact causes another mark-compact.
     StartIncrementalMarkingIfAllocationLimitIsReached(
         main_thread_local_heap(), GCFlagsForIncrementalMarking(),
         kGCCallbackScheduleIdleGarbageCollection);
@@ -1998,11 +1997,6 @@ void Heap::StartIncrementalMarking(GCFlags gc_flags,
   CHECK_IMPLIES(!v8_flags.allow_allocation_in_fast_api_call,
                 !isolate()->InFastCCall());
 
-  // Delay incremental marking start while concurrent sweeping still has work.
-  // This helps avoid large CompleteSweep blocks on the main thread when major
-  // incremental marking should be scheduled following a minor GC.
-  if (sweeper()->AreMinorSweeperTasksRunning()) return;
-
   if (v8_flags.separate_gc_phases && gc_callbacks_depth_ > 0) {
     // Do not start incremental marking while invoking GC callbacks.
     // Heap::CollectGarbage already decided which GC is going to be
@@ -2017,7 +2011,7 @@ void Heap::StartIncrementalMarking(GCFlags gc_flags,
   } else {
     // Sweeping needs to be completed such that markbits are all cleared before
     // starting marking again.
-    CompleteSweepingFull();
+    CompleteSweepingFullForGC();
   }
 
   base::Optional<SafepointScope> safepoint_scope;
@@ -2095,6 +2089,11 @@ void CompleteArrayBufferSweeping(Heap* heap) {
   }
 }
 }  // namespace
+
+void Heap::CompleteSweepingFullForGC() {
+  sweeper()->CancelPromotedObjectIteration();
+  CompleteSweepingFull();
+}
 
 void Heap::CompleteSweepingFull() {
   EnsureSweepingCompleted(SweepingForcedFinalizationMode::kUnifiedHeap);
@@ -2346,7 +2345,7 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
     }
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
-    CompleteSweepingFull();
+    CompleteSweepingFullForGC();
   }
 
   const base::TimeTicks atomic_pause_start_time = base::TimeTicks::Now();

@@ -171,6 +171,10 @@ class Sweeper {
   bool HasUnsweptPagesForMajorSweeping() const;
 #endif  // DEBUG
 
+  void CancelPromotedObjectIteration() {
+    should_iterate_promoted_pages_.store(false, std::memory_order_relaxed);
+  }
+
  private:
   NonAtomicMarkingState* marking_state() const { return marking_state_; }
 
@@ -321,7 +325,7 @@ class Sweeper {
   base::Mutex promoted_pages_iteration_notification_mutex_;
   base::ConditionVariable promoted_pages_iteration_notification_variable_;
   std::atomic<bool> promoted_page_iteration_in_progress_{false};
-  bool should_iterate_promoted_pages_ = false;
+  std::atomic<bool> should_iterate_promoted_pages_ = false;
 };
 
 }  // namespace internal
