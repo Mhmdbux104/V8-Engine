@@ -1049,6 +1049,7 @@ class Heap final {
       GarbageCollectionReason gc_reason);
 
   V8_EXPORT_PRIVATE void CompleteSweepingFull();
+  V8_EXPORT_PRIVATE void CompleteSweepingFullForGC();
   void CompleteSweepingYoung();
 
   // Ensures that sweeping is finished for that object's page.
