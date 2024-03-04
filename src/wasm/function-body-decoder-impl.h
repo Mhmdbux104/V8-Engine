@@ -3292,7 +3292,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
             push_count, push_count != 1 ? "s" : "", target->br_merge()->arity);
         return 0;
       }
-      if (!VALIDATE(TypeCheckBranch<true>(target))) return 0;
+      if (!VALIDATE((TypeCheckBranch<true, false>(target)))) return 0;
       stack_.shrink_to(stack_size);
       DCHECK_LT(i, try_table_imm.table_count);
       try_block->catch_cases[i] = catch_case;
@@ -3324,7 +3324,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     if (!this->Validate(this->pc_ + 1, imm, control_.size())) return 0;
     Value ref_object = Pop();
     Control* c = control_at(imm.depth);
-    if (!VALIDATE(TypeCheckBranch<true>(c))) return 0;
+    if (!VALIDATE((TypeCheckBranch<true, true>(c)))) return 0;
     switch (ref_object.type.kind()) {
       case kBottom:
         // We are in a polymorphic stack. Leave the stack as it is.
@@ -3368,7 +3368,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     // non-null value on the stack, so we push it temporarily.
     Value* value_on_branch = Push(ref_object.type.AsNonNull());
     Control* c = control_at(imm.depth);
-    if (!VALIDATE(TypeCheckBranch<true>(c))) return 0;
+    if (!VALIDATE((TypeCheckBranch<true, true>(c)))) return 0;
     switch (ref_object.type.kind()) {
       case kBottom:
         // We are in unreachable code. Do nothing.
@@ -3586,7 +3586,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     BranchDepthImmediate imm(this, this->pc_ + 1, validate);
     if (!this->Validate(this->pc_ + 1, imm, control_.size())) return 0;
     Control* c = control_at(imm.depth);
-    if (!VALIDATE(TypeCheckBranch<false>(c))) return 0;
+    if (!VALIDATE((TypeCheckBranch<false, false>(c)))) return 0;
     if (V8_LIKELY(current_code_reachable_and_ok_)) {
       CALL_INTERFACE(BrOrRet, imm.depth);
       c->br_merge()->reached = true;
@@ -3600,7 +3600,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     if (!this->Validate(this->pc_ + 1, imm, control_.size())) return 0;
     Value cond = Pop(kWasmI32);
     Control* c = control_at(imm.depth);
-    if (!VALIDATE(TypeCheckBranch<true>(c))) return 0;
+    if (!VALIDATE((TypeCheckBranch<true, true>(c)))) return 0;
     if (V8_LIKELY(current_code_reachable_and_ok_)) {
       CALL_INTERFACE(BrIf, cond, imm.depth);
       c->br_merge()->reached = true;
@@ -3643,7 +3643,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
               arity);
           return 0;
         }
-        if (!VALIDATE(TypeCheckBranch<false>(control_at(target)))) return 0;
+        if (!VALIDATE((TypeCheckBranch<false, false>(control_at(target))))) {
+          return 0;
+        }
       }
     }
 
@@ -5342,7 +5344,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       return 0;
     }
     Value* value_on_branch = Push(target_type);
-    if (!VALIDATE(TypeCheckBranch<true>(c))) return 0;
+    if (!VALIDATE((TypeCheckBranch<true, true>(c)))) return 0;
     if (V8_LIKELY(current_code_reachable_and_ok_)) {
       // This logic ensures that code generation can assume that functions
       // can only be cast to function types, and data objects to data types.
@@ -5456,7 +5458,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     Push(flags.res_is_null ? source_type.AsNonNull() : source_type);
     CALL_INTERFACE_IF_OK_AND_REACHABLE(Forward, obj, stack_value(1));
 
-    if (!VALIDATE(TypeCheckBranch<true>(c))) return 0;
+    if (!VALIDATE((TypeCheckBranch<true, true>(c)))) return 0;
 
     Value result_on_fallthrough = CreateValue(target_type);
     if (opcode != kExprBrOnCastFailGeneric) {
@@ -6272,7 +6274,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   //   change, either due to relaxation of dead code verification, or the
   //   introduction of subtyping.
   template <StackElementsCountMode strict_count, bool push_branch_values,
-            MergeType merge_type>
+            MergeType merge_type, bool rewrite_types>
   V8_INLINE bool TypeCheckStackAgainstMerge(Merge<Value>* merge) {
     uint32_t arity = merge->arity;
     uint32_t actual = stack_.size() - control_.back().stack_depth;
@@ -6280,16 +6282,16 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     if (arity == 0 && (!strict_count || actual == 0)) return true;
     // Arity 1 is still common enough that we handle it separately (only doing
     // the most basic subtype check).
-    if (arity == 1 && (strict_count ? actual == arity : actual >= arity)) {
-      if (stack_.back().type == merge->vals.first.type) return true;
-    }
+    // if (arity == 1 && (strict_count ? actual == arity : actual >= arity)) {
+    //   if (stack_.back().type == merge->vals.first.type) return true;
+    // }
     return TypeCheckStackAgainstMerge_Slow<strict_count, push_branch_values,
-                                           merge_type>(merge);
+                                           merge_type, rewrite_types>(merge);
   }
 
   // Slow path for {TypeCheckStackAgainstMerge}.
   template <StackElementsCountMode strict_count, bool push_branch_values,
-            MergeType merge_type>
+            MergeType merge_type, bool rewrite_types>
   V8_PRESERVE_MOST V8_NOINLINE bool TypeCheckStackAgainstMerge_Slow(
       Merge<Value>* merge) {
     constexpr const char* merge_description =
@@ -6318,6 +6320,10 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
                             merge_description, i, old.type.name().c_str(),
                             val.type.name().c_str());
           return false;
+        }
+        if (rewrite_types) {
+          // Upcast type on the stack to the target type of the label.
+          val.type = old.type;
         }
       }
       return true;
@@ -6353,8 +6359,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 
   template <StackElementsCountMode strict_count, MergeType merge_type>
   bool DoReturn() {
-    if (!VALIDATE((TypeCheckStackAgainstMerge<strict_count, false, merge_type>(
-            &control_.front().end_merge)))) {
+    if (!VALIDATE(
+            (TypeCheckStackAgainstMerge<strict_count, false, merge_type, false>(
+                &control_.front().end_merge)))) {
       return false;
     }
     DCHECK_IMPLIES(current_code_reachable_and_ok_,
@@ -6396,8 +6403,8 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   }
 
   bool TypeCheckFallThru() {
-    return TypeCheckStackAgainstMerge<kStrictCounting, true, kFallthroughMerge>(
-        &control_.back().end_merge);
+    return TypeCheckStackAgainstMerge<kStrictCounting, true, kFallthroughMerge,
+                                      false>(&control_.back().end_merge);
   }
 
   // If the current code is reachable, check if the current stack values are
@@ -6407,10 +6414,11 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
   // push back to the stack values based on the type of {c} (this is needed for
   // conditional branches due to their typing rules, and fallthroughs so that
   // the outer control finds enough values on the stack).
-  template <bool push_branch_values>
+  template <bool push_branch_values, bool rewrite_types>
   bool TypeCheckBranch(Control* c) {
     return TypeCheckStackAgainstMerge<kNonStrictCounting, push_branch_values,
-                                      kBranchMerge>(c->br_merge());
+                                      kBranchMerge, rewrite_types>(
+        c->br_merge());
   }
 
   void onFirstError() override {
