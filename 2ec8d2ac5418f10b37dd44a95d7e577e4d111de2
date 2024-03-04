@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f069ca6d_101df60c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-04T14:00:10Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "2ec8d2ac5418f10b37dd44a95d7e577e4d111de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7e1388_9e2c7294",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-04T14:00:10Z",
+      "side": 1,
+      "message": "I\u0027m introducing this one-liner helper mostly so that grepping turns up something useful. `Convert\u003cint32\u003e` is a bit hard to find when you\u0027re not sure what exactly you\u0027re looking for.",
+      "range": {
+        "startLine": 719,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 1
+      },
+      "revId": "2ec8d2ac5418f10b37dd44a95d7e577e4d111de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980e5cce_ba8f6b3a",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-04T14:00:10Z",
+      "side": 1,
+      "message": "This was just renamed (see `code-stub-assembler.h/cc`) to reduce the risk of future incorrect use.",
+      "range": {
+        "startLine": 1409,
+        "startChar": 29,
+        "endLine": 1409,
+        "endChar": 60
+      },
+      "revId": "2ec8d2ac5418f10b37dd44a95d7e577e4d111de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
