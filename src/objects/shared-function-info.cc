@@ -246,13 +246,18 @@ void SharedFunctionInfo::CopyFrom(Tagged<SharedFunctionInfo> other,
   set_unique_id(other->unique_id());
 
 #if DEBUG
-  // Copy age just for the following memcmp-check.
-  set_age(other->age());
-
-  // This should now be byte-for-byte identical to the input.
+  // This should now be byte-for-byte identical to the input except for the age
+  // field (could be reset concurrently). Compare content before age field now:
   DCHECK_EQ(memcmp(reinterpret_cast<void*>(address()),
                    reinterpret_cast<void*>(other.address()),
-                   SharedFunctionInfo::kSize),
+                   SharedFunctionInfo::kAgeOffset),
+            0);
+  // Compare content after age field.
+  constexpr Address kPastAgeOffset =
+      SharedFunctionInfo::kAgeOffset + SharedFunctionInfo::kAgeSize;
+  DCHECK_EQ(memcmp(reinterpret_cast<void*>(address() + kPastAgeOffset),
+                   reinterpret_cast<void*>(other.address() + kPastAgeOffset),
+                   SharedFunctionInfo::kSize - kPastAgeOffset),
             0);
 #endif
 
