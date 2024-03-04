@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5268615_6a8ee421",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-04T12:41:45Z",
+      "side": 1,
+      "message": "They are different. I do have this map (kind of implicit) from object IDs (assigned in the graph build) to deopt ids (index in the object_ids_ vector). The function GetDuplicatedId is doing the mapping. The deoptimizer only keep tracks of the ids of the objects it has visited when iterating the frames. So we mimic the same behaviour there (see object_ids_).",
+      "parentUuid": "5ee827a2_d70d9795",
+      "range": {
+        "startLine": 1346,
+        "startChar": 50,
+        "endLine": 1346,
+        "endChar": 56
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "929b852c_f3bca64a",
         "filename": "src/maglev/maglev-compiler.cc",
         "patchSetId": 16
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-26T12:49:39Z",
       "side": 1,
       "message": "optional: you could also compare against `opcode_of\u003cNodeT\u003e`",
+      "range": {
+        "startLine": 171,
+        "startChar": 15,
+        "endLine": 171,
+        "endChar": 34
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb87fd1_b0084fc9",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-04T12:41:45Z",
+      "side": 1,
+      "message": "Okay, but I was kind of following the same code pattern as in is_simple_field_store in MaglevGraphBuilder::MarkPossibleSideEffects. But I am happy to switch to opcode_of if you prefer.",
+      "parentUuid": "929b852c_f3bca64a",
       "range": {
         "startLine": 171,
         "startChar": 15,
@@ -77,6 +125,30 @@
       "writtenOn": "2024-02-26T12:49:39Z",
       "side": 1,
       "message": "these aren\u0027t guaranteed to be initialising stores? did you mean something more like \"CanBeInitializingStore\", and it\u0027s an initializing store if it has an `InlinedAllocation` target? Though this isn\u0027t even necessarily initializing...",
+      "range": {
+        "startLine": 173,
+        "startChar": 31,
+        "endLine": 173,
+        "endChar": 63
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dccbf927_9573d784",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-04T12:41:45Z",
+      "side": 1,
+      "message": "You are right, it isn\u0027t necessary initializing if it has an `InlinedAllocation` target, but for escaped nodes this is necessarily true. Since if it has escaped, then all writes to it are initializing.\n\nMaybe we should rename to CanBeADeletableStore? Or something along these lines?",
+      "parentUuid": "4985940f_630c8881",
       "range": {
         "startLine": 173,
         "startChar": 31,
