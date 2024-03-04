@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49069354_1ac2d13d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-04T09:37:00Z",
+      "side": 1,
+      "message": "Please file a bug on the chromium tracker.",
+      "revId": "69ca8c38c26381afbf353497c1cf18591605f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b25be53_038de84e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-04T09:37:00Z",
+      "side": 1,
+      "message": "Looks good, let\u0027s use more local owners",
+      "revId": "69ca8c38c26381afbf353497c1cf18591605f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
