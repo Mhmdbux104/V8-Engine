@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "9183dd3f8a8b0c6d40d7abc56fb9e9926b5f1b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242f5061_941e4f8e",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-04T14:46:41Z",
+      "side": 1,
+      "message": "What about strict inside of sloppy? e.g.\n\n```\nlet a \u003d 0\nfunction sloppy() {\n  eval(...); // Might introduce a variable called \"a\".\n  function strict() {\n    \"use strict\"\n    a \u003d 1; // Might write into the global \"a\" or not.\n  }\n}\n```",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 830,
+        "endChar": 10
+      },
+      "revId": "9183dd3f8a8b0c6d40d7abc56fb9e9926b5f1b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4600d61f_de0aa90b",
+        "filename": "test/mjsunit/const-tracking-let-invalidate-storelookupslot-baseline.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-04T14:46:41Z",
+      "side": 1,
+      "message": "worth adding strict mode versions of this test, since you\u0027re explicitly excluding strict mode?",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "9183dd3f8a8b0c6d40d7abc56fb9e9926b5f1b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
