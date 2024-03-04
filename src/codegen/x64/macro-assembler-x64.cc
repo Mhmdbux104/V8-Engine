@@ -596,7 +596,9 @@ void MacroAssembler::ResolveTrustedPointerHandle(Register destination,
   movq(destination, Operand{destination, handle, times_8, 0});
   // The LSB is used as marking bit by the trusted pointer table, so here we
   // have to set it using a bitwise OR as it may or may not be set.
-  orq(destination, Immediate(kHeapObjectTag));
+  Register tag_register = handle;
+  movq(tag_register, Immediate64(~(tag | kTrustedPointerTableMarkBit)));
+  andq(destination, tag_register);
 }
 
 void MacroAssembler::ResolveCodePointerHandle(Register destination,
