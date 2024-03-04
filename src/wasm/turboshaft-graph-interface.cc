@@ -220,12 +220,9 @@ V<HeapObject> WasmGraphBuilderBase::DecodeTrustedPointer(
                   Internals::kTrustedPointerTableBasePointerOffset);
   V<WordPtr> decoded_ptr = __ Load(table, offset, LoadOp::Kind::RawAligned(),
                                    MemoryRepresentation::UintPtr());
-  // TODO(saelo): Mask out the tag once we encode it in the table.
-  USE(tag);
-
-  // Always set the tagged bit, used as a marking bit in that table.
+  // Untag the pointer and remove the marking bit in one operation.
   V<HeapObject> trusted_object = V<HeapObject>::Cast(__ BitcastWordPtrToTagged(
-      __ Word64BitwiseOr(decoded_ptr, kHeapObjectTag)));
+      __ Word64BitwiseAnd(decoded_ptr, ~(tag | kTrustedPointerTableMarkBit))));
   return trusted_object;
 }
 #endif  // V8_ENABLE_SANDBOX
