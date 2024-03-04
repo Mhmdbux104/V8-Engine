@@ -990,15 +990,62 @@ class TurboshaftGraphBuildingInterface {
     }
   }
 
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
   V<Tagged> ExternRefToString(const Value value, bool null_succeeds = false) {
+=======
+  V<Word32> IsExternRefString(const Value value) {
+    compiler::WasmTypeCheckConfig config{value.type, kWasmRefExternString};
+    V<Map> rtt = OpIndex::Invalid();
+    return __ WasmTypeCheck(value.op, rtt, config);
+  }
+
+  V<String> ExternRefToString(const Value value, bool null_succeeds = false) {
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
     wasm::ValueType target_type =
-        null_succeeds ? kWasmStringRef : kWasmRefString;
+        null_succeeds ? kWasmRefNullExternString : kWasmRefExternString;
     compiler::WasmTypeCheckConfig config{value.type, target_type};
     V<Map> rtt = OpIndex::Invalid();
     return __ WasmTypeCast(value.op, rtt, config);
   }
 
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
   void BuildModifyThreadInWasmFlagHelper(OpIndex thread_in_wasm_flag_address,
+=======
+  bool IsExplicitStringCast(const Value value) {
+    if (__ generating_unreachable_operations()) return false;
+    const WasmTypeCastOp* cast =
+        __ output_graph().Get(value.op).TryCast<WasmTypeCastOp>();
+    return cast && cast->config.to == kWasmRefExternString;
+  }
+
+  V<Word32> GetStringIndexOf(FullDecoder* decoder, V<String> string,
+                             V<String> search, V<Word32> start) {
+    // Clamp the start index.
+    Label<Word32> clamped_start_label(&asm_);
+    GOTO_IF(__ Int32LessThan(start, 0), clamped_start_label,
+            __ Word32Constant(0));
+    V<Word32> length = __ template LoadField<Word32>(
+        string, compiler::AccessBuilder::ForStringLength());
+    GOTO_IF(__ Int32LessThan(start, length), clamped_start_label, start);
+    GOTO(clamped_start_label, length);
+    BIND(clamped_start_label, clamped_start);
+    start = clamped_start;
+
+    // This can't overflow because we've clamped `start` above.
+    V<Smi> start_smi = __ TagSmi(start);
+    BuildModifyThreadInWasmFlag(decoder, false);
+
+    V<Smi> result_value =
+        CallBuiltinThroughJumptable<BuiltinCallDescriptor::StringIndexOf>(
+            decoder, {string, search, start_smi});
+    BuildModifyThreadInWasmFlag(decoder, true);
+
+    return __ UntagSmi(result_value);
+  }
+
+  void BuildModifyThreadInWasmFlagHelper(FullDecoder* decoder,
+                                         OpIndex thread_in_wasm_flag_address,
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
                                          bool new_value) {
     if (v8_flags.debug_code) {
       V<Word32> flag_value =
@@ -1031,6 +1078,7 @@ class TurboshaftGraphBuildingInterface {
     BuildModifyThreadInWasmFlagHelper(thread_in_wasm_flag_address, new_value);
   }
 
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
   void TypeCheckDataView(FullDecoder* decoder, V<Tagged> dataview,
                          DataViewOp op_type) {
     Label<> done_label(&asm_);
@@ -1039,6 +1087,18 @@ class TurboshaftGraphBuildingInterface {
     GOTO_IF_NOT(__ HasInstanceType(dataview, InstanceType::JS_DATA_VIEW_TYPE),
                 type_error_label);
     GOTO(done_label);
+=======
+#if V8_INTL_SUPPORT
+  V<String> CallStringToLowercase(FullDecoder* decoder, V<String> string) {
+    BuildModifyThreadInWasmFlag(decoder, false);
+    OpIndex result = CallBuiltinThroughJumptable<
+        BuiltinCallDescriptor::StringToLowerCaseIntl>(
+        decoder, __ NoContextConstant(), {string});
+    BuildModifyThreadInWasmFlag(decoder, true);
+    return result;
+  }
+#endif
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
 
     BIND(type_error_label);
     Builtin builtin_to_call;
@@ -1315,6 +1375,19 @@ class TurboshaftGraphBuildingInterface {
                             GetExternalArrayType(op_type));
   }
 
+  // Adds a wasm type annotation to the graph and replaces any extern type with
+  // the extern string type.
+  V<String> AnnotateAsString(OpIndex value, wasm::ValueType type) {
+    DCHECK(type.is_reference_to(HeapType::kString) ||
+           type.is_reference_to(HeapType::kExternString) ||
+           type.is_reference_to(HeapType::kExtern));
+    if (type.is_reference_to(HeapType::kExtern)) {
+      type =
+          ValueType::RefMaybeNull(HeapType::kExternString, type.nullability());
+    }
+    return __ AnnotateWasmType(value, type);
+  }
+
   bool HandleWellKnownImport(FullDecoder* decoder, uint32_t index,
                              const Value args[], Value returns[]) {
     if (!decoder->module_) return false;  // Only needed for tests.
@@ -1356,6 +1429,7 @@ class TurboshaftGraphBuildingInterface {
         break;
       }
       case WKI::kStringConcat: {
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
         V<Tagged> head_string = ExternRefToString(args[0]);
         V<Tagged> tail_string = ExternRefToString(args[1]);
         V<HeapObject> native_context = LOAD_IMMUTABLE_INSTANCE_FIELD(
@@ -1366,6 +1440,16 @@ class TurboshaftGraphBuildingInterface {
             {head_string, tail_string, native_context},
             Operator::kNoDeopt | Operator::kNoThrow);
         result = __ AnnotateWasmType(result, kWasmRefString);
+=======
+        V<String> head_string = ExternRefToString(args[0]);
+        V<String> tail_string = ExternRefToString(args[1]);
+        V<HeapObject> native_context = instance_cache_.native_context();
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::StringAdd_CheckNone>(
+            decoder, V<Context>::Cast(native_context),
+            {head_string, tail_string});
+        result = __ AnnotateWasmType(result, kWasmRefExternString);
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
         decoder->detected_->Add(kFeature_imported_strings);
         break;
       }
@@ -1382,32 +1466,60 @@ class TurboshaftGraphBuildingInterface {
       }
       case WKI::kStringFromCharCode: {
         V<Word32> capped = __ Word32BitwiseAnd(args[0].op, 0xFFFF);
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
         result = CallBuiltinThroughJumptable(decoder,
                                              Builtin::kWasmStringFromCodePoint,
                                              {capped}, Operator::kEliminatable);
         result = __ AnnotateWasmType(result, kWasmRefString);
+=======
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringFromCodePoint>(decoder, {capped});
+        result = __ AnnotateWasmType(result, kWasmRefExternString);
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
         decoder->detected_->Add(kFeature_imported_strings);
         break;
       }
       case WKI::kStringFromCodePoint:
         // TODO(14179): Fix trapping when the result is unused.
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
         result = CallBuiltinThroughJumptable(
             decoder, Builtin::kWasmStringFromCodePoint, {args[0].op},
             Operator::kEliminatable);
         result = __ AnnotateWasmType(result, kWasmRefString);
+=======
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringFromCodePoint>(decoder,
+                                                            {args[0].op});
+        result = __ AnnotateWasmType(result, kWasmRefExternString);
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
         decoder->detected_->Add(kFeature_imported_strings);
         break;
       case WKI::kStringFromWtf16Array:
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
         result = CallBuiltinThroughJumptable(
             decoder, Builtin::kWasmStringNewWtf16Array,
             {NullCheck(args[0]), args[1].op, args[2].op},
             Operator::kNoDeopt | Operator::kNoThrow);
         result = __ AnnotateWasmType(result, kWasmRefString);
+=======
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringNewWtf16Array>(
+            decoder,
+            {V<WasmArray>::Cast(NullCheck(args[0])), args[1].op, args[2].op});
+        result = __ AnnotateWasmType(result, kWasmRefExternString);
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
         decoder->detected_->Add(kFeature_imported_strings);
         break;
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
       case WKI::kStringFromWtf8Array:
         result = StringNewWtf8ArrayImpl(decoder, unibrow::Utf8Variant::kWtf8,
                                         args[0], args[1], args[2]);
+=======
+      case WKI::kStringFromUtf8Array:
+        result = StringNewWtf8ArrayImpl(
+            decoder, unibrow::Utf8Variant::kLossyUtf8, args[0], args[1],
+            args[2], kWasmRefExternString);
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
         decoder->detected_->Add(kFeature_imported_strings);
         break;
       case WKI::kStringLength: {
@@ -1422,10 +1534,17 @@ class TurboshaftGraphBuildingInterface {
         V<Tagged> view = __ StringAsWtf16(string);
         // TODO(12868): Consider annotating {view}'s type when the typing story
         //              for string views has been settled.
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
         result = CallBuiltinThroughJumptable(
             decoder, Builtin::kWasmStringViewWtf16Slice,
             {view, args[1].op, args[2].op}, Operator::kEliminatable);
         result = __ AnnotateWasmType(result, kWasmRefString);
+=======
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmStringViewWtf16Slice>(
+            decoder, {V<String>::Cast(view), args[1].op, args[2].op});
+        result = __ AnnotateWasmType(result, kWasmRefExternString);
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
         decoder->detected_->Add(kFeature_imported_strings);
         break;
       }
@@ -1441,24 +1560,41 @@ class TurboshaftGraphBuildingInterface {
 
       // Other string-related imports.
       case WKI::kDoubleToString:
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
         BuildModifyThreadInWasmFlag(false);
         result =
             CallBuiltinThroughJumptable(decoder, Builtin::kWasmFloat64ToString,
                                         {args[0].op}, Operator::kEliminatable);
         result = __ AnnotateWasmType(result, kWasmRefString);
         BuildModifyThreadInWasmFlag(true);
+=======
+        BuildModifyThreadInWasmFlag(decoder, false);
+        result = CallBuiltinThroughJumptable<
+            BuiltinCallDescriptor::WasmFloat64ToString>(decoder, {args[0].op});
+        result = AnnotateAsString(result, returns[0].type);
+        BuildModifyThreadInWasmFlag(decoder, true);
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
         decoder->detected_->Add(
             returns[0].type.is_reference_to(wasm::HeapType::kString)
                 ? kFeature_stringref
                 : kFeature_imported_strings);
         break;
       case WKI::kIntToString:
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
         BuildModifyThreadInWasmFlag(false);
         result = CallBuiltinThroughJumptable(decoder, Builtin::kWasmIntToString,
                                              {args[0].op, args[1].op},
                                              Operator::kNoDeopt);
         result = __ AnnotateWasmType(result, kWasmRefString);
         BuildModifyThreadInWasmFlag(true);
+=======
+        BuildModifyThreadInWasmFlag(decoder, false);
+        result =
+            CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmIntToString>(
+                decoder, {args[0].op, args[1].op});
+        result = AnnotateAsString(result, returns[0].type);
+        BuildModifyThreadInWasmFlag(decoder, true);
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
         decoder->detected_->Add(
             returns[0].type.is_reference_to(wasm::HeapType::kString)
                 ? kFeature_stringref
@@ -1467,7 +1603,7 @@ class TurboshaftGraphBuildingInterface {
       case WKI::kParseFloat: {
         if (args[0].type.is_nullable()) {
           Label<Float64> done(&asm_);
-          GOTO_IF(__ IsNull(args[0].op, wasm::kWasmStringRef), done,
+          GOTO_IF(__ IsNull(args[0].op, args[0].type), done,
                   __ Float64Constant(std::numeric_limits<double>::quiet_NaN()));
 
           BuildModifyThreadInWasmFlag(false);
@@ -1496,10 +1632,16 @@ class TurboshaftGraphBuildingInterface {
 
         // If string is null, throw.
         if (args[0].type.is_nullable()) {
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
           IF (__ IsNull(string, wasm::kWasmStringRef)) {
             CallBuiltinThroughJumptable(decoder,
                                         Builtin::kThrowIndexOfCalledOnNull, {},
                                         Operator::kNoWrite);
+=======
+          IF (__ IsNull(string, args[0].type)) {
+            CallBuiltinThroughJumptable<
+                BuiltinCallDescriptor::ThrowIndexOfCalledOnNull>(decoder, {});
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
             __ Unreachable();
           }
           END_IF
@@ -1507,9 +1649,15 @@ class TurboshaftGraphBuildingInterface {
 
         // If search is null, replace it with "null".
         if (args[1].type.is_nullable()) {
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
           Label<Tagged> search_done_label(&asm_);
           GOTO_IF_NOT(__ IsNull(search, wasm::kWasmStringRef),
                       search_done_label, search);
+=======
+          Label<String> search_done_label(&asm_);
+          GOTO_IF_NOT(__ IsNull(search, args[1].type), search_done_label,
+                      search);
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
           GOTO(search_done_label, LOAD_ROOT(null_string));
           BIND(search_done_label, search_value);
           search = search_value;
@@ -1544,10 +1692,17 @@ class TurboshaftGraphBuildingInterface {
 #if V8_INTL_SUPPORT
         V<Tagged> string = args[0].op;
         if (args[0].type.is_nullable()) {
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
           IF (__ IsNull(string, wasm::kWasmStringRef)) {
             CallBuiltinThroughJumptable(decoder,
                                         Builtin::kThrowToLowerCaseCalledOnNull,
                                         {}, Operator::kNoWrite);
+=======
+          IF (__ IsNull(string, args[0].type)) {
+            CallBuiltinThroughJumptable<
+                BuiltinCallDescriptor::ThrowToLowerCaseCalledOnNull>(decoder,
+                                                                     {});
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
             __ Unreachable();
           }
           END_IF
@@ -1558,12 +1713,37 @@ class TurboshaftGraphBuildingInterface {
           result = __ AnnotateWasmType(result, kWasmRefString);
           BuildModifyThreadInWasmFlag(true);
         }
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
+=======
+        result = CallStringToLowercase(decoder, string);
+        __ AnnotateWasmType(result, kWasmRefString);
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
         decoder->detected_->Add(kFeature_stringref);
         break;
 #else
         return false;
 #endif
       }
+<<<<<<< HEAD   (71b6b5 Version 12.0.267.19)
+=======
+      case WKI::kStringToLowerCaseImported: {
+        // We have to make sure that the externref `string` parameter is a
+        // string. To enforce this, we inline only if a (successful)
+        // `"js-string":"cast"` was performed before.
+#if V8_INTL_SUPPORT
+        if (!IsExplicitStringCast(args[0])) {
+          return false;
+        }
+        V<String> string = args[0].op;
+        result = CallStringToLowercase(decoder, string);
+        __ AnnotateWasmType(result, kWasmRefExternString);
+        decoder->detected_->Add(kFeature_imported_strings);
+        break;
+#else
+        return false;
+#endif
+      }
+>>>>>>> CHANGE (8f1c81 Merged: [wasm-imported-strings][turbofan] Use HeapType::kExt)
 
       // DataView related imports.
       case WKI::kDataViewGetBigInt64: {
@@ -2994,7 +3174,7 @@ class TurboshaftGraphBuildingInterface {
   V<Tagged> StringNewWtf8ArrayImpl(FullDecoder* decoder,
                                    const unibrow::Utf8Variant variant,
                                    const Value& array, const Value& start,
-                                   const Value& end) {
+                                   const Value& end, ValueType result_type) {
     // Special case: shortcut a sequence "array from data segment" + "string
     // from wtf8 array" to directly create a string from the segment.
     V<Tagged> call;
@@ -3027,16 +3207,20 @@ class TurboshaftGraphBuildingInterface {
            __ SmiConstant(Smi::FromInt(static_cast<int32_t>(variant)))},
           Operator::kNoDeopt | Operator::kNoThrow);
     }
-    bool null_on_invalid = variant == unibrow::Utf8Variant::kUtf8NoTrap;
-    return __ AnnotateWasmType(
-        call, null_on_invalid ? kWasmStringRef : kWasmRefString);
+    DCHECK_IMPLIES(variant == unibrow::Utf8Variant::kUtf8NoTrap,
+                   result_type.is_nullable());
+    // The builtin returns a WasmNull for kUtf8NoTrap, so nullable values in
+    // combination with extern strings are not supported.
+    DCHECK_NE(result_type, wasm::kWasmExternRef);
+    return AnnotateAsString(call, result_type);
   }
 
   void StringNewWtf8Array(FullDecoder* decoder,
                           const unibrow::Utf8Variant variant,
                           const Value& array, const Value& start,
                           const Value& end, Value* result) {
-    result->op = StringNewWtf8ArrayImpl(decoder, variant, array, start, end);
+    result->op = StringNewWtf8ArrayImpl(decoder, variant, array, start, end,
+                                        result->type);
   }
 
   void StringNewWtf16(FullDecoder* decoder, const MemoryIndexImmediate& imm,
