@@ -21,7 +21,8 @@ namespace internal {
 // supported through routines defined in this file.
 
 constexpr int kIndirectPointerTagShift = 48;
-constexpr uint64_t kIndirectPointerTagMask = 0xffff000000000000;
+constexpr uint64_t kTrustedPointerTableMarkBit = 0x8000000000000000;
+constexpr uint64_t kIndirectPointerTagMask = 0x7fff000000000000;
 
 #define INDIRECT_POINTER_TAG_LIST(V)                           \
   V(kCodeIndirectPointerTag, CODE_TYPE)                        \
@@ -77,6 +78,11 @@ enum IndirectPointerTag : uint64_t {
   INDIRECT_POINTER_TAG_LIST(INDIRECT_POINTER_TAG_ENUM_DECL)
 #undef INDIRECT_POINTER_TAG_ENUM_DECL
 };
+
+#define VALIDATE_INDIRECT_POINTER_TAG(name, instance_type) \
+  static_assert((name & kIndirectPointerTagMask) == name);
+INDIRECT_POINTER_TAG_LIST(VALIDATE_INDIRECT_POINTER_TAG)
+#undef VALIDATE_INDIRECT_POINTER_TAG
 
 V8_INLINE constexpr bool IsValidIndirectPointerTag(IndirectPointerTag tag) {
 #define VALID_INDIRECT_POINTER_TAG_CASE(tag, instance_type) case tag:
