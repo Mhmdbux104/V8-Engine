@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2145a2fd_e338d1da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-04T20:17:01Z",
+      "side": 1,
+      "message": "It would be nice to have an `update-bazel-prebuilts.sh` file that generates a CL like this one. Not so much because it makes this CL easier, but to document how it\u0027s done.",
+      "revId": "796b8bc6ffdbafecc0ef69cda142ec3143ec47d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
