@@ -33,6 +33,24 @@
       "message": "I don\u0027t really understand this CL. Why does the initialization of `has_js_frames` matter, but the initialization of other fields does not matter? If `has_js_frames` is tagged and gets scanned, then it should be the same as other fields like `reject`. If it\u0027s not tagged, then why does the initialization matter?\n\nIt feels like the suspender object should only be allocated after all inner objects are allocated. However, I guess that\u0027s not possible, because for some inner objects like `resume_data` there is a reference in both directions. I guess the cleaner solution would be to allocate and initialize the inner objects that reference back to the suspender only after the suspender object is completed.\n\nIf I miss something, then please add a comment why `has_js_frames` has to be initialized in the beginning, and why other fields don\u0027t matter.",
       "revId": "266474dfe853ad2ac77bd14471ba650c35797dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a61cc9_47af1747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-04T21:25:33Z",
+      "side": 1,
+      "message": "My understanding is that all fields are initialized to undefined. Based on this comment [1], this is precisely to avoid partially-initialized objects.\n\nBut undefined is not a valid Smi, which is the reason the type check fails in the flake. Another fix could be to type the field as \"Smi|Undefined\".\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory.cc;drc\u003dfd1c413693f8fd7f9bb0cfe7530ee0947db63220;l\u003d2857",
+      "parentUuid": "49f32812_e0eca478",
+      "revId": "266474dfe853ad2ac77bd14471ba650c35797dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
