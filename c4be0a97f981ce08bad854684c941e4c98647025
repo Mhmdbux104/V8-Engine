@@ -52,6 +52,24 @@
       "parentUuid": "4ddb3b7b_94a5e4dd",
       "revId": "c4be0a97f981ce08bad854684c941e4c98647025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0aae4c_05ef2448",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-04T14:19:03Z",
+      "side": 1,
+      "message": "not a problem, removed by https://crrev.com/c/5339993",
+      "parentUuid": "aae85ecb_c9c8482e",
+      "revId": "c4be0a97f981ce08bad854684c941e4c98647025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
