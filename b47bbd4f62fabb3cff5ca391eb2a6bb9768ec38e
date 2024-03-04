@@ -16,6 +16,161 @@
       "message": "PTAL",
       "revId": "b47bbd4f62fabb3cff5ca391eb2a6bb9768ec38e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630d0a33_d777c022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-04T10:59:36Z",
+      "side": 1,
+      "message": "Hey! \nThanks, it\u0027s mainly just questions and a tiny nit :D",
+      "revId": "b47bbd4f62fabb3cff5ca391eb2a6bb9768ec38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4f2343_e1cee9ba",
+        "filename": "test/fuzzer/wasm-init-expr.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-04T10:59:36Z",
+      "side": 1,
+      "message": "nit: This\n```suggestion\n  // visit. This is needed to ensure a reasonable runtime for the check.\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "b47bbd4f62fabb3cff5ca391eb2a6bb9768ec38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8917e014_62f67e39",
+        "filename": "test/fuzzer/wasm-init-expr.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-04T10:59:36Z",
+      "side": 1,
+      "message": "Question: What does `array.new_fixed` and `array.new_default` mean?",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "b47bbd4f62fabb3cff5ca391eb2a6bb9768ec38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9650edf7_9d665130",
+        "filename": "test/fuzzer/wasm-init-expr.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-04T10:59:36Z",
+      "side": 1,
+      "message": "Would it be worth it to insert also `{rhs.ptr(), lhs.ptr()}`?",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 67
+      },
+      "revId": "b47bbd4f62fabb3cff5ca391eb2a6bb9768ec38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91385e44_e1c66af7",
+        "filename": "test/fuzzer/wasm-init-expr.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-04T10:59:36Z",
+      "side": 1,
+      "message": "Question: What exactly does the map contain? (I was wondering if we should check the length first, but I guess the map is not that much bigger.)",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 55
+      },
+      "revId": "b47bbd4f62fabb3cff5ca391eb2a6bb9768ec38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f40c4a9_f5dc5283",
+        "filename": "test/fuzzer/wasm-init-expr.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-04T10:59:36Z",
+      "side": 1,
+      "message": "Question: Can you explain me when this case can happen?",
+      "range": {
+        "startLine": 175,
+        "startChar": 10,
+        "endLine": 175,
+        "endChar": 17
+      },
+      "revId": "b47bbd4f62fabb3cff5ca391eb2a6bb9768ec38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b1da002_6934d3f0",
+        "filename": "test/fuzzer/wasm-init-expr.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-04T10:59:36Z",
+      "side": 1,
+      "message": "Question: Can you explain me why we do this?",
+      "range": {
+        "startLine": 344,
+        "startChar": 12,
+        "endLine": 344,
+        "endChar": 44
+      },
+      "revId": "b47bbd4f62fabb3cff5ca391eb2a6bb9768ec38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
