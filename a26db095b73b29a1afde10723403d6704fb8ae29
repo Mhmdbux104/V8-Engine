@@ -165,6 +165,30 @@
       },
       "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74cc053_8a69a34a",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-03-05T13:53:32Z",
+      "side": 1,
+      "message": "Fewer instructions, I just had this in mind :\n```\n    max \u003d Float64Max(a, b);\n\n    if (max \u003d\u003d V8_INFINITY) {\n      return V8_INFINITY;\n    }\n\n    if (Float64IsNaN(max)) {\n      return kNaN;\n    }\n  ```\n  \nM The question is mostly is NaN a common input? I think it\u0027s likely not the case. So we can avoid adding more instructions to the more common case (assuming we don\u0027t have NaN)",
+      "parentUuid": "78128f19_8a99cfc7",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 5
+      },
+      "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
