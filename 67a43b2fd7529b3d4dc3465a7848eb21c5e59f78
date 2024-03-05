@@ -35,6 +35,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "accb8b11_ee172479",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4553,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-05T15:47:36Z",
+      "side": 1,
+      "message": "Ah I missed that, reverted the removal of the if",
+      "parentUuid": "7a389009_8c2671d4",
+      "range": {
+        "startLine": 4553,
+        "startChar": 4,
+        "endLine": 4553,
+        "endChar": 22
+      },
+      "revId": "67a43b2fd7529b3d4dc3465a7848eb21c5e59f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1625924_555c725b",
@@ -48,6 +72,24 @@
       "writtenOn": "2024-03-05T14:01:46Z",
       "side": 1,
       "message": "`PropertyKey` constructor already does internalization. How about doing this in `JSObject::AddProperty` and adding a `DCHECK(IsUniqueName(*name));` here?",
+      "revId": "67a43b2fd7529b3d4dc3465a7848eb21c5e59f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21dba0d7_84cedd4e",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-05T15:47:36Z",
+      "side": 1,
+      "message": "Done (one of them didn\u0027t, so added internalisation there too)",
+      "parentUuid": "b1625924_555c725b",
       "revId": "67a43b2fd7529b3d4dc3465a7848eb21c5e59f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

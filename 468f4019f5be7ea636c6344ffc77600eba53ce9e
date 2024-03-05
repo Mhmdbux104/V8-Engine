@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62672a1f_b61a1f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-05T15:47:36Z",
+      "side": 1,
+      "message": "PTAL again (had to change another file to make sure the PropertyKey invariant held).",
+      "revId": "468f4019f5be7ea636c6344ffc77600eba53ce9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
