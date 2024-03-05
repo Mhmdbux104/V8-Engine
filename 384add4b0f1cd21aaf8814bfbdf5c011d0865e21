@@ -117,6 +117,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a36b475_5b552050",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-05T15:30:57Z",
+      "side": 1,
+      "message": "hm, I know I said \"use separate protectors\" when you asked me, but now I\u0027m not sure whether I gave you the right advice -- it\u0027s looking like there\u0027s not much value in being able to check these separately, since either one being changed means the optimization is invalid. Perhaps a single one for `StringWrapperToPrimitiveReturnsString` is better after all?",
+      "range": {
+        "startLine": 210,
+        "startChar": 28,
+        "endLine": 210,
+        "endChar": 46
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1abf19_38f832f8",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-05T15:30:57Z",
+      "side": 1,
+      "message": "do you also need to check if String.prototype.toString was changed? I think that\u0027s checked by OrdinaryToPrimitive too.",
+      "range": {
+        "startLine": 217,
+        "startChar": 28,
+        "endLine": 217,
+        "endChar": 50
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76178f96_721d08cf",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-05T15:30:57Z",
+      "side": 1,
+      "message": "did you check whether mutating `Object.prototype` has an effect here? String.prototype doesn\u0027t seem to have a @@toPrimitive",
+      "range": {
+        "startLine": 345,
+        "startChar": 8,
+        "endLine": 345,
+        "endChar": 23
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a009491f_0fd69fad",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 19
