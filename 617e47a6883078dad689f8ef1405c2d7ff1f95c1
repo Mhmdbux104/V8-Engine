@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6265af40_be159d0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-05T14:02:49Z",
+      "side": 1,
+      "message": "Fix GCC bot and rename once again the predicate to CanBeStoreToNonEscapedObject\nNaming things is hard! 😊",
+      "revId": "617e47a6883078dad689f8ef1405c2d7ff1f95c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
