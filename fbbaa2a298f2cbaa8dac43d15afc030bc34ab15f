@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00c8c055_a2005078",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-05T09:36:52Z",
+      "side": 1,
+      "message": "Not for this CL but more generally: Should we rename those? \"Page\" is now used interchangably (somewhat rightfully) between page and its metadata.",
+      "range": {
+        "startLine": 48,
+        "startChar": 59,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "fbbaa2a298f2cbaa8dac43d15afc030bc34ab15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99a57489_5226c24c",
         "filename": "src/heap/memory-chunk-metadata.h",
         "patchSetId": 6
