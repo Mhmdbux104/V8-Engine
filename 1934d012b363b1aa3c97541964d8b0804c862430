@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadbd87b_dae59dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-05T09:35:40Z",
+      "side": 1,
+      "message": "PTAL, the wasm-to-js wrapper was still dead code by accident.",
+      "revId": "1934d012b363b1aa3c97541964d8b0804c862430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc8f2be_cb892c1a",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-05T09:35:40Z",
+      "side": 1,
+      "message": "Note: there are still some paths where we don\u0027t use the invalid sig builtin.",
+      "revId": "1934d012b363b1aa3c97541964d8b0804c862430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
