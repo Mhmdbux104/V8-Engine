@@ -22,6 +22,30 @@
       },
       "revId": "fbbaa2a298f2cbaa8dac43d15afc030bc34ab15f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bf5c61_46639a26",
+        "filename": "src/heap/memory-chunk-metadata.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-05T09:35:37Z",
+      "side": 1,
+      "message": "I marked the `MemoryChunk` final, the `MemoryChunkMetadata` is subclassed by `MutablePageMetadata`",
+      "parentUuid": "99a57489_5226c24c",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "fbbaa2a298f2cbaa8dac43d15afc030bc34ab15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
