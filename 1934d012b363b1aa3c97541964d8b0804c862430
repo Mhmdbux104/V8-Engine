@@ -33,6 +33,24 @@
       "message": "Note: there are still some paths where we don\u0027t use the invalid sig builtin.",
       "revId": "1934d012b363b1aa3c97541964d8b0804c862430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3ac367_5d4cd320",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-05T10:28:26Z",
+      "side": 1,
+      "message": "In a follow-up CL we should try to identify these code paths so that we can use the builtin there as well.",
+      "parentUuid": "5dc8f2be_cb892c1a",
+      "revId": "1934d012b363b1aa3c97541964d8b0804c862430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
