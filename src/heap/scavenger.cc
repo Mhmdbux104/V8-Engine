@@ -77,6 +77,24 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
     }
   }
 
+  void VisitExternalPointer(Tagged<HeapObject> host,
+                            ExternalPointerSlot slot) override {
+#ifdef V8_ENABLE_SANDBOX
+    DCHECK_NE(slot.tag(), kExternalPointerNullTag);
+    // FIXME: Can we get shared EPT entries here?
+    DCHECK(!IsSharedExternalPointerType(slot.tag()));
+    ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
+    Heap* heap = scavenger_->heap();
+    ExternalPointerTable& table = heap->isolate()->external_pointer_table();
+    // If the promoted object is black because there's a concurrent mark in
+    // progress, be sure to mark its promoted EPT slots, if any.
+    auto mode = ExternalPointerTable::EvacuateMarkMode::kSetMark;
+    table.Evacuate(heap->young_external_pointer_space(),
+                   heap->old_external_pointer_space(), handle, slot.address(),
+                   mode);
+#endif  // V8_ENABLE_SANDBOX
+  }
+
   // Special cases: Unreachable visitors for objects that are never found in the
   // young generation and thus cannot be found when iterating promoted objects.
   void VisitInstructionStreamPointer(Tagged<Code>,
@@ -430,6 +448,11 @@ void ScavengerCollector::CollectGarbage() {
         scavenger->Finalize();
       }
       scavengers.clear();
+
+#ifdef V8_ENABLE_SANDBOX
+      heap_->isolate()->external_pointer_table().SweepAndCompact(
+          heap_->young_external_pointer_space(), heap_->isolate()->counters());
+#endif
 
       HandleSurvivingNewLargeObjects();
     }
