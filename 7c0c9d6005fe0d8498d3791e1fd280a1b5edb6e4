@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e992e8f_d9aadc0d",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-05T13:10:25Z",
+      "side": 1,
+      "message": "Yeah, I also thought about that, but I was thinking that we probably don\u0027t have that many objects in the frame, so it would be a small-ish array, which would be maybe even faster to just do a linear search.",
+      "parentUuid": "361a1a5c_672b8bf3",
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "163d8619_ef9579bc",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-03-04T12:48:02Z",
       "side": 1,
       "message": "I don\u0027t understand this reasoning -- if you call `GetDuplicatedId` N times for the same object, you\u0027ll end up with N copies of the object id in the object_ids_ vector? And then the N+1 object, if different, will have index N+1 instead of index 1?",
+      "range": {
+        "startLine": 1321,
+        "startChar": 0,
+        "endLine": 1324,
+        "endChar": 32
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d505b3d_c7c0ba68",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-05T13:10:25Z",
+      "side": 1,
+      "message": "Exactly, this is to mimic the deoptimizer: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/deoptimizer/translated-state.cc;drc\u003dbe27fc2222ccf1d2465608deb7990d0a9a5dff99;l\u003d1202\n\nWe could keep a next_id int (to give fresh ids) and have a map from objects ids -\u003e deopt ids instead, but as I said, I would expect to be a small vector.",
+      "parentUuid": "163d8619_ef9579bc",
       "range": {
         "startLine": 1321,
         "startChar": 0,
@@ -119,6 +161,30 @@
       "side": 1,
       "message": "I don\u0027t understand, `GetDuplicatedId` returns the found iterator\u0027s value, which is the object id, not the index in the vector (afaik).",
       "parentUuid": "d5268615_6a8ee421",
+      "range": {
+        "startLine": 1346,
+        "startChar": 50,
+        "endLine": 1346,
+        "endChar": 56
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e5facb_4ec60dd4",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-05T13:10:25Z",
+      "side": 1,
+      "message": "This was a mistake. Thanks! I should return the index.",
+      "parentUuid": "0f65a74b_e0ec071a",
       "range": {
         "startLine": 1346,
         "startChar": 50,
@@ -237,6 +303,30 @@
       "side": 1,
       "message": "Yeah that would make more sense, maybe something like IsStoreToEscapable? Not sure.",
       "parentUuid": "dccbf927_9573d784",
+      "range": {
+        "startLine": 173,
+        "startChar": 31,
+        "endLine": 173,
+        "endChar": 63
+      },
+      "revId": "7c0c9d6005fe0d8498d3791e1fd280a1b5edb6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5d61fc_7318e9f7",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-05T13:10:25Z",
+      "side": 1,
+      "message": "Change predicate to IsStoreToNonEscapedObject.",
+      "parentUuid": "a58d9fba_26f0e256",
       "range": {
         "startLine": 173,
         "startChar": 31,
