@@ -33,6 +33,24 @@
       "message": "`\u003ctrue, false\u003e`\nHow do you feel, should we introduce enums `\u003ckPushBranchValues, kNoRewriteTypes\u003e`?",
       "revId": "b3a318c76e3bbfabea279a3eba9733bc2750e21b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc0f0bf_78f9dfcb",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-03-05T10:18:31Z",
+      "side": 1,
+      "message": "It would definitely make things a bit cleaner.",
+      "parentUuid": "21740372_482fbff2",
+      "revId": "b3a318c76e3bbfabea279a3eba9733bc2750e21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
