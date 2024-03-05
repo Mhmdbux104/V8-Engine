@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a389009_8c2671d4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4553,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-05T14:01:46Z",
+      "side": 0,
+      "message": "Here and below: IIUC the idea was that for regular objects this call must not have side effects and thus it\u0027s safe to execute it even from within `DisallowJavascriptExecutionScope`.",
+      "range": {
+        "startLine": 4553,
+        "startChar": 4,
+        "endLine": 4553,
+        "endChar": 22
+      },
+      "revId": "3908d48c25b7dd92d513595bbe28b3e142aa7607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

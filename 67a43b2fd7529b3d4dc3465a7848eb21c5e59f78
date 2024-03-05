@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "67a43b2fd7529b3d4dc3465a7848eb21c5e59f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab143cf_40e0b0cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-05T14:01:46Z",
+      "side": 1,
+      "message": "looks good but comments...",
+      "revId": "67a43b2fd7529b3d4dc3465a7848eb21c5e59f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1625924_555c725b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-05T14:01:46Z",
+      "side": 1,
+      "message": "`PropertyKey` constructor already does internalization. How about doing this in `JSObject::AddProperty` and adding a `DCHECK(IsUniqueName(*name));` here?",
+      "revId": "67a43b2fd7529b3d4dc3465a7848eb21c5e59f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
