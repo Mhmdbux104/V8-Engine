@@ -1183,6 +1183,10 @@ size_t GetConservativeFrameSizeInBytes(FrameStateType type,
           config);
       return info.frame_size_in_bytes();
     }
+#if V8_ENABLE_WEBASSEMBLY
+    case FrameStateType::kLiftoffFunction:
+      return 0;  // TODO
+#endif
   }
   UNREACHABLE();
 }
@@ -1230,8 +1234,10 @@ size_t FrameStateDescriptor::GetHeight() const {
 #if V8_ENABLE_WEBASSEMBLY
     case FrameStateType::kJSToWasmBuiltinContinuation:
     case FrameStateType::kWasmInlinedIntoJS:
+    case FrameStateType::kLiftoffFunction:  // TODO: Does this make sense?
 #endif
-      // Custom, non-JS calling convention (that does not have a notion of
+                                            // Custom, non-JS calling convention
+                                            // (that does not have a notion of
       // a receiver or context).
       return parameters_count();
     case FrameStateType::kInlinedExtraArguments:

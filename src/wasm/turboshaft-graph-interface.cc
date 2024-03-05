@@ -2156,6 +2156,35 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     BuildWasmMaybeReturnCall(decoder, imm.sig, target, ref, args);
   }
 
+  void GenerateDeoptIfNot(FullDecoder* decoder, OpIndex deopt_condition) {
+    CHECK(v8_flags.experimental_wasm_deopt);
+    const WasmFunction& caller = decoder->module_->functions[func_index_];
+    compiler::turboshaft::FrameStateData::Builder builder;
+    // TODO We need some dummy inputs for closure and context. Probably
+    // something better than this... :)
+    builder.AddInput(MachineType::TaggedPointer(), ssa_env_[0]);
+    builder.AddInput(MachineType::TaggedPointer(), ssa_env_[0]);
+    int local_count = 0;
+    int param_count = static_cast<int>(caller.sig->parameter_count());
+    param_count = 0;
+    Handle<SharedFunctionInfo> shared_info;
+    Zone* zone = compiler::turboshaft::PipelineData::Get().shared_zone();
+    auto function_info = zone->New<compiler::FrameStateFunctionInfo>(
+        compiler::FrameStateType::kLiftoffFunction, param_count, local_count,
+        shared_info);
+    auto frame_state_info = zone->New<compiler::FrameStateInfo>(
+        BytecodeOffset::None(), compiler::OutputFrameStateCombine::Ignore(),
+        function_info);
+    OpIndex frame_state =
+        __ FrameState(builder.Inputs(), builder.inlined(),
+                      builder.AllocateFrameStateData(*frame_state_info, zone));
+    // TODO: Obviously we should use the proper condition and put the
+    // DeoptimizeIf in front of the inlined code.
+    __ DeoptimizeIfNot(deopt_condition, frame_state,
+                       DeoptimizeReason::kWrongCallTarget,
+                       compiler::FeedbackSource());
+  }
+
   void CallRef(FullDecoder* decoder, const Value& func_ref,
                const FunctionSig* sig, const Value args[], Value returns[]) {
     feedback_slot_++;
@@ -2171,7 +2200,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           inlining_decisions_->function_calls()[feedback_slot_];
       std::vector<base::SmallVector<OpIndex, 2>> case_returns(return_count);
       base::SmallVector<TSBlock*, 5> case_blocks;
-      for (size_t i = 0; i < feedback_cases.size() + 1; i++) {
+      const bool use_deopt = v8_flags.experimental_wasm_deopt;
+      size_t case_count = feedback_cases.size() + !use_deopt;
+      for (size_t i = 0; i < case_count; i++) {
         case_blocks.push_back(__ NewBlock());
       }
       TSBlock* merge = __ NewBlock();
@@ -2194,13 +2225,19 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         uint32_t inlined_index = tree->function_index();
         V<Object> inlined_func_ref =
             __ LoadFixedArrayElement(internal_functions, inlined_index);
-        TSBlock* inline_block = __ NewBlock();
-        bool is_last_case = (i == feedback_cases.size() - 1);
-        BranchHint hint = is_last_case ? BranchHint::kTrue : BranchHint::kNone;
-        __ Branch({__ TaggedEqual(func_ref.op, inlined_func_ref), hint},
-                  inline_block, case_blocks[i + 1]);
+        bool is_last_case = (i == case_count - 1);
+        if (use_deopt && is_last_case) {
+          GenerateDeoptIfNot(decoder,
+                             __ TaggedEqual(func_ref.op, inlined_func_ref));
+        } else {
+          TSBlock* inline_block = __ NewBlock();
+          BranchHint hint =
+              is_last_case ? BranchHint::kTrue : BranchHint::kNone;
+          __ Branch({__ TaggedEqual(func_ref.op, inlined_func_ref), hint},
+                    inline_block, case_blocks[i + 1]);
+          __ Bind(inline_block);
+        }
 
-        __ Bind(inline_block);
         instance_cache_.RestoreFromSnapshot(saved_cache);
         SmallZoneVector<Value, 4> direct_returns(return_count, decoder->zone_);
         if (v8_flags.trace_wasm_inlining) {
@@ -2227,18 +2264,20 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         }
       }
 
-      TSBlock* no_inline_block = case_blocks[case_blocks.size() - 1];
-      __ Bind(no_inline_block);
-      instance_cache_.RestoreFromSnapshot(saved_cache);
-      auto [target, ref] =
-          BuildFunctionReferenceTargetAndRef(func_ref.op, func_ref.type);
-      SmallZoneVector<Value, 4> ref_returns(return_count, decoder->zone_);
-      BuildWasmCall(decoder, sig, target, ref, args, ref_returns.data());
-      for (size_t ret = 0; ret < ref_returns.size(); ret++) {
-        case_returns[ret].push_back(ref_returns[ret].op);
+      if (!use_deopt) {
+        TSBlock* no_inline_block = case_blocks[case_count - 1];
+        __ Bind(no_inline_block);
+        instance_cache_.RestoreFromSnapshot(saved_cache);
+        auto [target, ref] =
+            BuildFunctionReferenceTargetAndRef(func_ref.op, func_ref.type);
+        SmallZoneVector<Value, 4> ref_returns(return_count, decoder->zone_);
+        BuildWasmCall(decoder, sig, target, ref, args, ref_returns.data());
+        for (size_t ret = 0; ret < ref_returns.size(); ret++) {
+          case_returns[ret].push_back(ref_returns[ret].op);
+        }
+        merge_phis.AddPhiInputs(instance_cache_);
+        __ Goto(merge);
       }
-      merge_phis.AddPhiInputs(instance_cache_);
-      __ Goto(merge);
 
       __ Bind(merge);
       for (size_t i = 0; i < case_returns.size(); i++) {
