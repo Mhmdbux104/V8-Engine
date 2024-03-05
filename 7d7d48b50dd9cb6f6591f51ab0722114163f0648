@@ -70,6 +70,24 @@
       "parentUuid": "b7ea1a1d_97da2727",
       "revId": "7d7d48b50dd9cb6f6591f51ab0722114163f0648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5d5307_c89308e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-05T11:51:14Z",
+      "side": 1,
+      "message": "Thanks for your analysis.\nPlease correct me if I am wrong: Previously the memory consumption per thread was bound by the number of capture groups. So basically O(captures). Now it is O(captures + quantifiers). \nSince number of quantifiers is a lower bound for number of threads, the memory consumption is now at least quadratic in the number of quantifiers. That\u0027s pretty unfortunate.\nI wasn\u0027t aware of the drawbacks of this approach ahead of time, unfortunately.\n\nI would suggest the following to move forward:\n1) Put the new logic you implemented behind a separate runtime flag. Without that flag set, we would still use the old logic. This way we will be able to evaulate the impact of the two approaches separately in the future.\n2) Go with your second suggestion to fix the problem of running out of memory in this approach, as you suggested.\n\nPlease reach out if you have any further questions.",
+      "parentUuid": "82cd0465_2beb1ac0",
+      "revId": "7d7d48b50dd9cb6f6591f51ab0722114163f0648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
