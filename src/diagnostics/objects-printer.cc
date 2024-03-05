@@ -2513,6 +2513,14 @@ void WasmInternalFunction::WasmInternalFunctionPrint(std::ostream& os) {
   os << "\n - ref: " << Brief(ref());
   os << "\n - external: " << Brief(external());
   os << "\n - code: " << Brief(code(isolate));
+  os << "\n - wrapper: " << Brief(wrapper());
+  os << "\n";
+}
+
+void WasmInternalFunctionWrapper::WasmInternalFunctionWrapperPrint(
+    std::ostream& os) {
+  PrintHeader(os, "WasmInternalFunctionWrapper");
+  os << "\n - internal: " << Brief(internal());
   os << "\n";
 }
 
