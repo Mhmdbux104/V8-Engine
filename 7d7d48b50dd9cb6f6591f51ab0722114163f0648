@@ -52,6 +52,24 @@
       "parentUuid": "7b3f91c6_00dd5730",
       "revId": "7d7d48b50dd9cb6f6591f51ab0722114163f0648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82cd0465_2beb1ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-03-05T08:49:14Z",
+      "side": 1,
+      "message": "Ok I got it:\nBecause of the new `quantifier_clock_array`, the size of an `IntepreterThread` is linear in the number of quantifiers, thus this regexp generates 100\u0027000 threads, each with a `quantifier_clock_array` of 100\u0027000 elements, costing 80GB of memory. Note that the space complexity of an `InterpreterThread` did not change with this CL, since the `register_array` is already O(r).\n\nThe fixes I can think about are:\n- Do not handle regexps whose quantifier count goes beyond a given threshold.\n- Throw an error when reaching a certain memory threshold in the interpeter - this could easily be computed from the number of threads, captures and quantifiers.\n\nI think the second one would be preferable, since not handling the regexp with the experimental engine would default to the backtracking engine, more costly, thus very probably resulting in an error. What do you think ?",
+      "parentUuid": "b7ea1a1d_97da2727",
+      "revId": "7d7d48b50dd9cb6f6591f51ab0722114163f0648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
