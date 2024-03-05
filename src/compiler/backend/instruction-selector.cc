@@ -5362,6 +5362,9 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
     case Opcode::kSimd128LoadTransform:
       MarkAsSimd128(node);
       return VisitLoadTransform(node);
+    case Opcode::kSimd256LoadTransform:
+      MarkAsSimd256(node);
+      return VisitSimd256LoadTransform(node);
     case Opcode::kSimd128LaneMemory: {
       const Simd128LaneMemoryOp& memory = op.Cast<Simd128LaneMemoryOp>();
       MarkAsSimd128(node);

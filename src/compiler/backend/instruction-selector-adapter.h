@@ -828,7 +828,11 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
 #if V8_ENABLE_WEBASSEMBLY
       if (load_ == nullptr) {
         load_transform_ =
-            &graph->Get(node_).Cast<turboshaft::Simd128LoadTransformOp>();
+            graph->Get(node_).TryCast<turboshaft::Simd128LoadTransformOp>();
+        if (load_transform_ == nullptr) {
+          load_transform256_ =
+              &graph->Get(node_).Cast<turboshaft::Simd256LoadTransformOp>();
+        }
       }
 #else
       DCHECK_NOT_NULL(load_);
@@ -847,10 +851,19 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
         }
 #if V8_ENABLE_WEBASSEMBLY
       } else {
-        if (load_transform_->load_kind.with_trap_handler) {
-          DCHECK(!load_transform_->load_kind.trap_on_null);
-          *traps_on_null = false;
-          return true;
+        if (load_transform_) {
+          if (load_transform_->load_kind.with_trap_handler) {
+            DCHECK(!load_transform_->load_kind.trap_on_null);
+            *traps_on_null = false;
+            return true;
+          }
+        } else {
+          DCHECK(load_transform256_);
+          if (load_transform256_->load_kind.with_trap_handler) {
+            DCHECK(!load_transform256_->load_kind.trap_on_null);
+            *traps_on_null = false;
+            return true;
+          }
         }
 #endif
       }
@@ -860,6 +873,7 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
       if (load_) return load_->kind.is_atomic;
 #if V8_ENABLE_WEBASSEMBLY
       if (load_transform_) return load_transform_->load_kind.is_atomic;
+      if (load_transform256_) return load_transform256_->load_kind.is_atomic;
 #endif
       UNREACHABLE();
     }
@@ -868,6 +882,7 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
       if (load_) return load_->base();
 #if V8_ENABLE_WEBASSEMBLY
       if (load_transform_) return load_transform_->base();
+      if (load_transform256_) return load_transform256_->base();
 #endif
       UNREACHABLE();
     }
@@ -875,6 +890,7 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
       if (load_) return load_->index().value_or_invalid();
 #if V8_ENABLE_WEBASSEMBLY
       if (load_transform_) return load_transform_->index();
+      if (load_transform256_) return load_transform256_->index();
 #endif
       UNREACHABLE();
     }
@@ -894,6 +910,10 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
         int32_t offset = load_transform_->offset;
         DCHECK(!load_transform_->load_kind.tagged_base);
         return offset;
+      } else if (load_transform256_) {
+        int32_t offset = load_transform256_->offset;
+        DCHECK(!load_transform256_->load_kind.tagged_base);
+        return offset;
 #endif
       }
       UNREACHABLE();
@@ -905,6 +925,7 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
       if (load_) return load_->element_size_log2;
 #if V8_ENABLE_WEBASSEMBLY
       if (load_transform_) return 0;
+      if (load_transform256_) return 0;
 #endif
       UNREACHABLE();
     }
@@ -916,6 +937,7 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
     const turboshaft::LoadOp* load_;
 #if V8_ENABLE_WEBASSEMBLY
     const turboshaft::Simd128LoadTransformOp* load_transform_;
+    const turboshaft::Simd256LoadTransformOp* load_transform256_;
 #endif
   };
 
@@ -1097,7 +1119,8 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
   bool is_load(node_t node) const {
     return graph_->Get(node).Is<turboshaft::LoadOp>()
 #if V8_ENABLE_WEBASSEMBLY
-           || graph_->Get(node).Is<turboshaft::Simd128LoadTransformOp>()
+           || graph_->Get(node).Is<turboshaft::Simd128LoadTransformOp>() ||
+           graph_->Get(node).Is<turboshaft::Simd256LoadTransformOp>()
 #endif
         ;
   }

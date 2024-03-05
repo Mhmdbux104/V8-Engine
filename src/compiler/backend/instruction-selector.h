@@ -928,6 +928,7 @@ class InstructionSelectorT final : public Adapter {
   // Visit the load node with a value and opcode to replace with.
   void VisitLoad(node_t node, node_t value, InstructionCode opcode);
   void VisitLoadTransform(Node* node, Node* value, InstructionCode opcode);
+  void VisitSimd256LoadTransform(node_t node);
   void VisitFinishRegion(Node* node);
   void VisitParameter(node_t node);
   void VisitIfException(node_t node);

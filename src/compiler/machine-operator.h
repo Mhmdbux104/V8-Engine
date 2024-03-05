@@ -133,6 +133,8 @@ enum class LoadTransformation {
   kS256Load16x8U,
   kS256Load32x4S,
   kS256Load32x4U,
+  kS256Load32Zero,
+  kS256Load64Zero,
   kFirst256Transform = kS256Load8Splat
 };
 

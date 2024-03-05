@@ -28,6 +28,59 @@ std::string GetSimdOpcodeName(Operation const& op) {
   return oss.str();
 }
 
+class LoadTransformInfo {
+ public:
+  LoadTransformInfo(const Graph* graph, const Simd128LoadTransformOp* op)
+      : op_(op), offset_(op->offset) {
+    base_ = &graph->Get(op->base());
+    const ChangeOp* change = graph->Get(op->index()).TryCast<ChangeOp>();
+    if (change == nullptr) {
+      SetInvalid();
+      return;
+    }
+    DCHECK_EQ(change->kind, ChangeOp::Kind::kZeroExtend);
+    const Operation* change_input = &graph->Get(change->input());
+    if (const ConstantOp* const_op = change_input->TryCast<ConstantOp>()) {
+      DCHECK_EQ(const_op->kind, ConstantOp::Kind::kWord32);
+      int new_offset;
+      if (base::bits::SignedAddOverflow32(static_cast<int>(const_op->word32()),
+                                          offset_, &new_offset)) {
+        // offset is overflow
+        SetInvalid();
+        return;
+      }
+      offset_ = new_offset;
+      return;
+    }
+    index_ = change_input;
+  }
+
+  base::Optional<int> operator-(const LoadTransformInfo& rhs) const {
+    DCHECK(IsValid() && rhs.IsValid());
+    bool calculatable = base_ == rhs.base_ && index_ == rhs.index_ &&
+                        op_->load_kind == rhs.op_->load_kind &&
+                        op_->transform_kind == rhs.op_->transform_kind;
+    if (calculatable) {
+      return offset_ - rhs.offset_;
+    }
+    return {};
+  }
+
+  bool IsValid() { return op_ != nullptr; }
+
+  const Operation* index() const { return index_; }
+  int offset() const { return offset_; }
+  const Simd128LoadTransformOp* op() const { return op_; }
+
+ private:
+  void SetInvalid() { op_ = nullptr; }
+
+  const Simd128LoadTransformOp* op_;
+  const Operation* base_ = nullptr;
+  const Operation* index_ = nullptr;
+  int offset_;
+};
+
 //  This class is the wrapper for StoreOp/LoadOp, which is helpful to calcualte
 //  the relative offset between two StoreOp/LoadOp.
 template <typename Op,
@@ -294,6 +347,32 @@ PackNode* SLPTree::BuildTree(const NodeGroup& roots) {
   return root_;
 }
 
+bool IsLoadExtend(const Simd128LoadTransformOp& op) {
+  switch (op.transform_kind) {
+    case Simd128LoadTransformOp::TransformKind::k8x8S:
+    case Simd128LoadTransformOp::TransformKind::k8x8U:
+    case Simd128LoadTransformOp::TransformKind::k16x4S:
+    case Simd128LoadTransformOp::TransformKind::k16x4U:
+    case Simd128LoadTransformOp::TransformKind::k32x2S:
+    case Simd128LoadTransformOp::TransformKind::k32x2U:
+      return true;
+    default:
+      return false;
+  }
+}
+
+bool IsLoadSplat(const Simd128LoadTransformOp& op) {
+  switch (op.transform_kind) {
+    case Simd128LoadTransformOp::TransformKind::k8Splat:
+    case Simd128LoadTransformOp::TransformKind::k16Splat:
+    case Simd128LoadTransformOp::TransformKind::k32Splat:
+    case Simd128LoadTransformOp::TransformKind::k64Splat:
+      return true;
+    default:
+      return false;
+  }
+}
+
 PackNode* SLPTree::BuildTreeRec(const NodeGroup& node_group,
                                 unsigned recursion_depth) {
   DCHECK_EQ(node_group.size(), 2);
@@ -332,6 +411,37 @@ PackNode* SLPTree::BuildTreeRec(const NodeGroup& node_group,
   int value_in_count = op0.input_count;
 
   switch (op0.opcode) {
+    case Opcode::kSimd128LoadTransform: {
+      const Simd128LoadTransformOp& transform_op =
+          op0.Cast<Simd128LoadTransformOp>();
+      int stride = 0;
+      if (IsLoadSplat(transform_op)) {
+        TRACE("Simd128LoadTransform: LoadSplat\n");
+        stride = 0;
+      } else if (IsLoadExtend(transform_op)) {
+        TRACE("Simd128LoadTransform: LoadExtend\n");
+        stride = kSimd128Size / 2;
+      } else {  // LoadZero
+        TRACE("Load Transfrom k32Zero!\n");
+        DCHECK(transform_op.transform_kind ==
+                   Simd128LoadTransformOp::TransformKind::k32Zero ||
+               transform_op.transform_kind ==
+                   Simd128LoadTransformOp::TransformKind::k64Zero);
+        // TODO
+        TRACE("Simd128LoadTransform: unsupported  k32Zero\n");
+        return nullptr;
+      }
+
+      if (!LoadStrideEqualTo<Simd128LoadTransformOp, LoadTransformInfo>(
+              graph_, node_group, stride)) {
+        TRACE("Wrong Access stride\n");
+        return nullptr;
+      }
+
+      PackNode* p = NewPackNode(node_group);
+      return p;
+    }
+
     case Opcode::kLoad: {
       TRACE("Load leaf node\n");
       if (op0.Cast<LoadOp>().loaded_rep != MemoryRepresentation::Simd128() ||

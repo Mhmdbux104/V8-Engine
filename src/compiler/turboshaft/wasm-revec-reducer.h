@@ -310,6 +310,31 @@ class WasmRevecReducer : public Next {
     return OpIndex::Invalid();
   }
 
+  OpIndex REDUCE_INPUT_GRAPH(Simd128LoadTransform)(
+      OpIndex ig_index, const Simd128LoadTransformOp& load_transform) {
+    if (!ShouldSkipOptimizationStep()) {
+      if (auto pnode = analyzer_.GetPackNode(ig_index)) {
+        OpIndex og_index = pnode->RevectorizedNode();
+        // Skip revectorized node.
+        if (!og_index.valid()) {
+          auto base = __ MapToNewGraph(load_transform.base());
+          auto index = __ MapToNewGraph(load_transform.index());
+          auto offset = load_transform.offset;
+          DCHECK_EQ(load_transform.offset, 0);
+
+          og_index = __ Simd256LoadTransform(
+              base, index, load_transform.load_kind,
+              Get256LoadTransformKindFrom128(load_transform.transform_kind),
+              offset);
+          pnode->SetRevectorizedNode(og_index);
+        }
+
+        return GetExtractOpIfNeeded(pnode, ig_index, og_index);
+      }
+    }
+    return Next::ReduceInputGraphSimd128LoadTransform(ig_index, load_transform);
+  }
+
   OpIndex REDUCE_INPUT_GRAPH(Load)(OpIndex ig_index, const LoadOp& load) {
     if (auto pnode = analyzer_.GetPackNode(ig_index)) {
       OpIndex og_index = pnode->RevectorizedNode();
@@ -423,6 +448,31 @@ class WasmRevecReducer : public Next {
       default:
         UNIMPLEMENTED();
     }
+  }
+
+  static Simd256LoadTransformOp::TransformKind Get256LoadTransformKindFrom128(
+      Simd128LoadTransformOp::TransformKind kind) {
+#define CASE(kind128, kind256)                            \
+  case Simd128LoadTransformOp::TransformKind::k##kind128: \
+    return Simd256LoadTransformOp::TransformKind::k##kind256;
+    switch (kind) {
+      CASE(8x8S, 8x16S);
+      CASE(8x8U, 8x16U);
+      CASE(16x4S, 16x8S);
+      CASE(16x4U, 16x8U);
+      CASE(32x2S, 32x4S);
+      CASE(32x2U, 32x4U);
+      CASE(8Splat, 8Splat);
+      CASE(16Splat, 16Splat);
+      CASE(32Splat, 32Splat);
+      CASE(64Splat, 64Splat);
+        // CASE(32Zero, 32Zero);
+        // CASE(64Zero, 64Zero);
+
+      default:
+        UNREACHABLE();
+    }
+#undef CASE
   }
 
   const wasm::WasmModule* module_ = PipelineData::Get().wasm_module();

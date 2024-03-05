@@ -3645,6 +3645,14 @@ class TurboshaftAssemblerOpInterface
                                                  transform_kind, offset);
   }
 
+  OpIndex Simd256LoadTransform(
+      V<WordPtr> base, V<WordPtr> index,
+      Simd256LoadTransformOp::LoadKind load_kind,
+      Simd256LoadTransformOp::TransformKind transform_kind, int offset) {
+    return ReduceIfReachableSimd256LoadTransform(base, index, load_kind,
+                                                 transform_kind, offset);
+  }
+
   V<Simd128> Simd128Shuffle(V<Simd128> left, V<Simd128> right,
                             const uint8_t shuffle[kSimd128Size]) {
     return ReduceIfReachableSimd128Shuffle(left, right, shuffle);
