@@ -554,9 +554,7 @@ class V8_EXPORT_PRIVATE WasmTrustedInstanceData : public ExposedTrustedObject {
       Isolate* isolate, Handle<WasmTrustedInstanceData> trusted_instance_data,
       int function_index);
 
-  static void SetWasmInternalFunction(
-      Handle<WasmTrustedInstanceData> trusted_instance_data, int index,
-      Handle<WasmInternalFunction> val);
+  void SetWasmInternalFunction(int index, Tagged<WasmInternalFunction> val);
 
   // Imports a constructed {WasmJSFunction} into the indirect function table of
   // this instance. Note that this might trigger wrapper compilation, since a
@@ -907,10 +905,10 @@ class WasmInternalFunction
     : public TorqueGeneratedWasmInternalFunction<WasmInternalFunction,
                                                  HeapObject> {
  public:
-  // Returns a handle to the corresponding WasmInternalFunction if {external} is
-  // a WasmExternalFunction, or an empty handle otherwise.
-  static MaybeHandle<WasmInternalFunction> FromExternal(Handle<Object> external,
-                                                        Isolate* isolate);
+  // Returns the WasmInternalFunction corresponding to {external}.
+  // {external} must be a {WasmExportedFunction}, {WasmJSFunction}, or
+  // {WasmCapiFunction}.
+  static Tagged<WasmInternalFunction> FromExternal(Tagged<Object> external);
 
   V8_EXPORT_PRIVATE static Handle<JSFunction> GetOrCreateExternal(
       Handle<WasmInternalFunction> internal);
