@@ -213,6 +213,30 @@
       },
       "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8e0a8c_34c6f838",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-03-05T22:09:16Z",
+      "side": 1,
+      "message": "Ah, I moved the NaN check part below the max and checked the max to reduce instructions. PTAL!",
+      "parentUuid": "7660be55_5575877d",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 5
+      },
+      "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
