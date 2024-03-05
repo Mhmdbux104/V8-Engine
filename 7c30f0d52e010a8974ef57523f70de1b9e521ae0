@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d0a4bc_5896668c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-05T15:33:46Z",
+      "side": 1,
+      "message": "I have decided that this is the better solution of the two and I guess you agree, since that was your preferred solution too. So, ptal.",
+      "revId": "7c30f0d52e010a8974ef57523f70de1b9e521ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
