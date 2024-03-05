@@ -2917,7 +2917,6 @@ CompilationJob::Status WasmTurboshaftWrapperCompilationJob::ExecuteJobImpl(
           turboshaft::TurboshaftPipelineKind::kJSToWasm));
   auto& turboshaft_pipeline = turboshaft_scope.value();
   turboshaft_pipeline.Value().SetIsWasm(module_, sig_);
-  DCHECK_NOT_NULL(turboshaft::PipelineData::Get().wasm_module());
 
   AccountingAllocator allocator;
   BuildWasmWrapper(&allocator, turboshaft_pipeline.Value().graph(), sig_,

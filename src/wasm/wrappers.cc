@@ -554,10 +554,14 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         ref, LoadOp::Kind::TaggedBase(), MemoryRepresentation::TaggedPointer(),
         WasmApiFunctionRef::kNativeContextOffset);
 
-    // For runtime type errors, the import uses the {WasmToJsWrapperInvalidSig}
-    // builtin instead of the generic wrapper, so it does not tier up and we
-    // don't need to handle this case here.
-    DCHECK_NE(kind, wasm::ImportCallKind::kRuntimeTypeError);
+    if (kind == wasm::ImportCallKind::kRuntimeTypeError) {
+      // =======================================================================
+      // === Runtime TypeError =================================================
+      // =======================================================================
+      CallRuntime(zone_, Runtime::kWasmThrowJSTypeError, {}, native_context);
+      __ Unreachable();
+      return;
+    }
 
     V<Undefined> undefined_node = LOAD_ROOT(UndefinedValue);
     V<HeapObject> suspender =

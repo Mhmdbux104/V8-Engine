@@ -8744,12 +8744,8 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
         WasmStubAssemblerOptions(), source_position_table);
   };
 
-  auto result = compile_with_turbofan();
-  USE(compile_with_turboshaft);
-  // TODO(thibaudm): Replace with the code below once the wasm-to-js graph is
-  // implemented:
-  // auto result = v8_flags.turboshaft_wasm_wrappers ? compile_with_turboshaft()
-  //                                                 : compile_with_turbofan();
+  auto result = v8_flags.turboshaft_wasm_wrappers ? compile_with_turboshaft()
+                                                  : compile_with_turbofan();
   if (V8_UNLIKELY(v8_flags.trace_wasm_compilation_times)) {
     base::TimeDelta time = base::TimeTicks::Now() - start_time;
     int codesize = result.code_desc.body_size();
@@ -8923,12 +8919,8 @@ MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
     }
     return job->compilation_info()->code();
   };
-  return compile_with_turbofan();
-  USE(compile_with_turboshaft);
-  // TODO(thibaudm): Replace with the code below once the wasm-to-js graph is
-  // implemented:
-  // return v8_flags.turboshaft_wasm_wrappers ? compile_with_turboshaft()
-  //                                          : compile_with_turbofan();
+  return v8_flags.turboshaft_wasm_wrappers ? compile_with_turboshaft()
+                                           : compile_with_turbofan();
 }
 
 MaybeHandle<Code> CompileJSToJSWrapper(Isolate* isolate,
