@@ -1239,6 +1239,9 @@ Handle<Map> Map::RawCopy(Isolate* isolate, Handle<Map> src_handle,
     // Same as bit_field comment above.
     raw->set_bit_field3(new_bit_field3);
     raw->clear_padding();
+    // it may introdce failed test.
+    // raw->set_prototype_validity_cell(src->prototype_validity_cell(kRelaxedLoad),
+    // kRelaxedStore);
   }
   Handle<HeapObject> prototype(src_handle->prototype(), isolate);
   Map::SetPrototype(isolate, result, prototype);
@@ -1343,6 +1346,10 @@ Handle<Map> Map::CopyNormalized(Isolate* isolate, Handle<Map> map,
     raw->set_may_have_interesting_properties(true);
     raw->set_construction_counter(kNoSlackTracking);
   }
+
+  // don't put it in above bracket due to it may allocate new cell, so it may
+  // invoke GC.
+  // JSObject::InvalidateInterestingChains(*result, isolate);
 
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) result->DictionaryMapVerify(isolate);
@@ -1521,6 +1528,7 @@ Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
   Handle<Name> name;
   if (maybe_name.ToHandle(&name) && name->IsInteresting(isolate)) {
     result->set_may_have_interesting_properties(true);
+    JSObject::InvalidateInterestingChains(*result, isolate);
   }
 
   if (map->is_prototype_map()) {
@@ -2343,7 +2351,8 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
         handle(map->GetPrototypeChainRootMap(isolate)->prototype(), isolate);
   }
   if (!IsJSObjectThatCanBeTrackedAsPrototype(*maybe_prototype)) {
-    return handle(Smi::FromInt(Map::kPrototypeChainValid), isolate);
+    return handle(Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false)),
+                  isolate);
   }
   Handle<JSObject> prototype = Handle<JSObject>::cast(maybe_prototype);
   // Ensure the prototype is registered with its own prototypes so its cell
@@ -2353,16 +2362,27 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
 
   Tagged<Object> maybe_cell =
       prototype->map()->prototype_validity_cell(kRelaxedLoad);
+
+  bool interesting_invalid_bit = true;
+
   // Return existing cell if it's still valid.
   if (IsCell(maybe_cell)) {
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    if (cell->value() == Smi::FromInt(Map::kPrototypeChainValid)) {
+    interesting_invalid_bit = Map::InterestingPropertyMayInvalidBit::decode(
+        Smi::cast(cell->value()).value());
+    if (!Map::PrototypeChainInvalidBit::decode(
+            Smi::cast(cell->value()).value())) {
       return handle(cell, isolate);
     }
   }
   // Otherwise create a new cell.
-  Handle<Cell> cell =
-      isolate->factory()->NewCell(Smi::FromInt(Map::kPrototypeChainValid));
+  Handle<Cell> cell = isolate->factory()->NewCell(
+      Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false)));
+
+  Tagged<Smi> new_invalid_value = Smi::FromInt(
+      Map::PrototypeChainInvalidBit::encode(false) |
+      Map::InterestingPropertyMayInvalidBit::encode(interesting_invalid_bit));
+  cell->set_value(new_invalid_value);
   prototype->map()->set_prototype_validity_cell(*cell, kRelaxedStore);
   return cell;
 }
@@ -2373,7 +2393,7 @@ bool Map::IsPrototypeChainInvalidated(Tagged<Map> map) {
   Tagged<Object> maybe_cell = map->prototype_validity_cell(kRelaxedLoad);
   if (IsCell(maybe_cell)) {
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    return cell->value() != Smi::FromInt(Map::kPrototypeChainValid);
+    return Map::PrototypeChainInvalidBit::decode(Smi::ToInt(cell->value()));
   }
   return true;
 }
@@ -2395,6 +2415,9 @@ void Map::SetPrototype(Isolate* isolate, Handle<Map> map,
   WriteBarrierMode wb_mode =
       IsNull(*prototype, isolate) ? SKIP_WRITE_BARRIER : UPDATE_WRITE_BARRIER;
   map->set_prototype(*prototype, wb_mode);
+  if (!prototype->map()->IsInterestingBitValidityCellValid()) {
+    JSObject::InvalidateInterestingChains(*map, isolate);
+  }
 }
 
 void Map::StartInobjectSlackTracking() {
