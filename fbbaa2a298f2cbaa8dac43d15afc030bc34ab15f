@@ -46,6 +46,30 @@
       },
       "revId": "fbbaa2a298f2cbaa8dac43d15afc030bc34ab15f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05ce274_3f5dd35f",
+        "filename": "src/heap/memory-chunk-metadata.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-05T09:35:52Z",
+      "side": 1,
+      "message": "Nvm, I got this wrong when I wrote the comment 😊",
+      "parentUuid": "99a57489_5226c24c",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "fbbaa2a298f2cbaa8dac43d15afc030bc34ab15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
