@@ -21,6 +21,7 @@
 #include "src/interpreter/bytecode-register.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-graph-builder.h"
+#include "src/maglev/maglev-graph-labeller.h"
 #include "src/maglev/maglev-graph-processor.h"
 #include "src/maglev/maglev-ir.h"
 #include "src/objects/heap-object.h"
@@ -1278,10 +1279,18 @@ void MaglevGraphBuildingPhase::Run(Zone* temp_zone) {
                                     : broker->isolate()->AsLocalIsolate();
   maglev::Graph* maglev_graph =
       maglev::Graph::New(temp_zone, data.info()->is_osr());
+  if (v8_flags.trace_turbo_graph) {
+    compilation_info->set_graph_labeller(new maglev::MaglevGraphLabeller());
+  }
   maglev::MaglevGraphBuilder maglev_graph_builder(
       local_isolate, compilation_info->toplevel_compilation_unit(),
       maglev_graph);
   maglev_graph_builder.Build();
+
+  if (v8_flags.trace_turbo_graph) {
+    std::cout << "\nMaglev graph after MaglevGraphBuilding" << std::endl;
+    maglev::PrintGraph(std::cout, compilation_info.get(), maglev_graph);
+  }
 
   maglev::GraphProcessor<GraphBuilder, true> builder(
       data.graph(), temp_zone, compilation_info->toplevel_compilation_unit());
