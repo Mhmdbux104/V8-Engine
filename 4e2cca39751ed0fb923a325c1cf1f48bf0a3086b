@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "208e9836_65918b2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-06T15:16:27Z",
+      "side": 1,
+      "message": "PTAL at PS 2. Because of the JSPI branch, the source position was actually set on the Phi node and not on the Call node, so it was dropped during compilation.\nThe problem also exists in the Turbofan version: we only emit source position 1 for the return value conversion, and not position 0 for the import call. But by chance we assume that the error happened in the import call by default if the source location is !\u003d 1, so we get the correct behavior.",
+      "revId": "4e2cca39751ed0fb923a325c1cf1f48bf0a3086b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
