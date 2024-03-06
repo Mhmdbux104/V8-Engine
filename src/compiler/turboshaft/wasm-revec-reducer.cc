@@ -246,6 +246,7 @@ bool IsSameOpAndKind(const Operation& op0, const Operation& op1) {
   switch (op0.opcode) {
     CASE(Simd128Unary)
     CASE(Simd128Binop)
+    CASE(Simd128Ternary)
     default:
       return true;
   }
@@ -387,6 +388,21 @@ PackNode* SLPTree::BuildTreeRec(const NodeGroup& node_group,
         }
       }
 #undef BINOP_CASE
+    }
+    case Opcode::kSimd128Ternary: {
+      switch (op0.Cast<Simd128TernaryOp>().kind) {
+        case Simd128TernaryOp::Kind::kS128Select: {
+          TRACE("Added a vector of Ternary\n");
+          PackNode* pnode = NewPackNodeAndRecurs(node_group, 0, value_in_count,
+                                                 recursion_depth);
+          return pnode;
+        }
+        default: {
+          TRACE("Unsupported Simd128Ternary: %s\n",
+                GetSimdOpcodeName(op0).c_str());
+          return nullptr;
+        }
+      }
     }
 
     default:
