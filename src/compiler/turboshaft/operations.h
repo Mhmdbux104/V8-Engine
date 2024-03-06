@@ -3615,6 +3615,7 @@ struct TSCallDescriptor : public NON_EXPORTED_BASE(ZoneObject) {
 
   static const TSCallDescriptor* Create(const CallDescriptor* descriptor,
                                         CanThrow can_throw, Zone* graph_zone) {
+    // printf("TSCallDescriptor::Create tag: %lx\n", descriptor->tag());
     base::Vector<RegisterRepresentation> in_reps =
         graph_zone->AllocateVector<RegisterRepresentation>(
             descriptor->ParameterCount());
