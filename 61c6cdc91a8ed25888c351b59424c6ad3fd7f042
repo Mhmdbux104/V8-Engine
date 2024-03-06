@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd36d802_49c1647a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7896,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Ok. I\u0027d like to leave the binop and unary op changes as a follow up, since we need double check all the supported kinds to confirm the representation.",
+      "parentUuid": "47c2b2d8_0e6ff05c",
+      "range": {
+        "startLine": 7891,
+        "startChar": 2,
+        "endLine": 7896,
+        "endChar": 0
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03ba5df2_f842e410",
@@ -104,6 +128,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16cce46e_d787ffdd",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7935,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcafce96_dce6a27e",
+      "range": {
+        "startLine": 7935,
+        "startChar": 32,
+        "endLine": 7935,
+        "endChar": 39
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d313d5f_37fe0a14",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7935,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ba5df2_f842e410",
+      "range": {
+        "startLine": 7935,
+        "startChar": 17,
+        "endLine": 7935,
+        "endChar": 24
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e62561e7_fbdbf489",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-03-06T07:05:33Z",
       "side": 1,
       "message": "nit: `V\u003cSimd256\u003e`",
+      "range": {
+        "startLine": 7938,
+        "startChar": 2,
+        "endLine": 7938,
+        "endChar": 9
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859cc8c3_386a05b5",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7938,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62561e7_fbdbf489",
       "range": {
         "startLine": 7938,
         "startChar": 2,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dd4c36_f7e42eb4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7939,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad71a97d_7da3c448",
+      "range": {
+        "startLine": 7939,
+        "startChar": 2,
+        "endLine": 7939,
+        "endChar": 9
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b0ca91_fd594a5b",
@@ -163,6 +283,30 @@
       "writtenOn": "2024-03-06T07:05:33Z",
       "side": 1,
       "message": "I\u0027m not a fan of raw constants, so maybe write something like:\n\n```\n// We\u0027ve already checked that the \"shift by\" input of both shifts is the\n// same, and we\u0027ll only pack the 1st input of the shifts together anyways (since\n// on both Simd128 and Simd256, the \"shift by\" input of shifts is a Word32). \n// Thus we only need to check the 1st input of the shift when recursing. \nconstexpr int kShiftValueInCount \u003d 1;\nPackNode* pnode \u003d\n   NewPackNodeAndRecurs(node_group, 0, kShiftValueInCount, recursion_depth);\n```",
+      "range": {
+        "startLine": 411,
+        "startChar": 51,
+        "endLine": 411,
+        "endChar": 53
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "516b0d92_a20ed646",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Sure. Thanks for the suggestion :)",
+      "parentUuid": "57b0ca91_fd594a5b",
       "range": {
         "startLine": 411,
         "startChar": 51,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "104ed1a9_8ee6e976",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Currently we still don\u0027t support revectorize some shift kinds, e.g. the narrow shifts I8x16Shl/ShrU/ShrS. These kinds are rarely used and the assembly requires multiple instructions and we haven\u0027t implemented the 256-bit codegen for them yet. If all kinds are supported, we can omit the default case. For the Binop and Unary op, some signed kinds are missing as well and we will submit a seperate patch for them.",
+      "parentUuid": "53774734_8fbab8d7",
+      "range": {
+        "startLine": 414,
+        "startChar": 10,
+        "endLine": 418,
+        "endChar": 11
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29cf22ff_004f5608",
@@ -209,6 +377,30 @@
       "writtenOn": "2024-03-06T07:05:33Z",
       "side": 1,
       "message": "Maybe name this `IsSameOpIndexOrSameConstant`?\n(feel free to use any other name that you like more, it\u0027s just that \"IsIdentical\" sounds like it will just do a `\u003d\u003d` on the OpIndex or the Operation, but it\u0027s not what it does)",
+      "range": {
+        "startLine": 228,
+        "startChar": 7,
+        "endLine": 228,
+        "endChar": 18
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf63a2b4_bf32d1fc",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Ok, I changed to IsEqual which I think can be either same OpIndex or same Constant. As long as we can identify the shift values are equal, we can safely pack them here.",
+      "parentUuid": "29cf22ff_004f5608",
       "range": {
         "startLine": 228,
         "startChar": 7,
@@ -242,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9297e67_6124f7a9",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Thie will be done in a follow-up according to the unary op kind.",
+      "parentUuid": "081a5ee2_362fb0c8",
+      "range": {
+        "startLine": 387,
+        "startChar": 8,
+        "endLine": 387,
+        "endChar": 12
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da2dd2f6_9a7a6d9b",
@@ -255,6 +471,30 @@
       "writtenOn": "2024-03-06T07:05:33Z",
       "side": 1,
       "message": "nit: `V\u003cSimd256\u003e`",
+      "range": {
+        "startLine": 403,
+        "startChar": 8,
+        "endLine": 403,
+        "endChar": 12
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8509d29_3e5dd4fd",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "This will be done in a follow-up according to the binop kind.",
+      "parentUuid": "da2dd2f6_9a7a6d9b",
       "range": {
         "startLine": 403,
         "startChar": 8,
@@ -288,6 +528,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba7985a_a24247e8",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Thie will be done in a follow-up according to the binop kind.",
+      "parentUuid": "4864a2e1_ed4e11c3",
+      "range": {
+        "startLine": 404,
+        "startChar": 8,
+        "endLine": 404,
+        "endChar": 12
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98b4cd08_109b2c95",
@@ -311,6 +575,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "521164a7_126b0f2d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b4cd08_109b2c95",
+      "range": {
+        "startLine": 421,
+        "startChar": 8,
+        "endLine": 421,
+        "endChar": 12
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38d5772f_43ca1d27",
@@ -324,6 +612,30 @@
       "writtenOn": "2024-03-06T07:05:33Z",
       "side": 1,
       "message": "nit: `V\u003cWord32\u003e`",
+      "range": {
+        "startLine": 423,
+        "startChar": 8,
+        "endLine": 423,
+        "endChar": 12
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a82f8e7_b1c76de6",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38d5772f_43ca1d27",
       "range": {
         "startLine": 423,
         "startChar": 8,

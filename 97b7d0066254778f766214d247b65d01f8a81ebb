@@ -22,6 +22,30 @@
       },
       "revId": "97b7d0066254778f766214d247b65d01f8a81ebb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d5424f_45ab72b3",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-03-06T10:24:56Z",
+      "side": 0,
+      "message": "Yes, the newly enabled test: RunWasmTurbofan_ExtractF128 in \"cctest.status\" should detect this issue. It was skipped last time. I also missed this when I reviewed the binop patch internally, sorry.",
+      "parentUuid": "e0145974_476550ed",
+      "range": {
+        "startLine": 396,
+        "startChar": 13,
+        "endLine": 396,
+        "endChar": 32
+      },
+      "revId": "97b7d0066254778f766214d247b65d01f8a81ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
