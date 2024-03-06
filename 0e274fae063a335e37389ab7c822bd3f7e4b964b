@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160892df_2ed4dbb5",
+        "filename": "src/heap/memory-chunk-metadata.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-06T14:34:09Z",
+      "side": 0,
+      "message": "This hash method was rather important in the past for performance. I don\u0027t think we should remove.\nInstead we should probably fix it to `chunk-\u003echunk()` instead of `chunk` here so that the current behavior is preserved.",
+      "range": {
+        "startLine": 198,
+        "startChar": 43,
+        "endLine": 198,
+        "endChar": 48
+      },
+      "revId": "0e274fae063a335e37389ab7c822bd3f7e4b964b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
