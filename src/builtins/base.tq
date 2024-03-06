@@ -556,9 +556,9 @@ extern macro ConstructorStringConstant(): String;
 extern macro DefaultStringConstant(): String;
 extern macro EmptyStringConstant(): EmptyString;
 extern macro ErrorStringConstant(): String;
+extern macro ObjectToStringConstant(): String;
 extern macro ErrorsStringConstant(): String;
 extern macro FalseConstant(): False;
-extern macro GetStringConstant(): String;
 extern macro HasStringConstant(): String;
 extern macro Int32FalseConstant(): bool;
 extern macro Int32TrueConstant(): bool;
@@ -604,6 +604,7 @@ const kReturnString: String = ReturnStringConstant();
 const kSizeString: String = SizeStringConstant();
 const kHasString: String = HasStringConstant();
 const kKeysString: String = KeysStringConstant();
+const kObjectToString: String = ObjectToStringConstant();
 
 const kNaN: NaN = NanConstant();
 const kZero: Zero = %RawDownCast<Zero>(SmiConstant(0));
@@ -733,9 +734,9 @@ extern transitioning macro ToThisValue(
     constexpr string): JSAny;
 extern transitioning macro GetProperty(
     implicit context: Context)(JSAny, JSAny): JSAny;
-extern macro IsInterestingProperty(Name): bool;
 extern macro GetInterestingProperty(Context, JSReceiver, Name): JSAny
     labels NotFound;
+extern macro CanUseFastObjectToString(Context, JSReceiver): bool;
 extern transitioning builtin SetProperty(
     implicit context: Context)(JSAny, JSAny, JSAny): JSAny;
 extern transitioning builtin SetPropertyIgnoreAttributes(
@@ -1746,9 +1747,6 @@ transitioning macro GetMethod(
     implicit context: Context)(o: JSAny, name: AnyName):
     Callable labels IfNullOrUndefined,
     IfMethodNotCallable(JSAny) {
-  // Use GetInterestingMethod - a version of GetMethod optimized for interesting
-  // properties.
-  dcheck(!IsInterestingProperty(name));
   const value = GetProperty(o, name);
   // TODO(v8:9933): Consider checking for null/undefined after checking for
   // callable because the latter seems to be more common.
@@ -1760,9 +1758,6 @@ transitioning macro GetMethod(
 transitioning macro GetMethod(
     implicit context: Context)(o: JSAny,
     name: String): Callable labels IfNullOrUndefined {
-  // Use GetInterestingMethod - a version of GetMethod optimized for interesting
-  // properties.
-  dcheck(!IsInterestingProperty(name));
   try {
     return GetMethod(o, name) otherwise IfNullOrUndefined, IfMethodNotCallable;
   } label IfMethodNotCallable(value: JSAny) deferred {
@@ -1779,29 +1774,11 @@ transitioning macro GetMethod(
 transitioning macro GetMethod(
     implicit context: Context)(o: JSAny,
     symbol: Symbol): Callable labels IfNullOrUndefined {
-  // Use GetInterestingMethod - a version of GetMethod optimized for interesting
-  // properties.
-  dcheck(!IsInterestingProperty(symbol));
   const value = GetProperty(o, symbol);
   if (value == Undefined || value == Null) goto IfNullOrUndefined;
   return Cast<Callable>(value)
       otherwise ThrowTypeError(
       MessageTemplate::kPropertyNotFunction, value, symbol, o);
-}
-
-transitioning macro GetInterestingMethod(
-    implicit context: Context)(o: JSReceiver,
-    name: String): Callable labels IfNullOrUndefined {
-  dcheck(IsInterestingProperty(name));
-  try {
-    const value = GetInterestingProperty(context, o, name)
-        otherwise goto IfNullOrUndefined;
-    if (value == Undefined || value == Null) goto IfNullOrUndefined;
-    return Cast<Callable>(value)
-        otherwise goto IfMethodNotCallable(value);
-  } label IfMethodNotCallable(value: JSAny) deferred {
-    ThrowTypeError(MessageTemplate::kPropertyNotFunction, value, name, o);
-  }
 }
 
 extern macro IsOneByteStringInstanceType(InstanceType): bool;

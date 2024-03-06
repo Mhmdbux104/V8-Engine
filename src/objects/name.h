@@ -81,6 +81,10 @@ V8_OBJECT class Name : public PrimitiveHeapObject {
   // that don't have the flag.
   inline bool IsInteresting(Isolate* isolate);
 
+  inline bool IsInterestingType1(Isolate* isolate);
+
+  inline bool IsInterestingType2(Isolate* isolate);
+
   // If the name is private, it can only name own properties.
   inline bool IsPrivate();
 

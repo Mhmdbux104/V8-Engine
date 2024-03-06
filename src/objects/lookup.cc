@@ -338,6 +338,18 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
         (IsJSPrimitiveWrapper(*receiver) || IsJSObjectPrototype(*receiver))) {
       Protectors::InvalidateNumberStringNotRegexpLike(isolate);
     }
+  } else if (*name == roots.toString_string()) {
+    // CreatePrivateSymbol will create a symbol object, it will fail when set
+    // interesting bit. Is a non JS receiver here meet expection?
+    // out/opt.release/d8 --test test/mjsunit/mjsunit.js
+    // test/mjsunit/harmony/private.js --random-seed=-1813633241 --nohard-abort
+    // --testing-d8-test-runner --expose-gc --allow-natives-syntax
+    if (IsJSReceiver(*receiver, isolate)) {
+      receiver->map()->set_may_have_interesting_properties(true);
+      if (receiver->map()->is_prototype_map()) {
+        JSObject::InvalidateToStringChains(receiver->map(), isolate);
+      }
+    }
   }
 }
 
@@ -669,6 +681,23 @@ void LookupIterator::ApplyTransitionToDataProperty(
     Handle<Object> validity_cell =
         Map::GetOrCreatePrototypeChainValidityCell(transition, isolate());
     transition->set_prototype_validity_cell(*validity_cell, kRelaxedStore);
+    // PrintF("inherit cell!\n");
+    // Tagged<Cell> cell_1 = Cell::cast(*validity_cell);
+    // cell_1->HeapObjectPrint(std::cout);
+    if (transition->may_have_interesting_properties() &&
+        (transition->IsInterestingBitValidityCellValid() ||
+         transition->IsToStringValidityCellValid())) {
+      // In that case the proto chain like: A -> B.
+      // A has an interesting property, but B not, and we will share a same cell
+      // for A and B. We have to set a new cell for A.
+      Handle<Cell> new_cell = isolate()->factory()->NewCell(
+          Smi::FromInt(Map::PrototypeChainInvalidBit::encode(false) |
+                       Map::InterestingPropertyMayInvalidBit::encode(true) |
+                       Map::ToStringMayInvalidBit::encode(true)));
+      transition->set_prototype_validity_cell(*new_cell, kRelaxedStore);
+      // PrintF("not inherit shared cell!\n");
+      // new_cell->HeapObjectPrint(std::cout);
+    }
   }
 
   if (!IsJSProxy(*receiver, isolate_)) {

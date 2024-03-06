@@ -185,7 +185,6 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(FixedCOWArrayMap, fixed_cow_array_map, FixedCOWArrayMap)                 \
   V(Function_string, function_string, FunctionString)                        \
   V(function_to_string, function_to_string, FunctionToString)                \
-  V(get_string, get_string, GetString)                                       \
   V(has_instance_symbol, has_instance_symbol, HasInstanceSymbol)             \
   V(has_string, has_string, HasString)                                       \
   V(Infinity_string, Infinity_string, InfinityString)                        \
@@ -3669,6 +3668,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                        TVariable<HeapObject>* var_holder,
                                        TVariable<Map>* var_holder_map,
                                        TNode<Name> name, Label* if_not_found);
+  void CheckInterestingPropertyValidityCell(TNode<HeapObject> object,
+                                            Label* if_invalid);
+  void CheckToStringValidityCell(TNode<HeapObject> object, Label* if_invalid);
+  void HasAnyInterestingProperty(TNode<Context> context,
+                                 TNode<JSReceiver> receiver, Label* lookup,
+                                 Label* not_have);
+  TNode<BoolT> CanUseFastObjectToString(TNode<Context> context,
+                                        TNode<JSReceiver> receiver);
 
   TNode<Object> SetPropertyStrict(TNode<Context> context,
                                   TNode<Object> receiver, TNode<Object> key,
