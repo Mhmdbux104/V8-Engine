@@ -16,6 +16,322 @@
       "message": "Hi Darius, PTAL, Thanks!",
       "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b6bbdb_22bdf0e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "A few comments, but overall looks good ;)",
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c2b2d8_0e6ff05c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7896,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "It can be done as a follow up but you could also replace the `OpIndex` here by `V\u003cSimd256\u003e`",
+      "range": {
+        "startLine": 7891,
+        "startChar": 2,
+        "endLine": 7896,
+        "endChar": 0
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ba5df2_f842e410",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7935,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "nit: `V\u003cSimd256\u003e`",
+      "range": {
+        "startLine": 7935,
+        "startChar": 17,
+        "endLine": 7935,
+        "endChar": 24
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcafce96_dce6a27e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7935,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "nit: `V\u003cWord32\u003e`",
+      "range": {
+        "startLine": 7935,
+        "startChar": 32,
+        "endLine": 7935,
+        "endChar": 39
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62561e7_fbdbf489",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7938,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "nit: `V\u003cSimd256\u003e`",
+      "range": {
+        "startLine": 7938,
+        "startChar": 2,
+        "endLine": 7938,
+        "endChar": 9
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad71a97d_7da3c448",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7939,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "nit: `V\u003cWord32\u003e`",
+      "range": {
+        "startLine": 7939,
+        "startChar": 2,
+        "endLine": 7939,
+        "endChar": 9
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b0ca91_fd594a5b",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of raw constants, so maybe write something like:\n\n```\n// We\u0027ve already checked that the \"shift by\" input of both shifts is the\n// same, and we\u0027ll only pack the 1st input of the shifts together anyways (since\n// on both Simd128 and Simd256, the \"shift by\" input of shifts is a Word32). \n// Thus we only need to check the 1st input of the shift when recursing. \nconstexpr int kShiftValueInCount \u003d 1;\nPackNode* pnode \u003d\n   NewPackNodeAndRecurs(node_group, 0, kShiftValueInCount, recursion_depth);\n```",
+      "range": {
+        "startLine": 411,
+        "startChar": 51,
+        "endLine": 411,
+        "endChar": 53
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53774734_8fbab8d7",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "This is unreachable, no? If so, I think that it would be better to omit the default case (same thing for Binop and Unary actually).",
+      "range": {
+        "startLine": 414,
+        "startChar": 10,
+        "endLine": 418,
+        "endChar": 11
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29cf22ff_004f5608",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "Maybe name this `IsSameOpIndexOrSameConstant`?\n(feel free to use any other name that you like more, it\u0027s just that \"IsIdentical\" sounds like it will just do a `\u003d\u003d` on the OpIndex or the Operation, but it\u0027s not what it does)",
+      "range": {
+        "startLine": 228,
+        "startChar": 7,
+        "endLine": 228,
+        "endChar": 18
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081a5ee2_362fb0c8",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "nit: `V\u003cSimd256\u003e`",
+      "range": {
+        "startLine": 387,
+        "startChar": 8,
+        "endLine": 387,
+        "endChar": 12
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2dd2f6_9a7a6d9b",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "nit: `V\u003cSimd256\u003e`",
+      "range": {
+        "startLine": 403,
+        "startChar": 8,
+        "endLine": 403,
+        "endChar": 12
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4864a2e1_ed4e11c3",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "nit: `V\u003cSimd256\u003e`",
+      "range": {
+        "startLine": 404,
+        "startChar": 8,
+        "endLine": 404,
+        "endChar": 12
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b4cd08_109b2c95",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "nit: `V\u003cSimd256\u003e`",
+      "range": {
+        "startLine": 421,
+        "startChar": 8,
+        "endLine": 421,
+        "endChar": 12
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d5772f_43ca1d27",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 1,
+      "message": "nit: `V\u003cWord32\u003e`",
+      "range": {
+        "startLine": 423,
+        "startChar": 8,
+        "endLine": 423,
+        "endChar": 12
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

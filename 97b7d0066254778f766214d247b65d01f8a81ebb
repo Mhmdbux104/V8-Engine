@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0145974_476550ed",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T07:05:33Z",
+      "side": 0,
+      "message": "Sorry for missing this in my previous review. Still, I\u0027m a bit surprised that this didn\u0027t cause any issues. Any chance you could add a test for this (ie, a test that was broken until you replaced this OpIndex::Invalid by a GetExtractOpIfNeeded)?",
+      "range": {
+        "startLine": 396,
+        "startChar": 13,
+        "endLine": 396,
+        "endChar": 32
+      },
+      "revId": "97b7d0066254778f766214d247b65d01f8a81ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
