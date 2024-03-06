@@ -237,6 +237,30 @@
       },
       "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf95596_272ed42a",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-03-06T08:32:54Z",
+      "side": 1,
+      "message": "Ups you\u0027re right... the spec is a bit unreasonable here IMO... and we should not break it :P",
+      "parentUuid": "df8e0a8c_34c6f838",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 5
+      },
+      "revId": "a26db095b73b29a1afde10723403d6704fb8ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
