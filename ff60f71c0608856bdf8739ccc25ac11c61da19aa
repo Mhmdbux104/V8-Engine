@@ -16,6 +16,69 @@
       "message": "PTAL again! linux-rel is passing now.",
       "revId": "ff60f71c0608856bdf8739ccc25ac11c61da19aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b33d045_7ba07b34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-06T15:22:50Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "ff60f71c0608856bdf8739ccc25ac11c61da19aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe13e2e9_bff4594d",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-06T15:22:50Z",
+      "side": 1,
+      "message": "nit: BuildMutableHeapNumber",
+      "range": {
+        "startLine": 1332,
+        "startChar": 7,
+        "endLine": 1332,
+        "endChar": 22
+      },
+      "revId": "ff60f71c0608856bdf8739ccc25ac11c61da19aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c502bb5f_08cfbe97",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-06T15:22:50Z",
+      "side": 1,
+      "message": "this might lose hole-ness, use NewHeapNumberFromBits (also to make sure you get a HeapNumber and not a Smi)",
+      "range": {
+        "startLine": 1335,
+        "startChar": 19,
+        "endLine": 1335,
+        "endChar": 29
+      },
+      "revId": "ff60f71c0608856bdf8739ccc25ac11c61da19aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
