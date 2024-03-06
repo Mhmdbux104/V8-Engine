@@ -554,10 +554,14 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         ref, LoadOp::Kind::TaggedBase(), MemoryRepresentation::TaggedPointer(),
         WasmApiFunctionRef::kNativeContextOffset);
 
-    // For runtime type errors, the import uses the {WasmToJsWrapperInvalidSig}
-    // builtin instead of the generic wrapper, so it does not tier up and we
-    // don't need to handle this case here.
-    DCHECK_NE(kind, wasm::ImportCallKind::kRuntimeTypeError);
+    if (kind == wasm::ImportCallKind::kRuntimeTypeError) {
+      // =======================================================================
+      // === Runtime TypeError =================================================
+      // =======================================================================
+      CallRuntime(zone_, Runtime::kWasmThrowJSTypeError, {}, native_context);
+      __ Unreachable();
+      return;
+    }
 
     V<Undefined> undefined_node = LOAD_ROOT(UndefinedValue);
     V<HeapObject> suspender =
@@ -638,15 +642,6 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         UNIMPLEMENTED();
     }
     DCHECK(call.valid());
-
-    // For asm.js the error location can differ depending on whether an
-    // exception was thrown in imported JS code or an exception was thrown in
-    // the ToNumber builtin that converts the result of the JS code a
-    // WebAssembly value. The source position allows asm.js to determine the
-    // correct error location. Source position 1 encodes the call to ToNumber,
-    // source position 0 encodes the call to the imported JS code.
-    __ output_graph().source_positions()[call] = SourcePosition(0);
-
     if (suspend) {
       call = BuildSuspend(call, suspender, ref);
     }
@@ -1111,17 +1106,25 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         IsolateData::is_on_central_stack_flag_offset());
     Variable result_var = __ NewVariable(RegisterRepresentation::Tagged());
     IF (is_on_central_stack_flag) {
-      __ SetVariable(result_var,
-                     __ Call(target, OpIndex::Invalid(), base::VectorOf(args),
-                             call_descriptor));
+      OpIndex call = __ Call(target, OpIndex::Invalid(), base::VectorOf(args),
+                             call_descriptor);
+      // For asm.js the error location can differ depending on whether an
+      // exception was thrown in imported JS code or an exception was thrown in
+      // the ToNumber builtin that converts the result of the JS code a
+      // WebAssembly value. The source position allows asm.js to determine the
+      // correct error location. Source position 1 encodes the call to ToNumber,
+      // source position 0 encodes the call to the imported JS code.
+      __ output_graph().source_positions()[call] = SourcePosition(0);
+      __ SetVariable(result_var, call);
     } ELSE {
       OpIndex old_sp = BuildSwitchToTheCentralStack(receiver);
-      __ SetVariable(result_var,
-                     __ Call(target, OpIndex::Invalid(), base::VectorOf(args),
-                             call_descriptor));
+      // See comment above.
+      OpIndex call = __ Call(target, OpIndex::Invalid(), base::VectorOf(args),
+                             call_descriptor);
+      __ output_graph().source_positions()[call] = SourcePosition(0);
+      __ SetVariable(result_var, call);
       BuildSwitchBackFromCentralStack(old_sp, receiver);
     }
-
     OpIndex result = __ GetVariable(result_var);
     __ SetVariable(result_var, OpIndex::Invalid());
     return result;
