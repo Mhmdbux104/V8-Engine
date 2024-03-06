@@ -9,6 +9,7 @@
 #include <limits>
 #include <string_view>
 #include <tuple>
+#include <type_traits>
 
 #include "src/base/logging.h"
 #include "src/base/platform/platform.h"
@@ -175,6 +176,141 @@ class FormattedString {
 // clang's -Wctad-maybe-unsupported warning). Non-empty formatted strings
 // explicitly declare template parameters anyway.
 FormattedString()->FormattedString<>;
+
+namespace impl {
+
+template <typename It, typename F>
+class JoinedStringTransformer {
+ protected:
+  explicit JoinedStringTransformer(const F& transform)
+      : transform_(transform) {}
+
+  std::string transformed(It i) const { return transform_(*i); }
+  void transformed(std::ostream& stream, It i) const {
+    stream << transform_(*i);
+  }
+
+ private:
+  const F& transform_;
+};
+
+template <typename, typename = void>
+struct is_streamable : std::false_type {};
+template <typename T>
+struct is_streamable<
+    T, decltype(std::declval<std::ostream>() << std::declval<T>(), void())>
+    : std::true_type {};
+
+template <typename, typename = void>
+struct is_stringable : std::false_type {};
+template <typename T>
+struct is_stringable<T, decltype(std::string{std::declval<T>()}, void())>
+    : std::true_type {};
+
+template <typename It>
+class JoinedStringTransformer<It, void> {
+ protected:
+  using value_type = decltype(*std::declval<It>());
+  static constexpr bool is_stringable = impl::is_stringable<value_type>::value;
+  static constexpr bool is_streamable = impl::is_streamable<value_type>::value;
+  static_assert(is_stringable || is_streamable,
+                "element type passed to join_string must provide a conversion");
+
+  std::string transformed(It i) const {
+    if constexpr (is_stringable) {
+      return std::string(*i);
+    } else {
+      std::stringstream stream;
+      stream << *i;
+      return stream.str();
+    }
+  }
+
+  void transformed(std::ostream& stream, It i) const {
+    if constexpr (is_streamable) {
+      stream << *i;
+    } else {
+      stream << std::string(*i);
+    }
+  }
+};
+
+template <typename It, typename F = void>
+class JoinedString : JoinedStringTransformer<It, F> {
+  using super = JoinedStringTransformer<It, F>;
+
+ public:
+  template <typename... TransformerArgs>
+  JoinedString(It begin, It end, std::string_view delim,
+               const TransformerArgs&... args)
+      : super(args...), begin_(begin), end_(end), delim_(delim) {}
+
+  operator std::string() const {  // NOLINT(google-explicit-constructor)
+    return to_string();
+  }
+
+  std::string to_string() const {
+    std::string result;
+    It i = begin_;
+    if (i != end_) {
+      result += super::transformed(i++);
+      while (i != end_) {
+        result += delim_;
+        result += super::transformed(i++);
+      }
+    }
+    return result;
+  }
+
+  void to_stream(std::ostream& stream) const {
+    It i = begin_;
+    if (i != end_) {
+      super::transformed(stream, i++);
+      while (i != end_) {
+        stream << delim_;
+        super::transformed(stream, i++);
+      }
+    }
+  }
+
+ private:
+  It begin_;
+  It end_;
+  std::string_view delim_;
+};
+
+template <typename It, typename F>
+inline std::ostream& operator<<(std::ostream& stream,
+                                const JoinedString<It, F>& js) {
+  js.to_stream(stream);
+  return stream;
+}
+
+}  // namespace impl
+
+template <typename It>
+impl::JoinedString<It, void> join_string(It begin, It end,
+                                   std::string_view delim = "") {
+  return {begin, end, delim};
+}
+
+template <typename Container>
+auto join_string(const Container& container, std::string_view delim = "") {
+  return join_string(std::begin(container), std::end(container), delim);
+}
+
+template <typename It, typename F>
+impl::JoinedString<It, F> join_string(It begin, It end, std::string_view delim,
+                                      const F& transform) {
+  return {begin, end, delim, transform};
+}
+
+template <typename Container, typename F>
+auto join_string(const Container& container, std::string_view delim,
+                 const F& transform) {
+  return join_string(std::begin(container), std::end(container), delim,
+                     transform);
+}
 
 }  // namespace v8::base
 

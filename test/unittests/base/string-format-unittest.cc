@@ -85,4 +85,144 @@ TEST(FormattedStringTest, Combination) {
               ::testing::StrEq("Expected 11 got 42!"));
 }
 
+TEST(JoinStringTest, IntsToString) {
+  auto ints = {4, 7};
+  std::string s = join_string(ints.begin(), ints.end(), ", ");
+  EXPECT_EQ(s, "4, 7");
+}
+
+TEST(JoinStringTest, IntsToStringWithTransformer) {
+  auto ints = {4, 7};
+  std::string s = join_string(ints.begin(), ints.end(), ", ",
+                              [](int i) { return std::format("(%d)", i); });
+  EXPECT_EQ(s, "(4), (7)");
+}
+
+TEST(JoinStringTest, IntsToStream) {
+  auto ints = {4, 7};
+  std::stringstream stream;
+  stream << join_string(ints.begin(), ints.end(), ", ");
+  EXPECT_EQ(stream.str(), "4, 7");
+}
+
+TEST(JoinStringTest, IntsToStreamWithTransformer) {
+  auto ints = {4, 7};
+  std::stringstream stream;
+  stream << join_string(ints.begin(), ints.end(), ", ",
+                        [](int i) { return std::format("(%d)", i); });
+  EXPECT_EQ(stream.str(), "(4), (7)");
+}
+
+struct OnlyConvertible {
+  int i;
+  explicit operator std::string() const { return std::to_string(i * 10); }
+};
+
+TEST(JoinStringTest, OnlyConvertibleToString) {
+  auto objs = {OnlyConvertible{4}, OnlyConvertible{7}};
+  std::string s = join_string(objs.begin(), objs.end(), ", ");
+  EXPECT_EQ(s, "40, 70");
+}
+
+TEST(JoinStringTest, OnlyConvertibleToStringWithTransformer) {
+  auto objs = {OnlyConvertible{4}, OnlyConvertible{7}};
+  std::string s =
+      join_string(objs.begin(), objs.end(), ", ",
+                  [](const auto& obj) { return std::format("(%d)", obj.i); });
+  EXPECT_EQ(s, "(4), (7)");
+}
+
+TEST(JoinStringTest, OnlyConvertibleToStream) {
+  auto objs = {OnlyConvertible{4}, OnlyConvertible{7}};
+  std::stringstream stream;
+  stream << join_string(objs.begin(), objs.end(), ", ");
+  EXPECT_EQ(stream.str(), "40, 70");
+}
+
+TEST(JoinStringTest, OnlyConvertibleToStreamWithTransformer) {
+  auto objs = {OnlyConvertible{4}, OnlyConvertible{7}};
+  std::stringstream stream;
+  stream << join_string(objs.begin(), objs.end(), ", ", [](const auto& obj) {
+    return std::format("(%d)", obj.i);
+  });
+  EXPECT_EQ(stream.str(), "(4), (7)");
+}
+
+struct OnlyStreamable {
+  int i;
+};
+std::ostream& operator<<(std::ostream& stream, const OnlyStreamable& obj) {
+  return stream << obj.i << obj.i;
+}
+
+TEST(JoinStringTest, OnlyStreamableToString) {
+  auto objs = {OnlyStreamable{4}, OnlyStreamable{7}};
+  std::string s = join_string(objs.begin(), objs.end(), ", ");
+  EXPECT_EQ(s, "44, 77");
+}
+
+TEST(JoinStringTest, OnlyStreamableToStringWithTransformer) {
+  auto objs = {OnlyStreamable{4}, OnlyStreamable{7}};
+  std::string s =
+      join_string(objs.begin(), objs.end(), ", ",
+                  [](const auto& obj) { return std::format("(%d)", obj.i); });
+  EXPECT_EQ(s, "(4), (7)");
+}
+
+TEST(JoinStringTest, OnlyStreamableToStream) {
+  auto objs = {OnlyStreamable{4}, OnlyStreamable{7}};
+  std::stringstream stream;
+  stream << join_string(objs.begin(), objs.end(), ", ");
+  EXPECT_EQ(stream.str(), "44, 77");
+}
+
+TEST(JoinStringTest, OnlyStreamableToStreamWithTransformer) {
+  auto objs = {OnlyStreamable{4}, OnlyStreamable{7}};
+  std::stringstream stream;
+  stream << join_string(objs.begin(), objs.end(), ", ", [](const auto& obj) {
+    return std::format("(%d)", obj.i);
+  });
+  EXPECT_EQ(stream.str(), "(4), (7)");
+}
+
+struct ConvertibleAndStreamable {
+  int i;
+  explicit operator std::string() const { return std::to_string(i * 10); }
+};
+std::ostream& operator<<(std::ostream& stream,
+                         const ConvertibleAndStreamable& obj) {
+  return stream << obj.i << obj.i;
+}
+
+TEST(JoinStringTest, ConvertibleAndStreamableToString) {
+  auto objs = {ConvertibleAndStreamable{4}, ConvertibleAndStreamable{7}};
+  // Prioritizes string conversion.
+  std::string s = join_string(objs.begin(), objs.end(), ", ");
+  EXPECT_EQ(s, "40, 70");
+}
+
+TEST(JoinStringTest, ConvertibleAndStreamableToStringWithTransformer) {
+  auto objs = {ConvertibleAndStreamable{4}, ConvertibleAndStreamable{7}};
+  std::string s =
+      join_string(objs.begin(), objs.end(), ", ",
+                  [](const auto& obj) { return std::format("(%d)", obj.i); });
+  EXPECT_EQ(s, "(4), (7)");
+}
+
+TEST(JoinStringTest, ConvertibleAndStreamableToStream) {
+  auto objs = {ConvertibleAndStreamable{4}, ConvertibleAndStreamable{7}};
+  std::stringstream stream;
+  // Prioritizes streaming.
+  stream << join_string(objs.begin(), objs.end(), ", ");
+  EXPECT_EQ(stream.str(), "44, 77");
+}
+TEST(JoinStringTest, ConvertibleAndStreamableToStreamWithTransformer) {
+  auto objs = {ConvertibleAndStreamable{4}, ConvertibleAndStreamable{7}};
+  std::stringstream stream;
+  stream << join_string(objs.begin(), objs.end(), ", ", [](const auto& obj) {
+    return std::format("(%d)", obj.i);
+  });
+  EXPECT_EQ(stream.str(), "(4), (7)");
+}
+
 }  // namespace v8::base

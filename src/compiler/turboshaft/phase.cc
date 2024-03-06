@@ -4,6 +4,7 @@
 
 #include "src/compiler/turboshaft/phase.h"
 
+#include "src/base/string-format.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/compiler/graph-visualizer.h"
 #include "src/compiler/js-heap-broker.h"
@@ -63,6 +64,15 @@ void PrintTurboshaftGraphForTurbolizer(std::ofstream& stream,
           return true;
         }
         return false;
+      });
+  PrintTurboshaftCustomDataPerOperation(
+      stream, "Representations", graph,
+      [](std::ostream& stream, const turboshaft::Graph& graph,
+         turboshaft::OpIndex index) -> bool {
+        const Operation& op = graph.Get(index);
+        auto reps = op.outputs_rep();
+        stream << base::join_string(reps.begin(), reps.end(), ", ");
+        return true;
       });
   PrintTurboshaftCustomDataPerOperation(
       stream, "Use Count (saturated)", graph,
