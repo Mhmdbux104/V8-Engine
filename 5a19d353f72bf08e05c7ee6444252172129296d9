@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c052cd0_56842697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-06T12:36:54Z",
+      "side": 1,
+      "message": "Thanks, ptal again. The relevant diff is https://chromium-review.googlesource.com/c/v8/v8/+/5245432/20..23 \n\n(I also noticed the formatting is wrong and I have to nudge git cl format a bit to force reformatting, so I did that. The diff in js-typed-lowering.cc is now larger because of that.)",
+      "revId": "5a19d353f72bf08e05c7ee6444252172129296d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

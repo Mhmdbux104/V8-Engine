@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32f5bd7_e77e063f",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-06T12:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a559844_cb60467b",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 25
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d90f103_71cc0cef",
@@ -115,6 +139,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a402b12_0061727e",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-06T12:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d90f103_71cc0cef",
+      "range": {
+        "startLine": 472,
+        "startChar": 8,
+        "endLine": 472,
+        "endChar": 12
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a36b475_5b552050",
@@ -128,6 +176,30 @@
       "writtenOn": "2024-03-05T15:30:57Z",
       "side": 1,
       "message": "hm, I know I said \"use separate protectors\" when you asked me, but now I\u0027m not sure whether I gave you the right advice -- it\u0027s looking like there\u0027s not much value in being able to check these separately, since either one being changed means the optimization is invalid. Perhaps a single one for `StringWrapperToPrimitiveReturnsString` is better after all?",
+      "range": {
+        "startLine": 210,
+        "startChar": 28,
+        "endLine": 210,
+        "endChar": 46
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd20b6d_7124b0d2",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-06T12:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a36b475_5b552050",
       "range": {
         "startLine": 210,
         "startChar": 28,
@@ -163,6 +235,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02083e70_66071d34",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-06T12:36:54Z",
+      "side": 1,
+      "message": "My reasoning why it doesn\u0027t need to be checked:\n\nhttps://tc39.es/ecma262/#sec-applystringornumericbinaryoperator \u003c\u003c this calls ToPrimitive without a type hint, so it defaults to \"NUMBER\". This means we prefer valueOf to toString. String.prototype has a valueOf, so, either there\u0027s a valueOf or valueOf has been mucked with or the prototype has been mucked with (the latter 2 mean the valueof protector is invalid anyway, so we won\u0027t optimize). So we don\u0027t end up calling toString in the case where the valueof protector is valid.\n\nI also added a test ( string-wrapper-to-string-0.js ) which asserts that the concatenation result doesn\u0027t change if only toString is changed but valueOf wasn\u0027t.\n\nDoes this sound correct to you?",
+      "parentUuid": "9f1abf19_38f832f8",
+      "range": {
+        "startLine": 217,
+        "startChar": 28,
+        "endLine": 217,
+        "endChar": 50
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76178f96_721d08cf",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 19
@@ -174,6 +270,30 @@
       "writtenOn": "2024-03-05T15:30:57Z",
       "side": 1,
       "message": "did you check whether mutating `Object.prototype` has an effect here? String.prototype doesn\u0027t seem to have a @@toPrimitive",
+      "range": {
+        "startLine": 345,
+        "startChar": 8,
+        "endLine": 345,
+        "endChar": 23
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e895c809_c1952eef",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-06T12:36:54Z",
+      "side": 1,
+      "message": "Oops yes, you\u0027re right, thanks for pointing that out. Fixed that + added more tests.",
+      "parentUuid": "76178f96_721d08cf",
       "range": {
         "startLine": 345,
         "startChar": 8,
@@ -197,6 +317,24 @@
       "writtenOn": "2024-02-29T13:25:25Z",
       "side": 1,
       "message": "nit: remove empty line",
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9650588_47de885c",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-06T12:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a009491f_0fd69fad",
       "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
