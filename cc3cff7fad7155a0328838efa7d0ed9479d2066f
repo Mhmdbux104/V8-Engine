@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acbe226_98ebc39e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T16:13:34Z",
+      "side": 1,
+      "message": "Is it me, or it\u0027s shorter now? 😄",
+      "revId": "cc3cff7fad7155a0328838efa7d0ed9479d2066f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
