@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "077edbe4_afe1f978",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-06T13:55:00Z",
+      "side": 1,
+      "message": "Yes, I had the need for those things a few dozen times in the past but never had the motivation to build something proper, so this was crafted with all those past use cases in mind. Will incrementally add the things to the existing stuff when I need them.",
+      "parentUuid": "e7af465f_1c0c8ee6",
+      "revId": "7f17bc43b6f36b0d50b1c80b3c3459029917a4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f57fc06_49de4b65",
         "filename": "src/base/string-format.h",
         "patchSetId": 2
