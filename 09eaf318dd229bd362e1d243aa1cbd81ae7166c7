@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d41bc0_41ff046f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-06T13:42:41Z",
+      "side": 1,
+      "message": "Nice, LGTM. I guess this will become mostly (or completely) redundant after moving all objects for indirect calls to the trusted space, but it\u0027s a nice step in the right direction.\nTwo nits.",
+      "revId": "09eaf318dd229bd362e1d243aa1cbd81ae7166c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0357e62f_dc2b69d4",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-06T13:42:41Z",
+      "side": 1,
+      "message": "nit: combining those three cases would increase readability.",
+      "range": {
+        "startLine": 692,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 32
+      },
+      "revId": "09eaf318dd229bd362e1d243aa1cbd81ae7166c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb220c8_09fe7b9b",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-06T13:42:41Z",
+      "side": 1,
+      "message": "Same for these two.",
+      "range": {
+        "startLine": 698,
+        "startChar": 0,
+        "endLine": 701,
+        "endChar": 30
+      },
+      "revId": "09eaf318dd229bd362e1d243aa1cbd81ae7166c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
