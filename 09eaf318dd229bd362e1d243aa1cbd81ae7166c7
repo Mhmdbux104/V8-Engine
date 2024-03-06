@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "575b76c6_27b9ad81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-03-06T14:24:21Z",
+      "side": 1,
+      "message": "Thanks! Well I\u0027m not sure. Currently every `Code` object has an entry in the CPT regardless of where it lives or who references it. This is because the entrypoint pointer is (only) stored in the CPT, so without an entry in it, we couldn\u0027t get the `Code`\u0027s entrypoint. That, however, means that an attacker can always reference any Code object from inside the sandbox by modifying a Code Pointer, and so the `CodeEntrypointTag` is what protects us from such \"code pointer swap attacks\" by enforcing that caller and callee are \"compatible\", basically (e.g. a Wasm callsite will only be able to invoke a Wasm function, not a JS one, etc.).\nWe also have a `kInvalidEntrypointTag` that basically says \"this Code will never be invoked via the CPT\". Using that is roughly equivalent to not having an entry at all and storing the entrypoint pointer somewhere else.",
+      "parentUuid": "d9d41bc0_41ff046f",
+      "revId": "09eaf318dd229bd362e1d243aa1cbd81ae7166c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0357e62f_dc2b69d4",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa0d8fd_476f3785",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-03-06T14:24:21Z",
+      "side": 1,
+      "message": "Ah yes, definitely, thanks!",
+      "parentUuid": "0357e62f_dc2b69d4",
+      "range": {
+        "startLine": 692,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 32
+      },
+      "revId": "09eaf318dd229bd362e1d243aa1cbd81ae7166c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eb220c8_09fe7b9b",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-03-06T13:42:41Z",
       "side": 1,
       "message": "Same for these two.",
+      "range": {
+        "startLine": 698,
+        "startChar": 0,
+        "endLine": 701,
+        "endChar": 30
+      },
+      "revId": "09eaf318dd229bd362e1d243aa1cbd81ae7166c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bee934_bb469b52",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-03-06T14:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb220c8_09fe7b9b",
       "range": {
         "startLine": 698,
         "startChar": 0,
