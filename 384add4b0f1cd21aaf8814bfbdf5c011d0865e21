@@ -257,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d586f5_47b2c148",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-06T12:43:53Z",
+      "side": 1,
+      "message": "I\u0027m convinced, thanks for explaining.",
+      "parentUuid": "02083e70_66071d34",
+      "range": {
+        "startLine": 217,
+        "startChar": 28,
+        "endLine": 217,
+        "endChar": 50
+      },
+      "revId": "384add4b0f1cd21aaf8814bfbdf5c011d0865e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76178f96_721d08cf",
