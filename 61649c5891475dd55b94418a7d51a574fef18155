@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc9f4003_399d3751",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-03-06T06:32:17Z",
+      "side": 1,
+      "message": "Yes, it should work for everything. While there are some platform-dependent files need to be checked.",
+      "parentUuid": "8a76f0b0_29b37479",
+      "range": {
+        "startLine": 431,
+        "startChar": 6,
+        "endLine": 431,
+        "endChar": 58
+      },
+      "revId": "61649c5891475dd55b94418a7d51a574fef18155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "971ada20_1c1de046",
         "filename": "BUILD.gn",
         "patchSetId": 3
