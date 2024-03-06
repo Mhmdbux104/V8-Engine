@@ -1453,6 +1453,7 @@ static constexpr std::array<Tagged_t, 759> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kmatch_symbol,
     StaticReadOnlyRoot::ksearch_symbol,
     StaticReadOnlyRoot::kunscopables_symbol,
+    StaticReadOnlyRoot::kdispose_symbol,
     StaticReadOnlyRoot::khas_instance_symbol,
     StaticReadOnlyRoot::kto_string_tag_symbol,
     StaticReadOnlyRoot::kPromiseFulfillReactionJobTaskMap,
