@@ -306,7 +306,7 @@ void MemoryAllocator::PartialFreeMemory(MemoryChunkMetadata* chunk,
     // Add guard page at the end.
     size_t page_size = GetCommitPageSize();
     DCHECK_EQ(0, chunk->area_end() % static_cast<Address>(page_size));
-    DCHECK_EQ(chunk->address() + chunk->size(),
+    DCHECK_EQ(chunk->ChunkAddress() + chunk->size(),
               chunk->area_end() + MemoryChunkLayout::CodePageGuardSize());
 
     if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !isolate_->jitless()) {
@@ -351,7 +351,7 @@ void MemoryAllocator::UnregisterBasicMemoryChunk(MemoryChunkMetadata* chunk,
 #endif  // DEBUG
 
     Address executable_page_start =
-        chunk->address() + MemoryChunkLayout::ObjectPageOffsetInCodePage();
+        chunk->ChunkAddress() + MemoryChunkLayout::ObjectPageOffsetInCodePage();
     size_t aligned_area_size =
         RoundUp(chunk->area_end() - executable_page_start, GetCommitPageSize());
     ThreadIsolation::UnregisterJitPage(executable_page_start,
@@ -383,7 +383,7 @@ void MemoryAllocator::FreeReadOnlyPage(ReadOnlyPageMetadata* chunk) {
     // Only read-only pages can have a non-initialized reservation object. This
     // happens when the pages are remapped to multiple locations and where the
     // reservation would therefore be invalid.
-    FreeMemoryRegion(allocator, chunk->address(),
+    FreeMemoryRegion(allocator, chunk->ChunkAddress(),
                      RoundUp(chunk->size(), allocator->AllocatePageSize()));
   }
 }
@@ -522,7 +522,7 @@ MemoryAllocator::AllocateUninitializedPageFromPool(Space* space) {
   MemoryChunkMetadata* chunk = pool()->TryGetPooled();
   if (chunk == nullptr) return {};
   const int size = MutablePageMetadata::kPageSize;
-  const Address start = chunk->address();
+  const Address start = chunk->ChunkAddress();
   const Address area_start =
       start +
       MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space->identity());
