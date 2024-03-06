@@ -28,7 +28,7 @@ intptr_t SamplingHeapProfiler::Observer::GetNextSampleInterval(uint64_t rate) {
   if (v8_flags.sampling_heap_profiler_suppress_randomness)
     return static_cast<intptr_t>(rate);
   double u = random_->NextDouble();
-  double next = (-base::ieee754::log(u)) * rate;
+  double next = (-LOG_IMPL(u)) * rate;
   return next < kTaggedSize
              ? kTaggedSize
              : (next > INT_MAX ? INT_MAX : static_cast<intptr_t>(next));
