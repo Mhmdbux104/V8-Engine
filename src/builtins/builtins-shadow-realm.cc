@@ -204,7 +204,8 @@ BUILTIN(ShadowRealmPrototypeEvaluate) {
     Handle<String> string = Object::NoSideEffectsToString(isolate, exception);
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate,
-        NewTypeError(MessageTemplate::kCallShadowRealmEvaluateThrew, string));
+        NewTypeErrorCopy(
+            exception, MessageTemplate::kCallShadowRealmEvaluateThrew, string));
   }
   // 22. Return ? GetWrappedValue(callerRealm, result.[[Value]]).
   Handle<Object> wrapped_result;

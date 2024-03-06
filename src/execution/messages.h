@@ -92,6 +92,10 @@ class ErrorUtils : public AllStatic {
       Isolate* isolate, Handle<JSFunction> constructor, MessageTemplate index,
       base::Vector<const Handle<Object>> args, FrameSkipMode mode);
 
+  static MaybeHandle<JSObject> ConstructTypeErrorCopy(
+      Isolate* isolate, Handle<Object> original, MessageTemplate index,
+      base::Vector<const Handle<Object>> args);
+
   // Formats a textual stack trace from the given structured stack trace.
   // Note that this can call arbitrary JS code through Error.prepareStackTrace.
   static MaybeHandle<Object> FormatStackTrace(Isolate* isolate,

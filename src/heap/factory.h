@@ -862,6 +862,20 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
                     base::VectorOf<Handle<Object>>({args...}));
   }
 
+  Handle<JSObject> NewTypeErrorCopy(Handle<Object> original,
+                                    MessageTemplate template_index,
+                                    base::Vector<const Handle<Object>> args);
+
+  template <typename... Args,
+            typename = std::enable_if_t<std::conjunction_v<
+                std::is_convertible<Args, Handle<Object>>...>>>
+  Handle<JSObject> NewTypeErrorCopy(Handle<Object> original,
+                                    MessageTemplate template_index,
+                                    Args... args) {
+    return NewTypeErrorCopy(original, template_index,
+                            base::VectorOf<Handle<Object>>({args...}));
+  }
+
 #define DECLARE_ERROR(NAME)                                                  \
   Handle<JSObject> New##NAME(MessageTemplate template_index,                 \
                              base::Vector<const Handle<Object>> args);       \
