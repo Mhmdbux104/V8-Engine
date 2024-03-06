@@ -16,6 +16,23 @@
       "message": "Thanks for the comments. The new patchset is uploaded. PTAL, Thanks!",
       "revId": "617c6d7a12c5565ef1961e03192baa99eac7945a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d666e5e_d3a4254f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T10:31:09Z",
+      "side": 1,
+      "message": "LGTM, thanks :)",
+      "revId": "617c6d7a12c5565ef1961e03192baa99eac7945a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

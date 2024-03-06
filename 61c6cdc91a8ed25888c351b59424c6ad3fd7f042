@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c8e09d_a6640c31",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7896,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T10:31:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dd36d802_49c1647a",
+      "range": {
+        "startLine": 7891,
+        "startChar": 2,
+        "endLine": 7896,
+        "endChar": 0
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03ba5df2_f842e410",
@@ -354,6 +378,30 @@
       "side": 1,
       "message": "Currently we still don\u0027t support revectorize some shift kinds, e.g. the narrow shifts I8x16Shl/ShrU/ShrS. These kinds are rarely used and the assembly requires multiple instructions and we haven\u0027t implemented the 256-bit codegen for them yet. If all kinds are supported, we can omit the default case. For the Binop and Unary op, some signed kinds are missing as well and we will submit a seperate patch for them.",
       "parentUuid": "53774734_8fbab8d7",
+      "range": {
+        "startLine": 414,
+        "startChar": 10,
+        "endLine": 418,
+        "endChar": 11
+      },
+      "revId": "61c6cdc91a8ed25888c351b59424c6ad3fd7f042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841f4864_9996b4ee",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T10:31:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "104ed1a9_8ee6e976",
       "range": {
         "startLine": 414,
         "startChar": 10,
