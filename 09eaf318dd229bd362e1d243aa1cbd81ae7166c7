@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e370ae6_12a0d7c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-06T15:32:56Z",
+      "side": 1,
+      "message": "Wasm code is typically not referenced from `Code` objects, and after my refactorings I *think* we can directly store Wasm code entries as raw pointers in the trusted objects. Hence I am not sure if we will still have any CPT entries with the Wasm tag.",
+      "parentUuid": "575b76c6_27b9ad81",
+      "revId": "09eaf318dd229bd362e1d243aa1cbd81ae7166c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0357e62f_dc2b69d4",
