@@ -196,7 +196,7 @@ void PagedSpaceBase::RefineAllocatedBytesAfterSweeping(PageMetadata* page) {
   if (old_counter > new_counter) {
     size_t counter_diff = old_counter - new_counter;
     if (identity() == NEW_SPACE) size_at_last_gc_ -= counter_diff;
-    DecreaseAllocatedBytes(counter_diff, page);
+    DecreaseAllocatedBytes(counter_diff, page->Chunk());
   }
   page->SetLiveBytes(0);
 }
@@ -211,16 +211,17 @@ PageMetadata* PagedSpaceBase::RemovePageSafe(int size_in_bytes) {
 
 void PagedSpaceBase::AddPageImpl(PageMetadata* page) {
   DCHECK_NOT_NULL(page);
+  MemoryChunk* chunk = page->Chunk();
   CHECK(page->SweepingDone());
   page->set_owner(this);
   DCHECK_IMPLIES(identity() == NEW_SPACE,
-                 page->Chunk()->IsFlagSet(MemoryChunk::TO_PAGE));
+                 chunk->IsFlagSet(MemoryChunk::TO_PAGE));
   DCHECK_IMPLIES(identity() != NEW_SPACE,
-                 !page->Chunk()->IsFlagSet(MemoryChunk::TO_PAGE));
+                 !chunk->IsFlagSet(MemoryChunk::TO_PAGE));
   memory_chunk_list_.PushBack(page);
   AccountCommitted(page->size());
   IncreaseCapacity(page->area_size());
-  IncreaseAllocatedBytes(page->allocated_bytes(), page);
+  IncreaseAllocatedBytes(page->allocated_bytes(), chunk);
   ForAll<ExternalBackingStoreType>(
       [this, page](ExternalBackingStoreType type, int index) {
         IncrementExternalBackingStoreBytes(
@@ -235,9 +236,10 @@ size_t PagedSpaceBase::AddPage(PageMetadata* page) {
 }
 
 void PagedSpaceBase::RemovePage(PageMetadata* page) {
+  MemoryChunk* chunk = page->Chunk();
   CHECK(page->SweepingDone());
   DCHECK_IMPLIES(identity() == NEW_SPACE,
-                 page->Chunk()->IsFlagSet(MemoryChunk::TO_PAGE));
+                 chunk->IsFlagSet(MemoryChunk::TO_PAGE));
   memory_chunk_list_.Remove(page);
   UnlinkFreeListCategories(page);
   // Pages are only removed from new space when they are promoted to old space
@@ -248,7 +250,7 @@ void PagedSpaceBase::RemovePage(PageMetadata* page) {
   if (identity() == NEW_SPACE) {
     page->ReleaseFreeListCategories();
   } else {
-    DecreaseAllocatedBytes(page->allocated_bytes(), page);
+    DecreaseAllocatedBytes(page->allocated_bytes(), chunk);
     free_list()->decrease_wasted_bytes(page->wasted_memory());
   }
   DecreaseCapacity(page->area_size());
@@ -482,8 +484,9 @@ void PagedSpaceBase::VerifyCountersAfterSweeping(Heap* heap) const {
     total_allocated += page->allocated_bytes();
     // The real size can be smaller than the accounted size if array trimming,
     // object slack tracking happened after sweeping.
-    DCHECK_LE(real_allocated, accounting_stats_.AllocatedOnPage(page));
-    DCHECK_EQ(page->allocated_bytes(), accounting_stats_.AllocatedOnPage(page));
+    DCHECK_LE(real_allocated, accounting_stats_.AllocatedOnPage(page->Chunk()));
+    DCHECK_EQ(page->allocated_bytes(),
+              accounting_stats_.AllocatedOnPage(page->Chunk()));
   }
   DCHECK_EQ(total_capacity, accounting_stats_.Capacity());
   DCHECK_EQ(total_allocated, accounting_stats_.Size());
@@ -497,7 +500,7 @@ void PagedSpaceBase::VerifyCountersBeforeConcurrentSweeping() const {
         page->SweepingDone() ? page->allocated_bytes() : page->live_bytes();
     total_capacity += page->area_size();
     total_allocated += page_allocated;
-    DCHECK_EQ(page_allocated, accounting_stats_.AllocatedOnPage(page));
+    DCHECK_EQ(page_allocated, accounting_stats_.AllocatedOnPage(page->Chunk()));
   }
   DCHECK_EQ(total_capacity, accounting_stats_.Capacity());
   DCHECK_EQ(total_allocated, accounting_stats_.Size());

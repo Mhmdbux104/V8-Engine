@@ -163,7 +163,8 @@ SharedReadOnlySpace* PointerCompressedReadOnlyArtifacts::CreateReadOnlySpace(
     CHECK(shared_memory);
     CHECK_NOT_NULL(new_page);
 
-    new_stats.IncreaseAllocatedBytes(page->allocated_bytes(), new_page);
+    new_stats.IncreaseAllocatedBytes(page->allocated_bytes(),
+                                     new_page->Chunk());
     mappings.push_back(std::move(shared_memory));
     pages.push_back(new_page);
   }
@@ -231,7 +232,7 @@ void PointerCompressedReadOnlyArtifacts::Initialize(
 
     // 3. Update the accounting stats so the allocated bytes are for the new
     // shared page rather than the original.
-    stats_.IncreaseAllocatedBytes(page->allocated_bytes(), new_page);
+    stats_.IncreaseAllocatedBytes(page->allocated_bytes(), new_page->Chunk());
   }
 
   InitializeRootsFrom(isolate);
@@ -499,8 +500,9 @@ void ReadOnlySpace::VerifyCounters(Heap* heap) const {
     total_allocated += page->allocated_bytes();
     // The real size can be smaller than the accounted size if array trimming,
     // object slack tracking happened after sweeping.
-    DCHECK_LE(real_allocated, accounting_stats_.AllocatedOnPage(page));
-    DCHECK_EQ(page->allocated_bytes(), accounting_stats_.AllocatedOnPage(page));
+    DCHECK_LE(real_allocated, accounting_stats_.AllocatedOnPage(page->Chunk()));
+    DCHECK_EQ(page->allocated_bytes(),
+              accounting_stats_.AllocatedOnPage(page->Chunk()));
   }
   DCHECK_EQ(total_capacity, accounting_stats_.Capacity());
   DCHECK_EQ(total_allocated, accounting_stats_.Size());
@@ -579,10 +581,10 @@ Tagged<HeapObject> ReadOnlySpace::TryAllocateLinearlyAligned(
   if (new_top > limit_) return HeapObject();
 
   // Allocation always occurs in the last chunk for RO_SPACE.
-  MemoryChunkMetadata* chunk = pages_.back();
+  MemoryChunkMetadata* page = pages_.back();
   int allocated_size = filler_size + size_in_bytes;
-  accounting_stats_.IncreaseAllocatedBytes(allocated_size, chunk);
-  chunk->IncreaseAllocatedBytes(allocated_size);
+  accounting_stats_.IncreaseAllocatedBytes(allocated_size, page->Chunk());
+  page->IncreaseAllocatedBytes(allocated_size);
 
   top_ = new_top;
   if (filler_size > 0) {
@@ -630,9 +632,9 @@ AllocationResult ReadOnlySpace::AllocateRawUnaligned(int size_in_bytes) {
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(object.address(), size_in_bytes);
 
   // Allocation always occurs in the last chunk for RO_SPACE.
-  MemoryChunkMetadata* chunk = pages_.back();
-  accounting_stats_.IncreaseAllocatedBytes(size_in_bytes, chunk);
-  chunk->IncreaseAllocatedBytes(size_in_bytes);
+  MemoryChunkMetadata* page = pages_.back();
+  accounting_stats_.IncreaseAllocatedBytes(size_in_bytes, page->Chunk());
+  page->IncreaseAllocatedBytes(size_in_bytes);
 
   return AllocationResult::FromObject(object);
 }
@@ -704,7 +706,8 @@ SharedReadOnlySpace::SharedReadOnlySpace(
   accounting_stats_.IncreaseCapacity(artifacts->accounting_stats().Capacity());
   for (ReadOnlyPageMetadata* page : artifacts->pages()) {
     pages_.push_back(page);
-    accounting_stats_.IncreaseAllocatedBytes(page->allocated_bytes(), page);
+    accounting_stats_.IncreaseAllocatedBytes(page->allocated_bytes(),
+                                             page->Chunk());
   }
 }
 
@@ -777,7 +780,8 @@ void ReadOnlySpace::FinalizeSpaceForDeserialization() {
     heap()->CreateFillerObjectAt(top, static_cast<int>(page->area_end() - top));
     page->ShrinkToHighWaterMark();
     accounting_stats_.IncreaseCapacity(page->area_size());
-    accounting_stats_.IncreaseAllocatedBytes(page->allocated_bytes(), page);
+    accounting_stats_.IncreaseAllocatedBytes(page->allocated_bytes(),
+                                             page->Chunk());
   }
 }
 

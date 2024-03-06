@@ -104,8 +104,8 @@ size_t PagedSpaceBase::FreeInternal(Address start, size_t size_in_bytes) {
   }
 
   if constexpr (!during_sweep) {
-    PageMetadata* page = PageMetadata::FromAddress(start);
-    accounting_stats_.DecreaseAllocatedBytes(size_in_bytes, page);
+    MemoryChunk* chunk = MemoryChunk::FromAddress(start);
+    accounting_stats_.DecreaseAllocatedBytes(size_in_bytes, chunk);
     free_list()->increase_wasted_bytes(wasted);
   }
 

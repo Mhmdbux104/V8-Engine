@@ -212,10 +212,8 @@ V8_INLINE bool YoungGenerationMarkingVisitor<marking_mode>::VisitObjectViaSlot(
     Tagged<Map> map = heap_object->map(isolate_);
     const int visited_size = Parent::Visit(map, heap_object);
     if (visited_size) {
-      IncrementLiveBytesCached(
-          MutablePageMetadata::cast(
-              MemoryChunkMetadata::FromHeapObject(heap_object)),
-          ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
+      IncrementLiveBytesCached(MutablePageMetadata::FromHeapObject(heap_object),
+                               ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
     }
     return true;
   }
@@ -273,17 +271,17 @@ V8_INLINE bool YoungGenerationMarkingVisitor<marking_mode>::ShortCutStrings(
 template <YoungGenerationMarkingVisitationMode marking_mode>
 V8_INLINE void
 YoungGenerationMarkingVisitor<marking_mode>::IncrementLiveBytesCached(
-    MutablePageMetadata* chunk, intptr_t by) {
+    MutablePageMetadata* page, intptr_t by) {
   DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
                  IsAligned(by, kObjectAlignment8GbHeap));
-  const size_t hash = base::hash<MutablePageMetadata*>()(chunk) & kEntriesMask;
+  const size_t hash = base::hash<MutablePageMetadata*>()(page) & kEntriesMask;
   auto& entry = live_bytes_data_[hash];
-  if (entry.first && entry.first != chunk) {
+  if (entry.first && entry.first != page) {
     entry.first->IncrementLiveBytesAtomically(entry.second);
-    entry.first = chunk;
+    entry.first = page;
     entry.second = 0;
   } else {
-    entry.first = chunk;
+    entry.first = page;
   }
   entry.second += by;
 }

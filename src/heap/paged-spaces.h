@@ -182,11 +182,11 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
 
   void ResetFreeList();
 
-  void DecreaseAllocatedBytes(size_t bytes, PageMetadata* page) {
-    accounting_stats_.DecreaseAllocatedBytes(bytes, page);
+  void DecreaseAllocatedBytes(size_t bytes, MemoryChunk* chunk) {
+    accounting_stats_.DecreaseAllocatedBytes(bytes, chunk);
   }
-  void IncreaseAllocatedBytes(size_t bytes, PageMetadata* page) {
-    accounting_stats_.IncreaseAllocatedBytes(bytes, page);
+  void IncreaseAllocatedBytes(size_t bytes, MemoryChunk* chunk) {
+    accounting_stats_.IncreaseAllocatedBytes(bytes, chunk);
   }
   void DecreaseCapacity(size_t bytes) {
     accounting_stats_.DecreaseCapacity(bytes);

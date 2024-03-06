@@ -806,8 +806,8 @@ bool PagedSpaceAllocatorPolicy::TryAllocationFromFreeList(
 
   // Memory in the linear allocation area is counted as allocated.  We may free
   // a little of this again immediately - see below.
-  PageMetadata* page = PageMetadata::FromHeapObject(new_node);
-  space_->IncreaseAllocatedBytes(new_node_size, page);
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(new_node);
+  space_->IncreaseAllocatedBytes(new_node_size, chunk);
 
   DCHECK_EQ(allocator_->allocation_info().start(),
             allocator_->allocation_info().top());
@@ -826,7 +826,8 @@ bool PagedSpaceAllocatorPolicy::TryAllocationFromFreeList(
     }
   }
   SetLinearAllocationArea(start, limit, end);
-  space_->AddRangeToActiveSystemPages(page, start, limit);
+  space_->AddRangeToActiveSystemPages(PageMetadata::cast(chunk->Metadata()),
+                                      start, limit);
 
   return true;
 }

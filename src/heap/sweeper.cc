@@ -1234,7 +1234,7 @@ void Sweeper::PrepareToBeSweptPage(AllocationSpace space, PageMetadata* page) {
   } else {
     paged_space = heap_->paged_space(space);
   }
-  paged_space->IncreaseAllocatedBytes(page->live_bytes(), page);
+  paged_space->IncreaseAllocatedBytes(page->live_bytes(), page->Chunk());
 
   // Set the allocated_bytes_ counter to area_size and clear the wasted_memory_
   // counter. The free operations during sweeping will decrease allocated_bytes_
@@ -1337,9 +1337,10 @@ void Sweeper::SweepEmptyNewSpacePage(PageMetadata* page) {
 
   page->ResetAllocationStatistics();
   page->ResetAgeInNewSpace();
-  page->Chunk()->ClearFlag(MemoryChunk::NEVER_ALLOCATE_ON_PAGE);
+  MemoryChunk* chunk = page->Chunk();
+  chunk->ClearFlag(MemoryChunk::NEVER_ALLOCATE_ON_PAGE);
   paged_space->FreeDuringSweep(start, size);
-  paged_space->IncreaseAllocatedBytes(0, page);
+  paged_space->IncreaseAllocatedBytes(0, chunk);
   paged_space->RelinkFreeListCategories(page);
 
   if (heap_->ShouldReduceMemory()) {

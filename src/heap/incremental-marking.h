@@ -210,8 +210,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   Observer new_generation_observer_;
   Observer old_generation_observer_;
   base::Mutex background_live_bytes_mutex_;
-  std::unordered_map<MutablePageMetadata*, intptr_t,
-                     base::hash<MutablePageMetadata*>>
+  std::unordered_map<MemoryChunk*, intptr_t, base::hash<MemoryChunk*>>
       background_live_bytes_;
   std::unique_ptr<::heap::base::IncrementalMarkingSchedule> schedule_;
   base::Optional<uint64_t> current_trace_id_;

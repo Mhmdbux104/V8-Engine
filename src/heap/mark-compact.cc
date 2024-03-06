@@ -3609,7 +3609,7 @@ MarkCompactCollector::ProcessRelocInfo(Tagged<InstructionStream> host,
       MutablePageMetadata::FromHeapObject(host);
   const uintptr_t offset = addr - source_chunk->address();
   DCHECK_LT(offset, static_cast<uintptr_t>(TypedSlotSet::kMaxOffset));
-  result.memory_chunk = source_chunk;
+  result.page = source_chunk;
   result.slot_type = slot_type;
   result.offset = static_cast<uint32_t>(offset);
 
@@ -3627,9 +3627,9 @@ void MarkCompactCollector::RecordRelocSlot(Tagged<InstructionStream> host,
   // publish code in the background thread.
   base::Optional<base::MutexGuard> opt_guard;
   if (v8_flags.concurrent_sparkplug) {
-    opt_guard.emplace(info.memory_chunk->mutex());
+    opt_guard.emplace(info.page->mutex());
   }
-  RememberedSet<OLD_TO_OLD>::InsertTyped(info.memory_chunk, info.slot_type,
+  RememberedSet<OLD_TO_OLD>::InsertTyped(info.page, info.slot_type,
                                          info.offset);
 }
 
@@ -4428,11 +4428,13 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     if (ShouldMovePage(page, live_bytes_on_page, memory_reduction_mode) ||
         force_page_promotion) {
       EvacuateNewToOldSpacePageVisitor::Move(page);
-      page->Chunk()->SetFlag(MemoryChunk::PAGE_NEW_OLD_PROMOTION);
+      MemoryChunk* chunk = page->Chunk();
+      chunk->SetFlag(MemoryChunk::PAGE_NEW_OLD_PROMOTION);
       DCHECK_EQ(heap_->old_space(), page->owner());
       // The move added page->allocated_bytes to the old space, but we are
       // going to sweep the page and add page->live_byte_count.
-      heap_->old_space()->DecreaseAllocatedBytes(page->allocated_bytes(), page);
+      heap_->old_space()->DecreaseAllocatedBytes(page->allocated_bytes(),
+                                                 chunk);
     }
     evacuation_items.emplace_back(ParallelWorkItem{}, page);
   }

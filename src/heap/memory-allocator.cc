@@ -334,12 +334,13 @@ void MemoryAllocator::UnregisterSharedBasicMemoryChunk(
   size_ -= size;
 }
 
-void MemoryAllocator::UnregisterBasicMemoryChunk(MemoryChunkMetadata* chunk,
+void MemoryAllocator::UnregisterBasicMemoryChunk(MemoryChunkMetadata* metadata,
                                                  Executability executable) {
-  DCHECK(!chunk->Chunk()->IsFlagSet(MemoryChunk::UNREGISTERED));
-  VirtualMemory* reservation = chunk->reserved_memory();
+  MemoryChunk* chunk = metadata->Chunk();
+  DCHECK(!chunk->IsFlagSet(MemoryChunk::UNREGISTERED));
+  VirtualMemory* reservation = metadata->reserved_memory();
   const size_t size =
-      reservation->IsReserved() ? reservation->size() : chunk->size();
+      reservation->IsReserved() ? reservation->size() : metadata->size();
   DCHECK_GE(size_, static_cast<size_t>(size));
 
   size_ -= size;
@@ -347,17 +348,17 @@ void MemoryAllocator::UnregisterBasicMemoryChunk(MemoryChunkMetadata* chunk,
     DCHECK_GE(size_executable_, size);
     size_executable_ -= size;
 #ifdef DEBUG
-    UnregisterExecutableMemoryChunk(static_cast<MutablePageMetadata*>(chunk));
+    UnregisterExecutableMemoryChunk(chunk);
 #endif  // DEBUG
 
     Address executable_page_start =
-        chunk->address() + MemoryChunkLayout::ObjectPageOffsetInCodePage();
-    size_t aligned_area_size =
-        RoundUp(chunk->area_end() - executable_page_start, GetCommitPageSize());
+        metadata->address() + MemoryChunkLayout::ObjectPageOffsetInCodePage();
+    size_t aligned_area_size = RoundUp(
+        metadata->area_end() - executable_page_start, GetCommitPageSize());
     ThreadIsolation::UnregisterJitPage(executable_page_start,
                                        aligned_area_size);
   }
-  chunk->Chunk()->SetFlag(MemoryChunk::UNREGISTERED);
+  chunk->SetFlag(MemoryChunk::UNREGISTERED);
 }
 
 void MemoryAllocator::UnregisterMemoryChunk(MutablePageMetadata* chunk) {
@@ -470,7 +471,8 @@ PageMetadata* MemoryAllocator::AllocatePage(
       chunk_info->area_end, std::move(chunk_info->reservation), executable);
 
 #ifdef DEBUG
-  if (page->Chunk()->executable()) RegisterExecutableMemoryChunk(page);
+  MemoryChunk* chunk = page->Chunk();
+  if (chunk->executable()) RegisterExecutableMemoryChunk(chunk);
 #endif  // DEBUG
 
   space->InitializePage(page);
@@ -510,7 +512,8 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(
       chunk_info->area_end, std::move(chunk_info->reservation), executable);
 
 #ifdef DEBUG
-  if (page->Chunk()->executable()) RegisterExecutableMemoryChunk(page);
+  MemoryChunk* chunk = page->Chunk();
+  if (chunk->executable()) RegisterExecutableMemoryChunk(chunk);
 #endif  // DEBUG
 
   RecordLargePageCreated(*page);
@@ -664,20 +667,20 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
 
 #if defined(V8_ENABLE_CONSERVATIVE_STACK_SCANNING) || defined(DEBUG)
 
-const MemoryChunkMetadata* MemoryAllocator::LookupChunkContainingAddress(
+const MemoryChunk* MemoryAllocator::LookupChunkContainingAddress(
     Address addr) const {
   // All threads should be either parked or in a safepoint whenever this method
   // is called, thus pages cannot be allocated or freed at the same time and a
   // mutex is not required here.
   // As the address may not correspond to a valid heap object, the chunk we
   // obtain below is not necessarily a valid chunk.
-  MemoryChunkMetadata* chunk = MemoryChunkMetadata::FromAddress(addr);
+  MemoryChunk* chunk = MemoryChunk::FromAddress(addr);
   // Check if it corresponds to a known normal or large page.
   if (auto it = normal_pages_.find(chunk); it != normal_pages_.end()) {
     // The chunk is a normal page.
-    auto* normal_page = PageMetadata::cast(chunk);
+    auto* normal_page = PageMetadata::cast(chunk->Metadata());
     DCHECK_LE(normal_page->address(), addr);
-    if (normal_page->Contains(addr)) return normal_page;
+    if (normal_page->Contains(addr)) return chunk;
   } else if (auto it = large_pages_.upper_bound(chunk);
              it != large_pages_.begin()) {
     // The chunk could be inside a large page.
@@ -685,7 +688,7 @@ const MemoryChunkMetadata* MemoryAllocator::LookupChunkContainingAddress(
     auto* large_page = *std::next(it, -1);
     DCHECK_NOT_NULL(large_page);
     DCHECK_LE(large_page->address(), addr);
-    if (large_page->Contains(addr)) return large_page;
+    if (large_page->Metadata()->Contains(addr)) return large_page;
   }
   // Not found in any page.
   return nullptr;

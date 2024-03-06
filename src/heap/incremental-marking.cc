@@ -107,7 +107,7 @@ void IncrementalMarking::MarkBlackBackground(Tagged<HeapObject> obj,
                                              int object_size) {
   CHECK(marking_state()->TryMark(obj));
   base::MutexGuard guard(&background_live_bytes_mutex_);
-  background_live_bytes_[MutablePageMetadata::FromHeapObject(obj)] +=
+  background_live_bytes_[MemoryChunk::FromHeapObject(obj)] +=
       static_cast<intptr_t>(object_size);
 }
 
@@ -609,10 +609,11 @@ bool IncrementalMarking::Stop() {
 
   // Merge live bytes counters of background threads
   for (const auto& pair : background_live_bytes_) {
-    MutablePageMetadata* memory_chunk = pair.first;
+    MemoryChunk* memory_chunk = pair.first;
     intptr_t live_bytes = pair.second;
     if (live_bytes) {
-      memory_chunk->IncrementLiveBytesAtomically(live_bytes);
+      MutablePageMetadata::cast(memory_chunk->Metadata())
+          ->IncrementLiveBytesAtomically(live_bytes);
     }
   }
   background_live_bytes_.clear();

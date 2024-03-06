@@ -6467,7 +6467,7 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
     DCHECK(!IsFreeSpaceOrFiller(object));
     // If the bucket corresponding to the object's chunk does not exist, or the
     // object is not found in the bucket, return true.
-    MemoryChunkMetadata* chunk = MemoryChunkMetadata::FromHeapObject(object);
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
     if (reachable_.count(chunk) == 0) return true;
     return reachable_[chunk]->count(object) == 0;
   }
@@ -6478,7 +6478,7 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
   bool MarkAsReachable(Tagged<HeapObject> object) {
     // If the bucket corresponding to the object's chunk does not exist, then
     // create an empty bucket.
-    MemoryChunkMetadata* chunk = MemoryChunkMetadata::FromHeapObject(object);
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
     if (reachable_.count(chunk) == 0) {
       reachable_[chunk] = std::make_unique<BucketType>();
     }
@@ -6581,8 +6581,8 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
 
   Heap* heap_;
   DISALLOW_GARBAGE_COLLECTION(no_gc_)
-  std::unordered_map<MemoryChunkMetadata*, std::unique_ptr<BucketType>,
-                     base::hash<MemoryChunkMetadata*>>
+  std::unordered_map<MemoryChunk*, std::unique_ptr<BucketType>,
+                     base::hash<MemoryChunk*>>
       reachable_;
 };
 
@@ -7335,8 +7335,8 @@ void Heap::GenerationalBarrierForCodeSlow(Tagged<InstructionStream> host,
   const MarkCompactCollector::RecordRelocSlotInfo info =
       MarkCompactCollector::ProcessRelocInfo(host, rinfo, object);
 
-  base::MutexGuard write_scope(info.memory_chunk->mutex());
-  RememberedSet<OLD_TO_NEW>::InsertTyped(info.memory_chunk, info.slot_type,
+  base::MutexGuard write_scope(info.page->mutex());
+  RememberedSet<OLD_TO_NEW>::InsertTyped(info.page, info.slot_type,
                                          info.offset);
 }
 

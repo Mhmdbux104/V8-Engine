@@ -194,7 +194,7 @@ class MemoryAllocator {
 #ifdef DEBUG
   // Checks if an allocated MemoryChunk was intended to be used for executable
   // memory.
-  bool IsMemoryChunkExecutable(MutablePageMetadata* chunk) {
+  bool IsMemoryChunkExecutable(MemoryChunk* chunk) {
     base::MutexGuard guard(&executable_memory_mutex_);
     return executable_memory_.find(chunk) != executable_memory_.end();
   }
@@ -239,7 +239,7 @@ class MemoryAllocator {
 #if defined(V8_ENABLE_CONSERVATIVE_STACK_SCANNING) || defined(DEBUG)
   // Return the normal or large page that contains this address, if it is owned
   // by this heap, otherwise a nullptr.
-  V8_EXPORT_PRIVATE const MemoryChunkMetadata* LookupChunkContainingAddress(
+  V8_EXPORT_PRIVATE const MemoryChunk* LookupChunkContainingAddress(
       Address addr) const;
 #endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING || DEBUG
 
@@ -375,14 +375,14 @@ class MemoryAllocator {
   void RegisterReadOnlyMemory(ReadOnlyPageMetadata* page);
 
 #ifdef DEBUG
-  void RegisterExecutableMemoryChunk(MutablePageMetadata* chunk) {
+  void RegisterExecutableMemoryChunk(MemoryChunk* chunk) {
     base::MutexGuard guard(&executable_memory_mutex_);
-    DCHECK(chunk->Chunk()->IsFlagSet(MemoryChunk::IS_EXECUTABLE));
+    DCHECK(chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE));
     DCHECK_EQ(executable_memory_.find(chunk), executable_memory_.end());
     executable_memory_.insert(chunk);
   }
 
-  void UnregisterExecutableMemoryChunk(MutablePageMetadata* chunk) {
+  void UnregisterExecutableMemoryChunk(MemoryChunk* chunk) {
     base::MutexGuard guard(&executable_memory_mutex_);
     DCHECK_NE(executable_memory_.find(chunk), executable_memory_.end());
     executable_memory_.erase(chunk);
@@ -438,8 +438,7 @@ class MemoryAllocator {
 #ifdef DEBUG
   // Data structure to remember allocated executable memory chunks.
   // This data structure is used only in DCHECKs.
-  std::unordered_set<MutablePageMetadata*, base::hash<MutablePageMetadata*>>
-      executable_memory_;
+  std::unordered_set<MemoryChunk*, base::hash<MemoryChunk*>> executable_memory_;
   base::Mutex executable_memory_mutex_;
 #endif  // DEBUG
 
@@ -450,10 +449,9 @@ class MemoryAllocator {
   // LargePageMetadata*. We will be looking up MemoryChunkMetadata*, however,
   // and we want to avoid pointer casts that are technically undefined
   // behaviour.
-  std::unordered_set<const MemoryChunkMetadata*,
-                     base::hash<const MemoryChunkMetadata*>>
+  std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>
       normal_pages_;
-  std::set<const MemoryChunkMetadata*> large_pages_;
+  std::set<const MemoryChunk*> large_pages_;
 
   mutable base::Mutex pages_mutex_;
 #endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING || DEBUG
