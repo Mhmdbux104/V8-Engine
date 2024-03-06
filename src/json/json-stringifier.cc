@@ -795,13 +795,40 @@ Handle<String> JsonStringifier::ConstructCircularStructureErrorMessage(
 }
 
 bool MayHaveInterestingProperties(Isolate* isolate, Tagged<JSReceiver> object) {
-  for (PrototypeIterator iter(isolate, object, kStartAtReceiver);
-       !iter.IsAtEnd(); iter.Advance()) {
-    if (iter.GetCurrent()->map()->may_have_interesting_properties()) {
-      return true;
+  /*Handle<HeapObject> prototype;
+  if(JSReceiver::GetPrototype(isolate, handle(object,
+  isolate)).ToHandle(&prototype)){ prototype->HeapObjectPrint(std::cout);
+    prototype->map()->MapPrint(std::cout);
+    PrintF("===========\n");
+    object->HeapObjectPrint(std::cout);
+    object->map()->MapPrint(std::cout);
+    if(prototype->map()->IsInterestingBitValidityCellValid() &&
+  !object->map()->may_have_interesting_properties()){
+      PrintF("\nMayHaveInterestingProperties return false!\n");
+      return false;
     }
   }
-  return false;
+  PrintF("\nMayHaveInterestingProperties return true!\n");
+  return true;*/
+  Tagged<Map> map = object->map();
+  Handle<Object> maybe_prototype;
+  if (IsJSGlobalObjectMap(map)) {
+    DCHECK(map->is_prototype_map());
+    // Global object is prototype of a global proxy and therefore we can
+    // use its validity cell for guarding global object's prototype change.
+    maybe_prototype = isolate->global_object();
+  } else {
+    maybe_prototype =
+        handle(map->GetPrototypeChainRootMap(isolate)->prototype(), isolate);
+  }
+  if (IsJSObjectThatCanBeTrackedAsPrototype(*maybe_prototype)) {
+    Handle<JSObject> prototype = Handle<JSObject>::cast(maybe_prototype);
+    if (prototype->map()->IsInterestingBitValidityCellValid() &&
+        !object->map()->may_have_interesting_properties()) {
+      return false;
+    }
+  }
+  return true;
 }
 
 template <bool deferred_string_key>
