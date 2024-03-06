@@ -33,6 +33,97 @@
       "message": "LGTM but you\u0027ll need a src/base OWNER as well ;)",
       "revId": "7f17bc43b6f36b0d50b1c80b3c3459029917a4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11dbf31e_448e39f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-06T13:31:46Z",
+      "side": 1,
+      "message": "I have a few questions and comments.\n\n1) We have `PrintCollection` in `src/utils/ostreams.h`, but without the transformer functionality. Can we merge this with the new functionality?\n2) Please add some documentation to the new functions, in particular what the expected output is.\n\nSome more specific comments / nits below. I\u0027ll take another look once those basic questions are answered.",
+      "revId": "7f17bc43b6f36b0d50b1c80b3c3459029917a4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f57fc06_49de4b65",
+        "filename": "src/base/string-format.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-06T13:31:46Z",
+      "side": 1,
+      "message": "Does this need to return a `std::string`? This seems to be the only place where we enforce this. Can we make it return `auto`, which would allow other return types from the `transform_` function?",
+      "revId": "7f17bc43b6f36b0d50b1c80b3c3459029917a4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eca1d29_fb648e2e",
+        "filename": "src/base/string-format.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-06T13:31:46Z",
+      "side": 1,
+      "message": "Why can\u0027t the caller just use the method above and do `stream \u003c\u003c transformed(i)`?",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 3
+      },
+      "revId": "7f17bc43b6f36b0d50b1c80b3c3459029917a4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fc707b_77abd3f4",
+        "filename": "src/base/string-format.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-06T13:31:46Z",
+      "side": 1,
+      "message": "`std::ostringstream` is more specific (output only).",
+      "revId": "7f17bc43b6f36b0d50b1c80b3c3459029917a4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c13120_1741954b",
+        "filename": "src/base/string-format.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-06T13:31:46Z",
+      "side": 1,
+      "message": "Why the explicit repeated string addition? Wouldn\u0027t it be faster and also significantly less code to use `std::ostringstream` and call `to_stream`?\n\nI.e. `std::ostringstream oss; to_stream(oss); return oss.str();`.",
+      "revId": "7f17bc43b6f36b0d50b1c80b3c3459029917a4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
