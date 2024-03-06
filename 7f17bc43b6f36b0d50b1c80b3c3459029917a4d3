@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "511eb0bc_b2c80049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-06T13:47:11Z",
+      "side": 1,
+      "message": "`PrintCollection` does most of what I need actually. Unfortunately I couldn\u0027t find it when looking for something like this. Being able to provide a transformation seems very useful though for cases where we don\u0027t have (want to provide) an `operator\u003c\u003c` overload.\n\nI am in favor of trashing my implementation and adding a few minor things to `PrintCollection`.",
+      "parentUuid": "11dbf31e_448e39f7",
+      "revId": "7f17bc43b6f36b0d50b1c80b3c3459029917a4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f57fc06_49de4b65",
         "filename": "src/base/string-format.h",
         "patchSetId": 2
