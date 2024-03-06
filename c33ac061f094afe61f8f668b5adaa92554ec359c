@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40aaaf01_36b053e3",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88c2f33_4da968fb",
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf4be28_c81b3f11",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-03-01T00:48:22Z",
       "side": 1,
       "message": "You can leave out these last 2 arguments since they\u0027re the default parameter values anyway.",
+      "range": {
+        "startLine": 5741,
+        "startChar": 9,
+        "endLine": 5741,
+        "endChar": 40
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535fc709_4f7a6242",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5741,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf4be28_c81b3f11",
       "range": {
         "startLine": 5741,
         "startChar": 9,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "277f863e_4c712535",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "662fb0a3_01c56410",
+      "range": {
+        "startLine": 1206,
+        "startChar": 38,
+        "endLine": 1206,
+        "endChar": 48
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b95eec3_e04aed86",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-03-01T00:48:22Z",
       "side": 1,
       "message": "What is this `StoreAccumulatorInRegister` for? That is, what\u0027s the value in the accumulator at this point?",
+      "range": {
+        "startLine": 1215,
+        "startChar": 0,
+        "endLine": 1216,
+        "endChar": 60
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66e37a3_4e1668f5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "Oops. It was incorrect. We do not need to store acc to any register here. Thanks for the catch!",
+      "parentUuid": "3b95eec3_e04aed86",
       "range": {
         "startLine": 1215,
         "startChar": 0,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9462989_7f49cdf0",
+        "filename": "src/objects/js-disposable-stack.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "02c88981_9e9ce54e",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 47
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6469f74_9a92a88b",
@@ -140,6 +254,30 @@
       "writtenOn": "2024-03-01T00:48:22Z",
       "side": 1,
       "message": "I guess this can be 31 bits now that the the status is 32 bits.",
+      "range": {
+        "startLine": 9,
+        "startChar": 17,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a49a98_df2274f0",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 28
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6469f74_9a92a88b",
       "range": {
         "startLine": 9,
         "startChar": 17,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67d76ce_ec5116b8",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eca1df9_0b6d1ebe",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ae9d973_eec48224",
@@ -190,6 +352,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ce6e2a_ee669f35",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 4213,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "I don\u0027t remember what the bug was here. But clearly, the DCHECK is not needed. So I removed it.",
+      "parentUuid": "9ae9d973_eec48224",
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b686b7b_efb8d7e5",
@@ -203,6 +383,24 @@
       "writtenOn": "2024-03-01T00:48:22Z",
       "side": 1,
       "message": "This method would eventually be exposed to user code as a prototype method anyway, so to save the trouble of moving it later, please move the implementation to `JSDisposableStack::Dispose` and call it from within this runtime.",
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d5e4e4_ebf497e4",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b686b7b_efb8d7e5",
       "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -230,6 +428,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab24e10_75371fec",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecdd8c3f_dd8b1940",
+      "range": {
+        "startLine": 278,
+        "startChar": 31,
+        "endLine": 278,
+        "endChar": 37
+      },
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59b27eed_a97ab7f1",
@@ -243,6 +465,24 @@
       "writtenOn": "2024-03-01T00:48:22Z",
       "side": 1,
       "message": "Can this return undefined?",
+      "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682aeb07_0b4a66ba",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "It can! done.",
+      "parentUuid": "59b27eed_a97ab7f1",
       "revId": "c33ac061f094afe61f8f668b5adaa92554ec359c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

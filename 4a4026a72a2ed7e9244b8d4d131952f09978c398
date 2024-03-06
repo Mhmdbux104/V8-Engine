@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a77ce98_3d38e5ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-06T23:46:31Z",
+      "side": 1,
+      "message": "Thanks for the comments and your help to resolve bot failures.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
