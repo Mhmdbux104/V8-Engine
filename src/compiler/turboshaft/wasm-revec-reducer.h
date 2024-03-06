@@ -399,6 +399,27 @@ class WasmRevecReducer : public Next {
     return Next::ReduceInputGraphSimd128Binop(ig_index, op);
   }
 
+  OpIndex REDUCE_INPUT_GRAPH(Simd128Ternary)(OpIndex ig_index,
+                                             const Simd128TernaryOp& ternary) {
+    if (auto pnode = analyzer_.GetPackNode(ig_index)) {
+      OpIndex og_index = pnode->RevectorizedNode();
+      // Skip revectorized node.
+      if (!og_index.valid()) {
+        V<Simd256> first = analyzer_.GetReduced(ternary.first());
+        V<Simd256> second = analyzer_.GetReduced(ternary.second());
+        V<Simd256> third = analyzer_.GetReduced(ternary.third());
+
+        og_index = __ Simd256Ternary(first, second, third,
+                                     GetSimd256TernaryKind(ternary.kind));
+
+        pnode->SetRevectorizedNode(og_index);
+      }
+
+      return GetExtractOpIfNeeded(pnode, ig_index, og_index);
+    }
+    return Next::ReduceInputGraphSimd128Ternary(ig_index, ternary);
+  }
+
  private:
   static Simd256UnaryOp::Kind GetSimd256UnaryKind(
       Simd128UnaryOp::Kind simd128_kind) {
@@ -420,6 +441,16 @@ class WasmRevecReducer : public Next {
     return Simd256BinopOp::Kind::k##to;
       SIMD256_BINOP_SIMPLE_OP(BINOP_KIND_MAPPING)
 #undef BINOP_KIND_MAPPING
+      default:
+        UNIMPLEMENTED();
+    }
+  }
+
+  static Simd256TernaryOp::Kind GetSimd256TernaryKind(
+      Simd128TernaryOp::Kind simd128_kind) {
+    switch (simd128_kind) {
+      case Simd128TernaryOp::Kind::kS128Select:
+        return Simd256TernaryOp::Kind::kS256Select;
       default:
         UNIMPLEMENTED();
     }
