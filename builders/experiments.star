@@ -134,6 +134,12 @@ in_category(
         notify_owners = ["clemensb@chromium.org"],
     ),
     experiment_builder(
+        name = "V8 Linux64 - arm64 - no pointer compression - builder",
+        execution_timeout = 19800,
+        properties = {"target_arch": "arm", "target_bits": 64},
+        notifies = ["blamelist"],
+    ),
+    experiment_builder(
         name = "V8 Linux64 - debug - fyi",
         parent_builder = "V8 Linux64 - debug builder",
         execution_timeout = 19800,
