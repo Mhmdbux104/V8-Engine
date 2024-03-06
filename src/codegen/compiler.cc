@@ -1308,7 +1308,6 @@ MaybeHandle<Code> CompileMaglev(Isolate* isolate, Handle<JSFunction> function,
 
   // Remember that the function is currently being processed.
   SetTieringState(isolate, *function, osr_offset, TieringState::kInProgress);
-  function->SetInterruptBudget(isolate, CodeKind::MAGLEV);
 
   return {};
 #else   // V8_ENABLE_MAGLEV
@@ -1363,6 +1362,7 @@ MaybeHandle<Code> GetOrCompileOptimized(
     if (IsOSR(osr_offset)) {
       if (!IsInProgress(function->osr_tiering_state())) {
         function->feedback_vector()->reset_osr_urgency();
+        function->SetInterruptBudget(isolate);
       }
     } else {
       DCHECK_LE(cached_code->kind(), code_kind);
@@ -1377,6 +1377,7 @@ MaybeHandle<Code> GetOrCompileOptimized(
     }
 
     function->feedback_vector()->reset_osr_urgency();
+    function->SetInterruptBudget(isolate);
   }
 
   DCHECK(shared->is_compiled());
