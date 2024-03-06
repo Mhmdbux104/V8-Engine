@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a63b3c_75337abc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-06T08:06:51Z",
+      "side": 1,
+      "message": "PTAL! Original CL is patchset 1, fix is patchset 2 ;)",
+      "revId": "2856ebad872e270dfa119acd5ca7aaf17fcf9b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
