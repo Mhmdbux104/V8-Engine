@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d496b874_ad303c67",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3609,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-07T12:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0406cee7_ecd65c7a",
+      "range": {
+        "startLine": 3609,
+        "startChar": 29,
+        "endLine": 3609,
+        "endChar": 40
+      },
+      "revId": "70efebe91c9a908daa2ae05858cf2ad3304307c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7142abbe_98244205",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-07T11:15:41Z",
       "side": 1,
       "message": "Same with this field.",
+      "range": {
+        "startLine": 3613,
+        "startChar": 9,
+        "endLine": 3613,
+        "endChar": 13
+      },
+      "revId": "70efebe91c9a908daa2ae05858cf2ad3304307c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ff3432_08635ccc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3613,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-07T12:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7142abbe_98244205",
       "range": {
         "startLine": 3613,
         "startChar": 9,
