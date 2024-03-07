@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58360a6_781758af",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-07T15:39:18Z",
+      "side": 1,
+      "message": "Hi Nico,\n\nSimd128ReverseBytes seems to be only emitted by the wasm-compiler, i.e: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/wasm-compiler.cc;l\u003d1428\n\nwhich only seems to support Node*, are there plans to move this to turboshaft?",
+      "revId": "dd3f76c9457fd73df260edf04d64267254da66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
