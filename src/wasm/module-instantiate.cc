@@ -931,7 +931,8 @@ class WriteOutPGOTask : public v8::Task {
 
   static void Schedule(std::weak_ptr<NativeModule> native_module) {
     // Write out PGO info every 10 seconds.
-    V8::GetCurrentPlatform()->CallDelayedOnWorkerThread(
+    V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+        TaskPriority::kUserVisible,
         std::make_unique<WriteOutPGOTask>(std::move(native_module)), 10.0);
   }
 
@@ -957,19 +958,23 @@ MaybeHandle<WasmInstanceObject> InstantiateToInstanceObject(
     // function.
     if (v8_flags.wasm_lazy_compilation && !v8_flags.single_threaded &&
         native_module->ShouldLazyCompilationMetricsBeReported()) {
-      V8::GetCurrentPlatform()->CallDelayedOnWorkerThread(
+      V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+          TaskPriority::kUserVisible,
           std::make_unique<ReportLazyCompilationTimesTask>(
               isolate->async_counters(), native_module, 5),
           5.0);
-      V8::GetCurrentPlatform()->CallDelayedOnWorkerThread(
+      V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+          TaskPriority::kUserVisible,
           std::make_unique<ReportLazyCompilationTimesTask>(
               isolate->async_counters(), native_module, 20),
           20.0);
-      V8::GetCurrentPlatform()->CallDelayedOnWorkerThread(
+      V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+          TaskPriority::kUserVisible,
           std::make_unique<ReportLazyCompilationTimesTask>(
               isolate->async_counters(), native_module, 60),
           60.0);
-      V8::GetCurrentPlatform()->CallDelayedOnWorkerThread(
+      V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+          TaskPriority::kUserVisible,
           std::make_unique<ReportLazyCompilationTimesTask>(
               isolate->async_counters(), native_module, 120),
           120.0);
