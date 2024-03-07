@@ -1773,6 +1773,16 @@ void JSAtomicsCondition::JSAtomicsConditionPrint(std::ostream& os) {
   JSObjectPrintBody(os, *this);
 }
 
+void JSDisposableStack::JSDisposableStackPrint(std::ostream& os) {
+  JSObjectPrintHeader(os, *this, "JSDisposableStack");
+  os << "\n - stack: " << Brief(stack());
+  os << "\n - status (including state and length): " << status();
+  os << "\n - length: " << length();
+  if (state() == DisposableStackState::kDisposed) os << "\n - state: Disposed";
+  if (state() == DisposableStackState::kPending) os << "\n - state: Pending";
+  JSObjectPrintBody(os, *this);
+}
+
 void JSIteratorHelper::JSIteratorHelperPrintHeader(std::ostream& os,
                                                    const char* helper_name) {
   JSObjectPrintHeader(os, *this, helper_name);
