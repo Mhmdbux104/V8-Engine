@@ -136,6 +136,8 @@ class V8_EXPORT String : public Name {
    */
   int Length() const;
 
+  uint32_t Hash() const;
+
   /**
    * Returns the number of bytes in the UTF-8 encoded
    * representation of this string.

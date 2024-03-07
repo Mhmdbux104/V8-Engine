@@ -5669,6 +5669,11 @@ bool String::IsOneByte() const {
   return Utils::OpenDirectHandle(this)->IsOneByteRepresentation();
 }
 
+uint32_t String::Hash() const {
+  // WARNING: EnsureHash() is only safe on main thread.
+  return Utils::OpenDirectHandle(this)->EnsureHash();
+}
+
 // Helpers for ContainsOnlyOneByteHelper
 template <size_t size>
 struct OneByteMask;
