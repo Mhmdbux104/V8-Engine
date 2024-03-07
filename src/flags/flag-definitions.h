@@ -740,7 +740,7 @@ DEFINE_NEG_IMPLICATION(jitless, maglev)
 DEFINE_NEG_IMPLICATION(jitless, interpreted_frames_native_stack)
 
 DEFINE_BOOL(
-    disable_optimizing_compilers, false,
+    disable_optimizing_compilers, true,
     "Disable all optimizing compilers while leaving baseline compilers enabled")
 // Disable all optimizing JavaScript compilers.
 // JavaScript code can execute either in Ignition or Sparkplug.
