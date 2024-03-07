@@ -2601,6 +2601,16 @@ Handle<JSObject> Factory::NewError(Handle<JSFunction> constructor,
       .ToHandleChecked();
 }
 
+Handle<JSObject> Factory::NewTypeErrorCopy(
+    Handle<Object> original, MessageTemplate template_index,
+    base::Vector<const Handle<Object>> args) {
+  HandleScope scope(isolate());
+
+  return scope.CloseAndEscape(ErrorUtils::ConstructTypeErrorCopy(
+                                  isolate(), original, template_index, args)
+                                  .ToHandleChecked());
+}
+
 Handle<Object> Factory::NewInvalidStringLengthError() {
   if (v8_flags.correctness_fuzzer_suppressions) {
     FATAL("Aborting on invalid string length");
