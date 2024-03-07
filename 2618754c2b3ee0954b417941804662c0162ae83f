@@ -16,6 +16,161 @@
       "message": "PTAL, @mliedtke@chromium.org! :)",
       "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61abebba_3998d0a6",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4368,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T11:03:34Z",
+      "side": 1,
+      "message": "This is a really bad design:\n1) After calling this function there\u0027s a dangling pointer that the caller has.\n2) When this is not called, memory is leaked.\n3) `MakePipelineDataForTesting` returns a \"semi-owned\" pointer!? The memory of the object is not owned but the transitive allocated memory is owned.\n\nIs there any reason why `MakePipelineDataForTesting` uses the zone instead of just a `std::unique_ptr\u003ccompiler::PipelineData\u003e`?",
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46aa5b7a_a2f00253",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4376,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T11:03:34Z",
+      "side": 1,
+      "message": "Nit: I guess, this could be a `std::optional` instead.",
+      "range": {
+        "startLine": 4376,
+        "startChar": 2,
+        "endLine": 4376,
+        "endChar": 17
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7003b2_d80cf5a7",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T11:03:34Z",
+      "side": 1,
+      "message": "According to https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md#tests-and-test_only-code the `ForTesting` should be a suffix.\n`GenerateTurboshaftCodeForTesting`?",
+      "range": {
+        "startLine": 141,
+        "startChar": 45,
+        "endLine": 141,
+        "endChar": 77
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4daf55f_23f05d55",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T11:03:34Z",
+      "side": 1,
+      "message": "This should probably also have `ForTesting` as a suffix.",
+      "range": {
+        "startLine": 151,
+        "startChar": 32,
+        "endLine": 151,
+        "endChar": 67
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9e1e12_5947313d",
+        "filename": "test/cctest/compiler/turboshaft-codegen-tester.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T11:03:34Z",
+      "side": 1,
+      "message": "Nit: `index` (or `Index` in line 163).",
+      "range": {
+        "startLine": 144,
+        "startChar": 43,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa62b522_11c45515",
+        "filename": "test/cctest/compiler/turboshaft-codegen-tester.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T11:03:34Z",
+      "side": 1,
+      "message": "Nit: `that the test`",
+      "range": {
+        "startLine": 194,
+        "startChar": 45,
+        "endLine": 194,
+        "endChar": 54
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8291c3_2b92ab49",
+        "filename": "test/cctest/compiler/turboshaft-test-branch-combine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T11:03:34Z",
+      "side": 1,
+      "message": "Nit: There seems to be a decent amount of randomness involved whether you use `V\u003cT\u003e` or `OpIndex`. Similar line 457 and following tests.",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 9
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
