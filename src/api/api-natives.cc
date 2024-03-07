@@ -148,6 +148,7 @@ void EnableAccessChecks(Isolate* isolate, Handle<JSObject> object) {
   Handle<Map> new_map = Map::Copy(isolate, old_map, "EnableAccessChecks");
   new_map->set_is_access_check_needed(true);
   new_map->set_may_have_interesting_properties(true);
+  JSObject::InvalidateInterestingChains(*new_map, isolate);
   JSObject::MigrateToMap(isolate, object, new_map);
 }
 
@@ -632,6 +633,7 @@ MaybeHandle<JSObject> ApiNatives::InstantiateRemoteObject(
   object_map->SetConstructor(*constructor);
   object_map->set_is_access_check_needed(true);
   object_map->set_may_have_interesting_properties(true);
+  JSObject::InvalidateInterestingChains(*object_map, isolate);
 
   Handle<JSObject> object = isolate->factory()->NewJSObjectFromMap(object_map);
   JSObject::ForceSetPrototype(isolate, object,
@@ -765,12 +767,14 @@ Handle<JSFunction> ApiNatives::CreateApiFunction(
   if (obj->needs_access_check()) {
     map->set_is_access_check_needed(true);
     map->set_may_have_interesting_properties(true);
+    JSObject::InvalidateInterestingChains(*map, isolate);
   }
 
   // Set interceptor information in the map.
   if (!IsUndefined(obj->GetNamedPropertyHandler(), isolate)) {
     map->set_has_named_interceptor(true);
     map->set_may_have_interesting_properties(true);
+    JSObject::InvalidateInterestingChains(*map, isolate);
   }
   if (!IsUndefined(obj->GetIndexedPropertyHandler(), isolate)) {
     map->set_has_indexed_interceptor(true);
