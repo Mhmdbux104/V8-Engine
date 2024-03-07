@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a70785a_e3003690",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-07T08:26:48Z",
+      "side": 0,
+      "message": "Did you remove the `static` here because there are no handles here now anymore anyways, so there is no mix anymore between parameters in handles and receiver without handle, or is there a different reason?",
+      "range": {
+        "startLine": 557,
+        "startChar": 2,
+        "endLine": 557,
+        "endChar": 8
+      },
+      "revId": "8dd7bd9b9886d59410ca8a42a9344450272676f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
