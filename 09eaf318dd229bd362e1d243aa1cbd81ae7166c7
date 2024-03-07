@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f16e502_7077c03a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-03-07T12:57:04Z",
+      "side": 1,
+      "message": "Right so you mean after your refactoring we maybe wouldn\u0027t need to create any `Code` objects for Wasm functions? In that case it\u0027d work, yes! I guess then we can also get rid of the related CodeKinds and can just remove the tags as well.",
+      "parentUuid": "4e370ae6_12a0d7c0",
+      "revId": "09eaf318dd229bd362e1d243aa1cbd81ae7166c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0357e62f_dc2b69d4",
