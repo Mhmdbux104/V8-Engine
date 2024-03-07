@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "729e7d30_03e7c05b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4368,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T15:27:28Z",
+      "side": 1,
+      "message": "\u003e I\u0027ll need a new +1 though because this touched new files ;)\n\nYou need a +1 because I didn\u0027t LGTM the previous version. 😂",
+      "parentUuid": "28afe53c_57f7b3e0",
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46aa5b7a_a2f00253",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "I just copy-pasted what was in GenerateCodeForTesting. But if you prefer std::optional, I don\u0027t mind changing both ;)",
       "parentUuid": "46aa5b7a_a2f00253",
+      "range": {
+        "startLine": 4376,
+        "startChar": 2,
+        "endLine": 4376,
+        "endChar": 17
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1b7bac_e55f96f4",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4376,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T15:27:28Z",
+      "side": 1,
+      "message": "I don\u0027t mind, it\u0027s up to you. 😊",
+      "parentUuid": "18e977c0_9e32239e",
       "range": {
         "startLine": 4376,
         "startChar": 2,
@@ -325,6 +367,30 @@
       "side": 1,
       "message": "There is a rule behind the randomness: `Branch(OpIndex, block, block)` usually doesn\u0027t compile because there are 2 matching overloads (because OpIndex can be converted to either V\u003cWord32\u003e or ConditionWithHint). I\u0027ll try to fix this in a subsequent CL, but since conditions are always Word32, it sounds reasonable to annotate them as such (and doesn\u0027t require thinking too much to do: if something is a condition, then it has to be Word32).",
       "parentUuid": "7f8291c3_2b92ab49",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 9
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d31adfa_e243fea6",
+        "filename": "test/cctest/compiler/turboshaft-test-branch-combine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T15:27:28Z",
+      "side": 1,
+      "message": "Acknowledged, I wasn\u0027t aware of the subtleties of the `Branch` assembler function.",
+      "parentUuid": "66391f3b_188a63e0",
       "range": {
         "startLine": 434,
         "startChar": 2,
