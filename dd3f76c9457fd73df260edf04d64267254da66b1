@@ -105,6 +105,24 @@
       "parentUuid": "67a5fc7b_03d06af9",
       "revId": "dd3f76c9457fd73df260edf04d64267254da66b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b540c2_999bdce9",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-07T19:31:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I fully get the question: wasm-compiler.cc and wasm-graph-assembler.cc are the graph building parts for the Turbofan compiler using `Node*`.\nThey are fully reimplemented (excluding details like the `Simd128ReverseBytes` you mentioned) in `turboshaft-graph-interface.cc`. Once all architectures have switched to using the turboshaft / `OpIndex` based implementation, those files are just going to be removed.",
+      "parentUuid": "63cbc80e_73e9da7d",
+      "revId": "dd3f76c9457fd73df260edf04d64267254da66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
