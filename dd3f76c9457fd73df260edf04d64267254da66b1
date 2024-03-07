@@ -123,6 +123,24 @@
       "parentUuid": "63cbc80e_73e9da7d",
       "revId": "dd3f76c9457fd73df260edf04d64267254da66b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbca874_09251131",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-07T19:42:19Z",
+      "side": 1,
+      "message": "Ah thanks for clarifying, so the entire `BuildChangeEndiannessLoad / Store` need to be re implemented in turboshaft. Adding a dummy implementation would be appropriated, then we can add any missing parts when testing on a BE machine.\n\nShould I create a separate issue for it on issue tracker?",
+      "parentUuid": "c8b540c2_999bdce9",
+      "revId": "dd3f76c9457fd73df260edf04d64267254da66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
