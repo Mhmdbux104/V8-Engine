@@ -54,6 +54,8 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
 
   void KeyedStoreGeneric();
   void KeyedStoreMegamorphic();
+  void KeyedStoreTransition();
+  void EnumeratedKeyedStoreTransition();
 
   void StoreIC_NoFeedback();
 
@@ -201,6 +203,18 @@ void KeyedStoreMegamorphicGenerator::Generate(
     compiler::CodeAssemblerState* state) {
   KeyedStoreGenericAssembler assembler(state, StoreMode::kSet);
   assembler.KeyedStoreMegamorphic();
+}
+
+void KeyedStoreTransitionGenerator::Generate(
+    compiler::CodeAssemblerState* state) {
+  KeyedStoreGenericAssembler assembler(state, StoreMode::kSet);
+  assembler.KeyedStoreTransition();
+}
+
+void EnumeratedKeyedStoreTransitionGenerator::Generate(
+    compiler::CodeAssemblerState* state) {
+  KeyedStoreGenericAssembler assembler(state, StoreMode::kSet);
+  assembler.EnumeratedKeyedStoreTransition();
 }
 
 // static
@@ -1253,6 +1267,222 @@ void KeyedStoreGenericAssembler::KeyedStoreMegamorphic() {
 
   KeyedStoreGeneric(context, receiver, name, value, Nothing<LanguageMode>(),
                     kUseStubCache, slot, maybe_vector);
+}
+
+void KeyedStoreGenericAssembler::KeyedStoreTransition() {
+  DCHECK(IsSet());  // Only [[Set]] handlers are stored in the stub cache.
+  using Descriptor = StoreWithVectorDescriptor;
+
+  // auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  // auto name = Parameter<Object>(Descriptor::kName);
+  // auto value = Parameter<Object>(Descriptor::kValue);
+  // auto context = Parameter<Context>(Descriptor::kContext);
+  // auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  // auto maybe_vector = Parameter<HeapObject>(Descriptor::kVector);
+
+  // KeyedStoreGeneric(context, receiver, name, value, Nothing<LanguageMode>(),
+  //                   kUseStubCache, slot, maybe_vector);
+
+  auto receiver_maybe_smi = Parameter<Object>(Descriptor::kReceiver);
+  auto name_maybe_smi = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto maybe_vector = Parameter<HeapObject>(Descriptor::kVector);
+
+  Label if_miss(this), slow(this, Label::kDeferred);
+  GotoIf(TaggedIsSmi(receiver_maybe_smi), &slow);
+  TNode<HeapObject> receiver = CAST(receiver_maybe_smi);
+  TNode<Map> receiver_map = LoadMap(receiver);
+  ExitPoint direct_exit(this);
+  // TNode<Uint16T> instance_type = LoadMapInstanceType(receiver_map);
+  // Receivers requiring non-standard element accesses (interceptors, access
+  // checks, strings and string wrappers, proxies) are handled in the runtime.
+  // GotoIf(IsCustomElementsReceiverInstanceType(instance_type), &slow);
+
+  TVARIABLE(IntPtrT, var_index);
+  TVARIABLE(Name, var_unique);
+  Label if_index(this, &var_index, Label::kDeferred), if_unique_name(this),
+      not_internalized(this);
+
+  TryToName(name_maybe_smi, &if_index, &var_index, &if_unique_name, &var_unique,
+            &slow, &not_internalized);
+
+  // Check if parameter name is a unique name.
+  // GotoIf(TaggedIsSmi(name_maybe_smi), &slow);
+  // GotoIfNot(IsUniqueName(CAST(name_maybe_smi)), &slow);
+  // TNode<Name> name = CAST(name_maybe_smi);
+  BIND(&if_index);
+  {
+    Comment("integer index");
+    // Should be Megamorphic.
+    Goto(&if_miss);
+  }
+
+  BIND(&if_unique_name);
+  {
+    Label fast_properties(this), dictionary_properties(this);
+    TNode<Name> name = var_unique.value();
+    TNode<Uint32T> bitfield3 = LoadMapBitField3(receiver_map);
+    Branch(IsSetWord32<Map::Bits3::IsDictionaryMapBit>(bitfield3),
+           &dictionary_properties, &fast_properties);
+
+    BIND(&fast_properties);
+    {
+      Comment("lookup transition");
+      CheckForAssociatedProtector(name, &slow);
+
+      TNode<Map> transition_map = FindCandidateStoreICTransitionMapHandler(
+          receiver_map, name, &if_miss);
+
+      // Validate the transition handler candidate and apply the transition.
+      StoreTransitionMapFlags flags = kStoreTransitionMapFlagsMask;
+      StoreICParameters p(context, receiver, name, value, base::nullopt, slot,
+                          maybe_vector, StoreICMode::kDefault);
+      HandleStoreICTransitionMapHandlerCase(&p, transition_map, &slow, flags);
+      Comment("done transition");
+      direct_exit.Return(value);
+    }
+
+    BIND(&dictionary_properties);
+    {
+      Comment("dictionary property store");
+      // We checked for LAST_CUSTOM_ELEMENTS_RECEIVER before, which rules out
+      // seeing global objects here (which would need special handling).
+
+      TVARIABLE(IntPtrT, var_name_index);
+      Label dictionary_found(this, &var_name_index),
+          not_found_no_insertion_index(this),
+          not_found_with_insertion_index(this, &var_name_index);
+      TNode<PropertyDictionary> properties =
+          CAST(LoadSlowProperties(CAST(receiver)));
+
+      // When dealing with class fields defined with DefineKeyedOwnIC or
+      // DefineNamedOwnIC, use the slow path to check the existing property.
+      NameDictionaryLookup<PropertyDictionary>(
+          properties, name, &slow, &var_name_index,
+          &not_found_no_insertion_index, kFindExisting,
+          &not_found_with_insertion_index);
+
+      BIND(&not_found_no_insertion_index);
+      {
+        FindInsertionEntry<PropertyDictionary>(properties, name,
+                                               &var_name_index);
+        Goto(&not_found_with_insertion_index);
+      }
+
+      BIND(&not_found_with_insertion_index);
+      {
+        // TODO(jkummerow): Also add support to correctly handle integer exotic
+        // cases for typed arrays and remove this check here.
+        GotoIf(IsJSTypedArrayMap(receiver_map), &slow);
+        CheckForAssociatedProtector(name, &slow);
+        Label extensible(this), is_private_symbol(this);
+        GotoIf(IsPrivateSymbol(name), &is_private_symbol);
+        Branch(IsSetWord32<Map::Bits3::IsExtensibleBit>(bitfield3), &extensible,
+               &slow);
+
+        BIND(&is_private_symbol);
+        {
+          CSA_DCHECK(this, IsPrivateSymbol(name));
+          // For private names, we miss to the runtime which will throw.
+          // For private symbols, we extend and store an own property.
+          Branch(IsPrivateName(CAST(name)), &slow, &extensible);
+        }
+
+        BIND(&extensible);
+        if (ShouldCheckPrototype()) {
+          DCHECK(ShouldCallSetter());
+          TVARIABLE(Object, var_accessor_pair);
+          TVARIABLE(HeapObject, var_accessor_holder);
+          LookupPropertyOnPrototypeChain(receiver_map, name, &slow,
+                                         &var_accessor_pair,
+                                         &var_accessor_holder, &slow, &slow);
+        }
+        Label add_dictionary_property_slow(this);
+        InvalidateValidityCellIfPrototype(receiver_map, bitfield3);
+        UpdateMayHaveInterestingProperty(properties, name);
+        AddToDictionary<PropertyDictionary>(properties, name, value,
+                                            &add_dictionary_property_slow,
+                                            var_name_index.value());
+        direct_exit.Return(value);
+
+        BIND(&add_dictionary_property_slow);
+        direct_exit.ReturnCallRuntime(Runtime::kAddDictionaryProperty, context,
+                                      receiver, name, value);
+      }
+    }
+  }
+
+  BIND(&not_internalized);
+  {
+    Comment("not_internalized");
+    if (v8_flags.internalize_on_the_fly) {
+      TryInternalizeString(CAST(name_maybe_smi), &if_index, &var_index,
+                           &if_unique_name, &var_unique, &slow, &slow);
+    } else {
+      Goto(&slow);
+    }
+  }
+
+  BIND(&if_miss);
+  {
+    Comment("KeyedStoreTransition_slow");
+    TailCallRuntime(Runtime::kKeyedStoreIC_Miss, context, value, slot,
+                    maybe_vector, receiver, name_maybe_smi);
+  }
+
+  BIND(&slow);
+  {
+    Comment("KeyedStoreTransition_slow");
+    TailCallRuntime(Runtime::kSetKeyedProperty, context, receiver,
+                    name_maybe_smi, value);
+  }
+}
+
+void KeyedStoreGenericAssembler::EnumeratedKeyedStoreTransition() {
+  DCHECK(IsSet());  // Only [[Set]] handlers are stored in the stub cache.
+  using Descriptor = StoreWithVectorDescriptor;
+
+  auto receiver_maybe_smi = Parameter<Object>(Descriptor::kReceiver);
+  auto key = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto maybe_vector = Parameter<HeapObject>(Descriptor::kVector);
+
+  Label slow(this, Label::kDeferred);
+  GotoIf(TaggedIsSmi(receiver_maybe_smi), &slow);
+  TNode<HeapObject> receiver = CAST(receiver_maybe_smi);
+  TNode<Map> receiver_map = LoadMap(receiver);
+  // TNode<Uint16T> instance_type = LoadMapInstanceType(receiver_map);
+  // Receivers requiring non-standard element accesses (interceptors, access
+  // checks, strings and string wrappers, proxies) are handled in the runtime.
+  // GotoIf(IsCustomElementsReceiverInstanceType(instance_type), &slow);
+
+  // Check if parameter name is a unique name.
+  TNode<Name> name = CAST(key);
+
+  Comment("lookup transition");
+  CheckForAssociatedProtector(name, &slow);
+
+  TNode<Map> transition_map =
+      FindCandidateStoreICTransitionMapHandler(receiver_map, name, &slow);
+
+  // Validate the transition handler candidate and apply the transition.
+  StoreTransitionMapFlags flags = kStoreTransitionMapFlagsMask;
+  StoreICParameters p(context, receiver, name, value, base::nullopt, slot,
+                      maybe_vector, StoreICMode::kDefault);
+  HandleStoreICTransitionMapHandlerCase(&p, transition_map, &slow, flags);
+  ExitPoint direct_exit(this);
+  direct_exit.Return(value);
+
+  BIND(&slow);
+  {
+    Comment("KeyedStoreTransition_miss");
+    TailCallRuntime(Runtime::kKeyedStoreIC_Miss, context, value, slot,
+                    maybe_vector, receiver, name);
+  }
 }
 
 void KeyedStoreGenericAssembler::StoreProperty(TNode<Context> context,
