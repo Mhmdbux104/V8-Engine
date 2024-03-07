@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0406cee7_ecd65c7a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3609,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-07T11:15:41Z",
+      "side": 1,
+      "message": "Here and probably elsewhere: If we introduce the intermediate layer, shouldn\u0027t we name it `source_metadata` here? It\u0027s not really the page anymore.",
+      "range": {
+        "startLine": 3609,
+        "startChar": 29,
+        "endLine": 3609,
+        "endChar": 40
+      },
+      "revId": "70efebe91c9a908daa2ae05858cf2ad3304307c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7142abbe_98244205",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3613,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-07T11:15:41Z",
+      "side": 1,
+      "message": "Same with this field.",
+      "range": {
+        "startLine": 3613,
+        "startChar": 9,
+        "endLine": 3613,
+        "endChar": 13
+      },
+      "revId": "70efebe91c9a908daa2ae05858cf2ad3304307c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
