@@ -237,20 +237,65 @@ Handle<Map> MapUpdater::ReconfigureToDataField(InternalIndex descriptor,
 Handle<Map> MapUpdater::ReconfigureElementsKind(ElementsKind elements_kind) {
   DCHECK_EQ(kInitialized, state_);
 
-  base::SharedMutexGuard<base::kExclusive> mutex_guard(
-      isolate_->map_updater_access());
-
   new_elements_kind_ = elements_kind;
   is_transitionable_fast_elements_kind_ =
       IsTransitionableFastElementsKind(new_elements_kind_);
 
-  if (FindRootMap() == kEnd) return result_map_;
-  if (FindTargetMap() == kEnd) return result_map_;
-  if (ConstructNewMap() == kAtIntegrityLevelSource) {
-    ConstructNewMapWithIntegrityLevelTransition();
+  return Update();
+}
+
+Handle<Map> MapUpdater::ApplyPrototypeTransition(Handle<HeapObject> prototype) {
+  DCHECK_EQ(kInitialized, state_);
+
+  // Prototype maps are replaced by deprecation when their prototype changes. No
+  // need to add a transition.
+  if (old_map_->is_prototype_map()) {
+    return Map::CopyForPrototypeTransition(isolate_, old_map_, prototype);
   }
-  DCHECK_EQ(kEnd, state_);
-  return result_map_;
+
+  new_prototype_ = prototype;
+
+  Handle<Map> res = Update();
+
+  // To avoid excessive instance migration on UpdatePrototype we back-propagate
+  // field generalizations to the original map tree.
+  if (!old_map_->is_dictionary_map() && !res->is_dictionary_map()) {
+    int root_nof = root_map_->NumberOfOwnDescriptors();
+    for (InternalIndex i : InternalIndex::Range(root_nof, old_nof_)) {
+      PropertyDetails from_details =
+          old_map_->instance_descriptors()->GetDetails(i);
+      PropertyDetails to_details = res->instance_descriptors()->GetDetails(i);
+      if (from_details == to_details ||
+          from_details.kind() != PropertyKind::kData ||
+          to_details.kind() != PropertyKind::kData ||
+          from_details.attributes() != PropertyAttributes::NONE ||
+          to_details.attributes() != PropertyAttributes::NONE ||
+          from_details.location() != PropertyLocation::kField ||
+          to_details.location() != PropertyLocation::kField) {
+        continue;
+      }
+      CHECK(IsGeneralizableTo(from_details.location(), to_details.location()));
+      if (!to_details.representation().fits_into(
+              from_details.representation())) {
+        // Try updating the field in-place to a generalized type.
+        Representation generalized = from_details.representation();
+        generalized = generalized.generalize(to_details.representation());
+        if (!from_details.representation().CanBeInPlaceChangedTo(generalized)) {
+          // Here we would have to normalize the old map. For now let's just
+          // abort, since we don't know what's better overal. Instance migration
+          // on UpdatePrototype might be better after all.
+          break;
+        }
+        Handle<FieldType> old_field_type =
+            GetOrComputeFieldType(i, from_details.location(), generalized);
+        GeneralizeField(isolate_, old_map_, i, from_details.constness(),
+                        generalized, old_field_type);
+      }
+    }
+    DCHECK(!old_map_->is_deprecated());
+  }
+
+  return res;
 }
 
 // static
@@ -271,17 +316,16 @@ Handle<Map> MapUpdater::Update() {
 
 Handle<Map> MapUpdater::UpdateImpl() {
   DCHECK_EQ(kInitialized, state_);
-  DCHECK(old_map_->is_deprecated());
-
   if (FindRootMap() == kEnd) return result_map_;
   if (FindTargetMap() == kEnd) return result_map_;
   if (ConstructNewMap() == kAtIntegrityLevelSource) {
     ConstructNewMapWithIntegrityLevelTransition();
   }
   DCHECK_EQ(kEnd, state_);
-  if (v8_flags.fast_map_update) {
+  if (V8_UNLIKELY(v8_flags.fast_map_update && old_map_->is_deprecated())) {
     TransitionsAccessor::SetMigrationTarget(isolate_, old_map_, *result_map_);
   }
+  DCHECK_EQ(kEnd, state_);
   return result_map_;
 }
 
@@ -361,6 +405,16 @@ base::Optional<Tagged<Map>> MapUpdater::TryUpdateNoLock(Isolate* isolate,
     return constructor->initial_map();
   }
   if (!old_map->EquivalentToForTransition(root_map, cmode)) return {};
+
+  if (root_map->prototype() != old_map->prototype()) {
+    Handle<Map> transition = TransitionsAccessor::GetPrototypeTransition(
+        isolate, handle(root_map, isolate),
+        handle(old_map->prototype(), isolate));
+    if (transition.is_null()) {
+      return {};
+    }
+    root_map = *transition;
+  }
 
   ElementsKind from_kind = root_map->elements_kind();
   ElementsKind to_kind = old_map->elements_kind();
@@ -560,6 +614,11 @@ bool MapUpdater::TrySaveIntegrityLevelTransitions() {
 
 MapUpdater::State MapUpdater::FindRootMap() {
   DCHECK_EQ(kInitialized, state_);
+
+  if (new_prototype_.is_null()) {
+    new_prototype_ = handle(old_map_->prototype(), isolate_);
+  }
+
   // Check the state of the root map.
   root_map_ = handle(old_map_->FindRootMap(isolate_), isolate_);
   ElementsKind from_kind = root_map_->elements_kind();
@@ -631,8 +690,14 @@ MapUpdater::State MapUpdater::FindRootMap() {
                     old_details.representation(), new_field_type_);
   }
 
-  // From here on, use the map with correct elements kind as root map.
+  // From here on, use the map with correct elements kind and prototype as root
+  // map.
+  if (root_map_->prototype() != *new_prototype_) {
+    root_map_ =
+        Map::TransitionToUpdatePrototype(isolate_, root_map_, new_prototype_);
+  }
   root_map_ = Map::AsElementsKind(isolate_, root_map_, to_kind);
+
   state_ = kAtRootMap;
   return state_;  // Not done yet.
 }
@@ -1141,6 +1206,7 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
                                  const MaybeObjectHandle& new_wrapped_type) {
   DCHECK(IsSmi(*new_wrapped_type) || IsWeak(*new_wrapped_type));
   // We store raw pointers in the queue, so no allocations are allowed.
+  DisallowGarbageCollection no_gc;
   PropertyDetails details =
       map->instance_descriptors(isolate)->GetDetails(descriptor);
   if (details.location() != PropertyLocation::kField) return;
@@ -1158,11 +1224,8 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
     backlog.pop();
 
     TransitionsAccessor transitions(isolate, current);
-    int num_transitions = transitions.NumberOfTransitions();
-    for (int i = 0; i < num_transitions; ++i) {
-      Tagged<Map> target = transitions.GetTarget(i);
-      backlog.push(target);
-    }
+    transitions.ForEachTransition(
+        &no_gc, [&backlog](Tagged<Map> target) { backlog.push(target); });
     Tagged<DescriptorArray> descriptors =
         current->instance_descriptors(isolate);
     details = descriptors->GetDetails(descriptor);

@@ -26,11 +26,6 @@ namespace internal {
 namespace compiler {
 namespace test_field_type_tracking {
 
-// TODO(ishell): fix this once TransitionToPrototype stops generalizing
-// all field representations (similar to crbug/448711 where elements kind
-// and observed transitions caused generalization of all fields).
-const bool IS_PROTO_TRANS_ISSUE_FIXED = false;
-
 // TODO(ishell): fix this once TransitionToAccessorProperty is able to always
 // keep map in fast mode.
 const bool IS_ACCESSOR_FIELD_SUPPORTED = false;
@@ -2125,111 +2120,131 @@ TEST(ReconfigurePropertySplitMapTransitionsOverflow) {
 //
 // where "p4A" and "p4B" are exactly the same properties.
 //
-// TODO(ishell): unify this test template with
-// TestReconfigureDataFieldAttribute_GeneralizeField once
-// IS_PROTO_TRANS_ISSUE_FIXED and IS_NON_EQUIVALENT_TRANSITION_SUPPORTED are
-// fixed.
+// In the case of prototype transitions the transition tree is actually
+// reshaped as:
+//
+//  {} - p0B - p1B - p2B - p3B - p4B: |map2|
+//  |
+//  * - special transition
+//  |
+//  {} - p0A - p1A - p2A - p3A - p4A: |map|
+//
+//  And the updates go via the MapUpdater. Thus back-propagating of
+//  generalizations in map2 happens at instance migration time.
+enum class UpdateDirectionCheck { kFwd, kBwd };
 template <typename TestConfig>
 static void TestGeneralizeFieldWithSpecialTransition(
     TestConfig* config, const CRFTData& from, const CRFTData& to,
-    const CRFTData& expected, ChangeAlertMechanism expected_alert) {
+    const CRFTData& expected, ChangeAlertMechanism expected_alert,
+    UpdateDirectionCheck direction = UpdateDirectionCheck::kFwd) {
   Isolate* isolate = CcTest::i_isolate();
 
-  Expectations expectations(isolate);
+  Expectations expectations_a(isolate);
 
   // Create a map, add required properties to it and initialize expectations.
-  Handle<Map> initial_map = Map::Create(isolate, 0);
-  Handle<Map> map = initial_map;
+  Handle<Map> map_a = Map::Create(isolate, 0);
   for (int i = 0; i < kPropCount; i++) {
-    map = expectations.AddDataField(map, NONE, from.constness,
-                                    from.representation, from.type);
+    map_a = expectations_a.AddDataField(map_a, NONE, from.constness,
+                                        from.representation, from.type);
   }
-  CHECK(!map->is_deprecated());
-  CHECK(map->is_stable());
-  CHECK(expectations.Check(*map));
+  CHECK(!map_a->is_deprecated());
+  CHECK(map_a->is_stable());
+  CHECK(expectations_a.Check(*map_a));
 
-  Expectations expectations2 = expectations;
+  Expectations expectations_b = expectations_a;
 
   // Apply some special transition to |map|.
-  CHECK(map->owns_descriptors());
-  Handle<Map> map2 = config->Transition(map, &expectations2);
+  CHECK(map_a->owns_descriptors());
+  Handle<Map> map_b = config->Transition(map_a, &expectations_b);
 
   // |map| should still match expectations.
-  CHECK(!map->is_deprecated());
-  CHECK(expectations.Check(*map));
+  CHECK(!map_a->is_deprecated());
+  CHECK(expectations_a.Check(*map_a));
 
-  if (config->generalizes_representations()) {
-    for (int i = 0; i < kPropCount; i++) {
-      expectations2.GeneralizeField(i);
-    }
-  }
-
-  CHECK(!map2->is_deprecated());
-  CHECK(map2->is_stable());
-  CHECK(expectations2.Check(*map2));
+  CHECK(!map_b->is_deprecated());
+  CHECK(map_b->is_stable());
+  CHECK(expectations_b.Check(*map_b));
 
   // Create new maps by generalizing representation of propX field.
-  Handle<Map> maps[kPropCount];
+  Handle<Map> updated_maps[kPropCount];
   for (int i = 0; i < kPropCount; i++) {
-    Handle<Map> new_map =
-        ReconfigureProperty(isolate, map, InternalIndex(i), PropertyKind::kData,
-                            NONE, to.representation, to.type);
-    maps[i] = new_map;
+    Handle<Map> new_map_a = map_a;
+    Handle<Map> new_map_b = map_b;
+    Handle<Map> map_to_change =
+        direction == UpdateDirectionCheck::kFwd ? map_a : map_b;
+    Handle<Map> changed_map = ReconfigureProperty(
+        isolate, map_to_change, InternalIndex(i), PropertyKind::kData, NONE,
+        to.representation, to.type);
+    updated_maps[i] = changed_map;
+    if (direction == UpdateDirectionCheck::kFwd) {
+      new_map_a = changed_map;
+    } else {
+      new_map_b = changed_map;
+    }
 
-    expectations.SetDataField(i, expected.constness, expected.representation,
-                              expected.type);
+    expectations_a.SetDataField(i, expected.constness, expected.representation,
+                                expected.type);
+    expectations_b.SetDataField(i, expected.constness, expected.representation,
+                                expected.type);
+
+    // Prototype transitions are always moved to the front. Thus both
+    // branches are independent since we have two independent property
+    // owners in each branch. However on UpdatePrototype we do propagate
+    // field types between the branches. Thus we need to call the MapUpdater
+    // once more for the changes to propagate.
+    if (new_map_a->prototype() != new_map_b->prototype()) {
+      Expectations tmp = expectations_a;
+      config->Transition(new_map_a, &tmp);
+    }
 
     switch (expected_alert) {
       case kDeprecation: {
-        CHECK(map->is_deprecated());
-        CHECK_NE(*map, *new_map);
-        CHECK(i == 0 || maps[i - 1]->is_deprecated());
-        CHECK(expectations.Check(*new_map));
+        CHECK(map_to_change->is_deprecated());
 
-        Handle<Map> new_map2 = Map::Update(isolate, map2);
-        CHECK(!new_map2->is_deprecated());
-        CHECK(!new_map2->is_dictionary_map());
+        CHECK_NE(*map_to_change, *changed_map);
+        CHECK(i == 0 || updated_maps[i - 1]->is_deprecated());
+        CHECK((direction == UpdateDirectionCheck::kFwd ? expectations_a
+                                                       : expectations_b)
+                  .Check(*changed_map));
 
+        Handle<Map> changed_map2 = Map::Update(isolate, map_to_change);
+        CHECK_EQ(*changed_map, *changed_map2);
+
+        new_map_a = Map::Update(isolate, new_map_a);
+        new_map_b = Map::Update(isolate, new_map_b);
+
+        CHECK(!new_map_a->is_deprecated());
+        CHECK(!new_map_a->is_dictionary_map());
+        CHECK(!new_map_b->is_deprecated());
+        CHECK(!new_map_b->is_dictionary_map());
+
+        // If Map::TryUpdate() manages to succeed the result must match the
+        // result of Map::Update().
         Handle<Map> tmp_map;
-        if (Map::TryUpdate(isolate, map2).ToHandle(&tmp_map)) {
-          // If Map::TryUpdate() manages to succeed the result must match the
-          // result of Map::Update().
-          CHECK_EQ(*new_map2, *tmp_map);
-        } else {
-          // Equivalent transitions should always find the updated map.
-          CHECK(config->is_non_equivalent_transition());
-        }
+        CHECK(Map::TryUpdate(isolate, map_a).ToHandle(&tmp_map));
+        CHECK_EQ(*new_map_a, *tmp_map);
+        CHECK(Map::TryUpdate(isolate, map_b).ToHandle(&tmp_map));
+        CHECK_EQ(*new_map_b, *tmp_map);
 
-        if (config->is_non_equivalent_transition()) {
-          // In case of non-equivalent transition currently we generalize all
-          // representations.
-          for (int j = 0; j < kPropCount; j++) {
-            expectations2.GeneralizeField(j);
-          }
-          CHECK(IsUndefined(new_map2->GetBackPointer(), isolate));
-          CHECK(expectations2.Check(*new_map2));
-        } else {
-          expectations2.SetDataField(i, expected.constness,
-                                     expected.representation, expected.type);
-
-          CHECK(!IsUndefined(new_map2->GetBackPointer(), isolate));
-          CHECK(expectations2.Check(*new_map2));
+        if (direction == UpdateDirectionCheck::kFwd ||
+            *new_map_a->prototype() == *new_map_b->prototype()) {
+          CHECK(expectations_a.Check(*new_map_a));
         }
+        CHECK(expectations_b.Check(*new_map_b));
+        CHECK(!IsUndefined(new_map_b->GetBackPointer(), isolate));
         break;
       }
       case kFieldOwnerDependency: {
-        CHECK(!map->is_deprecated());
-        // TODO(ishell): Review expectations once IS_PROTO_TRANS_ISSUE_FIXED is
-        // removed.
-        CHECK(!IS_PROTO_TRANS_ISSUE_FIXED);
-        CHECK_EQ(*map, *new_map);
-        CHECK(expectations.Check(*new_map));
+        CHECK(!map_a->is_deprecated());
+        CHECK_EQ(*map_a, *new_map_a);
+        CHECK_NE(*map_a, *new_map_b);
 
-        CHECK(!map2->is_deprecated());
-        CHECK_NE(*map2, *new_map);
-        expectations2.SetDataField(i, expected.constness,
-                                   expected.representation, expected.type);
-        CHECK(expectations2.Check(*map2));
+        CHECK(!map_b->is_deprecated());
+        CHECK_EQ(*map_b, *new_map_b);
+        CHECK_NE(*map_b, *new_map_a);
+
+        CHECK(expectations_b.Check(*new_map_b));
+        CHECK(expectations_a.Check(*new_map_a));
         break;
       }
       case kNoAlert:
@@ -2238,17 +2253,17 @@ static void TestGeneralizeFieldWithSpecialTransition(
     }
   }
 
-  Handle<Map> active_map = maps[kPropCount - 1];
+  Handle<Map> active_map = updated_maps[kPropCount - 1];
+  Handle<Map> old_map = direction == UpdateDirectionCheck::kFwd ? map_a : map_b;
   CHECK(!active_map->is_deprecated());
-
   // Update all deprecated maps and check that they are now the same.
-  Handle<Map> updated_map = Map::Update(isolate, map);
+  Handle<Map> updated_map = Map::Update(isolate, old_map);
   CHECK_EQ(*active_map, *updated_map);
-  CheckMigrationTarget(isolate, *map, *updated_map);
+  CheckMigrationTarget(isolate, *map_a, *updated_map);
   for (int i = 0; i < kPropCount; i++) {
-    updated_map = Map::Update(isolate, maps[i]);
+    updated_map = Map::Update(isolate, updated_maps[i]);
     CHECK_EQ(*active_map, *updated_map);
-    CheckMigrationTarget(isolate, *maps[i], *updated_map);
+    CheckMigrationTarget(isolate, *updated_maps[i], *updated_map);
   }
 }
 
@@ -2272,9 +2287,6 @@ TEST(ElementsKindTransitionFromMapOwningDescriptor) {
       return Map::CopyForPreventExtensions(CcTest::i_isolate(), map, attributes,
                                            symbol, "CopyForPreventExtensions");
     }
-    // TODO(ishell): remove once IS_PROTO_TRANS_ISSUE_FIXED is removed.
-    bool generalizes_representations() const { return false; }
-    bool is_non_equivalent_transition() const { return false; }
 
     PropertyAttributes attributes;
     Handle<Symbol> symbol;
@@ -2306,6 +2318,34 @@ TEST(ElementsKindTransitionFromMapOwningDescriptor) {
         {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
         {PropertyConstness::kMutable, Representation::Tagged(), any_type},
         kFieldOwnerDependency);
+
+    TestGeneralizeFieldWithSpecialTransition(
+        &configs[i],
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type},
+        kFieldOwnerDependency, UpdateDirectionCheck::kBwd);
+
+    TestGeneralizeFieldWithSpecialTransition(
+        &configs[i],
+        {PropertyConstness::kMutable, Representation::Double(), any_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type},
+        kFieldOwnerDependency, UpdateDirectionCheck::kBwd);
+
+    TestGeneralizeFieldWithSpecialTransition(
+        &configs[i],
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::Double(), value_type},
+        {PropertyConstness::kMutable, Representation::Double(), any_type},
+        kDeprecation);
+
+    TestGeneralizeFieldWithSpecialTransition(
+        &configs[i],
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::Double(), value_type},
+        {PropertyConstness::kMutable, Representation::Double(), any_type},
+        kDeprecation, UpdateDirectionCheck::kBwd);
   }
 }
 
@@ -2341,9 +2381,6 @@ TEST(ElementsKindTransitionFromMapNotOwningDescriptor) {
       return Map::CopyForPreventExtensions(isolate, map, attributes, symbol,
                                            "CopyForPreventExtensions");
     }
-    // TODO(ishell): remove once IS_PROTO_TRANS_ISSUE_FIXED is removed.
-    bool generalizes_representations() const { return false; }
-    bool is_non_equivalent_transition() const { return false; }
 
     PropertyAttributes attributes;
     Handle<Symbol> symbol;
@@ -2375,6 +2412,34 @@ TEST(ElementsKindTransitionFromMapNotOwningDescriptor) {
         {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
         {PropertyConstness::kMutable, Representation::Tagged(), any_type},
         kFieldOwnerDependency);
+
+    TestGeneralizeFieldWithSpecialTransition(
+        &configs[i],
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type},
+        kFieldOwnerDependency, UpdateDirectionCheck::kBwd);
+
+    TestGeneralizeFieldWithSpecialTransition(
+        &configs[i],
+        {PropertyConstness::kMutable, Representation::Double(), any_type},
+        {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+        {PropertyConstness::kMutable, Representation::Tagged(), any_type},
+        kFieldOwnerDependency, UpdateDirectionCheck::kBwd);
+
+    TestGeneralizeFieldWithSpecialTransition(
+        &configs[i],
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::Double(), value_type},
+        {PropertyConstness::kMutable, Representation::Double(), any_type},
+        kDeprecation);
+
+    TestGeneralizeFieldWithSpecialTransition(
+        &configs[i],
+        {PropertyConstness::kMutable, Representation::Smi(), any_type},
+        {PropertyConstness::kMutable, Representation::Double(), value_type},
+        {PropertyConstness::kMutable, Representation::Double(), any_type},
+        kDeprecation, UpdateDirectionCheck::kBwd);
   }
 }
 
@@ -2398,14 +2463,9 @@ TEST(PrototypeTransitionFromMapOwningDescriptor) {
     }
 
     Handle<Map> Transition(Handle<Map> map, Expectations* expectations) {
-      return Map::TransitionToUpdatePrototype(CcTest::i_isolate(), map,
-                                              prototype_);
+      MapUpdater update(CcTest::i_isolate(), map);
+      return update.ApplyPrototypeTransition(prototype_);
     }
-    // TODO(ishell): remove once IS_PROTO_TRANS_ISSUE_FIXED is removed.
-    bool generalizes_representations() const {
-      return !IS_PROTO_TRANS_ISSUE_FIXED;
-    }
-    bool is_non_equivalent_transition() const { return true; }
   };
   TestConfig config;
   TestGeneralizeFieldWithSpecialTransition(
@@ -2420,6 +2480,31 @@ TEST(PrototypeTransitionFromMapOwningDescriptor) {
       {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
       {PropertyConstness::kMutable, Representation::Tagged(), any_type},
       kFieldOwnerDependency);
+
+  TestGeneralizeFieldWithSpecialTransition(
+      &config, {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type},
+      kFieldOwnerDependency, UpdateDirectionCheck::kBwd);
+
+  TestGeneralizeFieldWithSpecialTransition(
+      &config,
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type},
+      kFieldOwnerDependency, UpdateDirectionCheck::kBwd);
+
+  TestGeneralizeFieldWithSpecialTransition(
+      &config, {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), value_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      kDeprecation);
+
+  TestGeneralizeFieldWithSpecialTransition(
+      &config, {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), value_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      kDeprecation, UpdateDirectionCheck::kBwd);
 }
 
 TEST(PrototypeTransitionFromMapNotOwningDescriptor) {
@@ -2446,20 +2531,17 @@ TEST(PrototypeTransitionFromMapNotOwningDescriptor) {
 
       // Add one more transition to |map| in order to prevent descriptors
       // ownership.
-      CHECK(map->owns_descriptors());
-      Map::CopyWithField(isolate, map, CcTest::MakeString("foo"), any_type,
-                         NONE, PropertyConstness::kMutable,
-                         Representation::Smi(), INSERT_TRANSITION)
-          .ToHandleChecked();
+      if (map->owns_descriptors()) {
+        Map::CopyWithField(isolate, map, CcTest::MakeString("foo"), any_type,
+                           NONE, PropertyConstness::kMutable,
+                           Representation::Smi(), INSERT_TRANSITION)
+            .ToHandleChecked();
+      }
       CHECK(!map->owns_descriptors());
 
-      return Map::TransitionToUpdatePrototype(isolate, map, prototype_);
+      MapUpdater update(isolate, map);
+      return update.ApplyPrototypeTransition(prototype_);
     }
-    // TODO(ishell): remove once IS_PROTO_TRANS_ISSUE_FIXED is removed.
-    bool generalizes_representations() const {
-      return !IS_PROTO_TRANS_ISSUE_FIXED;
-    }
-    bool is_non_equivalent_transition() const { return true; }
   };
   TestConfig config;
   TestGeneralizeFieldWithSpecialTransition(
@@ -2474,6 +2556,31 @@ TEST(PrototypeTransitionFromMapNotOwningDescriptor) {
       {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
       {PropertyConstness::kMutable, Representation::Tagged(), any_type},
       kFieldOwnerDependency);
+
+  TestGeneralizeFieldWithSpecialTransition(
+      &config, {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type},
+      kFieldOwnerDependency, UpdateDirectionCheck::kBwd);
+
+  TestGeneralizeFieldWithSpecialTransition(
+      &config,
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
+      {PropertyConstness::kMutable, Representation::Tagged(), any_type},
+      kFieldOwnerDependency, UpdateDirectionCheck::kBwd);
+
+  TestGeneralizeFieldWithSpecialTransition(
+      &config, {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), value_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      kDeprecation);
+
+  TestGeneralizeFieldWithSpecialTransition(
+      &config, {PropertyConstness::kMutable, Representation::Smi(), any_type},
+      {PropertyConstness::kMutable, Representation::Double(), value_type},
+      {PropertyConstness::kMutable, Representation::Double(), any_type},
+      kDeprecation, UpdateDirectionCheck::kBwd);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
