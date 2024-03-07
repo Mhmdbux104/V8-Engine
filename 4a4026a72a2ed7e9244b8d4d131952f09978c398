@@ -16,6 +16,228 @@
       "message": "Thanks for the comments and your help to resolve bot failures.",
       "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e5e01e_e3eeb563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "Generally lgtm! Main thing that\u0027s missing is tests. Please add test262-staging tests for this. The only tests I see are for parsing.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cd14ae_3daaf5fb",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "Nit: Please move this up to be below L373, with the other boolean flags.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 33
+      },
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd14a2a_80f31458",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "Nit: capitalize",
+      "range": {
+        "startLine": 857,
+        "startChar": 5,
+        "endLine": 857,
+        "endChar": 7
+      },
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb173abc_d3814766",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "Please also add printing for the state and length for easy debugging.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fa8e21_5fdfe1cb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need the `is_valid()` check. If `prev_disposables_stack_` was already invalid, `set_current_disposables_stack(prev_disposables_stack_)` should be equivalent to setting it to an invalid register via `Register()`.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff13576e_3a0945d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "Nit: The usual convention is that the flag check comes first in `\u0026\u0026`.",
+      "range": {
+        "startLine": 1758,
+        "startChar": 13,
+        "endLine": 1758,
+        "endChar": 54
+      },
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1610ea14_8bc250ec",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "`oddball.h` should go above `object-macros.h`.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5142b6e_305d6fee",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 6117,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "Any reason why `isolate` is the second parameter? The normal convention is `isolate` is always the first. (There are a few exceptions though, like `handle`.)",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c853d633_e64a2ab8",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "More succinct to do `return isolate-\u003efactory()-\u003eNewJSDisposableStack();` directly, also avoids making a Handle just to dereference it to return the value.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50a7fb3_dbc9dbec",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "This `GetProperty` call needs to account for the possibility of an exception being thrown, since JS allows arbitrary getters. Please also add a test for this case.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9009f34_7e44d892",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "Similarly as above I think it\u0027d be more succinct to do `return` directly here for the result.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3806deae_428c7177",
+        "filename": "test/unittests/parser/decls-unittest.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-07T01:40:24Z",
+      "side": 1,
+      "message": "These tests seem strange given the `console.log(42)`s in them. This file should only contain tests that strictly test parsing. End-to-end tests like the dispose method is actually called, in the right order, etc, should be done in a test262 staging or mjsunit test.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
