@@ -144,6 +144,8 @@
       'V8 Linux - full debug builder': 'full_debug_x86',
       'V8 Mac64 - full debug builder': 'full_debug_x64',
       'V8 Random Deopt Fuzzer - debug': 'debug_x64',
+      # Misc.
+      'V8 Official Release Branch Builder' : 'official_on_release_branch',
     },
     'client.v8.clusterfuzz': {
       'V8 Centipede Linux64 ASAN  - debug builder':
@@ -646,6 +648,8 @@
       'release_bot', 'x64', 'v8_verify_deterministic'],
     'release_x64_webassembly_disabled': [
       'release_bot', 'x64', 'webassembly_disabled'],
+    'official_on_release_branch': [
+      'release_bot', 'x64', 'official', 'v8_is_on_release_branch'],
 
     # Official configs for x64.
     'official_x64': [
@@ -1116,6 +1120,10 @@
 
     'v8_full_debug': {
       'gn_args': 'v8_optimized_debug=false',
+    },
+
+    'v8_is_on_release_branch': {
+      'gn_args': 'v8_is_on_release_branch=true',
     },
 
     'v8_optimized_debug': {
