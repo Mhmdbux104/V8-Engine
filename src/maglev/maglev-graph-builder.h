@@ -2037,6 +2037,14 @@ class MaglevGraphBuilder {
                                      AllocationType allocation);
   ValueNode* BuildAllocateFastObject(FastFixedArray array,
                                      AllocationType allocation);
+  template <CreateArgumentsType type>
+  ValueNode* BuildAllocateFastObject(FastArgumentsObject arguments,
+                                     AllocationType allocation);
+
+  ArgumentsElements* BuildArgumentsElements(CreateArgumentsType type);
+
+  template <CreateArgumentsType type>
+  ValueNode* BuildArgumentsObject();
 
   template <Operation kOperation>
   void BuildGenericUnaryOperationNode();
