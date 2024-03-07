@@ -386,7 +386,7 @@ class PipelineData {
   Zone* graph_zone() const { return graph_zone_; }
   Graph* graph() const { return graph_; }
   void set_graph(Graph* graph) { graph_ = graph; }
-  turboshaft::PipelineData GetTurboshaftPipelineData(
+  turboshaft::PipelineData& GetTurboshaftPipelineData(
       turboshaft::TurboshaftPipelineKind kind) {
     if (!ts_data_.has_value()) {
       ts_data_.emplace(kind, info_, schedule_, graph_zone_, info_->zone(),
@@ -783,8 +783,10 @@ class PipelineImpl final {
 
   void VerifyGeneratedCodeIsIdempotent();
   void RunPrintAndVerify(const char* phase, bool untyped = false);
-  bool SelectInstructionsAndAssemble(CallDescriptor* call_descriptor);
-  MaybeHandle<Code> GenerateCode(CallDescriptor* call_descriptor);
+  bool SelectInstructionsAndAssemble(CallDescriptor* call_descriptor,
+                                     bool turboshaft = false);
+  MaybeHandle<Code> GenerateCode(CallDescriptor* call_descriptor,
+                                 bool turboshaft = false);
   void AllocateRegisters(const RegisterConfiguration* config,
                          CallDescriptor* call_descriptor, bool run_verifier);
 
@@ -4345,6 +4347,73 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
 }
 
 // static
+std::tuple<compiler::PipelineData*, turboshaft::PipelineData*>
+Pipeline::MakePipelineDataForTesting(OptimizedCompilationInfo* info,
+                                     Isolate* isolate, Zone* zone) {
+  ZoneStats* zone_stats = zone->New<ZoneStats>(isolate->allocator());
+  PipelineData* data = zone->New<PipelineData>(
+      zone_stats, info, isolate, isolate->allocator(), nullptr, nullptr,
+      nullptr, nullptr, nullptr, nullptr, AssemblerOptions::Default(isolate),
+      nullptr);
+  turboshaft::PipelineData* ts_data =
+      &data->GetTurboshaftPipelineData(turboshaft::TurboshaftPipelineKind::kJS);
+  return {data, ts_data};
+}
+
+// static
+void Pipeline::FreeTestingPipelineDataAndZoneStats(PipelineData* data) {
+  ZoneStats* zone_stats = data->zone_stats();
+  data->~PipelineData();
+  zone_stats->~ZoneStats();
+}
+
+// static
+MaybeHandle<Code> Pipeline::GenerateCodeForTestingTurboshaft(
+    OptimizedCompilationInfo* info, Isolate* isolate,
+    CallDescriptor* call_descriptor, PipelineData* data,
+    const AssemblerOptions& options) {
+  PipelineJobScope scope(data, isolate->counters()->runtime_call_stats());
+  std::unique_ptr<TurbofanPipelineStatistics> pipeline_statistics;
+  if (v8_flags.turbo_stats || v8_flags.turbo_stats_nvp) {
+    pipeline_statistics.reset(new TurbofanPipelineStatistics(
+        info, isolate->GetTurboStatistics(), data->zone_stats()));
+    pipeline_statistics->BeginPhaseKind("V8.TFTestCodegen");
+  }
+
+  PipelineImpl pipeline(data);
+
+  if (info->trace_turbo_json()) {
+    {
+      TurboJsonFile json_of(info, std::ios_base::trunc);
+      json_of << "{\"function\":\"" << info->GetDebugName().get()
+              << "\", \"source\":\"\",\n\"phases\":[";
+    }
+    {
+      UnparkedScopeIfNeeded scope(data->broker());
+      AllowHandleDereference allow_deref;
+
+      TurboJsonFile json_of(data->info(), std::ios_base::app);
+      PrintTurboshaftGraphForTurbolizer(
+          json_of,
+          data->GetTurboshaftPipelineData(
+                  turboshaft::TurboshaftPipelineKind::kJS)
+              .graph(),
+          "V8.TSMachineCode", data->node_origins(), data->graph_zone());
+    }
+  }
+
+  info->tick_counter().TickAndMaybeEnterSafepoint();
+
+  Handle<Code> code;
+  if (pipeline.GenerateCode(call_descriptor, /*turboshaft*/ true)
+          .ToHandle(&code) &&
+      pipeline.CommitDependencies(code)) {
+    return code;
+  }
+  return {};
+}
+
+// static
 std::unique_ptr<TurbofanCompilationJob> Pipeline::NewCompilationJob(
     Isolate* isolate, Handle<JSFunction> function, CodeKind code_kind,
     bool has_script, BytecodeOffset osr_offset) {
@@ -4724,19 +4793,25 @@ MaybeHandle<Code> PipelineImpl::FinalizeCode(bool retire_broker) {
 }
 
 bool PipelineImpl::SelectInstructionsAndAssemble(
-    CallDescriptor* call_descriptor) {
+    CallDescriptor* call_descriptor, bool turboshaft) {
   Linkage linkage(call_descriptor);
 
   // Perform instruction selection and register allocation.
-  if (!SelectInstructions(&linkage)) return false;
+  if (turboshaft) {
+    if (!SelectInstructionsTurboshaft(&linkage)) return false;
+    AllocateRegisters(linkage.GetIncomingDescriptor(), false);
+  } else {
+    if (!SelectInstructions(&linkage)) return false;
+  }
 
   // Generate the final machine code.
   AssembleCode(&linkage);
   return true;
 }
 
-MaybeHandle<Code> PipelineImpl::GenerateCode(CallDescriptor* call_descriptor) {
-  if (!SelectInstructionsAndAssemble(call_descriptor)) {
+MaybeHandle<Code> PipelineImpl::GenerateCode(CallDescriptor* call_descriptor,
+                                             bool turboshaft) {
+  if (!SelectInstructionsAndAssemble(call_descriptor, turboshaft)) {
     return MaybeHandle<Code>();
   }
   return FinalizeCode();
