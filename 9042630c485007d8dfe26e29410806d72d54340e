@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c57540_c17aa97a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2024-03-07T05:42:11Z",
+      "side": 1,
+      "message": "Hi Darius, PTAL! Only add revec support for S128Select in this patch. We will add support for relaxed simd ops in ternary op list in a separate patch.",
+      "revId": "9042630c485007d8dfe26e29410806d72d54340e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
