@@ -52,6 +52,11 @@ class MachineGraph;
 class Schedule;
 class SourcePositionTable;
 struct WasmCompilationData;
+class PipelineData;
+
+namespace turboshaft {
+class PipelineData;
+}
 
 struct InstructionRangesAsJSON {
   const InstructionSequence* sequence;
@@ -131,6 +136,17 @@ class Pipeline : public AllStatic {
       OptimizedCompilationInfo* info, Isolate* isolate,
       CallDescriptor* call_descriptor, Graph* graph,
       const AssemblerOptions& options, Schedule* schedule = nullptr);
+
+  // Run the instruction selector on a turboshaft graph and generate code.
+  V8_EXPORT_PRIVATE static MaybeHandle<Code> GenerateCodeForTestingTurboshaft(
+      OptimizedCompilationInfo* info, Isolate* isolate,
+      CallDescriptor* call_descriptor, PipelineData* data,
+      const AssemblerOptions& options);
+
+  V8_EXPORT_PRIVATE static std::tuple<compiler::PipelineData*,
+                                      turboshaft::PipelineData*>
+  MakePipelineDataForTesting(OptimizedCompilationInfo* info, Isolate* isolate,
+                             Zone* zone);
 
   // Run just the register allocator phases.
   V8_EXPORT_PRIVATE static void AllocateRegistersForTesting(
