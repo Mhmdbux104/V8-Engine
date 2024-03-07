@@ -34,6 +34,24 @@
       "parentUuid": "208e9836_65918b2b",
       "revId": "4e2cca39751ed0fb923a325c1cf1f48bf0a3086b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5b813d_90a3705e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-07T09:31:04Z",
+      "side": 1,
+      "message": "This is the central-stack branch which exists for all wrappers, not just the JSPI ones. Because any wrapper could be called from a secondary stack, and needs to switch to the central stack in this case.",
+      "parentUuid": "41c80dd8_2646e3a0",
+      "revId": "4e2cca39751ed0fb923a325c1cf1f48bf0a3086b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
