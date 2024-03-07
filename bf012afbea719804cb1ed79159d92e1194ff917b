@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "245afbde_d57025a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-07T15:23:22Z",
+      "side": 1,
+      "message": "ptal\n\nas discussed offline I\n* added a back pointer\n* added tests\n* and of course fixed some bugs revealed by the tests (thanks for reminding me..)",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
