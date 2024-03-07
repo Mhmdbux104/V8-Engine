@@ -2395,6 +2395,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     SimpleInstallFunction(isolate_, isolate_->initial_object_prototype(),
                           "toLocaleString",
                           Builtin::kObjectPrototypeToLocaleString, 0, true);
+    isolate_->initial_object_prototype()->map()->set_prototype_validity_cell(
+        ReadOnlyRoots(isolate_).ip_vi_vt_validity_cell(), kRelaxedStore);
   }
 
   Handle<JSObject> global(native_context()->global_object(), isolate());

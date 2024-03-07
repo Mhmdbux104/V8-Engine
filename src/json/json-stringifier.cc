@@ -795,13 +795,23 @@ Handle<String> JsonStringifier::ConstructCircularStructureErrorMessage(
 }
 
 bool MayHaveInterestingProperties(Isolate* isolate, Tagged<JSReceiver> object) {
-  for (PrototypeIterator iter(isolate, object, kStartAtReceiver);
-       !iter.IsAtEnd(); iter.Advance()) {
-    if (iter.GetCurrent()->map()->may_have_interesting_properties()) {
-      return true;
+  Tagged<Map> map = object->map();
+  Handle<Object> maybe_prototype;
+  if (IsJSGlobalObjectMap(map)) {
+    DCHECK(map->is_prototype_map());
+    maybe_prototype = isolate->global_object();
+  } else {
+    maybe_prototype =
+        handle(map->GetPrototypeChainRootMap(isolate)->prototype(), isolate);
+  }
+  if (IsJSObjectThatCanBeTrackedAsPrototype(*maybe_prototype)) {
+    Handle<JSObject> prototype = Handle<JSObject>::cast(maybe_prototype);
+    if (prototype->map()->IsInterestingBitValidityCellValid() &&
+        !object->map()->may_have_interesting_properties()) {
+      return false;
     }
   }
-  return false;
+  return true;
 }
 
 template <bool deferred_string_key>
