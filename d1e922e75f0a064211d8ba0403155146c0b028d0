@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f72616c_213fe75a",
+        "filename": "src/compiler/pipeline-data-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-07T14:34:21Z",
+      "side": 1,
+      "message": "Same thing, used to be in pipeline.cc.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "d1e922e75f0a064211d8ba0403155146c0b028d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb813d7c_8d608716",
+        "filename": "src/compiler/pipeline-data-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-07T14:34:21Z",
+      "side": 1,
+      "message": "This used to be in pipeline.cc, I thought that it wasn\u0027t worth putting it in a separate .cc file, so I made it `inline`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "d1e922e75f0a064211d8ba0403155146c0b028d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b50f93a_b67cb872",
+        "filename": "src/compiler/pipeline-data-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-07T14:34:21Z",
+      "side": 1,
+      "message": "This is just cut-paste from pipeline.cc, no changes at all.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 600,
+        "endChar": 2
+      },
+      "revId": "d1e922e75f0a064211d8ba0403155146c0b028d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

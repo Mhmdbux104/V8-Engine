@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28afe53c_57f7b3e0",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4368,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-07T14:34:21Z",
+      "side": 1,
+      "message": "Ah right very good point. I wasn\u0027t a fan of this code, but didn\u0027t bother to try to hard to change it either.\nUnfortunately, PipelineData is a defined only in pipeline.cc, so the unique_ptr can\u0027t destroy it in turboshaft-codegen-tester.h (at least not without calling back to Pipeline, which kinda defeats the point). So, I extracted PipelineData into its own file, and now I can create my PipelineData easily in turboshaft-codegen-tester.h, it doesn\u0027t even have to be a pointer, so all good! 😊 I\u0027ll need a new +1 though because this touched new files ;)",
+      "parentUuid": "61abebba_3998d0a6",
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46aa5b7a_a2f00253",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-03-07T11:03:34Z",
       "side": 1,
       "message": "Nit: I guess, this could be a `std::optional` instead.",
+      "range": {
+        "startLine": 4376,
+        "startChar": 2,
+        "endLine": 4376,
+        "endChar": 17
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e977c0_9e32239e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4376,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-07T14:34:21Z",
+      "side": 1,
+      "message": "I just copy-pasted what was in GenerateCodeForTesting. But if you prefer std::optional, I don\u0027t mind changing both ;)",
+      "parentUuid": "46aa5b7a_a2f00253",
       "range": {
         "startLine": 4376,
         "startChar": 2,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc666db0_ea050df3",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-07T14:34:21Z",
+      "side": 1,
+      "message": "Ah, good point, I didn\u0027t realize that, thanks :)",
+      "parentUuid": "aa7003b2_d80cf5a7",
+      "range": {
+        "startLine": 141,
+        "startChar": 45,
+        "endLine": 141,
+        "endChar": 77
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4daf55f_23f05d55",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-03-07T11:03:34Z",
       "side": 1,
       "message": "This should probably also have `ForTesting` as a suffix.",
+      "range": {
+        "startLine": 151,
+        "startChar": 32,
+        "endLine": 151,
+        "endChar": 67
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3467124_805f93ce",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-07T14:34:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4daf55f_23f05d55",
       "range": {
         "startLine": 151,
         "startChar": 32,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d21211_880b2b4e",
+        "filename": "test/cctest/compiler/turboshaft-codegen-tester.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-07T14:34:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f9e1e12_5947313d",
+      "range": {
+        "startLine": 144,
+        "startChar": 43,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa62b522_11c45515",
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "184acbbd_1560f754",
+        "filename": "test/cctest/compiler/turboshaft-codegen-tester.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-07T14:34:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa62b522_11c45515",
+      "range": {
+        "startLine": 194,
+        "startChar": 45,
+        "endLine": 194,
+        "endChar": 54
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f8291c3_2b92ab49",
@@ -163,6 +301,30 @@
       "writtenOn": "2024-03-07T11:03:34Z",
       "side": 1,
       "message": "Nit: There seems to be a decent amount of randomness involved whether you use `V\u003cT\u003e` or `OpIndex`. Similar line 457 and following tests.",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 9
+      },
+      "revId": "2618754c2b3ee0954b417941804662c0162ae83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66391f3b_188a63e0",
+        "filename": "test/cctest/compiler/turboshaft-test-branch-combine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-07T14:34:21Z",
+      "side": 1,
+      "message": "There is a rule behind the randomness: `Branch(OpIndex, block, block)` usually doesn\u0027t compile because there are 2 matching overloads (because OpIndex can be converted to either V\u003cWord32\u003e or ConditionWithHint). I\u0027ll try to fix this in a subsequent CL, but since conditions are always Word32, it sounds reasonable to annotate them as such (and doesn\u0027t require thinking too much to do: if something is a condition, then it has to be Word32).",
+      "parentUuid": "7f8291c3_2b92ab49",
       "range": {
         "startLine": 434,
         "startChar": 2,
