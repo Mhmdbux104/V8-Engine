@@ -226,7 +226,7 @@ void CheckThisIndexedPropertyHandler(
             .FromJust());
 }
 
-void CheckThisNamedPropertyHandler(
+bool CheckThisNamedPropertyHandler(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   v8::Isolate* isolate = info.GetIsolate();
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyHandler));
@@ -234,6 +234,7 @@ void CheckThisNamedPropertyHandler(
   CHECK(info.This()
             ->Equals(isolate->GetCurrentContext(), bottom_global.Get(isolate))
             .FromJust());
+  return false;
 }
 
 void CheckThisIndexedPropertyDefiner(
@@ -247,15 +248,15 @@ void CheckThisIndexedPropertyDefiner(
             .FromJust());
 }
 
-void CheckThisNamedPropertyDefiner(
-    Local<Name> property, const v8::PropertyDescriptor& desc,
-    const v8::PropertyCallbackInfo<v8::Value>& info) {
+bool CheckThisNamedPropertyDefiner(Local<Name> property,
+                                   const v8::PropertyDescriptor& desc,
+                                   const v8::PropertyCallbackInfo<void>& info) {
   v8::Isolate* isolate = info.GetIsolate();
-  CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyDefiner));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
             ->Equals(isolate->GetCurrentContext(), bottom_global.Get(isolate))
             .FromJust());
+  return false;
 }
 
 void CheckThisIndexedPropertySetter(
@@ -279,7 +280,7 @@ void CheckThisIndexedPropertyDescriptor(
             .FromJust());
 }
 
-void CheckThisNamedPropertyDescriptor(
+bool CheckThisNamedPropertyDescriptor(
     Local<Name> property, const v8::PropertyCallbackInfo<v8::Value>& info) {
   v8::Isolate* isolate = info.GetIsolate();
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyDescriptor));
@@ -287,17 +288,17 @@ void CheckThisNamedPropertyDescriptor(
   CHECK(info.This()
             ->Equals(isolate->GetCurrentContext(), bottom_global.Get(isolate))
             .FromJust());
+  return false;
 }
 
-void CheckThisNamedPropertySetter(
-    Local<Name> property, Local<Value> value,
-    const v8::PropertyCallbackInfo<v8::Value>& info) {
+bool CheckThisNamedPropertySetter(Local<Name> property, Local<Value> value,
+                                  const v8::PropertyCallbackInfo<void>& info) {
   v8::Isolate* isolate = info.GetIsolate();
-  CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertySetter));
   // The request is not intercepted so don't call ApiTestFuzzer::Fuzz() here.
   CHECK(info.This()
             ->Equals(isolate->GetCurrentContext(), bottom_global.Get(isolate))
             .FromJust());
+  return false;
 }
 
 void CheckThisIndexedPropertyQuery(
@@ -310,8 +311,7 @@ void CheckThisIndexedPropertyQuery(
             .FromJust());
 }
 
-
-void CheckThisNamedPropertyQuery(
+bool CheckThisNamedPropertyQuery(
     Local<Name> property, const v8::PropertyCallbackInfo<v8::Integer>& info) {
   v8::Isolate* isolate = info.GetIsolate();
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyQuery));
@@ -319,8 +319,8 @@ void CheckThisNamedPropertyQuery(
   CHECK(info.This()
             ->Equals(isolate->GetCurrentContext(), bottom_global.Get(isolate))
             .FromJust());
+  return false;
 }
-
 
 void CheckThisIndexedPropertyDeleter(
     uint32_t index, const v8::PropertyCallbackInfo<v8::Boolean>& info) {
@@ -332,8 +332,7 @@ void CheckThisIndexedPropertyDeleter(
             .FromJust());
 }
 
-
-void CheckThisNamedPropertyDeleter(
+bool CheckThisNamedPropertyDeleter(
     Local<Name> property, const v8::PropertyCallbackInfo<v8::Boolean>& info) {
   v8::Isolate* isolate = info.GetIsolate();
   CheckReturnValue(info, FUNCTION_ADDR(CheckThisNamedPropertyDeleter));
@@ -341,8 +340,8 @@ void CheckThisNamedPropertyDeleter(
   CHECK(info.This()
             ->Equals(isolate->GetCurrentContext(), bottom_global.Get(isolate))
             .FromJust());
+  return false;
 }
-
 
 void CheckThisIndexedPropertyEnumerator(
     const v8::PropertyCallbackInfo<v8::Array>& info) {
@@ -490,21 +489,23 @@ bool set_was_called = false;
 
 int set_was_called_counter = 0;
 
-void GetterCallback(Local<Name> property,
+bool GetterCallback(Local<Name> property,
                     const v8::PropertyCallbackInfo<v8::Value>& info) {
   get_was_called = true;
+  return false;
 }
 
-void SetterCallback(Local<Name> property, Local<Value> value,
-                    const v8::PropertyCallbackInfo<v8::Value>& info) {
+bool SetterCallback(Local<Name> property, Local<Value> value,
+                    const v8::PropertyCallbackInfo<void>& info) {
   set_was_called = true;
   set_was_called_counter++;
+  return false;
 }
 
-void InterceptingSetterCallback(
-    Local<Name> property, Local<Value> value,
-    const v8::PropertyCallbackInfo<v8::Value>& info) {
+bool InterceptingSetterCallback(Local<Name> property, Local<Value> value,
+                                const v8::PropertyCallbackInfo<void>& info) {
   info.GetReturnValue().Set(value);
+  return true;
 }
 
 }  // namespace
@@ -719,19 +720,21 @@ namespace {
 bool get_was_called_in_order = false;
 bool define_was_called_in_order = false;
 
-void GetterCallbackOrder(Local<Name> property,
+bool GetterCallbackOrder(Local<Name> property,
                          const v8::PropertyCallbackInfo<v8::Value>& info) {
   get_was_called_in_order = true;
   CHECK(!define_was_called_in_order);
   info.GetReturnValue().Set(property);
+  return true;
 }
 
-void DefinerCallbackOrder(Local<Name> property,
+bool DefinerCallbackOrder(Local<Name> property,
                           const v8::PropertyDescriptor& desc,
-                          const v8::PropertyCallbackInfo<v8::Value>& info) {
+                          const v8::PropertyCallbackInfo<void>& info) {
   // Get called before DefineProperty because we query the descriptor first.
   CHECK(get_was_called_in_order);
   define_was_called_in_order = true;
+  return false;
 }
 
 }  // namespace
@@ -5202,7 +5205,8 @@ THREADED_TEST(GetOwnPropertyNamesWithInterceptor) {
   obj_template->SetHandler(v8::IndexedPropertyHandlerConfiguration(
       nullptr, nullptr, nullptr, nullptr, IndexedPropertyEnumerator));
   obj_template->SetHandler(v8::NamedPropertyHandlerConfiguration(
-      nullptr, nullptr, nullptr, nullptr, NamedPropertyEnumerator));
+      static_cast<v8::GenericNamedPropertyGetterCallback>(nullptr), nullptr,
+      nullptr, nullptr, NamedPropertyEnumerator));
 
   LocalContext context;
   v8::Local<v8::Object> global = context->Global();
@@ -5313,7 +5317,8 @@ THREADED_TEST(GetOwnPropertyNamesWithNamedInterceptorExceptions_regress4026) {
   obj_template->Set(isolate, "x", v8::Integer::New(isolate, 42));
   // First just try a failing indexed interceptor.
   obj_template->SetHandler(v8::NamedPropertyHandlerConfiguration(
-      nullptr, nullptr, nullptr, nullptr, NamedPropertyEnumeratorException));
+      static_cast<v8::GenericNamedPropertyGetterCallback>(nullptr), nullptr,
+      nullptr, nullptr, NamedPropertyEnumeratorException));
 
   LocalContext context;
   v8::Local<v8::Object> global = context->Global();
