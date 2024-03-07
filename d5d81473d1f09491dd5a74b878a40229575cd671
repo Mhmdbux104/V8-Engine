@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8af8491_dcfcc055",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-07T15:01:05Z",
+      "side": 1,
+      "message": "Should we link this bug then? Or any other newer bug, for context?",
+      "revId": "d5d81473d1f09491dd5a74b878a40229575cd671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a368e328_6365cef5",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-03-07T14:56:32Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "d5d81473d1f09491dd5a74b878a40229575cd671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab8797f_789dd73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-07T15:01:05Z",
+      "side": 1,
+      "message": "Makes sense, LGTM.",
       "revId": "d5d81473d1f09491dd5a74b878a40229575cd671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
