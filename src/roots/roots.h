@@ -225,7 +225,14 @@ class RootVisitor;
   V(ArrayList, empty_array_list, EmptyArrayList)                               \
   V(WeakFixedArray, empty_weak_fixed_array, EmptyWeakFixedArray)               \
   V(WeakArrayList, empty_weak_array_list, EmptyWeakArrayList)                  \
-  V(Cell, invalid_prototype_validity_cell, InvalidPrototypeValidityCell)       \
+  V(Cell, ip_vi_vt_validity_cell,                                              \
+    InvalidPrototypeValidInterestingValidToStringValidityCell)                 \
+  V(Cell, ip_ii_vt_validity_cell,                                              \
+    InvalidPrototypeInvalidInterestingValidToStringValidityCell)               \
+  V(Cell, ip_vi_it_validity_cell,                                              \
+    InvalidPrototypeValidInterestingInvalidToStringValidityCell)               \
+  V(Cell, ip_ii_it_validity_cell,                                              \
+    InvalidPrototypeInvalidInterestingInvalidToStringValidityCell)             \
   STRONG_READ_ONLY_HEAP_NUMBER_ROOT_LIST(V)                                    \
   /* Table of strings of one-byte single characters */                         \
   V(FixedArray, single_character_string_table, SingleCharacterStringTable)     \

@@ -255,12 +255,19 @@ bool Name::TryGetHash(uint32_t* hash) const {
   return false;
 }
 
+bool Name::IsInterestingType1(Isolate* isolate) {
+  return (IsSymbol(this) && Symbol::cast(this)->is_interesting_symbol()) ||
+         this == *isolate->factory()->toJSON_string();
+}
+
+bool Name::IsInterestingType2(Isolate* isolate) {
+  return this == *isolate->factory()->toString_string();
+}
+
 bool Name::IsInteresting(Isolate* isolate) {
   // TODO(ishell): consider using ReadOnlyRoots::IsNameForProtector() trick for
   // these strings and interesting symbols.
-  return (IsSymbol(this) && Symbol::cast(this)->is_interesting_symbol()) ||
-         this == *isolate->factory()->toJSON_string() ||
-         this == *isolate->factory()->get_string();
+  return IsInterestingType1(isolate) || IsInterestingType2(isolate);
 }
 
 bool Name::IsPrivate() {

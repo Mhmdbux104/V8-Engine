@@ -85,6 +85,15 @@ MaybeHandle<Object> JSReceiver::GetProperty(Isolate* isolate,
   return Object::GetProperty(&it);
 }
 
+MaybeHandle<Object> JSReceiver::GetPropertyIfNotAccessor(
+    Isolate* isolate, Handle<JSReceiver> receiver, Handle<Name> name) {
+  LookupIterator it(isolate, receiver, name, receiver);
+  if (it.state() == LookupIterator::State::ACCESSOR)
+    return it.factory()->undefined_value();
+  if (!it.IsFound()) return it.factory()->undefined_value();
+  return Object::GetProperty(&it);
+}
+
 MaybeHandle<Object> JSReceiver::GetElement(Isolate* isolate,
                                            Handle<JSReceiver> receiver,
                                            uint32_t index) {
