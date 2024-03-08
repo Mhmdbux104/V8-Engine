@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34dd09f4_033ab898",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-08T08:47:49Z",
+      "side": 1,
+      "message": "How about we add is_on_release_branch to this builder instead? I think the purpose of this builder was already to test what we ship. It also runs tests.\n\nI think the builder also has already an existing trybot.",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 54
+      },
+      "revId": "8ee675d265356d32820952f8933cd4a7556ab73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0cb59c4_ab93208c",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-08T08:47:49Z",
+      "side": 1,
+      "message": "Deviates from all existing naming conventions?",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 41
+      },
+      "revId": "8ee675d265356d32820952f8933cd4a7556ab73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
