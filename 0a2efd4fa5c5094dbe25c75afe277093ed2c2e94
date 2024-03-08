@@ -86,6 +86,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ba50ed_74af0af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-08T15:00:59Z",
+      "side": 1,
+      "message": "LGTM! :)",
+      "revId": "0a2efd4fa5c5094dbe25c75afe277093ed2c2e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a019497_243dff53",
@@ -109,6 +126,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a40185e_661e034d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-08T15:00:59Z",
+      "side": 1,
+      "message": "As discussed offline, obviously not.",
+      "parentUuid": "7a019497_243dff53",
+      "range": {
+        "startLine": 1770,
+        "startChar": 2,
+        "endLine": 1771,
+        "endChar": 55
+      },
+      "revId": "0a2efd4fa5c5094dbe25c75afe277093ed2c2e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e305128_c8edaa38",
@@ -122,6 +163,30 @@
       "writtenOn": "2024-03-08T14:52:30Z",
       "side": 1,
       "message": "Related to my previous comment, but if this is always true, then you can remove it.",
+      "range": {
+        "startLine": 922,
+        "startChar": 6,
+        "endLine": 922,
+        "endChar": 56
+      },
+      "revId": "0a2efd4fa5c5094dbe25c75afe277093ed2c2e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6610f2a_511a0dc6",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-08T15:00:59Z",
+      "side": 1,
+      "message": "Nevermind! :)",
+      "parentUuid": "1e305128_c8edaa38",
       "range": {
         "startLine": 922,
         "startChar": 6,
