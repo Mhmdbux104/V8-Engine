@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6793a62d_d7e8bcec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-08T16:25:26Z",
+      "side": 1,
+      "message": "Could you take a look at this too, please?\nAs the description says, this adds the conditions into the Generate\u003c\u003e functions and to GetValueType*(), but the Wasm compile fuzzer is not changed.\n\nIn another CL: Should we just create a new file wasm-compile-simd.cc where we enable simd and in wasm-compile we disable?\n\n(I will check manually that the generated modules don\u0027t contain SIMD expressions)",
+      "revId": "8f07af0fadd02d6641755687de8b2e9de47f9f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4e4dd7_46879de5",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-08T16:25:26Z",
+      "side": 1,
+      "message": "Do you think it makes sense to put these into a helper struct?",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 56
+      },
+      "revId": "8f07af0fadd02d6641755687de8b2e9de47f9f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8273a2c5_ba288a8e",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3943,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-08T16:25:26Z",
+      "side": 1,
+      "message": "I was wondering whether we could somehow remove the HasSimd().\n(If we could say .generate_simd \u003d false if the hardware doesn\u0027t support it in compile time)",
+      "range": {
+        "startLine": 3943,
+        "startChar": 4,
+        "endLine": 3943,
+        "endChar": 65
+      },
+      "revId": "8f07af0fadd02d6641755687de8b2e9de47f9f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
