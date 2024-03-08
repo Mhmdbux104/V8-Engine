@@ -147,6 +147,10 @@ std::ostream& operator<<(std::ostream& os, LoadTransformation rep) {
       return os << "kS256Load32x4S";
     case LoadTransformation::kS256Load32x4U:
       return os << "kS256Load32x4U";
+    case LoadTransformation::kS256Load32Zero:
+      return os << "kS256Load32Zero";
+    case LoadTransformation::kS256Load64Zero:
+      return os << "kS256Load64Zero";
   }
   UNREACHABLE();
 }
