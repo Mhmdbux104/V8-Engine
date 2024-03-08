@@ -39,6 +39,30 @@
       },
       "revId": "f9e785db7ae05df75c4080387a494b4d0e5456b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b26650c_fea60140",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-08T10:37:31Z",
+      "side": 1,
+      "message": "I rewrote the comment to avoid double negations.",
+      "parentUuid": "aaeabce7_97132dca",
+      "range": {
+        "startLine": 617,
+        "startChar": 6,
+        "endLine": 617,
+        "endChar": 27
+      },
+      "revId": "f9e785db7ae05df75c4080387a494b4d0e5456b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
