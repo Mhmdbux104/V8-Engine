@@ -3373,6 +3373,16 @@ void JSObject::MigrateToMap(Isolate* isolate, Handle<JSObject> object,
                             Handle<Map> new_map,
                             int expected_additional_properties) {
   if (object->map(isolate) == *new_map) return;
+  if (new_map->is_prototype_map() &&
+      new_map->IsInterestingBitValidityCellValid()) {
+    Tagged<JSObject> prototype =
+        JSObject::GetPrototypeForValidityCell(*object, isolate);
+    if ((!IsNullOrUndefined(prototype, isolate) &&
+         !prototype->map()->IsInterestingBitValidityCellValid()) ||
+        new_map->may_have_interesting_properties()) {
+      JSObject::InvalidateInterestingChains(*new_map, isolate);
+    }
+  }
   Handle<Map> old_map(object->map(isolate), isolate);
   NotifyMapChange(old_map, new_map, isolate);
 
@@ -3832,8 +3842,12 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   Handle<Map> new_map = Map::CopyDropDescriptors(isolate, old_map);
   // We should not only set this bit if we need to. We should not retain the
   // old bit because turning a map into dictionary always sets this bit.
-  new_map->set_may_have_interesting_properties(
-      new_map->has_named_interceptor() || new_map->is_access_check_needed());
+  bool may_have_interesting_properties =
+      new_map->has_named_interceptor() || new_map->is_access_check_needed();
+  new_map->set_may_have_interesting_properties(may_have_interesting_properties);
+  if (may_have_interesting_properties) {
+    JSObject::InvalidateInterestingChains(*new_map, isolate);
+  }
   new_map->set_is_dictionary_map(false);
 
   NotifyMapChange(old_map, new_map, isolate);
@@ -3906,6 +3920,7 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
     // Properly mark the {new_map} if the {key} is an "interesting symbol".
     if (key->IsInteresting(isolate)) {
       new_map->set_may_have_interesting_properties(true);
+      JSObject::InvalidateInterestingChains(*new_map, isolate);
     }
 
     DCHECK_EQ(PropertyLocation::kField, details.location());
@@ -4888,6 +4903,15 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
           Map::Copy(isolate, handle(object->map(), isolate), "CopyAsPrototype");
     }
     new_map->set_is_prototype_map(true);
+    if (new_map->IsInterestingBitValidityCellValid()) {
+      Tagged<JSObject> prototype =
+          JSObject::GetPrototypeForValidityCell(*object, isolate);
+      if ((!IsNullOrUndefined(prototype, isolate) &&
+           !prototype->map()->IsInterestingBitValidityCellValid()) ||
+          new_map->may_have_interesting_properties()) {
+        JSObject::InvalidateInterestingChains(*new_map, isolate);
+      }
+    }
 
     // Replace the pointer to the exact constructor with the Object function
     // from the same context if undetectable from JS. This is to avoid keeping
@@ -5060,9 +5084,11 @@ void InvalidateOnePrototypeValidityCellInternal(Tagged<Map> map) {
   if (IsCell(maybe_cell)) {
     // Just set the value; the cell will be replaced lazily.
     Tagged<Cell> cell = Cell::cast(maybe_cell);
-    Tagged<Smi> invalid_value = Smi::FromInt(Map::kPrototypeChainInvalid);
-    if (cell->value() != invalid_value) {
-      cell->set_value(invalid_value);
+    if (!Map::PrototypeChainInvalidBit::decode(cell->value().ToSmi().value())) {
+      Tagged<Smi> new_invalid_value =
+          Smi::FromInt(cell->value().ToSmi().value() |
+                       Map::PrototypeChainInvalidBit::encode(true));
+      cell->set_value(new_invalid_value);
     }
   }
   Tagged<PrototypeInfo> prototype_info;
@@ -5086,6 +5112,39 @@ void InvalidateOnePrototypeValidityCellInternal(Tagged<Map> map) {
     Isolate* isolate = GetIsolateFromWritableObject(map);
     DependentCode::DeoptimizeDependencyGroups(
         isolate, map, DependentCode::kPrototypeCheckGroup);
+  }
+}
+
+void InvalidateOneInterestingValidityCellInternal(Tagged<Map> map,
+                                                  Isolate* isolate) {
+  Tagged<Object> maybe_cell = map->prototype_validity_cell(kRelaxedLoad);
+  if (IsCell(maybe_cell)) {
+    Tagged<Cell> cell = Cell::cast(maybe_cell);
+    ReadOnlyRoots roots(isolate);
+
+    // If there is a pre-defined cell, we could not allocate a new cell.
+    if (cell == roots.invalid_prototype_valid_interesting_validity_cell() ||
+        cell == roots.invalid_prototype_invalid_interesting_validity_cell()) {
+      map->set_prototype_validity_cell(
+          *(roots.invalid_prototype_invalid_interesting_validity_cell()),
+          kRelaxedStore);
+      return;
+    }
+
+    bool is_interesting = Map::InterestingPropertyMayInvalidBit::decode(
+        cell->value().ToSmi().value());
+    if (!is_interesting) {
+      // Not check if the the child map share a same cell with its immediate,
+      // because we will reset this bit in immediate prototype on next
+      // interesting property lookup if it needs reset.
+      Tagged<Smi> new_invalid_value =
+          Smi::FromInt(Map::InterestingPropertyMayInvalidBit::encode(true) |
+                       cell->value().ToSmi().value());
+      cell->set_value(new_invalid_value);
+    }
+  } else {
+    // Smi
+    UNREACHABLE();
   }
 }
 
@@ -5123,6 +5182,34 @@ void InvalidatePrototypeChainsInternal(Tagged<Map> map) {
   }
 }
 
+void InvalidateInterestingChainsInternal(Tagged<Map> map, Isolate* isolate) {
+  if (!map->is_prototype_map()) return;
+  Tagged<Map> next_map;
+  for (; !map.is_null(); map = next_map, next_map = Map()) {
+    InvalidateOneInterestingValidityCellInternal(map, isolate);
+
+    Tagged<PrototypeInfo> proto_info;
+    if (!map->TryGetPrototypeInfo(&proto_info)) return;
+    if (!IsWeakArrayList(proto_info->prototype_users())) {
+      return;
+    }
+    Tagged<WeakArrayList> prototype_users =
+        WeakArrayList::cast(proto_info->prototype_users());
+    for (int i = PrototypeUsers::kFirstIndex; i < prototype_users->length();
+         ++i) {
+      Tagged<HeapObject> heap_object;
+      if (prototype_users->Get(i).GetHeapObjectIfWeak(&heap_object) &&
+          IsMap(heap_object)) {
+        if (next_map.is_null()) {
+          next_map = Map::cast(heap_object);
+        } else {
+          InvalidateInterestingChainsInternal(Map::cast(heap_object), isolate);
+        }
+      }
+    }
+  }
+}
+
 }  // namespace
 
 // static
@@ -5130,6 +5217,32 @@ Tagged<Map> JSObject::InvalidatePrototypeChains(Tagged<Map> map) {
   DisallowGarbageCollection no_gc;
   InvalidatePrototypeChainsInternal(map);
   return map;
+}
+
+Tagged<Map> JSObject::InvalidateInterestingChains(Tagged<Map> map,
+                                                  Isolate* isolate) {
+  DisallowGarbageCollection no_gc;
+  InvalidateInterestingChainsInternal(map, isolate);
+  return map;
+}
+
+Tagged<JSObject> JSObject::GetPrototypeForValidityCell(Tagged<JSObject> obj,
+                                                       Isolate* isolate) {
+  HandleScope scope(isolate);
+  Tagged<Map> map = obj->map();
+  Handle<Object> maybe_prototype;
+  if (IsJSGlobalObjectMap(map)) {
+    DCHECK(map->is_prototype_map());
+    maybe_prototype = isolate->global_object();
+  } else {
+    maybe_prototype =
+        handle(map->GetPrototypeChainRootMap(isolate)->prototype(), isolate);
+  }
+  if (IsJSObjectThatCanBeTrackedAsPrototype(*maybe_prototype)) {
+    Handle<JSObject> prototype = Handle<JSObject>::cast(maybe_prototype);
+    return *prototype;
+  }
+  return JSObject::cast(*isolate->factory()->undefined_value());
 }
 
 // We also invalidate global objects validity cell when a new lexical
