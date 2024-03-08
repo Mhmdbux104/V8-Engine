@@ -7101,6 +7101,9 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
   V(I64x2SConvertI32x4High)                           \
   V(I64x2UConvertI32x4Low)                            \
   V(I64x2UConvertI32x4High)                           \
+  V(F16x8Abs)                                         \
+  V(F16x8Neg)                                         \
+  V(F16x8Sqrt)                                        \
   V(F32x4Abs)                                         \
   V(F32x4Neg)                                         \
   V(F32x4Sqrt)                                        \
@@ -7367,6 +7370,7 @@ struct Simd128ExtractLaneOp : FixedArityOperationT<1, Simd128ExtractLaneOp> {
     kI16x8U,
     kI32x4,
     kI64x2,
+    kF16x8,
     kF32x4,
     kF64x2,
   };
@@ -7386,6 +7390,7 @@ struct Simd128ExtractLaneOp : FixedArityOperationT<1, Simd128ExtractLaneOp> {
         return RepVector<RegisterRepresentation::Word32()>();
       case Kind::kI64x2:
         return RepVector<RegisterRepresentation::Word64()>();
+      case Kind::kF16x8:
       case Kind::kF32x4:
         return RepVector<RegisterRepresentation::Float32()>();
       case Kind::kF64x2:
@@ -7413,6 +7418,7 @@ struct Simd128ExtractLaneOp : FixedArityOperationT<1, Simd128ExtractLaneOp> {
         break;
       case Kind::kI16x8S:
       case Kind::kI16x8U:
+      case Kind::kF16x8:
         lane_count = 8;
         break;
       case Kind::kI32x4:
@@ -7438,6 +7444,7 @@ struct Simd128ReplaceLaneOp : FixedArityOperationT<2, Simd128ReplaceLaneOp> {
     kI16x8,
     kI32x4,
     kI64x2,
+    kF16x8,
     kF32x4,
     kF64x2,
   };
@@ -7469,6 +7476,7 @@ struct Simd128ReplaceLaneOp : FixedArityOperationT<2, Simd128ReplaceLaneOp> {
       case Kind::kI8x16:
         lane_count = 16;
         break;
+      case Kind::kF16x8:
       case Kind::kI16x8:
         lane_count = 8;
         break;
@@ -7496,6 +7504,7 @@ struct Simd128ReplaceLaneOp : FixedArityOperationT<2, Simd128ReplaceLaneOp> {
         return RegisterRepresentation::Word32();
       case Kind::kI64x2:
         return RegisterRepresentation::Word64();
+      case Kind::kF16x8:
       case Kind::kF32x4:
         return RegisterRepresentation::Float32();
       case Kind::kF64x2:

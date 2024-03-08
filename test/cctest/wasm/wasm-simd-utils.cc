@@ -926,6 +926,12 @@ bool IsExtreme(float x) {
          (abs_x < kSmallFloatThreshold || abs_x > kLargeFloatThreshold);
 }
 
+bool IsCanonical(_Float16 actual) {
+  uint16_t actual_bits = base::bit_cast<uint16_t>(actual);
+  // Canonical NaN has quiet bit and no payload.
+  return (actual_bits & 0xFE00) == actual_bits;
+}
+
 bool IsCanonical(float actual) {
   uint32_t actual_bits = base::bit_cast<uint32_t>(actual);
   // Canonical NaN has quiet bit and no payload.
@@ -1078,6 +1084,87 @@ ShouldSkipTestingConstants(WasmOpcode opcode, T lhs, T rhs) {
          (has_nan || zeroes_of_opposite_signs);
 }
 }  // namespace
+
+void CheckFloat16Result(float x, float y, _Float16 expected, _Float16 actual,
+                        bool exact) {
+  if (std::isnan(expected)) {
+    CHECK(std::isnan(actual));
+    if (std::isnan(x) && IsSameNan(static_cast<_Float16>(x), actual)) return;
+    if (std::isnan(y) && IsSameNan(static_cast<_Float16>(y), actual)) return;
+    if (IsSameNan(expected, actual)) return;
+    if (IsCanonical(actual)) return;
+    // This is expected to assert; it's useful for debugging.
+    CHECK_EQ(base::bit_cast<uint16_t>(expected),
+             base::bit_cast<uint16_t>(actual));
+  } else {
+    if (exact) {
+      CHECK_EQ(expected, actual);
+      // The sign of 0's must match.
+      // CHECK_EQ(std::signbit(expected), std::signbit(actual));
+      return;
+    }
+    // Otherwise, perform an approximate equality test. First check for
+    // equality to handle +/-Infinity where approximate equality doesn't work.
+    if (expected == actual) return;
+  }
+}
+
+void RunF16x8UnOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
+                      HalfUnOp expected_op, bool exact) {
+  WasmRunner<int32_t, float> r(execution_tier);
+  // Global to hold output.
+  _Float16* g = r.builder().AddGlobal<_Float16>(kWasmS128);
+  // Build fn to splat test value, perform unop, and write the result.
+  uint8_t value = 0;
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  r.Build({WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value))),
+           WASM_GLOBAL_SET(0, WASM_SIMD_UNOP(opcode, WASM_LOCAL_GET(temp1))),
+           WASM_ONE});
+
+  FOR_FLOAT32_INPUTS(x) {
+    if (!PlatformCanRepresent(x)) continue;
+    // Extreme values have larger errors so skip them for approximation tests.
+    if (!exact && IsExtreme(x)) continue;
+    _Float16 expected = expected_op(x);
+    if (!PlatformCanRepresent(expected)) continue;
+    r.Call(x);
+    for (int i = 0; i < 8; i++) {
+      _Float16 actual = LANE(g, i);
+      CheckFloat16Result(x, x, expected, actual, exact);
+    }
+  }
+}
+
+void RunF16x8BinOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
+                       HalfBinOp expected_op) {
+  WasmRunner<int32_t, float, float> r(execution_tier);
+  // Global to hold output.
+  _Float16* g = r.builder().AddGlobal<_Float16>(kWasmS128);
+  // Build fn to splat test values, perform binop, and write the result.
+  uint8_t value1 = 0, value2 = 1;
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  uint8_t temp2 = r.AllocateLocal(kWasmS128);
+  r.Build({WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value1))),
+           WASM_LOCAL_SET(temp2, WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value2))),
+           WASM_GLOBAL_SET(0, WASM_SIMD_BINOP(opcode, WASM_LOCAL_GET(temp1),
+                                              WASM_LOCAL_GET(temp2))),
+           WASM_ONE});
+
+  FOR_FLOAT32_INPUTS(x) {
+    if (!PlatformCanRepresent(x)) continue;
+    FOR_FLOAT32_INPUTS(y) {
+      if (!PlatformCanRepresent(y)) continue;
+      if (ShouldSkipTestingConstants(opcode, x, y)) continue;
+      _Float16 expected = expected_op(x, y);
+      if (!PlatformCanRepresent(expected)) continue;
+      r.Call(x, y);
+      for (int i = 0; i < 8; i++) {
+        _Float16 actual = g[i];
+        CheckFloat16Result(x, y, expected, actual, true /* exact */);
+      }
+    }
+  }
+}
 
 void RunF32x4BinOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                        FloatBinOp expected_op) {

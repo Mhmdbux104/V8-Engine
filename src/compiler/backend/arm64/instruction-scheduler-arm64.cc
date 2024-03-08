@@ -190,6 +190,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64F32x4Pmin:
     case kArm64F32x4Pmax:
     case kArm64F32x4DemoteF64x2Zero:
+    case kArm64F16x8Pmin:
+    case kArm64F16x8Pmax:
     case kArm64IExtractLane:
     case kArm64IReplaceLane:
     case kArm64ISplat:
@@ -305,6 +307,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
       return kNoOpcodeFlags;
 
     case kArm64LdrS:
+    case kArm64LdrH:
     case kArm64LdrD:
     case kArm64LdrQ:
     case kArm64Ldrb:
@@ -337,6 +340,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64Claim:
     case kArm64Poke:
     case kArm64PokePair:
+    case kArm64StrH:
     case kArm64StrS:
     case kArm64StrD:
     case kArm64StrQ:
@@ -442,6 +446,7 @@ int InstructionScheduler::GetInstructionLatency(const Instruction* instr) {
     case kArm64Ldr:
     case kArm64LdrD:
     case kArm64LdrS:
+    case kArm64LdrH:
     case kArm64LdrW:
     case kArm64Ldrb:
     case kArm64Ldrh:
@@ -453,6 +458,7 @@ int InstructionScheduler::GetInstructionLatency(const Instruction* instr) {
     case kArm64Str:
     case kArm64StrD:
     case kArm64StrS:
+    case kArm64StrH:
     case kArm64StrW:
     case kArm64Strb:
     case kArm64Strh:

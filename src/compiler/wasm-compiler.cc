@@ -2313,6 +2313,7 @@ Node* WasmGraphBuilder::Throw(uint32_t tag_index, const wasm::WasmTag* tag,
         break;
       case wasm::kI8:
       case wasm::kI16:
+      case wasm::kF16:
       case wasm::kVoid:
       case wasm::kBottom:
         UNREACHABLE();
@@ -2458,6 +2459,7 @@ Node* WasmGraphBuilder::GetExceptionValues(Node* except_obj,
         break;
       case wasm::kI8:
       case wasm::kI16:
+      case wasm::kF16:
       case wasm::kVoid:
       case wasm::kBottom:
         UNREACHABLE();
@@ -4283,6 +4285,8 @@ Node* WasmGraphBuilder::S128Zero() {
 Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
   has_simd_ = true;
   switch (opcode) {
+    case wasm::kExprF16x8Splat:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Splat(), inputs[0]);
     case wasm::kExprF64x2Splat:
       return graph()->NewNode(mcgraph()->machine()->F64x2Splat(), inputs[0]);
     case wasm::kExprF64x2Abs:
@@ -4459,6 +4463,36 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprF32x4DemoteF64x2Zero:
       return graph()->NewNode(mcgraph()->machine()->F32x4DemoteF64x2Zero(),
                               inputs[0]);
+    case wasm::kExprF16x8Abs:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Abs(), inputs[0]);
+    case wasm::kExprF16x8Neg:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Neg(), inputs[0]);
+    case wasm::kExprF16x8Sqrt:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Sqrt(), inputs[0]);
+    case wasm::kExprF16x8Add:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Add(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Sub:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Sub(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Mul:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Mul(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Div:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Div(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Min:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Min(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Max:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Max(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Pmin:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Pmin(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Pmax:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Pmax(), inputs[0],
+                              inputs[1]);
     case wasm::kExprI64x2Splat:
       return graph()->NewNode(mcgraph()->machine()->I64x2Splat(), inputs[0]);
     case wasm::kExprI64x2Abs:
@@ -4949,6 +4983,12 @@ Node* WasmGraphBuilder::SimdLaneOp(wasm::WasmOpcode opcode, uint8_t lane,
                               inputs[0]);
     case wasm::kExprF32x4ReplaceLane:
       return graph()->NewNode(mcgraph()->machine()->F32x4ReplaceLane(lane),
+                              inputs[0], inputs[1]);
+    case wasm::kExprF16x8ExtractLane:
+      return graph()->NewNode(mcgraph()->machine()->F16x8ExtractLane(lane),
+                              inputs[0]);
+    case wasm::kExprF16x8ReplaceLane:
+      return graph()->NewNode(mcgraph()->machine()->F16x8ReplaceLane(lane),
                               inputs[0], inputs[1]);
     case wasm::kExprI64x2ExtractLane:
       return graph()->NewNode(mcgraph()->machine()->I64x2ExtractLane(lane),
@@ -5469,6 +5509,7 @@ Node* WasmGraphBuilder::DefaultValue(wasm::ValueType type) {
       return Int32Constant(0);
     case wasm::kI64:
       return Int64Constant(0);
+    case wasm::kF16:
     case wasm::kF32:
       return Float32Constant(0);
     case wasm::kF64:
@@ -5975,6 +6016,7 @@ void WasmGraphBuilder::ArrayCopy(Node* dst_array, Node* dst_index,
     case wasm::kI16:
       array_copy_max_loop_length = 20;
       break;
+    case wasm::kF16:
     case wasm::kF32:
     case wasm::kF64:
       array_copy_max_loop_length = 35;
@@ -6073,6 +6115,7 @@ Node* WasmGraphBuilder::StoreInInt64StackSlot(Node* value,
       DCHECK_EQ(value->opcode(), IrOpcode::kS128Zero);
       value_int64 = Int64Constant(0);
       break;
+    case wasm::kF16:
     case wasm::kF32:
       value_int64 = graph()->NewNode(
           mcgraph()->machine()->ChangeInt32ToInt64(),
@@ -7271,6 +7314,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       case wasm::kRtt:
       case wasm::kI8:
       case wasm::kI16:
+      case wasm::kF16:
       case wasm::kS128:
       case wasm::kVoid:
       case wasm::kBottom:
@@ -7401,6 +7445,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       case wasm::kS128:
       case wasm::kI8:
       case wasm::kI16:
+      case wasm::kF16:
       case wasm::kBottom:
       case wasm::kVoid:
         // If this is reached, then IsJSCompatibleSignature() is too permissive.
@@ -7456,6 +7501,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       case wasm::kS128:
       case wasm::kI8:
       case wasm::kI16:
+      case wasm::kF16:
       case wasm::kBottom:
       case wasm::kVoid:
         UNREACHABLE();
@@ -7589,6 +7635,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         case wasm::kS128:
         case wasm::kI8:
         case wasm::kI16:
+        case wasm::kF16:
         case wasm::kBottom:
         case wasm::kVoid:
           return false;
@@ -7639,6 +7686,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       case wasm::kS128:
       case wasm::kI8:
       case wasm::kI16:
+      case wasm::kF16:
       case wasm::kBottom:
       case wasm::kVoid:
         UNREACHABLE();

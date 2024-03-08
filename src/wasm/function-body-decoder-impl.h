@@ -75,6 +75,9 @@ static constexpr LoadType GetLoadType(WasmOpcode opcode) {
   // Hard-code the list of load types. The opcodes are highly unlikely to
   // ever change, and we have some checks here to guard against that.
   static_assert(sizeof(LoadType) == sizeof(uint8_t), "LoadType is compact");
+  if (opcode == kExprF32LoadMemF16) {
+    return LoadType::kF32LoadF16;
+  }
   constexpr uint8_t kMinOpcode = kExprI32LoadMem;
   constexpr uint8_t kMaxOpcode = kExprI64LoadMem32U;
   constexpr LoadType kLoadTypes[] = {
@@ -93,6 +96,9 @@ static constexpr StoreType GetStoreType(WasmOpcode opcode) {
   // Hard-code the list of store types. The opcodes are highly unlikely to
   // ever change, and we have some checks here to guard against that.
   static_assert(sizeof(StoreType) == sizeof(uint8_t), "StoreType is compact");
+  if (opcode == kExprF32StoreMemF16) {
+    return StoreType::kF32StoreF16;
+  }
   constexpr uint8_t kMinOpcode = kExprI32StoreMem;
   constexpr uint8_t kMaxOpcode = kExprI64StoreMem32;
   constexpr StoreType kStoreTypes[] = {
@@ -376,6 +382,7 @@ std::pair<ValueType, uint32_t> read_value_type(Decoder* decoder,
     case kVoidCode:
     case kI8Code:
     case kI16Code:
+    case kF16Code:
       // Fall through to the error reporting below.
       break;
   }
@@ -1801,6 +1808,8 @@ class WasmDecoder : public Decoder {
       case kExprS128Store32Lane:
         num_lanes = 4;
         break;
+      case kExprF16x8ExtractLane:
+      case kExprF16x8ReplaceLane:
       case kExprI16x8ExtractLaneS:
       case kExprI16x8ExtractLaneU:
       case kExprI16x8ReplaceLane:
@@ -4504,6 +4513,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     switch (opcode) {
       case kExprF64x2ExtractLane:
         return SimdExtractLane(opcode, kWasmF64, opcode_length);
+      case kExprF16x8ExtractLane:
       case kExprF32x4ExtractLane:
         return SimdExtractLane(opcode, kWasmF32, opcode_length);
       case kExprI64x2ExtractLane:
@@ -4517,6 +4527,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       case kExprF64x2ReplaceLane:
         return SimdReplaceLane(opcode, kWasmF64, opcode_length);
       case kExprF32x4ReplaceLane:
+      case kExprF16x8ReplaceLane:
         return SimdReplaceLane(opcode, kWasmF32, opcode_length);
       case kExprI64x2ReplaceLane:
         return SimdReplaceLane(opcode, kWasmI64, opcode_length);
@@ -6042,6 +6053,12 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
             Pop(kWasmI32, this->module_->tables[imm.index].type, kWasmI32);
         CALL_INTERFACE_IF_OK_AND_REACHABLE(TableFill, imm, start, value, count);
         return opcode_length + imm.length;
+      }
+      case kExprF32LoadMemF16: {
+        return DecodeLoadMem(GetLoadType(opcode), 2);
+      }
+      case kExprF32StoreMemF16: {
+        return DecodeStoreMem(GetStoreType(opcode), 2);
       }
       default:
         this->DecodeError("invalid numeric opcode: 0x%x", opcode);
