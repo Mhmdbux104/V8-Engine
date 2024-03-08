@@ -1730,7 +1730,8 @@ void BytecodeGenerator::VisitBlock(Block* stmt) {
 }
 
 void BytecodeGenerator::VisitBlockDeclarationsAndStatements(Block* stmt) {
-  BlockBuilder block_builder(builder(), block_coverage_builder_, stmt);
+  BlockBuilder block_builder(builder(), block_coverage_builder_, stmt,
+                             info_->feedback_vector_spec());
   ControlScopeForBreakable execution_control(this, stmt, &block_builder);
   if (stmt->scope() != nullptr) {
     VisitDeclarations(stmt->scope()->declarations());
@@ -2234,7 +2235,8 @@ void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
   bool use_jumps = n_comp_cases != 0;
 
   SwitchBuilder switch_builder(builder(), block_coverage_builder_, stmt,
-                               n_comp_cases, jump_table);
+                               n_comp_cases, jump_table,
+                               info_->feedback_vector_spec());
   ControlScopeForBreakable scope(this, stmt, &switch_builder);
   builder()->SetStatementPosition(stmt);
 
@@ -4510,7 +4512,8 @@ void BytecodeGenerator::BuildFinalizeIteration(
 
   // if (!done) {
   builder()->LoadAccumulatorWithRegister(done).JumpIfTrue(
-      ToBooleanMode::kConvertToBoolean, iterator_is_done.New());
+      ToBooleanMode::kConvertToBoolean, iterator_is_done.New(),
+      info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
 
   {
     RegisterAllocationScope inner_register_scope(this);
@@ -4564,8 +4567,9 @@ void BytecodeGenerator::BuildFinalizeIteration(
               ->LoadLiteral(
                   Smi::FromInt(ControlScope::DeferredCommands::kRethrowToken))
               .CompareReference(iteration_continuation_token)
-              .JumpIfTrue(ToBooleanMode::kAlreadyBoolean,
-                          &suppress_close_exception)
+              .JumpIfTrue(
+                  ToBooleanMode::kAlreadyBoolean, &suppress_close_exception,
+                  info_->feedback_vector_spec()->AddJumpIfSlot().ToInt())
               .LoadAccumulatorWithRegister(close_exception)
               .ReThrow()
               .Bind(&suppress_close_exception);
@@ -4686,8 +4690,9 @@ void BytecodeGenerator::BuildDestructuringArrayAssignment(
           BytecodeLabels is_done(zone());
 
           builder()->LoadAccumulatorWithRegister(done);
-          builder()->JumpIfTrue(ToBooleanMode::kConvertToBoolean,
-                                is_done.New());
+          builder()->JumpIfTrue(
+              ToBooleanMode::kConvertToBoolean, is_done.New(),
+              info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
 
           builder()->LoadTrue().StoreAccumulatorInRegister(done);
           BuildIteratorNext(iterator, next_result);
@@ -4695,7 +4700,9 @@ void BytecodeGenerator::BuildDestructuringArrayAssignment(
               ->LoadNamedProperty(next_result,
                                   ast_string_constants()->done_string(),
                                   feedback_index(next_done_load_slot))
-              .JumpIfTrue(ToBooleanMode::kConvertToBoolean, is_done.New());
+              .JumpIfTrue(
+                  ToBooleanMode::kConvertToBoolean, is_done.New(),
+                  info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
 
           // Only do the assignment if this is not a hole (i.e. 'elided').
           if (!target->IsTheHoleLiteral()) {
@@ -4752,7 +4759,9 @@ void BytecodeGenerator::BuildDestructuringArrayAssignment(
 
           // If done, jump to assigning empty array
           builder()->LoadAccumulatorWithRegister(done);
-          builder()->JumpIfTrue(ToBooleanMode::kConvertToBoolean, &is_done);
+          builder()->JumpIfTrue(
+              ToBooleanMode::kConvertToBoolean, &is_done,
+              info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
 
           // var index = 0;
           Register index = register_allocator()->NewRegister();
@@ -5124,7 +5133,9 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
         .Bind(&nullish);
     VisitInHoleCheckElisionScopeForAccumulatorValue(expr->value());
   } else if (binop->op() == Token::kOr) {
-    builder()->JumpIfTrue(ToBooleanMode::kConvertToBoolean, &short_circuit);
+    builder()->JumpIfTrue(
+        ToBooleanMode::kConvertToBoolean, &short_circuit,
+        info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
     VisitInHoleCheckElisionScopeForAccumulatorValue(expr->value());
   } else if (binop->op() == Token::kAnd) {
     builder()->JumpIfFalse(ToBooleanMode::kConvertToBoolean, &short_circuit);
@@ -5554,7 +5565,8 @@ void BytecodeGenerator::BuildAwait(int position) {
       .StoreAccumulatorInRegister(resume_mode)
       .LoadLiteral(Smi::FromInt(JSGeneratorObject::kNext))
       .CompareReference(resume_mode)
-      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &resume_next);
+      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &resume_next,
+                  info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
 
   // Resume with "throw" completion (rethrow the received value).
   // TODO(leszeks): Add a debug-only check that the accumulator is
@@ -5794,7 +5806,8 @@ void BytecodeGenerator::BuildPrivateBrandCheck(Property* property,
                                            HoleCheckMode::kElided);
       BytecodeLabel return_check;
       builder()->CompareReference(object).JumpIfTrue(
-          ToBooleanMode::kAlreadyBoolean, &return_check);
+          ToBooleanMode::kAlreadyBoolean, &return_check,
+          info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
       const AstRawString* name = scope->class_variable()->raw_name();
       RegisterAllocationScope register_scope(this);
       RegisterList args = register_allocator()->NewRegisterList(2);
@@ -6306,7 +6319,8 @@ void BytecodeGenerator::BuildSuperCallOptimization(
                                                   output);
   builder()->MoveRegister(output[1], constructor_then_instance);
   builder()->LoadAccumulatorWithRegister(output[0]).JumpIfTrue(
-      ToBooleanMode::kAlreadyBoolean, super_ctor_call_done);
+      ToBooleanMode::kAlreadyBoolean, super_ctor_call_done,
+      info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
 }
 
 void BytecodeGenerator::VisitCallNew(CallNew* expr) {
@@ -6811,11 +6825,14 @@ void BytecodeGenerator::BuildLiteralCompareNil(
         builder()->JumpIfNotNil(test_result->NewElseLabel(), op, nil);
         break;
       case TestFallthrough::kElse:
-        builder()->JumpIfNil(test_result->NewThenLabel(), op, nil);
+        builder()->JumpIfNil(
+            test_result->NewThenLabel(), op, nil,
+            info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
         break;
       case TestFallthrough::kNone:
         builder()
-            ->JumpIfNil(test_result->NewThenLabel(), op, nil)
+            ->JumpIfNil(test_result->NewThenLabel(), op, nil,
+                        info_->feedback_vector_spec()->AddJumpIfSlot().ToInt())
             .Jump(test_result->NewElseLabel());
     }
     test_result->SetResultConsumedByTest();
@@ -7351,8 +7368,9 @@ bool BytecodeGenerator::VisitLogicalOrSubExpression(Expression* expr,
     return true;
   } else if (!expr->ToBooleanIsFalse()) {
     TypeHint type_hint = VisitForAccumulatorValue(expr);
-    builder()->JumpIfTrue(ToBooleanModeFromTypeHint(type_hint),
-                          end_labels->New());
+    builder()->JumpIfTrue(
+        ToBooleanModeFromTypeHint(type_hint), end_labels->New(),
+        info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
   }
 
   BuildIncrementBlockCoverageCounterIfEnabled(coverage_slot);
@@ -7882,10 +7900,14 @@ void BytecodeGenerator::BuildTest(ToBooleanMode mode,
       builder()->JumpIfFalse(mode, else_labels->New());
       break;
     case TestFallthrough::kElse:
-      builder()->JumpIfTrue(mode, then_labels->New());
+      builder()->JumpIfTrue(
+          mode, then_labels->New(),
+          info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
       break;
     case TestFallthrough::kNone:
-      builder()->JumpIfTrue(mode, then_labels->New());
+      builder()->JumpIfTrue(
+          mode, then_labels->New(),
+          info_->feedback_vector_spec()->AddJumpIfSlot().ToInt());
       builder()->Jump(else_labels->New());
       break;
   }

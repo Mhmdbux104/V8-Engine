@@ -1196,10 +1196,11 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Jump(BytecodeLabel* label) {
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfTrue(ToBooleanMode mode,
-                                                       BytecodeLabel* label) {
+                                                       BytecodeLabel* label,
+                                                       int feedback_slot) {
   DCHECK(!label->is_bound());
   if (mode == ToBooleanMode::kAlreadyBoolean) {
-    OutputJumpIfTrue(label, 0);
+    OutputJumpIfTrue(label, 0, feedback_slot);
   } else {
     DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
     OutputJumpIfToBooleanTrue(label, 0);
@@ -1255,11 +1256,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNotUndefined(
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNil(BytecodeLabel* label,
                                                       Token::Value op,
-                                                      NilValue nil) {
+                                                      NilValue nil,
+                                                      int feedback_slot) {
   if (op == Token::kEq) {
     // TODO(rmcilroy): Implement JumpIfUndetectable.
     return CompareUndetectable().JumpIfTrue(ToBooleanMode::kAlreadyBoolean,
-                                            label);
+                                            label, feedback_slot);
   } else {
     DCHECK_EQ(Token::kEqStrict, op);
     if (nil == kUndefinedValue) {

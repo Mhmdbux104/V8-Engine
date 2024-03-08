@@ -178,6 +178,8 @@ const char* FeedbackMetadata::Kind2String(FeedbackSlotKind kind) {
       return "CloneObject";
     case FeedbackSlotKind::kJumpLoop:
       return "JumpLoop";
+    case FeedbackSlotKind::kJumpIf:
+      return "JumpIf";
   }
 }
 
@@ -260,6 +262,7 @@ Handle<FeedbackVector> FeedbackVector::New(
       case FeedbackSlotKind::kStoreGlobalSloppy:
       case FeedbackSlotKind::kStoreGlobalStrict:
       case FeedbackSlotKind::kJumpLoop:
+      case FeedbackSlotKind::kJumpIf:
         vector->Set(slot, ClearedValue(isolate), SKIP_WRITE_BARRIER);
         break;
       case FeedbackSlotKind::kForIn:
@@ -662,6 +665,7 @@ bool FeedbackNexus::Clear(ClearBehavior behavior) {
     case FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral:
     case FeedbackSlotKind::kCloneObject:
     case FeedbackSlotKind::kJumpLoop:
+    case FeedbackSlotKind::kJumpIf:
       if (!IsCleared()) {
         ConfigureUninitialized();
         feedback_updated = true;
@@ -730,7 +734,8 @@ InlineCacheState FeedbackNexus::ic_state() const {
     case FeedbackSlotKind::kStoreGlobalStrict:
     case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
     case FeedbackSlotKind::kLoadGlobalInsideTypeof:
-    case FeedbackSlotKind::kJumpLoop: {
+    case FeedbackSlotKind::kJumpLoop:
+    case FeedbackSlotKind::kJumpIf: {
       if (IsSmi(feedback)) return InlineCacheState::MONOMORPHIC;
 
       DCHECK(feedback.IsWeakOrCleared());

@@ -73,8 +73,9 @@ enum class FeedbackSlotKind : uint8_t {
   kInstanceOf,
   kCloneObject,
   kJumpLoop,
+  kJumpIf,
 
-  kLast = kJumpLoop  // Always update this if the list above changes.
+  kLast = kJumpIf  // Always update this if the list above changes.
 };
 
 static constexpr int kFeedbackSlotKindCount =
@@ -549,6 +550,8 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
   FeedbackSlot AddJumpLoopSlot() {
     return AddSlot(FeedbackSlotKind::kJumpLoop);
   }
+
+  FeedbackSlot AddJumpIfSlot() { return AddSlot(FeedbackSlotKind::kJumpIf); }
 
 #ifdef OBJECT_PRINT
   // For gdb debugging.

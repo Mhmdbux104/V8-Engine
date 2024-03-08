@@ -71,6 +71,7 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
     case FeedbackSlotKind::kBinaryOp:
     case FeedbackSlotKind::kLiteral:
     case FeedbackSlotKind::kJumpLoop:
+    case FeedbackSlotKind::kJumpIf:
       return 1;
 
     case FeedbackSlotKind::kCall:

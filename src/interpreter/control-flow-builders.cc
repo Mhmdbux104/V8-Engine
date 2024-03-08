@@ -29,7 +29,8 @@ void BreakableControlFlowBuilder::EmitJump(BytecodeLabels* sites) {
 
 void BreakableControlFlowBuilder::EmitJumpIfTrue(
     BytecodeArrayBuilder::ToBooleanMode mode, BytecodeLabels* sites) {
-  builder()->JumpIfTrue(mode, sites->New());
+  int slot_index = feedback_vector_spec_->AddJumpIfSlot().ToInt();
+  builder()->JumpIfTrue(mode, sites->New(), slot_index);
 }
 
 void BreakableControlFlowBuilder::EmitJumpIfFalse(
@@ -116,7 +117,8 @@ void SwitchBuilder::BindCaseTargetForCompareJump(int index,
 
 void SwitchBuilder::JumpToCaseIfTrue(BytecodeArrayBuilder::ToBooleanMode mode,
                                      int index) {
-  builder()->JumpIfTrue(mode, &case_sites_.at(index));
+  int slot_index = feedback_vector_spec_->AddJumpIfSlot().ToInt();
+  builder()->JumpIfTrue(mode, &case_sites_.at(index), slot_index);
 }
 
 // Precondition: tag is in the accumulator

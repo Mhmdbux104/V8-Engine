@@ -39,11 +39,13 @@ class V8_EXPORT_PRIVATE BreakableControlFlowBuilder
  public:
   BreakableControlFlowBuilder(BytecodeArrayBuilder* builder,
                               BlockCoverageBuilder* block_coverage_builder,
-                              AstNode* node)
+                              AstNode* node,
+                              FeedbackVectorSpec* feedback_vector_spec)
       : ControlFlowBuilder(builder),
         break_labels_(builder->zone()),
         node_(node),
-        block_coverage_builder_(block_coverage_builder) {}
+        block_coverage_builder_(block_coverage_builder),
+        feedback_vector_spec_(feedback_vector_spec) {}
   ~BreakableControlFlowBuilder() override;
 
   // This method is called when visiting break statements in the AST.
@@ -80,6 +82,7 @@ class V8_EXPORT_PRIVATE BreakableControlFlowBuilder
   // encountering a break statement.
   AstNode* node_;
   BlockCoverageBuilder* block_coverage_builder_;
+  FeedbackVectorSpec* const feedback_vector_spec_;
 };
 
 // Class to track control flow for block statements (which can break in JS).
@@ -88,9 +91,10 @@ class V8_EXPORT_PRIVATE BlockBuilder final
  public:
   BlockBuilder(BytecodeArrayBuilder* builder,
                BlockCoverageBuilder* block_coverage_builder,
-               BreakableStatement* statement)
-      : BreakableControlFlowBuilder(builder, block_coverage_builder,
-                                    statement) {}
+               BreakableStatement* statement,
+               FeedbackVectorSpec* feedback_vector_spec)
+      : BreakableControlFlowBuilder(builder, block_coverage_builder, statement,
+                                    feedback_vector_spec) {}
 };
 
 // A class to help with co-ordinating break and continue statements with
@@ -100,10 +104,10 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   LoopBuilder(BytecodeArrayBuilder* builder,
               BlockCoverageBuilder* block_coverage_builder, AstNode* node,
               FeedbackVectorSpec* feedback_vector_spec)
-      : BreakableControlFlowBuilder(builder, block_coverage_builder, node),
+      : BreakableControlFlowBuilder(builder, block_coverage_builder, node,
+                                    feedback_vector_spec),
         continue_labels_(builder->zone()),
-        end_labels_(builder->zone()),
-        feedback_vector_spec_(feedback_vector_spec) {
+        end_labels_(builder->zone()) {
     if (block_coverage_builder_ != nullptr) {
       block_coverage_body_slot_ =
           block_coverage_builder_->AllocateBlockCoverageSlot(
@@ -146,7 +150,6 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
 
   int block_coverage_body_slot_;
   int source_position_;
-  FeedbackVectorSpec* const feedback_vector_spec_;
 };
 
 // A class to help with co-ordinating break statements with their switch.
@@ -156,8 +159,10 @@ class V8_EXPORT_PRIVATE SwitchBuilder final
   SwitchBuilder(BytecodeArrayBuilder* builder,
                 BlockCoverageBuilder* block_coverage_builder,
                 SwitchStatement* statement, int number_of_cases,
-                BytecodeJumpTable* jump_table)
-      : BreakableControlFlowBuilder(builder, block_coverage_builder, statement),
+                BytecodeJumpTable* jump_table,
+                FeedbackVectorSpec* feedback_vector_spec)
+      : BreakableControlFlowBuilder(builder, block_coverage_builder, statement,
+                                    feedback_vector_spec),
         case_sites_(builder->zone()),
         default_(builder->zone()),
         fall_through_(builder->zone()),

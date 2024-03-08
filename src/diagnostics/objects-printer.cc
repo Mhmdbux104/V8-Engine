@@ -1516,6 +1516,9 @@ void FeedbackNexus::Print(std::ostream& os) {
     case FeedbackSlotKind::kJumpLoop:
       os << "JumpLoop";
       break;
+    case FeedbackSlotKind::kJumpIf:
+      os << "JumpIf";
+      break;
     case FeedbackSlotKind::kInvalid:
       UNREACHABLE();
   }
