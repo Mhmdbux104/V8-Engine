@@ -5,6 +5,8 @@
 #include "src/wasm/fuzzing/random-module-generation.h"
 
 #include <algorithm>
+#include <array>
+#include <numeric>
 
 #include "src/base/utils/random-number-generator.h"
 #include "src/base/v8-fallthrough.h"
@@ -63,6 +65,26 @@ struct StringImports {
   uint32_t array_i16;
   uint32_t array_i8;
 };
+
+// Concatenate arrays into one array in compile-time.
+// https://stackoverflow.com/a/25104730
+template <typename T, size_t... N>
+constexpr auto ConcatArrays(std::array<T, N>... array) {
+  constexpr size_t num_of_arrays = sizeof...(array);
+  std::array<T*, num_of_arrays> arrays = {&array[0]...};
+  constexpr size_t lengths[num_of_arrays] = {array.size()...};
+  constexpr size_t sum_lengths =
+      std::accumulate(lengths, lengths + num_of_arrays, 0);
+
+  std::array<T, sum_lengths> result = {0};
+  size_t result_index = 0;
+  for (size_t i = 0; i < num_of_arrays; i++) {
+    for (size_t j = 0; j < lengths[i]; j++) {
+      result[result_index] = arrays[i][j];
+    }
+  }
+  return result;
+}
 
 class DataRange {
   // data_ is used for general random values for fuzzing.
@@ -173,12 +195,16 @@ enum Generics {
 };
 enum IncludeS128 { kIncludeS128 = 1, kExcludeS128 = 0 };
 
+// Chooses one `ValueType` randomly based on `options` and the enums specified
+// above.
+template <WasmModuleGenerationOptions options>
 ValueType GetValueTypeHelper(DataRange* data, uint32_t num_nullable_types,
                              uint32_t num_non_nullable_types,
                              NumericTypes include_numeric_types,
                              PackedTypes include_packed_types,
                              Generics include_generics,
                              IncludeS128 include_s128 = kIncludeS128) {
+  // Create and fill a vector of potential types to choose from.
   std::vector<ValueType> types;
   // Non wasm-gc types.
   if (include_numeric_types == kIncludeNumericTypes) {
@@ -186,7 +212,8 @@ ValueType GetValueTypeHelper(DataRange* data, uint32_t num_nullable_types,
     // probability (such as 3x).
     types.insert(types.end(),
                  {kWasmI32, kWasmI32, kWasmI32, kWasmI64, kWasmF32, kWasmF64});
-    if (include_s128 == kIncludeS128) types.push_back(kWasmS128);
+    if (options.generate_simd && include_s128 == kIncludeS128)
+      types.push_back(kWasmS128);
     if (include_packed_types == kIncludePackedTypes) {
       types.insert(types.end(), {kWasmI8, kWasmI16});
     }
@@ -228,9 +255,11 @@ ValueType GetValueTypeHelper(DataRange* data, uint32_t num_nullable_types,
   return types[id];
 }
 
+template <WasmModuleGenerationOptions options>
 ValueType GetValueType(DataRange* data, uint32_t num_types) {
-  return GetValueTypeHelper(data, num_types, num_types, kIncludeNumericTypes,
-                            kExcludePackedTypes, kAlwaysIncludeAllGenerics);
+  return GetValueTypeHelper<options>(data, num_types, num_types,
+                                     kIncludeNumericTypes, kExcludePackedTypes,
+                                     kAlwaysIncludeAllGenerics);
 }
 
 void GeneratePassiveDataSegment(DataRange* range, WasmModuleBuilder* builder) {
@@ -920,7 +949,7 @@ class WasmGenerator {
   }
 
   void drop(DataRange* data) {
-    Generate(GetValueType(
+    Generate(GetValueType<options>(
                  data, static_cast<uint32_t>(functions_.size() +
                                              structs_.size() + arrays_.size())),
              data);
@@ -1992,12 +2021,13 @@ class WasmGenerator {
     call_string_import(string_imports_.decodeStringFromUTF8Array);
   }
 
-  using GenerateFn = void (WasmGenerator::*const)(DataRange*);
-  using GenerateFnWithHeap = bool (WasmGenerator::*const)(HeapType, DataRange*,
-                                                          Nullability);
+  using GenerateFn = void (WasmGenerator::*)(DataRange*);
+  using GenerateFnWithHeap = bool (WasmGenerator::*)(HeapType, DataRange*,
+                                                     Nullability);
 
   template <size_t N>
-  void GenerateOneOf(GenerateFn (&alternatives)[N], DataRange* data) {
+  void GenerateOneOf(const std::array<GenerateFn, N>& alternatives,
+                     DataRange* data) {
     static_assert(N < std::numeric_limits<uint8_t>::max(),
                   "Too many alternatives. Use a bigger type if needed.");
     const auto which = data->get<uint8_t>();
@@ -2006,11 +2036,11 @@ class WasmGenerator {
     (this->*alternate)(data);
   }
 
-  // Returns true if it had succesfully generated the reference
-  // and false otherwise.
+  // Returns true if it had succesfully generated a randomly chosen expression
+  // from the `alternatives`.
   template <size_t N>
-  bool GenerateOneOf(GenerateFnWithHeap (&alternatives)[N], HeapType type,
-                     DataRange* data, Nullability nullability) {
+  bool GenerateOneOf(const std::array<GenerateFnWithHeap, N>& alternatives,
+                     HeapType type, DataRange* data, Nullability nullability) {
     static_assert(N < std::numeric_limits<uint8_t>::max(),
                   "Too many alternatives. Use a bigger type if needed.");
 
@@ -2078,7 +2108,7 @@ class WasmGenerator {
     uint32_t num_types = static_cast<uint32_t>(
         functions_.size() + structs_.size() + arrays_.size());
     for (ValueType& local : locals_) {
-      local = GetValueType(data, num_types);
+      local = GetValueType<options>(data, num_types);
       fn->AddLocal(local);
     }
   }
@@ -2126,7 +2156,7 @@ class WasmGenerator {
     GeneratorRecursionScope rec_scope(this);
     if (recursion_limit_reached() || data->size() == 0) return;
 
-    constexpr GenerateFn alternatives[] = {
+    constexpr std::array<GenerateFn, 47> alternatives = {
         &WasmGenerator::sequence<kVoid, kVoid>,
         &WasmGenerator::sequence<kVoid, kVoid, kVoid, kVoid>,
         &WasmGenerator::sequence<kVoid, kVoid, kVoid, kVoid, kVoid, kVoid,
@@ -2159,11 +2189,6 @@ class WasmGenerator {
         &WasmGenerator::memop<kExprI64AtomicStore8U, kI64>,
         &WasmGenerator::memop<kExprI64AtomicStore16U, kI64>,
         &WasmGenerator::memop<kExprI64AtomicStore32U, kI64>,
-        &WasmGenerator::memop<kExprS128StoreMem, kS128>,
-        &WasmGenerator::simd_lane_memop<kExprS128Store8Lane, 16, kS128>,
-        &WasmGenerator::simd_lane_memop<kExprS128Store16Lane, 8, kS128>,
-        &WasmGenerator::simd_lane_memop<kExprS128Store32Lane, 4, kS128>,
-        &WasmGenerator::simd_lane_memop<kExprS128Store64Lane, 2, kS128>,
 
         &WasmGenerator::drop,
 
@@ -2187,7 +2212,18 @@ class WasmGenerator {
         &WasmGenerator::table_fill,
         &WasmGenerator::table_copy};
 
-    GenerateOneOf(alternatives, data);
+    constexpr std::array<GenerateFn, 5> simd_alternatives = {
+        &WasmGenerator::memop<kExprS128StoreMem, kS128>,
+        &WasmGenerator::simd_lane_memop<kExprS128Store8Lane, 16, kS128>,
+        &WasmGenerator::simd_lane_memop<kExprS128Store16Lane, 8, kS128>,
+        &WasmGenerator::simd_lane_memop<kExprS128Store32Lane, 4, kS128>,
+        &WasmGenerator::simd_lane_memop<kExprS128Store64Lane, 2, kS128>};
+
+    if constexpr (options.generate_simd) {
+      GenerateOneOf(ConcatArrays(alternatives, simd_alternatives), data);
+    } else {
+      GenerateOneOf(alternatives, data);
+    }
   }
 
   template <>
@@ -2204,7 +2240,7 @@ class WasmGenerator {
       return;
     }
 
-    constexpr GenerateFn alternatives[] = {
+    constexpr std::array<GenerateFn, 124> alternatives = {
         &WasmGenerator::i32_const<1>,
         &WasmGenerator::i32_const<2>,
         &WasmGenerator::i32_const<3>,
@@ -2317,21 +2353,6 @@ class WasmGenerator {
         &WasmGenerator::atomic_op<kExprI32AtomicCompareExchange16U, kI32, kI32,
                                   kI32>,
 
-        &WasmGenerator::op_with_prefix<kExprV128AnyTrue, kS128>,
-        &WasmGenerator::op_with_prefix<kExprI8x16AllTrue, kS128>,
-        &WasmGenerator::op_with_prefix<kExprI8x16BitMask, kS128>,
-        &WasmGenerator::op_with_prefix<kExprI16x8AllTrue, kS128>,
-        &WasmGenerator::op_with_prefix<kExprI16x8BitMask, kS128>,
-        &WasmGenerator::op_with_prefix<kExprI32x4AllTrue, kS128>,
-        &WasmGenerator::op_with_prefix<kExprI32x4BitMask, kS128>,
-        &WasmGenerator::op_with_prefix<kExprI64x2AllTrue, kS128>,
-        &WasmGenerator::op_with_prefix<kExprI64x2BitMask, kS128>,
-        &WasmGenerator::simd_lane_op<kExprI8x16ExtractLaneS, 16, kS128>,
-        &WasmGenerator::simd_lane_op<kExprI8x16ExtractLaneU, 16, kS128>,
-        &WasmGenerator::simd_lane_op<kExprI16x8ExtractLaneS, 8, kS128>,
-        &WasmGenerator::simd_lane_op<kExprI16x8ExtractLaneU, 8, kS128>,
-        &WasmGenerator::simd_lane_op<kExprI32x4ExtractLane, 4, kS128>,
-
         &WasmGenerator::current_memory,
         &WasmGenerator::grow_memory,
 
@@ -2370,7 +2391,27 @@ class WasmGenerator {
         &WasmGenerator::table_size,
         &WasmGenerator::table_grow};
 
-    GenerateOneOf(alternatives, data);
+    constexpr std::array<GenerateFn, 14> simd_alternatives = {
+        &WasmGenerator::op_with_prefix<kExprV128AnyTrue, kS128>,
+        &WasmGenerator::op_with_prefix<kExprI8x16AllTrue, kS128>,
+        &WasmGenerator::op_with_prefix<kExprI8x16BitMask, kS128>,
+        &WasmGenerator::op_with_prefix<kExprI16x8AllTrue, kS128>,
+        &WasmGenerator::op_with_prefix<kExprI16x8BitMask, kS128>,
+        &WasmGenerator::op_with_prefix<kExprI32x4AllTrue, kS128>,
+        &WasmGenerator::op_with_prefix<kExprI32x4BitMask, kS128>,
+        &WasmGenerator::op_with_prefix<kExprI64x2AllTrue, kS128>,
+        &WasmGenerator::op_with_prefix<kExprI64x2BitMask, kS128>,
+        &WasmGenerator::simd_lane_op<kExprI8x16ExtractLaneS, 16, kS128>,
+        &WasmGenerator::simd_lane_op<kExprI8x16ExtractLaneU, 16, kS128>,
+        &WasmGenerator::simd_lane_op<kExprI16x8ExtractLaneS, 8, kS128>,
+        &WasmGenerator::simd_lane_op<kExprI16x8ExtractLaneU, 8, kS128>,
+        &WasmGenerator::simd_lane_op<kExprI32x4ExtractLane, 4, kS128>};
+
+    if constexpr (options.generate_simd) {
+      GenerateOneOf(ConcatArrays(alternatives, simd_alternatives), data);
+    } else {
+      GenerateOneOf(alternatives, data);
+    }
   }
 
   template <>
@@ -2381,7 +2422,7 @@ class WasmGenerator {
       return;
     }
 
-    constexpr GenerateFn alternatives[] = {
+    constexpr std::array<GenerateFn, 91> alternatives = {
         &WasmGenerator::i64_const<1>,
         &WasmGenerator::i64_const<2>,
         &WasmGenerator::i64_const<3>,
@@ -2476,8 +2517,6 @@ class WasmGenerator {
         &WasmGenerator::atomic_op<kExprI64AtomicCompareExchange32U, kI32, kI64,
                                   kI64>,
 
-        &WasmGenerator::simd_lane_op<kExprI64x2ExtractLane, 2, kS128>,
-
         &WasmGenerator::get_local<kI64>,
         &WasmGenerator::tee_local<kI64>,
         &WasmGenerator::get_global<kI64>,
@@ -2492,7 +2531,14 @@ class WasmGenerator {
         &WasmGenerator::struct_get<kI64>,
         &WasmGenerator::array_get<kI64>};
 
-    GenerateOneOf(alternatives, data);
+    constexpr std::array<GenerateFn, 1> simd_alternatives = {
+        &WasmGenerator::simd_lane_op<kExprI64x2ExtractLane, 2, kS128>};
+
+    if constexpr (options.generate_simd) {
+      GenerateOneOf(ConcatArrays(alternatives, simd_alternatives), data);
+    } else {
+      GenerateOneOf(alternatives, data);
+    }
   }
 
   template <>
@@ -2503,7 +2549,7 @@ class WasmGenerator {
       return;
     }
 
-    constexpr GenerateFn alternatives[] = {
+    constexpr std::array<GenerateFn, 43> alternatives = {
         &WasmGenerator::sequence<kF32, kVoid>,
         &WasmGenerator::sequence<kVoid, kF32>,
         &WasmGenerator::sequence<kVoid, kF32, kVoid>,
@@ -2541,8 +2587,6 @@ class WasmGenerator {
 
         &WasmGenerator::memop<kExprF32LoadMem>,
 
-        &WasmGenerator::simd_lane_op<kExprF32x4ExtractLane, 4, kS128>,
-
         &WasmGenerator::get_local<kF32>,
         &WasmGenerator::tee_local<kF32>,
         &WasmGenerator::get_global<kF32>,
@@ -2557,7 +2601,14 @@ class WasmGenerator {
         &WasmGenerator::struct_get<kF32>,
         &WasmGenerator::array_get<kF32>};
 
-    GenerateOneOf(alternatives, data);
+    constexpr std::array<GenerateFn, 1> simd_alternatives = {
+        &WasmGenerator::simd_lane_op<kExprF32x4ExtractLane, 4, kS128>};
+
+    if constexpr (options.generate_simd) {
+      GenerateOneOf(ConcatArrays(alternatives, simd_alternatives), data);
+    } else {
+      GenerateOneOf(alternatives, data);
+    }
   }
 
   template <>
@@ -2568,7 +2619,7 @@ class WasmGenerator {
       return;
     }
 
-    constexpr GenerateFn alternatives[] = {
+    constexpr std::array<GenerateFn, 43> alternatives = {
         &WasmGenerator::sequence<kF64, kVoid>,
         &WasmGenerator::sequence<kVoid, kF64>,
         &WasmGenerator::sequence<kVoid, kF64, kVoid>,
@@ -2606,8 +2657,6 @@ class WasmGenerator {
 
         &WasmGenerator::memop<kExprF64LoadMem>,
 
-        &WasmGenerator::simd_lane_op<kExprF64x2ExtractLane, 2, kS128>,
-
         &WasmGenerator::get_local<kF64>,
         &WasmGenerator::tee_local<kF64>,
         &WasmGenerator::get_global<kF64>,
@@ -2622,11 +2671,19 @@ class WasmGenerator {
         &WasmGenerator::struct_get<kF64>,
         &WasmGenerator::array_get<kF64>};
 
-    GenerateOneOf(alternatives, data);
+    constexpr std::array<GenerateFn, 1> simd_alternatives = {
+        &WasmGenerator::simd_lane_op<kExprF64x2ExtractLane, 2, kS128>};
+
+    if constexpr (options.generate_simd) {
+      GenerateOneOf(ConcatArrays(alternatives, simd_alternatives), data);
+    } else {
+      GenerateOneOf(alternatives, data);
+    }
   }
 
   template <>
   void Generate<kS128>(DataRange* data) {
+    CHECK(options.generate_simd);
     GeneratorRecursionScope rec_scope(this);
     has_simd_ = true;
     if (recursion_limit_reached() || data->size() <= sizeof(int32_t)) {
@@ -2637,7 +2694,7 @@ class WasmGenerator {
       return;
     }
 
-    constexpr GenerateFn alternatives[] = {
+    constexpr std::array<GenerateFn, 233> alternatives = {
         &WasmGenerator::simd_const,
         &WasmGenerator::simd_lane_op<kExprI8x16ReplaceLane, 16, kS128, kI32>,
         &WasmGenerator::simd_lane_op<kExprI16x8ReplaceLane, 8, kS128, kI32>,
@@ -2920,19 +2977,19 @@ class WasmGenerator {
       // recursive by construction, so the depth is limited already.
     }
 
-    constexpr GenerateFnWithHeap alternatives_indexed_type[] = {
+    constexpr std::array<GenerateFnWithHeap, 7> alternatives_indexed_type = {
         &WasmGenerator::new_object,    &WasmGenerator::get_local_ref,
         &WasmGenerator::array_get_ref, &WasmGenerator::struct_get_ref,
         &WasmGenerator::ref_cast,      &WasmGenerator::ref_as_non_null,
         &WasmGenerator::br_on_cast};
 
-    constexpr GenerateFnWithHeap alternatives_func_any[] = {
+    constexpr std::array<GenerateFnWithHeap, 8> alternatives_func_any = {
         &WasmGenerator::table_get,       &WasmGenerator::get_local_ref,
         &WasmGenerator::array_get_ref,   &WasmGenerator::struct_get_ref,
         &WasmGenerator::ref_cast,        &WasmGenerator::any_convert_extern,
         &WasmGenerator::ref_as_non_null, &WasmGenerator::br_on_cast};
 
-    constexpr GenerateFnWithHeap alternatives_other[] = {
+    constexpr std::array<GenerateFnWithHeap, 6> alternatives_other = {
         &WasmGenerator::array_get_ref,   &WasmGenerator::get_local_ref,
         &WasmGenerator::struct_get_ref,  &WasmGenerator::ref_cast,
         &WasmGenerator::ref_as_non_null, &WasmGenerator::br_on_cast};
@@ -3134,7 +3191,7 @@ class WasmGenerator {
     std::vector<ValueType> types;
     int num_params = int{data->get<uint8_t>()} % (kMaxParameters + 1);
     for (int i = 0; i < num_params; ++i) {
-      types.push_back(GetValueType(
+      types.push_back(GetValueType<options>(
           data, static_cast<uint32_t>(functions_.size() + structs_.size() +
                                       arrays_.size())));
     }
@@ -3268,6 +3325,7 @@ class WasmGenerator {
 
 enum SigKind { kFunctionSig, kExceptionSig };
 
+template <WasmModuleGenerationOptions options>
 FunctionSig* GenerateSig(Zone* zone, DataRange* data, SigKind sig_kind,
                          int num_types) {
   // Generate enough parameters to spill some to the stack.
@@ -3278,10 +3336,10 @@ FunctionSig* GenerateSig(Zone* zone, DataRange* data, SigKind sig_kind,
 
   FunctionSig::Builder builder(zone, num_returns, num_params);
   for (int i = 0; i < num_returns; ++i) {
-    builder.AddReturn(GetValueType(data, num_types));
+    builder.AddReturn(GetValueType<options>(data, num_types));
   }
   for (int i = 0; i < num_params; ++i) {
-    builder.AddParam(GetValueType(data, num_types));
+    builder.AddParam(GetValueType<options>(data, num_types));
   }
   return builder.Build();
 }
@@ -3650,7 +3708,7 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
       //   arrays. This is so that GenerateInitExpr has a way to break a
       //   recursion between a struct/array field and those types
       //   ((ref extern) gets materialized through (ref any)).
-      ValueType type = GetValueTypeHelper(
+      ValueType type = GetValueTypeHelper<options>(
           &module_range, current_rec_group_end + 1, current_type_index,
           kIncludeNumericTypes, kIncludePackedTypes,
           kExcludeSomeGenericsWhenTypeIsNonNullable);
@@ -3669,7 +3727,7 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
     uint8_t current_rec_group_end = rec_group != explicit_rec_groups.end()
                                         ? rec_group->second
                                         : current_type_index;
-    ValueType type = GetValueTypeHelper(
+    ValueType type = GetValueTypeHelper<options>(
         &module_range, current_rec_group_end + 1, current_type_index,
         kIncludeNumericTypes, kIncludePackedTypes,
         kExcludeSomeGenericsWhenTypeIsNonNullable);
@@ -3702,8 +3760,8 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
     uint8_t current_rec_group_end = rec_group != explicit_rec_groups.end()
                                         ? rec_group->second
                                         : current_type_index;
-    FunctionSig* sig = GenerateSig(zone, &module_range, kFunctionSig,
-                                   current_rec_group_end + 1);
+    FunctionSig* sig = GenerateSig<options>(zone, &module_range, kFunctionSig,
+                                            current_rec_group_end + 1);
     uint32_t signature_index = builder.ForceAddSignature(sig, kIsFinal);
     function_signatures.push_back(signature_index);
   }
@@ -3711,7 +3769,7 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
   int num_exceptions = 1 + (module_range.get<uint8_t>() % kMaxExceptions);
   for (int i = 0; i < num_exceptions; ++i) {
     FunctionSig* sig =
-        GenerateSig(zone, &module_range, kExceptionSig, num_types);
+        GenerateSig<options>(zone, &module_range, kExceptionSig, num_types);
     builder.AddTag(sig);
   }
 
@@ -3817,9 +3875,9 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
     ValueType type =
         force_funcref
             ? kWasmFuncRef
-            : GetValueTypeHelper(&module_range, num_types, num_types,
-                                 kExcludeNumericTypes, kExcludePackedTypes,
-                                 kAlwaysIncludeAllGenerics);
+            : GetValueTypeHelper<options>(
+                  &module_range, num_types, num_types, kExcludeNumericTypes,
+                  kExcludePackedTypes, kAlwaysIncludeAllGenerics);
     bool use_initializer = !type.is_defaultable() || module_range.get<bool>();
     uint32_t table_index =
         use_initializer
@@ -3852,7 +3910,7 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
   mutable_globals.reserve(num_globals);
 
   for (int i = 0; i < num_globals; ++i) {
-    ValueType type = GetValueType(&module_range, num_types);
+    ValueType type = GetValueType<options>(&module_range, num_types);
     // 1/8 of globals are immutable.
     const bool mutability = (module_range.get<uint8_t>() % 8) != 0;
     builder.AddGlobal(type, mutability,
@@ -3893,8 +3951,11 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
   return base::VectorOf(buffer);
 }
 
+// Used by the initializer expression fuzzer.
 base::Vector<uint8_t> GenerateWasmModuleForInitExpressions(
     Zone* zone, base::Vector<const uint8_t> data, size_t* count) {
+  // Don't limit expressions for the initializer expression fuzzer.
+  constexpr WasmModuleGenerationOptions options = {.generate_simd = true};
   WasmModuleBuilder builder(zone);
 
   DataRange module_range(data);
@@ -3938,7 +3999,7 @@ base::Vector<uint8_t> GenerateWasmModuleForInitExpressions(
       }
     }
     for (; field_index < num_fields; field_index++) {
-      ValueType type = GetValueTypeHelper(
+      ValueType type = GetValueTypeHelper<options>(
           &module_range, current_type_index, current_type_index,
           kIncludeNumericTypes, kIncludePackedTypes,
           kExcludeSomeGenericsWhenTypeIsNonNullable);
@@ -3952,7 +4013,7 @@ base::Vector<uint8_t> GenerateWasmModuleForInitExpressions(
   }
 
   for (; current_type_index < num_structs + num_arrays; current_type_index++) {
-    ValueType type = GetValueTypeHelper(
+    ValueType type = GetValueTypeHelper<options>(
         &module_range, current_type_index, current_type_index,
         kIncludeNumericTypes, kIncludePackedTypes,
         kExcludeSomeGenericsWhenTypeIsNonNullable);
@@ -3972,7 +4033,7 @@ base::Vector<uint8_t> GenerateWasmModuleForInitExpressions(
   constexpr bool kIsFinal = true;
   std::vector<ValueType> globals;
   for (; current_type_index < num_types; current_type_index++) {
-    ValueType return_type = GetValueTypeHelper(
+    ValueType return_type = GetValueTypeHelper<options>(
         &module_range, num_types - num_globals, num_types - num_globals,
         kIncludeNumericTypes, kExcludePackedTypes, kAlwaysIncludeAllGenerics,
         kExcludeS128);
