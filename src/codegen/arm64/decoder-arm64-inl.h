@@ -695,7 +695,7 @@ void Decoder<V>::DecodeNEONVectorDataProcessing(Instruction* instr) {
             if (instr->Bits(23, 22) == 0) {
               V::VisitNEONCopy(instr);
             } else {
-              V::VisitUnallocated(instr);
+              V::VisitNEON3SameHP(instr);
             }
           }
         } else {

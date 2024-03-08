@@ -1446,6 +1446,7 @@ const RegisterRepresentation& RepresentationFor(wasm::ValueType type) {
       return kWord32;
     case wasm::kI64:
       return kWord64;
+    case wasm::kF16:
     case wasm::kF32:
       return kFloat32;
     case wasm::kF64:
@@ -1561,6 +1562,9 @@ void Simd128ExtractLaneOp::PrintOptions(std::ostream& os) const {
     case Kind::kI64x2:
       os << "I64x2";
       break;
+    case Kind::kF16x8:
+      os << "F32x4";
+      break;
     case Kind::kF32x4:
       os << "F32x4";
       break;
@@ -1585,6 +1589,9 @@ void Simd128ReplaceLaneOp::PrintOptions(std::ostream& os) const {
       break;
     case Kind::kI64x2:
       os << "I64x2";
+      break;
+    case Kind::kF16x8:
+      os << "F16x8";
       break;
     case Kind::kF32x4:
       os << "F32x4";
