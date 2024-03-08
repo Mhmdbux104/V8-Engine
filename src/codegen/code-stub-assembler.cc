@@ -11140,61 +11140,84 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
     TVariable<HeapObject>* var_holder, TVariable<Map>* var_holder_map,
     TNode<Name> name, Label* if_not_found) {
   CSA_DCHECK(this, IsInterestingProperty(name));
-  // The lookup starts at the var_holder and var_holder_map must contain
-  // var_holder's map.
-  CSA_DCHECK(this, TaggedEqual(LoadMap((*var_holder).value()),
-                               (*var_holder_map).value()));
+
   TVARIABLE(Object, var_result, UndefinedConstant());
 
-  // Check if all relevant maps (including the prototype maps) don't
-  // have any interesting properties (i.e. that none of them have the
-  // @@toStringTag or @@toPrimitive property).
-  Label loop(this, {var_holder, var_holder_map}),
-      lookup(this, Label::kDeferred);
-  Goto(&loop);
-  BIND(&loop);
+  Label check_receiver_bit(this), check_proto_cell(this),
+      interesting_properties(this), slow_path(this);
+
+  TNode<HeapObject> holder = (*var_holder).value();
+  TNode<Map> holder_map = (*var_holder_map).value();
+  TNode<Uint32T> bitfield3 = LoadMapBitField3(holder_map);
+  Goto(&check_receiver_bit);
+
+  BIND(&check_receiver_bit);
   {
-    Label interesting_properties(this);
-    TNode<HeapObject> holder = (*var_holder).value();
-    TNode<Map> holder_map = (*var_holder_map).value();
-    GotoIf(IsNull(holder), if_not_found);
-    TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
-    GotoIf(IsSetWord32<Map::Bits3::MayHaveInterestingPropertiesBit>(
-               holder_bit_field3),
-           &interesting_properties);
-    *var_holder = LoadMapPrototype(holder_map);
-    *var_holder_map = LoadMap((*var_holder).value());
-    Goto(&loop);
-    BIND(&interesting_properties);
-    {
-      // Check flags for dictionary objects.
-      GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
-             &lookup);
-      // JSProxy has dictionary properties but has to be handled in runtime.
-      GotoIf(InstanceTypeEqual(LoadMapInstanceType(holder_map), JS_PROXY_TYPE),
-             &lookup);
-      TNode<Object> properties =
-          LoadObjectField(holder, JSObject::kPropertiesOrHashOffset);
-      CSA_DCHECK(this, TaggedIsNotSmi(properties));
-      CSA_DCHECK(this, IsPropertyDictionary(CAST(properties)));
-      // TODO(pthier): Support swiss dictionaries.
-      if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
-        TNode<Smi> flags =
-            GetNameDictionaryFlags<NameDictionary>(CAST(properties));
-        GotoIf(IsSetSmi(flags,
-                        NameDictionary::MayHaveInterestingPropertiesBit::kMask),
-               &lookup);
-        *var_holder = LoadMapPrototype(holder_map);
-        *var_holder_map = LoadMap((*var_holder).value());
-      }
-      Goto(&loop);
-    }
+    Branch(IsSetWord32<Map::Bits3::MayHaveInterestingPropertiesBit>(bitfield3),
+           &interesting_properties, &check_proto_cell);
   }
 
-  BIND(&lookup);
-  return CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
-                     (*var_holder).value(), name, receiver,
-                     SmiConstant(OnNonExistent::kReturnUndefined));
+  BIND(&interesting_properties);
+  {
+    GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(bitfield3),
+           &slow_path);
+    GotoIf(InstanceTypeEqual(LoadMapInstanceType(holder_map), JS_PROXY_TYPE),
+           &slow_path);
+    TNode<Object> properties =
+        LoadObjectField(holder, JSObject::kPropertiesOrHashOffset);
+    CSA_DCHECK(this, TaggedIsNotSmi(properties));
+    if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+      CSA_DCHECK(this, IsPropertyDictionary(CAST(properties)));
+      TNode<Smi> flags =
+          GetNameDictionaryFlags<NameDictionary>(CAST(properties));
+      GotoIf(IsSetSmi(flags,
+                      NameDictionary::MayHaveInterestingPropertiesBit::kMask),
+             &slow_path);
+    }
+    Goto(&check_proto_cell);
+  }
+
+  BIND(&check_proto_cell);
+  {
+    TNode<HeapObject> receiver_proto = LoadMapPrototype(holder_map);
+    CheckInterestingPropertyValidityCell(receiver_proto, &slow_path);
+    Goto(if_not_found);
+  }
+
+  BIND(&slow_path);
+  {
+    return CallBuiltin(Builtin::kGetPropertyWithReceiver, context, holder, name,
+                       receiver, SmiConstant(OnNonExistent::kReturnUndefined));
+  }
+}
+
+void CodeStubAssembler::CheckInterestingPropertyValidityCell(
+    TNode<HeapObject> object, Label* if_invalid) {
+  Label done(this), cell(this);
+  TNode<Map> object_map = LoadMap(object);
+  TNode<Object> maybe_validity_cell =
+      LoadObjectField<Object>(object_map, Map::kPrototypeValidityCellOffset);
+  // If we meet SMI case, we thought it's invalid.
+  Branch(TaggedIsSmi(maybe_validity_cell), if_invalid, &cell);
+
+  BIND(&cell);
+  {
+    TNode<Smi> cell_smi =
+        LoadObjectField<Smi>(CAST(maybe_validity_cell), Cell::kValueOffset);
+    CSA_DCHECK(this, TaggedIsSmi(cell_smi));
+    TNode<Int32T> cell_value = SmiToInt32(cell_smi);
+    TNode<Int32T> cell_value_bit = Word32And(
+        cell_value,
+        Int32Constant(Map::InterestingPropertyMayInvalidBit::encode(true)));
+
+    Branch(
+        Word32NotEqual(
+            cell_value_bit,
+            Int32Constant(Map::InterestingPropertyMayInvalidBit::encode(true))),
+        &done, if_invalid);
+  }
+
+  BIND(&done);
 }
 
 void CodeStubAssembler::TryLookupElement(
