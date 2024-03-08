@@ -16,6 +16,23 @@
       "message": "Hey Michael, can you check out the changes after patchset 1?\nI believe the tsan case is a false positive for the same reasoning that we have the synchronized heap_ load, i.e. it should be handled by the fence.\nDoes that make sense to you, I\u0027m not confident that I understand the synchronization well enough :)",
       "revId": "113e415c0d7a6c2bfa8882564310a19ee7fb3931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcea18f8_0f950773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-08T13:49:44Z",
+      "side": 1,
+      "message": "btw, my plan is to run the tsan bot 3 times on this CL since the test failures are flaky unfortunately.",
+      "revId": "113e415c0d7a6c2bfa8882564310a19ee7fb3931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
