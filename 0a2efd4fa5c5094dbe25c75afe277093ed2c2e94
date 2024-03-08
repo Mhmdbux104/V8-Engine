@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b80b8b_5d7af43f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-08T14:14:56Z",
+      "side": 1,
+      "message": "hi, could you review the reland? the fixes are https://chromium-review.googlesource.com/c/v8/v8/+/5355693/2..3 \n\ndinfuehr: only heap OWNERS\ndmercadier: all fixes\nleszeks: also OWNERS",
+      "revId": "0a2efd4fa5c5094dbe25c75afe277093ed2c2e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
