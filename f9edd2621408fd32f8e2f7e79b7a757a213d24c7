@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22310306_54160b71",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-08T16:50:23Z",
+      "side": 1,
+      "message": "Hi Nico,\n\nI\u0027ll need to ask one more question on memory addressing.\n\nbased on this comment: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/load-store-simplification-reducer.h;l\u003d29\n\nTS memory addressing is either `base + index * element_size_log2 + displacement` on x64 and ia32 or `base + index` on other platforms. \n\nS390 supports `base + index + displacement`, scaling is not supported but displacement is. Support for this was originally added a while back by his CL:\nhttps://codereview.chromium.org/2239813002\n\nTS doesn\u0027t seem to have the idea of `scale_expression` tho so I wanted to ask if  there is a way we can add support for displacement without scale?",
+      "revId": "f9edd2621408fd32f8e2f7e79b7a757a213d24c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
