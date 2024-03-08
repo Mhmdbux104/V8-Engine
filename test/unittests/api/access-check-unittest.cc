@@ -363,31 +363,46 @@ void NamedEnumerator(const PropertyCallbackInfo<Array>& info) {
   info.GetReturnValue().Set(names);
 }
 
-void IndexedGetter(uint32_t index, const PropertyCallbackInfo<Value>& info) {
+bool IndexedGetter(uint32_t index, const PropertyCallbackInfo<Value>& info) {
   CHECK(g_expect_interceptor_call);
-  if (index == 7) info.GetReturnValue().Set(g_cross_context_int);
-}
-
-void IndexedSetter(uint32_t index, Local<Value> value,
-                   const PropertyCallbackInfo<Value>& info) {
-  CHECK(g_expect_interceptor_call);
-  Isolate* isolate = info.GetIsolate();
-  Local<Context> context = isolate->GetCurrentContext();
-  if (index != 7) return;
-  if (value->IsInt32()) {
-    g_cross_context_int = value->ToInt32(context).ToLocalChecked()->Value();
+  if (index == 7) {
+    info.GetReturnValue().Set(g_cross_context_int);
+    return true;
   }
-  info.GetReturnValue().Set(value);
+  return false;
 }
 
-void IndexedQuery(uint32_t index, const PropertyCallbackInfo<Integer>& info) {
+bool IndexedSetter(uint32_t index, Local<Value> value,
+                   const PropertyCallbackInfo<void>& info) {
   CHECK(g_expect_interceptor_call);
-  if (index == 7) info.GetReturnValue().Set(DontDelete);
+  if (index == 7) {
+    Isolate* isolate = info.GetIsolate();
+    Local<Context> context = isolate->GetCurrentContext();
+    if (value->IsInt32()) {
+      g_cross_context_int = value->ToInt32(context).ToLocalChecked()->Value();
+    }
+    info.GetReturnValue().Set(value);
+    return true;
+  }
+  return false;
 }
 
-void IndexedDeleter(uint32_t index, const PropertyCallbackInfo<Boolean>& info) {
+bool IndexedQuery(uint32_t index, const PropertyCallbackInfo<Integer>& info) {
   CHECK(g_expect_interceptor_call);
-  if (index == 7) info.GetReturnValue().Set(false);
+  if (index == 7) {
+    info.GetReturnValue().Set(DontDelete);
+    return true;
+  }
+  return false;
+}
+
+bool IndexedDeleter(uint32_t index, const PropertyCallbackInfo<Boolean>& info) {
+  CHECK(g_expect_interceptor_call);
+  if (index == 7) {
+    info.GetReturnValue().Set(false);
+    return true;
+  }
+  return false;
 }
 
 void IndexedEnumerator(const PropertyCallbackInfo<Array>& info) {
