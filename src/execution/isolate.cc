@@ -3848,6 +3848,10 @@ void Isolate::Deinit() {
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   if (concurrent_recompilation_enabled()) {
+    // Stoping the dispatcher will await for pending compile tasks,
+    // during which a safepoint may be requested. If that happens,
+    // local requests for a GC must be ignored.
+    IgnoreLocalGCRequests ignore_gc_requests(heap());
     optimizing_compile_dispatcher_->Stop();
     delete optimizing_compile_dispatcher_;
     optimizing_compile_dispatcher_ = nullptr;
