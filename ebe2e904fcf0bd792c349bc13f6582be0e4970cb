@@ -213,6 +213,24 @@
       "message": "You know what, since it\u0027s behind a flag anyway, let\u0027s just land as-is.",
       "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefcfbae_6a234365",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-03-08T02:04:38Z",
+      "side": 1,
+      "message": "Thank you! Sorry for the late response, and recently I did a lot of experiments for this CL and my another CL to avoid descriptor array lookup. I found some cases in Speedometer2 that might get more benefit if we can have both two CLs. Since we have a regular meeting next week, I will prepare for a doc and we can have some discussion then.",
+      "parentUuid": "af94af13_0343472e",
+      "revId": "ebe2e904fcf0bd792c349bc13f6582be0e4970cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
