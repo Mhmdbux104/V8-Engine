@@ -795,13 +795,15 @@ Handle<String> JsonStringifier::ConstructCircularStructureErrorMessage(
 }
 
 bool MayHaveInterestingProperties(Isolate* isolate, Tagged<JSReceiver> object) {
-  for (PrototypeIterator iter(isolate, object, kStartAtReceiver);
-       !iter.IsAtEnd(); iter.Advance()) {
-    if (iter.GetCurrent()->map()->may_have_interesting_properties()) {
-      return true;
+  Tagged<HeapObject> prototype =
+      JSObject::GetPrototypeForValidityCell(JSObject::cast(object), isolate);
+  if (!IsNullOrUndefined(prototype, isolate)) {
+    if (prototype->map()->IsInterestingBitValidityCellValid() &&
+        !object->map()->may_have_interesting_properties()) {
+      return false;
     }
   }
-  return false;
+  return true;
 }
 
 template <bool deferred_string_key>
