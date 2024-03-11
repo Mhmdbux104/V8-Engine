@@ -423,7 +423,7 @@ declare_args() {
   # Enable jump table switch for built-in.
   v8_enable_builtin_jump_table_switch = v8_current_cpu == "x64"
 
-  v8_shortcut_strings_in_minor_ms = false
+  v8_shortcut_strings_in_minor_ms = true
 
   # Whether custom embedder snapshots may extend (= allocate new objects in)
   # ReadOnlySpace.
@@ -875,6 +875,7 @@ external_v8_defines = [
   "V8_IS_TSAN",
   "V8_ENABLE_CONSERVATIVE_STACK_SCANNING",
   "V8_ENABLE_DIRECT_LOCAL",
+  "V8_MINORMS_STRING_SHORTCUTTING",
 ]
 
 enabled_external_v8_defines = []
