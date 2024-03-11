@@ -22,6 +22,30 @@
       },
       "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c80435_a4b07398",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T13:11:35Z",
+      "side": 0,
+      "message": "This happens implicitly now via the `TRUSTED_VISITOR_ID_LIST`, see below.",
+      "parentUuid": "bd5287e6_fa788406",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 31
+      },
+      "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
