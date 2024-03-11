@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd62d51_634c8d86",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-03-11T18:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b98fc74_30eca060",
+      "revId": "5ef9c9fd1bc05ef25f033744f131280201430aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "839bbe0b_f622c277",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-03-11T18:39:25Z",
       "side": 1,
       "message": "I don\u0027t know anything about Windows programming, just double checking that this is in fact supposed to be `nul` and not `null`.",
+      "range": {
+        "startLine": 770,
+        "startChar": 66,
+        "endLine": 770,
+        "endChar": 69
+      },
+      "revId": "5ef9c9fd1bc05ef25f033744f131280201430aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61830857_11108523",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-03-11T18:49:46Z",
+      "side": 1,
+      "message": "It\u0027s weird but `nul` is the right word. `null` creates a new file.",
+      "parentUuid": "839bbe0b_f622c277",
       "range": {
         "startLine": 770,
         "startChar": 66,
