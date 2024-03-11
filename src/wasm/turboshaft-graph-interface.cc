@@ -5951,11 +5951,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     /* Step 1: Load the indirect function tables for this table. */
     V<WasmDispatchTable> dispatch_table;
     if (table_index == 0) {
-      dispatch_table = LOAD_PROTECTED_INSTANCE_FIELD(trusted_instance_data(),
-                                                     DispatchTable0);
+      dispatch_table = V<WasmDispatchTable>::Cast(LOAD_PROTECTED_INSTANCE_FIELD(
+          trusted_instance_data(), DispatchTable0));
     } else {
-      V<ProtectedFixedArray> dispatch_tables = LOAD_PROTECTED_INSTANCE_FIELD(
-          trusted_instance_data(), DispatchTables);
+      V<ProtectedFixedArray> dispatch_tables =
+          V<ProtectedFixedArray>::Cast(LOAD_PROTECTED_INSTANCE_FIELD(
+              trusted_instance_data(), DispatchTables));
       dispatch_table = V<WasmDispatchTable>::Cast(
           __ LoadProtectedFixedArrayElement(dispatch_tables, table_index));
     }
