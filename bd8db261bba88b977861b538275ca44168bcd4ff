@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24d5a40_5a9b50c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-11T12:29:34Z",
+      "side": 1,
+      "message": "I\u0027m not super happy with having `experimental` in the flag name here, but this is added by default for all wasm feature flags.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "bd8db261bba88b977861b538275ca44168bcd4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5a7ae0_d17f8a6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-11T12:29:34Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "bd8db261bba88b977861b538275ca44168bcd4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
