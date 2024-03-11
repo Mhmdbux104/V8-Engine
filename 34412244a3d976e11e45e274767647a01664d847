@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da496d6d_573e0b67",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3854,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-11T09:15:13Z",
+      "side": 1,
+      "message": "Why specifically only in here? I would move it to L3831.",
+      "range": {
+        "startLine": 3854,
+        "startChar": 4,
+        "endLine": 3854,
+        "endChar": 25
+      },
+      "revId": "34412244a3d976e11e45e274767647a01664d847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
