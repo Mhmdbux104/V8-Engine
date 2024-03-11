@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6394c3ee_da77e748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2024-03-11T08:42:06Z",
+      "side": 1,
+      "message": "Hello, I\u0027m not sure if it\u0027s from this change but we identified a breaking change related to jQuery and visibility of the `constructor` property on prototypes.\n\nI opened an issue: https://issues.chromium.org/issues/328922190",
+      "revId": "84993aa80bc5fae1a068a036ca5bcd10c12ce63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
