@@ -16,6 +16,80 @@
       "message": "@syg PTAL. Thanks!",
       "revId": "5ef9c9fd1bc05ef25f033744f131280201430aa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13797d04_83804c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-11T18:39:25Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5ef9c9fd1bc05ef25f033744f131280201430aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b98fc74_30eca060",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-11T18:39:25Z",
+      "side": 1,
+      "message": "Maybe have a `raw_lower \u003d raw.lower()` for all checks below? But still return `raw` at the end if no matches.",
+      "revId": "5ef9c9fd1bc05ef25f033744f131280201430aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839bbe0b_f622c277",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-11T18:39:25Z",
+      "side": 1,
+      "message": "I don\u0027t know anything about Windows programming, just double checking that this is in fact supposed to be `nul` and not `null`.",
+      "range": {
+        "startLine": 770,
+        "startChar": 66,
+        "endLine": 770,
+        "endChar": 69
+      },
+      "revId": "5ef9c9fd1bc05ef25f033744f131280201430aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5872e5a8_3cc672ea",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-11T18:39:25Z",
+      "side": 1,
+      "message": "Python ternaries are wild man.",
+      "revId": "5ef9c9fd1bc05ef25f033744f131280201430aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
