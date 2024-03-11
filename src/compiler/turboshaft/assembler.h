@@ -2169,8 +2169,9 @@ class TurboshaftAssemblerOpInterface
     return BitcastWordPtrToTagged(
         WordPtrBitwiseOr(ChangeUint32ToUintPtr(tagged), trusted_cage_base));
 #else
-    return Load(base, LoadOp::Kind::TaggedBase(),
-                MemoryRepresentation::TaggedPointer(), offset);
+    return Load(base, index, LoadOp::Kind::TaggedBase(),
+                MemoryRepresentation::TaggedPointer(), offset,
+                index.valid() ? element_size_log2 : 0);
 #endif  // V8_ENABLE_SANDBOX
   }
 
