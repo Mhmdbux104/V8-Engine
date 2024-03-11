@@ -2587,7 +2587,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       switch (sig->GetParam(i).kind()) {
         case kF32:
           value = __ BitcastFloat32ToWord32(value);
-          V8_FALLTHROUGH;
+          [[fallthrough]];
         case kI32:
           BuildEncodeException32BitValue(values_array, index, value);
           // We need 2 Smis to encode a 32-bit value.
@@ -2595,7 +2595,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           break;
         case kF64:
           value = __ BitcastFloat64ToWord64(value);
-          V8_FALLTHROUGH;
+          [[fallthrough]];
         case kI64: {
           OpIndex upper_half =
               __ TruncateWord64ToWord32(__ Word64ShiftRightLogical(value, 32));
