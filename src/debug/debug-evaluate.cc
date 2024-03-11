@@ -559,6 +559,7 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtin id) {
     case Builtin::kObjectPrototypeValueOf:
     case Builtin::kObjectValues:
     case Builtin::kObjectPrototypeHasOwnProperty:
+    case Builtin::kObjectPrototypeHasOwnPropertyForEnumerate:
     case Builtin::kObjectPrototypeIsPrototypeOf:
     case Builtin::kObjectPrototypePropertyIsEnumerable:
     case Builtin::kObjectPrototypeToString:
