@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4905802a_24b8f108",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T16:32:22Z",
+      "side": 1,
+      "message": "Yes, I thought about this as well. Maybe as a future refactoring.",
+      "parentUuid": "52869079_21d96026",
+      "range": {
+        "startLine": 215,
+        "startChar": 9,
+        "endLine": 215,
+        "endChar": 42
+      },
+      "revId": "ce63314e7d3c1cfbcb7bf8d3b03bb93ad5cddd4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bee84f67_97607b6d",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-03-11T16:28:05Z",
       "side": 1,
       "message": "This used to be `TaggedBase().Immutable()` and is now just `TaggedBase()`, is this on purpose?",
+      "range": {
+        "startLine": 216,
+        "startChar": 64,
+        "endLine": 216,
+        "endChar": 76
+      },
+      "revId": "ce63314e7d3c1cfbcb7bf8d3b03bb93ad5cddd4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c895c002_988d7871",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T16:32:22Z",
+      "side": 1,
+      "message": "Uh, no, that was a mistake. Thanks for noticing.\nFixed, even though it shouldn\u0027t make a noticable difference. We should only have to load the trusted data from the instance in very few places (js-to-wasm wrapper and some calls) anyway.",
+      "parentUuid": "bee84f67_97607b6d",
       "range": {
         "startLine": 216,
         "startChar": 64,
