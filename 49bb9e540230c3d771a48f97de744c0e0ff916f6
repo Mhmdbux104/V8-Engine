@@ -33,6 +33,46 @@
       "message": "src/sandbox LGTM!",
       "revId": "49bb9e540230c3d771a48f97de744c0e0ff916f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b8a885_3542e319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-11T13:27:31Z",
+      "side": 1,
+      "message": "LGTM. The access to `WasmApiFunctionRef` does not change, so wasm-to-js.tq does not need any changes?",
+      "revId": "49bb9e540230c3d771a48f97de744c0e0ff916f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1910855_2911121b",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-11T13:27:31Z",
+      "side": 1,
+      "message": "Should we actually introduce a special pointer tag for this? `kWasmTrustedInstanceDataOrWasmApiFunctionRef`, or something like this?",
+      "range": {
+        "startLine": 1313,
+        "startChar": 8,
+        "endLine": 1313,
+        "endChar": 34
+      },
+      "revId": "49bb9e540230c3d771a48f97de744c0e0ff916f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
