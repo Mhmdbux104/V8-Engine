@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358fb354_33824b53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-11T10:59:48Z",
+      "side": 1,
+      "message": "ptal,\n\nlocal measurement with 64 iterations suggests +0.4% on jetstream. Does come with a Box2D regression. Speedometer should improve too, but maybe a bit less than the latest pinpoint suggests.",
+      "revId": "2d5019486523aa7df899feb730d187b5b0d7b91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
