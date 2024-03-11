@@ -4,6 +4,7 @@
 
 #include "src/heap/memory-chunk.h"
 
+#include "src/common/code-memory-access-inl.h"
 #include "src/heap/base-space.h"
 #include "src/heap/large-page.h"
 #include "src/heap/page.h"
@@ -93,6 +94,42 @@ size_t MemoryChunk::Offset(Address addr) const {
 }
 
 #endif  // DEBUG
+
+void MemoryChunk::SetFlagSlow(Flag flag) {
+  if (executable()) {
+    RwxMemoryWriteScope scope("TODO");
+    SetFlagUnlocked(flag);
+  } else {
+    SetFlagUnlocked(flag);
+  }
+}
+
+void MemoryChunk::ClearFlagSlow(Flag flag) {
+  if (executable()) {
+    RwxMemoryWriteScope scope("TODO");
+    ClearFlagUnlocked(flag);
+  } else {
+    ClearFlagUnlocked(flag);
+  }
+}
+
+void MemoryChunk::ClearFlagsSlow(MainThreadFlags flags) {
+  if (executable()) {
+    RwxMemoryWriteScope scope("TODO");
+    ClearFlagsUnlocked(flags);
+  } else {
+    ClearFlagsUnlocked(flags);
+  }
+}
+
+void MemoryChunk::SetFlagsSlow(MainThreadFlags flags, MainThreadFlags mask) {
+  if (executable()) {
+    RwxMemoryWriteScope scope("TODO");
+    SetFlagsUnlocked(flags, mask);
+  } else {
+    SetFlagsUnlocked(flags, mask);
+  }
+}
 
 Heap* MemoryChunk::GetHeap() { return Metadata()->heap(); }
 
