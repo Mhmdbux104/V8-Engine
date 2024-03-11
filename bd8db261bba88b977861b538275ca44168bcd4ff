@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "25655961_a9342aac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-11T16:49:50Z",
+      "side": 1,
+      "message": "Yeah, that would have been my alternative solution but I think it\u0027s not worth it in terms of code quality/maintainability.\nHowever I would be in favor of renaming the wasm feature flags to just \"--wasm-\u003cfeature\u003e\". We have the \"--experimental\" flag implication mechanism now to signal features that are actually still experimental (in the VRP sense).",
+      "parentUuid": "f7aae07e_263f1767",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "bd8db261bba88b977861b538275ca44168bcd4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1c5a7ae0_d17f8a6a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
