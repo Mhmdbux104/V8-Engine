@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34e5ac2_82729599",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7136,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-11T14:00:44Z",
+      "side": 1,
+      "message": "This is only needed due to the Turbofan to Turboshaft graph building in graph-builder.cc. I don\u0027t think we\u0027ll ever have any of the simd instructions in the JS graph as wasm inlining will never inline simd instructions, still I don\u0027t think it\u0027s worth changing anything there just because of this redundant `Simd128` in the name.",
+      "revId": "b4ceef3cefb2a04c141f7514824dce7c9a7e0e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653ab7dd_a9654150",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-11T14:00:44Z",
+      "side": 1,
+      "message": "Both functions are mostly copied and slightly adapted to fit to Turboshaft. I also changed the variable naming to use `snake_case`.\nThere is quite some duplication / similarities between the store and the load variant. However, as both implementations aren\u0027t covered by any tests on officially supported builds, I don\u0027t really want to refactor these.\n\nWe could consider hiding them behind an `#if V8_TARGET_BIG_ENDIAN` if desired. (We didn\u0027t do that in Turbofan.)",
+      "revId": "b4ceef3cefb2a04c141f7514824dce7c9a7e0e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d119f98_a3b88971",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-11T14:00:44Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: Please help me out here. 😊 This is the specific pattern where `ShiftOutZeros` is used in Turboshaft, correct? (I\u0027m always slightly confused by the name...)",
+      "range": {
+        "startLine": 1244,
+        "startChar": 0,
+        "endLine": 1248,
+        "endChar": 31
+      },
+      "revId": "b4ceef3cefb2a04c141f7514824dce7c9a7e0e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
