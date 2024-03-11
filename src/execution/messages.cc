@@ -736,6 +736,56 @@ Handle<JSObject> ErrorUtils::MakeGenericError(
       .ToHandleChecked();
 }
 
+// static
+MaybeHandle<JSObject> ErrorUtils::ConstructTypeErrorCopy(
+    Isolate* isolate, Handle<Object> original, MessageTemplate index,
+    base::Vector<const Handle<Object>> args) {
+  if (v8_flags.clear_exceptions_on_js_entry) {
+    // This function used to be implemented in JavaScript, and JSEntry
+    // clears any exceptions - so whenever we'd call this from C++,
+    // exceptions would be cleared. Preserve this behavior.
+    isolate->clear_exception();
+    isolate->clear_pending_message();
+  }
+  Handle<String> msg = MessageFormatter::Format(isolate, index, args);
+  Handle<Object> options = isolate->factory()->undefined_value();
+
+  Handle<JSReceiver> maybe_error_object;
+  ErrorUtils::StackPropertyLookupResult lookup;
+  StackTraceCollection collection = StackTraceCollection::kEnabled;
+  if (IsJSReceiver(*original)) {
+    maybe_error_object = Handle<JSReceiver>::cast(original);
+    lookup = ErrorUtils::GetErrorStackProperty(isolate, maybe_error_object);
+    // If the error stack property is found (not undefined, can either be an
+    // ErrorStackData, a FixedArray, or a formatted string), set collection to
+    // disabled and reuse the existing stack..
+    collection = !IsUndefined(*lookup.error_stack)
+                     ? StackTraceCollection::kDisabled
+                     : StackTraceCollection::kEnabled;
+  }
+
+  Handle<Object> no_caller;
+  Handle<JSFunction> constructor = isolate->type_error_function();
+  Handle<JSObject> new_error =
+      ErrorUtils::Construct(isolate, constructor, constructor, msg, options,
+                            FrameSkipMode::SKIP_NONE, no_caller, collection)
+          .ToHandleChecked();
+
+  // If collection is disabled, reuse the existing stack from the original
+  // error object.
+  if (collection == StackTraceCollection::kDisabled) {
+    RETURN_ON_EXCEPTION(
+        isolate,
+        Object::SetProperty(isolate, new_error,
+                            isolate->factory()->error_stack_symbol(),
+                            lookup.error_stack, StoreOrigin::kMaybeKeyed,
+                            Just(ShouldThrow::kThrowOnError)),
+        JSObject);
+  }
+
+  return new_error;
+}
+
 namespace {
 
 bool ComputeLocation(Isolate* isolate, MessageLocation* target) {

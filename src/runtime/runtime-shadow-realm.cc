@@ -48,7 +48,8 @@ RUNTIME_FUNCTION(Runtime_ShadowRealmThrow) {
   MessageTemplate message_id = MessageTemplateFromInt(message_id_smi);
 
   Handle<String> string = Object::NoSideEffectsToString(isolate, value);
-  THROW_NEW_ERROR_RETURN_FAILURE(isolate, NewTypeError(message_id, string));
+  THROW_NEW_ERROR_RETURN_FAILURE(isolate,
+                                 NewTypeErrorCopy(value, message_id, string));
 }
 
 }  // namespace internal
