@@ -184,18 +184,24 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     return GetFlags() & kYoungOrSharedChunkMask;
   }
 
+  void SetFlagSlow(Flag flag);
+  void ClearFlagSlow(Flag flag);
+  void ClearFlagsSlow(MainThreadFlags flags);
+  void SetFlagsSlow(MainThreadFlags flags,
+                    MainThreadFlags mask = kAllFlagsMask);
+
   V8_INLINE MainThreadFlags GetFlags() const { return main_thread_flags_; }
-  V8_INLINE void SetFlag(Flag flag) { main_thread_flags_ |= flag; }
-  V8_INLINE void ClearFlag(Flag flag) {
+  V8_INLINE void SetFlagUnlocked(Flag flag) { main_thread_flags_ |= flag; }
+  V8_INLINE void ClearFlagUnlocked(Flag flag) {
     main_thread_flags_ = main_thread_flags_.without(flag);
   }
   // Set or clear multiple flags at a time. `mask` indicates which flags are
   // should be replaced with new `flags`.
-  V8_INLINE void ClearFlags(MainThreadFlags flags) {
+  V8_INLINE void ClearFlagsUnlocked(MainThreadFlags flags) {
     main_thread_flags_ &= ~flags;
   }
-  V8_INLINE void SetFlags(MainThreadFlags flags,
-                          MainThreadFlags mask = kAllFlagsMask) {
+  V8_INLINE void SetFlagsUnlocked(MainThreadFlags flags,
+                                  MainThreadFlags mask = kAllFlagsMask) {
     main_thread_flags_ = (main_thread_flags_ & ~mask) | (flags & mask);
   }
 
@@ -217,7 +223,7 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   V8_INLINE bool InTrustedSpace() const { return IsFlagSet(IS_TRUSTED); }
 
   bool NeverEvacuate() const { return IsFlagSet(NEVER_EVACUATE); }
-  void MarkNeverEvacuate() { SetFlag(NEVER_EVACUATE); }
+  void MarkNeverEvacuate() { SetFlagSlow(NEVER_EVACUATE); }
 
   bool CanAllocate() const {
     return !IsEvacuationCandidate() && !IsFlagSet(NEVER_ALLOCATE_ON_PAGE);
