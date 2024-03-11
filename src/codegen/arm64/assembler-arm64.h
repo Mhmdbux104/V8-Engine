@@ -2868,6 +2868,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
       return vd.Is128Bits() ? NEON_FP_2D : NEON_FP_2S;
     }
 
+    if (vd.LaneCount() == 8) {
+      return NEON_FP_8H;
+    }
+
     // Four lane floating point vector format.
     DCHECK((vd.LaneCount() == 4) && vd.Is128Bits());
     return NEON_FP_4S;
