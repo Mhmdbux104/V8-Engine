@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d262608f_97ecf623",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2154,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-11T16:28:05Z",
+      "side": 1,
+      "message": "Yea I was under the impression that there aren\u0027t that many callsite that use the default TaggedBase, so having it explicitly won\u0027t kill us as you say. Thanks for the change :)",
+      "parentUuid": "8ac37025_27e90f6b",
+      "range": {
+        "startLine": 2154,
+        "startChar": 6,
+        "endLine": 2154,
+        "endChar": 52
+      },
+      "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03691bab_a384e260",
