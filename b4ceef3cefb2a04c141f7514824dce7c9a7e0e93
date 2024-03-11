@@ -56,6 +56,30 @@
       },
       "revId": "b4ceef3cefb2a04c141f7514824dce7c9a7e0e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcbc3f7_12d0fbe6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-11T14:18:37Z",
+      "side": 1,
+      "message": "Right, the Word64ShiftRightArithmetic could be a Word64ShiftRightArithmeticShiftOutZeros 😊\n\nBtw, ChangeInt32ToInt64 does sign-extension, which you probably don\u0027t need (given that you are manually sign-extending), so BitcastWord32ToWord64 might be better here.",
+      "parentUuid": "0d119f98_a3b88971",
+      "range": {
+        "startLine": 1244,
+        "startChar": 0,
+        "endLine": 1248,
+        "endChar": 31
+      },
+      "revId": "b4ceef3cefb2a04c141f7514824dce7c9a7e0e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
