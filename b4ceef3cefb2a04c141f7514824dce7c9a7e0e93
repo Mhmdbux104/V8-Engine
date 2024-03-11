@@ -80,6 +80,30 @@
       },
       "revId": "b4ceef3cefb2a04c141f7514824dce7c9a7e0e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40acfeb_b2edfb02",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-11T14:23:57Z",
+      "side": 1,
+      "message": "Thanks for clarifying. I also changed the conversion now. (`ChangeInt32ToInt64` is the operation that Turbofan does.)",
+      "parentUuid": "5fcbc3f7_12d0fbe6",
+      "range": {
+        "startLine": 1244,
+        "startChar": 0,
+        "endLine": 1248,
+        "endChar": 31
+      },
+      "revId": "b4ceef3cefb2a04c141f7514824dce7c9a7e0e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
