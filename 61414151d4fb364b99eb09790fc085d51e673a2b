@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "badd367f_2aefeee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-03-11T14:50:39Z",
+      "side": 1,
+      "message": "Ah I see that Igor is OOO this week, and I\u0027ll be OOO next week. Michael, do you think you could do the full review? Otherwise it can probably also wait two weeks",
+      "revId": "61414151d4fb364b99eb09790fc085d51e673a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
