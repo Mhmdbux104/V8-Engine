@@ -16,6 +16,23 @@
       "message": "bikineev@ could you PTAL?\n\nThe v8_linux64_msan_rel bot is red, but I don\u0027t think it\u0027s caused by this CL, because the same error occurred in https://crrev.com/c/5358220. I also tried running `tools/dev/gm.py mkgrokdump` locally, but it did not generate any changes.",
       "revId": "57b91be913c6df00691a23e387733da321db3aac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ef94c3_5a65ddf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-03-11T08:39:46Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "57b91be913c6df00691a23e387733da321db3aac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
