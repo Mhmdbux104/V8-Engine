@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f59f1a5_c480003f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T16:20:09Z",
+      "side": 1,
+      "message": "All comments addressed. Please double-check that you are fine with having a few more `LoadOp::Kind::TaggedBase()` non-optional parameters.",
+      "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d787fb1_9c67f5c0",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-03-11T15:16:31Z",
       "side": 1,
       "message": "In all other Load helpers, the Kind is the 2nd (or 3rd if there is an index) argument. Could we follow this convention here as well?",
+      "range": {
+        "startLine": 2154,
+        "startChar": 6,
+        "endLine": 2154,
+        "endChar": 52
+      },
+      "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac37025_27e90f6b",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2154,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T16:20:09Z",
+      "side": 1,
+      "message": "Sure, done.\nMy reasoning was that we need to specify a custom offset way more often then a custom load kind, but that one more argument at call sites won\u0027t kill us.",
+      "parentUuid": "4d787fb1_9c67f5c0",
       "range": {
         "startLine": 2154,
         "startChar": 6,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d296ea09_fd464e3b",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T16:20:09Z",
+      "side": 1,
+      "message": "And non-optional then? Done.",
+      "parentUuid": "03691bab_a384e260",
+      "range": {
+        "startLine": 2182,
+        "startChar": 6,
+        "endLine": 2182,
+        "endChar": 52
+      },
+      "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a82d53_e0f1c908",
@@ -77,6 +142,30 @@
       "writtenOn": "2024-03-11T15:16:31Z",
       "side": 1,
       "message": "Same thing: maybe make this the 3rd argument?",
+      "range": {
+        "startLine": 2189,
+        "startChar": 20,
+        "endLine": 2189,
+        "endChar": 68
+      },
+      "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "839921d5_337f1d48",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T16:20:09Z",
+      "side": 1,
+      "message": "Done (also non-optional now).",
+      "parentUuid": "e7a82d53_e0f1c908",
       "range": {
         "startLine": 2189,
         "startChar": 20,
@@ -133,6 +222,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b99e0ea_74ba8c83",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T16:20:09Z",
+      "side": 1,
+      "message": "Ah, right. I was under the impression that there is no common place where we can put it. But maybe this was Turbofan and not Turboshaft.\n\nI now just call `LoadTrustedPointerField` from the wasm graph builder and completely removed the custom code there.\nOnce we have more call sites that need a `DecodeTrustedPointer` we can still factor it out into a separate method.",
+      "parentUuid": "b8ceff78_59694ebe",
+      "range": {
+        "startLine": 2194,
+        "startChar": 4,
+        "endLine": 2212,
+        "endChar": 67
+      },
+      "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f33b47_71ae841b",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T16:20:09Z",
+      "side": 1,
+      "message": "Ah, great. Done.",
+      "parentUuid": "915c1f02_3da4653b",
+      "range": {
+        "startLine": 2212,
+        "startChar": 10,
+        "endLine": 2212,
+        "endChar": 27
+      },
+      "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab372624_dbb1ac06",
@@ -156,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b6fd363_3e19e06b",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2222,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T16:20:09Z",
+      "side": 1,
+      "message": "Done. Again: non-optional now because we always need to pass a tag.",
+      "parentUuid": "ab372624_dbb1ac06",
+      "range": {
+        "startLine": 2222,
+        "startChar": 6,
+        "endLine": 2222,
+        "endChar": 51
+      },
+      "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a550ed9_c430b4ad",
@@ -169,6 +330,30 @@
       "writtenOn": "2024-03-11T15:16:31Z",
       "side": 1,
       "message": "I\u0027m guessing that you\u0027re banking on optimizations to later change this IntMul into a shift? I would prefer to have a shift by kTaggedSizeLog2 right from the start.",
+      "range": {
+        "startLine": 343,
+        "startChar": 24,
+        "endLine": 343,
+        "endChar": 73
+      },
+      "revId": "c6633874464d70f669fe09c8d6532de4d4af7562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcf8a86_526aba9d",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-11T16:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a550ed9_c430b4ad",
       "range": {
         "startLine": 343,
         "startChar": 24,
