@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "d3fa7e1f1dce71760d0092ed095a5fc449b5ef9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1507b5_35acc2da",
+        "filename": "test/mjsunit/maglev/regress-328676392.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-11T15:45:21Z",
+      "side": 1,
+      "message": "do you also need the escape analysis flag?",
+      "range": {
+        "startLine": 5,
+        "startChar": 51,
+        "endLine": 5,
+        "endChar": 59
+      },
+      "revId": "d3fa7e1f1dce71760d0092ed095a5fc449b5ef9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
