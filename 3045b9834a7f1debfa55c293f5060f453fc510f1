@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72748157_e556a5bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-12T13:17:57Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m late for this party!\n\nI\u0027m probably missing the background here; what are you using these stats for?\n\nA general comment: this is not accounting for lazy function parse \u0026 compile; is that also by design?",
+      "revId": "3045b9834a7f1debfa55c293f5060f453fc510f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61652acd_4c4591d6",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-12T13:17:57Z",
+      "side": 1,
+      "message": "This CL is not accounting for the background parsing thread waiting for more data (e.g., here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/scanner-character-streams.cc;l\u003d729?q\u003dgetmoredatacallback\u0026ss\u003dchromium%2Fchromium%2Fsrc )\n\nIs that by design?",
+      "range": {
+        "startLine": 1964,
+        "startChar": 9,
+        "endLine": 1964,
+        "endChar": 26
+      },
+      "revId": "3045b9834a7f1debfa55c293f5060f453fc510f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a2848d_5c145749",
+        "filename": "src/logging/counters-scopes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-03-12T13:17:57Z",
+      "side": 1,
+      "message": "Should this check that we\u0027re not overwriting existing data; *result_in_microseconds is expected to be kTimeNotMeasured here, right?",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "3045b9834a7f1debfa55c293f5060f453fc510f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
