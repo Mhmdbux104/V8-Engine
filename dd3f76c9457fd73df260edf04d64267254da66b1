@@ -195,6 +195,24 @@
       "parentUuid": "3e9b3eb2_13e4a856",
       "revId": "dd3f76c9457fd73df260edf04d64267254da66b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76acdb5b_8cd3792e",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-12T12:47:28Z",
+      "side": 1,
+      "message": "Thanks alot for your help on this, i\u0027ll review the details shortly. \n\nI\u0027m also waiting for Nico to give me suggestions on my comment above about TS memory addressing (https://chromium-review.googlesource.com/c/v8/v8/+/5349724/comment/22310306_54160b71/), if you also have any inputs please let me know, thank you.",
+      "parentUuid": "1997f7be_eacff3ab",
+      "revId": "dd3f76c9457fd73df260edf04d64267254da66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
