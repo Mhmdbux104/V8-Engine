@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7a728cc_b74a7b2f",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-03-12T01:52:32Z",
+      "side": 1,
+      "message": "It would be difficult for us since we are not able to test on all platforms due to the restriction of hardware. Shall we change x64 and ia32 first and leave the expansion to other architectures to expertise of those platforms?",
+      "parentUuid": "77b2987e_d23ba50a",
+      "range": {
+        "startLine": 431,
+        "startChar": 6,
+        "endLine": 431,
+        "endChar": 58
+      },
+      "revId": "61649c5891475dd55b94418a7d51a574fef18155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "971ada20_1c1de046",
         "filename": "BUILD.gn",
         "patchSetId": 3
