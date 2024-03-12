@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5b2d2a_2aab109b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2024-03-12T09:01:11Z",
+      "side": 1,
+      "message": "Hi Igor, I tried the implement of the validity cell variant for accelerating interesting properties (includes `toString`) lookup.\n\nHere is the first CL to refactor validity cell, I also listed some problems in this CL on this [doc](https://docs.google.com/document/d/1w1DbZ4XcDtvv4-lGQ8k8JRZcg19BGcBbuyiXib4zTBQ/edit#heading\u003dh.v02vn0j6whd6), please see this doc before you starting reviewing this CL, thanks!",
+      "revId": "76d13d72ddb464bd8a47708af4577036233848c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
