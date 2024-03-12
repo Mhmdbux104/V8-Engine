@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e613652_8c4cb8e6",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7136,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-12T10:56:18Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "d34e5ac2_82729599",
+      "revId": "b4ceef3cefb2a04c141f7514824dce7c9a7e0e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "653ab7dd_a9654150",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-11T14:00:44Z",
       "side": 1,
       "message": "Both functions are mostly copied and slightly adapted to fit to Turboshaft. I also changed the variable naming to use `snake_case`.\nThere is quite some duplication / similarities between the store and the load variant. However, as both implementations aren\u0027t covered by any tests on officially supported builds, I don\u0027t really want to refactor these.\n\nWe could consider hiding them behind an `#if V8_TARGET_BIG_ENDIAN` if desired. (We didn\u0027t do that in Turbofan.)",
+      "revId": "b4ceef3cefb2a04c141f7514824dce7c9a7e0e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f117796b_267f497d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-12T10:56:18Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "653ab7dd_a9654150",
       "revId": "b4ceef3cefb2a04c141f7514824dce7c9a7e0e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
