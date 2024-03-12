@@ -16,6 +16,23 @@
       "message": "Hi there. I\u0027m attempting to upstream this on behalf of some cloudflare developers. I\u0027ve had to make some slight adjustments to their original code now that bytecode offsets is allocated in trusted space. This involves some minor adjustments to LocalFactory::TryAllocateRaw() (which gets it in line with LocalFactory::AllocateRaw()), and produces the effect of bailing out of Baseline compilation when bytecode offset allocation fails. I believe this is unlikely in a typical browser context, but apparently occurs in certain embedded environments and under certain conditions.",
       "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56fd211_32881ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-12T07:57:05Z",
+      "side": 1,
+      "message": "Can you provide a little more input here: We do GC on allocation failure, maybe not necessarily so on background threads though. I guess this is about background threads?\n\nOn the main thread there\u0027s likely many other reasons to crash if an OOM GC doesn\u0027t free up enough memory for the table.",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
