@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e85a42_19c194f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-12T08:49:30Z",
+      "side": 1,
+      "message": "PTAL again, there were still a few bugs that I fixed in PS2-7.",
+      "revId": "a9b02f7202e28a36cfa70f5980b81edca332d612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d135927_810fb3f1",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-12T08:49:30Z",
+      "side": 1,
+      "message": "drive-by cleanup: subtracting the suspender argument here so that we don\u0027t have to do it each time below.",
+      "revId": "a9b02f7202e28a36cfa70f5980b81edca332d612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af103be_dd5482ff",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-12T08:49:30Z",
+      "side": 1,
+      "message": "This change is to fix a register allocation issue: if the parameters are not the first instructions in the block, other instructions can clobber the incoming registers, because the register is not considered to be used yet.",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 561,
+        "endChar": 0
+      },
+      "revId": "a9b02f7202e28a36cfa70f5980b81edca332d612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
