@@ -439,11 +439,12 @@ class HeapObjectType {
 
   using Flags = base::Flags<Flag>;
 
-  HeapObjectType(InstanceType instance_type, Flags flags,
-                 OddballType oddball_type, HoleType hole_type)
+  HeapObjectType(InstanceType instance_type, ElementsKind elements_kind,
+                 Flags flags, OddballType oddball_type, HoleType hole_type)
       : instance_type_(instance_type),
         oddball_type_(oddball_type),
         hole_type_(hole_type),
+        elements_kind_(elements_kind),
         flags_(flags) {
     DCHECK_EQ(instance_type == ODDBALL_TYPE,
               oddball_type != OddballType::kNone);
@@ -456,6 +457,7 @@ class HeapObjectType {
   HoleType hole_type(JSHeapBroker* broker) const { return hole_type_; }
   InstanceType instance_type() const { return instance_type_; }
   Flags flags() const { return flags_; }
+  ElementsKind elements_kind() const { return elements_kind_; }
 
   bool is_callable() const { return flags_ & kCallable; }
   bool is_undetectable() const { return flags_ & kUndetectable; }
@@ -464,6 +466,7 @@ class HeapObjectType {
   InstanceType const instance_type_;
   OddballType const oddball_type_;
   HoleType const hole_type_;
+  ElementsKind const elements_kind_;
   Flags const flags_;
 };
 
