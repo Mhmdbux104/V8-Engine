@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee7e802_363b4aa0",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-12T13:05:59Z",
+      "side": 1,
+      "message": "Ok, thanks, will do it in a separate change",
+      "parentUuid": "86a53675_aab5de18",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 56
+      },
+      "revId": "8f07af0fadd02d6641755687de8b2e9de47f9f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8273a2c5_ba288a8e",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "This is definitely something we should look into. It\u0027s not a nice design that the generator sometimes fails to generate a module. Maybe leave a TODO here and link https://crbug.com/v8/14639.",
       "parentUuid": "8273a2c5_ba288a8e",
+      "range": {
+        "startLine": 3943,
+        "startChar": 4,
+        "endLine": 3943,
+        "endChar": 65
+      },
+      "revId": "8f07af0fadd02d6641755687de8b2e9de47f9f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b52b47_f52a7442",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3943,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-12T13:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abe4b302_a983f0ef",
       "range": {
         "startLine": 3943,
         "startChar": 4,
