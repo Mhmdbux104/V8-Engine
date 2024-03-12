@@ -16,6 +16,63 @@
       "message": "Thanks! :) Could you take another look, please?",
       "revId": "0b4300e951955acfeff0c9b034fea1b36a55f033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714510f2_31e4b211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T13:13:30Z",
+      "side": 1,
+      "message": "Nice, LGTM! (one typo in the TODO)",
+      "revId": "0b4300e951955acfeff0c9b034fea1b36a55f033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3ec42a_224fc441",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T13:13:30Z",
+      "side": 1,
+      "message": "Nice, I didn\u0027t know that you can just write `std::array` without specifying the type and size.",
+      "revId": "0b4300e951955acfeff0c9b034fea1b36a55f033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19706cf_7f890bc6",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3976,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T13:13:30Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 3976,
+        "startChar": 14,
+        "endLine": 3976,
+        "endChar": 23
+      },
+      "revId": "0b4300e951955acfeff0c9b034fea1b36a55f033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
