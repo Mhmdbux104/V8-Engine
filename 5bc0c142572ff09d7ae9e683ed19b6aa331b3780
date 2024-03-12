@@ -16,6 +16,29 @@
       "message": "ptal; another similar bug than the one you were helping me with recently",
       "revId": "5bc0c142572ff09d7ae9e683ed19b6aa331b3780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d1be4e_ec5995e0",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T09:56:18Z",
+      "side": 1,
+      "message": "Don\u0027t you need to check that this is indeed a StringWrapper and not some other kind of wrapper?",
+      "range": {
+        "startLine": 232,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 28
+      },
+      "revId": "5bc0c142572ff09d7ae9e683ed19b6aa331b3780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
