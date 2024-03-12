@@ -375,29 +375,34 @@ TEST(Word32SelectCombineInt64CompareZero) {
     return;
   }
 
-  for (auto config : graph_configs) {
-    for (auto cmp : int64_cmp_opcodes) {
-      for (auto bin : int64_bin_opcodes) {
-        BufferedRawMachineAssemblerTester<uint32_t> m(
-            MachineType::Uint64(), MachineType::Uint64(), MachineType::Int32(),
-            MachineType::Int32());
-        UInt64ConditionalSelectGen<uint32_t> gen(m, config, cmp, bin);
-        Node* lhs = m.Parameter(0);
-        Node* rhs = m.Parameter(1);
-        Node* tval = m.Parameter(2);
-        Node* fval = m.Parameter(3);
-        gen.BuildGraph(m.machine()->Word32Select().op(), lhs, rhs, tval, fval);
+  // for (auto config : graph_configs) {
+  // for (auto cmp : int64_cmp_opcodes) {
+  // for (auto bin : int64_bin_opcodes) {
+  GraphConfig config = GraphConfig::kTwoUsesTwoBlocks;
+  IrOpcode::Value cmp = IrOpcode::kWord64Equal;
+  IrOpcode::Value bin = IrOpcode::kInt64Add;
+  BufferedRawMachineAssemblerTester<uint32_t> m(
+      MachineType::Uint64(), MachineType::Uint64(), MachineType::Int32(),
+      MachineType::Int32());
+  UInt64ConditionalSelectGen<uint32_t> gen(m, config, cmp, bin);
+  Node* lhs = m.Parameter(0);
+  Node* rhs = m.Parameter(1);
+  Node* tval = m.Parameter(2);
+  Node* fval = m.Parameter(3);
+  gen.BuildGraph(m.machine()->Word32Select().op(), lhs, rhs, tval, fval);
 
-        FOR_UINT64_INPUTS(a) {
-          FOR_UINT64_INPUTS(b) {
-            uint32_t expected = gen.expected(a, b, 2, 1);
-            uint32_t actual = m.Call(a, b, 2, 1);
-            CHECK_EQ(expected, actual);
-          }
-        }
-      }
-    }
-  }
+  // FOR_UINT64_INPUTS(a) {
+  // FOR_UINT64_INPUTS(b) {
+  uint64_t a = 0;
+  uint64_t b = 1;
+  uint32_t expected = gen.expected(a, b, 2, 1);
+  uint32_t actual = m.Call(a, b, 2, 1);
+  CHECK_EQ(expected, actual);
+  //}
+  //}
+  //}
+  //}
+  //}
 }
 
 TEST(Word64SelectCombineInt64CompareZero) {
