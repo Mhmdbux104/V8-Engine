@@ -16,6 +16,23 @@
       "message": "It seems that the trybot fail (v8_linux64_msan_rel) is irrelevant to this CL, is this a known issue?",
       "revId": "c6452d861291b4fb10f318aaec3c52ef77fcd0ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb5c767_ebee162f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-12T14:49:49Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a known issue, please ignore msan for the moment.",
+      "revId": "c6452d861291b4fb10f318aaec3c52ef77fcd0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
