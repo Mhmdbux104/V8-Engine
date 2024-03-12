@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08096ed_85ff5a2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-12T08:43:15Z",
+      "side": 1,
+      "message": "ptal.\nFull GC time on facebook browsing story is unaffected, but benchmark scores seems to improve a bit (0.1%-0.2%).",
+      "revId": "d74e8ac0d83951c4b30254214c1b276549862a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
