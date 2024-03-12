@@ -7547,6 +7547,10 @@ TNode<BoolT> CodeStubAssembler::IsString(TNode<HeapObject> object) {
 #endif
 }
 
+TNode<Word32T> CodeStubAssembler::IsStringWrapper(TNode<HeapObject> object) {
+  return IsStringWrapperElementsKind(LoadMap(object));
+}
+
 TNode<BoolT> CodeStubAssembler::IsSeqOneByteString(TNode<HeapObject> object) {
   return IsSeqOneByteStringInstanceType(LoadInstanceType(object));
 }
@@ -12993,7 +12997,8 @@ TNode<IntPtrT> CodeStubAssembler::MemoryChunkFromAddress(
 TNode<IntPtrT> CodeStubAssembler::PageMetadataFromMemoryChunk(
     TNode<IntPtrT> address) {
   DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-  return address;
+  return Load<IntPtrT>(address,
+                       IntPtrConstant(MemoryChunkLayout::kMetadataOffset));
 }
 
 TNode<IntPtrT> CodeStubAssembler::PageMetadataFromAddress(

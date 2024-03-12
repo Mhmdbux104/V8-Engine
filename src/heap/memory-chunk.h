@@ -6,6 +6,7 @@
 #define V8_HEAP_MEMORY_CHUNK_H_
 
 #include "src/base/build_config.h"
+#include "src/base/functional.h"
 #include "src/flags/flags.h"
 
 namespace v8 {
@@ -18,7 +19,8 @@ class Tagged;
 
 class V8_EXPORT_PRIVATE MemoryChunk final {
  public:
-  MemoryChunk() = default;
+  explicit MemoryChunk(MemoryChunkMetadata* metadata)
+      : main_thread_flags_(NO_FLAGS), metadata_(metadata) {}
 
   // All possible flags that can be set on a page. While the value of flags
   // doesn't matter in principle, keep flags used in the write barrier together
@@ -145,13 +147,13 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   V8_INLINE MemoryChunkMetadata* Metadata() {
     // If this changes, we also need to update
     // CodeStubAssembler::PageMetadataFromMemoryChunk
-    return reinterpret_cast<MemoryChunkMetadata*>(this);
+    return metadata_;
   }
 
   V8_INLINE const MemoryChunkMetadata* Metadata() const {
     // If this changes, we also need to update
     // CodeStubAssembler::PageMetadataFromMemoryChunk
-    return reinterpret_cast<const MemoryChunkMetadata*>(this);
+    return metadata_;
   }
 
   V8_INLINE bool IsFlagSet(Flag flag) const {
@@ -195,7 +197,12 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 
   Heap* GetHeap();
 
+  // Emits a memory barrier. For TSAN builds the other thread needs to perform
+  // MemoryChunk::SynchronizedLoad() to simulate the barrier.
+  void InitializationMemoryFence();
+
 #ifdef THREAD_SANITIZER
+  void SynchronizedLoad() const;
   bool InReadOnlySpace() const;
 #else
   V8_INLINE bool InReadOnlySpace() const { return IsFlagSet(READ_ONLY_HEAP); }
@@ -268,7 +275,9 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
  private:
   // Flags that are only mutable from the main thread when no concurrent
   // component (e.g. marker, sweeper, compilation, allocation) is running.
-  MainThreadFlags main_thread_flags_{NO_FLAGS};
+  MainThreadFlags main_thread_flags_;
+
+  MemoryChunkMetadata* metadata_;
 
   static constexpr intptr_t kAlignment =
       (static_cast<uintptr_t>(1) << kPageSizeBits);
@@ -280,6 +289,33 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 DEFINE_OPERATORS_FOR_FLAGS(MemoryChunk::MainThreadFlags)
 
 }  // namespace internal
+
+namespace base {
+
+// Define special hash function for chunk pointers, to be used with std data
+// structures, e.g.
+// std::unordered_set<MemoryChunk*, base::hash<MemoryChunk*>
+// This hash function discards the trailing zero bits (chunk alignment).
+// Notice that, when pointer compression is enabled, it also discards the
+// cage base.
+template <>
+struct hash<const i::MemoryChunk*> {
+  V8_INLINE size_t operator()(const i::MemoryChunk* chunk) const {
+    return static_cast<v8::internal::Tagged_t>(
+               reinterpret_cast<uintptr_t>(chunk)) >>
+           kPageSizeBits;
+  }
+};
+
+template <>
+struct hash<i::MemoryChunk*> {
+  V8_INLINE size_t operator()(i::MemoryChunk* chunk) const {
+    return hash<const i::MemoryChunk*>()(chunk);
+  }
+};
+
+}  // namespace base
+
 }  // namespace v8
 
 #endif  // V8_HEAP_MEMORY_CHUNK_H_

@@ -37,8 +37,6 @@ PropertyKey::PropertyKey(Isolate* isolate, Handle<Object> key, bool* success) {
     return;
   }
   if (!name_->AsIntegerIndex(&index_)) {
-    // Make sure the name is internalized.
-    name_ = isolate->factory()->InternalizeName(name_);
     // {AsIntegerIndex} may modify {index_} before deciding to fail.
     index_ = LookupIterator::kInvalidIndex;
   }
@@ -339,6 +337,22 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
     if (receiver->map()->is_prototype_map() &&
         (IsJSPrimitiveWrapper(*receiver) || IsJSObjectPrototype(*receiver))) {
       Protectors::InvalidateNumberStringNotRegexpLike(isolate);
+    }
+  } else if (*name == roots.to_primitive_symbol()) {
+    if (!Protectors::IsStringWrapperToPrimitiveIntact(isolate)) return;
+    if (isolate->IsInAnyContext(*receiver,
+                                Context::INITIAL_STRING_PROTOTYPE_INDEX) ||
+        isolate->IsInAnyContext(*receiver,
+                                Context::INITIAL_OBJECT_PROTOTYPE_INDEX) ||
+        IsStringWrapper(*receiver)) {
+      Protectors::InvalidateStringWrapperToPrimitive(isolate);
+    }
+  } else if (*name == roots.valueOf_string()) {
+    if (!Protectors::IsStringWrapperToPrimitiveIntact(isolate)) return;
+    if (isolate->IsInAnyContext(*receiver,
+                                Context::INITIAL_STRING_PROTOTYPE_INDEX) ||
+        IsStringWrapper(*receiver)) {
+      Protectors::InvalidateStringWrapperToPrimitive(isolate);
     }
   }
 }

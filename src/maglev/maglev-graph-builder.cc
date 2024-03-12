@@ -39,6 +39,7 @@
 #include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
 #include "src/numbers/conversions.h"
+#include "src/objects/arguments.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/fixed-array.h"
@@ -1988,6 +1989,7 @@ ToNumberHint BinopHintToToNumberHint(BinaryOperationHint hint) {
 
     case BinaryOperationHint::kNone:
     case BinaryOperationHint::kString:
+    case BinaryOperationHint::kStringOrStringWrapper:
     case BinaryOperationHint::kBigInt:
     case BinaryOperationHint::kBigInt64:
     case BinaryOperationHint::kAny:
@@ -2019,6 +2021,7 @@ void MaglevGraphBuilder::VisitUnaryOperation() {
       break;
     }
     case BinaryOperationHint::kString:
+    case BinaryOperationHint::kStringOrStringWrapper:
     case BinaryOperationHint::kBigInt:
     case BinaryOperationHint::kBigInt64:
     case BinaryOperationHint::kAny:
@@ -2066,6 +2069,8 @@ void MaglevGraphBuilder::VisitBinaryOperation() {
         return;
       }
       break;
+    case BinaryOperationHint::kStringOrStringWrapper:
+    // TODO(v8:12199): Fast path for the string wrapper case.
     case BinaryOperationHint::kBigInt:
     case BinaryOperationHint::kBigInt64:
     case BinaryOperationHint::kAny:
@@ -2104,6 +2109,7 @@ void MaglevGraphBuilder::VisitBinarySmiOperation() {
       break;
     }
     case BinaryOperationHint::kString:
+    case BinaryOperationHint::kStringOrStringWrapper:
     case BinaryOperationHint::kBigInt:
     case BinaryOperationHint::kBigInt64:
     case BinaryOperationHint::kAny:
@@ -5790,6 +5796,14 @@ ReduceResult MaglevGraphBuilder::BuildInlined(ValueNode* context,
   // Set receiver.
   ValueNode* receiver =
       GetRawConvertReceiver(compilation_unit_->shared_function_info(), args);
+  if (InlinedAllocation* alloc = receiver->TryCast<InlinedAllocation>()) {
+    // The inlined function could call a builtin that iterates the frame, the
+    // receiver needs to have been materialized.
+    // TODO(victorgomes): Can we relax this requirement? Maybe we can allocate
+    // the object lazily? This is also only required if the inlined function
+    // is not a leaf (ie. it calls other functions).
+    alloc->ForceEscape();
+  }
   SetArgument(0, receiver);
   // Set remaining arguments.
   RootConstant* undefined_constant =
@@ -8792,6 +8806,7 @@ void MaglevGraphBuilder::BuildToNumberOrToNumeric(Object::Conversion mode) {
     // TODO(leszeks): Faster ToNumber for kNumberOrOddball
     case BinaryOperationHint::kNumberOrOddball:
     case BinaryOperationHint::kString:
+    case BinaryOperationHint::kStringOrStringWrapper:
     case BinaryOperationHint::kAny:
       if (CheckType(value, NodeType::kNumber)) return;
       SetAccumulator(AddNewNode<ToNumberOrNumeric>({value}, mode));
@@ -9164,30 +9179,11 @@ bool FastField::IsInitialized() {
 
 void MaglevGraphBuilder::AddNonEscapingUses(InlinedAllocation* allocation,
                                             int use_count) {
+  if (!v8_flags.maglev_escape_analysis) return;
   // TODO(victorgomes): Support materializing objects in catch blocks.
   // If we are inside a try-catch block, always escape the objects, ie, do not
   // add non escaping use.
   if (catch_block_stack_.size() > 0) return;
-  if (is_inline()) {
-    // If we inline a constructor, {allocation} could be the implicit receiver.
-    // In that case, do not mark the use as non-escaping, since we could have a
-    // call to a builtin that iterate the stack and the object needs to be
-    // materialized there.
-    // Walk the deopt frame scope looking for the implicit receiver.
-    // TODO(victorgomes): Another possible solution is to have a way to mark the
-    // constructor as escaping if the inlined function is not a leaf.
-    const MaglevGraphBuilder* builder = parent();
-    while (builder != nullptr) {
-      const DeoptFrameScope* scope = builder->current_deopt_scope();
-      if (scope && scope->data().tag() ==
-                       DeoptFrame::FrameType::kConstructInvokeStubFrame) {
-        auto& frame =
-            scope->data().get<DeoptFrame::ConstructInvokeStubFrameData>();
-        if (allocation == frame.receiver) return;
-      }
-      builder = builder->parent();
-    }
-  }
   allocation->AddNonEscapingUses(use_count);
 }
 
@@ -9246,6 +9242,92 @@ ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
     }
   }
   return allocation;
+}
+
+template <CreateArgumentsType type>
+ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
+    FastArgumentsObject object, AllocationType allocation_type) {
+  constexpr int store_count =
+      type == CreateArgumentsType::kMappedArguments ? 5 : 4;
+  InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
+      store_count * kTaggedSize, allocation_type, DeoptObject(object));
+  // TODO(victorgomes): Add AddNonEscapingUses for the arguments object to be
+  // elided.
+  BuildStoreReceiverMap(allocation, object.map);
+  AddNewNode<StoreTaggedFieldNoWriteBarrier>(
+      {allocation, GetRootConstant(RootIndex::kEmptyFixedArray)},
+      JSObject::kPropertiesOrHashOffset);
+  DCHECK_EQ(JSSloppyArgumentsObject::kLengthOffset, JSArray::kLengthOffset);
+  DCHECK_EQ(JSStrictArgumentsObject::kLengthOffset, JSArray::kLengthOffset);
+  ValueNode* length = type == CreateArgumentsType::kRestParameter
+                          ? *object.callee_or_rest_length
+                          : object.length;
+  BuildInitializeStoreTaggedField(allocation, GetTaggedValue(length),
+                                  JSArray::kLengthOffset);
+  RecordKnownProperty(allocation, broker()->length_string(), length, false,
+                      compiler::AccessMode::kLoad);
+  BuildInitializeStoreTaggedField(allocation, object.elements,
+                                  JSObject::kElementsOffset);
+  RecordKnownProperty(allocation,
+                      KnownNodeAspects::LoadedPropertyMapKey::Elements(),
+                      object.elements, false, compiler::AccessMode::kLoad);
+  if constexpr (type == CreateArgumentsType::kMappedArguments) {
+    BuildInitializeStoreTaggedField(allocation, *object.callee_or_rest_length,
+                                    JSSloppyArgumentsObject::kCalleeOffset);
+  }
+  return allocation;
+}
+
+template <CreateArgumentsType type>
+ValueNode* MaglevGraphBuilder::BuildArgumentsObject() {
+  ValueNode* length = AddNewNode<ArgumentsLength>({});
+  EnsureType(length, NodeType::kSmi);
+  int param_count = parameter_count_without_receiver();
+  ValueNode* object;
+  switch (type) {
+    case CreateArgumentsType::kMappedArguments: {
+      // TODO (victorgomes): Proper support for mapped arguments.
+      DCHECK_EQ(param_count, 0);
+      // If there is no aliasing, the arguments object elements are not
+      // special in any way, we can just return an unmapped backing store.
+      ArgumentsElements* elements = AddNewNode<ArgumentsElements>(
+          {GetTaggedValue(length)}, CreateArgumentsType::kUnmappedArguments,
+          param_count);
+      FastArgumentsObject arguments(
+          NewObjectId(),
+          broker()->target_native_context().sloppy_arguments_map(broker()),
+          length, elements, GetClosure());
+      object = BuildAllocateFastObject<type>(arguments, AllocationType::kYoung);
+      break;
+    }
+    case CreateArgumentsType::kUnmappedArguments: {
+      ArgumentsElements* elements = AddNewNode<ArgumentsElements>(
+          {GetTaggedValue(length)}, type, param_count);
+      FastArgumentsObject arguments(
+          NewObjectId(),
+          broker()->target_native_context().strict_arguments_map(broker()),
+          length, elements);
+      object = BuildAllocateFastObject<type>(arguments, AllocationType::kYoung);
+      break;
+    }
+    case CreateArgumentsType::kRestParameter: {
+      ValueNode* rest_length = AddNewNode<RestLength>({}, param_count);
+      EnsureType(rest_length, NodeType::kSmi);
+      ArgumentsElements* elements = AddNewNode<ArgumentsElements>(
+          {GetTaggedValue(length)}, type, param_count);
+      FastArgumentsObject arguments(
+          NewObjectId(),
+          broker()->target_native_context().js_array_packed_elements_map(
+              broker()),
+          length, elements, rest_length);
+      object = BuildAllocateFastObject<type>(arguments, AllocationType::kYoung);
+      break;
+    }
+  }
+  // TODO(leszeks): Don't eagerly clear the raw allocation, have the next side
+  // effect clear it.
+  ClearCurrentAllocationBlock();
+  return object;
 }
 
 ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
@@ -9509,6 +9591,10 @@ void MaglevGraphBuilder::VisitCreateMappedArguments() {
   if (is_inline() || shared.object()->has_duplicate_parameters()) {
     SetAccumulator(
         BuildCallRuntime(Runtime::kNewSloppyArguments, {GetClosure()}));
+  } else if (parameter_count_without_receiver() == 0) {
+    // TODO(victorgomes): Support aliased arguments.
+    SetAccumulator(
+        BuildArgumentsObject<CreateArgumentsType::kMappedArguments>());
   } else {
     SetAccumulator(
         BuildCallBuiltin<Builtin::kFastNewSloppyArguments>({GetClosure()}));
@@ -9521,7 +9607,7 @@ void MaglevGraphBuilder::VisitCreateUnmappedArguments() {
         BuildCallRuntime(Runtime::kNewStrictArguments, {GetClosure()}));
   } else {
     SetAccumulator(
-        BuildCallBuiltin<Builtin::kFastNewStrictArguments>({GetClosure()}));
+        BuildArgumentsObject<CreateArgumentsType::kUnmappedArguments>());
   }
 }
 
@@ -9530,8 +9616,7 @@ void MaglevGraphBuilder::VisitCreateRestParameter() {
     SetAccumulator(
         BuildCallRuntime(Runtime::kNewRestParameter, {GetClosure()}));
   } else {
-    SetAccumulator(
-        BuildCallBuiltin<Builtin::kFastNewRestArguments>({GetClosure()}));
+    SetAccumulator(BuildArgumentsObject<CreateArgumentsType::kRestParameter>());
   }
 }
 
@@ -9614,8 +9699,9 @@ void MaglevGraphBuilder::VisitJumpLoop() {
   int target = iterator_.GetJumpTargetOffset();
 
   if (ShouldEmitInterruptBudgetChecks()) {
-    AddNewNode<ReduceInterruptBudgetForLoop>(
-        {}, relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1);
+    int reduction = relative_jump_bytecode_offset *
+                    v8_flags.osr_from_maglev_interrupt_scale_factor;
+    AddNewNode<ReduceInterruptBudgetForLoop>({}, reduction > 0 ? reduction : 1);
   } else {
     AddNewNode<HandleNoHeapWritesInterrupt>({});
   }
