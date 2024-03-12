@@ -4098,6 +4098,8 @@ class LiftoffCompiler {
         return EmitUnOp<kI32, kS128>(&LiftoffAssembler::emit_i32x4_splat);
       case wasm::kExprI64x2Splat:
         return EmitUnOp<kI64, kS128>(&LiftoffAssembler::emit_i64x2_splat);
+      case wasm::kExprF16x8Splat:
+        return EmitUnOp<kF32, kS128, kF16>(&LiftoffAssembler::emit_f16x8_splat);
       case wasm::kExprF32x4Splat:
         return EmitUnOp<kF32, kS128, kF32>(&LiftoffAssembler::emit_f32x4_splat);
       case wasm::kExprF64x2Splat:
@@ -4188,6 +4190,18 @@ class LiftoffCompiler {
             &LiftoffAssembler::emit_i64x2_ge_s);
       case wasm::kExprI64x2GeS:
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_i64x2_ge_s);
+      case wasm::kExprF16x8Eq:
+        return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_f16x8_eq);
+      case wasm::kExprF16x8Ne:
+        return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_f16x8_ne);
+      case wasm::kExprF16x8Lt:
+        return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_f16x8_lt);
+      case wasm::kExprF16x8Gt:
+        return EmitBinOp<kS128, kS128, true>(&LiftoffAssembler::emit_f16x8_lt);
+      case wasm::kExprF16x8Le:
+        return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_f16x8_le);
+      case wasm::kExprF16x8Ge:
+        return EmitBinOp<kS128, kS128, true>(&LiftoffAssembler::emit_f16x8_le);
       case wasm::kExprF32x4Eq:
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_f32x4_eq);
       case wasm::kExprF32x4Ne:
@@ -4412,6 +4426,52 @@ class LiftoffCompiler {
       case wasm::kExprI64x2UConvertI32x4High:
         return EmitUnOp<kS128, kS128>(
             &LiftoffAssembler::emit_i64x2_uconvert_i32x4_high);
+      case wasm::kExprF16x8Abs:
+        return EmitUnOp<kS128, kS128, kF16>(&LiftoffAssembler::emit_f16x8_abs);
+      case wasm::kExprF16x8Neg:
+        return EmitUnOp<kS128, kS128, kF16>(&LiftoffAssembler::emit_f16x8_neg);
+      case wasm::kExprF16x8Sqrt:
+        return EmitUnOp<kS128, kS128, kF16>(&LiftoffAssembler::emit_f16x8_sqrt);
+      case wasm::kExprF16x8Ceil:
+        return EmitSimdFloatRoundingOpWithCFallback<kF16>(
+            &LiftoffAssembler::emit_f16x8_ceil,
+            &ExternalReference::wasm_f16x8_ceil);
+      case wasm::kExprF16x8Floor:
+        return EmitSimdFloatRoundingOpWithCFallback<kF16>(
+            &LiftoffAssembler::emit_f16x8_floor,
+            ExternalReference::wasm_f16x8_floor);
+      case wasm::kExprF16x8Trunc:
+        return EmitSimdFloatRoundingOpWithCFallback<kF16>(
+            &LiftoffAssembler::emit_f16x8_trunc,
+            ExternalReference::wasm_f16x8_trunc);
+      case wasm::kExprF16x8NearestInt:
+        return EmitSimdFloatRoundingOpWithCFallback<kF16>(
+            &LiftoffAssembler::emit_f16x8_nearest_int,
+            ExternalReference::wasm_f16x8_nearest_int);
+      case wasm::kExprF16x8Add:
+        return EmitBinOp<kS128, kS128, false, kF16>(
+            &LiftoffAssembler::emit_f16x8_add);
+      case wasm::kExprF16x8Sub:
+        return EmitBinOp<kS128, kS128, false, kF16>(
+            &LiftoffAssembler::emit_f16x8_sub);
+      case wasm::kExprF16x8Mul:
+        return EmitBinOp<kS128, kS128, false, kF16>(
+            &LiftoffAssembler::emit_f16x8_mul);
+      case wasm::kExprF16x8Div:
+        return EmitBinOp<kS128, kS128, false, kF16>(
+            &LiftoffAssembler::emit_f16x8_div);
+      case wasm::kExprF16x8Min:
+        return EmitBinOp<kS128, kS128, false, kF16>(
+            &LiftoffAssembler::emit_f16x8_min);
+      case wasm::kExprF16x8Max:
+        return EmitBinOp<kS128, kS128, false, kF16>(
+            &LiftoffAssembler::emit_f16x8_max);
+      case wasm::kExprF16x8Pmin:
+        return EmitBinOp<kS128, kS128, false, kF16>(
+            &LiftoffAssembler::emit_f16x8_pmin);
+      case wasm::kExprF16x8Pmax:
+        return EmitBinOp<kS128, kS128, false, kF16>(
+            &LiftoffAssembler::emit_f16x8_pmax);
       case wasm::kExprF32x4Abs:
         return EmitUnOp<kS128, kS128, kF32>(&LiftoffAssembler::emit_f32x4_abs);
       case wasm::kExprF32x4Neg:
@@ -4516,6 +4576,18 @@ class LiftoffCompiler {
       case wasm::kExprF32x4UConvertI32x4:
         return EmitUnOp<kS128, kS128, kF32>(
             &LiftoffAssembler::emit_f32x4_uconvert_i32x4);
+      case wasm::kExprI16x8SConvertF16x8:
+        return EmitUnOp<kS128, kS128, kF16>(
+            &LiftoffAssembler::emit_i16x8_sconvert_f16x8);
+      case wasm::kExprI16x8UConvertF16x8:
+        return EmitUnOp<kS128, kS128, kF16>(
+            &LiftoffAssembler::emit_i16x8_uconvert_f16x8);
+      case wasm::kExprF16x8SConvertI16x8:
+        return EmitUnOp<kS128, kS128, kF16>(
+            &LiftoffAssembler::emit_f16x8_sconvert_i16x8);
+      case wasm::kExprF16x8UConvertI16x8:
+        return EmitUnOp<kS128, kS128, kF16>(
+            &LiftoffAssembler::emit_f16x8_uconvert_i16x8);
       case wasm::kExprI8x16SConvertI16x8:
         return EmitBinOp<kS128, kS128>(
             &LiftoffAssembler::emit_i8x16_sconvert_i16x8);
@@ -4586,6 +4658,10 @@ class LiftoffCompiler {
       case wasm::kExprI32x4TruncSatF64x2UZero:
         return EmitUnOp<kS128, kS128>(
             &LiftoffAssembler::emit_i32x4_trunc_sat_f64x2_u_zero);
+      case wasm::kExprF16x8Qfma:
+        return EmitSimdFmaOp(&LiftoffAssembler::emit_f16x8_qfma);
+      case wasm::kExprF16x8Qfms:
+        return EmitSimdFmaOp(&LiftoffAssembler::emit_f16x8_qfms);
       case wasm::kExprF32x4Qfma:
         return EmitSimdFmaOp(&LiftoffAssembler::emit_f32x4_qfma);
       case wasm::kExprF32x4Qfms:
@@ -4710,6 +4786,7 @@ class LiftoffCompiler {
       CASE_SIMD_EXTRACT_LANE_OP(I16x8ExtractLaneU, I32, i16x8_extract_lane_u)
       CASE_SIMD_EXTRACT_LANE_OP(I32x4ExtractLane, I32, i32x4_extract_lane)
       CASE_SIMD_EXTRACT_LANE_OP(I64x2ExtractLane, I64, i64x2_extract_lane)
+      CASE_SIMD_EXTRACT_LANE_OP(F16x8ExtractLane, F32, f16x8_extract_lane)
       CASE_SIMD_EXTRACT_LANE_OP(F32x4ExtractLane, F32, f32x4_extract_lane)
       CASE_SIMD_EXTRACT_LANE_OP(F64x2ExtractLane, F64, f64x2_extract_lane)
 #undef CASE_SIMD_EXTRACT_LANE_OP
@@ -4726,6 +4803,7 @@ class LiftoffCompiler {
       CASE_SIMD_REPLACE_LANE_OP(I16x8ReplaceLane, I32, i16x8_replace_lane)
       CASE_SIMD_REPLACE_LANE_OP(I32x4ReplaceLane, I32, i32x4_replace_lane)
       CASE_SIMD_REPLACE_LANE_OP(I64x2ReplaceLane, I64, i64x2_replace_lane)
+      CASE_SIMD_REPLACE_LANE_OP(F16x8ReplaceLane, F32, f16x8_replace_lane)
       CASE_SIMD_REPLACE_LANE_OP(F32x4ReplaceLane, F32, f32x4_replace_lane)
       CASE_SIMD_REPLACE_LANE_OP(F64x2ReplaceLane, F64, f64x2_replace_lane)
 #undef CASE_SIMD_REPLACE_LANE_OP
@@ -4918,6 +4996,7 @@ class LiftoffCompiler {
       }
       case wasm::kI8:
       case wasm::kI16:
+      case wasm::kF16:
       case wasm::kVoid:
       case wasm::kBottom:
         UNREACHABLE();
@@ -4974,6 +5053,7 @@ class LiftoffCompiler {
       }
       case wasm::kI8:
       case wasm::kI16:
+      case wasm::kF16:
       case wasm::kVoid:
       case wasm::kBottom:
         UNREACHABLE();
@@ -8446,6 +8526,7 @@ class LiftoffCompiler {
         return __ LoadConstant(reg, WasmValue(int32_t{0}));
       case kI64:
         return __ LoadConstant(reg, WasmValue(int64_t{0}));
+      case kF16:
       case kF32:
         return __ LoadConstant(reg, WasmValue(float{0.0}));
       case kF64:

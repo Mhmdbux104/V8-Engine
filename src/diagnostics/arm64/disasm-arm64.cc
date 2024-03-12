@@ -1713,6 +1713,35 @@ void DisassemblingDecoder::VisitException(Instruction* instr) {
   Format(instr, mnemonic, form);
 }
 
+void DisassemblingDecoder::VisitNEON3SameHP(Instruction* instr) {
+  const char* mnemonic = "unimplemented";
+  const char* form = "'Vd.%s, 'Vn.%s, 'Vm.%s";
+  NEONFormatDecoder nfd(instr);
+
+  static const char* mnemonics[] = {
+      "shadd", "uhadd", "shadd",  "uhadd",  "sqadd",  "uqadd",  "sqadd",
+      "uqadd", "fadd",  "urhadd", "fsub",   "urhadd", "fmul",   "fmul",
+      "fmul",  "fmul",  "shsub",  "fcmge",  "shsub",  "fcmgt",  "sqsub",
+      "uqsub", "sqsub", "uqsub",  "fmax",   "cmhi",   "fmin",   "cmhi",
+      "cmge",  "fdiv",  "cmge",   "fdiv",   "sshl",   "ushl",   "sshl",
+      "ushl",  "sqshl", "uqshl",  "sqshl",  "uqshl",  "srshl",  "urshl",
+      "srshl", "urshl", "sqrshl", "uqrshl", "sqrshl", "uqrshl", "smax",
+      "umax",  "smax",  "umax",   "smin",   "umin",   "smin",   "umin",
+      "sabd",  "uabd",  "sabd",   "uabd"};
+
+  // Operation is determined by the opcode bits (13-11), the top bit of
+  // size (23) and the U bit (29).
+  unsigned index =
+      (instr->Bits(13, 11) << 2) | (instr->Bit(23) << 1) | instr->Bit(29);
+  DCHECK_LT(index, arraysize(mnemonics));
+  mnemonic = mnemonics[index];
+  // Assert that index is not one of the previously handled logical
+  // instructions.
+  DCHECK_NOT_NULL(mnemonic);
+
+  Format(instr, mnemonic, nfd.Substitute(form));
+}
+
 void DisassemblingDecoder::VisitNEON3Same(Instruction* instr) {
   const char* mnemonic = "unimplemented";
   const char* form = "'Vd.%s, 'Vn.%s, 'Vm.%s";
