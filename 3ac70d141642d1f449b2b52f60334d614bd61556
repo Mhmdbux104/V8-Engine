@@ -16,6 +16,230 @@
       "message": "Hi Darius, PTAL, Thanks!",
       "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422750aa_6a3731d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T08:28:48Z",
+      "side": 1,
+      "message": "Mostly LGTM, just a few comments ;)",
+      "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09d4c88_3dbf684c",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T08:28:48Z",
+      "side": 1,
+      "message": "Let\u0027s make this a switch maybe. Something like\n```\nswitch (graph-\u003eGet(node_).opcode) {\n  case Opcode::kLoad:\n    ...\n #ifdef WASM\n  case Opcode::kSmid128LoadTransform:\n    ...\n #ifdef SIMD256_REVEC\n  case Opcode::kSimd256LoadTransform:\n    ...\n #endif // SIMD256_REVEC\n #endif // WASM\n  default:\n    UNREACHABLE();\n}\n```",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 6
+      },
+      "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d033ac_5e67bf30",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T08:28:48Z",
+      "side": 1,
+      "message": "Let\u0027s add a `LoadOp::Kind kind() const { ... }` helper, so that `is_protected` becomes\n```\nif (kind().with_trap_handler) {\n  *traps_on_null \u003d kind.trap_on_null;\n  return true;\n}\nreturn false;\n```\nwithout needing to repeat 3 times the same code.\n\nAnd similarly, `is_atomic` would become just `return kind().is_atomic`.",
+      "range": {
+        "startLine": 852,
+        "startChar": 3,
+        "endLine": 891,
+        "endChar": 5
+      },
+      "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8016d536_ae3bea50",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T08:28:48Z",
+      "side": 1,
+      "message": "```suggestion\n  // For Turbofan, VisitLoadTransform should be called instead.\n  UNREACHABLE();\n```",
+      "range": {
+        "startLine": 1295,
+        "startChar": 2,
+        "endLine": 1295,
+        "endChar": 16
+      },
+      "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79fceb3b_abca8352",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3659,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T08:28:48Z",
+      "side": 1,
+      "message": "```suggestion\n  V\u003cSimd256\u003e Simd256LoadTransform(\n```",
+      "range": {
+        "startLine": 3659,
+        "startChar": 2,
+        "endLine": 3659,
+        "endChar": 9
+      },
+      "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88dcafe0_1d7811ca",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7774,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T08:28:48Z",
+      "side": 1,
+      "message": "```suggestion\n  Simd256LoadTransformOp(V\u003cWordPtr\u003e base, V\u003cWordPtr\u003e index, LoadKind load_kind,\n```",
+      "range": {
+        "startLine": 7774,
+        "startChar": 25,
+        "endLine": 7774,
+        "endChar": 52
+      },
+      "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140132e3_9bbaf8c4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7782,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T08:28:48Z",
+      "side": 1,
+      "message": "```suggestion\n  V\u003cWordPtr\u003e base() const { return input(0); }\n  V\u003cWordPtr\u003e index() const { return input(1); }\n```",
+      "range": {
+        "startLine": 7781,
+        "startChar": 2,
+        "endLine": 7782,
+        "endChar": 44
+      },
+      "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ae9436_0e3a77e2",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T08:28:48Z",
+      "side": 1,
+      "message": "```suggestion\n  V\u003cSimd128\u003e REDUCE_INPUT_GRAPH(Simd128LoadTransform)(\n```",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 9
+      },
+      "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67b872f_070a4cec",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T08:28:48Z",
+      "side": 1,
+      "message": "```suggestion\n      V\u003cSimd128\u003e ig_index, const Simd128LoadTransformOp\u0026 load_transform) {\n```",
+      "range": {
+        "startLine": 339,
+        "startChar": 6,
+        "endLine": 339,
+        "endChar": 13
+      },
+      "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aadbe9b8_a2a24fcb",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T08:28:48Z",
+      "side": 1,
+      "message": "```suggestion\n      V\u003cSimd256\u003e og_index \u003d pnode-\u003eRevectorizedNode();\n```",
+      "range": {
+        "startLine": 341,
+        "startChar": 6,
+        "endLine": 341,
+        "endChar": 13
+      },
+      "revId": "3ac70d141642d1f449b2b52f60334d614bd61556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
