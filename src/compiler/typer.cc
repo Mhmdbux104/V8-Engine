@@ -1948,6 +1948,7 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     case Builtin::kObjectIs:
     case Builtin::kObjectHasOwn:
     case Builtin::kObjectPrototypeHasOwnProperty:
+    case Builtin::kObjectPrototypeHasOwnPropertyForInternalizedStringKey:
     case Builtin::kObjectPrototypeIsPrototypeOf:
       return Type::Boolean();
     case Builtin::kObjectToString:

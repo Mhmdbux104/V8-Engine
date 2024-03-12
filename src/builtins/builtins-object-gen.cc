@@ -388,6 +388,40 @@ TF_BUILTIN(ObjectPrototypeHasOwnProperty, ObjectBuiltinsAssembler) {
   Return(CallRuntime(Runtime::kObjectHasOwnProperty, context, object, key));
 }
 
+TF_BUILTIN(ObjectPrototypeHasOwnPropertyForInternalizedStringKey,
+           ObjectBuiltinsAssembler) {
+  auto object = Parameter<Object>(Descriptor::kReceiver);
+  auto key = Parameter<Object>(Descriptor::kKey);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  CSA_DCHECK(this, IsUniqueName(CAST(key)));
+
+  Label call_runtime(this), return_true(this), return_false(this);
+
+  // Smi receivers do not have own properties.
+  Label if_objectisnotsmi(this);
+  Branch(TaggedIsSmi(object), &return_false, &if_objectisnotsmi);
+
+  BIND(&if_objectisnotsmi);
+  TNode<HeapObject> heap_object = CAST(object);
+  TNode<Map> map = LoadMap(heap_object);
+  TNode<Uint16T> instance_type = LoadMapInstanceType(map);
+
+  TVARIABLE(Name, var_unique);
+  var_unique = CAST(key);
+  TryHasOwnProperty(heap_object, map, instance_type, var_unique.value(),
+                    &return_true, &return_false, &call_runtime);
+
+  BIND(&return_true);
+  Return(TrueConstant());
+
+  BIND(&return_false);
+  Return(FalseConstant());
+
+  BIND(&call_runtime);
+  Return(CallRuntime(Runtime::kObjectHasOwnProperty, context, object, key));
+}
+
 // ES #sec-object.assign
 TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   TNode<IntPtrT> argc = ChangeInt32ToIntPtr(
