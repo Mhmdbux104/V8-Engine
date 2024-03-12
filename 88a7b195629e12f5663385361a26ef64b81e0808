@@ -34,6 +34,24 @@
       "parentUuid": "4350c307_a10420ec",
       "revId": "88a7b195629e12f5663385361a26ef64b81e0808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2f2b61_d340889e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-12T12:32:45Z",
+      "side": 1,
+      "message": "Hi there!\n\nI\u0027ve ported most of the cctest Turbofan testing infrastructure to Turboshaft. \nYou should now be able to write tests for the Turboshaft instruction selector (cf https://crrev.com/c/5361876 and https://crrev.com/c/5349362 for inspiration).\n\nSince we plan on removing the Turbofan instruction selector soon-ish (\u003d~ in a few months probably), I didn\u0027t build anything fancy that would share the tests between Turbofan and Turboshaft: our approach will just be to have 2 versions of the same tests (one for Turbofan, on for Turboshaft).\n\nLet me know if you have questions. If there are things missing from the cctest infrastructure, feel free to either add them yourself, or ping me if you want me to do it :)\n\nPlease let me know once this CL works for Turboshaft and I\u0027ll review! :)\n\n(and ack for the reviews downstream, thanks!)",
+      "parentUuid": "e54925ee_7460a774",
+      "revId": "88a7b195629e12f5663385361a26ef64b81e0808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
