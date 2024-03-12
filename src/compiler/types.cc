@@ -227,6 +227,9 @@ Type::bitset BitsetType::Lub(MapRefLike map, JSHeapBroker* broker) {
     case JS_ARRAY_TYPE:
       return kArray;
     case JS_PRIMITIVE_WRAPPER_TYPE:
+      DCHECK(!map.is_callable());
+      DCHECK(!map.is_undetectable());
+      return kStringWrapperOrOtherObject;
     case JS_MESSAGE_OBJECT_TYPE:
     case JS_DATE_TYPE:
 #ifdef V8_INTL_SUPPORT
