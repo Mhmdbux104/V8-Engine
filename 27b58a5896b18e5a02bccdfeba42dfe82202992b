@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2883f40_ca423134",
+        "filename": "test/mjsunit/maglev/regress-328680228.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-12T12:09:56Z",
+      "side": 1,
+      "message": "I renamed stuff earlier. Thanks for catching this!",
+      "parentUuid": "fb61f000_4eea98b0",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 44
+      },
+      "revId": "27b58a5896b18e5a02bccdfeba42dfe82202992b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d1f5283_6003ef5d",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-03-12T12:06:33Z",
       "side": 1,
       "message": "I guess this should be `foo_inlined`?",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "27b58a5896b18e5a02bccdfeba42dfe82202992b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72041a35_3179fa8f",
+        "filename": "test/mjsunit/maglev/regress-328680228.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-12T12:09:56Z",
+      "side": 1,
+      "message": "Yes! I should have rechecked after I renamed.",
+      "parentUuid": "2d1f5283_6003ef5d",
       "range": {
         "startLine": 14,
         "startChar": 10,
