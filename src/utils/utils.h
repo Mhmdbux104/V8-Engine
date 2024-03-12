@@ -338,10 +338,8 @@ class SetOncePointer {
 
 #if defined(__SSE3__)
 
-template <typename Char>
-V8_INLINE bool SimdMemEqual(const Char* lhs, const Char* rhs, size_t count,
-                            size_t order) {
-  static_assert(sizeof(Char) == 1);
+V8_INLINE bool SimdMemEqual(const uint8_t* lhs, const uint8_t* rhs,
+                            size_t count, size_t order) {
   DCHECK_GE(order, 5);
 
   static constexpr uint16_t kSIMDMatched16Mask = UINT16_MAX;
@@ -385,12 +383,109 @@ V8_INLINE bool SimdMemEqual(const Char* lhs, const Char* rhs, size_t count,
   return true;
 }
 
+V8_INLINE bool SimdMemEqual(const uint16_t* lhs, const uint16_t* rhs,
+                            size_t count, size_t order) {
+  DCHECK_GE(order, 4);
+
+  static constexpr uint16_t kSIMDMatched16Mask = UINT16_MAX;
+  static constexpr uint32_t kSIMDMatched32Mask = UINT32_MAX;
+
+  if (order == 4) {  // count: [9, 16]
+    // Utilize more simd registers for better pipelining.
+    const __m128i lhs128_start =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(lhs));
+    const __m128i lhs128_end =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(lhs + count - 8));
+    const __m128i rhs128_start =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(rhs));
+    const __m128i rhs128_end =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(rhs + count - 8));
+    const __m128i res_start = _mm_cmpeq_epi16(lhs128_start, rhs128_start);
+    const __m128i res_end = _mm_cmpeq_epi16(lhs128_end, rhs128_end);
+    const uint32_t res =
+        _mm_movemask_epi8(res_start) << 16 | _mm_movemask_epi8(res_end);
+    return res == kSIMDMatched32Mask;
+  }
+
+  // count: [17, ...]
+  const __m128i lhs128_unrolled =
+      _mm_lddqu_si128(reinterpret_cast<const __m128i*>(lhs));
+  const __m128i rhs128_unrolled =
+      _mm_lddqu_si128(reinterpret_cast<const __m128i*>(rhs));
+  const __m128i res_unrolled =
+      _mm_cmpeq_epi16(lhs128_unrolled, rhs128_unrolled);
+  const uint16_t res_unrolled_mask = _mm_movemask_epi8(res_unrolled);
+  if (res_unrolled_mask != kSIMDMatched16Mask) return false;
+
+  for (size_t i = count % sizeof(__m128i); i < count; i += sizeof(__m128i)) {
+    const __m128i lhs128 =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(lhs + i));
+    const __m128i rhs128 =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(rhs + i));
+    const __m128i res = _mm_cmpeq_epi16(lhs128, rhs128);
+    const uint16_t res_mask = _mm_movemask_epi8(res);
+    if (res_mask != kSIMDMatched16Mask) return false;
+  }
+  return true;
+}
+
+#define TARGET __attribute__((target("sse4.1")))
+
+TARGET V8_INLINE bool SimdMemEqual(const uint8_t* lhs, const uint16_t* rhs,
+                                   size_t count, size_t order) {
+  DCHECK_GE(order, 4);
+
+  static constexpr uint16_t kSIMDMatched16Mask = UINT16_MAX;
+  static constexpr uint32_t kSIMDMatched32Mask = UINT32_MAX;
+
+  const __m128i zero = _mm_setzero_si128();
+  if (order == 4) {  // count: [9, 16]
+    // Utilize more simd registers for better pipelining.
+    const __m128i lhs128_8_start =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(lhs));
+    const __m128i lhs128_start = _mm_unpacklo_epi8(lhs128_8_start, zero);
+    const __m128i lhs128_8_end =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(lhs + count - 8));
+    const __m128i lhs128_end = _mm_unpacklo_epi8(lhs128_8_end, zero);
+    const __m128i rhs128_start =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(rhs));
+    const __m128i rhs128_end =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(rhs + count - 8));
+    const __m128i res_start = _mm_cmpeq_epi16(lhs128_start, rhs128_start);
+    const __m128i res_end = _mm_cmpeq_epi16(lhs128_end, rhs128_end);
+    const uint32_t res =
+        _mm_movemask_epi8(res_start) << 16 | _mm_movemask_epi8(res_end);
+    return res == kSIMDMatched32Mask;
+  }
+
+  // count: [17, ...]
+  const __m128i lhs128_8_unrolled =
+      _mm_lddqu_si128(reinterpret_cast<const __m128i*>(lhs));
+  const __m128i lhs128_unrolled = _mm_unpacklo_epi8(lhs128_8_unrolled, zero);
+  const __m128i rhs128_unrolled =
+      _mm_lddqu_si128(reinterpret_cast<const __m128i*>(rhs));
+  const __m128i res_unrolled =
+      _mm_cmpeq_epi16(lhs128_unrolled, rhs128_unrolled);
+  const uint16_t res_unrolled_mask = _mm_movemask_epi8(res_unrolled);
+  if (res_unrolled_mask != kSIMDMatched16Mask) return false;
+
+  for (size_t i = count % sizeof(__m128i); i < count; i += sizeof(__m128i)) {
+    const __m128i lhs128_8 =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(lhs + i));
+    const __m128i lhs128 = _mm_unpacklo_epi8(lhs128_8, zero);
+    const __m128i rhs128 =
+        _mm_lddqu_si128(reinterpret_cast<const __m128i*>(rhs + i));
+    const __m128i res = _mm_cmpeq_epi16(lhs128, rhs128);
+    const uint16_t res_mask = _mm_movemask_epi8(res);
+    if (res_mask != kSIMDMatched16Mask) return false;
+  }
+  return true;
+}
+
 #elif defined(V8_OPTIMIZE_WITH_NEON)
 
-template <typename Char>
-V8_INLINE bool SimdMemEqual(const Char* lhs, const Char* rhs, size_t count,
-                            size_t order) {
-  static_assert(sizeof(Char) == 1);
+V8_INLINE bool SimdMemEqual(const uint8_t* lhs, const uint8_t* rhs,
+                            size_t count, size_t order) {
   DCHECK_GE(order, 5);
 
   if (order == 5) {  // count: [17, 32]
@@ -399,27 +494,77 @@ V8_INLINE bool SimdMemEqual(const Char* lhs, const Char* rhs, size_t count,
     const auto lhs1 = vld1q_u8(lhs + count - sizeof(uint8x16_t));
     const auto rhs0 = vld1q_u8(rhs);
     const auto rhs1 = vld1q_u8(rhs + count - sizeof(uint8x16_t));
-    const auto xored0 = veorq_u8(lhs0, rhs0);
-    const auto xored1 = veorq_u8(lhs1, rhs1);
-    const auto ored = vorrq_u8(xored0, xored1);
-    return !static_cast<bool>(
-        vgetq_lane_u64(vreinterpretq_u64_u8(vpmaxq_u8(ored, ored)), 0));
+    return static_cast<bool>(
+        vminvq_u8(vandq_u8(vceqq_u8(lhs0, rhs0), vceqq_u8(lhs1, rhs1))));
   }
 
   // count: [33, ...]
   const auto lhs0 = vld1q_u8(lhs);
   const auto rhs0 = vld1q_u8(rhs);
-  const auto xored = veorq_u8(lhs0, rhs0);
-  if (static_cast<bool>(
-          vgetq_lane_u64(vreinterpretq_u64_u8(vpmaxq_u8(xored, xored)), 0)))
-    return false;
+  if (!static_cast<bool>(vminvq_u8(vceqq_u8(lhs0, rhs0)))) return false;
   for (size_t i = count % sizeof(uint8x16_t); i < count;
        i += sizeof(uint8x16_t)) {
     const auto lhs0 = vld1q_u8(lhs + i);
     const auto rhs0 = vld1q_u8(rhs + i);
-    const auto xored = veorq_u8(lhs0, rhs0);
-    if (static_cast<bool>(
-            vgetq_lane_u64(vreinterpretq_u64_u8(vpmaxq_u8(xored, xored)), 0)))
+    if (!static_cast<bool>(vminvq_u8(vceqq_u8(lhs0, rhs0)))) return false;
+  }
+  return true;
+}
+
+V8_INLINE bool SimdMemEqual(const uint16_t* lhs, const uint16_t* rhs,
+                            size_t count, size_t order) {
+  DCHECK_GE(order, 4);
+
+  if (order == 4) {  // count: [17, 32]
+    // Utilize more simd registers for better pipelining.
+    const auto lhs0 = vld1q_u16(lhs);
+    const auto lhs1 = vld1q_u16(lhs + count - sizeof(uint8x8_t));
+    const auto rhs0 = vld1q_u16(rhs);
+    const auto rhs1 = vld1q_u16(rhs + count - sizeof(uint8x8_t));
+    return static_cast<bool>(
+        vminvq_u16(vandq_u8(vceqq_u16(lhs0, rhs0), vceqq_u16(lhs1, rhs1))));
+  }
+
+  // count: [33, ...]
+  const auto lhs0 = vld1q_u16(lhs);
+  const auto rhs0 = vld1q_u16(rhs);
+  if (!static_cast<bool>(vminvq_u16(vceqq_u16(lhs0, rhs0)))) return false;
+  for (size_t i = count % sizeof(uint16x8_t); i < count;
+       i += sizeof(uint8x16_t)) {
+    const auto lhs0 = vld1q_u16(lhs + i);
+    const auto rhs0 = vld1q_u16(rhs + i);
+    if (!static_cast<bool>(vminvq_u16(vceqq_u16(lhs0, rhs0)))) return false;
+  }
+  return true;
+}
+
+V8_INLINE bool SimdMemEqual(const uint8_t* lhs, const uint16_t* rhs,
+                            size_t count, size_t order) {
+  DCHECK_GE(order, 4);
+
+  if (order == 4) {
+    // Utilize more simd registers for better pipelining.
+    const uint16x8_t combined0 =
+        vmovl_u8(*reinterpret_cast<const uint8x8_t*>(lhs));
+    const uint16x8_t combined1 = vmovl_u8(
+        *reinterpret_cast<const uint8x8_t*>(lhs + count - sizeof(uint8x8_t)));
+
+    const auto rhs0 = vld1q_u16(rhs);
+    const auto rhs1 = vld1q_u16(rhs + count - sizeof(uint8x8_t));
+    return static_cast<bool>(vminvq_u16(
+        vandq_u8(vceqq_u16(combined0, rhs0), vceqq_u16(combined1, rhs1))));
+  }
+
+  const uint16x8_t combined0 =
+      vmovl_u8(*reinterpret_cast<const uint8x8_t*>(lhs));
+  const auto rhs0 = vld1q_u16(rhs);
+  if (!static_cast<bool>(vminvq_u16(vceqq_u16(combined0, rhs0)))) return false;
+  for (size_t i = count % sizeof(uint16x8_t); i < count;
+       i += sizeof(uint16x8_t)) {
+    const uint16x8_t combined0 =
+        vmovl_u8(*reinterpret_cast<const uint8x8_t*>(lhs + i));
+    const auto rhs0 = vld1q_u16(rhs + i);
+    if (!static_cast<bool>(vminvq_u16(vceqq_u16(combined0, rhs0))))
       return false;
   }
   return true;
@@ -431,17 +576,59 @@ template <typename IntType, typename Char>
 V8_CLANG_NO_SANITIZE("alignment")
 V8_INLINE bool OverlappingCompare(const Char* lhs, const Char* rhs,
                                   size_t count) {
-  static_assert(sizeof(Char) == 1);
   return *reinterpret_cast<const IntType*>(lhs) ==
              *reinterpret_cast<const IntType*>(rhs) &&
-         *reinterpret_cast<const IntType*>(lhs + count - sizeof(IntType)) ==
-             *reinterpret_cast<const IntType*>(rhs + count - sizeof(IntType));
+         *reinterpret_cast<const IntType*>(lhs + count -
+                                           sizeof(IntType) / sizeof(Char)) ==
+             *reinterpret_cast<const IntType*>(rhs + count -
+                                               sizeof(IntType) / sizeof(Char));
 }
 
-template <typename Char>
+template <typename IntType>
 V8_CLANG_NO_SANITIZE("alignment")
-V8_INLINE bool SimdMemEqual(const Char* lhs, const Char* rhs, size_t count) {
-  static_assert(sizeof(Char) == 1);
+TARGET V8_INLINE bool OverlappingCompare(const uint8_t* lhs,
+                                         const uint16_t* rhs, size_t count) {
+  if constexpr (sizeof(IntType) == 8) {
+    const uint64_t one_byte_as_two_byte_start =
+        ((static_cast<const uint64_t>(*(lhs + 3))
+              << (sizeof(uint16_t) * CHAR_BIT * 3) |
+          static_cast<const uint64_t>(*(lhs + 2))
+              << (sizeof(uint16_t) * CHAR_BIT * 2) |
+          static_cast<const uint64_t>(*(lhs + 1))
+              << (sizeof(uint16_t) * CHAR_BIT) |
+          static_cast<uint16_t>(*(lhs))));
+    const uint64_t one_byte_as_two_byte_end =
+        ((static_cast<const uint64_t>(*(lhs + 3 + count - 4))
+              << (sizeof(uint16_t) * CHAR_BIT * 3) |
+          static_cast<const uint64_t>(*(lhs + 2 + count - 4))
+              << (sizeof(uint16_t) * CHAR_BIT * 2) |
+          static_cast<const uint64_t>(*(lhs + 1 + count - 4))
+              << (sizeof(uint16_t) * CHAR_BIT) |
+          static_cast<uint16_t>(*(lhs + count - 4))));
+    return one_byte_as_two_byte_start ==
+               *reinterpret_cast<const IntType*>(rhs) &&
+           one_byte_as_two_byte_end ==
+               *reinterpret_cast<const IntType*>(rhs + count - 4);
+  } else {
+    DCHECK_EQ(sizeof(IntType), 4);
+    const IntType one_byte_as_two_byte_start =
+        ((static_cast<const IntType>(*(lhs + 1))
+              << (sizeof(uint16_t) * CHAR_BIT) |
+          static_cast<uint16_t>(*(lhs))));
+    const IntType one_byte_as_two_byte_end =
+        ((static_cast<const IntType>(*(lhs + 1 + count - 2))
+              << (sizeof(uint16_t) * CHAR_BIT) |
+          static_cast<uint16_t>(*(lhs + count - 2))));
+    return one_byte_as_two_byte_start ==
+               *reinterpret_cast<const IntType*>(rhs) &&
+           one_byte_as_two_byte_end ==
+               *reinterpret_cast<const IntType*>(rhs + count - 2);
+  }
+}
+
+V8_CLANG_NO_SANITIZE("alignment")
+V8_INLINE bool SimdMemEqual(const uint8_t* lhs, const uint8_t* rhs,
+                            size_t count) {
   if (count == 0) {
     return true;
   }
@@ -465,26 +652,83 @@ V8_INLINE bool SimdMemEqual(const Char* lhs, const Char* rhs, size_t count) {
   }
 }
 
+V8_INLINE bool SimdMemEqual(const uint16_t* lhs, const uint16_t* rhs,
+                            size_t count) {
+  if (count == 0) {
+    return true;
+  }
+  if (count == 1) {
+    return *lhs == *rhs;
+  }
+  const size_t order =
+      sizeof(count) * CHAR_BIT - base::bits::CountLeadingZeros(count - 1);
+  switch (order) {
+    case 1:  // count: [2, 2]
+      return *reinterpret_cast<const uint32_t*>(lhs) ==
+             *reinterpret_cast<const uint32_t*>(rhs);
+    case 2:  // count: [3, 4]
+      return OverlappingCompare<uint32_t>(lhs, rhs, count);
+    case 3:  // count: [5, 8]
+      return OverlappingCompare<uint64_t>(lhs, rhs, count);
+    default:
+      return SimdMemEqual(lhs, rhs, count, order);
+  }
+}
+
+TARGET V8_INLINE bool SimdMemEqual(const uint8_t* lhs, const uint16_t* rhs,
+                                   size_t count) {
+  if (count == 0) {
+    return true;
+  }
+  if (count == 1) {
+    return *lhs == *rhs;
+  }
+  const size_t order =
+      sizeof(count) * CHAR_BIT - base::bits::CountLeadingZeros(count - 1);
+  switch (order) {
+    case 1:  // count: [2, 2]
+    {
+      // TODO(pthier): Endianness is relevant here!
+      const uint32_t one_byte_as_two_byte =
+          ((static_cast<const uint32_t>(*(lhs + 1))
+                << (sizeof(uint16_t) * CHAR_BIT) |
+            static_cast<uint16_t>(*(lhs))));
+      return one_byte_as_two_byte == *reinterpret_cast<const uint32_t*>(rhs);
+    }
+    case 2:  // count: [3, 4]
+      return OverlappingCompare<uint32_t>(lhs, rhs, count);
+    case 3:  // count: [5, 8]
+      return OverlappingCompare<uint64_t>(lhs, rhs, count);
+    default:
+      return SimdMemEqual(lhs, rhs, count, order);
+  }
+}
+
+TARGET V8_INLINE bool SimdMemEqual(const uint16_t* lhs, const uint8_t* rhs,
+                                   size_t count) {
+  return SimdMemEqual(rhs, lhs, count);
+}
+
 // Compare 8bit/16bit chars to 8bit/16bit chars.
 template <typename lchar, typename rchar>
-inline bool CompareCharsEqualUnsigned(const lchar* lhs, const rchar* rhs,
-                                      size_t chars) {
+TARGET inline bool CompareCharsEqualUnsigned(const lchar* lhs, const rchar* rhs,
+                                             size_t chars) {
   static_assert(std::is_unsigned<lchar>::value);
   static_assert(std::is_unsigned<rchar>::value);
-  if constexpr (sizeof(*lhs) == sizeof(*rhs)) {
 #if defined(__SSE3__) || defined(V8_OPTIMIZE_WITH_NEON)
-    if constexpr (sizeof(*lhs) == 1) {
-      return SimdMemEqual(lhs, rhs, chars);
-    }
-#endif
+  return SimdMemEqual(lhs, rhs, chars);
+#else
+  if constexpr (sizeof(*lhs) == sizeof(*rhs)) {
     // memcmp compares byte-by-byte, but for equality it doesn't matter whether
     // two-byte char comparison is little- or big-endian.
     return memcmp(lhs, rhs, chars * sizeof(*lhs)) == 0;
+  } else {
+    for (const lchar* limit = lhs + chars; lhs < limit; ++lhs, ++rhs) {
+      if (*lhs != *rhs) return false;
+    }
+    return true;
   }
-  for (const lchar* limit = lhs + chars; lhs < limit; ++lhs, ++rhs) {
-    if (*lhs != *rhs) return false;
-  }
-  return true;
+#endif
 }
 
 template <typename lchar, typename rchar>
