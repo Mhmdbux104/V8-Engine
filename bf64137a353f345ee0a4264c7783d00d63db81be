@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce74c9e7_a64a9f69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-03-12T21:12:29Z",
+      "side": 1,
+      "message": "I think the crash was caused by a conflict with https://chromium-review.googlesource.com/c/v8/v8/+/5054540 which led to double serialization of Realm contexts. PTAL, thanks!",
+      "revId": "bf64137a353f345ee0a4264c7783d00d63db81be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d1a1e7_28239599",
+        "filename": "src/snapshot/serializer-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-03-12T21:12:29Z",
+      "side": 1,
+      "message": "I am under the assumption that EmbedderDataArray is only used for context embedder data. Otherwise this might need to be refined?",
+      "revId": "bf64137a353f345ee0a4264c7783d00d63db81be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
