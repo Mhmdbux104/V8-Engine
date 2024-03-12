@@ -33,6 +33,69 @@
       "message": "PTAL!",
       "revId": "27b58a5896b18e5a02bccdfeba42dfe82202992b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3485b208_0dfa6d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-12T12:06:33Z",
+      "side": 1,
+      "message": "The fix itself LGTM, but the regression test seems to be broken/not test the actual faulty behaviour.",
+      "revId": "27b58a5896b18e5a02bccdfeba42dfe82202992b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb61f000_4eea98b0",
+        "filename": "test/mjsunit/maglev/regress-328680228.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-12T12:06:33Z",
+      "side": 1,
+      "message": "```suggestion\n    // This shoud access \u0027o\u0027 defined in foo, but its allocation was\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 44
+      },
+      "revId": "27b58a5896b18e5a02bccdfeba42dfe82202992b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1f5283_6003ef5d",
+        "filename": "test/mjsunit/maglev/regress-328680228.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-12T12:06:33Z",
+      "side": 1,
+      "message": "I guess this should be `foo_inlined`?",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "27b58a5896b18e5a02bccdfeba42dfe82202992b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
