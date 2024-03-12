@@ -4,6 +4,7 @@
 
 #include "src/interpreter/bytecode-generator.h"
 
+#include <cstdio>
 #include <map>
 #include <unordered_map>
 #include <unordered_set>
@@ -31,6 +32,7 @@
 #include "src/logging/log.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/debug-objects.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/objects/template-objects.h"
 #include "src/parsing/parse-info.h"
@@ -1202,6 +1204,29 @@ class V8_NODISCARD BytecodeGenerator::LoopScope final {
   LoopBuilder* const loop_builder_;
 };
 
+class V8_NODISCARD BytecodeGenerator::DisposablesStackScope final {
+ public:
+  explicit DisposablesStackScope(BytecodeGenerator* bytecode_generator)
+      : bytecode_generator_(bytecode_generator),
+        prev_disposables_stack_(
+            bytecode_generator_->current_disposables_stack()) {
+    bytecode_generator_->current_disposables_stack_ =
+        bytecode_generator->register_allocator()->NewRegister();
+    bytecode_generator->builder()->CallRuntime(
+        Runtime::kInitializeDisposableStack);
+    bytecode_generator->builder()->StoreAccumulatorInRegister(
+        bytecode_generator_->current_disposables_stack_);
+  }
+
+  ~DisposablesStackScope() {
+    bytecode_generator_->set_current_disposables_stack(prev_disposables_stack_);
+  }
+
+ private:
+  BytecodeGenerator* const bytecode_generator_;
+  Register prev_disposables_stack_;
+};
+
 namespace {
 
 template <typename PropertyT>
@@ -1291,6 +1316,7 @@ BytecodeGenerator::BytecodeGenerator(
       execution_context_(nullptr),
       execution_result_(nullptr),
       incoming_new_target_or_generator_(),
+      current_disposables_stack_(),
       optional_chaining_null_labels_(nullptr),
       dummy_feedback_slot_(feedback_spec(), FeedbackSlotKind::kCompareOp),
       generator_jump_table_(nullptr),
@@ -1620,6 +1646,26 @@ void BytecodeGenerator::GenerateBytecodeBody() {
 }
 
 void BytecodeGenerator::GenerateBytecodeBodyWithoutImplicitFinalReturn() {
+  if (v8_flags.js_explicit_resource_management && closure_scope() != nullptr &&
+      closure_scope()->has_using_declaration()) {
+    RegisterAllocationScope allocation_scope(this);
+    DisposablesStackScope disposables_stack_scope(this);
+
+    BuildTryFinally(
+        // Try block
+        [&]() { GenerateBytecodeBodyWithoutImplicitFinalReturnBase(); },
+        // Finally block
+        [&](Register body_continuation_token) {
+          builder()->CallRuntime(Runtime::kDisposeDisposableStack,
+                                 current_disposables_stack_);
+        },
+        catch_prediction());
+  } else {
+    GenerateBytecodeBodyWithoutImplicitFinalReturnBase();
+  }
+}
+
+void BytecodeGenerator::GenerateBytecodeBodyWithoutImplicitFinalReturnBase() {
   // Build the arguments object if it is used.
   VisitArgumentsObject(closure_scope()->arguments());
 
@@ -1724,6 +1770,21 @@ void BytecodeGenerator::VisitBlock(Block* stmt) {
     BuildNewLocalBlockContext(stmt->scope());
     ContextScope scope(this, stmt->scope());
     VisitBlockDeclarationsAndStatements(stmt);
+  } else if (v8_flags.js_explicit_resource_management &&
+             stmt->scope() != nullptr &&
+             stmt->scope()->has_using_declaration()) {
+    RegisterAllocationScope allocation_scope(this);
+    DisposablesStackScope disposables_stack_scope(this);
+
+    BuildTryFinally(
+        // Try block
+        [&]() { VisitBlockDeclarationsAndStatements(stmt); },
+        // Finally block
+        [&](Register body_continuation_token) {
+          builder()->CallRuntime(Runtime::kDisposeDisposableStack,
+                                 current_disposables_stack_);
+        },
+        catch_prediction());
   } else {
     VisitBlockDeclarationsAndStatements(stmt);
   }
@@ -4204,6 +4265,12 @@ void BytecodeGenerator::BuildVariableAssignment(
           // After initializing a variable it won't be the hole anymore, so
           // elide subsequent checks.
           RememberHoleCheckInCurrentBlock(variable);
+        } else if (op == Token::kInit && mode == VariableMode::kUsing) {
+          RegisterList args = register_allocator()->NewRegisterList(2);
+          builder()
+              ->MoveRegister(current_disposables_stack_, args[0])
+              .StoreAccumulatorInRegister(args[1])
+              .CallRuntime(Runtime::kAddDisposableValue, args);
         }
         builder()->StoreAccumulatorInRegister(destination);
       } else if (variable->throw_on_const_assignment(language_mode())) {
@@ -7815,6 +7882,26 @@ void BytecodeGenerator::BuildIncrementBlockCoverageCounterIfEnabled(
 BytecodeGenerator::TypeHint BytecodeGenerator::VisitForAccumulatorValue(
     Expression* expr) {
   ValueResultScope accumulator_scope(this);
+  // if (v8_flags.js_explicit_resource_management &&
+  //            static_cast<FunctionLiteral*>(expr)->scope()->outer_scope() !=
+  //            nullptr &&
+  //            static_cast<FunctionLiteral*>(expr)->scope()->outer_scope()->has_using_declaration())
+  //            {
+  //   RegisterAllocationScope allocation_scope(this);
+  //   DisposablesStackScope disposables_stack_scope(this);
+
+  //   BuildTryFinally(
+  //       // Try block
+  //       [&]() { Visit(expr); },
+  //       // Finally block
+  //       [&](Register body_continuation_token) {
+  //         builder()->CallRuntime(Runtime::kDisposeDisposableStack,
+  //                                current_disposables_stack_);
+  //       },
+  //       catch_prediction());
+  // } else {
+  //   Visit(expr);
+  // }
   Visit(expr);
   // Record the type hint for the result of current expression in accumulator.
   const TypeHint type_hint = accumulator_scope.type_hint();
