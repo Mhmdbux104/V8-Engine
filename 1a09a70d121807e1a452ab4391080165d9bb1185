@@ -16,6 +16,46 @@
       "message": "I added some missing feature scopes for unit tests in PS2, PTAL again.",
       "revId": "1a09a70d121807e1a452ab4391080165d9bb1185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5309dc_380f173d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-12T09:22:10Z",
+      "side": 1,
+      "message": "Still LGTM, with a comment.",
+      "revId": "1a09a70d121807e1a452ab4391080165d9bb1185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "853b8738_1afbdce0",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3650,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-12T09:22:10Z",
+      "side": 1,
+      "message": "This test should be updated to cover the interesting control flow cases that the new exception handling creates, but we can do that separately.",
+      "range": {
+        "startLine": 3650,
+        "startChar": 32,
+        "endLine": 3650,
+        "endChar": 52
+      },
+      "revId": "1a09a70d121807e1a452ab4391080165d9bb1185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
