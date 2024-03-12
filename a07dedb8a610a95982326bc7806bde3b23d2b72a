@@ -86,6 +86,24 @@
       "parentUuid": "f1e43db6_1a165cdd",
       "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef3e002_1eedd46e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-03-12T17:48:20Z",
+      "side": 1,
+      "message": "This particular failure can occur in background threads. I\u0027m not an expert in the baseline compiler, but it appears that BaselineCompiler::Build can be scheduled to run in the background.",
+      "parentUuid": "f349088a_3fbe1904",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
