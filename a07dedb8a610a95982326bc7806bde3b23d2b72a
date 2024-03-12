@@ -33,6 +33,41 @@
       "message": "Can you provide a little more input here: We do GC on allocation failure, maybe not necessarily so on background threads though. I guess this is about background threads?\n\nOn the main thread there\u0027s likely many other reasons to crash if an OOM GC doesn\u0027t free up enough memory for the table.",
       "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e43db6_1a165cdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-03-12T14:11:13Z",
+      "side": 1,
+      "message": "I believe CF use a fairly constrained/artificially limited heap size using the ResourceConstraints api, with the hope of growing the heap in NearHeapLimitCallback (or, cleanly winding down the isolate and rebuilding it with more resources, I guess).\n\nUnder some conditions, the NearHeapLimitCallback is never invoked, and I suppose this is specific allocation is one of those situations. There are some other scenarios they mentioned in the brief, in which a long running JS loop should be interrupted with TerminateExecution (presumably within a NearHeapLimitCallback), but certain code paths do not deal with TerminateExecution, so the cleanup doesn\u0027t quite finish, and they end up on this crashing path.\n\nso, I think an explicit goal here is not to GC, and a last resort GC doesn\u0027t actually help here I guess. It is possible that I am getting some of this wrong, limited context.",
+      "parentUuid": "d56fd211_32881ce3",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60775456_176b4855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-03-12T14:11:13Z",
+      "side": 1,
+      "message": "Thanks for the response",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
