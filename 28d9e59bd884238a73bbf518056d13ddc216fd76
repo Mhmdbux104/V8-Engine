@@ -139,6 +139,24 @@
       "parentUuid": "1bdf36cb_6cb4b6da",
       "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500dbae3_edadf3d7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-03-12T15:36:06Z",
+      "side": 1,
+      "message": "I went to go look at this the other day and realized that to prevent leaking VMA regions, I would need to make sure that isolate groups would be disposed in some way that works for embedders.  So, I implemented a draft version of the API in the follow-on patch at https://chromium-review.googlesource.com/c/v8/v8/+/5366021, and added some tests.  Could that be a way of clearing up the situation?\n\nAlso while running those tests I realized that the point of the existing code\u0027s logic about keeping the isolate\u0027s memory around during destruction, because destructors for Isolate members run after the Isolate destructor itself.  So, fixed that.\n\nAlso, I removed V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE from the public configuration; now it\u0027s just V8_COMPRESS_POINTERS, and within that case there is V8_COMPRESS_POINTERS_IN_SHARED_CAGE or not.  Internally there is a new V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES define that implies multiple cages, but not necessarily one per isolate.  I didn\u0027t see a need to expose that one to users, though.",
+      "parentUuid": "ef33b306_49ee7d24",
+      "revId": "28d9e59bd884238a73bbf518056d13ddc216fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
