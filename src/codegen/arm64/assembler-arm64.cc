@@ -3067,7 +3067,11 @@ void Assembler::NEONFP3Same(const VRegister& vd, const VRegister& vn,
       DCHECK(vd.Is1S() || vd.Is1D());                            \
       NEONFP2RegMisc(vd, vn, SCA_OP);                            \
     } else {                                                     \
-      NEONFP2RegMisc(vd, vn, VEC_OP, 0.0);                       \
+      if (vd.Is4H() || vd.Is8H()) {                              \
+        NEONFP2RegMisc(vd, vn, VEC_OP##H, 0.0);                  \
+      } else {                                                   \
+        NEONFP2RegMisc(vd, vn, VEC_OP, 0.0);                     \
+      }                                                          \
     }                                                            \
   }
 NEON_FP2REGMISC_LIST(DEFINE_ASM_FUNC)
@@ -3100,7 +3104,7 @@ void Assembler::NEONFP2RegMisc(const VRegister& vd, const VRegister& vn,
     DCHECK(vd.Is1S() || vd.Is1D());
     op |= NEON_Q | NEONScalar;
   } else {
-    DCHECK(vd.Is2S() || vd.Is2D() || vd.Is4S());
+    DCHECK(vd.Is2S() || vd.Is2D() || vd.Is4S() || vd.Is4H() || vd.Is8H());
   }
 
   Emit(FPFormat(vd) | op | Rn(vn) | Rd(vd));
@@ -3322,8 +3326,12 @@ NEON_3SAME_LIST(DEFINE_ASM_FUNC)
       op = SCA_OP;                                             \
     } else {                                                   \
       DCHECK(vd.IsVector());                                   \
-      DCHECK(vd.Is2S() || vd.Is2D() || vd.Is4S());             \
-      op = VEC_OP;                                             \
+      if (vd.Is4H() || vd.Is8H()) {                            \
+        op = VEC_OP##H;                                        \
+      } else {                                                 \
+        DCHECK(vd.Is2S() || vd.Is2D() || vd.Is4S());           \
+        op = VEC_OP;                                           \
+      }                                                        \
     }                                                          \
     NEONFP3Same(vd, vn, vm, op);                               \
   }
