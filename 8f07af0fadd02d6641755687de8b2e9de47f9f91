@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b58251_54acb874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T13:23:57Z",
+      "side": 1,
+      "message": "Sorry, missed that question. Yes, that sounds good. Also register the new file as a fuzzer in `BUILD.gn`. And then in a follow-up CL you add the chromium-side build config, which is pretty easy after https://crrev.com/c/5331776.",
+      "parentUuid": "6ff6c323_f1ce9eb0",
+      "revId": "8f07af0fadd02d6641755687de8b2e9de47f9f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4e4dd7_46879de5",
