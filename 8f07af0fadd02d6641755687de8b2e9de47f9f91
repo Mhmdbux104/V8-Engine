@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86a53675_aab5de18",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T10:48:26Z",
+      "side": 1,
+      "message": "I think it\u0027s fine as it is. But you could consider making them boolean enums, like\n`enum IncludeS128 : bool { kIncludeS128 \u003d true, kExcludeS128 \u003d false };`.\n\nThis makes it more obvious that you can use the enum value like a boolean and e.g. check `if (include_s128)` instead of `if (include_s128 \u003d\u003d kIncludeS128)`.",
+      "parentUuid": "3a4e4dd7_46879de5",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 56
+      },
+      "revId": "8f07af0fadd02d6641755687de8b2e9de47f9f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8273a2c5_ba288a8e",
         "filename": "src/wasm/fuzzing/random-module-generation.cc",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-08T16:25:26Z",
       "side": 1,
       "message": "I was wondering whether we could somehow remove the HasSimd().\n(If we could say .generate_simd \u003d false if the hardware doesn\u0027t support it in compile time)",
+      "range": {
+        "startLine": 3943,
+        "startChar": 4,
+        "endLine": 3943,
+        "endChar": 65
+      },
+      "revId": "8f07af0fadd02d6641755687de8b2e9de47f9f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe4b302_a983f0ef",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3943,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T10:48:26Z",
+      "side": 1,
+      "message": "This is definitely something we should look into. It\u0027s not a nice design that the generator sometimes fails to generate a module. Maybe leave a TODO here and link https://crbug.com/v8/14639.",
+      "parentUuid": "8273a2c5_ba288a8e",
       "range": {
         "startLine": 3943,
         "startChar": 4,

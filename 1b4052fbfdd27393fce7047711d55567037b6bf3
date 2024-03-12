@@ -16,6 +16,108 @@
       "message": "Could you take a look please?",
       "revId": "1b4052fbfdd27393fce7047711d55567037b6bf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "487195c4_7b53a5a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T10:48:26Z",
+      "side": 1,
+      "message": "Nice, left a few comments, otherwise looking good!",
+      "revId": "1b4052fbfdd27393fce7047711d55567037b6bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2787730f_d1dc0852",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T10:48:26Z",
+      "side": 1,
+      "message": "Please drop this link. You can use any source as inspiration for your implementation, but we usually don\u0027t link this. In particular if the code is as clear as this example, so there is no need for any further background explanations.",
+      "revId": "1b4052fbfdd27393fce7047711d55567037b6bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4eb2561_8f5b73a8",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T10:48:26Z",
+      "side": 1,
+      "message": "Constants typically use the `kFoo` naming convention, see https://google.github.io/styleguide/cppguide.html#Constant_Names. So this would be `kNumArrays`, `kArrays`, `kLengths`, and `kSumOfLengths`.",
+      "revId": "1b4052fbfdd27393fce7047711d55567037b6bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd2dab1f_48b3f0c4",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T10:48:26Z",
+      "side": 1,
+      "message": "This can be written a bit nicer with a fold expression:\n`constexpr size_t kSumOfLengths \u003d (... + array.size());`",
+      "revId": "1b4052fbfdd27393fce7047711d55567037b6bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517cd26f_17444b0d",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T10:48:26Z",
+      "side": 1,
+      "message": "It\u0027s a bit unfortunate that we now have to specify the length of the array here. I wonder what happens if we remove a function from the list and forget to reduce the size. Will there be a nullptr at the end of the list then?\n\nI don\u0027t know of a nice way to avoid this. The only thing I can think of is adding a little helper to create this array from it\u0027s arguments and using `auto` here to derive the array length.\n\nIf you have a nice idea, feel free to do it, otherwise we can still refactor this later.",
+      "revId": "1b4052fbfdd27393fce7047711d55567037b6bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc5c3ca_b45466aa",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-12T10:48:26Z",
+      "side": 1,
+      "message": "For equality checks it\u0027s better to use `CHECK_EQ`, which prints both side of the equation on error.",
+      "revId": "1b4052fbfdd27393fce7047711d55567037b6bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
