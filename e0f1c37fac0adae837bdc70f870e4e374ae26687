@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68eb6d70_9a526c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-13T13:47:25Z",
+      "side": 1,
+      "message": "Patch set 2 fixes one incorrect use of `ConstantNoHole` where holes are explicitly permitted. To support this case, it renames the `Constant(double)` helper to `ConstantMaybeHole` and makes it public.\n\nNico: PTAL.\n\nCarl: FYI. Thanks for doing the investigative work here!",
+      "revId": "e0f1c37fac0adae837bdc70f870e4e374ae26687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
