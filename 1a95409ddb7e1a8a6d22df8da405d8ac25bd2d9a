@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd403d8_008674a9",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-03-13T09:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92b22085_7df83a71",
+      "range": {
+        "startLine": 1818,
+        "startChar": 22,
+        "endLine": 1818,
+        "endChar": 23
+      },
+      "revId": "1a95409ddb7e1a8a6d22df8da405d8ac25bd2d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a79873c_dae4f234",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-03-07T15:44:16Z",
       "side": 1,
       "message": "Is this necessary? I think this should never be valid because we set it invalid before.",
+      "range": {
+        "startLine": 1837,
+        "startChar": 25,
+        "endLine": 1837,
+        "endChar": 51
+      },
+      "revId": "1a95409ddb7e1a8a6d22df8da405d8ac25bd2d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33ed39f_cd1a95d5",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-03-13T09:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a79873c_dae4f234",
       "range": {
         "startLine": 1837,
         "startChar": 25,
@@ -117,6 +165,30 @@
       "writtenOn": "2024-03-07T15:44:16Z",
       "side": 1,
       "message": "I think this constructor is only used to default initialize it. Maybe make a default constructor here instead that does that.",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 18
+      },
+      "revId": "1a95409ddb7e1a8a6d22df8da405d8ac25bd2d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c53867_5462d101",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-03-13T09:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f300dd6_e897cc5e",
       "range": {
         "startLine": 479,
         "startChar": 2,

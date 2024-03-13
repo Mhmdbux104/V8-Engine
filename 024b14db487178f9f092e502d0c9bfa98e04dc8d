@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e598550f_66def324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-03-13T09:26:08Z",
+      "side": 1,
+      "message": "Hi Nico, thanks for the review! \nThese days I was thinking whether implementing this optimization during the turboshaft store-store elimination phase would be a better choice. I have upload another CL for that (https://chromium-review.googlesource.com/c/v8/v8/+/5363942)\n\nWhat do you think?",
+      "revId": "024b14db487178f9f092e502d0c9bfa98e04dc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
