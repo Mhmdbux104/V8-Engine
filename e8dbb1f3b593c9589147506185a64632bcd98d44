@@ -16,6 +16,24 @@
       "message": "Update to rebase after page renaming, and to fix a bug.  Release-mode tests pass, still a couple debug-mode tests to fix.\n\nThe bug that was fixed is that when a minor evacuation promotes an object, the major marker might be running concurrently (AFAIU).  In such a case the promoted object might be tenured black, and so we need to shade the EPT slots as well.\n\nThe patch unconditionally marks the EPT slots when promoting instead of dispatching on whether the object was marked or not, FWIW.\n\nThe second bug is not yet fixed, which is that in a major collection, it could be that the nursery isn\u0027t fully emptied.  I had assumed that it would be and so promoted the EPT entries en masse; now I have to go back and fix it to somehow go object by object.  Suggestions welcome.",
       "revId": "e8dbb1f3b593c9589147506185a64632bcd98d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf92e45e_62cefb1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-13T16:13:07Z",
+      "side": 1,
+      "message": "\u003e Update to rebase after page renaming, and to fix a bug.  Release-mode tests pass, still a couple debug-mode tests to fix.\n\u003e \n\u003e The bug that was fixed is that when a minor evacuation promotes an object, the major marker might be running concurrently (AFAIU).  In such a case the promoted object might be tenured black, and so we need to shade the EPT slots as well.\n\u003e \n\nObject promotion happens in minor GCs atomic pause:\n- Scavenger: This indeed may happen interleaved with major GC marking.\n- Minor MS: We maintain separate GC phases and this doesn\u0027t happen. This is on purpose as interleaved GCs are a bugfarm.\n\n\u003e The patch unconditionally marks the EPT slots when promoting instead of dispatching on whether the object was marked or not, FWIW.\n\u003e \n\u003e The second bug is not yet fixed, which is that in a major collection, it could be that the nursery isn\u0027t fully emptied.  I had assumed that it would be and so promoted the EPT entries en masse; now I have to go back and fix it to somehow go object by object.  Suggestions welcome.",
+      "parentUuid": "86390ad5_5fc16ad6",
+      "revId": "e8dbb1f3b593c9589147506185a64632bcd98d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
