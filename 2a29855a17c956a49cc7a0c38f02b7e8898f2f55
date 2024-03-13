@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "083ca879_f27ed6cf",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2917,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-03-13T13:33:24Z",
+      "side": 1,
+      "message": "Yeah, good point.",
+      "parentUuid": "954bdf18_65e992aa",
+      "range": {
+        "startLine": 2917,
+        "startChar": 8,
+        "endLine": 2917,
+        "endChar": 27
+      },
+      "revId": "2a29855a17c956a49cc7a0c38f02b7e8898f2f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad1dfbc6_bc5b0ea1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-13T13:09:36Z",
       "side": 1,
       "message": "Nit: `int lane : lanes`.",
+      "range": {
+        "startLine": 2918,
+        "startChar": 13,
+        "endLine": 2918,
+        "endChar": 17
+      },
+      "revId": "2a29855a17c956a49cc7a0c38f02b7e8898f2f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec352ca2_e1bdad1a",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-03-13T13:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad1dfbc6_bc5b0ea1",
       "range": {
         "startLine": 2918,
         "startChar": 13,
