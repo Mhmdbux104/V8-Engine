@@ -233,6 +233,11 @@ class CodeAssemblerParameterizedLabel;
   V(Uint32LessThanOrEqual, BoolT, Word32T, Word32T)       \
   V(Uint32GreaterThan, BoolT, Word32T, Word32T)           \
   V(Uint32GreaterThanOrEqual, BoolT, Word32T, Word32T)    \
+  /* Use Word64Equal if you need Uint64Equal */           \
+  V(Uint64LessThan, BoolT, Word64T, Word64T)              \
+  V(Uint64LessThanOrEqual, BoolT, Word64T, Word64T)       \
+  V(Uint64GreaterThan, BoolT, Word64T, Word64T)           \
+  V(Uint64GreaterThanOrEqual, BoolT, Word64T, Word64T)    \
   /* Use WordEqual if you need UintPtrEqual */            \
   V(UintPtrLessThan, BoolT, WordT, WordT)                 \
   V(UintPtrLessThanOrEqual, BoolT, WordT, WordT)          \
@@ -352,7 +357,8 @@ TNode<Float64T> Float64Add(TNode<Float64T> a, TNode<Float64T> b);
   V(ChangeUint32ToUint64, Uint64T, Word32T)                    \
   V(BitcastInt32ToFloat32, Float32T, Word32T)                  \
   V(BitcastFloat32ToInt32, Uint32T, Float32T)                  \
-  V(BitcastFloat64ToInt64, IntPtrT, Float64T)                  \
+  V(BitcastFloat64ToInt64, Int64T, Float64T)                   \
+  V(BitcastInt64ToFloat64, Float64T, Int64T)                   \
   V(RoundFloat64ToInt32, Int32T, Float64T)                     \
   V(RoundInt32ToFloat32, Float32T, Int32T)                     \
   V(Float64SilenceNaN, Float64T, Float64T)                     \

@@ -63,6 +63,10 @@ inline double FastUI2D(unsigned x) {
 inline float DoubleToFloat32(double x);
 V8_EXPORT_PRIVATE float DoubleToFloat32_NoInline(double x);
 
+// This function should match the exact semantics of truncating x to
+// IEEE 754-2019 binary16 format using roundTiesToEven mode.
+inline uint16_t DoubleToFloat16(double x);
+
 // This function should match the exact semantics of ECMA-262 9.4.
 inline double DoubleToInteger(double x);
 
