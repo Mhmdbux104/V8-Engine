@@ -1300,11 +1300,6 @@ TNode<Object> CodeStubAssembler::GetCoverageInfo(
                             std::make_pair(MachineType::TaggedPointer(), sfi)));
 }
 
-TNode<Float16T> CodeStubAssembler::TruncateFloat64ToFloat16(
-    TNode<Float64T> value) {
-  return TruncateFloat32ToFloat16(TruncateFloat64ToFloat32(value));
-}
-
 TNode<Int32T> CodeStubAssembler::TruncateWordToInt32(TNode<WordT> value) {
   if (Is64()) {
     return TruncateInt64ToInt32(ReinterpretCast<Int64T>(value));
@@ -1317,6 +1312,10 @@ TNode<Int32T> CodeStubAssembler::TruncateIntPtrToInt32(TNode<IntPtrT> value) {
     return TruncateInt64ToInt32(ReinterpretCast<Int64T>(value));
   }
   return ReinterpretCast<Int32T>(value);
+}
+
+TNode<Word32T> CodeStubAssembler::TruncateWord64ToWord32(TNode<Word64T> value) {
+  return TruncateInt64ToInt32(ReinterpretCast<Int64T>(value));
 }
 
 TNode<BoolT> CodeStubAssembler::TaggedIsSmi(TNode<MaybeObject> a) {
