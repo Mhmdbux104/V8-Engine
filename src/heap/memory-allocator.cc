@@ -4,6 +4,8 @@
 
 #include "src/heap/memory-allocator.h"
 
+#include <sys/mman.h>
+
 #include <cinttypes>
 
 #include "src/base/address-region.h"
@@ -23,6 +25,22 @@
 
 namespace v8 {
 namespace internal {
+
+namespace {
+
+void DeleteMemoryChunk(MemoryChunkMetadata* metadata) {
+  MemoryChunk* chunk = metadata->Chunk();
+  DCHECK(metadata->reserved_memory()->IsReserved());
+  DCHECK(!chunk->InReadOnlySpace());
+  // The Metadata contains a VirtualMemory reservation and the destructor will
+  // release the MemoryChunk.
+  size_t metadata_page_size = RoundUp(
+      chunk->IsLargePage() ? sizeof(LargePageMetadata) : sizeof(PageMetadata),
+      0x1000);
+  munmap(chunk, metadata_page_size);
+}
+
+}  // namespace
 
 // -----------------------------------------------------------------------------
 // MemoryAllocator
@@ -70,11 +88,9 @@ void MemoryAllocator::Pool::ReleasePooledChunks() {
     base::MutexGuard guard(&mutex_);
     std::swap(copied_pooled, pooled_chunks_);
   }
-  for (auto* chunk : copied_pooled) {
-    DCHECK_NOT_NULL(chunk);
-    VirtualMemory* reservation = chunk->reserved_memory();
-    DCHECK(reservation->IsReserved());
-    reservation->Free();
+  for (auto* chunk_metadata : copied_pooled) {
+    DCHECK_NOT_NULL(chunk_metadata);
+    DeleteMemoryChunk(chunk_metadata);
   }
 }
 
@@ -224,8 +240,8 @@ base::Optional<MemoryAllocator::MemoryChunkAllocationResult>
 MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
                                               size_t area_size,
                                               Executability executable,
-                                              Address hint,
-                                              PageSize page_size) {
+                                              Address hint, PageSize page_size,
+                                              size_t metadata_size) {
 #ifndef V8_COMPRESS_POINTERS
   // When pointer compression is enabled, spaces are expected to be at a
   // predictable address (see mkgrokdump) so we don't supply a hint and rely on
@@ -236,6 +252,13 @@ MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
                        MemoryChunk::GetAlignmentForAllocation()));
   }
 #endif
+  void* metadata_addr = nullptr;
+  size_t metadata_page_size = RoundUp(metadata_size, 0x1000);
+  if (metadata_size != 0) {
+    metadata_addr = mmap(nullptr, metadata_page_size, PROT_READ | PROT_WRITE,
+                         MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (metadata_addr == MAP_FAILED) return {};
+  }
 
   VirtualMemory reservation;
   size_t chunk_size =
@@ -246,7 +269,12 @@ MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
       chunk_size, area_size, MemoryChunk::GetAlignmentForAllocation(),
       space->identity(), executable, reinterpret_cast<void*>(hint),
       &reservation);
-  if (base == kNullAddress) return {};
+  if (base == kNullAddress) {
+    if (metadata_addr) {
+      munmap(metadata_addr, metadata_page_size);
+    }
+    return {};
+  }
 
   size_ += reservation.size();
 
@@ -289,7 +317,11 @@ MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
   Address area_end = area_start + area_size;
 
   return MemoryChunkAllocationResult{
-      reinterpret_cast<void*>(base), chunk_size, area_start, area_end,
+      reinterpret_cast<void*>(base),
+      reinterpret_cast<void*>(metadata_addr),
+      chunk_size,
+      area_start,
+      area_end,
       std::move(reservation),
   };
 }
@@ -413,9 +445,7 @@ void MemoryAllocator::PerformFreeMemory(MutablePageMetadata* chunk_metadata) {
   DCHECK(!chunk->InReadOnlySpace());
   chunk_metadata->ReleaseAllAllocatedMemory();
 
-  VirtualMemory* reservation = chunk_metadata->reserved_memory();
-  DCHECK(reservation->IsReserved());
-  reservation->Free();
+  DeleteMemoryChunk(chunk_metadata);
 }
 
 void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
@@ -456,17 +486,16 @@ PageMetadata* MemoryAllocator::AllocatePage(
   }
 
   if (!chunk_info) {
-    chunk_info =
-        AllocateUninitializedChunk(space, size, executable, PageSize::kRegular);
+    chunk_info = AllocateUninitializedChunk(
+        space, size, executable, PageSize::kRegular, sizeof(PageMetadata));
   }
 
   if (!chunk_info) return nullptr;
 
-  PageMetadata* page = new (chunk_info->start) PageMetadata(
+  PageMetadata* page = new (chunk_info->metadata) PageMetadata(
       isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
-      chunk_info->area_end, std::move(chunk_info->reservation), executable);
-
-  MemoryChunk* chunk = page->Chunk();
+      chunk_info->area_end, std::move(chunk_info->reservation));
+  MemoryChunk* chunk = new (chunk_info->chunk) MemoryChunk(page, executable);
 
 #ifdef DEBUG
   if (chunk->executable()) RegisterExecutableMemoryChunk(page);
@@ -483,11 +512,18 @@ ReadOnlyPageMetadata* MemoryAllocator::AllocateReadOnlyPage(
   size_t size = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE);
   base::Optional<MemoryChunkAllocationResult> chunk_info =
       AllocateUninitializedChunkAt(space, size, NOT_EXECUTABLE, hint,
-                                   PageSize::kRegular);
+                                   PageSize::kRegular, 0);
   if (!chunk_info) return nullptr;
-  return new (chunk_info->start) ReadOnlyPageMetadata(
-      isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
-      chunk_info->area_end, std::move(chunk_info->reservation));
+  DCHECK_NULL(chunk_info->metadata);
+  Address metadata_address = reinterpret_cast<Address>(chunk_info->chunk);
+  ReadOnlyPageMetadata* page =
+      new (reinterpret_cast<ReadOnlyPageMetadata*>(metadata_address))
+          ReadOnlyPageMetadata(isolate_->heap(), space, chunk_info->size,
+                               chunk_info->area_start, chunk_info->area_end,
+                               std::move(chunk_info->reservation));
+
+  new (chunk_info->chunk) MemoryChunk(page);
+  return page;
 }
 
 std::unique_ptr<::v8::PageAllocator::SharedMemoryMapping>
@@ -500,14 +536,15 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(
     LargeObjectSpace* space, size_t object_size, Executability executable) {
   base::Optional<MemoryChunkAllocationResult> chunk_info =
       AllocateUninitializedChunk(space, object_size, executable,
-                                 PageSize::kLarge);
+                                 PageSize::kLarge, sizeof(LargePageMetadata));
 
   if (!chunk_info) return nullptr;
 
-  LargePageMetadata* page = new (chunk_info->start) LargePageMetadata(
+  LargePageMetadata* page = new (chunk_info->metadata) LargePageMetadata(
       isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
       chunk_info->area_end, std::move(chunk_info->reservation), executable);
-  MemoryChunk* chunk = page->Chunk();
+
+  MemoryChunk* chunk = new (chunk_info->chunk) MemoryChunk(page, executable);
 
 #ifdef DEBUG
   if (chunk->executable()) RegisterExecutableMemoryChunk(page);
@@ -519,10 +556,10 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(
 
 base::Optional<MemoryAllocator::MemoryChunkAllocationResult>
 MemoryAllocator::AllocateUninitializedPageFromPool(Space* space) {
-  MemoryChunkMetadata* chunk = pool()->TryGetPooled();
-  if (chunk == nullptr) return {};
+  MemoryChunkMetadata* chunk_metadata = pool()->TryGetPooled();
+  if (chunk_metadata == nullptr) return {};
   const int size = MutablePageMetadata::kPageSize;
-  const Address start = chunk->ChunkAddress();
+  const Address start = chunk_metadata->ChunkAddress();
   const Address area_start =
       start +
       MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space->identity());
@@ -537,7 +574,8 @@ MemoryAllocator::AllocateUninitializedPageFromPool(Space* space) {
 
   size_ += size;
   return MemoryChunkAllocationResult{
-      chunk, size, area_start, area_end, std::move(reservation),
+      chunk_metadata->Chunk(), chunk_metadata, size, area_start, area_end,
+      std::move(reservation),
   };
 }
 
