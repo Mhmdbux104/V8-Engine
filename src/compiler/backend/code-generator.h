@@ -159,6 +159,9 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   void AssembleCode();  // Does not need to run on main thread.
   MaybeHandle<Code> FinalizeCode();
 
+  Handle<DeoptimizationData> GenerateDeoptimizationData();
+  base::OwnedVector<uint8_t> GenerateWasmDeoptimizationData();
+
   base::OwnedVector<uint8_t> GetSourcePositionTable();
   base::OwnedVector<uint8_t> GetProtectedInstructionsData();
 
@@ -413,7 +416,6 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   // ===========================================================================
 
   void RecordCallPosition(Instruction* instr);
-  Handle<DeoptimizationData> GenerateDeoptimizationData();
   int DefineDeoptimizationLiteral(DeoptimizationLiteral literal);
   DeoptimizationEntry const& GetDeoptimizationEntry(Instruction* instr,
                                                     size_t frame_state_offset);
