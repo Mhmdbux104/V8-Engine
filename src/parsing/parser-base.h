@@ -4209,9 +4209,9 @@ void ParserBase<Impl>::ParseVariableDeclarations(
     case Token::kUsing:
       // using [no LineTerminator here] [lookahead ≠ await] BindingList[?In,
       // ?Yield, ?Await, ~Pattern] ;
+      if (!v8_flags.js_explicit_resource_management) break;
       Consume(Token::kUsing);
       DCHECK_NE(var_context, kStatement);
-      DCHECK(v8_flags.js_explicit_resource_management);
       DCHECK(is_using_allowed());
       DCHECK(peek() != Token::kAwait);
       DCHECK(!scanner()->HasLineTerminatorBeforeNext());

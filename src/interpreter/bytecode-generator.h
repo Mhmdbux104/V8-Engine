@@ -100,6 +100,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class RegisterAllocationScope;
   class TestResultScope;
   class TopLevelDeclarationsBuilder;
+  class DisposablesStackScope;
   class ValueResultScope;
 
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
@@ -198,6 +199,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   void GenerateBytecodeBody();
   void GenerateBytecodeBodyWithoutImplicitFinalReturn();
+  void GenerateBytecodeBodyWithoutImplicitFinalReturnBase();
+
   template <typename IsolateT>
   void AllocateDeferredConstants(IsolateT* isolate, Handle<Script> script);
 
@@ -572,6 +575,13 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     current_for_in_scope_ = for_in_scope;
   }
 
+  Register current_disposables_stack() const {
+    return current_disposables_stack_;
+  }
+  void set_current_disposables_stack(Register disposables_stack) {
+    current_disposables_stack_ = disposables_stack;
+  }
+
   LocalIsolate* local_isolate_;
   Zone* zone_;
   BytecodeArrayBuilder builder_;
@@ -604,6 +614,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   ExpressionResultScope* execution_result_;
 
   Register incoming_new_target_or_generator_;
+  Register current_disposables_stack_;
 
   BytecodeLabels* optional_chaining_null_labels_;
 
@@ -621,7 +632,14 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   Variable::HoleCheckBitmap hole_check_bitmap_;
 
   LoopScope* current_loop_scope_;
+<<<<<<< HEAD
+<<<<<<< HEAD
   ForInScope* current_for_in_scope_;
+=======
+  UsingScope* current_using_scope_;
+>>>>>>> 33f375d4f7b (UsingScope)
+=======
+>>>>>>> 6e5d23b26f6 (Compiled successfully)
 
   HandlerTable::CatchPrediction catch_prediction_;
 };
