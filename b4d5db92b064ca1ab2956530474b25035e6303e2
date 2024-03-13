@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85d0c47_8478a68e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2632,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-13T12:56:14Z",
+      "side": 0,
+      "message": "Drive-by: This condition is already guaranteed by the condition in line 2577 above.",
+      "range": {
+        "startLine": 2632,
+        "startChar": 9,
+        "endLine": 2632,
+        "endChar": 11
+      },
+      "revId": "b4d5db92b064ca1ab2956530474b25035e6303e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
