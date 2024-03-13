@@ -462,6 +462,10 @@ Handle<Object> WasmObject::ReadValueAt(Isolate* isolate, Handle<HeapObject> obj,
       int64_t value = base::ReadUnalignedValue<int64_t>(field_address);
       return BigInt::FromInt64(isolate, value);
     }
+    case wasm::kF16: {
+      _Float16 value = base::Memory<_Float16>(field_address);
+      return isolate->factory()->NewNumber(static_cast<float>(value));
+    }
     case wasm::kF32: {
       float value = base::Memory<float>(field_address);
       return isolate->factory()->NewNumber(value);

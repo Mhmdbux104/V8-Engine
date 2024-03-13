@@ -396,6 +396,38 @@ void f32x4_nearest_int_wrapper(Address data) {
   simd_float_round_wrapper<float, &nearbyintf>(data);
 }
 
+_Float16 CeilF16(_Float16 f) {
+  return static_cast<_Float16>(ceilf(static_cast<float>(f)));
+}
+
+void f16x8_ceil_wrapper(Address data) {
+  simd_float_round_wrapper<_Float16, &CeilF16>(data);
+}
+
+_Float16 FloorF16(_Float16 f) {
+  return static_cast<_Float16>(floorf(static_cast<float>(f)));
+}
+
+void f16x8_floor_wrapper(Address data) {
+  simd_float_round_wrapper<_Float16, &FloorF16>(data);
+}
+
+_Float16 TruncF16(_Float16 f) {
+  return static_cast<_Float16>(truncf(static_cast<float>(f)));
+}
+
+void f16x8_trunc_wrapper(Address data) {
+  simd_float_round_wrapper<_Float16, &TruncF16>(data);
+}
+
+_Float16 NearbyIntF16(_Float16 f) {
+  return static_cast<_Float16>(nearbyintf(static_cast<float>(f)));
+}
+
+void f16x8_nearest_int_wrapper(Address data) {
+  simd_float_round_wrapper<_Float16, &NearbyIntF16>(data);
+}
+
 namespace {
 class V8_NODISCARD ThreadNotInWasmScope {
 // Asan on Windows triggers exceptions to allocate shadow memory lazily. When
@@ -593,6 +625,7 @@ void array_fill_wrapper(Address raw_array, uint32_t index, uint32_t length,
       base[0] = base[1] = static_cast<int32_t>(initial_value);
       break;
     }
+    case kF16:
     case kI16: {
       int16_t* base = reinterpret_cast<int16_t*>(initial_element_address);
       base[0] = base[1] = base[2] = base[3] =

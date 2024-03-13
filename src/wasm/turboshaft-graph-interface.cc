@@ -218,6 +218,7 @@ RegisterRepresentation WasmGraphBuilderBase::RepresentationFor(ValueType type) {
       return RegisterRepresentation::Word32();
     case kI64:
       return RegisterRepresentation::Word64();
+    case kF16:
     case kF32:
       return RegisterRepresentation::Float32();
     case kF64:
@@ -965,6 +966,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         break;
       case kI8:
       case kI16:
+      case kF16:
       case kRtt:
       case kVoid:
       case kBottom:
@@ -2616,6 +2618,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       HANDLE_INVERSE_COMPARISON(I64x2LtS, I64x2GtS)
       HANDLE_INVERSE_COMPARISON(I64x2LeS, I64x2GeS)
 
+      HANDLE_INVERSE_COMPARISON(F16x8Gt, F16x8Lt)
+      HANDLE_INVERSE_COMPARISON(F16x8Ge, F16x8Le)
       HANDLE_INVERSE_COMPARISON(F32x4Gt, F32x4Lt)
       HANDLE_INVERSE_COMPARISON(F32x4Ge, F32x4Le)
       HANDLE_INVERSE_COMPARISON(F64x2Gt, F64x2Lt)
@@ -2643,6 +2647,13 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           MemoryRepresentation::Simd128());                                 \
     }                                                                       \
     break;
+      HANDLE_UNARY_OPTIONAL_OPCODE(F16x8Ceil, float16_round_up, wasm_f16x8_ceil)
+      HANDLE_UNARY_OPTIONAL_OPCODE(F16x8Floor, float16_round_down,
+                                   wasm_f16x8_floor)
+      HANDLE_UNARY_OPTIONAL_OPCODE(F16x8Trunc, float16_round_to_zero,
+                                   wasm_f16x8_trunc)
+      HANDLE_UNARY_OPTIONAL_OPCODE(F16x8NearestInt, float16_round_ties_even,
+                                   wasm_f16x8_nearest_int)
       HANDLE_UNARY_OPTIONAL_OPCODE(F32x4Ceil, float32_round_up, wasm_f32x4_ceil)
       HANDLE_UNARY_OPTIONAL_OPCODE(F32x4Floor, float32_round_down,
                                    wasm_f32x4_floor)
@@ -2738,6 +2749,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         result->op = __ Simd128ExtractLane(
             inputs[0].op, Simd128ExtractLaneOp::Kind::kI64x2, imm.lane);
         break;
+      case kExprF16x8ExtractLane:
+        result->op = __ Simd128ExtractLane(
+            inputs[0].op, Simd128ExtractLaneOp::Kind::kF16x8, imm.lane);
+        break;
       case kExprF32x4ExtractLane:
         result->op = __ Simd128ExtractLane(
             inputs[0].op, Simd128ExtractLaneOp::Kind::kF32x4, imm.lane);
@@ -2765,6 +2780,11 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         result->op =
             __ Simd128ReplaceLane(inputs[0].op, inputs[1].op,
                                   Simd128ReplaceLaneOp::Kind::kI64x2, imm.lane);
+        break;
+      case kExprF16x8ReplaceLane:
+        result->op =
+            __ Simd128ReplaceLane(inputs[0].op, inputs[1].op,
+                                  Simd128ReplaceLaneOp::Kind::kF16x8, imm.lane);
         break;
       case kExprF32x4ReplaceLane:
         result->op =
@@ -2862,6 +2882,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         }
         case kI8:
         case kI16:
+        case kF16:
         case kVoid:
         case kBottom:
           UNREACHABLE();
@@ -3573,6 +3594,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       case wasm::kI16:
         array_copy_max_loop_length = 20;
         break;
+      case wasm::kF16:
       case wasm::kF32:
       case wasm::kF64:
         array_copy_max_loop_length = 35;
@@ -4908,6 +4930,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         return __ Word32Constant(int32_t{0});
       case kI64:
         return __ Word64Constant(int64_t{0});
+      case kF16:
       case kF32:
         return __ Float32Constant(0.0f);
       case kF64:
@@ -6806,6 +6829,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           break;
         case kI8:
         case kI16:
+        case kF16:
         case kVoid:
         case kBottom:
           UNREACHABLE();
@@ -7032,6 +7056,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         DCHECK(__ output_graph().Get(value).Cast<Simd128ConstantOp>().IsZero());
         value_int64 = __ Word64Constant(uint64_t{0});
         break;
+      case wasm::kF16:
       case wasm::kF32:
         value_int64 = __ ChangeUint32ToUint64(__ BitcastFloat32ToWord32(value));
         break;

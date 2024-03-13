@@ -424,6 +424,10 @@ void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
   }
 }
 
+inline std::ostream& operator<<(std::ostream& out, _Float16 value) {
+  return out << static_cast<float>(value);
+}
+
 template <typename ElementType>
 void PrintTypedArrayElements(std::ostream& os, const ElementType* data_ptr,
                              size_t length, bool is_on_heap) {
@@ -2247,6 +2251,10 @@ void WasmStruct::WasmStructPrint(std::ostream& os) {
       case wasm::kI64:
         os << base::ReadUnalignedValue<int64_t>(field_address);
         break;
+      case wasm::kF16:
+        os << static_cast<float>(
+            base::ReadUnalignedValue<_Float16>(field_address));
+        break;
       case wasm::kF32:
         os << base::ReadUnalignedValue<float>(field_address);
         break;
@@ -2305,6 +2313,10 @@ void WasmArray::WasmArrayPrint(std::ostream& os) {
       break;
     case wasm::kI64:
       PrintTypedArrayElements(os, reinterpret_cast<int64_t*>(data_ptr), len,
+                              true);
+      break;
+    case wasm::kF16:
+      PrintTypedArrayElements(os, reinterpret_cast<_Float16*>(data_ptr), len,
                               true);
       break;
     case wasm::kF32:
