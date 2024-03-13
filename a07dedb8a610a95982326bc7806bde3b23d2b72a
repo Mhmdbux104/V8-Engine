@@ -122,6 +122,24 @@
       "parentUuid": "3ef3e002_1eedd46e",
       "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d474d3b_20f5074c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-13T15:39:48Z",
+      "side": 1,
+      "message": "From a baseline compiler PoV, gracefully failing on allocation failure SGTM (the baseline compilation is indeed allowed to happen on background threads, and indeed does so by default) -- I haven\u0027t thought too hard about the factory/heap interfaces here, `TryNew`/`TryAllocate` is a bit unprecedented but I guess it makes sense.",
+      "parentUuid": "d724a0b2_3d3b2edf",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
