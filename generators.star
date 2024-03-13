@@ -268,7 +268,20 @@ def collect_sherriffed_non_tree_closer_builders(ctx):
         indent = "  ",
     )
 
-lucicfg.generator(collect_sherriffed_non_tree_closer_builders)
+def build_lkgr_list(ctx):
+    """
+    This callback checks that no sheriff emails are sent on non-tree closers.
+    """
+    notify = ctx.output["luci-notify.cfg"]
+
+    tree_closers = [
+        builder.name
+        for notifier in notify.notifiers
+        for builder in notifier.builders
+        if notifier.tree_closers and builder.bucket == "ci"
+    ]
+    for b in tree_closers:
+        print(b)
 
 lucicfg.generator(aggregate_builder_tester_console)
 
@@ -283,3 +296,7 @@ lucicfg.generator(ensure_forward_triggering_properties)
 lucicfg.generator(hide_wip_builders)
 
 lucicfg.generator(scheduled_builder_cleanup)
+
+lucicfg.generator(collect_sherriffed_non_tree_closer_builders)
+
+lucicfg.generator(build_lkgr_list)
