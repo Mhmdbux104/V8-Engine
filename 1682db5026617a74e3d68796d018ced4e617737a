@@ -16,6 +16,23 @@
       "message": "Thanks for the review Shu.",
       "revId": "1682db5026617a74e3d68796d018ced4e617737a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "256dc562_dabcc247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:13:17Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\nThis CL is part of the implementation of explicit resource management proposal (https://github.com/tc39/proposal-explicit-resource-management/tree/main). I would like to get feedback from you. Thanks for your time.\n\nRezvan",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
