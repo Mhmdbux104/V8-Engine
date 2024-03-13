@@ -112,7 +112,7 @@ Node* JSGraph::Constant(ObjectRef ref, JSHeapBroker* broker) {
 }
 
 Node* JSGraph::ConstantNoHole(double value) {
-  CHECK(value != (double)kHoleNanInt64);
+  CHECK(base::bit_cast<uint64_t>(value) != kHoleNanInt64);
   return Constant(value);
 }
 
