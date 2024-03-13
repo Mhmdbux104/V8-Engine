@@ -1183,6 +1183,10 @@ size_t GetConservativeFrameSizeInBytes(FrameStateType type,
           config);
       return info.frame_size_in_bytes();
     }
+#if V8_ENABLE_WEBASSEMBLY
+    case FrameStateType::kLiftoffFunction:
+      return 0;  // TODO
+#endif
   }
   UNREACHABLE();
 }
@@ -1224,6 +1228,9 @@ FrameStateDescriptor::FrameStateDescriptor(
 
 size_t FrameStateDescriptor::GetHeight() const {
   switch (type()) {
+#if V8_ENABLE_WEBASSEMBLY
+    case FrameStateType::kLiftoffFunction:  // TODO: Does this make sense?
+#endif
     case FrameStateType::kUnoptimizedFunction:
       return locals_count();  // The accumulator is *not* included.
     case FrameStateType::kBuiltinContinuation:
@@ -1231,8 +1238,8 @@ size_t FrameStateDescriptor::GetHeight() const {
     case FrameStateType::kJSToWasmBuiltinContinuation:
     case FrameStateType::kWasmInlinedIntoJS:
 #endif
-      // Custom, non-JS calling convention (that does not have a notion of
-      // a receiver or context).
+      // Custom, non-JS calling convention
+      // (that does not have a notion of a receiver or context).
       return parameters_count();
     case FrameStateType::kInlinedExtraArguments:
     case FrameStateType::kConstructCreateStub:

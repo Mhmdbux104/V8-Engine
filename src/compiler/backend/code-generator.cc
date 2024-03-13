@@ -992,6 +992,75 @@ Handle<DeoptimizationData> CodeGenerator::GenerateDeoptimizationData() {
   return data;
 }
 
+// TODO: Move this to some header.
+struct WasmDeoptData {
+  uint32_t entry_count_ = 0;
+  uint32_t translation_array_size = 0;
+  int deopt_exit_start_offset = 0;
+  int eager_deopt_count = 0;
+};
+
+struct WasmDeoptEntry {
+  BytecodeOffset bytecode_offset = BytecodeOffset::None();
+  int translation_index = -1;
+  int pc_offset = -1;
+  NodeId node_id = 0;
+};
+
+base::OwnedVector<uint8_t> CodeGenerator::GenerateWasmDeoptimizationData() {
+  // OptimizedCompilationInfo* info = this->info();
+  int deopt_count = static_cast<int>(deoptimization_exits_.size());
+  if (deopt_count == 0) {
+    return {};
+  }
+
+  WasmDeoptData data;
+  data.entry_count_ = deopt_count;
+  data.deopt_exit_start_offset = deopt_exit_start_offset_;
+  data.eager_deopt_count = eager_deopt_count_;
+  // Lazy deopts are not supported in wasm.
+  DCHECK_EQ(lazy_deopt_count_, 0);
+
+  base::OwnedVector<uint8_t> translation_array =
+      translations_.ToFrametranslationWasm();
+
+  // Wasm doesn't use the JS inlining handling via deopt info.
+  // TODO(mliedtke): Re-evaluate if this would offer benefits.
+  DCHECK_EQ(inlined_function_count_, 0);
+  // TODO(mliedtke): Do we need this literal? What purpose does it serve?
+  DCHECK_EQ(deoptimization_literals_.size(), 1);
+
+  auto deopt_entries = base::OwnedVector<WasmDeoptEntry>::New(deopt_count);
+  // Populate deoptimization entries.
+  for (int i = 0; i < deopt_count; i++) {
+    DeoptimizationExit* deoptimization_exit = deoptimization_exits_[i];
+    CHECK_NOT_NULL(deoptimization_exit);
+    DCHECK_EQ(i, deoptimization_exit->deoptimization_id());
+    deopt_entries[i] = {deoptimization_exit->bailout_id(),
+                        deoptimization_exit->translation_id(),
+                        deoptimization_exit->pc_offset(),
+                        deoptimization_exit->node_id()};
+  }
+
+  size_t translation_array_byte_size =
+      translation_array.size() * sizeof translation_array[0];
+  size_t deopt_entries_byte_size =
+      deopt_entries.size() * sizeof deopt_entries[0];
+  size_t byte_size =
+      sizeof data + translation_array_byte_size + deopt_entries_byte_size;
+  auto result = base::OwnedVector<uint8_t>::New(byte_size);
+  uint8_t* result_iter = result.begin();
+  std::memcpy(result_iter, &data, sizeof data);
+  result_iter += sizeof data;
+  std::memcpy(result_iter, translation_array.data(),
+              translation_array_byte_size);
+  result_iter += translation_array_byte_size;
+  std::memcpy(result_iter, deopt_entries.data(), deopt_entries_byte_size);
+  result_iter += deopt_entries_byte_size;
+  DCHECK_EQ(result_iter, result.end());
+  return result;
+}
+
 Label* CodeGenerator::AddJumpTable(Label** targets, size_t target_count) {
   jump_tables_ = zone()->New<JumpTable>(jump_tables_, targets, target_count);
   return jump_tables_->label();
@@ -1085,15 +1154,26 @@ void CodeGenerator::BuildTranslationForFrameStateDescriptor(
 
   Handle<SharedFunctionInfo> shared_info;
   if (!descriptor->shared_info().ToHandle(&shared_info)) {
-    if (!info()->has_shared_info()) {
+    if (!info()->has_shared_info()
+#if V8_ENABLE_WEBASSEMBLY
+        && descriptor->type() != compiler::FrameStateType::kLiftoffFunction
+#endif
+    ) {
       return;  // Stub with no SharedFunctionInfo.
     }
     shared_info = info()->shared_info();
   }
 
   const BytecodeOffset bailout_id = descriptor->bailout_id();
+
   const int shared_info_id =
-      DefineDeoptimizationLiteral(DeoptimizationLiteral(shared_info));
+#if V8_ENABLE_WEBASSEMBLY
+      shared_info.is_null()
+          ? DefineDeoptimizationLiteral(DeoptimizationLiteral(uint64_t{0}))
+          :
+#endif
+          DefineDeoptimizationLiteral(DeoptimizationLiteral(shared_info));
+
   const unsigned int height =
       static_cast<unsigned int>(descriptor->GetHeight());
 
@@ -1136,6 +1216,9 @@ void CodeGenerator::BuildTranslationForFrameStateDescriptor(
           js_to_wasm_descriptor->return_kind());
       break;
     }
+    case FrameStateType::kLiftoffFunction:
+      translations_.BeginLiftoffFrame(bailout_id, height);
+      break;
 #endif  // V8_ENABLE_WEBASSEMBLY
     case FrameStateType::kJavaScriptBuiltinContinuation: {
       translations_.BeginJavaScriptBuiltinContinuationFrame(

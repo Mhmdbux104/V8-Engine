@@ -194,6 +194,7 @@ class TranslatedFrame {
     kBuiltinContinuation,
 #if V8_ENABLE_WEBASSEMBLY
     kWasmInlinedIntoJS,
+    kWasmLiftoff,
     kJSToWasmBuiltinContinuation,
 #endif  // V8_ENABLE_WEBASSEMBLY
     kJavaScriptBuiltinContinuation,
@@ -301,6 +302,8 @@ class TranslatedFrame {
   static TranslatedFrame WasmInlinedIntoJSFrame(
       BytecodeOffset bailout_id, Tagged<SharedFunctionInfo> shared_info,
       int height);
+  static TranslatedFrame WasmLiftoffFrame(BytecodeOffset bailout_id,
+                                          int height);
   static TranslatedFrame JSToWasmBuiltinContinuationFrame(
       BytecodeOffset bailout_id, Tagged<SharedFunctionInfo> shared_info,
       int height, base::Optional<wasm::ValueKind> return_type);
@@ -317,6 +320,7 @@ class TranslatedFrame {
 
   static void AdvanceIterator(std::deque<TranslatedValue>::iterator* iter);
 
+  // TODO: Make this explicit.
   TranslatedFrame(Kind kind,
                   Tagged<SharedFunctionInfo> shared_info = SharedFunctionInfo(),
                   int height = 0, int return_value_offset = 0,
