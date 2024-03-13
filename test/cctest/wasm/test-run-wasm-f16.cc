@@ -1,0 +1,408 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+//
+// This file contains tests that run only on Liftoff, and each test verifies
+// that the code was compiled by Liftoff. The default behavior is that each
+// function is first attempted to be compiled by Liftoff, and if it fails, fall
+// back to TurboFan. However we want to enforce that Liftoff is the tier that
+// compiles these functions, in order to verify correctness of SIMD
+// implementation in Liftoff.
+
+#include "src/codegen/assembler-inl.h"
+#include "src/wasm/wasm-opcodes.h"
+#include "test/cctest/cctest.h"
+#include "test/cctest/wasm/wasm-run-utils.h"
+#include "test/cctest/wasm/wasm-simd-utils.h"
+#include "test/common/wasm/test-signatures.h"
+#include "test/common/wasm/wasm-macro-gen.h"
+
+namespace v8 {
+namespace internal {
+namespace wasm {
+namespace test_run_wasm_f16 {
+
+WASM_EXEC_TEST(F16Load) {
+  WasmRunner<float> r(execution_tier);
+  _Float16* memory = r.builder().AddMemoryElems<_Float16>(4);
+  r.Build({WASM_F16_LOAD_MEM(WASM_ZERO)});
+  r.builder().WriteMemory(&memory[0], 2.75f16);
+  CHECK_EQ(2.75f, r.Call());
+}
+
+WASM_EXEC_TEST(F16Store) {
+  WasmRunner<int32_t> r(execution_tier);
+  _Float16* memory = r.builder().AddMemoryElems<_Float16>(4);
+  r.Build({WASM_F16_STORE_MEM(WASM_ZERO, WASM_F32(2.75)), WASM_ZERO});
+  r.Call();
+  CHECK_EQ(r.builder().ReadMemory(&memory[0]), 2.75f16);
+}
+
+WASM_EXEC_TEST(F16x8Splat) {
+  WasmRunner<int32_t, float> r(execution_tier);
+  // Set up a global to hold output vector.
+  _Float16* g = r.builder().AddGlobal<_Float16>(kWasmS128);
+  uint8_t param1 = 0;
+  r.Build({WASM_GLOBAL_SET(0, WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(param1))),
+           WASM_ONE});
+
+  FOR_FLOAT32_INPUTS(x) {
+    r.Call(x);
+    _Float16 expected = x;
+    for (int i = 0; i < 8; i++) {
+      _Float16 actual = LANE(g, i);
+      if (std::isnan(expected)) {
+        CHECK(std::isnan(actual));
+      } else {
+        CHECK_EQ(actual, expected);
+      }
+    }
+  }
+}
+
+WASM_EXEC_TEST(F16x8ReplaceLane) {
+  WasmRunner<int32_t> r(execution_tier);
+  // Set up a global to hold input/output vector.
+  _Float16* g = r.builder().AddGlobal<_Float16>(kWasmS128);
+  // Build function to replace each lane with its (FP) index.
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  r.Build({WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_SPLAT(WASM_F32(3.14159f))),
+           WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_REPLACE_LANE(
+                                     0, WASM_LOCAL_GET(temp1), WASM_F32(0.0f))),
+           WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_REPLACE_LANE(
+                                     1, WASM_LOCAL_GET(temp1), WASM_F32(1.0f))),
+           WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_REPLACE_LANE(
+                                     2, WASM_LOCAL_GET(temp1), WASM_F32(2.0f))),
+           WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_REPLACE_LANE(
+                                     3, WASM_LOCAL_GET(temp1), WASM_F32(3.0f))),
+           WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_REPLACE_LANE(
+                                     4, WASM_LOCAL_GET(temp1), WASM_F32(4.0f))),
+           WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_REPLACE_LANE(
+                                     5, WASM_LOCAL_GET(temp1), WASM_F32(5.0f))),
+           WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_REPLACE_LANE(
+                                     6, WASM_LOCAL_GET(temp1), WASM_F32(6.0f))),
+           WASM_GLOBAL_SET(0, WASM_SIMD_F16x8_REPLACE_LANE(
+                                  7, WASM_LOCAL_GET(temp1), WASM_F32(7.0f))),
+           WASM_ONE});
+
+  r.Call();
+  for (int i = 0; i < 8; i++) {
+    CHECK_EQ(static_cast<_Float16>(i), LANE(g, i));
+  }
+}
+
+WASM_EXEC_TEST(F16x8ExtractLane) {
+  WasmRunner<float> r(execution_tier);
+  r.AllocateLocal(kWasmF32);
+  r.AllocateLocal(kWasmS128);
+  r.Build({WASM_LOCAL_SET(0, WASM_SIMD_F16x8_EXTRACT_LANE(
+                                 0, WASM_SIMD_F16x8_SPLAT(WASM_F32(30.5)))),
+           WASM_LOCAL_SET(1, WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(0))),
+           WASM_SIMD_F16x8_EXTRACT_LANE(1, WASM_LOCAL_GET(1))});
+  CHECK_EQ(30.5, r.Call());
+}
+
+bool signbit(_Float16 f) { return base::bit_cast<int16_t>(f) & 0x8000; }
+
+_Float16 Add(_Float16 a, _Float16 b) { return a + b; }
+
+_Float16 Sub(_Float16 a, _Float16 b) { return a - b; }
+
+_Float16 Mul(_Float16 a, _Float16 b) { return a * b; }
+
+_Float16 JSMax(_Float16 x, _Float16 y) {
+  if (std::isnan(x)) return x;
+  if (std::isnan(y)) return y;
+  return x > y ? x : y;
+}
+
+_Float16 JSMin(_Float16 x, _Float16 y) {
+  if (std::isnan(x)) return x;
+  if (std::isnan(y)) return y;
+  return x > y ? y : x;
+}
+
+static _Float16 qNan = base::bit_cast<_Float16>((uint16_t)0x7e00u);
+static _Float16 inf = base::bit_cast<_Float16>((uint16_t)0x7c00u);
+static _Float16 neginf = base::bit_cast<_Float16>((uint16_t)0xfc00u);
+
+_Float16 Divide(_Float16 x, _Float16 y) {
+  if (y != 0) return x / y;
+  // std::numeric_limits returns 0 for all _Float16 functions,
+  // so use bit cast here.
+  if (x == 0 || x != x) return qNan;
+  if ((x >= 0) == (signbit(y) == 0)) {
+    return inf;
+  }
+  return neginf;
+}
+
+#define BIN_OP_LIST(V) \
+  V(Add, Add)          \
+  V(Sub, Sub)          \
+  V(Mul, Mul)          \
+  V(Div, Divide)       \
+  V(Min, JSMin)        \
+  V(Max, JSMax)        \
+  V(Pmin, Minimum)     \
+  V(Pmax, Maximum)
+
+#define TEST_BIN_OP(WasmName, COp)                                \
+  WASM_EXEC_TEST(F16x8##WasmName) {                               \
+    RunF16x8BinOpTest(execution_tier, kExprF16x8##WasmName, COp); \
+  }
+
+BIN_OP_LIST(TEST_BIN_OP)
+
+#undef TEST_BIN_OP
+#undef BIN_OP_LIST
+
+#define UN_OP_LIST(V) \
+  V(Abs, std::abs)    \
+  V(Neg, -)           \
+  V(Sqrt, std::sqrt)  \
+  V(Ceil, ceilf)      \
+  V(Floor, floorf)    \
+  V(Trunc, truncf)    \
+  V(NearestInt, nearbyintf)
+
+#define TEST_UN_OP(WasmName, COp)                                          \
+  _Float16 WasmName##F16(_Float16 a) {                                     \
+    return static_cast<_Float16>(COp(static_cast<float>(a)));              \
+  }                                                                        \
+  WASM_EXEC_TEST(F16x8##WasmName) {                                        \
+    RunF16x8UnOpTest(execution_tier, kExprF16x8##WasmName, WasmName##F16); \
+  }
+
+UN_OP_LIST(TEST_UN_OP)
+
+#undef TEST_UN_OP
+#undef UN_OP_LIST
+
+#define CMP_OP_LIST(V) \
+  V(Eq, ==)            \
+  V(Ne, !=)            \
+  V(Gt, >)             \
+  V(Ge, >=)            \
+  V(Lt, <)             \
+  V(Le, <=)
+
+#define TEST_CMP_OP(WasmName, COp)                                         \
+  int16_t WasmName(_Float16 a, _Float16 b) { return a COp b ? -1 : 0; }    \
+  WASM_EXEC_TEST(F16x8##WasmName) {                                        \
+    RunF16x8CompareOpTest(execution_tier, kExprF16x8##WasmName, WasmName); \
+  }
+
+CMP_OP_LIST(TEST_CMP_OP)
+
+#undef TEST_CMP_OP
+#undef UN_CMP_LIST
+
+struct FMOperation {
+  const _Float16 a;
+  const _Float16 b;
+  const _Float16 c;
+  const _Float16 fused_result;
+  const _Float16 unfused_result;
+};
+
+constexpr _Float16 large_n = 1e4;
+
+// Fused Multiply-Add performs a * b + c.
+static FMOperation qfma_array[] = {
+    {2.0f16, 3.0f16, 1.0f16, 7.0f16, 7.0f16},
+    // fused: a * b + c = (positive overflow) + -inf = -inf
+    // unfused: a * b + c = inf + -inf = NaN
+    {large_n, large_n, neginf, neginf, qNan},
+    // fused: a * b + c = (negative overflow) + inf = inf
+    // unfused: a * b + c = -inf + inf = NaN
+    {-large_n, large_n, inf, inf, qNan},
+    // NaN
+    {2.0f, 3.0f, qNan, qNan, qNan},
+    // -NaN
+    {2.0f, 3.0f, -qNan, qNan, qNan}};
+
+base::Vector<const FMOperation> qfma_vector() {
+  return base::ArrayVector(qfma_array);
+}
+
+// Fused Multiply-Subtract performs -(a * b) + c.
+static FMOperation qfms_array[]{
+    {2.0f, 3.0f, 1.0f, -5.0f, -5.0f},
+    // fused: -(a * b) + c = - (positive overflow) + inf = inf
+    // unfused: -(a * b) + c = - inf + inf = NaN
+    {large_n, large_n, inf, inf, qNan},
+    // fused: -(a * b) + c = (negative overflow) + -inf = -inf
+    // unfused: -(a * b) + c = -inf - -inf = NaN
+    {-large_n, large_n, neginf, neginf, qNan},
+    // NaN
+    {2.0f, 3.0f, qNan, qNan, qNan},
+    // -NaN
+    {2.0f, 3.0f, -qNan, qNan, qNan}};
+
+base::Vector<const FMOperation> qfms_vector() {
+  return base::ArrayVector(qfms_array);
+}
+
+WASM_EXEC_TEST(F16x8Qfma) {
+  WasmRunner<int32_t, float, float, float> r(execution_tier);
+  // Set up global to hold mask output.
+  _Float16* g = r.builder().AddGlobal<_Float16>(kWasmS128);
+  // Build fn to splat test values, perform compare op, and write the result.
+  uint8_t value1 = 0, value2 = 1, value3 = 2;
+  r.Build(
+      {WASM_GLOBAL_SET(0, WASM_SIMD_F16x8_QFMA(
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value1)),
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value2)),
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value3)))),
+       WASM_ONE});
+
+  for (FMOperation x : qfma_vector()) {
+    r.Call(x.a, x.b, x.c);
+    _Float16 expected = x.fused_result;
+    for (int i = 0; i < 8; i++) {
+      _Float16 actual = LANE(g, i);
+      CheckFloat16Result(x.a, x.b, expected, actual, true /* exact */);
+    }
+  }
+}
+
+WASM_EXEC_TEST(F16x8Qfms) {
+  WasmRunner<int32_t, float, float, float> r(execution_tier);
+  // Set up global to hold mask output.
+  _Float16* g = r.builder().AddGlobal<_Float16>(kWasmS128);
+  // Build fn to splat test values, perform compare op, and write the result.
+  uint8_t value1 = 0, value2 = 1, value3 = 2;
+  r.Build(
+      {WASM_GLOBAL_SET(0, WASM_SIMD_F16x8_QFMS(
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value1)),
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value2)),
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value3)))),
+       WASM_ONE});
+
+  for (FMOperation x : qfms_vector()) {
+    r.Call(x.a, x.b, x.c);
+    _Float16 expected = x.fused_result;
+    for (int i = 0; i < 8; i++) {
+      _Float16 actual = LANE(g, i);
+      CheckFloat16Result(x.a, x.b, expected, actual, true /* exact */);
+    }
+  }
+}
+
+// Tests both signed and unsigned conversion.
+WASM_EXEC_TEST(F16x8ConvertI16x8) {
+  WasmRunner<int32_t, int32_t> r(execution_tier);
+  // Create two output vectors to hold signed and unsigned results.
+  _Float16* g0 = r.builder().AddGlobal<_Float16>(kWasmS128);
+  _Float16* g1 = r.builder().AddGlobal<_Float16>(kWasmS128);
+  // Build fn to splat test value, perform conversions, and write the results.
+  uint8_t value = 0;
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  r.Build({WASM_LOCAL_SET(temp1, WASM_SIMD_I16x8_SPLAT(WASM_LOCAL_GET(value))),
+           WASM_GLOBAL_SET(0, WASM_SIMD_UNOP(kExprF16x8SConvertI16x8,
+                                             WASM_LOCAL_GET(temp1))),
+           WASM_GLOBAL_SET(1, WASM_SIMD_UNOP(kExprF16x8UConvertI16x8,
+                                             WASM_LOCAL_GET(temp1))),
+           WASM_ONE});
+
+  FOR_INT16_INPUTS(x) {
+    r.Call(x);
+    _Float16 expected_signed = static_cast<_Float16>(x);
+    _Float16 expected_unsigned =
+        static_cast<_Float16>(static_cast<uint16_t>(x));
+    for (int i = 0; i < 8; i++) {
+      CHECK_EQ(expected_signed, LANE(g0, i));
+      CHECK_EQ(expected_unsigned, LANE(g1, i));
+    }
+  }
+}
+
+int16_t ConvertToInt(_Float16 val, bool unsigned_integer) {
+  int intVal = static_cast<int>(val);
+  if (std::isnan(val)) return 0;
+  if (unsigned_integer) {
+    if (intVal < 0) return 0;
+    if (intVal > kMaxUInt16) return static_cast<uint16_t>(kMaxUInt16);
+    return static_cast<uint16_t>(val);
+  } else {
+    if (intVal < kMinInt16) return static_cast<int16_t>(kMinInt16);
+    if (intVal > kMaxInt16) return static_cast<int16_t>(kMaxInt16);
+    return intVal;
+  }
+}
+
+// Tests both signed and unsigned conversion.
+WASM_EXEC_TEST(I16x8ConvertF16x8) {
+  WasmRunner<int32_t, float> r(execution_tier);
+  // Create two output vectors to hold signed and unsigned results.
+  int16_t* g0 = r.builder().AddGlobal<int16_t>(kWasmS128);
+  int16_t* g1 = r.builder().AddGlobal<int16_t>(kWasmS128);
+  // Build fn to splat test value, perform conversions, and write the results.
+  uint8_t value = 0;
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  r.Build({WASM_LOCAL_SET(temp1, WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value))),
+           WASM_GLOBAL_SET(0, WASM_SIMD_UNOP(kExprI16x8SConvertF16x8,
+                                             WASM_LOCAL_GET(temp1))),
+           WASM_GLOBAL_SET(1, WASM_SIMD_UNOP(kExprI16x8UConvertF16x8,
+                                             WASM_LOCAL_GET(temp1))),
+           WASM_ONE});
+
+  FOR_FLOAT32_INPUTS(x) {
+    if (!PlatformCanRepresent(x)) continue;
+    r.Call(x);
+    int16_t expected_signed = ConvertToInt(x, false);
+    int16_t expected_unsigned = ConvertToInt(x, true);
+    for (int i = 0; i < 8; i++) {
+      CHECK_EQ(expected_signed, LANE(g0, i));
+      CHECK_EQ(expected_unsigned, LANE(g1, i));
+    }
+  }
+}
+
+inline _Float16 Float32ToFloat16(float x) { return static_cast<_Float16>(x); }
+
+WASM_EXEC_TEST(F16x8DemoteF32x4Zero) {
+  WasmRunner<int32_t, float> r(execution_tier);
+  _Float16* g = r.builder().AddGlobal<_Float16>(kWasmS128);
+  r.Build({WASM_GLOBAL_SET(
+               0, WASM_SIMD_UNOP(kExprF16x8DemoteF32x4Zero,
+                                 WASM_SIMD_F32x4_SPLAT(WASM_LOCAL_GET(0)))),
+           WASM_ONE});
+
+  FOR_FLOAT32_INPUTS(x) {
+    r.Call(x);
+    float expected = Float32ToFloat16(x);
+    for (int i = 0; i < 4; i++) {
+      _Float16 actual = LANE(g, i);
+      CheckFloat16Result(x, x, expected, actual, true);
+    }
+    for (int i = 4; i < 8; i++) {
+      _Float16 actual = LANE(g, i);
+      CheckFloat16Result(x, x, 0, actual, true);
+    }
+  }
+}
+
+WASM_EXEC_TEST(F32x4PromoteLowF16x8) {
+  WasmRunner<int32_t, float> r(execution_tier);
+  float* g = r.builder().AddGlobal<float>(kWasmS128);
+  r.Build({WASM_GLOBAL_SET(
+               0, WASM_SIMD_UNOP(kExprF32x4PromoteLowF16x8,
+                                 WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(0)))),
+           WASM_ONE});
+
+  FOR_FLOAT32_INPUTS(x) {
+    r.Call(x);
+    float expected = static_cast<float>(static_cast<_Float16>(x));
+    for (int i = 0; i < 4; i++) {
+      float actual = LANE(g, i);
+      CheckFloatResult(x, x, expected, actual, true);
+    }
+  }
+}
+
+}  // namespace test_run_wasm_f16
+}  // namespace wasm
+}  // namespace internal
+}  // namespace v8

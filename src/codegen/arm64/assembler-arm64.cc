@@ -2988,7 +2988,8 @@ NEON_FP2REGMISC_FCVT_LIST(DEFINE_ASM_FUNCS)
 void Assembler::scvtf(const VRegister& vd, const VRegister& vn, int fbits) {
   DCHECK_GE(fbits, 0);
   if (fbits == 0) {
-    NEONFP2RegMisc(vd, vn, NEON_SCVTF, 0.0);
+    NEON2RegMiscOp op = vd.Is4H() || vd.Is8H() ? NEON_SCVTFH : NEON_SCVTF;
+    NEONFP2RegMisc(vd, vn, op, 0.0);
   } else {
     DCHECK(vd.Is1D() || vd.Is1S() || vd.Is2D() || vd.Is2S() || vd.Is4S());
     NEONShiftRightImmediate(vd, vn, fbits, NEON_SCVTF_imm);
@@ -2998,7 +2999,8 @@ void Assembler::scvtf(const VRegister& vd, const VRegister& vn, int fbits) {
 void Assembler::ucvtf(const VRegister& vd, const VRegister& vn, int fbits) {
   DCHECK_GE(fbits, 0);
   if (fbits == 0) {
-    NEONFP2RegMisc(vd, vn, NEON_UCVTF, 0.0);
+    NEON2RegMiscOp op = vd.Is4H() || vd.Is8H() ? NEON_UCVTFH : NEON_UCVTF;
+    NEONFP2RegMisc(vd, vn, op, 0.0);
   } else {
     DCHECK(vd.Is1D() || vd.Is1S() || vd.Is2D() || vd.Is2S() || vd.Is4S());
     NEONShiftRightImmediate(vd, vn, fbits, NEON_UCVTF_imm);
@@ -3067,7 +3069,11 @@ void Assembler::NEONFP3Same(const VRegister& vd, const VRegister& vn,
       DCHECK(vd.Is1S() || vd.Is1D());                            \
       NEONFP2RegMisc(vd, vn, SCA_OP);                            \
     } else {                                                     \
-      NEONFP2RegMisc(vd, vn, VEC_OP, 0.0);                       \
+      if (vd.Is4H() || vd.Is8H()) {                              \
+        NEONFP2RegMisc(vd, vn, VEC_OP##H, 0.0);                  \
+      } else {                                                   \
+        NEONFP2RegMisc(vd, vn, VEC_OP, 0.0);                     \
+      }                                                          \
     }                                                            \
   }
 NEON_FP2REGMISC_LIST(DEFINE_ASM_FUNC)
@@ -3100,7 +3106,7 @@ void Assembler::NEONFP2RegMisc(const VRegister& vd, const VRegister& vn,
     DCHECK(vd.Is1S() || vd.Is1D());
     op |= NEON_Q | NEONScalar;
   } else {
-    DCHECK(vd.Is2S() || vd.Is2D() || vd.Is4S());
+    DCHECK(vd.Is2S() || vd.Is2D() || vd.Is4S() || vd.Is4H() || vd.Is8H());
   }
 
   Emit(FPFormat(vd) | op | Rn(vn) | Rd(vd));
@@ -3147,7 +3153,8 @@ void Assembler::fcvtzs(const Register& rd, const VRegister& vn, int fbits) {
 void Assembler::fcvtzs(const VRegister& vd, const VRegister& vn, int fbits) {
   DCHECK_GE(fbits, 0);
   if (fbits == 0) {
-    NEONFP2RegMisc(vd, vn, NEON_FCVTZS, 0.0);
+    NEON2RegMiscOp op = vd.Is4H() || vd.Is8H() ? NEON_FCVTZSH : NEON_FCVTZS;
+    NEONFP2RegMisc(vd, vn, op, 0.0);
   } else {
     DCHECK(vd.Is1D() || vd.Is1S() || vd.Is2D() || vd.Is2S() || vd.Is4S());
     NEONShiftRightImmediate(vd, vn, fbits, NEON_FCVTZS_imm);
@@ -3168,7 +3175,8 @@ void Assembler::fcvtzu(const Register& rd, const VRegister& vn, int fbits) {
 void Assembler::fcvtzu(const VRegister& vd, const VRegister& vn, int fbits) {
   DCHECK_GE(fbits, 0);
   if (fbits == 0) {
-    NEONFP2RegMisc(vd, vn, NEON_FCVTZU, 0.0);
+    NEON2RegMiscOp op = vd.Is4H() || vd.Is8H() ? NEON_FCVTZUH : NEON_FCVTZU;
+    NEONFP2RegMisc(vd, vn, op, 0.0);
   } else {
     DCHECK(vd.Is1D() || vd.Is1S() || vd.Is2D() || vd.Is2S() || vd.Is4S());
     NEONShiftRightImmediate(vd, vn, fbits, NEON_FCVTZU_imm);
@@ -3322,8 +3330,12 @@ NEON_3SAME_LIST(DEFINE_ASM_FUNC)
       op = SCA_OP;                                             \
     } else {                                                   \
       DCHECK(vd.IsVector());                                   \
-      DCHECK(vd.Is2S() || vd.Is2D() || vd.Is4S());             \
-      op = VEC_OP;                                             \
+      if (vd.Is4H() || vd.Is8H()) {                            \
+        op = VEC_OP##H;                                        \
+      } else {                                                 \
+        DCHECK(vd.Is2S() || vd.Is2D() || vd.Is4S());           \
+        op = VEC_OP;                                           \
+      }                                                        \
     }                                                          \
     NEONFP3Same(vd, vn, vm, op);                               \
   }
