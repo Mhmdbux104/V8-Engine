@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d827cba1_d91aa1fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2024-03-13T08:59:28Z",
+      "side": 1,
+      "message": "Hi @Leszek, this CL is an optimization for the ObjectPrototypeHasOwnProperty builtin. This builtin will call the TryToName builtin to check if the input key is an unique name. TryToName is a heavy opeartion, but we can avoid to call it if the input key is the InternalizedString type.\n\nI implemented a new builtin called ObjectPrototypeHasOwnPropertyForInternalizedStringKey to handle this special case and try to use it in turbofan js-typed-lowering phase if possible. This can bring ~20% performance improvement on microcase, also observed ~2% improvement on the Speedometer2 React-TodoMVC subcase from pinpoint result.\n\nPlease take a look, thanks!",
+      "revId": "d7175a8455cc089a558c8cbb768c1076f16287ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
