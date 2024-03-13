@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4891492e021b51451a728b952c1cf9905809f420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbaf769_33bd5f75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-13T10:57:39Z",
+      "side": 1,
+      "message": "Nice! LGTM with a nit.",
+      "revId": "4891492e021b51451a728b952c1cf9905809f420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
