@@ -173,6 +173,24 @@
       "parentUuid": "f9303c7f_8e36fedb",
       "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a0ddcb_e2e00521",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-13T17:48:15Z",
+      "side": 1,
+      "message": "Thanks for the quick fix. Looking at this again, I think you can go back to the previous version you had with a quicker bailout:\n\n```\nif (length \u003e 3) goto Slow;\n\n// the version you had before\n```",
+      "parentUuid": "f4e0e963_e731343f",
+      "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

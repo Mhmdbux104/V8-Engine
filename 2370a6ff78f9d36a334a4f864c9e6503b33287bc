@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e08e871_5101ad5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-13T17:48:15Z",
+      "side": 1,
+      "message": "lgtm % comment, and still need a test for arguments being coerced only once.",
+      "revId": "2370a6ff78f9d36a334a4f864c9e6503b33287bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
