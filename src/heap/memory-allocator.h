@@ -255,7 +255,8 @@ class MemoryAllocator {
   // Used to store all data about MemoryChunk allocation, e.g. in
   // AllocateUninitializedChunk.
   struct MemoryChunkAllocationResult {
-    void* start;
+    void* chunk;
+    void* metadata;
     size_t size;
     size_t area_start;
     size_t area_end;
@@ -271,14 +272,15 @@ class MemoryAllocator {
   // the unintialized memory region.
   V8_WARN_UNUSED_RESULT base::Optional<MemoryChunkAllocationResult>
   AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
-                             Executability executable, PageSize page_size) {
+                             Executability executable, PageSize page_size,
+                             size_t metadata_size) {
     return AllocateUninitializedChunkAt(space, area_size, executable,
-                                        kNullAddress, page_size);
+                                        kNullAddress, page_size, metadata_size);
   }
   V8_WARN_UNUSED_RESULT base::Optional<MemoryChunkAllocationResult>
   AllocateUninitializedChunkAt(BaseSpace* space, size_t area_size,
                                Executability executable, Address hint,
-                               PageSize page_size);
+                               PageSize page_size, size_t metadata_size);
 
   // Internal raw allocation method that allocates an aligned MemoryChunk and
   // sets the right memory permissions.

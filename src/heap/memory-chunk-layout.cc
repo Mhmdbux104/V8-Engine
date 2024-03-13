@@ -49,13 +49,14 @@ size_t MemoryChunkLayout::AllocatableMemoryInCodePage() {
 }
 
 size_t MemoryChunkLayout::ObjectStartOffsetInDataPage() {
-  return RoundUp(MutablePageMetadata::kHeaderSize,
+  return RoundUp(sizeof(MemoryChunk) + MutablePageMetadata::kHeaderSize,
                  ALIGN_TO_ALLOCATION_ALIGNMENT(kDoubleSize));
 }
 
 intptr_t MemoryChunkLayout::ObjectStartOffsetInReadOnlyPage() {
   return RoundUp(
-      static_cast<size_t>(MemoryChunkLayout::kBasicMemoryChunkHeaderSize),
+      sizeof(MemoryChunk) +
+          static_cast<size_t>(MemoryChunkLayout::kBasicMemoryChunkHeaderSize),
       ALIGN_TO_ALLOCATION_ALIGNMENT(kDoubleSize));
 }
 
