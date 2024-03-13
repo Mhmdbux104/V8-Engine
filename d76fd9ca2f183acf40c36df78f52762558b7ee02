@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8be7ec90_f21c5a4d",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-13T11:32:11Z",
+      "side": 0,
+      "message": "Can and should we delete this enum value as well somehow? It comes from generated code, I don\u0027t know where it comes from originally.",
+      "range": {
+        "startLine": 287,
+        "startChar": 29,
+        "endLine": 287,
+        "endChar": 51
+      },
+      "revId": "d76fd9ca2f183acf40c36df78f52762558b7ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca263193_811a0a0f",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
