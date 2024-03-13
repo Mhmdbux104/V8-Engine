@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a6a595_d455ea4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-13T14:17:16Z",
+      "side": 1,
+      "message": "`inlining`",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "4666c95a0c3a0dc13187093c465709966e79eac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6d96e892_4dbb4a33",
@@ -14,6 +37,52 @@
       "writtenOn": "2024-03-13T13:53:30Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "4666c95a0c3a0dc13187093c465709966e79eac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726d4e59_a5372a4d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9297,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-13T14:17:16Z",
+      "side": 1,
+      "message": "this is just a decreasing value? I actually don\u0027t know how exactly how sloppy arguments work 🫢",
+      "range": {
+        "startLine": 9297,
+        "startChar": 12,
+        "endLine": 9297,
+        "endChar": 15
+      },
+      "revId": "4666c95a0c3a0dc13187093c465709966e79eac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7af523_d3f9c5df",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9376,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-13T14:17:16Z",
+      "side": 1,
+      "message": "why do you call this \"unmapped\" (throughout)? Because it represents the subset of the arguments array that doesn\u0027t have a corresponding parameter? If yes, please add a comment.",
+      "range": {
+        "startLine": 9376,
+        "startChar": 27,
+        "endLine": 9376,
+        "endChar": 35
+      },
       "revId": "4666c95a0c3a0dc13187093c465709966e79eac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
