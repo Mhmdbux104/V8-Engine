@@ -26,6 +26,7 @@ namespace internal {
   V(JS_TO_WASM_FUNCTION)   \
   V(JS_TO_JS_FUNCTION)     \
   V(C_WASM_ENTRY)          \
+  V(DISPATCH_CELL)         \
   V(INTERPRETED_FUNCTION)  \
   V(BASELINE)              \
   V(MAGLEV)                \
@@ -115,7 +116,8 @@ inline constexpr bool CodeKindMayLackSourcePositionTable(CodeKind kind) {
   // Either code that uses a bytecode offset table or code that may be embedded
   // in the snapshot, in which case the source position table is cleared.
   return CodeKindUsesBytecodeOffsetTable(kind) || kind == CodeKind::BUILTIN ||
-         kind == CodeKind::BYTECODE_HANDLER || kind == CodeKind::FOR_TESTING;
+         kind == CodeKind::BYTECODE_HANDLER || kind == CodeKind::FOR_TESTING ||
+         kind == CodeKind::DISPATCH_CELL;
 }
 
 inline CodeKind CodeKindForTopTier() { return CodeKind::TURBOFAN; }

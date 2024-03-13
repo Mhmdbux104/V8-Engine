@@ -8063,10 +8063,12 @@ class CallKnownJSFunction : public ValueNodeT<CallKnownJSFunction> {
   // Inputs must be initialized manually.
   CallKnownJSFunction(uint64_t bitfield,
                       compiler::SharedFunctionInfoRef shared_function_info,
+                      compiler::OptionalCodeRef dispatch_cell,
                       ValueNode* closure, ValueNode* context,
                       ValueNode* receiver, ValueNode* new_target)
       : Base(bitfield),
         shared_function_info_(shared_function_info),
+        dispatch_cell_(dispatch_cell),
         expected_parameter_count_(
             shared_function_info
                 .internal_formal_parameter_count_with_receiver()) {
@@ -8109,6 +8111,7 @@ class CallKnownJSFunction : public ValueNodeT<CallKnownJSFunction> {
 
  private:
   const compiler::SharedFunctionInfoRef shared_function_info_;
+  const compiler::OptionalCodeRef dispatch_cell_;
   // Cache the expected parameter count so that we can access it in
   // MaxCallStackArgs without needing to unpark the local isolate.
   int expected_parameter_count_;

@@ -1748,6 +1748,7 @@ class MaglevGraphBuilder {
   ReduceResult TryBuildCallKnownJSFunction(
       ValueNode* context, ValueNode* function, ValueNode* new_target,
       compiler::SharedFunctionInfoRef shared,
+      compiler::OptionalCodeRef dispatch_cell,
       compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
       const compiler::FeedbackSource& feedback_source);
   bool ShouldInlineCall(compiler::SharedFunctionInfoRef shared,
@@ -1772,7 +1773,7 @@ class MaglevGraphBuilder {
   ReduceResult ReduceCallForNewClosure(
       ValueNode* target_node, ValueNode* target_context,
       compiler::SharedFunctionInfoRef shared,
-      compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
+      compiler::OptionalFeedbackCellRef feedback_vector, CallArguments& args,
       const compiler::FeedbackSource& feedback_source,
       SpeculationMode speculation_mode);
   ReduceResult TryBuildCallKnownApiFunction(

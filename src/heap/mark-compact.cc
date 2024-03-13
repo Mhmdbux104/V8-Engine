@@ -156,6 +156,16 @@ class FullMarkingVerifier : public MarkingVerifierBase {
     VerifyHeapObjectImpl(target);
   }
 
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* rinfo) override {
+    Address target_addr = rinfo->target_address();
+    if (!heap_->IsInBuiltinRange(target_addr)) {
+      Tagged<InstructionStream> target =
+          InstructionStream::FromTargetAddress(target_addr);
+      VerifyHeapObjectImpl(target);
+    }
+  }
+
   void VisitEmbeddedPointer(Tagged<InstructionStream> host,
                             RelocInfo* rinfo) override {
     DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
@@ -980,6 +990,16 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
     MarkObject(host, target);
   }
 
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* rinfo) override {
+    Address target_addr = rinfo->target_address();
+    if (!collector_->heap()->IsInBuiltinRange(target_addr)) {
+      Tagged<InstructionStream> target =
+          InstructionStream::FromTargetAddress(target_addr);
+      MarkObject(host, target);
+    }
+  }
+
   void VisitEmbeddedPointer(Tagged<InstructionStream> host,
                             RelocInfo* rinfo) override {
     MarkObject(host, rinfo->target_object(cage_base()));
@@ -1040,6 +1060,11 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
       DCHECK_NE(host->map_slot(), ObjectSlot(p));
       VisitPointer(host, p);
     }
+  }
+
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* rinfo) override {
+    UNREACHABLE();
   }
 
   void VisitCodeTarget(Tagged<InstructionStream> host,
@@ -1163,6 +1188,10 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
                          RelocInfo* rinfo) override {
       UNREACHABLE();
     }
+    void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                  RelocInfo* rinfo) override {
+      UNREACHABLE();
+    }
     void VisitEmbeddedPointer(Tagged<InstructionStream> host,
                               RelocInfo* rinfo) override {
       UNREACHABLE();
@@ -1281,6 +1310,21 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     DCHECK(!Heap::InYoungGeneration(target));
     DCHECK(!InWritableSharedSpace(target));
     heap_->mark_compact_collector()->RecordRelocSlot(host, rinfo, target);
+  }
+
+  inline void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                       RelocInfo* rinfo) override {
+    DCHECK(RelocInfo::IsCodeOrBuiltinTarget(rinfo->rmode()));
+    Address target_addr = rinfo->target_address();
+    if (!heap_->IsInBuiltinRange(target_addr)) {
+      Tagged<InstructionStream> target =
+          InstructionStream::FromTargetAddress(target_addr);
+      // The target is always in old space, we don't have to record the slot in
+      // the old-to-new remembered set.
+      DCHECK(!Heap::InYoungGeneration(target));
+      DCHECK(!InWritableSharedSpace(target));
+      heap_->mark_compact_collector()->RecordRelocSlot(host, rinfo, target);
+    }
   }
 
   inline void VisitEmbeddedPointer(Tagged<InstructionStream> host,
@@ -3198,7 +3242,7 @@ void MarkCompactCollector::ProcessFlushedBaselineCandidates() {
     flushed_js_function->ResetIfCodeFlushed(heap_->isolate(),
                                             gc_notify_updated_slot);
 
-#ifndef V8_ENABLE_SANDBOX
+#if !defined(V8_ENABLE_SANDBOX) && !V8_LEAPTIERING_BOOL
     // Record the code slot that has been updated either to CompileLazy,
     // InterpreterEntryTrampoline or baseline code.
     // This is only necessary when the sandbox is not enabled. If it is, the
@@ -3584,6 +3628,7 @@ MarkCompactCollector::ProcessRelocInfo(Tagged<InstructionStream> host,
   if (rinfo->IsInConstantPool()) {
     addr = rinfo->constant_pool_entry_address();
 
+    DCHECK(!RelocInfo::IsCodeOrBuiltinTarget(rmode));
     if (RelocInfo::IsCodeTargetMode(rmode)) {
       slot_type = SlotType::kConstPoolCodeEntry;
     } else if (RelocInfo::IsCompressedEmbeddedObject(rmode)) {
@@ -3595,7 +3640,9 @@ MarkCompactCollector::ProcessRelocInfo(Tagged<InstructionStream> host,
   } else {
     addr = rinfo->pc();
 
-    if (RelocInfo::IsCodeTargetMode(rmode)) {
+    if (RelocInfo::IsCodeOrBuiltinTarget(rmode)) {
+      slot_type = SlotType::kPatchableCodeOrBuiltinEntry;
+    } else if (RelocInfo::IsCodeTargetMode(rmode)) {
       slot_type = SlotType::kCodeEntry;
     } else if (RelocInfo::IsFullEmbeddedObject(rmode)) {
       slot_type = SlotType::kEmbeddedObjectFull;
@@ -3901,6 +3948,12 @@ class PointersUpdatingVisitor final : public ObjectVisitorWithCageBases,
 
   void VisitCodeTarget(Tagged<InstructionStream> host,
                        RelocInfo* rinfo) override {
+    // This visitor nevers visits code objects.
+    UNREACHABLE();
+  }
+
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* rinfo) override {
     // This visitor nevers visits code objects.
     UNREACHABLE();
   }

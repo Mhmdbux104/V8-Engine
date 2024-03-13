@@ -1423,12 +1423,15 @@ void Builtins::Generate_MaglevOnStackReplacement(MacroAssembler* masm) {
 #ifdef V8_ENABLE_MAGLEV
 void Builtins::Generate_MaglevOptimizeCodeOrTailCallOptimizedCodeSlot(
     MacroAssembler* masm) {
+  // TODO(olivf): Remove once keaptiering is enabled.
+#ifndef V8_LEAPTIERING
   using D = MaglevOptimizeCodeOrTailCallOptimizedCodeSlotDescriptor;
   Register flags = D::GetRegisterParameter(D::kFlags);
   Register feedback_vector = D::GetRegisterParameter(D::kFeedbackVector);
   Register temporary = D::GetRegisterParameter(D::kTemporary);
   masm->AssertFeedbackVector(feedback_vector, temporary);
   masm->OptimizeCodeOrTailCallOptimizedCodeSlot(flags, feedback_vector);
+#endif
   masm->Trap();
 }
 #else

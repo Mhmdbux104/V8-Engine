@@ -160,6 +160,12 @@ void FeedbackVector::set_maybe_has_optimized_osr_code(bool value,
   }
 }
 
+TieringState FeedbackVector::tiering_state() const {
+  return TieringStateBits::decode(flags());
+}
+
+#ifndef V8_LEAPTIERING
+
 Tagged<Code> FeedbackVector::optimized_code(IsolateForSandbox isolate) const {
   Tagged<MaybeObject> slot = maybe_optimized_code();
   DCHECK(slot.IsWeakOrCleared());
@@ -178,10 +184,6 @@ Tagged<Code> FeedbackVector::optimized_code(IsolateForSandbox isolate) const {
   DCHECK_IMPLIES(!code.is_null() && code->is_turbofanned(),
                  maybe_has_turbofan_code());
   return code;
-}
-
-TieringState FeedbackVector::tiering_state() const {
-  return TieringStateBits::decode(flags());
 }
 
 bool FeedbackVector::has_optimized_code() const {
@@ -214,6 +216,7 @@ bool FeedbackVector::log_next_execution() const {
 void FeedbackVector::set_log_next_execution(bool value) {
   set_flags(LogNextExecutionBit::update(flags(), value));
 }
+#endif
 
 bool FeedbackVector::interrupt_budget_reset_by_ic_change() const {
   return InterruptBudgetResetByIcChangeBit::decode(flags());

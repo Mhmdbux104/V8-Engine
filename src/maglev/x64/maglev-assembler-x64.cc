@@ -443,12 +443,22 @@ void MaglevAssembler::Prologue(Graph* graph) {
 
   CodeEntry();
 
+#if DEBUG_BOOL && V8_LEAPTIERING_BOOL
+  ComputeCodeStartAddress(kJavaScriptCallCodeStartRegister);
+  int offset = InstructionStream::kCodeOffset - InstructionStream::kHeaderSize;
+  LoadTaggedField(rbx, Operand(kJavaScriptCallCodeStartRegister, offset));
+  TestCodeIsMarkedForDeoptimization(rbx);
+  Assert(zero, AbortReason::kUnexpectedValue);
+#endif
+#ifndef V8_LEAPTIERING
   BailoutIfDeoptimized(rbx);
+#endif
 
   if (graph->has_recursive_calls()) {
     BindJumpTarget(code_gen_state()->entry_label());
   }
 
+#ifndef V8_LEAPTIERING
   // Tiering support.
   if (v8_flags.turbofan) {
     using D = MaglevOptimizeCodeOrTailCallOptimizedCodeSlotDescriptor;
@@ -462,6 +472,7 @@ void MaglevAssembler::Prologue(Graph* graph) {
                     CheckFeedbackVectorFlagsNeedsProcessing(feedback_vector,
                                                             CodeKind::MAGLEV));
   }
+#endif
 
   EnterFrame(StackFrame::MAGLEV);
   // Save arguments in frame.

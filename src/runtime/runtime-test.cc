@@ -369,17 +369,6 @@ Tagged<Object> OptimizeFunctionOnNextCall(RuntimeArguments& args,
     }
   }
 
-  // This function may not have been lazily compiled yet, even though its shared
-  // function has.
-  if (!function->is_compiled(isolate)) {
-    DCHECK(function->shared()->HasBytecodeArray());
-    Tagged<Code> code = *BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
-    if (function->shared()->HasBaselineCode()) {
-      code = function->shared()->baseline_code(kAcquireLoad);
-    }
-    function->set_code(code);
-  }
-
   TraceManualRecompile(*function, target_kind, concurrency_mode);
   JSFunction::EnsureFeedbackVector(isolate, function, &is_compiled_scope);
   function->MarkForOptimization(isolate, target_kind, concurrency_mode);
@@ -530,6 +519,15 @@ RUNTIME_FUNCTION(Runtime_IsSparkplugEnabled) {
 RUNTIME_FUNCTION(Runtime_IsMaglevEnabled) {
   DCHECK_EQ(args.length(), 0);
   return isolate->heap()->ToBoolean(maglev::IsMaglevEnabled());
+}
+
+RUNTIME_FUNCTION(Runtime_IsLeaptieringEnabled) {
+  DCHECK_EQ(args.length(), 0);
+#ifdef V8_LEAPTIERING
+  return ReadOnlyRoots(isolate).true_value();
+#else
+  return ReadOnlyRoots(isolate).false_value();
+#endif
 }
 
 RUNTIME_FUNCTION(Runtime_IsTurbofanEnabled) {
@@ -1510,9 +1508,11 @@ RUNTIME_FUNCTION(Runtime_DisassembleFunction) {
   // Get the function and make sure it is compiled.
   Handle<JSFunction> func = args.at<JSFunction>(0);
   IsCompiledScope is_compiled_scope;
+#ifndef V8_LEAPTIERING
   if (!func->is_compiled(isolate) && func->HasAvailableOptimizedCode(isolate)) {
     func->set_code(func->feedback_vector()->optimized_code(isolate));
   }
+#endif
   CHECK(func->shared()->is_compiled() ||
         Compiler::Compile(isolate, func, Compiler::KEEP_EXCEPTION,
                           &is_compiled_scope));

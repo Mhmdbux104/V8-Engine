@@ -1158,6 +1158,18 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   CHECK(IsFeedbackCell(raw_feedback_cell(isolate)));
   Object::VerifyPointer(isolate, code(isolate));
   CHECK(IsCode(code(isolate)));
+#ifdef V8_LEAPTIERING
+  if (!v8_flags.jitless) {
+    if (raw_feedback_cell()->map() !=
+        *isolate->factory()->one_closure_cell_map()) {
+      CHECK(!code(isolate)->is_context_specialized());
+    }
+    if (raw_feedback_cell() != *isolate->factory()->many_closures_cell()) {
+      auto c = Tagged<Code>::cast(raw_code(isolate));
+      CHECK(is_valid_raw_code_target(c));
+    }
+  }
+#endif
   CHECK(map(isolate)->is_callable());
   // Ensure that the function's meta map belongs to the same native context.
   CHECK_EQ(map()->map()->native_context_or_null(), native_context());
@@ -1397,6 +1409,32 @@ void Code::CodeVerify(Isolate* isolate) {
     CHECK_LE(constant_pool_offset(), code_comments_offset());
     CHECK_LE(code_comments_offset(), unwinding_info_offset());
     CHECK_LE(unwinding_info_offset(), metadata_size());
+
+#ifdef V8_LEAPTIERING
+    if (kind() == CodeKind::DISPATCH_CELL) {
+      if (!active_tier_or_dispatch_cell_empty()) {
+        if (GetDispatchCellTargetFromInstructions(isolate)->builtin_id() ==
+            Builtin::kLeapTierUp) {
+          CHECK(active_tier_or_dispatch_cell()->is_optimized_code());
+        } else {
+          DCHECK_EQ(
+              GetDispatchCellTargetFromInstructions(isolate)->builtin_id(),
+              Builtin::kLeapTierLogNextExecution);
+        }
+      }
+    } else if (is_optimized_code()) {
+      if (marked_for_deoptimization()) {
+        CHECK(active_tier_or_dispatch_cell_empty());
+      } else {
+        // TODO(olivf): Enforce it is non-empty. Currently cctests using
+        // CreateDummyOptimizedCode violate this.
+        if (!active_tier_or_dispatch_cell_empty()) {
+          CHECK_EQ(active_tier_or_dispatch_cell()->kind(),
+                   CodeKind::DISPATCH_CELL);
+        }
+      }
+    }
+#endif
 
     // Ensure the cached code entry point corresponds to the InstructionStream
     // object associated with this Code.
