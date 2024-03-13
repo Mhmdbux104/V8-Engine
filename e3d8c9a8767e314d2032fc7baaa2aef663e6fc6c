@@ -16,6 +16,24 @@
       "message": "Thanks! Looks good, I was only wondering whether it would make sense to write a comment into AddCode() (or somewhere else) saying exactly the same as the commit message (?)",
       "revId": "e3d8c9a8767e314d2032fc7baaa2aef663e6fc6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbd3241_54215faa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-13T09:03:57Z",
+      "side": 1,
+      "message": "I think it\u0027s just a coincidence that none of the callers care about inlining. It wouldn\u0027t change the implementation if we wanted to support inlining there, so the comment probably doesn\u0027t add any context and doesn\u0027t really explain the code.\nSo this is more for consistency and putting that into a code comment doesn\u0027t really help and could also get outdated if any of their callers ever supported inlining.",
+      "parentUuid": "82f7612a_700bda4c",
+      "revId": "e3d8c9a8767e314d2032fc7baaa2aef663e6fc6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
