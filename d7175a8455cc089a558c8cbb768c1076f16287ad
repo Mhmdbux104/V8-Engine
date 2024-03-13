@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e479f50_adb1bd96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-13T10:14:45Z",
+      "side": 1,
+      "message": "if this is the case you\u0027re optimising, you could probably have an even tighter optimisation. You\u0027re calling hasOwnProperty on an object with a known map, which is known to not be a proxy or interceptor. So, you could replace it with a builtin that directly looks up the name in the map\u0027s descriptor array, with no checks special objects or slow maps.\n\nIn this case especially, `RESERVED_PROPS` is a constant with known properties, so you could even replace this with a direct comparison against the known property strings and get rid of the builtin entirely (four comparisons against internalized strings should be cheaper than a builtin call + descriptor array lookup, I think, though you\u0027d need to measure to be sure).",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "d7175a8455cc089a558c8cbb768c1076f16287ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d827cba1_d91aa1fc",
