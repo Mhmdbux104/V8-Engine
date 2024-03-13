@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-load("//lib/lib.star", "GCLIENT_VARS", "RECLIENT", "ci_pair_factory", "greedy_batching_of_1", "in_branch_console", "multibranch_builder")
+load("//lib/lib.star", "BARRIER", "GCLIENT_VARS", "RECLIENT", "ci_pair_factory", "greedy_batching_of_1", "in_branch_console", "multibranch_builder")
 
 def port_builder(*args, **kwargs):
     experiments = kwargs.pop("experiments", {})
@@ -62,8 +62,8 @@ in_category(
         properties = {"builder_group": "client.v8.ports"},
         tester_notifies = ["V8 Flake Sheriff"],
         use_remoteexec = RECLIENT.DEFAULT,
-        close_tree = True,
-        tester_close_tree = False,
+        barrier = BARRIER.TREE_CLOSER,
+        tester_barrier = BARRIER.NONE,
     ),
     multibranch_builder_pair(
         name = "V8 Linux - arm - sim - lite - debug",
@@ -72,15 +72,15 @@ in_category(
         properties = {"builder_group": "client.v8.ports"},
         tester_notifies = ["V8 Flake Sheriff"],
         use_remoteexec = RECLIENT.DEFAULT,
-        close_tree = True,
-        tester_close_tree = False,
+        barrier = BARRIER.TREE_CLOSER,
+        tester_barrier = BARRIER.NONE,
     ),
     multibranch_builder(
         name = "V8 Arm",
         parent_builder = "V8 Arm - builder",
         execution_timeout = 28800,
         properties = {"builder_group": "client.v8.ports"},
-        close_tree = False,
+        barrier = BARRIER.NONE,
         notifies = ["V8 Flake Sheriff"],
         disable_resultdb_exports = True,
     ),
@@ -131,7 +131,7 @@ in_category(
         name = "V8 Android Arm64 - N5X",
         parent_builder = "V8 Android Arm64 - builder",
         properties = {"builder_group": "client.v8.ports"},
-        close_tree = False,
+        barrier = BARRIER.NONE,
         notifies = ["V8 Flake Sheriff"],
         disable_resultdb_exports = True,
     ),
@@ -193,7 +193,7 @@ in_category(
         dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
         properties = {"builder_group": "client.v8.ports"},
         use_remoteexec = RECLIENT.DEFAULT,
-        close_tree = False,
+        barrier = BARRIER.NONE,
         disable_resultdb_exports = True,
     ),
 )
@@ -207,7 +207,7 @@ in_category(
         execution_timeout = 19800,
         properties = {"builder_group": "client.v8.ports"},
         use_remoteexec = RECLIENT.DEFAULT,
-        close_tree = False,
+        barrier = BARRIER.NONE,
         disable_resultdb_exports = True,
     ),
     multibranch_builder_pair(
@@ -217,7 +217,7 @@ in_category(
         execution_timeout = 19800,
         properties = {"builder_group": "client.v8.ports"},
         use_remoteexec = RECLIENT.DEFAULT,
-        close_tree = False,
+        barrier = BARRIER.NONE,
         disable_resultdb_exports = True,
     ),
 )
@@ -229,7 +229,7 @@ in_category(
         tester_execution_timeout = 19800,
         dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
         properties = {"builder_group": "client.v8.ports"},
-        close_tree = False,
+        barrier = BARRIER.NONE,
         first_branch_version = "10.5",
         disable_resultdb_exports = True,
     ),
@@ -238,7 +238,7 @@ in_category(
         tester_execution_timeout = 19800,
         dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
         properties = {"builder_group": "client.v8.ports"},
-        close_tree = False,
+        barrier = BARRIER.NONE,
         disable_resultdb_exports = True,
     ),
     multibranch_builder_pair(
@@ -246,7 +246,7 @@ in_category(
         tester_execution_timeout = 19800,
         dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
         properties = {"builder_group": "client.v8.ports"},
-        close_tree = False,
+        barrier = BARRIER.NONE,
         first_branch_version = "11.8",
         disable_resultdb_exports = True,
     ),
@@ -261,7 +261,7 @@ in_category(
         dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
         properties = {"builder_group": "client.v8.ports"},
         use_remoteexec = RECLIENT.DEFAULT,
-        close_tree = False,
+        barrier = BARRIER.NONE,
         disable_resultdb_exports = True,
     ),
 )

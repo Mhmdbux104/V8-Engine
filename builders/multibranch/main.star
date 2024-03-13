@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-load("//lib/lib.star", "GCLIENT_VARS", "RECLIENT", "ci_pair_factory", "greedy_batching_of_1", "in_branch_console", "main_multibranch_builder")
+load("//lib/lib.star", "BARRIER", "GCLIENT_VARS", "RECLIENT", "ci_pair_factory", "greedy_batching_of_1", "in_branch_console", "main_multibranch_builder")
 
 in_category = in_branch_console("main")
 main_multibranch_builder_pair = ci_pair_factory(main_multibranch_builder)
@@ -26,7 +26,7 @@ in_category(
         name = "V8 Linux - full debug",
         dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
         use_remoteexec = RECLIENT.DEFAULT,
-        close_tree = False,
+        barrier = BARRIER.NONE,
         disable_resultdb_exports = True,
     ),
     main_multibranch_builder_pair(
@@ -178,14 +178,14 @@ in_category(
         dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
         properties = {"target_platform": "fuchsia"},
         use_remoteexec = RECLIENT.DEFAULT,
-        close_tree = False,
+        barrier = BARRIER.NONE,
     ),
     main_multibranch_builder(
         name = "V8 Fuchsia - debug builder",
         dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
         properties = {"target_platform": "fuchsia"},
         use_remoteexec = RECLIENT.DEFAULT,
-        close_tree = False,
+        barrier = BARRIER.NONE,
     ),
 )
 
@@ -205,18 +205,18 @@ in_category(
     main_multibranch_builder(
         name = "V8 Win32",
         parent_builder = "V8 Win32 - builder",
-        close_tree = False,
+        barrier = BARRIER.NONE,
     ),
     main_multibranch_builder(
         name = "V8 Win32 - debug",
         parent_builder = "V8 Win32 - debug builder",
-        close_tree = False,
+        barrier = BARRIER.NONE,
     ),
     main_multibranch_builder(
         name = "V8 Win32 - msvc - debug builder",
         dimensions = {"os": "Windows-10", "cpu": "x86-64"},
         use_remoteexec = RECLIENT.NO,
-        close_tree = False,
+        barrier = BARRIER.NONE,
         # TODO(crbug.com/v8/8811): Enable again when it is green.
         work_in_progress = True,
     ),
@@ -235,7 +235,7 @@ in_category(
         name = "V8 Win64 - msvc",
         dimensions = {"os": "Windows-10", "cpu": "x86-64"},
         use_remoteexec = RECLIENT.NO,
-        close_tree = False,
+        barrier = BARRIER.NONE,
         disable_resultdb_exports = True,
     ),
 )
@@ -299,7 +299,7 @@ in_category(
         name = "V8 Mac - arm64 - gc stress",
         parent_builder = "V8 Mac - arm64 - debug builder",
         first_branch_version = "12.1",
-        close_tree = False,
+        barrier = BARRIER.NONE,
     ),
 )
 

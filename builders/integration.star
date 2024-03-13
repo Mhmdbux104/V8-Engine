@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-load("//lib/lib.star", "RECLIENT", "in_console", "v8_builder")
+load("//lib/lib.star", "BARRIER", "RECLIENT", "in_console", "v8_builder")
 
 def integration_builder(**kwargs):
     return v8_builder(disable_resultdb_exports = True, **kwargs)
@@ -47,7 +47,7 @@ in_category(
         properties = {"builder_group": "client.v8.fyi"},
         use_remoteexec = RECLIENT.DEFAULT,
         notifies = ["sheriffs"],
-        close_tree = True,
+        barrier = BARRIER.TREE_CLOSER,
     ),
     integration_builder(
         name = "V8 Blink Linux Debug",
