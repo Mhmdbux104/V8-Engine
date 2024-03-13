@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f590d408_de88ee99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-13T00:17:55Z",
+      "side": 1,
+      "message": "Nit: please reformat commit message to column limit.",
+      "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f916c70c_f83fb6b4",
@@ -31,6 +48,40 @@
       "writtenOn": "2024-03-05T22:09:16Z",
       "side": 1,
       "message": "Friendly ping for syg@ :)",
+      "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c4be09_aea90db7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-13T00:17:55Z",
+      "side": 1,
+      "message": "Sorry for the delay.",
+      "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b34a99_59437b1e",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-13T00:17:55Z",
+      "side": 1,
+      "message": "When there are more than 3 arguments, the first 3 arguments are coerced twice via `ToNumber_Inline`, which is observable and incorrect. The fast path needs to pass the coerced values to the slow path to avoid double coercion.\n\nPlease also add a test that each argument is coerced only exactly once.",
       "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
