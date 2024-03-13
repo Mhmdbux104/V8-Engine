@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb4612d4_e2808a04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-03-13T06:05:58Z",
+      "side": 1,
+      "message": "Thanks! New Patchset is uploaded, PTAL!",
+      "revId": "748c018f68e0ce6933801a9f5ce3f8b17d07fbfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
