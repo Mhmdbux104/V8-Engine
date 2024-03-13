@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee92540b_8987d546",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-13T16:05:24Z",
+      "side": 0,
+      "message": "It would probably also not be a big issue if we don\u0027t clean up the perfetto code. I just wanted to raise the question here, because otherwise we wouldn\u0027t even know that this enum value is dead code.",
+      "parentUuid": "ec1fc693_7a131b29",
+      "range": {
+        "startLine": 287,
+        "startChar": 29,
+        "endLine": 287,
+        "endChar": 51
+      },
+      "revId": "d76fd9ca2f183acf40c36df78f52762558b7ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca263193_811a0a0f",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
