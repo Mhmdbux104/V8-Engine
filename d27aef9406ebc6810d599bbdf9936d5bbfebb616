@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2e4a4f_e90dce19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-03-13T00:24:49Z",
+      "side": 1,
+      "message": "@syg, Friendly ping :). Or",
+      "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4b34a99_59437b1e",
@@ -100,6 +117,24 @@
       "side": 1,
       "message": "An alternative, maybe cleaner, fix is to instead of trying to be clever for `a`, `b`, and `c`, move all the coercion code to be inside the `if (length \u003d\u003d N)` branches.",
       "parentUuid": "a4b34a99_59437b1e",
+      "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9303c7f_8e36fedb",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-03-13T00:24:49Z",
+      "side": 1,
+      "message": "Oh, I see. You\u0027re right.\nThis needs to change.\nI will change back to the initial implementation which looks like this:\n```\n\nif (length \u003d\u003d 2) {\n  cosnt a \u003d ...\n  const b \u003d ...\n}\n\n```",
+      "parentUuid": "50da918b_e43d4bdd",
       "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
