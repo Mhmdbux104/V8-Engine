@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f08545c_8cce762a",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41cd14ae_3daaf5fb",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 33
+      },
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd14a2a_80f31458",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-03-07T01:40:24Z",
       "side": 1,
       "message": "Nit: capitalize",
+      "range": {
+        "startLine": 857,
+        "startChar": 5,
+        "endLine": 857,
+        "endChar": 7
+      },
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784c497e_2147d532",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd14a2a_80f31458",
       "range": {
         "startLine": 857,
         "startChar": 5,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79e312c_495306d4",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "Done. I also added `status` that includes both state and length.",
+      "parentUuid": "eb173abc_d3814766",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3fa8e21_5fdfe1cb",
@@ -111,6 +177,24 @@
       "writtenOn": "2024-03-07T01:40:24Z",
       "side": 1,
       "message": "You shouldn\u0027t need the `is_valid()` check. If `prev_disposables_stack_` was already invalid, `set_current_disposables_stack(prev_disposables_stack_)` should be equivalent to setting it to an invalid register via `Register()`.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eeab0af_083fb134",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "Okay. That makes sense. Done.",
+      "parentUuid": "c3fa8e21_5fdfe1cb",
       "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ee0866_3a89423c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff13576e_3a0945d3",
+      "range": {
+        "startLine": 1758,
+        "startChar": 13,
+        "endLine": 1758,
+        "endChar": 54
+      },
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1610ea14_8bc250ec",
@@ -151,6 +259,24 @@
       "writtenOn": "2024-03-07T01:40:24Z",
       "side": 1,
       "message": "`oddball.h` should go above `object-macros.h`.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05f2c77_e0187855",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "I didn\u0027t realize that oddball.h is added. It is not used in the current version of code. I removed it. Thanks for the catch.",
+      "parentUuid": "1610ea14_8bc250ec",
       "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7249b785_0c7149b7",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 6117,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "There is no reason. I moved `isolate` to the first parameter.",
+      "parentUuid": "a5142b6e_305d6fee",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c853d633_e64a2ab8",
@@ -185,6 +329,42 @@
       "writtenOn": "2024-03-07T01:40:24Z",
       "side": 1,
       "message": "More succinct to do `return isolate-\u003efactory()-\u003eNewJSDisposableStack();` directly, also avoids making a Handle just to dereference it to return the value.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e538a3ef_8e66e445",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "Makes sense. Done",
+      "parentUuid": "c853d633_e64a2ab8",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba41567a_18e9ad4f",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c853d633_e64a2ab8",
       "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +386,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e18882_a4448277",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "Sure. Done.",
+      "parentUuid": "b50a7fb3_dbc9dbec",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9009f34_7e44d892",
@@ -223,6 +421,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d054b6cc_59346913",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9009f34_7e44d892",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3806deae_428c7177",
@@ -236,6 +452,24 @@
       "writtenOn": "2024-03-07T01:40:24Z",
       "side": 1,
       "message": "These tests seem strange given the `console.log(42)`s in them. This file should only contain tests that strictly test parsing. End-to-end tests like the dispose method is actually called, in the right order, etc, should be done in a test262 staging or mjsunit test.",
+      "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6edc433d_f6efe53f",
+        "filename": "test/unittests/parser/decls-unittest.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-13T18:11:24Z",
+      "side": 1,
+      "message": "That makes sense. I removed these tests from here and I added equivalent test262 tests.",
+      "parentUuid": "3806deae_428c7177",
       "revId": "4a4026a72a2ed7e9244b8d4d131952f09978c398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
