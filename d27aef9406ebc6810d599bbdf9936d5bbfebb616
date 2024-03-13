@@ -84,6 +84,24 @@
       "message": "When there are more than 3 arguments, the first 3 arguments are coerced twice via `ToNumber_Inline`, which is observable and incorrect. The fast path needs to pass the coerced values to the slow path to avoid double coercion.\n\nPlease also add a test that each argument is coerced only exactly once.",
       "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50da918b_e43d4bdd",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-13T00:19:07Z",
+      "side": 1,
+      "message": "An alternative, maybe cleaner, fix is to instead of trying to be clever for `a`, `b`, and `c`, move all the coercion code to be inside the `if (length \u003d\u003d N)` branches.",
+      "parentUuid": "a4b34a99_59437b1e",
+      "revId": "d27aef9406ebc6810d599bbdf9936d5bbfebb616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
