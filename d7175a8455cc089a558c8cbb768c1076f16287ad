@@ -16,6 +16,115 @@
       "message": "Hi @Leszek, this CL is an optimization for the ObjectPrototypeHasOwnProperty builtin. This builtin will call the TryToName builtin to check if the input key is an unique name. TryToName is a heavy opeartion, but we can avoid to call it if the input key is the InternalizedString type.\n\nI implemented a new builtin called ObjectPrototypeHasOwnPropertyForInternalizedStringKey to handle this special case and try to use it in turbofan js-typed-lowering phase if possible. This can bring ~20% performance improvement on microcase, also observed ~2% improvement on the Speedometer2 React-TodoMVC subcase from pinpoint result.\n\nPlease take a look, thanks!",
       "revId": "d7175a8455cc089a558c8cbb768c1076f16287ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e297a7_e6208986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-13T10:07:41Z",
+      "side": 1,
+      "message": "I believe this has an issue around index strings, please double check",
+      "revId": "d7175a8455cc089a558c8cbb768c1076f16287ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e8d6e4_4b882631",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-13T10:07:41Z",
+      "side": 1,
+      "message": "this could also work for Symbol, maybe expand to `ForUniqueNameKey`",
+      "range": {
+        "startLine": 391,
+        "startChar": 43,
+        "endLine": 391,
+        "endChar": 64
+      },
+      "revId": "d7175a8455cc089a558c8cbb768c1076f16287ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4419d123_c118e16c",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-13T10:07:41Z",
+      "side": 1,
+      "message": "it\u0027s also not allowed to be an index string, i.e. one which represents a numeric index (I\u0027m surprised there isn\u0027t a test that fails for this, please also add one).",
+      "range": {
+        "startLine": 397,
+        "startChar": 19,
+        "endLine": 397,
+        "endChar": 31
+      },
+      "revId": "d7175a8455cc089a558c8cbb768c1076f16287ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5fbd6f_a7b20370",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-13T10:07:41Z",
+      "side": 1,
+      "message": "can we widen this fast path, by checking the type of the `name` Node unconditionally? +Nico for thoughts since this is type stuff.",
+      "range": {
+        "startLine": 1856,
+        "startChar": 8,
+        "endLine": 1858,
+        "endChar": 66
+      },
+      "revId": "d7175a8455cc089a558c8cbb768c1076f16287ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b80b51_2fdd4bc6",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-13T10:07:41Z",
+      "side": 1,
+      "message": "please port this optimisation to Maglev too (or add a TODO for it)",
+      "range": {
+        "startLine": 1860,
+        "startChar": 25,
+        "endLine": 1860,
+        "endChar": 79
+      },
+      "revId": "d7175a8455cc089a558c8cbb768c1076f16287ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
