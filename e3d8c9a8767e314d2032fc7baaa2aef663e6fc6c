@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f7612a_700bda4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-13T08:23:25Z",
+      "side": 1,
+      "message": "Thanks! Looks good, I was only wondering whether it would make sense to write a comment into AddCode() (or somewhere else) saying exactly the same as the commit message (?)",
+      "revId": "e3d8c9a8767e314d2032fc7baaa2aef663e6fc6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
