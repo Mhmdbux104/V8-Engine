@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec1fc693_7a131b29",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1312130
+      },
+      "writtenOn": "2024-03-13T15:02:44Z",
+      "side": 0,
+      "message": "This comes from the perfetto protos which is its own repo. If we remove this from the there all old traces will break. That might be ok given that nobody is using it yet.\n\nSo once you have submitted this we could look into removing it. The only thing I would be afraid of is potential build breakages when we roll the new perfetto proto.",
+      "parentUuid": "f87b8118_b2622615",
+      "range": {
+        "startLine": 287,
+        "startChar": 29,
+        "endLine": 287,
+        "endChar": 51
+      },
+      "revId": "d76fd9ca2f183acf40c36df78f52762558b7ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca263193_811a0a0f",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
