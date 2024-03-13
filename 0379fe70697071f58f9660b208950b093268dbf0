@@ -16,6 +16,24 @@
       "message": "Michael, PTAL.\nAndreas and Eva FYI; this will make defining a new V8 or Wasm fuzzer a 3-liner.",
       "revId": "0379fe70697071f58f9660b208950b093268dbf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0764b4_3e1432ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-13T15:53:22Z",
+      "side": 1,
+      "message": "Cool, thanks!",
+      "parentUuid": "df29e8c9_9ea7b74f",
+      "revId": "0379fe70697071f58f9660b208950b093268dbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
