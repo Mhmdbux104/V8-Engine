@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ecf8852cfb0c8535dd709f3e3bdfa760546faab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64f6878_7a389f04",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-03-13T14:21:13Z",
+      "side": 1,
+      "message": "nit: not sure if this is performance critical, but the less debuggable base::IsInRange might be faster here (though maybe the checks do get merged already).\n\n```\nSBXCHECK(base::IsInRange(inst.payload.looktable_index, 0, lookbehind_table_.length()));\n```",
+      "range": {
+        "startLine": 501,
+        "startChar": 9,
+        "endLine": 502,
+        "endChar": 80
+      },
+      "revId": "ecf8852cfb0c8535dd709f3e3bdfa760546faab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
