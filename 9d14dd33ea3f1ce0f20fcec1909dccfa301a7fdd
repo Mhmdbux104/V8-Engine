@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14bcb4ba_5a8e4767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-13T14:32:14Z",
+      "side": 1,
+      "message": "Thanks.\n\nI think maybe a better name for mapped is aliased, but I am sticking with TF naming convention here.",
+      "revId": "9d14dd33ea3f1ce0f20fcec1909dccfa301a7fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
