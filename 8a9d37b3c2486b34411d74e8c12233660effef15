@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e8f3ee_c12edc76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-13T15:41:30Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "8a9d37b3c2486b34411d74e8c12233660effef15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8a28a4_86cc2109",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-13T15:41:30Z",
+      "side": 1,
+      "message": "nit: What\u0027s the formatting here?!",
+      "range": {
+        "startLine": 104,
+        "startChar": 43,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "revId": "8a9d37b3c2486b34411d74e8c12233660effef15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa695104_6d754d8b",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-13T15:41:30Z",
+      "side": 1,
+      "message": "nit: This might be a bit nicer with just `IF_NOT(...) { ... }`, wdyt?",
+      "range": {
+        "startLine": 522,
+        "startChar": 4,
+        "endLine": 532,
+        "endChar": 15
+      },
+      "revId": "8a9d37b3c2486b34411d74e8c12233660effef15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
