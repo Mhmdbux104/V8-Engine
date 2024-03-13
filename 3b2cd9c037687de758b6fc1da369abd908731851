@@ -33,6 +33,23 @@
       "message": "`optimized-compilation-info.cc` and `frames.cc` LGTM, haven\u0027t looked at the rest.",
       "revId": "3b2cd9c037687de758b6fc1da369abd908731851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826e3b6e_e5a97177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-03-13T14:23:13Z",
+      "side": 1,
+      "message": "LGTM from my side, let\u0027s quickly wait on carlos\u0027 feedback.",
+      "revId": "3b2cd9c037687de758b6fc1da369abd908731851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
