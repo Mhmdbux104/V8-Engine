@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "c7a4200b75f7b0d4b53c4c2ed02d482ccb06d424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f712c23_e8c87c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-13T15:38:41Z",
+      "side": 1,
+      "message": "LGTM.\nLet\u0027s hope perf is OK when calling runtime functions now for all the functions we inline. It\u0027s OK for me now as you mentioned you will replace the runtime calls with inlining the arguments object itself in a follow-up.",
+      "revId": "c7a4200b75f7b0d4b53c4c2ed02d482ccb06d424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
