@@ -2,4 +2,7 @@ specific_include_rules = {
   "deoptimization-data.cc": [
     "+third_party/zlib",
   ],
+  "elements.cc": [
+    "+third_party/v8/float64-to-float16",
+  ],
 }
