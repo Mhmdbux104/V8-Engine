@@ -754,8 +754,15 @@ void MaglevGraphBuilder::SetArgument(int i, ValueNode* value) {
 }
 
 ValueNode* MaglevGraphBuilder::GetTaggedArgument(int i) {
+  DCHECK_LT(i, parameter_count());
   interpreter::Register reg = interpreter::Register::FromParameterIndex(i);
   return GetTaggedValue(reg);
+}
+
+ValueNode* MaglevGraphBuilder::GetInlinedTaggedArgument(int i) {
+  DCHECK(is_inline());
+  DCHECK_LT(i, argument_count());
+  return GetTaggedValue(inlined_arguments_[i]);
 }
 
 void MaglevGraphBuilder::InitializeRegister(interpreter::Register reg,
@@ -1014,12 +1021,14 @@ DeoptFrame* MaglevGraphBuilder::GetParentDeoptFrame() {
         zone()->New<DeoptFrame>(parent_->GetDeoptFrameForLazyDeoptHelper(
             interpreter::Register::invalid_value(), 0,
             parent_->current_deopt_scope_, true));
-    if (inlined_arguments_) {
+    // Only create InlinedArgumentsDeoptFrame if we have a mismatch between
+    // formal parameter and arguments count.
+    if (HasMismatchedArgumentAndParameterCount()) {
       parent_deopt_frame_ = zone()->New<InlinedArgumentsDeoptFrame>(
           *compilation_unit_, caller_bytecode_offset_, GetClosure(),
-          *inlined_arguments_, parent_deopt_frame_);
+          inlined_arguments_, parent_deopt_frame_);
       AddDeoptUse(GetClosure());
-      for (ValueNode* arg : *inlined_arguments_) {
+      for (ValueNode* arg : inlined_arguments_) {
         AddDeoptUse(arg);
       }
     }
@@ -5841,14 +5850,12 @@ ReduceResult MaglevGraphBuilder::BuildInlined(ValueNode* context,
 
   // Save all arguments if we have a mismatch between arguments count and
   // parameter count.
-  if (arg_count != formal_parameter_count) {
-    inlined_arguments_.emplace(
-        zone()->AllocateVector<ValueNode*>(arg_count + 1));
-    (*inlined_arguments_)[0] = receiver;
-    for (int i = 0; i < arg_count; i++) {
-      (*inlined_arguments_)[i + 1] = args[i];
-    }
+  inlined_arguments_ = zone()->AllocateVector<ValueNode*>(arg_count + 1);
+  inlined_arguments_[0] = receiver;
+  for (int i = 0; i < arg_count; i++) {
+    inlined_arguments_[i + 1] = args[i];
   }
+
   inlined_new_target_ = new_target;
 
   BuildRegisterFrameInitialization(context, function, new_target);
@@ -8323,11 +8330,9 @@ void MaglevGraphBuilder::VisitConstructForwardAllArgs() {
   compiler::FeedbackSource feedback_source{feedback(), slot};
 
   if (is_inline()) {
-    int argc = inlined_arguments_ ? static_cast<int>(inlined_arguments_->size())
-                                  : parameter_count();
-    base::SmallVector<ValueNode*, 8> forwarded_args(argc);
-    for (int i = 1 /* skip receiver */; i < argc; ++i) {
-      forwarded_args[i] = GetTaggedArgument(i);
+    base::SmallVector<ValueNode*, 8> forwarded_args(argument_count());
+    for (int i = 1 /* skip receiver */; i < argument_count(); ++i) {
+      forwarded_args[i] = GetInlinedTaggedArgument(i);
     }
     CallArguments args(ConvertReceiverMode::kNullOrUndefined,
                        std::move(forwarded_args));
@@ -9254,64 +9259,81 @@ ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
   return allocation;
 }
 
-ValueNode* MaglevGraphBuilder::BuildArgumentsElements(
-    FastArgumentsObject arguments, ValueNode* arguments_length,
-    AllocationType allocation_type) {
-  switch (arguments.type) {
-    case FastArgumentsObject::kDefault:
-      return arguments.elements;
-    case FastArgumentsObject::kSloppyWithMappedArguments: {
-      int allocation_size = SloppyArgumentsElements::SizeFor(
-          arguments.sloppy_elements.mapped_count);
-      InlinedAllocation* elements = ExtendOrReallocateCurrentAllocationBlock(
-          allocation_size, allocation_type,
-          DeoptObject(arguments.sloppy_elements));
-      // TODO(victorgomes): Add AddNonEscapingUses for the arguments object to
-      // be elided.
-      AddNewNode<StoreMap>({elements},
-                           broker()->sloppy_arguments_elements_map());
-      BuildInitializeStoreTaggedField(
-          elements, GetSmiConstant(arguments.sloppy_elements.mapped_count),
-          FixedArray::kLengthOffset);
-      BuildInitializeStoreTaggedField(elements,
-                                      arguments.sloppy_elements.context,
-                                      SloppyArgumentsElements::kContextOffset);
-      BuildInitializeStoreTaggedField(
-          elements, arguments.sloppy_elements.unmapped_elements,
-          SloppyArgumentsElements::kArgumentsOffset);
-      for (int i = 0; i < arguments.sloppy_elements.mapped_count; i++) {
-        int idx = compilation_unit_->shared_function_info()
-                      .context_parameters_start() +
-                  arguments.sloppy_elements.mapped_count - 1 - i;
-        ValueNode* value = Select<BranchIfInt32Compare>(
-            [&] { return GetSmiConstant(idx); },
-            [&] { return GetConstant(broker()->the_hole_value()); },
-            {GetInt32Constant(i), arguments_length}, Operation::kLessThan);
-        BuildInitializeStoreTaggedField(
-            elements, value,
-            SloppyArgumentsElements::kMappedEntriesOffset + i * kTaggedSize);
-      }
-      return elements;
+ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
+    FastSloppyArgumentsElements elements, AllocationType allocation_type) {
+  // Allocate unmapped elements.
+  ValueNode* unmapped_elements;
+  bool compare_to_argc = false;
+  switch (elements.type) {
+    case FastSloppyArgumentsElements::kRuntimeValue:
+      unmapped_elements = elements.runtime_value;
+      compare_to_argc = true;
+      break;
+    case FastSloppyArgumentsElements::kFixedArray:
+      unmapped_elements =
+          BuildAllocateFastObject(elements.fixed_array, allocation_type);
+      break;
+  }
+  // Allocate sloppy arguments object.
+  int allocation_size = SloppyArgumentsElements::SizeFor(elements.mapped_count);
+  InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
+      allocation_size, allocation_type, DeoptObject(elements));
+  // TODO(victorgomes): Add AddNonEscapingUses for the arguments object to
+  // be elided.
+  AddNewNode<StoreMap>({allocation}, broker()->sloppy_arguments_elements_map());
+  BuildInitializeStoreTaggedField(allocation,
+                                  GetSmiConstant(elements.mapped_count),
+                                  FixedArray::kLengthOffset);
+  BuildInitializeStoreTaggedField(allocation, elements.context,
+                                  SloppyArgumentsElements::kContextOffset);
+  BuildInitializeStoreTaggedField(allocation, unmapped_elements,
+                                  SloppyArgumentsElements::kArgumentsOffset);
+  for (int i = 0; i < elements.mapped_count; i++) {
+    int idx =
+        compilation_unit_->shared_function_info().context_parameters_start() +
+        elements.mapped_count - 1 - i;
+    ValueNode* value;
+    if (compare_to_argc) {
+      value = Select<BranchIfInt32Compare>(
+          [&] { return GetSmiConstant(idx); },
+          [&] { return GetConstant(broker()->the_hole_value()); },
+          {GetInt32Constant(i), elements.runtime_length}, Operation::kLessThan);
+    } else {
+      value = GetSmiConstant(idx);
+    }
+    BuildInitializeStoreTaggedField(
+        allocation, value,
+        SloppyArgumentsElements::kMappedEntriesOffset + i * kTaggedSize);
+  }
+  return allocation;
+}
+
+ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
+    FastArgumentsElements elements, AllocationType allocation) {
+  switch (elements.type) {
+    case FastArgumentsElements::kRuntimeValue:
+      return elements.runtime_value;
+    case FastArgumentsElements::kFixedArray:
+      return BuildAllocateFastObject(elements.fixed_array, allocation);
+    case FastArgumentsElements::kSloppy: {
+      return BuildAllocateFastObject(elements.sloppy, allocation);
     }
   }
 }
 
-template <CreateArgumentsType type>
 ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
-    FastArgumentsObject object, AllocationType allocation_type) {
-  constexpr int store_count =
-      type == CreateArgumentsType::kMappedArguments ? 5 : 4;
+    FastArgumentsObject arguments, AllocationType allocation_type) {
+  int store_count = arguments.callee.has_value() ? 5 : 4;
   DCHECK_EQ(JSSloppyArgumentsObject::kLengthOffset, JSArray::kLengthOffset);
   DCHECK_EQ(JSStrictArgumentsObject::kLengthOffset, JSArray::kLengthOffset);
-  ValueNode* length = type == CreateArgumentsType::kRestParameter
-                          ? *object.callee_or_rest_length
-                          : object.length;
-  ValueNode* elements = BuildArgumentsElements(object, length, allocation_type);
+  ValueNode* length = GetArgumentsElementsLength(arguments.elements);
+  ValueNode* elements =
+      BuildAllocateFastObject(arguments.elements, allocation_type);
   InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
-      store_count * kTaggedSize, allocation_type, DeoptObject(object));
+      store_count * kTaggedSize, allocation_type, DeoptObject(arguments));
   // TODO(victorgomes): Add AddNonEscapingUses for the arguments object to be
   // elided.
-  BuildStoreReceiverMap(allocation, object.map);
+  BuildStoreReceiverMap(allocation, arguments.map);
   AddNewNode<StoreTaggedFieldNoWriteBarrier>(
       {allocation, GetRootConstant(RootIndex::kEmptyFixedArray)},
       JSObject::kPropertiesOrHashOffset);
@@ -9324,94 +9346,175 @@ ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
   RecordKnownProperty(allocation,
                       KnownNodeAspects::LoadedPropertyMapKey::Elements(),
                       elements, false, compiler::AccessMode::kLoad);
-  if constexpr (type == CreateArgumentsType::kMappedArguments) {
-    BuildInitializeStoreTaggedField(allocation, *object.callee_or_rest_length,
+  if (arguments.callee.has_value()) {
+    BuildInitializeStoreTaggedField(allocation, arguments.callee.value(),
                                     JSSloppyArgumentsObject::kCalleeOffset);
   }
   return allocation;
 }
 
-namespace {
-bool CanAllocateSloppyArgumentElements(int parameter_count) {
-  return SloppyArgumentsElements::SizeFor(parameter_count) <=
-         kMaxRegularHeapObjectSize;
+FastArgumentsElements MaglevGraphBuilder::BuildUnmappedArgumentsElements() {
+  if (is_inline()) {
+    if (argument_count_without_receiver() == 0) {
+      return FastArgumentsElements(FastFixedArray());
+    }
+    FastFixedArray elements(NewObjectId(), argument_count_without_receiver(),
+                            zone());
+    for (int i = 0; i < argument_count_without_receiver(); i++) {
+      elements.values[i] = FastField(GetInlinedTaggedArgument(i + 1));
+    }
+    return FastArgumentsElements(elements);
+  } else {
+    ArgumentsLength* length = AddNewNode<ArgumentsLength>({});
+    EnsureType(length, NodeType::kSmi);
+    ArgumentsElements* elements = AddNewNode<ArgumentsElements>(
+        {GetTaggedValue(length)}, CreateArgumentsType::kUnmappedArguments,
+        parameter_count_without_receiver());
+    return FastArgumentsElements(elements, length);
+  }
 }
-}  // namespace
+
+FastArgumentsElements MaglevGraphBuilder::BuildRestParameterElements() {
+  if (is_inline()) {
+    int start_index = parameter_count_without_receiver();
+    int num_elements =
+        std::max(0, argument_count_without_receiver() - start_index);
+    if (num_elements == 0) {
+      return FastArgumentsElements(FastFixedArray());
+    }
+    FastFixedArray elements(NewObjectId(), num_elements, zone());
+    for (int i = 0; i < num_elements; i++) {
+      elements.values[i] =
+          FastField(GetInlinedTaggedArgument(i + start_index + 1));
+    }
+    return FastArgumentsElements(elements);
+  } else {
+    ArgumentsLength* length = AddNewNode<ArgumentsLength>({});
+    EnsureType(length, NodeType::kSmi);
+    ArgumentsElements* elements = AddNewNode<ArgumentsElements>(
+        {GetTaggedValue(length)}, CreateArgumentsType::kRestParameter,
+        parameter_count_without_receiver());
+    ValueNode* rest_length =
+        AddNewNode<RestLength>({}, parameter_count_without_receiver());
+    EnsureType(rest_length, NodeType::kSmi);
+    return FastArgumentsElements(elements, rest_length);
+  }
+}
+
+FastArgumentsElements MaglevGraphBuilder::BuildMappedArgumentsElements() {
+  // If the parameter count is zero, we should have used the unmapped backing
+  // store.
+  DCHECK_GT(parameter_count_without_receiver(), 0);
+  DCHECK(CanAllocateSloppyArgumentElements());
+  int param_count = parameter_count_without_receiver();
+  // The {unmapped_elements} correspond to the extra arguments
+  // (overapplication) that do not need be "mapped" to the actual
+  // arguments. Mapped arguments are accessed via the context, whereas
+  // unmapped arguments are simply accessed via this fixed array. See
+  // SloppyArgumentsElements in src/object/arguments.h.
+  if (is_inline()) {
+    int mapped_count = std::min(param_count, argument_count_without_receiver());
+    FastFixedArray elements(NewObjectId(), argument_count_without_receiver(),
+                            zone());
+    for (int i = 0; i < mapped_count; i++) {
+      elements.values[i] = FastField(GetConstant(broker()->the_hole_value()));
+    }
+    for (int i = mapped_count; i < argument_count_without_receiver(); i++) {
+      elements.values[i] = FastField(GetInlinedTaggedArgument(i + 1));
+    }
+    FastSloppyArgumentsElements sloppy_elements(NewObjectId(), mapped_count,
+                                                GetContext(), elements);
+    return FastArgumentsElements(sloppy_elements);
+  } else {
+    ArgumentsLength* length = AddNewNode<ArgumentsLength>({});
+    EnsureType(length, NodeType::kSmi);
+    ArgumentsElements* unmapped_elements = AddNewNode<ArgumentsElements>(
+        {GetTaggedValue(length)}, CreateArgumentsType::kMappedArguments,
+        param_count);
+    FastSloppyArgumentsElements sloppy_elements(
+        NewObjectId(), param_count, GetContext(), unmapped_elements, length);
+    return FastArgumentsElements(sloppy_elements);
+  }
+}
+
+ValueNode* MaglevGraphBuilder::GetInlinedArgumentsElementsLength(
+    FastFixedArray elements) {
+  switch (elements.type) {
+    case FastFixedArray::kEmpty:
+      return GetInt32Constant(0);
+    case FastFixedArray::kTagged:
+      return GetInt32Constant(elements.length);
+    default:
+      // The argument elements array are either empty or tagged.
+      UNREACHABLE();
+  }
+}
+
+ValueNode* MaglevGraphBuilder::GetArgumentsElementsLength(
+    FastArgumentsElements elements) {
+  switch (elements.type) {
+    case FastArgumentsElements::kRuntimeValue:
+      return elements.runtime_length;
+    case FastArgumentsElements::kFixedArray:
+      return GetInlinedArgumentsElementsLength(elements.fixed_array);
+    case FastArgumentsElements::kSloppy:
+      switch (elements.sloppy.type) {
+        case FastSloppyArgumentsElements::kRuntimeValue:
+          return elements.sloppy.runtime_length;
+        case FastSloppyArgumentsElements::kFixedArray:
+          return GetInlinedArgumentsElementsLength(elements.sloppy.fixed_array);
+      }
+  }
+}
 
 template <CreateArgumentsType type>
-ValueNode* MaglevGraphBuilder::BuildArgumentsObject() {
-  ValueNode* length = AddNewNode<ArgumentsLength>({});
-  EnsureType(length, NodeType::kSmi);
-  int param_count = parameter_count_without_receiver();
-  ValueNode* object;
+FastArgumentsObject MaglevGraphBuilder::BuildFastArgumentsObject() {
   switch (type) {
-    case CreateArgumentsType::kMappedArguments: {
-      if (param_count == 0) {
+    case CreateArgumentsType::kMappedArguments:
+      if (parameter_count_without_receiver() == 0) {
         // If there is no aliasing, the arguments object elements are not
         // special in any way, we can just return an unmapped backing store.
-        ArgumentsElements* elements = AddNewNode<ArgumentsElements>(
-            {GetTaggedValue(length)}, CreateArgumentsType::kUnmappedArguments,
-            param_count);
-        FastArgumentsObject arguments(
+        return FastArgumentsObject(
             NewObjectId(),
             broker()->target_native_context().sloppy_arguments_map(broker()),
-            length, elements, GetClosure());
-        object =
-            BuildAllocateFastObject<type>(arguments, AllocationType::kYoung);
+            BuildUnmappedArgumentsElements(), GetClosure());
       } else {
-        // The {unmapped_elements} correspond to the extra arguments
-        // (overapplication) that do not need be "mapped" to the actual
-        // arguments. Mapped arguments are accessed via the context, whereas
-        // unmapped arguments are simply accessed via this fixed array. See
-        // SloppyArgumentsElements in src/object/arguments.h.
-        ArgumentsElements* unmapped_elements = AddNewNode<ArgumentsElements>(
-            {GetTaggedValue(length)}, CreateArgumentsType::kMappedArguments,
-            param_count);
-        FastSloppyArgumentsElements sloppy_elements(
-            NewObjectId(), param_count, GetContext(), unmapped_elements);
-        FastArgumentsObject arguments(
+        return FastArgumentsObject(
             NewObjectId(),
             broker()->target_native_context().fast_aliased_arguments_map(
                 broker()),
-            length, sloppy_elements, GetClosure());
-        object =
-            BuildAllocateFastObject<type>(arguments, AllocationType::kYoung);
+            BuildMappedArgumentsElements(), GetClosure());
       }
-      break;
-    }
-    case CreateArgumentsType::kUnmappedArguments: {
-      ArgumentsElements* elements = AddNewNode<ArgumentsElements>(
-          {GetTaggedValue(length)}, type, param_count);
-      FastArgumentsObject arguments(
+    case CreateArgumentsType::kUnmappedArguments:
+      return FastArgumentsObject(
           NewObjectId(),
           broker()->target_native_context().strict_arguments_map(broker()),
-          length, elements);
-      object = BuildAllocateFastObject<type>(arguments, AllocationType::kYoung);
-      break;
-    }
-    case CreateArgumentsType::kRestParameter: {
-      ValueNode* rest_length = AddNewNode<RestLength>({}, param_count);
-      EnsureType(rest_length, NodeType::kSmi);
-      ArgumentsElements* elements = AddNewNode<ArgumentsElements>(
-          {GetTaggedValue(length)}, type, param_count);
-      FastArgumentsObject arguments(
+          BuildUnmappedArgumentsElements());
+    case CreateArgumentsType::kRestParameter:
+      return FastArgumentsObject(
           NewObjectId(),
           broker()->target_native_context().js_array_packed_elements_map(
               broker()),
-          length, elements, rest_length);
-      object = BuildAllocateFastObject<type>(arguments, AllocationType::kYoung);
-      break;
-    }
+          BuildRestParameterElements());
   }
+}
+
+template <CreateArgumentsType type>
+ValueNode* MaglevGraphBuilder::BuildAndAllocateArgumentsObject() {
+  auto object = BuildFastArgumentsObject<type>();
+  ValueNode* arguments =
+      BuildAllocateFastObject(object, AllocationType::kYoung);
   // TODO(leszeks): Don't eagerly clear the raw allocation, have the next side
   // effect clear it.
   ClearCurrentAllocationBlock();
-  return object;
+  return arguments;
 }
 
 ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
     FastField value, AllocationType allocation_type) {
   switch (value.type) {
+    case FastField::kRuntimeValue:
+      return value.runtime_value;
     case FastField::kObject:
       return BuildAllocateFastObject(value.object, allocation_type);
     case FastField::kMutableDouble: {
@@ -9664,39 +9767,56 @@ void MaglevGraphBuilder::VisitCreateWithContext() {
       BuildCallRuntime(Runtime::kPushWithContext, {object, scope_info}));
 }
 
+bool MaglevGraphBuilder::CanAllocateSloppyArgumentElements() {
+  return SloppyArgumentsElements::SizeFor(parameter_count()) <=
+         kMaxRegularHeapObjectSize;
+}
+
+bool MaglevGraphBuilder::CanAllocateInlinedArgumentElements() {
+  DCHECK(is_inline());
+  return FixedArray::SizeFor(argument_count_without_receiver()) <=
+         kMaxRegularHeapObjectSize;
+}
+
 void MaglevGraphBuilder::VisitCreateMappedArguments() {
   compiler::SharedFunctionInfoRef shared =
       compilation_unit_->shared_function_info();
-  if (is_inline() || shared.object()->has_duplicate_parameters()) {
-    SetAccumulator(
-        BuildCallRuntime(Runtime::kNewSloppyArguments, {GetClosure()}));
-  } else if (CanAllocateSloppyArgumentElements(
-                 parameter_count_without_receiver())) {
-    SetAccumulator(
-        BuildArgumentsObject<CreateArgumentsType::kMappedArguments>());
-  } else {
-    SetAccumulator(
-        BuildCallBuiltin<Builtin::kFastNewSloppyArguments>({GetClosure()}));
+  if (!shared.object()->has_duplicate_parameters()) {
+    if (((is_inline() && CanAllocateInlinedArgumentElements()) ||
+         (!is_inline() && CanAllocateSloppyArgumentElements()))) {
+      SetAccumulator(BuildAndAllocateArgumentsObject<
+                     CreateArgumentsType::kMappedArguments>());
+      return;
+    } else if (!is_inline()) {
+      SetAccumulator(
+          BuildCallBuiltin<Builtin::kFastNewSloppyArguments>({GetClosure()}));
+      return;
+    }
   }
+  // Generic fallback.
+  SetAccumulator(
+      BuildCallRuntime(Runtime::kNewSloppyArguments, {GetClosure()}));
 }
 
 void MaglevGraphBuilder::VisitCreateUnmappedArguments() {
-  if (is_inline()) {
-    SetAccumulator(
-        BuildCallRuntime(Runtime::kNewStrictArguments, {GetClosure()}));
-  } else {
-    SetAccumulator(
-        BuildArgumentsObject<CreateArgumentsType::kUnmappedArguments>());
+  if (!is_inline() || CanAllocateInlinedArgumentElements()) {
+    SetAccumulator(BuildAndAllocateArgumentsObject<
+                   CreateArgumentsType::kUnmappedArguments>());
+    return;
   }
+  // Generic fallback.
+  SetAccumulator(
+      BuildCallRuntime(Runtime::kNewStrictArguments, {GetClosure()}));
 }
 
 void MaglevGraphBuilder::VisitCreateRestParameter() {
-  if (is_inline()) {
+  if (!is_inline() || CanAllocateInlinedArgumentElements()) {
     SetAccumulator(
-        BuildCallRuntime(Runtime::kNewRestParameter, {GetClosure()}));
-  } else {
-    SetAccumulator(BuildArgumentsObject<CreateArgumentsType::kRestParameter>());
+        BuildAndAllocateArgumentsObject<CreateArgumentsType::kRestParameter>());
+    return;
   }
+  // Generic fallback.
+  SetAccumulator(BuildCallRuntime(Runtime::kNewRestParameter, {GetClosure()}));
 }
 
 void MaglevGraphBuilder::PeelLoop() {
