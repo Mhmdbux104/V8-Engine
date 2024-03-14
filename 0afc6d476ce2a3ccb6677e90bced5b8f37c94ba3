@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1cc2603_822e8ae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-03-14T12:34:17Z",
+      "side": 1,
+      "message": "I count 6 LKGR_ONLY barrier builders.",
+      "revId": "0afc6d476ce2a3ccb6677e90bced5b8f37c94ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
