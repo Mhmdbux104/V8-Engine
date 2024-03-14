@@ -8295,17 +8295,16 @@ class LiftoffCompiler {
   // not compare this against 64 bits using quadword instructions.
   void LoadNullValueForCompare(Register null, LiftoffRegList pinned,
                                ValueType type) {
-    Tagged_t static_null =
-        wasm::GetWasmEngine()->compressed_wasm_null_value_or_zero();
+#if V8_STATIC_ROOTS_BOOL
     if (type != kWasmExternRef && type != kWasmNullExternRef &&
-        type != kWasmExnRef && type != kWasmNullExnRef && static_null != 0) {
-      // static_null is only set for builds with pointer compression.
-      DCHECK_LE(static_null, std::numeric_limits<uint32_t>::max());
-      __ LoadConstant(LiftoffRegister(null),
-                      WasmValue(static_cast<uint32_t>(static_null)));
-    } else {
-      LoadNullValue(null, type);
+        type != kWasmExnRef && type != kWasmNullExnRef) {
+      __ LoadConstant(
+          LiftoffRegister(null),
+          WasmValue(static_cast<uint32_t>(StaticReadOnlyRoot::kWasmNull)));
+      return;
     }
+#endif
+    LoadNullValue(null, type);
   }
 
   void LoadExceptionSymbol(Register dst, LiftoffRegList pinned,
