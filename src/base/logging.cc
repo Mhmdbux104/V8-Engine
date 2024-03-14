@@ -172,6 +172,12 @@ void V8_Fatal(const char* format, ...) {
   FailureMessage message(format, arguments);
   va_end(arguments);
 
+  // CLOUDFLARE HACK: Fall back to DCHECK handler, which can be overridden by
+  // embedder.
+  if (v8::base::g_dcheck_function != v8::base::DefaultDcheckHandler) {
+    v8::base::g_dcheck_function(file, line, message.message_);
+  }
+
   fflush(stdout);
   fflush(stderr);
 
