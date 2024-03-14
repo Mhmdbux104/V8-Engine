@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1be68ff_2c6ba274",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T09:53:08Z",
+      "side": 0,
+      "message": "These declarations only existed to confuse people. They had no implementation.",
+      "range": {
+        "startLine": 1683,
+        "startChar": 2,
+        "endLine": 1685,
+        "endChar": 54
+      },
+      "revId": "a0ee8d65eadb6a9a3ad391b7346db0f9f443adab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
