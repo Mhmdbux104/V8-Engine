@@ -247,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2687b2f3_97a8a518",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5416,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:59:30Z",
+      "side": 1,
+      "message": "That is indeed correct, although the implementations do differ by quite a bit.\nFollow-up CL: https://chromium-review.googlesource.com/c/v8/v8/+/5371764",
+      "parentUuid": "32459870_8219cf61",
+      "range": {
+        "startLine": 5416,
+        "startChar": 21,
+        "endLine": 5416,
+        "endChar": 75
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee8d61fd_c21964b8",
