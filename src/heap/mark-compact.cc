@@ -756,6 +756,9 @@ void MarkCompactCollector::Finish() {
         sweeper_->GetTraceIdForFlowEvent(GCTracer::Scope::MC_SWEEP),
         TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
 
+    // Delay releasing empty new space pages and dead new large object pages
+    // until after pointer updating is done because dead old space objects may
+    // have slots pointing to these pages and will need to be updated.
     DCHECK_IMPLIES(!v8_flags.minor_ms,
                    empty_new_space_pages_to_be_swept_.empty());
     if (!empty_new_space_pages_to_be_swept_.empty()) {
@@ -5433,6 +5436,10 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
     if (!marking_state_->IsMarked(object)) {
       // Object is dead and page can be released.
       space->RemovePage(current);
+      // Delay releasing dead large object pages until after pointer updating is
+      // done because dead old space objects may have old-to-new slots (which
+      // were possibly later overriden with old-to-old references) that are
+      // pointing to these pages and will need to be updated.
       heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kPostpone,
                                       current);
 

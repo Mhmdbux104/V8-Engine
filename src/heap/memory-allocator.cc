@@ -83,11 +83,6 @@ size_t MemoryAllocator::Pool::NumberOfCommittedChunks() const {
   return pooled_chunks_.size();
 }
 
-int MemoryAllocator::Pool::NumberOfChunks() const {
-  base::MutexGuard guard(&mutex_);
-  return static_cast<int>(pooled_chunks_.size());
-}
-
 size_t MemoryAllocator::Pool::CommittedBufferedMemory() const {
   return NumberOfCommittedChunks() * PageMetadata::kPageSize;
 }
@@ -418,28 +413,40 @@ void MemoryAllocator::PerformFreeMemory(MutablePageMetadata* chunk_metadata) {
   reservation->Free();
 }
 
+bool MemoryAllocator::ShouldPoolPages() const {
+  if (!v8_flags.minor_ms) return true;
+  size_t committed_size =
+      isolate_->heap()->CommittedMemory() + pool()->CommittedBufferedMemory();
+  size_t allocated_size = isolate_->heap()->SizeOfObjects();
+  return allocated_size >
+         (committed_size *
+          v8_flags
+              .minor_ms_min_allocated_to_committed_memory_ratio_for_page_pooling);
+}
+
 void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
                            MutablePageMetadata* chunk_metadata) {
   MemoryChunk* chunk = chunk_metadata->Chunk();
   RecordMemoryChunkDestroyed(chunk);
-
+  PreFreeMemory(chunk_metadata);
   switch (mode) {
     case FreeMode::kImmediately:
-      PreFreeMemory(chunk_metadata);
       PerformFreeMemory(chunk_metadata);
-      break;
-    case FreeMode::kPostpone:
-      PreFreeMemory(chunk_metadata);
-      // Record page to be freed later.
-      queued_pages_to_be_freed_.push_back(chunk_metadata);
       break;
     case FreeMode::kPool:
       DCHECK_EQ(chunk_metadata->size(),
                 static_cast<size_t>(MutablePageMetadata::kPageSize));
       DCHECK_EQ(chunk->executable(), NOT_EXECUTABLE);
-      PreFreeMemory(chunk_metadata);
-      // The chunks added to this queue will be cached until memory reducing GC.
-      pool()->Add(chunk_metadata);
+      if (ShouldPoolPages()) {
+        // The chunks added to this queue will be cached until memory reducing
+        // GC.
+        pool()->Add(chunk_metadata);
+        break;
+      }
+      [[fallthrough]];
+    case FreeMode::kPostpone:
+      // Record page to be freed later.
+      queued_pages_to_be_freed_.push_back(chunk_metadata);
       break;
   }
 }
