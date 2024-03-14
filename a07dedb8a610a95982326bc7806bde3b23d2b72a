@@ -140,6 +140,23 @@
       "parentUuid": "d724a0b2_3d3b2edf",
       "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d5fbeb_54db8e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-14T07:58:58Z",
+      "side": 1,
+      "message": "heap changes lgtm. As long as we keep the raw try methods internal and expose a `MaybeHandle\u003c\u003e TryXXX()` I think this is well encapsulated.\n\nOn issue we have is that there\u0027s nothing really preventing us (or others) from refactoring this away. Is there a way to write a test with concurrent compiler that would otherwise fail?",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
