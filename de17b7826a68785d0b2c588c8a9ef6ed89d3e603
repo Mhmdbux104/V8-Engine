@@ -16,6 +16,40 @@
       "message": "PTAL.",
       "revId": "de17b7826a68785d0b2c588c8a9ef6ed89d3e603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd3198c_2cb1ef0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T10:25:04Z",
+      "side": 1,
+      "message": "Nice! LGTM with one suggestion.",
+      "revId": "de17b7826a68785d0b2c588c8a9ef6ed89d3e603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78354af5_a45616ce",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T10:25:04Z",
+      "side": 1,
+      "message": "Should we DCHECK here that the stored limit is still `0`? Otherwise I am not sure what happens when this callback runs twice.",
+      "revId": "de17b7826a68785d0b2c588c8a9ef6ed89d3e603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
