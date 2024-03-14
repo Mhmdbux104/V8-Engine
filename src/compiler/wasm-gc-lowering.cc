@@ -105,14 +105,14 @@ Node* WasmGCLowering::Null(wasm::ValueType type) {
 }
 
 Node* WasmGCLowering::IsNull(Node* object, wasm::ValueType type) {
-  Tagged_t static_null =
-      wasm::GetWasmEngine()->compressed_wasm_null_value_or_zero();
   Node* null_value =
+#if V8_COMPRESS_POINTERS
       !wasm::IsSubtypeOf(type, wasm::kWasmExternRef, module_) &&
-              !wasm::IsSubtypeOf(type, wasm::kWasmExnRef, module_) &&
-              static_null != 0
-          ? gasm_.UintPtrConstant(static_null)
-          : Null(type);
+              !wasm::IsSubtypeOf(type, wasm::kWasmExnRef, module_)
+          ? gasm_.UintPtrConstant(StaticReadOnlyRoot::kWasmNull)
+          :
+#endif
+          Null(type);
   return gasm_.TaggedEqual(object, null_value);
 }
 
