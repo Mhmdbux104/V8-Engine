@@ -426,21 +426,15 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
   } else {
     RecordNormalPageDestroyed(*PageMetadata::cast(chunk_metadata));
   }
+  PreFreeMemory(chunk_metadata);
   switch (mode) {
     case FreeMode::kImmediately:
-      PreFreeMemory(chunk_metadata);
       PerformFreeMemory(chunk_metadata);
-      break;
-    case FreeMode::kPostpone:
-      PreFreeMemory(chunk_metadata);
-      // Record page to be freed later.
-      queued_pages_to_be_freed_.push_back(chunk_metadata);
       break;
     case FreeMode::kPool:
       DCHECK_EQ(chunk_metadata->size(),
                 static_cast<size_t>(MutablePageMetadata::kPageSize));
       DCHECK_EQ(chunk->executable(), NOT_EXECUTABLE);
-      PreFreeMemory(chunk_metadata);
       // The chunks added to this queue will be cached until memory reducing GC.
       pool()->Add(chunk_metadata);
       break;
@@ -727,13 +721,6 @@ void MemoryAllocator::RecordLargePageDestroyed(const LargePageMetadata& page) {
   USE(size);
   DCHECK_EQ(1u, size);
 #endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
-}
-
-void MemoryAllocator::ReleaseQueuedPages() {
-  for (auto* chunk : queued_pages_to_be_freed_) {
-    PerformFreeMemory(chunk);
-  }
-  queued_pages_to_be_freed_.clear();
 }
 
 }  // namespace internal

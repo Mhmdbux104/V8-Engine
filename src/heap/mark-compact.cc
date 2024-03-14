@@ -757,6 +757,9 @@ void MarkCompactCollector::Finish() {
         sweeper_->GetTraceIdForFlowEvent(GCTracer::Scope::MC_SWEEP),
         TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
 
+    // Delay releasing empty new space pages and dead new large object pages
+    // until after pointer updating is done because dead old space objects may
+    // have slots pointing to these pages that will be updated.
     DCHECK_IMPLIES(!v8_flags.minor_ms,
                    empty_new_space_pages_to_be_swept_.empty());
     if (!empty_new_space_pages_to_be_swept_.empty()) {
@@ -826,9 +829,6 @@ void MarkCompactCollector::Finish() {
   weak_objects_.next_ephemerons.Clear();
 
   sweeper_->StartMajorSweeperTasks();
-
-  // Release empty pages now, when the pointer-update phase is done.
-  heap_->memory_allocator()->ReleaseQueuedPages();
 
   // Shrink pages if possible after processing and filtering slots.
   ShrinkPagesToObjectSizes(heap_, heap_->lo_space());
@@ -5353,7 +5353,6 @@ void MarkCompactCollector::StartSweepNewSpace() {
     paged_space->StartShrinking();
   }
 
-  DCHECK(empty_new_space_pages_to_be_swept_.empty());
   for (auto it = paged_space->begin(); it != paged_space->end();) {
     PageMetadata* p = *(it++);
     DCHECK(p->SweepingDone());
@@ -5366,7 +5365,7 @@ void MarkCompactCollector::StartSweepNewSpace() {
     if (paged_space->ShouldReleaseEmptyPage()) {
       paged_space->ReleasePage(p);
     } else {
-      empty_new_space_pages_to_be_swept_.push_back(p);
+      sweeper_->SweepEmptyNewSpacePage(p);
     }
     will_be_swept++;
   }
@@ -5431,7 +5430,7 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
     if (!marking_state_->IsMarked(object)) {
       // Object is dead and page can be released.
       space->RemovePage(current);
-      heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kPostpone,
+      heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
                                       current);
 
       continue;
@@ -5503,6 +5502,11 @@ void MarkCompactCollector::Sweep() {
                                 ThreadKind::kMain);
     StartSweepNewSpace();
   }
+
+  // if (heap_->new_lo_space()) {
+  //   TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_SWEEP_NEW_LO);
+  //   SweepLargeSpace(heap_->new_lo_space());
+  // }
 
   sweeper_->StartMajorSweeping();
 }

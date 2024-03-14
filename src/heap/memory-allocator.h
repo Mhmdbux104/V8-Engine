@@ -96,11 +96,6 @@ class MemoryAllocator {
     // Frees page immediately on the main thread.
     kImmediately,
 
-    // Postpone freeing, until MemoryAllocator::ReleaseQueuedPages() is called.
-    // This is used in the major GC to allow the pointer-update phase to touch
-    // dead memory.
-    kPostpone,
-
     // Pool page.
     kPool,
   };
@@ -248,10 +243,6 @@ class MemoryAllocator {
   void RecordNormalPageDestroyed(const PageMetadata& page);
   void RecordLargePageCreated(const LargePageMetadata& page);
   void RecordLargePageDestroyed(const LargePageMetadata& page);
-
-  // We postpone page freeing until the pointer-update phase is done (updating
-  // slots may happen for dead objects which point to dead memory).
-  void ReleaseQueuedPages();
 
  private:
   // Used to store all data about MemoryChunk allocation, e.g. in
@@ -433,7 +424,6 @@ class MemoryAllocator {
 
   base::Optional<VirtualMemory> reserved_chunk_at_virtual_memory_limit_;
   Pool pool_;
-  std::vector<MutablePageMetadata*> queued_pages_to_be_freed_;
 
 #ifdef DEBUG
   // Data structure to remember allocated executable memory chunks.
