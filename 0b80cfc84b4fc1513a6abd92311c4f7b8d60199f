@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "165eeeec_5355bfdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:12:20Z",
+      "side": 1,
+      "message": "\u003e Thanks for cleaning this up!\n\nAfter your review I feel bad because I just regex-renamed the thing and you took the time to actually clean it up... 😊\n\n\u003e Isn\u0027t it cool that [...]\n\nYes, I dislike macros but this part is pretty awesome. 😊\n\n\u003e Semi-related possible followup: [...]\n\nOh right, I\u0027ll create a CL for that. 😎",
+      "parentUuid": "4ab67288_6a7c9550",
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef54bf6c_ab27387b",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-14T16:11:44Z",
       "side": 1,
       "message": "We could inline this entire function into its single call site. I don\u0027t feel strongly about it either way because I\u0027m not sure whether it\u0027d be an overall readability win or not.",
+      "range": {
+        "startLine": 5308,
+        "startChar": 6,
+        "endLine": 5308,
+        "endChar": 19
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3510d58_8f15c064",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5308,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:12:20Z",
+      "side": 1,
+      "message": "Given the size of it it might be a readability win to keep it outlined.\nBoth making the switch case smaller as well as having less indentation in `ParseBrOnCast` implementation.",
+      "parentUuid": "ef54bf6c_ab27387b",
       "range": {
         "startLine": 5308,
         "startChar": 6,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde25afb_f2b43c0a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5320,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb2eda35_bd11772b",
+      "range": {
+        "startLine": 5320,
+        "startChar": 22,
+        "endLine": 5320,
+        "endChar": 36
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e711f219_f6e42316",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "391924fc_8fc0f7a9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5338,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e711f219_f6e42316",
+      "range": {
+        "startLine": 5338,
+        "startChar": 8,
+        "endLine": 5338,
+        "endChar": 34
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b81a0d3_799d2c0c",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-03-14T16:11:44Z",
       "side": 1,
       "message": "We could hard-code the opcode name now, here and in five more places below (through line 5473). Performance of the error case doesn\u0027t matter, but perhaps binary size would be slightly smaller?",
+      "range": {
+        "startLine": 5341,
+        "startChar": 24,
+        "endLine": 5341,
+        "endChar": 56
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d87fccf_a4baa866",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5341,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:12:20Z",
+      "side": 1,
+      "message": "Right, binary size is a good argument to hard-code it. Done.",
+      "parentUuid": "3b81a0d3_799d2c0c",
       "range": {
         "startLine": 5341,
         "startChar": 24,
@@ -156,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aacabff_2c0e37e1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5427,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee8d61fd_c21964b8",
+      "range": {
+        "startLine": 5427,
+        "startChar": 25,
+        "endLine": 5427,
+        "endChar": 39
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ed26ae_d3b0fc05",
@@ -169,6 +307,30 @@
       "writtenOn": "2024-03-14T16:11:44Z",
       "side": 1,
       "message": "Here we `Peek()`, and then before the stack matters again for the `TypeCheckBranch` call, we `Drop(obj)`. Why not `Pop()` right away?",
+      "range": {
+        "startLine": 5445,
+        "startChar": 16,
+        "endLine": 5445,
+        "endChar": 20
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5e5e74_4278b992",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5445,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:12:20Z",
+      "side": 1,
+      "message": "I guess, when I wrote it I didn\u0027t know that `ValidateStackValue` doesn\u0027t care about the decoder stack and only refers to the error message shown. Done.",
+      "parentUuid": "38ed26ae_d3b0fc05",
       "range": {
         "startLine": 5445,
         "startChar": 16,
@@ -202,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "467ad3d8_6b950576",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5480,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eb3bb46_9905219b",
+      "range": {
+        "startLine": 5480,
+        "startChar": 4,
+        "endLine": 5480,
+        "endChar": 37
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9b9f2c6_0cfb16b9",
@@ -215,6 +401,30 @@
       "writtenOn": "2024-03-14T16:11:44Z",
       "side": 1,
       "message": "Per the `DCHECK` in line 5428, this is dead code.",
+      "range": {
+        "startLine": 5492,
+        "startChar": 4,
+        "endLine": 5497,
+        "endChar": 5
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93814e4e_db5a47d4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5497,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b9f2c6_0cfb16b9",
       "range": {
         "startLine": 5492,
         "startChar": 4,
