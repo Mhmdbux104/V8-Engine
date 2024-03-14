@@ -1303,6 +1303,9 @@ MaybeHandle<Code> CompileMaglev(Isolate* isolate, Handle<JSFunction> function,
 
   DCHECK(IsConcurrent(mode));
 
+  if (!isolate->maglev_concurrent_dispatcher()->IsQueueAvailable()) {
+    return {};
+  }
   // Enqueue it.
   isolate->maglev_concurrent_dispatcher()->EnqueueJob(std::move(job));
 

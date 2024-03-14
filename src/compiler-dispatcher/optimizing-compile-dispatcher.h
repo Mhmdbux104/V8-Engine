@@ -23,6 +23,86 @@ class TurbofanCompilationJob;
 class RuntimeCallStats;
 class SharedFunctionInfo;
 
+template <typename T>
+// Circular queue of incoming recompilation tasks (including OSR).
+class V8_EXPORT_PRIVATE OptimizingCompileDispatcherQueue {
+ public:
+  inline bool IsAvailable() {
+    base::MutexGuard access_input_queue(&mutex_);
+    return length_ < capacity_;
+  }
+
+  inline int Length() {
+    base::MutexGuard access_queue(&mutex_);
+    return length_;
+  }
+
+  explicit OptimizingCompileDispatcherQueue(int capacity)
+      : capacity_(capacity), length_(0), shift_(0) {
+    queue_ = NewArray<T*>(capacity_);
+  }
+
+  ~OptimizingCompileDispatcherQueue() { DeleteArray(queue_); }
+
+  T* Dequeue() {
+    base::MutexGuard access_input_queue_(&mutex_);
+    if (length_ == 0) return nullptr;
+    T* job = queue_[QueueIndex(0)];
+    DCHECK_NOT_NULL(job);
+    shift_ = QueueIndex(1);
+    length_--;
+    return job;
+  }
+
+  void Enqueue(T* job) {
+    base::MutexGuard access(&mutex_);
+    DCHECK_LT(length_, capacity_);
+    queue_[QueueIndex(length_)] = job;
+    length_++;
+  }
+
+  template <typename Dispose>
+  void Flush(const Dispose& dispose) {
+    base::MutexGuard access(&mutex_);
+    while (length_ > 0) {
+      std::unique_ptr<T> job(queue_[QueueIndex(0)]);
+      DCHECK_NOT_NULL(job);
+      shift_ = QueueIndex(1);
+      length_--;
+      dispose(job.get());
+    }
+  }
+
+  template <typename Select>
+  void Bump(const Select& select) {
+    DCHECK(IsAvailable());
+    if (length_ > 1) {
+      // Add job to the back of the input queue.
+      base::MutexGuard access(&mutex_);
+      for (int i = length_ - 1; i > 1; --i) {
+        if (select(queue_[QueueIndex(i)])) {
+          std::swap(queue_[QueueIndex(i)], queue_[QueueIndex(0)]);
+          return;
+        }
+      }
+    }
+  }
+
+ private:
+  inline int QueueIndex(int i) {
+    int result = (i + shift_) % capacity_;
+    DCHECK_LE(0, result);
+    DCHECK_LT(result, capacity_);
+    return result;
+  }
+
+  T** queue_;
+  int capacity_;
+  int length_;
+  int shift_;
+  base::Mutex mutex_;
+};
+
 class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
  public:
   explicit OptimizingCompileDispatcher(Isolate* isolate);
@@ -36,15 +116,7 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
   void AwaitCompileTasks();
   void InstallOptimizedFunctions();
 
-  inline bool IsQueueAvailable() {
-    base::MutexGuard access_input_queue(&input_queue_mutex_);
-    return input_queue_length_ < input_queue_capacity_;
-  }
-
-  inline int InputQueueLength() {
-    base::MutexGuard access_input_queue(&input_queue_mutex_);
-    return input_queue_length_;
-  }
+  inline bool IsQueueAvailable() { return input_queue_.IsAvailable(); }
 
   static bool Enabled() { return v8_flags.concurrent_recompilation; }
 
@@ -59,6 +131,8 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
     CHECK(!HasJobs());
     finalize_ = finalize;
   }
+
+  void Bump(Tagged<JSFunction> function);
 
  private:
   class CompileTask;
@@ -75,21 +149,9 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
   void CompileNext(TurbofanCompilationJob* job, LocalIsolate* local_isolate);
   TurbofanCompilationJob* NextInput(LocalIsolate* local_isolate);
 
-  inline int InputQueueIndex(int i) {
-    int result = (i + input_queue_shift_) % input_queue_capacity_;
-    DCHECK_LE(0, result);
-    DCHECK_LT(result, input_queue_capacity_);
-    return result;
-  }
-
   Isolate* isolate_;
 
-  // Circular queue of incoming recompilation tasks (including OSR).
-  TurbofanCompilationJob** input_queue_;
-  int input_queue_capacity_;
-  int input_queue_length_;
-  int input_queue_shift_;
-  base::Mutex input_queue_mutex_;
+  OptimizingCompileDispatcherQueue<TurbofanCompilationJob> input_queue_;
 
   // Queue of recompilation tasks ready to be installed (excluding OSR).
   std::queue<TurbofanCompilationJob*> output_queue_;
