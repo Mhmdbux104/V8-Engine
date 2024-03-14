@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b320b1_0debdc9d",
+        "filename": "generators.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-03-14T15:13:37Z",
+      "side": 1,
+      "message": "there is; and that is the implementation 😊",
+      "parentUuid": "bf391b1a_6f430d19",
+      "range": {
+        "startLine": 285,
+        "startChar": 24,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "0afc6d476ce2a3ccb6677e90bced5b8f37c94ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce3183d2_0dc0af52",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfe4dd9_8a4815f6",
+        "filename": "generators.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-03-14T15:13:37Z",
+      "side": 1,
+      "message": "For sure; otherwise the implementation guarantees the insertion order http://shortn/_26ru0KEaXM",
+      "parentUuid": "ce3183d2_0dc0af52",
+      "range": {
+        "startLine": 292,
+        "startChar": 42,
+        "endLine": 292,
+        "endChar": 46
+      },
+      "revId": "0afc6d476ce2a3ccb6677e90bced5b8f37c94ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f64d001_4b88d36a",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-03-14T14:55:01Z",
       "side": 1,
       "message": "nit: Is this line necessary? Is the dict reference not already updating? Or is it a copy automatically?",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 48
+      },
+      "revId": "0afc6d476ce2a3ccb6677e90bced5b8f37c94ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c846ff23_07f15387",
+        "filename": "lib/lib.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-03-14T15:13:37Z",
+      "side": 1,
+      "message": "This is mitigating the rare situation where we do not have properties in the holder, and we update the default value.",
+      "parentUuid": "4f64d001_4b88d36a",
       "range": {
         "startLine": 463,
         "startChar": 4,
