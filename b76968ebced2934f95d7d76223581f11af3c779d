@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba246ec3_408b5e19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-14T10:39:55Z",
+      "side": 1,
+      "message": "lgtm, thanks for the explanation.\n\nCouldn\u0027t the same also happen for e.g., truncating vs. non truncating i32?",
+      "revId": "b76968ebced2934f95d7d76223581f11af3c779d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
