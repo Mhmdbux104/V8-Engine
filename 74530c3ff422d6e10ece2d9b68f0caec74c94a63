@@ -166,6 +166,30 @@
       },
       "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a628f85f_41faab71",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-03-14T13:07:23Z",
+      "side": 0,
+      "message": "Hi! sorry for the delay, I finally got around to writing the first draft of the design doc at https://docs.google.com/document/d/1qdOZxy7OXvC9yJ48AFXFAbyk_YeJiruqT5uaVAnQByU/edit?usp\u003dsharing. PTAL and provide feedback at your convenience!",
+      "parentUuid": "1ea1a286_7a80edad",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "74530c3ff422d6e10ece2d9b68f0caec74c94a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
