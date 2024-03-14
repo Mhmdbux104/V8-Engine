@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d59fc1_50ecb3e8",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6054,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T15:52:46Z",
+      "side": 1,
+      "message": "Thanks for the comment, that helps. It still feels suboptimal. Why does the graph builder know that we are in unreachable code but the function body decoder does not?\nAnyway, probably something to fix in a follow-up. Let\u0027s land the immediate fix first.",
+      "parentUuid": "0d72dae2_3b4c9761",
+      "revId": "9858623f69b8e20933b8f8d6ddd6008ac571c11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6645761b_a94dc1f4",
