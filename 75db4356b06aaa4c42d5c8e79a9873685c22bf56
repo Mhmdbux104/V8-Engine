@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e95f2c4_18121d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-14T09:27:04Z",
+      "side": 1,
+      "message": "PTAL, Oli! A little bit tricky, but I think that the DCHECK was just too strict, cf the CL description :)",
+      "revId": "75db4356b06aaa4c42d5c8e79a9873685c22bf56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
