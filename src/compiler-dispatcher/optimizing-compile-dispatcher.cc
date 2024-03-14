@@ -236,6 +236,23 @@ void OptimizingCompileDispatcher::QueueForOptimization(
   job_handle_->NotifyConcurrencyIncrease();
 }
 
+void OptimizingCompileDispatcher::Bump(Tagged<JSFunction> function) {
+  DCHECK(IsQueueAvailable());
+  if (input_queue_length_ > 1) {
+    // Add job to the back of the input queue.
+    base::MutexGuard access_input_queue(&input_queue_mutex_);
+    for (int i = input_queue_length_ - 1; i > 1; --i) {
+      if (*input_queue_[InputQueueIndex(i)]
+               ->compilation_info()
+               ->shared_info() == function->shared()) {
+        std::swap(input_queue_[InputQueueIndex(i)],
+                  input_queue_[InputQueueIndex(0)]);
+        return;
+      }
+    }
+  }
+}
+
 OptimizingCompileDispatcher::OptimizingCompileDispatcher(Isolate* isolate)
     : isolate_(isolate),
       input_queue_capacity_(v8_flags.concurrent_recompilation_queue_length),

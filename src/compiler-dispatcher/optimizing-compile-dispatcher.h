@@ -60,6 +60,8 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
     finalize_ = finalize;
   }
 
+  void Bump(Tagged<JSFunction> function);
+
  private:
   class CompileTask;
 

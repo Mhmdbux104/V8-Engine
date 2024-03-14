@@ -11,6 +11,7 @@
 #include "src/codegen/compiler.h"
 #include "src/codegen/pending-optimization-table.h"
 #include "src/common/globals.h"
+#include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/diagnostics/code-tracer.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
@@ -288,6 +289,9 @@ void TieringManager::MaybeOptimizeFrame(Tagged<JSFunction> function,
       V8_UNLIKELY(IsInProgress(osr_tiering_state))) {
     // Note: This effectively disables further tiering actions (e.g. OSR, or
     // tiering up into Maglev) for the function while it is being compiled.
+    if (IsRequestTurbofan(tiering_state)) {
+      isolate_->optimizing_compile_dispatcher()->Bump(function);
+    }
     TraceInOptimizationQueue(function, current_code_kind);
     return;
   }
