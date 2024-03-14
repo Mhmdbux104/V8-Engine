@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1077d74a_bac595ec",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 10623,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-03-14T12:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577592f0_9687557b",
+      "revId": "89e864f90903f08cd6d83269ab80721d00dc6509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cecb4001_9a90665b",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-14T09:58:30Z",
       "side": 1,
       "message": "On the first CL, let\u0027s aim for retaining exact old behavior and keep all old tree closing.",
+      "revId": "89e864f90903f08cd6d83269ab80721d00dc6509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2377eee2_a3a35036",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-03-14T12:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cecb4001_9a90665b",
       "revId": "89e864f90903f08cd6d83269ab80721d00dc6509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

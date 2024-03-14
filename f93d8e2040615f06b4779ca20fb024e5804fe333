@@ -16,6 +16,24 @@
       "message": "Why this change?",
       "revId": "f93d8e2040615f06b4779ca20fb024e5804fe333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554e029b_7c2c3d4e",
+        "filename": "generated/sheriffed-builders.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-03-14T12:32:50Z",
+      "side": 0,
+      "message": "I\u0027ve made it a tree closer and like that it does not make it in this list anymore. But now I reverted to LKGR_ONLY.",
+      "parentUuid": "ab2cdcf0_1da620fe",
+      "revId": "f93d8e2040615f06b4779ca20fb024e5804fe333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
