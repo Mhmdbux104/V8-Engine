@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d72dae2_3b4c9761",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6054,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-03-14T14:35:04Z",
+      "side": 1,
+      "message": "If we are `__ generating_unreachabe_operations()` we might get an invalid index. I don\u0027t think it\u0027s worth using an OptionalOpIndex here specifically; we would have to use it consistently everywhere in the graph generator.",
+      "parentUuid": "c711a596_25c4748d",
+      "revId": "9858623f69b8e20933b8f8d6ddd6008ac571c11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6645761b_a94dc1f4",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-03-14T11:36:56Z",
       "side": 1,
       "message": "Did you try to minimize this? From the test it\u0027s hard to see how the specific situation is being created. Does this really need exception handling and imported strings?",
+      "revId": "9858623f69b8e20933b8f8d6ddd6008ac571c11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4951df80_c8701025",
+        "filename": "test/mjsunit/regress/wasm/regress-329464129.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-03-14T14:35:04Z",
+      "side": 1,
+      "message": "It does need both, to get to a state where the decoder thinks we are in reachable code, but the turboshaft graph builder knows we are not.",
+      "parentUuid": "6645761b_a94dc1f4",
       "revId": "9858623f69b8e20933b8f8d6ddd6008ac571c11a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
