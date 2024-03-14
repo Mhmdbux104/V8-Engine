@@ -16,6 +16,41 @@
       "message": "lgtm, thanks for the explanation.\n\nCouldn\u0027t the same also happen for e.g., truncating vs. non truncating i32?",
       "revId": "b76968ebced2934f95d7d76223581f11af3c779d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22512f9_fff00d27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-14T10:44:28Z",
+      "side": 1,
+      "message": "Thanks! :)",
+      "revId": "b76968ebced2934f95d7d76223581f11af3c779d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4b457f_b42fda38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-14T10:44:28Z",
+      "side": 1,
+      "message": "I don\u0027t think so: the only untagged Phis that we have are Int32, Float64 and HoleyFloat64. The only no-op conversion in-between these types is from Float64 to HoleyFloat64; all other conversions would have to be explicit.\n\nAlso, whenever we select Int32 as representation for a Phi, all of the conversions that we might introduce on the inputs have to be non-truncating (or, put otherwise, as far as Phi untagging is concerned, we never truncate anything).",
+      "parentUuid": "ba246ec3_408b5e19",
+      "revId": "b76968ebced2934f95d7d76223581f11af3c779d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
