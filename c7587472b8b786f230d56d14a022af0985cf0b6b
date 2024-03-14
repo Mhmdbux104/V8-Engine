@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3491d3c4_3fb88bc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-14T06:54:25Z",
+      "side": 1,
+      "message": "Saw this fly by: We are aware that GC on page navigation helps benchmarks but it\u0027s generally a busy time for the renderer and we deliberately opted against doing this.\n\nV8 already supported GC on navigation (via context disposal navigation) and it caused jank on real world websites.\n\nWhat we could though is schedule limited idle work that may or may not happen. E.g., we could schedule marking/sweeping if GC is already running because we can time-restrict the operations.",
+      "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
