@@ -33,6 +33,120 @@
       "message": "Hi Leszek,\n\nThis CL is part of the implementation of explicit resource management proposal (https://github.com/tc39/proposal-explicit-resource-management/tree/main). I would like to get feedback from you. Thanks for your time.\n\nRezvan",
       "revId": "1682db5026617a74e3d68796d018ced4e617737a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edb2401_9976796d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T00:23:03Z",
+      "side": 1,
+      "message": "lgtm % some comments. For the tests, could you double check the results against TypeScript\u0027s downleveled output?",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8589055_e8a1e34b",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T00:23:03Z",
+      "side": 1,
+      "message": "Usually when debug printing, it\u0027s fine to print out whatever the raw value of `state()` is. This code as written wouldn\u0027t print anything for state if it was an invalid value, which could happen due to bugs, and would be useful to see.",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29c0955_5cdbbbee",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T00:23:03Z",
+      "side": 1,
+      "message": "Please refactor this into a `BuildDisposedScope` like `BuildTryFinally`, then you can call `BuildDisposedScope([\u0026]() { GenerateBytecodeBodyWithoutImplicitFinalReturnBase(); })` here and `BuildDisposedScope([\u0026]() { VisitBlockDeclarationsAndStatements(stmt); })` below.",
+      "range": {
+        "startLine": 1704,
+        "startChar": 0,
+        "endLine": 1715,
+        "endChar": 28
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c4521b_c9a9eef5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T00:23:03Z",
+      "side": 1,
+      "message": "Hm, \"Base\" isn\u0027t as descriptive as I\u0027d like. I knew naming this method would be hard. Perhaps `GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose`?\n\nLeszek, WDYT?",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832fc730_3ae0a5ec",
+        "filename": "test/test262/local-tests/test/staging/built-ins/ExplicitResourceManagement/call-dispose-methods.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T00:23:03Z",
+      "side": 1,
+      "message": "`built-ins` isn\u0027t the right directory for these tests since they also test syntax. For now, let\u0027s just put it in a top-level directory called `explicit-resource-management`, i.e. `test/test262/local-tests/test/staging/explicit-resource-management/`.",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2296ab3d_9108efc0",
+        "filename": "test/test262/local-tests/test/staging/built-ins/ExplicitResourceManagement/call-dispose-methods.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T00:23:03Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 191,
+        "startChar": 60,
+        "endLine": 191,
+        "endChar": 66
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
