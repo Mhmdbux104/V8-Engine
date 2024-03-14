@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68acfe25_32790f22",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-14T17:38:17Z",
+      "side": 1,
+      "message": "I\u0027ll try later/separately to merge this young gen sweeping with the rest of sweeping",
+      "range": {
+        "startLine": 759,
+        "startChar": 7,
+        "endLine": 759,
+        "endChar": 12
+      },
+      "revId": "1a3ae9bf409f9e7c67e811640e4242e70e24f4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f9cbfe_91483db6",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-14T17:38:17Z",
+      "side": 1,
+      "message": "This only applies now to code and trusted now, which we have no reason to postpone.",
+      "range": {
+        "startLine": 343,
+        "startChar": 51,
+        "endLine": 343,
+        "endChar": 63
+      },
+      "revId": "1a3ae9bf409f9e7c67e811640e4242e70e24f4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

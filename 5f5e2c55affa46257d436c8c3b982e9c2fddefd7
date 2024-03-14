@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8893d94b_9b6f7917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-14T17:38:17Z",
+      "side": 1,
+      "message": "ptal.\n\nThis is what I had in mind. I\u0027m evaluating for the best threshold (minimum fragmentation without regressing benchmarks), but other than that I don\u0027t think anything will change.",
+      "revId": "5f5e2c55affa46257d436c8c3b982e9c2fddefd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0ec98a_1112abac",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-14T17:38:17Z",
+      "side": 1,
+      "message": "I\u0027m still evaluating the best value for this flag",
+      "range": {
+        "startLine": 2626,
+        "startChar": 71,
+        "endLine": 2626,
+        "endChar": 74
+      },
+      "revId": "5f5e2c55affa46257d436c8c3b982e9c2fddefd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b813a0_caac5be5",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-14T17:38:17Z",
+      "side": 1,
+      "message": "I\u0027m considering the whole heap atm (excluding read only). Alternatively, we could for example consider only non-large spaces, but I don\u0027t have a good argument for that.",
+      "range": {
+        "startLine": 420,
+        "startChar": 44,
+        "endLine": 420,
+        "endChar": 57
+      },
+      "revId": "5f5e2c55affa46257d436c8c3b982e9c2fddefd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
