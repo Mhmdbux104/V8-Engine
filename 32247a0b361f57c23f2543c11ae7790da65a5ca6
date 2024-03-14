@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "634b1577_41fe7550",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:14:53Z",
+      "side": 0,
+      "message": "Let\u0027s keep the old definitions as an alias for a few months to make bisecting easier.",
+      "range": {
+        "startLine": 524,
+        "startChar": 4,
+        "endLine": 524,
+        "endChar": 24
+      },
+      "revId": "32247a0b361f57c23f2543c11ae7790da65a5ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
