@@ -16,6 +16,24 @@
       "message": "Saw this fly by: We are aware that GC on page navigation helps benchmarks but it\u0027s generally a busy time for the renderer and we deliberately opted against doing this.\n\nV8 already supported GC on navigation (via context disposal navigation) and it caused jank on real world websites.\n\nWhat we could though is schedule limited idle work that may or may not happen. E.g., we could schedule marking/sweeping if GC is already running because we can time-restrict the operations.",
       "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5601ac_d8b71223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363716
+      },
+      "writtenOn": "2024-03-14T08:19:19Z",
+      "side": 1,
+      "message": "Hi Michael, thanks for the sharing from v8 side! Yeah, currently this is just a rough idea. We are still investigating the details and trying to find a balanced solution that won\u0027t hurt the performance of real world websites. If we have any updates, we\u0027ll come up you for some suggestions!\n\nBTW, you mentioned that you\u0027ve ever tried this via context disposal navigation, is there any external design doc or PoC patches that we can take a look? \n\nAlso, to get closer to the real world websites, which tests in the Pinpoint we can use to measure any bugs (e.g. jank you mentioned here)? Maybe some cases in `system.health`?\n\nThanks!",
+      "parentUuid": "3491d3c4_3fb88bc0",
+      "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
