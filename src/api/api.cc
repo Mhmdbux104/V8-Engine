@@ -9614,53 +9614,87 @@ void Isolate::RequestGarbageCollectionForTesting(GarbageCollectionType type,
   RequestGarbageCollectionForTesting(type);
 }
 
-Isolate* Isolate::GetCurrent() {
-  i::Isolate* i_isolate = i::Isolate::Current();
-  return reinterpret_cast<Isolate*>(i_isolate);
-}
+void Isolate::ScheduleGarbageCollectionIfNeeded(bool should_do_GC) {
+  i::Heap* heap = reinterpret_cast<i::Isolate*>(this)->heap();
+  // TODO: do we need to ensure current state is on idle?
+  static constexpr double minimumDelayBeforeLastGC = 30.0;  // 30_ms
+  static constexpr double extraDurationToAvoidExceedingVsyncDuringGC =
+      2.0;  // 2_ms
 
-Isolate* Isolate::TryGetCurrent() {
-  i::Isolate* i_isolate = i::Isolate::TryGetCurrent();
-  return reinterpret_cast<Isolate*>(i_isolate);
-}
+  double time_since_finish_last_GC =
+      i::V8::GetCurrentPlatform()->MonotonicallyIncreasingTime() *
+          static_cast<double>(base::Time::kMillisecondsPerSecond) -
+      heap->GetLastGCTime();
 
-bool Isolate::IsCurrent() const {
-  return reinterpret_cast<const i::Isolate*>(this)->IsCurrent();
-}
+  size_t heap_size_allocated_since_last_GC =
+      heap->SizeOfObjects() - heap->GetHeapSzieAfterLastGC();
 
-// static
-Isolate* Isolate::Allocate() {
-  return reinterpret_cast<Isolate*>(i::Isolate::New());
-}
+  if (should_do_GC && time_since_finish_last_GC > minimumDelayBeforeLastGC &&
+      heap_size_allocated_since_last_GC) {
+    double estimated_GC_duration =
+        (heap_size_allocated_since_last_GC / heap->GetLastGCSize()) *
+        heap->GetLastGCDuration().InMillisecondsF();
 
-Isolate::CreateParams::CreateParams() = default;
-
-Isolate::CreateParams::~CreateParams() = default;
-
-// static
-// This is separate so that tests can provide a different |isolate|.
-void Isolate::Initialize(Isolate* v8_isolate,
-                         const v8::Isolate::CreateParams& params) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
-  TRACE_EVENT_CALL_STATS_SCOPED(i_isolate, "v8", "V8.IsolateInitialize");
-  if (auto allocator = params.array_buffer_allocator_shared) {
-    CHECK(params.array_buffer_allocator == nullptr ||
-          params.array_buffer_allocator == allocator.get());
-    i_isolate->set_array_buffer_allocator(allocator.get());
-    i_isolate->set_array_buffer_allocator_shared(std::move(allocator));
-  } else {
-    CHECK_NOT_NULL(params.array_buffer_allocator);
-    i_isolate->set_array_buffer_allocator(params.array_buffer_allocator);
-  }
-  if (params.snapshot_blob != nullptr) {
-    i_isolate->set_snapshot_blob(params.snapshot_blob);
-  } else {
-    i_isolate->set_snapshot_blob(i::Snapshot::DefaultSnapshotBlob());
+    if (should_do_GC && time_since_finish_last_GC > minimumDelayBeforeLastGC &&
+        heap_size_allocated_since_last_GC) {
+      double estimated_GC_duration =
+          (heap_size_allocated_since_last_GC / heap->GetLastGCSize()) *
+          heap->GetLastGCDuration().InMillisecondsF();
+      if ((estimated_GC_duration + extraDurationToAvoidExceedingVsyncDuringGC) <
+          16) {
+        heap->PreciseCollectAllGarbage(
+            i::GCFlag::kNoFlags, i::GarbageCollectionReason::kExternalFinalize);
+      }
+    }
   }
 
-  if (params.fatal_error_callback) {
-    v8_isolate->SetFatalErrorHandler(params.fatal_error_callback);
+  Isolate* Isolate::GetCurrent() {
+    i::Isolate* i_isolate = i::Isolate::Current();
+    return reinterpret_cast<Isolate*>(i_isolate);
   }
+
+  Isolate* Isolate::TryGetCurrent() {
+    i::Isolate* i_isolate = i::Isolate::TryGetCurrent();
+    return reinterpret_cast<Isolate*>(i_isolate);
+  }
+
+  bool Isolate::IsCurrent() const {
+    return reinterpret_cast<const i::Isolate*>(this)->IsCurrent();
+  }
+
+  // static
+  Isolate* Isolate::Allocate() {
+    return reinterpret_cast<Isolate*>(i::Isolate::New());
+  }
+
+  Isolate::CreateParams::CreateParams() = default;
+
+  Isolate::CreateParams::~CreateParams() = default;
+
+  // static
+  // This is separate so that tests can provide a different |isolate|.
+  void Isolate::Initialize(Isolate * v8_isolate,
+                           const v8::Isolate::CreateParams& params) {
+    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+    TRACE_EVENT_CALL_STATS_SCOPED(i_isolate, "v8", "V8.IsolateInitialize");
+    if (auto allocator = params.array_buffer_allocator_shared) {
+      CHECK(params.array_buffer_allocator == nullptr ||
+            params.array_buffer_allocator == allocator.get());
+      i_isolate->set_array_buffer_allocator(allocator.get());
+      i_isolate->set_array_buffer_allocator_shared(std::move(allocator));
+    } else {
+      CHECK_NOT_NULL(params.array_buffer_allocator);
+      i_isolate->set_array_buffer_allocator(params.array_buffer_allocator);
+    }
+    if (params.snapshot_blob != nullptr) {
+      i_isolate->set_snapshot_blob(params.snapshot_blob);
+    } else {
+      i_isolate->set_snapshot_blob(i::Snapshot::DefaultSnapshotBlob());
+    }
+
+    if (params.fatal_error_callback) {
+      v8_isolate->SetFatalErrorHandler(params.fatal_error_callback);
+    }
 
 #if __clang__
 #pragma clang diagnostic push
