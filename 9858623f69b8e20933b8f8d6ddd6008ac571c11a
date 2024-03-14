@@ -16,6 +16,40 @@
       "message": "Clemens, PTAL.",
       "revId": "9858623f69b8e20933b8f8d6ddd6008ac571c11a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c711a596_25c4748d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6054,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T11:36:56Z",
+      "side": 1,
+      "message": "How can it happen that the index is invalid? Should it be an `OptionalOpIndex` then?",
+      "revId": "9858623f69b8e20933b8f8d6ddd6008ac571c11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6645761b_a94dc1f4",
+        "filename": "test/mjsunit/regress/wasm/regress-329464129.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T11:36:56Z",
+      "side": 1,
+      "message": "Did you try to minimize this? From the test it\u0027s hard to see how the specific situation is being created. Does this really need exception handling and imported strings?",
+      "revId": "9858623f69b8e20933b8f8d6ddd6008ac571c11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
