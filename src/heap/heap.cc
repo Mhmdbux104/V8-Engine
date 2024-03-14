@@ -6637,6 +6637,16 @@ void Heap::UpdateTotalGCTime(base::TimeDelta duration) {
   total_gc_time_ms_ += duration;
 }
 
+void Heap::UpdateLastGCDuration(base::TimeDelta duration) {
+  last_gc_duration_ = duration;
+}
+
+void Heap::UpdateSizeInLastGC(size_t size) { last_gc_size_ = size; }
+
+void Heap::UpdateHeapSizeAfterLastGC(size_t size) {
+  heap_size_after_last_gc_ = size;
+}
+
 void Heap::ExternalStringTable::CleanUpYoung() {
   int last = 0;
   Isolate* isolate = heap_->isolate();

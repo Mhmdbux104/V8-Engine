@@ -1327,6 +1327,11 @@ class Heap final {
     survived_since_last_expansion_ += survived;
   }
 
+  inline double GetLastGCTime() { return last_gc_time_; }
+  inline base::TimeDelta GetLastGCDuration() { return last_gc_duration_; }
+  inline size_t GetLastGCSize() { return last_gc_size_; }
+  inline size_t GetHeapSzieAfterLastGC() { return heap_size_after_last_gc_; }
+
   void UpdateNewSpaceAllocationCounter();
 
   V8_EXPORT_PRIVATE size_t NewSpaceAllocationCounter();
@@ -1876,6 +1881,12 @@ class Heap final {
 
   void UpdateTotalGCTime(base::TimeDelta duration);
 
+  void UpdateSizeInLastGC(size_t size);
+
+  void UpdateHeapSizeAfterLastGC(size_t size);
+
+  void Heap::UpdateLastGCDuration(base::TimeDelta duration);
+
   bool IsIneffectiveMarkCompact(size_t old_generation_size,
                                 double mutator_utilization);
   void CheckIneffectiveMarkCompact(size_t old_generation_size,
@@ -2231,6 +2242,13 @@ class Heap final {
 
   // Last time a garbage collection happened.
   double last_gc_time_ = 0.0;
+
+  // Duration of last garbage collection.
+  base::TimeDelta last_gc_duration_;
+  // Total size collected in last GC
+  size_t last_gc_size_ = 0;
+  // Heap size after last GC
+  size_t heap_size_after_last_gc_ = 0;
 
   std::unique_ptr<GCTracer> tracer_;
   std::unique_ptr<Sweeper> sweeper_;
