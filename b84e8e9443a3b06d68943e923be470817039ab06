@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214238a9_c86fa0a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T13:48:51Z",
+      "side": 1,
+      "message": "Some refactoring as a preparation and to avoid some Handles and HandleScopes. PTAL.",
+      "revId": "b84e8e9443a3b06d68943e923be470817039ab06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
