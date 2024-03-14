@@ -16,6 +16,52 @@
       "message": "Some refactoring as a preparation and to avoid some Handles and HandleScopes. PTAL.",
       "revId": "b84e8e9443a3b06d68943e923be470817039ab06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d74ae9_3d7731ac",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-14T14:27:53Z",
+      "side": 1,
+      "message": "Nit: Would this be a `try_get_internal_function`, to indicate the bool return value?",
+      "range": {
+        "startLine": 546,
+        "startChar": 7,
+        "endLine": 546,
+        "endChar": 28
+      },
+      "revId": "b84e8e9443a3b06d68943e923be470817039ab06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1febefac_9fa15f78",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-14T14:27:53Z",
+      "side": 1,
+      "message": "Same nit here.",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 19
+      },
+      "revId": "b84e8e9443a3b06d68943e923be470817039ab06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
