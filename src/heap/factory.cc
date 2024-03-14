@@ -1699,8 +1699,17 @@ Handle<WasmFastApiCallData> Factory::NewWasmFastApiCallData(
 Handle<WasmInternalFunction> Factory::NewWasmInternalFunction(
     Address opt_call_target, DirectHandle<ExposedTrustedObject> ref,
     DirectHandle<Map> rtt, int function_index) {
+  // Do first allocate the WasmFuncRef so that we can set up the
+  // WasmInternalFunction afterwards without another allocation in between.
+  Handle<WasmFuncRef> func_ref{
+      WasmFuncRef::cast(AllocateRawWithImmortalMap(
+          WasmFuncRef::kSize, AllocationType::kOld, *wasm_func_ref_map())),
+      isolate()};
+
+  DCHECK_EQ(WASM_INTERNAL_FUNCTION_TYPE, rtt->instance_type());
+  DCHECK_EQ(WasmInternalFunction::kSize, rtt->instance_size());
   Tagged<HeapObject> raw =
-      AllocateRaw(rtt->instance_size(), AllocationType::kOld);
+      AllocateRaw(WasmInternalFunction::kSize, AllocationType::kOld);
   raw->set_map_after_allocation(*rtt);
   Tagged<WasmInternalFunction> result = Tagged<WasmInternalFunction>::cast(raw);
   DisallowGarbageCollection no_gc;
@@ -1711,6 +1720,9 @@ Handle<WasmInternalFunction> Factory::NewWasmInternalFunction(
   result->set_code(*BUILTIN_CODE(isolate(), Abort));
   result->set_function_index(function_index);
   result->set_external(*undefined_value());
+  result->set_func_ref(*func_ref);
+
+  func_ref->set_internal(*result);
   return handle(result, isolate());
 }
 
