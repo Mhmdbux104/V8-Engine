@@ -11,6 +11,7 @@
 #include "src/compiler/opcodes.h"
 #include "src/compiler/operator.h"
 #include "src/handles/handles-inl.h"
+#include "src/objects/js-disposable-stack.h"
 #include "src/zone/zone.h"
 
 namespace v8 {
