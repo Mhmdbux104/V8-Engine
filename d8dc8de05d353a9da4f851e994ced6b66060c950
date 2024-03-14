@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048cbad9_d76ec7c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T16:42:31Z",
+      "side": 1,
+      "message": "Now let\u0027s add uses of WasmFuncRef :) \n\nAndreas as main reviewer.\nDarius for src/compiler.\nSimon for src/debug.",
+      "revId": "d8dc8de05d353a9da4f851e994ced6b66060c950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
