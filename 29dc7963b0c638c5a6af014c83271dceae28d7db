@@ -16,6 +16,46 @@
       "message": "PTAL, thanks",
       "revId": "29dc7963b0c638c5a6af014c83271dceae28d7db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894bedd4_abe7c4f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-14T11:14:24Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "29dc7963b0c638c5a6af014c83271dceae28d7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99427e6_cdea881d",
+        "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-14T11:14:24Z",
+      "side": 1,
+      "message": "Could you maybe write a unit-test that uses these macros?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 65
+      },
+      "revId": "29dc7963b0c638c5a6af014c83271dceae28d7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
