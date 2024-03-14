@@ -84,6 +84,13 @@ void DeoptimizationFrameTranslationPrintSingleOpcode(
       break;
     }
 
+    case v8::internal::TranslationOpcode::WASM_LIFTOFF_FRAME: {
+      DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 2);
+      int bailout_id = iterator.NextOperand();
+      unsigned height = iterator.NextOperand();
+      os << "{bailout_id=" << bailout_id << ", height=" << height << "}";
+      break;
+    }
 #endif
     case TranslationOpcode::CONSTRUCT_CREATE_STUB_FRAME: {
       DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 2);
@@ -809,6 +816,14 @@ TranslatedFrame TranslatedFrame::WasmInlinedIntoJSFrame(
   return frame;
 }
 
+TranslatedFrame TranslatedFrame::WasmLiftoffFrame(
+    BytecodeOffset bytecode_offset, int height) {
+  Tagged<SharedFunctionInfo> shared_info;  // TODO: What to do? :)
+  TranslatedFrame frame(kWasmLiftoff, shared_info, height);
+  frame.bytecode_offset_ = bytecode_offset;
+  return frame;
+}
+
 TranslatedFrame TranslatedFrame::JSToWasmBuiltinContinuationFrame(
     BytecodeOffset bytecode_offset, Tagged<SharedFunctionInfo> shared_info,
     int height, base::Optional<wasm::ValueKind> return_kind) {
@@ -869,6 +884,11 @@ int TranslatedFrame::GetValueCount() {
     case kWasmInlinedIntoJS: {
       static constexpr int kTheContext = 1;
       return height() + kTheContext + kTheFunction;
+    }
+    case kWasmLiftoff: {
+      static constexpr int kTheContext = 1;
+      int parameter_count = 2;  // TODO: how do we retrieve this information?
+      return height() + kTheContext + parameter_count;
     }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
@@ -991,6 +1011,17 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
       }
       return TranslatedFrame::WasmInlinedIntoJSFrame(bailout_id, shared_info,
                                                      height);
+    }
+
+    case TranslationOpcode::WASM_LIFTOFF_FRAME: {
+      BytecodeOffset bailout_id = BytecodeOffset(iterator->NextOperand());
+      int height = iterator->NextOperand();
+      if (trace_file != nullptr) {
+        PrintF(trace_file, "  reading input for wasm liftoff frame");
+        PrintF(trace_file, " => bailout_id=%d, height=%d ; inputs:\n",
+               bailout_id.ToInt(), height);
+      }
+      return TranslatedFrame::WasmLiftoffFrame(bailout_id, height);
     }
 
     case TranslationOpcode::JS_TO_WASM_BUILTIN_CONTINUATION_FRAME: {
@@ -1186,6 +1217,7 @@ int TranslatedState::CreateNextTranslatedValue(
     case TranslationOpcode::BUILTIN_CONTINUATION_FRAME:
 #if V8_ENABLE_WEBASSEMBLY
     case TranslationOpcode::WASM_INLINED_INTO_JS_FRAME:
+    case TranslationOpcode::WASM_LIFTOFF_FRAME:
     case TranslationOpcode::JS_TO_WASM_BUILTIN_CONTINUATION_FRAME:
 #endif  // V8_ENABLE_WEBASSEMBLY
     case TranslationOpcode::UPDATE_FEEDBACK:

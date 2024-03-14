@@ -27,6 +27,8 @@
 #include "src/utils/utils.h"
 
 #if V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/wasm-deopt-data.h"
+#include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-linkage.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
@@ -257,7 +259,9 @@ class FrameWriter {
 Deoptimizer* Deoptimizer::New(Address raw_function, DeoptimizeKind kind,
                               Address from, int fp_to_sp_delta,
                               Isolate* isolate) {
-  Tagged<JSFunction> function = JSFunction::cast(Tagged<Object>(raw_function));
+  Tagged<JSFunction> function =
+      raw_function != 0 ? JSFunction::cast(Tagged<Object>(raw_function))
+                        : Tagged<JSFunction>();
   Deoptimizer* deoptimizer =
       new Deoptimizer(isolate, function, kind, from, fp_to_sp_delta);
   isolate->set_current_deoptimizer(deoptimizer);
@@ -533,6 +537,38 @@ Deoptimizer::Deoptimizer(Isolate* isolate, Tagged<JSFunction> function,
   }
 
   DCHECK_NE(from, kNullAddress);
+
+#if V8_ENABLE_WEBASSEMBLY
+  if (function.is_null()) {
+    wasm::WasmCode* code =
+        wasm::GetWasmCodeManager()->LookupCode(isolate, from);
+    DCHECK_NOT_NULL(code);
+    DCHECK_EQ(code->kind(), wasm::WasmCode::kWasmFunction);
+    std::cerr << "Trying to deopt function #" << code->index() << '\n';
+    wasm::WasmDeoptView deopt_view(code->deopt_data());
+    const wasm::WasmDeoptData& deopt_data = deopt_view.GetDeoptData();
+    // TODO: We should support more than one deopt point. :)
+    DCHECK_EQ(deopt_data.entry_count, 1);
+    DCHECK_EQ(deopt_data.eager_deopt_count, 1);
+    DCHECK_NE(deopt_data.translation_array_size, 0);
+    DCHECK_GE(from, deopt_data.deopt_exit_start_offset);
+    Address deopt_exit_offset = from - code->instruction_start();
+    deopt_exit_index_ = static_cast<uint32_t>(
+        deopt_exit_offset - deopt_data.deopt_exit_start_offset -
+        kEagerDeoptExitSize);
+    // We only support one deopt point, so the index must be 0.
+    DCHECK_EQ(deopt_exit_index_, 0);
+    int parameter_count = static_cast<int>(code->native_module()
+                                               ->module()
+                                               ->functions[code->index()]
+                                               .sig->parameter_count());
+    unsigned input_frame_size = 40;  // TODO: How to evaluate the frame size?
+    input_ = new (input_frame_size)
+        FrameDescription(input_frame_size, parameter_count, isolate_);
+    return;
+  }
+#endif
+
   compiled_code_ = isolate_->heap()->FindCodeForInnerPointer(from);
   DCHECK(!compiled_code_.is_null());
   DCHECK(IsCode(compiled_code_));
@@ -765,6 +801,45 @@ void Deoptimizer::DoComputeOutputFrames() {
 #endif
   base::ElapsedTimer timer;
 
+  if (function_.is_null()) {
+    HandleScope scope(isolate_);
+    // Try to extract some deopt data just to verify that we would indeed be
+    // able to rebuild the frame for Liftoff.
+    wasm::WasmCode* code =
+        wasm::GetWasmCodeManager()->LookupCode(isolate_, from_);
+    DCHECK_NOT_NULL(code);
+    DCHECK_EQ(code->kind(), wasm::WasmCode::kWasmFunction);
+    wasm::WasmDeoptView deopt_view(code->deopt_data());
+    const wasm::WasmDeoptData& deopt_data = deopt_view.GetDeoptData();
+    wasm::WasmDeoptEntry deopt_entry =
+        deopt_view.GetDeoptEntry(deopt_exit_index_);
+    // 1 deopt index should mean we also only have one translation index. :)
+    DCHECK_EQ(deopt_entry.translation_index, 0);
+    Handle<DeoptimizationFrameTranslation> translations =
+        isolate_->factory()->NewDeoptimizationFrameTranslation(
+            deopt_data.translation_array_size);
+    base::Vector<const uint8_t> off_heap_translations =
+        deopt_view.GetTranslationsArray();
+    std::copy(off_heap_translations.begin(), off_heap_translations.end(),
+              translations->begin());
+
+    DeoptimizationFrameTranslation::Iterator state_iterator(
+        *translations, deopt_entry.translation_index);
+    int parameter_count = static_cast<int>(code->native_module()
+                                               ->module()
+                                               ->functions[code->index()]
+                                               .sig->parameter_count());
+    FILE* trace_file = stdout;
+    // TODO: We may not allocate here...
+    Handle<DeoptimizationLiteralArray> literals =
+        deopt_view.BuildDeoptimizationLiteralArray(isolate());
+    translated_state_.Init(isolate_, input_->GetFramePointerAddress(),
+                           stack_fp_, &state_iterator, *literals,
+                           input_->GetRegisterValues(), trace_file,
+                           parameter_count, parameter_count);
+    UNIMPLEMENTED();
+  }
+
   // Determine basic deoptimization information.  The optimized frame is
   // described by the input data.
   Tagged<DeoptimizationData> input_data =
@@ -890,6 +965,8 @@ void Deoptimizer::DoComputeOutputFrames() {
 #if V8_ENABLE_WEBASSEMBLY
       case TranslatedFrame::kWasmInlinedIntoJS:
         FATAL("inlined wasm frames may not appear in deopts for built-ins");
+      case TranslatedFrame::kWasmLiftoff:
+        UNIMPLEMENTED();  // TODO
 #endif
       case TranslatedFrame::kInvalid:
         FATAL("invalid frame");
@@ -2171,7 +2248,7 @@ unsigned Deoptimizer::ComputeInputFrameAboveFpFixedSize() const {
   unsigned fixed_size = CommonFrameConstants::kFixedFrameSizeAboveFp;
   // TODO(jkummerow): If {IsSmi(function_)} can indeed be true, then
   // {function_} should not have type {JSFunction}.
-  if (!IsSmi(function_)) {
+  if (!function_.is_null() && !IsSmi(function_)) {
     fixed_size += ComputeIncomingArgumentSize(function_->shared());
   }
   return fixed_size;
