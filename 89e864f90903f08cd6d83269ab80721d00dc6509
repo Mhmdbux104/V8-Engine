@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577592f0_9687557b",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 10623,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-14T09:58:30Z",
+      "side": 1,
+      "message": "Please 1:1 compare this with the old list. There seem to be diffs, e.g. because of the properties missing for the non-multi branch builders.",
+      "revId": "89e864f90903f08cd6d83269ab80721d00dc6509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecb4001_9a90665b",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-14T09:58:30Z",
+      "side": 1,
+      "message": "On the first CL, let\u0027s aim for retaining exact old behavior and keep all old tree closing.",
+      "revId": "89e864f90903f08cd6d83269ab80721d00dc6509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
