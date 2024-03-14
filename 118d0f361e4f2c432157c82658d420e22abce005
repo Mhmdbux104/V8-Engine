@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fda6c69_1eea0583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T14:00:01Z",
+      "side": 1,
+      "message": "Nice implementation, looks fast. Some comments.",
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef9adf98_04ff45db",
@@ -14,6 +31,185 @@
       "writtenOn": "2024-03-14T02:36:48Z",
       "side": 1,
       "message": "Hmm I guess this is the wrong way to go....",
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37790cf5_bfeabae0",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T14:00:01Z",
+      "side": 1,
+      "message": "Should work fine for 64-bit platforms, but won\u0027t magically work for 32-bit platforms. See `CodeStubAssembler::BigIntFromInt32Pair` for an existing case of having to manually craft 32-bit compatible versions of 64-bit operations.",
+      "parentUuid": "ef9adf98_04ff45db",
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502b7901_bbfdcdd2",
+        "filename": "third_party/v8/float64-to-float16/codegen/csa-truncate-float64-to-float16.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T14:00:01Z",
+      "side": 1,
+      "message": "How about pulling out all the constants into a common header? Or simply `#include \"third_party/v8/.../conversions-inl.h` here, and move them to the top level in that file.\n\n(We could take this even further by unifying more occurrences of double-related constants; just grepping for ` \u003d 52;` finds a handful of hits. But that\u0027s an unrelated cleanup, and I\u0027m not sure it\u0027s worth the time.)",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b631f235_6b82b374",
+        "filename": "third_party/v8/float64-to-float16/codegen/csa-truncate-float64-to-float16.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T14:00:01Z",
+      "side": 1,
+      "message": "Yeah, all of this is going to need special-casing, as int64/word64 operations generally aren\u0027t implemented on 32-bit platforms. We have `CodeAssembler::Float64Extract{High,Low}Word32` for this.\n\nOr you could limit investment into 32-bit platforms and let Clang do the work: expose the C++ version of this as a \"fast C call\" (external-reference.cc) and call that on 32-bit platforms, only using the CSA version on 64-bit. That\u0027ll be slower, but maybe that\u0027s okay?",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae78b6cc_b06b959f",
+        "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T14:00:01Z",
+      "side": 1,
+      "message": "nit: the modern way to write this is `uint64_t{1}`. I don\u0027t feel strongly about it though. If you do change it, please change all occurrences of `ULL` in this file. (In this particular case we don\u0027t even need it at all, `uint64_t kFoo \u003d 1` is perfectly fine.)",
+      "range": {
+        "startLine": 14,
+        "startChar": 37,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e42a25_755c31f8",
+        "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T14:00:01Z",
+      "side": 1,
+      "message": "nit: This is a bit of a misnomer: it\u0027s not the maximum (finite) fp16 value, it\u0027s the first fp64 value that the code below will map to fp16 Infinity. I see that naming these constants meaningfully and concisely is a bit hard; how about a convention that \"`uint64_t` constants whose names start with `kFP16...` are FP64 bit patterns encoding these fp16 values\", so we don\u0027t need the `...InFP64` suffixes everywhere? This could then be `kFP16InfinityThreshold`.\n\nI\u0027m also not sure it\u0027s the right threshold. `(1023+16)\u003c\u003c52` is the bit pattern `0x40f0000000000000`, but shouldn\u0027t the fp64 with bits `0x40effe0000000000` already map to fp16 Infinity (because it rounds up)?",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917815bd_abfcc21b",
+        "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T14:00:01Z",
+      "side": 1,
+      "message": "nit: how about pulling this out and letting it sit with the other constants? It looks suspiciously similar to the `(1023 - 15) + 1` computation in `kDenormalMagic`.\n```\nconstexpr uint64_t kFP64ExponentBias \u003d 1023;\nconstexpr uint64_t kFP16MinExponent \u003d kFP64ExponentBias - 14;\nconstexpr uint64_t kFP16DenormalThreshold \u003d\n    kFP16MinExponent \u003c\u003c kFP64MantissaBits;\nconstexpr uint64_t kDenormalMagic \u003d\n    (kFP6MinExponent + kMantissaBitsToDiscard) \u003c\u003c kFP64MantissaBits;\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba64207_668e91c9",
+        "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T14:00:01Z",
+      "side": 1,
+      "message": "nit: please use `\u0027` separators, i.e. `uint64_t{0x1ff\u0027ffff\u0027ffff}`. Even better, give this a name: \n`constexpr uint64_t k41Bits \u003d (uint64_t{1} \u003c\u003c (kMantissaBitsToDiscard - 1)) - 1;`",
+      "range": {
+        "startLine": 58,
+        "startChar": 9,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f3be38_955d3f57",
+        "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T14:00:01Z",
+      "side": 1,
+      "message": "Please add a comment: \"`15-1023` overflows into the sign bit, but that bit is implicitly cut off when assigning the shifted value to `out` below.\" (or similar).",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 27
+      },
       "revId": "118d0f361e4f2c432157c82658d420e22abce005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
