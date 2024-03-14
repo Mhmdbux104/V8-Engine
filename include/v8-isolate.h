@@ -1711,6 +1711,8 @@ class V8_EXPORT Isolate {
    */
   void LocaleConfigurationChangeNotification();
 
+  void ScheduleGarbageCollectionIfNeeded(bool should_do_GC);
+
   Isolate() = delete;
   ~Isolate() = delete;
   Isolate(const Isolate&) = delete;

@@ -372,6 +372,10 @@ void GCTracer::StopObservablePause(GarbageCollector collector,
   }
 
   heap_->UpdateTotalGCTime(duration);
+  heap_->UpdateLastGCDuration(duration);
+  heap_->UpdateSizeInLastGC(current_.start_object_size -
+                            current_.end_object_size);
+  heap_->UpdateHeapSizeAfterLastGC(current_.end_object_size);
 
   if (v8_flags.trace_gc_ignore_scavenger && is_young) return;
 

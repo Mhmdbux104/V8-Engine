@@ -9614,6 +9614,37 @@ void Isolate::RequestGarbageCollectionForTesting(GarbageCollectionType type,
   RequestGarbageCollectionForTesting(type);
 }
 
+void Isolate::ScheduleGarbageCollectionIfNeeded(bool should_do_GC) {
+  i::Heap* heap = reinterpret_cast<i::Isolate*>(this)->heap();
+  // TODO:
+  // 1. need to ensure current state is on idle to avoid perf. regression
+  // 2. add Lockers to keep align when doing context switch
+  // 3. more detailed heuristic to distinguish MajorGC/MinorGC
+  static constexpr double minimumDelayBeforeLastGC = 30.0;  // 30_ms
+  static constexpr double extraDurationToAvoidExceedingVsyncDuringGC =
+      2.0;  // 2_ms
+
+  double time_since_finish_last_GC =
+      i::V8::GetCurrentPlatform()->MonotonicallyIncreasingTime() *
+          static_cast<double>(base::Time::kMillisecondsPerSecond) -
+      heap->GetLastGCTime();
+
+  size_t heap_size_allocated_since_last_GC =
+      heap->SizeOfObjects() - heap->GetHeapSzieAfterLastGC();
+
+  if (should_do_GC && time_since_finish_last_GC > minimumDelayBeforeLastGC &&
+      heap_size_allocated_since_last_GC) {
+    double estimated_GC_duration = (float(heap_size_allocated_since_last_GC) /
+                                    float(heap->GetLastGCSize())) *
+                                   heap->GetLastGCDuration().InMillisecondsF();
+    if ((estimated_GC_duration + extraDurationToAvoidExceedingVsyncDuringGC) <
+        16) {
+      heap->PreciseCollectAllGarbage(
+          i::GCFlag::kNoFlags, i::GarbageCollectionReason::kExternalFinalize);
+    }
+  }
+}
+
 Isolate* Isolate::GetCurrent() {
   i::Isolate* i_isolate = i::Isolate::Current();
   return reinterpret_cast<Isolate*>(i_isolate);
