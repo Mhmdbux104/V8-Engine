@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5632885_8dd7e6c5",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T23:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37790cf5_bfeabae0",
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "502b7901_bbfdcdd2",
@@ -66,6 +84,30 @@
       "writtenOn": "2024-03-14T14:00:01Z",
       "side": 1,
       "message": "How about pulling out all the constants into a common header? Or simply `#include \"third_party/v8/.../conversions-inl.h` here, and move them to the top level in that file.\n\n(We could take this even further by unifying more occurrences of double-related constants; just grepping for ` \u003d 52;` finds a handful of hits. But that\u0027s an unrelated cleanup, and I\u0027m not sure it\u0027s worth the time.)",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd73e25_13e8600e",
+        "filename": "third_party/v8/float64-to-float16/codegen/csa-truncate-float64-to-float16.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T23:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "502b7901_bbfdcdd2",
       "range": {
         "startLine": 10,
         "startChar": 2,
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52bd66b9_eb4c0676",
+        "filename": "third_party/v8/float64-to-float16/codegen/csa-truncate-float64-to-float16.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T23:08:25Z",
+      "side": 1,
+      "message": "Opted to expose and use the pairwise ops, wasn\u0027t too bad.",
+      "parentUuid": "b631f235_6b82b374",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae78b6cc_b06b959f",
@@ -112,6 +178,30 @@
       "writtenOn": "2024-03-14T14:00:01Z",
       "side": 1,
       "message": "nit: the modern way to write this is `uint64_t{1}`. I don\u0027t feel strongly about it though. If you do change it, please change all occurrences of `ULL` in this file. (In this particular case we don\u0027t even need it at all, `uint64_t kFoo \u003d 1` is perfectly fine.)",
+      "range": {
+        "startLine": 14,
+        "startChar": 37,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112bf76d_6e38fd4f",
+        "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T23:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae78b6cc_b06b959f",
       "range": {
         "startLine": 14,
         "startChar": 37,
@@ -147,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7705aa92_8ab9c3af",
+        "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T23:08:25Z",
+      "side": 1,
+      "message": "This is the infimum of fp16 Infinity and NaN bit patterns, not the supremum of bit patterns for which Infinity can be produced by this algorithm. While not the least upper bound, but it makes the cases easier to think about.\n\nThat naming convention sgtm. I\u0027ll rename it... `kFP16InfinityAndNaNInfimum`. WDYT?",
+      "parentUuid": "75e42a25_755c31f8",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "917815bd_abfcc21b",
         "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
         "patchSetId": 4
@@ -158,6 +272,30 @@
       "writtenOn": "2024-03-14T14:00:01Z",
       "side": 1,
       "message": "nit: how about pulling this out and letting it sit with the other constants? It looks suspiciously similar to the `(1023 - 15) + 1` computation in `kDenormalMagic`.\n```\nconstexpr uint64_t kFP64ExponentBias \u003d 1023;\nconstexpr uint64_t kFP16MinExponent \u003d kFP64ExponentBias - 14;\nconstexpr uint64_t kFP16DenormalThreshold \u003d\n    kFP16MinExponent \u003c\u003c kFP64MantissaBits;\nconstexpr uint64_t kDenormalMagic \u003d\n    (kFP6MinExponent + kMantissaBitsToDiscard) \u003c\u003c kFP64MantissaBits;\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3a83a6_2d5eb4fb",
+        "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T23:08:25Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "917815bd_abfcc21b",
       "range": {
         "startLine": 42,
         "startChar": 14,
@@ -191,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5443e555_d63276bb",
+        "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T23:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba64207_668e91c9",
+      "range": {
+        "startLine": 58,
+        "startChar": 9,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59f3be38_955d3f57",
@@ -204,6 +366,30 @@
       "writtenOn": "2024-03-14T14:00:01Z",
       "side": 1,
       "message": "Please add a comment: \"`15-1023` overflows into the sign bit, but that bit is implicitly cut off when assigning the shifted value to `out` below.\" (or similar).",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "118d0f361e4f2c432157c82658d420e22abce005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed2fe86_6e400df1",
+        "filename": "third_party/v8/float64-to-float16/numbers/conversions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-14T23:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59f3be38_955d3f57",
       "range": {
         "startLine": 61,
         "startChar": 13,
