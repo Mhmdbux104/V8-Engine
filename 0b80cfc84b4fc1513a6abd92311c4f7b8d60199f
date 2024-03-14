@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab67288_6a7c9550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:11:44Z",
+      "side": 1,
+      "message": "LGTM with nits. Thanks for cleaning this up!\n\nIsn\u0027t it cool that the entire disassembler infrastructure (wat/hexdump/mjsunit) needs no update? 😊\n\nSemi-related possible followup: in the LiftoffCompiler, there are a handful of functions (`BrOnEq` and friends) that are one-line wrappers around a shared helper function with only a single remaining call site; they could all be inlined.",
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef54bf6c_ab27387b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5308,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:11:44Z",
+      "side": 1,
+      "message": "We could inline this entire function into its single call site. I don\u0027t feel strongly about it either way because I\u0027m not sure whether it\u0027d be an overall readability win or not.",
+      "range": {
+        "startLine": 5308,
+        "startChar": 6,
+        "endLine": 5308,
+        "endChar": 19
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2eda35_bd11772b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5320,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:11:44Z",
+      "side": 1,
+      "message": "The initialization here is unnecessary, it\u0027s overwritten in line 5326 anyway.",
+      "range": {
+        "startLine": 5320,
+        "startChar": 22,
+        "endLine": 5320,
+        "endChar": 36
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e711f219_f6e42316",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5338,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:11:44Z",
+      "side": 1,
+      "message": "Unnecessary check (after line 5326).",
+      "range": {
+        "startLine": 5338,
+        "startChar": 8,
+        "endLine": 5338,
+        "endChar": 34
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b81a0d3_799d2c0c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5341,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:11:44Z",
+      "side": 1,
+      "message": "We could hard-code the opcode name now, here and in five more places below (through line 5473). Performance of the error case doesn\u0027t matter, but perhaps binary size would be slightly smaller?",
+      "range": {
+        "startLine": 5341,
+        "startChar": 24,
+        "endLine": 5341,
+        "endChar": 56
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32459870_8219cf61",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5416,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:11:44Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that be a fun question to answer? AFAICS the validation part is effectively identical (i.e. lines 5419 - 5475), the differences only start after that. (Feel free to postpone that to a followup CL.)",
+      "range": {
+        "startLine": 5416,
+        "startChar": 21,
+        "endLine": 5416,
+        "endChar": 75
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8d61fd_c21964b8",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5427,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:11:44Z",
+      "side": 1,
+      "message": "Unnecessary, see line 5433.",
+      "range": {
+        "startLine": 5427,
+        "startChar": 25,
+        "endLine": 5427,
+        "endChar": 39
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ed26ae_d3b0fc05",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5445,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:11:44Z",
+      "side": 1,
+      "message": "Here we `Peek()`, and then before the stack matters again for the `TypeCheckBranch` call, we `Drop(obj)`. Why not `Pop()` right away?",
+      "range": {
+        "startLine": 5445,
+        "startChar": 16,
+        "endLine": 5445,
+        "endChar": 20
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb3bb46_9905219b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5480,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:11:44Z",
+      "side": 1,
+      "message": "Yeah, we already checked that.",
+      "range": {
+        "startLine": 5480,
+        "startChar": 4,
+        "endLine": 5480,
+        "endChar": 37
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b9f2c6_0cfb16b9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5497,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T16:11:44Z",
+      "side": 1,
+      "message": "Per the `DCHECK` in line 5428, this is dead code.",
+      "range": {
+        "startLine": 5492,
+        "startChar": 4,
+        "endLine": 5497,
+        "endChar": 5
+      },
+      "revId": "0b80cfc84b4fc1513a6abd92311c4f7b8d60199f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
