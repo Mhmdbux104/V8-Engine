@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbca3146_8f853a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T13:45:15Z",
+      "side": 1,
+      "message": "Andreas, PTAL. This CL only introduces the type and stores it in tables, but will uses WasmInternalFunction as the type for function references. This will change in a follow-up (https://crrev.com/c/5366893).\n\n+Jakob for src/roots\n+Omer for src/heap",
+      "revId": "69367a0cf7c94ac6cfc226c518eb0402d34ace45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
