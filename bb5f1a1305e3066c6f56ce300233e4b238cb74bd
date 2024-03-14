@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a6b6b4_546f5e61",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5358,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-14T18:58:39Z",
+      "side": 1,
+      "message": "Gerrit loses track at some point in time due ot the 80 col limit but I didn\u0027t really touch anything below and just moved the `kExprBrOnCastFail` to the `else`.\n\nI\u0027m not a huge fan of this if else with each branch being a full screen of code but it uses quite an amount of variables from the validation part.\nOTOH overall this function has 150 lines including the validation, so it isn\u0027t that bad.",
+      "range": {
+        "startLine": 5358,
+        "startChar": 0,
+        "endLine": 5358,
+        "endChar": 34
+      },
+      "revId": "bb5f1a1305e3066c6f56ce300233e4b238cb74bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
