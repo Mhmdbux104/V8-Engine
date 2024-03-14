@@ -1701,17 +1701,17 @@ Handle<WasmInternalFunction> Factory::NewWasmInternalFunction(
     DirectHandle<Map> rtt, int function_index) {
   // Do first allocate the WasmFuncRef so that we can set up the
   // WasmInternalFunction afterwards without another allocation in between.
-  Handle<WasmFuncRef> func_ref{
-      WasmFuncRef::cast(AllocateRawWithImmortalMap(
-          WasmFuncRef::kSize, AllocationType::kOld, *wasm_func_ref_map())),
-      isolate()};
+  Handle<HeapObject> raw_func_ref{
+      AllocateRaw(WasmFuncRef::kSize, AllocationType::kOld), isolate()};
+  DCHECK_EQ(WASM_FUNC_REF_TYPE, rtt->instance_type());
+  DCHECK_EQ(WasmFuncRef::kSize, rtt->instance_size());
+  raw_func_ref->set_map_after_allocation(*rtt);
+  Handle<WasmFuncRef> func_ref = Handle<WasmFuncRef>::cast(raw_func_ref);
 
-  DCHECK_EQ(WASM_INTERNAL_FUNCTION_TYPE, rtt->instance_type());
-  DCHECK_EQ(WasmInternalFunction::kSize, rtt->instance_size());
-  Tagged<HeapObject> raw =
-      AllocateRaw(WasmInternalFunction::kSize, AllocationType::kOld);
-  raw->set_map_after_allocation(*rtt);
-  Tagged<WasmInternalFunction> result = Tagged<WasmInternalFunction>::cast(raw);
+  Tagged<WasmInternalFunction> result =
+      Tagged<WasmInternalFunction>::cast(AllocateRawWithImmortalMap(
+          WasmInternalFunction::kSize, AllocationType::kOld,
+          *wasm_internal_function_map()));
   DisallowGarbageCollection no_gc;
   result->init_call_target(isolate(), opt_call_target);
   DCHECK(IsWasmTrustedInstanceData(*ref) || IsWasmApiFunctionRef(*ref));
