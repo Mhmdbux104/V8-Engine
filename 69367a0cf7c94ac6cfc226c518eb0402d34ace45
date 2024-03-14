@@ -16,6 +16,46 @@
       "message": "Andreas, PTAL. This CL only introduces the type and stores it in tables, but will uses WasmInternalFunction as the type for function references. This will change in a follow-up (https://crrev.com/c/5366893).\n\n+Jakob for src/roots\n+Omer for src/heap",
       "revId": "69367a0cf7c94ac6cfc226c518eb0402d34ace45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba14fa0_67b605a1",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-14T14:20:51Z",
+      "side": 1,
+      "message": "This is a weird dcheck here, since `ref` is already declared as `WasmApiFunctionRef` I wonder if there is already a DCHECK in the function prologue. In principle the check would belong there. Anyways, since I don\u0027t know if there is a DCHECK in the function prologue, it\u0027s okay to leave the DCHECK here.",
+      "revId": "69367a0cf7c94ac6cfc226c518eb0402d34ace45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a152c966_dacf5403",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-14T14:20:51Z",
+      "side": 1,
+      "message": "We could remove the whole `Tuple2` business again. It was introduced to avoid wrapper compilation, which does not happen anymore anyways with generic wrappers. Allocating a FuncRef immediately may make sense by now.\n\nNot about this CL, just for a future cleanup.",
+      "range": {
+        "startLine": 410,
+        "startChar": 9,
+        "endLine": 410,
+        "endChar": 15
+      },
+      "revId": "69367a0cf7c94ac6cfc226c518eb0402d34ace45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
