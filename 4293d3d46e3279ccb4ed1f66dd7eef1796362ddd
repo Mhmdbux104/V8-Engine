@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68b611d_31b06577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-14T17:58:22Z",
+      "side": 1,
+      "message": "src/heap lgtm",
+      "revId": "4293d3d46e3279ccb4ed1f66dd7eef1796362ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1cd2e0_a5aedf5c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-14T17:58:22Z",
+      "side": 1,
+      "message": "nit: You could move this case outside the scope and then you wouldn\u0027t need to recast again in line 1722.",
+      "range": {
+        "startLine": 1708,
+        "startChar": 64,
+        "endLine": 1708,
+        "endChar": 68
+      },
+      "revId": "4293d3d46e3279ccb4ed1f66dd7eef1796362ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
