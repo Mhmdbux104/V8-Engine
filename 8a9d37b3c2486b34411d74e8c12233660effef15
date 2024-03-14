@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57467e5_192f4be2",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-14T11:21:31Z",
+      "side": 1,
+      "message": "No idea, but clang-format doesn\u0027t let me remove the spaces around so... I don\u0027t feel like it\u0027s worth investigating too much; if we have more cases where this happens, we can look into it :)",
+      "parentUuid": "ec8a28a4_86cc2109",
+      "range": {
+        "startLine": 104,
+        "startChar": 43,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "revId": "8a9d37b3c2486b34411d74e8c12233660effef15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa695104_6d754d8b",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-13T15:41:30Z",
       "side": 1,
       "message": "nit: This might be a bit nicer with just `IF_NOT(...) { ... }`, wdyt?",
+      "range": {
+        "startLine": 522,
+        "startChar": 4,
+        "endLine": 532,
+        "endChar": 15
+      },
+      "revId": "8a9d37b3c2486b34411d74e8c12233660effef15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea81c291_da3044e6",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-14T11:21:31Z",
+      "side": 1,
+      "message": "Yea good idea! :)",
+      "parentUuid": "aa695104_6d754d8b",
       "range": {
         "startLine": 522,
         "startChar": 4,
