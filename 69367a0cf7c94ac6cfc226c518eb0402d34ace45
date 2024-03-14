@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c8904f_25ccc942",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T16:28:26Z",
+      "side": 1,
+      "message": "I added these dchecks because they were actually hit :) \nIf we call such a builtin from generated code, there is no type check happening currently. I agree that ideally there would be some central place where they happen (maybe even in every torque function prologue), but as long as we don\u0027t have those automatic checks these manual dchecks indeed help enormously in finding issues that would otherwise just lead to crashes.",
+      "parentUuid": "0217c997_9a53c2ad",
+      "revId": "69367a0cf7c94ac6cfc226c518eb0402d34ace45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5318752_8ed0677a",
@@ -83,6 +101,30 @@
       "writtenOn": "2024-03-14T15:09:38Z",
       "side": 1,
       "message": "That cuts both ways: I believe you\u0027ll have to temporarily set `func_ref-\u003eset_internal(*null_value())` or similar; otherwise in case the allocation of the `WasmInternalFunction` triggers a GC, random uninitialized bits in the `WasmFuncRef` will be visited and cause crashes.\n(When groups of objects form a DAG, we therefore always allocate the leaves first; when you want to allocate two objects referring to each other, you need the temporary write to make the second allocation safe.)",
+      "range": {
+        "startLine": 1703,
+        "startChar": 37,
+        "endLine": 1703,
+        "endChar": 74
+      },
+      "revId": "69367a0cf7c94ac6cfc226c518eb0402d34ace45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee66e6f_d136efa6",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T16:28:26Z",
+      "side": 1,
+      "message": "Right; I changed the object definition now to also allow the `Undefined` type for `func_ref`, and set up the internal function first. I left a TODO to reconsider this; maybe we can even remove the whole field and only link in one direction.",
+      "parentUuid": "e5318752_8ed0677a",
       "range": {
         "startLine": 1703,
         "startChar": 37,
@@ -116,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c03b789_10dbe528",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T16:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ac8e3a_3a09b45a",
+      "range": {
+        "startLine": 3388,
+        "startChar": 14,
+        "endLine": 3388,
+        "endChar": 70
+      },
+      "revId": "69367a0cf7c94ac6cfc226c518eb0402d34ace45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a152c966_dacf5403",
@@ -129,6 +195,30 @@
       "writtenOn": "2024-03-14T14:20:51Z",
       "side": 1,
       "message": "We could remove the whole `Tuple2` business again. It was introduced to avoid wrapper compilation, which does not happen anymore anyways with generic wrappers. Allocating a FuncRef immediately may make sense by now.\n\nNot about this CL, just for a future cleanup.",
+      "range": {
+        "startLine": 410,
+        "startChar": 9,
+        "endLine": 410,
+        "endChar": 15
+      },
+      "revId": "69367a0cf7c94ac6cfc226c518eb0402d34ace45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82815739_143a004a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T16:28:26Z",
+      "side": 1,
+      "message": "Yeah, we would need to allocate the WasmInternalFunction and the WasmFuncRef instead of the Tuple2. That would certainly use more memory, but hard to say how much more. The benefit would be less code here, and fewer type checks on every call_ref.\nMight be worth trying, but as you noted is completely orthogonal to my project.",
+      "parentUuid": "a152c966_dacf5403",
       "range": {
         "startLine": 410,
         "startChar": 9,
@@ -162,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb9f62f_374c1355",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T16:28:26Z",
+      "side": 1,
+      "message": "Hm, good point. I meant to express that the initial values need to live on the JS heap and not in trusted space, but in fact Smis are the exception. I went back to using `Object` here.",
+      "parentUuid": "9729406d_7db629ab",
+      "range": {
+        "startLine": 196,
+        "startChar": 31,
+        "endLine": 196,
+        "endChar": 41
+      },
+      "revId": "69367a0cf7c94ac6cfc226c518eb0402d34ace45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07df26b6_43f2f5ee",
@@ -175,6 +289,30 @@
       "writtenOn": "2024-03-14T15:09:38Z",
       "side": 1,
       "message": "If you drop `extern`, then most of the changes this CL is making in `src/objects/` (in particular, BodyVisitor and related dispatching) will be auto-generated. But I\u0027m not sure whether Torque supports pointers into trusted space, so perhaps you\u0027ll need the expressiveness of custom C++ in followup CLs? If so, fine to leave as is.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 6
+      },
+      "revId": "69367a0cf7c94ac6cfc226c518eb0402d34ace45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7c1b04_50d2472e",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T16:28:26Z",
+      "side": 1,
+      "message": "Yes, all the custom stuff will be needed once WasmInternalFunction moves to the trusted space and this becomes an indirect (trusted) pointer.",
+      "parentUuid": "07df26b6_43f2f5ee",
       "range": {
         "startLine": 80,
         "startChar": 0,
