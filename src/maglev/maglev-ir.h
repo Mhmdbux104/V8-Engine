@@ -928,18 +928,27 @@ struct FastObject {
 // Encoding of a fast allocation site literal value.
 struct FastField {
   FastField() : type(kUninitialized) {}
+  explicit FastField(ValueNode* value)
+      : type(kRuntimeValue), runtime_value(value) {}
   explicit FastField(FastObject object) : type(kObject), object(object) {}
   explicit FastField(Float64 mutable_double_value)
       : type(kMutableDouble), mutable_double_value(mutable_double_value) {}
   explicit FastField(compiler::ObjectRef constant_value)
       : type(kConstant), constant_value(constant_value) {}
 
-  enum { kUninitialized, kObject, kMutableDouble, kConstant } type;
+  enum {
+    kUninitialized,
+    kRuntimeValue,
+    kObject,
+    kMutableDouble,
+    kConstant
+  } type;
 
   bool IsInitialized();
 
   union {
     char uninitialized_marker;
+    ValueNode* runtime_value;
     FastObject object;
     Float64 mutable_double_value;
     compiler::ObjectRef constant_value;
@@ -948,52 +957,70 @@ struct FastField {
 
 struct FastSloppyArgumentsElements {
   FastSloppyArgumentsElements(int id, int mapped_count, ValueNode* context,
-                              ArgumentsElements* unmapped_elements)
+                              ArgumentsElements* unmapped_elements,
+                              ArgumentsLength* length)
       : id(id),
         mapped_count(mapped_count),
         context(context),
-        unmapped_elements(unmapped_elements) {}
+        type(kRuntimeValue),
+        runtime_value(unmapped_elements),
+        runtime_length(length) {}
+
+  FastSloppyArgumentsElements(int id, int mapped_count, ValueNode* context,
+                              FastFixedArray unmapped_elements)
+      : id(id),
+        mapped_count(mapped_count),
+        context(context),
+        type(kFixedArray),
+        fixed_array(unmapped_elements) {}
+
   int id;
   int mapped_count;
   ValueNode* context;
-  ArgumentsElements* unmapped_elements;
+  enum { kRuntimeValue, kFixedArray } type;
+  union {
+    struct {
+      ArgumentsElements* runtime_value;
+      ArgumentsLength* runtime_length;
+    };
+    FastFixedArray fixed_array;
+  };
+};
+
+struct FastArgumentsElements {
+  FastArgumentsElements(ArgumentsElements* runtime_value,
+                        ValueNode* runtime_length)
+      : type(kRuntimeValue),
+        runtime_value(runtime_value),
+        runtime_length(runtime_length) {}
+
+  explicit FastArgumentsElements(FastFixedArray fixed_array)
+      : type(kFixedArray), fixed_array(fixed_array) {}
+
+  explicit FastArgumentsElements(FastSloppyArgumentsElements sloppy)
+      : type(kSloppy), sloppy(sloppy) {}
+
+  enum { kRuntimeValue, kFixedArray, kSloppy } type;
+  union {
+    struct {
+      ArgumentsElements* runtime_value;
+      ValueNode* runtime_length;
+    };
+    FastFixedArray fixed_array;
+    FastSloppyArgumentsElements sloppy;
+  };
 };
 
 struct FastArgumentsObject {
-  enum Type {
-    kDefault,
-    kSloppyWithMappedArguments,
-  };
-
-  FastArgumentsObject(int id, compiler::MapRef map, ValueNode* length,
-                      ArgumentsElements* elements,
-                      base::Optional<ValueNode*> callee_or_rest_length = {})
-      : id(id),
-        type(kDefault),
-        map(map),
-        length(length),
-        elements(elements),
-        callee_or_rest_length(callee_or_rest_length) {}
-
-  FastArgumentsObject(int id, compiler::MapRef map, ValueNode* length,
-                      FastSloppyArgumentsElements sloppy_elements,
-                      ValueNode* callee = {})
-      : id(id),
-        type(kSloppyWithMappedArguments),
-        map(map),
-        length(length),
-        sloppy_elements(sloppy_elements),
-        callee_or_rest_length(callee) {}
+  FastArgumentsObject(int id, compiler::MapRef map,
+                      FastArgumentsElements elements,
+                      base::Optional<ValueNode*> callee = {})
+      : id(id), map(map), elements(elements), callee(callee) {}
 
   int id;
-  Type type;
   compiler::MapRef map;
-  ValueNode* length;
-  union {
-    ArgumentsElements* elements;
-    FastSloppyArgumentsElements sloppy_elements;
-  };
-  base::Optional<ValueNode*> callee_or_rest_length;
+  FastArgumentsElements elements;
+  base::Optional<ValueNode*> callee;
 };
 
 // Either a fast object, a number or a fast fixed array.
