@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f3c89b_6d5a97c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T10:31:53Z",
+      "side": 1,
+      "message": "Thanks for the review! Landing.",
+      "revId": "de17b7826a68785d0b2c588c8a9ef6ed89d3e603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78354af5_a45616ce",
@@ -48,6 +65,24 @@
       "writtenOn": "2024-03-14T10:25:04Z",
       "side": 1,
       "message": "Should we DCHECK here that the stored limit is still `0`? Otherwise I am not sure what happens when this callback runs twice.",
+      "revId": "de17b7826a68785d0b2c588c8a9ef6ed89d3e603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5065c270_09f8c345",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-14T10:31:53Z",
+      "side": 1,
+      "message": "The `initial_limit` is the _initial_ limit, not the previous limit, so executing this callback twice should be fine.",
+      "parentUuid": "78354af5_a45616ce",
       "revId": "de17b7826a68785d0b2c588c8a9ef6ed89d3e603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
