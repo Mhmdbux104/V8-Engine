@@ -71,6 +71,7 @@
 #include "src/init/v8.h"
 #include "src/json/json-parser.h"
 #include "src/json/json-stringifier.h"
+#include "src/logging/compile-metrics.h"
 #include "src/logging/counters-scopes.h"
 #include "src/logging/metrics.h"
 #include "src/logging/runtime-call-stats-scope.h"
@@ -2228,6 +2229,44 @@ std::vector<int> Script::GetProducedCompileHints() const {
     }
   }
   return result;
+}
+
+Script::CompileMetrics Script::GetCompileMetrics() const {
+  i::DisallowGarbageCollection no_gc;
+  auto func = Utils::OpenDirectHandle(this);
+  i::Tagged<i::SharedFunctionInfo> sfi = func->shared();
+  i::Tagged<i::Script> script = i::Script::cast(sfi->script());
+  i::Tagged<i::Object> maybe_metrics = script->compile_metrics();
+  i::Tagged<i::FixedArray> array = i::FixedArray::cast(maybe_metrics);
+
+  CompileMetrics metrics;
+
+#define SET_METRIC(metric, metric_enum) \
+  metrics.metric =                      \
+      i::Smi::cast(array->get(static_cast<int>(metric_enum))).value();
+
+  using i::metrics::CompileMetric;
+  SET_METRIC(foreground_parse_script_microseconds,
+             CompileMetric::kForegroundParseScriptMicroseconds);
+  SET_METRIC(background_parse_script_microseconds,
+             CompileMetric::kBackgroundParseScriptMicroseconds);
+  SET_METRIC(background_parse_script_excluding_waiting_microseconds,
+             CompileMetric::kBackgroundParseScriptExcludingWaitingMicroseconds);
+  SET_METRIC(foreground_compile_script_microseconds,
+             CompileMetric::kForegroundCompileScriptMicroseconds);
+  SET_METRIC(background_compile_script_microseconds,
+             CompileMetric::kBackgroundCompileScriptMicroseconds);
+  SET_METRIC(foreground_deserialize_script_microseconds,
+             CompileMetric::kForegroundDeserializeScriptMicroseconds);
+  SET_METRIC(foreground_create_code_cache_microseconds,
+             CompileMetric::kForegroundCreateCodeCacheMicroseconds);
+
+  SET_METRIC(foreground_parse_function_microseconds,
+             CompileMetric::kForegroundParseFunctionMicroseconds);
+  SET_METRIC(foreground_compile_function_microseconds,
+             CompileMetric::kForegroundCompileFunctionMicroseconds);
+
+  return metrics;
 }
 
 // static

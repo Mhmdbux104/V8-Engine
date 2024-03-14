@@ -10,6 +10,7 @@
 
 #include "src/ast/ast-value-factory.h"
 #include "src/base/platform/elapsed-timer.h"
+#include "src/base/platform/time.h"
 #include "src/base/small-vector.h"
 #include "src/codegen/background-merge-task.h"
 #include "src/codegen/bailout-reason.h"
@@ -598,6 +599,7 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
 
  private:
   void ReportStatistics(Isolate* isolate);
+  void ReportStatistics(Isolate* isolate, Handle<Script> script);
 
   void ClearFunctionJobPointer();
 
@@ -612,6 +614,8 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   int stack_size_;
   WorkerThreadRuntimeCallStats* worker_thread_runtime_call_stats_;
   TimedHistogram* timer_;
+  base::TimeDelta parse_time_;
+  base::TimeDelta compile_time_;
   ScriptCompiler::CompilationDetails* compilation_details_;
 
   // Data needed for merging onto the main thread after background finalization.
