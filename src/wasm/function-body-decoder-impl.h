@@ -2447,8 +2447,8 @@ class WasmDecoder : public Decoder {
             (ios.TypeIndex(imm), ...);
             return length + imm.length;
           }
-          case kExprBrOnCastGeneric:
-          case kExprBrOnCastFailGeneric: {
+          case kExprBrOnCast:
+          case kExprBrOnCastFail: {
             BrOnCastImmediate flags_imm(decoder, pc + length, validate);
             BranchDepthImmediate branch(decoder, pc + length + flags_imm.length,
                                         validate);
@@ -5265,14 +5265,14 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         CALL_INTERFACE_IF_OK_AND_REACHABLE(Forward, obj, value);
         return opcode_length;
       }
-      case kExprBrOnCastGeneric: {
+      case kExprBrOnCast: {
         NON_CONST_ONLY
         uint32_t pc_offset = opcode_length;
         BrOnCastImmediate flags_imm(this, this->pc_ + pc_offset, validate);
         pc_offset += flags_imm.length;
         return ParseBrOnCast(opcode, pc_offset, flags_imm.flags);
       }
-      case kExprBrOnCastFailGeneric: {
+      case kExprBrOnCastFail: {
         NON_CONST_ONLY
         uint32_t pc_offset = opcode_length;
         BrOnCastImmediate flags_imm(this, this->pc_ + pc_offset, validate);
@@ -5318,7 +5318,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     Value obj = Pop();
 
     ValueType src_type = kWasmBottom;
-    DCHECK_EQ(opcode, kExprBrOnCastGeneric);
+    DCHECK_EQ(opcode, kExprBrOnCast);
     HeapTypeImmediate src_imm(this->enabled_, this, this->pc_ + pc_offset,
                               validate);
     if (!this->Validate(this->pc_ + pc_offset, src_imm)) return 0;
@@ -5425,7 +5425,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     uint32_t pc_offset = opcode_length + branch_depth.length;
 
     ValueType source_type = kWasmBottom;
-    DCHECK_EQ(opcode, kExprBrOnCastFailGeneric);
+    DCHECK_EQ(opcode, kExprBrOnCastFail);
     HeapTypeImmediate source_imm(this->enabled_, this, this->pc_ + pc_offset,
                                  validate);
     if (!this->Validate(this->pc_ + pc_offset, source_imm)) return 0;
@@ -5489,7 +5489,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     }
 
     Value result_on_fallthrough = CreateValue(target_type);
-    if (opcode != kExprBrOnCastFailGeneric) {
+    if (opcode != kExprBrOnCastFail) {
       result_on_fallthrough.type = ValueType::RefMaybeNull(
           target_type.heap_type(), (obj.type.is_bottom() || !null_succeeds)
                                        ? kNonNullable
