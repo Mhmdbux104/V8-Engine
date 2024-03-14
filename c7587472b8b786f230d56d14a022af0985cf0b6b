@@ -34,6 +34,24 @@
       "parentUuid": "3491d3c4_3fb88bc0",
       "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "204bada0_04ef8674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-14T09:05:00Z",
+      "side": 1,
+      "message": "\u003e Hi Michael, thanks for the sharing from v8 side! Yeah, currently this is just a rough idea. We are still investigating the details and trying to find a balanced solution that won\u0027t hurt the performance of real world websites. If we have any updates, we\u0027ll come up you for some suggestions!\n\u003e \n\u003e BTW, you mentioned that you\u0027ve ever tried this via context disposal navigation, is there any external design doc or PoC patches that we can take a look? \n\u003e \n\nThere\u0027s no larger design doc. The hook is `Isolate::ContextDisposedNotification()` and the corresponding `Heap` call. You can check git blame for the CLs.\n\n\u003e Also, to get closer to the real world websites, which tests in the Pinpoint we can use to measure any bugs (e.g. jank you mentioned here)? Maybe some cases in `system.health`?\n\nI don\u0027t think it shows up on any benchmarks. Just checking a large website like e.g. theverge.com and scrolling will generally reproduce this though.",
+      "parentUuid": "dd5601ac_d8b71223",
+      "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
