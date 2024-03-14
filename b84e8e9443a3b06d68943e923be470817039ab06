@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40983b8b_eb19167f",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T16:36:01Z",
+      "side": 1,
+      "message": "Why not; done.",
+      "parentUuid": "f4d74ae9_3d7731ac",
+      "range": {
+        "startLine": 546,
+        "startChar": 7,
+        "endLine": 546,
+        "endChar": 28
+      },
+      "revId": "b84e8e9443a3b06d68943e923be470817039ab06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1febefac_9fa15f78",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-14T14:27:53Z",
       "side": 1,
       "message": "Same nit here.",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 19
+      },
+      "revId": "b84e8e9443a3b06d68943e923be470817039ab06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "538295e4_6a563432",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-14T16:36:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1febefac_9fa15f78",
       "range": {
         "startLine": 909,
         "startChar": 7,
