@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e63520_8054df4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-14T09:08:42Z",
+      "side": 1,
+      "message": "Some comments -- there\u0027s a couple of cases where `using` gets treated as distinct from `const` that I\u0027m not sure are correct, it makes me wonder whether we should introduce an `IsImmutableBinding` predicate (or similar) that covers both `kConst` and `kUsing`.",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8589055_e8a1e34b",
@@ -65,6 +82,47 @@
       "writtenOn": "2024-03-14T00:23:03Z",
       "side": 1,
       "message": "Usually when debug printing, it\u0027s fine to print out whatever the raw value of `state()` is. This code as written wouldn\u0027t print anything for state if it was an invalid value, which could happen due to bugs, and would be useful to see.",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b94b2bf_6c177e90",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-14T09:08:42Z",
+      "side": 1,
+      "message": "What we do in a lot of cases is add an `operator\u003c\u003c` overload for enums (that also handles invalid values)",
+      "parentUuid": "a8589055_e8a1e34b",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3260f75f_731833e9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-14T09:08:42Z",
+      "side": 1,
+      "message": "this could scope be part of the `DisposablesStackScope`",
+      "range": {
+        "startLine": 1704,
+        "startChar": 4,
+        "endLine": 1704,
+        "endChar": 51
+      },
       "revId": "1682db5026617a74e3d68796d018ced4e617737a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +163,116 @@
       "writtenOn": "2024-03-14T00:23:03Z",
       "side": 1,
       "message": "Hm, \"Base\" isn\u0027t as descriptive as I\u0027d like. I knew naming this method would be hard. Perhaps `GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose`?\n\nLeszek, WDYT?",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c395d5a5_241bf19f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-14T09:08:42Z",
+      "side": 1,
+      "message": "`GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose` sgtm I guess, it\u0027s at least descriptive (if a bit at risk of breaking our 80 column limit) -- I can\u0027t come up with a better alternative. I was initially wondering whether this could be cleaner as an optional scope (which is conditionally instantiated with a disposables scope is needed), but that doesn\u0027t play well with `BuildTryFinally`.",
+      "parentUuid": "43c4521b_c9a9eef5",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b9f74ed_bc86c20f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-14T09:08:42Z",
+      "side": 1,
+      "message": "is an `else` here correct? What happens if the scope needs a context _and_ a disposables stack?",
+      "range": {
+        "startLine": 1826,
+        "startChar": 4,
+        "endLine": 1826,
+        "endChar": 11
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b9de0ee_155f309b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 4326,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-14T09:08:42Z",
+      "side": 1,
+      "message": "should this now include `kUsing` so that we throw on assignment to `using` variables?",
+      "range": {
+        "startLine": 4326,
+        "startChar": 10,
+        "endLine": 4326,
+        "endChar": 38
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78183ff_d96f9245",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 4332,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-14T09:08:42Z",
+      "side": 1,
+      "message": "again, is `else` correct here? I assume there could be an elidable hole check for `using` same as for `let/const`",
+      "range": {
+        "startLine": 4332,
+        "startChar": 10,
+        "endLine": 4332,
+        "endChar": 14
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87f1c76_e92e0a1c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 4212,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-14T09:08:42Z",
+      "side": 1,
+      "message": "I think `DCHECK` was right here, in the same way as how the default case is `UNREACHABLE` -- if `js_explicit_resource_management` is off, we shouldn\u0027t have entered `ParseVariableDeclarations` in the first place (because of https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/parser-base.h;l\u003d5471;drc\u003d54b5f6dcc0e51751aec186771b4012ef663b538b). If this is not the case, breaking here is anyway the wrong thing to do, since we\u0027ll continue parsing as if `using` were the identifier of a variable declaration.",
+      "range": {
+        "startLine": 4212,
+        "startChar": 6,
+        "endLine": 4212,
+        "endChar": 59
+      },
       "revId": "1682db5026617a74e3d68796d018ced4e617737a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
