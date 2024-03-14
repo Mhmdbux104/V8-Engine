@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a56b83_1a1745ef",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-14T08:00:01Z",
+      "side": 1,
+      "message": "nit: Will take care of this inconvenience in a follow-up CL.",
+      "range": {
+        "startLine": 1638,
+        "startChar": 28,
+        "endLine": 1638,
+        "endChar": 29
+      },
+      "revId": "1b8de0c0a5f4998bcc0b4e8e4a4eeda432c4daaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
