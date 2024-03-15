@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5777b6ca_5a6a17af",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-15T13:43:39Z",
+      "side": 1,
+      "message": "Could you take another look? Is there some precedence for scoped `LiftOffRegList`?\nI see a certain risk of accidentally using the outer list in an inner scope.\nMaybe we should have instead a `LiftoffRegListScope myScope(pinned);` that resets `pinned` when going out of scope?",
+      "parentUuid": "02e817dc_50344710",
+      "revId": "0c477f6761dc5377f65255723ef33c5a0f0d97db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf39ba62_3c2e169f",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "This indeed looks risky. I don\u0027t see how it\u0027s guaranteed here that the `index.high_gp()` is not used for any other value as well. If you e.g. do a `local.get 0; local.get 0; i64.store`, then the value and the index share the same register.\nUnpinning registers is thus always tricky; we should try to avoid that if possible.\n\nSee other comment for a potential alternative fix.",
       "parentUuid": "bf39ba62_3c2e169f",
+      "revId": "0c477f6761dc5377f65255723ef33c5a0f0d97db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54aa1f05_1a9fbd38",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3212,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-15T13:43:39Z",
+      "side": 1,
+      "message": "Thanks for clarifying!",
+      "parentUuid": "7029adfd_199199e6",
       "revId": "0c477f6761dc5377f65255723ef33c5a0f0d97db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
