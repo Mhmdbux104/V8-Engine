@@ -2603,49 +2603,6 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
       RunPrintAndVerify(EarlyOptimizationPhase::phase_name(), true);
     }
 
-    if (!v8_flags.turboshaft) {
-      Run<EffectControlLinearizationPhase>();
-      RunPrintAndVerify(EffectControlLinearizationPhase::phase_name(), true);
-
-      if (v8_flags.turbo_store_elimination) {
-        Run<StoreStoreEliminationPhase>();
-        RunPrintAndVerify(StoreStoreEliminationPhase::phase_name(), true);
-      }
-
-      // Optimize control flow.
-      if (v8_flags.turbo_cf_optimization) {
-        Run<ControlFlowOptimizationPhase>();
-        RunPrintAndVerify(ControlFlowOptimizationPhase::phase_name(), true);
-      }
-
-      Run<LateOptimizationPhase>();
-      RunPrintAndVerify(LateOptimizationPhase::phase_name(), true);
-
-      // Optimize memory access and allocation operations.
-      Run<MemoryOptimizationPhase>();
-      RunPrintAndVerify(MemoryOptimizationPhase::phase_name(), true);
-
-      // Run value numbering and machine operator reducer to optimize load/store
-      // address computation (in particular, reuse the address computation
-      // whenever possible).
-      Run<MachineOperatorOptimizationPhase>(
-          MachineOperatorReducer::kPropagateSignallingNan);
-      RunPrintAndVerify(MachineOperatorOptimizationPhase::phase_name(), true);
-
-      Run<DecompressionOptimizationPhase>();
-      RunPrintAndVerify(DecompressionOptimizationPhase::phase_name(), true);
-
-#if V8_ENABLE_WEBASSEMBLY
-      if (data->has_js_wasm_calls()) {
-        Run<WasmJSLoweringPhase>();
-        RunPrintAndVerify(WasmJSLoweringPhase::phase_name(), true);
-      }
-#endif  // V8_ENABLE_WEBASSEMBLY
-
-      Run<BranchConditionDuplicationPhase>();
-      RunPrintAndVerify(BranchConditionDuplicationPhase::phase_name(), true);
-    }
-
     data->source_positions()->RemoveDecorator();
     if (data->info()->trace_turbo_json()) {
       data->node_origins()->RemoveDecorator();
@@ -2654,24 +2611,24 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
     ComputeScheduledGraph();
   }
 
-  if (v8_flags.turboshaft) {
-    UnparkedScopeIfNeeded scope(data->broker(),
-                                v8_flags.turboshaft_trace_reduction ||
-                                    v8_flags.turboshaft_trace_emitted);
+  CHECK(v8_flags.turboshaft);
 
-    base::Optional<turboshaft::PipelineData::Scope> turboshaft_pipeline(
-        data->GetTurboshaftPipelineData(
-            turboshaft::TurboshaftPipelineKind::kJS));
-    turboshaft::Tracing::Scope tracing_scope(data->info());
+  UnparkedScopeIfNeeded scope(
+      data->broker(),
+      v8_flags.turboshaft_trace_reduction || v8_flags.turboshaft_trace_emitted);
 
-    if (!v8_flags.turboshaft_from_maglev) {
-      if (base::Optional<BailoutReason> bailout =
-              Run<turboshaft::BuildGraphPhase>(linkage)) {
-        info()->AbortOptimization(*bailout);
-        data->EndPhaseKind();
-        return false;
-      }
+  base::Optional<turboshaft::PipelineData::Scope> turboshaft_pipeline(
+      data->GetTurboshaftPipelineData(turboshaft::TurboshaftPipelineKind::kJS));
+  turboshaft::Tracing::Scope tracing_scope(data->info());
+
+  if (!v8_flags.turboshaft_from_maglev) {
+    if (base::Optional<BailoutReason> bailout =
+            Run<turboshaft::BuildGraphPhase>(linkage)) {
+      info()->AbortOptimization(*bailout);
+      data->EndPhaseKind();
+      return false;
     }
+  }
 
     if (v8_flags.turboshaft_frontend) {
       Run<turboshaft::SimplifiedLoweringPhase>();
@@ -2748,7 +2705,6 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
     data->set_schedule(new_schedule);
     TraceSchedule(data->info(), data, data->schedule(),
                   turboshaft::RecreateSchedulePhase::phase_name());
-  }
 
   return SelectInstructions(linkage);
 }
