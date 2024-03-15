@@ -4209,14 +4209,14 @@ void ParserBase<Impl>::ParseVariableDeclarations(
     case Token::kUsing:
       // using [no LineTerminator here] [lookahead ≠ await] BindingList[?In,
       // ?Yield, ?Await, ~Pattern] ;
-      Consume(Token::kUsing);
-      DCHECK_NE(var_context, kStatement);
       DCHECK(v8_flags.js_explicit_resource_management);
+      DCHECK_NE(var_context, kStatement);
       DCHECK(is_using_allowed());
       DCHECK(peek() != Token::kAwait);
-      DCHECK(!scanner()->HasLineTerminatorBeforeNext());
+      DCHECK(!scanner()->HasLineTerminatorAfterNext());
       DCHECK(PeekAhead() != Token::kLeftBracket &&
              PeekAhead() != Token::kLeftBrace);
+      Consume(Token::kUsing);
       parsing_result->descriptor.mode = VariableMode::kUsing;
       break;
     default:
