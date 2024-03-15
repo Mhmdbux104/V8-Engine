@@ -475,8 +475,8 @@ uint32_t WasmModuleBuilder::ForceAddSignature(const FunctionSig* sig,
                                               bool is_final,
                                               uint32_t supertype) {
   uint32_t index = static_cast<uint32_t>(types_.size());
-  signature_map_.emplace(*sig, index);
-  types_.emplace_back(sig, supertype, is_final, false);
+  auto [it, inserted] = signature_map_.emplace(*sig, index);
+  types_.emplace_back(&it->first, supertype, is_final, false);
   return index;
 }
 

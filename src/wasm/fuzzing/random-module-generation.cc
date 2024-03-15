@@ -3612,93 +3612,53 @@ WasmInitExpr GenerateInitExpr(Zone* zone, DataRange& range,
       UNREACHABLE();
   }
 }
-}  // namespace
 
-template <WasmModuleGenerationOptions options>
-base::Vector<uint8_t> GenerateRandomWasmModule(
-    Zone* zone, base::Vector<const uint8_t> data) {
-  WasmModuleBuilder builder(zone);
-
-  // Split input data in two parts:
-  // - One for the "module" (types, globals, ..)
-  // - One for all the function bodies
-  // This prevents using a too large portion on the module resulting in
-  // uninteresting function bodies.
-  DataRange module_range(data);
-  DataRange functions_range = module_range.split();
-  std::vector<uint32_t> function_signatures;
-  std::vector<uint32_t> array_types;
-  std::vector<uint32_t> struct_types;
-
-  // Add struct and array types first so that we get a chance to generate
-  // these types in function signatures.
-  // Currently, WasmGenerator assumes this order for struct/array/signature
-  // definitions.
-
-  static_assert(kMaxFunctions >= 1, "need min. 1 function");
-  uint8_t num_functions = 1 + (module_range.get<uint8_t>() % kMaxFunctions);
-
-  // We need at least one struct and one array in order to support
-  // WasmInitExpr for abstract types.
-  // We always add two default array types with mutable i8 and i16 elements,
-  // respectively.
-  constexpr uint8_t kNumDefaultArrayTypes = 2;
-  uint8_t num_structs = 1 + module_range.get<uint8_t>() % kMaxStructs;
-  uint8_t num_arrays =
-      kNumDefaultArrayTypes + module_range.get<uint8_t>() % kMaxArrays;
-  uint16_t num_types = num_functions + num_structs + num_arrays;
-
+// GenerateRandomWasmModule helper: creates random recursive groups of types.
+std::map<uint8_t, uint8_t> CreateRecursiveGroups(
+    WasmModuleBuilder& builder, DataRange& module_range, uint16_t num_types,
+    uint8_t kNumDefaultArrayTypes) {
   // (Type_index -> end of explicit rec group).
   std::map<uint8_t, uint8_t> explicit_rec_groups;
-  {
-    uint8_t current_type_index = 0;
-    // The default array types are each in their own recgroup.
-    explicit_rec_groups.emplace(current_type_index, current_type_index);
-    builder.AddRecursiveTypeGroup(current_type_index++, 1);
-    explicit_rec_groups.emplace(current_type_index, current_type_index);
-    builder.AddRecursiveTypeGroup(current_type_index++, 1);
+  uint8_t current_type_index = 0;
 
-    while (current_type_index < num_types) {
-      // First, pick a random start for the next group. We allow it to be
-      // beyond the end of types (i.e., we add no further recursive groups).
-      uint8_t group_start =
-          module_range.get<uint8_t>() % (num_types - current_type_index + 1) +
-          current_type_index;
-      DCHECK_GE(group_start, current_type_index);
-      current_type_index = group_start;
-      if (group_start < num_types) {
-        // If we did not reach the end of the types, pick a random group size.
-        uint8_t group_size =
-            module_range.get<uint8_t>() % (num_types - group_start) + 1;
-        DCHECK_LE(group_start + group_size, num_types);
-        for (uint8_t i = group_start; i < group_start + group_size; i++) {
-          explicit_rec_groups.emplace(i, group_start + group_size - 1);
-        }
-        builder.AddRecursiveTypeGroup(group_start, group_size);
-        current_type_index += group_size;
+  // The default array types are each in their own recgroup.
+  for (uint8_t i = 0; i < kNumDefaultArrayTypes; i++) {
+    explicit_rec_groups.emplace(current_type_index, current_type_index);
+    builder.AddRecursiveTypeGroup(current_type_index++, 1);
+  }
+
+  while (current_type_index < num_types) {
+    // First, pick a random start for the next group. We allow it to be
+    // beyond the end of types (i.e., we add no further recursive groups).
+    uint8_t group_start =
+        module_range.get<uint8_t>() % (num_types - current_type_index + 1) +
+        current_type_index;
+    DCHECK_GE(group_start, current_type_index);
+    current_type_index = group_start;
+    if (group_start < num_types) {
+      // If we did not reach the end of the types, pick a random group size.
+      uint8_t group_size =
+          module_range.get<uint8_t>() % (num_types - group_start) + 1;
+      DCHECK_LE(group_start + group_size, num_types);
+      for (uint8_t i = group_start; i < group_start + group_size; i++) {
+        explicit_rec_groups.emplace(i, group_start + group_size - 1);
       }
+      builder.AddRecursiveTypeGroup(group_start, group_size);
+      current_type_index += group_size;
     }
   }
+  return explicit_rec_groups;
+}
 
-  uint8_t current_type_index = 0;
-  // Add default array types.
-  uint32_t array_i8;
-  uint32_t array_i16;
-  {
-    ArrayType* a8 = zone->New<ArrayType>(kWasmI8, 1);
-    array_i8 = builder.AddArrayType(a8, true, kNoSuperType);
-    DCHECK_EQ(array_i8, current_type_index);
-    array_types.push_back(array_i8);
-    ArrayType* a16 = zone->New<ArrayType>(kWasmI16, 1);
-    array_i16 = builder.AddArrayType(a16, true, kNoSuperType);
-    array_types.push_back(array_i16);
-    current_type_index = array_i16 + 1;
-  }
-  DCHECK_EQ(current_type_index, kNumDefaultArrayTypes);
-
-  // Add random-generated types.
-  uint8_t last_struct_type = current_type_index + num_structs;
-  for (; current_type_index < last_struct_type; current_type_index++) {
+// GenerateRandomWasmModule helper: creates and adds random struct types.
+template <WasmModuleGenerationOptions options>
+void AddRandomGeneratedStructs(
+    Zone* zone, WasmModuleBuilder& builder, DataRange& module_range,
+    const std::map<uint8_t, uint8_t>& explicit_rec_groups,
+    std::vector<uint32_t>& struct_types, uint8_t& current_type_index,
+    uint16_t num_types, uint8_t last_struct_type_index,
+    uint8_t kNumDefaultArrayTypes) {
+  for (; current_type_index < last_struct_type_index; current_type_index++) {
     auto rec_group = explicit_rec_groups.find(current_type_index);
     uint8_t current_rec_group_end = rec_group != explicit_rec_groups.end()
                                         ? rec_group->second
@@ -3751,7 +3711,16 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
     uint32_t index = builder.AddStructType(struct_fuz, false, supertype);
     struct_types.push_back(index);
   }
+}
 
+// GenerateRandomWasmModule helper: creates and adds random array types.
+template <WasmModuleGenerationOptions options>
+void AddRandomGeneratedArrays(
+    Zone* zone, WasmModuleBuilder& builder, DataRange& module_range,
+    const std::map<uint8_t, uint8_t>& explicit_rec_groups,
+    std::vector<uint32_t>& array_types, uint8_t& current_type_index,
+    uint16_t num_types, uint8_t last_struct_type_index, uint8_t num_structs,
+    uint8_t num_arrays) {
   for (; current_type_index < num_structs + num_arrays; current_type_index++) {
     auto rec_group = explicit_rec_groups.find(current_type_index);
     uint8_t current_rec_group_end = rec_group != explicit_rec_groups.end()
@@ -3762,10 +3731,12 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
         kIncludeNumericTypes, kIncludePackedTypes,
         kExcludeSomeGenericsWhenTypeIsNonNullable);
     uint32_t supertype = kNoSuperType;
-    if (current_type_index > last_struct_type && module_range.get<bool>()) {
+    if (current_type_index > last_struct_type_index &&
+        module_range.get<bool>()) {
       // Do not include the default array types, because they are final.
-      uint8_t existing_array_types = current_type_index - last_struct_type;
-      supertype = last_struct_type +
+      uint8_t existing_array_types =
+          current_type_index - last_struct_type_index;
+      supertype = last_struct_type_index +
                   (module_range.get<uint8_t>() % existing_array_types);
       // TODO(14034): This could also be any sub type of the supertype's
       // element type.
@@ -3776,15 +3747,15 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
     uint32_t index = builder.AddArrayType(array_fuz, false, supertype);
     array_types.push_back(index);
   }
+}
 
-  // We keep the signature for the first (main) function constant.
-  constexpr bool kIsFinal = true;
-  auto kMainFnSig = FixedSizeSignature<ValueType>::Returns(kWasmI32).Params(
-      kWasmI32, kWasmI32, kWasmI32);
-  function_signatures.push_back(
-      builder.ForceAddSignature(&kMainFnSig, kIsFinal));
-  current_type_index++;
-
+// GenerateRandomWasmModule helper: creates and adds random function signatures.
+template <WasmModuleGenerationOptions options>
+void AddRandomGeneratedFunctionSigs(
+    Zone* zone, WasmModuleBuilder& builder, DataRange& module_range,
+    const std::map<uint8_t, uint8_t>& explicit_rec_groups,
+    std::vector<uint32_t>& function_signatures, uint8_t& current_type_index,
+    uint16_t num_types, bool kIsFinal) {
   for (; current_type_index < num_types; current_type_index++) {
     auto rec_group = explicit_rec_groups.find(current_type_index);
     uint8_t current_rec_group_end = rec_group != explicit_rec_groups.end()
@@ -3795,16 +3766,12 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
     uint32_t signature_index = builder.ForceAddSignature(sig, kIsFinal);
     function_signatures.push_back(signature_index);
   }
+}
 
-  int num_exceptions = 1 + (module_range.get<uint8_t>() % kMaxExceptions);
-  for (int i = 0; i < num_exceptions; ++i) {
-    FunctionSig* sig =
-        GenerateSig<options>(zone, &module_range, kExceptionSig, num_types);
-    builder.AddTag(sig);
-  }
-
-  // Add the "wasm:js-string" imports to the module. They may or may not be
-  // used later, but they'll always be available.
+// GenerateRandomWasmModule helper: adds the "wasm:js-string" imports to the
+// module.
+StringImports AddImportedStringImports(Zone* zone, WasmModuleBuilder& builder,
+                                       uint32_t array_i8, uint32_t array_i16) {
   StringImports strings;
   strings.array_i16 = array_i16;
   strings.array_i8 = array_i8;
@@ -3817,6 +3784,8 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
 
   // Shorthands: "r" = nullable "externref",
   // "e" = non-nullable "ref extern".
+  // base::Vector<ValueType> kReps_e_i =
+  // zone->CloneVector(base::VectorOf({kRefExtern, kI32}));
   static constexpr ValueType kReps_e_i[] = {kRefExtern, kI32};
   static constexpr ValueType kReps_e_rr[] = {kRefExtern, kExternRef,
                                              kExternRef};
@@ -3824,13 +3793,18 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
                                               kI32};
   static constexpr ValueType kReps_i_ri[] = {kI32, kExternRef, kI32};
   static constexpr ValueType kReps_i_rr[] = {kI32, kExternRef, kExternRef};
-  const ValueType kReps_from_a16[] = {kRefExtern, kRefNullA16, kI32, kI32};
-  const ValueType kReps_from_a8[] = {kRefExtern, kRefNullA8, kI32, kI32};
-  const ValueType kReps_into_a16[] = {kI32, kExternRef, kRefNullA16, kI32};
-  const ValueType kReps_into_a8[] = {kI32, kExternRef, kRefNullA8, kI32};
-  const ValueType kReps_to_a8[] = {kRefA8, kExternRef};
+  base::Vector<ValueType> kReps_from_a16 =
+      zone->CloneVector(base::VectorOf({kRefExtern, kRefNullA16, kI32, kI32}));
+  base::Vector<ValueType> kReps_from_a8 =
+      zone->CloneVector(base::VectorOf({kRefExtern, kRefNullA8, kI32, kI32}));
+  base::Vector<ValueType> kReps_into_a16 =
+      zone->CloneVector(base::VectorOf({kI32, kExternRef, kRefNullA16, kI32}));
+  base::Vector<ValueType> kReps_into_a8 =
+      zone->CloneVector(base::VectorOf({kI32, kExternRef, kRefNullA8, kI32}));
+  base::Vector<ValueType> kReps_to_a8 =
+      zone->CloneVector(base::VectorOf({kRefA8, kExternRef}));
 
-  static constexpr FunctionSig kSig_e_i(1, 1, kReps_e_i);
+  static FunctionSig kSig_e_i(1, 1, kReps_e_i);
   static constexpr FunctionSig kSig_e_r(1, 1, kReps_e_rr);
   static constexpr FunctionSig kSig_e_rr(1, 2, kReps_e_rr);
   static constexpr FunctionSig kSig_e_rii(1, 3, kReps_e_rii);
@@ -3838,11 +3812,11 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
   static constexpr FunctionSig kSig_i_r(1, 1, kReps_i_ri);
   static constexpr FunctionSig kSig_i_ri(1, 2, kReps_i_ri);
   static constexpr FunctionSig kSig_i_rr(1, 2, kReps_i_rr);
-  const FunctionSig kSig_from_a16(1, 3, kReps_from_a16);
-  const FunctionSig kSig_from_a8(1, 3, kReps_from_a8);
-  const FunctionSig kSig_into_a16(1, 3, kReps_into_a16);
-  const FunctionSig kSig_into_a8(1, 3, kReps_into_a8);
-  const FunctionSig kSig_to_a8(1, 1, kReps_to_a8);
+  const FunctionSig kSig_from_a16(1, 3, kReps_from_a16.data());
+  const FunctionSig kSig_from_a8(1, 3, kReps_from_a8.data());
+  const FunctionSig kSig_into_a16(1, 3, kReps_into_a16.data());
+  const FunctionSig kSig_into_a8(1, 3, kReps_into_a8.data());
+  const FunctionSig kSig_to_a8(1, 1, kReps_to_a8.data());
 
   static constexpr base::Vector<const char> kJsString =
       base::StaticCharVector("wasm:js-string");
@@ -3874,23 +3848,16 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
 
 #undef STRINGFUNC
 
-  // Generate function declarations before tables. This will be needed once we
-  // have typed-function tables.
-  std::vector<WasmFunctionBuilder*> functions;
-  for (uint8_t i = 0; i < num_functions; i++) {
-    // If we are using wasm-gc, we cannot allow signature normalization
-    // performed by adding a function by {FunctionSig}, because we emit
-    // everything in one recursive group which blocks signature
-    // canonicalization.
-    // TODO(14034): Relax this when we implement proper recursive-group
-    // support.
-    functions.push_back(builder.AddFunction(function_signatures[i]));
-  }
+  return strings;
+}
 
-  // Generate tables before function bodies, so they are available for table
-  // operations. Generate tables before the globals, so tables don't
-  // accidentally use globals in their initializer expressions.
-  // Always generate at least one table for call_indirect.
+// GenerateRandomWasmModule helper: creates and adds random tables.
+template <WasmModuleGenerationOptions options>
+void AddRandomGeneratedTables(Zone* zone, WasmModuleBuilder& builder,
+                              DataRange& module_range, uint8_t num_types,
+                              uint8_t num_functions,
+                              const std::vector<uint32_t>& array_types,
+                              const std::vector<uint32_t>& struct_types) {
   int num_tables = module_range.get<uint8_t>() % kMaxTables + 1;
   for (int i = 0; i < num_tables; i++) {
     uint32_t min_size =
@@ -3932,7 +3899,15 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
       builder.AddElementSegment(std::move(segment));
     }
   }
+}
 
+// GenerateRandomWasmModule helper: creates and adds random globals.
+template <WasmModuleGenerationOptions options>
+std::tuple<std::vector<ValueType>, std::vector<uint8_t>>
+AddRandomGeneratedGlobals(Zone* zone, WasmModuleBuilder& builder,
+                          DataRange& module_range, uint8_t num_types,
+                          const std::vector<uint32_t>& array_types,
+                          const std::vector<uint32_t>& struct_types) {
   int num_globals = module_range.get<uint8_t>() % (kMaxGlobals + 1);
   std::vector<ValueType> globals;
   std::vector<uint8_t> mutable_globals;
@@ -3954,7 +3929,142 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
   for (int i = 0; i < num_data_segments; i++) {
     GeneratePassiveDataSegment(&module_range, &builder);
   }
+  return {globals, mutable_globals};
+}
+}  // namespace
 
+template <WasmModuleGenerationOptions options>
+base::Vector<uint8_t> GenerateRandomWasmModule(
+    Zone* zone, base::Vector<const uint8_t> data) {
+  WasmModuleBuilder builder(zone);
+
+  // Split input data in two parts:
+  // - One for the "module" (types, globals, ..)
+  // - One for all the function bodies
+  // This prevents using a too large portion on the module resulting in
+  // uninteresting function bodies.
+  DataRange module_range(data);
+  DataRange functions_range = module_range.split();
+  std::vector<uint32_t> function_signatures;
+  std::vector<uint32_t> array_types;
+  std::vector<uint32_t> struct_types;
+
+  // Add struct and array types first so that we get a chance to generate
+  // these types in function signatures.
+  // Currently, WasmGenerator assumes this order for struct/array/signature
+  // definitions.
+
+  static_assert(kMaxFunctions >= 1, "need min. 1 function");
+  uint8_t num_functions = 1 + (module_range.get<uint8_t>() % kMaxFunctions);
+
+  // We need at least one struct and one array in order to support
+  // WasmInitExpr for abstract types.
+  // We always add two default array types with mutable i8 and i16 elements,
+  // respectively.
+  constexpr uint8_t kNumDefaultArrayTypes = 2;
+  uint8_t num_structs = 1 + module_range.get<uint8_t>() % kMaxStructs;
+  uint8_t num_arrays =
+      kNumDefaultArrayTypes + module_range.get<uint8_t>() % kMaxArrays;
+  uint16_t num_types = num_functions + num_structs + num_arrays;
+
+  // Put the types into random recursive groups.
+  // (Type_index -> end of explicit rec group).
+  std::map<uint8_t, uint8_t> explicit_rec_groups = CreateRecursiveGroups(
+      builder, module_range, num_types, kNumDefaultArrayTypes);
+
+  uint8_t current_type_index = 0;
+
+  // Add the default array types.
+  uint32_t array_i8;
+  uint32_t array_i16;
+  {
+    ArrayType* a8 = zone->New<ArrayType>(kWasmI8, 1);
+    array_i8 = builder.AddArrayType(a8, true, kNoSuperType);
+    DCHECK_EQ(array_i8, current_type_index);
+    array_types.push_back(array_i8);
+    ArrayType* a16 = zone->New<ArrayType>(kWasmI16, 1);
+    array_i16 = builder.AddArrayType(a16, true, kNoSuperType);
+    array_types.push_back(array_i16);
+    current_type_index = array_i16 + 1;
+  }
+  DCHECK_EQ(current_type_index, kNumDefaultArrayTypes);
+
+  // Add randomly generated structs.
+  uint8_t last_struct_type = current_type_index + num_structs;
+  AddRandomGeneratedStructs<options>(
+      zone, builder, module_range, explicit_rec_groups, struct_types,
+      current_type_index, num_types, last_struct_type, kNumDefaultArrayTypes);
+  DCHECK_EQ(current_type_index, kNumDefaultArrayTypes + num_structs);
+
+  // Add randomly generated arrays.
+  AddRandomGeneratedArrays<options>(
+      zone, builder, module_range, explicit_rec_groups, array_types,
+      current_type_index, num_types, last_struct_type, num_structs, num_arrays);
+  DCHECK_EQ(current_type_index, num_structs + num_arrays);
+
+  // We keep the signature for the first (main) function constant.
+  constexpr bool kIsFinal = true;
+  auto kMainFnSig = FixedSizeSignature<ValueType>::Returns(kWasmI32).Params(
+      kWasmI32, kWasmI32, kWasmI32);
+  function_signatures.push_back(
+      builder.ForceAddSignature(&kMainFnSig, kIsFinal));
+  current_type_index++;
+
+  printf("AAAAA\n");
+
+  // Add randomly generated signatures.
+  AddRandomGeneratedFunctionSigs<options>(
+      zone, builder, module_range, explicit_rec_groups, function_signatures,
+      current_type_index, num_types, kIsFinal);
+  DCHECK_EQ(current_type_index, num_types);
+
+  printf("BBBBBB\n");
+
+  // Add exceptions.
+  int num_exceptions = 1 + (module_range.get<uint8_t>() % kMaxExceptions);
+  for (int i = 0; i < num_exceptions; ++i) {
+    FunctionSig* sig =
+        GenerateSig<options>(zone, &module_range, kExceptionSig, num_types);
+    builder.AddTag(sig);
+  }
+
+  printf("CCCCC\n");
+
+  // Add the "wasm:js-string" imports to the module. They may or may not be
+  // used later, but they'll always be available.
+  StringImports strings =
+      AddImportedStringImports(zone, builder, array_i8, array_i16);
+
+  // Generate function declarations before tables. This will be needed once we
+  // have typed-function tables.
+  std::vector<WasmFunctionBuilder*> functions;
+  for (uint8_t i = 0; i < num_functions; i++) {
+    // If we are using wasm-gc, we cannot allow signature normalization
+    // performed by adding a function by {FunctionSig}, because we emit
+    // everything in one recursive group which blocks signature
+    // canonicalization.
+    // TODO(14034): Relax this when we implement proper recursive-group
+    // support.
+    functions.push_back(builder.AddFunction(function_signatures[i]));
+  }
+
+  // Generate tables before function bodies, so they are available for table
+  // operations. Generate tables before the globals, so tables don't
+  // accidentally use globals in their initializer expressions.
+  // Always generate at least one table for call_indirect.
+  AddRandomGeneratedTables<options>(zone, builder, module_range, num_types,
+                                    num_functions, array_types, struct_types);
+
+  // Generate globals.
+  auto [globals, mutable_globals] = AddRandomGeneratedGlobals<options>(
+      zone, builder, module_range, num_types, array_types, struct_types);
+
+  int num_data_segments = module_range.get<uint8_t>() % kMaxPassiveDataSegments;
+  for (int i = 0; i < num_data_segments; i++) {
+    GeneratePassiveDataSegment(&module_range, &builder);
+  }
+
+  // Generate function bodies.
   for (int i = 0; i < num_functions; ++i) {
     WasmFunctionBuilder* f = functions[i];
     // On the last function don't split the DataRange but just use the
