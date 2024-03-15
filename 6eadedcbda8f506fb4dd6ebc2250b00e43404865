@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ff92ba_f7e7e24f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-15T10:45:21Z",
+      "side": 1,
+      "message": "Since I took a look anyway: LGTM with a comment. Very nice!",
+      "revId": "6eadedcbda8f506fb4dd6ebc2250b00e43404865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2cac5e_7b18662f",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-15T10:45:21Z",
+      "side": 1,
+      "message": "We could load the JS/externref `null` via `StaticReadOnlyRoot::kNull` here too.",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "6eadedcbda8f506fb4dd6ebc2250b00e43404865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
