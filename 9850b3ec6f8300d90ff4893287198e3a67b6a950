@@ -16,6 +16,24 @@
       "message": "Please have another look at bazel:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20bazel%20-%20builder\n\nTogether with the strong class, this seems to only run on focal? Though the list shows one Jammy... I\u0027m confused. But if this lands like that the bazel builders might starve.",
       "revId": "9850b3ec6f8300d90ff4893287198e3a67b6a950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a95307d_d8b58626",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-15T16:06:40Z",
+      "side": 1,
+      "message": "nvm. Will be enough for the bazel builder in CI",
+      "parentUuid": "4739ac8f_e09740bb",
+      "revId": "9850b3ec6f8300d90ff4893287198e3a67b6a950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
