@@ -33,6 +33,24 @@
       "message": "lgtm stamp for src/compiler (I didn\u0027t read through the whole CL)",
       "revId": "4f1376df42dd4fd8bfd9374133af07c4b6d2ca4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1687ff3_99137b65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-15T18:05:22Z",
+      "side": 1,
+      "message": "Do not burden yourself with cursed knowledge.",
+      "parentUuid": "2abd9f40_87830300",
+      "revId": "4f1376df42dd4fd8bfd9374133af07c4b6d2ca4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
