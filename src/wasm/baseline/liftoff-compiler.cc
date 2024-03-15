@@ -3209,6 +3209,7 @@ class LiftoffCompiler {
       FREEZE_STATE(trapping);
       __ emit_cond_jump(kNotZero, trap_label, kI32, index.high_gp(), no_reg,
                         trapping);
+      pinned.clear(index.high_gp());
     }
 
     uintptr_t end_offset = offset + access_size - 1u;
