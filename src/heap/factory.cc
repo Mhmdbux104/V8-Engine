@@ -1537,6 +1537,7 @@ Handle<Script> Factory::CloneScript(DirectHandle<Script> script,
     new_script->set_source_hash(*undefined_value(), SKIP_WRITE_BARRIER);
     new_script->set_compiled_lazy_function_positions(*undefined_value(),
                                                      SKIP_WRITE_BARRIER);
+    new_script->set_compile_metrics(old_script->compile_metrics());
 #ifdef V8_SCRIPTORMODULE_LEGACY_LIFETIME
     new_script->set_script_or_modules(*list);
 #endif

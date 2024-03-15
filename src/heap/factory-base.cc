@@ -14,6 +14,7 @@
 #include "src/heap/local-factory-inl.h"
 #include "src/heap/mutable-page.h"
 #include "src/heap/read-only-heap.h"
+#include "src/logging/compile-metrics.h"
 #include "src/logging/local-logger.h"
 #include "src/logging/log.h"
 #include "src/objects/arguments-inl.h"
@@ -419,6 +420,9 @@ Handle<Script> FactoryBase<Impl>::NewScriptWithId(
   ReadOnlyRoots roots = read_only_roots();
   Handle<Script> script = handle(
       NewStructInternal<Script>(SCRIPT_TYPE, AllocationType::kOld), isolate());
+  Handle<FixedArray> compile_metrics = NewFixedArray(
+      static_cast<int>(metrics::CompileMetric::kMax )+ 1, AllocationType::kOld);
+  metrics::InitializeCompileMetrics(compile_metrics);
   {
     DisallowGarbageCollection no_gc;
     Tagged<Script> raw = *script;
@@ -441,6 +445,7 @@ Handle<Script> FactoryBase<Impl>::NewScriptWithId(
     raw->set_source_hash(roots.undefined_value(), SKIP_WRITE_BARRIER);
     raw->set_compiled_lazy_function_positions(roots.undefined_value(),
                                               SKIP_WRITE_BARRIER);
+    raw->set_compile_metrics(*compile_metrics, SKIP_WRITE_BARRIER);
 #ifdef V8_SCRIPTORMODULE_LEGACY_LIFETIME
     raw->set_script_or_modules(roots.empty_array_list());
 #endif

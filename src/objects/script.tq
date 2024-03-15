@@ -73,4 +73,25 @@ extern class Script extends Struct {
   // [source_hash]: Calculated once per file if the source text is available,
   // represents the SHA-256 of the content
   source_hash: String|Undefined;
+
+  // Parse / compile time statistics. Each Smi can measure up to 35 min in
+  // microseconds, which should be long enough for parse & compile times.
+  compile_metrics: FixedArray;
+
+  // Top level (scripts or eval):
+  /*foreground_parse_script_microseconds: Smi;
+  background_parse_script_microseconds: Smi;
+  background_parse_script_microseconds_excluding_waiting: Smi;
+  foreground_compile_script_microseconds: Smi;
+  background_compile_script_microseconds: Smi;
+  foreground_deserialize_script_microseconds: Smi;
+
+  // Lazy functions:
+  foreground_parse_function_microseconds: Smi;
+  foreground_compile_function_microseconds: Smi;*/
+
+  // FIXME: remember to un-account-for waiting
+  // FIXME: maybe a special macro which contains RCS?
+  // FIXME: for producing the code cache?
+  // FIXME: background deserialize?
 }

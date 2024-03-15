@@ -16,6 +16,7 @@
 #include "src/handles/persistent-handles.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/parked-scope.h"
+#include "src/logging/compile-metrics.h"
 #include "src/logging/counters-scopes.h"
 #include "src/logging/log.h"
 #include "src/logging/runtime-call-stats-scope.h"
@@ -53,6 +54,7 @@ ScriptCompiler::CachedData* CodeSerializer::Serialize(
   NestedTimedHistogramScope histogram_timer(
       isolate->counters()->compile_serialize());
   RCS_SCOPE(isolate, RuntimeCallCounterId::kCompileSerialize);
+  // FIXME: here? create code cache etc.
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.CompileSerialize");
 
   base::ElapsedTimer timer;
@@ -443,6 +445,8 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
   if (v8_flags.profile_deserialization || v8_flags.log_function_events) {
     timer.Start();
   }
+  metrics::CompileMetricsScope cms(
+      (metrics::CompileMetric::kForegroundDeserializeScriptMicroseconds));
 
   HandleScope scope(isolate);
 
@@ -489,6 +493,7 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
   }
 
   Tagged<Script> script = Script::cast(result->script());
+  cms.set_script(handle(script, isolate));
   script->set_deserialized(true);
   BaselineBatchCompileIfSparkplugCompiled(isolate, script);
   if (v8_flags.profile_deserialization) {

@@ -13,6 +13,7 @@
 #include "src/ast/scopes.h"
 #include "src/base/logging.h"
 #include "src/base/optional.h"
+#include "src/base/platform/elapsed-timer.h"
 #include "src/base/platform/time.h"
 #include "src/baseline/baseline.h"
 #include "src/codegen/assembler-inl.h"
@@ -46,6 +47,7 @@
 #include "src/heap/parked-scope-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/interpreter.h"
+#include "src/logging/compile-metrics.h"
 #include "src/logging/counters-scopes.h"
 #include "src/logging/log-inl.h"
 #include "src/logging/runtime-call-stats-scope.h"
@@ -1568,12 +1570,17 @@ MaybeHandle<SharedFunctionInfo> CompileToplevel(
                          ? RuntimeCallCounterId::kCompileEval
                          : RuntimeCallCounterId::kCompileScript);
   VMState<BYTECODE_COMPILER> state(isolate);
-  if (parse_info->literal() == nullptr &&
-      !parsing::ParseProgram(parse_info, script, maybe_outer_scope_info,
-                             isolate, parsing::ReportStatisticsMode::kYes)) {
-    FailWithException(isolate, script, parse_info,
-                      Compiler::ClearExceptionFlag::KEEP_EXCEPTION);
-    return MaybeHandle<SharedFunctionInfo>();
+
+  {
+    metrics::CompileMetricsScope compile_metrics(
+        script, metrics::CompileMetric::kForegroundParseScriptMicroseconds);
+    if (parse_info->literal() == nullptr &&
+        !parsing::ParseProgram(parse_info, script, maybe_outer_scope_info,
+                               isolate, parsing::ReportStatisticsMode::kYes)) {
+      FailWithException(isolate, script, parse_info,
+                        Compiler::ClearExceptionFlag::KEEP_EXCEPTION);
+      return MaybeHandle<SharedFunctionInfo>();
+    }
   }
   // Measure how long it takes to do the compilation; only take the
   // rest of the function into account to avoid overlap with the
@@ -1584,6 +1591,9 @@ MaybeHandle<SharedFunctionInfo> CompileToplevel(
   NestedTimedHistogramScope timer(rate);
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                parse_info->flags().is_eval() ? "V8.CompileEval" : "V8.Compile");
+  metrics::CompileMetricsScope compile_metrics(
+      script,
+      metrics::CompileMetric::kForegroundCompileScriptInterpreterMicroseconds);
 
   // Create the SharedFunctionInfo and add it to the script's list.
   Handle<SharedFunctionInfo> shared_info =
@@ -1943,38 +1953,44 @@ void BackgroundCompileTask::Run(
     }
   }
 
-  // Update the character stream's runtime call stats.
-  info.character_stream()->set_runtime_call_stats(info.runtime_call_stats());
+  {
+    base::ScopedTimer parse_timer(&parse_time_);
+    base::ScopedTimer parse_timer_excluding_waiting(
+        &parse_time_excluding_waiting_);
 
-  // Parser needs to stay alive for finalizing the parsing on the main
-  // thread.
-  Parser parser(isolate, &info, script_);
-  if (flags().is_toplevel()) {
-    parser.InitializeEmptyScopeChain(&info);
-  } else {
-    // TODO(leszeks): Consider keeping Scope zones alive between compile tasks
-    // and passing the Scope for the FunctionLiteral through here directly
-    // without copying/deserializing.
-    Handle<SharedFunctionInfo> shared_info =
-        input_shared_info_.ToHandleChecked();
-    MaybeHandle<ScopeInfo> maybe_outer_scope_info;
-    if (shared_info->HasOuterScopeInfo()) {
-      maybe_outer_scope_info =
-          handle(shared_info->GetOuterScopeInfo(), isolate);
+    info.character_stream()->set_runtime_call_stats(info.runtime_call_stats());
+    info.character_stream()->set_timer_to_pause_while_waiting(
+        &parse_timer_excluding_waiting.timer_);
+
+    Parser parser(isolate, &info, script_);
+    if (flags().is_toplevel()) {
+      parser.InitializeEmptyScopeChain(&info);
+    } else {
+      // TODO(leszeks): Consider keeping Scope zones alive between compile tasks
+      // and passing the Scope for the FunctionLiteral through here directly
+      // without copying/deserializing.
+      Handle<SharedFunctionInfo> shared_info =
+          input_shared_info_.ToHandleChecked();
+      MaybeHandle<ScopeInfo> maybe_outer_scope_info;
+      if (shared_info->HasOuterScopeInfo()) {
+        maybe_outer_scope_info =
+            handle(shared_info->GetOuterScopeInfo(), isolate);
+      }
+      parser.DeserializeScopeChain(
+          isolate, &info, maybe_outer_scope_info,
+          Scope::DeserializationMode::kIncludingVariables);
     }
-    parser.DeserializeScopeChain(
-        isolate, &info, maybe_outer_scope_info,
-        Scope::DeserializationMode::kIncludingVariables);
-  }
 
-  parser.ParseOnBackground(isolate, &info, start_position_, end_position_,
-                           function_literal_id_);
-  parser.UpdateStatistics(script_, &use_counts_, &total_preparse_skipped_);
+    parser.ParseOnBackground(isolate, &info, start_position_, end_position_,
+                             function_literal_id_);
+    parser.UpdateStatistics(script_, &use_counts_, &total_preparse_skipped_);
+  }
 
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompileCodeBackground");
   RCS_SCOPE(isolate, RuntimeCallCounterIdForCompile(&info),
             RuntimeCallStats::CounterMode::kThreadSpecific);
+  base::ScopedTimer compile_timer(&compile_time_);
 
   MaybeHandle<SharedFunctionInfo> maybe_result;
   if (info.literal() != nullptr) {
@@ -2331,7 +2347,7 @@ MaybeHandle<SharedFunctionInfo> BackgroundCompileTask::FinalizeScript(
     }
   }
 
-  ReportStatistics(isolate);
+  ReportStatistics(isolate, script);
 
   Handle<SharedFunctionInfo> result;
   if (!maybe_result.ToHandle(&result)) {
@@ -2369,7 +2385,7 @@ bool BackgroundCompileTask::FinalizeFunction(
     maybe_result = outer_function_sfi_;
   }
 
-  ReportStatistics(isolate);
+  ReportStatistics(isolate, script_);
 
   Handle<SharedFunctionInfo> result;
   if (!maybe_result.ToHandle(&result)) {
@@ -2395,11 +2411,25 @@ void BackgroundCompileTask::AbortFunction() {
   input_shared_info_.ToHandleChecked()->ClearUncompiledDataJobPointer();
 }
 
-void BackgroundCompileTask::ReportStatistics(Isolate* isolate) {
+void BackgroundCompileTask::ReportStatistics(Isolate* isolate,
+                                             Handle<Script> script) {
   // Update use-counts.
   for (auto feature : use_counts_) {
     isolate->CountUsage(feature);
   }
+
+  AddCompileMetric(script,
+                   metrics::CompileMetric::kBackgroundParseScriptMicroseconds,
+                   parse_time_.InMicroseconds());
+  AddCompileMetric(script,
+                   metrics::CompileMetric::
+                       kBackgroundParseScriptExcludingWaitingMicroseconds,
+                   parse_time_excluding_waiting_.InMicroseconds());
+  AddCompileMetric(
+      script,
+      metrics::CompileMetric::kBackgroundCompileScriptInterpreterMicroseconds,
+      compile_time_.InMicroseconds());
+  parse_time_ = compile_time_ = base::TimeDelta();
 }
 
 BackgroundDeserializeTask::BackgroundDeserializeTask(
@@ -2629,21 +2659,30 @@ bool Compiler::Compile(Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
             isolate)));
   }
 
-  // Parse and update ParseInfo with the results.
-  if (!parsing::ParseAny(&parse_info, shared_info, isolate,
-                         parsing::ReportStatisticsMode::kYes)) {
-    return FailWithException(isolate, script, &parse_info, flag);
+  {
+    metrics::CompileMetricsScope compile_metrics(
+        script,
+        metrics::CompileMetric::kForegroundParseLazyFunctionMicroseconds);
+    // Parse and update ParseInfo with the results.
+    if (!parsing::ParseAny(&parse_info, shared_info, isolate,
+                           parsing::ReportStatisticsMode::kYes)) {
+      return FailWithException(isolate, script, &parse_info, flag);
+    }
   }
 
   // Generate the unoptimized bytecode or asm-js data.
   FinalizeUnoptimizedCompilationDataList
       finalize_unoptimized_compilation_data_list;
-
-  if (!IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
-          isolate, shared_info, script, &parse_info, isolate->allocator(),
-          is_compiled_scope, &finalize_unoptimized_compilation_data_list,
-          nullptr)) {
-    return FailWithException(isolate, script, &parse_info, flag);
+  {
+    metrics::CompileMetricsScope compile_metrics(
+        script, metrics::CompileMetric::
+                    kForegroundCompileLazyFunctionInterpreterMicroseconds);
+    if (!IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
+            isolate, shared_info, script, &parse_info, isolate->allocator(),
+            is_compiled_scope, &finalize_unoptimized_compilation_data_list,
+            nullptr)) {
+      return FailWithException(isolate, script, &parse_info, flag);
+    }
   }
 
   FinalizeUnoptimizedCompilation(isolate, script, flags, &compile_state,
