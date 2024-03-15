@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f598ce_960e80e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-15T10:15:51Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "0c477f6761dc5377f65255723ef33c5a0f0d97db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf39ba62_3c2e169f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3212,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-15T10:15:51Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org This is somewhat risky. Does it make sense to re-assign `index` to `no_reg` to get `DCHECK`s when trying to use `index.high_gp()` below?",
+      "revId": "0c477f6761dc5377f65255723ef33c5a0f0d97db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
