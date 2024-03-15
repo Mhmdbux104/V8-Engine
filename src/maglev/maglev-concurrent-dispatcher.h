@@ -91,14 +91,26 @@ class MaglevCompilationJob final : public OptimizedCompilationJob {
   std::unique_ptr<MaglevPipelineStatistics> pipeline_statistics_;
 };
 
+// TODO(jgruber): There's no reason to use locking queues here, we only use
+// them for simplicity - consider replacing with lock-free data structures.
+using MaglevQueue = LockedQueue<std::unique_ptr<MaglevCompilationJob>>;
+
+// A simple priority queue with two priority classes.
+class MaglevInputQueue : public MaglevQueue {
+ public:
+  void Prioritize(Tagged<SharedFunctionInfo> function);
+  bool Dequeue(std::unique_ptr<MaglevCompilationJob>* record);
+  MaglevInputQueue();
+  ~MaglevInputQueue();
+
+ private:
+  Node* priority_;
+};
+
 // The public API for Maglev concurrent compilation.
 // Keep this as minimal as possible.
 class V8_EXPORT_PRIVATE MaglevConcurrentDispatcher final {
   class JobTask;
-
-  // TODO(jgruber): There's no reason to use locking queues here, we only use
-  // them for simplicity - consider replacing with lock-free data structures.
-  using QueueT = LockedQueue<std::unique_ptr<MaglevCompilationJob>>;
 
  public:
   explicit MaglevConcurrentDispatcher(Isolate* isolate);
@@ -106,6 +118,8 @@ class V8_EXPORT_PRIVATE MaglevConcurrentDispatcher final {
 
   // Called from the main thread.
   void EnqueueJob(std::unique_ptr<MaglevCompilationJob>&& job);
+
+  void Prioritize(Tagged<SharedFunctionInfo> function);
 
   // Called from the main thread.
   void FinalizeFinishedJobs();
@@ -119,9 +133,9 @@ class V8_EXPORT_PRIVATE MaglevConcurrentDispatcher final {
  private:
   Isolate* const isolate_;
   std::unique_ptr<JobHandle> job_handle_;
-  QueueT incoming_queue_;
-  QueueT outgoing_queue_;
-  QueueT destruction_queue_;
+  MaglevInputQueue incoming_queue_;
+  MaglevQueue outgoing_queue_;
+  MaglevQueue destruction_queue_;
 };
 
 }  // namespace maglev
