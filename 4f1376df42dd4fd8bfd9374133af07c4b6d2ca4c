@@ -16,6 +16,23 @@
       "message": "Adam, mind giving OWNER stamp for src/compiler/?",
       "revId": "4f1376df42dd4fd8bfd9374133af07c4b6d2ca4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abd9f40_87830300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-03-15T18:04:38Z",
+      "side": 1,
+      "message": "lgtm stamp for src/compiler (I didn\u0027t read through the whole CL)",
+      "revId": "4f1376df42dd4fd8bfd9374133af07c4b6d2ca4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
