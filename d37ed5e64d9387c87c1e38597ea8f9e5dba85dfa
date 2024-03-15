@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "781d9346_6e45928a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-15T15:49:37Z",
+      "side": 1,
+      "message": "Hey Clemens!\nThis is another intermediate step to add the wasmGC separation.\nIt basically just moves parts of the big GenerateRandomWasmModule() into helper functions. The content didn\u0027t change.",
+      "revId": "d37ed5e64d9387c87c1e38597ea8f9e5dba85dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
