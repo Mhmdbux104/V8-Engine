@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81679ee_249ae217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-15T15:18:50Z",
+      "side": 1,
+      "message": "That\u0027s definitely the nicer fix. I\u0027d recommend to write this even shorter to avoid the `pinned_outer` vs `pinned` dance, see below.",
+      "revId": "1aea762e8885393303296bf6a4c9dd1467b2f4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4291d4b_3cf7f2d8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3162,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-15T15:18:50Z",
+      "side": 1,
+      "message": "Actually, this inner list has only a single use, so why not just constructing it right in the parameter list as `pinned | LiftoffRegList{index}`. That\u0027s definitely something we do in other places as well.",
+      "range": {
+        "startLine": 3160,
+        "startChar": 0,
+        "endLine": 3162,
+        "endChar": 24
+      },
+      "revId": "1aea762e8885393303296bf6a4c9dd1467b2f4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

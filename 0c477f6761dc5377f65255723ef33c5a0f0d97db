@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea18c41_1ffaf67d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-15T15:18:50Z",
+      "side": 1,
+      "message": "We definitely have precedence of creating inner pinned sets. They are just bitsets, so if you define a new pinned set in a scope it\u0027s automatically scoped :) \nI don\u0027t see a new need for more sophisticated stuff.\nThe convention that the variable or parameter is always called \"pinned\" is just a convention that can be ignored if more than one pinned set is involved.",
+      "parentUuid": "5777b6ca_5a6a17af",
+      "revId": "0c477f6761dc5377f65255723ef33c5a0f0d97db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf39ba62_3c2e169f",
