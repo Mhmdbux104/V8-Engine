@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36d6042_170fde0a",
+        "filename": "test/mjsunit/wasm/gc-casts-exnref.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-15T16:55:25Z",
+      "side": 1,
+      "message": "This function could be simplified using the JS API:\n\n    let getExnRef \u003d function() {\n      let tag \u003d new WebAssembly.Tag({parameters:[]});\n      return new WebAssembly.Exception(tag, []);\n    }\n\nAnd this way we also don\u0027t depend on being able to return an exnref in the export.",
+      "revId": "ad916a02b17071ae2afe057e10e7e99c371a1402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d20929_ad1e3f04",
+        "filename": "test/mjsunit/wasm/gc-casts-exnref.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-15T16:55:25Z",
+      "side": 1,
+      "message": "This local is unused?",
+      "revId": "ad916a02b17071ae2afe057e10e7e99c371a1402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

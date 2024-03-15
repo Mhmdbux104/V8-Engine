@@ -16,6 +16,24 @@
       "message": "@thibaudm@chromium.org: PTAL. If exnref isn\u0027t allowed in exported functions, we\u0027ll need to adapt my unit tests but otherwise all of this should be allowed according to the exnref proposal? (I\u0027m mainly referring to https://github.com/WebAssembly/exception-handling/blob/main/proposals/exception-handling/Exceptions.md#exnref)",
       "revId": "8ac39eceefd89940b294cb25701ffce5b4ec9cbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea84d8a1_32c83400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-15T16:55:25Z",
+      "side": 1,
+      "message": "Thanks for working on this! I can take over for the missing type checks in the wrappers, and I\u0027ll see how I can adapt your tests.\nLGTM with nits.",
+      "parentUuid": "e4e53ced_82a0adf2",
+      "revId": "8ac39eceefd89940b294cb25701ffce5b4ec9cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
