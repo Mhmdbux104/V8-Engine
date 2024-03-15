@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "053626db_1b63a446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-15T13:21:07Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "563f39aff5eea07071040f38d2ef156dd5bba5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a9c110_c009e05a",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-15T13:21:07Z",
+      "side": 1,
+      "message": "Given that the implementation doesn\u0027t support it and therefore relies on the `LoadStoreSimplificationReducer`, it might be worthwhile to add a\n`DCHECK_EQ(store_view-\u003eelement_size_log2(), 0);`.",
+      "revId": "563f39aff5eea07071040f38d2ef156dd5bba5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
