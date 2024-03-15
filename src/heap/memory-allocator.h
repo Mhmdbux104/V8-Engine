@@ -73,7 +73,6 @@ class MemoryAllocator {
     void ReleasePooledChunks();
 
     size_t NumberOfCommittedChunks() const;
-    int NumberOfChunks() const;
     size_t CommittedBufferedMemory() const;
 
    private:
@@ -231,6 +230,7 @@ class MemoryAllocator {
   }
 
   Pool* pool() { return &pool_; }
+  const Pool* pool() const { return &pool_; }
 
   void UnregisterReadOnlyPage(ReadOnlyPageMetadata* page);
 
@@ -386,6 +386,8 @@ class MemoryAllocator {
     executable_memory_.erase(chunk);
   }
 #endif  // DEBUG
+
+  bool ShouldPoolPages() const;
 
   Isolate* isolate_;
 
