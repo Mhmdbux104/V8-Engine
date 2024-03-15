@@ -16,6 +16,23 @@
       "message": "PTAL (the fix is in patchset 2; patchset 1 is the original CL exactly)! :)",
       "revId": "6d62a7f870923e77b2b435121d32ea78cbb069b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c43554_39839f39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-15T09:39:20Z",
+      "side": 1,
+      "message": "lgtm\n\nnit: mention in the commit message what you fixed",
+      "revId": "6d62a7f870923e77b2b435121d32ea78cbb069b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
