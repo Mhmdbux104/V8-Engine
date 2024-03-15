@@ -110,6 +110,30 @@
       },
       "revId": "5f5e2c55affa46257d436c8c3b982e9c2fddefd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e469f71a_5eb0acbf",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-15T08:42:29Z",
+      "side": 1,
+      "message": "The diff was between considering everything (before) and only considering everything that is pooled (now). In both cases, all pooled spaces were considered.",
+      "parentUuid": "752be9df_7b495cb1",
+      "range": {
+        "startLine": 420,
+        "startChar": 44,
+        "endLine": 420,
+        "endChar": 57
+      },
+      "revId": "5f5e2c55affa46257d436c8c3b982e9c2fddefd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
