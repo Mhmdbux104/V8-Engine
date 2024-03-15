@@ -153,6 +153,15 @@ class ElapsedTimer final {
 #endif
 };
 
+class TimerPauseScope {
+ public:
+  TimerPauseScope(ElapsedTimer* timer) : timer_(timer) { timer_->Pause(); }
+  ~TimerPauseScope() { timer_->Resume(); }
+
+ private:
+  ElapsedTimer* timer_;
+};
+
 // Helper that times a scoped region and records the elapsed time.
 struct ScopedTimer {
   explicit ScopedTimer(TimeDelta* location) : location_(location) {

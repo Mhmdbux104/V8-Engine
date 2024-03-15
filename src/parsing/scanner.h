@@ -142,6 +142,10 @@ class Utf16CharacterStream {
     runtime_call_stats_ = runtime_call_stats;
   }
 
+  void set_timer_to_pause_while_waiting(base::ElapsedTimer* timer) {
+    timer_to_pause_while_waiting_ = timer;
+  }
+
  protected:
   Utf16CharacterStream(const uint16_t* buffer_start,
                        const uint16_t* buffer_cursor,
@@ -206,6 +210,10 @@ class Utf16CharacterStream {
   const uint16_t* buffer_end_;
   size_t buffer_pos_;
   RuntimeCallStats* runtime_call_stats_;
+
+  // Timer to pause while requesting more data from the embedder. Not owned.
+  base::ElapsedTimer* timer_to_pause_while_waiting_;
+
   bool has_parser_error_ = false;
 };
 

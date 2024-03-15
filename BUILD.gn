@@ -3744,6 +3744,7 @@ v8_header_set("v8_internal_headers") {
     "src/json/json-stringifier.h",
     "src/libsampler/sampler.h",
     "src/logging/code-events.h",
+    "src/logging/compile-metrics.h",
     "src/logging/counters-definitions.h",
     "src/logging/counters-scopes.h",
     "src/logging/counters.h",
