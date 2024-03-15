@@ -39,6 +39,30 @@
       },
       "revId": "93cb22c99ca00c8bea486c38dc119f60a2c83cfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13cc8a37_480ad5a5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8189,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-15T15:59:03Z",
+      "side": 1,
+      "message": "Sure: https://chromium-review.googlesource.com/c/v8/v8/+/5372471\nFor external strings it should be fine as they shouldn\u0027t appear in Liftoff but the subtype check should be more future proof (excluding shared everything because shared and non-shared aren\u0027t subtypes)",
+      "parentUuid": "6cc93de7_30f42710",
+      "range": {
+        "startLine": 8188,
+        "startChar": 4,
+        "endLine": 8189,
+        "endChar": 71
+      },
+      "revId": "93cb22c99ca00c8bea486c38dc119f60a2c83cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
