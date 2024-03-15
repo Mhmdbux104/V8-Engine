@@ -546,6 +546,10 @@ constexpr int kTrustedPointerSize = kTaggedSize;
 #endif
 constexpr int kCodePointerSize = kTrustedPointerSize;
 
+// Pointers between trusted objects use compressed addresses with the trusted
+// space base.
+constexpr int kProtectedPointerSize = kTaggedSize;
+
 constexpr int kEmbedderDataSlotSize = kSystemPointerSize;
 
 constexpr int kEmbedderDataSlotSizeInTaggedSlots =
