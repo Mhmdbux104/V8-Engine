@@ -859,9 +859,6 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
             return input;
           case wasm::HeapType::kString:
             return BuildCheckString(input, context, type);
-          case wasm::HeapType::kExn:
-          case wasm::HeapType::kNoExn:
-            return input;
           case wasm::HeapType::kNone:
           case wasm::HeapType::kNoFunc:
           case wasm::HeapType::kI31:
