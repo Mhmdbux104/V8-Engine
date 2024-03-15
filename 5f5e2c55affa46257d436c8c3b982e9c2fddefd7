@@ -62,6 +62,30 @@
       },
       "revId": "5f5e2c55affa46257d436c8c3b982e9c2fddefd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9517b176_e7b9d1db",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-15T07:43:55Z",
+      "side": 1,
+      "message": "I changed it to only consider old space and new space, which are the 2 spaces actually using the pool atm. I think considering all spaces was perhaps too noisy and we were losing pooled pages due to fragmentation in other spaces.",
+      "parentUuid": "e3b813a0_caac5be5",
+      "range": {
+        "startLine": 420,
+        "startChar": 44,
+        "endLine": 420,
+        "endChar": 57
+      },
+      "revId": "5f5e2c55affa46257d436c8c3b982e9c2fddefd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
