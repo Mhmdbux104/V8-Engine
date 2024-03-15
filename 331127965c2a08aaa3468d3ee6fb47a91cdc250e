@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c65181_b3c4b4c6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6568,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-15T15:50:18Z",
+      "side": 1,
+      "message": "Good call. Done.",
+      "parentUuid": "96f7baa4_114db824",
+      "range": {
+        "startLine": 6564,
+        "startChar": 8,
+        "endLine": 6568,
+        "endChar": 72
+      },
+      "revId": "331127965c2a08aaa3468d3ee6fb47a91cdc250e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bea2da47_0c18c173",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7cd74fb_f767f499",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6582,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-15T15:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bea2da47_0c18c173",
+      "range": {
+        "startLine": 6580,
+        "startChar": 8,
+        "endLine": 6582,
+        "endChar": 36
+      },
+      "revId": "331127965c2a08aaa3468d3ee6fb47a91cdc250e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f612dee6_e1bf834f",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-03-15T11:29:26Z",
       "side": 1,
       "message": "Same here: since this shifts by 42 bits, you can simply shift the high word by 42-32\u003d10 bits instead of using the pair operation. And I think then you don\u0027t need to expose `Word32PairShr` at all.\n(`temp2` needs to remain the result of an `Int32PairAdd` because there could be a carry bit flowing from the low word into the high word.)",
+      "range": {
+        "startLine": 6591,
+        "startChar": 53,
+        "endLine": 6591,
+        "endChar": 66
+      },
+      "revId": "331127965c2a08aaa3468d3ee6fb47a91cdc250e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29966f98_bab77d27",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6591,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-15T15:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f612dee6_e1bf834f",
       "range": {
         "startLine": 6591,
         "startChar": 53,

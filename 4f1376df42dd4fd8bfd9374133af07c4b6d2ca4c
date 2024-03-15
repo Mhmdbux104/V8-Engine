@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1b51c1_16c1bf90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-15T15:50:18Z",
+      "side": 1,
+      "message": "Adam, mind giving OWNER stamp for src/compiler/?",
+      "revId": "4f1376df42dd4fd8bfd9374133af07c4b6d2ca4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
