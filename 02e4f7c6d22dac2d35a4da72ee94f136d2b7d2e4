@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609c4d41_5064ddba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-15T16:57:09Z",
+      "side": 1,
+      "message": "Something must have changed, the bots are not so happy :) \n\nWDYT about renaming `WasmGenerator` to `WasmFunctionBodyGenerator` and introducing a new `WasmModuleGenerator` class with methods for all the other stuff (like types, tables etc)?",
+      "revId": "02e4f7c6d22dac2d35a4da72ee94f136d2b7d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
