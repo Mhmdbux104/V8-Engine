@@ -560,7 +560,7 @@ struct IsWeak<internal::BasicMember<T, WeakMemberTag, WriteBarrierPolicy,
 template <typename T>
 using Member = internal::BasicMember<
     T, internal::StrongMemberTag, internal::DijkstraWriteBarrierPolicy,
-    internal::DefaultMemberCheckingPolicy, internal::DefaultMemberStorage>;
+    internal::DefaultMemberCheckingPolicy, internal::RawPointer>;
 
 /**
  * WeakMember is similar to Member in that it is used to point to other garbage
