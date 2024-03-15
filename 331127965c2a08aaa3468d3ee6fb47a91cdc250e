@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20e856c_4d643b55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-15T11:29:26Z",
+      "side": 1,
+      "message": "LGTM with a few more comments on the new code.",
+      "revId": "331127965c2a08aaa3468d3ee6fb47a91cdc250e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f7baa4_114db824",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6568,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-15T11:29:26Z",
+      "side": 1,
+      "message": "You could make this more efficient by dropping the pair shift, on the basis of one of its inputs getting shifted out entirely and one of its results being (always zero and) ignored:\n\n  mant_odd_temp \u003d in_hi_word \u003e\u003e (fp64_mantissa_bits - fp16_mantissa_bits - 32)\n\nand then you\u0027d need no `Projection`.",
+      "range": {
+        "startLine": 6564,
+        "startChar": 8,
+        "endLine": 6568,
+        "endChar": 72
+      },
+      "revId": "331127965c2a08aaa3468d3ee6fb47a91cdc250e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea2da47_0c18c173",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6582,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-15T11:29:26Z",
+      "side": 1,
+      "message": "You currently have three copies of this computation; I\u0027d put it with the other constants in `conversions.h`.",
+      "range": {
+        "startLine": 6580,
+        "startChar": 8,
+        "endLine": 6582,
+        "endChar": 36
+      },
+      "revId": "331127965c2a08aaa3468d3ee6fb47a91cdc250e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f612dee6_e1bf834f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6591,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-15T11:29:26Z",
+      "side": 1,
+      "message": "Same here: since this shifts by 42 bits, you can simply shift the high word by 42-32\u003d10 bits instead of using the pair operation. And I think then you don\u0027t need to expose `Word32PairShr` at all.\n(`temp2` needs to remain the result of an `Int32PairAdd` because there could be a carry bit flowing from the low word into the high word.)",
+      "range": {
+        "startLine": 6591,
+        "startChar": 53,
+        "endLine": 6591,
+        "endChar": 66
+      },
+      "revId": "331127965c2a08aaa3468d3ee6fb47a91cdc250e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf498781_7dcbedb9",
+        "filename": "src/numbers/conversions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-15T11:29:26Z",
+      "side": 1,
+      "message": "This is almost an accurate statement; some of them are just useful to have as `uint64_t` because otherwise every single use site would have to cast them. `kFP64ExponentBias` is an example. But it\u0027s probably fine to keep this as-is.",
+      "range": {
+        "startLine": 22,
+        "startChar": 46,
+        "endLine": 22,
+        "endChar": 69
+      },
+      "revId": "331127965c2a08aaa3468d3ee6fb47a91cdc250e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
