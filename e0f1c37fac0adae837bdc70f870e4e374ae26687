@@ -16,6 +16,46 @@
       "message": "Patch set 2 fixes one incorrect use of `ConstantNoHole` where holes are explicitly permitted. To support this case, it renames the `Constant(double)` helper to `ConstantMaybeHole` and makes it public.\n\nNico: PTAL.\n\nCarl: FYI. Thanks for doing the investigative work here!",
       "revId": "e0f1c37fac0adae837bdc70f870e4e374ae26687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce455fb_a756035d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-15T10:53:25Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "e0f1c37fac0adae837bdc70f870e4e374ae26687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98edc93_a89d938d",
+        "filename": "src/compiler/js-graph.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-15T10:53:25Z",
+      "side": 1,
+      "message": "nit: `CHECK_NE`",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 7
+      },
+      "revId": "e0f1c37fac0adae837bdc70f870e4e374ae26687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
