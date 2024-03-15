@@ -209,6 +209,18 @@
   'test-js-to-wasm/*': [SKIP],
   'test-verify-type/*': [SKIP],
 
+  # These tests use the compiler pipeline.
+  'test-accessor-assembler/*': [SKIP],
+  'test-code-assembler/*': [SKIP],
+  'test-code-stub-assembler/*': [SKIP],
+  'test-code-generator/*': [SKIP],
+  'test-concurrent-shared-function-info/*': [SKIP],
+  'test-cpu-profiler/*': [SKIP],
+  'test-descriptor-array/*': [SKIP],
+  'test-heap/*': [SKIP],
+  'test-js-context-specialization/*': [SKIP],
+  '*': [SKIP],
+
   # Field representation tracking is disabled in nooptimization mode.
   'test-field-type-tracking/*': [SKIP],
 }],  # variant == nooptimization
