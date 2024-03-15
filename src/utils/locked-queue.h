@@ -26,6 +26,8 @@ class LockedQueue final {
   inline ~LockedQueue();
   inline void Enqueue(Record record);
   inline bool Dequeue(Record* record);
+  template <typename Select>
+  inline void Prioritize(Select select);
   inline bool IsEmpty() const;
   inline bool Peek(Record* record) const;
   inline size_t size() const;
@@ -36,6 +38,7 @@ class LockedQueue final {
   mutable base::Mutex head_mutex_;
   base::Mutex tail_mutex_;
   Node* head_;
+  Node* priority_;
   Node* tail_;
   std::atomic<size_t> size_;
 };

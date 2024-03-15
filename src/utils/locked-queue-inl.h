@@ -22,6 +22,7 @@ struct LockedQueue<Record>::Node : Malloced {
 template <typename Record>
 inline LockedQueue<Record>::LockedQueue() {
   head_ = new Node();
+  priority_ = new Node();
   CHECK_NOT_NULL(head_);
   tail_ = head_;
   size_ = 0;
@@ -32,6 +33,12 @@ inline LockedQueue<Record>::~LockedQueue() {
   // Destroy all remaining nodes. Note that we do not destroy the actual values.
   Node* old_node = nullptr;
   Node* cur_node = head_;
+  while (cur_node != nullptr) {
+    old_node = cur_node;
+    cur_node = cur_node->next.Value();
+    delete old_node;
+  }
+  cur_node = priority_;
   while (cur_node != nullptr) {
     old_node = cur_node;
     cur_node = cur_node->next.Value();
@@ -54,20 +61,62 @@ inline void LockedQueue<Record>::Enqueue(Record record) {
 
 template <typename Record>
 inline bool LockedQueue<Record>::Dequeue(Record* record) {
-  Node* old_head = nullptr;
+  Node* old = nullptr;
   {
     base::MutexGuard guard(&head_mutex_);
-    old_head = head_;
-    Node* const next_node = head_->next.Value();
+    Node* next_node;
+    bool priority = priority_->next.Value();
+    if (priority) {
+      next_node = priority_->next.Value();
+    } else {
+      next_node = head_->next.Value();
+    }
     if (next_node == nullptr) return false;
     *record = std::move(next_node->value);
-    head_ = next_node;
+    if (priority) {
+      old = priority_;
+      priority_ = next_node;
+    } else {
+      old = head_;
+      head_ = next_node;
+    }
     size_t old_size = size_.fetch_sub(1);
     USE(old_size);
     DCHECK_GT(old_size, 0);
   }
-  delete old_head;
+  delete old;
   return true;
+}
+
+template <typename Record>
+template <typename Select>
+inline void LockedQueue<Record>::Prioritize(Select select) {
+  Node* tail;
+  {
+    base::MutexGuard guard(&tail_mutex_);
+    tail = tail_;
+  }
+  base::MutexGuard guard(&head_mutex_);
+  Node* prev = head_;
+  Node* cur = prev->next.Value();
+  if (!cur) return;
+  while (cur != tail) {
+    if (select(cur->value.get())) {
+      prev->next.SetValue(cur->next.Value());
+      Node* prio_head = priority_->next.Value();
+      priority_->next.SetValue(cur);
+      cur->next.SetValue(prio_head);
+      {
+        base::MutexGuard guard(&tail_mutex_);
+        if (cur == tail_) {
+          tail_ = prev;
+        }
+      }
+      return;
+    }
+    prev = cur;
+    cur = cur->next.Value();
+  }
 }
 
 template <typename Record>

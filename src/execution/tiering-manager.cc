@@ -286,6 +286,9 @@ void TieringManager::MaybeOptimizeFrame(Tagged<JSFunction> function,
   static_assert(kTieringStateInProgressBlocksTierup);
   if (V8_UNLIKELY(IsInProgress(tiering_state)) ||
       V8_UNLIKELY(IsInProgress(osr_tiering_state))) {
+    if (v8_flags.concurrent_recompilation_front_running) {
+      isolate_->IncreaseConcurrentOptimizationPriority(tiering_state, function);
+    }
     // Note: This effectively disables further tiering actions (e.g. OSR, or
     // tiering up into Maglev) for the function while it is being compiled.
     TraceInOptimizationQueue(function, current_code_kind);

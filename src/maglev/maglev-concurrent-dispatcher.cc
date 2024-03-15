@@ -353,6 +353,12 @@ void MaglevConcurrentDispatcher::EnqueueJob(
   job_handle_->NotifyConcurrencyIncrease();
 }
 
+void MaglevConcurrentDispatcher::Bump(Tagged<JSFunction> function) {
+  incoming_queue_.Prioritize([&](MaglevCompilationJob* job) {
+    return *job->function()->shared() == function;
+  });
+}
+
 void MaglevConcurrentDispatcher::FinalizeFinishedJobs() {
   HandleScope handle_scope(isolate_);
   while (!outgoing_queue_.IsEmpty()) {

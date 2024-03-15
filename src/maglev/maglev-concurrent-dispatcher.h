@@ -10,6 +10,7 @@
 #include <memory>
 
 #include "src/codegen/compiler.h"  // For OptimizedCompilationJob.
+#include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/maglev/maglev-pipeline-statistics.h"
 #include "src/utils/locked-queue.h"
 
@@ -106,6 +107,8 @@ class V8_EXPORT_PRIVATE MaglevConcurrentDispatcher final {
 
   // Called from the main thread.
   void EnqueueJob(std::unique_ptr<MaglevCompilationJob>&& job);
+
+  void Bump(Tagged<JSFunction> function);
 
   // Called from the main thread.
   void FinalizeFinishedJobs();

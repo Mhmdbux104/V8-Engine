@@ -5185,6 +5185,16 @@ void Isolate::DumpAndResetStats() {
   }
 }
 
+void Isolate::IncreaseConcurrentOptimizationPriority(
+    TieringState tiering_state, Tagged<JSFunction> function) {
+  if (IsRequestTurbofan(tiering_state)) {
+    optimizing_compile_dispatcher()->Bump(function);
+  } else {
+    DCHECK(IsRequestMaglev(tiering_state));
+    maglev_concurrent_dispatcher()->Bump(function);
+  }
+}
+
 void Isolate::AbortConcurrentOptimization(BlockingBehavior behavior) {
   if (concurrent_recompilation_enabled()) {
     DisallowGarbageCollection no_recursive_gc;
