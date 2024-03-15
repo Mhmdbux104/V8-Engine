@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a345a1_b2fc6317",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3795,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-15T18:11:04Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need to copy here. Let\u0027s try to make all types `static constexpr`. We can look into this together on Monday.",
+      "revId": "c2a9c9961b86ed8cafb3e07ba9afd14991318b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "609c4d41_5064ddba",
       "revId": "02e4f7c6d22dac2d35a4da72ee94f136d2b7d2e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a391f7f5_7927e121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-15T18:11:04Z",
+      "side": 1,
+      "message": "Introducing the `WasmModuleGenerator` class would allow to make the functions you introduce in this CL methods of that class, so I think we should do that directly with this CL.",
+      "parentUuid": "583ba658_89f59564",
+      "revId": "02e4f7c6d22dac2d35a4da72ee94f136d2b7d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
