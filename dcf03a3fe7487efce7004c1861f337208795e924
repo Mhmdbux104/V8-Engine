@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7039bc_601e01b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-03-15T19:35:17Z",
+      "side": 1,
+      "message": "Hi there!\n\nThis fixes a bug in the inline assembly that I just discovered, it\u0027s very easy to forget that an assembly sequence may change the PSTATE condition flags, and when doing so we need to add \"cc\" to the clobber list.\n\nI haven\u0027t seen any codegen issues on the main branch, but it could happen. I discovered this when experimenting with support for HW shadow stacks in V8, where we had added a `ReadPC()` lookup in a new place close to another `if`, and that if was going in the wrong direction only in release mode (!).\n\nPTAL\nPierre",
+      "revId": "dcf03a3fe7487efce7004c1861f337208795e924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
