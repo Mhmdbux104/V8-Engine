@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6afc1e8_10d551da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-15T10:27:05Z",
+      "side": 1,
+      "message": "PTAL, thanks",
+      "revId": "cfce8deeac91432554ae3fcce496b35655ac5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc13218_1b1acdd9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3561,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-15T10:27:05Z",
+      "side": 1,
+      "message": "@Manos: I was just planning to replace `LOOP`s with `WHILE`s here but then a few labels became unnecessary and it felt that it would be cleaner to fully turn it into `IF` structured control flow. If you don\u0027t feel comfortable with this change, I can revert it to just use `BIND_LOOP` instead.",
+      "range": {
+        "startLine": 3561,
+        "startChar": 3,
+        "endLine": 3561,
+        "endChar": 43
+      },
+      "revId": "cfce8deeac91432554ae3fcce496b35655ac5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
