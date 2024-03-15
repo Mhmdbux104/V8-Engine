@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d3f862_2c2b9aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-03-15T14:36:34Z",
+      "side": 1,
+      "message": "Thanks! LGTM with one comment.",
+      "revId": "93cb22c99ca00c8bea486c38dc119f60a2c83cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc93de7_30f42710",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8189,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-03-15T14:36:34Z",
+      "side": 1,
+      "message": "Can we generalize this with `IsSubtypeOf`? E.g. we now have external strings.",
+      "range": {
+        "startLine": 8188,
+        "startChar": 4,
+        "endLine": 8189,
+        "endChar": 71
+      },
+      "revId": "93cb22c99ca00c8bea486c38dc119f60a2c83cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
