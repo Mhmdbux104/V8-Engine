@@ -16,6 +16,24 @@
       "message": "Looks good in general. Do we have tests that cover this logic (detecting that we actually combine such stores as well as verifying that we don\u0027t combine them if offsets/representations don\u0027t match)?",
       "revId": "a8d1104fdca41734636f3e31d3f12c25bae1f4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3b1db0_45fab41f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-03-15T08:26:13Z",
+      "side": 1,
+      "message": "Thanks, I add a new unittest for this.",
+      "parentUuid": "5f3a4444_45c9f23a",
+      "revId": "a8d1104fdca41734636f3e31d3f12c25bae1f4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
