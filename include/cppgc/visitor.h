@@ -108,12 +108,12 @@ class V8_EXPORT Visitor {
    *
    * \param member UncompressedMember reference retaining an object.
    */
-  template <typename T>
+  /*template <typename T>
   void Trace(const subtle::UncompressedMember<T>& member) {
     const T* value = member.GetRawAtomic();
     CPPGC_DCHECK(value != kSentinelPointer);
     TraceImpl(value);
-  }
+  }*/
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
   template <typename T>

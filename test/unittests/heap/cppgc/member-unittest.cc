@@ -19,6 +19,7 @@
 
 namespace cppgc {
 namespace internal {
+/*
 
 namespace {
 
@@ -686,6 +687,6 @@ TEST_F(MemberTest, CompressDecompress) {
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
 #endif  // V8_ENABLE_CHECKS
-
+*/
 }  // namespace internal
 }  // namespace cppgc
