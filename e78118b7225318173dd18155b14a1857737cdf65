@@ -16,6 +16,40 @@
       "message": "right, thanks. ptal",
       "revId": "e78118b7225318173dd18155b14a1857737cdf65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a84f07_b8278eec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-03-15T14:19:13Z",
+      "side": 1,
+      "message": "Looks good with one suggestion",
+      "revId": "e78118b7225318173dd18155b14a1857737cdf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66455ad8_a156ef00",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-03-15T14:19:13Z",
+      "side": 1,
+      "message": "Nit maybe: \"Pointers between trusted objects use compressed pointers with the trusted space base when the sandbox is enabled. Otherwise, they are regular tagged pointers. Either way, they are always kTaggedSize fields.\" but not really important :)",
+      "revId": "e78118b7225318173dd18155b14a1857737cdf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
