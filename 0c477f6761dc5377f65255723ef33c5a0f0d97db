@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f289908c_f6c4375c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-15T15:44:19Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t see a new need for more sophisticated stuff.\n\nFine for me, my concern is that as it\u0027s called `pinned` everywhere, there is a risk that if there is a more local `LiftoffRegList`, one still might use `pinned` accidentally bypassing the pinned registers on the inner list.\nBut not relevant here thanks to your comment below which is nice and simple. :)",
+      "parentUuid": "0ea18c41_1ffaf67d",
+      "revId": "0c477f6761dc5377f65255723ef33c5a0f0d97db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf39ba62_3c2e169f",
