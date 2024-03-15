@@ -211,20 +211,24 @@ void CodeGenerator::AssembleCode() {
 
   masm()->CodeEntry();
 
-  // Check that {kJavaScriptCallCodeStartRegister} has been set correctly.
-  if (v8_flags.debug_code && info->called_with_code_start_register()) {
-    masm()->RecordComment("-- Prologue: check code start register --");
-    AssembleCodeStartRegisterCheck();
+  if (!(V8_LEAPTIERING_BOOL && info->code_kind() == CodeKind::TURBOFAN)) {
+    // Check that {kJavaScriptCallCodeStartRegister} has been set correctly.
+    if (v8_flags.debug_code && info->called_with_code_start_register()) {
+      masm()->RecordComment("-- Prologue: check code start register --");
+      AssembleCodeStartRegisterCheck();
+    }
   }
 
   offsets_info_.deopt_check = masm()->pc_offset();
   // We want to bailout only from JS functions, which are the only ones
   // that are optimized.
+#ifndef V8_LEAPTIERING
   if (info->IsOptimizing()) {
     DCHECK(linkage()->GetIncomingDescriptor()->IsJSFunctionCall());
     masm()->RecordComment("-- Prologue: check for deoptimization --");
     BailoutIfDeoptimized();
   }
+#endif
 
   // Define deoptimization literals for all inlined functions.
   DCHECK_EQ(0u, deoptimization_literals_.size());
@@ -508,6 +512,16 @@ MaybeHandle<Code> CodeGenerator::FinalizeCode() {
 
   if (CodeKindUsesDeoptimizationData(info()->code_kind())) {
     builder.set_deoptimization_data(GenerateDeoptimizationData());
+  }
+#ifdef V8_LEAPTIERING
+  if (info()->builtin() == Builtin::kNoBuiltinId &&
+      info()->code_kind() == CodeKind::TURBOFAN) {
+    builder.set_dispatch_cell(
+        handle(info()->closure()->dispatch_cell(isolate_), isolate()));
+  }
+#endif
+  if (info()->function_context_specializing()) {
+    builder.set_is_context_specialized();
   }
 
   MaybeHandle<Code> maybe_code = builder.TryBuild();

@@ -949,6 +949,7 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
     __ AssertFeedbackVector(feedback_vector, temporary);
   }
 
+#ifndef V8_LEAPTIERING
   // Check the tiering state.
   Label flags_need_processing;
   Register flags = no_reg;
@@ -960,6 +961,7 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
     __ LoadFeedbackVectorFlagsAndJumpIfNeedsProcessing(
         flags, feedback_vector, CodeKind::BASELINE, &flags_need_processing);
   }
+#endif
 
   {
     UseScratchRegisterScope temps(masm);
@@ -1041,6 +1043,7 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
   __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
   __ Ret();
 
+#ifndef V8_LEAPTIERING
   __ bind(&flags_need_processing);
   {
     ASM_CODE_COMMENT_STRING(masm, "Optimized marker check");
@@ -1053,6 +1056,7 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
     __ OptimizeCodeOrTailCallOptimizedCodeSlot(flags, feedback_vector);
     __ Trap();
   }
+#endif
 
   __ bind(&call_stack_guard);
   {
@@ -1132,6 +1136,8 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   __ LoadFeedbackVector(feedback_vector, closure, r4, &push_stack_frame);
 
 #ifndef V8_JITLESS
+
+#ifndef V8_LEAPTIERING
   // If feedback vector is valid, check for optimized code and update invocation
   // count.
   Register flags = r4;
@@ -1139,6 +1145,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   __ LoadFeedbackVectorFlagsAndJumpIfNeedsProcessing(
       flags, feedback_vector, CodeKind::INTERPRETED_FUNCTION,
       &flags_need_processing);
+#endif
 
   ResetFeedbackVectorOsrUrgency(masm, feedback_vector, r4);
 
@@ -1292,8 +1299,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   __ jmp(&after_stack_check_interrupt);
 
 #ifndef V8_JITLESS
+
+#ifndef V8_LEAPTIERING
   __ bind(&flags_need_processing);
   __ OptimizeCodeOrTailCallOptimizedCodeSlot(flags, feedback_vector);
+#endif
 
   __ bind(&is_baseline);
   {
@@ -1311,9 +1321,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(
     __ cmp(r8, Operand(FEEDBACK_VECTOR_TYPE));
     __ b(ne, &install_baseline_code);
 
+#ifndef V8_LEAPTIERING
     // Check the tiering state.
     __ LoadFeedbackVectorFlagsAndJumpIfNeedsProcessing(
         flags, feedback_vector, CodeKind::BASELINE, &flags_need_processing);
+#endif
 
     // oad the baseline code into the closure.
     __ mov(r2, kInterpreterBytecodeArrayRegister);
@@ -1332,6 +1344,14 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   __ bind(&stack_overflow);
   __ CallRuntime(Runtime::kThrowStackOverflow);
   __ bkpt(0);  // Should not return.
+}
+
+void Builtins::Generate_LeapTierUp(MacroAssembler* masm) {
+  __ GenerateTailCallToReturnedCode(Runtime::kLeapTierUp);
+}
+
+void Builtins::Generate_LeapTierLogNextExecution(MacroAssembler* masm) {
+  __ GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution);
 }
 
 static void GenerateInterpreterPushArgs(MacroAssembler* masm, Register num_args,
