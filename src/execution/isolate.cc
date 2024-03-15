@@ -5185,6 +5185,16 @@ void Isolate::DumpAndResetStats() {
   }
 }
 
+void Isolate::IncreaseConcurrentOptimizationPriority(
+    CodeKind kind, Tagged<SharedFunctionInfo> function) {
+  if (kind == CodeKind::TURBOFAN) {
+    optimizing_compile_dispatcher()->Prioritize(function);
+  } else {
+    DCHECK(kind == CodeKind::MAGLEV);
+    maglev_concurrent_dispatcher()->Prioritize(function);
+  }
+}
+
 void Isolate::AbortConcurrentOptimization(BlockingBehavior behavior) {
   if (concurrent_recompilation_enabled()) {
     DisallowGarbageCollection no_recursive_gc;

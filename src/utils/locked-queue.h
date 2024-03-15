@@ -18,7 +18,7 @@ namespace internal {
 // See:
 // https://www.cs.rochester.edu/research/synchronization/pseudocode/queues.html
 template <typename Record>
-class LockedQueue final {
+class LockedQueue {
  public:
   inline LockedQueue();
   LockedQueue(const LockedQueue&) = delete;
@@ -30,7 +30,7 @@ class LockedQueue final {
   inline bool Peek(Record* record) const;
   inline size_t size() const;
 
- private:
+ protected:
   struct Node;
 
   mutable base::Mutex head_mutex_;
