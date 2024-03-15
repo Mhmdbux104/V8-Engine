@@ -189,6 +189,7 @@ Tagged<Object> GetIntrinsic(Isolate* isolate, v8::Intrinsic intrinsic) {
 template <typename TemplateInfoT>
 MaybeHandle<JSObject> ConfigureInstance(Isolate* isolate, Handle<JSObject> obj,
                                         Handle<TemplateInfoT> data) {
+  // TRACE_EVENT0("v8", "ConfigureInstance");
   RCS_SCOPE(isolate, RuntimeCallCounterId::kConfigureInstance);
   HandleScope scope(isolate);
   // Disable access checks while instantiating the object.
@@ -206,6 +207,8 @@ MaybeHandle<JSObject> ConfigureInstance(Isolate* isolate, Handle<JSObject> obj,
   }
 
   if (max_number_of_properties > 0) {
+    TRACE_EVENT1("v8", "accumulate and install accessors", "max_properties",
+                    max_number_of_properties);
     int valid_descriptors = 0;
     // Use a temporary FixedArray to accumulate unique accessors.
     Handle<FixedArray> array =
@@ -239,6 +242,8 @@ MaybeHandle<JSObject> ConfigureInstance(Isolate* isolate, Handle<JSObject> obj,
   Handle<ArrayList> properties(ArrayList::cast(maybe_property_list), isolate);
   if (properties->length() == 0) return obj;
 
+  TRACE_EVENT1("v8", "define properties", "count",
+                    data->number_of_properties());
   int i = 0;
   for (int c = 0; c < data->number_of_properties(); c++) {
     auto name = handle(Name::cast(properties->get(i++)), isolate);
@@ -322,6 +327,7 @@ void CacheTemplateInstantiation(Isolate* isolate,
                                 Handle<TemplateInfo> data,
                                 CachingMode caching_mode,
                                 Handle<JSObject> object) {
+  // TRACE_EVENT0("v8", "CacheTemplateInstantiation");
   DCHECK_NE(TemplateInfo::kDoNotCache, data->serial_number());
 
   int serial_number = data->serial_number();
@@ -398,6 +404,7 @@ MaybeHandle<JSObject> InstantiateObject(Isolate* isolate,
                                         Handle<ObjectTemplateInfo> info,
                                         Handle<JSReceiver> new_target,
                                         bool is_prototype) {
+  TRACE_EVENT0("v8", "ApiNatives::InstantiateObject");
   RCS_SCOPE(isolate, RuntimeCallCounterId::kInstantiateObject);
   Handle<JSFunction> constructor;
   bool should_cache = info->should_cache();
@@ -412,6 +419,7 @@ MaybeHandle<JSObject> InstantiateObject(Isolate* isolate,
   // Fast path.
   Handle<JSObject> result;
   if (should_cache && info->is_cached()) {
+    TRACE_EVENT0("v8", "should_cache && is_cached");
     if (ProbeInstantiationsCache(isolate, isolate->native_context(),
                                  info->serial_number(), CachingMode::kLimited)
             .ToHandle(&result)) {
@@ -420,6 +428,7 @@ MaybeHandle<JSObject> InstantiateObject(Isolate* isolate,
   }
 
   if (constructor.is_null()) {
+    TRACE_EVENT0("v8", "ctor is_null");
     Tagged<Object> maybe_constructor_info = info->constructor();
     if (IsUndefined(maybe_constructor_info, isolate)) {
       constructor = isolate->object_function();

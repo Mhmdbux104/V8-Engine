@@ -1368,6 +1368,7 @@ Handle<JSGlobalObject> Genesis::CreateNewGlobals(
   Handle<JSFunction> js_global_object_function;
   Handle<ObjectTemplateInfo> js_global_object_template;
   if (!global_proxy_template.IsEmpty()) {
+    TRACE_EVENT0("v8", "global_proxy_template");
     // Get prototype template of the global_proxy_template.
     Handle<ObjectTemplateInfo> data =
         v8::Utils::OpenHandle(*global_proxy_template);
@@ -1383,6 +1384,7 @@ Handle<JSGlobalObject> Genesis::CreateNewGlobals(
   }
 
   if (js_global_object_template.is_null()) {
+    TRACE_EVENT0("v8", "js_global_proxy_template null");
     Handle<String> name = factory()->empty_string();
     Handle<JSObject> prototype =
         factory()->NewFunctionPrototype(isolate()->object_function());
@@ -1397,6 +1399,7 @@ Handle<JSGlobalObject> Genesis::CreateNewGlobals(
     DCHECK_EQ(*isolate()->object_function(), *value);
 #endif
   } else {
+    TRACE_EVENT0("v8", "js_global_proxy_template nonnull");
     Handle<FunctionTemplateInfo> js_global_object_constructor(
         FunctionTemplateInfo::cast(js_global_object_template->constructor()),
         isolate());
@@ -1415,12 +1418,14 @@ Handle<JSGlobalObject> Genesis::CreateNewGlobals(
   // Step 2: (re)initialize the global proxy object.
   Handle<JSFunction> global_proxy_function;
   if (global_proxy_template.IsEmpty()) {
+    TRACE_EVENT0("v8", "global_proxy_template empty");
     Handle<String> name = factory()->empty_string();
     global_proxy_function = CreateFunctionForBuiltinWithPrototype(
         isolate(), name, Builtin::kIllegal, factory()->the_hole_value(),
         JS_GLOBAL_PROXY_TYPE, JSGlobalProxy::SizeWithEmbedderFields(0), 0,
         MUTABLE);
   } else {
+    TRACE_EVENT0("v8", "global_proxy_template not empty");
     Handle<ObjectTemplateInfo> data =
         v8::Utils::OpenHandle(*global_proxy_template);
     Handle<FunctionTemplateInfo> global_constructor(
@@ -1436,7 +1441,10 @@ Handle<JSGlobalObject> Genesis::CreateNewGlobals(
 
   // Set the global object as the (hidden) __proto__ of the global proxy after
   // ConfigureGlobalObject
+  {
+  TRACE_EVENT0("v8", "ReinitializeJSGlobalProxy");
   factory()->ReinitializeJSGlobalProxy(global_proxy, global_proxy_function);
+  }
 
   // Set up the pointer back from the global object to the global proxy.
   global_object->set_global_proxy(*global_proxy);
@@ -1454,6 +1462,7 @@ Handle<JSGlobalObject> Genesis::CreateNewGlobals(
 }
 
 void Genesis::HookUpGlobalProxy(Handle<JSGlobalProxy> global_proxy) {
+  TRACE_EVENT0("v8", "HookUpGlobalProxy");
   // Re-initialize the global proxy with the global proxy function from the
   // snapshot, and then set up the link to the native context.
   Handle<JSFunction> global_proxy_function(
@@ -1467,6 +1476,7 @@ void Genesis::HookUpGlobalProxy(Handle<JSGlobalProxy> global_proxy) {
 }
 
 void Genesis::HookUpGlobalObject(Handle<JSGlobalObject> global_object) {
+  TRACE_EVENT0("v8", "HookUpGlobalObject");
   Handle<JSGlobalObject> global_object_from_snapshot(
       JSGlobalObject::cast(native_context()->extension()), isolate());
   native_context()->set_extension(*global_object);
@@ -4898,7 +4908,12 @@ Handle<JSFunction> Genesis::InstallTypedArray(const char* name,
 }
 
 void Genesis::InitializeExperimentalGlobal() {
-#define FEATURE_INITIALIZE_GLOBAL(id, descr) InitializeGlobal_##id();
+  TRACE_EVENT0("v8", "InitializeExperimentalGlobal");
+
+#define FEATURE_INITIALIZE_GLOBAL(id, descr) { \
+    TRACE_EVENT0("v8", "InitializeGlobal_" #id); \
+    InitializeGlobal_##id(); \
+  }
 
   // Initialize features from more mature to less mature, because less mature
   // features may depend on more mature features having been initialized
@@ -6422,6 +6437,8 @@ void Genesis::InitializeMapCaches() {
 
 bool Bootstrapper::InstallExtensions(Handle<NativeContext> native_context,
                                      v8::ExtensionConfiguration* extensions) {
+  TRACE_EVENT0("v8", "Bootstrapper::InstallExtensions");
+
   // Don't install extensions into the snapshot.
   if (isolate_->serializer_enabled()) return true;
   BootstrapperActive active(this);
@@ -6530,6 +6547,7 @@ bool Genesis::InstallRequestedExtensions(Isolate* isolate,
 // not scale well if we want to support a large number of extensions.
 bool Genesis::InstallExtension(Isolate* isolate, const char* name,
                                ExtensionStates* extension_states) {
+  TRACE_EVENT1("v8", "Genesis::InstallExtension", "name", name);
   for (v8::RegisteredExtension* it = v8::RegisteredExtension::first_extension();
        it != nullptr; it = it->next()) {
     if (strcmp(name, it->extension()->name()) == 0) {
@@ -6579,10 +6597,12 @@ bool Genesis::InstallExtension(Isolate* isolate,
 
 bool Genesis::ConfigureGlobalObject(
     v8::Local<v8::ObjectTemplate> global_proxy_template) {
+  TRACE_EVENT0("v8", "ConfigureGlobalObject");
   Handle<JSObject> global_proxy(native_context()->global_proxy(), isolate());
   Handle<JSObject> global_object(native_context()->global_object(), isolate());
 
   if (!global_proxy_template.IsEmpty()) {
+    TRACE_EVENT0("v8", "global_proxy_template not empty");
     // Configure the global proxy object.
     Handle<ObjectTemplateInfo> global_proxy_data =
         v8::Utils::OpenHandle(*global_proxy_template);
@@ -6596,6 +6616,7 @@ bool Genesis::ConfigureGlobalObject(
         FunctionTemplateInfo::cast(global_proxy_data->constructor()),
         isolate());
     if (!IsUndefined(proxy_constructor->GetPrototypeTemplate(), isolate())) {
+      TRACE_EVENT0("v8", "prototype_template not undefined");
       Handle<ObjectTemplateInfo> global_object_data(
           ObjectTemplateInfo::cast(proxy_constructor->GetPrototypeTemplate()),
           isolate());
@@ -6617,6 +6638,7 @@ bool Genesis::ConfigureGlobalObject(
 
 bool Genesis::ConfigureApiObject(Handle<JSObject> object,
                                  Handle<ObjectTemplateInfo> object_template) {
+  TRACE_EVENT0("v8", "ConfigureApiObject");
   DCHECK(!object_template.is_null());
   DCHECK(FunctionTemplateInfo::cast(object_template->constructor())
              ->IsTemplateFor(object->map()));
@@ -6650,6 +6672,7 @@ static bool PropertyAlreadyExists(Isolate* isolate, Handle<JSObject> to,
 
 void Genesis::TransferNamedProperties(Handle<JSObject> from,
                                       Handle<JSObject> to) {
+  TRACE_EVENT0("v8", "TransferNamedProperties");
   // If JSObject::AddProperty asserts due to already existing property,
   // it is likely due to both global objects sharing property name(s).
   // Merging those two global objects is impossible.
@@ -6770,6 +6793,7 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
 
 void Genesis::TransferIndexedProperties(Handle<JSObject> from,
                                         Handle<JSObject> to) {
+  TRACE_EVENT0("v8", "TransferIndexedProperties");
   // Cloning the elements array is sufficient.
   Handle<FixedArray> from_elements =
       Handle<FixedArray>(FixedArray::cast(from->elements()), isolate());
@@ -6778,6 +6802,7 @@ void Genesis::TransferIndexedProperties(Handle<JSObject> from,
 }
 
 void Genesis::TransferObject(Handle<JSObject> from, Handle<JSObject> to) {
+  TRACE_EVENT0("v8", "Genesis::TransferObject");
   HandleScope outer(isolate());
 
   DCHECK(!IsJSArray(*from));
@@ -6838,6 +6863,7 @@ Genesis::Genesis(Isolate* isolate,
                  DeserializeEmbedderFieldsCallback embedder_fields_deserializer,
                  v8::MicrotaskQueue* microtask_queue)
     : isolate_(isolate), active_(isolate->bootstrapper()) {
+  TRACE_EVENT0("v8", "Genesis ctor");
   RCS_SCOPE(isolate, RuntimeCallCounterId::kGenesis);
   result_ = {};
   global_proxy_ = {};
@@ -6886,7 +6912,11 @@ Genesis::Genesis(Isolate* isolate,
   }
 
   if (!native_context().is_null()) {
+    TRACE_EVENT0("v8", "native_context not null");
+    {
+    TRACE_EVENT0("v8", "AddToWeakNativeContextList");
     AddToWeakNativeContextList(isolate, *native_context());
+    }
     isolate->set_context(*native_context());
 
     // If no global proxy template was passed in, simply use the global in the
@@ -6905,6 +6935,7 @@ Genesis::Genesis(Isolate* isolate,
     DCHECK_EQ(global_proxy->GetCreationContext(), *native_context());
     DCHECK(!global_proxy->IsDetachedFrom(native_context()->global_object()));
   } else {
+    TRACE_EVENT0("v8", "native_context is null");
     DCHECK(native_context().is_null());
 
     Isolate::EnableRoAllocationForSnapshotScope enable_ro_allocation(isolate);
@@ -6943,9 +6974,12 @@ Genesis::Genesis(Isolate* isolate,
     }
   }
 
+{
+  TRACE_EVENT0("v8", "set_microtask_queue");
   native_context()->set_microtask_queue(
       isolate, microtask_queue ? static_cast<MicrotaskQueue*>(microtask_queue)
                                : isolate->default_microtask_queue());
+}
 
   // Install experimental natives. Do not include them into the
   // snapshot as we should be able to turn them off at runtime. Re-installing

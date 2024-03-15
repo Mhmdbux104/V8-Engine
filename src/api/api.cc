@@ -5263,6 +5263,7 @@ Maybe<PropertyAttribute> v8::Object::GetRealNamedPropertyAttributes(
 }
 
 Local<v8::Object> v8::Object::Clone() {
+  TRACE_EVENT0("v8", "v8::Object::Clone");
   auto self = i::Handle<i::JSObject>::cast(Utils::OpenHandle(this));
   auto i_isolate = self->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
