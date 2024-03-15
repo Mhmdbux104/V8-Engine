@@ -16,6 +16,24 @@
       "message": "We shouldn\u0027t need to copy here. Let\u0027s try to make all types `static constexpr`. We can look into this together on Monday.",
       "revId": "c2a9c9961b86ed8cafb3e07ba9afd14991318b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95fae8a2_2a5e9eb8",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3795,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-15T18:15:24Z",
+      "side": 1,
+      "message": "I just went ahead and uploaded a CL to make this all `static constexpr`, so you don\u0027t need to copy here: https://crrev.com/c/5372732",
+      "parentUuid": "23a345a1_b2fc6317",
+      "revId": "c2a9c9961b86ed8cafb3e07ba9afd14991318b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
