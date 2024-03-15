@@ -303,9 +303,13 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
 
  private:
   Isolate* isolate() const { return dispatcher_->isolate_; }
-  QueueT* incoming_queue() const { return &dispatcher_->incoming_queue_; }
-  QueueT* outgoing_queue() const { return &dispatcher_->outgoing_queue_; }
-  QueueT* destruction_queue() const { return &dispatcher_->destruction_queue_; }
+  MaglevInputQueue* incoming_queue() const {
+    return &dispatcher_->incoming_queue_;
+  }
+  MaglevQueue* outgoing_queue() const { return &dispatcher_->outgoing_queue_; }
+  MaglevQueue* destruction_queue() const {
+    return &dispatcher_->destruction_queue_;
+  }
 
   MaglevConcurrentDispatcher* const dispatcher_;
   const Handle<JSFunction> function_;
@@ -351,6 +355,75 @@ void MaglevConcurrentDispatcher::EnqueueJob(
   DCHECK(is_enabled());
   incoming_queue_.Enqueue(std::move(job));
   job_handle_->NotifyConcurrencyIncrease();
+}
+
+MaglevInputQueue::MaglevInputQueue() : MaglevQueue() { priority_ = new Node(); }
+
+inline MaglevInputQueue::~MaglevInputQueue() {
+  // Destroy all remaining nodes. Note that we do not destroy the actual values.
+  Node* old_node = nullptr;
+  Node* cur_node = priority_;
+  while (cur_node != nullptr) {
+    old_node = cur_node;
+    cur_node = cur_node->next.Value();
+    delete old_node;
+  }
+}
+
+inline bool MaglevInputQueue::Dequeue(
+    std::unique_ptr<MaglevCompilationJob>* record) {
+  Node* old = nullptr;
+  {
+    base::MutexGuard guard(&head_mutex_);
+    Node* const next_node = priority_->next.Value();
+    if (next_node != nullptr) {
+      old = priority_;
+      *record = std::move(next_node->value);
+      priority_ = next_node;
+      size_t old_size = size_.fetch_sub(1);
+      USE(old_size);
+      DCHECK_GT(old_size, 0);
+    }
+  }
+  if (old) {
+    delete old;
+    return true;
+  }
+  return MaglevQueue::Dequeue(record);
+}
+
+inline void MaglevInputQueue::Prioritize(Tagged<SharedFunctionInfo> function) {
+  Node* tail;
+  {
+    base::MutexGuard guard(&tail_mutex_);
+    tail = tail_;
+  }
+  base::MutexGuard guard(&head_mutex_);
+  Node* prev = head_;
+  Node* cur = prev->next.Value();
+  if (!cur) return;
+  while (cur != tail) {
+    if (cur->value->function()->shared() == function) {
+      prev->next.SetValue(cur->next.Value());
+      Node* prio_head = priority_->next.Value();
+      priority_->next.SetValue(cur);
+      cur->next.SetValue(prio_head);
+      {
+        base::MutexGuard guard(&tail_mutex_);
+        if (cur == tail_) {
+          tail_ = prev;
+        }
+      }
+      return;
+    }
+    prev = cur;
+    cur = cur->next.Value();
+  }
+}
+
+void MaglevConcurrentDispatcher::Prioritize(
+    Tagged<SharedFunctionInfo> function) {
+  incoming_queue_.Prioritize(function);
 }
 
 void MaglevConcurrentDispatcher::FinalizeFinishedJobs() {
