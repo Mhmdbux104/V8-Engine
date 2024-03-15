@@ -2622,6 +2622,10 @@ DEFINE_SIZE_T(minor_ms_min_lab_size_kb, 0,
               "override for the minimum lab size in KB to be used for new "
               "space allocations with minor ms. ")
 
+DEFINE_UINT(minor_ms_max_fragmentation_percentage_for_page_pooling, 50,
+            "minor ms concurrent marking trigger in percent of the current new "
+            "space capacity")
+
 //
 // Dev shell flags
 //

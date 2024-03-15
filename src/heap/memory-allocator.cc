@@ -5,6 +5,7 @@
 #include "src/heap/memory-allocator.h"
 
 #include <cinttypes>
+#include <numeric>
 
 #include "src/base/address-region.h"
 #include "src/common/globals.h"
@@ -81,11 +82,6 @@ void MemoryAllocator::Pool::ReleasePooledChunks() {
 size_t MemoryAllocator::Pool::NumberOfCommittedChunks() const {
   base::MutexGuard guard(&mutex_);
   return pooled_chunks_.size();
-}
-
-int MemoryAllocator::Pool::NumberOfChunks() const {
-  base::MutexGuard guard(&mutex_);
-  return static_cast<int>(pooled_chunks_.size());
 }
 
 size_t MemoryAllocator::Pool::CommittedBufferedMemory() const {
@@ -418,28 +414,52 @@ void MemoryAllocator::PerformFreeMemory(MutablePageMetadata* chunk_metadata) {
   reservation->Free();
 }
 
+bool MemoryAllocator::ShouldPoolPages() const {
+  if (!v8_flags.minor_ms) return true;
+  const Heap* heap = isolate_->heap();
+  static const size_t kHighAllocationThroughput = 10000;
+  if (heap->tracer()->CurrentAllocationThroughputInBytesPerMillisecond() >
+      kHighAllocationThroughput) {
+    return true;
+  }
+  size_t committed_size =
+      pool()->CommittedBufferedMemory() + heap->old_space()->CommittedMemory() +
+      (heap->new_space() ? heap->new_space()->CommittedMemory() : 0);
+  size_t allocated_size =
+      heap->old_space()->SizeOfObjects() +
+      (heap->new_space() ? heap->new_space()->SizeOfObjects() : 0);
+  DCHECK_LE(v8_flags.minor_ms_max_fragmentation_percentage_for_page_pooling,
+            100u);
+  const double fragmentation_percentage =
+      1.0 -
+      v8_flags.minor_ms_max_fragmentation_percentage_for_page_pooling / 100.0;
+  return allocated_size > (committed_size * fragmentation_percentage);
+}
+
 void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
                            MutablePageMetadata* chunk_metadata) {
   MemoryChunk* chunk = chunk_metadata->Chunk();
   RecordMemoryChunkDestroyed(chunk);
-
+  PreFreeMemory(chunk_metadata);
   switch (mode) {
     case FreeMode::kImmediately:
-      PreFreeMemory(chunk_metadata);
       PerformFreeMemory(chunk_metadata);
-      break;
-    case FreeMode::kPostpone:
-      PreFreeMemory(chunk_metadata);
-      // Record page to be freed later.
-      queued_pages_to_be_freed_.push_back(chunk_metadata);
       break;
     case FreeMode::kPool:
       DCHECK_EQ(chunk_metadata->size(),
                 static_cast<size_t>(MutablePageMetadata::kPageSize));
       DCHECK_EQ(chunk->executable(), NOT_EXECUTABLE);
-      PreFreeMemory(chunk_metadata);
-      // The chunks added to this queue will be cached until memory reducing GC.
-      pool()->Add(chunk_metadata);
+      if (ShouldPoolPages()) {
+        // The chunks added to this queue will be cached until memory reducing
+        // GC.
+        pool()->Add(chunk_metadata);
+        break;
+      }
+      [[fallthrough]];
+    case FreeMode::kPostpone:
+      CHECK_IMPLIES(!v8_flags.minor_ms, mode != FreeMode::kPool);
+      // Record page to be freed later.
+      queued_pages_to_be_freed_.push_back(chunk_metadata);
       break;
   }
 }
