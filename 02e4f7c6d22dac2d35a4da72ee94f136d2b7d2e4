@@ -16,6 +16,24 @@
       "message": "Something must have changed, the bots are not so happy :) \n\nWDYT about renaming `WasmGenerator` to `WasmFunctionBodyGenerator` and introducing a new `WasmModuleGenerator` class with methods for all the other stuff (like types, tables etc)?",
       "revId": "02e4f7c6d22dac2d35a4da72ee94f136d2b7d2e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583ba658_89f59564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-15T17:58:15Z",
+      "side": 1,
+      "message": "Moving the imported-string imports out of the function was the issue. I thought when I do `builder.AddImport(..., signature,...)`, then it copies the types of the signature too, but no, we passed just pointers around.\n(But hopefully now they will be happier)\n\nAbout the renaming: Ok. Should I do it in this step (i.e. without submitting this change), or should I just change this CL?",
+      "parentUuid": "609c4d41_5064ddba",
+      "revId": "02e4f7c6d22dac2d35a4da72ee94f136d2b7d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
