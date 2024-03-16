@@ -1,0 +1,4 @@
+*modules-import-assertions-removed-no-attributes.mjs:9: SyntaxError: Unexpected identifier 'assert'
+import "foo" assert { type: "json" }
+             ^^^^^^
+SyntaxError: Unexpected identifier 'assert'
