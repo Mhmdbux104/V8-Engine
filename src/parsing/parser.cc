@@ -1421,7 +1421,8 @@ ImportAttributes* Parser::ParseImportWithOrAssertClause() {
 
   if (v8_flags.harmony_import_attributes && Check(Token::kWith)) {
     // 'with' keyword consumed
-  } else if (v8_flags.harmony_import_assertions &&
+  } else if ((v8_flags.harmony_import_assertions ||
+              v8_flags.harmony_import_attributes) &&
              !scanner()->HasLineTerminatorBeforeNext() &&
              CheckContextualKeyword(ast_value_factory()->assert_string())) {
     // The 'assert' contextual keyword is deprecated in favor of 'with', and we
@@ -1429,9 +1430,14 @@ ImportAttributes* Parser::ParseImportWithOrAssertClause() {
     //
     // TODO(v8:13856): Remove once decision is made to unship 'assert' or keep.
     ++use_counts_[v8::Isolate::kImportAssertionDeprecatedSyntax];
-    info_->pending_error_handler()->ReportWarningAt(
-        position(), end_position(), MessageTemplate::kImportAssertDeprecated,
-        "V8 v12.6 and Chrome 126");
+    if (v8_flags.harmony_import_assertions) {
+      info_->pending_error_handler()->ReportWarningAt(
+          position(), end_position(), MessageTemplate::kImportAssertDeprecated,
+          "V8 v12.6 and Chrome 126");
+    } else {
+      DCHECK(v8_flags.harmony_import_attributes);
+      ReportMessage(MessageTemplate::kImportAssertRemoved);
+    }
   } else {
     return import_attributes;
   }

@@ -1,0 +1,4 @@
+*modules-import-assertions-removed.mjs:9: SyntaxError: Support for 'assert' in import statements has been removed; use 'with' instead
+import "foo" assert { type: "json" }
+             ^^^^^^
+SyntaxError: Support for 'assert' in import statements has been removed; use 'with' instead

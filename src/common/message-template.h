@@ -118,6 +118,9 @@ namespace internal {
   T(ImportAssertDeprecated,                                                    \
     "'assert' is deprecated in import statements and support will be removed " \
     "in %; use 'with' instead")                                                \
+  T(ImportAssertRemoved,                                                       \
+    "Support for 'assert' in import statements has been removed; use 'with' "  \
+    "instead")                                                                 \
   T(ImportAssertionDuplicateKey, "Import assertion has duplicate key '%'")     \
   T(ImportCallNotNewExpression, "Cannot use new with import")                  \
   T(ImportOutsideModule, "Cannot use import statement outside a module")       \
