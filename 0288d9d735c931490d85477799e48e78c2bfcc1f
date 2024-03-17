@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6e17f5_e8a67b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2024-03-17T17:32:28Z",
+      "side": 1,
+      "message": "Hello syg and rezvan!\n\nHope you are doing well!\n\nAs i elaborated here https://bugs.chromium.org/p/v8/issues/detail?id\u003d14620 I would be interested in implementing this proposal, In this CL i have implemented the part involving to/from Hex methods! Incase it may not available for external contributors I apologise in advance!\n\nThank You!",
+      "revId": "0288d9d735c931490d85477799e48e78c2bfcc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
