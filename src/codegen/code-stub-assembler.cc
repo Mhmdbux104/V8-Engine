@@ -6881,6 +6881,16 @@ void CodeStubAssembler::ThrowTypeError(TNode<Context> context,
   Unreachable();
 }
 
+void CodeStubAssembler::ThrowSyntaxError(TNode<Context> context,
+                                         MessageTemplate message,
+                                         base::Optional<TNode<Object>> arg0) {
+  TNode<Smi> template_index = SmiConstant(static_cast<int>(message));
+  TNode<Object> syntax_error =
+      CallRuntime(Runtime::kNewSyntaxError, context, template_index, *arg0);
+  CallRuntime(Runtime::kThrow, context, syntax_error);
+  Unreachable();
+}
+
 void CodeStubAssembler::TerminateExecution(TNode<Context> context) {
   CallRuntime(Runtime::kTerminateExecution, context);
   Unreachable();

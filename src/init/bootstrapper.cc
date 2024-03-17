@@ -5754,6 +5754,25 @@ void Genesis::InitializeGlobal_js_float16array() {
                                    Context::FLOAT16_ARRAY_FUN_INDEX);
 }
 
+void Genesis::InitializeGlobal_js_arraybuffer_base64() {
+  if (!v8_flags.js_arraybuffer_base64) return;
+
+  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
+  Handle<JSObject> uint8Array = Handle<JSObject>::cast(
+      JSReceiver::GetProperty(isolate(), global, "Uint8Array")
+          .ToHandleChecked());
+
+  SimpleInstallFunction(isolate_, uint8Array, "fromHex",
+                        Builtin::kTypedArrayFromHex, 1, false);
+
+  Handle<JSObject> uint8array_prototype(
+      JSObject::cast(native_context()->uint8_array_fun()->instance_prototype()),
+      isolate());
+
+  SimpleInstallFunction(isolate_, uint8array_prototype, "toHex",
+                        Builtin::kTypedArrayPrototypeToHex, 0, false);
+}
+
 void Genesis::InitializeGlobal_regexp_linear_flag() {
   if (!v8_flags.enable_experimental_regexp_engine) return;
 

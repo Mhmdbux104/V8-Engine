@@ -2030,6 +2030,8 @@ torque_files = [
   "src/builtins/typed-array-to-sorted.tq",
   "src/builtins/typed-array-values.tq",
   "src/builtins/typed-array-with.tq",
+  "src/builtins/typed-array-fromhex.tq",
+  "src/builtins/typed-array-tohex.tq",
   "src/builtins/typed-array.tq",
   "src/builtins/weak-ref.tq",
   "src/ic/handler-configuration.tq",

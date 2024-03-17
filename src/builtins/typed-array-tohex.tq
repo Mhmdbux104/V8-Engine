@@ -1,0 +1,54 @@
+// Copyright 2024 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace typed_array {
+const kBuiltinNameToHex: constexpr string = '%TypedArray%.prototype.toHex';
+
+macro ToHexChar(value: int32): String {
+  if (value < 10) {
+    return StringFromSingleCharCode(48 + value);
+  } else if (value < 16) {
+    return StringFromSingleCharCode(87 + value);
+  }
+  unreachable;
+}
+
+// https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.prototype.tohex
+transitioning javascript builtin TypedArrayPrototypeToHex(
+    js-implicit context: NativeContext, receiver: JSAny)(): JSAny {
+  try {
+    // 1. Let O be the this value.
+    // 2. Perform ? ValidateUint8Array(O).
+    const array: JSTypedArray =
+        Cast<JSTypedArray>(receiver) otherwise NotTypedArray;
+    if (!IsUint8ElementsKind(array.elements_kind)) {
+      ThrowTypeError(MessageTemplate::kNotTypedArray, kBuiltinNameToHex);
+    }
+    const attachedArrayAndLength = EnsureAttachedAndReadLength(array)
+        otherwise IsDetachedOrOutOfBounds;
+    // 3. Let toEncode be ? GetUint8ArrayBytes(O).
+    let witness = typed_array::NewAttachedJSTypedArrayWitness(
+        attachedArrayAndLength.array);
+    // 4. Let out be the empty String.
+    let out: String = '';
+    // 5. For each byte byte of toEncode, do
+    for (let k: uintptr = 0; k < attachedArrayAndLength.length; k++) {
+      witness.RecheckIndex(k) otherwise unreachable;
+      // 5a. Let hex be Number::toString(𝔽(byte), 16).
+      // 5b. Set hex to StringPad(hex, 2, "0", START).
+      const valueAsNumber = Cast<Number>(witness.Load(k)) otherwise unreachable;
+      const hexHigh = ToHexChar(Convert<int32>(valueAsNumber) / 16);
+      const hexLow = ToHexChar(Convert<int32>(valueAsNumber) % 16);
+      // 5c. Set out to the string-concatenation of out and hex.
+      out = out + hexHigh + hexLow;
+    }
+    // 6. Return out.
+    return out;
+  } label NotTypedArray deferred {
+    ThrowTypeError(MessageTemplate::kNotTypedArray, kBuiltinNameToHex);
+  } label IsDetachedOrOutOfBounds deferred {
+    ThrowTypeError(MessageTemplate::kDetachedOperation, kBuiltinNameToHex);
+  }
+}
+}

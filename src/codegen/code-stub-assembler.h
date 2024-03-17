@@ -2901,6 +2901,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                       base::Optional<TNode<Object>> arg0,
                       base::Optional<TNode<Object>> arg1 = base::nullopt,
                       base::Optional<TNode<Object>> arg2 = base::nullopt);
+  void ThrowSyntaxError(TNode<Context> context, MessageTemplate message,
+                        base::Optional<TNode<Object>> arg0);
 
   void TerminateExecution(TNode<Context> context);
 
