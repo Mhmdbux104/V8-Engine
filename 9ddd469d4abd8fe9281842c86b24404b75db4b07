@@ -16,6 +16,98 @@
       "message": "PTAL!",
       "revId": "9ddd469d4abd8fe9281842c86b24404b75db4b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc496b28_eee873be",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9266,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-18T08:37:35Z",
+      "side": 1,
+      "message": "maybe something like `statically_known_length` or similar? \"`compare_to_argc`\" is a (minor) layer violation since we don\u0027t actually strictly know that `elements.runtime_length` is `argc` (though really we do so 🤷)",
+      "range": {
+        "startLine": 9266,
+        "startChar": 7,
+        "endLine": 9266,
+        "endChar": 22
+      },
+      "revId": "9ddd469d4abd8fe9281842c86b24404b75db4b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b70278d_d07e8497",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9294,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-18T08:37:35Z",
+      "side": 1,
+      "message": "while we\u0027re here, maybe this should be `int idx \u003d compilation_unit_-\u003eshared_function_info().context_parameters_start() + elements.mapped_count - 1` outside the loop, and the loop should do `idx--`?",
+      "range": {
+        "startLine": 9292,
+        "startChar": 0,
+        "endLine": 9294,
+        "endChar": 38
+      },
+      "revId": "9ddd469d4abd8fe9281842c86b24404b75db4b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b28488_2ed1f7f5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-18T08:37:35Z",
+      "side": 1,
+      "message": "use `base::DiscriminatedUnion`? I added it just for you!",
+      "range": {
+        "startLine": 980,
+        "startChar": 2,
+        "endLine": 980,
+        "endChar": 43
+      },
+      "revId": "9ddd469d4abd8fe9281842c86b24404b75db4b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb9c984_46fc487e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-18T08:37:35Z",
+      "side": 1,
+      "message": "it\u0027s a bit weird, hierarchically, that sloppy elements are _wrapped_ by FastArgumentsElements, and that the enum is \"strict-with-runtime-value, strict-with-fixed-array, sloppy\". This is visible in the nested switch in `GetArgumentsElementsLength`. I think there might be a missing class for `FastUnmappedArgumentsElements`, similar to the old `ArgumentsElements*`, that is used by both `FastArgumentsElements` and `FastSloppyArgumentsElements`.",
+      "range": {
+        "startLine": 1003,
+        "startChar": 37,
+        "endLine": 1003,
+        "endChar": 44
+      },
+      "revId": "9ddd469d4abd8fe9281842c86b24404b75db4b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
