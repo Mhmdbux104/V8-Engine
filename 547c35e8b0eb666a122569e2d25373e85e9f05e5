@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17ea147_824ec47e",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-18T15:14:13Z",
+      "side": 1,
+      "message": "Done. (Made the function static, passing in the pointer to be deleted.)",
+      "parentUuid": "10926725_ee1b480b",
+      "revId": "547c35e8b0eb666a122569e2d25373e85e9f05e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ce02f77_6c55a2c4",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-03-18T12:27:59Z",
       "side": 1,
       "message": "Not sure if this comment is still helpful. Your call.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 50
+      },
+      "revId": "547c35e8b0eb666a122569e2d25373e85e9f05e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6dd484_768f855d",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-18T15:14:13Z",
+      "side": 1,
+      "message": "I think the statement still applies.",
+      "parentUuid": "7ce02f77_6c55a2c4",
       "range": {
         "startLine": 225,
         "startChar": 0,
