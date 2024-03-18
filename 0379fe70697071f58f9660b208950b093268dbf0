@@ -68,6 +68,24 @@
       "message": "Nice! I suggest adding this to the CL desc footer to ensure libfuzzer still builds as expected - also manually triggered it now:\n\nCq-Include-Trybots: luci.chromium.try:linux-libfuzzer-asan-rel",
       "revId": "0379fe70697071f58f9660b208950b093268dbf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e532bc_8fa6c451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-18T11:08:22Z",
+      "side": 1,
+      "message": "Adding it manually works, but adding the line leads to\n`builder \"chromium/try/linux-libfuzzer-asan-rel\" is included but not defined in the LUCI project`\n\nI removed the line again now and just wait for the manually added bot to complete.",
+      "parentUuid": "4d80a07d_e4f722d7",
+      "revId": "0379fe70697071f58f9660b208950b093268dbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
