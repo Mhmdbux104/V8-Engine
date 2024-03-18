@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c35897_af4b7fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-18T09:49:11Z",
+      "side": 1,
+      "message": "ptal\n\nThe goal here is to address the inp regressions we see on some device classes in the finch trial. Calibrated with speedometer 2 on m1 and pixel 6a.",
+      "revId": "7f657a9fb7f4af3124d92d90e75ee6abbba26f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
