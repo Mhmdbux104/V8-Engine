@@ -4292,6 +4292,7 @@ v8_header_set("v8_internal_headers") {
       "src/wasm/wasm-builtin-list.h",
       "src/wasm/wasm-code-manager.h",
       "src/wasm/wasm-debug.h",
+      "src/wasm/wasm-deopt-data.h",
       "src/wasm/wasm-disassembler-impl.h",
       "src/wasm/wasm-disassembler.h",
       "src/wasm/wasm-engine.h",
