@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44542d5e_d3e96697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-18T16:15:50Z",
+      "side": 1,
+      "message": "lgtm from my side\nLeszek, PTAL as a src/snapshot owner",
+      "revId": "ad4e633a2ef78575f2a8fe9cbf311c486f75c9ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

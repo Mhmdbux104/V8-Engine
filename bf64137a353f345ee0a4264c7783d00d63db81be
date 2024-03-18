@@ -33,6 +33,24 @@
       "message": "I am under the assumption that EmbedderDataArray is only used for context embedder data. Otherwise this might need to be refined?",
       "revId": "bf64137a353f345ee0a4264c7783d00d63db81be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c2c194_a29292ba",
+        "filename": "src/snapshot/serializer-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-18T16:15:50Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the only use case of `EmbedderDataArray`.",
+      "parentUuid": "38d1a1e7_28239599",
+      "revId": "bf64137a353f345ee0a4264c7783d00d63db81be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
