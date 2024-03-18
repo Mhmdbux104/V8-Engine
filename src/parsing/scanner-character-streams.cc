@@ -79,6 +79,7 @@ class OnHeapStream {
   // The no_gc argument is only here because of the templated way this class
   // is used along with other implementations that require V8 heap access.
   Range<Char> GetDataAt(size_t pos, RuntimeCallStats* stats,
+                        base::ElapsedTimer* timer_to_pause_while_waiting,
                         DisallowGarbageCollection* no_gc) {
     return {&string_->GetChars(*no_gc)[start_offset_ + std::min(length_, pos)],
             &string_->GetChars(*no_gc)[start_offset_ + length_]};
@@ -114,6 +115,7 @@ class ExternalStringStream {
   // The no_gc argument is only here because of the templated way this class
   // is used along with other implementations that require V8 heap access.
   Range<Char> GetDataAt(size_t pos, RuntimeCallStats* stats,
+                        base::ElapsedTimer* timer_to_pause_while_waiting,
                         DisallowGarbageCollection* no_gc = nullptr) {
     return {&data_[std::min(length_, pos)], &data_[length_]};
   }
@@ -136,6 +138,7 @@ class TestingStream {
   // The no_gc argument is only here because of the templated way this class
   // is used along with other implementations that require V8 heap access.
   Range<Char> GetDataAt(size_t pos, RuntimeCallStats* stats,
+                        base::ElapsedTimer* timer_to_pause_while_waiting,
                         DisallowGarbageCollection* no_gc = nullptr) {
     return {&data_[std::min(length_, pos)], &data_[length_]};
   }
@@ -162,8 +165,9 @@ class ChunkedStream {
   // The no_gc argument is only here because of the templated way this class
   // is used along with other implementations that require V8 heap access.
   Range<Char> GetDataAt(size_t pos, RuntimeCallStats* stats,
+                        base::ElapsedTimer* timer_to_pause_while_waiting,
                         DisallowGarbageCollection* no_gc = nullptr) {
-    Chunk& chunk = FindChunk(pos, stats);
+    Chunk& chunk = FindChunk(pos, stats, timer_to_pause_while_waiting);
     size_t buffer_end = chunk.length;
     size_t buffer_pos = std::min(buffer_end, pos - chunk.position);
     return {&chunk.data.get()[buffer_pos], &chunk.data.get()[buffer_end]};
@@ -183,13 +187,16 @@ class ChunkedStream {
     size_t end_position() const { return position + length; }
   };
 
-  Chunk& FindChunk(size_t position, RuntimeCallStats* stats) {
-    while (V8_UNLIKELY(chunks_->empty())) FetchChunk(size_t{0}, stats);
+  Chunk& FindChunk(size_t position, RuntimeCallStats* stats,
+                   base::ElapsedTimer* timer_to_pause_while_waiting) {
+    while (V8_UNLIKELY(chunks_->empty()))
+      FetchChunk(size_t{0}, stats, timer_to_pause_while_waiting);
 
     // Walk forwards while the position is in front of the current chunk.
     while (position >= chunks_->back().end_position() &&
            chunks_->back().length > 0) {
-      FetchChunk(chunks_->back().end_position(), stats);
+      FetchChunk(chunks_->back().end_position(), stats,
+                 timer_to_pause_while_waiting);
     }
 
     // Walk backwards.
@@ -209,7 +216,8 @@ class ChunkedStream {
                           length / sizeof(Char));
   }
 
-  void FetchChunk(size_t position, RuntimeCallStats* stats) {
+  void FetchChunk(size_t position, RuntimeCallStats* stats,
+                  base::ElapsedTimer* timer_to_pause_while_waiting) {
     // Cloned ChunkedStreams have a null source, and therefore can't fetch any
     // new data.
     DCHECK_NOT_NULL(source_);
@@ -218,6 +226,7 @@ class ChunkedStream {
     size_t length;
     {
       RCS_SCOPE(stats, RuntimeCallCounterId::kGetMoreDataCallback);
+      base::TimerPauseScope pause_scope(timer_to_pause_while_waiting);
       length = source_->GetMoreData(&data);
     }
     ProcessChunk(data, position, length);
@@ -257,8 +266,8 @@ class BufferedCharacterStream : public Utf16CharacterStream {
     buffer_cursor_ = buffer_start_;
 
     DisallowGarbageCollection no_gc;
-    Range<uint8_t> range =
-        byte_stream_.GetDataAt(position, runtime_call_stats(), &no_gc);
+    Range<uint8_t> range = byte_stream_.GetDataAt(
+        position, runtime_call_stats(), timer_to_pause_while_waiting_, &no_gc);
     if (range.length() == 0) {
       buffer_end_ = buffer_start_;
       return false;
@@ -310,8 +319,8 @@ class UnbufferedCharacterStream : public Utf16CharacterStream {
   bool ReadBlock(size_t position) final {
     buffer_pos_ = position;
     DisallowGarbageCollection no_gc;
-    Range<uint16_t> range =
-        byte_stream_.GetDataAt(position, runtime_call_stats(), &no_gc);
+    Range<uint16_t> range = byte_stream_.GetDataAt(
+        position, runtime_call_stats(), timer_to_pause_while_waiting_, &no_gc);
     buffer_start_ = range.start;
     buffer_end_ = range.end;
     buffer_cursor_ = buffer_start_;
@@ -355,7 +364,8 @@ class RelocatingCharacterStream final
   void UpdateBufferPointers() {
     DisallowGarbageCollection no_gc;
     Range<uint16_t> range =
-        byte_stream_.GetDataAt(buffer_pos_, runtime_call_stats(), &no_gc);
+        byte_stream_.GetDataAt(buffer_pos_, runtime_call_stats(),
+                               timer_to_pause_while_waiting_, &no_gc);
     if (range.start != buffer_start_) {
       buffer_cursor_ = (buffer_cursor_ - buffer_start_) + range.start;
       buffer_start_ = range.start;
@@ -476,8 +486,8 @@ class Windows1252CharacterStream final : public Utf16CharacterStream {
     buffer_cursor_ = buffer_start_;
 
     DisallowGarbageCollection no_gc;
-    Range<uint8_t> range =
-        byte_stream_.GetDataAt(position, runtime_call_stats(), &no_gc);
+    Range<uint8_t> range = byte_stream_.GetDataAt(
+        position, runtime_call_stats(), timer_to_pause_while_waiting_, &no_gc);
     if (range.length() == 0) {
       buffer_end_ = buffer_start_;
       return false;
@@ -727,6 +737,8 @@ void Utf8ExternalStreamingStream::FillBufferFromCurrentChunk() {
 
 bool Utf8ExternalStreamingStream::FetchChunk() {
   RCS_SCOPE(runtime_call_stats(), RuntimeCallCounterId::kGetMoreDataCallback);
+  base::TimerPauseScope pause_scope(timer_to_pause_while_waiting_);
+
   DCHECK_EQ(current_.chunk_no, chunks_->size());
   DCHECK(chunks_->empty() || chunks_->back().length != 0);
 
@@ -741,6 +753,7 @@ bool Utf8ExternalStreamingStream::FetchChunk() {
   const uint8_t* chunk = nullptr;
   size_t length = source_stream_->GetMoreData(&chunk);
   chunks_->emplace_back(chunk, length, current_.pos);
+
   return length > 0;
 }
 

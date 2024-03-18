@@ -1830,6 +1830,7 @@ filegroup(
         "src/json/json-stringifier.cc",
         "src/json/json-stringifier.h",
         "src/logging/code-events.h",
+        "src/logging/compile-metrics.h",
         "src/logging/counters.cc",
         "src/logging/counters.h",
         "src/logging/counters-definitions.h",

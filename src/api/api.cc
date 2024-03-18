@@ -71,6 +71,7 @@
 #include "src/init/v8.h"
 #include "src/json/json-parser.h"
 #include "src/json/json-stringifier.h"
+#include "src/logging/compile-metrics.h"
 #include "src/logging/counters-scopes.h"
 #include "src/logging/metrics.h"
 #include "src/logging/runtime-call-stats-scope.h"
@@ -6794,6 +6795,48 @@ Local<Value> v8::Context::GetSecurityToken() {
   i::Tagged<i::Object> security_token = env->security_token();
   return Utils::ToLocal(i::Handle<i::Object>(security_token, i_isolate),
                         i_isolate);
+}
+
+
+Context::CompileMetrics Context::GetCompileMetrics() const {
+  auto env = Utils::OpenDirectHandle(this);
+  printf("getting compile metrics\n");
+  env->Print();
+  i::DisallowGarbageCollection no_gc;
+  i::Tagged<i::FixedArray> array = i::FixedArray::cast(env->compile_metrics());
+  printf("got fixed array\n");
+  array->Print();
+
+  CompileMetrics metrics;
+
+#define SET_METRIC(metric, metric_enum) \
+  metrics.metric =                      \
+      i::Smi::cast(array->get(static_cast<int>(metric_enum))).value();
+
+  using i::metrics::CompileMetric;
+  SET_METRIC(foreground_parse_script_microseconds,
+             CompileMetric::kForegroundParseScriptMicroseconds);
+  SET_METRIC(background_parse_script_microseconds,
+             CompileMetric::kBackgroundParseScriptMicroseconds);
+  SET_METRIC(background_parse_script_excluding_waiting_microseconds,
+             CompileMetric::kBackgroundParseScriptExcludingWaitingMicroseconds);
+  SET_METRIC(foreground_compile_script_interpreter_microseconds,
+             CompileMetric::kForegroundCompileScriptInterpreterMicroseconds);
+  SET_METRIC(background_compile_script_interpreter_microseconds,
+             CompileMetric::kBackgroundCompileScriptInterpreterMicroseconds);
+  SET_METRIC(foreground_deserialize_script_microseconds,
+             CompileMetric::kForegroundDeserializeScriptMicroseconds);
+  SET_METRIC(background_deserialize_script_microseconds,
+             CompileMetric::kBackgroundDeserializeScriptMicroseconds);
+  SET_METRIC(foreground_create_code_cache_microseconds,
+             CompileMetric::kForegroundCreateCodeCacheMicroseconds);
+  SET_METRIC(foreground_parse_lazy_function_microseconds,
+             CompileMetric::kForegroundParseLazyFunctionMicroseconds);
+  SET_METRIC(
+      foreground_compile_lazy_function_interpreter_microseconds,
+      CompileMetric::kForegroundCompileLazyFunctionInterpreterMicroseconds);
+
+  return metrics;
 }
 
 namespace {

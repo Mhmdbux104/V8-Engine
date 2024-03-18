@@ -1292,6 +1292,7 @@ Handle<NativeContext> Factory::NewNativeContext() {
   context->set_serialized_objects(*empty_fixed_array());
   context->init_microtask_queue(isolate(), nullptr);
   context->set_retained_maps(*empty_weak_array_list());
+  // FIXME: not here?
   return handle(context, isolate());
 }
 

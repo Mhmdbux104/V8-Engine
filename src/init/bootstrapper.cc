@@ -22,6 +22,7 @@
 #include "src/extensions/ignition-statistics-extension.h"
 #include "src/extensions/statistics-extension.h"
 #include "src/extensions/trigger-failure-extension.h"
+#include "src/logging/compile-metrics.h"
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array.h"
@@ -6374,6 +6375,11 @@ bool Genesis::InstallABunchOfRandomThings() {
     Handle<OrderedHashSet> promises =
         OrderedHashSet::Allocate(isolate(), 0).ToHandleChecked();
     native_context()->set_atomics_waitasync_promises(*promises);
+  }
+
+  {
+    Handle<FixedArray> compile_metrics = factory()->NewFixedArray(static_cast<int>(metrics::CompileMetric::kMax) + 1);
+    native_context()->set_compile_metrics(*compile_metrics);
   }
 
   return true;

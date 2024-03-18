@@ -14,6 +14,7 @@
 #include "src/heap/local-factory-inl.h"
 #include "src/heap/mutable-page.h"
 #include "src/heap/read-only-heap.h"
+#include "src/logging/compile-metrics.h"
 #include "src/logging/local-logger.h"
 #include "src/logging/log.h"
 #include "src/objects/arguments-inl.h"

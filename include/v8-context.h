@@ -403,6 +403,29 @@ class V8_EXPORT Context : public Data {
     const BackupIncumbentScope* prev_ = nullptr;
   };
 
+  /* For measuring cumulative (per-script) parse & compile time metrics.
+   * All metrics are wall clock time - they don't discount the time the current
+   * thread was not scheduled to run. "BackgroundParseScriptExcludingWaiting"
+   * will be paused when we're waiting for more data from the embedder.
+   */
+  struct CompileMetrics {
+    // Metrics for top level scripts:
+    uint32_t foreground_parse_script_microseconds = 0;
+    uint32_t background_parse_script_microseconds = 0;
+    uint32_t background_parse_script_excluding_waiting_microseconds = 0;
+    uint32_t foreground_compile_script_interpreter_microseconds = 0;
+    uint32_t background_compile_script_interpreter_microseconds = 0;
+    uint32_t foreground_deserialize_script_microseconds = 0;
+    uint32_t background_deserialize_script_microseconds = 0;
+    uint32_t foreground_create_code_cache_microseconds = 0;
+
+    // Metrics for lazy functions (accumulated to the script they belong to):
+    uint32_t foreground_parse_lazy_function_microseconds = 0;
+    uint32_t foreground_compile_lazy_function_interpreter_microseconds = 0;
+  };
+
+  CompileMetrics GetCompileMetrics() const;
+
   V8_INLINE static Context* Cast(Data* data);
 
  private:
