@@ -84,7 +84,7 @@ namespace internal {
   T(CannotWrap, "Cannot wrap target callable (%)")                             \
   T(CircularStructure, "Converting circular structure to JSON%")               \
   T(ConstructAbstractClass, "Abstract class % not directly constructable")     \
-  T(ConstAssign, "Assignment to constant variable.")                           \
+  T(ConstAssign, "Assignment to constant or using variable.")                  \
   T(ConstructorClassField, "Classes may not have a field named 'constructor'") \
   T(ConstructorNonCallable,                                                    \
     "Class constructor % cannot be invoked without 'new'")                     \
