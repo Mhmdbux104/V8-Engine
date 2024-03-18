@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "716f09ea_410f7fa3",
+        "filename": "test/mjsunit/wasm/gc-casts-exnref.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-18T09:18:46Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "parentUuid": "e36d6042_170fde0a",
+      "revId": "ad916a02b17071ae2afe057e10e7e99c371a1402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00d20929_ad1e3f04",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-15T16:55:25Z",
       "side": 1,
       "message": "This local is unused?",
+      "revId": "ad916a02b17071ae2afe057e10e7e99c371a1402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9e1d95_ee09f791",
+        "filename": "test/mjsunit/wasm/gc-casts-exnref.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-18T09:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d20929_ad1e3f04",
       "revId": "ad916a02b17071ae2afe057e10e7e99c371a1402",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

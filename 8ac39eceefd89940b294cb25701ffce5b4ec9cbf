@@ -34,6 +34,24 @@
       "parentUuid": "e4e53ced_82a0adf2",
       "revId": "8ac39eceefd89940b294cb25701ffce5b4ec9cbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e224177_14ae22f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-18T09:18:46Z",
+      "side": 1,
+      "message": "Thanks. If we do not support `exnref` on the boundary, we should probably mark the `exnref` types as unreachable in `FromJS`.",
+      "parentUuid": "ea84d8a1_32c83400",
+      "revId": "8ac39eceefd89940b294cb25701ffce5b4ec9cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
