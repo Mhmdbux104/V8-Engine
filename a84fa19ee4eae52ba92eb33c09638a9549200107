@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69ecd68_83ccb1bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-18T13:03:52Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "a84fa19ee4eae52ba92eb33c09638a9549200107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac608475_1742bb59",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "The reason I implemented it this way is that we are on the critical path during a loop interrupt. The queue has a max size of 8, so linear search should be fast. And I don\u0027t want to shift things around, because that would mean more work. Imho, worst thing that happens is, as you say, if we have two functions contending for the top spot, we would only compile one of them.",
       "parentUuid": "ac608475_1742bb59",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 3
+      },
+      "revId": "a84fa19ee4eae52ba92eb33c09638a9549200107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994ddaf0_d7dc42ce",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-18T13:03:52Z",
+      "side": 1,
+      "message": "Thanks for the explanation, I still think we could try to re-add the function to the bottom of the queue, instead of the search.",
+      "parentUuid": "f30e1ade_3b0d474e",
       "range": {
         "startLine": 230,
         "startChar": 0,
@@ -149,6 +190,30 @@
       "side": 1,
       "message": "I tried a two priority queue for maglev. So the double swapping can\u0027t be the reason.\n\nI think it\u0027s probably either (1) maglev queues are 4x bigger, thus more search or (2) maglev loop interrupts are way more frequent, thus this happens to often, or (3) to move a job to the higher priority in the locked queue case I need to take two mutexes (head and tail)",
       "parentUuid": "c961b79a_c71645c8",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 33
+      },
+      "revId": "a84fa19ee4eae52ba92eb33c09638a9549200107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83b4429_44c84af0",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-18T13:03:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f28c0e5e_ddff0530",
       "range": {
         "startLine": 292,
         "startChar": 0,
