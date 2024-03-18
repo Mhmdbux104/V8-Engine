@@ -104,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eaadd18_b6f50d48",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "I added an `operator\u003c\u003c` overload to handle invalid value as well.",
+      "parentUuid": "9b94b2bf_6c177e90",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3260f75f_731833e9",
@@ -127,6 +145,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c707305_db8005f5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "I tried putting this inside `DisposablesStackScope` but the behavior was incorrect. Since we factor out this part in `BuildDisposeScope`, I think it is okay to keep it as it is.",
+      "parentUuid": "3260f75f_731833e9",
+      "range": {
+        "startLine": 1704,
+        "startChar": 4,
+        "endLine": 1704,
+        "endChar": 51
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a29c0955_5cdbbbee",
@@ -140,6 +182,30 @@
       "writtenOn": "2024-03-14T00:23:03Z",
       "side": 1,
       "message": "Please refactor this into a `BuildDisposedScope` like `BuildTryFinally`, then you can call `BuildDisposedScope([\u0026]() { GenerateBytecodeBodyWithoutImplicitFinalReturnBase(); })` here and `BuildDisposedScope([\u0026]() { VisitBlockDeclarationsAndStatements(stmt); })` below.",
+      "range": {
+        "startLine": 1704,
+        "startChar": 0,
+        "endLine": 1715,
+        "endChar": 28
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5b65af_527f27f9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "Sure. Done.",
+      "parentUuid": "a29c0955_5cdbbbee",
       "range": {
         "startLine": 1704,
         "startChar": 0,
@@ -185,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63da77f3_a83302a6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "Thanks for your suggestion. I changed the name of the method.\n(Looking back at this comment again, shouldn\u0027t we rename `GenerateBytecodeBodyWithoutImplicitFinalReturn` to `GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose`? (where we decide if we need to build a `DisposablesStackScope` or not)\nAnd rename `GenerateBytecodeBodyWithoutImplicitFinalReturnBase` to `GenerateBytecodeBodyWithoutImplicitFinalReturn`?",
+      "parentUuid": "c395d5a5_241bf19f",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b9f74ed_bc86c20f",
@@ -198,6 +282,30 @@
       "writtenOn": "2024-03-14T09:08:42Z",
       "side": 1,
       "message": "is an `else` here correct? What happens if the scope needs a context _and_ a disposables stack?",
+      "range": {
+        "startLine": 1826,
+        "startChar": 4,
+        "endLine": 1826,
+        "endChar": 11
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35625bbe_e6d4d9b9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "8b9f74ed_bc86c20f",
       "range": {
         "startLine": 1826,
         "startChar": 4,
@@ -231,6 +339,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4d6fa6_cb61844a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 4326,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "Thanks for catching this. I totally missed this check. Done.",
+      "parentUuid": "7b9de0ee_155f309b",
+      "range": {
+        "startLine": 4326,
+        "startChar": 10,
+        "endLine": 4326,
+        "endChar": 38
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f78183ff_d96f9245",
@@ -244,6 +376,30 @@
       "writtenOn": "2024-03-14T09:08:42Z",
       "side": 1,
       "message": "again, is `else` correct here? I assume there could be an elidable hole check for `using` same as for `let/const`",
+      "range": {
+        "startLine": 4332,
+        "startChar": 10,
+        "endLine": 4332,
+        "endChar": 14
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575c6082_f9f8651e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 4332,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "Agreed. Done.",
+      "parentUuid": "f78183ff_d96f9245",
       "range": {
         "startLine": 4332,
         "startChar": 10,
@@ -277,6 +433,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65cca064_ef8d94df",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 4212,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "That is right. If `js_explicit_resource_management` is off, we shouldn\u0027t have entered `ParseVariableDeclarations`. Thanks for the catch, I put back the DCHECK.",
+      "parentUuid": "a87f1c76_e92e0a1c",
+      "range": {
+        "startLine": 4212,
+        "startChar": 6,
+        "endLine": 4212,
+        "endChar": 59
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "832fc730_3ae0a5ec",
@@ -294,6 +474,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e906b4c_a2a026c8",
+        "filename": "test/test262/local-tests/test/staging/built-ins/ExplicitResourceManagement/call-dispose-methods.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "That makes sense. Sure.",
+      "parentUuid": "832fc730_3ae0a5ec",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2296ab3d_9108efc0",
@@ -307,6 +505,30 @@
       "writtenOn": "2024-03-14T00:23:03Z",
       "side": 1,
       "message": "Typo",
+      "range": {
+        "startLine": 191,
+        "startChar": 60,
+        "endLine": 191,
+        "endChar": 66
+      },
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd7e014_5fcb23d4",
+        "filename": "test/test262/local-tests/test/staging/built-ins/ExplicitResourceManagement/call-dispose-methods.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2296ab3d_9108efc0",
       "range": {
         "startLine": 191,
         "startChar": 60,

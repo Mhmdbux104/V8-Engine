@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d42e4d_3c204584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-18T22:45:09Z",
+      "side": 1,
+      "message": "Thanks for your reviews. I checked the test results against TypeScript and they are correct.",
+      "revId": "2cd337cff9cfab361062918d6f955f1515077403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
