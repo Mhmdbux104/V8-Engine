@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc95a3fa_fc61d9ca",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-18T18:18:00Z",
+      "side": 1,
+      "message": "How long do you / Node want this transitional message to be around for? We don\u0027t really have any strict guidelines on when to remove on-by-default flags, but it\u0027s not forever.",
+      "revId": "6b1b1a93aa4271592d4b4bd710a4cc4b814cfe53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b751e422_0074e5ed",
+        "filename": "test/message/fail/modules-import-assertions-removed.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-18T18:18:00Z",
+      "side": 1,
+      "message": "Eh, I don\u0027t think we need tests for an error message that\u0027s transitional.",
+      "revId": "6b1b1a93aa4271592d4b4bd710a4cc4b814cfe53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
