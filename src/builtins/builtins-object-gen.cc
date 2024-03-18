@@ -388,6 +388,57 @@ TF_BUILTIN(ObjectPrototypeHasOwnProperty, ObjectBuiltinsAssembler) {
   Return(CallRuntime(Runtime::kObjectHasOwnProperty, context, object, key));
 }
 
+TF_BUILTIN(ObjectPrototypeHasOwnPropertyForUniqueKey, ObjectBuiltinsAssembler) {
+  auto object = Parameter<Object>(Descriptor::kReceiver);
+  auto key = Parameter<Object>(Descriptor::kKey);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  CSA_DCHECK(this, IsUniqueName(CAST(key)));
+
+  Label call_runtime(this), return_true(this), return_false(this);
+
+  // Smi receivers do not have own properties.
+  Label if_keyisindex(this), if_keyisunique(this);
+  GotoIf(TaggedIsSmi(object), &return_false);
+
+  TNode<HeapObject> heap_object = CAST(object);
+  TNode<Map> map = LoadMap(heap_object);
+  TNode<Uint16T> instance_type = LoadMapInstanceType(map);
+
+  // Check if key is symbol.
+  TNode<Int32T> key_instance_type = LoadInstanceType(CAST(key));
+  GotoIf(IsSymbolInstanceType(key_instance_type), &if_keyisunique);
+
+  // Check if key is index or internalized string.
+  TNode<Uint32T> raw_key_hash = LoadNameRawHashField(CAST(key));
+  Branch(IsClearWord32(raw_key_hash, Name::kDoesNotContainCachedArrayIndexMask),
+         &if_keyisindex, &if_keyisunique);
+
+  BIND(&if_keyisindex);
+  {
+    TNode<IntPtrT> index =
+        Signed(DecodeWordFromWord32<String::ArrayIndexValueBits>(raw_key_hash));
+    CSA_DCHECK(this, IntPtrLessThan(index, IntPtrConstant(INT_MAX)));
+    TryLookupElement(heap_object, map, instance_type, index, &return_true,
+                     &return_false, &return_false, &call_runtime);
+  }
+
+  BIND(&if_keyisunique);
+  {
+    TryHasOwnProperty(heap_object, map, instance_type, CAST(key), &return_true,
+                      &return_false, &call_runtime);
+  }
+
+  BIND(&return_true);
+  Return(TrueConstant());
+
+  BIND(&return_false);
+  Return(FalseConstant());
+
+  BIND(&call_runtime);
+  Return(CallRuntime(Runtime::kObjectHasOwnProperty, context, object, key));
+}
+
 // ES #sec-object.assign
 TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   TNode<IntPtrT> argc = ChangeInt32ToIntPtr(
