@@ -289,6 +289,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "047b0eb6_7b9ce542",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-18T23:48:11Z",
+      "side": 1,
+      "message": "The way I parse `GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose` is (generate bytecode body (without (implicit final return) (or dispose))), which makes sense as a name for the base version since it doesn\u0027t have an implicit final return or knows anything to do with disposing.\n\nAre you parsing it a different way to get a reading that the \"or dispose\" part makes more sense for a method where we decide if we need to dispose? To me that it sounds weird a method with \"Without[...]Dispose\" in the name would generate bytecode for disposing.",
+      "parentUuid": "e3e83b60_1609ae9f",
+      "revId": "1682db5026617a74e3d68796d018ced4e617737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b9f74ed_bc86c20f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 40
