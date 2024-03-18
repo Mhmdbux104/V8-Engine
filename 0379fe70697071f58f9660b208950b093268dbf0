@@ -34,6 +34,23 @@
       "parentUuid": "df29e8c9_9ea7b74f",
       "revId": "0379fe70697071f58f9660b208950b093268dbf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e49870_4541816b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-18T10:40:55Z",
+      "side": 1,
+      "message": "Ping @Michael.\nPlease let me know if you are not the right reviewer for these kinds of changes. Officially everyone is an owner anyway.",
+      "revId": "0379fe70697071f58f9660b208950b093268dbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
