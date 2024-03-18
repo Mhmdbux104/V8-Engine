@@ -230,6 +230,7 @@ class MaglevGraphBuilder {
   void SetArgument(int i, ValueNode* value);
   void InitializeRegister(interpreter::Register reg, ValueNode* value);
   ValueNode* GetTaggedArgument(int i);
+  ValueNode* GetInlinedTaggedArgument(int i);
   void BuildRegisterFrameInitialization(ValueNode* context = nullptr,
                                         ValueNode* closure = nullptr,
                                         ValueNode* new_target = nullptr);
@@ -2042,16 +2043,29 @@ class MaglevGraphBuilder {
                                      AllocationType allocation);
   ValueNode* BuildAllocateFastObject(FastFixedArray array,
                                      AllocationType allocation);
-
-  ValueNode* BuildArgumentsElements(FastArgumentsObject arguments,
-                                    ValueNode* arguments_length,
-                                    AllocationType allocation);
-  template <CreateArgumentsType type>
+  ValueNode* BuildAllocateFastObject(FastArgumentsElements elements,
+                                     AllocationType allocation);
+  ValueNode* BuildAllocateFastObject(FastUnmappedArgumentsElements elements,
+                                     AllocationType allocation);
+  ValueNode* BuildAllocateFastObject(FastMappedArgumentsElements elements,
+                                     AllocationType allocation);
   ValueNode* BuildAllocateFastObject(FastArgumentsObject arguments,
                                      AllocationType allocation);
 
+  ValueNode* GetArgumentsElementsLength(FastUnmappedArgumentsElements elements);
+  ValueNode* GetArgumentsElementsLength(FastArgumentsElements elements);
+
+  FastMappedArgumentsElements BuildMappedArgumentsElements();
+  FastUnmappedArgumentsElements BuildUnmappedArgumentsElements();
+  FastUnmappedArgumentsElements BuildRestParameterElements();
+
   template <CreateArgumentsType type>
-  ValueNode* BuildArgumentsObject();
+  FastArgumentsObject BuildFastArgumentsObject();
+  template <CreateArgumentsType type>
+  ValueNode* BuildAndAllocateArgumentsObject();
+
+  bool CanAllocateSloppyArgumentElements();
+  bool CanAllocateInlinedArgumentElements();
 
   template <Operation kOperation>
   void BuildGenericUnaryOperationNode();
@@ -2236,7 +2250,7 @@ class MaglevGraphBuilder {
     return bytecode_analysis_;
   }
   int parameter_count() const { return compilation_unit_->parameter_count(); }
-  int parameter_count_without_receiver() { return parameter_count() - 1; }
+  int parameter_count_without_receiver() const { return parameter_count() - 1; }
   int register_count() const { return compilation_unit_->register_count(); }
   KnownNodeAspects& known_node_aspects() {
     return *current_interpreter_frame_.known_node_aspects();
@@ -2246,6 +2260,16 @@ class MaglevGraphBuilder {
   // function.
   bool is_inline() const { return parent_ != nullptr; }
   int inlining_depth() const { return compilation_unit_->inlining_depth(); }
+
+  int argument_count() const {
+    DCHECK(is_inline());
+    return static_cast<int>(inlined_arguments_.size());
+  }
+  int argument_count_without_receiver() const { return argument_count() - 1; }
+
+  bool HasMismatchedArgumentAndParameterCount() {
+    return is_inline() && (argument_count() != parameter_count());
+  }
 
   // The fake offset used as a target for all exits of an inlined function.
   int inline_exit_offset() const {
@@ -2308,10 +2332,7 @@ class MaglevGraphBuilder {
   InterpreterFrameState current_interpreter_frame_;
   compiler::FeedbackSource current_speculation_feedback_;
 
-  // TODO(victorgomes): Refactor all inlined data to a
-  // base::Optional<InlinedGraphBuilderData>.
-  // base::Vector<ValueNode*>* inlined_arguments_ = nullptr;
-  base::Optional<base::Vector<ValueNode*>> inlined_arguments_;
+  base::Vector<ValueNode*> inlined_arguments_;
   BytecodeOffset caller_bytecode_offset_;
   ValueNode* inlined_new_target_ = nullptr;
 
