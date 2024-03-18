@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e24fdb8_d694fc57",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-18T11:11:15Z",
+      "side": 0,
+      "message": "Why don\u0027t we use src/utils/locked-queue.h here?\nThis code seems to be older (~ 2013) than the queue (~ 2015), maybe we should use the locked-queue instead?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "963852c7847457221b039100d8d181a045fa8518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,75 @@
       "message": "ptal.\n\nI did some more (less successful) experiments later, but essentially the expected line item speedups in jetstream can be seen in the very first pinpoint job.",
       "revId": "a84fa19ee4eae52ba92eb33c09638a9549200107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac608475_1742bb59",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-18T11:11:15Z",
+      "side": 1,
+      "message": "I think this can create contention, no? Specially if length grows...\n\nI wonder if there is a better way to do this... have you check the literature for adaptive priority queues?\n\nWhat happens if we swap twice? We will lose the priority! Should we instead have two queues: a priority one, and a normal one, and we just bump a function to the next queue? We don\u0027t even need to find the function from the normal queue, since we can just abort when the function is already optimized.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 3
+      },
+      "revId": "a84fa19ee4eae52ba92eb33c09638a9549200107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c080c0a_11742473",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-18T11:11:15Z",
+      "side": 1,
+      "message": "Should we abstract that to a PriorityLockedQueue in src/utils/locked-queue?",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "a84fa19ee4eae52ba92eb33c09638a9549200107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c961b79a_c71645c8",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-18T11:11:15Z",
+      "side": 1,
+      "message": "Could it be because of contention and double swapping? Since the number of maglev functions would be larger than the TF one.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 33
+      },
+      "revId": "a84fa19ee4eae52ba92eb33c09638a9549200107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
