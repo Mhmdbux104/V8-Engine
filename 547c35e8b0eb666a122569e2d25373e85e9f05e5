@@ -16,6 +16,63 @@
       "message": "PTAL.\nMaybe we have finally thrown enough complexity at this problem?",
       "revId": "547c35e8b0eb666a122569e2d25373e85e9f05e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26046e02_c20cf0be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-18T12:27:59Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "547c35e8b0eb666a122569e2d25373e85e9f05e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10926725_ee1b480b",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-18T12:27:59Z",
+      "side": 1,
+      "message": "Yay, another case of undefined behaviour! We do this elsewhere, so it seems to not explode currently, but should we fix this already by returning a `std::unique_ptr` of `this`, such that the caller (implicitly) deletes it after the call?\n\nYou could even go ahead mark this method as requiring an r-value reference (`\u0026\u0026` modifier at the definition above), to force `std::move(*handle_).Destroy()` at the call site. But that\u0027s optional I would say.",
+      "revId": "547c35e8b0eb666a122569e2d25373e85e9f05e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce02f77_6c55a2c4",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-18T12:27:59Z",
+      "side": 1,
+      "message": "Not sure if this comment is still helpful. Your call.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 50
+      },
+      "revId": "547c35e8b0eb666a122569e2d25373e85e9f05e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
