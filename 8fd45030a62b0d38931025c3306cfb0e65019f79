@@ -16,6 +16,24 @@
       "message": "Rubber stamp",
       "revId": "8fd45030a62b0d38931025c3306cfb0e65019f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e22797_9b16c4db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-18T09:44:56Z",
+      "side": 1,
+      "message": "I rubber stamp 🤓",
+      "parentUuid": "5f6f5d92_90d5b47b",
+      "revId": "8fd45030a62b0d38931025c3306cfb0e65019f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
