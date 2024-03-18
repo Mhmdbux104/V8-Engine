@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38651486_b5914beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-18T16:17:25Z",
+      "side": 1,
+      "message": "PTAL.\n\nAs the commit message says, I extracted parts of the GenerateRandomWasmModule() into WasmModuleGenerator methods",
+      "revId": "db0bb2f4987b6e8bb604a8a72e251bf159f7d159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed71cac_25e2468c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-18T16:17:25Z",
+      "side": 1,
+      "message": "PTAL.\n\nHere I",
+      "revId": "db0bb2f4987b6e8bb604a8a72e251bf159f7d159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
