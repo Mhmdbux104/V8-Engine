@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f30e1ade_3b0d474e",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-18T12:58:33Z",
+      "side": 1,
+      "message": "The reason I implemented it this way is that we are on the critical path during a loop interrupt. The queue has a max size of 8, so linear search should be fast. And I don\u0027t want to shift things around, because that would mean more work. Imho, worst thing that happens is, as you say, if we have two functions contending for the top spot, we would only compile one of them.",
+      "parentUuid": "ac608475_1742bb59",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 3
+      },
+      "revId": "a84fa19ee4eae52ba92eb33c09638a9549200107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c080c0a_11742473",
         "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.h",
         "patchSetId": 10
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-18T11:11:15Z",
       "side": 1,
       "message": "Should we abstract that to a PriorityLockedQueue in src/utils/locked-queue?",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "a84fa19ee4eae52ba92eb33c09638a9549200107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ded981_f6bfde63",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-18T12:58:33Z",
+      "side": 1,
+      "message": "The turbofan queue has a different implementation.",
+      "parentUuid": "3c080c0a_11742473",
       "range": {
         "startLine": 27,
         "startChar": 16,
@@ -77,6 +125,30 @@
       "writtenOn": "2024-03-18T11:11:15Z",
       "side": 1,
       "message": "Could it be because of contention and double swapping? Since the number of maglev functions would be larger than the TF one.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 33
+      },
+      "revId": "a84fa19ee4eae52ba92eb33c09638a9549200107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28c0e5e_ddff0530",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-18T12:58:33Z",
+      "side": 1,
+      "message": "I tried a two priority queue for maglev. So the double swapping can\u0027t be the reason.\n\nI think it\u0027s probably either (1) maglev queues are 4x bigger, thus more search or (2) maglev loop interrupts are way more frequent, thus this happens to often, or (3) to move a job to the higher priority in the locked queue case I need to take two mutexes (head and tail)",
+      "parentUuid": "c961b79a_c71645c8",
       "range": {
         "startLine": 292,
         "startChar": 0,
