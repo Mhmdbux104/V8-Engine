@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba21387_b452fc87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-19T20:07:48Z",
+      "side": 1,
+      "message": "Hi Patrick, could you review this new regexp fuzzer? Or forward it if you aren\u0027t the right owner.\n\nAlso CC\u0027ing other folks:\nclemensb: Previously reviewed the previous json fuzzer and some other fuzz-test related code.\nleszeks: Previously reviewed initial fuzz-test support.\nlszekeres: FYI, this is an example usage of the InGrammar domain. Apart from the example in the fuzz-test repo, I didn\u0027t find any other example yet. But it seems to work ;)\nliviurau: FYI",
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cffe325_dbe0dc40",
+        "filename": "test/unittests/regexp/regexp-fuzzer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-19T20:07:48Z",
+      "side": 1,
+      "message": "As usually, my handling of V8 internals might be a bit rough (I don\u0027t really know what I\u0027m doing). Feedback welcome.",
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4c5fe4_ef47e519",
+        "filename": "test/unittests/regexp/regexp-fuzzer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-19T20:07:48Z",
+      "side": 1,
+      "message": "https://github.com/google/fuzztest/blob/6f4caf7abdd19a7f3b611789fa92a6be05b6c8f9/doc/domains-reference.md#bitflagcombinationof-domains",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 44
+      },
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa7a109_ed13df96",
+        "filename": "test/unittests/regexp/regexp-fuzzer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-19T20:07:48Z",
+      "side": 1,
+      "message": "https://github.com/google/fuzztest/blob/6f4caf7abdd19a7f3b611789fa92a6be05b6c8f9/doc/domains-reference.md#character-domains",
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf263d80_66df2ce6",
+        "filename": "test/unittests/regexp/regexp-grammar.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-19T20:07:48Z",
+      "side": 1,
+      "message": "Besides this comment, the content of this file is auto-generated.",
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
