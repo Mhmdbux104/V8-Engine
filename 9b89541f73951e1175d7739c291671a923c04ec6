@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6472b8e2_2387a7ab",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3569,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-19T09:24:26Z",
+      "side": 1,
+      "message": "This is missing `constexpr`.",
+      "revId": "9b89541f73951e1175d7739c291671a923c04ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
