@@ -56,6 +56,30 @@
       },
       "revId": "7be7448983cf4f7eae36ee04e41452ee70124993",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78629da8_44b73097",
+        "filename": "test/mjsunit/wasm/log-wasm-to-js-wrapper-indirect.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-19T10:33:18Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4adc1026_42403227",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 7
+      },
+      "revId": "7be7448983cf4f7eae36ee04e41452ee70124993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
