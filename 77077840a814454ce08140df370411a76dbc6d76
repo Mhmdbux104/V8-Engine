@@ -16,6 +16,24 @@
       "message": "I wonder if that\u0027s the right way to fix this.\nCouldn\u0027t we set the compile-time flag right?\nOtherwise, there\u0027s assembly in AT\u0026T syntax in several other files too.\nCould you explain what exactly is failing to compile, so we can take a better look?\nAs far as I can see, all the win64 V8 bots are green.",
       "revId": "77077840a814454ce08140df370411a76dbc6d76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3087fe_12a91c46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2024-03-19T14:33:21Z",
+      "side": 1,
+      "message": "The problem is:\n\n1. clang-cl internally passes something like `-masm\u003dintel` to get intel-style assembly _output_ (since cl.exe does that too)\n2. This also affects asm() _input_\n3. Upstream fixed a bug where 2 didn\u0027t affect module-level asm() (i.e. not in a function)\n\nclang-cl doesn\u0027t have a flag for controlling this.\n\nGiven that the upstream makes things consistent with how asm() already behaved in functions, this seems like an alright short-term workaround to me. I lg\u0027d the same thing in https://chromium-review.googlesource.com/c/chromium/src/+/5374865 on the chromium side.\n\nThis seems to be the only place with module-level asm() blocks that is used in Windows builds. (`__asm {}` blocks aren\u0027t affected and always use intel syntax.)\n\n(We could pass `masm\u003dintel` in regular clang mode and use intel syntax everywhere. But that\u0027d be a bit involved. https://reviews.llvm.org/D113707 also suggests having a pragma to control asm style, but that isn\u0027t implemented yet.)",
+      "parentUuid": "b6f96236_d317b02b",
+      "revId": "77077840a814454ce08140df370411a76dbc6d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
