@@ -8065,6 +8065,14 @@ class LiftoffCompiler {
     Register first_param_reg = no_reg;
 
     if (inlining_enabled(decoder)) {
+      if (v8_flags.experimental_wasm_deopt) {
+        // Let's just print the stack layout as a first step.
+        std::cout << "Liftoff: stack state for call_ref @"
+                  << decoder->pc_offset() << ":\n";
+        for (VarState& state : __ cache_state()->stack_state) {
+          std::cout << state << '\n';
+        }
+      }
       LiftoffRegList pinned;
       LiftoffRegister func_ref = pinned.set(__ PopToRegister(pinned));
       LiftoffRegister vector = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
