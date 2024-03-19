@@ -175,6 +175,24 @@
       "parentUuid": "83d5fbeb_54db8e13",
       "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9fe193f_7d6571a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-19T08:25:44Z",
+      "side": 1,
+      "message": "\u003e As I understand it, the test structure is basically:\n\u003e \n\u003e 1) set the heap up so that it\u0027ll probably fail to allocate that very specific allocation (the bytecode offsets array)\n\u003e 2) schedule parallel baseline compilation of some function\n\u003e 3) assert that we didn\u0027t crash\n\u003e \n\u003e but this seems pretty complicated, and I\u0027m not entirely sure how to set up the heap in a CcTest to make it easy to do this.\n\u003e \n\u003e Is there any way I could break this down to be a bit simpler?\n\nI wonder if it\u0027s enough to set up parallel baseline compile with a large function and just limit the heap (max-old-space-size) here. Do you think that\u0027s too brittle?\n\nI agree that a more general setup that should fail on allocation X is probably too hard to get right.",
+      "parentUuid": "dfd12118_11df0700",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
