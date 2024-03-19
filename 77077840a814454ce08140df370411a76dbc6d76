@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f96236_d317b02b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-03-19T10:28:43Z",
+      "side": 1,
+      "message": "I wonder if that\u0027s the right way to fix this.\nCouldn\u0027t we set the compile-time flag right?\nOtherwise, there\u0027s assembly in AT\u0026T syntax in several other files too.\nCould you explain what exactly is failing to compile, so we can take a better look?\nAs far as I can see, all the win64 V8 bots are green.",
+      "revId": "77077840a814454ce08140df370411a76dbc6d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
