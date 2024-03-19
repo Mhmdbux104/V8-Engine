@@ -124,6 +124,24 @@
       "parentUuid": "5ce71f80_3692b0ca",
       "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "931494c9_60a9ea98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-19T07:53:13Z",
+      "side": 1,
+      "message": "\u003e \u003e Can you check whether you still see an improvement with using an idle task for the minor GC? I will check with folks whether this would be an appropriate use.\n\u003e \n\u003e Hi Michael, what do you mean here by \"using an idle task for the minor GC\"? Do you mean that we should add the minor gc task into the idle task queue and it would be scheduled to do or not by the system?\n\nExactly!",
+      "parentUuid": "933775d5_366ecb08",
+      "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
