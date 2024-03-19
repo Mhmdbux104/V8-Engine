@@ -1849,9 +1849,24 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
       ReduceBuiltin(jsgraph(), node, shared->builtin_id(), arity, flags);
     } else if (shared->HasBuiltinId()) {
       DCHECK(Builtins::HasJSLinkage(shared->builtin_id()));
+
+      Builtin builtin_id = shared->builtin_id();
+      if (shared->builtin_id() == Builtin::kObjectPrototypeHasOwnProperty) {
+        Node* receiver = n.receiver();
+        Node* name = n.ArgumentOrUndefined(0, jsgraph());
+        Type receiver_type = NodeProperties::GetType(receiver);
+        if (receiver_type.IsHeapConstant() &&
+            name->opcode() == IrOpcode::kLoadElement) {
+          const ElementAccess& element_access = ElementAccessOf(name->op());
+          if (element_access.type == Type::InternalizedString()) {
+            builtin_id =
+                Builtin::kObjectPrototypeHasOwnPropertyForInternalizedStringKey;
+          }
+        }
+      }
+
       // Patch {node} to a direct code object call.
-      Callable callable =
-          Builtins::CallableFor(isolate(), shared->builtin_id());
+      Callable callable = Builtins::CallableFor(isolate(), builtin_id);
 
       const CallInterfaceDescriptor& descriptor = callable.descriptor();
       auto call_descriptor = Linkage::GetStubCallDescriptor(

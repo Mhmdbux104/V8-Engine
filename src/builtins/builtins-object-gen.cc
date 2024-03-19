@@ -388,6 +388,31 @@ TF_BUILTIN(ObjectPrototypeHasOwnProperty, ObjectBuiltinsAssembler) {
   Return(CallRuntime(Runtime::kObjectHasOwnProperty, context, object, key));
 }
 
+TF_BUILTIN(ObjectPrototypeHasOwnPropertyForInternalizedStringKey,
+           ObjectBuiltinsAssembler) {
+  auto object = Parameter<Object>(Descriptor::kReceiver);
+  auto key = Parameter<Object>(Descriptor::kKey);
+
+  CSA_DCHECK(this, IsUniqueName(CAST(key)));
+
+  Label return_true(this), return_false(this);
+
+  TNode<HeapObject> heap_object = CAST(object);
+  TNode<Map> map = LoadMap(heap_object);
+  TNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
+  TNode<Uint32T> bit_field3 = LoadMapBitField3(map);
+  TVARIABLE(IntPtrT, var_name_index);
+
+  DescriptorLookup(CAST(key), descriptors, bit_field3, &return_true,
+                   &var_name_index, &return_false);
+
+  BIND(&return_true);
+  Return(TrueConstant());
+
+  BIND(&return_false);
+  Return(FalseConstant());
+}
+
 // ES #sec-object.assign
 TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   TNode<IntPtrT> argc = ChangeInt32ToIntPtr(
