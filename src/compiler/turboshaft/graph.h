@@ -1064,6 +1064,7 @@ class Graph {
   template <class Op>
   void IncrementInputUses(const Op& op) {
     for (OpIndex input : op.inputs()) {
+      DCHECK(!Get(input).Is<TupleOp>());
       Get(input).saturated_use_count.Incr();
     }
   }
@@ -1071,6 +1072,7 @@ class Graph {
   template <class Op>
   void DecrementInputUses(const Op& op) {
     for (OpIndex input : op.inputs()) {
+      DCHECK(!Get(input).Is<TupleOp>());
       Get(input).saturated_use_count.Decr();
     }
   }
