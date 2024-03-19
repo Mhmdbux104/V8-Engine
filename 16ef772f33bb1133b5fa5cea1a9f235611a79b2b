@@ -33,6 +33,52 @@
       "message": "This is a drive-by change to fix a cpplint complaint about \"weird number of spaces at beginning of the line\".",
       "revId": "16ef772f33bb1133b5fa5cea1a9f235611a79b2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9aa64a_e9a0dcb6",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-19T11:00:05Z",
+      "side": 1,
+      "message": "Tiny nit: it seems that the temporary object should be called `obj`, and the result `ref`.",
+      "range": {
+        "startLine": 1316,
+        "startChar": 18,
+        "endLine": 1316,
+        "endChar": 21
+      },
+      "revId": "16ef772f33bb1133b5fa5cea1a9f235611a79b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eddecc6f_5d7436f9",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-19T11:00:05Z",
+      "side": 1,
+      "message": "This is in principle a no-op, isn\u0027t it? (just for my understanding, not as a suggestion to remove the call)",
+      "range": {
+        "startLine": 770,
+        "startChar": 4,
+        "endLine": 770,
+        "endChar": 19
+      },
+      "revId": "16ef772f33bb1133b5fa5cea1a9f235611a79b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
