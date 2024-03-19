@@ -71,6 +71,8 @@ MaybeHandle<JSSegmentIterator> JSSegmentIterator::Create(
 // ecma402 #sec-%segmentiteratorprototype%.next
 MaybeHandle<JSReceiver> JSSegmentIterator::Next(
     Isolate* isolate, Handle<JSSegmentIterator> segment_iterator) {
+  STACK_CHECK(isolate, MaybeHandle<JSReceiver>());
+
   Factory* factory = isolate->factory();
   icu::BreakIterator* icu_break_iterator =
       segment_iterator->icu_break_iterator()->raw();
