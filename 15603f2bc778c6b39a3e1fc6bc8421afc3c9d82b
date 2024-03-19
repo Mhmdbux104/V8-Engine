@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13460f64_ed103550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-19T20:59:30Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "15603f2bc778c6b39a3e1fc6bc8421afc3c9d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbeebf1_5a3cc152",
+        "filename": "src/common/globals.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-19T20:59:30Z",
+      "side": 1,
+      "message": "This prompted me to check other places that should also be updated to handle both `kConst` and `kUsing`:\n https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/variables.h;l\u003d95;drc\u003ddc628cc1ec065265c46fa3c26a23cfcfba35bb1d\n https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/variables.h;l\u003d108;drc\u003d4ec42762cc8329e274218f13828754b17941c2ff\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/api/api.cc;l\u003d6995;drc\u003d4ec42762cc8329e274218f13828754b17941c2ff\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/variables.cc;l\u003d34;drc\u003d4ec42762cc8329e274218f13828754b17941c2ff\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/variables.cc;l\u003d40;drc\u003d4ec42762cc8329e274218f13828754b17941c2ff\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/execution.cc;l\u003d216;drc\u003d4ec42762cc8329e274218f13828754b17941c2ff\n\nand 4 places in src/ic/ic.cc\n\nI think it\u0027s fine to leave the ones that have to do with the REPL as TODOs for a follow-up CL, since those should have tests that\u0027re out of scope of this CL.",
+      "revId": "15603f2bc778c6b39a3e1fc6bc8421afc3c9d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5ddea5_dcf38d9c",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-19T20:59:30Z",
+      "side": 1,
+      "message": "Should remove the `default` and let it fallthrough to `UNREACHABLE`.",
+      "range": {
+        "startLine": 1784,
+        "startChar": 0,
+        "endLine": 1785,
+        "endChar": 26
+      },
+      "revId": "15603f2bc778c6b39a3e1fc6bc8421afc3c9d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632ef65d_4d2aaceb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-19T20:59:30Z",
+      "side": 1,
+      "message": "Naming nit: `VisitBlockMaybeDispose`?",
+      "range": {
+        "startLine": 1822,
+        "startChar": 59,
+        "endLine": 1822,
+        "endChar": 68
+      },
+      "revId": "15603f2bc778c6b39a3e1fc6bc8421afc3c9d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6450cbc2_23cd527a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-19T20:59:30Z",
+      "side": 1,
+      "message": "Naming nit: `BuildDisposeScope`. The past tense \"disposed\" reads odd to me.",
+      "range": {
+        "startLine": 2613,
+        "startChar": 24,
+        "endLine": 2613,
+        "endChar": 42
+      },
+      "revId": "15603f2bc778c6b39a3e1fc6bc8421afc3c9d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
