@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ae2b4a_113b4372",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-19T11:11:28Z",
+      "side": 1,
+      "message": "Prints e.g. `[negated, WrongCallTarget, FeedbackSource(INVALID)]`.",
+      "revId": "ec9fc4bb51d910a1813f58d241ee060ac898cb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
