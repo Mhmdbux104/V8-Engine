@@ -51,6 +51,23 @@
       "message": "Hi Nico, this patch is part of our relaxed-simd op revectorization support. Could you also help take a look? Thanks!",
       "revId": "decdee4ea9e96fa5add3cc998600a5240581ca7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d7475b_46f29b27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-19T13:53:05Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "decdee4ea9e96fa5add3cc998600a5240581ca7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
