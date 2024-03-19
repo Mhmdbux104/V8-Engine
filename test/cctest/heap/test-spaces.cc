@@ -176,7 +176,8 @@ TEST(MutablePageMetadata) {
     VirtualMemory code_range_reservation(
         page_allocator, code_range_size, nullptr,
         MemoryChunk::GetAlignmentForAllocation(),
-        jitless ? JitPermission::kNoJit : JitPermission::kMapAsJittable);
+        jitless ? PageAllocator::Permission::kNoAccess
+                : PageAllocator::Permission::kNoAccessWillJitLater);
 
     base::PageFreeingMode page_freeing_mode =
         base::PageFreeingMode::kMakeInaccessible;
