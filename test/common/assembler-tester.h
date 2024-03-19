@@ -22,8 +22,11 @@ class TestingAssemblerBuffer : public AssemblerBuffer {
     size_t page_size = v8::internal::AllocatePageSize();
     size_t alloc_size = RoundUp(requested, page_size);
     CHECK_GE(kMaxInt, alloc_size);
-    reservation_ = VirtualMemory(GetPlatformPageAllocator(), alloc_size,
-                                 address, page_size, jit_permission);
+    reservation_ = VirtualMemory(
+        GetPlatformPageAllocator(), alloc_size, address, page_size,
+        jit_permission == JitPermission::kNoJit
+            ? v8::PageAllocator::Permission::kNoAccess
+            : v8::PageAllocator::Permission::kNoAccessWillJitLater);
     CHECK(reservation_.IsReserved());
     MakeWritable();
   }
@@ -81,31 +84,6 @@ class TestingAssemblerBuffer : public AssemblerBuffer {
  private:
   VirtualMemory reservation_;
   bool protection_reconfiguration_is_allowed_;
-};
-
-// This scope class is mostly necesasry for arm64 tests running on Apple Silicon
-// (M1) which prohibits reconfiguration of page permissions for RWX pages.
-// Instead of altering the page permissions one must flip the X-W state by
-// calling pthread_jit_write_protect_np() function.
-// See RwxMemoryWriteScope for details.
-class V8_NODISCARD AssemblerBufferWriteScope final {
- public:
-  explicit AssemblerBufferWriteScope(TestingAssemblerBuffer& buffer)
-      : buffer_(buffer) {
-    buffer_.MakeWritable();
-  }
-
-  ~AssemblerBufferWriteScope() { buffer_.MakeExecutable(); }
-
-  // Disable copy constructor and copy-assignment operator, since this manages
-  // a resource and implicit copying of the scope can yield surprising errors.
-  AssemblerBufferWriteScope(const AssemblerBufferWriteScope&) = delete;
-  AssemblerBufferWriteScope& operator=(const AssemblerBufferWriteScope&) =
-      delete;
-
- private:
-  RwxMemoryWriteScopeForTesting rwx_write_scope_;
-  TestingAssemblerBuffer& buffer_;
 };
 
 static inline std::unique_ptr<TestingAssemblerBuffer> AllocateAssemblerBuffer(
