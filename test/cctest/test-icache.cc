@@ -117,18 +117,12 @@ TEST(TestFlushICacheOfWritable) {
     // Allow calling the function from C++.
     auto f = GeneratedCode<F0>::FromBuffer(isolate, buffer->start());
 
-    {
-      AssemblerBufferWriteScope rw_buffer_scope(*buffer);
-      FloodWithInc(isolate, buffer.get());
-      FlushInstructionCache(buffer->start(), buffer->size());
-    }
+    FloodWithInc(isolate, buffer.get());
+    FlushInstructionCache(buffer->start(), buffer->size());
     CHECK_EQ(23 + kNumInstr, f.Call(23));  // Call into generated code.
 
-    {
-      AssemblerBufferWriteScope rw_buffer_scope(*buffer);
-      FloodWithNop(isolate, buffer.get());
-      FlushInstructionCache(buffer->start(), buffer->size());
-    }
+    FloodWithNop(isolate, buffer.get());
+    FlushInstructionCache(buffer->start(), buffer->size());
     CHECK_EQ(23, f.Call(23));  // Call into generated code.
   }
 }

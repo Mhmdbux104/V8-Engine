@@ -37,16 +37,12 @@ TEST_F(MacroAssemblerTest, TestHardAbort) {
   __ set_root_array_available(false);
   __ set_abort_hard(true);
 
-  {
-    AssemblerBufferWriteScope rw_scope(*buffer);
+  __ CodeEntry();
 
-    __ CodeEntry();
+  __ Abort(AbortReason::kNoReason);
 
-    __ Abort(AbortReason::kNoReason);
-
-    CodeDesc desc;
-    masm.GetCode(isolate(), &desc);
-  }
+  CodeDesc desc;
+  masm.GetCode(isolate(), &desc);
   // We need an isolate here to execute in the simulator.
   auto f = GeneratedCode<void>::FromBuffer(isolate(), buffer->start());
 
@@ -60,20 +56,17 @@ TEST_F(MacroAssemblerTest, TestCheck) {
   __ set_root_array_available(false);
   __ set_abort_hard(true);
 
-  {
-    AssemblerBufferWriteScope rw_scope(*buffer);
+  __ CodeEntry();
 
-    __ CodeEntry();
+  // Fail if the first parameter is 17.
+  __ Mov(w1, Immediate(17));
+  __ Cmp(w0, w1);  // 1st parameter is in {w0}.
+  __ Check(Condition::ne, AbortReason::kNoReason);
+  __ Ret();
 
-    // Fail if the first parameter is 17.
-    __ Mov(w1, Immediate(17));
-    __ Cmp(w0, w1);  // 1st parameter is in {w0}.
-    __ Check(Condition::ne, AbortReason::kNoReason);
-    __ Ret();
+  CodeDesc desc;
+  masm.GetCode(isolate(), &desc);
 
-    CodeDesc desc;
-    masm.GetCode(isolate(), &desc);
-  }
   // We need an isolate here to execute in the simulator.
   auto f = GeneratedCode<void, int>::FromBuffer(isolate(), buffer->start());
 
@@ -95,34 +88,31 @@ TEST_F(MacroAssemblerTest, CompareAndBranch) {
       __ set_root_array_available(false);
       __ set_abort_hard(true);
 
-      {
-        AssemblerBufferWriteScope rw_scope(*buffer);
+      __ CodeEntry();
 
-        __ CodeEntry();
-
-        Label start, lab;
-        __ Bind(&start);
-        __ CompareAndBranch(x0, Immediate(imm), cond, &lab);
-        if (imm == 0 &&
-            ((cond == eq) || (cond == ne) || (cond == hi) || (cond == ls) ||
-             (cond == lt) || (cond == ge))) {  // One instruction generated
-          ASSERT_EQ(kInstrSize, __ SizeOfCodeGeneratedSince(&start));
-        } else {  // Two instructions generated
-          ASSERT_EQ(static_cast<uint8_t>(2 * kInstrSize),
-                    __ SizeOfCodeGeneratedSince(&start));
-        }
-        __ Cmp(x0, Immediate(imm));
-        __ Check(NegateCondition(cond),
-                 AbortReason::kNoReason);  // cond must not hold
-        __ Ret();
-        __ Bind(&lab);  // Branch leads here
-        __ Cmp(x0, Immediate(imm));
-        __ Check(cond, AbortReason::kNoReason);  // cond must hold
-        __ Ret();
-
-        CodeDesc desc;
-        masm.GetCode(isolate(), &desc);
+      Label start, lab;
+      __ Bind(&start);
+      __ CompareAndBranch(x0, Immediate(imm), cond, &lab);
+      if (imm == 0 &&
+          ((cond == eq) || (cond == ne) || (cond == hi) || (cond == ls) ||
+           (cond == lt) || (cond == ge))) {  // One instruction generated
+        ASSERT_EQ(kInstrSize, __ SizeOfCodeGeneratedSince(&start));
+      } else {  // Two instructions generated
+        ASSERT_EQ(static_cast<uint8_t>(2 * kInstrSize),
+                  __ SizeOfCodeGeneratedSince(&start));
       }
+      __ Cmp(x0, Immediate(imm));
+      __ Check(NegateCondition(cond),
+               AbortReason::kNoReason);  // cond must not hold
+      __ Ret();
+      __ Bind(&lab);  // Branch leads here
+      __ Cmp(x0, Immediate(imm));
+      __ Check(cond, AbortReason::kNoReason);  // cond must hold
+      __ Ret();
+
+      CodeDesc desc;
+      masm.GetCode(isolate(), &desc);
+
       // We need an isolate here to execute in the simulator.
       auto f = GeneratedCode<void, int>::FromBuffer(isolate(), buffer->start());
 
@@ -174,56 +164,51 @@ TEST_P(MacroAssemblerTestMoveObjectAndSlot, MoveObjectAndSlot) {
     MacroAssembler masm(nullptr, AssemblerOptions{}, CodeObjectRequired::kNo,
                         buffer->CreateView());
 
-    {
-      AssemblerBufferWriteScope rw_buffer_scope(*buffer);
+    __ CodeEntry();
+    __ Push(x0, padreg);
+    __ Mov(test_case.object, x1);
 
-      __ CodeEntry();
-      __ Push(x0, padreg);
-      __ Mov(test_case.object, x1);
+    Register src_object = test_case.object;
+    Register dst_object = test_case.dst_object;
+    Register dst_slot = test_case.dst_slot;
 
-      Register src_object = test_case.object;
-      Register dst_object = test_case.dst_object;
-      Register dst_slot = test_case.dst_slot;
+    Operand offset_operand(0);
+    if (test_case.offset_register == no_reg) {
+      offset_operand = Operand(offset);
+    } else {
+      __ Mov(test_case.offset_register, Operand(offset));
+      offset_operand = Operand(test_case.offset_register);
+    }
 
-      Operand offset_operand(0);
-      if (test_case.offset_register == no_reg) {
-        offset_operand = Operand(offset);
-      } else {
-        __ Mov(test_case.offset_register, Operand(offset));
-        offset_operand = Operand(test_case.offset_register);
-      }
+    std::stringstream comment;
+    comment << "-- " << test_case.comment << ": MoveObjectAndSlot("
+            << dst_object << ", " << dst_slot << ", " << src_object << ", ";
+    if (test_case.offset_register == no_reg) {
+      comment << "#" << offset;
+    } else {
+      comment << test_case.offset_register;
+    }
+    comment << ") --";
+    __ RecordComment(comment.str().c_str());
+    __ MoveObjectAndSlot(dst_object, dst_slot, src_object, offset_operand);
+    __ RecordComment("--");
 
-      std::stringstream comment;
-      comment << "-- " << test_case.comment << ": MoveObjectAndSlot("
-              << dst_object << ", " << dst_slot << ", " << src_object << ", ";
-      if (test_case.offset_register == no_reg) {
-        comment << "#" << offset;
-      } else {
-        comment << test_case.offset_register;
-      }
-      comment << ") --";
-      __ RecordComment(comment.str().c_str());
-      __ MoveObjectAndSlot(dst_object, dst_slot, src_object, offset_operand);
-      __ RecordComment("--");
+    // The `result` pointer was saved on the stack.
+    UseScratchRegisterScope temps(&masm);
+    Register scratch = temps.AcquireX();
+    __ Pop(padreg, scratch);
+    __ Str(dst_object, MemOperand(scratch));
+    __ Str(dst_slot, MemOperand(scratch, kSystemPointerSize));
 
-      // The `result` pointer was saved on the stack.
-      UseScratchRegisterScope temps(&masm);
-      Register scratch = temps.AcquireX();
-      __ Pop(padreg, scratch);
-      __ Str(dst_object, MemOperand(scratch));
-      __ Str(dst_slot, MemOperand(scratch, kSystemPointerSize));
+    __ Ret();
 
-      __ Ret();
-
-      CodeDesc desc;
-      masm.GetCode(static_cast<LocalIsolate*>(nullptr), &desc);
-      if (v8_flags.print_code) {
-        Handle<Code> code =
-            Factory::CodeBuilder(isolate(), desc, CodeKind::FOR_TESTING)
-                .Build();
-        StdoutStream os;
-        Print(*code, os);
-      }
+    CodeDesc desc;
+    masm.GetCode(static_cast<LocalIsolate*>(nullptr), &desc);
+    if (v8_flags.print_code) {
+      Handle<Code> code =
+          Factory::CodeBuilder(isolate(), desc, CodeKind::FOR_TESTING).Build();
+      StdoutStream os;
+      Print(*code, os);
     }
 
     // We need an isolate here to execute in the simulator.
