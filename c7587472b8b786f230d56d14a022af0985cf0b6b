@@ -70,6 +70,24 @@
       "parentUuid": "204bada0_04ef8674",
       "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995b081a_c9e7f3ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363716
+      },
+      "writtenOn": "2024-03-19T05:40:53Z",
+      "side": 1,
+      "message": "Hi Michael, sorry to disturb, just some mini-updates. I reproduced the jank with quickly scrolling theverge.com after doing one forced MajorGC before Navigation. Then I turn to use MinorGC with some limited heuritsics(like time/heapsize) intead, since MinorGC only works on NEW_SPACE and seems more lightweight. With MinorGC, the jank on theverge.com has been effectively improved. Data is as below(collected on my local machine):\n\nMajorGC: about 3.5%-4% progression for Speedometer3(overall score), but has jank;\nMinorGC: about 1.5%-2% progression for Speedometer3(overall score), no jank observed;\n\nShall we just try more trade-off like using more lightweight work(MinorGC/marking/sweeping with more limited heuritsics, etc.) that we could reach a balance between not blocking the main renderer but could also get some performance improvement?\n\nThanks!",
+      "parentUuid": "64a51a45_54b66a65",
+      "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
