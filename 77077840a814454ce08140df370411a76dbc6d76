@@ -34,6 +34,24 @@
       "parentUuid": "b6f96236_d317b02b",
       "revId": "77077840a814454ce08140df370411a76dbc6d76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "692a07f2_0dce2b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-03-19T14:42:19Z",
+      "side": 1,
+      "message": "OK, LGTM too then. Thanks for explaining this.",
+      "parentUuid": "1d3087fe_12a91c46",
+      "revId": "77077840a814454ce08140df370411a76dbc6d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
