@@ -1856,7 +1856,7 @@ inline bool IsSerializableVariableMode(VariableMode mode) {
 }
 
 inline bool IsConstVariableMode(VariableMode mode) {
-  return mode == VariableMode::kConst ||
+  return mode == VariableMode::kConst || mode == VariableMode::kUsing ||
          IsPrivateMethodOrAccessorVariableMode(mode);
 }
 
