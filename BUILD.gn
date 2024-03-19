@@ -2385,7 +2385,7 @@ template("run_mksnapshot") {
     suffix = "_$name"
   }
   action("run_mksnapshot_" + name) {
-    deps = [ ":mksnapshot($v8_snapshot_toolchain)" ]
+    public_deps = [ ":mksnapshot($v8_snapshot_toolchain)" ]
 
     script = "tools/run.py"
 
@@ -7120,11 +7120,14 @@ if (current_toolchain == v8_snapshot_toolchain) {
       ":v8_init",
       ":v8_libbase",
       ":v8_libplatform",
-      ":v8_maybe_icu",
       ":v8_shared_internal_headers",
       ":v8_tracing",
       ":v8_turboshaft",
       "//build/win:default_exe_manifest",
+    ]
+
+    public_deps = [
+      ":v8_maybe_icu",
     ]
   }
 }
