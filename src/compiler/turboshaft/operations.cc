@@ -779,6 +779,11 @@ void FrameStateOp::Validate(const Graph& graph) const {
   }
 }
 
+void DeoptimizeIfOp::PrintOptions(std::ostream& os) const {
+  static_assert(std::tuple_size_v<decltype(options())> == 2);
+  os << '[' << (negated ? "negated, " : "") << *parameters << "]";
+}
+
 void DidntThrowOp::Validate(const Graph& graph) const {
 #ifdef DEBUG
   DCHECK(MayThrow(graph.Get(throwing_operation()).opcode));
