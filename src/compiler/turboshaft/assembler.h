@@ -2872,6 +2872,10 @@ class TurboshaftAssemblerOpInterface
         isolate, frame_state, context, {input});
   }
 
+  void CallBuiltin_TriggerException(Isolate* isolate) {
+    CallBuiltin<typename BuiltinCallDescriptor::TriggerException>(isolate, {});
+  }
+
   void CallBuiltin_CheckTurbofanType(Isolate* isolate, V<Context> context,
                                      V<Object> object,
                                      V<TurbofanType> allocated_type,

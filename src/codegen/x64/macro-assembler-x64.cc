@@ -3960,6 +3960,8 @@ int MacroAssembler::CallCFunction(Register function, int num_arguments,
            kScratchRegister);
       movq(Operand(kRootRegister, IsolateData::fast_c_call_caller_fp_offset()),
            rbp);
+      movq(Operand(kRootRegister, IsolateData::fast_c_call_caller_fp_offset()),
+           rbp);
 #if DEBUG
       // Reset Isolate::context field right before the fast C call such that the
       // GC can visit this field unconditionally. This is necessary because
@@ -3998,6 +4000,25 @@ int MacroAssembler::CallCFunction(Register function, int num_arguments,
   bind(&get_pc);
   if (return_location) bind(return_location);
 
+  if (root_array_available()) {
+    movq(kScratchRegister,
+         Operand(kRootRegister,
+                 IsolateData::fast_c_call_threw_exception_offset()));
+  } else {
+    DCHECK_NOT_NULL(isolate());
+    movq(
+        kScratchRegister,
+        ExternalReferenceAsOperand(
+            ExternalReference::fast_c_call_threw_exception_address(isolate())));
+  }
+
+  Label no_exception;
+  cmpq(kScratchRegister, Immediate(0));
+  j(equal, &no_exception);
+
+  CallBuiltin(Builtin::kTriggerException);
+  DebugBreak();
+  bind(&no_exception);
   if (set_isolate_data_slots == SetIsolateDataSlots::kYes) {
     // We don't unset the PC; the FP is the source of truth.
     if (root_array_available()) {

@@ -204,7 +204,10 @@ RUNTIME_FUNCTION(Runtime_ThrowInvalidTypedArrayAlignment) {
 RUNTIME_FUNCTION(Runtime_UnwindAndFindExceptionHandler) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
-  return isolate->UnwindAndFindHandler();
+  printf("Before unwind\n");
+  auto result = isolate->UnwindAndFindHandler();
+  printf("After unwind\n");
+  return result;
 }
 
 RUNTIME_FUNCTION(Runtime_PropagateException) {

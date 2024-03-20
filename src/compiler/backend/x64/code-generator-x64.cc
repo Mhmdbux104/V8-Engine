@@ -1538,7 +1538,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kArchCallCFunction: {
       int const num_gp_parameters = ParamField::decode(instr->opcode());
-      int const num_fp_parameters = FPParamField::decode(instr->opcode());
+      int const fp_value = FPParamField::decode(instr->opcode());
+      bool exception = fp_value > 20;
+      int const num_fp_parameters = fp_value % 20;
       Label return_location;
       SetIsolateDataSlots set_isolate_data_slots = SetIsolateDataSlots::kYes;
 #if V8_ENABLE_WEBASSEMBLY
@@ -1560,6 +1562,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         pc_offset =
             __ CallCFunction(func, num_gp_parameters + num_fp_parameters,
                              set_isolate_data_slots, &return_location);
+
+        if (exception) {
+          InstructionOperandConverter j(this, instr);
+          RpoNumber handler_rpo = j.InputRpo(instr->InputCount() - 1);
+          if (instructions()->InstructionBlockAt(handler_rpo)->IsHandler()) {
+            handlers_.push_back({GetLabel(handler_rpo), pc_offset});
+          }
+        }
       }
       RecordSafepoint(instr->reference_map(), pc_offset);
       frame_access_state()->SetFrameAccessToDefault();

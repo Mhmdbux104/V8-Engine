@@ -9474,6 +9474,11 @@ v8::Local<Value> Isolate::ThrowException(v8::Local<v8::Value> value) {
   return v8::Undefined(reinterpret_cast<v8::Isolate*>(i_isolate));
 }
 
+void Isolate::SetFastCCallThrewException() {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
+  i_isolate->isolate_data()->set_fast_c_call_threw_exception();
+}
+
 void Isolate::AddGCPrologueCallback(GCCallbackWithData callback, void* data,
                                     GCType gc_type) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);

@@ -3863,6 +3863,7 @@ FastApiCallFunctionVector CanOptimizeFastCall(
 
 Reduction JSCallReducer::ReduceCallApiFunction(Node* node,
                                                SharedFunctionInfoRef shared) {
+  printf("ReduceCallApiFunction\n");
   JSCallNode n(node);
   CallParameters const& p = n.Parameters();
   int const argc = p.arity_without_implicit_args();
@@ -4044,8 +4045,11 @@ Reduction JSCallReducer::ReduceCallApiFunction(Node* node,
   DCHECK_LE(c_candidate_functions.size(), 2);
 
   // TODO(v8:13600): Support exception handling for FastApiCall nodes.
-  if (!c_candidate_functions.empty() &&
-      !NodeProperties::IsExceptionalCall(node)) {
+  if (!c_candidate_functions
+           .empty()  //&&
+                     // !NodeProperties::IsExceptionalCall(node)
+  ) {
+    printf("FastApiCallReducerAssembler\n");
     FastApiCallReducerAssembler a(this, node, function_template_info,
                                   c_candidate_functions, receiver, holder,
                                   shared, target, argc, effect);
@@ -4053,6 +4057,10 @@ Reduction JSCallReducer::ReduceCallApiFunction(Node* node,
     ReplaceWithSubgraph(&a, fast_call_subgraph);
 
     return Replace(fast_call_subgraph);
+  } else {
+    printf("No FastApiCallReducerAssembler: empty: %d; exceptional: %d\n",
+           c_candidate_functions.empty(),
+           NodeProperties::IsExceptionalCall(node));
   }
 
   // Slow call

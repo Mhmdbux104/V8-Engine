@@ -1002,7 +1002,12 @@ void CodeGenerator::RecordCallPosition(Instruction* instr) {
       instr->HasCallDescriptorFlag(CallDescriptor::kNeedsFrameState);
   RecordSafepoint(instr->reference_map());
 
-  if (instr->HasCallDescriptorFlag(CallDescriptor::kHasExceptionHandler)) {
+  InstructionCode opcode = instr->opcode();
+  ArchOpcode arch_opcode = ArchOpcodeField::decode(opcode);
+  printf("ArchOpcode: %d\n", arch_opcode);
+  if (instr->HasCallDescriptorFlag(CallDescriptor::kHasExceptionHandler) ||
+      arch_opcode == kArchCallCFunction) {
+    printf("Add handler\n");
     InstructionOperandConverter i(this, instr);
     RpoNumber handler_rpo = i.InputRpo(instr->InputCount() - 1);
     DCHECK(instructions()->InstructionBlockAt(handler_rpo)->IsHandler());

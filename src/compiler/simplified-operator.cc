@@ -2267,7 +2267,7 @@ const Operator* SimplifiedOperatorBuilder::FastApiCall(
       static_cast<int>(descriptor->ParameterCount()) +  // slow call
       FastApiCallNode::kEffectAndControlInputCount;
   return zone()->New<Operator1<FastApiCallParameters>>(
-      IrOpcode::kFastApiCall, Operator::kNoThrow, "FastApiCall",
+      IrOpcode::kFastApiCall, Operator::kNoProperties, "FastApiCall",
       value_input_count, 1, 1, 1, 1, 0,
       FastApiCallParameters(c_functions, feedback, descriptor));
 }
