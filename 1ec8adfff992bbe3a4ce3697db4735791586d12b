@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "803cd1a3_d124e1bb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 4347,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-20T18:59:20Z",
+      "side": 1,
+      "message": "You are right. Thanks for the catch. Done.",
+      "parentUuid": "0087e2fc_ccbdcff7",
+      "range": {
+        "startLine": 4347,
+        "startChar": 16,
+        "endLine": 4347,
+        "endChar": 46
+      },
+      "revId": "1ec8adfff992bbe3a4ce3697db4735791586d12b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26b0bf5f_4d60eaf5",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-19T11:33:05Z",
       "side": 1,
       "message": "this Consume has to be before the DCHECKs, otherwise the `peek()` and `PeekAhead()` are peeking at the wrong tokens.",
+      "range": {
+        "startLine": 4219,
+        "startChar": 6,
+        "endLine": 4219,
+        "endChar": 13
+      },
+      "revId": "1ec8adfff992bbe3a4ce3697db4735791586d12b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dbbf43b_77eca8ad",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 48
+      },
+      "lineNbr": 4219,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-20T18:59:20Z",
+      "side": 1,
+      "message": "That\u0027s right. Done.",
+      "parentUuid": "26b0bf5f_4d60eaf5",
       "range": {
         "startLine": 4219,
         "startChar": 6,

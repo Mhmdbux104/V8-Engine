@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e56746_37c50981",
+        "filename": "src/common/globals.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-20T18:59:20Z",
+      "side": 1,
+      "message": "Thanks for pointing that out. Done.",
+      "parentUuid": "9bbeebf1_5a3cc152",
+      "revId": "15603f2bc778c6b39a3e1fc6bc8421afc3c9d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf5ddea5_dcf38d9c",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-03-19T20:59:30Z",
       "side": 1,
       "message": "Should remove the `default` and let it fallthrough to `UNREACHABLE`.",
+      "range": {
+        "startLine": 1784,
+        "startChar": 0,
+        "endLine": 1785,
+        "endChar": 26
+      },
+      "revId": "15603f2bc778c6b39a3e1fc6bc8421afc3c9d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a93197_ddc2ab6f",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-20T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf5ddea5_dcf38d9c",
       "range": {
         "startLine": 1784,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "844c0cf8_2465b72f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-20T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632ef65d_4d2aaceb",
+      "range": {
+        "startLine": 1822,
+        "startChar": 59,
+        "endLine": 1822,
+        "endChar": 68
+      },
+      "revId": "15603f2bc778c6b39a3e1fc6bc8421afc3c9d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6450cbc2_23cd527a",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-03-19T20:59:30Z",
       "side": 1,
       "message": "Naming nit: `BuildDisposeScope`. The past tense \"disposed\" reads odd to me.",
+      "range": {
+        "startLine": 2613,
+        "startChar": 24,
+        "endLine": 2613,
+        "endChar": 42
+      },
+      "revId": "15603f2bc778c6b39a3e1fc6bc8421afc3c9d82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "681d0476_9a2e1855",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-20T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6450cbc2_23cd527a",
       "range": {
         "startLine": 2613,
         "startChar": 24,
