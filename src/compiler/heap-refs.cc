@@ -1706,6 +1706,20 @@ SharedFunctionInfo::Inlineability SharedFunctionInfoRef::GetInlineability(
              : object()->GetInlineability(broker->local_isolate());
 }
 
+#ifdef V8_LEAPTIERING
+bool FeedbackCellRef::has_dispatch_cell(JSHeapBroker* broker) const {
+  DCHECK(data_->should_access_heap());
+  return object()->has_dispatch_cell();
+}
+
+OptionalCodeRef FeedbackCellRef::dispatch_cell(JSHeapBroker* broker) const {
+  DCHECK(data_->should_access_heap());
+  if (!object()->has_dispatch_cell()) return {};
+  return MakeRefAssumeMemoryFence(
+      broker, object()->dispatch_cell(broker->local_isolate(), kAcquireLoad));
+}
+#endif
+
 ObjectRef FeedbackCellRef::value(JSHeapBroker* broker) const {
   DCHECK(data_->should_access_heap());
   return MakeRefAssumeMemoryFence(broker, object()->value(kAcquireLoad));
@@ -1908,6 +1922,11 @@ bool ObjectRef::IsHashTableHole() const {
 }
 
 HoleType ObjectRef::HoleType() const {
+  if (IsHeapObject() &&
+      IsTrustedSpaceObject(*Handle<HeapObject>::cast(object()))) {
+    return HoleType::kNone;
+  }
+
 #define IF_HOLE_THEN_RETURN(Name, name, Root) \
   if (i::Is##Name(*object())) {               \
     return HoleType::k##Name;                 \
@@ -2334,6 +2353,15 @@ BIMODAL_ACCESSOR(JSFunction, SharedFunctionInfo, shared)
 
 OptionalCodeRef JSFunctionRef::code(JSHeapBroker* broker) const {
   return TryMakeRef(broker, object()->code(broker->isolate()));
+}
+
+OptionalCodeRef JSFunctionRef::dispatch_cell(JSHeapBroker* broker) const {
+#ifdef V8_LEAPTIERING
+  if (!object()->has_dispatch_cell(broker->isolate())) return {};
+  return TryMakeRef(broker, object()->dispatch_cell(broker->isolate()));
+#else
+  return {};
+#endif
 }
 
 NativeContextRef JSFunctionRef::native_context(JSHeapBroker* broker) const {

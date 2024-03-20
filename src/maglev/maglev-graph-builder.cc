@@ -7470,6 +7470,7 @@ ReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
     return ReduceResult::Fail();
   }
   compiler::SharedFunctionInfoRef shared = function.shared(broker());
+  compiler::OptionalCodeRef dispatch_cell = function.dispatch_cell(broker());
   RETURN_IF_DONE(TryBuildCallKnownApiFunction(function, shared, args));
 
   ValueNode* closure = GetConstant(function);
@@ -7478,14 +7479,15 @@ ReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
       !graph_->is_osr()) {
     return BuildCallSelf(context, closure, new_target, shared, args);
   }
-  return TryBuildCallKnownJSFunction(context, closure, new_target, shared,
-                                     function.feedback_vector(broker()), args,
-                                     feedback_source);
+  return TryBuildCallKnownJSFunction(
+      context, closure, new_target, shared, dispatch_cell,
+      function.feedback_vector(broker()), args, feedback_source);
 }
 
 ReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
     ValueNode* context, ValueNode* function, ValueNode* new_target,
     compiler::SharedFunctionInfoRef shared,
+    compiler::OptionalCodeRef dispatch_cell,
     compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
     const compiler::FeedbackSource& feedback_source) {
   if (v8_flags.maglev_inlining) {
@@ -7501,7 +7503,7 @@ ReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
           call->set_arg(i, GetTaggedValue(args[i]));
         }
       },
-      shared, function, context, receiver, new_target);
+      shared, dispatch_cell, function, context, receiver, new_target);
 }
 
 ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
@@ -7688,7 +7690,7 @@ ReduceResult MaglevGraphBuilder::ReduceCallForTarget(
 ReduceResult MaglevGraphBuilder::ReduceCallForNewClosure(
     ValueNode* target_node, ValueNode* target_context,
     compiler::SharedFunctionInfoRef shared,
-    compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
+    compiler::OptionalFeedbackCellRef feedback_cell, CallArguments& args,
     const compiler::FeedbackSource& feedback_source,
     SpeculationMode speculation_mode) {
   // Do not reduce calls to functions with break points.
@@ -7705,8 +7707,13 @@ ReduceResult MaglevGraphBuilder::ReduceCallForNewClosure(
     }
     RETURN_IF_DONE(TryBuildCallKnownJSFunction(
         target_context, target_node,
-        GetRootConstant(RootIndex::kUndefinedValue), shared, feedback_vector,
-        args, feedback_source));
+        GetRootConstant(RootIndex::kUndefinedValue), shared,
+#ifdef V8_LEAPTIERING
+        feedback_cell->dispatch_cell(broker_),
+#else
+        compiler::OptionalCodeRef(),
+#endif
+        feedback_cell->feedback_vector(broker_), args, feedback_source));
   }
   return BuildGenericCall(target_node, Call::TargetType::kJSFunction, args);
 }
@@ -7805,17 +7812,15 @@ ReduceResult MaglevGraphBuilder::ReduceCall(
           target_node->TryCast<FastCreateClosure>()) {
     ReduceResult result = ReduceCallForNewClosure(
         create_closure, create_closure->context().node(),
-        create_closure->shared_function_info(),
-        create_closure->feedback_cell().feedback_vector(broker()), args,
-        feedback_source, speculation_mode);
+        create_closure->shared_function_info(), create_closure->feedback_cell(),
+        args, feedback_source, speculation_mode);
     RETURN_IF_DONE(result);
   } else if (CreateClosure* create_closure =
                  target_node->TryCast<CreateClosure>()) {
     ReduceResult result = ReduceCallForNewClosure(
         create_closure, create_closure->context().node(),
-        create_closure->shared_function_info(),
-        create_closure->feedback_cell().feedback_vector(broker()), args,
-        feedback_source, speculation_mode);
+        create_closure->shared_function_info(), create_closure->feedback_cell(),
+        args, feedback_source, speculation_mode);
     RETURN_IF_DONE(result);
   }
 

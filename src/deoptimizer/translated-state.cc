@@ -2229,8 +2229,8 @@ void TranslatedState::InitializeJSObjectAt(
       // this, for example by introducing a new kStoreIndirectPointer marker
       // value.
       Handle<HeapObject> field_value = slot->storage();
-      CHECK(IsCode(*field_value));
-      Tagged<Code> value = Code::cast(*field_value);
+      CHECK(IsCodeWrapper(*field_value));
+      Tagged<Code> value = CodeWrapper::cast(*field_value)->code(isolate_);
       object_storage->RawIndirectPointerField(offset, kCodeIndirectPointerTag)
           .Relaxed_Store(value);
       INDIRECT_POINTER_WRITE_BARRIER(*object_storage, offset,

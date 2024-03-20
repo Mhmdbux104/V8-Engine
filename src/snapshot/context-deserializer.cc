@@ -69,6 +69,10 @@ MaybeHandle<Object> ContextDeserializer::Deserialize(
 
   if (should_rehash()) Rehash();
 
+#ifdef V8_LEAPTIERING
+  CreateDispatchCells();
+#endif
+
   return result;
 }
 

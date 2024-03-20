@@ -82,6 +82,9 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
                                      InstructionStreamSlot) final {
     UNREACHABLE();
   }
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream>, RelocInfo*) final {
+    UNREACHABLE();
+  }
   void VisitCodeTarget(Tagged<InstructionStream>, RelocInfo*) final {
     UNREACHABLE();
   }

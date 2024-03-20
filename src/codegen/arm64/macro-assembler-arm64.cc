@@ -1405,6 +1405,8 @@ void MacroAssembler::PopCalleeSavedRegisters() {
 
 namespace {
 
+#ifndef V8_LEAPTIERING
+
 void TailCallOptimizedCodeSlot(MacroAssembler* masm,
                                Register optimized_code_entry,
                                Register scratch) {
@@ -1449,6 +1451,8 @@ void TailCallOptimizedCodeSlot(MacroAssembler* masm,
   __ GenerateTailCallToReturnedCode(Runtime::kHealOptimizedCodeSlot);
 }
 
+#endif
+
 }  // namespace
 
 #ifdef V8_ENABLE_DEBUG_CODE
@@ -1472,11 +1476,25 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
   DCHECK(!AreAliased(optimized_code, closure));
   // Store code entry in the closure.
   AssertCode(optimized_code);
+
+#ifdef V8_LEAPTIERING
+  PushCallerSaved(SaveFPRegsMode::kIgnore);
+  {
+    FrameScope frame(this, StackFrame::INTERNAL);
+    Mov(kCArgRegs[0], closure);
+    Mov(kCArgRegs[1], optimized_code);
+    CallCFunction(
+        ExternalReference::address_of_js_function_update_active_tier(), 2,
+        SetIsolateDataSlots::kNo);
+  }
+  PopCallerSaved(SaveFPRegsMode::kIgnore);
+#else
   StoreCodePointerField(optimized_code,
                         FieldMemOperand(closure, JSFunction::kCodeOffset));
   RecordWriteField(closure, JSFunction::kCodeOffset, optimized_code,
                    kLRHasNotBeenSaved, SaveFPRegsMode::kIgnore, SmiCheck::kOmit,
                    SlotDescriptor::ForCodePointerSlot());
+#endif
 }
 
 void MacroAssembler::GenerateTailCallToReturnedCode(
@@ -1509,6 +1527,8 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
   static_assert(kJavaScriptCallCodeStartRegister == x2, "ABI mismatch");
   JumpCodeObject(x2, kJSEntrypointTag);
 }
+
+#ifndef V8_LEAPTIERING
 
 // Read off the flags in the feedback vector and check if there
 // is optimized code or a tiering state that needs to be processed.
@@ -1560,6 +1580,8 @@ void MacroAssembler::OptimizeCodeOrTailCallOptimizedCodeSlot(
                                   FeedbackVector::kMaybeOptimizedCodeOffset));
   TailCallOptimizedCodeSlot(this, optimized_code_entry, x4);
 }
+
+#endif
 
 Condition MacroAssembler::CheckSmi(Register object) {
   static_assert(kSmiTag == 0);
@@ -2299,7 +2321,6 @@ void MacroAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
     TailCallBuiltin(builtin, cond);
     return;
   }
-  DCHECK(RelocInfo::IsCodeTarget(rmode));
   if (CanUseNearCallOrJump(rmode)) {
     EmbeddedObjectIndex index = AddEmbeddedObject(code);
     DCHECK(is_int32(index));
@@ -2307,6 +2328,18 @@ void MacroAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
   } else {
     Jump(code.address(), rmode, cond);
   }
+}
+
+void MacroAssembler::PatchableJump(Handle<Code> code_object) {
+  DCHECK_IMPLIES(options().isolate_independent_code,
+                 Builtins::IsIsolateIndependentBuiltin(*code_object));
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireX();
+  // TODO(olivf): Maye use relative
+  int64_t destination = AddCodeTarget(code_object);
+  Ldr(scratch,
+      Operand(destination, RelocInfo::PATCHABLE_CODE_OR_BUILTIN_TARGET));
+  Jump(scratch);
 }
 
 void MacroAssembler::Jump(const ExternalReference& reference) {

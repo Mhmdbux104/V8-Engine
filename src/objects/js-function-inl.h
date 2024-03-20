@@ -76,7 +76,13 @@ Tagged<AbstractCode> JSFunction::abstract_code(IsolateT* isolate) {
 int JSFunction::length() { return shared()->length(); }
 
 Tagged<Code> JSFunction::code(IsolateForSandbox isolate) const {
-  return ReadCodePointerField(kCodeOffset, isolate);
+  Tagged<Code> code = ReadCodePointerField(kCodeOffset, isolate);
+#if V8_LEAPTIERING_BOOL
+  if (code->kind() == CodeKind::DISPATCH_CELL) {
+    return code->GetDispatchCellActiveTier(GetIsolate());
+  }
+#endif  // V8_LEAPTIERING_BOOL
+  return code;
 }
 
 void JSFunction::set_code(Tagged<Code> value, WriteBarrierMode mode) {
@@ -86,17 +92,32 @@ void JSFunction::set_code(Tagged<Code> value, WriteBarrierMode mode) {
 
 Tagged<Code> JSFunction::code(IsolateForSandbox isolate,
                               AcquireLoadTag tag) const {
-  return ReadCodePointerField(kCodeOffset, isolate);
+  Tagged<Code> code = ReadCodePointerField(kCodeOffset, isolate);
+#if V8_LEAPTIERING_BOOL
+  if (code->kind() == CodeKind::DISPATCH_CELL) {
+    return code->GetDispatchCellActiveTier(GetIsolate());
+  }
+#endif  // V8_LEAPTIERING_BOOL
+  return code;
 }
 
-void JSFunction::set_code(Tagged<Code> value, ReleaseStoreTag,
+void JSFunction::set_code(Tagged<Code> value, ReleaseStoreTag tag,
                           WriteBarrierMode mode) {
+#if V8_LEAPTIERING_BOOL
+  DCHECK(is_valid_raw_code_target(value));
+#endif  // V8_LEAPTIERING_BOOL
+  set_code_unchecked(value, tag, mode);
+  if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
+#ifndef V8_LEAPTIERING
+    feedback_vector()->set_log_next_execution(true);
+#endif
+  }
+}
+
+void JSFunction::set_code_unchecked(Tagged<Code> value, ReleaseStoreTag tag,
+                                    WriteBarrierMode mode) {
   WriteCodePointerField(kCodeOffset, value);
   CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value, mode);
-
-  if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
-    feedback_vector()->set_log_next_execution(true);
-  }
 }
 
 Tagged<Object> JSFunction::raw_code(IsolateForSandbox isolate) const {
@@ -117,6 +138,28 @@ Tagged<Object> JSFunction::raw_code(IsolateForSandbox isolate,
   return ACQUIRE_READ_FIELD(*this, JSFunction::kCodeOffset);
 #endif  // V8_ENABLE_SANDBOX
 }
+
+#ifdef V8_LEAPTIERING
+bool JSFunction::has_dispatch_cell(IsolateForSandbox isolate) const {
+  return Tagged<Code>::cast(raw_code(isolate))->kind() ==
+         CodeKind::DISPATCH_CELL;
+}
+
+Tagged<Code> JSFunction::dispatch_cell(IsolateForSandbox isolate) const {
+  auto cell = Tagged<Code>::cast(raw_code(isolate));
+  CHECK_EQ(cell->kind(), CodeKind::DISPATCH_CELL);
+  return cell;
+}
+
+CodeKind JSFunction::GetActiveTierCodeKind() const {
+  Isolate* isolate = GetIsolate();
+  auto cell = Tagged<Code>::cast(raw_code(isolate));
+  if (cell->kind() != CodeKind::DISPATCH_CELL) {
+    return cell->kind();
+  }
+  return cell->GetDispatchCellActiveTierCodeKind(isolate);
+}
+#endif
 
 RELEASE_ACQUIRE_ACCESSORS(JSFunction, context, Tagged<Context>, kContextOffset)
 
@@ -276,6 +319,12 @@ bool JSFunction::NeedsResetDueToFlushedBytecode(IsolateForSandbox isolate) {
   Tagged<Object> maybe_code = raw_code(isolate, kAcquireLoad);
   if (!IsCode(maybe_code)) return false;
   Tagged<Code> code = Code::cast(maybe_code);
+#ifdef V8_LEAPTIERING
+  // Called during mksnapshot where we don't have trampolines yet
+  if (code->kind() == CodeKind::DISPATCH_CELL) {
+    code = code->GetDispatchCellActiveTier(GetIsolate());
+  }
+#endif
 
   Tagged<SharedFunctionInfo> shared = SharedFunctionInfo::cast(maybe_shared);
   return !shared->is_compiled() && code->builtin_id() != Builtin::kCompileLazy;
@@ -301,7 +350,7 @@ void JSFunction::ResetIfCodeFlushed(
   if (kBytecodeCanFlush && NeedsResetDueToFlushedBytecode(isolate)) {
     // Bytecode was flushed and function is now uncompiled, reset JSFunction
     // by setting code to CompileLazy and clearing the feedback vector.
-    set_code(*BUILTIN_CODE(GetIsolate(), CompileLazy));
+    UpdateCode(GetIsolate(), *BUILTIN_CODE(GetIsolate(), CompileLazy));
     raw_feedback_cell()->reset_feedback_vector(gc_notify_updated_slot);
     return;
   }
@@ -310,9 +359,78 @@ void JSFunction::ResetIfCodeFlushed(
                  kBaselineCodeCanFlush);
   if (kBaselineCodeCanFlush && NeedsResetDueToFlushedBaselineCode(isolate)) {
     // Flush baseline code from the closure if required
-    set_code(*BUILTIN_CODE(GetIsolate(), InterpreterEntryTrampoline));
+    UpdateCode(GetIsolate(),
+               *BUILTIN_CODE(GetIsolate(), InterpreterEntryTrampoline));
   }
 }
+
+#ifdef V8_LEAPTIERING
+
+// static
+bool JSFunction::is_valid_raw_code_target(Tagged<Code> target) {
+  if (v8_flags.jitless) return true;
+  if (CodeKindIsJSFunction(target->kind())) return false;
+  if (!target->is_builtin()) return true;
+  auto builtin = target->builtin_id();
+  if (IsJSFunctionCodeTargetBuiltin(builtin)) {
+    return false;
+  }
+  return true;
+}
+
+// static
+bool JSFunction::is_trap_builtin(Builtin id) {
+  switch (id) {
+    case Builtin::kLeapTierUp:
+    case Builtin::kLeapTierLogNextExecution:
+      return true;
+    default:
+      return false;
+  }
+}
+
+// static
+void JSFunction::UpdateActiveTier(Tagged<JSFunction> function,
+                                  Tagged<Code> target) {
+  Isolate* isolate = function->GetIsolate();
+  auto cell = function->dispatch_cell(isolate);
+  DCHECK(!is_trap_builtin(target->builtin_id()));
+  cell->UpdateDispatchCellActiveTier(target);
+}
+
+void JSFunction::InstallTrap(Builtin builtin) {
+  DCHECK(is_trap_builtin(builtin));
+  Isolate* isolate = GetIsolate();
+  auto cur = code(isolate);
+  auto cell = dispatch_cell(isolate);
+  if (cell->active_tier_or_dispatch_cell_empty() && cur->is_optimized_code()) {
+    cell->set_active_tier_or_dispatch_cell(cur);
+  }
+  cell->PatchDispatchCellTargetInstruction(
+      *isolate->builtins()->code_handle(builtin));
+}
+
+void JSFunction::ResetTrap() {
+  Isolate* isolate = GetIsolate();
+  Tagged<Code> dispatch = dispatch_cell(isolate);
+  if (!is_trap_builtin(dispatch->GetDispatchCellTargetFromInstructions(isolate)
+                           ->builtin_id())) {
+    DCHECK(dispatch->active_tier_or_dispatch_cell_empty());
+    return;
+  }
+  Tagged<Code> code;
+  if (dispatch->active_tier_or_dispatch_cell_empty()) {
+    Handle<SharedFunctionInfo> sfi(shared(), isolate);
+    code = shared()->GetCode(isolate);
+  } else {
+    code = dispatch->active_tier_or_dispatch_cell();
+    DCHECK(!code->marked_for_deoptimization());
+  }
+  DCHECK(!is_trap_builtin(code->builtin_id()));
+  UpdateActiveTier(*this, code);
+}
+
+#endif  // V8_LEAPTIERING
 
 }  // namespace internal
 }  // namespace v8

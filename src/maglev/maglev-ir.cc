@@ -5056,7 +5056,11 @@ void CallKnownJSFunction::GenerateCode(MaglevAssembler* masm,
   if (shared_function_info().HasBuiltinId()) {
     __ CallBuiltin(shared_function_info().builtin_id());
   } else {
-    __ CallJSFunction(kJavaScriptCallTargetRegister);
+    if (V8_LEAPTIERING_BOOL && dispatch_cell_.has_value()) {
+      __ Call(dispatch_cell_.value().object(), RelocInfo::CODE_TARGET);
+    } else {
+      __ CallJSFunction(kJavaScriptCallTargetRegister);
+    }
   }
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
@@ -5224,7 +5228,7 @@ void CallKnownApiFunction::GenerateCallApiCallbackOptimizedInline(
   const int exit_frame_params_count = 0;
 
   Label done, call_api_callback_builtin_inline;
-  __ Call(&call_api_callback_builtin_inline);
+  __ CallLabel(&call_api_callback_builtin_inline);
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
   __ jmp(&done);
 

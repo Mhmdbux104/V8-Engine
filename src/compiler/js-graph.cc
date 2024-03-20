@@ -49,7 +49,7 @@ Node* JSGraph::CEntryStubConstant(int result_size, ArgvMode argv_mode,
 Node* JSGraph::ConstantNoHole(ObjectRef ref, JSHeapBroker* broker) {
   // This CHECK is security critical, we should never observe a hole
   // here.  Please do not remove this! (crbug.com/1486789)
-  CHECK(ref.IsSmi() || ref.IsHeapNumber() ||
+  CHECK(ref.IsSmi() || ref.IsHeapNumber() || ref.IsCode() ||
         ref.AsHeapObject().GetHeapObjectType(broker).hole_type() ==
             HoleType::kNone);
   return Constant(ref, broker);

@@ -470,12 +470,12 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
   // generated code.
   static constexpr int kDefaultBufferSize = 4 * KB;
 
- protected:
   // Add 'target' to the {code_targets_} vector, if necessary, and return the
   // offset at which it is stored.
   int AddCodeTarget(Handle<Code> target);
   Handle<Code> GetCodeTarget(intptr_t code_target_index) const;
 
+ protected:
   // Add 'object' to the {embedded_objects_} vector and return the index at
   // which it is stored.
   using EmbeddedObjectIndex = size_t;

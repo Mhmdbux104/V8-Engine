@@ -165,10 +165,10 @@ bool FirstTimeTierUpToSparkplug(Isolate* isolate, Tagged<JSFunction> function) {
           !function->shared()->sparkplug_compiled());
 }
 
-bool TieringOrTieredUpToOptimizedTier(Tagged<FeedbackVector> vector) {
-  return !IsNone(vector->tiering_state()) || vector->maybe_has_maglev_code() ||
+bool TieringOrTieredUpToOptimizedTier(Tagged<FeedbackVector> vector,
+                                      CodeKind code_kind) {
+  return !IsNone(vector->tiering_state()) || code_kind >= CodeKind::MAGLEV ||
          vector->maybe_has_maglev_osr_code() ||
-         vector->maybe_has_turbofan_code() ||
          vector->maybe_has_turbofan_osr_code();
 }
 
@@ -408,11 +408,18 @@ OptimizationDecision TieringManager::ShouldOptimize(
 }
 
 void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
+#ifdef V8_LEAPTIERING
+  Tagged<Code> dispatch_cell =
+      vector->parent_feedback_cell()->dispatch_cell(isolate_);
+  CodeKind code_kind =
+      dispatch_cell->GetDispatchCellActiveTierCodeKind(isolate_);
+#else
   CodeKind code_kind = vector->has_optimized_code()
                            ? vector->optimized_code(isolate_)->kind()
                        : vector->shared_function_info()->HasBaselineCode()
                            ? CodeKind::BASELINE
                            : CodeKind::INTERPRETED_FUNCTION;
+#endif
   OptimizationDecision decision = ShouldOptimize(vector, code_kind);
   if (decision.should_optimize()) {
     Tagged<SharedFunctionInfo> shared = vector->shared_function_info();
@@ -424,7 +431,7 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
     int current_budget = cell->interrupt_budget();
     if (v8_flags.profile_guided_optimization &&
         shared->cached_tiering_decision() == CachedTieringDecision::kPending) {
-      if (TieringOrTieredUpToOptimizedTier(vector)) {
+      if (TieringOrTieredUpToOptimizedTier(vector, code_kind)) {
         shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
       } else {
         // Record how many invocation count were consumed before the last IC
