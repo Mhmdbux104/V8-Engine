@@ -16,6 +16,24 @@
       "message": "PTAL!\n\nThe regressions shouldn\u0027t happen this time, since we inline the arguments allocation: https://chromium-review.googlesource.com/c/v8/v8/+/5378630",
       "revId": "9010efab49ad3318906628fc99c2f241d99742de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d2d2bf_c9aa1a36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-20T16:48:37Z",
+      "side": 1,
+      "message": "🎉",
+      "parentUuid": "b877a709_67d7f023",
+      "revId": "9010efab49ad3318906628fc99c2f241d99742de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
