@@ -1695,6 +1695,12 @@ class LiftoffStackSlots {
 bool CompatibleStackSlotTypes(ValueKind a, ValueKind b);
 #endif
 
+struct LiftoffFrameDescription {
+  uint32_t wire_bytes_offset = 0;
+  uint32_t pc_offset = 0;
+  std::vector<LiftoffAssembler::VarState> var_state = {};
+};
+
 }  // namespace v8::internal::wasm
 
 #endif  // V8_WASM_BASELINE_LIFTOFF_ASSEMBLER_H_

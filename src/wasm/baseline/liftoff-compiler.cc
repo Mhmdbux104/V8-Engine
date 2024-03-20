@@ -554,6 +554,11 @@ class LiftoffCompiler {
     return asm_.ReleaseBuffer();
   }
 
+  std::unique_ptr<std::vector<LiftoffFrameDescription>>
+  ReleaseFrameDescriptions() {
+    return std::move(frame_descriptions_);
+  }
+
   base::OwnedVector<uint8_t> GetSourcePositionTable() {
     return source_position_table_builder_.ToSourcePositionTableVector();
   }
@@ -8065,6 +8070,21 @@ class LiftoffCompiler {
     Register first_param_reg = no_reg;
 
     if (inlining_enabled(decoder)) {
+      if (v8_flags.experimental_wasm_deopt) {
+        if (!frame_descriptions_) {
+          frame_descriptions_ =
+              std::make_unique<std::vector<LiftoffFrameDescription>>();
+        }
+        frame_descriptions_->emplace_back(decoder->pc_offset(), __ pc_offset());
+        LiftoffFrameDescription& frame = frame_descriptions_->back();
+        // Let's just print the stack layout as a first step.
+        std::cout << "Liftoff: stack state for call_ref @"
+                  << decoder->pc_offset() << ":\n";
+        for (const VarState& state : __ cache_state()->stack_state) {
+          std::cout << state << '\n';
+          frame.var_state.push_back(state);
+        }
+      }
       LiftoffRegList pinned;
       LiftoffRegister func_ref = pinned.set(__ PopToRegister(pinned));
       LiftoffRegister vector = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
@@ -8543,6 +8563,8 @@ class LiftoffCompiler {
   int32_t* max_steps_;
   int32_t* nondeterminism_;
 
+  std::unique_ptr<std::vector<LiftoffFrameDescription>> frame_descriptions_;
+
   const compiler::NullCheckStrategy null_check_strategy_ =
       trap_handler::IsTrapHandlerEnabled() && V8_STATIC_ROOTS_BOOL
           ? compiler::NullCheckStrategy::kTrapHandler
@@ -8634,6 +8656,7 @@ WasmCompilationResult ExecuteLiftoffCompilation(
   result.for_debugging = compiler_options.for_debugging;
   result.frame_has_feedback_slot =
       env->enabled_features.has_inlining() || env->module->is_wasm_gc;
+  result.liftoff_frame_descriptions = compiler->ReleaseFrameDescriptions();
   if (auto* debug_sidetable = compiler_options.debug_sidetable) {
     *debug_sidetable = debug_sidetable_builder->GenerateDebugSideTable();
   }
