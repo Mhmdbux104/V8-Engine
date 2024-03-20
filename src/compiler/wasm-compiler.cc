@@ -3110,11 +3110,9 @@ Node* WasmGraphBuilder::BuildLoadCodeEntrypointViaCodePointer(Node* object,
 
 Node* WasmGraphBuilder::BuildLoadCallTargetFromExportedFunctionData(
     Node* function) {
-  Node* internal = gasm_->LoadTrustedPointerFromObject(
-      function,
-      wasm::ObjectAccess::ToTagged(
-          WasmExportedFunctionData::kTrustedInternalOffset),
-      kWasmInternalFunctionIndirectPointerTag);
+  Node* internal = gasm_->LoadFromObject(
+      MachineType::TaggedPointer(), function,
+      wasm::ObjectAccess::ToTagged(WasmExportedFunctionData::kInternalOffset));
   // TODO(saelo): should this become a CodePointer instead?
   return gasm_->BuildLoadExternalPointerFromObject(
       internal, WasmInternalFunction::kCallTargetOffset,
@@ -3142,23 +3140,22 @@ Node* WasmGraphBuilder::BuildCallRef(const wasm::FunctionSig* sig,
       null_check_strategy_ == NullCheckStrategy::kTrapHandler) {
     // TODO(14564): Move WasmInternalFunction to trusted space and make
     // this a load of a trusted (immutable) pointer.
-    Node* load;
-    std::tie(load, internal_function) =
-        gasm_->LoadTrustedPointerFromObjectTrapOnNull(
-            func_ref,
-            wasm::ObjectAccess::ToTagged(WasmFuncRef::kTrustedInternalOffset),
-            kWasmInternalFunctionIndirectPointerTag);
-    SetSourcePosition(load, position);
+    internal_function = gasm_->LoadTrapOnNull(
+        MachineType::TaggedPointer(), func_ref,
+        gasm_->IntPtrConstant(
+            wasm::ObjectAccess::ToTagged(WasmFuncRef::kInternalOffset)));
+    SetSourcePosition(internal_function, position);
   } else {
-    internal_function = gasm_->LoadTrustedPointerFromObject(
-        func_ref,
-        wasm::ObjectAccess::ToTagged(WasmFuncRef::kTrustedInternalOffset),
-        kWasmInternalFunctionIndirectPointerTag);
+    internal_function = gasm_->LoadImmutableFromObject(
+        MachineType::TaggedPointer(), func_ref,
+        gasm_->IntPtrConstant(
+            wasm::ObjectAccess::ToTagged(WasmFuncRef::kInternalOffset)));
   }
 
-  Node* ref = gasm_->LoadProtectedPointerFromObject(
+  Node* ref = gasm_->LoadTrustedPointerFromObject(
       internal_function,
-      wasm::ObjectAccess::ToTagged(WasmInternalFunction::kProtectedRefOffset));
+      wasm::ObjectAccess::ToTagged(WasmInternalFunction::kIndirectRefOffset),
+      kUnknownIndirectPointerTag);
   Node* target = gasm_->BuildLoadExternalPointerFromObject(
       internal_function, WasmInternalFunction::kCallTargetOffset,
       kWasmInternalFunctionCallTargetTag, BuildLoadIsolateRoot());
@@ -7185,11 +7182,9 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
               // Function reference. Extract the external function.
               auto done =
                   gasm_->MakeLabel(MachineRepresentation::kTaggedPointer);
-              Node* internal = gasm_->LoadTrustedPointerFromObject(
-                  node,
-                  wasm::ObjectAccess::ToTagged(
-                      WasmFuncRef::kTrustedInternalOffset),
-                  kWasmInternalFunctionIndirectPointerTag);
+              Node* internal = gasm_->LoadFromObject(
+                  MachineType::TaggedPointer(), node,
+                  wasm::ObjectAccess::ToTagged(WasmFuncRef::kInternalOffset));
               Node* maybe_external = gasm_->LoadFromObject(
                   MachineType::TaggedPointer(), internal,
                   wasm::ObjectAccess::ToTagged(
@@ -7239,11 +7234,9 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
                   gasm_->MakeLabel(MachineRepresentation::kTaggedPointer);
               auto null_label = gasm_->MakeLabel();
               gasm_->GotoIf(IsNull(node, type), &null_label);
-              Node* internal = gasm_->LoadTrustedPointerFromObject(
-                  node,
-                  wasm::ObjectAccess::ToTagged(
-                      WasmFuncRef::kTrustedInternalOffset),
-                  kWasmInternalFunctionIndirectPointerTag);
+              Node* internal = gasm_->LoadFromObject(
+                  MachineType::TaggedPointer(), node,
+                  wasm::ObjectAccess::ToTagged(WasmFuncRef::kInternalOffset));
               Node* maybe_external = gasm_->LoadFromObject(
                   MachineType::TaggedPointer(), internal,
                   wasm::ObjectAccess::ToTagged(
@@ -7539,17 +7532,17 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       } else {
         // Call to a wasm function defined in this module.
         // The (cached) call target is the jump table slot for that function.
-        Node* internal = gasm_->LoadTrustedPointerFromObject(
-            function_data,
-            wasm::ObjectAccess::ToTagged(
-                WasmFunctionData::kTrustedInternalOffset),
-            kWasmInternalFunctionIndirectPointerTag);
+        Node* internal = gasm_->LoadFromObject(
+            MachineType::TaggedPointer(), function_data,
+            wasm::ObjectAccess::ToTagged(WasmFunctionData::kInternalOffset));
         args[0] = gasm_->BuildLoadExternalPointerFromObject(
             internal, WasmInternalFunction::kCallTargetOffset,
             kWasmInternalFunctionCallTargetTag, BuildLoadIsolateRoot());
-        Node* instance_data = gasm_->LoadProtectedPointerFromObject(
-            internal, wasm::ObjectAccess::ToTagged(
-                          WasmInternalFunction::kProtectedRefOffset));
+        Node* instance_data = gasm_->LoadTrustedPointerFromObject(
+            internal,
+            wasm::ObjectAccess::ToTagged(
+                WasmInternalFunction::kIndirectRefOffset),
+            kUnknownIndirectPointerTag);
         BuildWasmCall(sig_, base::VectorOf(args), base::VectorOf(rets),
                       wasm::kNoCodePosition, instance_data, frame_state);
       }

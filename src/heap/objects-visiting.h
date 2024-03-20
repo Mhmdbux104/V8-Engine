@@ -81,6 +81,7 @@ namespace internal {
   IF_WASM(V, WasmFunctionData)         \
   IF_WASM(V, WasmFuncRef)              \
   IF_WASM(V, WasmInstanceObject)       \
+  IF_WASM(V, WasmInternalFunction)     \
   IF_WASM(V, WasmJSFunctionData)       \
   IF_WASM(V, WasmNull)                 \
   IF_WASM(V, WasmResumeData)           \
