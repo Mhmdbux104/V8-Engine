@@ -84,6 +84,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dd5cc11e_a674c8a4",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4041,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-20T20:17:28Z",
+      "side": 1,
+      "message": "Good idea, thanks. Having the proper transition is probably less relevant in practice than keeping the objects smaller. So I\u0027ve gone for unrelated maps now.",
+      "parentUuid": "1f17be83_023c50d1",
+      "range": {
+        "startLine": 4041,
+        "startChar": 39,
+        "endLine": 4041,
+        "endChar": 40
+      },
+      "revId": "b192f9554bfa9661eb3de474cff0dffa96596ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "54c46ec0_9933bbd8",
         "filename": "src/objects/js-segment-iterator.cc",
         "patchSetId": 1
@@ -154,6 +178,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e562e11f_6405f95f",
+        "filename": "src/objects/js-segment-iterator.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-20T20:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a55a8de8_4c5f51d8",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "b192f9554bfa9661eb3de474cff0dffa96596ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a0fb5e48_d0dfb864",
         "filename": "src/objects/js-segments.cc",
         "patchSetId": 1
@@ -188,6 +236,30 @@
       "writtenOn": "2024-03-20T16:41:09Z",
       "side": 1,
       "message": "probably you should use snake case for the field name to avoid this capitalisation (the weird capitalisation of the `String` root is ok, there\u0027s precedent for that)",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 23
+      },
+      "revId": "b192f9554bfa9661eb3de474cff0dffa96596ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de323f79_6a1a69f0",
+        "filename": "src/objects/js-segments.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-20T20:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8e5d3c_fdf7ad32",
       "range": {
         "startLine": 161,
         "startChar": 9,
