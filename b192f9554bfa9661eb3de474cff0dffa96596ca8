@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a01ea41a_37cf2d27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-20T16:41:09Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "b192f9554bfa9661eb3de474cff0dffa96596ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f1eb9e1c_9f057f0e",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 1
@@ -31,6 +48,30 @@
       "writtenOn": "2024-03-20T16:29:45Z",
       "side": 1,
       "message": "We create two maps below: one has 3 properties, the other is a transition that adds a 4th. I don\u0027t think there\u0027s a better way to do that than giving both of them 4 in-object properties; if you know of a better way, I\u0027m happy to adjust the patch.",
+      "range": {
+        "startLine": 4041,
+        "startChar": 39,
+        "endLine": 4041,
+        "endChar": 40
+      },
+      "revId": "b192f9554bfa9661eb3de474cff0dffa96596ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f17be83_023c50d1",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4041,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-20T16:41:09Z",
+      "side": 1,
+      "message": "This is the right way (unless you wanted the last field to be out-of-object) -- unless you want to create two unrelated maps, which would also be valid. Up to you.",
+      "parentUuid": "f1eb9e1c_9f057f0e",
       "range": {
         "startLine": 4041,
         "startChar": 39,
@@ -87,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55a8de8_4c5f51d8",
+        "filename": "src/objects/js-segment-iterator.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-20T16:41:09Z",
+      "side": 1,
+      "message": "you could have a subclass `JSSegmentDataObjectWithIsWordLike`, since you only access this setter in one place -- then you\u0027d only need one extra cast, in CreateSegmentDataObject, and you\u0027d use `JSSegmentDataObject` otherwise. That way you also get a DCHECK for the right map, thanks to the cast.",
+      "parentUuid": "901f040a_e0675dcc",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "b192f9554bfa9661eb3de474cff0dffa96596ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a0fb5e48_d0dfb864",
@@ -105,6 +170,29 @@
         "startChar": 2,
         "endLine": 146,
         "endChar": 28
+      },
+      "revId": "b192f9554bfa9661eb3de474cff0dffa96596ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8e5d3c_fdf7ad32",
+        "filename": "src/objects/js-segments.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-20T16:41:09Z",
+      "side": 1,
+      "message": "probably you should use snake case for the field name to avoid this capitalisation (the weird capitalisation of the `String` root is ok, there\u0027s precedent for that)",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 23
       },
       "revId": "b192f9554bfa9661eb3de474cff0dffa96596ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
