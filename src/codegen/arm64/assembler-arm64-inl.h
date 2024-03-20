@@ -625,8 +625,9 @@ int RelocInfo::target_address_size() {
 }
 
 Address RelocInfo::target_address() {
-  DCHECK(IsCodeTarget(rmode_) || IsNearBuiltinEntry(rmode_) ||
-         IsWasmCall(rmode_) || IsWasmStubCall(rmode_));
+  DCHECK(IsCodeTarget(rmode_) || IsCodeOrBuiltinTarget(rmode_) ||
+         IsNearBuiltinEntry(rmode_) || IsWasmCall(rmode_) ||
+         IsWasmStubCall(rmode_));
   return Assembler::target_address_at(pc_, constant_pool_);
 }
 
@@ -660,7 +661,7 @@ Address RelocInfo::constant_pool_entry_address() {
 }
 
 Tagged<HeapObject> RelocInfo::target_object(PtrComprCageBase cage_base) {
-  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  DCHECK(IsEmbeddedObjectMode(rmode_));
   if (IsCompressedEmbeddedObject(rmode_)) {
     Tagged_t compressed =
         Assembler::target_compressed_address_at(pc_, constant_pool_);
@@ -675,7 +676,9 @@ Tagged<HeapObject> RelocInfo::target_object(PtrComprCageBase cage_base) {
 }
 
 Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
-  if (IsEmbeddedObjectMode(rmode_)) {
+  if (IsCodeOrBuiltinTarget(rmode_)) {
+    return origin->GetCodeTarget(*(intptr_t*)constant_pool_entry_address());
+  } else if (IsEmbeddedObjectMode(rmode_)) {
     return origin->target_object_handle_at(pc_);
   } else {
     DCHECK(IsCodeTarget(rmode_));
@@ -685,7 +688,7 @@ Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
 
 void WritableRelocInfo::set_target_object(Tagged<HeapObject> target,
                                           ICacheFlushMode icache_flush_mode) {
-  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  DCHECK(IsEmbeddedObjectMode(rmode_));
   if (IsCompressedEmbeddedObject(rmode_)) {
     DCHECK(COMPRESS_POINTERS_BOOL);
     // We must not compress pointers to objects outside of the main pointer

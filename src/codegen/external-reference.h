@@ -121,6 +121,9 @@ class StatsCounter;
   V(address_of_mock_arraybuffer_allocator_flag,                                \
     "v8_flags.mock_arraybuffer_allocator")                                     \
   V(address_of_one_half, "LDoubleConstant::one_half")                          \
+  V(address_of_js_function_update_active_tier, "JSFunction::UpdateActiveTier") \
+  V(address_of_ensure_not_context_specialized,                                 \
+    "FeedbackCell::EnsureNotContextSpecialized")                               \
   V(address_of_runtime_stats_flag, "TracingFlags::runtime_stats")              \
   V(address_of_shared_string_table_flag, "v8_flags.shared_string_table")       \
   V(address_of_the_hole_nan, "the_hole_nan")                                   \

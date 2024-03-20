@@ -164,6 +164,12 @@ void Serializer::SerializeObject(Handle<HeapObject> obj, SlotType slot_type) {
       // TODO(v8:11429,pthier): Handle Baseline code in cases we want to
       // serialize it.
       obj = handle(code->bytecode_or_interpreter_data(), isolate());
+#ifdef V8_LEAPTIERING
+    } else if (code->kind() == CodeKind::DISPATCH_CELL) {
+      obj =
+          handle(Tagged<Code>::cast(*obj)->GetDispatchCellActiveTier(isolate()),
+                 isolate());
+#endif
     }
   }
   SerializeObjectImpl(obj, slot_type);
@@ -1050,6 +1056,11 @@ void Serializer::ObjectSerializer::VisitOffHeapTarget(
   UNREACHABLE();
 }
 
+void Serializer::ObjectSerializer::VisitCodeOrBuiltinTarget(
+    Tagged<InstructionStream> host, RelocInfo* rinfo) {
+  UNREACHABLE();
+}
+
 void Serializer::ObjectSerializer::VisitCodeTarget(
     Tagged<InstructionStream> host, RelocInfo* rinfo) {
   UNREACHABLE();
@@ -1178,6 +1189,7 @@ void Serializer::ObjectSerializer::VisitIndirectPointer(
   // them in the future. They should already be supported by the deserializer.
   CHECK(!serializer_->SerializePendingObject(*slot_value));
   sink_->Put(kIndirectPointerPrefix, "IndirectPointer");
+
   serializer_->SerializeObject(slot_value, SlotType::kAnySlot);
 #else
   UNREACHABLE();

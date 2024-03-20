@@ -103,6 +103,12 @@ class YoungGenerationMarkingVerifier : public MarkingVerifierBase {
     UNREACHABLE();
   }
 
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo* rinfo) override {
+    if (!heap_->IsInBuiltinRange(rinfo->target_address())) {
+      VisitCodeTarget(host, rinfo);
+    }
+  }
   void VisitCodeTarget(Tagged<InstructionStream> host,
                        RelocInfo* rinfo) override {
     Tagged<InstructionStream> target =

@@ -231,6 +231,10 @@ class NewSpaceVisitor : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
   void VisitCodeTarget(Tagged<InstructionStream> host, RelocInfo*) final {
     UNREACHABLE();
   }
+  void VisitCodeOrBuiltinTarget(Tagged<InstructionStream> host,
+                                RelocInfo*) final {
+    UNREACHABLE();
+  }
   void VisitEmbeddedPointer(Tagged<InstructionStream> host, RelocInfo*) final {
     UNREACHABLE();
   }

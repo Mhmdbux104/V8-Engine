@@ -323,6 +323,39 @@ class AllocationSite::BodyDescriptor final : public BodyDescriptorBase {
   }
 };
 
+#ifdef V8_LEAPTIERING
+class FeedbackCell::BodyDescriptor final : public BodyDescriptorBase {
+ public:
+  static const int kStartOffset = JSObject::BodyDescriptor::kStartOffset;
+
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
+                                 int object_size, ObjectVisitor* v) {
+    // Iterate JSFunction header fields first.
+    IteratePointers(obj, kStartOffset, kDispatchCellOffset, v);
+
+    // When the sandbox is enabled, Code objects are referenced via indirect
+    // pointers through the code pointer table. Otherwise, the slot contains a
+    // regular tagged pointer.
+    if (obj->RawIndirectPointerField(kDispatchCellOffset,
+                                     kCodeIndirectPointerTag)
+            .Relaxed_LoadHandle() ==
+        IndirectPointerTag::kIndirectPointerNullTag) {
+      return;
+    }
+    IterateCodePointer(obj, kDispatchCellOffset, v,
+                       IndirectPointerMode::kStrong);
+
+    // TODO(olivf): stronger asserts
+    static_assert(kDispatchCellOffset == kEndOfStrongFieldsOffset);
+  }
+
+  static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
+    return map->instance_size();
+  }
+};
+#endif  // V8_LEAPTIERING
+
 class JSFunction::BodyDescriptor final : public BodyDescriptorBase {
  public:
   static const int kStartOffset = JSObject::BodyDescriptor::kStartOffset;
@@ -975,6 +1008,7 @@ class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
 
   static constexpr int kRelocModeMask =
       RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+      RelocInfo::ModeMask(RelocInfo::PATCHABLE_CODE_OR_BUILTIN_TARGET) |
       RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
       RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
       RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
@@ -1071,6 +1105,9 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
     IterateProtectedPointer(
         obj, Code::kDeoptimizationDataOrInterpreterDataOffset, v);
     IterateProtectedPointer(obj, Code::kPositionTableOffset, v);
+#ifdef V8_LEAPTIERING
+    IterateProtectedPointer(obj, Code::kActiveTierOrDispatchCellOffset, v);
+#endif
     IteratePointers(obj, Code::kStartOfStrongFieldsOffset,
                     Code::kEndOfStrongFieldsWithMainCageBaseOffset, v);
 

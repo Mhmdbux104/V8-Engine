@@ -93,6 +93,9 @@ inline void DeoptimizationLiteralArray::set(int index, Tagged<Object> value) {
     // a fixed array. However, we can use the BytecodeArray's wrapper object,
     // which exists for exactly this purpose.
     maybe = BytecodeArray::cast(value)->wrapper();
+  } else if (IsCode(value)) {
+    // Dito
+    maybe = Code::cast(value)->wrapper();
   } else if (Code::IsWeakObjectInDeoptimizationLiteralArray(value)) {
     maybe = MakeWeak(maybe);
   }

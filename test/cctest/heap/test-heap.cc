@@ -1476,7 +1476,7 @@ TEST(TestOptimizeAfterBytecodeFlushingCandidate) {
   {
     v8::HandleScope scope(CcTest::isolate());
     CompileRun(
-        "%PrepareFunctionForOptimization(foo);"
+        "%PrepareFunctionForOptimization(foo); foo();"
         "%OptimizeFunctionOnNextCall(foo); foo();");
   }
 
@@ -1524,11 +1524,17 @@ TEST(TestUseOfIncrementalBarrierOnCompileLazy) {
       Object::GetProperty(isolate, isolate->global_object(), g_name)
           .ToHandleChecked();
   Handle<JSFunction> g_function = Handle<JSFunction>::cast(g_value);
+#ifndef V8_LEAPTIERING
   CHECK(!g_function->is_compiled(isolate));
+#endif
 
   heap::SimulateIncrementalMarking(heap);
   CompileRun("%OptimizeFunctionOnNextCall(f); f();");
 
+#ifdef V8_LEAPTIERING
+  CHECK(f_function->code(isolate)->is_optimized_code());
+  CHECK(g_function->code(isolate)->is_optimized_code());
+#endif
   // g should now have available an optimized function, unmarked by gc. The
   // CompileLazy built-in will discover it and install it in the closure, and
   // the incremental write barrier should be used.
@@ -4640,6 +4646,9 @@ TEST(ObjectsInEagerlyDeoptimizedCodeAreWeak) {
     code = scope.CloseAndEscape(code);
   }
 
+#ifdef V8_LEAPTIERING
+  CHECK(code->is_builtin());
+#else
   CHECK(code->marked_for_deoptimization());
 
   // Now make sure that a gc should get rid of the function
@@ -4652,6 +4661,7 @@ TEST(ObjectsInEagerlyDeoptimizedCodeAreWeak) {
 
   CHECK(code->marked_for_deoptimization());
   CHECK(code->embedded_objects_cleared());
+#endif
 }
 
 static Handle<InstructionStream> DummyOptimizedCode(Isolate* isolate) {
@@ -5609,7 +5619,7 @@ static void RemoveCodeAndGC(const v8::FunctionCallbackInfo<v8::Value>& info) {
   Handle<JSFunction> fun = Handle<JSFunction>::cast(obj);
   // Bytecode is code too.
   SharedFunctionInfo::DiscardCompiled(isolate, handle(fun->shared(), isolate));
-  fun->set_code(*BUILTIN_CODE(isolate, CompileLazy));
+  fun->UpdateCode(isolate, *BUILTIN_CODE(isolate, CompileLazy));
   heap::InvokeMemoryReducingMajorGCs(CcTest::heap());
 }
 

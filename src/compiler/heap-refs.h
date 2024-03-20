@@ -621,6 +621,7 @@ class V8_EXPORT_PRIVATE JSFunctionRef : public JSObjectRef {
   NativeContextRef native_context(JSHeapBroker* broker) const;
   SharedFunctionInfoRef shared(JSHeapBroker* broker) const;
   OptionalCodeRef code(JSHeapBroker* broker) const;
+  OptionalCodeRef dispatch_cell(JSHeapBroker* broker) const;
 
   bool has_initial_map(JSHeapBroker* broker) const;
   bool PrototypeRequiresRuntimeLookup(JSHeapBroker* broker) const;
@@ -770,6 +771,10 @@ class FeedbackCellRef : public HeapObjectRef {
   Handle<FeedbackCell> object() const;
 
   ObjectRef value(JSHeapBroker* broker) const;
+#ifdef V8_LEAPTIERING
+  bool has_dispatch_cell(JSHeapBroker* broker) const;
+  OptionalCodeRef dispatch_cell(JSHeapBroker* broker) const;
+#endif
 
   // Convenience wrappers around {value()}:
   OptionalFeedbackVectorRef feedback_vector(JSHeapBroker* broker) const;

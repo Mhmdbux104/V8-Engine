@@ -110,6 +110,9 @@ class RelocInfo {
     NO_INFO,  // Never recorded value. Most common one, hence value 0.
 
     CODE_TARGET,
+
+    PATCHABLE_CODE_OR_BUILTIN_TARGET,
+
     // TODO(ishell): rename to NEAR_CODE_TARGET.
     RELATIVE_CODE_TARGET,  // LAST_CODE_TARGET_MODE
     COMPRESSED_EMBEDDED_OBJECT,
@@ -191,6 +194,10 @@ class RelocInfo {
            mode >= RelocInfo::FIRST_SHAREABLE_RELOC_MODE;
   }
   static constexpr bool IsCodeTarget(Mode mode) { return mode == CODE_TARGET; }
+
+  static constexpr bool IsCodeOrBuiltinTarget(Mode mode) {
+    return mode == PATCHABLE_CODE_OR_BUILTIN_TARGET;
+  }
   static constexpr bool IsCodeTargetMode(Mode mode) {
     return mode <= LAST_CODE_TARGET_MODE;
   }
@@ -348,6 +355,8 @@ class RelocInfo {
     Mode mode = rmode();
     if (IsEmbeddedObjectMode(mode)) {
       visitor->VisitEmbeddedPointer(host, this);
+    } else if (IsCodeOrBuiltinTarget(mode)) {
+      visitor->VisitCodeOrBuiltinTarget(host, this);
     } else if (IsCodeTargetMode(mode)) {
       visitor->VisitCodeTarget(host, this);
     } else if (IsExternalReference(mode)) {
@@ -387,6 +396,7 @@ class RelocInfo {
   // InstructionStream::CopyFromNoFlush after code generation.
   static int PostCodegenRelocationMask() {
     return ModeMask(RelocInfo::CODE_TARGET) |
+           ModeMask(RelocInfo::PATCHABLE_CODE_OR_BUILTIN_TARGET) |
            ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
            ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
            ModeMask(RelocInfo::NEAR_BUILTIN_ENTRY) |
@@ -427,12 +437,19 @@ class WritableRelocInfo : public RelocInfo {
       Address, ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   void set_target_address(
-      Tagged<InstructionStream> host, Address target,
+      Isolate* isolate, Tagged<InstructionStream> host, Address target,
       WriteBarrierMode write_barrier_mode = UPDATE_WRITE_BARRIER,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
   // Use this overload only when an InstructionStream host is not available.
   void set_target_address(Address target, ICacheFlushMode icache_flush_mode =
                                               FLUSH_ICACHE_IF_NEEDED);
+  void set_code_or_builtin_target_address(
+      Isolate* isolate, Tagged<InstructionStream> host, Address target,
+      WriteBarrierMode write_barrier_mode = UPDATE_WRITE_BARRIER,
+      ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
+  void set_code_or_builtin_target_address(
+      Address target,
+      ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   V8_INLINE void set_target_object(
       Tagged<InstructionStream> host, Tagged<HeapObject> target,
