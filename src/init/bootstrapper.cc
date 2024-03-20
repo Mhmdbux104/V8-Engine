@@ -4036,6 +4036,51 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                                          isolate());
         native_context()->set_intl_segment_iterator_map(*segment_iterator_map);
       }
+      {
+        // Set up the maps for SegmentDataObjects.
+        constexpr int kNumProperties = 4;
+        constexpr int kInstanceSize =
+            JSObject::kHeaderSize + kNumProperties * kTaggedSize;
+        Handle<Map> map = factory->NewContextfulMapForCurrentContext(
+            JS_OBJECT_TYPE, kInstanceSize, TERMINAL_FAST_ELEMENTS_KIND,
+            kNumProperties);
+        map->SetConstructor(native_context()->object_function());
+        map->set_prototype(*isolate_->initial_object_prototype());
+        Map::EnsureDescriptorSlack(isolate_, map, 3);
+        int index = 0;
+        {  // segment
+          Descriptor d =
+              Descriptor::DataField(isolate_, factory->segment_string(),
+                                    index++, NONE, Representation::Tagged());
+          map->AppendDescriptor(isolate_, &d);
+        }
+        {  // index
+          Descriptor d =
+              Descriptor::DataField(isolate_, factory->index_string(), index++,
+                                    NONE, Representation::Tagged());
+          map->AppendDescriptor(isolate_, &d);
+        }
+        {  // input
+          Descriptor d =
+              Descriptor::DataField(isolate_, factory->input_string(), index++,
+                                    NONE, Representation::Tagged());
+          map->AppendDescriptor(isolate_, &d);
+        }
+        DCHECK(!map->is_dictionary_map());
+        Handle<Map> map_with_wordlike;
+        {  // isWordLike
+          Descriptor d =
+              Descriptor::DataField(isolate_, factory->isWordLike_string(),
+                                    index++, NONE, Representation::Tagged());
+          map_with_wordlike =
+              Map::CopyInsertDescriptor(isolate_, map, &d, INSERT_TRANSITION);
+          map_with_wordlike->AccountAddedPropertyField();
+        }
+        DCHECK_EQ(index, kNumProperties);
+        native_context()->set_intl_segment_data_object_map(*map);
+        native_context()->set_intl_segment_data_object_wordlike_map(
+            *map_with_wordlike);
+      }
     }
   }
 #endif  // V8_INTL_SUPPORT

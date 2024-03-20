@@ -324,6 +324,7 @@ namespace internal {
   V(JSNumberFormat)                       \
   V(JSPluralRules)                        \
   V(JSRelativeTimeFormat)                 \
+  V(JSSegmentDataObject)                  \
   V(JSSegmentIterator)                    \
   V(JSSegmenter)                          \
   V(JSSegments)

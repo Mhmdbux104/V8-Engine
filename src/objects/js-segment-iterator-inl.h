@@ -20,6 +20,9 @@ namespace internal {
 #include "torque-generated/src/objects/js-segment-iterator-tq-inl.inc"
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSSegmentIterator)
+TQ_OBJECT_CONSTRUCTORS_IMPL(JSSegmentDataObject)
+
+CAST_ACCESSOR(JSSegmentDataObject)
 
 // Base segment iterator accessors.
 ACCESSORS(JSSegmentIterator, icu_break_iterator,

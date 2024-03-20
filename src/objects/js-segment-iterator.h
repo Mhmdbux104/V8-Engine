@@ -64,6 +64,15 @@ class JSSegmentIterator
   TQ_OBJECT_CONSTRUCTORS(JSSegmentIterator)
 };
 
+class JSSegmentDataObject
+    : public TorqueGeneratedJSSegmentDataObject<JSSegmentDataObject, JSObject> {
+ public:
+  DECL_CAST(JSSegmentDataObject)
+
+ private:
+  TQ_OBJECT_CONSTRUCTORS(JSSegmentDataObject)
+};
+
 }  // namespace internal
 }  // namespace v8
 
