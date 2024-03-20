@@ -56,6 +56,7 @@ constexpr InlineCacheState RECOMPUTE_HANDLER =
 constexpr InlineCacheState POLYMORPHIC = InlineCacheState::POLYMORPHIC;
 constexpr InlineCacheState MEGAMORPHIC = InlineCacheState::MEGAMORPHIC;
 constexpr InlineCacheState MEGADOM = InlineCacheState::MEGADOM;
+constexpr InlineCacheState MEGATRANSITION = InlineCacheState::MEGATRANSITION;
 constexpr InlineCacheState GENERIC = InlineCacheState::GENERIC;
 
 char IC::TransitionMarkFromState(IC::State state) {
@@ -74,6 +75,8 @@ char IC::TransitionMarkFromState(IC::State state) {
       return 'N';
     case MEGADOM:
       return 'D';
+    case MEGATRANSITION:
+      return 'T';
     case GENERIC:
       return 'G';
   }
@@ -394,6 +397,15 @@ void IC::ConfigureVectorState(
   OnFeedbackChanged("Polymorphic");
 }
 
+void IC::ConfigureVectorState(IC::State new_state) {
+  DCHECK_EQ(MEGATRANSITION, new_state);
+  nexus()->ConfigureMegaTransition();
+  bool changed = nexus()->ConfigureMegaTransition();
+  if (changed) {
+    OnFeedbackChanged("MegaTransition");
+  }
+}
+
 MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name,
                                  bool update_feedback,
                                  Handle<Object> receiver) {
@@ -628,6 +640,21 @@ bool IC::UpdateMegaDOMIC(const MaybeObjectHandle& handler, Handle<Name> name) {
   return true;
 }
 
+bool IC::UpdateMegaTransitionIC(LookupIterator* lookup) {
+  if (!v8_flags.mega_transition_ic) return false;
+
+  if (!IsKeyedStoreIC()) return false;
+
+  if (lookup->state() != LookupIterator::TRANSITION) return false;
+
+  if (lookup->transition_map()->is_dictionary_map()) return false;
+
+  ConfigureVectorState(MEGATRANSITION);
+  vector_set_ = true;
+
+  return true;
+}
+
 bool IC::UpdatePolymorphicIC(Handle<Name> name,
                              const MaybeObjectHandle& handler) {
   DCHECK(IsHandler(*handler));
@@ -775,6 +802,77 @@ void IC::SetCache(Handle<Name> name, const MaybeObjectHandle& handler) {
         CopyICToMegamorphicCache(name);
       }
       V8_FALLTHROUGH;
+    case MEGADOM:
+      ConfigureVectorState(MEGAMORPHIC, name);
+      V8_FALLTHROUGH;
+    case MEGAMORPHIC:
+      UpdateMegamorphicCache(lookup_start_object_map(), name, handler);
+      // Indicate that we've handled this case.
+      vector_set_ = true;
+      break;
+    case GENERIC:
+    case MEGATRANSITION:
+      UNREACHABLE();
+  }
+}
+
+void IC::SetCache(LookupIterator* lookup, const MaybeObjectHandle& handler) {
+  DCHECK(IsHandler(*handler));
+  // Currently only load and store ICs support non-code handlers.
+  DCHECK(IsAnyLoad() || IsAnyStore() || IsAnyHas());
+  Handle<Name> name = lookup->GetName();
+  switch (state()) {
+    case NO_FEEDBACK:
+      UNREACHABLE();
+    case UNINITIALIZED:
+      UpdateMonomorphicIC(handler, name);
+      break;
+    case RECOMPUTE_HANDLER:
+    case MONOMORPHIC:
+      if (IsGlobalIC()) {
+        UpdateMonomorphicIC(handler, name);
+        break;
+      }
+      V8_FALLTHROUGH;
+    case POLYMORPHIC:
+      if (UpdatePolymorphicIC(name, handler)) break;
+      if (UpdateMegaDOMIC(handler, name)) break;
+      if (!is_keyed() || state() == RECOMPUTE_HANDLER) {
+        CopyICToMegamorphicCache(name);
+      }
+      V8_FALLTHROUGH;
+    case MEGATRANSITION: {
+      if (UpdateMegaTransitionIC(lookup)) break;
+      if (state() == MEGATRANSITION) {
+        JavaScriptStackFrameIterator it(isolate());
+        while (!it.done()) {
+          if (it.frame()->is_java_script()) {
+            JavaScriptFrame* frame = it.frame();
+            if (frame->is_optimized()) {
+              Tagged<JSFunction> function = frame->function();
+              Tagged<Code> code = function->abstract_code(isolate())->GetCode();
+              code->SetMarkedForDeoptimization(isolate(),
+                                               "not transitioning store");
+            }
+            break;
+          }
+        }
+      }
+    }
+      V8_FALLTHROUGH;
+      // if (IsKeyedStoreIC()) {
+      //   if (IsStoreTransitionHandler(*handler)) {
+      //     ConfigureVectorState(MEGATRANSITION);
+      //     vector_set_ = true;
+      //     break;
+      //   }
+      //   // } else if (state() == MEGATRANSITION) {
+      //   //   if (nexus()->vector()->has_optimized_code()) {
+      //   //     nexus()->vector()->SetMarkedForDeoptimization(
+      //   //         isolate(), "not transitioning store");
+      //   //   }
+      //   // }
+      // }
     case MEGADOM:
       ConfigureVectorState(MEGAMORPHIC, name);
       V8_FALLTHROUGH;
@@ -1959,7 +2057,7 @@ void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
   // Can't use {lookup->name()} because the LookupIterator might be in
   // "elements" mode for keys that are strings representing integers above
   // JSArray::kMaxIndex.
-  SetCache(lookup->GetName(), handler);
+  SetCache(lookup, handler);
   TraceIC("StoreIC", lookup->GetName());
 }
 
