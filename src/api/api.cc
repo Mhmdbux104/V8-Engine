@@ -6356,6 +6356,23 @@ void v8::Object::SetAlignedPointerInInternalFields(int argc, int indices[],
                                                             values);
 }
 
+void v8::Object::SetCppHeapWrappablePointer(v8::Isolate* isolate,
+                                            void* pointer) {
+  DCHECK(IsApiWrapper());
+  auto obj = Utils::OpenDirectHandle(this);
+  i::JSAPIObjectWithEmbedderSlots::unchecked_cast(*obj)
+      ->SetCppHeapWrappable<i::kExternalObjectValueTag>(
+          reinterpret_cast<i::Isolate*>(isolate), pointer);
+}
+
+void* v8::Object::GetCppHeapWrappablePointer(v8::Isolate* isolate) {
+  DCHECK(IsApiWrapper());
+  auto obj = Utils::OpenDirectHandle(this);
+  return i::JSAPIObjectWithEmbedderSlots::unchecked_cast(*obj)
+      ->GetCppHeapWrappable<i::kExternalObjectValueTag>(
+          reinterpret_cast<i::Isolate*>(isolate));
+}
+
 // --- E n v i r o n m e n t ---
 
 void v8::V8::InitializePlatform(Platform* platform) {
