@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cea48592_a851cfb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-20T08:06:12Z",
+      "side": 1,
+      "message": "Meant to CC lszekeres when adding this comment, but forgot.",
+      "parentUuid": "cba21387_b452fc87",
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0cffe325_dbe0dc40",
         "filename": "test/unittests/regexp/regexp-fuzzer.cc",
         "patchSetId": 9
