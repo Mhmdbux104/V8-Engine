@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8800ad8d_693e5a4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-20T08:54:11Z",
+      "side": 1,
+      "message": "I spent 30 minutes trying to understand why we actually needed this predecessor_permutation (beyond just \"because edge splitting\"), so I thought that a clearer comment couldn\u0027t hurt ;)",
+      "revId": "69ec59c15703fbdde5a77c70d6bac487d208f62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
