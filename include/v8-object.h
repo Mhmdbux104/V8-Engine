@@ -525,6 +525,9 @@ class V8_EXPORT Object : public Value {
   void SetAlignedPointerInInternalFields(int argc, int indices[],
                                          void* values[]);
 
+  void SetCppHeapWrappablePointer(v8::Isolate*, void*);
+  void* GetCppHeapWrappablePointer(v8::Isolate*);
+
   /**
    * HasOwnProperty() is like JavaScript's Object.prototype.hasOwnProperty().
    *
