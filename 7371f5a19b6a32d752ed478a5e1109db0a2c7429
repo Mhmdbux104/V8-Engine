@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229ac9ea_4673e5b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-20T08:32:27Z",
+      "side": 1,
+      "message": "Thanks a lot for taking care of I2S and related stuff!",
+      "revId": "7371f5a19b6a32d752ed478a5e1109db0a2c7429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
