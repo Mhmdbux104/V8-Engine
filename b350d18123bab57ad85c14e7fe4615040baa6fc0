@@ -16,6 +16,23 @@
       "message": "PTAL 😊",
       "revId": "b350d18123bab57ad85c14e7fe4615040baa6fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6f1e34_5b69f407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-20T16:47:13Z",
+      "side": 1,
+      "message": "LGTM, cool to see the implicit truncations go away! :)",
+      "revId": "b350d18123bab57ad85c14e7fe4615040baa6fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
