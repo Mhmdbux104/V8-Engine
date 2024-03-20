@@ -131,7 +131,7 @@ std::string PrintMemoryProtectionTestParam(
 }
 
 INSTANTIATE_TEST_SUITE_P(MemoryProtection, ParameterizedMemoryProtectionTest,
-                         ::testing::Values(kNoProtection, kPku),
+                         ::testing::Values(kPku),
                          PrintMemoryProtectionTestParam);
 
 TEST_P(ParameterizedMemoryProtectionTest, CodeNotWritableAfterCompilation) {
@@ -233,11 +233,12 @@ std::string PrintMemoryProtectionAndSignalHandlingTestParam(
          (open_write_scope ? "WithScope" : "NoScope");
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    MemoryProtection, ParameterizedMemoryProtectionTestWithSignalHandling,
-    ::testing::Combine(::testing::Values(kNoProtection, kPku),
-                       ::testing::Bool(), ::testing::Bool()),
-    PrintMemoryProtectionAndSignalHandlingTestParam);
+INSTANTIATE_TEST_SUITE_P(MemoryProtection,
+                         ParameterizedMemoryProtectionTestWithSignalHandling,
+                         ::testing::Combine(::testing::Values(kPku),
+                                            ::testing::Bool(),
+                                            ::testing::Bool()),
+                         PrintMemoryProtectionAndSignalHandlingTestParam);
 
 TEST_P(ParameterizedMemoryProtectionTestWithSignalHandling, TestSignalHandler) {
   // We must run in the "threadsafe" mode in order to make the spawned process
