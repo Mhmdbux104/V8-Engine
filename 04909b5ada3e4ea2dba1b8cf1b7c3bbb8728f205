@@ -38,6 +38,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1d3438c6_1cc409e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-20T10:45:18Z",
+      "side": 1,
+      "message": "Thanks, looking forward to better RegExp fuzzing!\nJust a little bit concerned that the current version provides very low coverage due to the simple grammar.",
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0cffe325_dbe0dc40",
         "filename": "test/unittests/regexp/regexp-fuzzer.cc",
         "patchSetId": 9
@@ -49,6 +66,29 @@
       "writtenOn": "2024-03-19T20:07:48Z",
       "side": 1,
       "message": "As usually, my handling of V8 internals might be a bit rough (I don\u0027t really know what I\u0027m doing). Feedback welcome.",
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91522dc7_8e0cd463",
+        "filename": "test/unittests/regexp/regexp-fuzzer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-20T10:45:18Z",
+      "side": 1,
+      "message": "I am a little bit confused that this is working.\nAll these scopes seem to be useless here (but required in `RunRegExp` to work).\nMaybe I am missing some magic within the `PerFuzzTestfixtureAdapter`, but IIUC there is no `HandleScope` set up for each test.\nCould you explain why this is working/the scopes required in the constructor?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 37
+      },
       "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +111,29 @@
         "startChar": 24,
         "endLine": 44,
         "endChar": 44
+      },
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf2a6cc_e19a1175",
+        "filename": "test/unittests/regexp/regexp-fuzzer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-20T10:45:18Z",
+      "side": 1,
+      "message": "Some flag combinations are invalid (e.g. `UnicodeSets` is mutually exclusive with `Unicode`).\nI only had a brief look at the documentation, but I think `fuzztest::Filter` in combination with `RegExp::VerifyFlags` should work to filter out invalid combinations?",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 23
       },
       "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -106,6 +169,24 @@
       "writtenOn": "2024-03-19T20:07:48Z",
       "side": 1,
       "message": "Besides this comment, the content of this file is auto-generated.",
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6e53a3_330f9bb0",
+        "filename": "test/unittests/regexp/regexp-grammar.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-20T10:45:18Z",
+      "side": 1,
+      "message": "Ack.\nDidn\u0027t look at it. Just noticed that it is a very, very simple grammar that lacks support for many features (backreferences, lookarounds, ... just to name some simple ones that are not covered), so we should really try to find a better one in the future 😊\nAs of right now I think this gives us less coverage than the old fuzzer because of this (way to simple) grammar.",
+      "parentUuid": "bf263d80_66df2ce6",
       "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
