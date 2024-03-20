@@ -1466,6 +1466,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return snapshot_blob_ != nullptr && snapshot_blob_->raw_size != 0;
   }
 
+  bool must_verify_cpt() const { return must_verify_cpt_; }
+
+  void set_must_verify_cpt(bool must_verify_cpt) {
+    must_verify_cpt_ = must_verify_cpt;
+  }
+
   bool IsDead() const { return has_fatal_error_; }
   void SignalFatalError() { has_fatal_error_ = true; }
 
@@ -2454,6 +2460,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // Whether the isolate has been created for snapshotting.
   bool serializer_enabled_ = false;
+
+  // Whether we should verify code pointer table entries during heap
+  // verification.
+  // TODO(b/330450848): Remove this entirely, when the issue is fixed.
+  bool must_verify_cpt_ = true;
 
   // True if fatal error has been signaled for this isolate.
   bool has_fatal_error_ = false;

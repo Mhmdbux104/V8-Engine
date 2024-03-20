@@ -933,7 +933,9 @@ SnapshotCreatorImpl::SnapshotCreatorImpl(
 SnapshotCreatorImpl::~SnapshotCreatorImpl() {
   if (isolate_->heap()->read_only_space()->writable()) {
     // Finalize the RO heap in order to leave the Isolate in a consistent state.
+    isolate_->set_must_verify_cpt(false);
     isolate_->read_only_heap()->OnCreateHeapObjectsComplete(isolate_);
+    isolate_->set_must_verify_cpt(true);
   }
   // Destroy leftover global handles (i.e. if CreateBlob was never called).
   for (size_t i = 0; i < contexts_.size(); i++) {
@@ -1116,7 +1118,9 @@ StartupData SnapshotCreatorImpl::CreateBlob(
     // Isolate::Init since it should still be possible to allocate into RO
     // space after the Isolate has been initialized, for example as part of
     // Context creation.
+    isolate_->set_must_verify_cpt(false);
     isolate_->read_only_heap()->OnCreateHeapObjectsComplete(isolate_);
+    isolate_->set_must_verify_cpt(true);
   }
 
   // Create a vector with all contexts and destroy associated global handles.

@@ -1379,9 +1379,23 @@ void ExposedTrustedObject::ExposedTrustedObjectVerify(Isolate* isolate) {
   IndirectPointerTag tag = IndirectPointerTagFromInstanceType(instance_type);
   // We can't use ReadIndirectPointerField here because the tag is not a
   // compile-time constant.
-  Tagged<Object> self =
-      RawIndirectPointerField(kSelfIndirectPointerOffset, tag).load(isolate);
+  IndirectPointerSlot slot =
+      RawIndirectPointerField(kSelfIndirectPointerOffset, tag);
+  Tagged<Object> self = slot.load(isolate);
   CHECK_EQ(self, *this);
+  // TODO(b/330450848): Bail out of the rest until the issue is fixed.
+  if (!isolate->must_verify_cpt()) return;
+  // If the object is in the read-only space, the self indirect pointer entry
+  // must be in the read-only segment, and vice versa.
+  if (tag == kCodeIndirectPointerTag) {
+    CodePointerTable::Space* space =
+        IsolateForSandbox(isolate).GetCodePointerTableSpaceFor(slot.address());
+    CHECK_EQ(space->is_internal_read_only_space(), InReadOnlySpace(*this));
+  } else {
+    TrustedPointerTable::Space* space =
+        IsolateForSandbox(isolate).GetTrustedPointerTableSpace();
+    CHECK_EQ(space->is_internal_read_only_space(), InReadOnlySpace(*this));
+  }
 #endif
 }
 
