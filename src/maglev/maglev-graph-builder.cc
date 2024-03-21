@@ -3152,7 +3152,17 @@ void MaglevGraphBuilder::SetKnownValue(ValueNode* node,
   DCHECK(!node->Is<Constant>());
   DCHECK(!node->Is<RootConstant>());
   NodeInfo* known_info = known_node_aspects().GetOrCreateInfoFor(node);
-  known_info->CombineType(StaticTypeForConstant(broker(), ref));
+  NodeType ref_type = StaticTypeForConstant(broker(), ref);
+  if (known_info->type() == NodeType::kUnknown &&
+      NodeTypeIs(ref_type, NodeType::kNumber)) {
+    // If we don't know the type of the node and the object {ref} is either a
+    // HeapNumber or Smi, we should not combine direct the types in KNA. Since
+    // this would force {node} to be of a specific type, but it can actually be
+    // any number type.
+    known_info->CombineType(NodeType::kNumber);
+  } else {
+    known_info->CombineType(ref_type);
+  }
   known_info->alternative().set_constant(GetConstant(ref));
 }
 
