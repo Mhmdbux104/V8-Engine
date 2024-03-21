@@ -4429,13 +4429,17 @@ bool GetPositionInfoInternal(const Script* script,
   }
 
   // Line end is position of the linebreak character.
-  info->line_end = GetLineEnd(ends, info->line);
-  if (info->line_end > 0) {
-    DCHECK(IsString(script->source()));
-    Tagged<String> src = String::cast(script->source());
-    if (src->length() >= info->line_end &&
-        src->Get(info->line_end - 1) == '\r') {
-      info->line_end--;
+  // We only populate line end information when a script is passed, so we
+  // can correct it with the actual char position.
+  if (script) {
+    info->line_end = GetLineEnd(ends, info->line);
+    if (info->line_end > 0) {
+      DCHECK(IsString(script->source()));
+      Tagged<String> src = String::cast(script->source());
+      if (src->length() >= info->line_end &&
+          src->Get(info->line_end - 1) == '\r') {
+        info->line_end--;
+      }
     }
   }
 
@@ -4499,6 +4503,22 @@ bool Script::GetPositionInfoWithLineEnds(
   if (!GetPositionInfoInternal(this, line_ends, position, info)) return false;
 
   AddPositionInfoOffset(info, offset_flag);
+
+  return true;
+}
+
+bool Script::GetLineColumnWithLineEnds(
+    int position, int& line, int& column,
+    const String::LineEndsVector& line_ends) {
+  PositionInfo info;
+  if (!GetPositionInfoInternal(nullptr, line_ends, position, &info)) {
+    line = -1;
+    column = -1;
+    return false;
+  }
+
+  line = info.line;
+  column = info.column;
 
   return true;
 }
