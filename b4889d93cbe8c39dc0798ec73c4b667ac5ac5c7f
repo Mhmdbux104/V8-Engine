@@ -16,6 +16,46 @@
       "message": "PTAL! :)",
       "revId": "b4889d93cbe8c39dc0798ec73c4b667ac5ac5c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1fa1596_164dfcc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-21T13:58:17Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "b4889d93cbe8c39dc0798ec73c4b667ac5ac5c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309a08a3_81870908",
+        "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-21T13:58:17Z",
+      "side": 1,
+      "message": "What\u0027s planned here? Is this a `TODO`?",
+      "range": {
+        "startLine": 1367,
+        "startChar": 2,
+        "endLine": 1367,
+        "endChar": 39
+      },
+      "revId": "b4889d93cbe8c39dc0798ec73c4b667ac5ac5c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
