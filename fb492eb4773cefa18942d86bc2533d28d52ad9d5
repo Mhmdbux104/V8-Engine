@@ -33,6 +33,23 @@
       "message": "Kindly ping",
       "revId": "fb492eb4773cefa18942d86bc2533d28d52ad9d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e76cbd9_43d0973a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T09:26:59Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "fb492eb4773cefa18942d86bc2533d28d52ad9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
