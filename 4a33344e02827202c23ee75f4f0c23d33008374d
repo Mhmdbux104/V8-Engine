@@ -18,6 +18,74 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8f9d5f_3b1cafb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "Nice, LGTM with a number of nits.",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7547057b_12657ad6",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "It looks like the total size of this vector is limited. We should thus turn it into a SmallVector to avoid the dynamic allocation here. Can you leave a TODO?",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79497ed0_f3f9a020",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "nit: this would just be `types.push_back(kWasmExternRef);`",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb68a7e3_21ac0a29",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "Again: `push_back`.",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2902861d_11ced965",
@@ -37,6 +105,47 @@
         "endLine": 273,
         "endChar": 23
       },
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc225cbd_4fa23db3",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "Not important here, I would say.",
+      "parentUuid": "2902861d_11ced965",
+      "range": {
+        "startLine": 272,
+        "startChar": 71,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35e66a8_7b22faa6",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "Should we rename `alternatives` to `mvp_alternatives` and `result` to `alternatives`?",
       "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +173,98 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b1c8d9_cbdf971e",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "34064570_04887359",
+      "range": {
+        "startLine": 2399,
+        "startChar": 0,
+        "endLine": 2402,
+        "endChar": 57
+      },
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d56b89a_8fa64ae4",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "Same here (renaming).",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d3fb62_8a714a28",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2537,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "Same here (renaming).",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321cc944_73c93550",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2606,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "Same here (renaming).",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c53c8c_25cd73e7",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2675,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "Same here (renaming).",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a947eb29_0bded0b6",
@@ -87,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad403dc1_fa7af466",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "We can still shuffle around things later if needed. For now the selection looks good.",
+      "parentUuid": "a947eb29_0bded0b6",
+      "range": {
+        "startLine": 3009,
+        "startChar": 7,
+        "endLine": 3009,
+        "endChar": 18
+      },
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f39ee6fc_930b5eb3",
@@ -100,6 +325,30 @@
       "writtenOn": "2024-03-21T16:30:23Z",
       "side": 1,
       "message": "I wonder when we get here",
+      "range": {
+        "startLine": 3220,
+        "startChar": 6,
+        "endLine": 3220,
+        "endChar": 13
+      },
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf648e2_826a637f",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3220,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-21T16:45:17Z",
+      "side": 1,
+      "message": "Puh, not my code, I would have to read more to give an answer. You could place `UNREACHABLE()` here and see when it is hit (when running the fuzzer locally).",
+      "parentUuid": "f39ee6fc_930b5eb3",
       "range": {
         "startLine": 3220,
         "startChar": 6,
