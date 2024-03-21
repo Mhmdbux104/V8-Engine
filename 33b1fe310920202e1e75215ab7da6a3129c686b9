@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "33b1fe310920202e1e75215ab7da6a3129c686b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5561c7_ec46594b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-21T15:39:39Z",
+      "side": 1,
+      "message": "If you really think it\u0027s better to set the call_target here, then please update this comment here.",
+      "revId": "33b1fe310920202e1e75215ab7da6a3129c686b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
