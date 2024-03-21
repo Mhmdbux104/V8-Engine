@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378fdcdf_c1c831e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-21T09:12:02Z",
+      "side": 1,
+      "message": "The original CL triggered a static assert on the mac64 no_ptr_compr bot, I implemented the missing functionality in patchset 3:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5378292/2..3",
+      "revId": "4d8fe5f379a84fbb20a0c7aaed6b63ecdb7b5961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
