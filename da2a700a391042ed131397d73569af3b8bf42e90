@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb8edb7_01480557",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-21T11:55:38Z",
+      "side": 1,
+      "message": "please update commit message -- IIUC the actual bug here is that we\u0027re not setting the node to a known value, we\u0027re checking if it\u0027s _equivalent_ to a known value, where equivalence doesn\u0027t imply same NodeType.",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 69
+      },
+      "revId": "da2a700a391042ed131397d73569af3b8bf42e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d18f6f18_3a2af4b8",
