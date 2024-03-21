@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de6c02a0_e9bfd9c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-21T12:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fb8edb7_01480557",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 69
+      },
+      "revId": "da2a700a391042ed131397d73569af3b8bf42e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d18f6f18_3a2af4b8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2024-03-21T11:57:04Z",
       "side": 1,
       "message": "nit: line length",
+      "range": {
+        "startLine": 14,
+        "startChar": 82,
+        "endLine": 14,
+        "endChar": 87
+      },
+      "revId": "da2a700a391042ed131397d73569af3b8bf42e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc9ab2a_637cec54",
+        "filename": "test/mjsunit/maglev/regress-329476993.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-21T12:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf95a30_d26756c7",
       "range": {
         "startLine": 14,
         "startChar": 82,
