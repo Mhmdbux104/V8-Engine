@@ -324,7 +324,9 @@ void MemoryAllocator::PartialFreeMemory(MemoryChunkMetadata* chunk,
     DCHECK_EQ(chunk->ChunkAddress() + chunk->size(),
               chunk->area_end() + MemoryChunkLayout::CodePageGuardSize());
 
-    if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !isolate_->jitless()) {
+    if ((V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT ||
+         V8_HEAP_USE_BECORE_JIT_WRITE_PROTECT) &&
+        !isolate_->jitless()) {
       DCHECK(isolate_->RequiresCodeRange());
       reservation->DiscardSystemPages(chunk->area_end(), page_size);
     } else {
@@ -635,7 +637,9 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
 
   ThreadIsolation::RegisterJitPage(code_area, aligned_area_size);
 
-  if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !jitless) {
+  if ((V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT ||
+       V8_HEAP_USE_BECORE_JIT_WRITE_PROTECT) &&
+      !jitless) {
     DCHECK(isolate_->RequiresCodeRange());
     // Commit the header, from start to pre-code guard page.
     // We have to commit it as executable becase otherwise we'll not be able

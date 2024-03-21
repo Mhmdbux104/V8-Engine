@@ -2551,13 +2551,15 @@ class V8_NODISCARD AlwaysAllocateScopeForTesting {
 // code page header. The scope can be used from any thread and affects only
 // current thread, see RwxMemoryWriteScope for details about semantics of the
 // scope.
-#if V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT
+#if V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT || \
+    V8_HEAP_USE_BECORE_JIT_WRITE_PROTECT
 using CodePageHeaderModificationScope = RwxMemoryWriteScope;
 #else
 // When write protection of code page headers is not required the scope is
 // a no-op.
 using CodePageHeaderModificationScope = NopRwxMemoryWriteScope;
-#endif  // V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT
+#endif  // V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT ||
+        // V8_HEAP_USE_BECORE_JIT_WRITE_PROTECT
 
 class CodePageMemoryModificationScopeForDebugging {
  public:
@@ -2571,7 +2573,8 @@ class CodePageMemoryModificationScopeForDebugging {
   ~CodePageMemoryModificationScopeForDebugging();
 
  private:
-#if V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT || V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+#if V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT || \
+    V8_HEAP_USE_PKU_JIT_WRITE_PROTECT || V8_HEAP_USE_BECORE_JIT_WRITE_PROTECT
   RwxMemoryWriteScope rwx_write_scope_;
 #endif
 };
