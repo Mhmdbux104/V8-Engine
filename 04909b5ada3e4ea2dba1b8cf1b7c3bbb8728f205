@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "67aa11d4_66876553",
+        "filename": "test/unittests/regexp/regexp-fuzzer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-21T16:37:00Z",
+      "side": 1,
+      "message": "Interesting. I guess it was just my local setup then that\u0027s broken. Running with centipede always produced OOM errors. An running without centipede I saw that apprently the test function was invoked from a different thread than the setup (Failing with error `# Debug check failed: main-thread handle can only be created on the main thread..`).",
+      "parentUuid": "c23e504c_b1487c1b",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dd4c5fe4_ef47e519",
@@ -321,6 +345,30 @@
       "side": 1,
       "message": "So, according to the code, the only incompatible things are unicode and unicode_sets. At least that\u0027s the implementation of the verify method. I have now structured the domain in patchset 10 in a way to create valid sets by construction. Probably not the nicest code, my C++foo is still not that great.\n\nIn the end I also filter using the verifier to ensure nothing is missed.\n\nI wonder though is RegExpFlags and Flags interchangeable? I do this now with the JSRegExp::AsJSRegExpFlags method below. I assume both types refer to the same bit set?",
       "parentUuid": "cbe1e37a_d13e1c02",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee9818a_a63d25e7",
+        "filename": "test/unittests/regexp/regexp-fuzzer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-21T16:37:00Z",
+      "side": 1,
+      "message": "Yes only unicode and unicode_sets are mutually exclusive (currently).\nYour usage of `JSRegExp::AsJSRegExpFlags` is perfectly fine.",
+      "parentUuid": "0109fc77_09e996bf",
       "range": {
         "startLine": 49,
         "startChar": 9,
