@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db3b72b_721ac18d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T12:30:43Z",
+      "side": 1,
+      "message": "Please mention that they are inserted before ElementsKind transitions.",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "644dbf83_d26a15f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T12:30:43Z",
+      "side": 1,
+      "message": "`Before this CL` maybe or something like that?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c9cfdd_2905434f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T12:30:43Z",
+      "side": 1,
+      "message": "strong arrow. maybe\n```\n   \\\n    \u003c\u003d\u003d\u003d bar {} ...\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb42f4c8_5c901226",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T12:30:43Z",
+      "side": 1,
+      "message": "Please update comment.",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "245afbde_d57025a2",
@@ -14,6 +100,108 @@
       "writtenOn": "2024-03-07T15:23:22Z",
       "side": 1,
       "message": "ptal\n\nas discussed offline I\n* added a back pointer\n* added tests\n* and of course fixed some bugs revealed by the tests (thanks for reminding me..)",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb61bce_945a486c",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2640,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T12:30:43Z",
+      "side": 1,
+      "message": "Please add `DEBUG_BOOL \u0026\u0026` to the condition or add #ifdef DEBUG around.",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6daad4_a96a03cd",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T12:30:43Z",
+      "side": 1,
+      "message": "DCHECK_NE(old_map-\u003eprototype(), *prototype);",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49955ca3_17e81b7a",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T12:30:43Z",
+      "side": 1,
+      "message": "I don\u0027t think this back-propagation is necessary. We can rely on the `MapUpdater::FindTargetMap()` to do the generalization even if we go back to the default prototype value.",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b4bb04_4fac9899",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2191,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T12:30:43Z",
+      "side": 1,
+      "message": "IIUC this comment is outdated because we are no longer generalizing properties for prototype transitions.",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90032d65_004c775e",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T12:30:43Z",
+      "side": 1,
+      "message": "The new machinery works more like in `TestReconfigureDataFieldAttribute_GeneralizeField`-based set of tests.\nI\u0027d suggest to leave the `TestGeneralizeFieldWithSpecialTransition` as is and create another function for prototype transitions to make it easier to read.",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a7d707_c7329c3a",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T12:30:43Z",
+      "side": 1,
+      "message": "The prototype transition is not \"special\" (attached to the middle of transition tree) anymore. I think there are much more cases that should be covered by tests. See \u0027TestReconfigureDataFieldAttribute_GeneralizeField\u0027",
       "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
