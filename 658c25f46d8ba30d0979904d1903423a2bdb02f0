@@ -16,6 +16,40 @@
       "message": "Shu, thanks for pointing out to the missed locations for checking kUsing.",
       "revId": "658c25f46d8ba30d0979904d1903423a2bdb02f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cca9671_1cac0a56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-21T00:28:46Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "658c25f46d8ba30d0979904d1903423a2bdb02f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3194a274_929c1bca",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-03-21T00:28:46Z",
+      "side": 1,
+      "message": "Nit: please {} mult-line ifs.",
+      "revId": "658c25f46d8ba30d0979904d1903423a2bdb02f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
