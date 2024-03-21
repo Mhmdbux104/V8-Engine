@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d3b548ef9687e3d1ccf78b162ddf4e8d87355a08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81301116_a6f9a7cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T15:26:13Z",
+      "side": 1,
+      "message": "Chrome compilation issue is being addressed here: https://chromium-review.googlesource.com/c/chromium/src/+/5374778",
+      "revId": "d3b548ef9687e3d1ccf78b162ddf4e8d87355a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
