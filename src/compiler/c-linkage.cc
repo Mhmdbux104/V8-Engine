@@ -359,6 +359,107 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(Zone* zone,
       flags, "c-call");
 }
 
+CallDescriptor* Linkage::GetUnboxedCEntryDescriptor(
+    Zone* zone, const MachineSignature* msig, CallDescriptor::Flags flags) {
+#ifdef UNSUPPORTED_C_LINKAGE
+  // This method should not be called on unknown architectures.
+  FATAL("requested C call descriptor on unsupported architecture");
+  return nullptr;
+#endif
+
+  DCHECK_LE(msig->parameter_count(), static_cast<size_t>(kMaxCParameters));
+
+  LocationSignature::Builder locations(zone, msig->return_count(),
+                                       msig->parameter_count() + 1);
+
+#ifndef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+  // Check the types of the signature.
+  for (size_t i = 0; i < msig->parameter_count(); i++) {
+    MachineType type = msig->GetParam(i);
+    CHECK(!IsFloatingPoint(type.representation()));
+  }
+
+  // Check the return types.
+  for (size_t i = 0; i < locations.return_count_; i++) {
+    MachineType type = msig->GetReturn(i);
+    CHECK(!IsFloatingPoint(type.representation()));
+  }
+#endif
+
+  CHECK_GE(2, locations.return_count_);
+  if (locations.return_count_ > 0) {
+#ifdef FP_RETURN_REGISTER
+    const v8::internal::DoubleRegister kFPReturnRegister = FP_RETURN_REGISTER;
+    auto reg = IsFloatingPoint(msig->GetReturn(0).representation())
+                   ? kFPReturnRegister.code()
+                   : kReturnRegister0.code();
+#else
+    auto reg = kReturnRegister0.code();
+#endif
+    // TODO(chromium:1052746): Use the correctly sized register here (e.g. "al"
+    // if the return type is kBit), so we don't have to use a hacky bitwise AND
+    // elsewhere.
+    locations.AddReturn(LinkageLocation::ForRegister(reg, msig->GetReturn(0)));
+  }
+
+  if (locations.return_count_ > 1) {
+    DCHECK(!IsFloatingPoint(msig->GetReturn(0).representation()));
+
+    locations.AddReturn(LinkageLocation::ForRegister(kReturnRegister1.code(),
+                                                     msig->GetReturn(1)));
+  }
+
+#ifdef PARAM_REGISTERS
+  const v8::internal::Register kParamRegisters[] = {PARAM_REGISTERS};
+  const int kParamRegisterCount = static_cast<int>(arraysize(kParamRegisters));
+#else
+  const v8::internal::Register* kParamRegisters = nullptr;
+  const int kParamRegisterCount = 0;
+#endif
+
+#ifdef FP_PARAM_REGISTERS
+  const DoubleRegister kFPParamRegisters[] = {FP_PARAM_REGISTERS};
+  const size_t kFPParamRegisterCount = arraysize(kFPParamRegisters);
+#else
+  const DoubleRegister* kFPParamRegisters = nullptr;
+  const size_t kFPParamRegisterCount = 0;
+#endif
+
+  // Register for the call target.
+  locations.AddParam(
+      LinkageLocation::ForRegister(r12.code(), MachineType::Pointer()));
+  // Add register and/or stack parameter(s).
+  BuildParameterLocations(msig, kFPParamRegisterCount, kParamRegisterCount,
+                          kFPParamRegisters, kParamRegisters, &locations);
+
+// We use one of the callee-saved registers (R15) in the unboxed c-entry stub to
+// stash away the the return address. Therefore we take R15 out of the list of
+// callee-saved registers here so that the call spills the register themselves
+// if they
+#define CALLEE_SAVE_REGISTERS_FOR_CENTRY rbx, r12, r13, r14
+  const RegList kCalleeSaveRegisters = {CALLEE_SAVE_REGISTERS_FOR_CENTRY};
+#undef CALLEE_SAVE_REGISTERS_FOR_CENTRY
+  const DoubleRegList kCalleeSaveFPRegisters = {CALLEE_SAVE_FP_REGISTERS};
+
+  // The target for C calls is always an address (i.e. machine pointer).
+  MachineType target_type = MachineType::Pointer();
+  LinkageLocation target_loc = LinkageLocation::ForAnyRegister(target_type);
+  flags |= CallDescriptor::kNoAllocate;
+
+  // TODO(saelo): here we probably want to use a c-call specific tag.
+  return zone->New<CallDescriptor>(       // --
+      CallDescriptor::kCallWasmFunction,  // kind
+      kDefaultCodeEntrypointTag,          // tag
+      target_type,                        // target MachineType
+      target_loc,                         // target location
+      locations.Build(),                  // location_sig
+      0,                                  // stack_parameter_count
+      Operator::kNoThrow,                 // properties
+      kCalleeSaveRegisters,               // callee-saved registers
+      kCalleeSaveFPRegisters,             // callee-saved fp regs
+      flags, "c-call");
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

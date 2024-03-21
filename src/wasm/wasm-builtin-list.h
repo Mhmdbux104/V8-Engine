@@ -140,7 +140,8 @@ namespace v8::internal::wasm {
   V(WasmAllocateInOldGeneration)                                               \
   V(IterableToFixedArrayForWasm)                                               \
   V(WasmAllocateZeroedFixedArray)                                              \
-  V(WasmFastApiCallTypeCheckAndUpdateIC)
+  V(WasmFastApiCallTypeCheckAndUpdateIC)                                       \
+  V(UnboxedCEntry)
 
 namespace detail {
 constexpr std::array<uint8_t, static_cast<int>(Builtin::kFirstBytecodeHandler)>

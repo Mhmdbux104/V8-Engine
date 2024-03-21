@@ -1906,41 +1906,47 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     for (size_t i = 1; i < sig->parameter_count(); ++i) {
       builder.AddParam(sig->GetParam(i).machine_type());
     }
-    // Options object.
+    // Options.
     builder.AddParam(MachineType::Pointer());
 
-    base::SmallVector<OpIndex, 16> inputs(param_count + 1);
+    // 1 for the call target
+    base::SmallVector<OpIndex, 16> inputs(param_count + 1 + 1);
 
-    inputs[0] = receiver_handle;
+    int next_input = 0;
 
-    for (size_t i = 1; i < param_count; ++i) {
-      if (sig->GetParam(i).is_reference()) {
-        inputs[i] = __ AdaptLocalArgument(args[i].op);
-      } else {
-        inputs[i] = args[i].op;
-      }
-    }
-
-    inputs[param_count] = options_object;
-
-    const CallDescriptor* call_descriptor =
-        compiler::Linkage::GetSimplifiedCDescriptor(__ graph_zone(),
-                                                    builder.Get());
-    const TSCallDescriptor* ts_call_descriptor = TSCallDescriptor::Create(
-        call_descriptor, compiler::CanThrow::kNo, __ graph_zone());
-    Variable result =
-        __ NewVariable(RegisterRepresentation::FromMachineRepresentation(
-            sig->GetReturn().machine_representation()));
     OpIndex target_address = __ ExternalConstant(ExternalReference::Create(
         env_->fast_api_targets[func_index].load(std::memory_order_relaxed),
         ExternalReference::FAST_C_CALL));
-    OpIndex ret_val = __ Call(target_address, OpIndex::Invalid(),
+    inputs[next_input++] = target_address;
+    inputs[next_input++] = receiver_handle;
+
+    for (size_t i = 1; i < param_count; ++i) {
+      if (sig->GetParam(i).is_reference()) {
+        inputs[next_input++] = __ AdaptLocalArgument(args[i].op);
+      } else {
+        inputs[next_input++] = args[i].op;
+      }
+    }
+
+    inputs[next_input++] = options_object;
+
+    const CallDescriptor* call_descriptor =
+        compiler::Linkage::GetUnboxedCEntryDescriptor(__ graph_zone(),
+                                                      builder.Get());
+    const TSCallDescriptor* ts_call_descriptor = TSCallDescriptor::Create(
+        call_descriptor, compiler::CanThrow::kNo, __ graph_zone());
+    OpIndex target =
+        __ RelocatableWasmBuiltinCallTarget(Builtin::kUnboxedCEntry);
+    OpIndex ret_val = __ Call(target, OpIndex::Invalid(),
                               base::VectorOf(inputs), ts_call_descriptor);
 
     if (env_->fast_api_return_is_bool[func_index]) {
       ret_val = __ WordBitwiseAnd(ret_val, __ Word32Constant(0xff),
                                   WordRepresentation::Word32());
     }
+    Variable result =
+        __ NewVariable(RegisterRepresentation::FromMachineRepresentation(
+            sig->GetReturn().machine_representation()));
     IF (__ Load(options_object, LoadOp::Kind::RawAligned(),
                 MemoryRepresentation::Uint32(),
                 offsetof(v8::FastApiCallbackOptions, fallback))) {

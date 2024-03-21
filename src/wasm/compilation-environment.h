@@ -64,6 +64,8 @@ struct CompilationEnv {
 
   std::atomic<bool>* fast_api_return_is_bool;
 
+  const Address centry;
+
   // Create a {CompilationEnv} object for compilation. The caller has to ensure
   // that the {WasmModule} pointer stays valid while the {CompilationEnv} is
   // being used.
@@ -76,12 +78,14 @@ struct CompilationEnv {
                            WasmFeatures enabled_features,
                            DynamicTiering dynamic_tiering,
                            std::atomic<Address>* fast_api_targets,
-                           std::atomic<bool>* fast_api_return_is_bool)
+                           std::atomic<bool>* fast_api_return_is_bool,
+                           const Address centry)
       : module(module),
         enabled_features(enabled_features),
         dynamic_tiering(dynamic_tiering),
         fast_api_targets(fast_api_targets),
-        fast_api_return_is_bool(fast_api_return_is_bool) {}
+        fast_api_return_is_bool(fast_api_return_is_bool),
+        centry(centry) {}
 };
 
 // The wire bytes are either owned by the StreamingDecoder, or (after streaming)

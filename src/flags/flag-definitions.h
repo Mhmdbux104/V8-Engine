@@ -1603,6 +1603,7 @@ DEFINE_SIZE_T(
 DEFINE_SIZE_T(wasm_inlining_min_budget, 50,
               "minimum graph size budget (in TF nodes) for which the "
               "wasm_inlinining_factor does not apply")
+DEFINE_EXPERIMENTAL_FEATURE(unboxed_centry, "Use the unboxed CEntry")
 DEFINE_BOOL(wasm_inlining_ignore_call_counts, false,
             "Ignore call counts when considering inlining candidates. The flag "
             "is supposed to be used for fuzzing")

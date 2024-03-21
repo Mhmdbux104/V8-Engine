@@ -401,6 +401,10 @@ class V8_EXPORT_PRIVATE Linkage : public NON_EXPORTED_BASE(ZoneObject) {
       Zone* zone, const MachineSignature* sig,
       CallDescriptor::Flags flags = CallDescriptor::kNoFlags);
 
+  static CallDescriptor* GetUnboxedCEntryDescriptor(
+      Zone* zone, const MachineSignature* sig,
+      CallDescriptor::Flags flags = CallDescriptor::kNoFlags);
+
   // Get the location of an (incoming) parameter to this function.
   LinkageLocation GetParameterLocation(int index) const {
     return incoming_->GetInputLocation(index + 1);  // + 1 to skip target.

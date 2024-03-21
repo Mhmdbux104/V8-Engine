@@ -437,6 +437,9 @@ WellKnownImport CheckForWellKnownImport(
     native_module->set_fast_api_return_is_bool(
         func_index, func_data->GetCSignature(0)->ReturnInfo().GetType() ==
                         CTypeInfo::Type::kBool);
+    native_module->set_centry(isolate->builtins()
+                                  ->code(Builtin::kUnboxedCEntry)
+                                  ->instruction_start());
 
     Handle<HeapObject> js_signature(sfi->api_func_data()->signature(), isolate);
     Handle<WasmFastApiCallData> fast_api_call_data =

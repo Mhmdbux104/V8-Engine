@@ -1763,60 +1763,60 @@ void Isolate::RequestInvalidateNoProfilingProtector() {
 
 namespace {
 
-void ReportBootstrappingException(Handle<Object> exception,
-                                  MessageLocation* location) {
-  base::OS::PrintError("Exception thrown during bootstrapping\n");
-  if (location == nullptr || location->script().is_null()) return;
-  // We are bootstrapping and caught an error where the location is set
-  // and we have a script for the location.
-  // In this case we could have an extension (or an internal error
-  // somewhere) and we print out the line number at which the error occurred
-  // to the console for easier debugging.
-  int line_number =
-      location->script()->GetLineNumber(location->start_pos()) + 1;
-  if (IsString(*exception) && IsString(location->script()->name())) {
-    base::OS::PrintError(
-        "Extension or internal compilation error: %s in %s at line %d.\n",
-        String::cast(*exception)->ToCString().get(),
-        String::cast(location->script()->name())->ToCString().get(),
-        line_number);
-  } else if (IsString(location->script()->name())) {
-    base::OS::PrintError(
-        "Extension or internal compilation error in %s at line %d.\n",
-        String::cast(location->script()->name())->ToCString().get(),
-        line_number);
-  } else if (IsString(*exception)) {
-    base::OS::PrintError("Extension or internal compilation error: %s.\n",
-                         String::cast(*exception)->ToCString().get());
-  } else {
-    base::OS::PrintError("Extension or internal compilation error.\n");
-  }
-#ifdef OBJECT_PRINT
-  // Since comments and empty lines have been stripped from the source of
-  // builtins, print the actual source here so that line numbers match.
-  if (IsString(location->script()->source())) {
-    Handle<String> src(String::cast(location->script()->source()),
-                       location->script()->GetIsolate());
-    PrintF("Failing script:");
-    int len = src->length();
-    if (len == 0) {
-      PrintF(" <not available>\n");
-    } else {
-      PrintF("\n");
-      line_number = 1;
-      PrintF("%5d: ", line_number);
-      for (int i = 0; i < len; i++) {
-        uint16_t character = src->Get(i);
-        PrintF("%c", character);
-        if (character == '\n' && i < len - 2) {
-          PrintF("%5d: ", ++line_number);
-        }
-      }
-      PrintF("\n");
-    }
-  }
-#endif
-}
+// void ReportBootstrappingException(Handle<Object> exception,
+//                                   MessageLocation* location) {
+//   base::OS::PrintError("Exception thrown during bootstrapping\n");
+//   if (location == nullptr || location->script().is_null()) return;
+//   // We are bootstrapping and caught an error where the location is set
+//   // and we have a script for the location.
+//   // In this case we could have an extension (or an internal error
+//   // somewhere) and we print out the line number at which the error occurred
+//   // to the console for easier debugging.
+//   int line_number =
+//       location->script()->GetLineNumber(location->start_pos()) + 1;
+//   if (IsString(*exception) && IsString(location->script()->name())) {
+//     base::OS::PrintError(
+//         "Extension or internal compilation error: %s in %s at line %d.\n",
+//         String::cast(*exception)->ToCString().get(),
+//         String::cast(location->script()->name())->ToCString().get(),
+//         line_number);
+//   } else if (IsString(location->script()->name())) {
+//     base::OS::PrintError(
+//         "Extension or internal compilation error in %s at line %d.\n",
+//         String::cast(location->script()->name())->ToCString().get(),
+//         line_number);
+//   } else if (IsString(*exception)) {
+//     base::OS::PrintError("Extension or internal compilation error: %s.\n",
+//                          String::cast(*exception)->ToCString().get());
+//   } else {
+//     base::OS::PrintError("Extension or internal compilation error.\n");
+//   }
+// #ifdef OBJECT_PRINT
+//   // Since comments and empty lines have been stripped from the source of
+//   // builtins, print the actual source here so that line numbers match.
+//   if (IsString(location->script()->source())) {
+//     Handle<String> src(String::cast(location->script()->source()),
+//                        location->script()->GetIsolate());
+//     PrintF("Failing script:");
+//     int len = src->length();
+//     if (len == 0) {
+//       PrintF(" <not available>\n");
+//     } else {
+//       PrintF("\n");
+//       line_number = 1;
+//       PrintF("%5d: ", line_number);
+//       for (int i = 0; i < len; i++) {
+//         uint16_t character = src->Get(i);
+//         PrintF("%c", character);
+//         if (character == '\n' && i < len - 2) {
+//           PrintF("%5d: ", ++line_number);
+//         }
+//       }
+//       PrintF("\n");
+//     }
+//   }
+// #endif
+// }
 
 }  // anonymous namespace
 
@@ -1907,10 +1907,10 @@ Tagged<Object> Isolate::Throw(Tagged<Object> raw_exception,
   //    captures messages or is verbose (which reports despite the catch).
   // 3) ReThrow from v8::TryCatch: The message from a previous throw still
   //    exists and we preserve it instead of creating a new message.
-  bool requires_message = try_catch_handler() == nullptr ||
-                          try_catch_handler()->is_verbose_ ||
-                          try_catch_handler()->capture_message_;
-  bool rethrowing_message = thread_local_top()->rethrowing_message_;
+  //   bool requires_message = try_catch_handler() == nullptr ||
+  //                           try_catch_handler()->is_verbose_ ||
+  //                           try_catch_handler()->capture_message_;
+  //   bool rethrowing_message = thread_local_top()->rethrowing_message_;
 
   thread_local_top()->rethrowing_message_ = false;
 
@@ -1924,22 +1924,24 @@ Tagged<Object> Isolate::Throw(Tagged<Object> raw_exception,
   }
 
   // Generate the message if required.
-  if (requires_message && !rethrowing_message) {
-    MessageLocation computed_location;
-    // If no location was specified we try to use a computed one instead.
-    if (location == nullptr && ComputeLocation(&computed_location)) {
-      location = &computed_location;
-    }
-    if (bootstrapper()->IsActive()) {
-      // It's not safe to try to make message objects or collect stack traces
-      // while the bootstrapper is active since the infrastructure may not have
-      // been properly initialized.
-      ReportBootstrappingException(exception, location);
-    } else {
-      Handle<Object> message_obj = CreateMessageOrAbort(exception, location);
-      set_pending_message(*message_obj);
-    }
-  }
+  //   if (requires_message && !rethrowing_message) {
+  //     MessageLocation computed_location;
+  //     // If no location was specified we try to use a computed one instead.
+  //     if (location == nullptr && ComputeLocation(&computed_location)) {
+  //       location = &computed_location;
+  //     }
+  //     if (bootstrapper()->IsActive()) {
+  //       // It's not safe to try to make message objects or collect stack
+  //       traces
+  //       // while the bootstrapper is active since the infrastructure may not
+  //       have
+  //       // been properly initialized.
+  //       ReportBootstrappingException(exception, location);
+  //     } else {
+  //       Handle<Object> message_obj = CreateMessageOrAbort(exception,
+  //       location); set_pending_message(*message_obj);
+  //     }
+  //   }
 
   // Set the exception being thrown.
   set_exception(*exception);
@@ -2028,6 +2030,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
     // or to Execution::CallWasm), the returned exception will be sent
     // back to isolate->set_exception(...).
     clear_internal_exception();
+    printf("FoundHandler: %d\n", num_frames_above_handler);
     return exception;
   };
 
@@ -2055,6 +2058,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
       Address instruction_start =
           code->InstructionStart(this, iter.frame()->pc());
       int handler_offset = table.LookupReturn(0);
+      printf("Visited frames: %d\n", visited_frames);
       return FoundHandler(Context(), instruction_start, handler_offset,
                           kNullAddress, iter.frame()->sp(), iter.frame()->fp(),
                           visited_frames);
@@ -2094,6 +2098,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
         Address return_sp = frame->fp() +
                             StandardFrameConstants::kFixedFrameSizeAboveFp -
                             code->stack_slots() * kSystemPointerSize;
+        printf("Visited frames2: %d\n", visited_frames);
         return FoundHandler(Context(), code->instruction_start(), offset,
                             code->constant_pool(), return_sp, frame->fp(),
                             visited_frames);
@@ -2101,6 +2106,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
 
       debug()->clear_restart_frame();
       Tagged<Code> code = *BUILTIN_CODE(this, RestartFrameTrampoline);
+      printf("Visited frames3: %d\n", visited_frames);
       return FoundHandler(Context(), code->instruction_start(), 0,
                           code->constant_pool(), kNullAddress, frame->fp(),
                           visited_frames);

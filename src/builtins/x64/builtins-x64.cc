@@ -4667,6 +4667,88 @@ void Builtins::Generate_DirectCEntry(MacroAssembler* masm) {
   __ int3();  // Unused on this architecture.
 }
 
+void Builtins::Generate_UnboxedCEntry(MacroAssembler* masm) {
+  // Use r15 to pop the return address, because r15 is a callee-saved register.
+  __ popq(r15);
+  __ Call(r12);
+  __ pushq(r15);
+  Label unwind;
+  __ movq(kScratchRegister,
+          Operand(kRootRegister,
+                  IsolateData::fast_c_call_threw_exception_offset()));
+
+  __ Cmp(kScratchRegister, 0);
+  __ j(not_equal, &unwind, Label::kNear);
+  __ Ret();
+  __ bind(&unwind);
+
+  __ movq(
+      Operand(kRootRegister, IsolateData::fast_c_call_threw_exception_offset()),
+      Immediate(0));
+  using ER = ExternalReference;
+  ER pending_handler_context_address = ER::Create(
+      IsolateAddressId::kPendingHandlerContextAddress, masm->isolate());
+  ER pending_handler_entrypoint_address = ER::Create(
+      IsolateAddressId::kPendingHandlerEntrypointAddress, masm->isolate());
+  ER pending_handler_fp_address =
+      ER::Create(IsolateAddressId::kPendingHandlerFPAddress, masm->isolate());
+  ER pending_handler_sp_address =
+      ER::Create(IsolateAddressId::kPendingHandlerSPAddress, masm->isolate());
+
+  // Reset the javascript_execution_assert flag. It was set by the fast API call
+  ER javascript_execution_assert =
+      ExternalReference::javascript_execution_assert(masm->isolate());
+  __ movb(masm->ExternalReferenceAsOperand(javascript_execution_assert),
+          Immediate(1));
+
+  // Ask the runtime for help to determine the handler. This will set rax to
+  // contain the current exception, don't clobber it.
+  ER find_handler = ER::Create(Runtime::kUnwindAndFindExceptionHandler);
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ Move(kCArgRegs[0], 0);  // argc.
+    __ Move(kCArgRegs[1], 0);  // argv.
+    __ Move(kCArgRegs[2], ER::isolate_address(masm->isolate()));
+    __ PrepareCallCFunction(3);
+    __ CallCFunction(find_handler, 3, SetIsolateDataSlots::kNo);
+  }
+
+#ifdef V8_ENABLE_CET_SHADOW_STACK
+  // Drop frames from the shadow stack.
+  ER num_frames_above_pending_handler_address = ER::Create(
+      IsolateAddressId::kNumFramesAbovePendingHandlerAddress, masm->isolate());
+  __ movq(rcx, masm->ExternalReferenceAsOperand(
+                   num_frames_above_pending_handler_address));
+  __ IncsspqIfSupported(rcx, kScratchRegister);
+#endif  // V8_ENABLE_CET_SHADOW_STACK
+
+  // Retrieve the handler context, SP and FP.
+  __ movq(rsi,
+          masm->ExternalReferenceAsOperand(pending_handler_context_address));
+  __ movq(rsp, masm->ExternalReferenceAsOperand(pending_handler_sp_address));
+  __ movq(rbp, masm->ExternalReferenceAsOperand(pending_handler_fp_address));
+
+  // If the handler is a JS frame, restore the context to the frame. Note that
+  // the context will be set to (rsi == 0) for non-JS frames.
+  Label skip;
+  __ testq(rsi, rsi);
+  __ j(zero, &skip, Label::kNear);
+  __ movq(Operand(rbp, StandardFrameConstants::kContextOffset), rsi);
+  __ bind(&skip);
+
+  // Clear c_entry_fp, like we do in `LeaveExitFrame`.
+  ER c_entry_fp_address =
+      ER::Create(IsolateAddressId::kCEntryFPAddress, masm->isolate());
+  Operand c_entry_fp_operand =
+      masm->ExternalReferenceAsOperand(c_entry_fp_address);
+  __ movq(c_entry_fp_operand, Immediate(0));
+
+  // Compute the handler entry address and jump to it.
+  __ movq(rdi,
+          masm->ExternalReferenceAsOperand(pending_handler_entrypoint_address));
+  __ jmp(rdi);
+}
+
 namespace {
 
 void Generate_DeoptimizationEntry(MacroAssembler* masm,

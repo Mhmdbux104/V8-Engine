@@ -788,6 +788,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return fast_api_return_is_bool_.get();
   }
 
+  void set_centry(Address centry) { centry_ = centry; }
+
+  Address centry() const { return centry_; }
+
  private:
   friend class WasmCode;
   friend class WasmCodeAllocator;
@@ -981,6 +985,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   std::unique_ptr<std::atomic<Address>[]> fast_api_targets_;
   std::unique_ptr<std::atomic<bool>[]> fast_api_return_is_bool_;
+  Address centry_;
 };
 
 class V8_EXPORT_PRIVATE WasmCodeManager final {
