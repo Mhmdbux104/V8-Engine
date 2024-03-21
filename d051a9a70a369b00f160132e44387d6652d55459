@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "930059db_56f7cbe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T11:19:24Z",
+      "side": 1,
+      "message": "looks good modulo Release()/delete issue",
+      "revId": "d051a9a70a369b00f160132e44387d6652d55459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e7a1af_f31d76b3",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T11:19:24Z",
+      "side": 1,
+      "message": "Please mention that it\u0027s not going to be possible to pass shared JS objects between Isolates belonging to different Isolate groups.",
+      "revId": "d051a9a70a369b00f160132e44387d6652d55459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a827e33a_e252bca4",
+        "filename": "test/unittests/heap/pool-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T11:19:24Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried that once the global group object is deleted there will be no way to recreate it again. Note that the `IsolateAllocator::FreeProcessWidePtrComprCageForTesting()` didn\u0027t delete the object itself but just put it into freed state and subsequent call to `IsolateAllocator::InitializeOncePerProcess()` just reinitialized the already created object.",
+      "revId": "d051a9a70a369b00f160132e44387d6652d55459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5ad1d0_1b521a8e",
+        "filename": "test/unittests/heap/pool-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-21T11:19:24Z",
+      "side": 1,
+      "message": "Specifically, I\u0027m worried about this call after the `FreeProcessWidePtrComprCageForTesting();` call above.\n\nI guess we don\u0027t run these tests because of the `!V8_ENABLE_SANDBOX` condition above. Could you please try it without the sandbox?",
+      "revId": "d051a9a70a369b00f160132e44387d6652d55459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
