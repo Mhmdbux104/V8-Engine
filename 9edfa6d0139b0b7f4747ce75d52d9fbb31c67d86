@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7467e4ba_bd604d8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-03-21T20:37:57Z",
+      "side": 1,
+      "message": "Please say initialization of what; maybe just prepend `[wasm][jspi]` to the description?",
+      "revId": "9edfa6d0139b0b7f4747ce75d52d9fbb31c67d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b08553ef_df797367",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-03-21T17:46:01Z",
       "side": 1,
       "message": "Added missing initialization for JSPI in bootstrap.\nRemove JSPI init from isolate.cc itself.",
+      "revId": "9edfa6d0139b0b7f4747ce75d52d9fbb31c67d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53683778_266cbd15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-03-21T20:37:57Z",
+      "side": 1,
+      "message": "Code looks good to me. And I\u0027ve patched this on top of https://crrev.com/c/5385244 to verify locally that this fixes the crash I get on that CL without this patch.",
       "revId": "9edfa6d0139b0b7f4747ce75d52d9fbb31c67d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
