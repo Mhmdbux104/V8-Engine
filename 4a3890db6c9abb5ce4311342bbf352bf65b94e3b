@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8981233e_b6745224",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-21T22:22:00Z",
+      "side": 1,
+      "message": "Hi Matthias, \n\nIf I\u0027m  not mistaken, this line seems to get eliminated somewhere in the pipeline. This block is executed during runtime but `ChangeUint32ToUint64` is never generated and causes a number of failures as upper side of result register contains garbage.\n\nThis line which comes right after doesn\u0027t generate code either:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d1249\n\nBoth these instance do generate a sign extension code when running on `wasm-compiler.cc` (if --turboshaft is not used). Would you know where this could be happening?",
+      "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
