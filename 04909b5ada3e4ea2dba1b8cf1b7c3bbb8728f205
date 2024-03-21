@@ -369,6 +369,24 @@
       "parentUuid": "acd51ed1_d4c0dcd0",
       "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796e2517_d25dd69d",
+        "filename": "test/unittests/regexp/regexp-grammar.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-21T14:01:51Z",
+      "side": 1,
+      "message": "I have created our own JS RegExp grammar now. Feel free to use directly in this CL if you want to.\n\nInGrammar (generated): http://gpaste/6280126041423872\nOriginal (antlr) source: http://gpaste/4681251199385600",
+      "parentUuid": "beac7dd5_37047061",
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
