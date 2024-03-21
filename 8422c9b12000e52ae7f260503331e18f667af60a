@@ -22,6 +22,30 @@
       },
       "revId": "8422c9b12000e52ae7f260503331e18f667af60a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc16a26_202478c7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3162,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-21T11:52:08Z",
+      "side": 1,
+      "message": "I don\u0027t think CombineType is wrong. I think SetKnownValue is setting a too specific type to {node}, since we use compare nodes that accept a different type. For instance CheckValueEqualsString. Or in the case of numbers, we do a GetFloat64 and then compare Float64. In any case, I did generalise by passing the type to SetKnownValue.\n\nA follow up CL here would be to force the graph builder to always take the constant alternative instead of the node itself, since they should have \"equivalent\" values. In that case, we would know the type precisely. But i\u0027d rather do this in another CL.",
+      "parentUuid": "03e2f8c7_7d67c248",
+      "range": {
+        "startLine": 3162,
+        "startChar": 16,
+        "endLine": 3162,
+        "endChar": 27
+      },
+      "revId": "8422c9b12000e52ae7f260503331e18f667af60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
