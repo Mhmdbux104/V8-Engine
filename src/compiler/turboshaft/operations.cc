@@ -1476,6 +1476,18 @@ void PrintSimd128Value(std::ostream& os, const uint8_t value[kSimd128Size]) {
   }
   os << std::dec << std::setfill(' ');
 }
+
+void PrintSimd256Value(std::ostream& os, const uint8_t value[kSimd256Size]) {
+  os << "0x" << std::hex << std::setfill('0');
+#ifdef V8_TARGET_BIG_ENDIAN
+  for (int i = 0; i < kSimd256Size; i++) {
+#else
+  for (int i = kSimd256Size - 1; i >= 0; i--) {
+#endif
+    os << std::setw(2) << static_cast<int>(value[i]);
+  }
+  os << std::dec << std::setfill(' ');
+}
 }  // namespace
 
 void Simd128ConstantOp::PrintOptions(std::ostream& os) const {
@@ -1698,6 +1710,10 @@ std::ostream& operator<<(std::ostream& os, Simd256ShiftOp::Kind kind) {
     FOREACH_SIMD_256_SHIFT_OPCODE(PRINT_KIND)
   }
 #undef PRINT_KIND
+}
+
+void Simd256ShuffleOp::PrintOptions(std::ostream& os) const {
+  PrintSimd256Value(os, shuffle);
 }
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
