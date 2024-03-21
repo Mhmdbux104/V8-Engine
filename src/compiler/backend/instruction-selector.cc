@@ -5475,6 +5475,10 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
 #undef VISIT_SIMD_256_UNARY
       }
     }
+    case Opcode::kSimd256Shuffle: {
+      MarkAsSimd256(node);
+      return VisitI8x32Shuffle(node);
+    }
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
     case Opcode::kLoadStackPointer:
