@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "07689b47_9707a6b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-21T14:19:14Z",
+      "side": 1,
+      "message": "Maybe put a short comment that this handles correct translation of multiple forward edge loops of Maglev to the one forward edge loop in Turboshaft. It reads a bit like it adds support for multiple forward edges to Turboshaft loops.",
+      "revId": "69232e79401f0cca606e537176337b65096eb24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6e7fc032_268c3a3b",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-03-20T10:57:58Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "69232e79401f0cca606e537176337b65096eb24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49c72fe_1870398e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-21T14:19:14Z",
+      "side": 1,
+      "message": "LGTM % comment",
       "revId": "69232e79401f0cca606e537176337b65096eb24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
