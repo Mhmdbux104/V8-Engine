@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b099d0c5_85cd84ca",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-21T12:54:40Z",
+      "side": 1,
+      "message": "Nice, I didn\u0027t know we have this. 😊",
+      "parentUuid": "bcc4cc48_f5885351",
+      "range": {
+        "startLine": 576,
+        "startChar": 25,
+        "endLine": 576,
+        "endChar": 66
+      },
+      "revId": "abc62444fca70b9f7e2a2ca8dd192b480bba585d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d47f2ccf_30ee7f7a",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-03-21T12:47:32Z",
       "side": 1,
       "message": "This looks weird. I think that instead you should just keep `m.ChangeInt32ToInt64` but make Parameter 1 a Int32 (by changing `StreamBuilder m(this, type, type, type)` to `StreamBuilder m(this, type, type, MachineType::Int32());` above.",
+      "range": {
+        "startLine": 645,
+        "startChar": 13,
+        "endLine": 645,
+        "endChar": 75
+      },
+      "revId": "abc62444fca70b9f7e2a2ca8dd192b480bba585d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327e7598_614df7e5",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-21T12:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d47f2ccf_30ee7f7a",
       "range": {
         "startLine": 645,
         "startChar": 13,
