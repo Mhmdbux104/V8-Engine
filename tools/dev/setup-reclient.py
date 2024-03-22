@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+# Copyright 2024 the V8 project authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+"""\
+Convenience script to set up reclient (aka "remoteexec").
+"""
+
+from enum import IntEnum
+import json
+from pathlib import Path
+import platform
+import re
+import subprocess
+
+V8_DIR = Path(__file__).resolve().parent.parent.parent
+GCLIENT_FILE_PATH = V8_DIR.parent / ".gclient"
+
+RBE_INSTANCE = "projects/rbe-chromium-untrusted/instances/default_instance"
+
+
+class MachineType(IntEnum):
+  EXTERNAL = 0
+  GOOGLE_DESKTOP = 1
+  GOOGLE_LAPTOP = 2
+
+
+MACHINE_TYPE_NAME = {
+    MachineType.EXTERNAL: "External",
+    MachineType.GOOGLE_DESKTOP: "Google Desktop",
+    MachineType.GOOGLE_LAPTOP: "Google Laptop",
+}
+
+
+def InstallGCloudPublic():
+  existing = subprocess.check_output("which gcloud", shell=True).decode('utf-8')
+  if existing:
+    print("GCloud is already installed, great.")
+    return
+  print("Downloading and running GCloud installer. "
+        "Please let it add the CLI tools to your PATH when prompted.")
+  subprocess.check_call(
+      "curl -o gcloud-install.sh https://sdk.cloud.google.com", shell=True)
+  subprocess.check_call("bash gcloud-install.sh", shell=True)
+  subprocess.check_call("rm gcloud-install.sh", shell=True)
+
+
+def UpdateGCloud():
+  try:
+    gcloud_version = subprocess.check_output(
+        "gcloud version 2>/dev/null | grep 'Google Cloud SDK'", shell=True)
+    gcloud_version = gcloud_version.decode("utf-8").strip()
+    gcloud_version = int(re.search(r"(\d+)\.\d+\.\d+", gcloud_version).group(1))
+    print(f"Detected gcloud version: {gcloud_version}")
+  except:
+    print("Error running 'gcloud version'. "
+          "Please fix your gcloud installation manually.")
+    return False
+  if gcloud_version < 455:
+    print("Found old gcloud, updating.")
+    subprocess.check_call("gcloud components update", shell=True)
+  return True
+
+
+def UpdateGclientFile(mode):
+  if not GCLIENT_FILE_PATH.exists():
+    print(f".gclient not found, bug in this script?")
+    return False
+  with open(GCLIENT_FILE_PATH) as f:
+    content = f.read()
+  try:
+    config_dict = {}
+    exec(content, config_dict)
+  except SyntaxError:
+    print(f"Error parsing .gclient: {content}")
+    return False
+  v8_solution_found = False
+  for solution in config_dict["solutions"]:
+    if (solution["name"] == "v8" or
+        solution["url"] == "https://chromium.googlesource.com/v8/v8.git"):
+      v8_solution_found = True
+      if "custom_vars" in solution:
+        custom_vars = solution["custom_vars"]
+        if custom_vars.get("download_remoteexec_cfg", False) == True:
+          if (mode == MachineType.GOOGLE_DESKTOP or
+              custom_vars.get("rbe_instance", "") == RBE_INSTANCE):
+            # Nothing to do.
+            return True
+      else:
+        custom_vars = solution["custom_vars"] = {}
+      custom_vars["download_remoteexec_cfg"] = True
+      if mode != MachineType.GOOGLE_DESKTOP:
+        custom_vars["rbe_instance"] = RBE_INSTANCE
+  if not v8_solution_found:
+    print("Error: v8 solution not found in .gclient")
+    return False
+  new_content = ""
+  for entry, value in config_dict.items():
+    if entry == "__builtins__":
+      continue
+    if entry == "solutions":
+      new_content += f"{entry} = {json.dumps(value, indent=2)}\n"
+    else:
+      new_content += f"{entry} = {json.dumps(value)}\n"
+  with open(GCLIENT_FILE_PATH, "w") as f:
+    f.write(new_content)
+  return True
+
+
+def PromptLogin(mode):
+  domain = "chromium.org"
+  if mode in (MachineType.GOOGLE_DESKTOP, MachineType.GOOGLE_LAPTOP):
+    domain = "google.com"
+  print(f"Please log in with your {domain} account:")
+
+
+def CipdLogin(mode):
+  PromptLogin(mode)
+  subprocess.check_call("cipd auth-login", shell=True)
+  subprocess.check_call("gclient sync -D", shell=True)
+
+
+def GcloudLogin(mode):
+  PromptLogin(mode)
+  subprocess.check_call("gcloud auth login --update-adc", shell=True)
+
+
+def SetupLinux():
+  mode = MachineType.EXTERNAL
+  LSB_RELEASE = Path("/etc/lsb-release")
+  if LSB_RELEASE.exists():
+    with open(LSB_RELEASE) as f:
+      lsb_release = f.read()
+      if "GOOGLE_ROLE=desktop" in lsb_release:
+        mode = MachineType.GOOGLE_DESKTOP
+      elif "GOOGLE_ROLE=laptop" in lsb_release:
+        mode = MachineType.GOOGLE_LAPTOP
+  print(f"Detected machine type: {MACHINE_TYPE_NAME[mode]}")
+
+  if not UpdateGclientFile(mode):
+    return
+  CipdLogin(mode)
+
+  # Google desktops: gcert will be sufficient for authentication.
+  # Google laptops: install gcloud via apt.
+  if mode == MachineType.GOOGLE_LAPTOP:
+    print("Installing gcloud, please authenticate for 'sudo':")
+    subprocess.check_call("sudo apt install -y google-cloud-cli", shell=True)
+    if not UpdateGCloud():
+      return
+    GcloudLogin(mode)
+  # Non-Google machines: install gcloud the public way.
+  elif mode == MachineType.EXTERNAL:
+    InstallGCloudPublic()
+    if not UpdateGCloud():
+      return
+    GcloudLogin(mode)
+
+
+def SetupMac():
+  mode = MachineType.EXTERNAL
+  if Path("/usr/local/google").exists():
+    print(
+        "Looks like this could be a Google corp machine, is that correct? "
+        "[Y/n] ",
+        end="")
+    while True:
+      answer = input()
+      if answer == "" or answer.lower() == "y":
+        mode = MachineType.GOOGLE_LAPTOP
+        break
+      if answer.lower() == "n":
+        break
+      print(f"Answer '{answer}' not understood, please say 'y' or 'n'.")
+  print(f"Machine type: {MACHINE_TYPE_NAME[mode]}")
+
+  if not UpdateGclientFile(mode):
+    return
+  CipdLogin(mode)
+
+  InstallGCloudPublic()
+  if not UpdateGCloud():
+    return
+  GcloudLogin(mode)
+
+
+if __name__ == "__main__":
+  if platform.system() == "Linux":
+    SetupLinux()
+  elif platform.system() == "Darwin":
+    SetupMac()
+  else:
+    print("Platforms other than Linux and Mac are not yet implemented, sorry")
