@@ -1682,7 +1682,6 @@ TEST_F(InstructionSelectorTest, EqualZeroAndBranch) {
     EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(0)));
   }
 }
-
 // -----------------------------------------------------------------------------
 // Add and subtract instructions with overflow.
 
