@@ -56,6 +56,30 @@
       },
       "revId": "07222979101bac1a30edff670a03255bcc34aec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1239233_68fece8d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-03-22T20:13:47Z",
+      "side": 1,
+      "message": "That makes sense. I added a new helper. While I was doing that, I realized that we have `IsConstVariable` helper (in `globals.h`) and I changed it in one of the previous patches and included `kUsing` mode. That name no longer represents what is the functionality of that helper, so I changed it to `IsImmutableLexicalOrPrivateVariableMode`. Please let me know if you agree with this change as well and (unfortunately) I need your vote again. Thanks!",
+      "parentUuid": "a357c46a_a73c6c02",
+      "range": {
+        "startLine": 515,
+        "startChar": 18,
+        "endLine": 516,
+        "endChar": 60
+      },
+      "revId": "07222979101bac1a30edff670a03255bcc34aec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
