@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff4d357_ed54985c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-22T16:20:08Z",
+      "side": 1,
+      "message": "looks good, \"just\" comments about tests",
+      "revId": "f1006a64d7b7510e11fc3eae356012cd3dd1d982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c1e591_ce8af7ff",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2223,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-22T16:20:08Z",
+      "side": 1,
+      "message": "How about setting up `expectations_a/b` according to `direction` value and then checking both \n```\n CHECK(expectations_b.Check(*new_map_b));\n CHECK(expectations_a.Check(*new_map_a));\n```\n?",
+      "revId": "f1006a64d7b7510e11fc3eae356012cd3dd1d982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f372ce_bc6a40c0",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-22T16:20:08Z",
+      "side": 1,
+      "message": "Typo.",
+      "range": {
+        "startLine": 2289,
+        "startChar": 37,
+        "endLine": 2289,
+        "endChar": 40
+      },
+      "revId": "f1006a64d7b7510e11fc3eae356012cd3dd1d982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465f1096_60091bac",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-22T16:20:08Z",
+      "side": 1,
+      "message": "I think these kind of loops give impression that we are testing all possible combinations here while it\u0027s not actually true (not all combinations are valid ones). Additionally, having respective triples spread in different lists of `ElementsKindTransitionTestExpecations` is also harder to follow than in the old code.\n\nCould you please use the old approach of explicitly stating the from/to/expected configurations?\n\n```\n    TestGeneralizeFieldWithSpecialTransition(\n        \u0026configs[i],\n        {PropertyConstness::kMutable, Representation::Smi(), any_type},\n        {PropertyConstness::kMutable, Representation::HeapObject(), value_type},\n        {PropertyConstness::kMutable, Representation::Tagged(), any_type},\n        kFieldOwnerDependency);\n    ...\n```\nDespite some code duplication it also eases debugging of the failed test cases.\n\nFor these two Owning/NotOwning variants this whole loop could be moved out to another helper function.",
+      "revId": "f1006a64d7b7510e11fc3eae356012cd3dd1d982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222c2751_13c49bbc",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-22T16:20:08Z",
+      "side": 1,
+      "message": "This loop is fine to me though.",
+      "revId": "f1006a64d7b7510e11fc3eae356012cd3dd1d982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95da10b_ec498f6f",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-22T16:20:08Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "f1006a64d7b7510e11fc3eae356012cd3dd1d982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
