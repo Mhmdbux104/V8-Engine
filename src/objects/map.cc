@@ -607,9 +607,10 @@ void Map::DeprecateTransitionTree(Isolate* isolate) {
 }
 
 // Installs |new_descriptors| over the current instance_descriptors to ensure
-// proper sharing of descriptor arrays.
+// proper sharing of descriptor arrays. Updates {max_enum_cache_length}
 void Map::ReplaceDescriptors(Isolate* isolate,
-                             Tagged<DescriptorArray> new_descriptors) {
+                             Tagged<DescriptorArray> new_descriptors,
+                             bool* has_any_enum_cache) {
   PtrComprCageBase cage_base(isolate);
   // Don't overwrite the empty descriptor array or initial map's descriptors.
   if (NumberOfOwnDescriptors() == 0 ||
@@ -630,6 +631,10 @@ void Map::ReplaceDescriptors(Isolate* isolate,
     if (!current->TryGetBackPointer(cage_base, &next)) {
       break;  // Stop overwriting at initial map.
     }
+    *has_any_enum_cache |= current->instance_descriptors(cage_base)
+                               ->enum_cache()
+                               ->keys()
+                               ->length() > 0;
     current->SetEnumLength(kInvalidEnumCacheSentinel);
     current->UpdateDescriptors(isolate, new_descriptors,
                                current->NumberOfOwnDescriptors());

@@ -1003,7 +1003,8 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   void DeprecateTransitionTree(Isolate* isolate);
 
   void ReplaceDescriptors(Isolate* isolate,
-                          Tagged<DescriptorArray> new_descriptors);
+                          Tagged<DescriptorArray> new_descriptors,
+                          bool* has_any_enum_cache);
 
   // This is the replacement for IsMap() which avoids reading the instance type
   // but compares the object's map against given meta_map, so it can be used
