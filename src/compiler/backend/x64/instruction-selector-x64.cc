@@ -83,6 +83,14 @@ bool LhsIsNotOnlyConstant(turboshaft::Graph* graph,
                           turboshaft::OpIndex right_idx) {
   using namespace turboshaft;  // NOLINT(build/namespaces)
 
+  if (v8_flags.turboshaft_assert_types) {
+    // The AssertTypesReducer can introduce constants on the left hand-side of
+    // binops, and there is no MachineOptimizationReducer coming afterwards to
+    // normalize this. Since this is a DEBUG-only reducer, we don't really care
+    // that there is a constant on the left hand-side in that case.
+    return true;
+  }
+
   const Operation& left = graph->Get(left_idx);
   const Operation& right = graph->Get(right_idx);
 
