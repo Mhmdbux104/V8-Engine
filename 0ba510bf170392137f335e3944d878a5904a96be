@@ -16,6 +16,23 @@
       "message": "PTAL (this is rebased on top of the DEPS roll to check it)",
       "revId": "0ba510bf170392137f335e3944d878a5904a96be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e4dbbd_72e65d19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-03-22T17:39:49Z",
+      "side": 1,
+      "message": "The CL depends on the roll that can\u0027t land, there for CQ might not be able to land this...",
+      "revId": "0ba510bf170392137f335e3944d878a5904a96be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
