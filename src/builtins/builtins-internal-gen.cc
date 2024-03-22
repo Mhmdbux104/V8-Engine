@@ -4,6 +4,7 @@
 
 #include "src/api/api.h"
 #include "src/baseline/baseline.h"
+#include "src/builtins/builtins-constructor-gen.h"
 #include "src/builtins/builtins-inl.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/codegen/code-stub-assembler-inl.h"
@@ -971,10 +972,10 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
 
 namespace {
 
-class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
+class SetOrCopyDataPropertiesAssembler : public AccessorAssembler {
  public:
   explicit SetOrCopyDataPropertiesAssembler(compiler::CodeAssemblerState* state)
-      : CodeStubAssembler(state) {}
+      : AccessorAssembler(state) {}
 
  protected:
   TNode<JSObject> AllocateJsObjectTarget(TNode<Context> context) {
@@ -987,7 +988,7 @@ class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
     return target;
   }
   TNode<Object> SetOrCopyDataProperties(
-      TNode<Context> context, TNode<JSReceiver> target, TNode<Object> source,
+      TNode<Context> context, TNode<JSReceiver> target_, TNode<Object> source,
       Label* if_runtime,
       base::Optional<TNode<IntPtrT>> excluded_property_count = base::nullopt,
       base::Optional<TNode<IntPtrT>> excluded_property_base = base::nullopt,
@@ -995,6 +996,7 @@ class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
     Label if_done(this), if_noelements(this),
         if_sourcenotjsobject(this, Label::kDeferred);
 
+    TVARIABLE(JSReceiver, target, target_);
     // JSPrimitiveWrapper wrappers for numbers don't have any enumerable own
     // properties, so we can immediately skip the whole operation if {source} is
     // a Smi.
@@ -1018,22 +1020,31 @@ class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
       // store. If the source for that store equals the target, this will
       // invalidate the cached representation of the source. Handle this case
       // in runtime.
-      TNode<Map> target_map = LoadMap(target);
+      TNode<Map> target_map = LoadMap(target.value());
       GotoIf(IsDeprecatedMap(target_map), if_runtime);
       if (use_set) {
         TNode<BoolT> target_is_simple_receiver = IsSimpleObjectMap(target_map);
         ForEachEnumerableOwnProperty(
             context, source_map, CAST(source), kEnumerationOrder,
-            [=](TNode<Name> key, TNode<Object> value) {
+            [&](TNode<Name> key, TNode<Object> value) {
               KeyedStoreGenericGenerator::SetProperty(
-                  state(), context, target, target_is_simple_receiver, key,
-                  value, LanguageMode::kStrict);
+                  state(), context, target.value(), target_is_simple_receiver,
+                  key, value, LanguageMode::kStrict);
             },
             if_runtime);
+        Goto(&if_done);
       } else {
+        Label if_empty_object(this);
+        if (!excluded_property_count && !excluded_property_base) {
+          TNode<NativeContext> native_context = LoadNativeContext(context);
+          GotoIf(TaggedEqual(target_map,
+                             LoadObjectFunctionInitialMap(native_context)),
+                 &if_empty_object);
+        }
+
         ForEachEnumerableOwnProperty(
             context, source_map, CAST(source), kEnumerationOrder,
-            [=](TNode<Name> key, TNode<Object> value) {
+            [&](TNode<Name> key, TNode<Object> value) {
               Label skip(this);
               if (excluded_property_count.has_value()) {
                 BuildFastLoop<IntPtrT>(
@@ -1051,14 +1062,99 @@ class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
                     1, LoopUnrollingMode::kNo, IndexAdvanceMode::kPost);
               }
 
-              CallBuiltin(Builtin::kCreateDataProperty, context, target, key,
-                          value);
+              CallBuiltin(Builtin::kCreateDataProperty, context, target.value(),
+                          key, value);
               Goto(&skip);
               Bind(&skip);
             },
             if_runtime);
+        Goto(&if_done);
+
+        if (!excluded_property_count && !excluded_property_base) {
+          Bind(&if_empty_object);
+          {
+            CSA_DCHECK(this, InstanceTypeEqual(LoadMapInstanceType(source_map),
+                                               JS_OBJECT_TYPE));
+
+            TVARIABLE(HeapObject, var_properties, EmptyFixedArrayConstant());
+            TVARIABLE(FixedArray, var_elements, EmptyFixedArrayConstant());
+
+            // The IC fast case should only be taken if the result map a
+            // compatible elements kind with the source object.
+            TNode<FixedArrayBase> source_elements = LoadElements(CAST(source));
+
+            auto flag = ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW;
+            var_elements = CAST(CloneFixedArray(source_elements, flag));
+
+            Label allocate_object(this);
+            // Copy the PropertyArray backing store. The source PropertyArray
+            // must be either an Smi, or a PropertyArray.
+            // FIXME: Make a CSA macro for this
+            TNode<Object> source_properties = LoadObjectField(
+                CAST(source), JSObject::kPropertiesOrHashOffset);
+            {
+              GotoIf(TaggedIsSmi(source_properties), &allocate_object);
+              GotoIf(IsEmptyFixedArray(source_properties), &allocate_object);
+
+              // This IC requires that the source object has fast properties.
+              TNode<PropertyArray> source_property_array =
+                  CAST(source_properties);
+
+              TNode<IntPtrT> length =
+                  LoadPropertyArrayLength(source_property_array);
+              GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &allocate_object);
+
+              TNode<PropertyArray> property_array =
+                  AllocatePropertyArray(length);
+              FillPropertyArrayWithUndefined(property_array, IntPtrConstant(0),
+                                             length);
+              CopyPropertyArrayValues(source_property_array, property_array,
+                                      length, SKIP_WRITE_BARRIER,
+                                      DestroySource::kNo);
+              var_properties = property_array;
+            }
+
+            Goto(&allocate_object);
+            BIND(&allocate_object);
+
+            TNode<JSObject> object =
+                UncheckedCast<JSObject>(AllocateJSObjectFromMap(
+                    source_map, var_properties.value(), var_elements.value(),
+                    AllocationFlag::kNone,
+                    SlackTrackingMode::kDontInitializeInObjectProperties));
+
+            // Lastly, clone any in-object properties.
+            TNode<IntPtrT> result_start =
+                LoadMapInobjectPropertiesStartInWords(source_map);
+            TNode<IntPtrT> result_size = LoadMapInstanceSizeInWords(source_map);
+
+            // Just copy the fields as raw data (pretending that there are no
+            // mutable HeapNumbers). This doesn't need write barriers.
+            BuildFastLoop<IntPtrT>(
+                result_start, result_size,
+                [=](TNode<IntPtrT> field_index) {
+                  TNode<IntPtrT> field_offset = TimesTaggedSize(field_index);
+                  TNode<TaggedT> field =
+                      LoadObjectField<TaggedT>(CAST(source), field_offset);
+                  StoreObjectFieldNoWriteBarrier(object, field_offset, field);
+                },
+                1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+
+            // We need to go through the {object} again here and properly clone
+            // them. We use a second loop here to ensure that the GC (and heap
+            // verifier) always sees properly initialized objects, i.e. never
+            // hits undefined values in double fields.
+            TNode<IntPtrT> start_offset = TimesTaggedSize(result_start);
+            TNode<IntPtrT> end_offset = TimesTaggedSize(result_size);
+            ConstructorBuiltinsAssembler(state())
+                .CopyMutableHeapNumbersInObject(object, start_offset,
+                                                end_offset);
+
+            target = object;
+            Goto(&if_done);
+          }
+        }
       }
-      Goto(&if_done);
     }
 
     BIND(&if_sourcenotjsobject);
@@ -1075,7 +1171,7 @@ class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
     }
 
     BIND(&if_done);
-    return target;
+    return target.value();
   }
 };
 
