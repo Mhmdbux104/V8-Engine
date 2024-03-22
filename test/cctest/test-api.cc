@@ -3016,9 +3016,8 @@ TEST(InternalFieldsSubclassing) {
   v8::Isolate* isolate = env->GetIsolate();
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   v8::HandleScope scope(isolate);
-  for (int nof_embedder_fields = 0;
-       nof_embedder_fields < i::JSObject::kMaxEmbedderFields;
-       nof_embedder_fields++) {
+  for (int nof_embedder_fields = i::JSObject::kMaxEmbedderFields - 1;
+       nof_embedder_fields >= 0; nof_embedder_fields--) {
     Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(isolate);
     Local<v8::ObjectTemplate> instance_templ = templ->InstanceTemplate();
     instance_templ->SetInternalFieldCount(nof_embedder_fields);
@@ -3066,10 +3065,8 @@ TEST(InternalFieldsSubclassing) {
                    kMaxNofProperties - 1,
                    kMaxNofProperties + 1,
                    kMaxNofProperties + 2,
-                   kMaxNofProperties * 2,
                    kMaxNofProperties * 2};
-    for (size_t i = 0; i < arraysize(sizes); i++) {
-      int nof_properties = sizes[i];
+    for (int nof_properties : sizes) {
       bool in_object_only = nof_properties <= kMaxNofProperties;
       std::ostringstream src;
       // Assembler source string for a subclass with {nof_properties}
@@ -3101,7 +3098,19 @@ TEST(InternalFieldsSubclassing) {
 #endif
       CHECK_EQ(nof_embedder_fields, value->InternalFieldCount());
       if (in_object_only) {
-        CHECK_LE(nof_properties, i_value->map()->GetInObjectProperties());
+        if (!(nof_properties <= i_value->map()->GetInObjectProperties())) {
+          std::cerr << "kMaxNofProperties: " << kMaxNofProperties << std::endl;
+          std::cerr << "nof_embedder_fields: " << nof_embedder_fields
+                    << std::endl;
+          std::cerr << "nof_properties: " << nof_properties << std::endl;
+          std::cerr << "GetInObjectProperties(): "
+                    << i_value->map()->GetInObjectProperties() << std::endl;
+          std::cerr << "Source:" << std::endl << src.str() << std::endl;
+          std::cerr << "Properties:" << std::endl;
+          i_value->PrintProperties(std::cerr);
+          std::cerr << std::endl;
+          CHECK(false);
+        }
       } else {
         CHECK_LE(i_value->map()->GetInObjectProperties(), kMaxNofProperties);
       }
