@@ -39,6 +39,30 @@
       },
       "revId": "2ab9ce05adee4d799a2260f01443f342218f3db2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc3a5b51_94349fac",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-22T10:26:41Z",
+      "side": 1,
+      "message": "Resolved, the truncation is indeed duplicate.",
+      "parentUuid": "cc6faf0c_59ea7c73",
+      "range": {
+        "startLine": 1053,
+        "startChar": 0,
+        "endLine": 1054,
+        "endChar": 57
+      },
+      "revId": "2ab9ce05adee4d799a2260f01443f342218f3db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

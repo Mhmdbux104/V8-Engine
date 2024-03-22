@@ -16,6 +16,24 @@
       "message": "Hi Matthias, \n\nIf I\u0027m  not mistaken, this line seems to get eliminated somewhere in the pipeline. This block is executed during runtime but `ChangeUint32ToUint64` is never generated and causes a number of failures as upper side of result register contains garbage.\n\nThis line which comes right after doesn\u0027t generate code either:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d1249\n\nBoth these instance do generate a sign extension code when running on `wasm-compiler.cc` (if --turboshaft is not used). Would you know where this could be happening?",
       "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958fe554_0120eb0e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-22T10:26:41Z",
+      "side": 1,
+      "message": "Hi Milad, this operation is defined to do zero-extension, so generally speaking it shouldn\u0027t be eliminated.\nDo you have a small-ish reproducer of a failing test case that you could inspect with `--trace-turbo`? If you hit this line, the `ChangeOp` should appear in the turboshaft graph and then you could see if it \"survives\" until the instruction selector. If it does, it should hit https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/ppc/instruction-selector-ppc.cc;l\u003d1896.\nIf it doesn\u0027t then it would be relevant at which phase it disappears.",
+      "parentUuid": "8981233e_b6745224",
+      "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
