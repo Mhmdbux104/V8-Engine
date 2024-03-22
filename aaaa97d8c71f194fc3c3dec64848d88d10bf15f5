@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28ad0c9_6bf0a8ca",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-22T15:00:56Z",
+      "side": 1,
+      "message": "todo implement sbx version",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 6
+      },
+      "revId": "aaaa97d8c71f194fc3c3dec64848d88d10bf15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eda5b0d_de4f3e1a",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-22T15:00:56Z",
+      "side": 1,
+      "message": "TODO",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 9
+      },
+      "revId": "aaaa97d8c71f194fc3c3dec64848d88d10bf15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1737ae0_c33bd957",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-22T15:00:56Z",
+      "side": 1,
+      "message": "TODO fix the tests",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 8
+      },
+      "revId": "aaaa97d8c71f194fc3c3dec64848d88d10bf15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f8cfa7_f38c92cd",
+        "filename": "test/cctest/test-debug-helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-22T15:00:56Z",
+      "side": 1,
+      "message": "TODO: fix",
+      "range": {
+        "startLine": 335,
+        "startChar": 5,
+        "endLine": 335,
+        "endChar": 10
+      },
+      "revId": "aaaa97d8c71f194fc3c3dec64848d88d10bf15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180d6fb7_1d036974",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-22T15:00:56Z",
+      "side": 1,
+      "message": "TODO: fix",
+      "range": {
+        "startLine": 370,
+        "startChar": 15,
+        "endLine": 370,
+        "endChar": 37
+      },
+      "revId": "aaaa97d8c71f194fc3c3dec64848d88d10bf15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
