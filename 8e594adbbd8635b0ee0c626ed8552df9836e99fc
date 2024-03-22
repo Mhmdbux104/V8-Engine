@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "159d8a6a_4d01ece4",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T16:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b4a6cf_e979ed59",
+      "revId": "8e594adbbd8635b0ee0c626ed8552df9836e99fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0527aab2_ee048b7d",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87b4c4b_fb08e739",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T16:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0527aab2_ee048b7d",
+      "range": {
+        "startLine": 1054,
+        "startChar": 6,
+        "endLine": 1054,
+        "endChar": 28
+      },
+      "revId": "8e594adbbd8635b0ee0c626ed8552df9836e99fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "045e6afb_8ad422a5",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-03-22T16:42:48Z",
       "side": 1,
       "message": "Given that this equal to `to_replace` in this loop there\u0027s no need to check it over and over again. How about moving this to the caller...",
+      "range": {
+        "startLine": 634,
+        "startChar": 27,
+        "endLine": 634,
+        "endChar": 67
+      },
+      "revId": "8e594adbbd8635b0ee0c626ed8552df9836e99fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f88e8ef_68e3c60f",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T16:56:02Z",
+      "side": 1,
+      "message": "Whups indeed, definitely :)",
+      "parentUuid": "045e6afb_8ad422a5",
       "range": {
         "startLine": 634,
         "startChar": 27,

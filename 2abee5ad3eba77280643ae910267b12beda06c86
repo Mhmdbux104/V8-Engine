@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8445b3e3_9125208d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T16:56:02Z",
+      "side": 1,
+      "message": "Right, much simpler like that, thanks Igor! PTAL! :)",
+      "revId": "2abee5ad3eba77280643ae910267b12beda06c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
