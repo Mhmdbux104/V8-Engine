@@ -16,6 +16,138 @@
       "message": "Hi Darius, PTAL, Thanks!",
       "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568f74b3_79bfca99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T09:20:07Z",
+      "side": 1,
+      "message": "LGTM % small comments :)",
+      "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6addcb_4fd079ee",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T09:20:07Z",
+      "side": 1,
+      "message": "This should not happen for Turboshaft because you check `.IsZero` earlier in instruction-selector.cc, right? If so, maybe add a `DCHECK_IMPLIES(Adapter::IsTurboshaft, !all_zeros)`?",
+      "range": {
+        "startLine": 1403,
+        "startChar": 2,
+        "endLine": 1404,
+        "endChar": 66
+      },
+      "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a19570_ae0508fe",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T09:20:07Z",
+      "side": 1,
+      "message": "What about \n```\ntemplate \u003csize_t size\u003e \nPrintSimdValue(std::ostream\u0026 os, const uint8_t value[size])\n```\n?",
+      "range": {
+        "startLine": 1472,
+        "startChar": 0,
+        "endLine": 1472,
+        "endChar": 71
+      },
+      "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be376744_e7ceec8d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T09:20:07Z",
+      "side": 1,
+      "message": "Use `.Cast` rather than `TryCast` when you don\u0027t plan to check whether the Cast succeeded or not (here, if the `TryCast` fails, you\u0027ll get a segfault on `op0-\u003evalue` later; with the `Cast` you\u0027ll get a DCHECK failure during the `Cast`).",
+      "range": {
+        "startLine": 364,
+        "startChar": 26,
+        "endLine": 364,
+        "endChar": 33
+      },
+      "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f85469_175704fa",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T09:20:07Z",
+      "side": 1,
+      "message": "Same thing here, use `.Cast`",
+      "range": {
+        "startLine": 368,
+        "startChar": 26,
+        "endLine": 368,
+        "endChar": 33
+      },
+      "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2501d3_9e84111b",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T09:20:07Z",
+      "side": 1,
+      "message": "Not that many unsupported things remaining! :)",
+      "range": {
+        "startLine": 1092,
+        "startChar": 0,
+        "endLine": 1094,
+        "endChar": 62
+      },
+      "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
