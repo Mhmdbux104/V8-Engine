@@ -70,6 +70,24 @@
       "parentUuid": "be2f2b61_d340889e",
       "revId": "88a7b195629e12f5663385361a26ef64b81e0808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0856b9_0f19190c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-22T10:07:12Z",
+      "side": 1,
+      "message": "No worries for the delay, on the contrary, I\u0027m quite busy so this allowed me to make progress on other things 😄\n\nFYI: since one or two weeks, the JavaScript pipeline doesn\u0027t use the Turbofan instruction selector anymore by default. The builtin pipeline will very soon (\u003d~ in a few weeks I\u0027d say) stop using the Turbofan one as well. And the Wasm pipeline is currently finching to use the Turboshaft instruction selector; and should in a few months (one or two I\u0027d guess) use it by default.\nSo yea, no need to spend too much time trying to support Turbofan in the backend anymore :)",
+      "parentUuid": "164d26aa_bc597d52",
+      "revId": "88a7b195629e12f5663385361a26ef64b81e0808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
