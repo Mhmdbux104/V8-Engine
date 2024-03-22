@@ -34,6 +34,16 @@ constexpr MemoryChunk::MainThreadFlags
 // static
 constexpr MemoryChunk::MainThreadFlags MemoryChunk::kCopyOnFlipFlagsMask;
 
+MemoryChunk::MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata)
+    : main_thread_flags_(flags),
+#ifdef V8_ENABLE_SANDBOX
+      metadata_index_(metadata->MetadataTableIndex(address()))
+#else
+      metadata_(metadata)
+#endif
+{
+}
+
 void MemoryChunk::InitializationMemoryFence() {
   base::SeqCst_MemoryFence();
 
@@ -176,6 +186,26 @@ void MemoryChunk::SetYoungGenerationPageFlags(MarkingMode marking_mode) {
 
   SetFlagsNonExecutable(flags_to_set, flags_to_set);
   ClearFlagsNonExecutable(flags_to_clear);
+}
+
+MemoryChunkMetadata* MemoryChunk::Metadata() {
+  // If this changes, we also need to update
+  // CodeStubAssembler::PageMetadataFromMemoryChunk
+#ifdef V8_ENABLE_SANDBOX
+  return MemoryChunkMetadata::FromIndex(metadata_index_);
+#else
+  return metadata_;
+#endif
+}
+
+const MemoryChunkMetadata* MemoryChunk::Metadata() const {
+  // If this changes, we also need to update
+  // CodeStubAssembler::PageMetadataFromMemoryChunk
+#ifdef V8_ENABLE_SANDBOX
+  return MemoryChunkMetadata::FromIndex(metadata_index_);
+#else
+  return metadata_;
+#endif
 }
 
 }  // namespace internal

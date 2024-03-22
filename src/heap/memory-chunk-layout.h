@@ -45,14 +45,18 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
   k##Name##Offset, k##Name##End = k##Name##Offset + sizeof(Type) - 1
   enum Header {
     FIELD(uintptr_t, Flags),
+#ifdef V8_ENABLE_SANDBOX
+    FIELD(uint32_t, MetadataIndex),
+#else
     FIELD(MemoryChunkMetadata*, Metadata),
-    kEndOfMetadataPointer,
+#endif
+    kEndOfMetadataIndex,
     kMemoryChunkHeaderSize =
-        kEndOfMetadataPointer +
-        ((kEndOfMetadataPointer % kMemoryChunkAlignment) == 0
+        kEndOfMetadataIndex +
+        ((kEndOfMetadataIndex % kMemoryChunkAlignment) == 0
              ? 0
              : kMemoryChunkAlignment -
-                   (kEndOfMetadataPointer % kMemoryChunkAlignment)),
+                   (kEndOfMetadataIndex % kMemoryChunkAlignment)),
   };
   // Note that the order of the fields is performance sensitive. Often accessed
   // fields should be on the same cache line.

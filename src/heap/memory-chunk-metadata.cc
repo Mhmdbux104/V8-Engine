@@ -9,6 +9,7 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/marking-inl.h"
+#include "src/heap/trusted-range.h"
 #include "src/objects/heap-object.h"
 #include "src/utils/allocation.h"
 
@@ -19,9 +20,7 @@ MemoryChunkMetadata::MemoryChunkMetadata(Heap* heap, BaseSpace* space,
                                          size_t chunk_size, Address area_start,
                                          Address area_end,
                                          VirtualMemory reservation)
-    :
-
-      reservation_(std::move(reservation)),
+    : reservation_(std::move(reservation)),
       allocated_bytes_(area_end - area_start),
       high_water_mark_(area_start -
                        MemoryChunk::FromAddress(area_start)->address()),
@@ -29,7 +28,51 @@ MemoryChunkMetadata::MemoryChunkMetadata(Heap* heap, BaseSpace* space,
       area_end_(area_end),
       heap_(heap),
       area_start_(area_start),
-      owner_(space) {}
+      owner_(space) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK_IMPLIES(
+      metadata_pointer_table_[MetadataTableIndex(area_start_)] != nullptr,
+      metadata_pointer_table_[MetadataTableIndex(area_start_)] == this);
+  metadata_pointer_table_[MetadataTableIndex(area_start_)] = this;
+#endif
+}
+
+MemoryChunkMetadata::~MemoryChunkMetadata() {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK_EQ(metadata_pointer_table_[MetadataTableIndex(area_start_)], this);
+  metadata_pointer_table_[MetadataTableIndex(area_start_)] = nullptr;
+#endif
+}
+
+#ifdef V8_ENABLE_SANDBOX
+
+MemoryChunkMetadata* MemoryChunkMetadata::metadata_pointer_table_[] = {nullptr};
+
+// static
+uint32_t MemoryChunkMetadata::MetadataTableIndex(Address address) {
+  uint32_t index;
+  if (V8HeapCompressionScheme::GetPtrComprCageBaseAddress(address) ==
+      V8HeapCompressionScheme::base()) {
+    static_assert(kPtrComprCageReservationSize == kPtrComprCageBaseAlignment);
+    Tagged_t offset = V8HeapCompressionScheme::CompressAny(address);
+    DCHECK_LT(offset >> kPageSizeBits, kPagesInMainCage);
+    index = kMainCageMetadataOffset + (offset >> kPageSizeBits);
+  } else if (TrustedRange::GetProcessWideTrustedRange()->region().contains(
+                 address)) {
+    Tagged_t offset = TrustedSpaceCompressionScheme::CompressAny(address);
+    DCHECK_LT(offset >> kPageSizeBits, kPagesInTrustedCage);
+    index = kTrustedSpaceMetadataOffset + (offset >> kPageSizeBits);
+  } else {
+    CodeRange* code_range = CodeRange::GetProcessWideCodeRange();
+    DCHECK(code_range->region().contains(address));
+    uint32_t offset = static_cast<uint32_t>(address - code_range->base());
+    DCHECK_LT(offset >> kPageSizeBits, kPagesInCodeCage);
+    index = kCodeRangeMetadataOffset + (offset >> kPageSizeBits);
+  }
+  DCHECK_LT(index, kMetadataPointerTableSize);
+  return index;
+}
+#endif
 
 bool MemoryChunkMetadata::InOldSpace() const {
   return owner()->identity() == OLD_SPACE;
@@ -71,8 +114,13 @@ class BasicMemoryChunkValidator {
   // Computed offsets should match the compiler generated ones.
   static_assert(MemoryChunkLayout::kFlagsOffset ==
                 offsetof(MemoryChunk, main_thread_flags_));
+#ifdef V8_ENABLE_SANDBOX
+  static_assert(MemoryChunkLayout::kMetadataIndexOffset ==
+                offsetof(MemoryChunk, metadata_index_));
+#else
   static_assert(MemoryChunkLayout::kMetadataOffset ==
                 offsetof(MemoryChunk, metadata_));
+#endif
 
   static_assert(MemoryChunkLayout::kSizeOffset ==
                 offsetof(MemoryChunkMetadata, size_));

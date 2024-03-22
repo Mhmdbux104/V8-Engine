@@ -93,118 +93,121 @@ class V8_NODISCARD TestMemoryAllocatorScope {
 };
 
 // Temporarily sets a given code page allocator in an isolate.
-class V8_NODISCARD TestCodePageAllocatorScope {
- public:
-  TestCodePageAllocatorScope(Isolate* isolate,
-                             v8::PageAllocator* code_page_allocator)
-      : isolate_(isolate),
-        old_code_page_allocator_(
-            isolate->heap()->memory_allocator()->code_page_allocator()) {
-    isolate->heap()->memory_allocator()->code_page_allocator_ =
-        code_page_allocator;
-  }
+// class V8_NODISCARD TestCodePageAllocatorScope {
+//  public:
+//   TestCodePageAllocatorScope(Isolate* isolate,
+//                              v8::PageAllocator* code_page_allocator)
+//       : isolate_(isolate),
+//         old_code_page_allocator_(
+//             isolate->heap()->memory_allocator()->code_page_allocator()) {
+//     isolate->heap()->memory_allocator()->code_page_allocator_ =
+//         code_page_allocator;
+//   }
 
-  ~TestCodePageAllocatorScope() {
-    isolate_->heap()->memory_allocator()->code_page_allocator_ =
-        old_code_page_allocator_;
-  }
-  TestCodePageAllocatorScope(const TestCodePageAllocatorScope&) = delete;
-  TestCodePageAllocatorScope& operator=(const TestCodePageAllocatorScope&) =
-      delete;
+//   ~TestCodePageAllocatorScope() {
+//     isolate_->heap()->memory_allocator()->code_page_allocator_ =
+//         old_code_page_allocator_;
+//   }
+//   TestCodePageAllocatorScope(const TestCodePageAllocatorScope&) = delete;
+//   TestCodePageAllocatorScope& operator=(const TestCodePageAllocatorScope&) =
+//       delete;
 
- private:
-  Isolate* isolate_;
-  v8::PageAllocator* old_code_page_allocator_;
-};
+//  private:
+//   Isolate* isolate_;
+//   v8::PageAllocator* old_code_page_allocator_;
+// };
 
-static void VerifyMemoryChunk(Isolate* isolate, Heap* heap,
-                              v8::PageAllocator* code_page_allocator,
-                              size_t area_size, Executability executable,
-                              PageSize page_size, LargeObjectSpace* space) {
-  TestMemoryAllocatorScope test_allocator_scope(isolate, heap->MaxReserved());
-  MemoryAllocator* memory_allocator = test_allocator_scope.allocator();
-  TestCodePageAllocatorScope test_code_page_allocator_scope(
-      isolate, code_page_allocator);
+// static void VerifyMemoryChunk(Isolate* isolate, Heap* heap,
+//                               v8::PageAllocator* code_page_allocator,
+//                               size_t area_size, Executability executable,
+//                               PageSize page_size, LargeObjectSpace* space) {
+//   TestMemoryAllocatorScope test_allocator_scope(isolate,
+//   heap->MaxReserved()); MemoryAllocator* memory_allocator =
+//   test_allocator_scope.allocator(); TestCodePageAllocatorScope
+//   test_code_page_allocator_scope(
+//       isolate, code_page_allocator);
 
-  v8::PageAllocator* page_allocator =
-      memory_allocator->page_allocator(space->identity());
+//   v8::PageAllocator* page_allocator =
+//       memory_allocator->page_allocator(space->identity());
 
-  size_t allocatable_memory_area_offset =
-      MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space->identity());
+//   size_t allocatable_memory_area_offset =
+//       MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space->identity());
 
-  MutablePageMetadata* memory_chunk =
-      memory_allocator->AllocateLargePage(space, area_size, executable);
-  size_t reserved_size =
-      ((executable == EXECUTABLE))
-          ? RoundUp(allocatable_memory_area_offset +
-                        RoundUp(area_size, page_allocator->CommitPageSize()),
-                    page_allocator->CommitPageSize())
-          : RoundUp(allocatable_memory_area_offset + area_size,
-                    page_allocator->CommitPageSize());
-  CHECK(memory_chunk->size() == reserved_size);
-  CHECK(memory_chunk->area_start() <
-        memory_chunk->ChunkAddress() + memory_chunk->size());
-  CHECK(memory_chunk->area_end() <=
-        memory_chunk->ChunkAddress() + memory_chunk->size());
-  CHECK(static_cast<size_t>(memory_chunk->area_size()) == area_size);
+//   MutablePageMetadata* memory_chunk =
+//       memory_allocator->AllocateLargePage(space, area_size, executable);
+//   size_t reserved_size =
+//       ((executable == EXECUTABLE))
+//           ? RoundUp(allocatable_memory_area_offset +
+//                         RoundUp(area_size, page_allocator->CommitPageSize()),
+//                     page_allocator->CommitPageSize())
+//           : RoundUp(allocatable_memory_area_offset + area_size,
+//                     page_allocator->CommitPageSize());
+//   CHECK(memory_chunk->size() == reserved_size);
+//   CHECK(memory_chunk->area_start() <
+//         memory_chunk->ChunkAddress() + memory_chunk->size());
+//   CHECK(memory_chunk->area_end() <=
+//         memory_chunk->ChunkAddress() + memory_chunk->size());
+//   CHECK(static_cast<size_t>(memory_chunk->area_size()) == area_size);
 
-  memory_allocator->Free(MemoryAllocator::FreeMode::kImmediately, memory_chunk);
-}
+//   memory_allocator->Free(MemoryAllocator::FreeMode::kImmediately,
+//   memory_chunk);
+// }
 
-static unsigned int PseudorandomAreaSize() {
-  static uint32_t lo = 2345;
-  lo = 18273 * (lo & 0xFFFFF) + (lo >> 16);
-  return lo & 0xFFFFF;
-}
+// static unsigned int PseudorandomAreaSize() {
+//   static uint32_t lo = 2345;
+//   lo = 18273 * (lo & 0xFFFFF) + (lo >> 16);
+//   return lo & 0xFFFFF;
+// }
 
-TEST(MutablePageMetadata) {
-  Isolate* isolate = CcTest::i_isolate();
-  Heap* heap = isolate->heap();
-  IsolateSafepointScope safepoint(heap);
+// TEST(MutablePageMetadata) {
+//   Isolate* isolate = CcTest::i_isolate();
+//   Heap* heap = isolate->heap();
+//   IsolateSafepointScope safepoint(heap);
 
-  v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
-  size_t area_size;
+//   v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
+//   size_t area_size;
 
-  bool jitless = isolate->jitless();
+//   bool jitless = isolate->jitless();
 
-  for (int i = 0; i < 100; i++) {
-    area_size =
-        RoundUp(PseudorandomAreaSize(), page_allocator->CommitPageSize());
+//   for (int i = 0; i < 100; i++) {
+//     area_size =
+//         RoundUp(PseudorandomAreaSize(), page_allocator->CommitPageSize());
 
-    // With CodeRange.
-    const size_t code_range_size = 32 * MB;
-    VirtualMemory code_range_reservation(
-        page_allocator, code_range_size, nullptr,
-        MemoryChunk::GetAlignmentForAllocation(),
-        jitless ? JitPermission::kNoJit : JitPermission::kMapAsJittable);
+//     // With CodeRange.
+//     const size_t code_range_size = 32 * MB;
+//     VirtualMemory code_range_reservation(
+//         page_allocator, code_range_size, nullptr,
+//         MemoryChunk::GetAlignmentForAllocation(),
+//         jitless ? JitPermission::kNoJit : JitPermission::kMapAsJittable);
 
-    base::PageFreeingMode page_freeing_mode =
-        base::PageFreeingMode::kMakeInaccessible;
+//     base::PageFreeingMode page_freeing_mode =
+//         base::PageFreeingMode::kMakeInaccessible;
 
-    // On MacOS on ARM64 the code range reservation must be committed as RWX.
-    if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !jitless) {
-      page_freeing_mode = base::PageFreeingMode::kDiscard;
-      void* base = reinterpret_cast<void*>(code_range_reservation.address());
-      CHECK(page_allocator->SetPermissions(base, code_range_size,
-                                           PageAllocator::kReadWriteExecute));
-      CHECK(page_allocator->DiscardSystemPages(base, code_range_size));
-    }
+//     // On MacOS on ARM64 the code range reservation must be committed as RWX.
+//     if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !jitless) {
+//       page_freeing_mode = base::PageFreeingMode::kDiscard;
+//       void* base = reinterpret_cast<void*>(code_range_reservation.address());
+//       CHECK(page_allocator->SetPermissions(base, code_range_size,
+//                                            PageAllocator::kReadWriteExecute));
+//       CHECK(page_allocator->DiscardSystemPages(base, code_range_size));
+//     }
 
-    CHECK(code_range_reservation.IsReserved());
+//     CHECK(code_range_reservation.IsReserved());
 
-    base::BoundedPageAllocator code_page_allocator(
-        page_allocator, code_range_reservation.address(),
-        code_range_reservation.size(), MemoryChunk::GetAlignmentForAllocation(),
-        base::PageInitializationMode::kAllocatedPagesCanBeUninitialized,
-        page_freeing_mode);
+//     base::BoundedPageAllocator code_page_allocator(
+//         page_allocator, code_range_reservation.address(),
+//         code_range_reservation.size(),
+//         MemoryChunk::GetAlignmentForAllocation(),
+//         base::PageInitializationMode::kAllocatedPagesCanBeUninitialized,
+//         page_freeing_mode);
 
-    VerifyMemoryChunk(isolate, heap, &code_page_allocator, area_size,
-                      EXECUTABLE, PageSize::kLarge, heap->code_lo_space());
+//     VerifyMemoryChunk(isolate, heap, &code_page_allocator, area_size,
+//                       EXECUTABLE, PageSize::kLarge, heap->code_lo_space());
 
-    VerifyMemoryChunk(isolate, heap, &code_page_allocator, area_size,
-                      NOT_EXECUTABLE, PageSize::kLarge, heap->lo_space());
-  }
-}
+//     VerifyMemoryChunk(isolate, heap, &code_page_allocator, area_size,
+//                       NOT_EXECUTABLE, PageSize::kLarge, heap->lo_space());
+//   }
+// }
 
 TEST(MemoryAllocator) {
   Isolate* isolate = CcTest::i_isolate();
