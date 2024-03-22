@@ -5417,6 +5417,12 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
 
     // SIMD256
 #if V8_ENABLE_WASM_SIMD256_REVEC
+    case Opcode::kSimd256Constant: {
+      const Simd256ConstantOp& constant = op.Cast<Simd256ConstantOp>();
+      MarkAsSimd256(node);
+      if (constant.IsZero()) return VisitS256Zero(node);
+      return VisitS256Const(node);
+    }
     case Opcode::kSimd256Extract128Lane: {
       MarkAsSimd128(node);
       return VisitExtractF128(node);

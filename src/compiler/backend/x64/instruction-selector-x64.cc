@@ -5633,17 +5633,18 @@ void InstructionSelectorT<Adapter>::VisitS128Const(node_t node) {
   }
 }
 
-template <>
-void InstructionSelectorT<TurboshaftAdapter>::VisitS256Const(node_t node) {
-  UNIMPLEMENTED();
-}
-
-template <>
-void InstructionSelectorT<TurbofanAdapter>::VisitS256Const(node_t node) {
-  X64OperandGeneratorT<TurbofanAdapter> g(this);
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitS256Const(node_t node) {
+  X64OperandGeneratorT<Adapter> g(this);
   static const int kUint32Immediates = kSimd256Size / sizeof(uint32_t);
   uint32_t val[kUint32Immediates];
-  memcpy(val, S256ImmediateParameterOf(node->op()).data(), kSimd256Size);
+  if constexpr (Adapter::IsTurboshaft) {
+    const turboshaft::Simd256ConstantOp& constant =
+        this->Get(node).template Cast<turboshaft::Simd256ConstantOp>();
+    memcpy(val, constant.value, kSimd256Size);
+  } else {
+    memcpy(val, S256ImmediateParameterOf(node->op()).data(), kSimd256Size);
+  }
   // If all bytes are zeros or ones, avoid emitting code for generic constants
   bool all_zeros = std::all_of(std::begin(val), std::end(val),
                                [](uint32_t v) { return v == 0; });
