@@ -16,6 +16,46 @@
       "message": "Leszek, I made some new changes to make sure we handled `using` the same as `const` in checks. I would appreciate it if you take a look and stamp code owner for the files. Thanks!",
       "revId": "07222979101bac1a30edff670a03255bcc34aec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b30305a_defb9377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-22T11:00:06Z",
+      "side": 1,
+      "message": "lgtm modulo extracting out a helper.",
+      "revId": "07222979101bac1a30edff670a03255bcc34aec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a357c46a_a73c6c02",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-22T11:00:06Z",
+      "side": 1,
+      "message": "throughout the CL: Please wrap in a helper (e.g. `IsImmutableLexicalVariableMode` or similar), since it seems like const and using are pretty much equivalent aside from the additional try-finally-dispose generated in the bytecode.",
+      "range": {
+        "startLine": 515,
+        "startChar": 18,
+        "endLine": 516,
+        "endChar": 60
+      },
+      "revId": "07222979101bac1a30edff670a03255bcc34aec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
