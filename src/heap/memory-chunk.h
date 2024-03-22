@@ -126,8 +126,7 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
       MainThreadFlags(POINTERS_FROM_HERE_ARE_INTERESTING) |
       MainThreadFlags(INCREMENTAL_MARKING);
 
-  MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata)
-      : main_thread_flags_(flags), metadata_(metadata) {}
+  MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata);
 
   V8_INLINE Address address() const { return reinterpret_cast<Address>(this); }
 
@@ -149,17 +148,10 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     return FromAddress(object.ptr());
   }
 
-  V8_INLINE MemoryChunkMetadata* Metadata() {
-    // If this changes, we also need to update
-    // CodeStubAssembler::PageMetadataFromMemoryChunk
-    return metadata_;
-  }
+  // TODO(sroettger): make these inline again
+  MemoryChunkMetadata* Metadata();
 
-  V8_INLINE const MemoryChunkMetadata* Metadata() const {
-    // If this changes, we also need to update
-    // CodeStubAssembler::PageMetadataFromMemoryChunk
-    return metadata_;
-  }
+  const MemoryChunkMetadata* Metadata() const;
 
   V8_INLINE bool IsFlagSet(Flag flag) const {
     return main_thread_flags_ & flag;
@@ -312,7 +304,11 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   // component (e.g. marker, sweeper, compilation, allocation) is running.
   MainThreadFlags main_thread_flags_;
 
+#ifdef V8_ENABLE_SANDBOX
+  uint32_t metadata_index_;
+#else
   MemoryChunkMetadata* metadata_;
+#endif
 
   static constexpr intptr_t kAlignment =
       (static_cast<uintptr_t>(1) << kPageSizeBits);
