@@ -69,6 +69,8 @@
 #include "src/init/bootstrapper.h"
 #include "src/init/setup-isolate.h"
 #include "src/init/v8.h"
+#include "src/interpreter/bytecode-array-iterator.h"
+#include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter.h"
 #include "src/libsampler/sampler.h"
 #include "src/logging/counters.h"
@@ -2904,6 +2906,166 @@ bool WalkPromiseTreeInternal(
   return caught;
 }
 
+// Helper functions to scan for calls to .catch. But do we want them to live
+// here or somewhere else? Some methods might be better moved to
+// BytecodeArrayIterator.
+
+enum PromiseMethod { kThen, kCatch, kFinally, kInvalid };
+
+// Requires the iterator to be on a GetNamedProperty instruction
+PromiseMethod GetPromiseMethod(
+    Isolate* isolate, const interpreter::BytecodeArrayIterator& iterator) {
+  Handle<Object> object = iterator.GetConstantForIndexOperand(1, isolate);
+  if (!IsString(*object)) {
+    return kInvalid;
+  }
+  std::string str(Handle<String>::cast(object)->ToCString().get());
+  if (str.compare("then") == 0) {
+    return kThen;
+  } else if (str.compare("catch") == 0) {
+    return kCatch;
+  } else if (str.compare("finally") == 0) {
+    return kFinally;
+  } else {
+    return kInvalid;
+  }
+}
+
+// Requires the iterator to be on a Star instruction
+int GetSavedRegisterIndex(const interpreter::BytecodeArrayIterator& iterator) {
+  interpreter::Bytecode bytecode = iterator.current_bytecode();
+  if (interpreter::Bytecodes::IsShortStar(bytecode)) {
+    return interpreter::Register::FromShortStar(bytecode).index();
+  } else {
+    CHECK_EQ(bytecode, interpreter::Bytecode::kStar);
+    CHECK_EQ(interpreter::Bytecodes::NumberOfOperands(bytecode), 1);
+    CHECK_EQ(interpreter::Bytecodes::GetOperandTypes(bytecode)[0],
+             interpreter::OperandType::kRegOut);
+    return iterator.GetRegisterOperand(0).index();
+  }
+}
+
+bool CallsCatchMethod(Isolate* isolate, Handle<BytecodeArray> bytecode_array,
+                      int offset) {
+  interpreter::BytecodeArrayIterator iterator(bytecode_array, offset);
+
+  while (!iterator.done()) {
+    // We should be on a call instruction of some kind. While we could check
+    // this, it may be difficult to create an exhaustive list of instructions
+    // that could call, such as property getters.
+
+    iterator.Advance();
+    // Next instruction should be a Star (save immediate to register)
+    if (iterator.done() ||
+        !interpreter::Bytecodes::IsAnyStar(iterator.current_bytecode())) {
+      return false;
+    }
+    // The register it stores to will be assumed to be our promise
+    int promise_register = GetSavedRegisterIndex(iterator);
+
+    // TODO(crbug/40283993): Should we loop over non-matching instructions here
+    // to allow code like
+    // `const promise = foo(); console.log(...); promise.catch(...);`?
+
+    iterator.Advance();
+    // We should be on a GetNamedProperty instruction.
+    if (iterator.done() ||
+        iterator.current_bytecode() !=
+            interpreter::Bytecode::kGetNamedProperty ||
+        iterator.GetRegisterOperand(0).index() != promise_register) {
+      return false;
+    }
+    PromiseMethod method = GetPromiseMethod(isolate, iterator);
+    if (method == kInvalid) {
+      return false;
+    }
+
+    iterator.Advance();
+    // Next instruction should be a Star (save immediate to register)
+    if (iterator.done() ||
+        !interpreter::Bytecodes::IsAnyStar(iterator.current_bytecode())) {
+      return false;
+    }
+    // The register it stores to will be assumed to be our promise
+    int method_register = GetSavedRegisterIndex(iterator);
+
+    // Now we step over multiple instructions creating the arguments for the
+    // method.
+    while (true) {
+      iterator.Advance();
+      if (iterator.done()) {
+        return false;
+      }
+      interpreter::Bytecode bytecode = iterator.current_bytecode();
+      if (bytecode == interpreter::Bytecode::kCallProperty1 ||
+          bytecode == interpreter::Bytecode::kCallProperty2) {
+        // This is a call property call of the right size, but is it a call of
+        // the method and on the promise?
+        if (iterator.GetRegisterOperand(0).index() == method_register &&
+            iterator.GetRegisterOperand(1).index() == promise_register) {
+          // This is our method call, but does it catch?
+          if (method == kCatch ||
+              (method == kThen &&
+               bytecode == interpreter::Bytecode::kCallProperty2)) {
+            return true;
+          }
+          // Break out of the inner loop, continuing the outer loop. We
+          // will use the same procedure to check for chained method calls.
+          break;
+        }
+      }
+
+      // Check for some instructions that should make us give up scanning.
+      if (interpreter::Bytecodes::IsJump(bytecode) ||
+          interpreter::Bytecodes::IsSwitch(bytecode) ||
+          interpreter::Bytecodes::Returns(bytecode) ||
+          interpreter::Bytecodes::UnconditionallyThrows(bytecode)) {
+        // Stop scanning at control flow instructions that aren't calls
+        return false;
+      }
+
+      if (interpreter::Bytecodes::IsAnyStar(bytecode)) {
+        int overwritten = GetSavedRegisterIndex(iterator);
+        if (overwritten == promise_register || overwritten == method_register) {
+          // Stop scanning at any star instruction that overwrites one of the
+          // registers we care about.
+          return false;
+        }
+      }
+
+      // TODO(crbug/40283993): Maybe also check if the instruction interacts
+      // with the promise or method registers in any way, as any instruction
+      // that does and is not the expected call property call is an indication
+      // we don't understand this code.
+    }
+  }
+  return false;
+}
+
+bool CallsCatchMethod(Isolate* isolate, StackFrame* frame) {
+  if (!frame->is_java_script()) {
+    return false;
+  }
+  JavaScriptFrame* js_frame = JavaScriptFrame::cast(frame);
+  std::vector<FrameSummary> summaries;
+  js_frame->Summarize(&summaries);
+
+  for (FrameSummary summary : summaries) {
+    if (summary.IsJavaScript()) {
+      auto& js_summary = summary.AsJavaScript();
+      if (IsBytecodeArray(*js_summary.abstract_code())) {
+        if (CallsCatchMethod(
+                isolate,
+                Handle<BytecodeArray>::cast(js_summary.abstract_code()),
+                js_summary.code_offset())) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
 }  // namespace
 
 bool Isolate::WalkCallStackAndPromiseTree(
@@ -2945,11 +3107,17 @@ bool Isolate::WalkCallStackAndPromiseTree(
     if (rejected_promise.is_null()) {
       switch (prediction) {
         case NOT_CAUGHT:
-          caught = false;
-          // TODO(b/40283993): if this is a promise rejection, scan for calls to
-          // .catch or a two argument .then.
+          // Uncaught unless this is a promise rejection and the code will call
+          // .catch()
+          caught = is_promise_rejection && CallsCatchMethod(this, frame);
           break;
         case CAUGHT_BY_ASYNC_AWAIT:
+          // Uncaught unless this is a promise rejection and the code will call
+          // .catch()
+          caught = is_promise_rejection && CallsCatchMethod(this, frame);
+          // Exceptions turn into promise rejections here
+          is_promise_rejection = true;
+          break;
         case CAUGHT_BY_PROMISE:
           // Exceptions turn into promise rejections here
           // TODO(leese): Perhaps we can handle the case where the reject method
