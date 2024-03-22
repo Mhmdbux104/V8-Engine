@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d0462c_9ed0eec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T17:12:13Z",
+      "side": 1,
+      "message": "Could you take a look please?\n\nIt is basically the same as the [CL that introduces the SIMD fuzzer](https://chromium-review.googlesource.com/c/v8/v8/+/5366202)",
+      "revId": "0f937db96649244c6df92bbbb7cc49043f77555a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
