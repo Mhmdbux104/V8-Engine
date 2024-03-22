@@ -160,6 +160,24 @@
       "parentUuid": "931494c9_60a9ea98",
       "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "590d1141_3fad01f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363716
+      },
+      "writtenOn": "2024-03-22T07:42:52Z",
+      "side": 1,
+      "message": "Hi Michael, I tried to use `frame_-\u003eGetTaskRunner(TaskType::kIdleTask)-\u003ePostTask(...)` to post one minor gc task at the beginning of Navigation, and re-collected some data on my local devices, with an observed 1.3%~1.5% progression on Speedometer3(overall score). Would you think it is an acceptable progression for us to do more investigation on this? \n\nBTW, I\u0027m not quite sure whether `GetTaskRunner(TaskType::kIdleTask)-\u003ePostTask` is the correct way to do what we want， because I notice that there is another api called `PostIdleTask()`. If I post the idle task with a wrong way, please correct me.\n\nThanks!",
+      "parentUuid": "c87f8a2b_bab79011",
+      "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
