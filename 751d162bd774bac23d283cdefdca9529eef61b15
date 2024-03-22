@@ -33,6 +33,24 @@
       "message": "Does this still works when the ForInHint is kNone?",
       "revId": "751d162bd774bac23d283cdefdca9529eef61b15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7eb8c1d_240df337",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10027,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-22T12:05:21Z",
+      "side": 1,
+      "message": "it should, the dynamic checks are still valid when there is no feedback (and it\u0027s what Turbofan does).",
+      "parentUuid": "833fe3ab_5b88ed1b",
+      "revId": "751d162bd774bac23d283cdefdca9529eef61b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
