@@ -69,6 +69,24 @@
       "message": "I\u0027m ok, we have to remember to remove this later.",
       "revId": "f4396c378886dfeb49d3b85fbbdf3eece911eb5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a954452_54d44584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-03-22T20:00:36Z",
+      "side": 1,
+      "message": "Remembering should be easy: once we remove the SetWasmJSPIEnabledCallback API, we\u0027ll have to remove it from d8 as well.",
+      "parentUuid": "ba64d465_4a1ca9e2",
+      "revId": "f4396c378886dfeb49d3b85fbbdf3eece911eb5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
