@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29ccbd1_d3c6faab",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "We add the funcRef below. I thought maybe it\u0027s better to have the I32 type as the 0th element. This is because when we don\u0027t have have any random bits available, we always take the 0th element and for I32 we have more options.",
+      "range": {
+        "startLine": 222,
+        "startChar": 25,
+        "endLine": 222,
+        "endChar": 30
+      },
+      "revId": "46b898b6c8503a121ddaf2a0f942cf8c532d8595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f022ac16_a6676765",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "I had a bug where we created an externRef global and we were trying to generate an initialiser expression and called ExternConvertAny() and chose an array from the arrays. But in this MVP version we don\u0027t have the default added arrays.",
+      "range": {
+        "startLine": 238,
+        "startChar": 14,
+        "endLine": 241,
+        "endChar": 14
+      },
+      "revId": "46b898b6c8503a121ddaf2a0f942cf8c532d8595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

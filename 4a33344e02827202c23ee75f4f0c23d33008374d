@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35cb652b_05e01402",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7547057b_12657ad6",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79497ed0_f3f9a020",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3101d5_32369eff",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79497ed0_f3f9a020",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb68a7e3_21ac0a29",
@@ -82,6 +118,24 @@
       "writtenOn": "2024-03-21T16:45:17Z",
       "side": 1,
       "message": "Again: `push_back`.",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31241f8d_31f8198d",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb68a7e3_21ac0a29",
       "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d64010_2b309ad1",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35e66a8_7b22faa6",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34064570_04887359",
@@ -214,6 +286,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2375ac36_d582a3cf",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d56b89a_8fa64ae4",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4d3fb62_8a714a28",
@@ -227,6 +317,24 @@
       "writtenOn": "2024-03-21T16:45:17Z",
       "side": 1,
       "message": "Same here (renaming).",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deeae619_cea6a3f9",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2537,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4d3fb62_8a714a28",
       "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -248,6 +356,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c036462d_3d702df0",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2606,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321cc944_73c93550",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c53c8c_25cd73e7",
@@ -261,6 +387,24 @@
       "writtenOn": "2024-03-21T16:45:17Z",
       "side": 1,
       "message": "Same here (renaming).",
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa92e9b_4711f948",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2675,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c53c8c_25cd73e7",
       "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -349,6 +493,30 @@
       "side": 1,
       "message": "Puh, not my code, I would have to read more to give an answer. You could place `UNREACHABLE()` here and see when it is hit (when running the fuzzer locally).",
       "parentUuid": "f39ee6fc_930b5eb3",
+      "range": {
+        "startLine": 3220,
+        "startChar": 6,
+        "endLine": 3220,
+        "endChar": 13
+      },
+      "revId": "4a33344e02827202c23ee75f4f0c23d33008374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174b0307_0d0bcf2c",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3220,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "Then I realised this means user-defined types (extended the comment). \n\nFirst I thought this means we cannot get here in the MVP version. But we can, as function signatures count as user-defined types. I added the condition",
+      "parentUuid": "9cf648e2_826a637f",
       "range": {
         "startLine": 3220,
         "startChar": 6,

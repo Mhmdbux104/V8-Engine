@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8454200_535d2bd4",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T16:19:29Z",
+      "side": 1,
+      "message": "I forgot previously that user-defined types include function signatures, so we should include them.",
+      "range": {
+        "startLine": 276,
+        "startChar": 11,
+        "endLine": 276,
+        "endChar": 20
+      },
+      "revId": "7c76352297bb2e1dbc79c3fc5d24f3a599cc2fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
