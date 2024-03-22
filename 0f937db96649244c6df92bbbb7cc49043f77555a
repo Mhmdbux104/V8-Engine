@@ -56,6 +56,30 @@
       },
       "revId": "0f937db96649244c6df92bbbb7cc49043f77555a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91706cb0_cf677ab4",
+        "filename": "test/fuzzer/wasm-compile-wasmgc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-22T17:26:06Z",
+      "side": 1,
+      "message": "Thanks! I named it based on the file. Will rename the other two fuzzers accordingly in a separate CL.",
+      "parentUuid": "00cd515d_9bcb95de",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "0f937db96649244c6df92bbbb7cc49043f77555a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
