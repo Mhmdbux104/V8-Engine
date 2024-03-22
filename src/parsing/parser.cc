@@ -934,9 +934,12 @@ void Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
     // specially because they require reparsing of the whole class body,
     // function start/end positions correspond to the class literal body
     // positions.
+    // Class name is expected to be |nullptr| for anonymous classes.
+    const AstRawString* class_name =
+        info->function_name()->IsEmpty() ? nullptr : info->function_name();
     result = ParseClassForMemberInitialization(
         isolate, maybe_outer_scope_info, function_kind, start_position,
-        function_literal_id, end_position, info->function_name());
+        function_literal_id, end_position, class_name);
 
   } else if (V8_UNLIKELY(shared_info->private_name_lookup_skips_outer_class() &&
                          original_scope_->is_class_scope())) {
