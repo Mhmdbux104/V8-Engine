@@ -16,6 +16,23 @@
       "message": "This is the same as previous one: https://chromium-review.googlesource.com/c/v8/v8/+/5378642\n\nBuild failure: https://ci.chromium.org/ui/p/chromium/builders/ci/ToTWin/7349/overview",
       "revId": "3721bfe92c8d8302c1f76f7ea9b49594ad64d494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8cd3ea_3e0225ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-03-22T11:05:42Z",
+      "side": 1,
+      "message": "LGTM, on the same ground as https://crrev.com/c/5378642.",
+      "revId": "3721bfe92c8d8302c1f76f7ea9b49594ad64d494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
