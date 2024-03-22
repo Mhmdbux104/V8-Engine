@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacff1c0_8dc141ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2024-03-22T11:49:25Z",
+      "side": 1,
+      "message": "Hi @Leszek, the key from enum cache should be an internalized string type. This hint can help maglev to avoid generating redundant type check code. Do you think this is a reasonable optimization? Please take a look, thanks!",
+      "revId": "751d162bd774bac23d283cdefdca9529eef61b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833fe3ab_5b88ed1b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10027,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2024-03-22T11:49:25Z",
+      "side": 1,
+      "message": "Does this still works when the ForInHint is kNone?",
+      "revId": "751d162bd774bac23d283cdefdca9529eef61b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
