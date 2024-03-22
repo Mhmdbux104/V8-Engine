@@ -1884,6 +1884,10 @@ Node* ScheduleBuilder::ProcessOperation(const Simd256TernaryOp& op) {
   }
 }
 
+Node* ScheduleBuilder::ProcessOperation(const Simd256ShuffleOp& op) {
+  return AddNode(machine.I8x32Shuffle(op.shuffle),
+                 {GetNode(op.left()), GetNode(op.right())});
+}
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
 Node* ScheduleBuilder::ProcessOperation(const LoadStackPointerOp& op) {

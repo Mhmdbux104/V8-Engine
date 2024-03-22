@@ -140,7 +140,8 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(Simd256Unary)                            \
   V(Simd256Binop)                            \
   V(Simd256Shift)                            \
-  V(Simd256Ternary)
+  V(Simd256Ternary)                          \
+  V(Simd256Shuffle)
 #else
 #define TURBOSHAFT_SIMD256_OPERATION_LIST(V)
 #endif
@@ -8111,6 +8112,115 @@ struct Simd256TernaryOp : FixedArityOperationT<3, Simd256TernaryOp> {
   auto options() const { return std::tuple{kind}; }
 };
 std::ostream& operator<<(std::ostream& os, Simd256TernaryOp::Kind kind);
+
+struct Simd256ShuffleOp : FixedArityOperationT<2, Simd256ShuffleOp> {
+  // shuffle usally map to different specific instructions.
+  struct SpecificInfo {
+    enum class Kind {
+      kGeneral,
+      kS256Load32Transform,
+      kS256Load64Transform,
+#ifdef V8_TARGET_ARCH_X64
+      kVpshufd,
+      kShufps,
+      kS32x8UnpackHigh,
+      kS32x8UnpackLow,
+#endif  // V8_TARGET_ARCH_X64
+    };
+
+    union Param {
+      int splat_index;
+#ifdef V8_TARGET_ARCH_X64
+      uint8_t vpshufd_control;
+      uint8_t shufps_control;
+#endif  // V8_TARGET_ARCH_X64
+    };
+
+    Kind kind;
+
+    SpecificInfo() : kind(Kind::kGeneral) { param.splat_index = 0; }
+
+    bool operator==(const SpecificInfo& other) const {
+      return kind == other.kind && param.splat_index == other.param.splat_index;
+    }
+
+    size_t hash_value() const {
+      return base::hash_combine(static_cast<size_t>(kind), param.splat_index);
+    }
+
+    void SetSplatIndex(uint8_t value) {
+      DCHECK(kind == Kind::kS256Load32Transform ||
+             kind == Kind::kS256Load64Transform);
+      param.splat_index = value;
+    }
+    int splat_index() const {
+      DCHECK(kind == Kind::kS256Load32Transform ||
+             kind == Kind::kS256Load64Transform);
+      return param.splat_index;
+    }
+
+#ifdef V8_TARGET_ARCH_X64
+    void SetVpshufdControl(uint8_t control) {
+      DCHECK_EQ(kind, Kind::kVpshufd);
+      param.vpshufd_control = control;
+    }
+    uint8_t vpshufd_control() const {
+      DCHECK_EQ(kind, Kind::kVpshufd);
+      return param.vpshufd_control;
+    }
+
+    void SetShufpsControl(uint8_t control) {
+      DCHECK_EQ(kind, Kind::kShufps);
+      param.shufps_control = control;
+    }
+    uint8_t shufps_control() const {
+      DCHECK_EQ(kind, Kind::kShufps);
+      return param.shufps_control;
+    }
+#endif  // V8_TARGET_ARCH_X64
+
+   private:
+    Param param;
+  };
+
+  uint8_t shuffle[kSimd256Size];
+
+  SpecificInfo info;
+
+  static constexpr OpEffects effects = OpEffects();
+
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Simd256()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<RegisterRepresentation::Simd256(),
+                          RegisterRepresentation::Simd256()>();
+  }
+
+  Simd256ShuffleOp(OpIndex left, OpIndex right,
+                   const uint8_t incoming_shuffle[kSimd256Size],
+                   const SpecificInfo info)
+      : Base(left, right), info(info) {
+    std::copy(incoming_shuffle, incoming_shuffle + kSimd256Size, shuffle);
+  }
+
+  OpIndex left() const { return input(0); }
+  OpIndex right() const { return input(1); }
+
+  void Validate(const Graph& graph) {
+#if DEBUG
+    constexpr uint8_t kNumberOfLanesForShuffle = 64;
+    for (uint8_t index : shuffle) {
+      DCHECK_LT(index, kNumberOfLanesForShuffle);
+    }
+#endif
+  }
+
+  auto options() const { return std::tuple{shuffle, info}; }
+  void PrintOptions(std::ostream& os) const;
+};
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
 struct LoadStackPointerOp : FixedArityOperationT<0, LoadStackPointerOp> {
