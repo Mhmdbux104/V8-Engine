@@ -326,8 +326,10 @@ HeapObjectHeader* HeapObjectHeader::GetNextUnfinalized(
   DCHECK_EQ(0u,
             CagedHeap::OffsetFromAddress(reinterpret_cast<void*>(cage_base)));
 #if defined(CPPGC_POINTER_COMPRESSION)
-  return reinterpret_cast<HeapObjectHeader*>(
-      CompressedPointer::Decompress(next_unfinalized_));
+  const uint64_t mask =
+      static_cast<uint64_t>(static_cast<int32_t>(next_unfinalized_))
+      << api_constants::kPointerCompressionShift;
+  return reinterpret_cast<HeapObjectHeader*>(cage_base | mask);
 #else   // !defined(CPPGC_POINTER_COMPRESSION)
   return next_unfinalized_ ? reinterpret_cast<HeapObjectHeader*>(
                                  cage_base + next_unfinalized_)
