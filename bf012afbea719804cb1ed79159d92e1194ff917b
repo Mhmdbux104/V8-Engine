@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c44de1_6bda9034",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-22T10:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db3b72b_721ac18d",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "644dbf83_d26a15f3",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-21T12:30:43Z",
       "side": 1,
       "message": "`Before this CL` maybe or something like that?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6557642_ec701314",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-22T10:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "644dbf83_d26a15f3",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88410b2b_60f6b132",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-22T10:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9c9cfdd_2905434f",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb42f4c8_5c901226",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-03-21T12:30:43Z",
       "side": 1,
       "message": "Please update comment.",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ce533d_16e7107a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-22T10:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb42f4c8_5c901226",
       "range": {
         "startLine": 53,
         "startChar": 23,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbbfe05_7c538179",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2640,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-22T10:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb61bce_945a486c",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc6daad4_a96a03cd",
@@ -134,6 +242,24 @@
       "writtenOn": "2024-03-21T12:30:43Z",
       "side": 1,
       "message": "DCHECK_NE(old_map-\u003eprototype(), *prototype);",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbfb133_42dc8067",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-22T10:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc6daad4_a96a03cd",
       "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d29cc5e_ccf375e6",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-22T10:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49955ca3_17e81b7a",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47b4bb04_4fac9899",
@@ -168,6 +312,24 @@
       "writtenOn": "2024-03-21T12:30:43Z",
       "side": 1,
       "message": "IIUC this comment is outdated because we are no longer generalizing properties for prototype transitions.",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276ce993_c354e48a",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2191,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-22T10:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b4bb04_4fac9899",
       "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -191,6 +353,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e7feb3f_4d78e8e3",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-22T10:51:21Z",
+      "side": 1,
+      "message": "Actually the changes I did to `TestGeneralizeFieldWithSpecialTransition` are also benefiting the other special transitions. Because we are now not just testing that changes on map a propagate to map b, but also that changes to map b propagate forward to map a. And I added tests for deprecation, which were actually missing. So I think it makes sense to actually leave these changes in, because it increases the coverage for `ElementsKindTransitionFromMapNotOwningDescriptor` quite a bit.\n\nNow I also experimented with factoring out the prototype transition. But they actually have almost the same implementation. Prototype transitions are still special in the sense that they always start at the top. So what the other tests do, like setting up special splits in the tree, does not make sense for prototypes.",
+      "parentUuid": "90032d65_004c775e",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73a7d707_c7329c3a",
         "filename": "test/cctest/test-field-type-tracking.cc",
         "patchSetId": 26
@@ -202,6 +382,24 @@
       "writtenOn": "2024-03-21T12:30:43Z",
       "side": 1,
       "message": "The prototype transition is not \"special\" (attached to the middle of transition tree) anymore. I think there are much more cases that should be covered by tests. See \u0027TestReconfigureDataFieldAttribute_GeneralizeField\u0027",
+      "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e671da7b_24c51d99",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-03-22T10:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a7d707_c7329c3a",
       "revId": "bf012afbea719804cb1ed79159d92e1194ff917b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
