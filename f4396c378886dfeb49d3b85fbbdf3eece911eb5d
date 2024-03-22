@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "effa865d_29ddb7f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-03-22T16:02:46Z",
+      "side": 1,
+      "message": "My issue with this is that it is \u0027time limited\u0027. Once JSPI ships, this change will need to be retracted.\n\nOTOH, if there was a nice way of testing OTs themselves,...",
+      "revId": "f4396c378886dfeb49d3b85fbbdf3eece911eb5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
