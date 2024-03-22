@@ -16,6 +16,46 @@
       "message": "Could you take a look please?\n\nIt is basically the same as the [CL that introduces the SIMD fuzzer](https://chromium-review.googlesource.com/c/v8/v8/+/5366202)",
       "revId": "0f937db96649244c6df92bbbb7cc49043f77555a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1baf828a_67c0267c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-22T17:20:43Z",
+      "side": 1,
+      "message": "LGTM with one nit",
+      "revId": "0f937db96649244c6df92bbbb7cc49043f77555a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00cd515d_9bcb95de",
+        "filename": "test/fuzzer/wasm-compile-wasmgc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-22T17:20:43Z",
+      "side": 1,
+      "message": "Nit: I think we should give the fuzzer classes distinct names, that makes it easier to interpret any errors.",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "0f937db96649244c6df92bbbb7cc49043f77555a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
