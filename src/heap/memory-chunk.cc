@@ -34,6 +34,16 @@ constexpr MemoryChunk::MainThreadFlags
 // static
 constexpr MemoryChunk::MainThreadFlags MemoryChunk::kCopyOnFlipFlagsMask;
 
+MemoryChunk::MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata)
+    : main_thread_flags_(flags),
+#ifdef V8_ENABLE_SANDBOX
+      metadata_index_(metadata->MetadataTableIndex(address()))
+#else
+      metadata_(metadata)
+#endif
+{
+}
+
 void MemoryChunk::InitializationMemoryFence() {
   base::SeqCst_MemoryFence();
 
@@ -42,18 +52,22 @@ void MemoryChunk::InitializationMemoryFence() {
   // to tell TSAN that there is no data race when emitting a
   // InitializationMemoryFence. Note that the other thread still needs to
   // perform MutablePageMetadata::synchronized_heap().
-  metadata_->SynchronizedHeapStore();
+  Metadata()->SynchronizedHeapStore();
+#ifndef V8_ENABLE_SANDBOX
   base::Release_Store(reinterpret_cast<base::AtomicWord*>(&metadata_),
                       reinterpret_cast<base::AtomicWord>(metadata_));
+#endif
 #endif
 }
 
 #ifdef THREAD_SANITIZER
 
 void MemoryChunk::SynchronizedLoad() const {
+#ifndef V8_ENABLE_SANDBOX
   MemoryChunkMetadata* metadata = reinterpret_cast<MemoryChunkMetadata*>(
       base::Acquire_Load(reinterpret_cast<base::AtomicWord*>(
           &(const_cast<MemoryChunk*>(this)->metadata_))));
+#endif
   metadata->SynchronizedHeapLoad();
 }
 
@@ -176,6 +190,32 @@ void MemoryChunk::SetYoungGenerationPageFlags(MarkingMode marking_mode) {
 
   SetFlagsNonExecutable(flags_to_set, flags_to_set);
   ClearFlagsNonExecutable(flags_to_clear);
+}
+
+MemoryChunkMetadata* MemoryChunk::Metadata() {
+  // If this changes, we also need to update
+  // CodeStubAssembler::PageMetadataFromMemoryChunk
+#ifdef V8_ENABLE_SANDBOX
+  MemoryChunkMetadata* metadata =
+      MemoryChunkMetadata::FromIndex(metadata_index_);
+  CHECK_EQ(metadata->Chunk(), this);
+  return metadata;
+#else
+  return metadata_;
+#endif
+}
+
+const MemoryChunkMetadata* MemoryChunk::Metadata() const {
+  // If this changes, we also need to update
+  // CodeStubAssembler::PageMetadataFromMemoryChunk
+#ifdef V8_ENABLE_SANDBOX
+  MemoryChunkMetadata* metadata =
+      MemoryChunkMetadata::FromIndex(metadata_index_);
+  CHECK_EQ(metadata->Chunk(), this);
+  return metadata;
+#else
+  return metadata_;
+#endif
 }
 
 }  // namespace internal

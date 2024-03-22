@@ -26,6 +26,9 @@ class BaseSpace;
 
 class MemoryChunkMetadata {
  public:
+  // Page size in bytes.  This must be a multiple of the OS page size.
+  static const int kPageSize = 1 << kPageSizeBits;
+
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
   static MemoryChunkMetadata* FromAddress(Address a) {
     DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
@@ -62,6 +65,7 @@ class MemoryChunkMetadata {
   MemoryChunkMetadata(Heap* heap, BaseSpace* space, size_t chunk_size,
                       Address area_start, Address area_end,
                       VirtualMemory reservation);
+  ~MemoryChunkMetadata();
 
   Address ChunkAddress() const { return Chunk()->address(); }
   Address MetadataAddress() const { return reinterpret_cast<Address>(this); }
@@ -140,6 +144,16 @@ class MemoryChunkMetadata {
     return MemoryChunk::FromAddress(area_start());
   }
 
+#ifdef V8_ENABLE_SANDBOX
+  static MemoryChunkMetadata* FromIndex(uint32_t index) {
+    return metadata_pointer_table_[index];
+  }
+  static uint32_t MetadataTableIndex(Address address);
+  static Address MetadataTableAddress() {
+    return reinterpret_cast<Address>(metadata_pointer_table_);
+  }
+#endif
+
  protected:
   // If the chunk needs to remember its memory reservation, it is stored here.
   VirtualMemory reservation_;
@@ -181,6 +195,33 @@ class MemoryChunkMetadata {
   void SynchronizedHeapLoad() const;
   void SynchronizedHeapStore();
   friend class MemoryChunk;
+#endif
+
+ private:
+#ifdef V8_ENABLE_SANDBOX
+#ifndef V8_EXTERNAL_CODE_SPACE
+#error The global metadata pointer table requires a single external code space.
+#endif
+#ifdef V8_ENABLE_THIRD_PARTY_HEAP
+#error The global metadata pointer table is incompatible with third party heap.
+#endif
+
+  static constexpr size_t kPagesInMainCage =
+      kPtrComprCageReservationSize / kPageSize;
+  static constexpr size_t kPagesInCodeCage = kMaximalCodeRangeSize / kPageSize;
+  static constexpr size_t kPagesInTrustedCage =
+      kMaximalTrustedRangeSize / kPageSize;
+  static constexpr size_t kMetadataPointerTableSize =
+      kPagesInMainCage + kPagesInCodeCage + kPagesInTrustedCage;
+
+  static constexpr size_t kMainCageMetadataOffset = 0;
+  static constexpr size_t kTrustedSpaceMetadataOffset =
+      kMainCageMetadataOffset + kPagesInMainCage;
+  static constexpr size_t kCodeRangeMetadataOffset =
+      kTrustedSpaceMetadataOffset + kPagesInTrustedCage;
+
+  static MemoryChunkMetadata*
+      metadata_pointer_table_[kMetadataPointerTableSize];
 #endif
 
   friend class BasicMemoryChunkValidator;
