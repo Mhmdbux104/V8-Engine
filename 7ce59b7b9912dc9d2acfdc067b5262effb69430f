@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8888a426_5716dcbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-03-23T16:56:05Z",
+      "side": 1,
+      "message": "The change was reverted because the test case did not work when building without Intl support.\n\nAdded some safeguards to abort the test in that case. Looks like that\u0027s all that\u0027s needed",
+      "revId": "7ce59b7b9912dc9d2acfdc067b5262effb69430f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
