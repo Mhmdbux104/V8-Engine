@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12f5322_90383ecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2024-03-23T20:03:57Z",
+      "side": 1,
+      "message": "Fixes an issue in CI buildbot. PTAL",
+      "revId": "3ff93e6dacdb9efd0171ece2e05a70ba449dc692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
