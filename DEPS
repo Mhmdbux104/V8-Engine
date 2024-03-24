@@ -128,7 +128,7 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '29ac73db520575590c3aceb0a6f1f58dda8934f6',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'e52fce47f699f735608d6ccbec793e272ae296ed',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'da9e6ff09570e02cfd69241993b67ff85f9c6d46',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '3fb3d59ff7dc1288ee76f12c4bea24660492c57d',
   'buildtools/linux64': {
