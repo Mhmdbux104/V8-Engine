@@ -183,7 +183,8 @@ class PipelineImpl final {
   // Substep B.1. Produce a scheduled graph.
   void ComputeScheduledGraph();
   turboshaft::PipelineData GetTurboshaftPipelineData(
-      turboshaft::TurboshaftPipelineKind kind);
+      turboshaft::TurboshaftPipelineKind kind,
+      turboshaft::Graph* graph = nullptr);
 
 #if V8_ENABLE_WASM_SIMD256_REVEC
   void Revectorize();
@@ -2943,12 +2944,12 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
   pipeline.ComputeScheduledGraph();
   DCHECK_NOT_NULL(data.schedule());
 
+  base::Optional<turboshaft::PipelineData::Scope> turboshaft_pipeline;
   if (v8_flags.turboshaft_csa) {
     UnparkedScopeIfNeeded scope(data.broker(),
                                 v8_flags.turboshaft_trace_reduction);
-    base::Optional<turboshaft::PipelineData::Scope> turboshaft_pipeline(
-        data.GetTurboshaftPipelineData(
-            turboshaft::TurboshaftPipelineKind::kCSA));
+    turboshaft_pipeline.emplace(data.GetTurboshaftPipelineData(
+        turboshaft::TurboshaftPipelineKind::kCSA));
     turboshaft::Tracing::Scope tracing_scope(data.info());
 
     Linkage linkage(call_descriptor);
@@ -2989,7 +2990,15 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
                                 isolate->counters()->runtime_call_stats());
   second_data.set_verify_graph(v8_flags.verify_csa);
   PipelineImpl second_pipeline(&second_data);
-  second_pipeline.SelectInstructionsAndAssemble(call_descriptor);
+  base::Optional<turboshaft::PipelineData::Scope> second_turboshaft_pipeline;
+  if (v8_flags.turboshaft_csa) {
+    second_turboshaft_pipeline.emplace(
+        second_pipeline.GetTurboshaftPipelineData(
+            turboshaft::TurboshaftPipelineKind::kCSA,
+            &turboshaft_pipeline->Value().graph()));
+  }
+  second_pipeline.SelectInstructionsAndAssemble(
+      call_descriptor, v8_flags.turboshaft_instruction_selection);
 
   if (v8_flags.turbo_profiling) {
     info.profiler_data()->SetHash(initial_graph_hash);
@@ -2997,7 +3006,11 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
 
   if (jump_opt.is_optimizable()) {
     jump_opt.set_optimizing();
-    return pipeline.GenerateCode(call_descriptor);
+    DCHECK(second_turboshaft_pipeline->Value().graph_has_special_rpo());
+    second_turboshaft_pipeline.reset();
+    turboshaft_pipeline->Value().set_graph_has_special_rpo();
+    return pipeline.GenerateCode(call_descriptor,
+                                 v8_flags.turboshaft_instruction_selection);
   } else {
     return second_pipeline.FinalizeCode();
   }
@@ -3863,8 +3876,8 @@ void PipelineImpl::ComputeScheduledGraph() {
 }
 
 turboshaft::PipelineData PipelineImpl::GetTurboshaftPipelineData(
-    turboshaft::TurboshaftPipelineKind kind) {
-  return data_->GetTurboshaftPipelineData(kind);
+    turboshaft::TurboshaftPipelineKind kind, turboshaft::Graph* graph) {
+  return data_->GetTurboshaftPipelineData(kind, graph);
 }
 
 #if V8_ENABLE_WASM_SIMD256_REVEC
