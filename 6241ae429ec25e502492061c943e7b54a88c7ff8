@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b055c8c7_f04014bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-25T17:29:38Z",
+      "side": 1,
+      "message": "ptal.\nWindows seems to benefit a bit. Linux and Mac are neutral.",
+      "revId": "6241ae429ec25e502492061c943e7b54a88c7ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
