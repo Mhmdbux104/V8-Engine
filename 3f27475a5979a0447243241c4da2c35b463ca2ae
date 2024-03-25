@@ -16,6 +16,23 @@
       "message": "PTAL, delta in https://chromium-review.googlesource.com/c/v8/v8/+/5385331/1..2 (we should not execute a write barrier on nullptr...)",
       "revId": "3f27475a5979a0447243241c4da2c35b463ca2ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a09db3d_934a48db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-03-25T12:19:29Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "3f27475a5979a0447243241c4da2c35b463ca2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
