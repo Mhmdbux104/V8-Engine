@@ -188,6 +188,11 @@ class ObjectVisitor {
   virtual void VisitExternalPointer(Tagged<HeapObject> host,
                                     ExternalPointerSlot slot) {}
 
+  // Same as `VisitExternalPointer` with the addition that the slot is known to
+  // contain an object managed by CppHeap.
+  virtual void VisitCppHeapPointer(Tagged<HeapObject> host,
+                                   ExternalPointerSlot slot) {}
+
   virtual void VisitIndirectPointer(Tagged<HeapObject> host,
                                     IndirectPointerSlot slot,
                                     IndirectPointerMode mode) {}
