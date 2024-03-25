@@ -16,6 +16,23 @@
       "message": "Hi, this is another one from the train of CloudFlare downstream patches. I\u0027m not entirely sure this is acceptable as-is, but I\u0027m happy to iterate on it if needed.\n\nOn the bright side, it\u0027s pretty small :)",
       "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93f2b43_68f2ddd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-25T11:41:12Z",
+      "side": 1,
+      "message": "Calling the dcheck handler does not look right. We could introduce another handler for fatal errors, and then call that before aborting.\n\nWhat other embedders do is installing a signal handler (e.g. via crashpad). That would catch even more failures, not just the once where we explicitly call V8_Fatal. Would that be an option for cloudflare?",
+      "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
