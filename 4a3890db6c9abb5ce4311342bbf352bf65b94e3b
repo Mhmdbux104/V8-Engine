@@ -160,6 +160,24 @@
       "parentUuid": "3d98231c_40580896",
       "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f5d5fc_0497ef4e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-25T18:07:20Z",
+      "side": 1,
+      "message": "Right, thanks for the reminder, that at least this part I can just test out. 😊\n\nI think I got it now:\nWhat we do in wasm: `i64.atomic.load32_u`\nSo we have a 32 bit memory that we want to load as an i64 using zero-extension.\nOn little endian we just use the load instruction to perform the zero-extension.\nOn big endian we don\u0027t change the load instruction, so it still zero-extends the value (prior to even reversing the bytes).\nThen we do the `BuildChangeEndiannessLoad` where we implicitly truncate back to i32, then reverse the bytes on i32 and then zero-extend (this time correctly) to i64.\n\nCould you rebase onto (or cherry-pick onto your CL) https://chromium-review.googlesource.com/c/v8/v8/+/5393401?\nIt should probably fix it but it\u0027s a bit difficult to validate as the tests fail when setting the big_endian define on x64. 😊",
+      "parentUuid": "cd1a1ef4_ae69a99d",
+      "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
