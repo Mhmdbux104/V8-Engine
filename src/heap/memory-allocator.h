@@ -58,7 +58,6 @@ class MemoryAllocator {
       DCHECK(!chunk->Chunk()->IsTrusted());
       DCHECK_NE(chunk->Chunk()->executable(), EXECUTABLE);
       chunk->ReleaseAllAllocatedMemory();
-      base::MutexGuard guard(&mutex_);
       pooled_chunks_.push_back(chunk);
     }
 
