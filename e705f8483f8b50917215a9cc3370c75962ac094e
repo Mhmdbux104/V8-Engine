@@ -50,6 +50,24 @@
       "message": "nit: 2024",
       "revId": "e705f8483f8b50917215a9cc3370c75962ac094e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73674a2_86946e1d",
+        "filename": "test/fuzzer/wasm-compile-all.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-03-25T15:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa386693_3caca9a7",
+      "revId": "e705f8483f8b50917215a9cc3370c75962ac094e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
