@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc88d41_656c1838",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2024-03-25T11:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "840f191d_3813e028",
+      "range": {
+        "startLine": 324,
+        "startChar": 14,
+        "endLine": 324,
+        "endChar": 28
+      },
+      "revId": "3b31adb9365d3297fd4d7b1e4bcab3eaa747f75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e7c1dd_12038283",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-03-25T09:42:48Z",
       "side": 1,
       "message": "I think we should add a utility method `CompressPointer::Decompress()` that also takes the mask.",
+      "range": {
+        "startLine": 330,
+        "startChar": 17,
+        "endLine": 330,
+        "endChar": 21
+      },
+      "revId": "3b31adb9365d3297fd4d7b1e4bcab3eaa747f75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada5dc04_6a8460b1",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2024-03-25T11:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e7c1dd_12038283",
       "range": {
         "startLine": 330,
         "startChar": 17,
