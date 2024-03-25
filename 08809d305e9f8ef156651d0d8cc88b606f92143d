@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4a54c0_515873b0",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-03-25T10:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c6addcb_4fd079ee",
+      "range": {
+        "startLine": 1403,
+        "startChar": 2,
+        "endLine": 1404,
+        "endChar": 66
+      },
+      "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a19570_ae0508fe",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-03-22T09:20:07Z",
       "side": 1,
       "message": "What about \n```\ntemplate \u003csize_t size\u003e \nPrintSimdValue(std::ostream\u0026 os, const uint8_t value[size])\n```\n?",
+      "range": {
+        "startLine": 1472,
+        "startChar": 0,
+        "endLine": 1472,
+        "endChar": 71
+      },
+      "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32197931_4331c030",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-03-25T10:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38a19570_ae0508fe",
       "range": {
         "startLine": 1472,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21d117a_508cde77",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-03-25T10:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be376744_e7ceec8d",
+      "range": {
+        "startLine": 364,
+        "startChar": 26,
+        "endLine": 364,
+        "endChar": 33
+      },
+      "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34f85469_175704fa",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-03-22T09:20:07Z",
       "side": 1,
       "message": "Same thing here, use `.Cast`",
+      "range": {
+        "startLine": 368,
+        "startChar": 26,
+        "endLine": 368,
+        "endChar": 33
+      },
+      "revId": "08809d305e9f8ef156651d0d8cc88b606f92143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df58f5f_97b1dd94",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-03-25T10:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34f85469_175704fa",
       "range": {
         "startLine": 368,
         "startChar": 26,
