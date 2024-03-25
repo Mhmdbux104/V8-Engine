@@ -22,6 +22,30 @@
       },
       "revId": "97b8fd118ffbb4fce90957d1b8f0c651291552bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa7b542_54c57983",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-25T20:49:42Z",
+      "side": 1,
+      "message": "On ToT I\u0027m referring to decommitting pages. If decommitting during sweeping goes away permanently, I don\u0027t think there are any other syscalls that will be affected.\n\nI still think this may make sense seeing as benchmarks are (slightly) improving on Windows.",
+      "parentUuid": "3951a28e_2c50dc95",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "97b8fd118ffbb4fce90957d1b8f0c651291552bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
