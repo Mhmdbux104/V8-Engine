@@ -82,19 +82,14 @@ void MemoryAllocator::TearDown() {
 }
 
 void MemoryAllocator::Pool::ReleasePooledChunks() {
-  std::vector<MutablePageMetadata*> copied_pooled;
-  {
-    base::MutexGuard guard(&mutex_);
-    std::swap(copied_pooled, pooled_chunks_);
-  }
-  for (auto* chunk_metadata : copied_pooled) {
+  for (auto* chunk_metadata : pooled_chunks_) {
     DCHECK_NOT_NULL(chunk_metadata);
     DeleteMemoryChunk(chunk_metadata);
   }
+  pooled_chunks_.clear();
 }
 
 size_t MemoryAllocator::Pool::NumberOfCommittedChunks() const {
-  base::MutexGuard guard(&mutex_);
   return pooled_chunks_.size();
 }
 
