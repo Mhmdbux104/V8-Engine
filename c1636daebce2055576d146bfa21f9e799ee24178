@@ -16,6 +16,23 @@
       "message": "Next one; PTAL.",
       "revId": "c1636daebce2055576d146bfa21f9e799ee24178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "121bccc6_ff71e7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-25T16:03:27Z",
+      "side": 1,
+      "message": "Ping :)",
+      "revId": "c1636daebce2055576d146bfa21f9e799ee24178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
