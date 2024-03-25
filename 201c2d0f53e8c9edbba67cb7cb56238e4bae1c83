@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d384576_ed21e00b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-25T22:51:46Z",
+      "side": 1,
+      "message": "Hi Matthias,\n\nPart of this change is taken from your cl at https://crrev.com/c/5393401.\n\nBuildChangeEndiannessLoad is now only doing a sign extension for \u003c32 bit values to become 32 bits. 32-\u003e64 is being covered by this call:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d1249\n\nDoing it twice causes the same check to fail as discussed here: https://crrev.com/c/5361036\n\nI\u0027m just wondering if we need to also do a 32-\u003e64 here for atomic loads? No tests are currently failing:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d3287",
+      "revId": "201c2d0f53e8c9edbba67cb7cb56238e4bae1c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
