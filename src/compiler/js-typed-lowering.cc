@@ -1849,9 +1849,31 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
       ReduceBuiltin(jsgraph(), node, shared->builtin_id(), arity, flags);
     } else if (shared->HasBuiltinId()) {
       DCHECK(Builtins::HasJSLinkage(shared->builtin_id()));
+
+      Builtin builtin_id = shared->builtin_id();
+      if (shared->builtin_id() == Builtin::kObjectPrototypeHasOwnProperty) {
+        Node* name = n.ArgumentOrUndefined(0, jsgraph());
+        if (receiver_type.IsHeapConstant() &&
+            name->opcode() == IrOpcode::kLoadElement) {
+          ZoneRefSet<Map> receiver_maps;
+          NodeProperties::InferMapsUnsafe(broker(), receiver, effect,
+                                          &receiver_maps);
+          if (receiver_maps.size() == 1) {
+            const MapRef receiver_map = *receiver_maps.begin();
+            InstanceType instance_type = receiver_map.instance_type();
+            const ElementAccess& element_access = ElementAccessOf(name->op());
+            if (instance_type > LAST_SPECIAL_RECEIVER_TYPE &&
+                !receiver_map.is_dictionary_map() &&
+                element_access.type == Type::InternalizedString()) {
+              builtin_id = Builtin::
+                  kObjectPrototypeHasOwnPropertyForInternalizedStringKey;
+            }
+          }
+        }
+      }
+
       // Patch {node} to a direct code object call.
-      Callable callable =
-          Builtins::CallableFor(isolate(), shared->builtin_id());
+      Callable callable = Builtins::CallableFor(isolate(), builtin_id);
 
       const CallInterfaceDescriptor& descriptor = callable.descriptor();
       auto call_descriptor = Linkage::GetStubCallDescriptor(

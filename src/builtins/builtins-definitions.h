@@ -838,6 +838,8 @@ namespace internal {
   /* ES6 #sec-object.prototype.hasownproperty */                               \
   TFJ(ObjectPrototypeHasOwnProperty, kJSArgcReceiverSlots + 1, kReceiver,      \
       kKey)                                                                    \
+  TFJ(ObjectPrototypeHasOwnPropertyForInternalizedStringKey,                   \
+      kJSArgcReceiverSlots + 1, kReceiver, kKey)                               \
   TFJ(ObjectPrototypeIsPrototypeOf, kJSArgcReceiverSlots + 1, kReceiver,       \
       kValue)                                                                  \
   CPP(ObjectPrototypePropertyIsEnumerable)                                     \
