@@ -88,6 +88,24 @@
       "parentUuid": "7ec75025_82c54336",
       "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e9ce89_1fcaa6b1",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-25T16:06:11Z",
+      "side": 1,
+      "message": "We\u0027re also running into some issues with disallowing the implicit truncations (because in the Turbofan graph there are some implicit truncations and we don\u0027t want to spend much time changing that in Turbofan).\nSo it isn\u0027t that surprising that the code now is unhappy as Turbofan did allow these implicit truncations but we don\u0027t want them in Turboshaft (mainly for consistency).\n\nAs a first blind guess:\nCould you change https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d1108 to:\n```\nresult \u003d value_type \u003d\u003d kWasmI32\n  ? __ Word32Constant(0)\n  : __ Word64Constant(static_cast\u003cuint64_t\u003e(0));\n```",
+      "parentUuid": "f7fa1215_7fbfc342",
+      "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
