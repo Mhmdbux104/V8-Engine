@@ -16,6 +16,46 @@
       "message": "ptal,\nDominik for heap and runtime\nVictor for the rest",
       "revId": "b4082d936594c15c0c25f98e5a36aa6d0829cd31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a2eaee_2962e818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-25T09:47:39Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "b4082d936594c15c0c25f98e5a36aa6d0829cd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177a1434_550b3314",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-25T09:47:39Z",
+      "side": 1,
+      "message": "Nit: Why change this name? What is the difference between isolate_in_background, and backgrounded?",
+      "range": {
+        "startLine": 1959,
+        "startChar": 7,
+        "endLine": 1959,
+        "endChar": 22
+      },
+      "revId": "b4082d936594c15c0c25f98e5a36aa6d0829cd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
