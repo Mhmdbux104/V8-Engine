@@ -6259,6 +6259,11 @@ v8_source_set("torque_base") {
     remove_configs += [ "//build/config/compiler:no_optimize" ]
     configs += [ ":always_turbofanimize" ]
   }
+
+  # Do not enable sanitizers.
+  if (using_sanitizer && v8_enable_fast_torque) {
+    remove_configs += ["//build/config/sanitizers:default_sanitizer_flags"]
+  }
 }
 
 v8_source_set("torque_ls_base") {
@@ -7157,6 +7162,11 @@ if (current_toolchain == v8_snapshot_toolchain) {
       "//build/config/compiler:no_exceptions",
       "//build/config/compiler:no_rtti",
     ]
+
+    # # Do not enable sanitizers.
+    # if (using_sanitizer && v8_enable_fast_torque) {
+    #   remove_configs += ["//build/config/sanitizers:default_sanitizer_flags"]
+    # }
   }
 }
 
