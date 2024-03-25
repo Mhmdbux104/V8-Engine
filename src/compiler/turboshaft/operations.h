@@ -353,7 +353,9 @@ inline constexpr bool IsBlockTerminator(Opcode opcode) {
 
 // This list repeats the operations that may throw and need to be followed by
 // `DidntThrow`.
-#define TURBOSHAFT_THROWING_OPERATIONS_LIST(V) V(Call)
+#define TURBOSHAFT_THROWING_OPERATIONS_LIST(V) \
+  V(Call)                                      \
+  V(FastApiCall)
 
 // Operations that need to be followed by `DidntThrowOp`.
 inline constexpr bool MayThrow(Opcode opcode) {
@@ -820,6 +822,8 @@ struct alignas(OpIndex) Operation {
   struct IdentityMapper {
     OpIndex Map(OpIndex index) { return index; }
     OptionalOpIndex Map(OptionalOpIndex index) { return index; }
+    Block* Map(Block* block) { return block; }
+
     template <size_t N>
     base::SmallVector<OpIndex, N> Map(base::Vector<const OpIndex> indices) {
       return base::SmallVector<OpIndex, N>{indices};
@@ -5958,13 +5962,12 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
   static constexpr uint32_t kSuccessValue = 1;
   static constexpr uint32_t kFailureValue = 0;
   const FastApiCallParameters* parameters;
+  Block* catch_block;
 
   static constexpr OpEffects effects = OpEffects().CanCallAnything();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return RepVector<RegisterRepresentation::Word32(),
-                     RegisterRepresentation::Tagged()>();
-  }
-
+  // The outputs are produced by the `DidntThrow` operation.
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+  base::Vector<const RegisterRepresentation> out_reps;
   base::Vector<const MaybeRegisterRepresentation> inputs_rep(
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
     DCHECK_EQ(inputs().size(), 1 + parameters->c_signature()->ArgumentCount());
@@ -6025,8 +6028,10 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
   }
 
   FastApiCallOp(OpIndex data_argument, base::Vector<const OpIndex> arguments,
-                const FastApiCallParameters* parameters)
-      : Base(1 + arguments.size()), parameters(parameters) {
+                const FastApiCallParameters* parameters, Block* catch_block)
+      : Base(1 + arguments.size()),
+        parameters(parameters),
+        catch_block(catch_block) {
     base::Vector<OpIndex> inputs = this->inputs();
     inputs[0] = data_argument;
     inputs.SubVector(1, 1 + arguments.size()).OverwriteWith(arguments);
@@ -6037,7 +6042,7 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
     OpIndex mapped_data_argument = mapper.Map(data_argument());
     auto mapped_arguments = mapper.template Map<8>(arguments());
     return fn(mapped_data_argument, base::VectorOf(mapped_arguments),
-              parameters);
+              parameters, catch_block ? mapper.Map(catch_block) : catch_block);
   }
 
   void Validate(const Graph& graph) const {
@@ -6045,12 +6050,14 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
 
   static FastApiCallOp& New(Graph* graph, OpIndex data_argument,
                             base::Vector<const OpIndex> arguments,
-                            const FastApiCallParameters* parameters) {
+                            const FastApiCallParameters* parameters,
+                            Block* catch_block) {
     return Base::New(graph, 1 /*data_argument*/ + arguments.size(),
-                     data_argument, arguments, parameters);
+                     data_argument, arguments, parameters, catch_block);
   }
 
-  auto options() const { return std::tuple{parameters}; }
+  auto options() const { return std::tuple{parameters, catch_block}; }
+  void PrintOptions(std::ostream& os) const;
 };
 
 struct RuntimeAbortOp : FixedArityOperationT<0, RuntimeAbortOp> {

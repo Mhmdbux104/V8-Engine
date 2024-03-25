@@ -55,6 +55,8 @@ class OutputGraphAssembler : public Base {
     return derived_this()->MapToNewGraph(index);
   }
 
+  Block* Map(Block* block) { return derived_this()->MapToNewGraph(block); }
+
   template <size_t N>
   base::SmallVector<OpIndex, N> Map(base::Vector<const OpIndex> indices) {
     return derived_this()->template MapToNewGraph<N>(indices);

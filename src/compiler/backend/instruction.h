@@ -1034,7 +1034,8 @@ class V8_EXPORT_PRIVATE Instruction final {
   }
 
   static constexpr bool IsCallWithDescriptorFlags(InstructionCode arch_opcode) {
-    return arch_opcode <= ArchOpcode::kArchCallBuiltinPointer;
+    return true;
+    // return arch_opcode <= ArchOpcode::kArchCallBuiltinPointer;
   }
   bool IsCallWithDescriptorFlags() const {
     return IsCallWithDescriptorFlags(arch_opcode());

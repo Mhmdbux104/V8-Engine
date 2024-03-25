@@ -2456,6 +2456,7 @@ void InstructionSelectorT<Adapter>::VisitCall(node_t node, block_t handler) {
         g.TempImmediate(call_descriptor->shifted_tag()));
   }
 
+  bool has_exception = false;
   // Pass label of exception handler block.
   if (handler) {
     if constexpr (Adapter::IsTurbofan) {
@@ -2463,6 +2464,7 @@ void InstructionSelectorT<Adapter>::VisitCall(node_t node, block_t handler) {
     }
     flags |= CallDescriptor::kHasExceptionHandler;
     buffer.instruction_args.push_back(g.Label(handler));
+    has_exception = true;
   }
 
   // Select the appropriate opcode based on the call type.
@@ -2482,7 +2484,8 @@ void InstructionSelectorT<Adapter>::VisitCall(node_t node, block_t handler) {
       }
 #endif
       opcode = kArchCallCFunction | ParamField::encode(gp_param_count) |
-               FPParamField::encode(fp_param_count);
+               FPParamField::encode(fp_param_count) |
+               HasExceptionField::encode(has_exception);
       break;
     }
     case CallDescriptor::kCallCodeObject:

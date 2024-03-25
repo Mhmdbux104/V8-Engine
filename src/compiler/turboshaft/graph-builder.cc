@@ -1909,30 +1909,51 @@ OpIndex GraphBuilder::Process(
 
       Label<Object> done(this);
 
-      OpIndex fast_call_result =
-          __ FastApiCall(data_argument, base::VectorOf(arguments), parameters);
-      V<Word32> result_state =
-          __ template Projection<Word32>(fast_call_result, 0);
-
-      IF (LIKELY(__ Word32Equal(result_state, FastApiCallOp::kSuccessValue))) {
-        GOTO(done, __ template Projection<Object>(fast_call_result, 1));
-      } ELSE {
-        // We need to generate a fallback (both fast and slow call) in case:
-        // 1) the generated code might fail, in case e.g. a Smi was passed where
-        // a JSObject was expected and an error must be thrown or
-        // 2) the embedder requested fallback possibility via providing options
-        // arg. None of the above usually holds true for Wasm functions with
-        // primitive types only, so we avoid generating an extra branch here.
-        V<Object> slow_call_result =
-            __ Call(slow_call_callee, dominating_frame_state,
-                    base::VectorOf(slow_call_arguments),
-                    TSCallDescriptor::Create(params.descriptor(),
-                                             CanThrow::kYes, __ graph_zone()));
-        GOTO(done, slow_call_result);
+      base::Optional<decltype(assembler)::CatchScope> catch_scope;
+      Block* catch_block = nullptr;
+      if (is_final_control) {
+        printf("Build catch block\n");
+        catch_block = Map(block->SuccessorAt(1));
+        catch_scope.emplace(assembler, catch_block);
       }
 
-      BIND(done, result);
-      return result;
+      OpIndex fast_call_result = __ FastApiCall(
+          data_argument, base::VectorOf(arguments), parameters, catch_block);
+      if (is_final_control) {
+        // The `__ Call()` before has already created exceptional control flow
+        // and bound a new block for the success case. So we can just `Goto` the
+        // block that Turbofan designated as the `IfSuccess` successor.
+        __ Goto(Map(block->SuccessorAt(0)));
+      }
+      //       V<Word32> result_state =
+      //           __ template Projection<Word32>(fast_call_result, 0);
+
+      // IF (LIKELY(__ Word32Equal(result_state, FastApiCallOp::kSuccessValue)))
+      // { GOTO(done,fast_call_result); // __ template
+      // Projection<Object>(fast_call_result, 1));
+      //       } ELSE {
+      //         // We need to generate a fallback (both fast and slow call) in
+      //         case:
+      //         // 1) the generated code might fail, in case e.g. a Smi was
+      //         passed where
+      //         // a JSObject was expected and an error must be thrown or
+      //         // 2) the embedder requested fallback possibility via providing
+      //         options
+      //         // arg. None of the above usually holds true for Wasm functions
+      //         with
+      //         // primitive types only, so we avoid generating an extra branch
+      //         here. V<Object> slow_call_result =
+      //             __ Call(slow_call_callee, dominating_frame_state,
+      //                     base::VectorOf(slow_call_arguments),
+      //                     TSCallDescriptor::Create(params.descriptor(),
+      //                                              CanThrow::kYes, __
+      //                                              graph_zone()));
+      //         GOTO(done, slow_call_result);
+      //       }
+
+      // BIND(done, result);
+      // return result;
+      return fast_call_result;
     }
 
     case IrOpcode::kRuntimeAbort:

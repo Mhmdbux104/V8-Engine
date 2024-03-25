@@ -778,6 +778,15 @@ void FrameStateOp::Validate(const Graph& graph) const {
   }
 }
 
+void FastApiCallOp::PrintOptions(std::ostream& os) const {
+  os << "parameters: " << parameters << "; catch_block: ";
+  if (catch_block) {
+    os << (catch_block->index());
+  } else {
+    os << "no catch block";
+  }
+}
+
 void DeoptimizeIfOp::PrintOptions(std::ostream& os) const {
   static_assert(std::tuple_size_v<decltype(options())> == 2);
   os << '[' << (negated ? "negated, " : "") << *parameters << ']';
@@ -790,6 +799,11 @@ void DidntThrowOp::Validate(const Graph& graph) const {
     case Opcode::kCall: {
       auto& call_op = graph.Get(throwing_operation()).Cast<CallOp>();
       DCHECK(call_op.descriptor->out_reps == outputs_rep());
+      break;
+    }
+    case Opcode::kFastApiCall: {
+      //      auto& call_op = graph.Get(throwing_operation()).Cast<CallOp>();
+      //      DCHECK(call_op.descriptor->out_reps == outputs_rep());
       break;
     }
     default:

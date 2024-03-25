@@ -52,8 +52,20 @@ class FastCApiObject {
     options.fallback = true;
   }
 
+  static int ThrowNoFallbackFastCallback(Local<Object> receiver) {
+    printf("In fast callback\n");
+    FastCApiObject* self = UnwrapObject(receiver);
+    self->fast_call_count_++;
+    v8::Isolate* isolate = receiver->GetIsolate();
+    v8::HandleScope scope(isolate);
+    isolate->ThrowException({});
+    isolate->SetFastCCallThrewException();
+    return 0;
+  }
+
   static void ThrowFallbackSlowCallback(
       const FunctionCallbackInfo<Value>& info) {
+    printf("In slow callback\n");
     DCHECK(i::ValidateCallbackInfo(info));
     FastCApiObject* self = UnwrapObject(info.This());
     CHECK_SELF_OR_THROW();
@@ -1452,6 +1464,16 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
             isolate, FastCApiObject::ThrowFallbackSlowCallback, Local<Value>(),
             signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &throw_fallback_func));
+
+    CFunction throw_no_fallback_func = CFunction::Make(
+        FastCApiObject::ThrowNoFallbackFastCallback V8_IF_USE_SIMULATOR(
+            FastCApiObject::ThrowFallbackFastCallbackPatch));
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "throw_no_fallback",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::ThrowFallbackSlowCallback, Local<Value>(),
+            signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &throw_no_fallback_func));
 
     CFunction copy_str_func = CFunction::Make(
         FastCApiObject::CopyStringFastCallback V8_IF_USE_SIMULATOR(

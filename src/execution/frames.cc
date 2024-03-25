@@ -171,7 +171,9 @@ void StackFrameIterator::Reset(ThreadLocalTop* top) {
     // of the fast C call on the isolate. This is guaranteed to be the topmost
     // JS frame, because fast C calls cannot call back into JS. We start
     // iterating the stack from this topmost JS frame.
-    DCHECK_NE(kNullAddress, isolate_->isolate_data()->fast_c_call_caller_pc());
+    const Address fast_c_call_Caller_pc =
+        isolate_->isolate_data()->fast_c_call_caller_pc();
+    DCHECK_NE(kNullAddress, fast_c_call_Caller_pc);
     state.fp = fast_c_call_caller_fp;
     state.sp = kNullAddress;
     state.pc_address = reinterpret_cast<Address*>(
@@ -180,7 +182,12 @@ void StackFrameIterator::Reset(ThreadLocalTop* top) {
     state.constant_pool_address = nullptr;
 
     handler_ = StackHandler::FromAddress(Isolate::handler(top));
-    frame_ = SingletonFor(StackFrame::TURBOFAN, &state);
+    if (wasm::GetWasmCodeManager()->LookupCode(isolate_,
+                                               fast_c_call_Caller_pc)) {
+      frame_ = SingletonFor(StackFrame::WASM, &state);
+    } else {
+      frame_ = SingletonFor(StackFrame::TURBOFAN, &state);
+    }
 
   } else {
     StackFrame::Type type =
