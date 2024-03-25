@@ -47,6 +47,7 @@ struct RegExpCompileData {
   // Note: the lifetime equals that of the parse/compile zone.
   ZoneVector<RegExpCapture*>* named_captures = nullptr;
 
+
   // The error message. Only used if an error occurred during parsing or
   // compilation.
   RegExpError error = RegExpError::kNone;
