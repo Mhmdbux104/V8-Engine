@@ -178,6 +178,24 @@
       "parentUuid": "cd1a1ef4_ae69a99d",
       "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f286f7_1ca616a6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-25T20:40:11Z",
+      "side": 1,
+      "message": "Thanks Matthias, this does solve a number of failures but a few still remain. I will land the 4th s390 CL as is and will patch the remaining BE issues (including your fix at c/v8/v8/+/5393401) in a separate CL.",
+      "parentUuid": "a7f5d5fc_0497ef4e",
+      "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
