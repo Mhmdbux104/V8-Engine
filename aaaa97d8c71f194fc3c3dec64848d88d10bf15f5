@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "615bc9be_976cdfb8",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-25T13:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eda5b0d_de4f3e1a",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 9
+      },
+      "revId": "aaaa97d8c71f194fc3c3dec64848d88d10bf15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1737ae0_c33bd957",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ed0981_ae195120",
+        "filename": "test/cctest/test-debug-helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-25T13:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f8cfa7_f38c92cd",
+      "range": {
+        "startLine": 335,
+        "startChar": 5,
+        "endLine": 335,
+        "endChar": 10
+      },
+      "revId": "aaaa97d8c71f194fc3c3dec64848d88d10bf15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "180d6fb7_1d036974",
@@ -106,6 +154,30 @@
       "writtenOn": "2024-03-22T15:00:56Z",
       "side": 1,
       "message": "TODO: fix",
+      "range": {
+        "startLine": 370,
+        "startChar": 15,
+        "endLine": 370,
+        "endChar": 37
+      },
+      "revId": "aaaa97d8c71f194fc3c3dec64848d88d10bf15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bddf57_1975348c",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-03-25T13:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "180d6fb7_1d036974",
       "range": {
         "startLine": 370,
         "startChar": 15,
