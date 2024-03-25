@@ -70,6 +70,24 @@
       "parentUuid": "165ffec2_46b09f16",
       "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7fa1215_7fbfc342",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-25T15:46:45Z",
+      "side": 1,
+      "message": "Thanks Matthias, above issue is solved, it was caused by an elimination in the s390 Iselector itself.\n\nNow there is a new failure caused by https://crrev.com/c/5380531, a check is failing saying the input and result type are not the same:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d3287\n\nIt fails for tests such as `RunWasmTurbofan_I64AtomicStoreLoad32U`.",
+      "parentUuid": "7ec75025_82c54336",
+      "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
