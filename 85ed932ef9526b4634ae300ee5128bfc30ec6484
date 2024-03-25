@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de68451c_f4689c0b",
+        "filename": "src/base/sanitizer/lsan-page-allocator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-25T19:33:36Z",
+      "side": 1,
+      "message": "Probably only theoretically: This would make memory held alive from such JITed pages leak in terms of LSAN, right?\n\nShould we forbit this completely? There should be no malloc\u0027ed memory held directly from JITed pages, right?",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "85ed932ef9526b4634ae300ee5128bfc30ec6484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
