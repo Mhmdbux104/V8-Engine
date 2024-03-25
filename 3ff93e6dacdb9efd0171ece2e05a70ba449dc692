@@ -16,6 +16,23 @@
       "message": "Fixes an issue in CI buildbot. PTAL",
       "revId": "3ff93e6dacdb9efd0171ece2e05a70ba449dc692",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb9182a_b941c6ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-25T07:40:51Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "3ff93e6dacdb9efd0171ece2e05a70ba449dc692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
