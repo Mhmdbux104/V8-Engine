@@ -468,6 +468,7 @@ void MarkCompactCollector::ComputeEvacuationHeuristics(
   // constants.
   const int kTargetFragmentationPercentForReduceMemory = 20;
   const size_t kMaxEvacuatedBytesForReduceMemory =
+      (heap_->isolate()->IsIsolateInBackground() ? 2 : 1) *
       (v8_flags.minor_ms ? 24 : 12) * MB;
   const int kTargetFragmentationPercentForOptimizeMemory = 20;
   const size_t kMaxEvacuatedBytesForOptimizeMemory = 6 * MB;
