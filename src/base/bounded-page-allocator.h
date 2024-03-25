@@ -21,6 +21,7 @@ enum class PageInitializationMode {
   // data. This is slightly faster as comitted pages are not decommitted
   // during FreePages and ReleasePages, but only made inaccessible.
   kAllocatedPagesCanBeUninitialized,
+  kRecommitOnly,
 };
 
 // Defines how BoundedPageAllocator frees pages when FreePages or ReleasePages
