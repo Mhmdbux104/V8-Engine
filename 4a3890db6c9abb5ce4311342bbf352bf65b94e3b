@@ -106,6 +106,24 @@
       "parentUuid": "f7fa1215_7fbfc342",
       "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ac7c30_ac033e53",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-25T16:37:55Z",
+      "side": 1,
+      "message": "Thanks for the information, same issue happens with that change, this check fails:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/operations.h;l\u003d1036",
+      "parentUuid": "29e9ce89_1fcaa6b1",
+      "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
