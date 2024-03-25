@@ -124,6 +124,24 @@
       "parentUuid": "29e9ce89_1fcaa6b1",
       "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d98231c_40580896",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-25T16:41:57Z",
+      "side": 1,
+      "message": "Can you share the stack trace of a non-optimised debug build for this, i.e. from which location exactly this DCHECK is triggered? We probably just need to wrap some part in an `__ TruncateWord64ToWord32` but it\u0027s hard to guess which. 😊",
+      "parentUuid": "a7ac7c30_ac033e53",
+      "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
