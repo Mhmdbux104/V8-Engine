@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29908121_5466f916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2024-03-25T09:05:58Z",
+      "side": 1,
+      "message": "Hi Michael, I tried to prifile the hotness of callers for `Decompress()` in cppgc, here is the 2nd hot caller for this method, it seems we could remove a redundant load for the cage base in the loop body, because we already get a base when we enter the loop, PTAL, thanks!",
+      "revId": "3b31adb9365d3297fd4d7b1e4bcab3eaa747f75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
