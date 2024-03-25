@@ -142,6 +142,24 @@
       "parentUuid": "a7ac7c30_ac033e53",
       "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1a1ef4_ae69a99d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-25T16:51:47Z",
+      "side": 1,
+      "message": "ofcourse, you can actually see this on x64 by enabling the BIG_ENDIAN macro:\n```\ndiff --git a/src/wasm/turboshaft-graph-interface.cc b/src/wasm/turboshaft-graph-interface.cc\nindex 6d221b3d1e0..99f1ef9583a 100644\n--- a/src/wasm/turboshaft-graph-interface.cc\n+++ b/src/wasm/turboshaft-graph-interface.cc\n@@ -31,7 +31,7 @@\n namespace v8::internal::wasm {\n \n #include \"src/compiler/turboshaft/define-assembler-macros.inc\"\n-\n+#define V8_TARGET_BIG_ENDIAN true\n```\nthen running\n```\ncctest test-run-wasm-atomics64/RunWasmTurbofan_I64AtomicStoreLoad32U --random-seed\u003d497935829 --nohard-abort --verify-heap --testing-d8-test-runner --future\n```",
+      "parentUuid": "3d98231c_40580896",
+      "revId": "4a3890db6c9abb5ce4311342bbf352bf65b94e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
