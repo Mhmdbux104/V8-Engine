@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "1a9a2a53ac3f822a66edb4e6aa4a548e716d633a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6629098_c0475109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-25T18:46:06Z",
+      "side": 1,
+      "message": "lgtm, I guess you only want this depending on Canary data?",
+      "revId": "1a9a2a53ac3f822a66edb4e6aa4a548e716d633a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
