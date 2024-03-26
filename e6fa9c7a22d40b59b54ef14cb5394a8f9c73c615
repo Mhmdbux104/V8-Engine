@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a0cf22_14f36ccc",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-26T08:35:30Z",
+      "side": 1,
+      "message": "```\n  // DO NOT USE InferMapsUnsafe IN NEW CODE. Use MapInference instead.\n  static InferMapsResult InferMapsUnsafe(JSHeapBroker* broker, Node* receiver,\n                                         Effect effect,\n                                         ZoneRefSet\u003cMap\u003e* maps_out);\n```\nCan you try to replace it with `MapInference` please.",
+      "range": {
+        "startLine": 1859,
+        "startChar": 26,
+        "endLine": 1859,
+        "endChar": 41
+      },
+      "revId": "e6fa9c7a22d40b59b54ef14cb5394a8f9c73c615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d1a1093_6e234291",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-26T08:35:30Z",
+      "side": 1,
+      "message": "I\u0027m curious why we don\u0027t need a protector here? Is this because it\u0027s a builtin call @Leszek?",
+      "range": {
+        "startLine": 1861,
+        "startChar": 14,
+        "endLine": 1861,
+        "endChar": 27
+      },
+      "revId": "e6fa9c7a22d40b59b54ef14cb5394a8f9c73c615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
