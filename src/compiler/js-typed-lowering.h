@@ -86,6 +86,7 @@ class V8_EXPORT_PRIVATE JSTypedLowering final
   Reduction ReduceObjectIsArray(Node* node);
   Reduction ReduceJSParseInt(Node* node);
   Reduction ReduceJSResolvePromise(Node* node);
+  Reduction TryReduceObjectPrototypeHasOwnProperty(Node* node);
 
   // Helper for ReduceJSLoadModule and ReduceJSStoreModule.
   Node* BuildGetModuleCell(Node* node);

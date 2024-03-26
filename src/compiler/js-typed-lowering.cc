@@ -15,6 +15,7 @@
 #include "src/compiler/js-graph.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/linkage.h"
+#include "src/compiler/map-inference.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/operator-properties.h"
@@ -1849,6 +1850,12 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
       ReduceBuiltin(jsgraph(), node, shared->builtin_id(), arity, flags);
     } else if (shared->HasBuiltinId()) {
       DCHECK(Builtins::HasJSLinkage(shared->builtin_id()));
+
+      if (shared->builtin_id() == Builtin::kObjectPrototypeHasOwnProperty) {
+        Reduction reduction = TryReduceObjectPrototypeHasOwnProperty(node);
+        if (reduction.Changed()) return reduction;
+      }
+
       // Patch {node} to a direct code object call.
       Callable callable =
           Builtins::CallableFor(isolate(), shared->builtin_id());
@@ -2432,6 +2439,65 @@ Reduction JSTypedLowering::ReduceJSResolvePromise(Node* node) {
     return Changed(node);
   }
   return NoChange();
+}
+
+Reduction JSTypedLowering::TryReduceObjectPrototypeHasOwnProperty(Node* node) {
+  JSCallNode n(node);
+  Node* receiver = n.receiver();
+  Type receiver_type = NodeProperties::GetType(receiver);
+  Node* name = n.ArgumentOrUndefined(0, jsgraph());
+  if (!receiver_type.IsHeapConstant() ||
+      name->opcode() != IrOpcode::kLoadElement) {
+    return NoChange();
+  }
+  const ElementAccess& element_access = ElementAccessOf(name->op());
+  if (element_access.type != Type::InternalizedString()) {
+    return NoChange();
+  }
+  Effect effect = n.effect();
+  Control control = n.control();
+  MapInference inference(broker(), receiver, effect);
+  const ZoneRefSet<Map>& receiver_maps = inference.GetMaps();
+  if (receiver_maps.size() == 1) {
+    const MapRef receiver_map = *receiver_maps.begin();
+    InstanceType instance_type = receiver_map.instance_type();
+    int const nof = receiver_map.NumberOfOwnDescriptors();
+    // We set a heuristic value to limit the compare and jump number.
+    if (nof > 4 || instance_type <= LAST_SPECIAL_RECEIVER_TYPE ||
+        receiver_map.is_dictionary_map()) {
+      return inference.NoChange();
+    }
+    // Check if all the keys are internalized string.
+    for (InternalIndex key_index : InternalIndex::Range(nof)) {
+      NameRef receiver_key = receiver_map.GetPropertyKey(broker(), key_index);
+      if (!receiver_key.IsInternalizedString()) {
+        return inference.NoChange();
+      }
+    }
+    // Replace builtin call with several internalized string compare.
+    CallParameters const& p = n.Parameters();
+    inference.InsertMapChecks(jsgraph(), &effect, control, p.feedback());
+#define __ gasm.
+    JSGraphAssembler gasm(broker(), jsgraph(), jsgraph()->zone(),
+                          BranchSemantics::kJS);
+    gasm.InitializeEffectControl(effect, control);
+    auto done = __ MakeLabel(MachineRepresentation::kTagged);
+    for (InternalIndex key_index : InternalIndex::Range(nof)) {
+      NameRef receiver_key = receiver_map.GetPropertyKey(broker(), key_index);
+      Node* lhs = jsgraph()->HeapConstantNoHole(receiver_key.object());
+      __ GotoIf(__ ReferenceEqual(TNode<Object>::UncheckedCast(lhs),
+                                  TNode<Object>::UncheckedCast(name)),
+                &done, __ TrueConstant());
+    }
+    __ Goto(&done, __ FalseConstant());
+    __ Bind(&done);
+
+    Node* result = done.PhiAt(0);
+    ReplaceWithValue(node, result, gasm.effect(), gasm.control());
+    return Replace(result);
+#undef __
+  }
+  return inference.NoChange();
 }
 
 Reduction JSTypedLowering::Reduce(Node* node) {
