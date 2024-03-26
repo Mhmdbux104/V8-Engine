@@ -56,6 +56,30 @@
       },
       "revId": "c1636daebce2055576d146bfa21f9e799ee24178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13212bc_96203997",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2364,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-26T10:20:59Z",
+      "side": 1,
+      "message": "Loading from the code object loads via the code pointer table, while the lookup in the builtin entry table is a direct load.\n\nBut I agree that the inconsistency is not nice; I\u0027ll upload a follow-up to switch to lookup via the table, but with another API to make this even simpler.",
+      "parentUuid": "153a2e46_a00b20cf",
+      "range": {
+        "startLine": 2363,
+        "startChar": 8,
+        "endLine": 2364,
+        "endChar": 50
+      },
+      "revId": "c1636daebce2055576d146bfa21f9e799ee24178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
