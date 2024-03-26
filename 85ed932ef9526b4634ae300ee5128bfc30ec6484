@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f2fde0_9ff34708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-26T09:11:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "85ed932ef9526b4634ae300ee5128bfc30ec6484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de68451c_f4689c0b",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Yeah, if LSAN runs and there would be heap allocations that are referenced from the code cage, LSAN won\u0027t see them and assume they leaked.\nCurrently, there are no pointers to malloc\u0027ed memory in the code cage. But if we need them, I think we can always use `__lsan_ignore_object` for those.",
       "parentUuid": "de68451c_f4689c0b",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "85ed932ef9526b4634ae300ee5128bfc30ec6484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e83980_a76bff58",
+        "filename": "src/base/sanitizer/lsan-page-allocator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-26T09:11:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1f479f4d_25cc1337",
       "range": {
         "startLine": 33,
         "startChar": 9,
