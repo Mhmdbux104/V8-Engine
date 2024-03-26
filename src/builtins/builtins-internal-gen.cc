@@ -145,12 +145,20 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
                         IntPtrConstant(0));
   }
 
-  TNode<BoolT> IsUnmarked(TNode<IntPtrT> object) {
+  TNode<BoolT> IsUnmarkedBuiltin(TNode<IntPtrT> object) {
+    auto ret = CallBuiltin(Builtin::kIsUnmarked, UndefinedConstant(),
+                           BitcastWordToTagged(object));
+    return TaggedEqual(ret, TrueConstant());
+  }
+
+  TNode<Boolean> IsUnmarked(TNode<IntPtrT> object) {
+    TVARIABLE(Boolean, result);
     TNode<IntPtrT> cell;
     TNode<IntPtrT> mask;
     GetMarkBit(object, &cell, &mask);
     // Marked only requires checking a single bit here.
-    return WordEqual(WordAnd(Load<IntPtrT>(cell), mask), IntPtrConstant(0));
+    return SelectBooleanConstant(
+        WordEqual(WordAnd(Load<IntPtrT>(cell), mask), IntPtrConstant(0)));
   }
 
   void GetMarkBit(TNode<IntPtrT> object, TNode<IntPtrT>* cell,
@@ -416,7 +424,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     InYoungGeneration(value, &check_is_unmarked, next);
 
     BIND(&check_is_unmarked);
-    GotoIfNot(IsUnmarked(value), next);
+    GotoIfNot(IsUnmarkedBuiltin(value), next);
 
     {
       TNode<ExternalReference> function = ExternalConstant(
@@ -459,7 +467,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     //   !SkipEvacuationCandidateRecording(value)
 
     // 1) IsUnmarked(value) || ....
-    GotoIf(IsUnmarked(value), true_label);
+    GotoIf(IsUnmarkedBuiltin(value), true_label);
 
     // 2) OnEvacuationCandidate(value) &&
     //    !SkipEvacuationCandidateRecording(value)
@@ -603,6 +611,12 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     Return(TrueConstant());
   }
 };
+
+TF_BUILTIN(IsUnmarked, WriteBarrierCodeStubAssembler) {
+  TNode<IntPtrT> object =
+      BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kObject));
+  Return(IsUnmarked(object));
+}
 
 TF_BUILTIN(RecordWriteSaveFP, WriteBarrierCodeStubAssembler) {
   GenerateRecordWrite(SaveFPRegsMode::kSave);

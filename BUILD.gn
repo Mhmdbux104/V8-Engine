@@ -3634,6 +3634,7 @@ v8_header_set("v8_internal_headers") {
     "src/heap/incremental-marking-job.h",
     "src/heap/incremental-marking.h",
     "src/heap/index-generator.h",
+    "src/heap/large-page-inl.h",
     "src/heap/large-page.h",
     "src/heap/large-spaces.h",
     "src/heap/linear-allocation-area.h",
@@ -3659,7 +3660,9 @@ v8_header_set("v8_internal_headers") {
     "src/heap/marking.h",
     "src/heap/memory-allocator.h",
     "src/heap/memory-balancer.h",
+    "src/heap/memory-chunk-inl.h",
     "src/heap/memory-chunk-layout.h",
+    "src/heap/memory-chunk-metadata.h",
     "src/heap/memory-chunk-metadata.h",
     "src/heap/memory-chunk.h",
     "src/heap/memory-measurement-inl.h",
@@ -4752,9 +4755,7 @@ v8_header_set("v8_internal_headers") {
 
   frameworks = []
   if (is_ios) {
-    frameworks += [
-      "BrowserEngineKit.framework",
-    ]
+    frameworks += [ "BrowserEngineKit.framework" ]
   }
 
   public_deps = [
