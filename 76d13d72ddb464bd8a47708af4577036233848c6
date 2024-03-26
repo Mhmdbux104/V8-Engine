@@ -52,6 +52,24 @@
       "parentUuid": "0b9c096f_9d78737c",
       "revId": "76d13d72ddb464bd8a47708af4577036233848c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556059c6_7bacca93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2024-03-26T03:29:35Z",
+      "side": 1,
+      "message": "Thanks for you reply! Please see the doc above before you starting reviewing this CL.",
+      "parentUuid": "bacba233_bb822ffa",
+      "revId": "76d13d72ddb464bd8a47708af4577036233848c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
