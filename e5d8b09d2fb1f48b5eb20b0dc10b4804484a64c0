@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5657166b_68e83271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-26T15:52:52Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "e5d8b09d2fb1f48b5eb20b0dc10b4804484a64c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58498d29_46f6166a",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-03-26T15:52:52Z",
+      "side": 1,
+      "message": "Please rename it to `shared_info` to be uniform with the rest of the code. `sfi` it a bit too short for a field name.",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 5
+      },
+      "revId": "e5d8b09d2fb1f48b5eb20b0dc10b4804484a64c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
