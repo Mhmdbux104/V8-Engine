@@ -34,6 +34,16 @@ constexpr MemoryChunk::MainThreadFlags
 // static
 constexpr MemoryChunk::MainThreadFlags MemoryChunk::kCopyOnFlipFlagsMask;
 
+MemoryChunk::MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata)
+    : main_thread_flags_(flags),
+#ifdef V8_ENABLE_SANDBOX
+      metadata_index_(metadata->MetadataTableIndex(address()))
+#else
+      metadata_(metadata)
+#endif
+{
+}
+
 void MemoryChunk::InitializationMemoryFence() {
   base::SeqCst_MemoryFence();
 
@@ -42,19 +52,25 @@ void MemoryChunk::InitializationMemoryFence() {
   // to tell TSAN that there is no data race when emitting a
   // InitializationMemoryFence. Note that the other thread still needs to
   // perform MutablePageMetadata::synchronized_heap().
-  metadata_->SynchronizedHeapStore();
+  Metadata()->SynchronizedHeapStore();
+#ifndef V8_ENABLE_SANDBOX
   base::Release_Store(reinterpret_cast<base::AtomicWord*>(&metadata_),
                       reinterpret_cast<base::AtomicWord>(metadata_));
+#endif
 #endif
 }
 
 #ifdef THREAD_SANITIZER
 
 void MemoryChunk::SynchronizedLoad() const {
+#ifndef V8_ENABLE_SANDBOX
   MemoryChunkMetadata* metadata = reinterpret_cast<MemoryChunkMetadata*>(
       base::Acquire_Load(reinterpret_cast<base::AtomicWord*>(
           &(const_cast<MemoryChunk*>(this)->metadata_))));
   metadata->SynchronizedHeapLoad();
+#else
+  Metadata()->SynchronizedHeapLoad();
+#endif
 }
 
 bool MemoryChunk::InReadOnlySpace() const {
@@ -106,8 +122,6 @@ void MemoryChunk::ClearFlagSlow(Flag flag) {
     ClearFlagNonExecutable(flag);
   }
 }
-
-Heap* MemoryChunk::GetHeap() { return Metadata()->heap(); }
 
 // static
 MemoryChunk::MainThreadFlags MemoryChunk::OldGenerationPageFlags(
