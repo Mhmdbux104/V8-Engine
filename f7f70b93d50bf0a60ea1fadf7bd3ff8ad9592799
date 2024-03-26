@@ -51,6 +51,41 @@
       "parentUuid": "ae75c159_3c4fe43d",
       "revId": "f7f70b93d50bf0a60ea1fadf7bd3ff8ad9592799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc45d4a_3728ed13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-26T08:40:34Z",
+      "side": 1,
+      "message": "N",
+      "revId": "f7f70b93d50bf0a60ea1fadf7bd3ff8ad9592799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397a35cf_b2d35b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-26T08:40:34Z",
+      "side": 1,
+      "message": "No problem at all, I\u0027m just trying to clean up my list of outstanding reviews and therefore I want to close all the obsolete CLs. Thanks!",
+      "parentUuid": "3c28ada8_fcfdf7be",
+      "revId": "f7f70b93d50bf0a60ea1fadf7bd3ff8ad9592799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
