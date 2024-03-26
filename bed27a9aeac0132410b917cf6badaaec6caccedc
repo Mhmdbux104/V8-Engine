@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd24156_d391f53f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-03-26T13:31:40Z",
+      "side": 1,
+      "message": "I always wanted to introduce something like this. Let\u0027s see if it proves helpful in the long term.",
+      "revId": "bed27a9aeac0132410b917cf6badaaec6caccedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
