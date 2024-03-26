@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe75dfc8_48d81387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-26T08:13:50Z",
+      "side": 1,
+      "message": "LGTM\n\nSorry for the late response. Please feel free to ping reviewers if there is no reply within a few days.",
+      "revId": "51835144e8669fb874de7488fb4044fccad0a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
