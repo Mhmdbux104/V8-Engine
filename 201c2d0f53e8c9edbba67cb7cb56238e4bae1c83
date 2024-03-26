@@ -88,6 +88,24 @@
       "parentUuid": "0b7d84f8_66456afb",
       "revId": "201c2d0f53e8c9edbba67cb7cb56238e4bae1c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3dc4df_49b59fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-26T18:33:45Z",
+      "side": 1,
+      "message": "Thank Matthias, I have added the patch as well as the new test case you have suggested.",
+      "parentUuid": "b95a324f_f8128c58",
+      "revId": "201c2d0f53e8c9edbba67cb7cb56238e4bae1c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
