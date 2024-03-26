@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "825a700a_af93b91b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-03-26T07:16:22Z",
+      "side": 1,
+      "message": "Hi Darius, as we discussed in the design doc:\nhttps://docs.google.com/document/d/1nE4-yke1355YMyxOBOG61i6KJ04znFXDY3OIePx6QuQ/edit#heading\u003dh.8a8gc668l781\n\nHere is the CL for shuffle, PTAL, thanks!",
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b03ba3_9600cb61",
+        "filename": "src/wasm/DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-03-26T07:16:22Z",
+      "side": 1,
+      "message": "This is to avoid the followed presubmit error:\n`You added one or more #include that violate checkdeps rules`. \n\nBut I am not sure if this is the right solution.\n\nPlease help to check it, thanks!",
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c183e6b7_9ae76a9c",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4186,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-03-26T07:16:22Z",
+      "side": 1,
+      "message": "The support for shuffle in turbofan is not complete and may raise \"UNIMPLEMENTED\" error.\n\nConsidering that turbofan is going to be deprecated, maybe we could submit another CL to use an independent v8 flag like: `experimental_turboshaft_wasm_revectorize` and set it be implied by `turboshaft_wasm_instruction_selection_staged`.\n\nWhat do you think?",
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
