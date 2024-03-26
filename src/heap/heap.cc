@@ -6372,12 +6372,13 @@ void Heap::ClearRecordedSlot(Tagged<HeapObject> object, ObjectSlot slot) {
 }
 
 // static
-int Heap::InsertIntoRememberedSetFromCode(MutablePageMetadata* chunk,
+int Heap::InsertIntoRememberedSetFromCode(MemoryChunk* chunk,
                                           size_t slot_offset) {
   // This is called during runtime by a builtin, therefore it is run in the main
   // thread.
   DCHECK_NULL(LocalHeap::Current());
-  RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(chunk, slot_offset);
+  RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
+      MutablePageMetadata::cast(chunk->Metadata()), slot_offset);
   return 0;
 }
 
