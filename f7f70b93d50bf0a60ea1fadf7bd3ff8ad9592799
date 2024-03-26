@@ -33,6 +33,24 @@
       "message": "Hey, what\u0027s the status of this CL? I guess the changes are outdated with the transition to Turboshaft.\n\nPlease ping me if you still need a review here. Thanks!",
       "revId": "f7f70b93d50bf0a60ea1fadf7bd3ff8ad9592799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c28ada8_fcfdf7be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-03-26T08:10:09Z",
+      "side": 1,
+      "message": "Hi Nico, yes, it\u0027s outdated, I will abandon it, sorry for the inconvenient",
+      "parentUuid": "ae75c159_3c4fe43d",
+      "revId": "f7f70b93d50bf0a60ea1fadf7bd3ff8ad9592799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
