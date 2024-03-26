@@ -496,7 +496,12 @@ RUNTIME_FUNCTION(Runtime_StringEscapeQuotes) {
     builder.AddSubjectSlice(prev_index + 1, string_length);
   }
 
-  return *builder.ToString().ToHandleChecked();
+  Handle<String> result;
+  if (!builder.ToString().ToHandle(&result)) {
+    DCHECK(isolate->has_exception());
+    return ReadOnlyRoots{isolate}.exception();
+  }
+  return *result;
 }
 
 RUNTIME_FUNCTION(Runtime_StringIsWellFormed) {
