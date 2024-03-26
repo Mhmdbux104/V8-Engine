@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f815ce8_d7139a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-26T08:22:19Z",
+      "side": 1,
+      "message": "Removing myself from the reviewers. Darius will finish the review.",
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
