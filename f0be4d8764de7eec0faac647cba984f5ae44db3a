@@ -91,6 +91,30 @@
       },
       "revId": "f0be4d8764de7eec0faac647cba984f5ae44db3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3662c0_b040a12d",
+        "filename": "test/mjsunit/regress/regress-330638812.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-26T09:10:30Z",
+      "side": 1,
+      "message": "I mean, you think of the switch case as a dispatch mechanism but it\u0027s much more powerful!\nHow about adding some side effects to your cases? 😎\n```\n// prints 1 1 2\nswitch(2) {\n  case console.log(1), 1:\n  case console.log(1), 1:\n  case console.log(2), 2:\n  case console.log(3), 3:\n}\n```",
+      "parentUuid": "973ca0ef_149b6791",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "f0be4d8764de7eec0faac647cba984f5ae44db3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
