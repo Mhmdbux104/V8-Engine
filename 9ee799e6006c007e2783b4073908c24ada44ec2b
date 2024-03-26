@@ -18,6 +18,230 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "309ada29_1139866e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "A few initial comments. I haven\u0027t reviewed everything yet, because it\u0027s a bit hard to follow. I don\u0027t think that it\u0027s entirely your fault (since the transformations you\u0027re doing are inherently complex), but overall, a few more comments and examples would be helpful :)",
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04b0dcf_0326c769",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8224,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "So, as far as I can see, we never have any operations with these Kinds in the graph, and they are instead only used in the wasm-revec-reducer to pass information? If so, I don\u0027t like it, please remove them and use a different structure in wasm-revec-reducer to pass around the information that you need.",
+      "range": {
+        "startLine": 8222,
+        "startChar": 0,
+        "endLine": 8224,
+        "endChar": 27
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7433c338_d8e589bf",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8234,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "Same thing: if this is never used outside of wasm-revec-reducer, please remove it and use a specific thing in wasm-revec-reducer instead.",
+      "range": {
+        "startLine": 8234,
+        "startChar": 6,
+        "endLine": 8234,
+        "endChar": 22
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1efcc53e_978e5f33",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8292,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "With LoadTransform being a possibility, this is probably missing `.CanReadMemory().CanDependOnChecks()` and `.CanLeaveCurrentFunction` in some cases. That being said, if you remove LoadTransform from Kind, this won\u0027t be an issue anymore.",
+      "range": {
+        "startLine": 8292,
+        "startChar": 39,
+        "endLine": 8292,
+        "endChar": 51
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf03eab_50fc13ca",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "Please add a comment explaining what this function does. Examples would be nice as well, if that\u0027s doable.",
+      "range": {
+        "startLine": 227,
+        "startChar": 26,
+        "endLine": 227,
+        "endChar": 47
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401ce5ed_ab32716c",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "kSimd128Size",
+      "range": {
+        "startLine": 696,
+        "startChar": 48,
+        "endLine": 696,
+        "endChar": 50
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909fe087_f5334668",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "Any chance you could add a comment explaining what this does? It took me a while to understand.",
+      "range": {
+        "startLine": 699,
+        "startChar": 10,
+        "endLine": 714,
+        "endChar": 11
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40982af1_d8a10d94",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "`V\u003cSimd128\u003e`",
+      "range": {
+        "startLine": 597,
+        "startChar": 45,
+        "endLine": 597,
+        "endChar": 52
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69287928_2169409f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "`V\u003cWordPtr\u003e`",
+      "range": {
+        "startLine": 617,
+        "startChar": 12,
+        "endLine": 617,
+        "endChar": 19
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5098d122_9f85e071",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "`V\u003cWordPtr\u003e`",
+      "range": {
+        "startLine": 620,
+        "startChar": 12,
+        "endLine": 620,
+        "endChar": 19
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98b03ba3_9600cb61",
@@ -35,6 +259,93 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "406ccab5_fa2d5f72",
+        "filename": "src/wasm/DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "Looks like the right solution, all good.",
+      "parentUuid": "98b03ba3_9600cb61",
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d26d124_934a40db",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "Please use a pointer rather than a reference. (mostly a personal preference, but I don\u0027t like that from the caller\u0027s side, it\u0027s hard to see that `control` will be updated)",
+      "range": {
+        "startLine": 193,
+        "startChar": 41,
+        "endLine": 193,
+        "endChar": 42
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41acbb67_9ca03a33",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "Same thing, please use a pointer rather than a reference.",
+      "range": {
+        "startLine": 209,
+        "startChar": 43,
+        "endLine": 209,
+        "endChar": 44
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d2b6ab_ce61aeef",
+        "filename": "src/wasm/simd-shuffle.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "Unit tests for these functions would be nice.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 78
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c183e6b7_9ae76a9c",
@@ -48,6 +359,24 @@
       "writtenOn": "2024-03-26T07:16:22Z",
       "side": 1,
       "message": "The support for shuffle in turbofan is not complete and may raise \"UNIMPLEMENTED\" error.\n\nConsidering that turbofan is going to be deprecated, maybe we could submit another CL to use an independent v8 flag like: `experimental_turboshaft_wasm_revectorize` and set it be implied by `turboshaft_wasm_instruction_selection_staged`.\n\nWhat do you think?",
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfeb060f_33122771",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4186,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-26T10:38:26Z",
+      "side": 1,
+      "message": "Alternatively, you could disable all of these tests on Turbofan and only enable them on Turboshaft.",
+      "parentUuid": "c183e6b7_9ae76a9c",
       "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
