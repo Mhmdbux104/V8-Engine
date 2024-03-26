@@ -16,6 +16,46 @@
       "message": "Something that I missed in https://crrev.com/c/5258097.\nPTAL.",
       "revId": "8067b09299e65d1f498c65b1017711af64ca68e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2859e3d8_5f6d2c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-26T13:08:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8067b09299e65d1f498c65b1017711af64ca68e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5757a198_841bcc17",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4476,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-26T13:08:24Z",
+      "side": 1,
+      "message": "nit: Add a comment on why we cannot use the scope here?",
+      "range": {
+        "startLine": 4476,
+        "startChar": 10,
+        "endLine": 4476,
+        "endChar": 24
+      },
+      "revId": "8067b09299e65d1f498c65b1017711af64ca68e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
