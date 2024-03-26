@@ -9652,7 +9652,7 @@ ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
   }
   InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
       Context::SizeFor(context.length), allocation_type, DeoptObject(context));
-  // TODO(victorgomes): Add AddNonEscapingUses for the contexts to be elided.
+  AddNonEscapingUses(allocation, context.length + 2);
   AddNewNode<StoreMap>({allocation}, context.map);
   AddNewNode<StoreTaggedFieldNoWriteBarrier>(
       {allocation, GetSmiConstant(context.length)}, Context::kLengthOffset);

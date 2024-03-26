@@ -8,6 +8,7 @@
 #include <limits>
 
 #include "src/base/bounds.h"
+#include "src/base/logging.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/interface-descriptors-inl.h"
@@ -155,7 +156,6 @@ namespace {
 // Print
 // ---
 
-namespace {
 bool IsStoreToNonEscapedObject(const NodeBase* node) {
   switch (node->opcode()) {
     case Opcode::kStoreMap:
@@ -172,7 +172,6 @@ bool IsStoreToNonEscapedObject(const NodeBase* node) {
       return false;
   }
 }
-}  // namespace
 
 void PrintInputs(std::ostream& os, MaglevGraphLabeller* graph_labeller,
                  const NodeBase* node) {
@@ -277,27 +276,136 @@ void PrintImpl(std::ostream& os, MaglevGraphLabeller* graph_labeller,
   }
 }
 
+size_t GetInputLocationArraySizeFor(ValueNode* value);
+
+size_t GetInputLocationArraySizeFor(FastFixedArray& obj) {
+  if (obj.type != FastFixedArray::kTagged) return 0;
+  size_t size = 0;
+  for (int i = 0; i < obj.length; i++) {
+    if (obj.values[i].type == FastField::kRuntimeValue) size++;
+  }
+  return size;
+}
+
+size_t GetInputLocationArraySizeFor(FastObject& obj) {
+  size_t size = GetInputLocationArraySizeFor(obj.elements);
+  for (int i = 0; i < obj.inobject_properties; i++) {
+    if (obj.fields[i].type == FastField::kRuntimeValue) size++;
+  }
+  return size;
+}
+
+size_t GetInputLocationArraySizeFor(FastUnmappedArgumentsElements& obj) {
+  switch (obj.tag()) {
+    case FastUnmappedArgumentsElementsType::kRuntimeValue:
+      return 0;
+    case FastUnmappedArgumentsElementsType::kStaticValue:
+      return GetInputLocationArraySizeFor(obj.get<FastFixedArray>());
+  }
+}
+
+size_t GetInputLocationArraySizeFor(FastMappedArgumentsElements& obj) {
+  return GetInputLocationArraySizeFor(obj.unmapped_elements) +
+         GetInputLocationArraySizeFor(obj.context);
+}
+
+size_t GetInputLocationArraySizeFor(FastArgumentsElements& obj) {
+  switch (obj.tag()) {
+    case FastArgumentsElementsType::kUnmapped:
+      return GetInputLocationArraySizeFor(
+          obj.get<FastUnmappedArgumentsElements>());
+    case FastArgumentsElementsType::kMapped:
+      return GetInputLocationArraySizeFor(
+          obj.get<FastMappedArgumentsElements>());
+  }
+}
+
+size_t GetInputLocationArraySizeFor(FastArgumentsObject& obj) {
+  size_t size = GetInputLocationArraySizeFor(obj.elements);
+  if (obj.callee.has_value()) {
+    size += GetInputLocationArraySizeFor(obj.callee.value());
+  }
+  return size;
+}
+
+size_t GetInputLocationArraySizeFor(FastContext& obj) {
+  size_t size = 0;
+  for (int i = 0; i < obj.length; i++) {
+    if (obj.elements[i].type == FastField::kRuntimeValue) size++;
+  }
+  return size;
+}
+
+size_t GetInputLocationArraySizeFor(DeoptObject& obj) {
+  switch (obj.type) {
+    case DeoptObject::kObject:
+      return GetInputLocationArraySizeFor(obj.object);
+    case DeoptObject::kNumber:
+      return 0;
+    case DeoptObject::kFixedArray:
+      return GetInputLocationArraySizeFor(obj.fixed_array);
+    case DeoptObject::kArguments:
+      return GetInputLocationArraySizeFor(obj.arguments);
+    case DeoptObject::kMappedArgumentsElements:
+      return GetInputLocationArraySizeFor(obj.mapped_elements);
+    case DeoptObject::kContext:
+      return GetInputLocationArraySizeFor(obj.context);
+  }
+}
+
+size_t GetInputLocationArraySizeFor(ValueNode* value) {
+  if (value == nullptr) return 1;
+  if (InlinedAllocation* alloc = value->TryCast<InlinedAllocation>()) {
+    return GetInputLocationArraySizeFor(alloc->value()) + 1;
+  }
+  return 1;
+}
+
+size_t GetInputLocationArraySizeFor(base::Vector<ValueNode*> array) {
+  size_t size = 0;
+  for (ValueNode* value : array) {
+    size += GetInputLocationArraySizeFor(value);
+  }
+  return size;
+}
+
+size_t GetInputLocationArraySizeFor(const MaglevCompilationUnit& unit,
+                                    const CompactInterpreterFrameState* frame) {
+  size_t size = 0;
+  frame->ForEachValue(unit, [&size](ValueNode* value, interpreter::Register) {
+    size += GetInputLocationArraySizeFor(value);
+  });
+  return size;
+}
+
 size_t GetInputLocationsArraySize(const DeoptFrame& top_frame) {
-  static constexpr int kClosureSize = 1;
-  static constexpr int kReceiverSize = 1;
-  static constexpr int kContextSize = 1;
   size_t size = 0;
   const DeoptFrame* frame = &top_frame;
   do {
     switch (frame->type()) {
       case DeoptFrame::FrameType::kInterpretedFrame:
-        size += kClosureSize + frame->as_interpreted().frame_state()->size(
-                                   frame->as_interpreted().unit());
+        size +=
+            GetInputLocationArraySizeFor(frame->as_interpreted().closure()) +
+            GetInputLocationArraySizeFor(frame->as_interpreted().unit(),
+                                         frame->as_interpreted().frame_state());
         break;
       case DeoptFrame::FrameType::kInlinedArgumentsFrame:
-        size += kClosureSize + frame->as_inlined_arguments().arguments().size();
+        size += GetInputLocationArraySizeFor(
+                    frame->as_inlined_arguments().closure()) +
+                GetInputLocationArraySizeFor(
+                    frame->as_inlined_arguments().arguments());
         break;
       case DeoptFrame::FrameType::kConstructInvokeStubFrame:
-        size += kReceiverSize + kContextSize;
+        size +=
+            GetInputLocationArraySizeFor(
+                frame->as_construct_stub().receiver()) +
+            GetInputLocationArraySizeFor(frame->as_construct_stub().context());
         break;
       case DeoptFrame::FrameType::kBuiltinContinuationFrame:
-        size +=
-            frame->as_builtin_continuation().parameters().size() + kContextSize;
+        size += GetInputLocationArraySizeFor(
+                    frame->as_builtin_continuation().parameters()) +
+                GetInputLocationArraySizeFor(
+                    frame->as_builtin_continuation().context());
         break;
     }
     frame = frame->parent();
