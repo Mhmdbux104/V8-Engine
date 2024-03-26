@@ -16,6 +16,40 @@
       "message": "I always wanted to introduce something like this. Let\u0027s see if it proves helpful in the long term.",
       "revId": "bed27a9aeac0132410b917cf6badaaec6caccedc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81525557_e2e91d5e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7913,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-26T13:53:13Z",
+      "side": 1,
+      "message": "this comment is not needed anymore.",
+      "revId": "bed27a9aeac0132410b917cf6badaaec6caccedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca137605_1625b892",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8025,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-26T13:53:13Z",
+      "side": 1,
+      "message": "This comment may still be useful, to some degree, although tmp1, tmp2, and tmp3 do not make sense.",
+      "revId": "bed27a9aeac0132410b917cf6badaaec6caccedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
