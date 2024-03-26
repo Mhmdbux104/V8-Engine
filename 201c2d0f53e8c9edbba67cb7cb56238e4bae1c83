@@ -70,6 +70,24 @@
       "parentUuid": "bdb11996_377b87d9",
       "revId": "201c2d0f53e8c9edbba67cb7cb56238e4bae1c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95a324f_f8128c58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-26T16:41:30Z",
+      "side": 1,
+      "message": "Right, we shortcut it in line 3259 via `info.input_rep.SizeInBytes() \u003c 8 \u0026\u0026 info.input_rep.SizeInBytes() !\u003d 1` for 1 byte.\nSo, I\u0027d propose to add a `bool needs_zero_extension_64 \u003d false;` in line 3257 and set it to true within the if.\n\nThen you can do:\n```\nif (needs_zero_extension64) {\n  result-\u003eop \u003d __ ChangeUint32ToUint64(result-\u003eop);\n}\n```\nin the end.",
+      "parentUuid": "0b7d84f8_66456afb",
+      "revId": "201c2d0f53e8c9edbba67cb7cb56238e4bae1c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
