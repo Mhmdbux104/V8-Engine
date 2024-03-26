@@ -33,6 +33,29 @@
       "message": "Ping :)",
       "revId": "c1636daebce2055576d146bfa21f9e799ee24178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153a2e46_a00b20cf",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2364,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-03-26T06:27:42Z",
+      "side": 1,
+      "message": "Is there a difference between\n```\nisolate-\u003ebuiltin_entry_table()[Builtins::ToInt(\n            Builtin::kWasmToJsWrapperInvalidSig)])\n```\n\nand\n```\nisolate-\u003ebuiltins()\n        -\u003ecode(Builtin::kFirstBytecodeHandler)\n        -\u003einstruction_start()\n```\n?\n\nThis file consistently uses the latter, so I wonder why you picked the former in this CL.",
+      "range": {
+        "startLine": 2363,
+        "startChar": 8,
+        "endLine": 2364,
+        "endChar": 50
+      },
+      "revId": "c1636daebce2055576d146bfa21f9e799ee24178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
