@@ -52,6 +52,24 @@
       "parentUuid": "9808ff0e_75869d75",
       "revId": "201c2d0f53e8c9edbba67cb7cb56238e4bae1c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7d84f8_66456afb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-03-26T16:36:47Z",
+      "side": 1,
+      "message": "So this is what I added to line 3278:\n```\nint valueSizeInBytes \u003d ElementSizeInBytes(info.input_rep.ToMachineType().representation());\nint valueSizeInBits \u003d 8 * valueSizeInBytes;\nif (wasm_type \u003d\u003d wasm::kWasmI64 \u0026\u0026 valueSizeInBits \u003c 64) {\n  result-\u003eop \u003d __ ChangeUint32ToUint64(result-\u003eop);\n}\n```\nYour added test passes by 4 others fail i.e:\n```\ncctest test-run-wasm-atomics64/RunWasmTurbofan_I64AtomicStoreLoad8U\n```",
+      "parentUuid": "bdb11996_377b87d9",
+      "revId": "201c2d0f53e8c9edbba67cb7cb56238e4bae1c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
