@@ -70,6 +70,30 @@
       },
       "revId": "97b8fd118ffbb4fce90957d1b8f0c651291552bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36a3045_904fc403",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-26T08:18:31Z",
+      "side": 1,
+      "message": "I only see it on Windows, so I didn\u0027t get around to running it locally on a cloudtop to confirm if we\u0027re hitting a memory reducing GC or not.\nPinpoint is showing a small improvement 0.2-0.3% on benchmarks. Could be noise, but I see the same on multiple runs.\nImo it\u0027s not worth a deep investigation.",
+      "parentUuid": "316e2f6b_e8ba427f",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "97b8fd118ffbb4fce90957d1b8f0c651291552bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
