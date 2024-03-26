@@ -16,6 +16,24 @@
       "message": "Looks fine, but I\u0027d like to read the bug first. Could you please cc me on 330922408?",
       "revId": "fdafe53cdb4f58c65426f824b0e526f13d8888ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d055a286_9ffea846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-03-26T21:36:04Z",
+      "side": 1,
+      "message": "Sure. I added you and dmercadier@ on cc.",
+      "parentUuid": "d85d8075_3d35e5b3",
+      "revId": "fdafe53cdb4f58c65426f824b0e526f13d8888ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
