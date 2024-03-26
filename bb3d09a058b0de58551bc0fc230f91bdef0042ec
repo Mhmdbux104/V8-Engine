@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5455fa_33d6c679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-26T06:58:57Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "bb3d09a058b0de58551bc0fc230f91bdef0042ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e2043c_3faa2550",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-26T06:58:57Z",
+      "side": 1,
+      "message": "Let\u0027s add still add a link to the bug comment27 for others to follow up here.",
+      "range": {
+        "startLine": 598,
+        "startChar": 7,
+        "endLine": 598,
+        "endChar": 17
+      },
+      "revId": "bb3d09a058b0de58551bc0fc230f91bdef0042ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
