@@ -34,6 +34,24 @@
       "parentUuid": "7d384576_ed21e00b",
       "revId": "201c2d0f53e8c9edbba67cb7cb56238e4bae1c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb11996_377b87d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-26T10:47:36Z",
+      "side": 1,
+      "message": "Ok, I think I got it:\nYou\u0027ll need the\n```\nif (wasmtype \u003d\u003d wasm::kWasmI64 \u0026\u0026 value_size_in_bits \u003c 64) {\n  result \u003d __ ChangeUint32ToUint64(result);\n}\n```\nthat you removed from the `BuildChangeEndiannessLoad` at the end of the atomicop for the load (turboshaft-graph-interface.cc:3278 in this CL).\n\nYou can reproduce the error with the following mjsunit test run with `--variants\u003dturboshaft`:\n```\nd8.file.execute(\u0027test/mjsunit/wasm/wasm-module-builder.js\u0027);\n\nconst builder \u003d new WasmModuleBuilder();\nbuilder.addMemory(1, 1);\nlet main \u003d builder.addFunction(\"main\", makeSig([], [kWasmI64]))\n  .addBody([\n    kExprI32Const, 0,\n    kAtomicPrefix, kExprI64AtomicLoad32U, 2, 0,\n    kExprI64Const, 10,\n    kExprI64Add,\n  ]).exportFunc();\n\nconst instance \u003d builder.instantiate({});\nassertEquals(10n, instance.exports.main());\n```\nThe issue is that we don\u0027t validate representations for return values in turboshaft. (I added a `TODO` but didn\u0027t fix that yet unfortunately, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/operations.h;l\u003d3955.)\n\nPlease add this test case (or an equivalent cctest case) and fix this for big endian? (On little endian the load will already do all the zero-extension, so there this issue doesn\u0027t exist.)",
+      "parentUuid": "9808ff0e_75869d75",
+      "revId": "201c2d0f53e8c9edbba67cb7cb56238e4bae1c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
