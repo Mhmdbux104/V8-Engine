@@ -3857,6 +3857,12 @@ class TurboshaftAssemblerOpInterface
                             V<Simd256> third, Simd256TernaryOp::Kind kind) {
     return ReduceIfReachableSimd256Ternary(first, second, third, kind);
   }
+
+  V<Simd256> Simd256Shuffle(V<Simd256> left, V<Simd256> right,
+                            const uint8_t shuffle[kSimd256Size],
+                            const Simd256ShuffleOp::SpecificInfo info) {
+    return ReduceIfReachableSimd256Shuffle(left, right, shuffle, info);
+  }
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
   V<WasmTrustedInstanceData> WasmInstanceParameter() {
