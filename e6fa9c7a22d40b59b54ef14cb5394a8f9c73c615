@@ -45,6 +45,30 @@
       },
       "revId": "e6fa9c7a22d40b59b54ef14cb5394a8f9c73c615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88da21b2_d4851948",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-03-26T13:55:40Z",
+      "side": 1,
+      "message": "if I understand your q correctly, it\u0027s because we\u0027ve already inferred and and checked maps, so we have a guarantee that the receiver is this known map.",
+      "parentUuid": "6d1a1093_6e234291",
+      "range": {
+        "startLine": 1861,
+        "startChar": 14,
+        "endLine": 1861,
+        "endChar": 27
+      },
+      "revId": "e6fa9c7a22d40b59b54ef14cb5394a8f9c73c615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
