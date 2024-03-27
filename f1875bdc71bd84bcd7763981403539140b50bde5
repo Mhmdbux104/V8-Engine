@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec22bbc3_65e9e867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-27T21:22:31Z",
+      "side": 1,
+      "message": "Incremental sweep is the progress guarantee in case the system is overloaded and we\u0027re not actually getting concurrent threads for sweeping. We should not disable incremental sweeping entirely.\nAdditionally, running finalizers can be rather costly (e.g. finalizing a large HeapVector backing store). Running it all in one batch uninterrupted is likely to introduce jank issues.\n\nI think a better approach would be to keep the incremental task and have a mechanism to tell it whether there are concurrent sweeping threads available, such that 1) finalizers are spread out throughout the execution rather than a single batch, and 2) the task skip all other sweeping work (that can be done concurrent threads) if concurrent sweeping is making progress.",
+      "revId": "f1875bdc71bd84bcd7763981403539140b50bde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
