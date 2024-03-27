@@ -197,6 +197,13 @@ PackNode* SLPTree::NewPackNode(const NodeGroup& node_group) {
 PackNode* SLPTree::NewPackNodeAndRecurs(const NodeGroup& node_group,
                                         int start_index, int count,
                                         unsigned depth) {
+  if (IsSplat(node_group)) {
+    Operation& op = graph_.Get(node_group[0]);
+    if (!op.Is<PhiOp>()) {
+      TRACE("fail due to none phi same not recur\n");
+      return nullptr;
+    }
+  }
   PackNode* pnode = NewPackNode(node_group);
   for (int i = start_index; i < start_index + count; ++i) {
     // Prepare the operand vector.
@@ -496,6 +503,19 @@ PackNode* SLPTree::BuildTreeRec(const NodeGroup& node_group,
       PackNode* pnode = NewPackNodeAndRecurs(node_group, 1, 1, recursion_depth);
       return pnode;
     }
+    case Opcode::kPhi: {
+      TRACE("Added a vector of PHI nodes.\n");
+      const PhiOp& phi = graph().Get(node0).Cast<PhiOp>();
+      if (phi.rep != RegisterRepresentation::Simd128() ||
+          op0.input_count != op1.input_count) {
+        TRACE("Failed due to invalid phis\n");
+        return nullptr;
+      }
+      PackNode* pnode =
+          NewPackNodeAndRecurs(node_group, 0, value_in_count, recursion_depth);
+      return pnode;
+    }
+
     case Opcode::kSimd128Unary: {
 #define UNARY_CASE(op_128, not_used) case Simd128UnaryOp::Kind::k##op_128:
 #define UNARY_SING_EXTENSION_CASE(op_low, not_used1, not_used2) \

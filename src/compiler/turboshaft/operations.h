@@ -418,6 +418,8 @@ class InputsRepFactory {
       MaybeRegisterRepresentation::Compressed(),
       MaybeRegisterRepresentation::Simd128(),
       MaybeRegisterRepresentation::Simd128(),
+      MaybeRegisterRepresentation::Simd256(),
+      MaybeRegisterRepresentation::Simd256(),
   };
 };
 

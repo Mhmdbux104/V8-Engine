@@ -463,6 +463,62 @@ class WasmRevecReducer : public Next {
     return Next::ReduceInputGraphStore(ig_index, store);
   }
 
+  OpIndex REDUCE_INPUT_GRAPH(Phi)(OpIndex ig_index, const PhiOp& phi) {
+    if (phi.rep == RegisterRepresentation::Simd128()) {
+      if (auto pnode = analyzer_.GetPackNode(ig_index)) {
+        OpIndex og_index = pnode->RevectorizedNode();
+
+        // Don't reduce revectorized node.
+        if (!og_index.valid()) {
+          base::SmallVector<OpIndex, 16> elements;
+          og_index = __ ResolvePhi(
+              phi,
+              [&](OpIndex ind, int block_id) {
+                return analyzer_.GetReduced(ind);
+              },
+              RegisterRepresentation::Simd256());
+          pnode->SetRevectorizedNode(og_index);
+        }
+
+        return GetExtractOpIfNeeded(pnode, ig_index, og_index);
+      }
+    }
+
+    // no_change
+    return Next::ReduceInputGraphPhi(ig_index, phi);
+  }
+
+  OpIndex REDUCE_INPUT_GRAPH(Goto)(OpIndex ig_index, const GotoOp& gto) {
+    if (gto.is_backedge && gto.destination->IsLoop()) {
+      // Fix loop phis for Simd256 only.
+      for (const Operation& op :
+           __ input_graph().operations(*(gto.destination))) {
+        if (auto* phi = op.TryCast<PhiOp>();
+            phi && phi->rep == RegisterRepresentation::Simd128()) {
+          OpIndex phi_index = __ input_graph().Index(*phi);
+          DCHECK(phi_index.valid());
+
+          if (auto* pnode = analyzer_.GetPackNode(phi_index)) {
+            auto pending_index = pnode->RevectorizedNode();
+            DCHECK(pending_index.valid());
+            // Need skip replaced op
+            if (auto* pending_phi = __ output_graph()
+                                        .Get(pending_index)
+                                        .template TryCast<PendingLoopPhiOp>()) {
+              __ output_graph().template Replace<PhiOp>(
+                  pending_index,
+                  base::VectorOf({pending_phi -> first(),
+                                  analyzer_.GetReduced(phi->input(1))}),
+                  RegisterRepresentation::Simd256());
+            }
+          }
+        }
+      }
+    }
+
+    return Next::ReduceInputGraphGoto(ig_index, gto);
+  }
+
   OpIndex REDUCE_INPUT_GRAPH(Simd128Unary)(OpIndex ig_index,
                                            const Simd128UnaryOp& unary) {
     if (auto pnode = analyzer_.GetPackNode(ig_index)) {
