@@ -1015,7 +1015,7 @@ class Heap final {
 
   void ClearRecordedSlot(Tagged<HeapObject> object, ObjectSlot slot);
   void ClearRecordedSlotRange(Address start, Address end);
-  static int InsertIntoRememberedSetFromCode(MutablePageMetadata* chunk,
+  static int InsertIntoRememberedSetFromCode(MemoryChunk* chunk,
                                              size_t slot_offset);
 
 #ifdef DEBUG
