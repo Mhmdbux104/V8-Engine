@@ -15,7 +15,7 @@ namespace v8 {
 namespace internal {
 
 // Implements a doubly-linked lists of destructors for the isolate.
-struct ManagedPtrDestructor {
+struct ManagedPtrDestructor final : public Malloced {
   // Estimated size of external memory associated with the managed object.
   // This is used to adjust the garbage collector's heuristics upon
   // allocation and deallocation of a managed object.
