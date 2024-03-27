@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89dcc5ea_ede42516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-27T15:25:53Z",
+      "side": 1,
+      "message": "LGTM, thanks for the clarifications. I added my thoughts below. None of this should stop this CL. 😊",
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0303229_b2f8015d",
@@ -89,6 +106,30 @@
       "side": 1,
       "message": "The conflict here is with the Assembler\u0027s own `OpIndex FrameState(...)` construction method. I tried different names for the `FrameState` to avoid conflicts, but it\u0027s not so nice if we have to give a different name or fall back to a different spelling (e.g. `Framestate`). This conflict only exists inside the Assembler itself. If you `FrameState` in any reducer, it\u0027s unambiguous because the method needs a `__` prefix.",
       "parentUuid": "d0303229_b2f8015d",
+      "range": {
+        "startLine": 1758,
+        "startChar": 23,
+        "endLine": 1758,
+        "endChar": 35
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b95324a_ccae054d",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-27T15:25:53Z",
+      "side": 1,
+      "message": "Ah, the instance function wins over the type in these cases. Thanks for clarifying, resolving.",
+      "parentUuid": "dd81a5ab_e2acacf6",
       "range": {
         "startLine": 1758,
         "startChar": 23,
@@ -146,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a372603_99cfd0ea",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-27T15:25:53Z",
+      "side": 1,
+      "message": "Fine for me, it just seems to be inconsistent with Google\u0027s naming conventions.\nI mean, in the end it\u0027s impossible to do it consistently, at least when interacting with `std` stuff we have `snake_case` types for things like `value_type` or `const_iterator` in container types.",
+      "parentUuid": "1ba88730_0d480264",
+      "range": {
+        "startLine": 2726,
+        "startChar": 10,
+        "endLine": 2726,
+        "endChar": 18
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baeb7720_3172b971",
@@ -193,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "167fe462_42fd3e07",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2728,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-27T15:25:53Z",
+      "side": 1,
+      "message": "I don\u0027t have any strong opinions. Marking the comment as resolved. For `V\u003cWord32\u003e::Invalid` it doesn\u0027t matter, it would be simpler in the cases where we introduce `results_t` because the `Invalid` needs to be inferred based on other template types",
+      "parentUuid": "11b80cc9_b8b7e992",
+      "range": {
+        "startLine": 2728,
+        "startChar": 13,
+        "endLine": 2728,
+        "endChar": 32
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c1d218c_73ffed5b",
@@ -230,6 +319,30 @@
       "side": 1,
       "message": "How would this work then? No `V\u003cT\u003e` is convertible to any other `V\u003cU\u003e` (with `T !\u003d U`), because they don\u0027t build a class hierarchy. In other words they are completely unrelated types and the `v_traits` is the specification of what can be converted to what.\nThe reason I built it like this initially is that I felt it was easier to handle special cases (e.g. a `V\u003cUnion\u003cT, U\u003e\u003e` is not easy to put into a hierarchy unless you put logic on `Union` I guess?)",
       "parentUuid": "0c1d218c_73ffed5b",
+      "range": {
+        "startLine": 399,
+        "startChar": 9,
+        "endLine": 399,
+        "endChar": 38
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5cbdf2a_a104829b",
+        "filename": "src/compiler/turboshaft/index.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-27T15:25:53Z",
+      "side": 1,
+      "message": "Not sure about union but I thought the main point for `V\u003cT\u003e` was that it reuses the type hierarchy of `Object`, `HeapObject`, etc.\nIf there are any other objects that should be implicitly convertible on the `V\u003cT\u003e`, then I would\u0027ve thought one solves this by introducing these implicit conversions / subtyping in the `T` types.\n\nThis is however once again a meta discussion and unrelated to this CL.",
+      "parentUuid": "d7023d07_06d6d404",
       "range": {
         "startLine": 399,
         "startChar": 9,
