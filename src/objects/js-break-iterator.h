@@ -55,8 +55,8 @@ class JSV8BreakIterator
 
   DECL_PRINTER(JSV8BreakIterator)
 
-  DECL_ACCESSORS(break_iterator, Tagged<Managed<icu::BreakIterator>>)
-  DECL_ACCESSORS(unicode_string, Tagged<Managed<icu::UnicodeString>>)
+  DECL_ACCESSORS(break_iterator, Tagged<ManagedIcuBreakIterator>)
+  DECL_ACCESSORS(unicode_string, Tagged<ManagedIcuUnicodeString>)
 
   TQ_OBJECT_CONSTRUCTORS(JSV8BreakIterator)
 };

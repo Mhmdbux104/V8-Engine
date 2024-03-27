@@ -60,18 +60,20 @@ enum TableUses : int {
 Handle<WasmModuleObject> WasmModuleObject::New(
     Isolate* isolate, std::shared_ptr<wasm::NativeModule> native_module,
     Handle<Script> script) {
-  Handle<Managed<wasm::NativeModule>> managed_native_module;
+  Handle<Managed<wasm::NativeModule, kGenericManagedTag>> managed_native_module;
   if (script->type() == Script::Type::kWasm) {
-    managed_native_module = handle(
-        Managed<wasm::NativeModule>::cast(script->wasm_managed_native_module()),
-        isolate);
+    managed_native_module =
+        handle(Managed<wasm::NativeModule, kGenericManagedTag>::cast(
+                   script->wasm_managed_native_module()),
+               isolate);
   } else {
     const WasmModule* module = native_module->module();
     size_t memory_estimate =
         native_module->committed_code_space() +
         wasm::WasmCodeManager::EstimateNativeModuleMetaDataSize(module);
-    managed_native_module = Managed<wasm::NativeModule>::FromSharedPtr(
-        isolate, memory_estimate, std::move(native_module));
+    managed_native_module =
+        Managed<wasm::NativeModule, kGenericManagedTag>::FromSharedPtr(
+            isolate, memory_estimate, std::move(native_module));
   }
   Handle<WasmModuleObject> module_object = Handle<WasmModuleObject>::cast(
       isolate->factory()->NewJSObject(isolate->wasm_module_constructor()));
@@ -1983,8 +1985,9 @@ Handle<WasmContinuationObject> WasmContinuationObject::New(
   stack->jmpbuf()->state = state;
   wasm::JumpBuffer* jmpbuf = stack->jmpbuf();
   size_t external_size = stack->owned_size();
-  Handle<Foreign> managed_stack = Managed<wasm::StackMemory>::FromUniquePtr(
-      isolate, external_size, std::move(stack), allocation_type);
+  Handle<Foreign> managed_stack =
+      Managed<wasm::StackMemory, kGenericManagedTag>::FromUniquePtr(
+          isolate, external_size, std::move(stack), allocation_type);
   Handle<WasmContinuationObject> result =
       isolate->factory()->NewWasmContinuationObject(
           reinterpret_cast<Address>(jmpbuf), managed_stack, parent,
@@ -2478,9 +2481,10 @@ Handle<AsmWasmData> AsmWasmData::New(
       wasm::WasmCodeManager::EstimateNativeModuleCodeSize(
           module, kUsesLiftoff, wasm::kNoDynamicTiering) +
       wasm::WasmCodeManager::EstimateNativeModuleMetaDataSize(module);
-  Handle<Managed<wasm::NativeModule>> managed_native_module =
-      Managed<wasm::NativeModule>::FromSharedPtr(isolate, memory_estimate,
-                                                 std::move(native_module));
+  Handle<Managed<wasm::NativeModule, kGenericManagedTag>>
+      managed_native_module =
+          Managed<wasm::NativeModule, kGenericManagedTag>::FromSharedPtr(
+              isolate, memory_estimate, std::move(native_module));
   Handle<AsmWasmData> result = Handle<AsmWasmData>::cast(
       isolate->factory()->NewStruct(ASM_WASM_DATA_TYPE, AllocationType::kOld));
   result->set_managed_native_module(*managed_native_module);

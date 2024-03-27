@@ -115,7 +115,7 @@ class JSNumberFormat
   DECL_PRINTER(JSNumberFormat)
 
   DECL_ACCESSORS(icu_number_formatter,
-                 Tagged<Managed<icu::number::LocalizedNumberFormatter>>)
+                 Tagged<ManagedIcuLocalizedNumberFormatter>)
 
   TQ_OBJECT_CONSTRUCTORS(JSNumberFormat)
 };

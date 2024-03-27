@@ -24,6 +24,8 @@ namespace v8 {
 namespace internal {
 
 class DisplayNamesInternal;
+using ManagedDisplayNamesInternal =
+    Managed<DisplayNamesInternal, kDisplayNamesInternalTag>;
 
 #include "torque-generated/src/objects/js-display-names-tq.inc"
 
@@ -87,7 +89,7 @@ class JSDisplayNames
   static_assert(LanguageDisplay::kDialect <= LanguageDisplayBit::kMax);
   static_assert(LanguageDisplay::kStandard <= LanguageDisplayBit::kMax);
 
-  DECL_ACCESSORS(internal, Tagged<Managed<DisplayNamesInternal>>)
+  DECL_ACCESSORS(internal, Tagged<ManagedDisplayNamesInternal>)
 
   DECL_PRINTER(JSDisplayNames)
 

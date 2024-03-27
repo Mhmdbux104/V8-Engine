@@ -287,8 +287,8 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
 
   // 14. Set durationFormat.[[Style]] to style.
   // 15. Set durationFormat.[[DataLocale]] to r.[[dataLocale]].
-  Handle<Managed<icu::Locale>> managed_locale =
-      Managed<icu::Locale>::FromRawPtr(isolate, 0, icu_locale.clone());
+  Handle<ManagedIcuLocale> managed_locale =
+      ManagedIcuLocale::FromRawPtr(isolate, 0, icu_locale.clone());
   // 16. Let prevStyle be the empty String.
   FieldStyle prev_style = FieldStyle::kUndefined;
   // 17. For each row of Table 1, except the header row, in table order, do
@@ -363,10 +363,9 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
         numbering_system.c_str(), status));
     DCHECK(U_SUCCESS(status));
   }
-  Handle<Managed<icu::number::LocalizedNumberFormatter>>
-      managed_number_formatter =
-          Managed<icu::number::LocalizedNumberFormatter>::FromRawPtr(
-              isolate, 0, new icu::number::LocalizedNumberFormatter(fmt));
+  Handle<ManagedIcuLocalizedNumberFormatter> managed_number_formatter =
+      ManagedIcuLocalizedNumberFormatter::FromRawPtr(
+          isolate, 0, new icu::number::LocalizedNumberFormatter(fmt));
 
   // 19. Return durationFormat.
   Handle<JSDurationFormat> duration_format = Handle<JSDurationFormat>::cast(

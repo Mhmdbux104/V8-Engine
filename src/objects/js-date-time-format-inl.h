@@ -22,13 +22,12 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSDateTimeFormat)
 
-ACCESSORS(JSDateTimeFormat, icu_locale, Tagged<Managed<icu::Locale>>,
+ACCESSORS(JSDateTimeFormat, icu_locale, Tagged<ManagedIcuLocale>,
           kIcuLocaleOffset)
 ACCESSORS(JSDateTimeFormat, icu_simple_date_format,
-          Tagged<Managed<icu::SimpleDateFormat>>, kIcuSimpleDateFormatOffset)
+          Tagged<ManagedIcuSimpleDateFormat>, kIcuSimpleDateFormatOffset)
 ACCESSORS(JSDateTimeFormat, icu_date_interval_format,
-          Tagged<Managed<icu::DateIntervalFormat>>,
-          kIcuDateIntervalFormatOffset)
+          Tagged<ManagedIcuDateIntervalFormat>, kIcuDateIntervalFormatOffset)
 
 inline void JSDateTimeFormat::set_hour_cycle(HourCycle hour_cycle) {
   int hints = flags();

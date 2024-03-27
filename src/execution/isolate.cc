@@ -3289,7 +3289,9 @@ void Isolate::SyncStackLimit() {
   auto continuation =
       WasmContinuationObject::cast(root(RootIndex::kActiveContinuation));
   wasm::StackMemory* stack =
-      Managed<wasm::StackMemory>::cast(continuation->stack())->raw();
+      Managed<wasm::StackMemory, kGenericManagedTag>::cast(
+          continuation->stack())
+          ->raw();
   if (v8_flags.trace_wasm_stack_switching) {
     PrintF("Switch to stack #%d\n", stack->id());
   }
@@ -3302,7 +3304,7 @@ void Isolate::UpdateCentralStackInfo() {
   Tagged<Object> current = root(RootIndex::kActiveContinuation);
   DCHECK(!IsUndefined(current));
   wasm::StackMemory* wasm_stack =
-      Managed<wasm::StackMemory>::cast(
+      Managed<wasm::StackMemory, kGenericManagedTag>::cast(
           WasmContinuationObject::cast(current)->stack())
           ->get()
           .get();
@@ -3321,7 +3323,9 @@ void Isolate::UpdateCentralStackInfo() {
   while (!IsUndefined(current)) {
     auto cont = WasmContinuationObject::cast(current);
     auto* wasm_stack =
-        Managed<wasm::StackMemory>::cast(cont->stack())->get().get();
+        Managed<wasm::StackMemory, kGenericManagedTag>::cast(cont->stack())
+            ->get()
+            .get();
     // On x64 and arm64 we don't need to record the stack segments for
     // conservative stack scanning. We switch to the central stack for foreign
     // calls, so secondary stacks only contain wasm frames which use the precise

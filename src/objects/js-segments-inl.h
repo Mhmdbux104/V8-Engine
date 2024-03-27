@@ -22,10 +22,10 @@ namespace internal {
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSSegments)
 
 // Base segments accessors.
-ACCESSORS(JSSegments, icu_break_iterator, Tagged<Managed<icu::BreakIterator>>,
+ACCESSORS(JSSegments, icu_break_iterator, Tagged<ManagedIcuBreakIterator>,
           kIcuBreakIteratorOffset)
 ACCESSORS(JSSegments, raw_string, Tagged<String>, kRawStringOffset)
-ACCESSORS(JSSegments, unicode_string, Tagged<Managed<icu::UnicodeString>>,
+ACCESSORS(JSSegments, unicode_string, Tagged<ManagedIcuUnicodeString>,
           kUnicodeStringOffset)
 
 inline void JSSegments::set_granularity(JSSegmenter::Granularity granularity) {

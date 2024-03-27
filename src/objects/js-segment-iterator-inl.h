@@ -28,10 +28,10 @@ CAST_ACCESSOR(JSSegmentDataObjectWithIsWordLike)
 
 // Base segment iterator accessors.
 ACCESSORS(JSSegmentIterator, icu_break_iterator,
-          Tagged<Managed<icu::BreakIterator>>, kIcuBreakIteratorOffset)
+          Tagged<ManagedIcuBreakIterator>, kIcuBreakIteratorOffset)
 ACCESSORS(JSSegmentIterator, raw_string, Tagged<String>, kRawStringOffset)
-ACCESSORS(JSSegmentIterator, unicode_string,
-          Tagged<Managed<icu::UnicodeString>>, kUnicodeStringOffset)
+ACCESSORS(JSSegmentIterator, unicode_string, Tagged<ManagedIcuUnicodeString>,
+          kUnicodeStringOffset)
 
 inline void JSSegmentIterator::set_granularity(
     JSSegmenter::Granularity granularity) {

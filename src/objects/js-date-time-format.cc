@@ -1922,7 +1922,7 @@ std::unique_ptr<icu::SimpleDateFormat> CreateICUDateFormatFromCache(
 std::unique_ptr<icu::DateIntervalFormat> LazyCreateDateIntervalFormat(
     Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
     PatternKind kind) {
-  Tagged<Managed<icu::DateIntervalFormat>> managed_format =
+  Tagged<ManagedIcuDateIntervalFormat> managed_format =
       date_time_format->icu_date_interval_format();
   if (kind == PatternKind::kDate && managed_format->get()) {
     return std::unique_ptr<icu::DateIntervalFormat>(
@@ -1951,8 +1951,8 @@ std::unique_ptr<icu::DateIntervalFormat> LazyCreateDateIntervalFormat(
   if (kind != PatternKind::kDate) {
     return date_interval_format;
   }
-  Handle<Managed<icu::DateIntervalFormat>> managed_interval_format =
-      Managed<icu::DateIntervalFormat>::FromUniquePtr(
+  Handle<ManagedIcuDateIntervalFormat> managed_interval_format =
+      ManagedIcuDateIntervalFormat::FromUniquePtr(
           isolate, 0, std::move(date_interval_format));
   date_time_format->set_icu_date_interval_format(*managed_interval_format);
   return std::unique_ptr<icu::DateIntervalFormat>(
@@ -2651,15 +2651,15 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::CreateDateTimeFormat(
   Handle<String> locale_str = isolate->factory()->NewStringFromAsciiChecked(
       maybe_locale_str.FromJust().c_str());
 
-  Handle<Managed<icu::Locale>> managed_locale =
-      Managed<icu::Locale>::FromRawPtr(isolate, 0, icu_locale.clone());
+  Handle<ManagedIcuLocale> managed_locale =
+      ManagedIcuLocale::FromRawPtr(isolate, 0, icu_locale.clone());
 
-  Handle<Managed<icu::SimpleDateFormat>> managed_format =
-      Managed<icu::SimpleDateFormat>::FromUniquePtr(isolate, 0,
-                                                    std::move(icu_date_format));
+  Handle<ManagedIcuSimpleDateFormat> managed_format =
+      ManagedIcuSimpleDateFormat::FromUniquePtr(isolate, 0,
+                                                std::move(icu_date_format));
 
-  Handle<Managed<icu::DateIntervalFormat>> managed_interval_format =
-      Managed<icu::DateIntervalFormat>::FromRawPtr(isolate, 0, nullptr);
+  Handle<ManagedIcuDateIntervalFormat> managed_interval_format =
+      ManagedIcuDateIntervalFormat::FromRawPtr(isolate, 0, nullptr);
 
   // Now all properties are ready, so we can allocate the result object.
   Handle<JSDateTimeFormat> date_time_format = Handle<JSDateTimeFormat>::cast(

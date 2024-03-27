@@ -22,7 +22,7 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSDurationFormat)
 
-ACCESSORS(JSDurationFormat, icu_locale, Tagged<Managed<icu::Locale>>,
+ACCESSORS(JSDurationFormat, icu_locale, Tagged<ManagedIcuLocale>,
           kIcuLocaleOffset)
 
 #define IMPL_INLINE_SETTER_GETTER(T, n, B, f, M)           \
@@ -95,8 +95,7 @@ inline int32_t JSDurationFormat::fractional_digits() const {
 }
 
 ACCESSORS(JSDurationFormat, icu_number_formatter,
-          Tagged<Managed<icu::number::LocalizedNumberFormatter>>,
-          kIcuNumberFormatterOffset)
+          Tagged<ManagedIcuLocalizedNumberFormatter>, kIcuNumberFormatterOffset)
 }  // namespace internal
 }  // namespace v8
 

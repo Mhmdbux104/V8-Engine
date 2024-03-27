@@ -150,10 +150,9 @@ class JSDateTimeFormat
   static_assert(DateTimeStyle::kMedium <= TimeStyleBits::kMax);
   static_assert(DateTimeStyle::kShort <= TimeStyleBits::kMax);
 
-  DECL_ACCESSORS(icu_locale, Tagged<Managed<icu::Locale>>)
-  DECL_ACCESSORS(icu_simple_date_format, Tagged<Managed<icu::SimpleDateFormat>>)
-  DECL_ACCESSORS(icu_date_interval_format,
-                 Tagged<Managed<icu::DateIntervalFormat>>)
+  DECL_ACCESSORS(icu_locale, Tagged<ManagedIcuLocale>)
+  DECL_ACCESSORS(icu_simple_date_format, Tagged<ManagedIcuSimpleDateFormat>)
+  DECL_ACCESSORS(icu_date_interval_format, Tagged<ManagedIcuDateIntervalFormat>)
 
   DECL_PRINTER(JSDateTimeFormat)
 

@@ -7,7 +7,7 @@ type PodArrayOfWasmValueType extends ByteArray
     constexpr 'PodArray<wasm::ValueType>';
 @useParentTypeChecker
 type ManagedWasmNativeModule extends Foreign
-    constexpr 'Managed<wasm::NativeModule>';
+    constexpr 'Managed<wasm::NativeModule, kGenericManagedTag>';
 
 extern class WasmTrustedInstanceData extends ExposedTrustedObject;
 

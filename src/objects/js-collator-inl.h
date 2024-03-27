@@ -22,7 +22,7 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSCollator)
 
-ACCESSORS(JSCollator, icu_collator, Tagged<Managed<icu::Collator>>,
+ACCESSORS(JSCollator, icu_collator, Tagged<ManagedIcuCollator>,
           kIcuCollatorOffset)
 
 }  // namespace internal

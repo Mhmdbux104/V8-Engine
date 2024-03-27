@@ -463,7 +463,9 @@ Maybe<MemorySpan<const uint8_t>> ScriptSource::WasmBytecode() const {
   auto source = Utils::OpenDirectHandle(this);
   if (!IsForeign(*source)) return Nothing<MemorySpan<const uint8_t>>();
   base::Vector<const uint8_t> wire_bytes =
-      i::Managed<i::wasm::NativeModule>::cast(*source)->raw()->wire_bytes();
+      i::Managed<i::wasm::NativeModule, i::kGenericManagedTag>::cast(*source)
+          ->raw()
+          ->wire_bytes();
   return Just(MemorySpan<const uint8_t>{wire_bytes.begin(), wire_bytes.size()});
 }
 #endif  // V8_ENABLE_WEBASSEMBLY

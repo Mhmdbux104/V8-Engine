@@ -51,9 +51,9 @@ class JSSegments : public TorqueGeneratedJSSegments<JSSegments, JSObject> {
   Handle<String> GranularityAsString(Isolate* isolate) const;
 
   // SegmentIterator accessors.
-  DECL_ACCESSORS(icu_break_iterator, Tagged<Managed<icu::BreakIterator>>)
+  DECL_ACCESSORS(icu_break_iterator, Tagged<ManagedIcuBreakIterator>)
   DECL_ACCESSORS(raw_string, Tagged<String>)
-  DECL_ACCESSORS(unicode_string, Tagged<Managed<icu::UnicodeString>>)
+  DECL_ACCESSORS(unicode_string, Tagged<ManagedIcuUnicodeString>)
 
   DECL_PRINTER(JSSegments)
 

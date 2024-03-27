@@ -1036,9 +1036,10 @@ Handle<Script> CreateWasmScript(Isolate* isolate,
   size_t memory_estimate =
       code_size_estimate +
       wasm::WasmCodeManager::EstimateNativeModuleMetaDataSize(module);
-  Handle<Managed<wasm::NativeModule>> managed_native_module =
-      Managed<wasm::NativeModule>::FromSharedPtr(isolate, memory_estimate,
-                                                 std::move(native_module));
+  Handle<Managed<wasm::NativeModule, kGenericManagedTag>>
+      managed_native_module =
+          Managed<wasm::NativeModule, kGenericManagedTag>::FromSharedPtr(
+              isolate, memory_estimate, std::move(native_module));
 
   Handle<Script> script =
       isolate->factory()->NewScript(isolate->factory()->undefined_value());

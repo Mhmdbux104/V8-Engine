@@ -58,7 +58,7 @@ class WasmModuleObject;
 
 enum class SharedFlag : uint8_t;
 
-template <class CppType>
+template <class CppType, ExternalPointerTag tag>
 class Managed;
 
 #include "torque-generated/src/wasm/wasm-objects-tq.inc"
