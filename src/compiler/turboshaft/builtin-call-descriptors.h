@@ -150,6 +150,17 @@ struct BuiltinCallDescriptor {
     static constexpr OpEffects kEffects = base_effects.CanCallAnything();
   };
 
+  struct WasmPropagateException : public Descriptor<WasmPropagateException> {
+    static constexpr auto kFunction = Builtin::kWasmPropagateException;
+    using arguments_t = std::tuple<>;
+    using results_t = Never;
+
+    static constexpr bool kNeedsFrameState = false;
+    static constexpr bool kNeedsContext = false;
+    static constexpr Operator::Properties kProperties = Operator::kNoProperties;
+    static constexpr OpEffects kEffects = base_effects.CanCallAnything();
+  };
+
   struct ToNumeric : public Descriptor<ToNumeric> {
     static constexpr auto kFunction = Builtin::kToNumeric;
     using arguments_t = std::tuple<V<Object>>;

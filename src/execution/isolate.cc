@@ -1932,8 +1932,8 @@ Tagged<Object> Isolate::Throw(Tagged<Object> raw_exception,
     }
     if (bootstrapper()->IsActive()) {
       // It's not safe to try to make message objects or collect stack traces
-      // while the bootstrapper is active since the infrastructure may not have
-      // been properly initialized.
+      // while the bootstrapper is active since the infrastructure may not
+      // have been properly initialized.
       ReportBootstrappingException(exception, location);
     } else {
       Handle<Object> message_obj = CreateMessageOrAbort(exception, location);
@@ -2055,6 +2055,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
       Address instruction_start =
           code->InstructionStart(this, iter.frame()->pc());
       int handler_offset = table.LookupReturn(0);
+      printf("Visited frames: %d\n", visited_frames);
       return FoundHandler(Context(), instruction_start, handler_offset,
                           kNullAddress, iter.frame()->sp(), iter.frame()->fp(),
                           visited_frames);
@@ -2094,6 +2095,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
         Address return_sp = frame->fp() +
                             StandardFrameConstants::kFixedFrameSizeAboveFp -
                             code->stack_slots() * kSystemPointerSize;
+        printf("Visited frames2: %d\n", visited_frames);
         return FoundHandler(Context(), code->instruction_start(), offset,
                             code->constant_pool(), return_sp, frame->fp(),
                             visited_frames);
@@ -2101,6 +2103,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
 
       debug()->clear_restart_frame();
       Tagged<Code> code = *BUILTIN_CODE(this, RestartFrameTrampoline);
+      printf("Visited frames3: %d\n", visited_frames);
       return FoundHandler(Context(), code->instruction_start(), 0,
                           code->constant_pool(), kNullAddress, frame->fp(),
                           visited_frames);
