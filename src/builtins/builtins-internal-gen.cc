@@ -628,6 +628,34 @@ TF_BUILTIN(EphemeronKeyBarrierIgnoreFP, WriteBarrierCodeStubAssembler) {
   GenerateEphemeronKeyBarrier(SaveFPRegsMode::kIgnore);
 }
 
+TF_BUILTIN(MetadataForMemoryChunk, CodeStubAssembler) {
+  TNode<IntPtrT> chunk_address =
+      UncheckedParameter<IntPtrT>(Descriptor::kChunk);
+#ifdef V8_ENABLE_SANDBOX
+  TNode<RawPtrT> table = ExternalConstant(
+      ExternalReference::memory_chunk_metadata_table_address());
+  // TODO(sroettger): we can store the shifted index instead
+  TNode<Uint32T> index = Load<Uint32T>(
+      chunk_address, IntPtrConstant(MemoryChunkLayout::kMetadataIndexOffset));
+  index = Word32And(
+      index,
+      UniqueUint32Constant(MemoryChunkMetadata::kMetadataPointerTableSizeMask));
+  TNode<IntPtrT> offset = ChangeInt32ToIntPtr(
+      Word32Shl(index, UniqueUint32Constant(kSystemPointerSizeLog2)));
+  TNode<IntPtrT> metadata = Load<IntPtrT>(table, offset);
+  // Check that the Metadata belongs to this Chunk, since an attacker with write
+  // inside the sandbox could've swapped the index.
+  TNode<IntPtrT> metadata_chunk = MemoryChunkFromAddress(Load<IntPtrT>(
+      metadata, IntPtrConstant(MemoryChunkLayout::kAreaStartOffset)));
+  CSA_CHECK(this, WordEqual(metadata_chunk, chunk_address));
+
+#else
+  TNode<IntPtrT> metadata = Load<IntPtrT>(
+      chunk_address, IntPtrConstant(MemoryChunkLayout::kMetadataOffset));
+#endif
+  Return(metadata);
+}
+
 #ifdef V8_IS_TSAN
 class TSANRelaxedStoreCodeStubAssembler : public CodeStubAssembler {
  public:
