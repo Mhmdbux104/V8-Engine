@@ -9,6 +9,7 @@
 #include "v8-maybe.h"              // NOLINT(build/include_directory)
 #include "v8-persistent-handle.h"  // NOLINT(build/include_directory)
 #include "v8-primitive.h"          // NOLINT(build/include_directory)
+#include "v8-sandbox.h"            // NOLINT(build/include_directory)
 #include "v8-traced-handle.h"      // NOLINT(build/include_directory)
 #include "v8-value.h"              // NOLINT(build/include_directory)
 #include "v8config.h"              // NOLINT(build/include_directory)
@@ -527,8 +528,33 @@ class V8_EXPORT Object : public Value {
   void SetAlignedPointerInInternalFields(int argc, int indices[],
                                          void* values[]);
 
+  // Unwraps a JS wrapper object to the previously wrapped C++ instance, or
+  // nullptr if the JS object was never wrapped.
+  template <CppHeapPointerTag tag>
+  static void* Unwrap(v8::Isolate*, const v8::Local<v8::Object>& wrapper);
+  template <CppHeapPointerTag tag>
+  static void* Unwrap(v8::Isolate*, const PersistentBase<Object>& wrapper);
+  template <CppHeapPointerTag tag>
+  static void* Unwrap(v8::Isolate*,
+                      const BasicTracedReference<Object>& wrapper);
+
+  // Wraps a JS wrapper with a C++ instance.
+  template <CppHeapPointerTag tag>
+  static V8_INLINE void* Wrap(v8::Isolate*,
+                              const v8::Local<v8::Object>& wrapper,
+                              void* wrappable);
+  template <CppHeapPointerTag tag>
+  static V8_INLINE void* Wrap(v8::Isolate*,
+                              const PersistentBase<Object>& wrapper,
+                              void* wrappable);
+  template <CppHeapPointerTag tag>
+  static V8_INLINE void* Wrap(v8::Isolate*,
+                              const BasicTracedReference<Object>& wrapper,
+                              void* wrappable);
+
   /**
-   * HasOwnProperty() is like JavaScript's Object.prototype.hasOwnProperty().
+   * HasOwnProperty() is like JavaScript's
+   * Object.prototype.hasOwnProperty().
    *
    * See also v8::Object::Has() and v8::Object::HasRealNamedProperty().
    */

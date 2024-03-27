@@ -10,6 +10,7 @@
 
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
 #include "v8-primitive.h"     // NOLINT(build/include_directory)
+#include "v8-sandbox.h"       // NOLINT(build/include_directory)
 #include "v8config.h"         // NOLINT(build/include_directory)
 
 namespace v8 {
@@ -139,6 +140,9 @@ class FunctionCallbackInfo {
   /** The ReturnValue for the call. */
   V8_INLINE ReturnValue<T> GetReturnValue() const;
 
+  template <CppHeapPointerTag tag>
+  V8_INLINE void* UnwrapThis() const;
+
  private:
   friend class internal::FunctionCallbackArguments;
   friend class internal::CustomArguments<FunctionCallbackInfo>;
@@ -264,6 +268,9 @@ class PropertyCallbackInfo {
    * independent of the language mode.
    */
   V8_INLINE bool ShouldThrowOnError() const;
+
+  template <CppHeapPointerTag tag>
+  V8_INLINE void* UnwrapThis() const;
 
  private:
   friend class MacroAssembler;
