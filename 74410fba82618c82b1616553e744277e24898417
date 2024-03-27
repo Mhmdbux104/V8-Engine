@@ -16,6 +16,115 @@
       "message": "PTAL, thanks",
       "revId": "74410fba82618c82b1616553e744277e24898417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d8cc21_46021d5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-27T14:13:39Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0303229_b2f8015d",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-27T14:13:39Z",
+      "side": 1,
+      "message": "Nit: hopefully redundant namespace. If it isn\u0027t redundant, we should make sure to prevent conflicts in the name with the common-operator from turbofan.\n(Also more places below.)",
+      "range": {
+        "startLine": 1758,
+        "startChar": 23,
+        "endLine": 1758,
+        "endChar": 35
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3faf90a_76e89d14",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-27T14:13:39Z",
+      "side": 1,
+      "message": "Nit (Not introduced in this change): I think it\u0027s somewhat confusing to have `snake_case` types.",
+      "range": {
+        "startLine": 2726,
+        "startChar": 10,
+        "endLine": 2726,
+        "endChar": 18
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baeb7720_3172b971",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2728,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-27T14:13:39Z",
+      "side": 1,
+      "message": "An alternative would be to still just use `OpIndex::Invalid()` (as I\u0027d claim we don\u0027t really care about the type for invalid values) and make `Invalid()` return a special type (similar to `nullptr_t`) and offer implicit construction from the null type.",
+      "range": {
+        "startLine": 2728,
+        "startChar": 13,
+        "endLine": 2728,
+        "endChar": 32
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1d218c_73ffed5b",
+        "filename": "src/compiler/turboshaft/index.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-03-27T14:13:39Z",
+      "side": 1,
+      "message": "Why do we need to define this for every `T` in `V\u003cT\u003e`. Chouldn\u0027t this be solved via `std::is_convertible_v`?",
+      "range": {
+        "startLine": 399,
+        "startChar": 9,
+        "endLine": 399,
+        "endChar": 38
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
