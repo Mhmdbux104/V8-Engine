@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "0fc350656d0151275a60a7327f6b3dead1f451d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5345db_d66fb8b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-27T12:45:32Z",
+      "side": 1,
+      "message": "PTAL src/wasm @mliedtke@chromium.org, as wasm OWNER",
+      "revId": "0fc350656d0151275a60a7327f6b3dead1f451d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
