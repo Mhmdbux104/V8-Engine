@@ -5,6 +5,8 @@
 #ifndef INCLUDE_V8_OBJECT_H_
 #define INCLUDE_V8_OBJECT_H_
 
+#include "v8-cppgc.h"
+#include "v8-external-pointer.h"  // NOLINT(build/include_directory)
 #include "v8-local-handle.h"       // NOLINT(build/include_directory)
 #include "v8-maybe.h"              // NOLINT(build/include_directory)
 #include "v8-persistent-handle.h"  // NOLINT(build/include_directory)
@@ -527,6 +529,13 @@ class V8_EXPORT Object : public Value {
   void SetAlignedPointerInInternalFields(int argc, int indices[],
                                          void* values[]);
 
+  void SetCppHeapWrappablePointer(v8::Isolate*, void*,
+                                  CppHeapTag = kDefaultTag);
+  void* GetCppHeapWrappablePointer(v8::Isolate*, CppHeapTag = kDefaultTag);
+
+  template <CppHeapTag tag = kDefaultTag>
+  V8_INLINE void* GetCppHeapWrappablePointerFast(v8::Isolate*);
+
   /**
    * HasOwnProperty() is like JavaScript's Object.prototype.hasOwnProperty().
    *
@@ -764,6 +773,18 @@ Local<Data> Object::GetInternalField(int index) {
   }
 #endif
   return SlowGetInternalField(index);
+}
+
+template <v8::CppHeapTag tag>
+void* Object::GetCppHeapWrappablePointerFast(v8::Isolate* isolate) {
+  using I = internal::Internals;
+  using A = internal::Address;
+  A obj = internal::ValueHelper::ValueAsAddress(this);
+  int offset = I::kJSObjectHeaderSize;
+  A value =
+      I::ReadExternalPointerField<static_cast<internal::ExternalPointerTag>(
+          tag)>(isolate, obj, offset);
+  return reinterpret_cast<void*>(value);
 }
 
 void* Object::GetAlignedPointerFromInternalField(v8::Isolate* isolate,

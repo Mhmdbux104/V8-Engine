@@ -11,6 +11,7 @@ group("gn_all") {
 
   if (v8_enable_google_benchmark) {
     deps += [
+      ":bindings_simple_benchmark",
       ":empty_benchmark",
       "cppgc:gn_all",
     ]
@@ -41,6 +42,25 @@ if (v8_enable_google_benchmark) {
 
     deps = [
       "//:v8_libbase",
+      "//third_party/google_benchmark_chrome:benchmark_main",
+      "//third_party/google_benchmark_chrome:google_benchmark",
+    ]
+  }
+
+  v8_executable("bindings_simple_benchmark") {
+    testonly = true
+
+    configs = []
+
+    sources = [
+      "benchmark-main.cc",
+      "benchmark-utils.cc",
+      "benchmark-utils.h",
+      "bindings-simple.cc",
+    ]
+
+    deps = [
+      "//:v8",
       "//third_party/google_benchmark_chrome:benchmark_main",
       "//third_party/google_benchmark_chrome:google_benchmark",
     ]

@@ -8,6 +8,8 @@
 #include <cstdint>
 #include <limits>
 
+#include "v8-external-pointer.h"  // NOLINT(build/include_directory)
+#include "v8-internal.h"          // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
 #include "v8-primitive.h"     // NOLINT(build/include_directory)
 #include "v8config.h"         // NOLINT(build/include_directory)
@@ -117,6 +119,8 @@ class FunctionCallbackInfo {
   V8_INLINE Local<Value> operator[](int i) const;
   /** Returns the receiver. This corresponds to the "this" value. */
   V8_INLINE Local<Object> This() const;
+  template <typename U, CppHeapTag tag>
+  V8_INLINE U* UnwrapThis(v8::Isolate* isolate) const;
   /**
    * If the callback was created without a Signature, this is the same
    * value as This(). If there is a signature, and the signature didn't match
@@ -529,6 +533,13 @@ template <typename T>
 Local<Object> FunctionCallbackInfo<T>::This() const {
   // values_ points to the first argument (not the receiver).
   return Local<Object>::FromSlot(values_ + kThisValuesIndex);
+}
+
+template <typename T>
+template <typename U, CppHeapTag tag>
+U* FunctionCallbackInfo<T>::UnwrapThis(v8::Isolate* isolate) const {
+  return internal::UnwrapCppHeapWrapper<U, tag>(
+      GetIsolate(), Local<Object>::FromSlot(values_ + kThisValuesIndex));
 }
 
 template <typename T>
