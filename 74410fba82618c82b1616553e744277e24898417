@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0643de9_3df41b60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-27T14:49:37Z",
+      "side": 1,
+      "message": "Thanks for the quick review. I have a few follow up questions",
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0303229_b2f8015d",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-03-27T14:13:39Z",
       "side": 1,
       "message": "Nit: hopefully redundant namespace. If it isn\u0027t redundant, we should make sure to prevent conflicts in the name with the common-operator from turbofan.\n(Also more places below.)",
+      "range": {
+        "startLine": 1758,
+        "startChar": 23,
+        "endLine": 1758,
+        "endChar": 35
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd81a5ab_e2acacf6",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-27T14:49:37Z",
+      "side": 1,
+      "message": "The conflict here is with the Assembler\u0027s own `OpIndex FrameState(...)` construction method. I tried different names for the `FrameState` to avoid conflicts, but it\u0027s not so nice if we have to give a different name or fall back to a different spelling (e.g. `Framestate`). This conflict only exists inside the Assembler itself. If you `FrameState` in any reducer, it\u0027s unambiguous because the method needs a `__` prefix.",
+      "parentUuid": "d0303229_b2f8015d",
       "range": {
         "startLine": 1758,
         "startChar": 23,
@@ -83,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ba88730_0d480264",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-27T14:49:37Z",
+      "side": 1,
+      "message": "Hmm, I think we have this in many places (already in this file) and in particular in the more templated areas, this is quite common. What would you prefer instead? What I like about this case is that it\u0027s more obvious from the name that this is some type alias that is usually template argument dependent. I feel `return Result::Invalid()` looks more like it\u0027s a `struct Result` somehwere. But I\u0027m also fine with e.g. `Ret`, which I think we have in other `Call` implementations here somewhere.",
+      "parentUuid": "d3faf90a_76e89d14",
+      "range": {
+        "startLine": 2726,
+        "startChar": 10,
+        "endLine": 2726,
+        "endChar": 18
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baeb7720_3172b971",
         "filename": "src/compiler/turboshaft/assembler.h",
         "patchSetId": 4
@@ -106,6 +171,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11b80cc9_b8b7e992",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2728,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-27T14:49:37Z",
+      "side": 1,
+      "message": "Yes, I thought about this, too. I wasn\u0027t sure if we wanted yet another `OpIndex`-like class, but we certainly can do that. I would focus more on how we want the default use case to look like (this is a bit special here that the type is a template argument dependent alias), so do we think there is a benefit in having the additional type information in places where we write `V\u003cWord32\u003e::Invalid()` rather than `OpIndex::Invalid()`, I\u0027m undecided.",
+      "parentUuid": "baeb7720_3172b971",
+      "range": {
+        "startLine": 2728,
+        "startChar": 13,
+        "endLine": 2728,
+        "endChar": 32
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c1d218c_73ffed5b",
         "filename": "src/compiler/turboshaft/index.h",
         "patchSetId": 4
@@ -117,6 +206,30 @@
       "writtenOn": "2024-03-27T14:13:39Z",
       "side": 1,
       "message": "Why do we need to define this for every `T` in `V\u003cT\u003e`. Chouldn\u0027t this be solved via `std::is_convertible_v`?",
+      "range": {
+        "startLine": 399,
+        "startChar": 9,
+        "endLine": 399,
+        "endChar": 38
+      },
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7023d07_06d6d404",
+        "filename": "src/compiler/turboshaft/index.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-27T14:49:37Z",
+      "side": 1,
+      "message": "How would this work then? No `V\u003cT\u003e` is convertible to any other `V\u003cU\u003e` (with `T !\u003d U`), because they don\u0027t build a class hierarchy. In other words they are completely unrelated types and the `v_traits` is the specification of what can be converted to what.\nThe reason I built it like this initially is that I felt it was easier to handle special cases (e.g. a `V\u003cUnion\u003cT, U\u003e\u003e` is not easy to put into a hierarchy unless you put logic on `Union` I guess?)",
+      "parentUuid": "0c1d218c_73ffed5b",
       "range": {
         "startLine": 399,
         "startChar": 9,
