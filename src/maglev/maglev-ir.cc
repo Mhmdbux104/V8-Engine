@@ -8,6 +8,7 @@
 #include <limits>
 
 #include "src/base/bounds.h"
+#include "src/base/logging.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/interface-descriptors-inl.h"
@@ -155,7 +156,6 @@ namespace {
 // Print
 // ---
 
-namespace {
 bool IsStoreToNonEscapedObject(const NodeBase* node) {
   switch (node->opcode()) {
     case Opcode::kStoreMap:
@@ -172,7 +172,6 @@ bool IsStoreToNonEscapedObject(const NodeBase* node) {
       return false;
   }
 }
-}  // namespace
 
 void PrintInputs(std::ostream& os, MaglevGraphLabeller* graph_labeller,
                  const NodeBase* node) {
@@ -277,27 +276,78 @@ void PrintImpl(std::ostream& os, MaglevGraphLabeller* graph_labeller,
   }
 }
 
+size_t GetInputLocationArraySizeFor(ValueNode* value);
+
+size_t GetInputLocationArraySizeFor(FastContext& obj) {
+  return obj.extension.has_value() ? 2 : 1;
+}
+
+size_t GetInputLocationArraySizeFor(DeoptObject& obj) {
+  switch (obj.type) {
+    case DeoptObject::kObject:
+    case DeoptObject::kNumber:
+    case DeoptObject::kFixedArray:
+    case DeoptObject::kArguments:
+    case DeoptObject::kMappedArgumentsElements:
+      return 0;
+    case DeoptObject::kContext:
+      return GetInputLocationArraySizeFor(obj.context);
+  }
+}
+
+size_t GetInputLocationArraySizeFor(ValueNode* value) {
+  if (value == nullptr) return 1;
+  if (InlinedAllocation* alloc = value->TryCast<InlinedAllocation>()) {
+    return GetInputLocationArraySizeFor(alloc->value()) + 1;
+  }
+  return 1;
+}
+
+size_t GetInputLocationArraySizeFor(base::Vector<ValueNode*> array) {
+  size_t size = 0;
+  for (ValueNode* value : array) {
+    size += GetInputLocationArraySizeFor(value);
+  }
+  return size;
+}
+
+size_t GetInputLocationArraySizeFor(const MaglevCompilationUnit& unit,
+                                    const CompactInterpreterFrameState* frame) {
+  size_t size = 0;
+  frame->ForEachValue(unit, [&size](ValueNode* value, interpreter::Register) {
+    size += GetInputLocationArraySizeFor(value);
+  });
+  return size;
+}
+
 size_t GetInputLocationsArraySize(const DeoptFrame& top_frame) {
-  static constexpr int kClosureSize = 1;
-  static constexpr int kReceiverSize = 1;
-  static constexpr int kContextSize = 1;
   size_t size = 0;
   const DeoptFrame* frame = &top_frame;
   do {
     switch (frame->type()) {
       case DeoptFrame::FrameType::kInterpretedFrame:
-        size += kClosureSize + frame->as_interpreted().frame_state()->size(
-                                   frame->as_interpreted().unit());
+        size +=
+            GetInputLocationArraySizeFor(frame->as_interpreted().closure()) +
+            GetInputLocationArraySizeFor(frame->as_interpreted().unit(),
+                                         frame->as_interpreted().frame_state());
         break;
       case DeoptFrame::FrameType::kInlinedArgumentsFrame:
-        size += kClosureSize + frame->as_inlined_arguments().arguments().size();
+        size += GetInputLocationArraySizeFor(
+                    frame->as_inlined_arguments().closure()) +
+                GetInputLocationArraySizeFor(
+                    frame->as_inlined_arguments().arguments());
         break;
       case DeoptFrame::FrameType::kConstructInvokeStubFrame:
-        size += kReceiverSize + kContextSize;
+        size +=
+            GetInputLocationArraySizeFor(
+                frame->as_construct_stub().receiver()) +
+            GetInputLocationArraySizeFor(frame->as_construct_stub().context());
         break;
       case DeoptFrame::FrameType::kBuiltinContinuationFrame:
-        size +=
-            frame->as_builtin_continuation().parameters().size() + kContextSize;
+        size += GetInputLocationArraySizeFor(
+                    frame->as_builtin_continuation().parameters()) +
+                GetInputLocationArraySizeFor(
+                    frame->as_builtin_continuation().context());
         break;
     }
     frame = frame->parent();
