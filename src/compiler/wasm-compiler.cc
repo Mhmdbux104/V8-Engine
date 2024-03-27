@@ -8667,9 +8667,7 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
   if (V8_UNLIKELY(v8_flags.trace_wasm_compilation_times)) {
     base::TimeDelta time = base::TimeTicks::Now() - start_time;
     int codesize = result.code_desc.body_size();
-    StdoutStream{} << "Compiled WasmToJS wrapper " << func_name << ", took "
-                   << time.InMilliseconds() << " ms; codesize " << codesize
-                   << std::endl;
+    PrintF("c:%s,%ld,%d,%d\n", func_name, time.InMicroseconds(), 0, codesize);
   }
 
   return result;
