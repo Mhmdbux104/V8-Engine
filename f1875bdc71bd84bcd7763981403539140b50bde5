@@ -34,6 +34,24 @@
       "parentUuid": "ec22bbc3_65e9e867",
       "revId": "f1875bdc71bd84bcd7763981403539140b50bde5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67bad3e7_f2ff8c0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-03-27T22:01:07Z",
+      "side": 1,
+      "message": "Right. Looking at the code now, I see that we do do (2), so only (1) is the problem. A delay could be the solution.\nMaybe each task could measure how long it took, and if it was below some threshold it will schedule a delayed task instead of a regular task. The rationale being that as long as there\u0027s enough work to do, we keep using regular tasks, and once we run out of work we introduce a delay. WDYT?\nAlternatively, we could also always schedule a delayed task, but I\u0027m not sure that\u0027s better (I\u0027m concerned about causing unwanted delays that way).",
+      "parentUuid": "652257eb_ab20ec7f",
+      "revId": "f1875bdc71bd84bcd7763981403539140b50bde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
