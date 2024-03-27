@@ -16,6 +16,24 @@
       "message": "Incremental sweep is the progress guarantee in case the system is overloaded and we\u0027re not actually getting concurrent threads for sweeping. We should not disable incremental sweeping entirely.\nAdditionally, running finalizers can be rather costly (e.g. finalizing a large HeapVector backing store). Running it all in one batch uninterrupted is likely to introduce jank issues.\n\nI think a better approach would be to keep the incremental task and have a mechanism to tell it whether there are concurrent sweeping threads available, such that 1) finalizers are spread out throughout the execution rather than a single batch, and 2) the task skip all other sweeping work (that can be done concurrent threads) if concurrent sweeping is making progress.",
       "revId": "f1875bdc71bd84bcd7763981403539140b50bde5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "652257eb_ab20ec7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-03-27T21:41:20Z",
+      "side": 1,
+      "message": "I think we already do (2). The issue is that we end up repeatedly posting a task that no-ops on the mutator thread, and that takes quite a bit of cpu.\nMaybe we can achieve (1) by introducing a delay between incremental tasks. This would add latency till FinalizeSweep() (maybe that\u0027s ok)\nWDYT?",
+      "parentUuid": "ec22bbc3_65e9e867",
+      "revId": "f1875bdc71bd84bcd7763981403539140b50bde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
