@@ -35,7 +35,8 @@ void DeleteMemoryChunk(MemoryChunkMetadata* metadata) {
   if (chunk->IsLargePage()) {
     delete reinterpret_cast<LargePageMetadata*>(metadata);
   } else {
-    delete reinterpret_cast<PageMetadata*>(metadata);
+    ::operator delete(reinterpret_cast<PageMetadata*>(metadata),
+                      std::align_val_t(PROCESSOR_CACHE_LINE_SIZE));
   }
 }
 
@@ -427,9 +428,12 @@ PageMetadata* MemoryAllocator::AllocatePage(
         isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
         chunk_info->area_end, std::move(chunk_info->reservation));
   } else {
-    metadata = new PageMetadata(isolate_->heap(), space, chunk_info->size,
-                                chunk_info->area_start, chunk_info->area_end,
-                                std::move(chunk_info->reservation));
+    // The metadata is very performance sensitive to alignment. Explicitly align
+    // it to the cache line size so that frequently accessed fields can share
+    // cache lines.
+    metadata = new (std::align_val_t(PROCESSOR_CACHE_LINE_SIZE)) PageMetadata(
+        isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
+        chunk_info->area_end, std::move(chunk_info->reservation));
   }
   MemoryChunk* chunk;
   MemoryChunk::MainThreadFlags flags = metadata->InitialFlags(executable);
