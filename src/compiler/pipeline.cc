@@ -3517,16 +3517,8 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
   if (V8_UNLIKELY(v8_flags.trace_wasm_compilation_times)) {
     base::TimeDelta time = base::TimeTicks::Now() - start_time;
     int codesize = result->code_desc.body_size();
-    StdoutStream{} << "Compiled function "
-                   << reinterpret_cast<const void*>(module) << "#"
-                   << compilation_data.func_index << " using TurboFan, took "
-                   << time.InMilliseconds() << " ms and "
-                   << zone_stats.GetMaxAllocatedBytes() << " / "
-                   << zone_stats.GetTotalAllocatedBytes()
-                   << " max/total bytes; bodysize "
-                   << compilation_data.body_size() << " codesize " << codesize
-                   << " name " << data.info()->GetDebugName().get()
-                   << std::endl;
+    PrintF("c:*%d,%ld,%zu,%d\n", compilation_data.func_index,
+           time.InMicroseconds(), compilation_data.body_size(), codesize);
   }
 
   DCHECK(result->succeeded());

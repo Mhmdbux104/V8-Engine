@@ -8642,12 +8642,8 @@ WasmCompilationResult ExecuteLiftoffCompilation(
   if (V8_UNLIKELY(v8_flags.trace_wasm_compilation_times)) {
     base::TimeDelta time = base::TimeTicks::Now() - start_time;
     int codesize = result.code_desc.body_size();
-    StdoutStream{} << "Compiled function "
-                   << reinterpret_cast<const void*>(env->module) << "#"
-                   << compiler_options.func_index << " using Liftoff, took "
-                   << time.InMilliseconds() << " ms and "
-                   << zone.allocation_size() << " bytes; bodysize "
-                   << func_body_size << " codesize " << codesize << std::endl;
+    PrintF("c:~%d,%ld,%d,%d\n", compiler_options.func_index,
+           time.InMicroseconds(), func_body_size, codesize);
   }
 
   DCHECK(result.succeeded());
