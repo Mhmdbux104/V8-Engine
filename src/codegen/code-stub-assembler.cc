@@ -13194,8 +13194,8 @@ TNode<IntPtrT> CodeStubAssembler::MemoryChunkFromAddress(
 TNode<IntPtrT> CodeStubAssembler::PageMetadataFromMemoryChunk(
     TNode<IntPtrT> address) {
   DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-  return Load<IntPtrT>(address,
-                       IntPtrConstant(MemoryChunkLayout::kMetadataOffset));
+  return BitcastTaggedToWord(CallBuiltin(Builtin::kMetadataForMemoryChunk,
+                                         NoContextConstant(), address));
 }
 
 TNode<IntPtrT> CodeStubAssembler::PageMetadataFromAddress(

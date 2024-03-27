@@ -155,6 +155,7 @@ namespace internal {
   V(WasmSuspend)                                     \
   V(WriteBarrier)                                    \
   V(IndirectPointerWriteBarrier)                     \
+  V(MetadataForMemoryChunk)                          \
   IF_TSAN(V, TSANLoad)                               \
   IF_TSAN(V, TSANStore)                              \
   BUILTIN_LIST_TFS(V)                                \
@@ -1474,6 +1475,16 @@ class IndirectPointerWriteBarrierDescriptor final
 #if DEBUG
   static void Verify(CallInterfaceDescriptorData* data);
 #endif
+};
+
+class MetadataForMemoryChunkDescriptor final
+    : public StaticCallInterfaceDescriptor<MetadataForMemoryChunkDescriptor> {
+ public:
+  INTERNAL_DESCRIPTOR()
+  DEFINE_RESULT_AND_PARAMETERS_NO_CONTEXT(1, kChunk)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::IntPtr(),  // metadata addr
+                                    MachineType::IntPtr())  // kChunk
+  DECLARE_DESCRIPTOR(MetadataForMemoryChunkDescriptor)
 };
 
 #ifdef V8_IS_TSAN

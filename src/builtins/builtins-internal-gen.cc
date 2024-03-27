@@ -186,33 +186,15 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
 
   void InsertIntoRememberedSet(TNode<IntPtrT> object, TNode<IntPtrT> slot,
                                SaveFPRegsMode fp_mode) {
-    Label slow_path(this), next(this);
     TNode<IntPtrT> chunk = MemoryChunkFromAddress(object);
-    TNode<IntPtrT> page = PageMetadataFromMemoryChunk(chunk);
-
-    // Load address of SlotSet
-    TNode<IntPtrT> slot_set = LoadSlotSet(page, &slow_path);
     TNode<IntPtrT> slot_offset = IntPtrSub(slot, chunk);
 
-    // Load bucket
-    TNode<IntPtrT> bucket = LoadBucket(slot_set, slot_offset, &slow_path);
-
-    // Update cell
-    SetBitInCell(bucket, slot_offset);
-    Goto(&next);
-
-    BIND(&slow_path);
-    {
-      TNode<ExternalReference> function =
-          ExternalConstant(ExternalReference::insert_remembered_set_function());
-      CallCFunctionWithCallerSavedRegisters(
-          function, MachineTypeOf<Int32T>::value, fp_mode,
-          std::make_pair(MachineTypeOf<IntPtrT>::value, page),
-          std::make_pair(MachineTypeOf<IntPtrT>::value, slot_offset));
-      Goto(&next);
-    }
-
-    BIND(&next);
+    TNode<ExternalReference> function =
+        ExternalConstant(ExternalReference::insert_remembered_set_function());
+    CallCFunctionWithCallerSavedRegisters(
+        function, MachineTypeOf<Int32T>::value, fp_mode,
+        std::make_pair(MachineTypeOf<IntPtrT>::value, chunk),
+        std::make_pair(MachineTypeOf<IntPtrT>::value, slot_offset));
   }
 
   TNode<IntPtrT> LoadSlotSet(TNode<IntPtrT> page, Label* slow_path) {
@@ -626,6 +608,34 @@ TF_BUILTIN(EphemeronKeyBarrierSaveFP, WriteBarrierCodeStubAssembler) {
 
 TF_BUILTIN(EphemeronKeyBarrierIgnoreFP, WriteBarrierCodeStubAssembler) {
   GenerateEphemeronKeyBarrier(SaveFPRegsMode::kIgnore);
+}
+
+TF_BUILTIN(MetadataForMemoryChunk, CodeStubAssembler) {
+  TNode<IntPtrT> chunk_address =
+      UncheckedParameter<IntPtrT>(Descriptor::kChunk);
+#ifdef V8_ENABLE_SANDBOX
+  TNode<RawPtrT> table = ExternalConstant(
+      ExternalReference::memory_chunk_metadata_table_address());
+  // TODO(sroettger): we can store the shifted index instead
+  TNode<Uint32T> index = Load<Uint32T>(
+      chunk_address, IntPtrConstant(MemoryChunkLayout::kMetadataIndexOffset));
+  index = Word32And(
+      index,
+      UniqueUint32Constant(MemoryChunkMetadata::kMetadataPointerTableSizeMask));
+  TNode<IntPtrT> offset = ChangeInt32ToIntPtr(
+      Word32Shl(index, UniqueUint32Constant(kSystemPointerSizeLog2)));
+  TNode<IntPtrT> metadata = Load<IntPtrT>(table, offset);
+  // Check that the Metadata belongs to this Chunk, since an attacker with write
+  // inside the sandbox could've swapped the index.
+  TNode<IntPtrT> metadata_chunk = MemoryChunkFromAddress(Load<IntPtrT>(
+      metadata, IntPtrConstant(MemoryChunkLayout::kAreaStartOffset)));
+  CSA_CHECK(this, WordEqual(metadata_chunk, chunk_address));
+
+#else
+  TNode<IntPtrT> metadata = Load<IntPtrT>(
+      chunk_address, IntPtrConstant(MemoryChunkLayout::kMetadataOffset));
+#endif
+  Return(metadata);
 }
 
 #ifdef V8_IS_TSAN
