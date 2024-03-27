@@ -515,12 +515,6 @@ class LiveRangeAndNextUseProcessor {
   void MarkUse(ValueNode* node, uint32_t use_id, InputLocation* input,
                LoopUsedNodes* loop_used_nodes) {
     DCHECK(!node->Is<Identity>());
-    if (InlinedAllocation* alloc = node->TryCast<InlinedAllocation>()) {
-      if (!alloc->HasEscaped()) {
-        // No need to mark use. The allocation has survived as a deopt input.
-        return;
-      }
-    }
 
     node->record_next_use(use_id, input);
 
@@ -555,7 +549,7 @@ class LiveRangeAndNextUseProcessor {
                            const ProcessingState& state) {
     int use_id = node->id();
     detail::DeepForEachInput(deopt_info,
-                             [&](ValueNode*& node, InputLocation* input) {
+                             [&](ValueNode*& node, InputLocation*& input) {
                                if (node->Is<Identity>()) {
                                  node = node->input(0).node();
                                }
@@ -567,7 +561,7 @@ class LiveRangeAndNextUseProcessor {
                            const ProcessingState& state) {
     int use_id = node->id();
     detail::DeepForEachInput(deopt_info,
-                             [&](ValueNode*& node, InputLocation* input) {
+                             [&](ValueNode*& node, InputLocation*& input) {
                                if (node->Is<Identity>()) {
                                  node = node->input(0).node();
                                }

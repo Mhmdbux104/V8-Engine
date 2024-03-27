@@ -900,15 +900,25 @@ struct FastFixedArray {
 };
 
 struct FastContext {
-  FastContext(int id, compiler::MapRef map, int length, Zone* zone)
+  FastContext(int id, compiler::MapRef map, int length,
+              compiler::ScopeInfoRef scope_info, ValueNode* previous_context,
+              base::Optional<ValueNode*> extension = {})
       : id(id),
         map(map),
         length(length),
-        elements(zone->AllocateArray<FastField>(length)) {}
+        scope_info(scope_info),
+        previous_context(previous_context),
+        extension(extension) {
+    DCHECK_GE(length, Context::MIN_CONTEXT_SLOTS);
+    DCHECK_IMPLIES(extension.has_value(),
+                   length >= Context::MIN_CONTEXT_EXTENDED_SLOTS);
+  }
   int id;
   compiler::MapRef map;
   int length;
-  FastField* elements;
+  compiler::ScopeInfoRef scope_info;
+  ValueNode* previous_context;
+  base::Optional<ValueNode*> extension;
 };
 
 // Encoding of a fast allocation site boilerplate object.
@@ -947,6 +957,10 @@ struct FastField {
       : type(kMutableDouble), mutable_double_value(mutable_double_value) {}
   explicit FastField(compiler::ObjectRef constant_value)
       : type(kConstant), constant_value(constant_value) {}
+
+  // TODO(victorgomes): The runtime value is not needed, it is currently only
+  // used for the FastArguments of inlined function. We could point to the
+  // inlined arguments frame instead.
 
   enum {
     kUninitialized,

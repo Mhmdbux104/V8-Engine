@@ -659,19 +659,11 @@ void StraightForwardRegisterAllocator::UpdateUse(
   }
 }
 
-namespace {
-bool IsNonEscapedInlinedAllocation(ValueNode* node) {
-  return node->Is<InlinedAllocation>() &&
-         !node->Cast<InlinedAllocation>()->HasEscaped();
-}
-}  // namespace
-
 void StraightForwardRegisterAllocator::AllocateEagerDeopt(
     const EagerDeoptInfo& deopt_info) {
   detail::DeepForEachInput(
-      &deopt_info, [&](ValueNode* node, InputLocation* input) {
+      &deopt_info, [&](ValueNode* node, InputLocation*& input) {
         DCHECK(!node->Is<Identity>());
-        if (IsNonEscapedInlinedAllocation(node)) return;
         // We might have dropped this node without spilling it. Spill it now.
         if (!node->has_register() && !node->is_loadable()) {
           Spill(node);
@@ -684,9 +676,8 @@ void StraightForwardRegisterAllocator::AllocateEagerDeopt(
 void StraightForwardRegisterAllocator::AllocateLazyDeopt(
     const LazyDeoptInfo& deopt_info) {
   detail::DeepForEachInput(&deopt_info,
-                           [&](ValueNode* node, InputLocation* input) {
+                           [&](ValueNode* node, InputLocation*& input) {
                              DCHECK(!node->Is<Identity>());
-                             if (IsNonEscapedInlinedAllocation(node)) return;
                              // Lazy deopts always need spilling, and should
                              // always be loaded from their loadable slot.
                              Spill(node);
@@ -1604,7 +1595,7 @@ void StraightForwardRegisterAllocator::SaveRegisterSnapshot(NodeBase* node) {
     // make sure that all the eager deopt registers are included in the
     // snapshot.
     detail::DeepForEachInput(
-        node->eager_deopt_info(), [&](ValueNode* node, InputLocation* input) {
+        node->eager_deopt_info(), [&](ValueNode* node, InputLocation*& input) {
           if (!input->IsAnyRegister()) return;
           if (input->IsDoubleRegister()) {
             snapshot.live_double_registers.set(input->AssignedDoubleRegister());
