@@ -146,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f729d61_45d1cf49",
+        "filename": "test/benchmarks/cpp/benchmark-utils.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-27T19:24:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7207ef6d_1c034f04",
+      "revId": "f03b430e8d1591201f22d0afdf3854b6ea6f64fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "467b390d_beaca258",
@@ -159,6 +177,30 @@
       "writtenOn": "2024-03-27T18:32:30Z",
       "side": 1,
       "message": "`benchmark` and also `s/BenchmarkWithPlatform/BenchmarkWithIsolate/`.",
+      "range": {
+        "startLine": 20,
+        "startChar": 36,
+        "endLine": 20,
+        "endChar": 44
+      },
+      "revId": "f03b430e8d1591201f22d0afdf3854b6ea6f64fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f9b635_7910df54",
+        "filename": "test/benchmarks/cpp/benchmark-utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-27T19:24:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467b390d_beaca258",
       "range": {
         "startLine": 20,
         "startChar": 36,
