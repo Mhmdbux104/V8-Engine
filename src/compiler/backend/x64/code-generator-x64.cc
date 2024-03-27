@@ -890,6 +890,17 @@ void EmitTSANRelaxedLoadOOLIfNeeded(Zone* zone, CodeGenerator* codegen,
     }                                                            \
   } while (false)
 
+#define ASSEMBLE_BRANCH(jcc_instr, jmp_instr)                                 \
+  if (branch->condition == kUnorderedEqual) {                                 \
+    __ jcc_instr(FlagsConditionToCondition(kIsNaN), flabel, flabel_distance); \
+  } else if (branch->condition == kUnorderedNotEqual) {                       \
+    __ jcc_instr(FlagsConditionToCondition(kIsNaN), tlabel);                  \
+  }                                                                           \
+  __ jcc_instr(FlagsConditionToCondition(branch->condition), tlabel);         \
+  if (!branch->fallthru) {                                                    \
+    __ jmp_instr(flabel, flabel_distance);                                    \
+  }
+
 #define ASSEMBLE_COMPARE(cmp_instr, test_instr)                    \
   do {                                                             \
     if (HasAddressingMode(instr)) {                                \
@@ -6765,19 +6776,10 @@ void CodeGenerator::AssembleArchBranch(Instruction* instr, BranchInfo* branch) {
       branch->fallthru ? Label::kNear : Label::kFar;
   Label* tlabel = branch->true_label;
   Label* flabel = branch->false_label;
-  if (branch->condition == kUnorderedEqual) {
-    __ j(FlagsConditionToCondition(kIsNaN), flabel, flabel_distance);
-  } else if (branch->condition == kUnorderedNotEqual) {
-    __ j(FlagsConditionToCondition(kIsNaN), tlabel);
-  }
-  __ j(FlagsConditionToCondition(branch->condition), tlabel);
-
-  if (!branch->fallthru) {
-    if (CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION)) {
-      __ aligned_jmp(flabel, flabel_distance);
-    } else {
-      __ jmp(flabel, flabel_distance);
-    }
+  if (CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION)) {
+    ASSEMBLE_BRANCH(aligned_j, aligned_jmp);
+  } else {
+    ASSEMBLE_BRANCH(j, jmp);
   }
 }
 
