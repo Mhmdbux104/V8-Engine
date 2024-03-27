@@ -45,9 +45,6 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   static const intptr_t kOldToNewSlotSetOffset =
       MemoryChunkLayout::kSlotSetOffset;
 
-  // Page size in bytes.  This must be a multiple of the OS page size.
-  static const int kPageSize = 1 << kPageSizeBits;
-
   MutablePageMetadata(Heap* heap, BaseSpace* space, size_t size,
                       Address area_start, Address area_end,
                       VirtualMemory reservation, PageSize page_size);
@@ -55,14 +52,10 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   MemoryChunk::MainThreadFlags InitialFlags(Executability executable) const;
 
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
-  static MutablePageMetadata* FromAddress(Address a) {
-    return cast(MemoryChunkMetadata::FromAddress(a));
-  }
+  V8_INLINE static MutablePageMetadata* FromAddress(Address a);
 
   // Only works if the object is in the first kPageSize of the MemoryChunk.
-  static MutablePageMetadata* FromHeapObject(Tagged<HeapObject> o) {
-    return cast(MemoryChunkMetadata::FromHeapObject(o));
-  }
+  V8_INLINE static MutablePageMetadata* FromHeapObject(Tagged<HeapObject> o);
 
   static MutablePageMetadata* cast(MemoryChunkMetadata* metadata) {
     SLOW_DCHECK(!metadata || !metadata->Chunk()->InReadOnlySpace());
