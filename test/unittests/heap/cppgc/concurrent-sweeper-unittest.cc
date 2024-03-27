@@ -68,7 +68,9 @@ class ConcurrentSweeperTest : public testing::TestWithHeap {
  public:
   ConcurrentSweeperTest() { g_destructor_callcount = 0; }
 
-  void StartSweeping() {
+  void StartSweeping(
+      SweepingConfig::SweepingType sweeping_type =
+          SweepingConfig::SweepingType::kIncrementalAndConcurrent) {
     Heap* heap = Heap::From(GetHeap());
     ResetLinearAllocationBuffers();
     // Pretend do finish marking as StatsCollector verifies that Notify*
@@ -79,8 +81,7 @@ class ConcurrentSweeperTest : public testing::TestWithHeap {
     heap->stats_collector()->NotifyMarkingCompleted(0);
     Sweeper& sweeper = heap->sweeper();
     const SweepingConfig sweeping_config{
-        SweepingConfig::SweepingType::kIncrementalAndConcurrent,
-        SweepingConfig::CompactableSpaceHandling::kSweep};
+        sweeping_type, SweepingConfig::CompactableSpaceHandling::kSweep};
     sweeper.Start(sweeping_config);
   }
 
@@ -334,7 +335,7 @@ TEST_F(ConcurrentSweeperTest, IncrementalSweeping) {
   marked_normal_header.TryMarkAtomic();
   marked_large_header.TryMarkAtomic();
 
-  StartSweeping();
+  StartSweeping(SweepingConfig::SweepingType::kIncremental);
 
   EXPECT_EQ(0u, g_destructor_callcount);
   EXPECT_TRUE(marked_normal_header.IsMarked());
