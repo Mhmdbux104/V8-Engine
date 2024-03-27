@@ -232,6 +232,20 @@ class PackNode : public NON_EXPORTED_BASE(ZoneObject) {
   OpIndex revectorized_node_;
 };
 
+class ShufflePackNode : public PackNode {
+ public:
+  ShufflePackNode(const NodeGroup& node_group,
+                  Simd256ShuffleOp::SpecificInfo::Kind kind)
+      : PackNode(node_group) {
+    info_.kind = kind;
+  }
+
+  Simd256ShuffleOp::SpecificInfo& info() { return info_; }
+
+ private:
+  Simd256ShuffleOp::SpecificInfo info_;
+};
+
 class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
  public:
   explicit SLPTree(Graph& graph, Zone* zone)
@@ -260,6 +274,29 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
   // Recursion: create a new PackNode and call BuildTreeRec recursively
   PackNode* NewPackNodeAndRecurs(const NodeGroup& node_group, int start_index,
                                  int count, unsigned depth);
+
+  ShufflePackNode* NewShufflePackNode(
+      const NodeGroup& node_group, Simd256ShuffleOp::SpecificInfo::Kind kind);
+
+#ifdef V8_TARGET_ARCH_X64
+  // The Simd Shuffle in wasm is a high level representation, and it can map to
+  // different x64 intructions base on its shuffle array. And the performance of
+  // different intructions are varies greatly.
+  // For example, if the shuffle array are totally random, there is a high
+  // probability to use a general shuffle. Under x64, the general shuffle may
+  // consists of a series mov, a vpinsrq and a vpshufb. It's performance cost is
+  // high. However, if the shuffle array is in an particular pattern, for
+  // example: [0,  1,  2,  3,  32, 33, 34, 35, 4,  5,  6,  7,  36, 37, 38, 39,
+  //      16, 17, 18, 19, 48, 49, 50, 51, 20, 21, 22, 23, 52, 53, 54, 55]
+  // we can use a single vpunpckldq instruction. It's performance cost is much
+  // more lower than a general one.
+  //
+  // This function is used to try to match the shuffle array to the
+  // x64 instructions which has the best performance.
+  ShufflePackNode* X64TryMatch256Shuffle(const NodeGroup& node_group,
+                                         const uint8_t* shuffle0,
+                                         const uint8_t* shuffle1);
+#endif  // V8_TARGET_ARCH_X64
 
   bool IsSideEffectFree(OpIndex first, OpIndex second);
   bool CanBePacked(const NodeGroup& node_group);
@@ -569,6 +606,102 @@ class WasmRevecReducer : public Next {
     }
 
     return Next::ReduceInputGraphSimd128Splat(ig_index, op);
+  }
+
+  OpIndex REDUCE_INPUT_GRAPH(Simd128Shuffle)(V<Simd128> ig_index,
+                                             const Simd128ShuffleOp& op) {
+    if (ShufflePackNode* pnode =
+            static_cast<ShufflePackNode*>(analyzer_.GetPackNode(ig_index))) {
+      OpIndex og_index = pnode->RevectorizedNode();
+      // Skip revectorized node.
+      if (!og_index.valid()) {
+        switch (pnode->info().kind) {
+          case Simd256ShuffleOp::SpecificInfo::Kind::kS256Load32Transform: {
+            const OpIndex load_index =
+                op.input(pnode->info().splat_index() >> 2);
+            const LoadOp* load =
+                __ input_graph().Get(load_index).template TryCast<LoadOp>();
+            DCHECK(load);
+
+            const int bytes_per_lane = 4;
+            const int splat_index =
+                pnode->info().splat_index() * bytes_per_lane;
+            const int offset = splat_index + load->offset;
+
+            V<WordPtr> base = __ WordPtrAdd(__ MapToNewGraph(load->base()),
+                                            __ IntPtrConstant(offset));
+
+            V<WordPtr> index = load->index().has_value()
+                                   ? __ MapToNewGraph(load->index().value())
+                                   : __ IntPtrConstant(0);
+
+            og_index = __ Simd256LoadTransform(
+                base, index, load->kind,
+                Simd256LoadTransformOp::TransformKind::k32Splat, 0);
+            pnode->SetRevectorizedNode(og_index);
+            break;
+          }
+          case Simd256ShuffleOp::SpecificInfo::Kind::kS256Load64Transform: {
+            const OpIndex load_index =
+                op.input(pnode->info().splat_index() >> 1);
+            const LoadOp* load =
+                __ input_graph().Get(load_index).template TryCast<LoadOp>();
+            DCHECK(load);
+
+            const int bytes_per_lane = 8;
+            const int splat_index =
+                pnode->info().splat_index() * bytes_per_lane;
+            const int offset = splat_index + load->offset;
+
+            V<WordPtr> base = __ WordPtrAdd(__ MapToNewGraph(load->base()),
+                                            __ IntPtrConstant(offset));
+
+            V<WordPtr> index = load->index().has_value()
+                                   ? __ MapToNewGraph(load->index().value())
+                                   : __ IntPtrConstant(0);
+
+            og_index = __ Simd256LoadTransform(
+                base, index, load->kind,
+                Simd256LoadTransformOp::TransformKind::k64Splat, 0);
+            pnode->SetRevectorizedNode(og_index);
+            break;
+          }
+#ifdef V8_TARGET_ARCH_X64
+          case Simd256ShuffleOp::SpecificInfo::Kind::kVpshufd:
+          case Simd256ShuffleOp::SpecificInfo::Kind::kShufps:
+          case Simd256ShuffleOp::SpecificInfo::Kind::kS32x8UnpackLow:
+          case Simd256ShuffleOp::SpecificInfo::Kind::kS32x8UnpackHigh: {
+            const Simd128ShuffleOp* op0 =
+                __ input_graph()
+                    .Get(pnode -> Nodes()[0])
+                    .template TryCast<Simd128ShuffleOp>();
+            const Simd128ShuffleOp* op1 =
+                __ input_graph()
+                    .Get(pnode -> Nodes()[1])
+                    .template TryCast<Simd128ShuffleOp>();
+            DCHECK(op0);
+            DCHECK(op1);
+
+            uint8_t shuffle[kSimd256Size];
+            CopyChars(shuffle, op0->shuffle, kSimd128Size);
+            CopyChars(shuffle + kSimd128Size, op1->shuffle, kSimd128Size);
+
+            og_index = __ Simd256Shuffle(analyzer_.GetReduced(op.left()),
+                                         analyzer_.GetReduced(op.right()),
+                                         shuffle, pnode->info());
+            pnode->SetRevectorizedNode(og_index);
+            break;
+          }
+#endif  // V8_TARGET_ARCH_X64
+          default:
+            UNREACHABLE();
+        }
+      }
+
+      return GetExtractOpIfNeeded(pnode, ig_index, og_index);
+    }
+
+    return Next::ReduceInputGraphSimd128Shuffle(ig_index, op);
   }
 
  private:
