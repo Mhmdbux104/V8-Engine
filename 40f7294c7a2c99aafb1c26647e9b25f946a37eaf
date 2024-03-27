@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d664a2_6ed92883",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3462,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-03-27T06:22:57Z",
+      "side": 1,
+      "message": "Regarding the name: I reused the Turbofan name, but we can change it. `TryEmitLoadForLoadWord64AndShiftRight` maybe?\n\nThere is a `EmitIdentity` because `TryMatchLoadWord64AndShiftRight` defines `value` rather than `node`, so we then define `node` as a rename of `value`.",
+      "parentUuid": "24da673b_d1702319",
+      "range": {
+        "startLine": 3462,
+        "startChar": 14,
+        "endLine": 3462,
+        "endChar": 45
+      },
+      "revId": "40f7294c7a2c99aafb1c26647e9b25f946a37eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "769f93e9_67da01f5",
