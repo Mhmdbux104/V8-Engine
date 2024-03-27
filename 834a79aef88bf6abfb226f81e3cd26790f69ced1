@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ca48aa_9f3f4f75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-03-27T22:00:33Z",
+      "side": 1,
+      "message": "If I understand correctly, this CL adds alignment before \"lone\" JCC instructions (that are emitted via `AssembleInstruction` -\u003e `AssembleArchBranch`). It could still be that those JCC instructions are macro-op fused with the previous instruction, we just don\u0027t know what the previous instruction is (and cannot add any padding before it), since it was already emitted. Or do we have a guarantee (from where?) that the JCC instruction emitted by `AssembleArchBranch` are _never_ macro-op fused with the previous instruction (say an `addq`)?\n\nIf my understanding is correct, the CL title should be adjusted to something like `Add JCC Erratum mitigation in AssembleArchBranch`, since this has really nothing to do with whether the JCC is fusible or not. It\u0027s just one code path that emits JCC instructions that we hadn\u0027t covered so far.\n\nIf there is no guarantee that the previous instruction was not macro-up fused with the JCC emitted via `AssembleArchBranch`, doesn\u0027t this mean this CL could break macro-up fusion in some cases by inserting alignment between the previous instruction and the JCC instruction? And thus cause a slowdown? (My intuition is that breaking macro-up fusion is _worse_ than not adding alignment, but please correct me if that is not true.)",
+      "revId": "834a79aef88bf6abfb226f81e3cd26790f69ced1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8d7c417f_c153f56e",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-03-27T10:27:28Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "834a79aef88bf6abfb226f81e3cd26790f69ced1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d97109_0189ba50",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-03-27T22:00:33Z",
+      "side": 1,
+      "message": "I think the macro makes the code hard to read; in this case I would just prefer to inline/duplicate the code in `AssembleArchBranch`. That is, let\u0027s make the body of `AssembleArchBranch`:\n```\n...\n  if (CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION)) {\n    if (branch-\u003econdition \u003d\u003d kUnorderedEqual) {\n      __ aligned_j(FlagsConditionToCondition(kIsNaN), flabel, flabel_distance);\n    } else if (branch-\u003econdition \u003d\u003d kUnorderedNotEqual) {\n      __ aligned_j(FlagsConditionToCondition(kIsNaN), tlabel);\n    }\n    __ aligned_j(FlagsConditionToCondition(branch-\u003econdition), tlabel);\n    if (!branch-\u003efallthru) {\n      __ aligned_jmp(flabel, flabel_distance);\n    }\n  } else {\n    if (branch-\u003econdition \u003d\u003d kUnorderedEqual) {\n      __ j(FlagsConditionToCondition(kIsNaN), flabel, flabel_distance);\n    } else if (branch-\u003econdition \u003d\u003d kUnorderedNotEqual) {\n      __ j(FlagsConditionToCondition(kIsNaN), tlabel);\n    }\n    __ j(FlagsConditionToCondition(branch-\u003econdition), tlabel);\n    if (!branch-\u003efallthru) {\n      __ jmp(flabel, flabel_distance);\n    }\n  }\n...\n```\n(There are a couple of reasons, I think: 1. large distance between macro definition and use, 2. macro is not really reusable anyway, only usages are in AssembleArchBranch, 3. it adds one layer of indirection)",
       "revId": "834a79aef88bf6abfb226f81e3cd26790f69ced1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
