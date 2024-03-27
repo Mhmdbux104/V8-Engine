@@ -176,8 +176,7 @@ class Sweeper {
 
   void RawSweep(PageMetadata* p,
                 FreeSpaceTreatmentMode free_space_treatment_mode,
-                SweepingMode sweeping_mode, bool should_reduce_memory,
-                bool is_promoted_page);
+                SweepingMode sweeping_mode, bool should_reduce_memory);
 
   void AddPageImpl(AllocationSpace space, PageMetadata* page);
 
@@ -238,6 +237,7 @@ class Sweeper {
   bool TryRemovePromotedPageSafe(MutablePageMetadata* chunk);
 
   void PrepareToBeSweptPage(AllocationSpace space, PageMetadata* page);
+  void PrepareToBeIteratedPromotedPage(PageMetadata* page);
 
   static bool IsValidSweepingSpace(AllocationSpace space) {
     return space >= FIRST_SWEEPABLE_SPACE && space <= LAST_SWEEPABLE_SPACE;
