@@ -79,6 +79,29 @@
       },
       "revId": "f03b430e8d1591201f22d0afdf3854b6ea6f64fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597e35a6_040093af",
+        "filename": "test/benchmarks/cpp/bindings.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-03-27T15:57:18Z",
+      "side": 1,
+      "message": "nit: could you please wrap the helper functions in the TU in `namespace {` so that they wouldn\u0027t conflict with the other names in other future TUs?",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "f03b430e8d1591201f22d0afdf3854b6ea6f64fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
