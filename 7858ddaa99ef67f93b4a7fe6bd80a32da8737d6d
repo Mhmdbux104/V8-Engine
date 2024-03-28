@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3fc899d_957aff63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-28T17:07:12Z",
+      "side": 1,
+      "message": "I am not sure this is the right fix. Yes sure it fixes this particular issue, but IIUC the general issue is that nodes with value representation `HoleyFloat64` are considered as **not** `Tagged`, whereas they could be tagged (if they load the hole and convert it to `undefined`).\nThis is (at best) a footgun for future errors like this one.\nWhile scanning the code, another (potential) issue I found is that `HoleyFloat64` is spilled as untagged (IIUC). I **think** this is not an issue as `undefined` is a root and so it\u0027s OK that the GC doesn\u0027t scan this value, but I am not sure if there are other implications I am not thinking about right now.",
+      "revId": "7858ddaa99ef67f93b4a7fe6bd80a32da8737d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209a8a98_67d009a4",
+        "filename": "test/mjsunit/maglev/regress-331711028.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-28T17:07:12Z",
+      "side": 1,
+      "message": "The test can be simplified to:\n```\nlet u;\nlet a \u003d [4.2,,];\nlet e \u003d new Error();\n\nfunction foo() {\n  u \u003d undefined;\n  if (a[1] !\u003d\u003d u) {\n    throw e;\n  }\n}\n\n%PrepareFunctionForOptimization(foo);\nfoo();\nfoo();\n%OptimizeFunctionOnNextCall(foo);\nfoo();\n```\n\nThis avoid relying on OSR to trigger to provide an undefined constant for `y`, and therefore is way easier to debug.",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "7858ddaa99ef67f93b4a7fe6bd80a32da8737d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
