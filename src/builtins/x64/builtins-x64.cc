@@ -4831,7 +4831,13 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
 
   // Push pc and continuation from the last output frame.
   __ PushQuad(Operand(rbx, FrameDescription::pc_offset()));
-  __ PushQuad(Operand(rbx, FrameDescription::continuation_offset()));
+  __ movq(rax, Operand(rbx, FrameDescription::continuation_offset()));
+  // Skip the continuation if it is zero. TODO: Would we need this for wasm?
+  Label push_registers;
+  __ testq(rax, rax);
+  __ j(zero, &push_registers);
+  __ Push(rax);
+  __ bind(&push_registers);
 
   // Push the registers from the last output frame.
   for (int i = 0; i < kNumberOfRegisters; i++) {
