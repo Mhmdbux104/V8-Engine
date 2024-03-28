@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc703bd_5d593a76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-03-28T09:14:23Z",
+      "side": 1,
+      "message": "As discussed offline: Will go forward with this CL now and we might have a follow up look at how to improve `v_traits`.",
+      "revId": "74410fba82618c82b1616553e744277e24898417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0303229_b2f8015d",
