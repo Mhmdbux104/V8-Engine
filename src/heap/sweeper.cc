@@ -952,7 +952,7 @@ void Sweeper::RawSweep(PageMetadata* p,
     active_system_pages_after_sweeping = ActiveSystemPages();
     active_system_pages_after_sweeping->Init(
         MemoryChunkLayout::kMemoryChunkHeaderSize,
-        MemoryAllocator::GetCommitPageSizeBits(), PageMetadata::kPageSize);
+        MemoryAllocator::GetCommitPageSizeBits(), kPageSize);
   }
 
   // Phase 2: Free the non-live memory and clean-up the regular remembered set
@@ -1341,7 +1341,7 @@ void Sweeper::SweepEmptyNewSpacePage(PageMetadata* page) {
     ActiveSystemPages active_system_pages_after_sweeping;
     active_system_pages_after_sweeping.Init(
         MemoryChunkLayout::kMemoryChunkHeaderSize,
-        MemoryAllocator::GetCommitPageSizeBits(), PageMetadata::kPageSize);
+        MemoryAllocator::GetCommitPageSizeBits(), kPageSize);
     // Decrement accounted memory for discarded memory.
     paged_space->ReduceActiveSystemPages(page,
                                          active_system_pages_after_sweeping);

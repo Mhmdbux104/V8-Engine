@@ -56,7 +56,7 @@ MemoryAllocator::MemoryAllocator(Isolate* isolate,
       data_page_allocator_(isolate->page_allocator()),
       code_page_allocator_(code_page_allocator),
       trusted_page_allocator_(trusted_page_allocator),
-      capacity_(RoundUp(capacity, PageMetadata::kPageSize)),
+      capacity_(RoundUp(capacity, kPageSize)),
       pool_(this) {
   DCHECK_NOT_NULL(data_page_allocator_);
   DCHECK_NOT_NULL(code_page_allocator_);
@@ -104,7 +104,7 @@ int MemoryAllocator::Pool::NumberOfChunks() const {
 }
 
 size_t MemoryAllocator::Pool::CommittedBufferedMemory() const {
-  return NumberOfCommittedChunks() * PageMetadata::kPageSize;
+  return NumberOfCommittedChunks() * kPageSize;
 }
 
 bool MemoryAllocator::CommitMemory(VirtualMemory* reservation,
@@ -393,8 +393,7 @@ void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
       queued_pages_to_be_freed_.push_back(chunk_metadata);
       break;
     case FreeMode::kPool:
-      DCHECK_EQ(chunk_metadata->size(),
-                static_cast<size_t>(MutablePageMetadata::kPageSize));
+      DCHECK_EQ(chunk_metadata->size(), static_cast<size_t>(kPageSize));
       DCHECK_EQ(chunk->executable(), NOT_EXECUTABLE);
       PreFreeMemory(chunk_metadata);
       // The chunks added to this queue will be cached until memory reducing GC.
@@ -514,7 +513,7 @@ base::Optional<MemoryAllocator::MemoryChunkAllocationResult>
 MemoryAllocator::AllocateUninitializedPageFromPool(Space* space) {
   MemoryChunkMetadata* chunk_metadata = pool()->TryGetPooled();
   if (chunk_metadata == nullptr) return {};
-  const int size = MutablePageMetadata::kPageSize;
+  const int size = kPageSize;
   const Address start = chunk_metadata->ChunkAddress();
   const Address area_start =
       start +

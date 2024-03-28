@@ -93,7 +93,7 @@ class SemiSpace final : public Space {
       return false;
     }
     current_page_ = next_page;
-    current_capacity_ += PageMetadata::kPageSize;
+    current_capacity_ += kPageSize;
     return true;
   }
 
@@ -317,7 +317,7 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   // Return the allocatable capacity of a semispace.
   size_t Capacity() const final {
     SLOW_DCHECK(to_space_.target_capacity() == from_space_.target_capacity());
-    return (to_space_.target_capacity() / PageMetadata::kPageSize) *
+    return (to_space_.target_capacity() / kPageSize) *
            MemoryChunkLayout::AllocatableMemoryInDataPage();
   }
 

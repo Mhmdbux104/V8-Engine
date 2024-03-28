@@ -50,6 +50,7 @@
 #include "src/heap/heap-verifier.h"
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking.h"
+#include "src/heap/large-page-inl.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
@@ -5213,7 +5214,7 @@ TEST(Regress388880) {
                          OMIT_TRANSITION)
           .ToHandleChecked();
 
-  size_t desired_offset = PageMetadata::kPageSize - map1->instance_size();
+  size_t desired_offset = kPageSize - map1->instance_size();
 
   // Allocate padding objects in old pointer space so, that object allocated
   // afterwards would end at the end of the page.
@@ -6460,7 +6461,7 @@ TEST(RememberedSetRemoveRange) {
   Isolate* isolate = heap->isolate();
 
   Handle<FixedArray> array = isolate->factory()->NewFixedArray(
-      PageMetadata::kPageSize / kTaggedSize, AllocationType::kOld);
+      kPageSize / kTaggedSize, AllocationType::kOld);
   MutablePageMetadata* chunk = MutablePageMetadata::FromHeapObject(*array);
   CHECK_IMPLIES(!v8_flags.enable_third_party_heap,
                 chunk->owner_identity() == LO_SPACE);
@@ -6469,9 +6470,9 @@ TEST(RememberedSetRemoveRange) {
   std::map<Address, bool> slots;
   slots[start + 0] = true;
   slots[start + kTaggedSize] = true;
-  slots[start + PageMetadata::kPageSize - kTaggedSize] = true;
-  slots[start + PageMetadata::kPageSize] = true;
-  slots[start + PageMetadata::kPageSize + kTaggedSize] = true;
+  slots[start + kPageSize - kTaggedSize] = true;
+  slots[start + kPageSize] = true;
+  slots[start + kPageSize + kTaggedSize] = true;
   slots[chunk->area_end() - kTaggedSize] = true;
 
   for (auto x : slots) {
@@ -6499,10 +6500,10 @@ TEST(RememberedSetRemoveRange) {
       SlotSet::FREE_EMPTY_BUCKETS);
 
   RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, start + kTaggedSize,
-                                         start + PageMetadata::kPageSize,
+                                         start + kPageSize,
                                          SlotSet::FREE_EMPTY_BUCKETS);
   slots[start + kTaggedSize] = false;
-  slots[start + PageMetadata::kPageSize - kTaggedSize] = false;
+  slots[start + kPageSize - kTaggedSize] = false;
   RememberedSet<OLD_TO_NEW>::Iterate(
       chunk,
       [&slots](MaybeObjectSlot slot) {
@@ -6511,10 +6512,10 @@ TEST(RememberedSetRemoveRange) {
       },
       SlotSet::FREE_EMPTY_BUCKETS);
 
-  RememberedSet<OLD_TO_NEW>::RemoveRange(
-      chunk, start, start + PageMetadata::kPageSize + kTaggedSize,
-      SlotSet::FREE_EMPTY_BUCKETS);
-  slots[start + PageMetadata::kPageSize] = false;
+  RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, start,
+                                         start + kPageSize + kTaggedSize,
+                                         SlotSet::FREE_EMPTY_BUCKETS);
+  slots[start + kPageSize] = false;
   RememberedSet<OLD_TO_NEW>::Iterate(
       chunk,
       [&slots](MaybeObjectSlot slot) {
@@ -6835,8 +6836,8 @@ size_t NearHeapLimitCallback(void* raw_state, size_t current_heap_limit,
 
 size_t MemoryAllocatorSizeFromHeapCapacity(size_t capacity) {
   // Size to capacity factor.
-  double factor = PageMetadata::kPageSize * 1.0 /
-                  MemoryChunkLayout::AllocatableMemoryInDataPage();
+  double factor =
+      kPageSize * 1.0 / MemoryChunkLayout::AllocatableMemoryInDataPage();
   // Some tables (e.g. deoptimization table) are allocated directly with the
   // memory allocator. Allow some slack to account for them.
   size_t slack = 5 * MB;
