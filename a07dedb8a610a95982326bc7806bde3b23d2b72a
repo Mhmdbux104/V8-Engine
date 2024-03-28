@@ -193,6 +193,24 @@
       "parentUuid": "dfd12118_11df0700",
       "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68567c1_f301b9ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-03-28T17:58:12Z",
+      "side": 1,
+      "message": "It seems like this is might be easiest to do in a js test -- \n\nIt looks like --parallel-compile-tasks-for-eager-toplevel + declaring a long IIFE might do it (unless the IIFE breaks the eagerness?)\n\nDoes that seem like the way to go?",
+      "parentUuid": "a9fe193f_7d6571a2",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
