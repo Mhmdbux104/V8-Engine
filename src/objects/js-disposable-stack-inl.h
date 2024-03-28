@@ -5,10 +5,13 @@
 #ifndef V8_OBJECTS_JS_DISPOSABLE_STACK_INL_H_
 #define V8_OBJECTS_JS_DISPOSABLE_STACK_INL_H_
 
+#include <cstdio>
+
 #include "src/base/logging.h"
 #include "src/handles/handles.h"
 #include "src/objects/fixed-array-inl.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-disposable-stack.h"
 #include "src/objects/objects-inl.h"
 
@@ -44,9 +47,14 @@ inline void JSDisposableStack::Add(Isolate* isolate,
 }
 
 inline Tagged<Object> JSDisposableStack::DisposeResources(
-    Isolate* isolate, Handle<JSDisposableStack> disposable_stack) {
+    Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
+    Handle<Object> disposable_stack_error) {
   DCHECK(!IsUndefined(disposable_stack->stack()));
   Handle<FixedArray> stack(disposable_stack->stack(), isolate);
+
+  if (IsHole(*disposable_stack_error)) {
+    printf("IsHole\n");
+  }
 
   int length = disposable_stack->length();
   Handle<Object> exception_obj;
