@@ -950,21 +950,14 @@ struct FastObject {
 // Encoding of a fast allocation site literal value.
 struct FastField {
   FastField() : type(kUninitialized) {}
-  explicit FastField(ValueNode* value)
-      : type(kRuntimeValue), runtime_value(value) {}
   explicit FastField(FastObject object) : type(kObject), object(object) {}
   explicit FastField(Float64 mutable_double_value)
       : type(kMutableDouble), mutable_double_value(mutable_double_value) {}
   explicit FastField(compiler::ObjectRef constant_value)
       : type(kConstant), constant_value(constant_value) {}
 
-  // TODO(victorgomes): The runtime value is not needed, it is currently only
-  // used for the FastArguments of inlined function. We could point to the
-  // inlined arguments frame instead.
-
   enum {
     kUninitialized,
-    kRuntimeValue,
     kObject,
     kMutableDouble,
     kConstant
@@ -974,7 +967,6 @@ struct FastField {
 
   union {
     char uninitialized_marker;
-    ValueNode* runtime_value;
     FastObject object;
     Float64 mutable_double_value;
     compiler::ObjectRef constant_value;
@@ -986,15 +978,46 @@ struct FastRuntimeUnmappedArgumentsElements {
   ValueNode* length;
 };
 
-enum class FastUnmappedArgumentsElementsType {
-  kRuntimeValue,
-  kStaticValue,
+struct FastInlinedUnmappedArgumentsElements {
+  CreateArgumentsType type;
+  int start_index_or_hole_count;
+  int length;
 };
 
-using FastUnmappedArgumentsElements =
-    base::DiscriminatedUnion<FastUnmappedArgumentsElementsType,
-                             FastRuntimeUnmappedArgumentsElements,
-                             FastFixedArray>;
+struct FastUnmappedArgumentsElements {
+  enum Type {
+    kMainFunction,
+    kInlinedFunction,
+  };
+
+  using Data =
+      base::DiscriminatedUnion<Type, FastRuntimeUnmappedArgumentsElements,
+                               FastInlinedUnmappedArgumentsElements>;
+
+  FastUnmappedArgumentsElements(ArgumentsElements* value, ValueNode* length)
+      : data(FastRuntimeUnmappedArgumentsElements{value, length}) {}
+
+  explicit FastUnmappedArgumentsElements(int length)
+      : data(FastInlinedUnmappedArgumentsElements{
+            CreateArgumentsType::kUnmappedArguments, 0, length}) {}
+
+  FastUnmappedArgumentsElements(CreateArgumentsType type,
+                                int start_index_or_hole_count, int length)
+      : data(FastInlinedUnmappedArgumentsElements{
+            type, start_index_or_hole_count, length}) {}
+
+  Type type() { return data.tag(); }
+
+  const FastRuntimeUnmappedArgumentsElements& main() const {
+    return data.get<FastRuntimeUnmappedArgumentsElements>();
+  }
+
+  const FastInlinedUnmappedArgumentsElements& inlined() const {
+    return data.get<FastInlinedUnmappedArgumentsElements>();
+  }
+
+  Data data;
+};
 
 struct FastMappedArgumentsElements {
   FastMappedArgumentsElements(int id, int mapped_count, ValueNode* context,
@@ -1040,6 +1063,8 @@ struct DeoptObject {
       : type(kArguments), arguments(arguments) {}
   explicit DeoptObject(FastMappedArgumentsElements mapped_elements)
       : type(kMappedArgumentsElements), mapped_elements(mapped_elements) {}
+  explicit DeoptObject(FastInlinedUnmappedArgumentsElements elements)
+      : type(kMappedArgumentsElements), inlined_unmapped_elements(elements) {}
   explicit DeoptObject(FastContext context)
       : type(kContext), context(context) {}
 
@@ -1057,6 +1082,7 @@ struct DeoptObject {
     Float64 number;
     FastArgumentsObject arguments;
     FastMappedArgumentsElements mapped_elements;
+    FastInlinedUnmappedArgumentsElements inlined_unmapped_elements;
     FastContext context;
   };
 };
