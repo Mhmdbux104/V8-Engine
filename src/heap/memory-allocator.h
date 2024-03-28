@@ -53,7 +53,7 @@ class MemoryAllocator {
 
     void Add(MutablePageMetadata* chunk) {
       DCHECK_NOT_NULL(chunk);
-      DCHECK_EQ(chunk->size(), PageMetadata::kPageSize);
+      DCHECK_EQ(chunk->size(), kPageSize);
       DCHECK(!chunk->Chunk()->IsLargePage());
       DCHECK(!chunk->Chunk()->IsTrusted());
       DCHECK_NE(chunk->Chunk()->executable(), EXECUTABLE);
