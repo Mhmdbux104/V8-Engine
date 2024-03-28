@@ -33,6 +33,24 @@
       "message": "Can we add a regression test for this? (e.g. a reduced version of the clusterfuzz test case if it\u0027s too large)",
       "revId": "92884b8db5029177b28019c5b1831b6af8a45786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac7112b_44d258a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-03-28T15:12:22Z",
+      "side": 1,
+      "message": "Done. Note that the content of the function does not really matter, any wasm export should trigger the crash. But the original repro is already very simple so I kept it as-is.",
+      "parentUuid": "0282eafc_4506cfaa",
+      "revId": "92884b8db5029177b28019c5b1831b6af8a45786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
