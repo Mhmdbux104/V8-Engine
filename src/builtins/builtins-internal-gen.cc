@@ -145,12 +145,20 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
                         IntPtrConstant(0));
   }
 
-  TNode<BoolT> IsUnmarked(TNode<IntPtrT> object) {
+  TNode<BoolT> IsUnmarkedBuiltin(TNode<IntPtrT> object) {
+    auto ret = CallBuiltin(Builtin::kIsUnmarked, UndefinedConstant(),
+                           BitcastWordToTagged(object));
+    return TaggedEqual(ret, TrueConstant());
+  }
+
+  TNode<Boolean> IsUnmarked(TNode<IntPtrT> object) {
+    TVARIABLE(Boolean, result);
     TNode<IntPtrT> cell;
     TNode<IntPtrT> mask;
     GetMarkBit(object, &cell, &mask);
     // Marked only requires checking a single bit here.
-    return WordEqual(WordAnd(Load<IntPtrT>(cell), mask), IntPtrConstant(0));
+    return SelectBooleanConstant(
+        WordEqual(WordAnd(Load<IntPtrT>(cell), mask), IntPtrConstant(0)));
   }
 
   void GetMarkBit(TNode<IntPtrT> object, TNode<IntPtrT>* cell,
@@ -186,33 +194,15 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
 
   void InsertIntoRememberedSet(TNode<IntPtrT> object, TNode<IntPtrT> slot,
                                SaveFPRegsMode fp_mode) {
-    Label slow_path(this), next(this);
     TNode<IntPtrT> chunk = MemoryChunkFromAddress(object);
-    TNode<IntPtrT> page = PageMetadataFromMemoryChunk(chunk);
-
-    // Load address of SlotSet
-    TNode<IntPtrT> slot_set = LoadSlotSet(page, &slow_path);
     TNode<IntPtrT> slot_offset = IntPtrSub(slot, chunk);
 
-    // Load bucket
-    TNode<IntPtrT> bucket = LoadBucket(slot_set, slot_offset, &slow_path);
-
-    // Update cell
-    SetBitInCell(bucket, slot_offset);
-    Goto(&next);
-
-    BIND(&slow_path);
-    {
-      TNode<ExternalReference> function =
-          ExternalConstant(ExternalReference::insert_remembered_set_function());
-      CallCFunctionWithCallerSavedRegisters(
-          function, MachineTypeOf<Int32T>::value, fp_mode,
-          std::make_pair(MachineTypeOf<IntPtrT>::value, page),
-          std::make_pair(MachineTypeOf<IntPtrT>::value, slot_offset));
-      Goto(&next);
-    }
-
-    BIND(&next);
+    TNode<ExternalReference> function =
+        ExternalConstant(ExternalReference::insert_remembered_set_function());
+    CallCFunctionWithCallerSavedRegisters(
+        function, MachineTypeOf<Int32T>::value, fp_mode,
+        std::make_pair(MachineTypeOf<IntPtrT>::value, chunk),
+        std::make_pair(MachineTypeOf<IntPtrT>::value, slot_offset));
   }
 
   TNode<IntPtrT> LoadSlotSet(TNode<IntPtrT> page, Label* slow_path) {
@@ -416,7 +406,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     InYoungGeneration(value, &check_is_unmarked, next);
 
     BIND(&check_is_unmarked);
-    GotoIfNot(IsUnmarked(value), next);
+    GotoIfNot(IsUnmarkedBuiltin(value), next);
 
     {
       TNode<ExternalReference> function = ExternalConstant(
@@ -459,7 +449,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     //   !SkipEvacuationCandidateRecording(value)
 
     // 1) IsUnmarked(value) || ....
-    GotoIf(IsUnmarked(value), true_label);
+    GotoIf(IsUnmarkedBuiltin(value), true_label);
 
     // 2) OnEvacuationCandidate(value) &&
     //    !SkipEvacuationCandidateRecording(value)
@@ -603,6 +593,12 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     Return(TrueConstant());
   }
 };
+
+TF_BUILTIN(IsUnmarked, WriteBarrierCodeStubAssembler) {
+  TNode<IntPtrT> object =
+      BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kObject));
+  Return(IsUnmarked(object));
+}
 
 TF_BUILTIN(RecordWriteSaveFP, WriteBarrierCodeStubAssembler) {
   GenerateRecordWrite(SaveFPRegsMode::kSave);

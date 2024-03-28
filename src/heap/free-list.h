@@ -296,7 +296,7 @@ class V8_EXPORT_PRIVATE FreeListMany : public FreeList {
 
   // This is a conservative upper bound. The actual maximum block size takes
   // padding and alignment of data and code pages into account.
-  static constexpr size_t kMaxBlockSize = MutablePageMetadata::kPageSize;
+  static constexpr size_t kMaxBlockSize = kPageSize;
   // Largest size for which categories are still precise, and for which we can
   // therefore compute the category in constant time.
   static constexpr size_t kPreciseCategoryMaxSize = 256;
