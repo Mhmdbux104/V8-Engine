@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b62687_08faaed7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-03-28T08:27:00Z",
+      "side": 1,
+      "message": "For option 2 we need to guarantee that the cmp is followed by a jcc, which I think can be checked by the instruction\u0027s `FlagMode`",
+      "parentUuid": "73681d06_2a89869a",
+      "revId": "834a79aef88bf6abfb226f81e3cd26790f69ced1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8d7c417f_c153f56e",
