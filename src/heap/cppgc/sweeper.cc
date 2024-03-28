@@ -582,12 +582,11 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
         return false;
       }
 
-      if (sweeping_mode == MutatorThreadSweepingMode::kOnlyFinalizers)
-        return false;
-
-      // Help out the concurrent sweeper.
-      if (!SweepSpaceWithDeadline(&state, deadline)) {
-        return false;
+      if (sweeping_mode != MutatorThreadSweepingMode::kOnlyFinalizers) {
+        // Help out the concurrent sweeper.
+        if (!SweepSpaceWithDeadline(&state, deadline)) {
+          return false;
+        }
       }
     }
     return true;
@@ -659,14 +658,15 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
 
  public:
   ConcurrentSweepTask(HeapBase& heap, SpaceStates* states, Platform* platform,
-                      FreeMemoryHandling free_memory_handling)
+                      FreeMemoryHandling free_memory_handling,
+                      std::unique_ptr<cppgc::Task> finalize_task)
       : heap_(heap),
         states_(states),
         platform_(platform),
         free_memory_handling_(free_memory_handling),
         sticky_bits_(heap.generational_gc_supported() ? StickyBits::kEnabled
-                                                      : StickyBits::kDisabled) {
-  }
+                                                      : StickyBits::kDisabled),
+        finalize_task_(std::move(finalize_task)) {}
 
   void Run(cppgc::JobDelegate* delegate) final {
     StatsCollector::EnabledConcurrentScope stats_scope(
@@ -679,6 +679,11 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
       }
     }
     is_completed_.store(true, std::memory_order_relaxed);
+
+    auto runner = platform_->GetForegroundTaskRunner();
+    if (!runner) return;
+    DCHECK(finalize_task_);
+    runner->PostTask(std::move(finalize_task_));
   }
 
   size_t GetMaxConcurrency(size_t /* active_worker_count */) const final {
@@ -736,6 +741,7 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
   std::atomic_bool is_completed_{false};
   const FreeMemoryHandling free_memory_handling_;
   const StickyBits sticky_bits_;
+  std::unique_ptr<cppgc::Task> finalize_task_;
 };
 
 // This visitor:
@@ -833,7 +839,7 @@ class Sweeper::SweeperImpl final {
     if (config.sweeping_type >= SweepingConfig::SweepingType::kIncremental) {
       ScheduleIncrementalSweeping();
     }
-    if (config.sweeping_type >=
+    if (config.sweeping_type ==
         SweepingConfig::SweepingType::kIncrementalAndConcurrent) {
       ScheduleConcurrentSweeping();
     }
@@ -1015,25 +1021,22 @@ class Sweeper::SweeperImpl final {
 
     MutatorThreadSweepingScope sweeping_in_progress(*this);
 
+    StatsCollector::EnabledScope stats_scope(stats_collector_,
+                                             StatsCollector::kIncrementalSweep);
+
+    MutatorThreadSweeper sweeper(heap_.heap(), &space_states_, platform_,
+                                 config_.free_memory_handling);
     bool sweep_complete;
     {
-      StatsCollector::EnabledScope stats_scope(
-          stats_collector_, StatsCollector::kIncrementalSweep);
-
-      MutatorThreadSweeper sweeper(heap_.heap(), &space_states_, platform_,
-                                   config_.free_memory_handling);
-      {
-        StatsCollector::EnabledScope inner_stats_scope(
-            stats_collector_, internal_scope_id, "max_duration_ms",
-            max_duration.InMillisecondsF(), "sweeping_mode",
-            ToString(sweeping_mode));
-        sweep_complete = sweeper.SweepWithDeadline(max_duration, sweeping_mode);
-      }
-      if (sweep_complete) {
-        FinalizeSweep();
-      }
+      StatsCollector::EnabledScope inner_stats_scope(
+          stats_collector_, internal_scope_id, "max_duration_ms",
+          max_duration.InMillisecondsF(), "sweeping_mode",
+          ToString(sweeping_mode));
+      sweep_complete = sweeper.SweepWithDeadline(max_duration, sweeping_mode);
     }
-    if (sweep_complete) NotifyDone();
+    if (sweep_complete && sweeping_mode == MutatorThreadSweepingMode::kAll) {
+      FinalizeSweep();
+    }
     return sweep_complete;
   }
 
@@ -1087,35 +1090,52 @@ class Sweeper::SweeperImpl final {
     explicit IncrementalSweepTask(SweeperImpl& sweeper)
         : sweeper_(sweeper), handle_(Handle::NonEmptyTag{}) {}
 
-    static Handle Post(SweeperImpl& sweeper, cppgc::TaskRunner* runner) {
+    static Handle Post(SweeperImpl& sweeper, cppgc::TaskRunner* runner,
+                       v8::base::TimeDelta delay) {
       auto task = std::make_unique<IncrementalSweepTask>(sweeper);
       auto handle = task->GetHandle();
-      runner->PostTask(std::move(task));
+      if (delay.IsZero()) {
+        runner->PostTask(std::move(task));
+      } else {
+        runner->PostDelayedTask(std::move(task), delay.InSecondsF());
+      }
+
       return handle;
     }
+
+    Handle GetHandle() const { return handle_; }
 
    private:
     void Run() override {
       if (handle_.IsCanceled()) return;
 
-      if (!sweeper_.PerformSweepOnMutatorThread(
-              v8::base::TimeDelta::FromMilliseconds(5),
-              StatsCollector::kSweepInTask,
-              sweeper_.IsConcurrentSweepingDone()
-                  ? MutatorThreadSweepingMode::kAll
-                  : MutatorThreadSweepingMode::kOnlyFinalizers)) {
+      MutatorThreadSweepingMode sweeping_mode =
+          sweeper_.IsConcurrentSweepingDone()
+              ? MutatorThreadSweepingMode::kAll
+              : MutatorThreadSweepingMode::kOnlyFinalizers;
+      bool sweep_complete = sweeper_.PerformSweepOnMutatorThread(
+          v8::base::TimeDelta::FromMilliseconds(5),
+          StatsCollector::kSweepInTask, sweeping_mode);
+      if (sweep_complete) {
+        if (sweeping_mode == MutatorThreadSweepingMode::kAll) {
+          sweeper_.NotifyDone();
+        } else {
+          // Throttle incremental sweeping while the concurrent Job is doing
+          // progress.
+          sweeper_.ScheduleIncrementalSweeping(
+              v8::base::TimeDelta::FromMilliseconds(5));
+        }
+      } else {
         sweeper_.ScheduleIncrementalSweeping();
       }
     }
-
-    Handle GetHandle() const { return handle_; }
 
     SweeperImpl& sweeper_;
     // TODO(chromium:1056170): Change to CancelableTask.
     Handle handle_;
   };
 
-  void ScheduleIncrementalSweeping() {
+  void ScheduleIncrementalSweeping(v8::base::TimeDelta delay = {}) {
     DCHECK(platform_);
     DCHECK_GE(config_.sweeping_type,
               SweepingConfig::SweepingType::kIncremental);
@@ -1123,8 +1143,14 @@ class Sweeper::SweeperImpl final {
     auto runner = platform_->GetForegroundTaskRunner();
     if (!runner) return;
 
+    // If another IncrementalSweepTask is scheduled, cancel it to replace it
+    // with the new one. This ensures that only one chain of incremental sweep
+    // tasks runs, despite the extra task posted from the concurrent Job.
+    if (incremental_sweeper_handle_) {
+      incremental_sweeper_handle_.Cancel();
+    }
     incremental_sweeper_handle_ =
-        IncrementalSweepTask::Post(*this, runner.get());
+        IncrementalSweepTask::Post(*this, runner.get(), delay);
   }
 
   void ScheduleConcurrentSweeping() {
@@ -1132,15 +1158,21 @@ class Sweeper::SweeperImpl final {
     DCHECK_GE(config_.sweeping_type,
               SweepingConfig::SweepingType::kIncrementalAndConcurrent);
 
-    concurrent_sweeper_handle_ =
-        platform_->PostJob(cppgc::TaskPriority::kUserVisible,
-                           std::make_unique<ConcurrentSweepTask>(
-                               *heap_.heap(), &space_states_, platform_,
-                               config_.free_memory_handling));
+    // A second IncrementalSweepTask will be posted to run immediately as soon
+    // as concurrent sweeping is done. If this doesn't finish sweeping, the
+    // regular IncrementalSweepTask will continue to run.
+    auto finalize_task = std::make_unique<IncrementalSweepTask>(*this);
+    finalize_sweeper_handle_ = finalize_task->GetHandle();
+    concurrent_sweeper_handle_ = platform_->PostJob(
+        cppgc::TaskPriority::kUserVisible,
+        std::make_unique<ConcurrentSweepTask>(
+            *heap_.heap(), &space_states_, platform_,
+            config_.free_memory_handling, std::move(finalize_task)));
   }
 
   void CancelSweepers() {
     if (incremental_sweeper_handle_) incremental_sweeper_handle_.Cancel();
+    if (finalize_sweeper_handle_) finalize_sweeper_handle_.Cancel();
     if (concurrent_sweeper_handle_ && concurrent_sweeper_handle_->IsValid())
       concurrent_sweeper_handle_->Cancel();
   }
@@ -1158,6 +1190,7 @@ class Sweeper::SweeperImpl final {
   SpaceStates space_states_;
   cppgc::Platform* platform_;
   SweepingConfig config_;
+  IncrementalSweepTask::Handle finalize_sweeper_handle_;
   IncrementalSweepTask::Handle incremental_sweeper_handle_;
   std::unique_ptr<cppgc::JobHandle> concurrent_sweeper_handle_;
   std::vector<Sweeper::SweepingOnMutatorThreadObserver*>
