@@ -16,6 +16,69 @@
       "message": "PTAL again!",
       "revId": "627f77d406c4ef292418cf2b1e5555435cbea68f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7cc1a2_620bc57e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-28T18:51:53Z",
+      "side": 1,
+      "message": "Thanks! LGTM with last comment.",
+      "revId": "627f77d406c4ef292418cf2b1e5555435cbea68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc51d225_751a7660",
+        "filename": "test/mjsunit/maglev/regress-331711028.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-28T18:51:53Z",
+      "side": 1,
+      "message": "Can be removed if you agree with the comment below.",
+      "range": {
+        "startLine": 5,
+        "startChar": 35,
+        "endLine": 5,
+        "endChar": 41
+      },
+      "revId": "627f77d406c4ef292418cf2b1e5555435cbea68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2c797f_046c9a9b",
+        "filename": "test/mjsunit/maglev/regress-331711028.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-03-28T18:51:53Z",
+      "side": 1,
+      "message": "I would generalize this to `%OptimizeFunctionOnNextCall`. The `stress_maglev` variant will still test maglev specifically, but this way the test can also be used for Turbofan/Turboshaft coverage.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "627f77d406c4ef292418cf2b1e5555435cbea68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
