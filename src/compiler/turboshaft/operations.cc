@@ -1718,6 +1718,10 @@ std::ostream& operator<<(std::ostream& os, Simd256SplatOp::Kind kind) {
   }
 #undef PRINT_KIND
 }
+
+void Simd256ShuffleOp::PrintOptions(std::ostream& os) const {
+  PrintSimdValue(os, shuffle);
+}
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
 void WasmAllocateArrayOp::PrintOptions(std::ostream& os) const {
