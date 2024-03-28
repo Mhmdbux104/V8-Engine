@@ -178,6 +178,24 @@
       "parentUuid": "c87f8a2b_bab79011",
       "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d071e0c2_105047f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363716
+      },
+      "writtenOn": "2024-03-28T13:49:37Z",
+      "side": 1,
+      "message": "Hi Michael, sorry to disturb, is there any update from v8 team? \n\nBTW, I just made a blink CL([link](https://chromium-review.googlesource.com/c/chromium/src/+/5404231)) based on this v8 patch. I trigger 2 pinpoint tests on mac-mini, one Speedometer2(+0.9%) and one Speedometer3(+1.8%), seems Speedometer3 has better impact. More details please refer to the above blink CL.\n\nThanks!",
+      "parentUuid": "590d1141_3fad01f0",
+      "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
