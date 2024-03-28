@@ -52,6 +52,24 @@
       "parentUuid": "652257eb_ab20ec7f",
       "revId": "f1875bdc71bd84bcd7763981403539140b50bde5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e496d5_3c5186ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-03-28T18:29:57Z",
+      "side": 1,
+      "message": "Ok I implemented a solution that adds a 5ms delay.\n\n\u003e Maybe each task could measure how long it took\n\nInstead of measuring time, I\u0027m checking whether there\u0027s more work. If so, incremental sweeping is scheduled immediately. Otherwise I\u0027m posting with a 5ms delay.\nWDYT?",
+      "parentUuid": "67bad3e7_f2ff8c0a",
+      "revId": "f1875bdc71bd84bcd7763981403539140b50bde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
