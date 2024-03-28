@@ -1393,9 +1393,6 @@ class MaglevFrameTranslationBuilder {
         translation_array_builder_->StoreLiteral(GetDeoptLiteral(
             ReadOnlyRoots(local_isolate_).one_pointer_filler_map()));
         break;
-      case FastField::kRuntimeValue:
-        // TODO(victorgomes): This FastField type should be removed.
-        UNREACHABLE();
       case FastField::kObject:
         BuildFastObject(value.object);
         break;
