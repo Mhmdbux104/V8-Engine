@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "73681d06_2a89869a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-03-28T08:06:42Z",
+      "side": 1,
+      "message": "Yes, I think you are right, there is no guarantee that the JCC instructions emitted by `AssembleArchBranch` are never macro-op fused with the previous instruction.\n\nMy previous thought is that if it is macrofused, we should properly align its previous instruction, so we would never emit a `nop` by `aligned_j`. This means that if we eventually support the `--intel-jcc-erratum-mitigation` for all fusible op before `AssembleArchBranch`, the current CL would be correct.\n\nFrom performance aspect, I\u0027m not sure whether it would cause a slow-down if we brake the macro-fusion. Because when we need to insert a `nop` in between, the original instructions are very likely to hit the `intel-jcc-erratum` (I say likely because we approximate the instruction size) and thus these instructions are going to the legacy decoder pipeline. Then penalty is a lot more than not macro-fusing the ops. And if it does have performance impact in some benchmarks, we should try to align the first instruction as a new mitigation support.\n\nTo deal with this issue I think we have two options:\n1. Let the CL as it is, and keep supporting the mitigation for other ops until we can guarantee that any instruction before `AssembleArchBranch` is properly aligned.\n\n2. Add tailing padding when emitting the first instruction when we found that is is not fusible. For example at `aligned_cmp`: https://chromium-review.googlesource.com/c/v8/v8/+/5400345/2/src/codegen/x64/assembler-x64.h#784",
+      "parentUuid": "80ca48aa_9f3f4f75",
+      "revId": "834a79aef88bf6abfb226f81e3cd26790f69ced1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8d7c417f_c153f56e",
