@@ -196,6 +196,24 @@
       "parentUuid": "590d1141_3fad01f0",
       "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5a8fb9_76e67882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-28T13:57:57Z",
+      "side": 1,
+      "message": "We are still discussing this and the impact on navigating iframes. I will get back to you here probably next week.\n\nFeel free to drop me an email if that doesn\u0027t happen :)",
+      "parentUuid": "d071e0c2_105047f7",
+      "revId": "c7587472b8b786f230d56d14a022af0985cf0b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
