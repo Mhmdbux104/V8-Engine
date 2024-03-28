@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4686d13e_da037f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-28T17:42:42Z",
+      "side": 1,
+      "message": "I agree with the first part of the comment. It can be a footgun, but I don\u0027t have a better solution at the moment. I think this is very similar to how we don\u0027t considered Int32 a tagged value, but it can represent one.\n\nI think it was just bad reasoning when we were writing this method: we cannot compare to root constants if the non-constant value is not tagged, since we don\u0027t have root numbers. \n\nThe second part (about spilling result), it is totally fine as you just explained.",
+      "parentUuid": "d3fc899d_957aff63",
+      "revId": "7858ddaa99ef67f93b4a7fe6bd80a32da8737d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "209a8a98_67d009a4",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-28T17:07:12Z",
       "side": 1,
       "message": "The test can be simplified to:\n```\nlet u;\nlet a \u003d [4.2,,];\nlet e \u003d new Error();\n\nfunction foo() {\n  u \u003d undefined;\n  if (a[1] !\u003d\u003d u) {\n    throw e;\n  }\n}\n\n%PrepareFunctionForOptimization(foo);\nfoo();\nfoo();\n%OptimizeFunctionOnNextCall(foo);\nfoo();\n```\n\nThis avoid relying on OSR to trigger to provide an undefined constant for `y`, and therefore is way easier to debug.",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "7858ddaa99ef67f93b4a7fe6bd80a32da8737d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6148d7a2_13d481ba",
+        "filename": "test/mjsunit/maglev/regress-331711028.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-03-28T17:42:42Z",
+      "side": 1,
+      "message": "Nice! Thanks! Done.",
+      "parentUuid": "209a8a98_67d009a4",
       "range": {
         "startLine": 17,
         "startChar": 3,
