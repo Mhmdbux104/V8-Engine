@@ -9615,6 +9615,22 @@ void Isolate::RequestGarbageCollectionForTesting(GarbageCollectionType type,
   RequestGarbageCollectionForTesting(type);
 }
 
+void Isolate::ScheduleGarbageCollectionTaskIfNeeded(
+    GarbageCollectionType type) {
+  i::Heap* heap = reinterpret_cast<i::Isolate*>(this)->heap();
+  // TODO:
+  // 1. might need more heuristic to keep the task is running during idle time
+  // 2. heuristic: time/heap size/speed
+  if (type == kMinorGarbageCollection) {
+    heap->CollectGarbage(i::NEW_SPACE,
+                         i::GarbageCollectionReason::kExternalFinalize);
+  } else {
+    DCHECK_EQ(kFullGarbageCollection, type);
+    heap->PreciseCollectAllGarbage(
+        i::GCFlag::kNoFlags, i::GarbageCollectionReason::kExternalFinalize);
+  }
+}
+
 Isolate* Isolate::GetCurrent() {
   i::Isolate* i_isolate = i::Isolate::Current();
   return reinterpret_cast<Isolate*>(i_isolate);
