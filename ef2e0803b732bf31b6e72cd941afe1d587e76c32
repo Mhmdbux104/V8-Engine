@@ -33,6 +33,24 @@
       "message": "nit: Unless you introduced this on purpose, it shouldn\u0027t be needed. The header file above it already includes it.",
       "revId": "ef2e0803b732bf31b6e72cd941afe1d587e76c32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18a4342_566084cc",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-03-28T13:41:40Z",
+      "side": 1,
+      "message": "The method used below is in `js-objects-inl.h` (fixed the include). We should not rely on transient includes and use IWYU. IIRC, then the one exception we have there is that for including `FOO-inl.h` we don\u0027t include `FOO.h` because they are always tied together.",
+      "parentUuid": "4624cdd0_dbb98b9e",
+      "revId": "ef2e0803b732bf31b6e72cd941afe1d587e76c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
