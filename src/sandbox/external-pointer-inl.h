@@ -170,8 +170,7 @@ V8_INLINE std::pair<Address, size_t> ReadExternalBufferField(
   ExternalBufferHandle handle = base::AsAtomic32::Relaxed_Load(location);
   return isolate.GetExternalBufferTableFor(tag).Get(handle, tag);
 #else
-  return std::make_pair<Address, size_t>(
-      ReadMaybeUnalignedValue<Address>(field_address), 0);
+  return {ReadMaybeUnalignedValue<Address>(field_address), 0};
 #endif  // V8_ENABLE_SANDBOX
 }
 

@@ -281,6 +281,22 @@ class ReadStringVisitor : public TqObjectVisitor {
     }
   }
 
+  template <typename TChar>
+  void ReadStringCharacters(const TqString* object, uintptr_t data_address,
+                            int32_t data_length) {
+    if (string_.size() == 0) {
+      raw_characters_address_ = data_address + index_ * sizeof(TChar);
+      size_per_character_ = sizeof(TChar);
+      num_characters_ = std::min(data_length, limit_) - index_;
+    }
+    for (; index_ < data_length && index_ < limit_ && !done_; ++index_) {
+      static_assert(sizeof(TChar) <= sizeof(char16_t));
+      char16_t c = static_cast<char16_t>(
+          GetOrFinish(ReadValue<TChar>(data_address, index_)));
+      if (!done_) AddCharacter(c);
+    }
+  }
+
   template <typename TChar, typename TString>
   void ReadSeqString(const TString* object) {
     ReadStringCharacters<TChar>(object, object->GetCharsAddress());
@@ -379,22 +395,27 @@ class ReadStringVisitor : public TqObjectVisitor {
       Address heap = GetOrFinish(ReadValue<Address>(
           metadata_address + MemoryChunkLayout::kHeapOffset));
       Isolate* isolate = Isolate::FromHeap(reinterpret_cast<Heap*>(heap));
-      Address external_pointer_table_address_address =
-          isolate->shared_external_pointer_table_address_address();
-      Address external_pointer_table_address = GetOrFinish(
-          ReadValue<Address>(external_pointer_table_address_address));
-      Address external_pointer_table =
-          GetOrFinish(ReadValue<Address>(external_pointer_table_address));
+      Address external_buffer_table_address_address =
+          isolate->shared_external_buffer_table_address_address();
+      Address external_buffer_table_address = GetOrFinish(
+          ReadValue<Address>(external_buffer_table_address_address));
+      Address external_buffer_table =
+          GetOrFinish(ReadValue<Address>(external_buffer_table_address));
       int32_t index =
-          static_cast<int32_t>(resource_data >> kExternalPointerIndexShift);
+          static_cast<int32_t>(resource_data >> kExternalBufferHandleShift);
+      Address entry_offset = index << kExternalBufferTableEntrySizeLog2;
       Address tagged_data =
-          GetOrFinish(ReadValue<Address>(external_pointer_table, index));
+          GetOrFinish(ReadValue<Address>(external_buffer_table + entry_offset));
       Address data_address = tagged_data & ~kExternalStringResourceDataTag;
+      size_t data_length =
+          GetOrFinish(ReadValue<size_t>(external_buffer_table + entry_offset +
+                                        kExternalBufferTableEntrySizeOffset));
 #else
       uintptr_t data_address = static_cast<uintptr_t>(resource_data);
 #endif  // V8_ENABLE_SANDBOX
       if (done_) return;
-      ReadStringCharacters<TChar>(object, data_address);
+      ReadStringCharacters<TChar>(object, data_address,
+                                  static_cast<int32_t>(data_length));
     } else {
       // TODO(v8:9376): Come up with some way that a caller with full knowledge
       // of a particular embedder could provide a callback function for getting

@@ -1187,13 +1187,16 @@ bool ExternalString::is_uncached() const {
 void ExternalString::InitExternalPointerFields(Isolate* isolate) {
   resource_.Init(isolate, kNullAddress);
   if (is_uncached()) return;
-  resource_data_.Init(isolate, kNullAddress);
+  resource_data_.Init(isolate, {kNullAddress, kEmptySize});
 }
 
 void ExternalString::VisitExternalPointers(ObjectVisitor* visitor) {
   visitor->VisitExternalPointer(this, ExternalPointerSlot(&resource_));
+}
+
+void ExternalString::VisitExternalBuffers(ObjectVisitor* visitor) {
   if (is_uncached()) return;
-  visitor->VisitExternalPointer(this, ExternalPointerSlot(&resource_data_));
+  visitor->VisitExternalBuffer(this, ExternalBufferSlot(&resource_data_));
 }
 
 Address ExternalString::resource_as_address() const {
@@ -1245,8 +1248,9 @@ void ExternalOneByteString::update_data_cache(Isolate* isolate) {
   if (is_uncached()) {
     if (resource()->IsCacheable()) mutable_resource()->UpdateDataCache();
   } else {
-    resource_data_.store(isolate,
-                         reinterpret_cast<Address>(resource()->data()));
+    resource_data_.store(
+        isolate,
+        {reinterpret_cast<Address>(resource()->data()), resource()->length()});
   }
 }
 
@@ -1308,8 +1312,9 @@ void ExternalTwoByteString::update_data_cache(Isolate* isolate) {
   if (is_uncached()) {
     if (resource()->IsCacheable()) mutable_resource()->UpdateDataCache();
   } else {
-    resource_data_.store(isolate,
-                         reinterpret_cast<Address>(resource()->data()));
+    resource_data_.store(
+        isolate,
+        {reinterpret_cast<Address>(resource()->data()), resource()->length()});
   }
 }
 

@@ -30,6 +30,7 @@ class Isolate;
 
 typedef uintptr_t Address;
 static constexpr Address kNullAddress = 0;
+static constexpr size_t kEmptySize = 0;
 
 constexpr int KB = 1024;
 constexpr int MB = KB * 1024;
@@ -646,9 +647,10 @@ constexpr uint32_t kExternalBufferHandleShift = 9;
 // A null handle always references an entry that contains nullptr.
 constexpr ExternalBufferHandle kNullExternalBufferHandle = 0;
 
-// The maximum number of entries in an trusted pointer table.
+// The maximum number of entries in an external buffer table.
 constexpr int kExternalBufferTableEntrySize = 16;
 constexpr int kExternalBufferTableEntrySizeLog2 = 4;
+constexpr int kExternalBufferTableEntrySizeOffset = 8;
 constexpr size_t kMaxExternalBufferPointers =
     kExternalBufferTableReservationSize / kExternalBufferTableEntrySize;
 static_assert((1 << (32 - kExternalBufferHandleShift)) ==
@@ -731,6 +733,7 @@ class Internals {
   // ExternalPointerTable and TrustedPointerTable layout guarantees.
   static const int kExternalPointerTableBasePointerOffset = 0;
   static const int kExternalPointerTableSize = 2 * kApiSystemPointerSize;
+  static const int kExternalBufferTableBasePointerOffset = 0;
   static const int kExternalBufferTableSize = 2 * kApiSystemPointerSize;
   static const int kTrustedPointerTableSize = 2 * kApiSystemPointerSize;
   static const int kTrustedPointerTableBasePointerOffset = 0;
