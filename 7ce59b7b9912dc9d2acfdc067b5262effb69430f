@@ -16,6 +16,46 @@
       "message": "The change was reverted because the test case did not work when building without Intl support.\n\nAdded some safeguards to abort the test in that case. Looks like that\u0027s all that\u0027s needed",
       "revId": "7ce59b7b9912dc9d2acfdc067b5262effb69430f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f916e074_1e724b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-29T12:00:07Z",
+      "side": 1,
+      "message": "LGTM with a comment (sorry for the delay).",
+      "revId": "7ce59b7b9912dc9d2acfdc067b5262effb69430f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b309a6e6_20fac8a5",
+        "filename": "test/cctest/test-strings.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2195,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-03-29T12:00:07Z",
+      "side": 1,
+      "message": "Why the lambda? Simply move the `if V8_INTL_SUPPORT` line to the top of the test (line 2132).",
+      "range": {
+        "startLine": 2195,
+        "startChar": 2,
+        "endLine": 2195,
+        "endChar": 24
+      },
+      "revId": "7ce59b7b9912dc9d2acfdc067b5262effb69430f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
