@@ -2243,6 +2243,13 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void vpd(uint8_t op, YMMRegister dst, YMMRegister src1, Operand src2);
   void vpd(uint8_t op, XMMRegister dst, YMMRegister src1, Operand src2);
 
+  void vcvtph2ps(YMMRegister dst, XMMRegister src) {
+    vinstr(0x13, dst, ymm0, src, k66, k0F38, kW0, AVX2);
+  }
+  void vcvtps2ph(XMMRegister dst, YMMRegister src, uint8_t imm8) {
+    vinstr(0x1D, src, ymm0, dst, k66, k0F3A, kW0, AVX2);
+    emit(imm8);
+  }
   // AVX2 instructions
 #define AVX2_INSTRUCTION(instr, prefix, escape1, escape2, opcode)           \
   template <typename Reg, typename Op>                                      \

@@ -504,6 +504,7 @@ constexpr NEONFormatField NEON_2D = 0x00C00000 | NEON_Q;
 
 using NEONFPFormatField = uint32_t;
 constexpr NEONFPFormatField NEONFPFormatFieldMask = 0x40400000;
+constexpr NEONFPFormatField NEON_FP_8H = NEON_Q;
 constexpr NEONFPFormatField NEON_FP_2S = FP32;
 constexpr NEONFPFormatField NEON_FP_4S = FP32 | NEON_Q;
 constexpr NEONFPFormatField NEON_FP_2D = FP64 | NEON_Q;
@@ -1648,6 +1649,24 @@ constexpr NEON2RegMiscOp NEON_FCMLT_zero = NEON2RegMiscFixed | 0x0080E000;
 constexpr NEON2RegMiscOp NEON_FCVTL_opcode = NEON_FCVTL & NEON2RegMiscOpcode;
 constexpr NEON2RegMiscOp NEON_FCVTN_opcode = NEON_FCVTN & NEON2RegMiscOpcode;
 
+constexpr NEON2RegMiscOp NEON2RegMiscHPFixed = 0x0E780800;
+constexpr NEON2RegMiscOp NEON_FABSH = NEON2RegMiscHPFixed | 0x0080F000;
+constexpr NEON2RegMiscOp NEON_FNEGH = NEON2RegMiscHPFixed | 0x2080F000;
+constexpr NEON2RegMiscOp NEON_FRINTNH = NEON2RegMiscHPFixed | 0x00018000;
+constexpr NEON2RegMiscOp NEON_FRINTAH = NEON2RegMiscHPFixed | 0x20018000;
+constexpr NEON2RegMiscOp NEON_FRINTPH = NEON2RegMiscHPFixed | 0x00818000;
+constexpr NEON2RegMiscOp NEON_FRINTMH = NEON2RegMiscHPFixed | 0x00019000;
+constexpr NEON2RegMiscOp NEON_FRINTXH = NEON2RegMiscHPFixed | 0x20019000;
+constexpr NEON2RegMiscOp NEON_FRINTZH = NEON2RegMiscHPFixed | 0x00819000;
+constexpr NEON2RegMiscOp NEON_FRINTIH = NEON2RegMiscHPFixed | 0x20819000;
+constexpr NEON2RegMiscOp NEON_FCVTZSH = NEON2RegMiscHPFixed | 0x0081B000;
+constexpr NEON2RegMiscOp NEON_FCVTZUH = NEON_FCVTZSH | NEON2RegMiscUBit;
+constexpr NEON2RegMiscOp NEON_FSQRTH = NEON2RegMiscHPFixed | 0x2081F000;
+constexpr NEON2RegMiscOp NEON_SCVTFH = NEON2RegMiscHPFixed | 0x0001D000;
+constexpr NEON2RegMiscOp NEON_UCVTFH = NEON_SCVTFH | NEON2RegMiscUBit;
+constexpr NEON2RegMiscOp NEON_FRSQRTEH = NEON2RegMiscHPFixed | 0x2081D000;
+constexpr NEON2RegMiscOp NEON_FRECPEH = NEON2RegMiscHPFixed | 0x0081D000;
+
 // NEON instructions with three same-type operands.
 using NEON3SameOp = uint32_t;
 constexpr NEON3SameOp NEON3SameFixed = 0x0E200400;
@@ -1701,6 +1720,33 @@ constexpr NEON3SameOp NEON_UQSUB = NEON3SameFixed | NEON3SameUBit | NEON_SQSUB;
 constexpr NEON3SameOp NEON_USHL = NEON3SameFixed | NEON3SameUBit | NEON_SSHL;
 constexpr NEON3SameOp NEON_SQDMULH = NEON3SameFixed | 0x0000B000;
 constexpr NEON3SameOp NEON_SQRDMULH = NEON3SameFixed | 0x2000B000;
+
+constexpr NEON3SameOp NEON3SameHPFixed = 0x0E400400;
+constexpr NEON3SameOp NEON3SameHPFMask = 0x9F400400;
+constexpr NEON3SameOp NEON_FADDH = NEON3SameHPFixed | 0x00001000;
+constexpr NEON3SameOp NEON_FSUBH = NEON3SameHPFixed | 0x00801000;
+constexpr NEON3SameOp NEON_FMULH = NEON3SameHPFixed | 0x20001800;
+constexpr NEON3SameOp NEON_FDIVH = NEON3SameHPFixed | 0x20003800;
+constexpr NEON3SameOp NEON_FMAXH = NEON3SameHPFixed | 0x00003000;
+constexpr NEON3SameOp NEON_FMAXNMH = NEON3SameHPFixed | 0x00000400;
+constexpr NEON3SameOp NEON_FMAXPH = NEON3SameHPFixed | 0x20003000;
+constexpr NEON3SameOp NEON_FMAXNMPH = NEON3SameHPFixed | 0x20000000;
+constexpr NEON3SameOp NEON_FMINH = NEON3SameHPFixed | 0x00803000;
+constexpr NEON3SameOp NEON_FMINNMH = NEON3SameHPFixed | 0x00800000;
+constexpr NEON3SameOp NEON_FMINPH = NEON3SameHPFixed | 0x20803000;
+constexpr NEON3SameOp NEON_FMINNMPH = NEON3SameHPFixed | 0x20800000;
+constexpr NEON3SameOp NEON_FMLAH = NEON3SameHPFixed | 0x00000800;
+constexpr NEON3SameOp NEON_FMLSH = NEON3SameHPFixed | 0x00800800;
+constexpr NEON3SameOp NEON_FMULXH = NEON3SameHPFixed | 0x00001800;
+constexpr NEON3SameOp NEON_FRECPSH = NEON3SameHPFixed | 0x00003800;
+constexpr NEON3SameOp NEON_FRSQRTSH = NEON3SameHPFixed | 0x00803800;
+constexpr NEON3SameOp NEON_FABDH = NEON3SameHPFixed | 0x20801000;
+constexpr NEON3SameOp NEON_FADDPH = NEON3SameHPFixed | 0x20001000;
+constexpr NEON3SameOp NEON_FCMEQH = NEON3SameHPFixed | 0x00002000;
+constexpr NEON3SameOp NEON_FCMGEH = NEON3SameHPFixed | 0x20002000;
+constexpr NEON3SameOp NEON_FCMGTH = NEON3SameHPFixed | 0x20802000;
+constexpr NEON3SameOp NEON_FACGEH = NEON3SameHPFixed | 0x20002800;
+constexpr NEON3SameOp NEON_FACGTH = NEON3SameHPFixed | 0x20802800;
 
 // NEON floating point instructions with three same-type operands.
 constexpr NEON3SameOp NEON3SameFPFixed = NEON3SameFixed | 0x0000C000;
