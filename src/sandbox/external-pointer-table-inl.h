@@ -102,32 +102,64 @@ bool ExternalPointerTableEntry::HasEvacuationEntry() const {
   return payload.ContainsEvacuationEntry();
 }
 
-void ExternalPointerTableEntry::UnmarkAndMigrateInto(
-    ExternalPointerTableEntry& other) {
+void ExternalPointerTableEntry::Evacuate(ExternalPointerTableEntry& other,
+                                         EvacuateMarkMode mode) {
   auto payload = payload_.load(std::memory_order_relaxed);
   // We expect to only migrate entries containing external pointers.
   DCHECK(payload.ContainsExternalPointer());
 
-  // During compaction, entries that are evacuated may not be visited during
-  // sweeping and may therefore still have their marking bit set. As such, we
-  // should clear that here.
-  payload.ClearMarkBit();
+  switch (mode) {
+    case EvacuateMarkMode::kSetMark:
+      payload.SetMarkBit();
+      break;
+    case EvacuateMarkMode::kClearMark:
+      payload.ClearMarkBit();
+      break;
+  }
 
   other.payload_.store(payload, std::memory_order_relaxed);
 #if defined(LEAK_SANITIZER)
   other.raw_pointer_for_lsan_ = raw_pointer_for_lsan_;
 #endif  // LEAK_SANITIZER
 
-#ifdef DEBUG
-  // In debug builds, we clobber this old entry so that any sharing of table
-  // entries is easily detected. Shared entries would require write barriers,
-  // so we'd like to avoid them. See the compaction algorithm explanation in
-  // external-pointer-table.h for more details.
-  constexpr Address kClobberedEntryMarker = static_cast<Address>(-1);
-  Payload clobbered(kClobberedEntryMarker, kExternalPointerNullTag);
+  // Clear the mark bit on the current entry and clobber it. Clearing the mark
+  // bit is needed when migrating during promotion, so that the entry will be
+  // swept into the free-list. While we are clearing the mark bit we might as
+  // well invalidate the pointer at the same time, since we maintain a 1-to-1
+  // relationship between object slots and external pointer table entries;
+  // shared entries would require write barriers, so we'd like to avoid
+  // them. During compaction, clearing isn't needed but doesn't hurt. See the
+  // compaction algorithm explanation in external-pointer-table.h for more
+  // details.
+  constexpr Address kClobberedEntryMarker =
+      static_cast<Address>((1ULL < kExternalPointerTagShift) - 1);
+  Payload clobbered(kClobberedEntryMarker, kExternalPointerFreeEntryTag);
+  DCHECK(!clobbered.HasMarkBitSet());
   DCHECK_NE(payload, clobbered);
   payload_.store(clobbered, std::memory_order_relaxed);
-#endif  // DEBUG
+}
+
+uint32_t ExternalPointerTable::AllocateEntry(Space* space) {
+  uint32_t index = super::AllocateEntry(space);
+
+  // When we're compacting a space, we're trying to move all entries above a
+  // threshold index (the start of the evacuation area) into segments below
+  // that threshold. However, if the freelist becomes too short and we start
+  // allocating entries inside the area that is supposed to be evacuated, we
+  // need to abort compaction. This is not just an optimization but is also
+  // required for correctness: during sweeping we might otherwise assume that
+  // all entries inside the evacuation area have been moved and that these
+  // segments can therefore be deallocated. In particular, this check will also
+  // make sure that we abort compaction if we extend the space with a new
+  // segment and allocate at least one entry in it (if that segment is located
+  // after the threshold, otherwise it is unproblematic).
+  uint32_t start_of_evacuation_area =
+      space->start_of_evacuation_area_.load(std::memory_order_relaxed);
+  if (V8_UNLIKELY(index >= start_of_evacuation_area)) {
+    space->AbortCompacting(start_of_evacuation_area);
+  }
+
+  return index;
 }
 
 Address ExternalPointerTable::Get(ExternalPointerHandle handle,
@@ -172,31 +204,11 @@ ExternalPointerHandle ExternalPointerTable::AllocateAndInitializeEntry(
   DCHECK(space->BelongsTo(this));
   uint32_t index = AllocateEntry(space);
   at(index).MakeExternalPointerEntry(initial_value, tag);
-
-  // When we're compacting a space, we're trying to move all entries above a
-  // threshold index (the start of the evacuation area) into segments below
-  // that threshold. However, if the freelist becomes too short and we start
-  // allocating entries inside the area that is supposed to be evacuated, we
-  // need to abort compaction. This is not just an optimization but is also
-  // required for correctness: during sweeping we might otherwise assume that
-  // all entries inside the evacuation area have been moved and that these
-  // segments can therefore be deallocated. In particular, this check will also
-  // make sure that we abort compaction if we extend the space with a new
-  // segment and allocate at least one entry in it (if that segment is located
-  // after the threshold, otherwise it is unproblematic).
-  uint32_t start_of_evacuation_area =
-      space->start_of_evacuation_area_.load(std::memory_order_relaxed);
-  if (V8_UNLIKELY(index >= start_of_evacuation_area)) {
-    space->AbortCompacting(start_of_evacuation_area);
-  }
-
   return IndexToHandle(index);
 }
 
-void ExternalPointerTable::Mark(Space* space, ExternalPointerHandle handle,
-                                Address handle_location) {
-  DCHECK(space->BelongsTo(this));
-
+static bool CheckNullExternalPointerHandle(ExternalPointerHandle handle,
+                                           Address handle_location) {
   // The handle_location must always contain the given handle. Except:
   // - If the slot is lazily-initialized, the handle may transition from the
   //   null handle to a valid handle. In that case, we'll return from this
@@ -215,8 +227,15 @@ void ExternalPointerTable::Mark(Space* space, ExternalPointerHandle handle,
          handle == current_handle);
 #endif
 
+  return handle == kNullExternalPointerHandle;
+}
+
+void ExternalPointerTable::Mark(Space* space, ExternalPointerHandle handle,
+                                Address handle_location) {
+  DCHECK(space->BelongsTo(this));
+
   // The null entry is immortal and immutable, so no need to mark it as alive.
-  if (handle == kNullExternalPointerHandle) return;
+  if (CheckNullExternalPointerHandle(handle, handle_location)) return;
 
   uint32_t index = HandleToIndex(handle);
   DCHECK(space->Contains(index));
@@ -228,6 +247,34 @@ void ExternalPointerTable::Mark(Space* space, ExternalPointerHandle handle,
   // Even if the entry is marked for evacuation, it still needs to be marked as
   // alive as it may be visited during sweeping before being evacuation.
   at(index).Mark();
+}
+
+void ExternalPointerTable::Evacuate(Space* from_space, Space* to_space,
+                                    ExternalPointerHandle handle,
+                                    Address handle_location,
+                                    EvacuateMarkMode mode) {
+  DCHECK(from_space->BelongsTo(this));
+  DCHECK(to_space->BelongsTo(this));
+
+  // If the handle is null, it doesn't have an EPT entry; no evacuation is
+  // needed.
+  if (CheckNullExternalPointerHandle(handle, handle_location)) return;
+
+  uint32_t from_index = HandleToIndex(handle);
+  DCHECK(from_space->Contains(from_index));
+  uint32_t to_index = AllocateEntry(to_space);
+
+  at(from_index).Evacuate(at(to_index), mode);
+  ExternalPointerHandle new_handle = IndexToHandle(to_index);
+
+  // Update slot to point to new handle.
+  auto handle_ptr = reinterpret_cast<ExternalPointerHandle*>(handle_location);
+  base::AsAtomic32::Relaxed_Store(handle_ptr, new_handle);
+}
+
+uint32_t ExternalPointerTable::SweepAndCompact(Space* space,
+                                               Counters* counters) {
+  return EvacuateAndSweepAndCompact(space, nullptr, counters);
 }
 
 void ExternalPointerTable::MaybeCreateEvacuationEntry(Space* space,
