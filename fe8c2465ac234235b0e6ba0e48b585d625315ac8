@@ -33,6 +33,24 @@
       "message": "This seems rather sketchy...\n\nI am surprised this CL would work, because it would imply that this is the only (remaining) place in V8 that uses x86-64 or x86-32 inline assembly containing instruction operands on Windows.  Is there inline assembly in V8 tests that will also be affected whenever a newer Clang rolls into V8?\n\nIt seems there is no push/pop syntax for restoring the instruction syntax, so \".att_syntax\" can affect later code.  (Contrast this with \".pushsection/.popsection\".)  Maybe not an issue for this particular file, but it\u0027s sketchy and could be a problem in the general case.  (For reference, I looked up the GNU assembler docs for the \".att_syntax\" directive, and it is covered here: https://sourceware.org/binutils/docs/as/i386_002dVariations.html)\n\nWould it make more sense to pass \"-masm\u003datt\" as a compiler flag?\n\nIt seems clang-cl does not currently support that flag (based on Nico\u0027s comment on https://chromium-review.googlesource.com/c/v8/v8/+/5378642/comments/b6f96236_d317b02b), but would it make more sense to add a flag for that?",
       "revId": "fe8c2465ac234235b0e6ba0e48b585d625315ac8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86fa47d_fe61deff",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2024-03-29T00:48:26Z",
+      "side": 1,
+      "message": "per https://reviews.llvm.org/D113707 this is local to the asm() in clang and won\u0027t affect later code. we\u0027d kind of want it to affect later code though since later code will also use at\u0026t syntax. but as far as we can tell this is the last place.\n\nsee also https://github.com/llvm/llvm-project/pull/85668#issuecomment-2012043809 for some \nmore thoughts on this 🙂",
+      "parentUuid": "c47f502a_07d334a7",
+      "revId": "fe8c2465ac234235b0e6ba0e48b585d625315ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
