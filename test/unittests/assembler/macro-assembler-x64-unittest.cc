@@ -130,6 +130,7 @@ using F9 = int(int16_t*, int32_t*);
 using F10 = int(int8_t*, int16_t*);
 using F11 = int(uint16_t*, uint32_t*);
 using F12 = int(uint8_t*, uint16_t*);
+using F13 = int(float*, int32_t*);
 
 #define __ masm->
 
@@ -2106,6 +2107,60 @@ TEST_F(MacroAssemblerX64Test, F32x8Splat) {
     f.Call(&input, output);
     for (int i = 0; i < kLaneNum; ++i) {
       CHECK_EQ(0, std::memcmp(&input, &output[i], sizeof(float)));
+    }
+  }
+}
+
+TEST_F(MacroAssemblerX64Test, I32x8SConvertF32x8) {
+  if (!CpuFeatures::IsSupported(AVX) || !CpuFeatures::IsSupported(AVX2)) return;
+  Isolate* isolate = i_isolate();
+  HandleScope handles(isolate);
+  auto buffer = AllocateAssemblerBuffer();
+  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+                           buffer->CreateView());
+
+  MacroAssembler* masm = &assembler;
+
+  __ set_root_array_available(false);
+
+  const YMMRegister dst = ymm0;
+  const YMMRegister src = ymm1;
+  const YMMRegister tmp = ymm2;
+  const Register scratch = r10;
+
+  CpuFeatureScope avx_scope(masm, AVX);
+  CpuFeatureScope avx2_scope(masm, AVX2);
+
+  // Load array
+  __ vmovdqu(src, Operand(kCArgRegs[0], 0));
+  // Calculation
+  __ I32x8SConvertF32x8(dst, src, tmp, scratch);
+  // Store result array
+  __ vmovdqu(Operand(kCArgRegs[1], 0), dst);
+  __ ret(0);
+
+  CodeDesc desc;
+  __ GetCode(i_isolate(), &desc);
+
+  PrintCode(isolate, desc);
+
+  buffer->MakeExecutable();
+  // Call the function from C++.
+  auto f = GeneratedCode<F13>::FromBuffer(i_isolate(), buffer->start());
+
+  std::vector<std::array<float, 8>> test_cases = {
+      {32.4, 2.5, 12.4, 62.346, 235.6, 2.36, 1253.4, 63.46},
+      {34.5, 2.63, 234.6, 34.68, -234.6, -1.264, -23.6, -2.36}};
+  float input[8];
+  int32_t output[8];
+
+  for (const auto& arr : test_cases) {
+    for (int i = 0; i < 8; i++) {
+      input[i] = arr[i];
+    }
+    f.Call(input, output);
+    for (int i = 0; i < 8; i++) {
+      CHECK_EQ(output[i], static_cast<int32_t>(input[i]));
     }
   }
 }
