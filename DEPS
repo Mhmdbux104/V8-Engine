@@ -88,7 +88,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling Fuchsia sdk
   # and whatever else without interference from each other.
-  'fuchsia_version': 'version:19.20240328.1.1',
+  'fuchsia_version': 'version:19.20240328.3.1',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -128,7 +128,7 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '29ac73db520575590c3aceb0a6f1f58dda8934f6',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'c501627d021f5dc8495f1db28460d05bca056630',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '69974eecf4d0baae46355c9ef1f007d54dd53056',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '8919328651a559f8a974641d40fe712062cc6718',
   'buildtools/linux64': {
@@ -238,7 +238,7 @@ deps = {
     'condition': "checkout_centipede_deps",
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '406a66d687fc71d1e2fbe8e3cb9fdface59f1b63',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + 'd4b67cd8aae988e2cee25765fe7df8a870ab9eef',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -342,7 +342,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '30bf3a72e77abb71568fa1e6258a0a731fef9ba3',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '279d79a37479b4b12bb4c4c27d224fd8503fbee7',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '1dfa6f6b762528ccd5c3892648b000629491ff8b',
   'tools/luci-go': {
       'packages': [
         {
@@ -358,7 +358,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'third_party/abseil-cpp': {
-    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + 'ac04c106c45f5a9a24726471481a4bcec18032c7',
+    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + 'f2da1f23dcff749ea4586bbb69442a619f41a022',
     'condition': 'not build_with_chromium',
   }
 }
