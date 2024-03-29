@@ -263,6 +263,53 @@ uint32_t ExternalPointerSlot::GetContentAsIndexAfterDeserialization(
 #endif
 }
 
+void ExternalBufferSlot::init(IsolateForSandbox isolate,
+                              std::pair<Address, size_t> value) {
+#ifdef V8_ENABLE_SANDBOX
+  ExternalBufferTable& table = isolate.GetExternalBufferTableFor(tag_);
+  ExternalBufferHandle handle = table.AllocateAndInitializeEntry(
+      isolate.GetExternalBufferTableSpaceFor(tag_, address()), value, tag_);
+  // Use a Release_Store to ensure that the store of the pointer into the
+  // table is not reordered after the store of the handle. Otherwise, other
+  // threads may access an uninitialized table entry and crash.
+  Release_StoreHandle(handle);
+#else
+  store(isolate, value);
+#endif  // V8_ENABLE_SANDBOX
+}
+
+#ifdef V8_ENABLE_SANDBOX
+ExternalBufferHandle ExternalBufferSlot::Relaxed_LoadHandle() const {
+  return base::AsAtomic32::Relaxed_Load(location());
+}
+
+void ExternalBufferSlot::Release_StoreHandle(
+    ExternalBufferHandle handle) const {
+  return base::AsAtomic32::Release_Store(location(), handle);
+}
+#endif  // V8_ENABLE_SANDBOX
+
+std::pair<Address, size_t> ExternalBufferSlot::load(IsolateForSandbox isolate) {
+#ifdef V8_ENABLE_SANDBOX
+  const ExternalBufferTable& table = isolate.GetExternalBufferTableFor(tag_);
+  ExternalBufferHandle handle = Relaxed_LoadHandle();
+  return table.Get(handle, tag_);
+#else
+  return {ReadMaybeUnalignedValue<Address>(address()), kEmptySize};
+#endif  // V8_ENABLE_SANDBOX
+}
+
+void ExternalBufferSlot::store(IsolateForSandbox isolate,
+                               std::pair<Address, size_t> value) {
+#ifdef V8_ENABLE_SANDBOX
+  ExternalBufferTable& table = isolate.GetExternalBufferTableFor(tag_);
+  ExternalBufferHandle handle = Relaxed_LoadHandle();
+  table.Set(handle, value, tag_);
+#else
+  WriteMaybeUnalignedValue<Address>(address(), value.first);
+#endif  // V8_ENABLE_SANDBOX
+}
+
 #ifdef V8_COMPRESS_POINTERS
 CppHeapPointerHandle CppHeapPointerSlot::Relaxed_LoadHandle() const {
   return base::AsAtomic32::Relaxed_Load(location());

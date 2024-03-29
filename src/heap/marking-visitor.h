@@ -73,6 +73,11 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
             &heap->isolate()->shared_external_pointer_table()),
         shared_external_pointer_space_(
             heap->isolate()->shared_external_pointer_space()),
+        external_buffer_table_(&heap->isolate()->external_buffer_table()),
+        shared_external_buffer_table_(
+            &heap->isolate()->shared_external_buffer_table()),
+        shared_external_buffer_space_(
+            heap->isolate()->shared_external_buffer_space()),
         trusted_pointer_table_(&heap->isolate()->trusted_pointer_table())
 #endif  // V8_ENABLE_SANDBOX
 #ifdef V8_COMPRESS_POINTERS
@@ -142,6 +147,8 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
 
   V8_INLINE void VisitExternalPointer(Tagged<HeapObject> host,
                                       ExternalPointerSlot slot) override;
+  V8_INLINE void VisitExternalBuffer(Tagged<HeapObject> host,
+                                     ExternalBufferSlot slot) override;
   V8_INLINE void VisitCppHeapPointer(Tagged<HeapObject> host,
                                      CppHeapPointerSlot slot) override;
   V8_INLINE void VisitIndirectPointer(Tagged<HeapObject> host,
@@ -238,6 +245,9 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
   ExternalPointerTable* const external_pointer_table_;
   ExternalPointerTable* const shared_external_pointer_table_;
   ExternalPointerTable::Space* const shared_external_pointer_space_;
+  ExternalBufferTable* const external_buffer_table_;
+  ExternalBufferTable* const shared_external_buffer_table_;
+  ExternalBufferTable::Space* const shared_external_buffer_space_;
   TrustedPointerTable* const trusted_pointer_table_;
 #endif  // V8_ENABLE_SANDBOX
 #ifdef V8_COMPRESS_POINTERS

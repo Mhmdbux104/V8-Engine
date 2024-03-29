@@ -1095,6 +1095,7 @@ V8_OBJECT class ExternalString : public UncachedExternalString {
 
   inline void InitExternalPointerFields(Isolate* isolate);
   inline void VisitExternalPointers(ObjectVisitor* visitor);
+  inline void VisitExternalBuffers(ObjectVisitor* visitor);
 
   // Return whether the external string data pointer is not cached.
   inline bool is_uncached() const;
@@ -1121,7 +1122,7 @@ V8_OBJECT class ExternalString : public UncachedExternalString {
   friend class TorqueGeneratedExternalStringAsserts;
 
  protected:
-  ExternalPointerMember<kExternalStringResourceDataTag> resource_data_;
+  ExternalBufferMember<kExternalStringResourceDataTag> resource_data_;
 } V8_OBJECT_END;
 
 template <>
