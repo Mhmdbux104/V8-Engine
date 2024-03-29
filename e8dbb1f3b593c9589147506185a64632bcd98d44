@@ -34,6 +34,23 @@
       "parentUuid": "86390ad5_5fc16ad6",
       "revId": "e8dbb1f3b593c9589147506185a64632bcd98d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6019ba2d_6e816628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-03-29T11:07:10Z",
+      "side": 1,
+      "message": "Just an update.  Sorry for the asynchrony, my time has been fractured; I really want this one off my plate, so I will react directly to any feedback.  I have a rebased patch set that I will upload afterwards.\n\nRemaining failing tests (only in debug mode) relate to the invariant that EPT slots in old objects are in the old space, and young objects have EPT slots in new space.\n\n- test-api/EmbedderDataAlignedPointers.  This seems to be related to how growing the EmbedderDataArray works; you can end up copying slots from an old object to a new object.  I guess the fix is to pretenure EmbedderDataArray allocations if the previous array was old, though I don\u0027t really like how you can end up with multiple slots referencing the same EPT handle, albeit briefly.\n\n- test-api/Threading4.  Seems to be the same as above.\n\n- mjsunit/wasm/memory_1gb_oob. Not yet triaged.\n\n- unittests/YoungUnifiedHeapTest.CollectUnreachableCppGCObject.\n- unittests/YoungUnifiedHeapTest.FindingV8ToCppGCReference.  These are new since the rebase because of the cpp EPT space.  Segfaults during minor GC while attempting to record SURVIVOR_TO_EXTERNAL_POINTER slots; not quite sure why, but there are certainly no generational CPP EPT spaces yet, so probably some logic mismatch.\n\nWill work on these after lunch.",
+      "revId": "e8dbb1f3b593c9589147506185a64632bcd98d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
