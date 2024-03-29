@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f3c1dd_b60bcf0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-03-29T14:05:34Z",
+      "side": 1,
+      "message": "Depends on https://chromium-review.googlesource.com/c/v8/v8/+/5401307. Both CL together give an E2E usage of the buffer table.",
+      "revId": "83232d51578ef9d33c0f0b58b1ba15a16d1ce862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
