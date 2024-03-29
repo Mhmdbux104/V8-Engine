@@ -15,16 +15,7 @@
 /*
  * Originally taken from https://github.com/veorq/SipHash/
  * Altered to match V8's use case.
- */
 
-#include "src/third_party/siphash/halfsiphash.h"
-
-#include "src/base/logging.h"
-#include "src/base/v8-fallthrough.h"
-
-#define ROTL(x, b) (uint32_t)(((x) << (b)) | ((x) >> (32 - (b))))
-
-#define SIPROUND       \
   do {                 \
     v0 += v1;          \
     v1 = ROTL(v1, 5);  \

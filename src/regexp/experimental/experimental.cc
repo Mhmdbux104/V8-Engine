@@ -1,15 +1,5 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
-#include "src/regexp/experimental/experimental.h"
-
-#include "src/common/assert-scope.h"
-#include "src/objects/js-regexp-inl.h"
-#include "src/regexp/experimental/experimental-compiler.h"
-#include "src/regexp/experimental/experimental-interpreter.h"
-#include "src/regexp/regexp-parser.h"
-#include "src/utils/ostreams.h"
+// Use of this source code is governed by a h"
 
 namespace v8 {
 namespace internal {

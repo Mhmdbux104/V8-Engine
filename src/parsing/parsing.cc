@@ -2,32 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/parsing/parsing.h"
+#include "srng/parsing.h"
 
-#include <memory>
-
-#include "src/ast/ast.h"
-#include "src/base/v8-fallthrough.h"
-#include "src/execution/vm-state-inl.h"
-#include "src/handles/maybe-handles.h"
-#include "src/objects/objects-inl.h"
-#include "src/parsing/parse-info.h"
-#include "src/parsing/parser.h"
-#include "src/parsing/rewriter.h"
-#include "src/parsing/scanner-character-streams.h"
-#include "src/zone/zone-list-inl.h"  // crbug.com/v8/8816
-
-namespace v8 {
-namespace internal {
-namespace parsing {
-
-namespace {
 
 void MaybeReportErrorsAndStatistics(ParseInfo* info, Handle<Script> script,
-                                    Isolate* isolate, Parser* parser,
-                                    ReportStatisticsMode mode) {
-  switch (mode) {
-    case ReportStatisticsMode::kYes:
+                            tStatisticsMode::kYes:
       parser->UpdateStatistics(isolate, script);
       break;
     case ReportStatisticsMode::kNo:

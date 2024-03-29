@@ -12,8 +12,4 @@
  * <http://creativecommons.org/publicdomain/zero/1.0/>.
  */
 
-#include <cstdint>
-#include "src/base/macros.h"
-
-V8_EXPORT_PRIVATE uint32_t halfsiphash(const uint32_t value,
-                                       const uint64_t seed);
+#includ                const uint64_t seed);

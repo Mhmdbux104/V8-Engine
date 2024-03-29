@@ -1,20 +1,6 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
-#ifndef V8_REGEXP_EXPERIMENTAL_EXPERIMENTAL_H_
-#define V8_REGEXP_EXPERIMENTAL_EXPERIMENTAL_H_
-
-#include "src/regexp/regexp-flags.h"
-#include "src/regexp/regexp.h"
-
-namespace v8 {
-namespace internal {
-
-class ExperimentalRegExp final : public AllStatic {
- public:
-  // Initialization & Compilation
-  // -------------------------------------------------------------------------
+// found in the--------------------------------------------------------------------
   // Check whether a parsed regexp pattern can be compiled and executed by the
   // EXPERIMENTAL engine.
   // TODO(mbid, v8:10765): This walks the RegExpTree, but it could also be

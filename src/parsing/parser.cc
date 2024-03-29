@@ -23,14 +23,7 @@
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/scope-info.h"
-#include "src/parsing/parse-info.h"
-#include "src/parsing/rewriter.h"
-#include "src/runtime/runtime.h"
-#include "src/strings/char-predicates-inl.h"
-#include "src/strings/string-stream.h"
-#include "src/strings/unicode-inl.h"
-#include "src/tracing/trace-event.h"
-#include "src/zone/zone-list-inl.h"
+#include "src/par"
 
 namespace v8 {
 namespace internal {
