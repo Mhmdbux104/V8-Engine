@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "2b0f63df8dc68e3f1698b83141749ba5da628381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e56d419_2b8e335e",
+        "filename": "test/mjsunit/wasm/wasm-null-intrinsic.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-03-30T04:24:51Z",
+      "side": 1,
+      "message": "This will go through js-to-wasm transformation, which does not necessarily know how to handle wasm null as it would never encounter it under normal circumstances. I think it is coincidence that this just works and does not emit a type error. Why do we need this?",
+      "range": {
+        "startLine": 17,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "2b0f63df8dc68e3f1698b83141749ba5da628381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
