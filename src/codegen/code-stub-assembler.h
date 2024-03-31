@@ -738,9 +738,18 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
         WordShl(BitcastTaggedToWordForTagAndSmiBits(a), shift));
     // Smi shift have different result to int32 shift when the inputs are not
     // strictly limited. The CSA_DCHECK is to ensure valid inputs.
+    // To avoid missing the sign bit, do left shift by 'shift + 1' bits, and
+    // then do right shift by 1 bit. E.g.
+    //               Before shifting |    After SHL by 8 bits   |
+    // SMI bits   :   0x00800000     |    0x80000000            |
+    // SMI value  :   0x00400000     |    0xc0000000 (negative) |
+    // Int32 bits :   0x00400000     |    0x40000000 (positive) |
     CSA_DCHECK(
-        this, TaggedEqual(result, BitwiseOp(SmiToInt32(a), Int32Constant(shift),
-                                            Operation::kShiftLeft)));
+        this, TaggedEqual(result,
+                          BitwiseOp(TruncateNumberToWord32(BitwiseOp(
+                                        SmiToInt32(a), Int32Constant(shift + 1),
+                                        Operation::kShiftLeft)),
+                                    Int32Constant(1), Operation::kShiftRight)));
     return result;
   }
 
