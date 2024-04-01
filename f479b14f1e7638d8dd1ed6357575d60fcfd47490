@@ -16,6 +16,23 @@
       "message": "PTAL~",
       "revId": "f479b14f1e7638d8dd1ed6357575d60fcfd47490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f55119_6d64197a",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-04-01T06:30:38Z",
+      "side": 1,
+      "message": "It seems that `BitwiseOp` will try to \u0027tag\u0027 the Int32 bits (0x40000000) by `ChangeInt32ToTagged`. It will fail the overflow check there and the result would be a `HeapNumber`, so definitely not `TaggedEqual` to a `Smi`.",
+      "revId": "f479b14f1e7638d8dd1ed6357575d60fcfd47490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
