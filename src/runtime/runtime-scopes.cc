@@ -15,11 +15,14 @@
 #include "src/objects/arguments-inl.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/js-disposable-stack-inl.h"
+#include "src/objects/object-list-macros.h"
 #include "src/objects/objects.h"
 #include "src/objects/oddball.h"
 #include "src/objects/smi.h"
+#include "src/objects/string.h"
 #include "src/objects/tagged.h"
 #include "src/runtime/runtime-utils.h"
+#include "v8-exception.h"
 
 namespace v8 {
 namespace internal {
@@ -263,11 +266,28 @@ RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
 
 RUNTIME_FUNCTION(Runtime_DisposeDisposableStack) {
   HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
+  DCHECK_EQ(2, args.length());
 
   Handle<JSDisposableStack> disposable_stack = args.at<JSDisposableStack>(0);
+  Handle<JSObject> disposable_stack_error = args.at<JSObject>(1);
 
-  return JSDisposableStack::DisposeResources(isolate, disposable_stack);
+  return JSDisposableStack::DisposeResources(isolate, disposable_stack,
+                                             disposable_stack_error);
+}
+
+RUNTIME_FUNCTION(Runtime_ConstructSuppressedErrorHelper) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<Object> message_string = args.at<Object>(0);
+
+  Handle<Object> result;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, result,
+      ErrorUtils::Construct(isolate, isolate->suppressed_error_function(),
+                            isolate->suppressed_error_function(),
+                            message_string,
+                            isolate->factory()->undefined_value()));
+  return *result;
 }
 
 namespace {

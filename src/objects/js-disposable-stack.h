@@ -39,7 +39,13 @@ class JSDisposableStack
                   Handle<Object> value, Handle<Object> method);
 
   static Tagged<Object> DisposeResources(
-      Isolate* isolate, Handle<JSDisposableStack> disposable_stack);
+      Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
+      Handle<JSObject> disposable_stack_error);
+
+  static Tagged<Object> CallDisposeMethod(Isolate* isolate,
+                                          Handle<Object> exception_obj,
+                                          Handle<Object> method,
+                                          Handle<Object> value);
 
   TQ_OBJECT_CONSTRUCTORS(JSDisposableStack)
 };
