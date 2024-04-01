@@ -1957,6 +1957,8 @@ filegroup(
         "src/objects/js-atomics-synchronization.cc",
         "src/objects/js-atomics-synchronization.h",
         "src/objects/js-atomics-synchronization-inl.h",
+        "src/objects/js-atomics-synchronization-utils.cc",
+        "src/objects/js-atomics-synchronization-utils.h",
         "src/objects/js-collection.h",
         "src/objects/js-collection-inl.h",
         "src/objects/js-collection-iterator.h",

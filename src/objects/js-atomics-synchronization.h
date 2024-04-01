@@ -20,11 +20,11 @@ namespace internal {
 
 #include "torque-generated/src/objects/js-atomics-synchronization-tq.inc"
 
-namespace detail {
+namespace js_atomics_synchronization_utils {
 class WaiterQueueNode;
-}  // namespace detail
+}  // namespace js_atomics_synchronization_utils
 
-using detail::WaiterQueueNode;
+using js_atomics_synchronization_utils::WaiterQueueNode;
 
 // JSSynchronizationPrimitive is the base class for JSAtomicsMutex and
 // JSAtomicsCondition. It contains a 32-bit state field and a pointer to a
