@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8898a7_2f5bb34b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-04-01T18:13:24Z",
+      "side": 1,
+      "message": "@syg@chromium.org Another racy case, can you take a look?",
+      "revId": "6070c5f7d85f19579cf68315063eb170c9700855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
