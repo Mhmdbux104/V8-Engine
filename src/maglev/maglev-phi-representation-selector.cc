@@ -6,6 +6,7 @@
 
 #include "src/base/enum-set.h"
 #include "src/base/logging.h"
+#include "src/base/small-vector.h"
 #include "src/flags/flags.h"
 #include "src/handles/handles-inl.h"
 #include "src/maglev/maglev-graph-processor.h"
@@ -84,7 +85,8 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
   // {input_mask} represents the ValueRepresentation that {node} could have,
   // based on the ValueRepresentation of its inputs.
   ValueRepresentationSet input_reprs;
-  HoistType hoist_untagging = HoistType::kNone;
+  HoistTypeList hoist_untagging;
+  hoist_untagging.resize_and_init(node->input_count(), HoistType::kNone);
 
   bool has_tagged_phi_input = false;
   for (int i = 0; i < node->input_count(); i++) {
@@ -140,7 +142,7 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
           v8_flags.maglev_hoist_osr_value_phi_untagging &&
           input->Is<InitialValue>() &&
           CanHoistUntaggingTo(*builder_->graph()->begin())) {
-        hoist_untagging = HoistType::kPrologue;
+        hoist_untagging[i] = HoistType::kPrologue;
         continue;
       }
       if (node->is_loop_phi()) {
@@ -153,12 +155,12 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
               builder_->broker(), builder_->local_isolate(), input);
           if (NodeTypeIs(static_type, NodeType::kSmi)) {
             input_reprs.Add(ValueRepresentation::kInt32);
-            hoist_untagging = HoistType::kLoopEntryUnchecked;
+            hoist_untagging[i] = HoistType::kLoopEntryUnchecked;
             continue;
           }
           if (NodeTypeIs(static_type, NodeType::kNumber)) {
             input_reprs.Add(ValueRepresentation::kFloat64);
-            hoist_untagging = HoistType::kLoopEntryUnchecked;
+            hoist_untagging[i] = HoistType::kLoopEntryUnchecked;
             continue;
           }
 
@@ -172,7 +174,7 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
             // merge state has a checkpointed jump.
             if (dominator->control_node()->Is<CheckpointedJump>()) {
               DCHECK(!node->merge_state()->is_resumable_loop());
-              hoist_untagging = HoistType::kLoopEntry;
+              hoist_untagging[i] = HoistType::kLoopEntry;
               continue;
             }
           }
@@ -416,7 +418,7 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
 }  // namespace
 
 void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
-    Phi* phi, ValueRepresentation repr, HoistType hoist_untagging) {
+    Phi* phi, ValueRepresentation repr, const HoistTypeList& hoist_untagging) {
   // We currently only support Int32, Float64, and HoleyFloat64 untagged phis.
   DCHECK(repr == ValueRepresentation::kInt32 ||
          repr == ValueRepresentation::kFloat64 ||
@@ -553,7 +555,7 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
         TRACE_UNTAGGING(TRACE_INPUT_LABEL
                         << ": Keeping untagged Phi input as-is");
       }
-    } else if (hoist_untagging != HoistType::kNone) {
+    } else if (hoist_untagging[i] != HoistType::kNone) {
       CHECK_EQ(input->value_representation(), ValueRepresentation::kTagged);
       BasicBlock* block;
       DeoptFrame* deopt_frame;
@@ -563,7 +565,7 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                     ->eager_deopt_info()
                     ->top_frame();
       };
-      switch (hoist_untagging) {
+      switch (hoist_untagging[i]) {
         case HoistType::kLoopEntryUnchecked:
           block = phi->merge_state()->predecessor_at(0);
           deopt_frame = nullptr;
@@ -579,6 +581,9 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
         case HoistType::kNone:
           UNREACHABLE();
       }
+      // Ensure the hoisted value is actually live at the hoist location.
+      CHECK(input->Is<InitialValue>() || i == 0 ||
+            (input->has_id() && input->id() < block->control_node()->id()));
       ValueNode* untagged;
       switch (repr) {
         case ValueRepresentation::kInt32:
