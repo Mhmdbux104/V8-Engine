@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa401c2_4e358e8c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-02T14:13:52Z",
+      "side": 1,
+      "message": "Please add a comment that this method returns true if it is out of work, which does not mean that sweeping is done (since it could just run out of finalizers).",
+      "range": {
+        "startLine": 572,
+        "startChar": 7,
+        "endLine": 572,
+        "endChar": 24
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d580707_4c59b043",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-02T14:13:52Z",
+      "side": 1,
+      "message": "If we have multiple concurrent sweeping threads, each one would try to schedule this task (which is probably not a good idea). At the moment we have at most a single thread, but the rest of the code supports multiple.",
+      "range": {
+        "startLine": 686,
+        "startChar": 12,
+        "endLine": 686,
+        "endChar": 20
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ba4153_6f73584b",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-02T14:13:52Z",
+      "side": 1,
+      "message": "I\u0027m thinking whether we really need this extra task. We should always have a task scheduled on the main thread. We just don\u0027t know if it\u0027s delayed or not. If it\u0027s not delayed, this extra task is definitely redundant. If it is delayed, scheduling another non-delayed task seems better but maybe it\u0027s not critical? wdyt?",
+      "range": {
+        "startLine": 744,
+        "startChar": 31,
+        "endLine": 744,
+        "endChar": 45
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d422a0e_2eb4b3bd",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-02T14:13:52Z",
+      "side": 1,
+      "message": "nit: We could have an early return here if we don\u0027t need to finalize sweeping instead of having two branches (one for `FinalizeSweep` and one for `NotifyDone`).",
+      "range": {
+        "startLine": 1037,
+        "startChar": 4,
+        "endLine": 1037,
+        "endChar": 6
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0917068_477c8536",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-02T14:13:52Z",
+      "side": 1,
+      "message": "nit: Instead of passing a delay and checking if it\u0027s zero, let\u0027s pass an optional and check if it has a value (I like it better for readability).",
+      "range": {
+        "startLine": 1094,
+        "startChar": 33,
+        "endLine": 1094,
+        "endChar": 42
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3315c16c_855324a7",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-02T14:13:52Z",
+      "side": 1,
+      "message": "Did you observe this being needed? Afaict it should not be and we should be able to replace this branch with a DCHECK (assuming we also clear the handle when the task starts to run).",
+      "range": {
+        "startLine": 1149,
+        "startChar": 8,
+        "endLine": 1149,
+        "endChar": 35
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

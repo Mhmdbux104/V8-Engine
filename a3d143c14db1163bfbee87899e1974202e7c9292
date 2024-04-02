@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294fef52_b6d15faa",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-02T14:13:52Z",
+      "side": 0,
+      "message": "`NotifyDone` needs to stay together with `FinalizeSweep`. We should not move the call to `NotifyDone` to the task.\n`PerformSweepOnMutatorThread` has another called other than the task. If that caller calls `FinalizeSweep` but doesn\u0027t call `NotifyDone`, there will be no one else to call `NotifyDone`.",
+      "range": {
+        "startLine": 1036,
+        "startChar": 24,
+        "endLine": 1036,
+        "endChar": 34
+      },
+      "revId": "a3d143c14db1163bfbee87899e1974202e7c9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
