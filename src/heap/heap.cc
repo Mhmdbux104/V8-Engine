@@ -260,7 +260,7 @@ Heap::Heap()
       non_atomic_marking_state_(isolate_),
       pretenuring_handler_(this) {
   // Ensure old_generation_size_ is a multiple of kPageSize.
-  DCHECK_EQ(0, max_old_generation_size() & (PageMetadata::kPageSize - 1));
+  DCHECK_EQ(0, max_old_generation_size() & (MemoryChunk::kPageSize - 1));
 
   max_regular_code_object_size_ = MemoryChunkLayout::MaxRegularCodeObjectSize();
 
@@ -292,7 +292,7 @@ size_t Heap::YoungGenerationSizeFromOldGenerationSize(size_t old_generation) {
     semi_space = old_generation / ratio;
     semi_space = std::min({semi_space, DefaultMaxSemiSpaceSize()});
     semi_space = std::max({semi_space, DefaultMinSemiSpaceSize()});
-    semi_space = RoundUp(semi_space, PageMetadata::kPageSize);
+    semi_space = RoundUp(semi_space, MemoryChunk::kPageSize);
   }
   return YoungGenerationSizeFromSemiSpaceSize(semi_space);
 }
@@ -307,7 +307,7 @@ size_t Heap::HeapSizeFromPhysicalMemory(uint64_t physical_memory) {
                static_cast<uint64_t>(MaxOldGenerationSize(physical_memory)));
   old_generation =
       std::max({old_generation, static_cast<uint64_t>(V8HeapTrait::kMinSize)});
-  old_generation = RoundUp(old_generation, PageMetadata::kPageSize);
+  old_generation = RoundUp(old_generation, MemoryChunk::kPageSize);
 
   size_t young_generation = YoungGenerationSizeFromOldGenerationSize(
       static_cast<size_t>(old_generation));
@@ -345,7 +345,7 @@ size_t Heap::MinYoungGenerationSize() {
 size_t Heap::MinOldGenerationSize() {
   size_t paged_space_count =
       LAST_GROWABLE_PAGED_SPACE - FIRST_GROWABLE_PAGED_SPACE + 1;
-  return paged_space_count * PageMetadata::kPageSize;
+  return paged_space_count * MemoryChunk::kPageSize;
 }
 
 size_t Heap::AllocatorLimitOnMaxOldGenerationSize() {
@@ -3843,7 +3843,7 @@ void Heap::ActivateMemoryReducerIfNeededOnMainThread() {
   // - there was no mark compact since the start.
   // - the committed memory can be potentially reduced.
   // 2 pages for the old, code, and map space + 1 page for new space.
-  const int kMinCommittedMemory = 7 * PageMetadata::kPageSize;
+  const int kMinCommittedMemory = 7 * MemoryChunk::kPageSize;
   if (ms_count_ == 0 && CommittedMemory() > kMinCommittedMemory &&
       isolate()->IsIsolateInBackground()) {
     memory_reducer_->NotifyPossibleGarbage();
@@ -4971,7 +4971,7 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     max_semi_space_size_ =
         std::max(max_semi_space_size_, DefaultMinSemiSpaceSize());
     max_semi_space_size_ =
-        RoundDown<PageMetadata::kPageSize>(max_semi_space_size_);
+        RoundDown<MemoryChunk::kPageSize>(max_semi_space_size_);
   }
 
   // Initialize max_old_generation_size_ and max_global_memory_.
@@ -4996,7 +4996,7 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     max_old_generation_size = std::min(max_old_generation_size,
                                        AllocatorLimitOnMaxOldGenerationSize());
     max_old_generation_size =
-        RoundDown<PageMetadata::kPageSize>(max_old_generation_size);
+        RoundDown<MemoryChunk::kPageSize>(max_old_generation_size);
 
     SetOldGenerationAndGlobalMaximumSize(max_old_generation_size);
   }
@@ -5032,7 +5032,7 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     initial_semispace_size_ =
         std::min(initial_semispace_size_, max_semi_space_size_);
     initial_semispace_size_ =
-        RoundDown<PageMetadata::kPageSize>(initial_semispace_size_);
+        RoundDown<MemoryChunk::kPageSize>(initial_semispace_size_);
   }
 
   if (v8_flags.lazy_new_space_shrinking) {
@@ -5066,7 +5066,7 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     initial_old_generation_size_ =
         std::min(initial_old_generation_size_, max_old_generation_size() / 2);
     initial_old_generation_size_ =
-        RoundDown<PageMetadata::kPageSize>(initial_old_generation_size_);
+        RoundDown<MemoryChunk::kPageSize>(initial_old_generation_size_);
   }
 
   if (old_generation_allocation_limit_configured()) {
@@ -5299,7 +5299,7 @@ bool Heap::ShouldExpandYoungGenerationOnSlowAllocation() {
 
   if (gc_state() == TEAR_DOWN) return true;
 
-  if (!CanPromoteYoungAndExpandOldGeneration(PageMetadata::kPageSize)) {
+  if (!CanPromoteYoungAndExpandOldGeneration(MemoryChunk::kPageSize)) {
     // Assuming all of new space is alive, doing a full GC and promoting all
     // objects should still succeed. Don't let new space grow if it means it
     // will exceed the available size of old space.
@@ -5631,7 +5631,7 @@ class StressConcurrentAllocationTask : public CancelableTask {
     const int kSmallObjectSize = 10 * kTaggedSize;
     const int kMediumObjectSize = 8 * KB;
     const int kLargeObjectSize =
-        static_cast<int>(MutablePageMetadata::kPageSize -
+        static_cast<int>(MemoryChunk::kPageSize -
                          MemoryChunkLayout::ObjectStartOffsetInDataPage());
 
     for (int i = 0; i < kNumIterations; i++) {
@@ -6693,9 +6693,9 @@ void Heap::ExternalStringTable::TearDown() {
 void Heap::RememberUnmappedPage(Address page, bool compacted) {
   // Tag the page pointer to make it findable in the dump file.
   if (compacted) {
-    page ^= 0xC1EAD & (PageMetadata::kPageSize - 1);  // Cleared.
+    page ^= 0xC1EAD & (MemoryChunk::kPageSize - 1);  // Cleared.
   } else {
-    page ^= 0x1D1ED & (PageMetadata::kPageSize - 1);  // I died.
+    page ^= 0x1D1ED & (MemoryChunk::kPageSize - 1);  // I died.
   }
   remembered_unmapped_pages_[remembered_unmapped_pages_index_] = page;
   remembered_unmapped_pages_index_++;
@@ -7183,7 +7183,7 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_chunk,
 
   MarkingBarrier* marking_barrier = nullptr;
   static constexpr Tagged_t kPageMask =
-      ~static_cast<Tagged_t>(PageMetadata::kPageSize - 1);
+      ~static_cast<Tagged_t>(MemoryChunk::kPageSize - 1);
   Tagged_t cached_uninteresting_page =
       static_cast<Tagged_t>(read_only_space_->FirstPageAddress()) & kPageMask;
 

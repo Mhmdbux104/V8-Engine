@@ -497,7 +497,7 @@ void PagedSpaceBase::AddRangeToActiveSystemPages(PageMetadata* page,
   MemoryChunk* chunk = page->Chunk();
   DCHECK_LE(chunk->address(), start);
   DCHECK_LT(start, end);
-  DCHECK_LE(end, chunk->address() + PageMetadata::kPageSize);
+  DCHECK_LE(end, chunk->address() + MemoryChunk::kPageSize);
 
   const size_t added_pages = page->active_system_pages()->Add(
       chunk->Offset(start), chunk->Offset(end),

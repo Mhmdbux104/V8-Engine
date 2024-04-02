@@ -608,7 +608,7 @@ int ScavengerCollector::NumberOfScavengeTasks() {
   int tasks = std::max(
       1, std::min({num_scavenge_tasks, kMaxScavengerTasks, num_cores}));
   if (!heap_->CanPromoteYoungAndExpandOldGeneration(
-          static_cast<size_t>(tasks * PageMetadata::kPageSize))) {
+          static_cast<size_t>(tasks * MemoryChunk::kPageSize))) {
     // Optimize for memory usage near the heap limit.
     tasks = 1;
   }

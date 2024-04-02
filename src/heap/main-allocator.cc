@@ -583,7 +583,7 @@ bool IsPagedNewSpaceAtFullCapacity(const PagedNewSpace* space) {
   const auto* paged_space = space->paged_space();
   if ((paged_space->UsableCapacity() < paged_space->TotalCapacity()) &&
       (paged_space->TotalCapacity() - paged_space->UsableCapacity() >=
-       PageMetadata::kPageSize)) {
+       MemoryChunk::kPageSize)) {
     // Adding another page would exceed the target capacity of the space.
     return false;
   }
