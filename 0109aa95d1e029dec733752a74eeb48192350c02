@@ -16,6 +16,115 @@
       "message": "Hi Darius, PTAL, Thanks!",
       "revId": "0109aa95d1e029dec733752a74eeb48192350c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2136e825_a1633595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T09:07:50Z",
+      "side": 1,
+      "message": "Looks good, just a few comments :)",
+      "revId": "0109aa95d1e029dec733752a74eeb48192350c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5793cc2c_e5d2ca32",
+        "filename": "src/compiler/turboshaft/copying-phase.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T09:07:50Z",
+      "side": 1,
+      "message": "nit: `FunctionType\u0026\u0026`",
+      "range": {
+        "startLine": 261,
+        "startChar": 38,
+        "endLine": 261,
+        "endChar": 50
+      },
+      "revId": "0109aa95d1e029dec733752a74eeb48192350c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f88ab6_93df21d6",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T09:07:50Z",
+      "side": 1,
+      "message": "I think that this should always be true when gto.is_backedge is true. Maybe just DCHECK it?",
+      "range": {
+        "startLine": 492,
+        "startChar": 23,
+        "endLine": 492,
+        "endChar": 52
+      },
+      "revId": "0109aa95d1e029dec733752a74eeb48192350c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0c0eb4_2964cd87",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T09:07:50Z",
+      "side": 1,
+      "message": "You could introduce a new OpMask (see opmasks.h) for PhiOp and then do `const PhiOp* phi \u003d op.TryCast\u003cSimd128Phi\u003e()`",
+      "range": {
+        "startLine": 496,
+        "startChar": 12,
+        "endLine": 497,
+        "endChar": 64
+      },
+      "revId": "0109aa95d1e029dec733752a74eeb48192350c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c46c5d0_24451da6",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T09:07:50Z",
+      "side": 1,
+      "message": "The CopyingPhase calls FixLoopsPhis in AssembleOutputGraphGoto, which calls `Asm().FixLoopPhi` on each Phi, which would be the good place to do this fixup (in64-lowering-reducer.h for instance defines its own FixLoopPhi). So, instead of this REDUCE_INPUT_GRAPH(Goto), I think that you should define a FixLoopPhi that does what you want to Simd128 Phis that are part of a PackNode, and just forwards to the next reducer for other Phis.",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 3
+      },
+      "revId": "0109aa95d1e029dec733752a74eeb48192350c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
