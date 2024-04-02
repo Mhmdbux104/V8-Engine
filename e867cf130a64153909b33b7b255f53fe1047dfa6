@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "e867cf130a64153909b33b7b255f53fe1047dfa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f865c4c_0f3834b2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7957,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-02T09:47:52Z",
+      "side": 1,
+      "message": "I think you should switch to `kUnsignedLessThanEqual` here (and swap the operands) to have the same condition as above.",
+      "range": {
+        "startLine": 7957,
+        "startChar": 30,
+        "endLine": 7957,
+        "endChar": 55
+      },
+      "revId": "e867cf130a64153909b33b7b255f53fe1047dfa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
