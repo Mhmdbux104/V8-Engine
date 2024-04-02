@@ -157,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be330725_7488dfb2",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-02T14:46:23Z",
+      "side": 1,
+      "message": "I think my comment above is correct; RememberedSet is a better fit.  Resolving the point.",
+      "parentUuid": "9fa4c67d_4ed97302",
+      "revId": "750e9ce3db6ca5f48fc5f387d49a2ff31aeb3992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeae9252_b53dbca6",
