@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd5d7d7_691b8a63",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-02T12:31:32Z",
+      "side": 1,
+      "message": "Revert this before landing and flip in a separate CL.",
+      "range": {
+        "startLine": 1350,
+        "startChar": 28,
+        "endLine": 1350,
+        "endChar": 32
+      },
+      "revId": "6915fa196b730c5657dd069dfe41512aff6cda36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
