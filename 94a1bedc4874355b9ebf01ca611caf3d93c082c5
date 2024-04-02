@@ -33,6 +33,23 @@
       "message": "There seems to be only a single instance within V8 that fails with this warning and it is even disabled explicitly for GCC already (https://crsrc.org/c/v8/include/v8-persistent-handle.h;drc\u003de2eebeda77072cd5c754a67c354df310bb10c917;l\u003d507).\nI think it is easier and cleaner to just fix this single instance instead of adding the flag to the build config.",
       "revId": "94a1bedc4874355b9ebf01ca611caf3d93c082c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1e3fac_22ccf069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-02T13:18:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "94a1bedc4874355b9ebf01ca611caf3d93c082c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
