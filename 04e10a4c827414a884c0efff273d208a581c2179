@@ -51,6 +51,24 @@
       "parentUuid": "335a3508_bbd1fc49",
       "revId": "04e10a4c827414a884c0efff273d208a581c2179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284a3866_e724e934",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-02T18:51:51Z",
+      "side": 1,
+      "message": "Sure, sounds good.",
+      "parentUuid": "4918916b_2bcaa7a0",
+      "revId": "04e10a4c827414a884c0efff273d208a581c2179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
