@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e45fae_b692e557",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T14:24:15Z",
+      "side": 1,
+      "message": "What about `base::SmallVector\u003cHoistType, 16\u003e` + resize right after? To avoid allocating many std::vector.",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 80
+      },
+      "revId": "64e4025f87d3cd415ff3a292e20a826f2c3e2adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9413971_a94d29b2",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T14:24:15Z",
+      "side": 1,
+      "message": "What\u0027s different about the 1st input?",
+      "range": {
+        "startLine": 584,
+        "startChar": 41,
+        "endLine": 584,
+        "endChar": 48
+      },
+      "revId": "64e4025f87d3cd415ff3a292e20a826f2c3e2adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
