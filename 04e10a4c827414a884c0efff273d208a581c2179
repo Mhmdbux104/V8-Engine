@@ -33,6 +33,24 @@
       "message": "With this callsite also changed to not using the return value, we should just change `DequeueExplicit` to `void`.",
       "revId": "04e10a4c827414a884c0efff273d208a581c2179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4918916b_2bcaa7a0",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-04-02T18:50:04Z",
+      "side": 1,
+      "message": "I use the return value in the async wait implementation, is it ok to leave it as is in this CL? I\u0027ll remove it in the other CL if we end up not needing it.",
+      "parentUuid": "335a3508_bbd1fc49",
+      "revId": "04e10a4c827414a884c0efff273d208a581c2179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
