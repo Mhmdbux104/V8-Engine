@@ -39,6 +39,30 @@
       },
       "revId": "2b0f63df8dc68e3f1698b83141749ba5da628381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0610a8c8_27d35d98",
+        "filename": "test/mjsunit/wasm/wasm-null-intrinsic.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-02T08:42:07Z",
+      "side": 1,
+      "message": "During my investigations of a bug the question was \"what happens if we end up with a wasm null for `new RegExp(x)`?\"\nIt\u0027s impossible to reach this scenario under normal circumstances as you pointed out, so adding this as an unsafe intrinsic can help investigating such issues.",
+      "parentUuid": "9e56d419_2b8e335e",
+      "range": {
+        "startLine": 17,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "2b0f63df8dc68e3f1698b83141749ba5da628381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
