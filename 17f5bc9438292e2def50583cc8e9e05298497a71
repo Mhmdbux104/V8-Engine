@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "633f3ae7_22f6c126",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-02T07:07:27Z",
+      "side": 1,
+      "message": "Afaict this is only an issue for old-to-new slots. Code and trusted spaces objects should never be referenced from these slots so they should not require postponing.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "17f5bc9438292e2def50583cc8e9e05298497a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f6c2016f_f44701c5",
