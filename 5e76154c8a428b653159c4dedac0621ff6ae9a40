@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "5e76154c8a428b653159c4dedac0621ff6ae9a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6deac093_758816cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-02T09:20:09Z",
+      "side": 1,
+      "message": "Adding Igor as reviewer, since he is an expert in NameDictionaries.",
+      "revId": "5e76154c8a428b653159c4dedac0621ff6ae9a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
