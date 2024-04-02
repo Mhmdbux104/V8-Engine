@@ -33,6 +33,24 @@
       "message": "Oh fun, last failing test is due to concurrent major mark + scavenge :)  Basically the major marker finds some live young objects with external pointers, marks them, and visits their external pointers, marking them as well.  In the meantime a scavenger minor GC runs, which ends up clearing mark bits from young-gen EPT entries when it\u0027s done (because it uses EPT entries as well).  Then when the major cycle finishes it\u0027s missing the EPT mark bits.  So, a bug farm, as you mention Michael!",
       "revId": "267bc8ce2255122e73a8923c26ee198beb44bdd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d87425_ff628416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-02T10:24:18Z",
+      "side": 1,
+      "message": "Scavenger overrides full GC, yes :/ \n\nThis is pretty much the reason we want to move to non-interleaved GCs (young and full GC don\u0027t overlap for marking anymore).",
+      "parentUuid": "4c3a40d3_d348acaf",
+      "revId": "267bc8ce2255122e73a8923c26ee198beb44bdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
