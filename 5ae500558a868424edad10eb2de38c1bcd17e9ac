@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "5ae500558a868424edad10eb2de38c1bcd17e9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bcc15c_96bad135",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9327,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-02T08:29:57Z",
+      "side": 1,
+      "message": "int: this is an index, not an offset",
+      "range": {
+        "startLine": 9327,
+        "startChar": 11,
+        "endLine": 9327,
+        "endChar": 17
+      },
+      "revId": "5ae500558a868424edad10eb2de38c1bcd17e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
