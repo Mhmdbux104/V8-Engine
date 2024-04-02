@@ -93,6 +93,30 @@
       },
       "revId": "64e4025f87d3cd415ff3a292e20a826f2c3e2adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23424e64_ba15dfe9",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T15:30:57Z",
+      "side": 1,
+      "message": "If I recall correctly, loops can have more than 2 predecessors in Maglev (but only one backedge), which means that multiple inputs can come from before the loop. Then the `i \u003d\u003d 0` should maybe be instead `!phi-\u003eis_backedge_offset(i)`?\n\nEDIT: looking at the code a bit more, it looks like we always place the hoisted untagging in the 1st predecessor of the loop. Why is that fine?",
+      "parentUuid": "b632118a_63e64e1f",
+      "range": {
+        "startLine": 584,
+        "startChar": 41,
+        "endLine": 584,
+        "endChar": 48
+      },
+      "revId": "64e4025f87d3cd415ff3a292e20a826f2c3e2adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
