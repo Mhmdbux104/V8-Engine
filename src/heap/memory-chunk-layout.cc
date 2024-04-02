@@ -22,8 +22,7 @@ intptr_t MemoryChunkLayout::ObjectStartOffsetInCodePage() {
 }
 
 size_t MemoryChunkLayout::AllocatableMemoryInCodePage() {
-  size_t memory =
-      MutablePageMetadata::kPageSize - ObjectStartOffsetInCodePage();
+  size_t memory = MemoryChunk::kPageSize - ObjectStartOffsetInCodePage();
   return memory;
 }
 
@@ -51,15 +50,13 @@ size_t MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(
 }
 
 size_t MemoryChunkLayout::AllocatableMemoryInDataPage() {
-  size_t memory =
-      MutablePageMetadata::kPageSize - ObjectStartOffsetInDataPage();
+  size_t memory = MemoryChunk::kPageSize - ObjectStartOffsetInDataPage();
   DCHECK_LE(kMaxRegularHeapObjectSize, memory);
   return memory;
 }
 
 size_t MemoryChunkLayout::AllocatableMemoryInReadOnlyPage() {
-  size_t memory =
-      MutablePageMetadata::kPageSize - ObjectStartOffsetInReadOnlyPage();
+  size_t memory = MemoryChunk::kPageSize - ObjectStartOffsetInReadOnlyPage();
   DCHECK_LE(kMaxRegularHeapObjectSize, memory);
   return memory;
 }

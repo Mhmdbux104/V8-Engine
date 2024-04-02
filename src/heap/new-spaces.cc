@@ -46,9 +46,9 @@ PageMetadata* SemiSpace::InitializePage(MutablePageMetadata* mutable_page) {
 bool SemiSpace::EnsureCurrentCapacity() {
   if (IsCommitted()) {
     const int expected_pages =
-        static_cast<int>(target_capacity_ / PageMetadata::kPageSize);
-    // `target_capacity_` is a multiple of `PageMetadata::kPageSize`.
-    DCHECK_EQ(target_capacity_, expected_pages * PageMetadata::kPageSize);
+        static_cast<int>(target_capacity_ / MemoryChunk::kPageSize);
+    // `target_capacity_` is a multiple of `MemoryChunk::kPageSize`.
+    DCHECK_EQ(target_capacity_, expected_pages * MemoryChunk::kPageSize);
     MutablePageMetadata* current_page = first_page();
     int actual_pages = 0;
 
@@ -70,7 +70,7 @@ bool SemiSpace::EnsureCurrentCapacity() {
       // reside before the current allocation area, so `current_page_` also
       // serves as a guard against freeing pages with live objects on them.
       DCHECK_NE(current_page, current_page_);
-      AccountUncommitted(PageMetadata::kPageSize);
+      AccountUncommitted(MemoryChunk::kPageSize);
       DecrementCommittedPhysicalMemory(current_page->CommittedPhysicalMemory());
       memory_chunk_list_.Remove(current_page);
       // Clear new space flags to avoid this page being treated as a new
@@ -89,7 +89,7 @@ bool SemiSpace::EnsureCurrentCapacity() {
           MemoryAllocator::AllocationMode::kUsePool, this, NOT_EXECUTABLE);
       if (current_page == nullptr) return false;
       DCHECK_NOT_NULL(current_page);
-      AccountCommitted(PageMetadata::kPageSize);
+      AccountCommitted(MemoryChunk::kPageSize);
       IncrementCommittedPhysicalMemory(current_page->CommittedPhysicalMemory());
       memory_chunk_list_.PushBack(current_page);
       current_page->ClearLiveness();
@@ -107,10 +107,10 @@ bool SemiSpace::EnsureCurrentCapacity() {
 // SemiSpace implementation
 
 void SemiSpace::SetUp(size_t initial_capacity, size_t maximum_capacity) {
-  DCHECK_GE(maximum_capacity, static_cast<size_t>(PageMetadata::kPageSize));
-  minimum_capacity_ = RoundDown(initial_capacity, PageMetadata::kPageSize);
+  DCHECK_GE(maximum_capacity, static_cast<size_t>(MemoryChunk::kPageSize));
+  minimum_capacity_ = RoundDown(initial_capacity, MemoryChunk::kPageSize);
   target_capacity_ = minimum_capacity_;
-  maximum_capacity_ = RoundDown(maximum_capacity, PageMetadata::kPageSize);
+  maximum_capacity_ = RoundDown(maximum_capacity, MemoryChunk::kPageSize);
 }
 
 void SemiSpace::TearDown() {
@@ -125,7 +125,7 @@ bool SemiSpace::Commit() {
   DCHECK(!IsCommitted());
   DCHECK_EQ(CommittedMemory(), size_t(0));
   const int num_pages =
-      static_cast<int>(target_capacity_ / PageMetadata::kPageSize);
+      static_cast<int>(target_capacity_ / MemoryChunk::kPageSize);
   DCHECK(num_pages);
   for (int pages_added = 0; pages_added < num_pages; pages_added++) {
     // Pages in the new spaces can be moved to the old space by the full
@@ -165,7 +165,7 @@ void SemiSpace::Uncommit() {
   current_page_ = nullptr;
   current_capacity_ = 0;
   size_t removed_page_size =
-      static_cast<size_t>(actual_pages * PageMetadata::kPageSize);
+      static_cast<size_t>(actual_pages * MemoryChunk::kPageSize);
   DCHECK_EQ(CommittedMemory(), removed_page_size);
   DCHECK_EQ(CommittedPhysicalMemory(), 0);
   AccountUncommitted(removed_page_size);
@@ -187,7 +187,7 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
   DCHECK_GT(new_capacity, target_capacity_);
   const size_t delta = new_capacity - target_capacity_;
   DCHECK(IsAligned(delta, AllocatePageSize()));
-  const int delta_pages = static_cast<int>(delta / PageMetadata::kPageSize);
+  const int delta_pages = static_cast<int>(delta / MemoryChunk::kPageSize);
   DCHECK(last_page());
   for (int pages_added = 0; pages_added < delta_pages; pages_added++) {
     PageMetadata* new_page = heap()->memory_allocator()->AllocatePage(
@@ -228,8 +228,8 @@ void SemiSpace::ShrinkTo(size_t new_capacity) {
   DCHECK_LT(new_capacity, target_capacity_);
   if (IsCommitted()) {
     const size_t delta = target_capacity_ - new_capacity;
-    DCHECK(IsAligned(delta, PageMetadata::kPageSize));
-    int delta_pages = static_cast<int>(delta / PageMetadata::kPageSize);
+    DCHECK(IsAligned(delta, MemoryChunk::kPageSize));
+    int delta_pages = static_cast<int>(delta / MemoryChunk::kPageSize);
     RewindPages(delta_pages);
     AccountUncommitted(delta);
   }
@@ -258,7 +258,7 @@ void SemiSpace::Reset() {
   DCHECK(first_page());
   DCHECK(last_page());
   current_page_ = first_page();
-  current_capacity_ = PageMetadata::kPageSize;
+  current_capacity_ = MemoryChunk::kPageSize;
 }
 
 void SemiSpace::RemovePage(PageMetadata* page) {
@@ -268,7 +268,7 @@ void SemiSpace::RemovePage(PageMetadata* page) {
     }
   }
   memory_chunk_list_.Remove(page);
-  AccountUncommitted(PageMetadata::kPageSize);
+  AccountUncommitted(MemoryChunk::kPageSize);
   DecrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
   ForAll<ExternalBackingStoreType>(
       [this, page](ExternalBackingStoreType type, int index) {
@@ -281,8 +281,8 @@ void SemiSpace::PrependPage(PageMetadata* page) {
   page->Chunk()->SetFlagsNonExecutable(current_page()->Chunk()->GetFlags());
   page->set_owner(this);
   memory_chunk_list_.PushFront(page);
-  current_capacity_ += PageMetadata::kPageSize;
-  AccountCommitted(PageMetadata::kPageSize);
+  current_capacity_ += MemoryChunk::kPageSize;
+  AccountCommitted(MemoryChunk::kPageSize);
   IncrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
   ForAll<ExternalBackingStoreType>(
       [this, page](ExternalBackingStoreType type, int index) {
@@ -348,7 +348,7 @@ void SemiSpace::AddRangeToActiveSystemPages(Address start, Address end) {
 
   DCHECK_LE(chunk->address(), start);
   DCHECK_LT(start, end);
-  DCHECK_LE(end, chunk->address() + PageMetadata::kPageSize);
+  DCHECK_LE(end, chunk->address() + MemoryChunk::kPageSize);
 
   const size_t added_pages = page->active_system_pages()->Add(
       chunk->Offset(start), chunk->Offset(end),
@@ -420,7 +420,7 @@ void SemiSpace::VerifyPageMetadata() const {
                   page->list_node().prev()->list_node().next() == page);
     actual_pages++;
   }
-  CHECK_EQ(actual_pages * size_t(PageMetadata::kPageSize), CommittedMemory());
+  CHECK_EQ(actual_pages * size_t(MemoryChunk::kPageSize), CommittedMemory());
   CHECK_EQ(computed_committed_physical_memory, CommittedPhysicalMemory());
   ForAll<ExternalBackingStoreType>(
       [this, external_backing_store_bytes](ExternalBackingStoreType type,
@@ -514,8 +514,7 @@ void SemiSpaceNewSpace::set_age_mark_to_top() {
 
 void SemiSpaceNewSpace::Shrink() {
   size_t new_capacity = std::max(InitialTotalCapacity(), 2 * Size());
-  size_t rounded_new_capacity =
-      ::RoundUp(new_capacity, PageMetadata::kPageSize);
+  size_t rounded_new_capacity = ::RoundUp(new_capacity, MemoryChunk::kPageSize);
   if (rounded_new_capacity < TotalCapacity()) {
     to_space_.ShrinkTo(rounded_new_capacity);
     // Only shrink from-space if we managed to shrink to-space.
@@ -711,8 +710,8 @@ size_t SemiSpaceNewSpace::Size() const {
   size_t top = allocation_top();
 
   DCHECK_GE(top, to_space_.page_low());
-  return (to_space_.current_capacity() - PageMetadata::kPageSize) /
-             PageMetadata::kPageSize *
+  return (to_space_.current_capacity() - MemoryChunk::kPageSize) /
+             MemoryChunk::kPageSize *
              MemoryChunkLayout::AllocatableMemoryInDataPage() +
          static_cast<size_t>(top - to_space_.page_low());
 }
@@ -858,8 +857,8 @@ PagedSpaceForNewSpace::PagedSpaceForNewSpace(Heap* heap,
     : PagedSpaceBase(heap, NEW_SPACE, NOT_EXECUTABLE,
                      FreeList::CreateFreeListForNewSpace(),
                      CompactionSpaceKind::kNone),
-      initial_capacity_(RoundDown(initial_capacity, PageMetadata::kPageSize)),
-      max_capacity_(RoundDown(max_capacity, PageMetadata::kPageSize)),
+      initial_capacity_(RoundDown(initial_capacity, MemoryChunk::kPageSize)),
+      max_capacity_(RoundDown(max_capacity, MemoryChunk::kPageSize)),
       target_capacity_(initial_capacity_) {
   DCHECK_LE(initial_capacity_, max_capacity_);
 }
@@ -891,13 +890,13 @@ void PagedSpaceForNewSpace::Grow() {
       std::min(MaximumCapacity(),
                RoundUp(static_cast<size_t>(v8_flags.semi_space_growth_factor) *
                            TotalCapacity(),
-                       PageMetadata::kPageSize));
+                       MemoryChunk::kPageSize));
 }
 
 bool PagedSpaceForNewSpace::StartShrinking() {
   DCHECK(heap()->tracer()->IsInAtomicPause());
   size_t new_target_capacity =
-      RoundUp(std::max(initial_capacity_, 2 * Size()), PageMetadata::kPageSize);
+      RoundUp(std::max(initial_capacity_, 2 * Size()), MemoryChunk::kPageSize);
   if (new_target_capacity > target_capacity_) return false;
   target_capacity_ = new_target_capacity;
   return true;
@@ -919,19 +918,19 @@ void PagedSpaceForNewSpace::FinishShrinking() {
 }
 
 size_t PagedSpaceForNewSpace::AddPage(PageMetadata* page) {
-  current_capacity_ += PageMetadata::kPageSize;
+  current_capacity_ += MemoryChunk::kPageSize;
   return PagedSpaceBase::AddPage(page);
 }
 
 void PagedSpaceForNewSpace::RemovePage(PageMetadata* page) {
-  DCHECK_LE(PageMetadata::kPageSize, current_capacity_);
-  current_capacity_ -= PageMetadata::kPageSize;
+  DCHECK_LE(MemoryChunk::kPageSize, current_capacity_);
+  current_capacity_ -= MemoryChunk::kPageSize;
   PagedSpaceBase::RemovePage(page);
 }
 
 void PagedSpaceForNewSpace::ReleasePage(PageMetadata* page) {
-  DCHECK_LE(PageMetadata::kPageSize, current_capacity_);
-  current_capacity_ -= PageMetadata::kPageSize;
+  DCHECK_LE(MemoryChunk::kPageSize, current_capacity_);
+  current_capacity_ -= MemoryChunk::kPageSize;
   PagedSpaceBase::ReleasePageImpl(page, MemoryAllocator::FreeMode::kPool);
 }
 
@@ -960,7 +959,7 @@ bool PagedSpaceForNewSpace::IsPromotionCandidate(
   if (page == last_lab_page_) return false;
   return page->AllocatedLabSize() <=
          static_cast<size_t>(
-             PageMetadata::kPageSize *
+             MemoryChunk::kPageSize *
              v8_flags.minor_ms_page_promotion_max_lab_threshold / 100);
 }
 
@@ -977,7 +976,7 @@ void PagedSpaceForNewSpace::Verify(Isolate* isolate,
                                    SpaceVerificationVisitor* visitor) const {
   PagedSpaceBase::Verify(isolate, visitor);
 
-  CHECK_EQ(current_capacity_, PageMetadata::kPageSize * CountTotalPages());
+  CHECK_EQ(current_capacity_, MemoryChunk::kPageSize * CountTotalPages());
 
   auto sum_allocated_labs = [](size_t sum, const PageMetadata* page) {
     return sum + page->AllocatedLabSize();

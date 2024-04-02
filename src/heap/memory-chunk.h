@@ -24,6 +24,9 @@ enum class MarkingMode { kNoMarking, kMinorMarking, kMajorMarking };
 
 class V8_EXPORT_PRIVATE MemoryChunk final {
  public:
+  // Page size in bytes.  This must be a multiple of the OS page size.
+  static const int kPageSize = 1 << kPageSizeBits;
+
   // All possible flags that can be set on a page. While the value of flags
   // doesn't matter in principle, keep flags used in the write barrier together
   // in order to have dense page flag checks in the write barrier.
