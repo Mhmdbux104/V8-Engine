@@ -5238,8 +5238,9 @@ Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
       real_receiver);
   isolate->UpdateStringWrapperToPrimitiveProtectorOnSetPrototype(real_receiver);
 
-  Handle<Map> new_map = Map::TransitionToUpdatePrototype(
-      isolate, map, Handle<HeapObject>::cast(value));
+  Handle<Map> new_map =
+      MapUpdater(isolate, map)
+          .ApplyPrototypeTransition(Handle<HeapObject>::cast(value));
   DCHECK(new_map->prototype() == *value);
   JSObject::MigrateToMap(isolate, real_receiver, new_map);
 
