@@ -16,6 +16,69 @@
       "message": "Hi Darius, PTAL, thanks!",
       "revId": "f2e67bccfdec32d3f606a2a0ea102fbd19db0947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e2a229_d0ed8cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T09:45:07Z",
+      "side": 1,
+      "message": "mostly LGTM :)",
+      "revId": "f2e67bccfdec32d3f606a2a0ea102fbd19db0947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96ba3c1_f11a8bbe",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1969,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T09:45:07Z",
+      "side": 1,
+      "message": "Please rename to `max_int_plus_one_vec` or `int32_overflow_as_float` or something like that.",
+      "range": {
+        "startLine": 1969,
+        "startChar": 10,
+        "endLine": 1969,
+        "endChar": 12
+      },
+      "revId": "f2e67bccfdec32d3f606a2a0ea102fbd19db0947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc759167_2f1eafd5",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2153,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T09:45:07Z",
+      "side": 1,
+      "message": "Please add some NaN, 0, -0, max_int32, min_int32, max_int32+1, min_int32+1 and some numbers greater than max_int32 and some smaller than min_int32.",
+      "range": {
+        "startLine": 2152,
+        "startChar": 6,
+        "endLine": 2153,
+        "endChar": 64
+      },
+      "revId": "f2e67bccfdec32d3f606a2a0ea102fbd19db0947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
