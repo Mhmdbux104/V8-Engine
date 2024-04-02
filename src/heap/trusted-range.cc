@@ -44,7 +44,7 @@ bool TrustedRange::InitReservation(size_t requested) {
   VirtualMemoryCage::ReservationParams params;
   params.page_allocator = page_allocator;
   params.reservation_size = requested;
-  params.page_size = kPageSize;
+  params.page_size = MemoryChunk::kPageSize;
   params.base_alignment = base_alignment;
   params.requested_start_hint = requested_start_hint;
   params.permissions = PageAllocator::Permission::kNoAccess;

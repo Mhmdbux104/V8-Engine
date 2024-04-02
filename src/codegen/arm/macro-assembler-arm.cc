@@ -1455,13 +1455,13 @@ void MacroAssembler::AllocateStackSpace(Register bytes_scratch) {
   Label touch_next_page;
   jmp(&check_offset);
   bind(&touch_next_page);
-  sub(sp, sp, Operand(kStackPageSize));
+  sub(sp, sp, Operand(kStacMemoryChunk::kPageSize));
   // Just to touch the page, before we increment further.
   vldr(scratch, MemOperand(sp));
-  sub(bytes_scratch, bytes_scratch, Operand(kStackPageSize));
+  sub(bytes_scratch, bytes_scratch, Operand(kStacMemoryChunk::kPageSize));
 
   bind(&check_offset);
-  cmp(bytes_scratch, Operand(kStackPageSize));
+  cmp(bytes_scratch, Operand(kStacMemoryChunk::kPageSize));
   b(gt, &touch_next_page);
 
   sub(sp, sp, bytes_scratch);
@@ -1472,13 +1472,13 @@ void MacroAssembler::AllocateStackSpace(int bytes) {
   DCHECK_GE(bytes, 0);
   UseScratchRegisterScope temps(this);
   DwVfpRegister scratch = no_dreg;
-  while (bytes > kStackPageSize) {
+  while (bytes > kStacMemoryChunk::kPageSize) {
     if (scratch == no_dreg) {
       scratch = temps.AcquireD();
     }
-    sub(sp, sp, Operand(kStackPageSize));
+    sub(sp, sp, Operand(kStacMemoryChunk::kPageSize));
     vldr(scratch, MemOperand(sp));
-    bytes -= kStackPageSize;
+    bytes -= kStacMemoryChunk::kPageSize;
   }
   if (bytes == 0) return;
   sub(sp, sp, Operand(bytes));

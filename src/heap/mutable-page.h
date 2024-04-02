@@ -51,15 +51,13 @@ class MutablePageMetadata : public MemoryChunkMetadata {
 
   MemoryChunk::MainThreadFlags InitialFlags(Executability executable) const;
 
-  // Only works if the pointer is in the first kPageSize of the MemoryChunk.
-  static MutablePageMetadata* FromAddress(Address a) {
-    return cast(MemoryChunkMetadata::FromAddress(a));
-  }
+  // Only works if the pointer is in the first MemoryChunk::kPageSize of the
+  // MemoryChunk.
+  V8_INLINE static MutablePageMetadata* FromAddress(Address a);
 
-  // Only works if the object is in the first kPageSize of the MemoryChunk.
-  static MutablePageMetadata* FromHeapObject(Tagged<HeapObject> o) {
-    return cast(MemoryChunkMetadata::FromHeapObject(o));
-  }
+  // Only works if the object is in the first MemoryChunk::kPageSize of the
+  // MemoryChunk.
+  V8_INLINE static MutablePageMetadata* FromHeapObject(Tagged<HeapObject> o);
 
   static MutablePageMetadata* cast(MemoryChunkMetadata* metadata) {
     SLOW_DCHECK(!metadata || !metadata->Chunk()->InReadOnlySpace());
@@ -278,13 +276,13 @@ class MutablePageMetadata : public MemoryChunkMetadata {
     typed_slot_set_[type] = typed_slot_set;
   }
 
-  // A single slot set for small pages (of size kPageSize) or an array of slot
-  // set for large pages. In the latter case the number of entries in the array
-  // is ceil(size() / kPageSize).
+  // A single slot set for small pages (of size MemoryChunk::kPageSize) or an
+  // array of slot set for large pages. In the latter case the number of entries
+  // in the array is ceil(size() / MemoryChunk::kPageSize).
   SlotSet* slot_set_[NUMBER_OF_REMEMBERED_SET_TYPES] = {nullptr};
-  // A single slot set for small pages (of size kPageSize) or an array of slot
-  // set for large pages. In the latter case the number of entries in the array
-  // is ceil(size() / kPageSize).
+  // A single slot set for small pages (of size MemoryChunk::kPageSize) or an
+  // array of slot set for large pages. In the latter case the number of entries
+  // in the array is ceil(size() / MemoryChunk::kPageSize).
   TypedSlotSet* typed_slot_set_[NUMBER_OF_REMEMBERED_SET_TYPES] = {nullptr};
 
   // Used by the marker to keep track of the scanning progress in large objects

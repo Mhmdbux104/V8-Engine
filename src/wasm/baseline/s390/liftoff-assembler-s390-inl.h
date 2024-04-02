@@ -3040,13 +3040,13 @@ void LiftoffAssembler::CallCWithStackBuffer(
   int total_size = RoundUp(stack_bytes, 8);
 
   int size = total_size;
-  constexpr int kStackPageSize = 4 * KB;
+  constexpr int kStacMemoryChunk::kPageSize = 4 * KB;
 
   // Reserve space in the stack.
-  while (size > kStackPageSize) {
-    lay(sp, MemOperand(sp, -kStackPageSize));
+  while (size > kStacMemoryChunk::kPageSize) {
+    lay(sp, MemOperand(sp, -kStacMemoryChunk::kPageSize));
     StoreU64(r0, MemOperand(sp));
-    size -= kStackPageSize;
+    size -= kStacMemoryChunk::kPageSize;
   }
 
   lay(sp, MemOperand(sp, -size));

@@ -99,7 +99,7 @@ class V8_EXPORT_PRIVATE MacroAssemblerBase : public Assembler {
 #if defined(V8_TARGET_OS_WIN) || defined(V8_TARGET_OS_MACOS)
   // Minimum page size. We must touch memory once per page when expanding the
   // stack, to avoid access violations.
-  static constexpr int kStackPageSize = 4 * KB;
+  static constexpr int kStacMemoryChunk::kPageSize = 4 * KB;
 #endif
 
   V8_INLINE std::string CommentForOffHeapTrampoline(const char* prefix,

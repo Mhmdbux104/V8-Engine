@@ -3742,13 +3742,13 @@ void MacroAssembler::AllocateStackSpace(Register bytes_scratch) {
   Label touch_next_page;
   jmp(&check_offset);
   bind(&touch_next_page);
-  subq(rsp, Immediate(kStackPageSize));
+  subq(rsp, Immediate(kStacMemoryChunk::kPageSize));
   // Just to touch the page, before we increment further.
   movb(Operand(rsp, 0), Immediate(0));
-  subq(bytes_scratch, Immediate(kStackPageSize));
+  subq(bytes_scratch, Immediate(kStacMemoryChunk::kPageSize));
 
   bind(&check_offset);
-  cmpq(bytes_scratch, Immediate(kStackPageSize));
+  cmpq(bytes_scratch, Immediate(kStacMemoryChunk::kPageSize));
   j(greater_equal, &touch_next_page);
 
   subq(rsp, bytes_scratch);
@@ -3757,10 +3757,10 @@ void MacroAssembler::AllocateStackSpace(Register bytes_scratch) {
 void MacroAssembler::AllocateStackSpace(int bytes) {
   ASM_CODE_COMMENT(this);
   DCHECK_GE(bytes, 0);
-  while (bytes >= kStackPageSize) {
-    subq(rsp, Immediate(kStackPageSize));
+  while (bytes >= kStacMemoryChunk::kPageSize) {
+    subq(rsp, Immediate(kStacMemoryChunk::kPageSize));
     movb(Operand(rsp, 0), Immediate(0));
-    bytes -= kStackPageSize;
+    bytes -= kStacMemoryChunk::kPageSize;
   }
   if (bytes == 0) return;
   subq(rsp, Immediate(bytes));

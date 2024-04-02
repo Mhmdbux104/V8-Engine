@@ -115,7 +115,7 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   // achieved by specifying base_alignment parameter.
   const size_t base_alignment = V8_EXTERNAL_CODE_SPACE_BOOL
                                     ? base::bits::RoundUpToPowerOfTwo(requested)
-                                    : kPageSize;
+                                    : MemoryChunk::kPageSize;
 
   DCHECK_IMPLIES(kPlatformRequiresCodeRange,
                  requested <= kMaximalCodeRangeSize);
@@ -123,7 +123,7 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   VirtualMemoryCage::ReservationParams params;
   params.page_allocator = page_allocator;
   params.reservation_size = requested;
-  params.page_size = kPageSize;
+  params.page_size = MemoryChunk::kPageSize;
   if (v8_flags.jitless) {
     params.permissions = PageAllocator::Permission::kNoAccess;
     params.page_initialization_mode =
@@ -144,7 +144,8 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
 
   constexpr size_t kRadiusInMB =
       kMaxPCRelativeCodeRangeInMB > 1024 ? kMaxPCRelativeCodeRangeInMB : 4096;
-  auto preferred_region = GetPreferredRegion(kRadiusInMB, kPageSize);
+  auto preferred_region =
+      GetPreferredRegion(kRadiusInMB, MemoryChunk::kPageSize);
 
   TRACE("=== Preferred region: [%p, %p)\n",
         reinterpret_cast<void*>(preferred_region.begin()),
@@ -160,7 +161,7 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   if (kShouldTryHarder) {
     // Relax alignment requirement while trying to allocate code range inside
     // preferred region.
-    params.base_alignment = kPageSize;
+    params.base_alignment = MemoryChunk::kPageSize;
 
     // TODO(v8:11880): consider using base::OS::GetFreeMemoryRangesWithin()
     // to avoid attempts that's going to fail anyway.
@@ -171,9 +172,9 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
     // towards the start in steps.
     const int kAllocationTries = 16;
     params.requested_start_hint =
-        RoundDown(preferred_region.end() - requested, kPageSize);
-    Address step =
-        RoundDown(preferred_region.size() / kAllocationTries, kPageSize);
+        RoundDown(preferred_region.end() - requested, MemoryChunk::kPageSize);
+    Address step = RoundDown(preferred_region.size() / kAllocationTries,
+                             MemoryChunk::kPageSize);
     for (int i = 0; i < kAllocationTries; i++) {
       TRACE("=== Attempt #%d, hint=%p\n", i,
             reinterpret_cast<void*>(params.requested_start_hint));
@@ -218,9 +219,9 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   // for details.
   const size_t reserved_area = GetWritableReservedAreaSize();
   if (reserved_area > 0) {
-    CHECK_LE(reserved_area, kPageSize);
+    CHECK_LE(reserved_area, MemoryChunk::kPageSize);
     // Exclude the reserved area from further allocations.
-    CHECK(page_allocator_->AllocatePagesAt(base(), kPageSize,
+    CHECK(page_allocator_->AllocatePagesAt(base(), MemoryChunk::kPageSize,
                                            PageAllocator::kNoAccess));
     // Commit required amount of writable memory.
     if (!reservation()->SetPermissions(base(), reserved_area,

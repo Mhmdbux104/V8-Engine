@@ -1359,10 +1359,10 @@ void MacroAssembler::Claim(int64_t count, uint64_t unit_size) {
   }
   DCHECK_EQ(size % 16, 0);
 #ifdef V8_TARGET_OS_WIN
-  while (size > kStackPageSize) {
-    Sub(sp, sp, kStackPageSize);
+  while (size > kStacMemoryChunk::kPageSize) {
+    Sub(sp, sp, kStacMemoryChunk::kPageSize);
     Str(xzr, MemOperand(sp));
-    size -= kStackPageSize;
+    size -= kStacMemoryChunk::kPageSize;
   }
 #endif
   Sub(sp, sp, size);
@@ -1395,7 +1395,7 @@ void MacroAssembler::Claim(const Register& count, uint64_t unit_size,
   Label touch_next_page;
   B(&check_offset);
   Bind(&touch_next_page);
-  Sub(sp, sp, kStackPageSize);
+  Sub(sp, sp, kStacMemoryChunk::kPageSize);
   // Just to touch the page, before we increment further.
   if (assume_sp_aligned) {
     Str(xzr, MemOperand(sp));
@@ -1404,10 +1404,10 @@ void MacroAssembler::Claim(const Register& count, uint64_t unit_size,
     Mov(sp_copy, sp);
     Str(xzr, MemOperand(sp_copy));
   }
-  Sub(bytes_scratch, bytes_scratch, kStackPageSize);
+  Sub(bytes_scratch, bytes_scratch, kStacMemoryChunk::kPageSize);
 
   Bind(&check_offset);
-  Cmp(bytes_scratch, kStackPageSize);
+  Cmp(bytes_scratch, kStacMemoryChunk::kPageSize);
   B(gt, &touch_next_page);
 
   Sub(sp, sp, bytes_scratch);

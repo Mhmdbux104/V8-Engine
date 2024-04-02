@@ -35,8 +35,8 @@ class CachePage {
   static const int LINE_INVALID = 1;
 
   static const int kPageShift = 12;
-  static const int kPageSize = 1 << kPageShift;
-  static const int kPageMask = kPageSize - 1;
+  static const int MemoryChunk::kPageSize = 1 << kPageShift;
+  static const int kPageMask = MemoryChunk::kPageSize - 1;
   static const int kLineShift = 2;  // The cache line is only 4 bytes right now.
   static const int kLineLength = 1 << kLineShift;
   static const int kLineMask = kLineLength - 1;
@@ -50,8 +50,8 @@ class CachePage {
   char* CachedData(int offset) { return &data_[offset]; }
 
  private:
-  char data_[kPageSize];  // The cached data.
-  static const int kValidityMapSize = kPageSize >> kLineShift;
+  char data_[MemoryChunk::kPageSize];  // The cached data.
+  static const int kValidityMapSize = MemoryChunk::kPageSize >> kLineShift;
   char validity_map_[kValidityMapSize];  // One byte per line.
 };
 
