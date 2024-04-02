@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e1f0239_69406293",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8224,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T09:58:59Z",
+      "side": 1,
+      "message": "Ok I see. \n\nAs much as possible, we try to avoid grouping different things in similar Turboshaft operations. Having Vpshufd, S32x8UnpackHigh and S256Load32Transform in the same operation feels weird to me.\n\nI would prefer having more specific operations (eg, VpshufdOp, ShufpsOp, ...) as you suggest.",
+      "parentUuid": "bc1361d9_7dc7a376",
+      "range": {
+        "startLine": 8222,
+        "startChar": 0,
+        "endLine": 8224,
+        "endChar": 27
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7433c338_d8e589bf",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 8
