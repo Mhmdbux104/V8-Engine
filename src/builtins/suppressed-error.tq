@@ -43,4 +43,7 @@ transitioning javascript builtin SuppressedErrorConstructor(
   return obj;
 }
 
+extern transitioning runtime ConstructSuppressedErrorHelper(Context, Object):
+    JSObject;
+
 }

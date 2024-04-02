@@ -5,10 +5,14 @@
 #ifndef V8_OBJECTS_JS_DISPOSABLE_STACK_INL_H_
 #define V8_OBJECTS_JS_DISPOSABLE_STACK_INL_H_
 
+#include <cstdio>
+
 #include "src/base/logging.h"
+#include "src/common/message-template.h"
 #include "src/handles/handles.h"
 #include "src/objects/fixed-array-inl.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-disposable-stack.h"
 #include "src/objects/objects-inl.h"
 
@@ -44,12 +48,21 @@ inline void JSDisposableStack::Add(Isolate* isolate,
 }
 
 inline Tagged<Object> JSDisposableStack::DisposeResources(
-    Isolate* isolate, Handle<JSDisposableStack> disposable_stack) {
+    Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
+    Handle<JSObject> disposable_stack_error) {
   DCHECK(!IsUndefined(disposable_stack->stack()));
   Handle<FixedArray> stack(disposable_stack->stack(), isolate);
 
+  printf("Inside Dispose\n");
+
   int length = disposable_stack->length();
   Handle<Object> exception_obj;
+
+  if (*disposable_stack_error != ReadOnlyRoots(isolate).the_hole_value()) {
+    printf("IsNotHole\n");
+    // exception_obj =
+    // error::ConstructSuppressedErrorHelper(disposable_stack_error);
+  }
 
   while (length > 0) {
     Tagged<Object> tagged_method = stack->get(--length);
@@ -67,6 +80,16 @@ inline Tagged<Object> JSDisposableStack::DisposeResources(
   disposable_stack->set_state(DisposableStackState::kDisposed);
 
   return ReadOnlyRoots(isolate).undefined_value();
+}
+
+inline Tagged<Object> JSDisposableStack::CallDisposeMethod(
+    Isolate* isolate, Handle<Object> exception_obj, Handle<Object> method,
+    Handle<Object> value) {
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, exception_obj,
+      Execution::Call(isolate, method, value, 0, nullptr));
+
+  return *exception_obj;
 }
 
 }  // namespace internal
