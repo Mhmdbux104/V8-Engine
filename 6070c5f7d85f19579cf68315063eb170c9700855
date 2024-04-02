@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9da5337_98f11c04",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-04-02T16:39:29Z",
+      "side": 1,
+      "message": "It doesn\u0027t have a functional impact, just cleaning up the waiter and other local variables that already fulfilled their purpose before putting the thread to sleep while waiting for the lock.",
+      "parentUuid": "ab6dbe7d_b7d4a0c4",
+      "revId": "6070c5f7d85f19579cf68315063eb170c9700855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47196070_b3bf7629",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2024-04-01T23:59:04Z",
       "side": 1,
       "message": "Nit: slight preference for `return nullptr` here.",
+      "range": {
+        "startLine": 633,
+        "startChar": 44,
+        "endLine": 633,
+        "endChar": 52
+      },
+      "revId": "6070c5f7d85f19579cf68315063eb170c9700855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c03a14_a7b12c29",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-04-02T16:39:29Z",
+      "side": 1,
+      "message": "Done. I had to add a return type to the lambda for it to compile.",
+      "parentUuid": "47196070_b3bf7629",
       "range": {
         "startLine": 633,
         "startChar": 44,
