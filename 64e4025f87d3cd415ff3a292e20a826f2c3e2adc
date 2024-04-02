@@ -117,6 +117,30 @@
       },
       "revId": "64e4025f87d3cd415ff3a292e20a826f2c3e2adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28bd5e13_15683c99",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-02T16:50:54Z",
+      "side": 1,
+      "message": "Wow, yeah, thanks for the eagle eyed review. This was pretty broken. Now I think it should work. Since we only deal with loop phis we can hoist the untagging in their respective input block.",
+      "parentUuid": "23424e64_ba15dfe9",
+      "range": {
+        "startLine": 584,
+        "startChar": 41,
+        "endLine": 584,
+        "endChar": 48
+      },
+      "revId": "64e4025f87d3cd415ff3a292e20a826f2c3e2adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
