@@ -4,6 +4,7 @@
 
 #include "src/interpreter/bytecode-generator.h"
 
+#include <cstdio>
 #include <map>
 #include <unordered_map>
 #include <unordered_set>
@@ -1261,22 +1262,32 @@ class V8_NODISCARD BytecodeGenerator::DisposablesStackScope final {
   explicit DisposablesStackScope(BytecodeGenerator* bytecode_generator)
       : bytecode_generator_(bytecode_generator),
         prev_disposables_stack_(
-            bytecode_generator_->current_disposables_stack()) {
+            bytecode_generator_->current_disposables_stack()),
+        prev_disposables_stack_error_(
+            bytecode_generator_->current_disposables_stack_error()) {
     bytecode_generator_->current_disposables_stack_ =
         bytecode_generator->register_allocator()->NewRegister();
     bytecode_generator->builder()->CallRuntime(
         Runtime::kInitializeDisposableStack);
     bytecode_generator->builder()->StoreAccumulatorInRegister(
         bytecode_generator_->current_disposables_stack_);
+
+    bytecode_generator_->current_disposables_stack_error_ =
+        bytecode_generator->register_allocator()->NewRegister();
+    bytecode_generator->builder()->LoadTheHole().StoreAccumulatorInRegister(
+        bytecode_generator_->current_disposables_stack_error_);
   }
 
   ~DisposablesStackScope() {
     bytecode_generator_->set_current_disposables_stack(prev_disposables_stack_);
+    bytecode_generator_->set_current_disposables_stack_error(
+        prev_disposables_stack_error_);
   }
 
  private:
   BytecodeGenerator* const bytecode_generator_;
   Register prev_disposables_stack_;
+  Register prev_disposables_stack_error_;
 };
 
 namespace {
@@ -1369,6 +1380,7 @@ BytecodeGenerator::BytecodeGenerator(
       execution_result_(nullptr),
       incoming_new_target_or_generator_(),
       current_disposables_stack_(),
+      current_disposables_stack_error_(),
       optional_chaining_null_labels_(nullptr),
       dummy_feedback_slot_(feedback_spec(), FeedbackSlotKind::kCompareOp),
       generator_jump_table_(nullptr),
@@ -2589,6 +2601,20 @@ void BytecodeGenerator::BuildTryFinally(
   try_control_builder.BeginHandler();
   commands.RecordHandlerReThrowPath();
 
+  builder()->CallRuntime(Runtime::kDebugPrint, result);
+
+  if (v8_flags.js_explicit_resource_management && result.is_valid()) {
+    printf("Copying accumulator in error register\n");
+    // Register accumulatorTester =
+    // builder()->register_allocator()->NewRegister();
+    // generator_->builder()->StoreAccumulatorInRegister(
+    //     accumulatorTester);
+    // builder()->CallRuntime(Runtime::kDebugPrint, accumulatorTester);
+    builder()->MoveRegister(result, current_disposables_stack_error_);
+    // builder()->CallRuntime(Runtime::kDebugPrint,
+    // generator_->current_disposables_stack_error_);
+  }
+
   // Pending message object is saved on entry.
   try_control_builder.BeginFinally();
   Register message = context;  // Reuse register.
@@ -2618,8 +2644,11 @@ void BytecodeGenerator::BuildDisposeScope(WrappedFunc wrapped_func) {
       [&]() { wrapped_func(); },
       // Finally block
       [&](Register body_continuation_token) {
-        builder()->CallRuntime(Runtime::kDisposeDisposableStack,
-                               current_disposables_stack_);
+        RegisterList args = register_allocator()->NewRegisterList(2);
+        builder()
+            ->MoveRegister(current_disposables_stack_, args[0])
+            .MoveRegister(current_disposables_stack_error_, args[1])
+            .CallRuntime(Runtime::kDisposeDisposableStack, args);
       },
       catch_prediction());
 }
