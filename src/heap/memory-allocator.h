@@ -132,8 +132,8 @@ class MemoryAllocator {
   V8_EXPORT_PRIVATE void TearDown();
 
   // Allocates a Page from the allocator. AllocationMode is used to indicate
-  // whether pooled allocation, which only works for MemoryChunk::kPageSize,
-  // should be tried first.
+  // whether pooled allocation, which only works for
+  // MemoryChunk::kPageSize, should be tried first.
   V8_EXPORT_PRIVATE PageMetadata* AllocatePage(
       MemoryAllocator::AllocationMode alloc_mode, Space* space,
       Executability executable);
@@ -316,7 +316,8 @@ class MemoryAllocator {
   void PerformFreeMemory(MutablePageMetadata* chunk);
 
   // See AllocatePage for public interface. Note that currently we only
-  // support pools for NOT_EXECUTABLE pages of size MemoryChunk::kPageSize.
+  // support pools for NOT_EXECUTABLE pages of size
+  // MemoryChunk::kPageSize.
   base::Optional<MemoryChunkAllocationResult> AllocateUninitializedPageFromPool(
       Space* space);
 

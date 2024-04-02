@@ -155,8 +155,9 @@ uint8_t* TestingModuleBuilder::AddMemory(uint32_t size, SharedFlag shared,
   WasmMemoryObject::UseInInstance(isolate_, memory_object,
                                   trusted_instance_data_, 0);
   // TODO(wasm): Delete the following line when test-run-wasm will use a
-  // multiple of kPageSize as memory size. At the moment, the effect of these
-  // two lines is used to shrink the memory for testing purposes.
+  // multiple of MemoryChunk::kPageSize as memory size. At the moment, the
+  // effect of these two lines is used to shrink the memory for testing
+  // purposes.
   trusted_instance_data_->SetRawMemory(0, mem0_start_, mem0_size_);
   return mem0_start_;
 }
