@@ -63,6 +63,30 @@
       },
       "revId": "2b0f63df8dc68e3f1698b83141749ba5da628381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b11408_cce7a699",
+        "filename": "test/mjsunit/wasm/wasm-null-intrinsic.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-02T11:02:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0610a8c8_27d35d98",
+      "range": {
+        "startLine": 17,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "2b0f63df8dc68e3f1698b83141749ba5da628381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
