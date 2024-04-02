@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4d04e9_d23d097c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-02T18:20:41Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "04e10a4c827414a884c0efff273d208a581c2179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335a3508_bbd1fc49",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-02T18:20:41Z",
+      "side": 1,
+      "message": "With this callsite also changed to not using the return value, we should just change `DequeueExplicit` to `void`.",
+      "revId": "04e10a4c827414a884c0efff273d208a581c2179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
