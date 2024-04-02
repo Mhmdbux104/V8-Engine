@@ -246,6 +246,24 @@
       "message": "Hi, not sure if it\u0027s the same thing we are seeing in Node.js, but in case it helps with coming up with a test case: there is a test that\u0027s been flaky in Node.js for a while: https://github.com/nodejs/node/issues/50761 The Node.js Worker implementation (roughly similar to Web Workers) uses the NearHeapLimitCallback to throw an ERR_WORKER_OUT_OF_MEMORY error on the main thread when the worker is about to run out of memory, and to avoid crashing the process directly which takes the main thread down. When it\u0027s the baseline compiler running out of memory, the callback isn\u0027t invoked, and the test against this ERR_WORKER_OUT_OF_MEMORY would fail (it comes down to spinning a new thread with a new isolate, and adds a NearHeapLimitCallback that schedules a throw on the main thread isolate and stop the new isolate, and the test case sets the maximum size of both of the young and old space of the new isolate to 0 to trigger a potential deadlock if the code regressed ithttps://github.com/nodejs/node/blob/2c024cd24d0b3ab34df6bf9db1bc145db0529769/test/parallel/test-worker-nearheaplimit-deadlock.js#L4). I believe I saw this flake in the Node.js integration test in the V8 CI too.",
       "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2916a8f2_af41daa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-02T11:45:16Z",
+      "side": 1,
+      "message": "Also, the failure in Node.js worker regression test is intermittent. So the idea above may not be a very reliable reproduction. It also mostly shows up on macOS + arm64 (both in the CI, and locally for me). But at least AFAICT this CL may fix the flake if the idea is that it helps getting the NearHeapLimitCallback invoked when the baseline compiler runs out of memory during compilation, instead of directly crashing.",
+      "parentUuid": "75ce1ba7_97a9dc8f",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
