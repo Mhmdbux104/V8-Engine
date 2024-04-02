@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "421b1954_b4c2c794",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-02T08:28:28Z",
+      "side": 1,
+      "message": "Nit: maybe add line breaks here?",
+      "revId": "45be44d1cb000383523ffb9576f11f11b94895bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cc8687cb_73b5658f",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-04-02T08:06:16Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "45be44d1cb000383523ffb9576f11f11b94895bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdaf80b2_bd9181a2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9816,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-02T08:28:28Z",
+      "side": 1,
+      "message": "The \"ContextLength()\" getter seems to return an `int` so presumably this is going to be a signed comparison? Can we get into trouble if the number ends up being a negative number, or is that impossible/harmless?",
       "revId": "45be44d1cb000383523ffb9576f11f11b94895bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
