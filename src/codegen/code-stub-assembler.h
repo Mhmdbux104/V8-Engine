@@ -739,8 +739,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     // Smi shift have different result to int32 shift when the inputs are not
     // strictly limited. The CSA_DCHECK is to ensure valid inputs.
     CSA_DCHECK(
-        this, TaggedEqual(result, BitwiseOp(SmiToInt32(a), Int32Constant(shift),
-                                            Operation::kShiftLeft)));
+        this, UintPtrLessThan(WordShl(ChangeUint32ToWord(SmiToInt32(a)), shift),
+                              UintPtrConstant(0x80000000u)));
     return result;
   }
 
