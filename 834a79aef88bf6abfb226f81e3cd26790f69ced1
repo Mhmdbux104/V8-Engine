@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "067c09c4_380ccda3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-04-02T10:32:39Z",
+      "side": 1,
+      "message": "Thanks for the additional assessment that avoiding the legacy decoder pipeline is more important than keeping macro op-fusion intact in all cases. Given that, let\u0027s land this CL and not worry too much about a guarantee to not break macro-op fusion. Can you still change the title to something like `Add JCC erratum mitigation in AssembleArch(Deopt)Branch`? (Since I still think this CL is orthogonal to the question of whether an instruction is fusible or not.)",
+      "parentUuid": "50b62687_08faaed7",
+      "revId": "834a79aef88bf6abfb226f81e3cd26790f69ced1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8d7c417f_c153f56e",
@@ -84,6 +102,24 @@
       "writtenOn": "2024-03-27T22:00:33Z",
       "side": 1,
       "message": "I think the macro makes the code hard to read; in this case I would just prefer to inline/duplicate the code in `AssembleArchBranch`. That is, let\u0027s make the body of `AssembleArchBranch`:\n```\n...\n  if (CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION)) {\n    if (branch-\u003econdition \u003d\u003d kUnorderedEqual) {\n      __ aligned_j(FlagsConditionToCondition(kIsNaN), flabel, flabel_distance);\n    } else if (branch-\u003econdition \u003d\u003d kUnorderedNotEqual) {\n      __ aligned_j(FlagsConditionToCondition(kIsNaN), tlabel);\n    }\n    __ aligned_j(FlagsConditionToCondition(branch-\u003econdition), tlabel);\n    if (!branch-\u003efallthru) {\n      __ aligned_jmp(flabel, flabel_distance);\n    }\n  } else {\n    if (branch-\u003econdition \u003d\u003d kUnorderedEqual) {\n      __ j(FlagsConditionToCondition(kIsNaN), flabel, flabel_distance);\n    } else if (branch-\u003econdition \u003d\u003d kUnorderedNotEqual) {\n      __ j(FlagsConditionToCondition(kIsNaN), tlabel);\n    }\n    __ j(FlagsConditionToCondition(branch-\u003econdition), tlabel);\n    if (!branch-\u003efallthru) {\n      __ jmp(flabel, flabel_distance);\n    }\n  }\n...\n```\n(There are a couple of reasons, I think: 1. large distance between macro definition and use, 2. macro is not really reusable anyway, only usages are in AssembleArchBranch, 3. it adds one layer of indirection)",
+      "revId": "834a79aef88bf6abfb226f81e3cd26790f69ced1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34eee26a_a1f96190",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-04-02T10:32:39Z",
+      "side": 1,
+      "message": "Marking as resolved (patchset 3).",
+      "parentUuid": "d2d97109_0189ba50",
       "revId": "834a79aef88bf6abfb226f81e3cd26790f69ced1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
