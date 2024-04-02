@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0ab5d6_55d5f5e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-02T07:59:03Z",
+      "side": 1,
+      "message": "Why should this CL be merged to 12.0? The feature is disabled in this version.",
+      "revId": "bd2e19ae3ec949cdcfb14984e12f9b2dc4bb51ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
