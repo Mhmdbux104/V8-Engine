@@ -1984,6 +1984,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArm64Float64ExtractHighWord32:
       __ Umov(i.OutputRegister32(), i.InputFloat64Register(0).V2S(), 1);
       break;
+    case kArm64Float64FromWord32Pair:
+      __ uxtw(i.InputRegister64(1), i.InputRegister64(1));
+      __ orr(i.InputRegister64(0), i.InputRegister64(1),
+             Operand(i.InputRegister64(0), LSL, 32));
+      __ Fmov(i.OutputFloat64Register(), i.InputRegister64(0));
+      break;
     case kArm64Float64InsertLowWord32:
       DCHECK_EQ(i.OutputFloat64Register(), i.InputFloat64Register(0));
       __ Ins(i.OutputFloat64Register().V2S(), 0, i.InputRegister32(1));
