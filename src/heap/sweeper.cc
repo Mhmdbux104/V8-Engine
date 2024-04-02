@@ -1016,6 +1016,7 @@ void Sweeper::RawSweep(PageMetadata* p,
   }
 
   // Phase 3: Post process the page.
+  p->ReleaseSlotSet(SURVIVOR_TO_EXTERNAL_POINTER);
   CleanupTypedSlotsInFreeMemory(p, free_ranges_map, sweeping_mode);
   ClearMarkBitsAndHandleLivenessStatistics(p, live_bytes);
 
@@ -1330,6 +1331,7 @@ void Sweeper::SweepEmptyNewSpacePage(PageMetadata* page) {
 
   page->ResetAllocationStatistics();
   page->ResetAgeInNewSpace();
+  page->ReleaseSlotSet(SURVIVOR_TO_EXTERNAL_POINTER);
   page->Chunk()->ClearFlagNonExecutable(MemoryChunk::NEVER_ALLOCATE_ON_PAGE);
   paged_space->FreeDuringSweep(start, size);
   paged_space->IncreaseAllocatedBytes(0, page);
