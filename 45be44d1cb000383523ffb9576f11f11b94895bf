@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "af65e72e_bbf0c8b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-02T09:12:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421b1954_b4c2c794",
+      "revId": "45be44d1cb000383523ffb9576f11f11b94895bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cc8687cb_73b5658f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2024-04-02T08:28:28Z",
       "side": 1,
       "message": "The \"ContextLength()\" getter seems to return an `int` so presumably this is going to be a signed comparison? Can we get into trouble if the number ends up being a negative number, or is that impossible/harmless?",
+      "revId": "45be44d1cb000383523ffb9576f11f11b94895bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f68e73_bdd1ff28",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9816,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-02T09:12:01Z",
+      "side": 1,
+      "message": "It cannot return a negative number! It is impossible.\n\nScopeInfo does not really have a ContextLength field, it has a Smi ContextLocalCount: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/scope-info.tq;drc\u003dbd99d7543662990623c0594637b3844258b03af7;l\u003d121\n\nIf the context local count is negative, ContextLength will actually return 0.\n\nInterestingly, ContextLength() can either return 0, or more than 2 (MIN_CONTEXT_SLOTS). It cannot return 1 either:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/scope-info.cc;drc\u003d7c06a7a69d82892b8cd7446ed04e200dfed9eeae;l\u003d726",
+      "parentUuid": "cdaf80b2_bd9181a2",
       "revId": "45be44d1cb000383523ffb9576f11f11b94895bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
