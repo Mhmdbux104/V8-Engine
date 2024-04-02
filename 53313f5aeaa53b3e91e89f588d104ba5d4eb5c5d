@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0e6b77_756abab9",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-04-02T15:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aa401c2_4e358e8c",
+      "range": {
+        "startLine": 572,
+        "startChar": 7,
+        "endLine": 572,
+        "endChar": 24
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d580707_4c59b043",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-02T14:13:52Z",
       "side": 1,
       "message": "If we have multiple concurrent sweeping threads, each one would try to schedule this task (which is probably not a good idea). At the moment we have at most a single thread, but the rest of the code supports multiple.",
+      "range": {
+        "startLine": 686,
+        "startChar": 12,
+        "endLine": 686,
+        "endChar": 20
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f532c2a_9bf3398f",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-04-02T15:30:52Z",
+      "side": 1,
+      "message": "We could add synchonization (compare swap on `is_completed_`) to ensure only one job does the posting, but that didn\u0027t seem necessary given GetMaxConcurrency() \u003c\u003d 1.",
+      "parentUuid": "2d580707_4c59b043",
       "range": {
         "startLine": 686,
         "startChar": 12,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6afa515e_8badd849",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-04-02T15:30:52Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion, I though we should add this to avoid introducing unnecessary delay, but perhaps latency isn\u0027t critical here.\n\nNote that we can\u0027t can\u0027t simply cancel and reschedule the incremental task because we\u0027re off the main thread; we could however post a task to the main thread whose sole purpose is to cancel and reschedule the incremental sweep task.",
+      "parentUuid": "c5ba4153_6f73584b",
+      "range": {
+        "startLine": 744,
+        "startChar": 31,
+        "endLine": 744,
+        "endChar": 45
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d422a0e_2eb4b3bd",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 8
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-02T14:13:52Z",
       "side": 1,
       "message": "nit: We could have an early return here if we don\u0027t need to finalize sweeping instead of having two branches (one for `FinalizeSweep` and one for `NotifyDone`).",
+      "range": {
+        "startLine": 1037,
+        "startChar": 4,
+        "endLine": 1037,
+        "endChar": 6
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9212095f_ab702cf9",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-04-02T15:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d422a0e_2eb4b3bd",
       "range": {
         "startLine": 1037,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc92b06_853339f2",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-04-02T15:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0917068_477c8536",
+      "range": {
+        "startLine": 1094,
+        "startChar": 33,
+        "endLine": 1094,
+        "endChar": 42
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3315c16c_855324a7",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-04-02T14:13:52Z",
       "side": 1,
       "message": "Did you observe this being needed? Afaict it should not be and we should be able to replace this branch with a DCHECK (assuming we also clear the handle when the task starts to run).",
+      "range": {
+        "startLine": 1149,
+        "startChar": 8,
+        "endLine": 1149,
+        "endChar": 35
+      },
+      "revId": "53313f5aeaa53b3e91e89f588d104ba5d4eb5c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb8a725_45d40d05",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-04-02T15:30:52Z",
+      "side": 1,
+      "message": "This is needed with the new `finalize_task_`, to break the second chain, such that only 1 task is rescheduled. What can happen:\n- Incremental sweeping is delayed, concurrent sweep finishes and posts `finalize_task_`. `finalize_task_` runs and doesn\u0027t finish, calls ScheduleIncrementalSweeping(). `incremental_sweeper_handle_` here is valid (the original incremental sweeping task), which needs to be canceled to reschedule a new incremental_sweeper_handle_ immediately.\n\nIf I remove posting `finalize_task_`, then this shouldn\u0027t be needed.",
+      "parentUuid": "3315c16c_855324a7",
       "range": {
         "startLine": 1149,
         "startChar": 8,
