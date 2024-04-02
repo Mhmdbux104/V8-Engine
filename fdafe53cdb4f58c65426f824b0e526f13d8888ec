@@ -51,6 +51,23 @@
       "message": "lgtm, thanks.",
       "revId": "fdafe53cdb4f58c65426f824b0e526f13d8888ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed5a29c_0106f3a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-02T13:09:34Z",
+      "side": 1,
+      "message": "Shu\u0027s LGTM is enough :)",
+      "revId": "fdafe53cdb4f58c65426f824b0e526f13d8888ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
