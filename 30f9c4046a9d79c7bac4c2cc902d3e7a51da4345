@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "30f9c4046a9d79c7bac4c2cc902d3e7a51da4345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4960dd4c_c3bbcb36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-04-02T15:11:25Z",
+      "side": 1,
+      "message": "LGMT with nit",
+      "revId": "30f9c4046a9d79c7bac4c2cc902d3e7a51da4345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d40a6e8_12509c5c",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-04-02T15:11:25Z",
+      "side": 1,
+      "message": "nit: maybe some longer suffix makes it a bit easier to spot that this is actually stored in the union (though also ok as is).",
+      "revId": "30f9c4046a9d79c7bac4c2cc902d3e7a51da4345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
