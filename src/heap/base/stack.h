@@ -31,14 +31,23 @@ class StackVisitor {
 // of relevant GC stack regions where interesting pointers can be found.
 class V8_EXPORT_PRIVATE Stack final {
  public:
-  explicit Stack(const void* stack_start = nullptr)
-      : stack_start_(stack_start) {}
+  Stack() = default;
 
-  // Sets the start of the stack.
-  void SetStackStart(const void* stack_start) { stack_start_ = stack_start; }
+  // Sets the start of the stack to the current stack start.
+  void SetStackStart() {
+    stack_start_ = v8::base::Stack::GetStackStart();
+#ifdef V8_USE_ADDRESS_SANITIZER
+    asan_fake_stack_ = __asan_get_current_fake_stack();
+#endif  // V8_USE_ADDRESS_SANITIZER
+#if defined(__has_feature)
+#if __has_feature(safe_stack)
+    unsafe_stack_start_ = __builtin___get_unsafe_stack_top();
+#endif  // __has_feature(safe_stack)
+#endif  // defined(__has_feature)
+  }
 
   // Returns true if |slot| is part of the stack and false otherwise.
-  bool IsOnStack(const void* slot) const;
+  static bool IsOnStack(const void* slot);
 
   void IteratePointers(StackVisitor* visitor) const {
     IteratePointersUntilMarker(visitor);
@@ -111,9 +120,19 @@ class V8_EXPORT_PRIVATE Stack final {
                                        const void* stack_end) {
     DCHECK_NULL(stack->stack_marker_);
     stack->stack_marker_ = stack_end;
+#if defined(__has_feature)
+#if __has_feature(safe_stack)
+    stack->unsafe_stack_marker_ = __builtin___get_unsafe_stack_ptr();
+#endif  // __has_feature(safe_stack)
+#endif  // defined(__has_feature)
     Callback* callback = static_cast<Callback*>(argument);
     (*callback)();
     stack->stack_marker_ = nullptr;
+#if defined(__has_feature)
+#if __has_feature(safe_stack)
+    stack->unsafe_stack_marker_ = nullptr;
+#endif  // __has_feature(safe_stack)
+#endif  // defined(__has_feature)
   }
 
   template <typename Callback>
@@ -126,8 +145,17 @@ class V8_EXPORT_PRIVATE Stack final {
     {
       v8::base::MutexGuard guard(&stack->lock_);
       DCHECK_EQ(background_stacks.end(), background_stacks.find(thread));
+#ifdef V8_USE_ADDRESS_SANITIZER
+      const void* asan_fake_stack = __asan_get_current_fake_stack();
+#else
+      const void* asan_fake_stack = nullptr;
+#endif  // V8_USE_ADDRESS_SANITIZER
+      // This implicitly uses the current values (if applicable) for:
+      // - unsafe stack start
+      // - unsafe stack top
       background_stacks.emplace(
-          thread, StackSegments{v8::base::Stack::GetStackStart(), stack_end});
+          thread, StackSegments(v8::base::Stack::GetStackStart(), stack_end,
+                                asan_fake_stack));
     }
     (*callback)();
     {
@@ -136,16 +164,50 @@ class V8_EXPORT_PRIVATE Stack final {
     }
   }
 
-  const void* stack_start_;
-
+  const void* stack_start_ = nullptr;
+  const void* asan_fake_stack_ = nullptr;
   // Marker that signals end of the interesting stack region in which on-heap
   // pointers can be found.
   const void* stack_marker_ = nullptr;
+
+  // Start and marker for the unsafe stack that is used in clang with
+  // -fsanitizer=safe-stack.
+#if defined(__has_feature)
+#if __has_feature(safe_stack)
+  const void* unsafe_stack_start_ = nullptr;
+  const void* unsafe_stack_marker_ = nullptr;
+#endif
+#endif
 
   // Stack segments that may also contain pointers and should be scanned.
   struct StackSegments {
     const void* start;
     const void* top;
+    const void* asan_fake_stack = nullptr;
+#if defined(__has_feature)
+#if __has_feature(safe_stack)
+    const void* unsafe_stack_start = nullptr;
+    const void* unsafe_stack_marker = nullptr;
+#endif
+#endif
+
+    StackSegments(const void* stack_start, const void* stack_top,
+                  const void* asan_fake_stack_start = nullptr)
+        : start(stack_start),
+          top(stack_top),
+          asan_fake_stack(asan_fake_stack_start) {
+#ifdef V8_USE_ADDRESS_SANITIZER
+      if (asan_fake_stack == nullptr) {
+        asan_fake_stack = __asan_get_current_fake_stack();
+      }
+#endif  // V8_USE_ADDRESS_SANITIZER
+#if defined(__has_feature)
+#if __has_feature(safe_stack)
+      unsafe_stack_start = __builtin___get_unsafe_stack_top();
+      unsafe_stack_marker = __builtin___get_unsafe_stack_ptr();
+#endif  // __has_feature(safe_stack)
+#endif  // defined(__has_feature)
+    }
   };
   std::vector<StackSegments> inactive_stacks_;
 
