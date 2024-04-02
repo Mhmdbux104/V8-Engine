@@ -56,6 +56,30 @@
       },
       "revId": "b4082d936594c15c0c25f98e5a36aa6d0829cd31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7cd19e0_5e95a450",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-02T09:04:02Z",
+      "side": 1,
+      "message": "because `isolate-\u003eIsIsolateInBackground()` is unnecessarily repeating the word isolate.",
+      "parentUuid": "177a1434_550b3314",
+      "range": {
+        "startLine": 1959,
+        "startChar": 7,
+        "endLine": 1959,
+        "endChar": 22
+      },
+      "revId": "b4082d936594c15c0c25f98e5a36aa6d0829cd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
