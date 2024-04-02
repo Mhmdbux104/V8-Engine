@@ -208,9 +208,18 @@ bool Flag::CheckFlagChange(SetBy new_set_by, bool change_flag,
     // can also be a condition e.g. flag_name > 3. Since this is only used for
     // checks in DEBUG mode, we will just ignore the more complex conditions
     // for now - that will just lead to a nullptr which won't be followed.
-    implied_by_ptr_ = static_cast<Flag*>(FindImplicationFlagByName(
-        implied_by[0] == '!' ? implied_by + 1 : implied_by));
-    DCHECK_NE(implied_by_ptr_, this);
+    // Explicitly skip the check when more complex expressions are used, to
+    // avoid crashes in debug builds.
+    bool found_nonw = false;
+    for (auto ch = implied_by[0] == '!' ? implied_by + 1 : implied_by;
+         !found_nonw && *ch; ++ch) {
+      if (!isalnum(*ch) && *ch != '_') found_nonw = true;
+    }
+    if (!found_nonw) {
+      implied_by_ptr_ = static_cast<Flag*>(FindImplicationFlagByName(
+          implied_by[0] == '!' ? implied_by + 1 : implied_by));
+      DCHECK_NE(implied_by_ptr_, this);
+    }
 #endif
   }
   return change_flag;
