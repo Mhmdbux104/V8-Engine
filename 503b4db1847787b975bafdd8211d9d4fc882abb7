@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c3997a_6d7cb977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-04-02T14:11:17Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "503b4db1847787b975bafdd8211d9d4fc882abb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f14534d_43a23604",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-04-02T13:54:15Z",
       "side": 1,
       "message": "was not having this here previously a bug for existing protectors?",
+      "range": {
+        "startLine": 494,
+        "startChar": 11,
+        "endLine": 494,
+        "endChar": 41
+      },
+      "revId": "503b4db1847787b975bafdd8211d9d4fc882abb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2129bc_47dd4b1a",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-04-02T14:11:17Z",
+      "side": 1,
+      "message": "No, since the current protectors (except the one I\u0027m modifying) won\u0027t fire here; unified this to have the same set of protectors checked when we set the prototype manually vs when defining a class.",
+      "parentUuid": "2f14534d_43a23604",
       "range": {
         "startLine": 494,
         "startChar": 11,
