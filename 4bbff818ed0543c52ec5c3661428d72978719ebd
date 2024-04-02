@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9b9f6f_143fd6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-02T15:22:04Z",
+      "side": 1,
+      "message": "This might seem really dumb, but it came up while trying out --max_opt in a test case -- and it seems that --max_opt is just completely broken in DEBUG builds due to some implication checks, resulting in runtime failures.\n\nThere is definitely a better fix, just wanted to get this done to keep it moving",
+      "revId": "4bbff818ed0543c52ec5c3661428d72978719ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
