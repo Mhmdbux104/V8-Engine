@@ -50,6 +50,24 @@
       "message": "nit: maybe some longer suffix makes it a bit easier to spot that this is actually stored in the union (though also ok as is).",
       "revId": "30f9c4046a9d79c7bac4c2cc902d3e7a51da4345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7ae950_0b2e87a8",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-02T15:36:40Z",
+      "side": 1,
+      "message": "I wanted to have a named union here but then I would need to provide that union with a constructor/destructor, and that felt like overkill. Ideally we just wouldn\u0027t have the construction here and would return different StackFrame wrappers around the data. I\u0027ll keep as-is and leave anything more to further cleanups.",
+      "parentUuid": "2d40a6e8_12509c5c",
+      "revId": "30f9c4046a9d79c7bac4c2cc902d3e7a51da4345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
