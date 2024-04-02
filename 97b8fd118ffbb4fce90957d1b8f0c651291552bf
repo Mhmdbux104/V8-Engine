@@ -128,6 +128,23 @@
       "message": "ping bikineev",
       "revId": "97b8fd118ffbb4fce90957d1b8f0c651291552bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a447ce03_e38ed012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-02T09:14:00Z",
+      "side": 1,
+      "message": "lgtm (sorry, I thought I lgtmed it last week)",
+      "revId": "97b8fd118ffbb4fce90957d1b8f0c651291552bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
