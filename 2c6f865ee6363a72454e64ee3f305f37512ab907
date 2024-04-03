@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24146bc5_ebea21c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-03T10:08:09Z",
+      "side": 1,
+      "message": "PTAL! I guess another solution (to have tighter input location array size) would be to identify duplicates when iterating the DeoptFrame. Basically having a deduplicator in DeepForEachInput. But that sounds expensive. So I\u0027d rather just skip the locations in the code generator.",
+      "revId": "2c6f865ee6363a72454e64ee3f305f37512ab907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
