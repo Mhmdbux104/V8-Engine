@@ -3135,8 +3135,6 @@ Node* WasmGraphBuilder::BuildCallRef(const wasm::FunctionSig* sig,
         AssertNotNull(func_ref, wasm::kWasmFuncRef /* good enough */, position);
   }
 
-  auto end_label = gasm_->MakeLabel(MachineType::PointerRepresentation());
-
   Node* internal_function;
   if (null_check == kWithNullCheck &&
       null_check_strategy_ == NullCheckStrategy::kTrapHandler) {
@@ -3162,19 +3160,8 @@ Node* WasmGraphBuilder::BuildCallRef(const wasm::FunctionSig* sig,
   Node* target = gasm_->LoadFromObject(
       MachineType::Pointer(), internal_function,
       wasm::ObjectAccess::ToTagged(WasmInternalFunction::kCallTargetOffset));
-  Node* is_null_target = gasm_->WordEqual(target, gasm_->IntPtrConstant(0));
-  gasm_->GotoIfNot(is_null_target, &end_label, target);
-  {
-    // Compute the call target from the (on-heap) wrapper code. The cached
-    // target can only be null for WasmJSFunctions.
-    Node* call_target = BuildLoadCodeEntrypointViaCodePointer(
-        internal_function, WasmInternalFunction::kCodeOffset);
-    gasm_->Goto(&end_label, call_target);
-  }
 
-  gasm_->Bind(&end_label);
-
-  args[0] = end_label.PhiAt(0);
+  args[0] = target;
 
   Node* call = continuation == kCallContinues
                    ? BuildWasmCall(sig, args, rets, position, ref)
