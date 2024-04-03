@@ -184,6 +184,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d0338d6_d165a520",
+        "filename": "src/wasm/wasm-managed-tags.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-03T13:51:50Z",
+      "side": 1,
+      "message": "I guess this is because the external C-API header uses that namespace (see `v8/third_party/wasm-api/wasm.hh`). +Jakob to confirm.",
+      "parentUuid": "f6f35112_63ced160",
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab5e1ca3_8a2c0ac9",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 5

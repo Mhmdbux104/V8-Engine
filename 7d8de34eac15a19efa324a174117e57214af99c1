@@ -16,6 +16,57 @@
       "message": "+Clemens for src/wasm and src/d8",
       "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b69237_577cf5c8",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-03T13:51:50Z",
+      "side": 1,
+      "message": "Why did you choose this style of defining a macro list over just a sequence of `ASSIGN_EXTERNAL_POINTER_TAG_FOR_MANAGED`?",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cebcd7d_b76f1fc9",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-03T13:51:50Z",
+      "side": 1,
+      "message": "Just an idea: Would it also work (and maybe be simpler) to just use `CppType::kTagForManaged`, and add that as a static constant to each class that\u0027s wrapped in a `Managed`?",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9283ea53_5f5d7499",
+        "filename": "src/wasm/wasm-managed-tags.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-03T13:51:50Z",
+      "side": 1,
+      "message": "Other wasm headers have the `#if !V8_ENABLE_WEBASSEMBLY` check at the beginning. Should we do the same here?\nThis header is only included in `BUILD.gn` if Wasm is enabled, so this check would prevent us from accidentally including it unconditionally.",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
