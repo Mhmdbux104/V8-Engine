@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ecba86_024fd978",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-03T13:08:06Z",
+      "side": 1,
+      "message": "PTAL (this is implementing your great idea to call on-heap Wasm-to-JS wrappers via a trampoline).\n\nManos FYI as this fixes a TODO you left.",
+      "revId": "348d01c702f8c42a52e463d14830618660561918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
