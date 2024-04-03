@@ -4233,6 +4233,13 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
   if (shared->is_toplevel() || shared->is_wrapped()) {
     // If it's a top-level script, report compilation to the debugger.
     Handle<Script> script(Script::cast(shared->script()), isolate);
+    Script::InitLineEnds(isolate, script);
+    Script::PositionInfo info;
+    Script::GetPositionInfo(script, i::String::cast(script->source())->length(), &info);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "endLine", info.line);
+    // script->id()
+    // also trace hash here
     isolate->debug()->OnAfterCompile(script);
   }
 }

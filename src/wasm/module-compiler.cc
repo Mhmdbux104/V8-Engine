@@ -2696,6 +2696,8 @@ void AsyncCompileJob::FinishCompile(bool is_after_cache_hit) {
   {
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm.detailed"),
                  "wasm.Debug.OnAfterCompile");
+    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "module_compiled_2");
     isolate_->debug()->OnAfterCompile(script);
   }
 
