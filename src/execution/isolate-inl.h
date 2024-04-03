@@ -110,6 +110,8 @@ Tagged<Object> Isolate::exception() {
 
 void Isolate::set_exception(Tagged<Object> exception_obj) {
   DCHECK(!IsException(exception_obj, this));
+  printf("Set exception now\n");
+  isolate_data()->set_fast_c_call_threw_exception();
   thread_local_top()->exception_ = exception_obj;
 }
 
