@@ -1330,6 +1330,27 @@ class MaglevFrameTranslationBuilder {
     return kNotDuplicated;
   }
 
+  template <typename T>
+  bool BuildCapturedObject(const T& object, int slot_count) {
+    int dup_id = GetDuplicatedId(object.id);
+    if (dup_id != kNotDuplicated) {
+      translation_array_builder_->DuplicateObject(dup_id);
+      return false;
+    }
+    translation_array_builder_->BeginCapturedObject(slot_count);
+    return true;
+  }
+
+  template <typename T>
+  bool BuildCapturedObject(const T& object, int slot_count,
+                           const InputLocation*& input_location) {
+    if (!BuildCapturedObject(object, slot_count)) {
+      input_location += object.GetInputLocationsArraySize();
+      return false;
+    }
+    return true;
+  }
+
   void BuildHeapNumber(Float64 number) {
     Handle<Object> value =
         local_isolate_->factory()->NewHeapNumberFromBits<AllocationType::kOld>(
@@ -1338,13 +1359,9 @@ class MaglevFrameTranslationBuilder {
   }
 
   void BuildFastObject(const FastObject& object) {
-    int dup_id = GetDuplicatedId(object.id);
-    if (dup_id != kNotDuplicated) {
-      translation_array_builder_->DuplicateObject(dup_id);
+    if (!BuildCapturedObject(object, object.instance_size / kTaggedSize)) {
       return;
     }
-    translation_array_builder_->BeginCapturedObject(object.instance_size /
-                                                    kTaggedSize);
     translation_array_builder_->StoreLiteral(
         GetDeoptLiteral(*object.map.object()));
     translation_array_builder_->StoreLiteral(
@@ -1361,12 +1378,9 @@ class MaglevFrameTranslationBuilder {
 
   void BuildFastContext(FastContext context,
                         const InputLocation*& input_location) {
-    int dup_id = GetDuplicatedId(context.id);
-    if (dup_id != kNotDuplicated) {
-      translation_array_builder_->DuplicateObject(dup_id);
+    if (!BuildCapturedObject(context, context.length + 2, input_location)) {
       return;
     }
-    translation_array_builder_->BeginCapturedObject(context.length + 2);
     translation_array_builder_->StoreLiteral(
         GetDeoptLiteral(*context.map.object()));
     translation_array_builder_->StoreLiteral(
@@ -1416,13 +1430,10 @@ class MaglevFrameTranslationBuilder {
         translation_array_builder_->StoreLiteral(
             GetDeoptLiteral(*array.cow_value.object()));
         break;
-      case FastFixedArray::kTagged: {
-        int dup_id = GetDuplicatedId(array.id);
-        if (dup_id != kNotDuplicated) {
-          translation_array_builder_->DuplicateObject(dup_id);
+      case FastFixedArray::kTagged:
+        if (!BuildCapturedObject(array, array.length + 2)) {
           return;
         }
-        translation_array_builder_->BeginCapturedObject(array.length + 2);
         translation_array_builder_->StoreLiteral(
             GetDeoptLiteral(*local_isolate_->factory()->fixed_array_map()));
         translation_array_builder_->StoreLiteral(
@@ -1431,14 +1442,10 @@ class MaglevFrameTranslationBuilder {
           BuildFieldValue(array.values[i]);
         }
         break;
-      }
-      case FastFixedArray::kDouble: {
-        int dup_id = GetDuplicatedId(array.id);
-        if (dup_id != kNotDuplicated) {
-          translation_array_builder_->DuplicateObject(dup_id);
+      case FastFixedArray::kDouble:
+        if (!BuildCapturedObject(array, array.length + 2)) {
           return;
         }
-        translation_array_builder_->BeginCapturedObject(array.length + 2);
         translation_array_builder_->StoreLiteral(GetDeoptLiteral(
             *local_isolate_->factory()->fixed_double_array_map()));
         translation_array_builder_->StoreLiteral(
@@ -1453,7 +1460,6 @@ class MaglevFrameTranslationBuilder {
           }
         }
         break;
-      }
     }
   }
 
