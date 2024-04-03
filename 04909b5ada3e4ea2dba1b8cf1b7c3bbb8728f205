@@ -585,6 +585,24 @@
       "parentUuid": "ebfdd26b_a868f81f",
       "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deed1f11_39e7a83d",
+        "filename": "test/unittests/regexp/regexp-grammar.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-03T09:19:49Z",
+      "side": 1,
+      "message": "D\u0027oh - right, I didn\u0027t tick the ecma box. OK, the pattern is indeed fine.",
+      "parentUuid": "6503f997_097aca45",
+      "revId": "04909b5ada3e4ea2dba1b8cf1b7c3bbb8728f205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
