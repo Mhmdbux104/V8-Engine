@@ -259,6 +259,13 @@ FrameTranslationBuilder::ToFrameTranslation(LocalFactory* factory) {
   return result;
 }
 
+base::OwnedVector<uint8_t> FrameTranslationBuilder::ToFrametranslationWasm() {
+  DCHECK(!v8_flags.turbo_compress_frame_translations);
+  auto result = base::OwnedVector<uint8_t>::New(contents_.size());
+  std::memcpy(result.data(), contents_.data(), result.size());
+  return result;
+}
+
 void FrameTranslationBuilder::BeginBuiltinContinuationFrame(
     BytecodeOffset bytecode_offset, int literal_id, unsigned height) {
   auto opcode = TranslationOpcode::BUILTIN_CONTINUATION_FRAME;
@@ -282,6 +289,12 @@ void FrameTranslationBuilder::BeginWasmInlinedIntoJSFrame(
   auto opcode = TranslationOpcode::WASM_INLINED_INTO_JS_FRAME;
   Add(opcode, SignedOperand(bailout_id.ToInt()), SignedOperand(literal_id),
       SignedOperand(height));
+}
+
+void FrameTranslationBuilder::BeginLiftoffFrame(BytecodeOffset bailout_id,
+                                                unsigned height) {
+  auto opcode = TranslationOpcode::WASM_LIFTOFF_FRAME;
+  Add(opcode, SignedOperand(bailout_id.ToInt()), SignedOperand(height));
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
