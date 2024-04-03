@@ -696,8 +696,7 @@ MaybeLocal<T> Shell::CompileString(Isolate* isolate, Local<Context> context,
   return result;
 }
 
-namespace {
-// For testing.
+//  For testing.
 const int kHostDefinedOptionsLength = 2;
 const uint32_t kHostDefinedOptionsMagicConstant = 0xF1F2F3F0;
 
@@ -867,8 +866,6 @@ void D8WasmAsyncResolvePromiseCallback(
       std::make_unique<D8WasmAsyncResolvePromiseTask>(
           isolate, context, resolver, result, success));
 }
-
-}  // namespace
 
 // Executes a string within the current v8 context.
 bool Shell::ExecuteString(Isolate* isolate, Local<String> source,

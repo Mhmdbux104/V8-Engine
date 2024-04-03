@@ -18,6 +18,10 @@
 #include "src/objects/struct.h"
 #include "torque-generated/bit-fields.h"
 
+#ifdef V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/wasm-code-manager.h"
+#endif
+
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -27,10 +31,6 @@ namespace internal {
 
 class FunctionLiteral;
 class StructBodyDescriptor;
-
-namespace wasm {
-class NativeModule;
-}  // namespace wasm
 
 #include "torque-generated/src/objects/script-tq.inc"
 
