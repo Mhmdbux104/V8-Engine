@@ -23,6 +23,7 @@
 #include "src/base/platform/wrappers.h"
 #include "src/d8/async-hooks-wrapper.h"
 #include "src/heap/parked-scope.h"
+#include "src/objects/managed.h"
 
 namespace v8 {
 
@@ -184,6 +185,9 @@ class SerializationDataQueue {
 
 class Worker : public std::enable_shared_from_this<Worker> {
  public:
+  static constexpr i::ExternalPointerTag kExternalPointerTag =
+      i::kGenericManagedTag;
+
   explicit Worker(const char* script);
   ~Worker();
 
