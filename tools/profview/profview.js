@@ -211,93 +211,86 @@ let main = {
 };
 
 const CATEGORY_COLOR = "#f5f5f5";
-const bucketDescriptors =
-  [
+const bucketDescriptors = [
   {
-    kinds: ["JS_IGNITION", "BC"],
-    color: "#dd2c00",
-    backgroundColor: "#ff9e80",
-    text: "JS Ignition"
+    kinds: ['JS_IGNITION', 'BC'],
+    color: '#dd2c00',
+    backgroundColor: '#ff9e80',
+    text: 'JS Ignition'
   },
   {
-    kinds: ["JS_SPARKPLUG"],
-    color: "#b3005b",
-    backgroundColor: "#ff9e80",
-    text: "JS Sparkplug"
+    kinds: ['JS_SPARKPLUG'],
+    color: '#b3005b',
+    backgroundColor: '#ff9e80',
+    text: 'JS Sparkplug'
   },
   {
-    kinds: ["JS_MAGLEV"],
-    color: "#693eb8",
-    backgroundColor: "#d80093",
-    text: "JS Maglev"
+    kinds: ['JS_MAGLEV'],
+    color: '#693eb8',
+    backgroundColor: '#d80093',
+    text: 'JS Maglev'
   },
   {
-    kinds: ["JS_TURBOFAN"],
-    color: "#64dd17",
-    backgroundColor: "#80e27e",
-    text: "JS Turbofan"
+    kinds: ['JS_TURBOFAN'],
+    color: '#64dd17',
+    backgroundColor: '#80e27e',
+    text: 'JS Turbofan'
+  },
+  {kinds: ['IC'], color: '#ff6d00', backgroundColor: '#ffab40', text: 'IC'}, {
+    kinds: ['STUB', 'BUILTIN', 'REGEXP'],
+    color: '#ffd600',
+    backgroundColor: '#ffea00',
+    text: 'Other generated'
   },
   {
-    kinds: ["IC"],
-    color: "#ff6d00",
-    backgroundColor: "#ffab40",
-    text: "IC"
+    kinds: ['CPP', 'LIB'],
+    color: '#304ffe',
+    backgroundColor: '#6ab7ff',
+    text: 'C++'
   },
   {
-    kinds: ["STUB", "BUILTIN", "REGEXP"],
-    color: "#ffd600",
-    backgroundColor: "#ffea00",
-    text: "Other generated"
+    kinds: ['CPP_EXT'],
+    color: '#003c8f',
+    backgroundColor: '#c0cfff',
+    text: 'C++/external'
   },
   {
-    kinds: ["CPP", "LIB"],
-    color: "#304ffe",
-    backgroundColor: "#6ab7ff",
-    text: "C++"
+    kinds: ['CPP_PARSE'],
+    color: '#aa00ff',
+    backgroundColor: '#ffb2ff',
+    text: 'C++/Parser'
   },
   {
-    kinds: ["CPP_EXT"],
-    color: "#003c8f",
-    backgroundColor: "#c0cfff",
-    text: "C++/external"
+    kinds: ['CPP_COMP_BC'],
+    color: '#43a047',
+    backgroundColor: '#88c399',
+    text: 'C++/Bytecode compiler'
   },
   {
-    kinds: ["CPP_PARSE"],
-    color: "#aa00ff",
-    backgroundColor: "#ffb2ff",
-    text: "C++/Parser"
+    kinds: ['CPP_COMP_BASELINE'],
+    color: '#8fba29',
+    backgroundColor: '#5a8000',
+    text: 'C++/Baseline compiler'
   },
   {
-    kinds: ["CPP_COMP_BC"],
-    color: "#43a047",
-    backgroundColor: "#88c399",
-    text: "C++/Bytecode compiler"
+    kinds: ['CPP_COMP'],
+    color: '#00e5ff',
+    backgroundColor: '#6effff',
+    text: 'C++/Compiler'
   },
   {
-    kinds: ["CPP_COMP_BASELINE"],
-    color: "#43a047",
-    backgroundColor: "#5a8000",
-    text: "C++/Baseline compiler"
+    kinds: ['CPP_GC'],
+    color: '#6200ea',
+    backgroundColor: '#e1bee7',
+    text: 'C++/GC'
   },
   {
-    kinds: ["CPP_COMP"],
-    color: "#00e5ff",
-    backgroundColor: "#6effff",
-    text: "C++/Compiler"
-  },
-  {
-    kinds: ["CPP_GC"],
-    color: "#6200ea",
-    backgroundColor: "#e1bee7",
-    text: "C++/GC"
-  },
-  {
-    kinds: ["UNKNOWN"],
-    color: "#bdbdbd",
-    backgroundColor: "#efefef",
-    text: "Unknown"
+    kinds: ['UNKNOWN'],
+    color: '#bdbdbd',
+    backgroundColor: '#efefef',
+    text: 'Unknown'
   }
-  ];
+];
 
 let kindToBucketDescriptor = {};
 for (let i = 0; i < bucketDescriptors.length; i++) {
@@ -353,8 +346,6 @@ function codeTypeToText(type) {
       return "JS Ignition";
     case "JS_SPARKPLUG":
       return "JS Sparkplug";
-    case "JS_TURBOPROP":
-      return "JS Turboprop";
     case "JS_MAGLEV":
       return "JS Maglev";
     case "JS_TURBOFAN":
@@ -1050,11 +1041,12 @@ class TimelineView {
       let func = file.functions[file.code[currentCodeId].func];
       for (let i = 0; i < func.codes.length; i++) {
         let code = file.code[func.codes[i]];
-        if (code.kind === "Opt") {
+        if (code.kind === 'Opt' || code.kind === 'Maglev' ||
+            code.kind === 'Sparkplug') {
           if (code.deopt) {
             // Draw deoptimization mark.
             let x = timestampToX(code.deopt.tm);
-            ctx.lineWidth = 0.7;
+            ctx.lineWidth = 1;
             ctx.strokeStyle = "red";
             ctx.beginPath();
             ctx.moveTo(x - 3, y - 3);
@@ -1065,10 +1057,23 @@ class TimelineView {
             ctx.lineTo(x + 3, y - 3);
             ctx.stroke();
           }
+          let code_type = 'UNKNOWN';
+          switch (code.kind) {
+            case 'Opt':
+              code_type = 'JS_TURBOFAN';
+              break;
+            case 'Maglev':
+              code_type = 'JS_MAGLEV';
+              break;
+            case 'Sparkplug':
+              code_type = 'JS_SPARKPLUG';
+              break;
+          }
+
           // Draw optimization mark.
           let x = timestampToX(code.tm);
-          ctx.lineWidth = 0.7;
-          ctx.strokeStyle = "blue";
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = kindToBucketDescriptor[code_type].color;
           ctx.beginPath();
           ctx.moveTo(x - 3, y - 3);
           ctx.lineTo(x, y);
@@ -1269,7 +1274,7 @@ class SummaryView {
       makeCollapsible(row, arrow);
     }
 
-    function expandOptimizedFunctionList(row, arrow, list, indent, kind) {
+    function expandOptimizedFunctionList(row, arrow, list, indent) {
       let index = row.rowIndex;
       for (let i = 0; i < list.length; i++) {
         let childRow = rows.insertRow(index + 1);
@@ -1309,8 +1314,7 @@ class SummaryView {
         arrow.textContent = COLLAPSED_ARROW;
         if (kind === "opt") {
           row.onclick = () => {
-            expandOptimizedFunctionList(
-                row, arrow, list.functions, indent + 1, kind);
+            expandOptimizedFunctionList(row, arrow, list.functions, indent + 1);
           };
         } else {
           row.onclick = () => {
@@ -1323,28 +1327,27 @@ class SummaryView {
     }
 
     addRow("Total function count:", stats.functionCount);
+    addRow('Baseline function count:', stats.baselineFunctionCount);
     addRow("Optimized function count:", stats.optimizedFunctionCount, 1);
-    if (stats.turbopropOptimizedFunctionCount != 0) {
-      addRow("Turboprop optimized function count:", stats.turbopropOptimizedFunctionCount, 1);
-    }
+    addRow(
+        'Maglev optimized function count:', stats.maglevOptimizedFunctionCount,
+        1);
     addRow("Deoptimized function count:", stats.deoptimizedFunctionCount, 2);
 
+    addExpandableRow(
+        'Baseline compilation count:', stats.baselineCompilations, 0, 'opt');
     addExpandableRow("Optimization count:", stats.optimizations, 0, "opt");
-    if (stats.turbopropOptimizedFunctionCount != 0) {
-      addExpandableRow("Turboprop Optimization count:", stats.turbopropOptimizations, 0, "tp");
-    }
+    addExpandableRow(
+        'Maglev Optimization count:', stats.maglevOptimizations, 0, 'opt');
+
     let deoptCount = stats.eagerDeoptimizations.count +
-        stats.softDeoptimizations.count + stats.lazyDeoptimizations.count;
+        stats.lazyDeoptimizations.count +
+        stats.dependencyChangeDeoptimizations.count;
     addRow("Deoptimization count:", deoptCount);
     addExpandableRow("Eager:", stats.eagerDeoptimizations, 1, "eager");
     addExpandableRow("Lazy:", stats.lazyDeoptimizations, 1, "lazy");
-    addExpandableRow("Soft:", stats.softDeoptimizations, 1, "soft");
-    if (stats.softBailouts.count != 0) {
-      addExpandableRow("SoftBailout:", stats.softBailouts, 1, "softbailout");
-    }
-    if (stats.eagerBailouts.count != 0) {
-      addExpandableRow("EagerBailout:", stats.eagerBailouts, 1, "eagerbailout");
-    }
+    addExpandableRow(
+        'Dependency change:', stats.dependencyChangeDeoptimizations, 1, 'deps');
 
     table.appendChild(rows);
     this.element.appendChild(table);
