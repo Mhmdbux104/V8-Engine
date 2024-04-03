@@ -16,6 +16,69 @@
       "message": "ptal.\n\nI was wondering earlier what would happen if we swept on-heap collection backing stores first. The rationale being that these are more likely to be large objects that require finalization on the main thread, and it might be beneficial to sweep those first.\nI was expecting this to have no impact. I see that it is within noise for S2 and S3 on Linux and Mac. On Win S2 improves by 0.4% (which I consider outside noise), so maybe it does have impact in some cases.\nLet\u0027s discuss tomorrow.",
       "revId": "ac4ee20c18a2841bc7a6a93d878619180539d734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f902bd_cf0efe6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-03T18:24:19Z",
+      "side": 1,
+      "message": "Interesting data. This would mean that workloads are collection heavy, right?",
+      "revId": "ac4ee20c18a2841bc7a6a93d878619180539d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3ee665_377bc6ab",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-03T18:24:19Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment here saying that `Callback` should return false if the iteration should be aborted and true if it should continue.",
+      "range": {
+        "startLine": 411,
+        "startChar": 19,
+        "endLine": 411,
+        "endChar": 27
+      },
+      "revId": "ac4ee20c18a2841bc7a6a93d878619180539d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb438824_f19c425a",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-03T18:24:19Z",
+      "side": 1,
+      "message": "Reading the CL I wonder if it\u0027s not more intuitive to keep `SpaceStates` and the iteration and\na. sort `space_states_`, and\nb. keep a second vector for mapping from space index to `SpaceState`.\n\nEssentially:\n```\nSpaceStates prioritized_space_states_;\nusing SpaceStateMap \u003d vector\u003cSpaceState*\u003e;\nSpaceStateMap space_states_;\n```\n\nThen the iteration would use `for (SpaceState\u0026 space_state : prioritized_space_states_) {}` and we could still have `space_states_[space-\u003eid()]`.\n\nI would find this more intuitive. wdyt?",
+      "range": {
+        "startLine": 596,
+        "startChar": 11,
+        "endLine": 596,
+        "endChar": 24
+      },
+      "revId": "ac4ee20c18a2841bc7a6a93d878619180539d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
