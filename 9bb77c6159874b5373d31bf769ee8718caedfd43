@@ -110,6 +110,30 @@
       },
       "revId": "9bb77c6159874b5373d31bf769ee8718caedfd43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91b8292_714ae6d4",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T12:53:23Z",
+      "side": 1,
+      "message": "I think it\u0027s nicer this way.",
+      "parentUuid": "91369e34_8ecca8b7",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "9bb77c6159874b5373d31bf769ee8718caedfd43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

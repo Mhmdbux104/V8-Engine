@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfcf76a_be7c7af2",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T12:53:23Z",
+      "side": 1,
+      "message": "To be or not to be...",
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1effb30d_6ad5cb93",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T12:53:23Z",
+      "side": 1,
+      "message": "We should probably be fine with just `ASSIGN_EXTERNAL_POINTER_TAG_FOR_MANAGED(ModuleEmbedderData, kGenericManagedTag)`.",
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5216beab_1994567c",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T12:53:23Z",
+      "side": 1,
+      "message": "Could you please try to add `::v8::internal::` prefix in order to be able to use the macro from any namespace?",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e51670a_03f16129",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T12:53:23Z",
+      "side": 1,
+      "message": "Maybe `kTag`?",
+      "range": {
+        "startLine": 67,
+        "startChar": 38,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f35112_63ced160",
+        "filename": "src/wasm/wasm-managed-tags.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T12:53:23Z",
+      "side": 1,
+      "message": "Question to Wasm folks, did we just forget to add `namespace v8` around `namespace wasm` in `c-api.cc`?",
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5e1ca3_8a2c0ac9",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T12:53:23Z",
+      "side": 1,
+      "message": "Maybe now it\u0027ll work to move this macro down to the class definition.",
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
