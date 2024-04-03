@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9bd1fc0_0acdf7d4",
+        "filename": "include/v8-wasm.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T20:37:55Z",
+      "side": 1,
+      "message": "I don\u0027t see any issues.",
+      "parentUuid": "a40a5181_0c8926bd",
+      "revId": "19d4a9c6e7e9f80e38a21054a566afe6266605f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25d78cad_f8a5a6b4",
         "filename": "src/d8/async-hooks-wrapper.h",
         "patchSetId": 12
@@ -89,6 +107,30 @@
       "side": 1,
       "message": "Potentially, yeah. But we have some phrasing in the VRP rules that d8-specific features are generally out of scope, and the fuzzer so far doesn\u0027t seem to find these issues. I\u0027m a bit hesitant to introduce new tags because we only have a fairly small number of them available.",
       "parentUuid": "25d78cad_f8a5a6b4",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "19d4a9c6e7e9f80e38a21054a566afe6266605f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218c9965_c9c08431",
+        "filename": "src/d8/async-hooks-wrapper.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T20:37:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "39e19ee5_f79c479c",
       "range": {
         "startLine": 33,
         "startChar": 16,
@@ -136,6 +178,30 @@
       "side": 1,
       "message": "Nice idea, gave it a shot and it seems to work! Let me know what you think",
       "parentUuid": "88f702db_d3df76c2",
+      "range": {
+        "startLine": 52,
+        "startChar": 68,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "19d4a9c6e7e9f80e38a21054a566afe6266605f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0113881a_bd70eae5",
+        "filename": "src/objects/managed-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T20:37:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7fe10b43_865aaf0d",
       "range": {
         "startLine": 52,
         "startChar": 68,
