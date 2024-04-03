@@ -2786,6 +2786,40 @@ TNode<IntPtrT> CodeStubAssembler::LoadPropertyArrayLength(
       ChangeUint32ToWord(DecodeWord32<PropertyArray::LengthField>(value)));
 }
 
+TNode<IntPtrT> CodeStubAssembler::LoadPropertyArraySize(
+    TNode<PropertyArray> object) {
+  TNode<IntPtrT> length = LoadPropertyArrayLength(object);
+  return IntPtrAdd(IntPtrMul(length, IntPtrConstant(kTaggedSize)),
+                   IntPtrConstant(PropertyArray::kHeaderSize));
+}
+
+TNode<Object> CodeStubAssembler::LoadInObjectProperties(
+    TNode<HeapObject> object) {
+  // may try GCUnsafeReferenceToRawPtr.
+  TNode<Map> map = LoadMap(object);
+  CSA_DCHECK(this, IsJSObjectMap(map));
+  TNode<IntPtrT> properties_offset =
+      ChangeInt32ToIntPtr(LoadObjectField<Uint8T>(
+          map, Map::kInobjectPropertiesStartOrConstructorFunctionIndexOffset));
+  return ReinterpretCast<Object>(IntPtrSub(
+      IntPtrAdd(BitcastTaggedToWord(object),
+                IntPtrMul(properties_offset, IntPtrConstant(kTaggedSize))),
+      IntPtrConstant(kHeapObjectTag)));
+}
+
+TNode<IntPtrT> CodeStubAssembler::LoadInObjectPropertiesSize(
+    TNode<HeapObject> object) {
+  // may try GCUnsafeReferenceToRawPtr.
+  TNode<Map> map = LoadMap(object);
+  CSA_DCHECK(this, IsJSObjectMap(map));
+  // TNode<IntPtrT> properties_index =
+  // LoadMapInobjectPropertiesStartInWords(map); TNode<IntPtrT>
+  // instance_size_in_words = LoadMapInstanceSizeInWords(map);
+  // IntPtrSub(instance_size_in_words, properties_index);
+
+  return IntPtrMul(MapUsedInObjectProperties(map), IntPtrConstant(kTaggedSize));
+}
+
 TNode<RawPtrT> CodeStubAssembler::LoadJSTypedArrayDataPtr(
     TNode<JSTypedArray> typed_array) {
   // Data pointer = external_pointer + static_cast<Tagged_t>(base_pointer).

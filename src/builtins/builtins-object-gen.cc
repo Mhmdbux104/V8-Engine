@@ -388,6 +388,115 @@ TF_BUILTIN(ObjectPrototypeHasOwnProperty, ObjectBuiltinsAssembler) {
   Return(CallRuntime(Runtime::kObjectHasOwnProperty, context, object, key));
 }
 
+void ObjectBuiltinsAssembler::CheckAccessorProperty(TNode<JSReceiver> object,
+                                                    Label* if_has) {
+  // Introduce this method check for not accessor and not enumable properties in
+  // object will bring perf regression to micro case, try to save whether there
+  // is an accessor in DescriptorArray may mitigate the perf loss.
+  /*
+  Micro case:
+  var a = {};
+  var b = {a: 1, b: 2, c: 3, d: 4};
+
+  var startTime = performance.now();
+  for(let i = 0; i < 1e8; i++){
+    Object.assign(a,b);
+    a = {};
+  }
+  var endTime = performance.now();
+
+  console.log(`took ${endTime - startTime} milliseconds`);
+  */
+  // Before this method: opt vs baseline: 1000 ms vs 8000 ms
+  // After this method: opt vs baseline: 3500 ms vs 8000 ms
+  TVARIABLE(IntPtrT, var_result_index, IntPtrConstant(0));
+  TVARIABLE(IntPtrT, var_descriptor_number, IntPtrConstant(0));
+  TNode<Map> map = LoadMap(object);
+  // Print("\nCheckAccessorProperty source is:\n", object);
+  //  Let desc be ? O.[[GetOwnProperty]](key).
+  TNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
+  Label loop(this, {&var_descriptor_number, &var_result_index}),
+      after_loop(this), next_descriptor(this);
+  TNode<Uint32T> bit_field3 = LoadMapBitField3(map);
+
+  // TNode<IntPtrT> array_length = LoadArrayLength(descriptors);
+  // Print("array length is: ", Unsigned(array_length));
+
+  // What's diff between all_desc_number and desc_number?
+  // It seems babel-minify in webtooling have some case with diff value in
+  // all_desc_number and desc_number, one is 0x16, another is 0x14, we should
+  // use 0x14, because we could find there is 20 properties in object. It seems
+  // the desc number in map is precise, the length of descriptors array is not
+  // precise.
+  // TNode<UintPtrT> all_desc_number =
+  // ChangeUint32ToWord(LoadObjectField<Uint16T>(descriptors,
+  // DescriptorArray::kNumberOfAllDescriptorsOffset)); Print("all_desc_number
+  // is: ", all_desc_number); TNode<UintPtrT> desc_number =
+  // ChangeUint32ToWord(LoadObjectField<Uint16T>(descriptors,
+  // DescriptorArray::kNumberOfDescriptorsOffset));
+  TNode<UintPtrT> desc_number =
+      DecodeWordFromWord32<Map::Bits3::NumberOfOwnDescriptorsBits>(bit_field3);
+  // Check whether all own properties are enumerable.
+
+  // Print("desc_number is: ", desc_number);
+
+  // TNode<IntPtrT> inobj_size = LoadInObjectPropertiesSize(object);
+  // TNode<IntPtrT> properties_offset_bytes =
+  // IntPtrMul(ChangeInt32ToIntPtr(LoadObjectField<Uint8T>( map,
+  // Map::kInobjectPropertiesStartOrConstructorFunctionIndexOffset)),
+  // IntPtrConstant(kTaggedSize)); Print("in obj offset is: ",
+  // Unsigned(properties_offset_bytes)); Print("in size is: ",
+  // Unsigned(inobj_size));
+
+  // TNode<UintPtrT> object_enum_length =
+  //     DecodeWordFromWord32<Map::Bits3::EnumLengthBits>(bit_field3);
+  // Print("enum length is: ", object_enum_length);
+
+  // Don't go if has here later, because we could do nothing here instead of
+  // call SetDataProperty.
+  Branch(WordEqual(desc_number, UintPtrConstant(0)), if_has, &loop);
+
+  BIND(&loop);
+  {
+    // Currently, we will not invoke getters,
+    // so, map will not be changed.
+    CSA_DCHECK(this, TaggedEqual(map, LoadMap(object)));
+    TNode<IntPtrT> descriptor_entry = var_descriptor_number.value();
+    // Print("desc entry: ", Unsigned(descriptor_entry));
+    TNode<Name> next_key =
+        LoadKeyByDescriptorEntry(descriptors, descriptor_entry);
+
+    // Skip Symbols.
+    GotoIf(IsSymbol(next_key), if_has);
+
+    TNode<Uint32T> details =
+        LoadDetailsByDescriptorEntry(descriptors, descriptor_entry);
+
+    TNode<Uint32T> kind = DecodeWord32<PropertyDetails::KindField>(details);
+
+    // If property is accessor, we escape fast path and call runtime.
+    GotoIf(Word32Equal(
+               kind, Int32Constant(static_cast<int>(PropertyKind::kAccessor))),
+           if_has);
+
+    TNode<Uint32T> attributes =
+        DecodeWord32<PropertyDetails::AttributesField>(details);
+    GotoIf(IsSetWord32(attributes, PropertyAttributes::DONT_ENUM), if_has);
+
+    Increment(&var_result_index);
+    Goto(&next_descriptor);
+
+    BIND(&next_descriptor);
+    {
+      Increment(&var_descriptor_number);
+      Branch(IntPtrEqual(var_result_index.value(), desc_number), &after_loop,
+             &loop);
+    }
+  }
+
+  BIND(&after_loop);
+}
+
 // ES #sec-object.assign
 TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   TNode<IntPtrT> argc = ChangeInt32ToIntPtr(
@@ -400,15 +509,155 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   // 1. Let to be ? ToObject(target).
   TNode<JSReceiver> to = ToObject_Inline(context, target);
 
-  Label done(this);
+  Label done(this), try_fast_path(this), slow_path(this);
   // 2. If only one argument was passed, return to.
   GotoIf(UintPtrLessThanOrEqual(args.GetLengthWithoutReceiver(),
                                 IntPtrConstant(1)),
          &done);
 
+  Branch(IntPtrEqual(args.GetLengthWithoutReceiver(), IntPtrConstant(2)),
+         &try_fast_path, &slow_path);
+
+  BIND(&try_fast_path);
+  {
+    TNode<Object> source = args.GetOptionalArgumentValue(1);
+    GotoIf(IsNullOrUndefined(source), &slow_path);
+    TNode<JSReceiver> so = ToObject_Inline(context, source);
+
+    TNode<Map> target_map = LoadMap(to);
+    TNode<Map> source_map = LoadMap(so);
+    // Print("\nsource is:\n", so);
+    // Print("\ntarget is:\n", to);
+    TNode<Uint32T> target_field3 = LoadMapBitField3(target_map);
+    // TODO: introduce an utility method and add other check conditions
+    GotoIf(IsSetWord32<Map::Bits3::IsDictionaryMapBit>(target_field3),
+           &slow_path);
+    GotoIf(IsSetWord32<Map::Bits3::IsPrototypeMapBit>(target_field3),
+           &slow_path);
+    // Print("check 2\n");
+    /*GotoIf(WordNotEqual(MapUsedInObjectProperties(target_map),
+    IntPtrConstant(0)), &slow_path);
+    //Print("check 3\n");
+    GotoIf(TaggedNotEqual(LoadObjectField(to,
+    JSObject::kPropertiesOrHashOffset), EmptyFixedArrayConstant()),
+           &slow_path);*/
+
+    // Check descriptors instead of check for out or in object properties, it
+    // seems the JS_Function_Object didn't work property for this way.
+    TNode<DescriptorArray> target_descriptors = LoadMapDescriptors(target_map);
+    TNode<UintPtrT> target_all_desc_number =
+        ChangeUint32ToWord(LoadObjectField<Uint16T>(
+            target_descriptors,
+            DescriptorArray::kNumberOfAllDescriptorsOffset));
+    GotoIf(WordNotEqual(target_all_desc_number, UintPtrConstant(0)),
+           &slow_path);
+    GotoIfNot(IsJSObjectMap(target_map), &slow_path);
+    GotoIfNot(IsJSObjectMap(source_map), &slow_path);
+    GotoIf(IsJSPrimitiveWrapper(to), &slow_path);
+    TNode<IntPtrT> so_properties_index =
+        LoadMapInobjectPropertiesStartInWords(source_map);
+    TNode<IntPtrT> to_properties_index =
+        LoadMapInobjectPropertiesStartInWords(target_map);
+    GotoIfNot(IntPtrEqual(so_properties_index, to_properties_index),
+              &slow_path);
+
+    CheckAccessorProperty(so, &slow_path);
+
+    // Try to allocate a new empty object when source and target properties size
+    // not matched.
+    TNode<IntPtrT> so_inssize = LoadMapInstanceSizeInWords(source_map);
+    TNode<IntPtrT> to_inssize = LoadMapInstanceSizeInWords(target_map);
+    GotoIfNot(IntPtrEqual(so_inssize, to_inssize), &slow_path);
+
+    TNode<ExternalReference> memcpy =
+        ExternalConstant(ExternalReference::libc_memcpy_function());
+
+    {
+      // Copy in object properties.
+      // Print("in obj\n");
+      // Print("\nsource is:\n", so);
+      // Print("\ntarget is:\n", to);
+      TNode<Object> source_properties = LoadInObjectProperties(so);
+      TNode<Object> target_properties = LoadInObjectProperties(to);
+
+      TNode<IntPtrT> so_inobj_size = LoadInObjectPropertiesSize(so);
+
+      // We could set the map from source object to target object.
+      // TNode<IntPtrT> used_size =
+      // Signed(TimesTaggedSize(ChangeUint32ToWord(LoadObjectField<Uint8T>(
+      //      source_map, Map::kUsedOrUnusedInstanceSizeInWordsOffset))));
+      // Print("used_size is ", Unsigned(used_size));
+      // StoreObjectField(target_map,
+      // Map::kUsedOrUnusedInstanceSizeInWordsOffset, SmiFromIntPtr(used_size));
+
+      // TNode<IntPtrT> properties_offset_bytes =
+      // IntPtrMul(ChangeInt32ToIntPtr(LoadObjectField<Uint8T>( source_map,
+      // Map::kInobjectPropertiesStartOrConstructorFunctionIndexOffset)),
+      // IntPtrConstant(kTaggedSize)); Print("in obj offset is: ",
+      // Unsigned(properties_offset_bytes)); Print("in size is: ",
+      // Unsigned(so_inobj_size));
+
+      CallCFunction(memcpy, MachineType::Pointer(),
+                    std::make_pair(MachineType::Pointer(), target_properties),
+                    std::make_pair(MachineType::Pointer(), source_properties),
+                    std::make_pair(MachineType::UintPtr(), so_inobj_size));
+    }
+
+    // We could share map in some special scenario, but now for easy implement,
+    // I don't do it yet.
+    StoreMap(to, source_map);
+
+    {
+      // Copy backing store properties.
+      // Print("out obj\n");
+      TNode<Object> source_properties =
+          LoadObjectField(so, JSObject::kPropertiesOrHashOffset);
+      // TNode<Object> target_properties =
+      //   LoadObjectField(CAST(target), JSObject::kPropertiesOrHashOffset);
+
+      GotoIf(TaggedIsSmi(source_properties), &done);
+      GotoIf(IsEmptyFixedArray(source_properties), &done);
+
+      TNode<PropertyArray> source_property_array = CAST(source_properties);
+      // TNode<PropertyArray> target_property_array = CAST(target_properties);
+
+      TNode<IntPtrT> length = LoadPropertyArrayLength(source_property_array);
+      TNode<IntPtrT> outobj_size = LoadPropertyArraySize(source_property_array);
+      // Print("source out obj properties is:", source_property_array);
+      // Print("target out obj properties is:", target_property_array);
+      // Print("out size is:", Unsigned(outobj_size));
+
+      // TNode<PropertyArray> property_array = AllocatePropertyArray(length);
+      // FillPropertyArrayWithUndefined(property_array, IntPtrConstant(0),
+      // length); CopyPropertyArrayValues(source_property_array, property_array,
+      // length,
+      //                         SKIP_WRITE_BARRIER, DestroySource::kNo);
+
+      TNode<IntPtrT> total_size = GetPropertyArrayAllocationSize(length);
+      TNode<HeapObject> array = Allocate(total_size, AllocationFlag::kNone);
+      StoreObjectField(to, JSObject::kPropertiesOrHashOffset, array);
+
+      TNode<Object> target_array_ptr = ReinterpretCast<Object>(IntPtrSub(
+          BitcastTaggedToWord(array), IntPtrConstant(kHeapObjectTag)));
+      TNode<Object> source_array_ptr = ReinterpretCast<Object>(
+          IntPtrSub(BitcastTaggedToWord(source_property_array),
+                    IntPtrConstant(kHeapObjectTag)));
+
+      // Print("so is:\n", so);
+      // Print("to is:\n", to);
+      CallCFunction(memcpy, MachineType::Pointer(),
+                    std::make_pair(MachineType::Pointer(), target_array_ptr),
+                    std::make_pair(MachineType::Pointer(), source_array_ptr),
+                    std::make_pair(MachineType::UintPtr(), outobj_size));
+    }
+
+    Goto(&done);
+  }
+
   // 3. Let sources be the List of argument values starting with the
   //    second argument.
   // 4. For each element nextSource of sources, in ascending index order,
+  BIND(&slow_path);
   args.ForEach(
       [=](TNode<Object> next_source) {
         CallBuiltin(Builtin::kSetDataProperties, context, to, next_source);
