@@ -155,6 +155,7 @@ namespace internal {
   V(WasmSuspend)                                     \
   V(WriteBarrier)                                    \
   V(IndirectPointerWriteBarrier)                     \
+  V(IsUnmarked)                                      \
   IF_TSAN(V, TSANLoad)                               \
   IF_TSAN(V, TSANStore)                              \
   BUILTIN_LIST_TFS(V)                                \
@@ -1474,6 +1475,26 @@ class IndirectPointerWriteBarrierDescriptor final
 #if DEBUG
   static void Verify(CallInterfaceDescriptorData* data);
 #endif
+};
+
+class IsUnmarkedDescriptor final
+    : public StaticCallInterfaceDescriptor<IsUnmarkedDescriptor> {
+ public:
+  INTERNAL_DESCRIPTOR()
+  DEFINE_PARAMETERS_NO_CONTEXT(kObject)
+  DEFINE_PARAMETER_TYPES(MachineType::TaggedPointer())  // kObject
+
+  DECLARE_DESCRIPTOR(IsUnmarkedDescriptor)
+  static constexpr auto registers();
+  static constexpr bool kRestrictAllocatableRegisters = true;
+  //   static constexpr bool kCalleeSaveRegisters = true;
+  //   static constexpr inline Register ObjectRegister();
+  //   // A temporary register used in helpers.
+  //   // static constexpr inline Register ValueRegister();
+  //   static constexpr inline RegList ComputeSavedRegisters(Register object);
+  // #if DEBUG
+  //   static void Verify(CallInterfaceDescriptorData* data);
+  // #endif
 };
 
 #ifdef V8_IS_TSAN
