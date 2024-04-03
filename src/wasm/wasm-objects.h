@@ -26,6 +26,7 @@
 #include "src/wasm/stacks.h"
 #include "src/wasm/struct-types.h"
 #include "src/wasm/value-type.h"
+#include "src/wasm/wasm-managed-tags.h"
 
 // Has to be the last include (doesn't have include guards)
 #include "src/objects/object-macros.h"

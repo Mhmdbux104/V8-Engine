@@ -23,6 +23,7 @@
 #include "src/base/platform/wrappers.h"
 #include "src/d8/async-hooks-wrapper.h"
 #include "src/heap/parked-scope.h"
+#include "src/objects/managed.h"
 
 namespace v8 {
 
@@ -30,12 +31,21 @@ class BackingStore;
 class CompiledWasmModule;
 class D8Console;
 class Message;
+class ModuleEmbedderData;
+class Worker;
 class TryCatch;
 
 enum class ModuleType { kJavaScript, kJSON, kInvalid };
 
 namespace internal {
 class CancelableTaskManager;
+
+#define D8_EXTERNAL_POINTER_TAG_LIST(V)     \
+  V(ModuleEmbedderData, kGenericManagedTag) \
+  V(AsyncHooksWrap, kGenericManagedTag)     \
+  V(Worker, kGenericManagedTag)
+D8_EXTERNAL_POINTER_TAG_LIST(ASSIGN_EXTERNAL_POINTER_TAG_FOR_MANAGED)
+#undef D8_EXTERNAL_POINTER_TAG_LIST
 }  // namespace internal
 
 struct DynamicImportData;

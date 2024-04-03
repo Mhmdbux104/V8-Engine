@@ -84,6 +84,12 @@
 
 namespace v8 {
 namespace internal {
+
+namespace heap {
+class DeleteNative;
+}
+ASSIGN_EXTERNAL_POINTER_TAG_FOR_MANAGED(heap::DeleteNative, kGenericManagedTag)
+
 namespace heap {
 
 // We only start allocation-site tracking with the second instantiation.
