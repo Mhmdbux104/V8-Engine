@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11033912_1f0d4ffc",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-04-03T09:54:40Z",
+      "side": 1,
+      "message": "Since this change, I have found `jh` in lldb to be broken, printing `jh cannot print a value of type v8::internal::Handle\u003cv8::internal::JSFunction\u003e`. Not obvious what the error is.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 67
+      },
+      "revId": "68bcd67a53ebc70adf561ef9e2a0c9b76010c35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
