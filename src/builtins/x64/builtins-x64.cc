@@ -4053,7 +4053,20 @@ void SwitchFromTheCentralStackIfNeeded(MacroAssembler* masm,
   __ movq(r12,
           ExitFrameStackSlotOperand(r12_stack_slot_index * kSystemPointerSize));
 }
+
 }  // namespace
+
+void Builtins::Generate_WasmToOnHeapWasmToJsTrampoline(MacroAssembler* masm) {
+  // Load the code pointer from the WasmApiFunctionRef and tail-call there.
+  Register api_function_ref = wasm::kGpParamRegisters[0];
+  Register call_target = r11;  // Anything not in kGpParamRegisters.
+  __ LoadCodeEntrypointViaCodePointer(
+      call_target,
+      Operand{api_function_ref,
+              WasmApiFunctionRef::kCodeOffset - kHeapObjectTag},
+      kWasmEntrypointTag);
+  __ jmp(call_target);
+}
 
 #endif  // V8_ENABLE_WEBASSEMBLY
 

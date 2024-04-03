@@ -4483,7 +4483,25 @@ void SwitchFromTheCentralStackIfNeeded(MacroAssembler* masm) {
 
   __ bind(&no_stack_change);
 }
+
 }  // namespace
+
+void Builtins::Generate_WasmToOnHeapWasmToJsTrampoline(MacroAssembler* masm) {
+  // Load the code pointer from the WasmApiFunctionRef and tail-call there.
+  Register api_function_ref = wasm::kGpParamRegisters[0];
+  // Use x17 which is not in kGpParamRegisters and allows to jump to a "bti c"
+  // marker.
+  Register call_target = x17;
+  UseScratchRegisterScope temps{masm};
+  temps.Exclude(call_target);
+  __ LoadCodeEntrypointViaCodePointer(
+      call_target,
+      MemOperand{api_function_ref,
+                 WasmApiFunctionRef::kCodeOffset - kHeapObjectTag},
+      kWasmEntrypointTag);
+  __ Jump(call_target);
+}
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,

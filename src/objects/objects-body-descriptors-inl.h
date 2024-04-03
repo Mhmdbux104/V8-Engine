@@ -872,6 +872,7 @@ class WasmApiFunctionRef::BodyDescriptor final : public BodyDescriptorBase {
     IterateSelfIndirectPointer(obj, kWasmApiFunctionRefIndirectPointerTag, v);
     IteratePointers(obj, kStartOfStrongFieldsOffset, kEndOfStrongFieldsOffset,
                     v);
+    IterateCodePointer(obj, kCodeOffset, v, IndirectPointerMode::kStrong);
   }
 
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
@@ -959,7 +960,6 @@ class WasmInternalFunction::BodyDescriptor final : public BodyDescriptorBase {
     IteratePointers(obj, kStartOfStrongFieldsOffset, kEndOfStrongFieldsOffset,
                     v);
     IterateProtectedPointer(obj, kProtectedRefOffset, v);
-    IterateCodePointer(obj, kCodeOffset, v, IndirectPointerMode::kStrong);
   }
 
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
