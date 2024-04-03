@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abdd06fe_33349afd",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-03T15:59:33Z",
+      "side": 1,
+      "message": "I don\u0027t get why this needs this sophisticated implementation. What do we lose if we just replace `kExternalPointerNullTag` by `CppType::kManagedTag` in the previous implementation? Is it just the error message (complaining about the missing constant I would assume)? And why is that not a meaningful error message?",
+      "parentUuid": "63890bf1_ff34ba3d",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9283ea53_5f5d7499",
         "filename": "src/wasm/wasm-managed-tags.h",
         "patchSetId": 8
