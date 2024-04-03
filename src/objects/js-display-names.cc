@@ -72,21 +72,6 @@ UDisplayContext ToUDisplayContext(JSDisplayNames::Style style) {
   }
 }
 
-}  // anonymous namespace
-
-// Abstract class for all different types.
-class DisplayNamesInternal {
- public:
-  DisplayNamesInternal() = default;
-  virtual ~DisplayNamesInternal() = default;
-  virtual const char* type() const = 0;
-  virtual icu::Locale locale() const = 0;
-  virtual Maybe<icu::UnicodeString> of(Isolate* isolate,
-                                       const char* code) const = 0;
-};
-
-namespace {
-
 class LocaleDisplayNamesCommon : public DisplayNamesInternal {
  public:
   LocaleDisplayNamesCommon(const icu::Locale& locale,
