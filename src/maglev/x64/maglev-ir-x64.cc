@@ -79,14 +79,7 @@ void LoadTypedArrayLength::GenerateCode(MaglevAssembler* masm,
     __ Assert(equal, AbortReason::kUnexpectedValue);
   }
   __ LoadBoundedSizeFromObject(result_register, object,
-                               JSTypedArray::kRawByteLengthOffset);
-  int element_size = ElementsKindSize(elements_kind_);
-  if (element_size > 1) {
-    // TODO(leszeks): Merge this shift with the one in LoadBoundedSize.
-    DCHECK(element_size == 2 || element_size == 4 || element_size == 8);
-    __ shrq(result_register,
-            Immediate(base::bits::CountTrailingZeros(element_size)));
-  }
+                               JSTypedArray::kRawLengthOffset);
 }
 
 void CheckJSDataViewBounds::SetValueLocationConstraints() {
