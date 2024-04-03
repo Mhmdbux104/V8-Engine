@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "3222487684a8a52dec1cec5112e17bc605f3d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ebf248f_1be25de2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3681,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-03T09:12:44Z",
+      "side": 1,
+      "message": "this feels rather like it should go into `CodeSerializer::Deserialize`/`CodeSerializer::FinishOffThreadDeserialize`, passing the script details in to there. Maybe even in the `FinalizeDeserialization` bottleneck?",
+      "range": {
+        "startLine": 3674,
+        "startChar": 0,
+        "endLine": 3681,
+        "endChar": 11
+      },
+      "revId": "3222487684a8a52dec1cec5112e17bc605f3d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
