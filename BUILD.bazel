@@ -2872,6 +2872,7 @@ filegroup(
             "src/wasm/wasm-js.cc",
             "src/wasm/wasm-js.h",
             "src/wasm/wasm-linkage.h",
+            "src/wasm/wasm-managed-tags.h",
             "src/wasm/wasm-module.cc",
             "src/wasm/wasm-module.h",
             "src/wasm/wasm-module-builder.cc",

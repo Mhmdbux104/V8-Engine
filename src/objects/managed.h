@@ -14,6 +14,23 @@
 namespace v8 {
 namespace internal {
 
+// Associate an ExternalPointerTag with a C++ type that is referenced via a
+// Managed. Every such C++ type must have a unique ExternalPointerTag to ensure
+// type-safe access to the external object.
+// Note that the struct created by this macro must be visible at all locations
+// that use the Managed<CppType>. In particular, there may be issues if the
+// CppType is only forward declared and the respective header isn't included.
+#define ASSIGN_EXTERNAL_POINTER_TAG_FOR_MANAGED(CppType, Tag) \
+  template <>                                                 \
+  struct TagForManaged<CppType> {                             \
+    static constexpr ExternalPointerTag value = Tag;          \
+  };
+
+template <typename CppType>
+struct TagForManaged {
+  static constexpr ExternalPointerTag value = kExternalPointerNullTag;
+};
+
 // Implements a doubly-linked lists of destructors for the isolate.
 struct ManagedPtrDestructor {
   // Estimated size of external memory associated with the managed object.
@@ -47,6 +64,12 @@ V8_EXPORT_PRIVATE void ManagedObjectFinalizer(
 // which will delete the C++ object when the reference count drops to 0.
 template <class CppType>
 class Managed : public Foreign {
+  static constexpr ExternalPointerTag tag = TagForManaged<CppType>::value;
+  static_assert(
+      tag != kExternalPointerNullTag,
+      "Missing ExternalPointerTag for Managed C++ object. Please assign a "
+      "unique tag using the ASSIGN_EXTERNAL_POINTER_TAG_FOR_MANAGED macro");
+
  public:
   Managed() : Foreign() {}
   explicit Managed(Address ptr) : Foreign(ptr) {}
@@ -103,8 +126,8 @@ class Managed : public Foreign {
   // Internally this {Foreign} object stores a pointer to a new
   // std::shared_ptr<CppType>.
   std::shared_ptr<CppType>* GetSharedPtrPtr() {
-    auto destructor = reinterpret_cast<ManagedPtrDestructor*>(
-        foreign_address<kGenericManagedTag>());
+    auto destructor =
+        reinterpret_cast<ManagedPtrDestructor*>(foreign_address<tag>());
     return reinterpret_cast<std::shared_ptr<CppType>*>(
         destructor->shared_ptr_ptr_);
   }
