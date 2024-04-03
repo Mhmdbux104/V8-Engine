@@ -230,6 +230,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6ba2d3e_31650b0a",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T11:42:46Z",
+      "side": 1,
+      "message": "ComparisonOp can also compare Floats. If I\u0027m not mistaken, you only handle Word comparisons in this ccmp optimization, so I think that it\u0027s fine to add a helper to get a WordRepresentation from a RegisterRepresentation (with a DCHECK) and have this `rep_` field be a WordRepresentation (to make it clearer that it\u0027s indeed never a Float).",
+      "parentUuid": "00457a11_d498af3a",
+      "range": {
+        "startLine": 2059,
+        "startChar": 2,
+        "endLine": 2059,
+        "endChar": 24
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "639a3589_29596d83",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 6
@@ -265,6 +289,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "639a3589_29596d83",
+      "range": {
+        "startLine": 2067,
+        "startChar": 2,
+        "endLine": 2067,
+        "endChar": 6
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9450474_619a9f15",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T11:42:46Z",
+      "side": 1,
+      "message": "Let\u0027s even go further and have `enum class NodeKind : uint8_t` (because of my next comment: it would be nice to compact this struct a little bit)",
+      "parentUuid": "14e254f0_9eedca5d",
       "range": {
         "startLine": 2067,
         "startChar": 2,
@@ -453,6 +501,30 @@
       "side": 1,
       "message": "I\u0027m only storing them in nodes to make it easy to delete them. Can this be achieved a better way?",
       "parentUuid": "0bf4f434_c44811da",
+      "range": {
+        "startLine": 2189,
+        "startChar": 4,
+        "endLine": 2189,
+        "endChar": 20
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6104a72_4eccb1bf",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T11:42:46Z",
+      "side": 1,
+      "message": "Zone-allocated memory is never freed until the zone itself is deleted. So I don\u0027t think that it should matter, or am I missing something?",
+      "parentUuid": "83eaf50c_6cb798ad",
       "range": {
         "startLine": 2189,
         "startChar": 4,
@@ -688,6 +760,30 @@
       "side": 1,
       "message": "Ah! I actually never intended on searching from 64-bit logic ops and so the Word64BitwiseAnd case should be Word32Or. (I\u0027ll add an isel test!) Am I correct to assume we shouldn\u0027t see comparisons being combined with Word64 operations?",
       "parentUuid": "ae53ef67_7d3ee013",
+      "range": {
+        "startLine": 5781,
+        "startChar": 1,
+        "endLine": 5781,
+        "endChar": 4
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9e1504_2adb4a93",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5781,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T11:42:46Z",
+      "side": 1,
+      "message": "Ah indeed good point, comparisons always produce Word32 results, so they shouldn\u0027t flow in Word64 operations. Well, their result could flow in a sign-extension/zero-extension/bitcast which could itself flow into a Word64, but that\u0027s not currently handled, so maybe a follow up (if it is even useful).",
+      "parentUuid": "ef547916_b9b36840",
       "range": {
         "startLine": 5781,
         "startChar": 1,
