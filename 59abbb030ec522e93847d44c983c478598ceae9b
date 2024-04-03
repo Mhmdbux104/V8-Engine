@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a95583_9feefd21",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-03T13:36:24Z",
+      "side": 1,
+      "message": "Yeah, I noticed that I had left these comments here. I\u0027ve removed them now, but left another comment, see below.",
+      "parentUuid": "0bfcf76a_be7c7af2",
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1effb30d_6ad5cb93",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-03T12:53:23Z",
       "side": 1,
       "message": "We should probably be fine with just `ASSIGN_EXTERNAL_POINTER_TAG_FOR_MANAGED(ModuleEmbedderData, kGenericManagedTag)`.",
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce694412_9931e89d",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-03T13:36:24Z",
+      "side": 1,
+      "message": "You mean instead of forward-declaring the class and having that in d8.h?",
+      "parentUuid": "1effb30d_6ad5cb93",
       "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dba880f_bd355363",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-03T13:36:24Z",
+      "side": 1,
+      "message": "As discussed offline, this doesn\u0027t seem to be possible, unfortunately. I did add a comment though that it must be used in the right namespace...",
+      "parentUuid": "5216beab_1994567c",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e51670a_03f16129",
         "filename": "src/objects/managed.h",
         "patchSetId": 5
@@ -71,6 +131,30 @@
       "writtenOn": "2024-04-03T12:53:23Z",
       "side": 1,
       "message": "Maybe `kTag`?",
+      "range": {
+        "startLine": 67,
+        "startChar": 38,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e91500_42699be8",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-03T13:36:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e51670a_03f16129",
       "range": {
         "startLine": 67,
         "startChar": 38,
@@ -111,6 +195,24 @@
       "writtenOn": "2024-04-03T12:53:23Z",
       "side": 1,
       "message": "Maybe now it\u0027ll work to move this macro down to the class definition.",
+      "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c77fb4_50aa8d4c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-03T13:36:24Z",
+      "side": 1,
+      "message": "Unfortunately, that doesn\u0027t seem to work :(",
+      "parentUuid": "ab5e1ca3_8a2c0ac9",
       "revId": "59abbb030ec522e93847d44c983c478598ceae9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
