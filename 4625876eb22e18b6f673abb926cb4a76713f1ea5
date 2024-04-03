@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f28567_5a7dee9b",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T09:36:20Z",
+      "side": 1,
+      "message": "Yes good point. I\u0027m now using `ForJSTypedArrayByteLength`. I kept the \"byte length\" rather than \"length\" since it seems that we might remove the \"length\" field soon (but I still added a TODO, in case we don\u0027t actually remove it).\n\n`receiver_input` is the typed array, I\u0027ve changed the `Map\u003cObject\u003e` into a `Map\u003cJSTypedArray\u003e` to make that clearer.",
+      "parentUuid": "9ff73dc4_32529c97",
+      "range": {
+        "startLine": 808,
+        "startChar": 45,
+        "endLine": 808,
+        "endChar": 71
+      },
+      "revId": "4625876eb22e18b6f673abb926cb4a76713f1ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26ae0204_f9472ee4",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-03T07:29:58Z",
       "side": 1,
       "message": "Part of that code is repeated for every variant here. Does it make sense to extract that?",
+      "range": {
+        "startLine": 832,
+        "startChar": 0,
+        "endLine": 841,
+        "endChar": 75
+      },
+      "revId": "4625876eb22e18b6f673abb926cb4a76713f1ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6baca36_ccaf0bb0",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T09:36:20Z",
+      "side": 1,
+      "message": "Yea definitely, good point. Done.",
+      "parentUuid": "26ae0204_f9472ee4",
       "range": {
         "startLine": 832,
         "startChar": 0,
