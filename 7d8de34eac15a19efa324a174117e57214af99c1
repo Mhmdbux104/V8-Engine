@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63890bf1_ff34ba3d",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-03T15:54:34Z",
+      "side": 1,
+      "message": "Ah that\u0027s a really nice idea! I did some template metaprogramming and it looks like this way we get the best of both worlds:\n- All classes we define ourselves just need the `kExternalPointerTag` field. No issues with namespaces anymore\n- For ICU we use the previous mechanism that relies on template specialization\n- We still get a meaningful error message when the tag isn\u0027t available\n\nLet me know what you think of this implementation!",
+      "parentUuid": "d8d32443_3216cdc7",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9283ea53_5f5d7499",
         "filename": "src/wasm/wasm-managed-tags.h",
         "patchSetId": 8
