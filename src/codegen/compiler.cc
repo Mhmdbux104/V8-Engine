@@ -4233,6 +4233,27 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
   if (shared->is_toplevel() || shared->is_wrapped()) {
     // If it's a top-level script, report compilation to the debugger.
     Handle<Script> script(Script::cast(shared->script()), isolate);
+    Script::InitLineEnds(isolate, script);
+    Script::PositionInfo endInfo;
+    Script::GetPositionInfo(script, i::String::cast(script->source())->length(), &endInfo);
+    Script::PositionInfo startInfo;
+    Script::GetPositionInfo(script, shared->StartPosition(), &startInfo);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "startLine", startInfo.line);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "startColumn", startInfo.column);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "endLine", endInfo.line);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "endColumn", endInfo.column);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "isModule", script->origin_options().IsModule());
+    // the following is not compiling, having trouble converting v8::string to std::string
+    // TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+    //             "script_compiled_2", "sciprtId", script->id(), "url", script->source_url());
+    // TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+    //             "script_compiled_2", "sciprtId", script->id(), "sourceText", script->source());
+    // also trace hash here
     isolate->debug()->OnAfterCompile(script);
   }
 }
