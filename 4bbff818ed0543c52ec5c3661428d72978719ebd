@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89f38c9_d1f92c3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-03T07:39:07Z",
+      "side": 1,
+      "message": "From the commit message (even after looking at the code), I could not understand what exactly we\u0027re trying to do here. After playing a little, I see that the issue is, e.g., when using:\n\n```\n./d8 --max-opt 2\n```\n\nin debug builds, because of the implication involving `max_opt \u003c 3` as a precondition. This fails inside `FindImplicationFlagByName`, which currently does not handle such complex expressions.\n\nPlease, rephrase the commit message to provide a better motivation.\n\nnit: Use `[flags]` in the first line, use lines of \u003c\u003d 72 characters and end sentences with periods.",
+      "revId": "4bbff818ed0543c52ec5c3661428d72978719ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0a9b9f6f_143fd6b6",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-04-02T15:22:04Z",
       "side": 1,
       "message": "This might seem really dumb, but it came up while trying out --max_opt in a test case -- and it seems that --max_opt is just completely broken in DEBUG builds due to some implication checks, resulting in runtime failures.\n\nThere is definitely a better fix, just wanted to get this done to keep it moving",
+      "revId": "4bbff818ed0543c52ec5c3661428d72978719ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438a6104_13fc4ae6",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-03T07:39:07Z",
+      "side": 1,
+      "message": "This practically disables the check for more complex expressions (which, by design, must have a flag name as a prefix). Since the \"quick fix\" already scans the string to find non-alpha characters, we could use the part of the string up to that point to correctly look up the flag name. I suggest to move this code to `FindImplicationFlagByName` and upgrade this to a real fix with little more effort.",
       "revId": "4bbff818ed0543c52ec5c3661428d72978719ebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
