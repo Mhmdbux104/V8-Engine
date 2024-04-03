@@ -14,6 +14,7 @@
 
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
+#include "src/objects/intl-objects.h"
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
 
@@ -23,9 +24,21 @@
 namespace v8 {
 namespace internal {
 
-class DisplayNamesInternal;
-
 #include "torque-generated/src/objects/js-display-names-tq.inc"
+
+// Abstract class for all different types.
+class DisplayNamesInternal {
+ public:
+  static constexpr ExternalPointerTag kExternalPointerTag =
+      kDisplayNamesInternalTag;
+
+  DisplayNamesInternal() = default;
+  virtual ~DisplayNamesInternal() = default;
+  virtual const char* type() const = 0;
+  virtual icu::Locale locale() const = 0;
+  virtual Maybe<icu::UnicodeString> of(Isolate* isolate,
+                                       const char* code) const = 0;
+};
 
 class JSDisplayNames
     : public TorqueGeneratedJSDisplayNames<JSDisplayNames, JSObject> {
