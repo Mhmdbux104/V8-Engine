@@ -407,6 +407,23 @@ typename FinalizationBuilder::ResultType SweepNormalPage(
   return builder.GetResult(is_empty);
 }
 
+namespace {
+template <typename Callback>
+bool IterateSpaces(RawHeap& raw_heap, SpaceStates& states, Callback callback) {
+  // Prioritize sweeping custom spaces first.
+  for (auto it = raw_heap.custom_begin(); it != raw_heap.custom_end(); ++it) {
+    if (!callback(states[(*it)->index()])) return false;
+  }
+  for (auto it = raw_heap.begin(); it != raw_heap.custom_begin(); ++it) {
+    if (!callback(states[(*it)->index()])) return false;
+  }
+  for (auto it = raw_heap.custom_end(); it != raw_heap.end(); ++it) {
+    if (!callback(states[(*it)->index()])) return false;
+  }
+  return true;
+}
+}  // namespace
+
 // SweepFinalizer is responsible for heap/space/page finalization. Finalization
 // is defined as a step following concurrent sweeping which:
 // - calls finalizers;
@@ -428,10 +445,11 @@ class SweepFinalizer final {
         free_memory_handling_(free_memory_handling),
         empty_page_handling_(empty_page_handling_type) {}
 
-  void FinalizeHeap(SpaceStates* space_states) {
-    for (SpaceState& space_state : *space_states) {
+  void FinalizeHeap(RawHeap& raw_heap, SpaceStates* space_states) {
+    IterateSpaces(raw_heap, *space_states, [this](SpaceState& space_state) {
       FinalizeSpace(&space_state);
-    }
+      return true;
+    });
   }
 
   void FinalizeSpace(SpaceState* space_state) {
@@ -552,7 +570,8 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
   MutatorThreadSweeper(HeapBase* heap, SpaceStates* states,
                        cppgc::Platform* platform,
                        FreeMemoryHandling free_memory_handling)
-      : states_(states),
+      : raw_heap_(heap->raw_heap()),
+        states_(states),
         platform_(platform),
         free_memory_handling_(free_memory_handling),
         sticky_bits_(heap->generational_gc_supported()
@@ -560,11 +579,12 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
                          : StickyBits::kDisabled) {}
 
   void Sweep() {
-    for (SpaceState& state : *states_) {
+    IterateSpaces(raw_heap_, *states_, [this](SpaceState& state) {
       while (auto page = state.unswept_pages.Pop()) {
         SweepPage(**page);
       }
-    }
+      return true;
+    });
   }
 
   void SweepPage(BasePage& page) { Traverse(page); }
@@ -572,25 +592,27 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
   bool SweepWithDeadline(v8::base::TimeDelta max_duration,
                          MutatorThreadSweepingMode sweeping_mode) {
     DCHECK(platform_);
-    for (SpaceState& state : *states_) {
-      const auto deadline = v8::base::TimeTicks::Now() + max_duration;
+    const auto deadline = v8::base::TimeTicks::Now() + max_duration;
+    return IterateSpaces(
+        raw_heap_, *states_,
+        [this, sweeping_mode, deadline](SpaceState& state) {
+          // First, prioritize finalization of pages that were swept
+          // concurrently.
+          SweepFinalizer finalizer(platform_, free_memory_handling_,
+                                   SweepFinalizer::EmptyPageHandling::kDestroy);
+          if (!finalizer.FinalizeSpaceWithDeadline(&state, deadline)) {
+            return false;
+          }
 
-      // First, prioritize finalization of pages that were swept concurrently.
-      SweepFinalizer finalizer(platform_, free_memory_handling_,
-                               SweepFinalizer::EmptyPageHandling::kDestroy);
-      if (!finalizer.FinalizeSpaceWithDeadline(&state, deadline)) {
-        return false;
-      }
+          if (sweeping_mode == MutatorThreadSweepingMode::kOnlyFinalizers)
+            return false;
 
-      if (sweeping_mode == MutatorThreadSweepingMode::kOnlyFinalizers)
-        return false;
-
-      // Help out the concurrent sweeper.
-      if (!SweepSpaceWithDeadline(&state, deadline)) {
-        return false;
-      }
-    }
-    return true;
+          // Help out the concurrent sweeper.
+          if (!SweepSpaceWithDeadline(&state, deadline)) {
+            return false;
+          }
+          return true;
+        });
   }
 
   size_t largest_new_free_list_entry() const {
@@ -644,6 +666,7 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
     return true;
   }
 
+  RawHeap& raw_heap_;
   SpaceStates* states_;
   cppgc::Platform* platform_;
   size_t largest_new_free_list_entry_ = 0;
@@ -672,13 +695,17 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
     StatsCollector::EnabledConcurrentScope stats_scope(
         heap_.stats_collector(), StatsCollector::kConcurrentSweep);
 
-    for (SpaceState& state : *states_) {
-      while (auto page = state.unswept_pages.Pop()) {
-        Traverse(**page);
-        if (delegate->ShouldYield()) return;
-      }
+    bool is_done = IterateSpaces(
+        heap_.raw_heap(), *states_, [this, delegate](SpaceState& state) {
+          while (auto page = state.unswept_pages.Pop()) {
+            Traverse(**page);
+            if (delegate->ShouldYield()) return false;
+          }
+          return true;
+        });
+    if (is_done) {
+      is_completed_.store(true, std::memory_order_relaxed);
     }
-    is_completed_.store(true, std::memory_order_relaxed);
   }
 
   size_t GetMaxConcurrency(size_t /* active_worker_count */) const final {
@@ -966,7 +993,7 @@ class Sweeper::SweeperImpl final {
     // First, call finalizers on the mutator thread.
     SweepFinalizer finalizer(platform_, config_.free_memory_handling,
                              SweepFinalizer::EmptyPageHandling::kDestroy);
-    finalizer.FinalizeHeap(&space_states_);
+    finalizer.FinalizeHeap(heap_, &space_states_);
 
     // Then, help out the concurrent thread.
     MutatorThreadSweeper sweeper(heap_.heap(), &space_states_, platform_,
@@ -1150,7 +1177,7 @@ class Sweeper::SweeperImpl final {
 
     SweepFinalizer finalizer(platform_, config_.free_memory_handling,
                              SweepFinalizer::EmptyPageHandling::kDestroy);
-    finalizer.FinalizeHeap(&space_states_);
+    finalizer.FinalizeHeap(heap_, &space_states_);
   }
 
   RawHeap& heap_;
