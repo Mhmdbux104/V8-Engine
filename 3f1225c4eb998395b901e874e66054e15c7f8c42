@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c11e0da_0c3740b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T12:00:38Z",
+      "side": 1,
+      "message": "some comments",
+      "revId": "3f1225c4eb998395b901e874e66054e15c7f8c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc62928b_d33a3924",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9971,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T12:00:38Z",
+      "side": 1,
+      "message": "Please \n1) introduce `UnsignedSmiShl(TNode\u003cSmi\u003e a, int shift)` - an unchecked version using 32-bit operations when possible (see `SMI_ARITHMETIC_BINOP`),\n2) use it in `SmiShl()`,\n3) use it here,\n4) add a comment \n```\n  // We ignore overflow of |enum_index| here and accept potentially\n  // broken enumeration order (https://crbug.com/41432983).\n```",
+      "revId": "3f1225c4eb998395b901e874e66054e15c7f8c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017abf1a_c584749e",
+        "filename": "test/mjsunit/regress/regress-10464.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T12:00:38Z",
+      "side": 1,
+      "message": "This test is unfortunately too slow, please remove it.",
+      "revId": "3f1225c4eb998395b901e874e66054e15c7f8c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
