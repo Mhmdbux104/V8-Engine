@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fae607c1_c23cac91",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-03T16:07:11Z",
+      "side": 1,
+      "message": "Yeah it\u0027s mostly just the error message. I\u0027m fine either way. This way the error message already tells you what needs to be done. Since I expect this error to happen every time someone introduces a new `Managed\u003cFoo\u003e`, maybe there\u0027s some value in that. Otherwise you just get told that `kExternalPointerTag` doesn\u0027t exist, and for non-V8 types you won\u0027t be able to add that, so that might be confusing. I also like the way it now has some code for each of the options (and so a dedicated comment per option). But I\u0027m also happy to remove that mechanism again, let me know which way you prefer!",
+      "parentUuid": "abdd06fe_33349afd",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9283ea53_5f5d7499",
         "filename": "src/wasm/wasm-managed-tags.h",
         "patchSetId": 8
