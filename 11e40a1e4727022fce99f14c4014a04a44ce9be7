@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f7132d_cf03c668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-03T08:20:17Z",
+      "side": 1,
+      "message": "lgtm.\n\nThanks. Sorry for the delays.\nLet\u0027s land without the finalization task.\nIf it pops up as an issue, we can add it later.",
+      "revId": "11e40a1e4727022fce99f14c4014a04a44ce9be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
