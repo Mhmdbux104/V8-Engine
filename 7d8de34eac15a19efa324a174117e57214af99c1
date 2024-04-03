@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18a1143d_572e9aca",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-03T13:58:52Z",
+      "side": 1,
+      "message": "Mostly because lines will get wrapped with the `ASSIGN_EXTERNAL_POINTER_TAG_FOR_MANAGED` macro, making it slightly harder to parse visually. It makes more of a difference with the other lists though (in particular the ICU one), but I did the same here for consistency. Happy to change it though.",
+      "parentUuid": "30b69237_577cf5c8",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cebcd7d_b76f1fc9",
         "filename": "src/objects/managed.h",
         "patchSetId": 8
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4c103cb_2eb32810",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-03T13:58:52Z",
+      "side": 1,
+      "message": "Unfortunately that won\u0027t work because we also wrap classes that we don\u0027t define ourselves, in particular a bunch of ICU types, see intl-objects.h",
+      "parentUuid": "2cebcd7d_b76f1fc9",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9283ea53_5f5d7499",
         "filename": "src/wasm/wasm-managed-tags.h",
         "patchSetId": 8
@@ -65,6 +101,24 @@
       "writtenOn": "2024-04-03T13:51:50Z",
       "side": 1,
       "message": "Other wasm headers have the `#if !V8_ENABLE_WEBASSEMBLY` check at the beginning. Should we do the same here?\nThis header is only included in `BUILD.gn` if Wasm is enabled, so this check would prevent us from accidentally including it unconditionally.",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "303bcc48_baa73102",
+        "filename": "src/wasm/wasm-managed-tags.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-03T13:58:52Z",
+      "side": 1,
+      "message": "Ah yes, good idea!",
+      "parentUuid": "9283ea53_5f5d7499",
       "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
