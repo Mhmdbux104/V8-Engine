@@ -20,8 +20,8 @@ namespace heap::base {
 extern "C" void PushAllRegistersAndIterateStack(
     Stack* stack, void* argument, Stack::IterateStackCallback callback);
 
-bool Stack::IsOnStack(const void* slot) const {
-  DCHECK_NOT_NULL(stack_start_);
+// static
+bool Stack::IsOnStack(const void* slot) {
 #ifdef V8_USE_ADDRESS_SANITIZER
   // If the slot is part of a fake frame, then it is definitely on the stack.
   if (__asan_addr_is_in_fake_stack(__asan_get_current_fake_stack(),
@@ -33,20 +33,19 @@ bool Stack::IsOnStack(const void* slot) const {
 #endif  // V8_USE_ADDRESS_SANITIZER
 #if defined(__has_feature)
 #if __has_feature(safe_stack)
-  if (__builtin___get_unsafe_stack_top() >= slot &&
-      slot >= __builtin___get_unsafe_stack_ptr()) {
+  if (__builtin___get_unsafe_stack_ptr() <= slot &&
+      slot <= __builtin___get_unsafe_stack_top()) {
     return true;
   }
 #endif  // __has_feature(safe_stack)
 #endif  // defined(__has_feature)
   return v8::base::Stack::GetCurrentStackPosition() <= slot &&
-         slot <= stack_start_;
+         slot <= v8::base::Stack::GetStackStartUnchecked();
 }
 
 namespace {
 
 #ifdef V8_USE_ADDRESS_SANITIZER
-
 // No ASAN support as accessing fake frames otherwise results in
 // "stack-use-after-scope" warnings.
 DISABLE_ASAN
@@ -84,37 +83,31 @@ void IterateAsanFakeFrameIfNecessary(StackVisitor* visitor,
     }
   }
 }
-#else
-void IterateAsanFakeFrameIfNecessary(StackVisitor* visitor,
-                                     const void* asan_fake_stack,
-                                     const void* stack_start,
-                                     const void* stack_end,
-                                     const void* address) {}
 #endif  // V8_USE_ADDRESS_SANITIZER
 
-void IterateUnsafeStackIfNecessary(StackVisitor* visitor) {
 #if defined(__has_feature)
 #if __has_feature(safe_stack)
+void IteratePointersInUnsafeStack(StackVisitor* visitor, const void* top,
+                                  const void* start) {
+  CHECK_NOT_NULL(start);
+  CHECK_NOT_NULL(top);
   // Source:
   // https://github.com/llvm/llvm-project/blob/main/compiler-rt/lib/safestack/safestack.cpp
   constexpr size_t kSafeStackAlignmentBytes = 16;
-  const void* stack_end = __builtin___get_unsafe_stack_ptr();
-  const void* stack_start = __builtin___get_unsafe_stack_top();
-  CHECK_GT(stack_start, stack_end);
-  CHECK_EQ(0u, reinterpret_cast<uintptr_t>(stack_end) &
-                   (kSafeStackAlignmentBytes - 1));
-  CHECK_EQ(0u, reinterpret_cast<uintptr_t>(stack_start) &
-                   (kSafeStackAlignmentBytes - 1));
-  for (const void* const* current =
-           reinterpret_cast<const void* const*>(stack_end);
-       current < stack_start; ++current) {
+  CHECK_GE(start, top);
+  CHECK_EQ(0u,
+           reinterpret_cast<uintptr_t>(top) & (kSafeStackAlignmentBytes - 1));
+  CHECK_EQ(0u,
+           reinterpret_cast<uintptr_t>(start) & (kSafeStackAlignmentBytes - 1));
+  for (const void* const* current = reinterpret_cast<const void* const*>(top);
+       current < start; ++current) {
     const void* address = *current;
     if (address == nullptr) continue;
     visitor->VisitPointer(address);
   }
+}
 #endif  // __has_feature(safe_stack)
 #endif  // defined(__has_feature)
-}
 
 // This method should never be inlined to ensure that a possible redzone cannot
 // contain any data that needs to be scanned.
@@ -127,6 +120,9 @@ DISABLE_ASAN
 DISABLE_TSAN
 void IteratePointersInStack(StackVisitor* visitor, const void* top,
                             const void* start, const void* asan_fake_stack) {
+  CHECK_NOT_NULL(top);
+  CHECK_NOT_NULL(start);
+  CHECK_GE(start, top);
   for (const void* const* current = reinterpret_cast<const void* const*>(top);
        current < start; ++current) {
     // MSAN: Instead of unpoisoning the whole stack, the slot's value is copied
@@ -135,8 +131,10 @@ void IteratePointersInStack(StackVisitor* visitor, const void* top,
     MSAN_MEMORY_IS_INITIALIZED(&address, sizeof(address));
     if (address == nullptr) continue;
     visitor->VisitPointer(address);
+#ifdef V8_USE_ADDRESS_SANITIZER
     IterateAsanFakeFrameIfNecessary(visitor, asan_fake_stack, start, top,
                                     address);
+#endif
   }
 }
 
@@ -151,12 +149,6 @@ void Stack::IteratePointersUntilMarker(StackVisitor* visitor) const {
   DCHECK_NOT_NULL(stack_marker_);
   DCHECK_GE(stack_start_, stack_marker_);
 
-#ifdef V8_USE_ADDRESS_SANITIZER
-  const void* asan_fake_stack = __asan_get_current_fake_stack();
-#else
-  const void* asan_fake_stack = nullptr;
-#endif  // V8_USE_ADDRESS_SANITIZER
-
   // Iterate through the stack.
   // All supported platforms should have their stack aligned to at least
   // sizeof(void*).
@@ -168,45 +160,48 @@ void Stack::IteratePointersUntilMarker(StackVisitor* visitor) const {
     // may not be tagging its portion of the stack, higher frames from the OS or
     // libc could be using stack tagging.)
     SuspendTagCheckingScope s;
-    IteratePointersInStack(visitor,
-                           reinterpret_cast<const void* const*>(stack_marker_),
-                           stack_start_, asan_fake_stack);
+    IteratePointersInStack(visitor, stack_marker_, stack_start_,
+                           asan_fake_stack_);
 
     for (const auto& segment : inactive_stacks_) {
       CHECK_EQ(0u, reinterpret_cast<uintptr_t>(segment.top) &
                        (kMinStackAlignment - 1));
       IteratePointersInStack(visitor, segment.top, segment.start,
-                             asan_fake_stack);
+                             segment.asan_fake_stack);
     }
 
-    IterateUnsafeStackIfNecessary(visitor);
+#if defined(__has_feature)
+#if __has_feature(safe_stack)
+    IteratePointersInUnsafeStack(visitor, unsafe_stack_marker_,
+                                 unsafe_stack_start_);
+#endif  // __has_feature(safe_stack)
+#endif  // defined(__has_feature)
   }
 
   IterateBackgroundStacks(visitor);
 }
 
 void Stack::IterateBackgroundStacks(StackVisitor* visitor) const {
-#ifdef V8_USE_ADDRESS_SANITIZER
-  const void* asan_fake_stack = __asan_get_current_fake_stack();
-#else
-  const void* asan_fake_stack = nullptr;
-#endif  // V8_USE_ADDRESS_SANITIZER
+  // Temporarily stop checking MTE tags whilst scanning the stack (whilst V8
+  // may not be tagging its portion of the stack, higher frames from the OS or
+  // libc could be using stack tagging.)
+  SuspendTagCheckingScope s;
 
-  {
-    // Temporarily stop checking MTE tags whilst scanning the stack (whilst V8
-    // may not be tagging its portion of the stack, higher frames from the OS or
-    // libc could be using stack tagging.)
-    SuspendTagCheckingScope s;
+  for (const auto& [_, segment] : background_stacks_) {
+    // All supported platforms should have their stack aligned to at least
+    // sizeof(void*).
+    constexpr size_t kMinStackAlignment = sizeof(void*);
+    CHECK_EQ(0u, reinterpret_cast<uintptr_t>(segment.top) &
+                     (kMinStackAlignment - 1));
+    IteratePointersInStack(visitor, segment.top, segment.start,
+                           segment.asan_fake_stack);
 
-    for (const auto& [_, segment] : background_stacks_) {
-      // All supported platforms should have their stack aligned to at least
-      // sizeof(void*).
-      constexpr size_t kMinStackAlignment = sizeof(void*);
-      CHECK_EQ(0u, reinterpret_cast<uintptr_t>(segment.top) &
-                       (kMinStackAlignment - 1));
-      IteratePointersInStack(visitor, segment.top, segment.start,
-                             asan_fake_stack);
-    }
+#if defined(__has_feature)
+#if __has_feature(safe_stack)
+    IteratePointersInUnsafeStack(visitor, segment.unsafe_stack_marker,
+                                 segment.unsafe_stack_start);
+#endif  // __has_feature(safe_stack)
+#endif  // defined(__has_feature)
   }
 }
 
@@ -214,7 +209,7 @@ void Stack::IterateBackgroundStacks(StackVisitor* visitor) const {
 // static
 bool Stack::IsOnCurrentStack(const void* ptr) {
   DCHECK_NOT_NULL(ptr);
-  const void* current_stack_start = v8::base::Stack::GetStackStart();
+  const void* current_stack_start = v8::base::Stack::GetStackStartUnchecked();
   const void* current_stack_top = v8::base::Stack::GetCurrentStackPosition();
   return ptr <= current_stack_start && ptr >= current_stack_top;
 }
@@ -222,7 +217,13 @@ bool Stack::IsOnCurrentStack(const void* ptr) {
 
 void Stack::AddStackSegment(const void* start, const void* top) {
   DCHECK_LE(top, start);
-  inactive_stacks_.push_back({start, top});
+  // TODO(v8:13493): If this method is used again, bear in mind that the
+  // StackSegments constructor implicitly uses the current values (if
+  // applicable) for:
+  // - asan_fake_start
+  // - unsafe stack start
+  // - unsafe stack top
+  inactive_stacks_.emplace_back(start, top);
 }
 
 void Stack::ClearStackSegments() { inactive_stacks_.clear(); }
