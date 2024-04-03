@@ -1011,6 +1011,29 @@ class GenericReducerBase : public ReducerBaseForwarder<Next> {
                             effects);
   }
 
+  OpIndex REDUCE(FastApiCall)(OpIndex data_argument,
+                              base::Vector<const OpIndex> arguments,
+                              const FastApiCallParameters* parameters,
+                              Block* catch_block) {
+    printf("reduce fast call\n");
+    OpIndex raw_call = Base::ReduceFastApiCall(data_argument, arguments,
+                                               parameters, catch_block);
+    bool has_catch_block = false;
+    // TODO(nicohartmann@): Unfortunately, we have many descriptors where
+    // effects are not set consistently with {can_throw}. We should fix those
+    // and reenable this DCHECK.
+    // DCHECK(effects.is_required_when_unused());
+    OpEffects effects = OpEffects().RequiredWhenUnused().CanCallAnything();
+    has_catch_block = CatchIfInCatchScope(raw_call);
+    return ReduceDidntThrow(raw_call, has_catch_block,
+                            &Asm()
+                                 .output_graph()
+                                 .Get(raw_call)
+                                 .template Cast<FastApiCallOp>()
+                                 .out_reps,
+                            effects);
+  }
+
  private:
   // These reduce functions are private, as they should only be emitted
   // automatically by `CatchIfInCatchScope` and `DoNotCatch` defined below and
@@ -3619,8 +3642,10 @@ class TurboshaftAssemblerOpInterface
 
   OpIndex FastApiCall(OpIndex data_argument,
                       base::Vector<const OpIndex> arguments,
-                      const FastApiCallParameters* parameters) {
-    return ReduceIfReachableFastApiCall(data_argument, arguments, parameters);
+                      const FastApiCallParameters* parameters,
+                      Block* catch_block) {
+    return ReduceIfReachableFastApiCall(data_argument, arguments, parameters,
+                                        catch_block);
   }
 
   void RuntimeAbort(AbortReason reason) {

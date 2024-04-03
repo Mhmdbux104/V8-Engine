@@ -1929,30 +1929,45 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         compiler::Linkage::GetSimplifiedCDescriptor(__ graph_zone(),
                                                     builder.Get());
     const TSCallDescriptor* ts_call_descriptor = TSCallDescriptor::Create(
-        call_descriptor, compiler::CanThrow::kNo, __ graph_zone());
+        call_descriptor, compiler::CanThrow::kYes, __ graph_zone());
     Variable result =
         __ NewVariable(RegisterRepresentation::FromMachineRepresentation(
             sig->GetReturn().machine_representation()));
     OpIndex target_address = __ ExternalConstant(ExternalReference::Create(
         env_->fast_api_targets[func_index].load(std::memory_order_relaxed),
         ExternalReference::FAST_C_CALL));
+
     OpIndex ret_val = __ Call(target_address, OpIndex::Invalid(),
                               base::VectorOf(inputs), ts_call_descriptor);
+
+    OpIndex threw_exception =
+        __ Load(__ LoadRootRegister(), LoadOp::Kind::RawAligned(),
+                MemoryRepresentation::UintPtr(),
+                IsolateData::fast_c_call_threw_exception_offset());
+    IF (__ WordPtrEqual(threw_exception, 1)) {
+      CallBuiltinThroughJumptable<
+          BuiltinCallDescriptor::WasmPropagateException>(
+          decoder, {}, CheckForException::kCatchInThisFrame);
+    }
+
+    // OpIndex ret_val = __ Call(target_address, OpIndex::Invalid(),
+    //                           base::VectorOf(inputs), ts_call_descriptor);
 
     if (env_->fast_api_return_is_bool[func_index]) {
       ret_val = __ WordBitwiseAnd(ret_val, __ Word32Constant(0xff),
                                   WordRepresentation::Word32());
     }
-    IF (__ Load(options_object, LoadOp::Kind::RawAligned(),
-                MemoryRepresentation::Uint32(),
-                offsetof(v8::FastApiCallbackOptions, fallback))) {
-      auto [target, ref] = BuildImportedFunctionTargetAndRef(imm.index);
-      BuildWasmCall(decoder, imm.sig, target, ref, args, returns);
-      __ SetVariable(result, returns[0].op);
-    } ELSE {
-      __ SetVariable(result, ret_val);
-    }
-    returns[0].op = __ GetVariable(result);
+    //  IF (__ Load(options_object, LoadOp::Kind::RawAligned(),
+    //              MemoryRepresentation::Uint32(),
+    //              offsetof(v8::FastApiCallbackOptions, fallback))) {
+    //    auto [target, ref] = BuildImportedFunctionTargetAndRef(imm.index);
+    //    BuildWasmCall(decoder, imm.sig, target, ref, args, returns);
+    //    __ SetVariable(result, returns[0].op);
+    //  } ELSE {
+    //    __ SetVariable(result, ret_val);
+    //  }
+    //  returns[0].op = __ GetVariable(result);
+    returns[0].op = ret_val;
     __ SetVariable(result, OpIndex::Invalid());
   }
 

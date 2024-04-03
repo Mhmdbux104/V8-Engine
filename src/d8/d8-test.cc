@@ -52,14 +52,74 @@ class FastCApiObject {
     options.fallback = true;
   }
 
+  static int ThrowNoFallbackFastCallback(Local<Object> receiver) {
+    printf("In fast callback\n");
+    FastCApiObject* self = UnwrapObject(receiver);
+    self->fast_call_count_++;
+    v8::Isolate* isolate = receiver->GetIsolate();
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = LoadContextFromFastCApiObject(receiver);
+    v8::Context::Scope context_scope(context);
+    isolate->ThrowError("Hello World");
+    return 0;
+  }
+
   static void ThrowFallbackSlowCallback(
       const FunctionCallbackInfo<Value>& info) {
+    printf("In slow callback\n");
     DCHECK(i::ValidateCallbackInfo(info));
     FastCApiObject* self = UnwrapObject(info.This());
     CHECK_SELF_OR_THROW();
     self->slow_call_count_++;
 
     info.GetIsolate()->ThrowError("Exception from fallback.");
+  }
+
+  static int CallScript(v8::Isolate* isolate, v8::Local<v8::Context> context) {
+    v8::Context::Scope context_scope(context);
+    const char* data =
+        "console.log('allocate and error now'); gc(); throw 'Hello World';";
+    v8::Local<v8::String> source =
+        v8::String::NewFromUtf8(isolate, data).ToLocalChecked();
+    v8::Local<v8::String> name =
+        v8::String::NewFromUtf8(isolate, "my script").ToLocalChecked();
+    v8::ScriptOrigin origin(name);
+    v8::Local<v8::Script> script;
+    if (!v8::Script::Compile(context, source, &origin).ToLocal(&script)) {
+      return 1;
+    }
+    v8::Local<Value> result;
+    if (!script->Run(context).ToLocal(&result)) {
+      printf("finished running the script with error: %d\n",
+             reinterpret_cast<i::Isolate*>(isolate)->has_exception());
+      return 2;
+    }
+    printf("Finish running the script without error\n");
+    return 0;
+  }
+
+  static int CallToJSFastCallback(Local<Object> receiver) {
+    printf("In fast callback to call back to js\n");
+    FastCApiObject* self = UnwrapObject(receiver);
+    self->fast_call_count_++;
+    v8::Isolate* isolate = receiver->GetIsolate();
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = LoadContextFromFastCApiObject(receiver);
+    return CallScript(isolate, context);
+  }
+
+  static void CallToJSSlowCallback(const FunctionCallbackInfo<Value>& info) {
+    printf("In slow callback to call back to js\n");
+    DCHECK(i::ValidateCallbackInfo(info));
+    FastCApiObject* self = UnwrapObject(info.This());
+    CHECK_SELF_OR_THROW();
+    self->slow_call_count_++;
+
+    v8::Isolate* isolate = info.GetIsolate();
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::Context> context = isolate->GetCurrentContext();
+    CallScript(isolate, context);
+    return;
   }
 
 #ifdef V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS
@@ -1382,6 +1442,7 @@ class FastCApiObject {
   }
 
   static const int kV8WrapperObjectIndex = 1;
+  static const int kV8WrapperContextIndex = 2;
 
  private:
   static bool IsValidApiObject(Local<Object> object) {
@@ -1400,6 +1461,14 @@ class FastCApiObject {
     CHECK_NOT_NULL(wrapped);
     return wrapped;
   }
+
+  static Local<Context> LoadContextFromFastCApiObject(Local<Object> object) {
+    if (!IsValidApiObject(object)) {
+      return {};
+    }
+    return object->GetInternalField(kV8WrapperContextIndex).As<v8::Context>();
+  }
+
   int fast_call_count_ = 0, slow_call_count_ = 0;
 #ifdef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
   bool supports_fp_params_ = true;
@@ -1430,6 +1499,8 @@ void CreateFastCAPIObject(const FunctionCallbackInfo<Value>& info) {
   api_object->SetAlignedPointerInInternalField(
       FastCApiObject::kV8WrapperObjectIndex,
       reinterpret_cast<void*>(&kFastCApiObject));
+  api_object->SetInternalField(FastCApiObject::kV8WrapperContextIndex,
+                               info.GetIsolate()->GetCurrentContext());
   api_object->SetAccessorProperty(
       String::NewFromUtf8Literal(info.GetIsolate(), "supports_fp_params"),
       FunctionTemplate::New(info.GetIsolate(), FastCApiObject::SupportsFPParams)
@@ -1452,6 +1523,26 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
             isolate, FastCApiObject::ThrowFallbackSlowCallback, Local<Value>(),
             signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &throw_fallback_func));
+
+    CFunction throw_no_fallback_func = CFunction::Make(
+        FastCApiObject::ThrowNoFallbackFastCallback V8_IF_USE_SIMULATOR(
+            FastCApiObject::ThrowFallbackFastCallbackPatch));
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "throw_no_fallback",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::ThrowFallbackSlowCallback, Local<Value>(),
+            signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &throw_no_fallback_func));
+
+    CFunction call_to_js_func = CFunction::Make(
+        FastCApiObject::CallToJSFastCallback V8_IF_USE_SIMULATOR(
+            FastCApiObject::ThrowFallbackFastCallbackPatch));
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "call_to_js",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::CallToJSSlowCallback, Local<Value>(),
+            signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &call_to_js_func));
 
     CFunction copy_str_func = CFunction::Make(
         FastCApiObject::CopyStringFastCallback V8_IF_USE_SIMULATOR(
@@ -1906,7 +1997,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
             &add_all_32bit_int_5args_enforce_range_c_func));
   }
   api_obj_ctor->InstanceTemplate()->SetInternalFieldCount(
-      FastCApiObject::kV8WrapperObjectIndex + 1);
+      FastCApiObject::kV8WrapperContextIndex + 1);
 
   return api_obj_ctor;
 }

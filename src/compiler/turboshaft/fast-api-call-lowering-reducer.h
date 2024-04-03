@@ -25,7 +25,9 @@ class FastApiCallLoweringReducer : public Next {
 
   OpIndex REDUCE(FastApiCall)(OpIndex data_argument,
                               base::Vector<const OpIndex> arguments,
-                              const FastApiCallParameters* parameters) {
+                              const FastApiCallParameters* parameters,
+                              Block* catch_block) {
+    printf("In the reducer\n");
     const auto& c_functions = parameters->c_functions;
     const auto& c_signature = parameters->c_signature();
     const int c_arg_count = c_signature->ArgumentCount();
@@ -104,25 +106,44 @@ class FastApiCallLoweringReducer : public Next {
     const TSCallDescriptor* call_descriptor = TSCallDescriptor::Create(
         Linkage::GetSimplifiedCDescriptor(__ graph_zone(), builder.Build()),
         CanThrow::kNo, __ graph_zone());
-    OpIndex c_call_result =
-        WrapFastCall(call_descriptor, callee, base::VectorOf(args));
+    OpIndex c_call_result = WrapFastCall(call_descriptor, callee,
+                                         base::VectorOf(args), catch_block);
+
+    Label<> trigger_exception(this);
+    OpIndex threw_exception =
+        __ Load(__ LoadRootRegister(), LoadOp::Kind::RawAligned(),
+                MemoryRepresentation::UintPtr(),
+                IsolateData::fast_c_call_threw_exception_offset());
+    GOTO_IF(__ WordPtrEqual(threw_exception, 1), trigger_exception);
+
     V<Object> fast_call_result = ConvertReturnValue(c_signature, c_call_result);
 
     Label<Word32, Object> done(this);
-    if (c_signature->HasOptions()) {
-      DCHECK(stack_slot.valid());
-      V<Word32> error = __ LoadOffHeap(
-          stack_slot, offsetof(v8::FastApiCallbackOptions, fallback),
-          MemoryRepresentation::Int32());
-      GOTO_IF(error, handle_error);
-    }
+    //     if (c_signature->HasOptions()) {
+    //       DCHECK(stack_slot.valid());
+    //       V<Word32> error = __ LoadOffHeap(
+    //           stack_slot, offsetof(v8::FastApiCallbackOptions, fallback),
+    //           MemoryRepresentation::Int32());
+    //       GOTO_IF(error, handle_error);
+    //     }
     GOTO(done, FastApiCallOp::kSuccessValue, fast_call_result);
 
-    if (BIND(handle_error)) {
-      // We pass Tagged<Smi>(0) as the value here, although this should never be
-      // visible when calling code reacts to `kFailureValue` properly.
-      GOTO(done, FastApiCallOp::kFailureValue, __ TagSmi(0));
+    BIND(trigger_exception);
+    base::Optional<CatchScope> catch_scope;
+    Block* success_block;
+    if (catch_block) {
+      success_block = __ NewBlock();
+      catch_scope.emplace(Asm(), catch_block);
     }
+    __ template CallRuntime<typename RuntimeCallDescriptor::PropagateException>(
+        isolate_, __ NoContextConstant(), {});
+
+    if (catch_block) {
+      __ Goto(success_block);
+      catch_scope.reset();
+      __ Bind(success_block);
+    }
+    GOTO(done, FastApiCallOp::kFailureValue, __ TagSmi(0));
 
     BIND(done, state, value);
     return __ Tuple(state, value);
@@ -584,7 +605,8 @@ class FastApiCallLoweringReducer : public Next {
   }
 
   OpIndex WrapFastCall(const TSCallDescriptor* descriptor, OpIndex callee,
-                       base::Vector<const OpIndex> arguments) {
+                       base::Vector<const OpIndex> arguments,
+                       Block* catch_block) {
     // CPU profiler support.
     OpIndex target_address = __ ExternalConstant(
         ExternalReference::fast_api_call_target_address(isolate_));
@@ -600,6 +622,7 @@ class FastApiCallLoweringReducer : public Next {
           __ LoadOffHeap(js_execution_assert, MemoryRepresentation::Int8());
       IF_NOT(LIKELY(__ Word32Equal(old_value, 1))) {
         // We expect that JS execution is enabled, otherwise assert.
+        __ Comment("JS execution is disabled");
         __ Unreachable();
       }
     }
@@ -607,7 +630,10 @@ class FastApiCallLoweringReducer : public Next {
                     MemoryRepresentation::Int8());
 
     // Create the fast call.
+    __ Comment("#################### Before the call");
+
     OpIndex result = __ Call(callee, OpIndex::Invalid(), arguments, descriptor);
+    __ Comment("#################### After the call");
 
     // Reenable JS exeuction.
     __ StoreOffHeap(js_execution_assert, __ Word32Constant(1),

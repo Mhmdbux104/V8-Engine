@@ -945,7 +945,6 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtin id) {
     case Builtin::kRelativeTimeFormatSupportedLocalesOf:
       return DebugInfo::kHasNoSideEffect;
 #endif  // V8_INTL_SUPPORT
-
     // Set builtins.
     case Builtin::kSetIteratorPrototypeNext:
     case Builtin::kSetPrototypeAdd:

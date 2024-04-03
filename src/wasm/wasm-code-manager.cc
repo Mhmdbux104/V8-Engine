@@ -362,6 +362,7 @@ void WasmCode::Validate() const {
       case RelocInfo::EXTERNAL_REFERENCE:
       case RelocInfo::CONST_POOL:
       case RelocInfo::VENEER_POOL:
+      case RelocInfo::OFF_HEAP_TARGET:
         // These are OK to appear.
         break;
       default:

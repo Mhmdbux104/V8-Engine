@@ -9472,6 +9472,7 @@ v8::Local<Value> Isolate::ThrowException(v8::Local<v8::Value> value) {
   } else {
     i_isolate->Throw(*Utils::OpenDirectHandle(*value));
   }
+  i_isolate->isolate_data()->set_fast_c_call_threw_exception();
   return v8::Undefined(reinterpret_cast<v8::Isolate*>(i_isolate));
 }
 
