@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0c10b9_bafa39cf",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-03T11:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fddbcf80_3c0e85cb",
+      "range": {
+        "startLine": 1340,
+        "startChar": 4,
+        "endLine": 1340,
+        "endChar": 64
+      },
+      "revId": "2c6f865ee6363a72454e64ee3f305f37512ab907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1cf178a_4bd568cd",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-03T10:53:52Z",
       "side": 1,
       "message": "this is the only use of the `input_location` overload, right? I don\u0027t think it\u0027s necessary to have that overload in that case, manually bumping the input_location pointer here should be enough.",
+      "range": {
+        "startLine": 1381,
+        "startChar": 9,
+        "endLine": 1381,
+        "endChar": 28
+      },
+      "revId": "2c6f865ee6363a72454e64ee3f305f37512ab907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e59256_cc40b7cb",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-03T11:12:43Z",
+      "side": 1,
+      "message": "Right, for the moment this is true. But we will use for FastArguments later: it needs for its context and callee. I want to have a more generic way of dealing with this, than just specializing for FastContexts.\n\nIn other words, we want to use this for any object that might point to a runtime value (a generic ValueNode).",
+      "parentUuid": "c1cf178a_4bd568cd",
       "range": {
         "startLine": 1381,
         "startChar": 9,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44b5910_94143dbc",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-03T11:12:43Z",
+      "side": 1,
+      "message": "Correct. We don\u0027t need it though. The null value only happens in the case of the result of lazy deopt. Otherwise all values should be different than null.",
+      "parentUuid": "4b135974_6958c9a4",
+      "range": {
+        "startLine": 291,
+        "startChar": 3,
+        "endLine": 291,
+        "endChar": 27
+      },
+      "revId": "2c6f865ee6363a72454e64ee3f305f37512ab907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf39e80e_aaeaa968",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48231c30_c5418780",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-03T11:12:43Z",
+      "side": 1,
+      "message": "Correct. Done!",
+      "parentUuid": "cf39e80e_aaeaa968",
+      "range": {
+        "startLine": 348,
+        "startChar": 16,
+        "endLine": 348,
+        "endChar": 19
+      },
+      "revId": "2c6f865ee6363a72454e64ee3f305f37512ab907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4468a28_fde1cdea",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-04-03T10:53:52Z",
       "side": 1,
       "message": "why move to a member function?",
+      "range": {
+        "startLine": 1092,
+        "startChar": 9,
+        "endLine": 1092,
+        "endChar": 35
+      },
+      "revId": "2c6f865ee6363a72454e64ee3f305f37512ab907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9827512a_7a1e3cf5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-03T11:12:43Z",
+      "side": 1,
+      "message": "No need for DeoptObject, but I need this for FastContext and ValueNode, so that I can call it in the code generator as well.\n\nI guess I just did here to be similar.",
+      "parentUuid": "e4468a28_fde1cdea",
       "range": {
         "startLine": 1092,
         "startChar": 9,
