@@ -856,9 +856,9 @@ DEFINE_INT(invocation_count_for_feedback_allocation, 8,
            "invocation count required for allocating feedback vectors")
 
 // Tiering: Maglev.
-DEFINE_INT(invocation_count_for_maglev, 400,
+DEFINE_INT(invocation_count_for_maglev, 1500,
            "invocation count required for optimizing with Maglev")
-DEFINE_INT(invocation_count_for_maglev_osr, 100,
+DEFINE_INT(invocation_count_for_maglev_osr, 200,
            "invocation count required for maglev OSR")
 DEFINE_BOOL(osr_from_maglev, false,
             "whether we try to OSR to Turbofan from OSR'd Maglev")
