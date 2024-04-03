@@ -59,6 +59,11 @@ constexpr auto WriteBarrierDescriptor::registers() {
 #endif  // V8_TARGET_OS_WIN
 }
 
+constexpr auto IsUnmarkedDescriptor::registers() {
+  return RegisterArray(kCArgRegs[0], kCArgRegs[1], kCArgRegs[2], kCArgRegs[3],
+                       kReturnRegister0);
+}
+
 #ifdef V8_IS_TSAN
 // static
 constexpr auto TSANStoreDescriptor::registers() {

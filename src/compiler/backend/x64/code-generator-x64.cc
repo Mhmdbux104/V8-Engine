@@ -789,7 +789,7 @@ class OutOfLineTSANRelaxedLoad final : public OutOfLineCode {
   void Generate() final {
     const SaveFPRegsMode save_fp_mode = frame()->DidAllocateDoubleRegisters()
                                             ? SaveFPRegsMode::kSave
-                                            : SaveFPRegsMode::kIgnore;
+                                            : SaveFPRegsMode::kSave;
     __ leaq(scratch0_, operand_);
 
 #if V8_ENABLE_WEBASSEMBLY
