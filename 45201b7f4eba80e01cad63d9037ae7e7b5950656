@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62298a0e_aefc28aa",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2137,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T12:52:51Z",
+      "side": 1,
+      "message": "Changed to uint8_t.",
+      "parentUuid": "e26e3f49_94a84d49",
+      "range": {
+        "startLine": 2137,
+        "startChar": 2,
+        "endLine": 2137,
+        "endChar": 16
+      },
+      "revId": "45201b7f4eba80e01cad63d9037ae7e7b5950656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "808d4216_f3d5db67",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-03T11:42:46Z",
       "side": 1,
       "message": "Could you reorder this to make the struct more compact? Something like\n```\nnode_kind_\nuser_condition_\nrequires_negation\nnode_\nlhs_\nrhs_\n```\nshould save 8 bytes.",
+      "range": {
+        "startLine": 2133,
+        "startChar": 0,
+        "endLine": 2138,
+        "endChar": 34
+      },
+      "revId": "45201b7f4eba80e01cad63d9037ae7e7b5950656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cec0616_4c1236d1",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T12:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "808d4216_f3d5db67",
       "range": {
         "startLine": 2133,
         "startChar": 0,

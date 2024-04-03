@@ -252,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32c3449_52f151a7",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T12:52:51Z",
+      "side": 1,
+      "message": "Okay, that\u0027s what I expected. Float support could come in the future but I\u0027ve just noticed we don\u0027t need to store the field anyway.",
+      "parentUuid": "d6ba2d3e_31650b0a",
+      "range": {
+        "startLine": 2059,
+        "startChar": 2,
+        "endLine": 2059,
+        "endChar": 24
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "639a3589_29596d83",
@@ -313,6 +337,30 @@
       "side": 1,
       "message": "Let\u0027s even go further and have `enum class NodeKind : uint8_t` (because of my next comment: it would be nice to compact this struct a little bit)",
       "parentUuid": "14e254f0_9eedca5d",
+      "range": {
+        "startLine": 2067,
+        "startChar": 2,
+        "endLine": 2067,
+        "endChar": 6
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9acdc9fc_25638ac5",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T12:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9450474_619a9f15",
       "range": {
         "startLine": 2067,
         "startChar": 2,
@@ -464,6 +512,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6d431e_d30b73da",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2187,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T12:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875b8501_38259443",
+      "range": {
+        "startLine": 2181,
+        "startChar": 6,
+        "endLine": 2187,
+        "endChar": 7
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bf4f434_c44811da",
@@ -525,6 +597,30 @@
       "side": 1,
       "message": "Zone-allocated memory is never freed until the zone itself is deleted. So I don\u0027t think that it should matter, or am I missing something?",
       "parentUuid": "83eaf50c_6cb798ad",
+      "range": {
+        "startLine": 2189,
+        "startChar": 4,
+        "endLine": 2189,
+        "endChar": 20
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3ebf20_59ae000a",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T12:52:51Z",
+      "side": 1,
+      "message": "Argh, no.. you weren\u0027t missing anything, I was just being dense!",
+      "parentUuid": "a6104a72_4eccb1bf",
       "range": {
         "startLine": 2189,
         "startChar": 4,
@@ -1030,6 +1126,30 @@
       "writtenOn": "2024-03-28T14:23:59Z",
       "side": 1,
       "message": "This is weird, because in the first iteration, this will be `first_layer_logic.at(0)`, which is also `first_combine`, which means that `MakeBinop` bellow is actually `MakeBinop(..., first_combine, first_combine)` in the 1st iteration. And this is indeed what I see when looking at the graphs generated for this examples:\n```\nMERGE B0\n    0: Parameter()[0]\n    1: Constant()[word32: 32]\n    2: Parameter()[2]\n    4: Parameter()[3]\n    5: Comparison(#0, #1)[Equal, Word32]\n    6: Comparison(#2, #4)[UnsignedLessThan, Word32]\n    7: Comparison(#0, #1)[SignedLessThanOrEqual, Word32]\n    8: Comparison(#2, #4)[UnsignedLessThanOrEqual, Word32]\n    9: WordBinop(#5, #6)[BitwiseOr, Word32]\n   10: WordBinop(#7, #8)[BitwiseOr, Word32]\n   11: WordBinop(#9, #9)[BitwiseOr, Word32]\n   12: Constant()[word32: 0]\n   13: Return(#12, #11)\n```\n(this is for CombineCompareWord32Logic3ThirtyTwo with logic0\u003dlogic1\u003dlogic2\u003dkWord32BitwiseOr, shape\u003dkBalanced, invert_pattern\u003dkNoInvert)\n\nUsing `i+1` here instead of `i` and same thing in `Expected` seems to be the issue (in the example above, it produces `11: WordBinop(#10, #9)[BitwiseOr, Word32]`, as I was expecting), but I haven\u0027t ran all the examples and I didn\u0027t think too deep about whether this would go out of bounds of `first_layer_logic` or not 😄",
+      "range": {
+        "startLine": 249,
+        "startChar": 29,
+        "endLine": 249,
+        "endChar": 53
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544204d9_f7f9517b",
+        "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T12:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52bab89_a69950c7",
       "range": {
         "startLine": 249,
         "startChar": 29,
