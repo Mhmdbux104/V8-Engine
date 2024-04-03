@@ -27,6 +27,11 @@
 #include "src/utils/utils.h"
 
 #if V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/baseline/liftoff-assembler.h"
+#include "src/wasm/compilation-environment-inl.h"
+#include "src/wasm/function-compiler.h"
+#include "src/wasm/wasm-deopt-data.h"
+#include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-linkage.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
@@ -257,7 +262,9 @@ class FrameWriter {
 Deoptimizer* Deoptimizer::New(Address raw_function, DeoptimizeKind kind,
                               Address from, int fp_to_sp_delta,
                               Isolate* isolate) {
-  Tagged<JSFunction> function = JSFunction::cast(Tagged<Object>(raw_function));
+  Tagged<JSFunction> function =
+      raw_function != 0 ? JSFunction::cast(Tagged<Object>(raw_function))
+                        : Tagged<JSFunction>();
   Deoptimizer* deoptimizer =
       new Deoptimizer(isolate, function, kind, from, fp_to_sp_delta);
   isolate->set_current_deoptimizer(deoptimizer);
@@ -533,6 +540,39 @@ Deoptimizer::Deoptimizer(Isolate* isolate, Tagged<JSFunction> function,
   }
 
   DCHECK_NE(from, kNullAddress);
+
+#if V8_ENABLE_WEBASSEMBLY
+  if (function.is_null()) {
+    wasm::WasmCode* code =
+        wasm::GetWasmCodeManager()->LookupCode(isolate, from);
+    DCHECK_NOT_NULL(code);
+    DCHECK_EQ(code->kind(), wasm::WasmCode::kWasmFunction);
+    std::cerr << "Trying to deopt function #" << code->index() << '\n';
+    wasm::WasmDeoptView deopt_view(code->deopt_data());
+    const wasm::WasmDeoptData& deopt_data = deopt_view.GetDeoptData();
+    // TODO: We should support more than one deopt point. :)
+    DCHECK_EQ(deopt_data.entry_count, 1);
+    DCHECK_EQ(deopt_data.eager_deopt_count, 1);
+    DCHECK_NE(deopt_data.translation_array_size, 0);
+    DCHECK_GE(from, deopt_data.deopt_exit_start_offset);
+    Address deopt_exit_offset = from - code->instruction_start();
+    deopt_exit_index_ = static_cast<uint32_t>(
+        deopt_exit_offset - deopt_data.deopt_exit_start_offset -
+        kEagerDeoptExitSize);
+    // We only support one deopt point, so the index must be 0.
+    DCHECK_EQ(deopt_exit_index_, 0);
+    int parameter_count = static_cast<int>(code->native_module()
+                                               ->module()
+                                               ->functions[code->index()]
+                                               .sig->parameter_count());
+    parameter_count = 0;  // TODO: How to figure this out?
+    unsigned input_frame_size = fp_to_sp_delta;
+    input_ = new (input_frame_size)
+        FrameDescription(input_frame_size, parameter_count, isolate_);
+    return;
+  }
+#endif
+
   compiled_code_ = isolate_->heap()->FindCodeForInnerPointer(from);
   DCHECK(!compiled_code_.is_null());
   DCHECK(IsCode(compiled_code_));
@@ -765,6 +805,166 @@ void Deoptimizer::DoComputeOutputFrames() {
 #endif
   base::ElapsedTimer timer;
 
+  if (function_.is_null()) {
+    HandleScope scope(isolate_);
+    // Try to extract some deopt data just to verify that we would indeed be
+    // able to rebuild the frame for Liftoff.
+    wasm::WasmCode* code =
+        wasm::GetWasmCodeManager()->LookupCode(isolate_, from_);
+    DCHECK_NOT_NULL(code);
+    DCHECK_EQ(code->kind(), wasm::WasmCode::kWasmFunction);
+    wasm::WasmDeoptView deopt_view(code->deopt_data());
+    const wasm::WasmDeoptData& deopt_data = deopt_view.GetDeoptData();
+    wasm::WasmDeoptEntry deopt_entry =
+        deopt_view.GetDeoptEntry(deopt_exit_index_);
+    // 1 deopt index should mean we also only have one translation index. :)
+    DCHECK_EQ(deopt_entry.translation_index, 0);
+    Handle<DeoptimizationFrameTranslation> translations =
+        isolate_->factory()->NewDeoptimizationFrameTranslation(
+            deopt_data.translation_array_size);
+    base::Vector<const uint8_t> off_heap_translations =
+        deopt_view.GetTranslationsArray();
+    std::copy(off_heap_translations.begin(), off_heap_translations.end(),
+              translations->begin());
+
+    DeoptimizationFrameTranslation::Iterator state_iterator(
+        *translations, deopt_entry.translation_index);
+    wasm::NativeModule* native_module = code->native_module();
+    int parameter_count = static_cast<int>(native_module->module()
+                                               ->functions[code->index()]
+                                               .sig->parameter_count());
+    FILE* trace_file = stdout;
+    // TODO: We may not allocate here...
+    Handle<DeoptimizationLiteralArray> literals =
+        deopt_view.BuildDeoptimizationLiteralArray(isolate());
+
+    Register fp_reg = JavaScriptFrame::fp_register();
+    stack_fp_ = input_->GetRegister(fp_reg.code());
+    // TODO: This will probably bite us.
+    caller_frame_top_ = stack_fp_;  // TODO
+    Address fp_address = input_->GetFramePointerAddress();
+    caller_fp_ = Memory<intptr_t>(fp_address);
+    // TODO: This seems to be invalid (8)...
+    caller_pc_ =
+        Memory<intptr_t>(fp_address + CommonFrameConstants::kCallerPCOffset);
+
+    translated_state_.Init(isolate_, input_->GetFramePointerAddress(),
+                           stack_fp_, &state_iterator, *literals,
+                           input_->GetRegisterValues(), trace_file,
+                           parameter_count, parameter_count);
+
+    wasm::WasmCompilationUnit unit(code->index(), wasm::ExecutionTier::kLiftoff,
+                                   wasm::ForDebugging::kNotForDebugging);
+    wasm::WasmFeatures detected;
+    wasm::CompilationEnv env = wasm::CompilationEnv::ForModule(native_module);
+    std::shared_ptr<wasm::WireBytesStorage> wire_bytes =
+        native_module->compilation_state()->GetWireBytesStorage();
+    wasm::WasmCompilationResult result =
+        unit.ExecuteCompilation(&env, &*wire_bytes, nullptr, &detected);
+
+    std::unique_ptr<wasm::WasmCode> compiled_code =
+        native_module->AddCompiledCode(result);
+    wasm::WasmCodeRefScope code_ref_scope;
+    wasm::WasmCode* wasm_code =
+        native_module->PublishCode(std::move(compiled_code));
+
+    DCHECK(result.liftoff_frame_descriptions);
+    wasm::LiftoffFrameDescription search_value = {
+        static_cast<uint32_t>(deopt_entry.bytecode_offset.ToInt())};
+    auto found =
+        std::lower_bound(result.liftoff_frame_descriptions->begin(),
+                         result.liftoff_frame_descriptions->end(), search_value,
+                         [](const wasm::LiftoffFrameDescription& a,
+                            const wasm::LiftoffFrameDescription& b) {
+                           return a.wire_bytes_offset < b.wire_bytes_offset;
+                         });
+    DCHECK_NE(found, result.liftoff_frame_descriptions->end());
+    const wasm::LiftoffFrameDescription& liftoff_description = *found;
+
+    // TODO: We need to provide the actual stack and register information as
+    // part of the liftoff compilation for any deopt point.
+    uint32_t output_frame_size = liftoff_description.total_frame_size;  // TODO
+    // TODO: descriptor_->ParameterSlotCount() in liftoff.
+    uint32_t parameter_stack_slots = 0;
+    FrameDescription* output_frame = new (output_frame_size)
+        FrameDescription(output_frame_size, parameter_stack_slots, isolate());
+
+    Tagged<WasmTrustedInstanceData> wasm_trusted_instance;
+    DCHECK_EQ(translated_state_.frames().size(), 1);
+    TranslatedFrame& translated_frame = *translated_state_.begin();
+    auto liftoff_iter = liftoff_description.var_state.begin();
+
+    int base_offset = output_frame_size;
+    // TODO: This also assumes that it's fine to write sizeof(intptr_t) bytes
+    // while liftoff slots can be smaller.
+    for (TranslatedValue value : translated_frame) {
+      if (liftoff_iter == liftoff_description.var_state.end()) {
+        // The trusted instance.
+        wasm_trusted_instance =
+            WasmTrustedInstanceData::cast(value.GetRawValue());
+        output_frame->SetFrameSlot(base_offset - 16,
+                                   wasm_trusted_instance.ptr());
+        if (liftoff_description.trusted_instance != no_reg) {
+          DCHECK_EQ(liftoff_description.trusted_instance,
+                    kWasmInstanceRegister);
+          std::cerr << "Set trusted instance register "
+                    << liftoff_description.trusted_instance << " to "
+                    << wasm_trusted_instance << '\n';
+          output_frame->SetRegister(liftoff_description.trusted_instance.code(),
+                                    wasm_trusted_instance.ptr());
+        }
+        break;
+      }
+      switch (liftoff_iter->loc()) {
+        case wasm::LiftoffAssembler::VarState::kIntConst:
+          break;  // Nothing to be done for constants in liftoff frame.
+        case wasm::LiftoffAssembler::VarState::kRegister:
+          // TODO: This could also be fp() or register pairs.
+          std::cerr << "Set liftoff register " << liftoff_iter->reg() << " to "
+                    << value.GetRawValue() << '\n';
+          output_frame->SetRegister(liftoff_iter->reg().gp().code(),
+                                    value.int64_value_);
+          break;
+        case wasm::LiftoffAssembler::VarState::kStack:
+          std::cerr << "Set liftoff frameslot offset " << liftoff_iter->offset()
+                    << " to " << value.GetRawValue() << '\n';
+          output_frame->SetFrameSlot(base_offset - liftoff_iter->offset(),
+                                     value.int64_value_);
+          break;
+      }
+      ++liftoff_iter;
+    }
+
+    // Store frame kind.
+    output_frame->SetFrameSlot(base_offset - 8, StackFrame::WASM);
+    // Store feedback vector in stack slot.
+    output_frame->SetFrameSlot(
+        base_offset - liftoff_description.feedback_vector_offset,
+        wasm_trusted_instance->feedback_vectors().ptr());
+
+    output_frame->SetPc(wasm_code->instruction_start() +
+                        liftoff_description.pc_offset);
+    // TODO: do we need a continuation?
+    output_frame->SetContinuation(0);
+
+    // Set caller pc.
+    output_frame->SetCallerPc(0, caller_pc_);
+
+    Address top = caller_frame_top_ - output_frame_size;
+    output_frame->SetTop(top);            // TODO
+    const intptr_t fp_value = stack_fp_;  // TODO
+    output_frame->SetFp(fp_value);
+    output_frame->SetRegister(fp_reg.code(), fp_value);
+    output_ = new FrameDescription* [] { output_frame };
+    output_count_ = 1;
+    output_frame->SetRegister(kRootRegister.code(), isolate()->isolate_root());
+#ifdef V8_COMPRESS_POINTERS
+    output_frame->SetRegister(kPtrComprCageBaseRegister.code(),
+                              isolate()->cage_base());
+#endif
+    return;
+  }
+
   // Determine basic deoptimization information.  The optimized frame is
   // described by the input data.
   Tagged<DeoptimizationData> input_data =
@@ -890,6 +1090,8 @@ void Deoptimizer::DoComputeOutputFrames() {
 #if V8_ENABLE_WEBASSEMBLY
       case TranslatedFrame::kWasmInlinedIntoJS:
         FATAL("inlined wasm frames may not appear in deopts for built-ins");
+      case TranslatedFrame::kWasmLiftoff:
+        UNIMPLEMENTED();  // TODO
 #endif
       case TranslatedFrame::kInvalid:
         FATAL("invalid frame");
@@ -2171,7 +2373,7 @@ unsigned Deoptimizer::ComputeInputFrameAboveFpFixedSize() const {
   unsigned fixed_size = CommonFrameConstants::kFixedFrameSizeAboveFp;
   // TODO(jkummerow): If {IsSmi(function_)} can indeed be true, then
   // {function_} should not have type {JSFunction}.
-  if (!IsSmi(function_)) {
+  if (!function_.is_null() && !IsSmi(function_)) {
     fixed_size += ComputeIncomingArgumentSize(function_->shared());
   }
   return fixed_size;
