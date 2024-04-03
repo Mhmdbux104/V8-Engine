@@ -52,6 +52,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1079fb88_0599eea1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "I still need to address your comments on the tests, but most of the other bits should be addressed, but I have a couple of remaining questions too.",
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87aa1e7_925d92d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Thanks for taking the time, I appreciate it\u0027s not the most simple code... I had to rewrite three times before it made sense to me!",
+      "parentUuid": "939e0cb0_1537bd30",
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155d24fd_4055d11b",
@@ -75,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0bcafa_71c45307",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Yeah, makes sense.",
+      "parentUuid": "155d24fd_4055d11b",
+      "range": {
+        "startLine": 3284,
+        "startChar": 0,
+        "endLine": 3288,
+        "endChar": 57
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f7dd46_0b2d9cf5",
@@ -88,6 +147,30 @@
       "writtenOn": "2024-03-28T14:23:59Z",
       "side": 1,
       "message": "`cmp_.valid()`",
+      "range": {
+        "startLine": 2025,
+        "startChar": 35,
+        "endLine": 2025,
+        "endChar": 73
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c306257_05375bf4",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f7dd46_0b2d9cf5",
       "range": {
         "startLine": 2025,
         "startChar": 35,
@@ -123,6 +206,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00457a11_d498af3a",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "ComparisonOps use RegisterRepresentation though, why are there two classes and why the disparity between classes of operation?",
+      "parentUuid": "5c194827_ad223a2d",
+      "range": {
+        "startLine": 2059,
+        "startChar": 2,
+        "endLine": 2059,
+        "endChar": 24
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "639a3589_29596d83",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 6
@@ -134,6 +241,30 @@
       "writtenOn": "2024-03-28T14:23:59Z",
       "side": 1,
       "message": "nit: `enum class`",
+      "range": {
+        "startLine": 2067,
+        "startChar": 2,
+        "endLine": 2067,
+        "endChar": 6
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e254f0_9eedca5d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "639a3589_29596d83",
       "range": {
         "startLine": 2067,
         "startChar": 2,
@@ -167,6 +298,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1da69e3_a51b7ae5",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9abeced_fbd7e991",
+      "range": {
+        "startLine": 2102,
+        "startChar": 11,
+        "endLine": 2102,
+        "endChar": 29
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9298c682_e9adf0ea",
@@ -180,6 +335,30 @@
       "writtenOn": "2024-03-28T14:23:59Z",
       "side": 1,
       "message": "nit: I\u0027d move this to this end of the switch.",
+      "range": {
+        "startLine": 2133,
+        "startChar": 0,
+        "endLine": 2134,
+        "endChar": 24
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c0d1e0_16149fb1",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9298c682_e9adf0ea",
       "range": {
         "startLine": 2133,
         "startChar": 0,
@@ -215,6 +394,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "875b8501_38259443",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2187,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Okay, I will add a test.",
+      "parentUuid": "c13b8efe_3692144b",
+      "range": {
+        "startLine": 2181,
+        "startChar": 6,
+        "endLine": 2187,
+        "endChar": 7
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bf4f434_c44811da",
         "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
         "patchSetId": 6
@@ -226,6 +429,30 @@
       "writtenOn": "2024-03-28T14:23:59Z",
       "side": 1,
       "message": "Currently, it looks like your not doing anything with the FlagSetting nodes in `nodes`, so maybe don\u0027t insert them in the 1st place? This way, you also don\u0027t need to have `logic_nodes` in `TryMatchConditionalCompareChainShared` (since `nodes` will already only contain logic nodes).",
+      "range": {
+        "startLine": 2189,
+        "startChar": 4,
+        "endLine": 2189,
+        "endChar": 20
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83eaf50c_6cb798ad",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "I\u0027m only storing them in nodes to make it easy to delete them. Can this be achieved a better way?",
+      "parentUuid": "0bf4f434_c44811da",
       "range": {
         "startLine": 2189,
         "startChar": 4,
@@ -259,6 +486,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b94f18e_8bd32e4d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5113021d_79830307",
+      "range": {
+        "startLine": 2196,
+        "startChar": 0,
+        "endLine": 2225,
+        "endChar": 13
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7714b3fd_845dad7a",
@@ -272,6 +523,30 @@
       "writtenOn": "2024-03-28T14:23:59Z",
       "side": 1,
       "message": "nit: `is_logical_or`",
+      "range": {
+        "startLine": 2263,
+        "startChar": 7,
+        "endLine": 2263,
+        "endChar": 17
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d77510_45c971ed",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7714b3fd_845dad7a",
       "range": {
         "startLine": 2263,
         "startChar": 7,
@@ -305,6 +580,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a6cb3f_28c2d9cf",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3537a99_eed6605c",
+      "range": {
+        "startLine": 2370,
+        "startChar": 0,
+        "endLine": 2370,
+        "endChar": 27
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c503afa_5ccaa925",
@@ -328,6 +627,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70653b70_3f97caa7",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2496,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c503afa_5ccaa925",
+      "range": {
+        "startLine": 2496,
+        "startChar": 52,
+        "endLine": 2496,
+        "endChar": 71
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae53ef67_7d3ee013",
@@ -341,6 +664,30 @@
       "writtenOn": "2024-03-28T14:23:59Z",
       "side": 1,
       "message": "Could you also try to start from `kWord32BitwiseOr`/`kWord64BitwiseOr` here? I noticed that the last test generated by CombineCompareBranchesMaxDepth looks like:\n```\n    6: Comparison(#0, #1)[Equal, Word32]\n    7: Comparison(#3, #4)[SignedLessThan, Word32]\n    8: Comparison(#0, #1)[SignedLessThanOrEqual, Word32]\n    9: Comparison(#3, #4)[UnsignedLessThan, Word32]\n   10: Comparison(#0, #1)[UnsignedLessThanOrEqual, Word32]\n   11: WordBinop(#6, #7)[BitwiseAnd, Word32]\n   12: WordBinop(#8, #11)[BitwiseOr, Word32]\n   13: WordBinop(#9, #12)[BitwiseAnd, Word32]\n   14: WordBinop(#10, #13)[BitwiseOr, Word32]\n   15: Constant()[word32: 0]\n   16: Comparison(#14, #15)[Equal, Word32]\n   17: Constant()[word32: 0]\n   18: Comparison(#16, #17)[Equal, Word32]\n   19: Branch(#18)[B2, B1, None]\n```\nwhich after instruction selection becomes\n```\n       4: gap (v6(-) \u003d [x3|R|w32]) () \n          v2(R) \u003d Arm64Cmp32 \u0026\u0026 conditional set if equal v3(R) v4(R) #141 v5(R) v6(R) #3 #0 #141 v3(R) v4(R) #4 #3 #141 v5(R) v6(R) #7 #4 #141 v3(R) v4(R) #8 #7 #8 #4\n       5: gap () () \n          Arm64CompareAndBranch32 \u0026\u0026 branch if not equal v2(R) [rpo_immediate:2] [rpo_immediate:1]\n\n```\nAnd it feels unfortunate to have a Branch following a Set.",
+      "range": {
+        "startLine": 5781,
+        "startChar": 1,
+        "endLine": 5781,
+        "endChar": 4
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef547916_b9b36840",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5781,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Ah! I actually never intended on searching from 64-bit logic ops and so the Word64BitwiseAnd case should be Word32Or. (I\u0027ll add an isel test!) Am I correct to assume we shouldn\u0027t see comparisons being combined with Word64 operations?",
+      "parentUuid": "ae53ef67_7d3ee013",
       "range": {
         "startLine": 5781,
         "startChar": 1,
@@ -397,6 +744,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6590695_11a7852a",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Yeah, this stuff isn\u0027t pretty. I\u0027ve added some named constants to try to make this more readable.",
+      "parentUuid": "a9c14506_9d20e9a8",
+      "range": {
+        "startLine": 782,
+        "startChar": 67,
+        "endLine": 782,
+        "endChar": 71
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef72b10_d6ec76df",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Yeah, this stuff isn\u0027t pretty. I\u0027ve added some named constants to try to make this more readable.",
+      "parentUuid": "ff89e1aa_78a2563b",
+      "range": {
+        "startLine": 778,
+        "startChar": 0,
+        "endLine": 782,
+        "endChar": 73
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d75fc82_d846d5e0",
@@ -410,6 +805,24 @@
       "writtenOn": "2024-03-28T14:23:59Z",
       "side": 1,
       "message": "You\u0027re missing AssembleArchConditionalBranch maybe, no?",
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57bc2f6_7c8d3d0f",
+        "filename": "src/compiler/backend/loong64/code-generator-loong64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d75fc82_d846d5e0",
       "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -437,6 +850,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d815ff7_626343a6",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c9fc35_2d9bf2c1",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 468,
+        "endChar": 47
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8010a828_6df2f084",
@@ -450,6 +887,30 @@
       "writtenOn": "2024-03-28T14:23:59Z",
       "side": 1,
       "message": "Could you explain somewhere (maybe in the CL description would be nice, maybe a comment here as well, and maybe in instruction-selector-arm64.cc could be useful as well) what will be generated for this. As far as I can see, `Logic1(Logic2(), Logic3())` will currently lead to emitting \n```\nLogic3 (maybe with a ccmp chain)\nLogic2 (maybe with a ccmp chain)\nLogic1 (without ccmp)\n```\nIn particular, the final Logic1 is not currently a ccmp following Logic3 or Logic2.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "b1e69c1feaa3e85745a4f21b0d44ebdbe93976b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd57adf_710376c4",
+        "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-03T10:12:42Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment in the arm64 backend.",
+      "parentUuid": "8010a828_6df2f084",
       "range": {
         "startLine": 39,
         "startChar": 0,
