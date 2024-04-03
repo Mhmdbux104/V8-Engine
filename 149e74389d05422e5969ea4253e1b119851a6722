@@ -16,6 +16,109 @@
       "message": "Thanks! PTAL again.",
       "revId": "149e74389d05422e5969ea4253e1b119851a6722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ed3786_1f115c16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T14:53:35Z",
+      "side": 1,
+      "message": "Thanks, LGTM % small comments!\n\nSorry that this took so long to review; all of those weird Simd instructions are not easy to understand 😭",
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa40747_90cba957",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6165,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T14:53:35Z",
+      "side": 1,
+      "message": "FYI, CpuFeatureScope already checks by default whether the feature is available, so you could omit this DCHECK (as well as the other similar DCHECKs).",
+      "range": {
+        "startLine": 6165,
+        "startChar": 6,
+        "endLine": 6165,
+        "endChar": 45
+      },
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b7c9a3_2fc2a8af",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T14:53:35Z",
+      "side": 1,
+      "message": "Just to check: we bail out in the general case because AVX shuffles do not arbitrary cross-lane shuffles, right? If that\u0027s indeed the case, then maybe a comment along those lines could be useful.",
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abaf7c8a_d41fb2e4",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T14:53:35Z",
+      "side": 1,
+      "message": "`.Cast`",
+      "range": {
+        "startLine": 680,
+        "startChar": 58,
+        "endLine": 680,
+        "endChar": 65
+      },
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada0fef7_891ec076",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-03T14:53:35Z",
+      "side": 1,
+      "message": "Could you share more code with the `kS256Load32Transform` case? As far as I can see, only the `TransformKind`, `bytes_per_lane` and `\u003e\u003e 1`/`\u003e\u003e 2` change, so maybe just defining variables for those things and sharing the code would be nice.",
+      "range": {
+        "startLine": 701,
+        "startChar": 10,
+        "endLine": 725,
+        "endChar": 11
+      },
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
