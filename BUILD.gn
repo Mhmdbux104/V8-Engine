@@ -4307,6 +4307,7 @@ v8_header_set("v8_internal_headers") {
       "src/wasm/wasm-init-expr.h",
       "src/wasm/wasm-js.h",
       "src/wasm/wasm-linkage.h",
+      "src/wasm/wasm-managed-tags.h",
       "src/wasm/wasm-module-builder.h",
       "src/wasm/wasm-module-sourcemap.h",
       "src/wasm/wasm-module.h",
