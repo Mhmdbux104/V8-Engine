@@ -22,6 +22,30 @@
       },
       "revId": "68bcd67a53ebc70adf561ef9e2a0c9b76010c35e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d271c1a5_366ac2e7",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-03T11:06:44Z",
+      "side": 1,
+      "message": "Hmm, this could happen both for GDB and LLDB when the object has an incomplete type (i.e., if `v8::internal::JSFunction` has been only declared in the code you\u0027re debugging, not defined). I think it would also happen before this CL and it could be possible to fix.\n\nIn general, I think that `jh` has not regressed after this CL, both for GDB and for LLDB. E.g. for LLDB, setting a breakpoint at `test/cctest/heap/test-alloc.cc:143`:\n\n```\n(lldb) next\nProcess 2585374 stopped\n* thread #1, name \u003d \u0027cctest\u0027, stop reason \u003d step over\n    frame #0: 0x0000555555d6f4c5 cctest`v8::internal::heap::TestStressJS() at test-alloc.cc:145:3\n   142    info-\u003eset_language_mode(LanguageMode::kStrict);\n   143    Handle\u003cJSFunction\u003e function \u003d\n   144        Factory::JSFunctionBuilder{isolate, info, context}.Build();\n-\u003e 145    CHECK(!function-\u003eshared()-\u003econstruct_as_builtin());\n   146\n   147    // Force the creation of an initial map.\n   148    factory-\u003eNewJSObject(function);\n(lldb) jh function\n0x39cf00292c7d: [Function] in OldSpace\n - map: 0x39cf002810e1 \u003cMap[32](HOLEY_ELEMENTS)\u003e [FastProperties]\n - prototype: 0x39cf00280729 \u003cJSFunction (sfi \u003d 0x39cf00147411)\u003e\n ...\n```\n\nCould you provide a repro where it doesn\u0027t work correctly, so I can investigate more and fix it? Thanks!",
+      "parentUuid": "11033912_1f0d4ffc",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 67
+      },
+      "revId": "68bcd67a53ebc70adf561ef9e2a0c9b76010c35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
