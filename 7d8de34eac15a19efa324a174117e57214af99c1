@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0948d3_1092154b",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-03T14:15:31Z",
+      "side": 1,
+      "message": "Yeah, if lines would get wrapped than indeed the macro list is preferrable. In this case it looks like it would have fit in a line, but if you want to keep the consistency that\u0027s fine with me.",
+      "parentUuid": "18a1143d_572e9aca",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cebcd7d_b76f1fc9",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Unfortunately that won\u0027t work because we also wrap classes that we don\u0027t define ourselves, in particular a bunch of ICU types, see intl-objects.h",
       "parentUuid": "2cebcd7d_b76f1fc9",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d32443_3216cdc7",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-03T14:15:31Z",
+      "side": 1,
+      "message": "Ah, understood. You can still define the default as `CppType::kManagedTag` instead of `kExternalPointerNullTag`, and still specialize it for classes where you can\u0027t add static constants.",
+      "parentUuid": "c4c103cb_2eb32810",
       "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
