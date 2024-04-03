@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fa46094_5a1bc0aa",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-03T22:02:03Z",
+      "side": 1,
+      "message": "Because this is now a static method, combining what we used to have and `v8::internal::IsOnStack` (which did exactly what this method is doing now).\n\nIn the version that I replaced, if the saved `stack_start_` was not indeed the start of the current stack, the comparison was anyway wrong (unless it was an address on the current stack, between its start and the current stack pointer --- if we want to support that, we need to keep the regular method, along with the static one).",
+      "parentUuid": "957482bb_5e122b61",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c23c4cf_3e4b918c",
         "filename": "src/heap/base/stack.cc",
         "patchSetId": 2
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3fbeb4f_a5e45e6b",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-03T22:02:03Z",
+      "side": 1,
+      "message": "I\u0027m reverting the changes (in the opposite direction) that I did for the ASAN stack. Here, however, the parameters (`unsafe_stack_marker_` and `unsafe_stack_start_`) exist only if the feature is enabled and it will be a bit trickier to hide them. I\u0027ll do it in a separate patchset, in case we finally don\u0027t want it.",
+      "parentUuid": "7c23c4cf_3e4b918c",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 29
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d669c953_b47906eb",
         "filename": "src/heap/base/stack.h",
         "patchSetId": 2
@@ -84,6 +132,30 @@
       "writtenOn": "2024-04-03T14:47:06Z",
       "side": 1,
       "message": "nit: Can we omit the ctor entirely?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3cba27_2a5c8071",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-03T22:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d669c953_b47906eb",
       "range": {
         "startLine": 34,
         "startChar": 2,
@@ -141,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "771fd790_ab599f98",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-03T22:02:03Z",
+      "side": 1,
+      "message": "Done. The sanitizer macros are defined in `macros.h`. We could also move the new macro there, if you prefer.",
+      "parentUuid": "3574380b_780535e5",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58d67c08_596bb58e",
@@ -154,6 +250,30 @@
       "writtenOn": "2024-04-03T14:47:06Z",
       "side": 1,
       "message": "I think this parameter is redundant. Afaict, the value we pass to it is always the same as the value we\u0027d get if it was nullptr.",
+      "range": {
+        "startLine": 195,
+        "startChar": 30,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e6351c_88c0325e",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-03T22:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58d67c08_596bb58e",
       "range": {
         "startLine": 195,
         "startChar": 30,
