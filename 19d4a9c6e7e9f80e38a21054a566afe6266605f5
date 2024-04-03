@@ -50,6 +50,52 @@
       "message": "Are there any concerns with having the tag in this publicly-exposed class? This way, there\u0027s no need for a new src/wasm/wasm-managed-tags.h at all",
       "revId": "19d4a9c6e7e9f80e38a21054a566afe6266605f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d78cad_f8a5a6b4",
+        "filename": "src/d8/async-hooks-wrapper.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T17:24:29Z",
+      "side": 1,
+      "message": "Given that we use d8 for sandbox escaping, I wonder, wouldn\u0027t using the generic tag in d8-only classes introduce a \"false\" security issue?",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "19d4a9c6e7e9f80e38a21054a566afe6266605f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f702db_d3df76c2",
+        "filename": "src/objects/managed-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-03T17:24:29Z",
+      "side": 1,
+      "message": "We might be able to get rid of `#include \"src/objects/intl-objects.h\"` that we have to add all over the places before `#include \"src/objects/managed.h\"` (luckily, the former goes before the latter alphabetically) if we move \n```\n  static constexpr ExternalPointerTag kTag \u003d TagForManaged\u003cCppType\u003e::value;\n```\nto `TagForManaged()/GetSharedPtrPtr()` and thus postpone the need for the `TagForManaged\u003cCppType\u003e` to be fully defined until the place where we actually use the thing.",
+      "range": {
+        "startLine": 52,
+        "startChar": 68,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "19d4a9c6e7e9f80e38a21054a566afe6266605f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
