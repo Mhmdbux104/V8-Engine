@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "285488a594643fefae51c62f1b1cd282a95bc6cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b93b390_ec4e59e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-03T10:14:00Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "285488a594643fefae51c62f1b1cd282a95bc6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cedb71d0_d569c2f6",
+        "filename": "test/mjsunit/regress/wasm/regress-331383939.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-03T10:14:00Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "285488a594643fefae51c62f1b1cd282a95bc6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
