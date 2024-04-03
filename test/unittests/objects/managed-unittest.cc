@@ -28,6 +28,7 @@ class DeleteCounter {
  private:
   int* deleted_;
 };
+ASSIGN_EXTERNAL_POINTER_TAG_FOR_MANAGED(DeleteCounter, kGenericManagedTag)
 
 TEST_F(ManagedTest, GCCausesDestruction) {
   int deleted1 = 0;
