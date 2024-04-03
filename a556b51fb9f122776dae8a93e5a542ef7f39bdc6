@@ -56,6 +56,30 @@
       },
       "revId": "a556b51fb9f122776dae8a93e5a542ef7f39bdc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15fc9a7_935a008f",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3230,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-03T08:08:05Z",
+      "side": 1,
+      "message": "I considered this, but the label that we pass here typically (`done`) is also used to produce `HeapNumber`s. Currently there is no way to down cast labels, so I decided to just go with a `Label\u003cNumber\u003e` instead of having additional labels that just forward. Would consider adding such functionality, but I guess it\u0027s rather rare. Wdyt?",
+      "parentUuid": "849e319c_48b5affe",
+      "range": {
+        "startLine": 3230,
+        "startChar": 24,
+        "endLine": 3230,
+        "endChar": 37
+      },
+      "revId": "a556b51fb9f122776dae8a93e5a542ef7f39bdc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
