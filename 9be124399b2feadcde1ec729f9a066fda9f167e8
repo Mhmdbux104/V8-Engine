@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "629dff32_c52ef777",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3483,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-03T12:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfbe4797_284d45d1",
+      "range": {
+        "startLine": 3483,
+        "startChar": 4,
+        "endLine": 3483,
+        "endChar": 10
+      },
+      "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a20effb_36ad78bb",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-03T12:01:28Z",
       "side": 1,
       "message": "Maybe we add a templated `Map` here that allows to pass the type directly",
+      "range": {
+        "startLine": 1649,
+        "startChar": 29,
+        "endLine": 1649,
+        "endChar": 48
+      },
+      "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c15c39_cc1059b3",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-03T12:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a20effb_36ad78bb",
       "range": {
         "startLine": 1649,
         "startChar": 29,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b321fc_b65846e5",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-03T12:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee34c7ae_ec109162",
+      "range": {
+        "startLine": 2081,
+        "startChar": 4,
+        "endLine": 2081,
+        "endChar": 10
+      },
+      "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5f37c6e_0417077b",
@@ -117,6 +189,24 @@
       "writtenOn": "2024-04-03T12:01:28Z",
       "side": 1,
       "message": "nit: `Base::input\u003cBigInt\u003e(0);` otherwise it will fail once we disallow implicit conversion.",
+      "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de626fe_45c5e0f3",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5076,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-03T12:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f37c6e_0417077b",
       "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
