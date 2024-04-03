@@ -16,6 +16,52 @@
       "message": "PTAL! :)",
       "revId": "4625876eb22e18b6f673abb926cb4a76713f1ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff73dc4_32529c97",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-03T07:29:58Z",
+      "side": 1,
+      "message": "Is there a reason you cannot just load the length directly here?\n\nAnd why is it `JSArrayBufferByteLength`? What\u0027s the `receiver_input()` here? I would have expected `JSArrayBufferViewByteLength` at least.",
+      "range": {
+        "startLine": 808,
+        "startChar": 45,
+        "endLine": 808,
+        "endChar": 71
+      },
+      "revId": "4625876eb22e18b6f673abb926cb4a76713f1ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ae0204_f9472ee4",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-03T07:29:58Z",
+      "side": 1,
+      "message": "Part of that code is repeated for every variant here. Does it make sense to extract that?",
+      "range": {
+        "startLine": 832,
+        "startChar": 0,
+        "endLine": 841,
+        "endChar": 75
+      },
+      "revId": "4625876eb22e18b6f673abb926cb4a76713f1ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
