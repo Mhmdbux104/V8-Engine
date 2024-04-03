@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c23c4cf_3e4b918c",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-03T14:47:06Z",
+      "side": 1,
+      "message": "nit: Personally I think it\u0027s more readable to have fewer `#if`s and moving them back inside `IteratePointersInUnsafeStack` would achieve that.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 29
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d669c953_b47906eb",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-03T14:47:06Z",
+      "side": 1,
+      "message": "nit: Can we omit the ctor entirely?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3574380b_780535e5",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-03T14:47:06Z",
+      "side": 1,
+      "message": "nit: These two `#if`s repeat many times in this file. Can you wrap these in a macro? (to make things a bit cleaner)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d67c08_596bb58e",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-03T14:47:06Z",
+      "side": 1,
+      "message": "I think this parameter is redundant. Afaict, the value we pass to it is always the same as the value we\u0027d get if it was nullptr.",
+      "range": {
+        "startLine": 195,
+        "startChar": 30,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
