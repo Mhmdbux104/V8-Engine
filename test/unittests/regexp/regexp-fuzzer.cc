@@ -159,8 +159,8 @@ class RegExpOneByteTest : public RegExpTest<uint8_t> {
 };
 
 V8_FUZZ_TEST_F(RegExpOneByteTest, RunRegExp)
-    .WithDomains(fuzztest::internal_no_adl::InExpGrammar(), ArbitraryFlags(),
-                 ArbitraryOneBytes());
+    .WithDomains(fuzztest::internal_no_adl::InPatternGrammar(),
+                 ArbitraryFlags(), ArbitraryOneBytes());
 
 class RegExpTwoByteTest : public RegExpTest<v8::base::uc16> {
  protected:
@@ -171,8 +171,8 @@ class RegExpTwoByteTest : public RegExpTest<v8::base::uc16> {
 };
 
 V8_FUZZ_TEST_F(RegExpTwoByteTest, RunRegExp)
-    .WithDomains(fuzztest::internal_no_adl::InExpGrammar(), ArbitraryFlags(),
-                 ArbitraryTwoBytes());
+    .WithDomains(fuzztest::internal_no_adl::InPatternGrammar(),
+                 ArbitraryFlags(), ArbitraryTwoBytes());
 
 }  // namespace
 }  // namespace v8
