@@ -16,6 +16,109 @@
       "message": "PTAL",
       "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1e93e0_44b9a205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-03T12:01:28Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbe4797_284d45d1",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3483,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-03T12:01:28Z",
+      "side": 1,
+      "message": "nit: `BigInt`\n\nsame below",
+      "range": {
+        "startLine": 3483,
+        "startChar": 4,
+        "endLine": 3483,
+        "endChar": 10
+      },
+      "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a20effb_36ad78bb",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-03T12:01:28Z",
+      "side": 1,
+      "message": "Maybe we add a templated `Map` here that allows to pass the type directly",
+      "range": {
+        "startLine": 1649,
+        "startChar": 29,
+        "endLine": 1649,
+        "endChar": 48
+      },
+      "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee34c7ae_ec109162",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-03T12:01:28Z",
+      "side": 1,
+      "message": "nit: `BigInt`",
+      "range": {
+        "startLine": 2081,
+        "startChar": 4,
+        "endLine": 2081,
+        "endChar": 10
+      },
+      "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f37c6e_0417077b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5076,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-03T12:01:28Z",
+      "side": 1,
+      "message": "nit: `Base::input\u003cBigInt\u003e(0);` otherwise it will fail once we disallow implicit conversion.",
+      "revId": "9be124399b2feadcde1ec729f9a066fda9f167e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
