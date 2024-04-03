@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff28ceb_3985931f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8224,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-04-03T07:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e1f0239_69406293",
+      "range": {
+        "startLine": 8222,
+        "startChar": 0,
+        "endLine": 8224,
+        "endChar": 27
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7433c338_d8e589bf",
@@ -129,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d56233_5d7ecd4c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8234,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-04-03T07:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7433c338_d8e589bf",
+      "range": {
+        "startLine": 8234,
+        "startChar": 6,
+        "endLine": 8234,
+        "endChar": 22
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1efcc53e_978e5f33",
@@ -142,6 +190,30 @@
       "writtenOn": "2024-03-26T10:38:26Z",
       "side": 1,
       "message": "With LoadTransform being a possibility, this is probably missing `.CanReadMemory().CanDependOnChecks()` and `.CanLeaveCurrentFunction` in some cases. That being said, if you remove LoadTransform from Kind, this won\u0027t be an issue anymore.",
+      "range": {
+        "startLine": 8292,
+        "startChar": 39,
+        "endLine": 8292,
+        "endChar": 51
+      },
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ae3dc8_4179d0e6",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8292,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-04-03T07:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1efcc53e_978e5f33",
       "range": {
         "startLine": 8292,
         "startChar": 39,
@@ -641,6 +713,24 @@
       "side": 1,
       "message": "Alternatively, you could disable all of these tests on Turbofan and only enable them on Turboshaft.",
       "parentUuid": "c183e6b7_9ae76a9c",
+      "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa28b19_799802f3",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4186,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-04-03T07:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfeb060f_33122771",
       "revId": "9ee799e6006c007e2783b4073908c24ada44ec2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
