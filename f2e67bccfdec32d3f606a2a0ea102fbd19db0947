@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89bdec1_33c65a02",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1969,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2024-04-03T08:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a96ba3c1_f11a8bbe",
+      "range": {
+        "startLine": 1969,
+        "startChar": 10,
+        "endLine": 1969,
+        "endChar": 12
+      },
+      "revId": "f2e67bccfdec32d3f606a2a0ea102fbd19db0947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc759167_2f1eafd5",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-02T09:45:07Z",
       "side": 1,
       "message": "Please add some NaN, 0, -0, max_int32, min_int32, max_int32+1, min_int32+1 and some numbers greater than max_int32 and some smaller than min_int32.",
+      "range": {
+        "startLine": 2152,
+        "startChar": 6,
+        "endLine": 2153,
+        "endChar": 64
+      },
+      "revId": "f2e67bccfdec32d3f606a2a0ea102fbd19db0947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1a0ea8_2ce4c875",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2153,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2024-04-03T08:35:34Z",
+      "side": 1,
+      "message": "In `MacroAssembler::I32x8SConvertF32x8`, the behavior of converting NaN float to int is consistent with `I32x4SConvertF32x4` (the conversion result is 0). I copy the `convert_to_int` from https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/wasm/test-run-wasm-simd.cc;drc\u003dc49db3ab8548eef54606bc42a8e4aa36b153d3c0;l\u003d1653",
+      "parentUuid": "dc759167_2f1eafd5",
       "range": {
         "startLine": 2152,
         "startChar": 6,
