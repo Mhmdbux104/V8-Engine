@@ -16,6 +16,7 @@
 #include "src/codegen/compiler.h"
 #include "src/wasm/compilation-environment.h"
 #include "src/wasm/function-body-decoder.h"
+#include "src/wasm/wasm-deopt-data.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-tier.h"
@@ -32,6 +33,7 @@ class NativeModule;
 class WasmCode;
 class WasmEngine;
 struct WasmFunction;
+struct LiftoffFrameDescription;
 
 // Stores assumptions that a Wasm compilation job made while executing,
 // so they can be checked for continued validity when the job finishes.
@@ -60,7 +62,11 @@ class AssumptionsJournal {
 
 struct WasmCompilationResult {
  public:
-  MOVE_ONLY_WITH_DEFAULT_CONSTRUCTORS(WasmCompilationResult);
+  WasmCompilationResult();
+  WasmCompilationResult(WasmCompilationResult&&);
+  ~WasmCompilationResult();
+  WasmCompilationResult& operator=(const WasmCompilationResult&) = delete;
+  WasmCompilationResult& operator=(WasmCompilationResult&&);
 
   enum Kind : int8_t {
     kFunction,
@@ -78,7 +84,10 @@ struct WasmCompilationResult {
   base::OwnedVector<uint8_t> source_positions;
   base::OwnedVector<uint8_t> inlining_positions;
   base::OwnedVector<uint8_t> protected_instructions_data;
+  base::OwnedVector<uint8_t> deopt_data;
   std::unique_ptr<AssumptionsJournal> assumptions;
+  std::unique_ptr<std::vector<LiftoffFrameDescription>>
+      liftoff_frame_descriptions;
   int func_index = kAnonymousFuncIndex;
   ExecutionTier result_tier = ExecutionTier::kNone;
   Kind kind = kFunction;
