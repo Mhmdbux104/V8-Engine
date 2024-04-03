@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "957482bb_5e122b61",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-03T18:42:09Z",
+      "side": 1,
+      "message": "Why are we ignoring our previously set stack start here?",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c23c4cf_3e4b918c",
         "filename": "src/heap/base/stack.cc",
         "patchSetId": 2
@@ -14,6 +37,30 @@
       "writtenOn": "2024-04-03T14:47:06Z",
       "side": 1,
       "message": "nit: Personally I think it\u0027s more readable to have fewer `#if`s and moving them back inside `IteratePointersInUnsafeStack` would achieve that.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 29
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49016b2_e6c07254",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-03T18:42:09Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "7c23c4cf_3e4b918c",
       "range": {
         "startLine": 173,
         "startChar": 0,
@@ -60,6 +107,30 @@
       "writtenOn": "2024-04-03T14:47:06Z",
       "side": 1,
       "message": "nit: These two `#if`s repeat many times in this file. Can you wrap these in a macro? (to make things a bit cleaner)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1603ab44_3d24eea3",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-03T18:42:09Z",
+      "side": 1,
+      "message": "There\u0027s similar things in `v8config.h`",
+      "parentUuid": "3574380b_780535e5",
       "range": {
         "startLine": 42,
         "startChar": 0,
