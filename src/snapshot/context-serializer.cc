@@ -4,13 +4,18 @@
 
 #include "src/snapshot/context-serializer.h"
 
+#include <memory>
+
+#include "include/v8-memory-span.h"
 #include "src/api/api-inl.h"
 #include "src/execution/microtask-queue.h"
 #include "src/heap/combined-heap.h"
 #include "src/numbers/math-random.h"
 #include "src/objects/embedder-data-array-inl.h"
+#include "src/objects/embedder-data-array.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/slots.h"
+#include "src/snapshot/serializer-deserializer.h"
 #include "src/snapshot/startup-serializer.h"
 
 namespace v8 {
@@ -61,17 +66,6 @@ class V8_NODISCARD SanitizeNativeContextScope final {
 };
 
 }  // namespace
-
-ContextSerializer::ContextSerializer(Isolate* isolate,
-                                     Snapshot::SerializerFlags flags,
-                                     StartupSerializer* startup_serializer,
-                                     SerializeEmbedderFieldsCallback callback)
-    : Serializer(isolate, flags),
-      startup_serializer_(startup_serializer),
-      serialize_embedder_fields_(callback),
-      can_be_rehashed_(true) {
-  InitializeCodeAddressMap();
-}
 
 ContextSerializer::~ContextSerializer() {
   OutputStatistics("ContextSerializer");
@@ -130,6 +124,33 @@ v8::StartupData InternalFieldSerializeWrapper(
   DCHECK(user_callback.callback);
   return user_callback.callback(api_obj, index, user_callback.data);
 }
+
+// A generic serializer for fields that are under the control of the embedder.
+// The context serializer walks through a chain of steps for each object.
+//
+// 1. InitializeForObject()
+// 2. SnapshotData()
+// 3. ZeroFields()
+// 4. Serialize the object (not part of the interface)
+// 5. WriteData()
+// 6. Append the written data (not part of the interface)
+class ContextSerializer::EmbedderSerializer {
+ public:
+  explicit EmbedderSerializer(Isolate* isolate) : isolate_(isolate) {}
+
+  virtual void InitializeForObject(const Handle<Object>& data_holder,
+                                   const Local<v8::Data>& api_object) = 0;
+  virtual void SnapshotData() = 0;
+  virtual void UpdateDataHolder(const Handle<Object>& data_holder) = 0;
+  virtual void ZeroFields() = 0;
+  virtual void WriteData(const SerializerReference*) = 0;
+
+ protected:
+  Isolate* isolate() const { return isolate_; }
+
+ private:
+  Isolate* isolate_;
+};
 
 v8::StartupData ContextDataSerializeWrapper(
     int index, bool field_is_nullptr,
@@ -197,11 +218,16 @@ void ContextSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
     if (embedder_fields_count > 0) {
       DCHECK(!js_obj->NeedsRehashing(cage_base()));
       v8::Local<v8::Object> api_obj = v8::Utils::ToLocal(js_obj);
-      v8::SerializeInternalFieldsCallback user_callback =
-          serialize_embedder_fields_.js_object_callback;
-      SerializeObjectWithEmbedderFields(js_obj, embedder_fields_count,
-                                        InternalFieldSerializeWrapper,
-                                        user_callback, api_obj);
+      EmbedderSerializer* serializers[] = {
+          regular_object_embedder_field_serializer_.get()};
+      // TODO(mlippautz): Add API object serializer.
+      SerializeObjectWithEmbedderResolvedData(js_obj, api_obj, serializers);
+
+      // v8::SerializeInternalFieldsCallback user_callback =
+      //     serialize_embedder_fields_.js_object_callback;
+      // SerializeObjectWithEmbedderFields(js_obj, embedder_fields_count,
+      //                                   InternalFieldSerializeWrapper,
+      //                                   user_callback, api_obj);
       return;
     }
     if (InstanceTypeChecker::IsJSFunction(instance_type)) {
@@ -225,16 +251,20 @@ void ContextSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
     DCHECK_EQ(*obj, context_->embedder_data());
     Handle<EmbedderDataArray> embedder_data =
         Handle<EmbedderDataArray>::cast(obj);
-    int embedder_fields_count = embedder_data->length();
+    // int embedder_fields_count = embedder_data->length();
     if (embedder_data->length() > 0) {
       Handle<Context> context_handle(context_, isolate());
       v8::Local<v8::Context> api_obj =
           v8::Utils::ToLocal(Handle<NativeContext>::cast(context_handle));
-      v8::SerializeContextDataCallback user_callback =
-          serialize_embedder_fields_.context_callback;
-      SerializeObjectWithEmbedderFields(embedder_data, embedder_fields_count,
-                                        ContextDataSerializeWrapper,
-                                        user_callback, api_obj);
+      EmbedderSerializer* serializers[] = {
+          regular_object_embedder_field_serializer_.get()};
+      SerializeObjectWithEmbedderResolvedData(embedder_data, api_obj,
+                                              serializers);
+      // v8::SerializeContextDataCallback user_callback =
+      //     serialize_embedder_fields_.context_callback;
+      // SerializeObjectWithEmbedderFields(embedder_data, embedder_fields_count,
+      //                                   ContextDataSerializeWrapper,
+      //                                   user_callback, api_obj);
       return;
     }
   }
@@ -265,7 +295,209 @@ bool ContextSerializer::ShouldBeInTheSharedObjectCache(Tagged<HeapObject> o) {
 
 namespace {
 bool DataIsEmpty(const StartupData& data) { return data.raw_size == 0; }
+
+template <typename ObjectType>
+class EmbedderFieldSerializerBase
+    : public ContextSerializer::EmbedderSerializer {
+ public:
+  EmbedderFieldSerializerBase(Isolate* isolate,
+                              SnapshotByteSink* embedder_fields_sink)
+      : ContextSerializer::EmbedderSerializer(isolate),
+        embedder_fields_sink_(embedder_fields_sink) {}
+
+  void InitializeForObject(const Handle<Object>& data_holder,
+                           const Local<v8::Data>& api_object) override {
+    raw_obj_ = ObjectType::cast(*data_holder);
+    api_object_ = &api_object;
+    embedder_fields_count_ = GetEmbedderFieldCount(data_holder);
+  }
+
+  void SnapshotData() override {
+    DisallowGarbageCollection no_gc;
+
+    for (int i = 0; i < embedder_fields_count_; i++) {
+      EmbedderDataSlot embedder_data_slot(raw_obj_, i);
+      original_embedder_values_.emplace_back(
+          embedder_data_slot.load_raw(isolate(), no_gc));
+      Tagged<Object> object = embedder_data_slot.load_tagged();
+      if (IsHeapObject(object)) {
+        DCHECK(IsValidHeapObject(isolate()->heap(), HeapObject::cast(object)));
+        serialized_data_.push_back({nullptr, 0});
+      } else {
+        serialized_data_.push_back(
+            InvokeEmbedderCallback(i, object == Smi::zero(), *api_object_));
+      }
+    }
+  }
+
+  void ZeroFields() override {
+    DisallowGarbageCollection no_gc;
+
+    for (int i = 0; i < embedder_fields_count_; i++) {
+      if (!DataIsEmpty(serialized_data_[i])) {
+        EmbedderDataSlot(raw_obj_, i).store_raw(isolate(), kNullAddress, no_gc);
+      }
+    }
+  }
+
+  void UpdateDataHolder(const Handle<Object>& data_holder) override {
+    raw_obj_ = ObjectType::cast(*data_holder);
+  }
+
+  void WriteData(const SerializerReference* backreference) override {
+    DisallowGarbageCollection no_gc;
+
+    for (int i = 0; i < embedder_fields_count_; i++) {
+      StartupData data = serialized_data_[i];
+      if (DataIsEmpty(data)) continue;
+      // Restore original values from cleared fields.
+      EmbedderDataSlot(raw_obj_, i)
+          .store_raw(isolate(), original_embedder_values_[i], no_gc);
+      embedder_fields_sink_->Put(kNewObject, "embedder field holder");
+      embedder_fields_sink_->PutUint30(backreference->back_ref_index(),
+                                       "BackRefIndex");
+      embedder_fields_sink_->PutUint30(i, "embedder field index");
+      embedder_fields_sink_->PutUint30(data.raw_size,
+                                       "embedder fields data size");
+      embedder_fields_sink_->PutRaw(reinterpret_cast<const uint8_t*>(data.data),
+                                    data.raw_size, "embedder fields data");
+      delete[] data.data;
+    }
+
+    raw_obj_ = Tagged<ObjectType>();
+    api_object_ = nullptr;
+    embedder_fields_count_ = 0;
+    original_embedder_values_.clear();
+    serialized_data_.clear();
+  }
+
+ protected:
+  virtual v8::StartupData InvokeEmbedderCallback(
+      int index, bool field_is_nullptr, v8::Local<v8::Data> api_obj) = 0;
+  virtual int GetEmbedderFieldCount(
+      const Handle<Object>& data_holder) const = 0;
+
+ private:
+  static constexpr uint8_t kNewObject = 0x00;
+
+  SnapshotByteSink* embedder_fields_sink_ = nullptr;
+
+  Tagged<ObjectType> raw_obj_;
+  const Local<v8::Data>* api_object_;
+  int embedder_fields_count_ = 0;
+  std::vector<EmbedderDataSlot::RawData> original_embedder_values_;
+  std::vector<StartupData> serialized_data_;
+};
+
+class RegularEmbedderFieldSerializer
+    : public EmbedderFieldSerializerBase<JSObject> {
+ public:
+  RegularEmbedderFieldSerializer(
+      Isolate* isolate, v8::SerializeInternalFieldsCallback user_callback,
+      SnapshotByteSink* embedder_fields_sink)
+      : EmbedderFieldSerializerBase(isolate, embedder_fields_sink),
+        user_callback_(user_callback) {}
+
+ protected:
+  v8::StartupData InvokeEmbedderCallback(int index, bool field_is_nullptr,
+                                         v8::Local<v8::Data> api_obj) override {
+    // If no serializer is provided and the field was empty, we
+    // serialize it by default to nullptr.
+    if (user_callback_.callback == nullptr && field_is_nullptr) {
+      return StartupData{nullptr, 0};
+    }
+
+    DCHECK(user_callback_.callback);
+    return user_callback_.callback(api_obj, index, user_callback_.data);
+  }
+
+  int GetEmbedderFieldCount(const Handle<Object>& data_holder) const override {
+    return JSObject::cast(*data_holder)->GetEmbedderFieldCount();
+  }
+
+ private:
+  v8::SerializeInternalFieldsCallback user_callback_;
+};
+
+class ContextEmbedderFieldSerializer
+    : public EmbedderFieldSerializerBase<EmbedderDataArray> {
+ public:
+  ContextEmbedderFieldSerializer(Isolate* isolate,
+                                 v8::SerializeContextDataCallback user_callback,
+                                 SnapshotByteSink* embedder_fields_sink)
+      : EmbedderFieldSerializerBase(isolate, embedder_fields_sink),
+        user_callback_(user_callback) {}
+
+ protected:
+  v8::StartupData InvokeEmbedderCallback(int index, bool field_is_nullptr,
+                                         v8::Local<v8::Data> api_obj) override {
+    // For compatibility, we do not require all non-null context pointer
+    // fields to be serialized by a proper user callback. Instead, if no
+    // user callback is provided, we serialize it verbatim, which was
+    // the old behavior before we introduce context data callbacks.
+    if (user_callback_.callback == nullptr) {
+      return StartupData{nullptr, 0};
+    }
+
+    return user_callback_.callback(api_obj, index, user_callback_.data);
+  }
+
+  int GetEmbedderFieldCount(const Handle<Object>& data_holder) const override {
+    return EmbedderDataArray::cast(*data_holder)->length();
+  }
+
+ private:
+  v8::SerializeContextDataCallback user_callback_;
+};
+
 }  // anonymous namespace
+
+void ContextSerializer::SerializeObjectWithEmbedderResolvedData(
+    Handle<HeapObject> data_holder, v8::Local<v8::Data> api_object,
+    v8::MemorySpan<EmbedderSerializer*> embedder_serializers) {
+  DisallowGarbageCollection no_gc;
+  DisallowJavascriptExecution no_js(isolate());
+  DisallowCompilation no_compile(isolate());
+
+  // This implements a protocol for serializing arbitrary embedder-controlled
+  // fields via `EmbedderSerializer`s.
+
+  // 1. Initialize the serializers for given objects.
+  for (auto* serializer : embedder_serializers) {
+    serializer->InitializeForObject(data_holder, api_object);
+  }
+
+  // 2. Snapshot the data and fetch data from embedders.
+  for (auto* serializer : embedder_serializers) {
+    serializer->SnapshotData();
+  }
+
+  // 3. Zero out the corresponding fields.
+  for (auto* serializer : embedder_serializers) {
+    serializer->ZeroFields();
+  }
+
+  // 4. Serialize the objects with the fields being zeroed.
+  {
+    AllowGarbageCollection allow_gc;
+    ObjectSerializer(this, data_holder, &sink_).Serialize(SlotType::kAnySlot);
+    // Update the data holder as serialization may trigger GC and move objects.
+    for (auto* serializer : embedder_serializers) {
+      serializer->UpdateDataHolder(data_holder);
+    }
+  }
+
+  // 5. Load the back reference.
+  const SerializerReference* reference =
+      reference_map()->LookupReference(*data_holder);
+  DCHECK_NOT_NULL(reference);
+  DCHECK(reference->is_back_reference());
+
+  // Write the serialized data and restore the original data.
+  for (auto* serializer : embedder_serializers) {
+    serializer->WriteData(reference);
+  }
+}
 
 template <typename V8Type, typename UserSerializerWrapper,
           typename UserCallback, typename ApiObjectType>
@@ -356,6 +588,23 @@ void ContextSerializer::CheckRehashability(Tagged<HeapObject> obj) {
   if (!obj->NeedsRehashing(cage_base())) return;
   if (obj->CanBeRehashed(cage_base())) return;
   can_be_rehashed_ = false;
+}
+
+ContextSerializer::ContextSerializer(Isolate* isolate,
+                                     Snapshot::SerializerFlags flags,
+                                     StartupSerializer* startup_serializer,
+                                     SerializeEmbedderFieldsCallback callback)
+    : Serializer(isolate, flags),
+      startup_serializer_(startup_serializer),
+      serialize_embedder_fields_(callback),
+      can_be_rehashed_(true),
+      regular_object_embedder_field_serializer_(
+          std::make_unique<RegularEmbedderFieldSerializer>(
+              isolate, callback.js_object_callback, &embedder_fields_sink_)),
+      context_embedder_field_serializer_(
+          std::make_unique<ContextEmbedderFieldSerializer>(
+              isolate, callback.context_callback, &embedder_fields_sink_)) {
+  InitializeCodeAddressMap();
 }
 
 }  // namespace internal

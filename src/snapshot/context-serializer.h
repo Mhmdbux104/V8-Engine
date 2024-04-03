@@ -15,6 +15,8 @@ class StartupSerializer;
 
 class V8_EXPORT_PRIVATE ContextSerializer : public Serializer {
  public:
+  class EmbedderSerializer;
+
   ContextSerializer(Isolate* isolate, Snapshot::SerializerFlags flags,
                     StartupSerializer* startup_serializer,
                     SerializeEmbedderFieldsCallback callback);
@@ -34,6 +36,10 @@ class V8_EXPORT_PRIVATE ContextSerializer : public Serializer {
   bool ShouldBeInTheSharedObjectCache(Tagged<HeapObject> o);
   void CheckRehashability(Tagged<HeapObject> obj);
 
+  void SerializeObjectWithEmbedderResolvedData(
+      Handle<HeapObject> data_holder, v8::Local<v8::Data> api_object,
+      v8::MemorySpan<EmbedderSerializer*> embedder_serializers);
+
   template <typename V8Type, typename UserSerializerWrapper,
             typename UserCallback, typename ApiObjectType>
   void SerializeObjectWithEmbedderFields(Handle<V8Type> data_holder,
@@ -51,6 +57,9 @@ class V8_EXPORT_PRIVATE ContextSerializer : public Serializer {
 
   // Used to store serialized data for embedder fields.
   SnapshotByteSink embedder_fields_sink_;
+
+  std::unique_ptr<EmbedderSerializer> regular_object_embedder_field_serializer_;
+  std::unique_ptr<EmbedderSerializer> context_embedder_field_serializer_;
 };
 
 }  // namespace internal
