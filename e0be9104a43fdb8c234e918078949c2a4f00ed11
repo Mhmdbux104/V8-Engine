@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07861810_cebc1578",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3170,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-04T15:03:51Z",
+      "side": 0,
+      "message": "This function can also be deleted, can it not?",
+      "range": {
+        "startLine": 3170,
+        "startChar": 24,
+        "endLine": 3170,
+        "endChar": 61
+      },
+      "revId": "e0be9104a43fdb8c234e918078949c2a4f00ed11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

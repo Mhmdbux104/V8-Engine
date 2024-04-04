@@ -16,6 +16,86 @@
       "message": "PTAL (this is implementing your great idea to call on-heap Wasm-to-JS wrappers via a trampoline).\n\nManos FYI as this fixes a TODO you left.",
       "revId": "348d01c702f8c42a52e463d14830618660561918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d8d904_1dcb24c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-04T15:03:51Z",
+      "side": 1,
+      "message": "very nice, LGTM",
+      "revId": "348d01c702f8c42a52e463d14830618660561918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb242b8b_b22df3ec",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-04T15:03:51Z",
+      "side": 1,
+      "message": "Here we could also do the faster lookup, with\n`Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);`",
+      "revId": "348d01c702f8c42a52e463d14830618660561918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fba2e27_314ea987",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-04T15:03:51Z",
+      "side": 1,
+      "message": "The WasmApiFunctionRef already exists above, called `ref`.",
+      "range": {
+        "startLine": 563,
+        "startChar": 4,
+        "endLine": 563,
+        "endChar": 54
+      },
+      "revId": "348d01c702f8c42a52e463d14830618660561918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151c6bad_3858eb26",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8194,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-04T15:03:51Z",
+      "side": 1,
+      "message": "We would not need to create a new variable here, `target_reg` already exists, and later we just assign `target` to `target_reg` anyways.",
+      "range": {
+        "startLine": 8194,
+        "startChar": 6,
+        "endLine": 8194,
+        "endChar": 21
+      },
+      "revId": "348d01c702f8c42a52e463d14830618660561918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
