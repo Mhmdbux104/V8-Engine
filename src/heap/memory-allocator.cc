@@ -136,10 +136,9 @@ Address MemoryAllocator::AllocateAlignedMemory(
   v8::PageAllocator* page_allocator = this->page_allocator(space);
   DCHECK_LT(area_size, chunk_size);
 
-  PageAllocator::Permission permissions =
-      executable == EXECUTABLE
-          ? MutablePageMetadata::GetCodeModificationPermission()
-          : PageAllocator::kReadWrite;
+  PageAllocator::Permission permissions = executable == EXECUTABLE
+                                              ? PageAllocator::kReadWriteExecute
+                                              : PageAllocator::kReadWrite;
   VirtualMemory reservation(page_allocator, chunk_size, hint, alignment,
                             permissions);
   if (!reservation.IsReserved()) return HandleAllocationFailure(executable);
@@ -564,9 +563,8 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
     return vm->RecommitPages(start, chunk_size,
                              PageAllocator::kReadWriteExecute);
   } else {
-    return vm->SetPermissions(
-        start, chunk_size,
-        MutablePageMetadata::GetCodeModificationPermission());
+    return vm->SetPermissions(start, chunk_size,
+                              PageAllocator::kReadWriteExecute);
   }
 }
 

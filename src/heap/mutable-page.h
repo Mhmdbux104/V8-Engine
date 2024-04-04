@@ -191,11 +191,6 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   // (like read-only chunks have).
   inline AllocationSpace owner_identity() const;
 
-  static PageAllocator::Permission GetCodeModificationPermission() {
-    return v8_flags.jitless ? PageAllocator::kReadWrite
-                            : PageAllocator::kReadWriteExecute;
-  }
-
   heap::ListNode<MutablePageMetadata>& list_node() { return list_node_; }
   const heap::ListNode<MutablePageMetadata>& list_node() const {
     return list_node_;
