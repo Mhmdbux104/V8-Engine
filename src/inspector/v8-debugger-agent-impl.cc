@@ -1215,6 +1215,7 @@ Response V8DebuggerAgentImpl::getScriptSource(
   if (!enabled()) return Response::ServerError(kDebuggerNotEnabled);
   ScriptsMap::iterator it = m_scripts.find(scriptId);
   if (it == m_scripts.end()) {
+    fprintf(stderr, "[getScriptSource] didn't find script, looking in cached ones\n");
     auto cachedScriptIt =
         std::find_if(m_cachedScripts.begin(), m_cachedScripts.end(),
                      [&scriptId](const CachedScript& cachedScript) {

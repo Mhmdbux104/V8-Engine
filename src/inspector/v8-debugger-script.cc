@@ -30,6 +30,7 @@ String16 calculateHash(v8::Isolate* isolate, v8::Local<v8::String> source) {
   uint8_t hash[kSizeOfSha256Digest];
   v8::internal::SHA256_hash(data, sizeInBytes, hash);
 
+  // std::vector<uint8_t> hash = v8::debug::SHA256_hash(source);
   String16Builder formatted_hash;
   for (size_t i = 0; i < kSizeOfSha256Digest; i++)
     formatted_hash.appendUnsignedAsHex(static_cast<uint8_t>(hash[i]));
@@ -64,10 +65,12 @@ class ActualScript : public V8DebuggerScript {
     if (pos >= static_cast<size_t>(v8Source->Length())) return String16();
     size_t substringLength =
         std::min(len, static_cast<size_t>(v8Source->Length()) - pos);
-    std::unique_ptr<UChar[]> buffer(new UChar[substringLength]);
-    v8Source->Write(m_isolate, reinterpret_cast<uint16_t*>(buffer.get()),
+    // std::unique_ptr<UChar[]> buffer(new UChar[substringLength]);
+    std::basic_string<UChar> buffer;
+    buffer.resize(substringLength);
+    v8Source->Write(m_isolate, reinterpret_cast<uint16_t*>(buffer.data()),
                     static_cast<int>(pos), static_cast<int>(substringLength));
-    return String16(buffer.get(), substringLength);
+    return String16(std::move(buffer));
   }
   Language getLanguage() const override { return m_language; }
 

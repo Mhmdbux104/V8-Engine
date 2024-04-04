@@ -20,6 +20,7 @@
 #include "src/objects/js-generator-inl.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/strings/string-builder-inl.h"
+#include "src/utils/sha-256.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects-inl.h"
@@ -1425,6 +1426,72 @@ std::unique_ptr<PropertyIterator> PropertyIterator::Create(
 
   return i::DebugPropertyIterator::Create(isolate, Utils::OpenHandle(*object),
                                           skip_indices);
+}
+
+namespace {
+
+class Hasher {
+ public:
+  explicit Hasher();
+  Hasher(const Hasher&) = delete;
+  Hasher& operator=(const Hasher&) = delete;
+  inline std::vector<uint8_t> Hash(i::Tagged<i::String> str);
+  inline void VisitOneByteString(const uint8_t* chars, int length);
+  inline void VisitTwoByteString(const uint16_t* chars, int length);
+
+ private:
+  i::LITE_SHA256_CTX ctx_;
+};
+
+Hasher::Hasher() {
+  i::SHA256_init(&ctx_);
+}
+
+std::vector<uint8_t> Hasher::Hash(i::Tagged<i::String> str) {
+  i::Tagged<i::ConsString> cons_string =
+      i::String::VisitFlat(this, str, 0);
+  i::ConsStringIterator iter(cons_string);
+
+  int offset;
+  for (i::Tagged<i::String> string = iter.Next(&offset); !string.is_null();
+       string = iter.Next(&offset)) {
+    i::String::VisitFlat(this, string, offset);
+  }
+
+  const uint8_t* hash = i::SHA256_final(&ctx_);
+  std::vector<uint8_t> result(hash, hash + kSizeOfSha256Digest);
+  return result;
+}
+
+void Hasher::VisitOneByteString(const uint8_t* chars,
+                                               int length) {
+  i::SHA256_update(&ctx_, chars, length);
+}
+
+void Hasher::VisitTwoByteString(const uint16_t* chars,
+                                               int length) {
+  i::SHA256_update(&ctx_, reinterpret_cast<const uint8_t*>(chars), length);
+}
+
+}
+
+std::vector<uint8_t> SHA256_hash(v8::Local<v8::String> s) {
+  i::Handle<i::String> str = Utils::OpenHandle(*s);
+
+  // i::LITE_SHA256_CTX ctx;
+  // i::SHA256_init(&ctx);
+
+  // i::StringCharacterStream stream(*str);
+  // while (stream.HasMore()) {
+  //   uint16_t c = stream.GetNext();
+  //   i::SHA256_update(&ctx, &c, sizeof(c));
+  // }
+
+  // const uint8_t* hash = i::SHA256_final(&ctx);
+  // std::vector<uint8_t> result(hash, hash + kSizeOfSha256Digest);
+  // return result;
+  Hasher hasher;
+  return hasher.Hash(*str);
 }
 
 }  // namespace debug

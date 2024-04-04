@@ -691,6 +691,8 @@ void RecordAsyncStackTaggingCreateTaskCall(v8::Isolate* isolate);
 
 void NotifyDebuggerPausedEventSent(v8::Isolate* isolate);
 
+std::vector<uint8_t> SHA256_hash(v8::Local<v8::String> str);
+
 }  // namespace debug
 }  // namespace v8
 
