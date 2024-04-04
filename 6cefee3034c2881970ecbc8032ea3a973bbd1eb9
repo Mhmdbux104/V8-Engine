@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65993ecc_e84813e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-04-04T10:18:59Z",
+      "side": 1,
+      "message": "PTAL\n\nI didn\u0027t know where to put the code, since I wanna share it between Script::GetScriptHash and debug-interface.h.",
+      "revId": "6cefee3034c2881970ecbc8032ea3a973bbd1eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
