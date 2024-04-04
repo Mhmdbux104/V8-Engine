@@ -796,7 +796,8 @@ v8::StartupData CreateSnapshotDataBlobInternal(
         !RunExtraCode(v8_isolate, context, embedded_source, "<embedded>")) {
       return {};
     }
-    creator->SetDefaultContext(Utils::OpenHandle(*context), {});
+    creator->SetDefaultContext(Utils::OpenHandle(*context),
+                               SerializeEmbedderFieldsCallback());
   }
   return creator->CreateBlob(function_code_handling, serializer_flags);
 }
