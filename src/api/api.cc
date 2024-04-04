@@ -568,21 +568,25 @@ Isolate* SnapshotCreator::GetIsolate() {
 void SnapshotCreator::SetDefaultContext(
     Local<Context> context,
     SerializeInternalFieldsCallback internal_fields_serializer,
-    SerializeContextDataCallback context_data_serializer) {
+    SerializeContextDataCallback context_data_serializer,
+    SerializeAPIWrapperCallback api_wrapper_serializer) {
   impl_->SetDefaultContext(
       Utils::OpenHandle(*context),
       i::SerializeEmbedderFieldsCallback(internal_fields_serializer,
-                                         context_data_serializer));
+                                         context_data_serializer,
+                                         api_wrapper_serializer));
 }
 
 size_t SnapshotCreator::AddContext(
     Local<Context> context,
     SerializeInternalFieldsCallback internal_fields_serializer,
-    SerializeContextDataCallback context_data_serializer) {
+    SerializeContextDataCallback context_data_serializer,
+    SerializeAPIWrapperCallback api_wrapper_serializer) {
   return impl_->AddContext(
       Utils::OpenHandle(*context),
       i::SerializeEmbedderFieldsCallback(internal_fields_serializer,
-                                         context_data_serializer));
+                                         context_data_serializer,
+                                         api_wrapper_serializer));
 }
 
 size_t SnapshotCreator::AddData(i::Address object) {
