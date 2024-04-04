@@ -232,6 +232,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d9ab4e_2b35f7b9",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-04T08:36:27Z",
+      "side": 1,
+      "message": "+1, thanks!",
+      "parentUuid": "b3db967b_1a47c403",
+      "revId": "7d8de34eac15a19efa324a174117e57214af99c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9283ea53_5f5d7499",
