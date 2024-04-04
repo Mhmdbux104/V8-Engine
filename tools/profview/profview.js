@@ -43,7 +43,8 @@ function emptyState() {
       categories : "code-type",
       sort : "time"
     },
-    sourceData: null
+    sourceData: null,
+    showLogging: false,
   };
 }
 
@@ -171,6 +172,14 @@ let main = {
     }
   },
 
+  setShowLogging(value) {
+    if (main.currentState.showLogging !== value) {
+      main.currentState = Object.assign({}, main.currentState);
+      main.currentState.showLogging = value;
+      main.delayRender();
+    }
+  },
+
   onResize() {
     main.delayRender();
   },
@@ -292,6 +301,12 @@ const bucketDescriptors =
     text: "C++/GC"
   },
   {
+    kinds: ["CPP_LOGGING"],
+    color: "#dedede",
+    backgroundColor: "#efefef",
+    text: "C++/Logging"
+  },
+  {
     kinds: ["UNKNOWN"],
     color: "#bdbdbd",
     backgroundColor: "#efefef",
@@ -335,6 +350,8 @@ function codeTypeToText(type) {
       return "C++ GC";
     case "CPP_EXT":
       return "C++ External";
+    case "CPP_LOGGING":
+      return "C++ Logging";
     case "CPP":
       return "C++";
     case "LIB":
@@ -772,6 +789,11 @@ class TimelineView {
     this.functionTimelineTickHeight = 16;
 
     this.currentState = null;
+
+    this.showLoggingInput = $("show-logging");
+    this.showLoggingInput.onchange = () => {
+      main.setShowLogging(this.showLoggingInput.checked);
+    };
   }
 
   onMouseDown(e) {
@@ -908,7 +930,8 @@ class TimelineView {
           newState.currentCodeId === oldState.currentCodeId &&
           newState.callTree.attribution === oldState.callTree.attribution &&
           newState.start === oldState.start &&
-          newState.end === oldState.end) {
+          newState.end === oldState.end &&
+          newState.showLogging === oldState.showLogging) {
         // No change, nothing to do.
         return;
       }
@@ -959,14 +982,19 @@ class TimelineView {
     let graphHeight = height - this.functionTimelineHeight;
     let buckets = stackProcessor.buckets;
     let bucketsGraph = [];
+    let showLogging = this.currentState.showLogging;
     for (let i = 0; i < buckets.length; i++) {
       let sum = 0;
       let bucketData = [];
       let total = buckets[i].total;
+      if (!showLogging) {
+        total -= buckets[i]["CPP_LOGGING"] ?? 0;
+      }
       if (total > 0) {
         for (let j = 0; j < bucketDescriptors.length; j++) {
           let desc = bucketDescriptors[j];
           for (let k = 0; k < desc.kinds.length; k++) {
+            if (!showLogging && desc.kinds[k] == "CPP_LOGGING") continue;
             sum += buckets[i][desc.kinds[k]];
           }
           bucketData.push(Math.round(graphHeight * sum / total));
