@@ -1844,9 +1844,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
     // Clear the weak bit.
     cached_map = __ BitcastWordPtrToTagged(
-        __ WordBitwiseAnd(__ BitcastTaggedToWordPtr(cached_map),
-                          __ IntPtrConstant(~kWeakHeapObjectMask),
-                          WordRepresentation::WordPtr()));
+        __ WordPtrBitwiseAnd(__ BitcastTaggedToWordPtr(cached_map),
+                             __ IntPtrConstant(~kWeakHeapObjectMask)));
     GOTO_IF(__ TaggedEqual(map, cached_map), if_equal_maps);
     GOTO(if_unknown_receiver);
 
