@@ -1955,7 +1955,9 @@ void Heap::CollectGarbage(AllocationSpace space,
     // minor GCs to avoid a loop where mark-compact causes another mark-compact.
     StartIncrementalMarkingIfAllocationLimitIsReached(
         main_thread_local_heap(), GCFlagsForIncrementalMarking(),
-        kGCCallbackScheduleIdleGarbageCollection);
+        kGCCallbackScheduleIdleGarbageCollection,
+        v8_flags.minor_ms ? AllocationHardLimitHandlingMode::kAsSoftLimit
+                          : AllocationHardLimitHandlingMode::kImmediate);
   }
 
   if (!CanExpandOldGeneration(0)) {
@@ -2094,26 +2096,31 @@ void Heap::StartIncrementalMarkingOnInterrupt() {
 
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
     LocalHeap* local_heap, GCFlags gc_flags,
-    const GCCallbackFlags gc_callback_flags) {
+    const GCCallbackFlags gc_callback_flags,
+    AllocationHardLimitHandlingMode hard_limit_handling_mode) {
   if (incremental_marking()->IsStopped() &&
       incremental_marking()->CanBeStarted()) {
     switch (IncrementalMarkingLimitReached()) {
       case IncrementalMarkingLimit::kHardLimit:
-        if (local_heap->is_main_thread_for(this)) {
-          StartIncrementalMarking(
-              gc_flags,
-              OldGenerationSpaceAvailable() <= NewSpaceTargetCapacity()
-                  ? GarbageCollectionReason::kAllocationLimit
-                  : GarbageCollectionReason::kGlobalAllocationLimit,
-              gc_callback_flags);
-        } else {
-          ExecutionAccess access(isolate());
-          isolate()->stack_guard()->RequestStartIncrementalMarking();
-          if (auto* job = incremental_marking()->incremental_marking_job()) {
-            job->ScheduleTask();
+        if (hard_limit_handling_mode !=
+            AllocationHardLimitHandlingMode::kAsSoftLimit) {
+          if (local_heap->is_main_thread_for(this)) {
+            StartIncrementalMarking(
+                gc_flags,
+                OldGenerationSpaceAvailable() <= NewSpaceTargetCapacity()
+                    ? GarbageCollectionReason::kAllocationLimit
+                    : GarbageCollectionReason::kGlobalAllocationLimit,
+                gc_callback_flags);
+          } else {
+            ExecutionAccess access(isolate());
+            isolate()->stack_guard()->RequestStartIncrementalMarking();
+            if (auto* job = incremental_marking()->incremental_marking_job()) {
+              job->ScheduleTask();
+            }
           }
+          break;
         }
-        break;
+        [[fallthrough]];
       case IncrementalMarkingLimit::kSoftLimit:
         if (auto* job = incremental_marking()->incremental_marking_job()) {
           job->ScheduleTask();
