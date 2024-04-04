@@ -16,6 +16,91 @@
       "message": "I\u0027ve rewritten this as a more correct fix (which I think is what was requested) --- Initially I thought using strncmp-style lookups would be better, but the challenge is that it\u0027s hard to know if a partial match is a real \"match\" or not, from the perspective of the hash lookup function.\n\nSo instead, I\u0027ve added some stuff to create a null-terminated copy of the string in a stack-allocated buffer, with some additional logic to ensure that flag names should fit in that buffer.\n\nIn the wake of the Xz sillyness, I know low level C string messing is probably frowned upon, but I\u0027ve tried to make this easy to follow -- We static assert if a flag name exceeds a particular length (64 characters is honestly probably too generous, but whatever)\n\nPotentially this does introduce some startup costs, although they should be pretty minor (and as far as I can tell in testing, it doesn\u0027t use FindImplicationByName unless a flag with an implication is actually used).",
       "revId": "5f2019e40571a61606188cf82a1e325fca9ad4f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8904e36_e6e1f26b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-04T20:03:51Z",
+      "side": 1,
+      "message": "I think these are enough for aliases too",
+      "revId": "5f2019e40571a61606188cf82a1e325fca9ad4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe51dd3_e60af431",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-04T20:03:51Z",
+      "side": 1,
+      "message": "oops, remove",
+      "revId": "5f2019e40571a61606188cf82a1e325fca9ad4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09264d4_ae8572d8",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-04T20:03:51Z",
+      "side": 1,
+      "message": "oops, no longer relevant",
+      "revId": "5f2019e40571a61606188cf82a1e325fca9ad4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4fa24e_f5034bd7",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-04T20:03:51Z",
+      "side": 1,
+      "message": "oops, to be removed",
+      "revId": "5f2019e40571a61606188cf82a1e325fca9ad4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73340f1_2c4ff214",
+        "filename": "src/flags/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-04T20:03:51Z",
+      "side": 1,
+      "message": "seems unlikely o_o",
+      "revId": "5f2019e40571a61606188cf82a1e325fca9ad4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
