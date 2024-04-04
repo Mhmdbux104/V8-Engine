@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c69d923_6f8235c7",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-04-04T11:54:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e28ad0c9_6bf0a8ca",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 6
+      },
+      "revId": "aaaa97d8c71f194fc3c3dec64848d88d10bf15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eda5b0d_de4f3e1a",
