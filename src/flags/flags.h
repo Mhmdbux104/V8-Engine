@@ -18,6 +18,18 @@
 
 namespace v8::internal {
 
+#define FLAG_NAME_MAX_LENGTH 64
+
+template <size_t N>
+static constexpr auto static_flag_strlen(const char (&flag)[N]) {
+  return N;
+}
+
+#define FLAG_NAME_LENGTH_CHECK(nam)                              \
+  static_assert(static_flag_strlen(#nam) < FLAG_NAME_MAX_LENGTH, \
+                "Flag name '" #nam                               \
+                "' is too long. Consider growing FLAG_NAME_MAX_LENGTH.")
+
 // The value of a single flag (this is the type of all v8_flags.* fields).
 template <typename T>
 class FlagValue {
