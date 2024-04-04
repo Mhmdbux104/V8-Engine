@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca838602_b484adb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-04T13:04:55Z",
+      "side": 1,
+      "message": "PTAL :)\n\n(one more for you sorry; if the next CLs are more straightforward I\u0027ll send to other reviewers ;) )",
+      "revId": "d92026ca756d03f5047ba6ac7e0d18c285026770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
