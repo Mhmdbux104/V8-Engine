@@ -46,6 +46,30 @@
       },
       "revId": "68bcd67a53ebc70adf561ef9e2a0c9b76010c35e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd7fd84_2bcf8af1",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-04-04T08:29:38Z",
+      "side": 1,
+      "message": "I spoke too soon. The issue is that jh and my visualizers don\u0027t play nicely together, which is easy enough to fix.",
+      "parentUuid": "d271c1a5_366ac2e7",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 67
+      },
+      "revId": "68bcd67a53ebc70adf561ef9e2a0c9b76010c35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
