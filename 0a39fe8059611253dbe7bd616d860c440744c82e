@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0994339_1a90daae",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-04T01:05:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e3fbeb4f_a5e45e6b",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 29
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d669c953_b47906eb",
