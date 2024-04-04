@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a0e9b17_79894cd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-04-04T21:06:25Z",
+      "side": 1,
+      "message": "I\u0027d like to have a `std::list` of `unique_ptr\u003cWaiterQueueNode\u003e` in the isolate to control the lifetime of async WaiterQueueNodes and to iterate them on IsolateDeinit. To actually implement it I need to include the full WaiterQueueNode definition in \"isolate.cc\".\n\nAlternatively, I can use a list of regular pointers and use `new` and `delete` to create them, but this seemed like a better approach.",
+      "parentUuid": "c01b9d5c_ab7fdd39",
+      "revId": "7723766fc61d10325b5b040dc420dc8fbdc94919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "212d5d8f_90219190",
         "filename": "BUILD.bazel",
         "patchSetId": 1
