@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a67710_677dee70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2024-04-04T15:54:44Z",
+      "side": 1,
+      "message": "Argh I lost the reviewer on this when I closed the draft message.",
+      "revId": "cc12747bb21c5c9c8ff2fdd20babc1bb967961f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

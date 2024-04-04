@@ -16,6 +16,24 @@
       "message": "... originally I was hoping to implement something like https://chromium-review.googlesource.com/c/v8/v8/+/5422076, so we could still MSan reports.\n\nHowever, there are multiple existing violations (in Chrome, I was finding debugging ones I found with `content_browsertests --gtest_filter\u003dAll/SitePerProcessBrowserTest.CleanupCrossSiteIframe/1`) and these violations happen often enough that they potentially mask other blockers for enabling MSan eager checks.\n\nDo you think someone from v8 can followup and figure out if we can reasonably avoid neutering MSan in the simulator?",
       "revId": "5c5f223b29ffd9814958a3453cf18814b882d393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1910ce4_2a39855d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001168
+      },
+      "writtenOn": "2024-04-04T15:54:44Z",
+      "side": 1,
+      "message": "(marking this as unresolved to make it slightly less likely be missed)",
+      "parentUuid": "d19623c3_67f8c506",
+      "revId": "5c5f223b29ffd9814958a3453cf18814b882d393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
