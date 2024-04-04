@@ -32,14 +32,18 @@
 // With FLAG_MODE_DECLARE we declare the fields in the {FlagValues} struct.
 // Read-only flags are static constants instead of fields.
 #if defined(FLAG_MODE_DECLARE)
-#define FLAG_FULL(ftype, ctype, nam, def, cmt) FlagValue<ctype> nam{def};
+#define FLAG_FULL(ftype, ctype, nam, def, cmt) \
+  FLAG_NAME_LENGTH_CHECK(nam);                 \
+  FlagValue<ctype> nam{def};
 #define FLAG_READONLY(ftype, ctype, nam, def, cmt) \
+  FLAG_NAME_LENGTH_CHECK(nam);                     \
   static constexpr FlagValue<ctype> nam{def};
 
 // We need to define all of our default values so that the Flag structure can
 // access them by pointer.  These are just used internally inside of one .cc,
 // for MODE_META, so there is no impact on the flags interface.
 #elif defined(FLAG_MODE_DEFINE_DEFAULTS)
+
 #define FLAG_FULL(ftype, ctype, nam, def, cmt) \
   static constexpr ctype FLAGDEFAULT_##nam{def};
 #define FLAG_READONLY(ftype, ctype, nam, def, cmt) \

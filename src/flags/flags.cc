@@ -61,7 +61,7 @@ int FlagHelpers::FlagNamesCmp(const char* a, const char* b) {
     if (ac > bc) return 1;
     i++;
   } while (ac != '\0');
-  DCHECK(bc == '\0');
+  DCHECK_EQ(bc, '\0');
   return 0;
 }
 
@@ -208,6 +208,8 @@ bool Flag::CheckFlagChange(SetBy new_set_by, bool change_flag,
     // can also be a condition e.g. flag_name > 3. Since this is only used for
     // checks in DEBUG mode, we will just ignore the more complex conditions
     // for now - that will just lead to a nullptr which won't be followed.
+    // Explicitly skip the check when more complex expressions are used, to
+    // avoid crashes in debug builds.
     implied_by_ptr_ = static_cast<Flag*>(FindImplicationFlagByName(
         implied_by[0] == '!' ? implied_by + 1 : implied_by));
     DCHECK_NE(implied_by_ptr_, this);
@@ -326,9 +328,24 @@ DEFINE_LAZY_LEAKY_OBJECT_GETTER(FlagMapByName, GetFlagMap)
 
 // This should be used to look up flags that we know were defined.
 Flag* FindImplicationFlagByName(const char* name) {
+  // Ignore operators such as '<' in an implication expression
+  size_t length = 0;
+  for (; isalnum(name[length]) || name[length] == '_'; ++length) {
+  }
+  char buffer[FLAG_NAME_MAX_LENGTH] = "";
+
+  // If the implication contains an expression, copy the name into a
+  // null-terminated buffer so that the map lookup works correctly.
+  if (length < strlen(name)) {
+    memcpy(buffer, name, length);
+    buffer[length] = '\0';
+    name = buffer;
+  }
+
   Flag* flag = GetFlagMap()->GetFlag(name);
   CHECK(flag != nullptr);
   DCHECK(FlagHelpers::EqualNames(flag->name(), name));
+
   return flag;
 }
 
