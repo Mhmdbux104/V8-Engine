@@ -104,6 +104,24 @@
       "parentUuid": "74fc4360_fb326314",
       "revId": "1044dc830f735bab6d4e869b356ae611215b3cb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab599109_e2fff9f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-04T16:02:31Z",
+      "side": 1,
+      "message": "Let\u0027s put it this way: I think we are getting closer to accepting that we might benefit from not having the same constants on all platform.\n\nDid you try to leave the osr value unchanged? Because I think this might give us almost the same benefits without the jetstream regressions.",
+      "parentUuid": "fff3d5b9_ff33e7e8",
+      "revId": "1044dc830f735bab6d4e869b356ae611215b3cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
