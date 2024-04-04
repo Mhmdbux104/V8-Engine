@@ -3347,9 +3347,8 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
 }
 
 namespace {
-bool CanInstallTypeReflection(Isolate* isolate, Handle<NativeContext> context) {
-  Handle<JSObject> webassembly(context->wasm_webassembly_object(), isolate);
-
+bool CanInstallTypeReflection(Isolate* isolate, Handle<NativeContext> context,
+                              Handle<JSObject> webassembly) {
   Handle<String> function_string = v8_str(isolate, "Function");
   if (JSObject::HasRealNamedProperty(isolate, webassembly, function_string)
           .FromMaybe(true)) {
@@ -3424,7 +3423,7 @@ void WasmJs::InstallConditionalFeatures(Isolate* isolate,
     }
 
     // Install Wasm type reflection features (if not already done).
-    if (CanInstallTypeReflection(isolate, context)) {
+    if (CanInstallTypeReflection(isolate, context, webassembly)) {
       InstallTypeReflection(isolate, context, webassembly);
     }
   }
@@ -3445,7 +3444,7 @@ void WasmJs::InstallSuspenderConstructor(Isolate* isolate,
 void WasmJs::InstallTypeReflection(Isolate* isolate,
                                    Handle<NativeContext> context,
                                    Handle<JSObject> webassembly) {
-  DCHECK(CanInstallTypeReflection(isolate, context));
+  DCHECK(CanInstallTypeReflection(isolate, context, webassembly));
 
 #define INSTANCE_PROTO_HANDLE(Name) \
   handle(JSObject::cast(context->Name()->instance_prototype()), isolate)
