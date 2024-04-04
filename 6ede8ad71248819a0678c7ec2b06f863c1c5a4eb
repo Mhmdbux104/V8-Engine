@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1dee0d_5ebbd639",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-04T12:50:19Z",
+      "side": 1,
+      "message": "MemoryChunk is also used for large page in which case this is off.\n\nEither we name it `kRegularPAgeSize` or we should find a better place?\n\nThe bits are defined somewhere global: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/build_config.h;drc\u003df85e2931070f20b81171b91298bda280ca337a09;l\u003d76",
+      "range": {
+        "startLine": 109,
+        "startChar": 40,
+        "endLine": 109,
+        "endChar": 49
+      },
+      "revId": "6ede8ad71248819a0678c7ec2b06f863c1c5a4eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
