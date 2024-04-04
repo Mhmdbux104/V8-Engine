@@ -16,6 +16,200 @@
       "message": "ptal",
       "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd759e84_4fef0346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-04T11:22:20Z",
+      "side": 1,
+      "message": "getting close...",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808031f6_3931db79",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2437,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-04T11:22:20Z",
+      "side": 1,
+      "message": "Please split them into groups and add comments like\n```\n//\n// Smi + HeapObject -\u003e Tagged\n//\n```",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7f3ef9_94d3c0ba",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2438,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-04T11:22:20Z",
+      "side": 1,
+      "message": "Here and below: `value_type` makes sense only for `HeapObject` representation, all the other representations must use `any_type`.",
+      "range": {
+        "startLine": 2438,
+        "startChar": 63,
+        "endLine": 2438,
+        "endChar": 75
+      },
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd022326_869e20a2",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-04T11:22:20Z",
+      "side": 1,
+      "message": "BTW, I wonder how did it manage to pass the field type expectations check...",
+      "range": {
+        "startLine": 2440,
+        "startChar": 34,
+        "endLine": 2440,
+        "endChar": 70
+      },
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b6f979_707fcd4c",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-04T11:22:20Z",
+      "side": 1,
+      "message": "```\n//\n// HeapObject + HeapObject -\u003e HeapObject\n//\n```",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8adee8f3_7a1a8606",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-04T11:22:20Z",
+      "side": 1,
+      "message": "```\n//\n// Double + HeapObject -\u003e HeapObject\n//\n```",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a88fba_a1beac41",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2473,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-04T11:22:20Z",
+      "side": 1,
+      "message": "This must have became `any_type` after merging. Something is clearly wrong here...",
+      "range": {
+        "startLine": 2473,
+        "startChar": 60,
+        "endLine": 2473,
+        "endChar": 70
+      },
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab104252_4ff0b47c",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-04T11:22:20Z",
+      "side": 1,
+      "message": "```\n//\n// Smi + Double -\u003e Double\n//\n```",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90902d93_97986992",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-04T11:22:20Z",
+      "side": 1,
+      "message": "```\n//\n// Smi + HeapObject -\u003e Tagged\n//\n```",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc38115a_92bee4b3",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2534,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-04T11:22:20Z",
+      "side": 1,
+      "message": "Please move these cases up to HO+HO-\u003eHO.",
+      "range": {
+        "startLine": 2517,
+        "startChar": 0,
+        "endLine": 2534,
+        "endChar": 29
+      },
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
