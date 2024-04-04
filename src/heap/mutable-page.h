@@ -192,6 +192,7 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   inline AllocationSpace owner_identity() const;
 
   static PageAllocator::Permission GetCodeModificationPermission() {
+    CHECK(!v8_flags.jitless);
     return v8_flags.jitless ? PageAllocator::kReadWrite
                             : PageAllocator::kReadWriteExecute;
   }
