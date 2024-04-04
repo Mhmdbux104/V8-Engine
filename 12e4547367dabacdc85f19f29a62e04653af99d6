@@ -16,6 +16,41 @@
       "message": "@syg@chromium.org Looks like the CL was reverted because of a bad run of a flaky wpt test. The test is unrelated to the feature, and it passes in both v8_linux_blink_rel and linux-blink-rel. Should we reland and see if it clears the bot?\n\nFYI: The failing test in the v8_linux_blink_rel looks like another flaky WPT that\u0027s been failing lately.",
       "revId": "12e4547367dabacdc85f19f29a62e04653af99d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3dbf77_ceb40a99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-04T17:11:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "12e4547367dabacdc85f19f29a62e04653af99d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83499711_5c392093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-04T17:11:49Z",
+      "side": 1,
+      "message": "Agreed that it looked like a flake. Though blink-rel is failing in dry run here, different flakes?\n\nIn any case please add a \"What changed since revert\" paragraph to the commit message, even if it\u0027s just \"was flake\".",
+      "parentUuid": "e13369ae_00f92f48",
+      "revId": "12e4547367dabacdc85f19f29a62e04653af99d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
