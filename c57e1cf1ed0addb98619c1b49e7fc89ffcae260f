@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b6344a_1836fad2",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3407,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-04T15:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0710d8c_17886807",
+      "range": {
+        "startLine": 3407,
+        "startChar": 35,
+        "endLine": 3407,
+        "endChar": 62
+      },
+      "revId": "c57e1cf1ed0addb98619c1b49e7fc89ffcae260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93e85253_461cb373",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9412bed_a5727c79",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3415,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-04T15:20:51Z",
+      "side": 1,
+      "message": "We check the same object that we update later. It is unclear whether we should get the object from the context or through a property lookup, but that\u0027s a correctness issue, not a security issue.",
+      "parentUuid": "93e85253_461cb373",
+      "range": {
+        "startLine": 3415,
+        "startChar": 24,
+        "endLine": 3415,
+        "endChar": 39
+      },
+      "revId": "c57e1cf1ed0addb98619c1b49e7fc89ffcae260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "629d0f24_d445795d",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-04-04T13:36:10Z",
       "side": 1,
       "message": "Why do the three `InstallFunc` calls above pass additional parameters `false, NONE, kHasNoSideEffect` but this call doesn\u0027t?",
+      "range": {
+        "startLine": 3449,
+        "startChar": 35,
+        "endLine": 3449,
+        "endChar": 37
+      },
+      "revId": "c57e1cf1ed0addb98619c1b49e7fc89ffcae260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5cabd35_d0d9ea42",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3449,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-04T15:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "629d0f24_d445795d",
       "range": {
         "startLine": 3449,
         "startChar": 35,
