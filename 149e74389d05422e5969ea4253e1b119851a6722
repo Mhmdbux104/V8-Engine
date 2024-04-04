@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30827d6a_f560f607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-04T08:36:50Z",
+      "side": 1,
+      "message": "LGTM modulo one nit.",
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa40747_90cba957",
@@ -133,6 +150,52 @@
         "startChar": 10,
         "endLine": 725,
         "endChar": 11
+      },
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4a8235_eab4b5b0",
+        "filename": "src/wasm/DEPS",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-04T08:36:50Z",
+      "side": 1,
+      "message": "I think, this include somehow indicates that the `simd-shuffle.h` maybe shouldn\u0027t be part of `src/wasm` but live in `src/compiler` given that all this is pattern matching for specific SIMD instructions. While wasm SIMD is probably the main use case for this, I am not 100% convinced that it should be seen as a wasm feature but more of a feature of the optimizing compiler.\n\nGiven that this doesn\u0027t change in this CL, this is just a note, not a directly actionable comment. 😊",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b49f419_716cedc5",
+        "filename": "src/wasm/simd-shuffle.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-04T08:36:50Z",
+      "side": 1,
+      "message": "Could you add a comment what the control byte returns?",
+      "range": {
+        "startLine": 187,
+        "startChar": 58,
+        "endLine": 187,
+        "endChar": 74
       },
       "revId": "149e74389d05422e5969ea4253e1b119851a6722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
