@@ -1427,6 +1427,11 @@ std::unique_ptr<PropertyIterator> PropertyIterator::Create(
                                           skip_indices);
 }
 
+std::vector<uint8_t> SHA256Hash(v8::Local<v8::String> s) {
+  i::Handle<i::String> str = Utils::OpenHandle(*s);
+  return str->Sha256Hash();
+}
+
 }  // namespace debug
 
 namespace internal {
