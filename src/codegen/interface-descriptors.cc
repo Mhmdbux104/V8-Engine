@@ -181,5 +181,10 @@ void IndirectPointerWriteBarrierDescriptor::Verify(
 }
 #endif  // DEBUG
 
+// static
+// constexpr auto IsUnmarkedDescriptor::registers() {
+//   return WriteBarrierDescriptor::registers();
+// }
+
 }  // namespace internal
 }  // namespace v8

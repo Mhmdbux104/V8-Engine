@@ -364,6 +364,11 @@ constexpr Register LoadNoFeedbackDescriptor::ICKindRegister() {
   return LoadGlobalNoFeedbackDescriptor::ICKindRegister();
 }
 
+// static
+constexpr auto IsUnmarkedDescriptor::registers() {
+  return WriteBarrierDescriptor::registers();
+}
+
 #if V8_TARGET_ARCH_IA32
 // On ia32, LoadWithVectorDescriptor passes vector on the stack and thus we
 // need to choose a new register here.

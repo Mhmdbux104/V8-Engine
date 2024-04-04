@@ -259,9 +259,8 @@ void RwxMemoryWriteScope::SetWritable() {
   DCHECK(ThreadIsolation::initialized());
   if (!IsSupported()) return;
 
-  DCHECK_NE(
-      base::MemoryProtectionKey::GetKeyPermission(ThreadIsolation::pkey()),
-      base::MemoryProtectionKey::kNoRestrictions);
+  CHECK_NE(base::MemoryProtectionKey::GetKeyPermission(ThreadIsolation::pkey()),
+           base::MemoryProtectionKey::kNoRestrictions);
 
   base::MemoryProtectionKey::SetPermissionsForKey(
       ThreadIsolation::pkey(), base::MemoryProtectionKey::kNoRestrictions);
@@ -272,9 +271,8 @@ void RwxMemoryWriteScope::SetExecutable() {
   DCHECK(ThreadIsolation::initialized());
   if (!IsSupported()) return;
 
-  DCHECK_EQ(
-      base::MemoryProtectionKey::GetKeyPermission(ThreadIsolation::pkey()),
-      base::MemoryProtectionKey::kNoRestrictions);
+  CHECK_EQ(base::MemoryProtectionKey::GetKeyPermission(ThreadIsolation::pkey()),
+           base::MemoryProtectionKey::kNoRestrictions);
 
   base::MemoryProtectionKey::SetPermissionsForKey(
       ThreadIsolation::pkey(), base::MemoryProtectionKey::kDisableWrite);
