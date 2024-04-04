@@ -16,6 +16,57 @@
       "message": "@syg@chromium.org Can you take a look? This should be useful to address that testing TODO for waiter queue nodes, better organize the async logic, and would allow me to store a list of std::unique_ptr in the Isolate to control the lifetime of async waiters and iterate through them in Isolate deinit.",
       "revId": "7723766fc61d10325b5b040dc420dc8fbdc94919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01b9d5c_ab7fdd39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-04T20:59:06Z",
+      "side": 1,
+      "message": "Is this setting up for something or is this mostly addressing the TODO? If the latter, the main value IMO is easier unittests, and until we unittest this I think it\u0027s strictly more friction to have it in a separate file.",
+      "revId": "7723766fc61d10325b5b040dc420dc8fbdc94919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212d5d8f_90219190",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 1961,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-04T20:59:06Z",
+      "side": 1,
+      "message": "Let\u0027s name this `waiter-queue-node`.",
+      "revId": "7723766fc61d10325b5b040dc420dc8fbdc94919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fd7a99_083b775a",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-04T20:59:06Z",
+      "side": 1,
+      "message": "It\u0027s not the usual practice to having namespaces like this. I\u0027d just keep the `detail` namespace.",
+      "revId": "7723766fc61d10325b5b040dc420dc8fbdc94919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
