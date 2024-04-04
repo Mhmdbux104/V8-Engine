@@ -125,7 +125,7 @@
 #define ENABLE_SPARKPLUG_BY_DEFAULT false
 #endif
 
-#if V8_ENABLE_MAGLEV && !defined(ANDROID)
+#if V8_ENABLE_MAGLEV
 // Enable Maglev by default on desktop-only.
 #define ENABLE_MAGLEV_BY_DEFAULT true
 #else
