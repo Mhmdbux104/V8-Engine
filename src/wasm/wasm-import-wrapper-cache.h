@@ -9,6 +9,8 @@
 #ifndef V8_WASM_WASM_IMPORT_WRAPPER_CACHE_H_
 #define V8_WASM_WASM_IMPORT_WRAPPER_CACHE_H_
 
+#include <unordered_map>
+
 #include "src/base/platform/mutex.h"
 #include "src/wasm/module-instantiate.h"
 
