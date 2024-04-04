@@ -17,6 +17,7 @@
 #include "src/base/overflowing-math.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/wrappers.h"
+#include "src/base/sanitizer/msan.h"
 #include "src/codegen/arm64/decoder-arm64-inl.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
@@ -771,6 +772,22 @@ void Simulator::DoRuntimeCall(Instruction* instr) {
       ObjectPair result = UnsafeGenericFunctionCall(
           external, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9,
           arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17, arg18, arg19);
+#ifdef V8_USE_MEMORY_SANITIZER
+      // Since this can dispatch calls to functions that return `Object` *or*
+      // `ObjectPair` [1], `result` may contain uninitialized bits. It would be
+      // better to avoid touching the uninit bits on `result` and simply log an
+      // unpoisoned copy of `result`; however, there appear to be existing MSan
+      // violations.
+      //
+      // Until those violations are fixed, unpoison `result` to allow forward
+      // progress on finding and fixing other MSan violations.
+      //
+      // TODO(crbug.com/1369167): Fix the MSan violations and migrate to
+      // something like crrev.com/c/5422076 instead.
+      //
+      // [1] Yes, this is undefined behaviour. 🙈🙉
+      MSAN_MEMORY_IS_INITIALIZED(&result, sizeof(result));
+#endif
       TraceSim("Returned: {%p, %p}\n", reinterpret_cast<void*>(result.x),
                reinterpret_cast<void*>(result.y));
 #ifdef DEBUG
