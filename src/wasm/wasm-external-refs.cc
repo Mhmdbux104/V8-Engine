@@ -396,6 +396,126 @@ void f32x4_nearest_int_wrapper(Address data) {
   simd_float_round_wrapper<float, &nearbyintf>(data);
 }
 
+#define UN_OP_LIST(V) \
+  V(abs, std::abs)    \
+  V(neg, -)           \
+  V(sqrt, std::sqrt)  \
+  V(ceil, ceilf)      \
+  V(floor, floorf)    \
+  V(trunc, truncf)    \
+  V(nearest_int, nearbyintf)
+
+#define F16_UN_OP(OpName, COp)                                \
+  _Float16 OpName##F16(_Float16 a) {                          \
+    return static_cast<_Float16>(COp(static_cast<float>(a))); \
+  }                                                           \
+  void f16x8_##OpName##_wrapper(Address data) {               \
+    simd_float_round_wrapper<_Float16, &OpName##F16>(data);   \
+  }
+
+UN_OP_LIST(F16_UN_OP)
+
+#undef F16_UN_OP
+#undef UN_OP_LIST
+
+template <typename T, typename R, R (*float_bin_op)(T, T)>
+void simd_float_bin_wrapper(Address data) {
+  constexpr int n = kSimd128Size / sizeof(T);
+  for (int i = 0; i < n; i++) {
+    T lhs = ReadUnalignedValue<T>(data + (i * sizeof(T)));
+    T rhs = ReadUnalignedValue<T>(data + kSimd128Size + (i * sizeof(T)));
+    T value = float_bin_op(lhs, rhs);
+    WriteUnalignedValue<T>(data + (i * sizeof(T)), value);
+  }
+}
+
+bool signbit(_Float16 f) { return base::bit_cast<int16_t>(f) & 0x8000; }
+
+_Float16 Add(_Float16 a, _Float16 b) { return a + b; }
+
+_Float16 Sub(_Float16 a, _Float16 b) { return a - b; }
+
+_Float16 Mul(_Float16 a, _Float16 b) { return a * b; }
+
+_Float16 JSMax(_Float16 x, _Float16 y) {
+  if (std::isnan(x)) return x;
+  if (std::isnan(y)) return y;
+  return x > y ? x : y;
+}
+
+_Float16 JSMin(_Float16 x, _Float16 y) {
+  if (std::isnan(x)) return x;
+  if (std::isnan(y)) return y;
+  return x > y ? y : x;
+}
+
+_Float16 PMin(_Float16 a, _Float16 b) { return std::min(a, b); }
+
+_Float16 PMax(_Float16 a, _Float16 b) { return std::max(a, b); }
+
+_Float16 Div(_Float16 x, _Float16 y) {
+  static const _Float16 qNan = base::bit_cast<_Float16>((uint16_t)0x7e00u);
+  static const _Float16 inf = base::bit_cast<_Float16>((uint16_t)0x7c00u);
+  static const _Float16 neginf = base::bit_cast<_Float16>((uint16_t)0xfc00u);
+  if (y != 0) return x / y;
+  // std::numeric_limits returns 0 for all _Float16 functions,
+  // so use bit cast here.
+  if (x == 0 || x != x) return qNan;
+  if ((x >= 0) == (signbit(y) == 0)) {
+    return inf;
+  }
+  return neginf;
+}
+
+void f16x8_add_wrapper(Address data) {
+  simd_float_bin_wrapper<_Float16, _Float16, &Add>(data);
+}
+
+void f16x8_sub_wrapper(Address data) {
+  simd_float_bin_wrapper<_Float16, _Float16, &Sub>(data);
+}
+
+void f16x8_mul_wrapper(Address data) {
+  simd_float_bin_wrapper<_Float16, _Float16, &Mul>(data);
+}
+
+void f16x8_div_wrapper(Address data) {
+  simd_float_bin_wrapper<_Float16, _Float16, &Div>(data);
+}
+
+void f16x8_min_wrapper(Address data) {
+  simd_float_bin_wrapper<_Float16, _Float16, &JSMin>(data);
+}
+
+void f16x8_max_wrapper(Address data) {
+  simd_float_bin_wrapper<_Float16, _Float16, &JSMax>(data);
+}
+
+void f16x8_pmin_wrapper(Address data) {
+  simd_float_bin_wrapper<_Float16, _Float16, &PMin>(data);
+}
+
+void f16x8_pmax_wrapper(Address data) {
+  simd_float_bin_wrapper<_Float16, _Float16, &PMax>(data);
+}
+
+#define CMP_OP_LIST(V) \
+  V(eq, ==)            \
+  V(ne, !=)            \
+  V(lt, <)             \
+  V(le, <=)
+
+#define CMP_OP(OpName, COp)                                           \
+  int16_t OpName(_Float16 a, _Float16 b) { return a COp b ? -1 : 0; } \
+  void f16x8_##OpName##_wrapper(Address data) {                       \
+    simd_float_bin_wrapper<_Float16, int16_t, &OpName>(data);         \
+  }
+
+CMP_OP_LIST(CMP_OP)
+
+#undef CMP_OP
+#undef UN_CMP_LIST
+
 namespace {
 class V8_NODISCARD ThreadNotInWasmScope {
 // Asan on Windows triggers exceptions to allocate shadow memory lazily. When
@@ -593,6 +713,7 @@ void array_fill_wrapper(Address raw_array, uint32_t index, uint32_t length,
       base[0] = base[1] = static_cast<int32_t>(initial_value);
       break;
     }
+    case kF16:
     case kI16: {
       int16_t* base = reinterpret_cast<int16_t*>(initial_element_address);
       base[0] = base[1] = base[2] = base[3] =
