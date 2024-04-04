@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8bff22b_9caaf1b7",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-04T07:50:14Z",
+      "side": 1,
+      "message": "As it was, `Stack::IsOnStack` did not consider the stack marker, therefore this could be the case anyway. It could only catch an inconsistency between `stack_start_` and the real stack start. But it was only used in two unit tests (which did not set the marker).\n\nThe new static `Stack::IsOnStack` replaces `HandleHelper::IsOnStack`, which had the exact same behavior. The call sites for this now are:\n- `StackAllocated\u003ctrue\u003e::VerifyOnStack` (for checking the obvious)\n- `DirectHandleBase::IsDereferenceAllowed` (\"a background local heap is only allowed to dereference its own local handles\")\n\nWe could have a regular method, say `Stack::WillBeVisited` (with a better name) but it would have to be called after the marker has been set. Or we could have a similar method used for testing, that would set the marker and perform a more thorough test.",
+      "parentUuid": "f848ece4_f7d634f3",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "0a39fe8059611253dbe7bd616d860c440744c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c23c4cf_3e4b918c",
         "filename": "src/heap/base/stack.cc",
         "patchSetId": 2
