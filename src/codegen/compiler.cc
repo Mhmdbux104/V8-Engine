@@ -4233,6 +4233,34 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
   if (shared->is_toplevel() || shared->is_wrapped()) {
     // If it's a top-level script, report compilation to the debugger.
     Handle<Script> script(Script::cast(shared->script()), isolate);
+    Script::InitLineEnds(isolate, script);
+    Script::PositionInfo endInfo;
+    Script::GetPositionInfo(script, i::String::cast(script->source())->length(), &endInfo);
+    Script::PositionInfo startInfo;
+    Script::GetPositionInfo(script, shared->StartPosition(), &startInfo);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "startLine", startInfo.line);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "startColumn", startInfo.column);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "endLine", endInfo.line);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "endColumn", endInfo.column);
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "isModule", script->origin_options().IsModule());
+    std::unique_ptr<char[]> url = i::String::cast(script->name())->ToCString();
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "url", url.get());
+    if (IsString(script->source())) {
+      std::unique_ptr<char[]> source = i::String::cast(script->source())->ToCString();
+      TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                  "script_compiled_2", "sciprtId", script->id(), "sourceText", source.get());
+      TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                  "script_compiled_2", "sciprtId", script->id(), "hash", i::Script::GetScriptHash(isolate, script, /* forceForInspector: */ false)->ToCString().get());
+    }
+    TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                "script_compiled_2", "sciprtId", script->id(), "isolate", std::to_string(reinterpret_cast<size_t>(isolate)));
+
     isolate->debug()->OnAfterCompile(script);
   }
 }
