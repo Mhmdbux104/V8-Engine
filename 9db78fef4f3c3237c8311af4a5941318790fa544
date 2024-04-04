@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229a07b3_6f59903b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-04T18:19:17Z",
+      "side": 1,
+      "message": "Landed manually since there\u0027s no CQ on Canary branches.",
+      "revId": "9db78fef4f3c3237c8311af4a5941318790fa544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
