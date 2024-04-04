@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b345b0da_00c72c6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-04-04T09:28:11Z",
+      "side": 1,
+      "message": "frame summary changes lgtm, I didn\u0027t look at the byte code pattern matcher though.",
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
