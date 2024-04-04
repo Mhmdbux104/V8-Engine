@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d721d1e_354cbf63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-04T08:46:34Z",
+      "side": 1,
+      "message": "I think it means the workloads are collection allocation heavy (which would likely also mean they are collection heavy). I suppose this may have gotten worse with the recent paint oilpanizations (e.g. the vector related OOMs and regressions Xianzhu was observing).\n\nI didn\u0027t expect this CL to have impact because overall we will still all the same finalizers on the main thread. What changes is the order in which we sweep pages and the order of the finalizers. I didn\u0027t confirm it, but I suspect the improvement is coming from the order of sweeping pages. It\u0027s possible we used to fallback to sweeping the collection space on allocation, because the concurrent thread hasn\u0027t reached it yet, and now the page is already swept when we get to the allocation.\n\nAnyway, this may indicate that there may be room for optimizing the user code. E.g. if these allocations are coming from reallocating vectors for growing them, perhaps we could reserve the capacity in advance. Similarly, if this allocations are coming from short living vectors, we can only immediately reuse the backing store if it was the last backing store allocated (i.e. it resides immediately before the current lab), so maybe we can tweak destruction order in user code to better reuse stores. Such tweaks would essentially make it such that there are less pages to sweep overall, and less chances that an allocation needs to sweep to succeed.\n\nHaving said that, I doubt it will be worth the effort to investigate and find the problematic cases. Submitting this CL as a more general bandaid may be more cost-effective.",
+      "parentUuid": "e9f902bd_cf0efe6e",
+      "revId": "ac4ee20c18a2841bc7a6a93d878619180539d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b3ee665_377bc6ab",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ab21c6_727a2387",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-04T08:46:34Z",
+      "side": 1,
+      "message": "This becomes obsolete once I implement the suggestion in your other comment.",
+      "parentUuid": "2b3ee665_377bc6ab",
+      "range": {
+        "startLine": 411,
+        "startChar": 19,
+        "endLine": 411,
+        "endChar": 27
+      },
+      "revId": "ac4ee20c18a2841bc7a6a93d878619180539d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb438824_f19c425a",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-04-03T18:24:19Z",
       "side": 1,
       "message": "Reading the CL I wonder if it\u0027s not more intuitive to keep `SpaceStates` and the iteration and\na. sort `space_states_`, and\nb. keep a second vector for mapping from space index to `SpaceState`.\n\nEssentially:\n```\nSpaceStates prioritized_space_states_;\nusing SpaceStateMap \u003d vector\u003cSpaceState*\u003e;\nSpaceStateMap space_states_;\n```\n\nThen the iteration would use `for (SpaceState\u0026 space_state : prioritized_space_states_) {}` and we could still have `space_states_[space-\u003eid()]`.\n\nI would find this more intuitive. wdyt?",
+      "range": {
+        "startLine": 596,
+        "startChar": 11,
+        "endLine": 596,
+        "endChar": 24
+      },
+      "revId": "ac4ee20c18a2841bc7a6a93d878619180539d734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fee1d1_8aaefa2c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-04T08:46:34Z",
+      "side": 1,
+      "message": "I like that. I\u0027ll revise the CL and ping when it\u0027s ready.",
+      "parentUuid": "eb438824_f19c425a",
       "range": {
         "startLine": 596,
         "startChar": 11,
