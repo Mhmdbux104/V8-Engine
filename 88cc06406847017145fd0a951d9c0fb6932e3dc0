@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b04669_fce62bb6",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2437,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T08:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "808031f6_3931db79",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba7f3ef9_94d3c0ba",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-04-04T11:22:20Z",
       "side": 1,
       "message": "Here and below: `value_type` makes sense only for `HeapObject` representation, all the other representations must use `any_type`.",
+      "range": {
+        "startLine": 2438,
+        "startChar": 63,
+        "endLine": 2438,
+        "endChar": 75
+      },
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b955896a_a3f3d53b",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2438,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T08:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba7f3ef9_94d3c0ba",
       "range": {
         "startLine": 2438,
         "startChar": 63,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75df7464_e65b4462",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T08:57:52Z",
+      "side": 1,
+      "message": "interesting. I did\u0027t really think about what the field type is, but of course.",
+      "parentUuid": "bd022326_869e20a2",
+      "range": {
+        "startLine": 2440,
+        "startChar": 34,
+        "endLine": 2440,
+        "endChar": 70
+      },
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3b6f979_707fcd4c",
@@ -115,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd810f04_5cb88dd2",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T08:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b6f979_707fcd4c",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8adee8f3_7a1a8606",
@@ -128,6 +212,24 @@
       "writtenOn": "2024-04-04T11:22:20Z",
       "side": 1,
       "message": "```\n//\n// Double + HeapObject -\u003e HeapObject\n//\n```",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caaac200_3ccf5462",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T08:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8adee8f3_7a1a8606",
       "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2337e06_1494654a",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2473,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T08:57:52Z",
+      "side": 1,
+      "message": "yeah, it seems the map updater has a garbage-in garbage-out strategy here :)  I added some dchecks to the map updater.",
+      "parentUuid": "29a88fba_a1beac41",
+      "range": {
+        "startLine": 2473,
+        "startChar": 60,
+        "endLine": 2473,
+        "endChar": 70
+      },
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab104252_4ff0b47c",
@@ -168,6 +294,24 @@
       "writtenOn": "2024-04-04T11:22:20Z",
       "side": 1,
       "message": "```\n//\n// Smi + Double -\u003e Double\n//\n```",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57197692_f5b9835b",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T08:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab104252_4ff0b47c",
       "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf0e69a_0d01c831",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T08:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90902d93_97986992",
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc38115a_92bee4b3",
@@ -202,6 +364,30 @@
       "writtenOn": "2024-04-04T11:22:20Z",
       "side": 1,
       "message": "Please move these cases up to HO+HO-\u003eHO.",
+      "range": {
+        "startLine": 2517,
+        "startChar": 0,
+        "endLine": 2534,
+        "endChar": 29
+      },
+      "revId": "88cc06406847017145fd0a951d9c0fb6932e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08679018_93c0f499",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2534,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T08:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc38115a_92bee4b3",
       "range": {
         "startLine": 2517,
         "startChar": 0,
