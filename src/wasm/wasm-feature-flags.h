@@ -53,7 +53,10 @@
   /* Shared-Everything Threads proposal. */                                    \
   /* https://github.com/WebAssembly/shared-everything-threads */               \
   /* V8 side owner: manoskouk */                                               \
-  V(shared, "shared-everything threads", false)
+  V(shared, "shared-everything threads", false)                                \
+                                                                               \
+  /* Deopt support*/                                                           \
+  V(deopt, "deopt support", false)
 
 // #############################################################################
 // Staged features (disabled by default, but enabled via --wasm-staging (also
