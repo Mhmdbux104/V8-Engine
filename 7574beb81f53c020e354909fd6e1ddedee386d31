@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9aeece8_4350fcdc",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T15:50:11Z",
+      "side": 1,
+      "message": "\u003e or feel free to do it if you\u0027re motivated\n\nAh, I don\u0027t think I\u0027m that motivated right now. 😄",
+      "parentUuid": "5b163c8d_9ac98317",
+      "range": {
+        "startLine": 1420,
+        "startChar": 61,
+        "endLine": 1420,
+        "endChar": 78
+      },
+      "revId": "7574beb81f53c020e354909fd6e1ddedee386d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fda6ec3_eaa157de",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "Here ya go, rich guy! ;)",
       "parentUuid": "0fda6ec3_eaa157de",
+      "range": {
+        "startLine": 244,
+        "startChar": 18,
+        "endLine": 244,
+        "endChar": 33
+      },
+      "revId": "7574beb81f53c020e354909fd6e1ddedee386d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891f2b42_1ed55ea2",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T15:50:11Z",
+      "side": 1,
+      "message": "That\u0027s even more spaces than I put on my example! 😮",
+      "parentUuid": "a0d29a56_c55298f7",
       "range": {
         "startLine": 244,
         "startChar": 18,
