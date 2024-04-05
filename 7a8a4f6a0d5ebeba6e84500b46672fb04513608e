@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4cf61e_52540fdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-05T12:43:45Z",
+      "side": 1,
+      "message": "PTAL! This should solve the remaining issues around Managed objects (b/331237575) and (in a follow-up CL) ArrayBufferExtensions (b/327550517)",
+      "revId": "7a8a4f6a0d5ebeba6e84500b46672fb04513608e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

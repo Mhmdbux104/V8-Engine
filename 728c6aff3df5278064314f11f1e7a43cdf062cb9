@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2dc385_89da15e1",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-05T12:43:45Z",
+      "side": 1,
+      "message": "WDYT of this? The alternative would be to move the `ManagedResource` class out of the `ExternalPointerTable` and make it visible also in non-sandbox builds. I kind of like the fact that it now explicitly points to the `ExternalPointerTable` though, and the name also makes it fairly intuitively clear what this is, I think.",
+      "revId": "728c6aff3df5278064314f11f1e7a43cdf062cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
