@@ -81,7 +81,15 @@ uint32_t ExternalPointerTable::SweepAndCompact(Space* space,
   // stopped.
   uint32_t current_freelist_head = 0;
   uint32_t current_freelist_length = 0;
-  auto AddToFreelist = [&](uint32_t entry_index) {
+  auto FreeEntry = [&](uint32_t entry_index) {
+    // When freeing the entry of a managed resource, set its handle to the null
+    // handle so that the resource does not attempt to zap its entry when it is
+    // destroyed.
+    if (Address addr = at(entry_index).ExtractManagedResourceOrNull()) {
+      ManagedResource* resource = reinterpret_cast<ManagedResource*>(addr);
+      DCHECK_EQ(resource->ept_entry_, IndexToHandle(entry_index));
+      resource->ept_entry_ = kNullExternalPointerHandle;
+    }
     at(entry_index).MakeFreelistEntry(current_freelist_head);
     current_freelist_head = entry_index;
     current_freelist_length++;
@@ -134,10 +142,10 @@ uint32_t ExternalPointerTable::SweepAndCompact(Space* space,
         // we must clear it now as we would otherwise have a stale evacuation
         // entry that we'd try to process again during the next GC.
         if (!entry_was_resolved) {
-          AddToFreelist(i);
+          FreeEntry(i);
         }
       } else if (!payload.HasMarkBitSet()) {
-        AddToFreelist(i);
+        FreeEntry(i);
       } else {
         auto new_payload = payload;
         new_payload.ClearMarkBit();
@@ -206,6 +214,15 @@ bool ExternalPointerTable::TryResolveEvacuationEntryDuringSweeping(
   auto& new_entry = at(new_index);
   at(old_index).UnmarkAndMigrateInto(new_entry);
   *handle_location = new_handle;
+
+  // If this entry references a managed resource, update the resource to
+  // reference the new entry.
+  if (Address addr = at(new_index).ExtractManagedResourceOrNull()) {
+    ManagedResource* resource = reinterpret_cast<ManagedResource*>(addr);
+    CHECK_EQ(resource->ept_entry_, old_handle);
+    resource->ept_entry_ = new_handle;
+  }
+
   return true;
 }
 

@@ -5,6 +5,7 @@
 #include "src/objects/managed.h"
 
 #include "src/handles/global-handles-inl.h"
+#include "src/sandbox/external-pointer-table-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -16,9 +17,11 @@ void ManagedObjectFinalizerSecondPass(const v8::WeakCallbackInfo<void>& data) {
   auto destructor =
       reinterpret_cast<ManagedPtrDestructor*>(data.GetParameter());
   Isolate* isolate = reinterpret_cast<Isolate*>(data.GetIsolate());
+
   isolate->UnregisterManagedPtrDestructor(destructor);
   int64_t adjustment = 0 - static_cast<int64_t>(destructor->estimated_size_);
   destructor->destructor_(destructor->shared_ptr_ptr_);
+  destructor->Dispose();
   delete destructor;
   data.GetIsolate()->AdjustAmountOfExternalAllocatedMemory(adjustment);
 }
