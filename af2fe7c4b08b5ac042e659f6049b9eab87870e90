@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbf3edb2_a957430a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2945,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T15:08:52Z",
+      "side": 1,
+      "message": "ah no, then don\u0027t -- my mistake, I thought they were all there. In that case, use the root for `then`, and `String::IsEqualTo` instead of ToCString + compare for the rest, e.g. `string.IsEqualTo(base::StaticCharVector(\"catch\"))`",
+      "parentUuid": "694db6f1_a6ab247a",
+      "range": {
+        "startLine": 2945,
+        "startChar": 10,
+        "endLine": 2945,
+        "endChar": 17
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2f6f129_5b2d0804",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 5
@@ -270,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5696d6_876a8ee3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T15:08:52Z",
+      "side": 1,
+      "message": "Ack, I wasn\u0027t sure if the promise getting \"forked\" is a problem or not.",
+      "parentUuid": "886000d1_64712fd5",
+      "range": {
+        "startLine": 2988,
+        "startChar": 0,
+        "endLine": 2989,
+        "endChar": 25
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97f341b5_b0e58c3d",
@@ -364,6 +412,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa200179_98da55d5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T15:08:52Z",
+      "side": 1,
+      "message": "ok fair enough",
+      "parentUuid": "88c73702_5c0cf8ad",
+      "range": {
+        "startLine": 3014,
+        "startChar": 0,
+        "endLine": 3015,
+        "endChar": 14
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e9eafb0_302ffb1e",
@@ -401,6 +473,30 @@
       "side": 1,
       "message": "I\u0027m not sure when this would happen. We can always tweak this more if we get user reports of cases that don\u0027t work.",
       "parentUuid": "6e9eafb0_302ffb1e",
+      "range": {
+        "startLine": 3027,
+        "startChar": 12,
+        "endLine": 3027,
+        "endChar": 70
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9c4dd9_6b30cb3e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3027,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T15:08:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "06fbea86_97c47853",
       "range": {
         "startLine": 3027,
         "startChar": 12,
@@ -460,6 +556,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8ee6a99_4eb25b7d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3049,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T15:08:52Z",
+      "side": 1,
+      "message": "it probably wouldn\u0027t be reasonable to use that code here, since you don\u0027t need a list of all the assignment. It\u0027s probably ok to ignore this issue (add a TODO) since you\u0027re ok with false positives.",
+      "parentUuid": "b06fbb37_93f1a97c",
+      "range": {
+        "startLine": 3049,
+        "startChar": 34,
+        "endLine": 3049,
+        "endChar": 43
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a4ebcc6_71e060ed",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 5
@@ -495,6 +615,30 @@
       "side": 1,
       "message": "If this can happen, how would I reproduce it? My test cases do produce turbofan compiled frames, but their frame summaries refer to the original interpreter bytecode.",
       "parentUuid": "9a4ebcc6_71e060ed",
+      "range": {
+        "startLine": 3073,
+        "startChar": 8,
+        "endLine": 3073,
+        "endChar": 23
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e0257c_ac944da9",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T15:08:52Z",
+      "side": 1,
+      "message": "I see, I missed that you were using FrameSummary. In that case this should work, and if you have tests for it then that\u0027s convincing.",
+      "parentUuid": "f0c8b450_b433893e",
       "range": {
         "startLine": 3073,
         "startChar": 8,
