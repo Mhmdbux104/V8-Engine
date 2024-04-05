@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7e4c40_df276062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-05T08:29:56Z",
+      "side": 1,
+      "message": "Right.",
+      "parentUuid": "26f6c84e_9defc1df",
+      "revId": "e2af130d8de6c50bf15f84212fdeff5f89ee532c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95d3b41e_fefea816",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-04-05T08:10:11Z",
       "side": 1,
       "message": "Is it not possible to use `TrustedFixedAddressArray::OffsetOfElementAt(2 * index)` here?",
+      "range": {
+        "startLine": 3479,
+        "startChar": 26,
+        "endLine": 3480,
+        "endChar": 63
+      },
+      "revId": "e2af130d8de6c50bf15f84212fdeff5f89ee532c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90671218_594468a9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3480,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-05T08:29:56Z",
+      "side": 1,
+      "message": "Ah, yes, done.",
+      "parentUuid": "95d3b41e_fefea816",
       "range": {
         "startLine": 3479,
         "startChar": 26,
