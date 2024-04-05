@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93b6600e_d276efdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-05T07:55:28Z",
+      "side": 1,
+      "message": "ACK that the patch feels dirty.\n\nSometimes I think that in this compressed-pointer-without-sandbox configuration, it would be best to just enable the EPT for everything.  It could save memory because many external pointers are null.  Also, sometimes it\u0027s useful to be able to cheaply iterate over edges from the V8 heap to the malloc heap.  But probably most importantly (some speculative work here) it can facilitate faster copy-on-write isolate creation because no need to relocate external pointer references.\n\nAnyway having the EPT always on in a pointer-compression world would certainly simplify things.  Is it worth a go, do you think?\n\nI have rebased this patch and am testing it; I will see what I can do so that we can land something.",
+      "parentUuid": "dc01521d_b421f402",
+      "revId": "5e9d88c893f71458fa5a9d89fb873d8c12a3c3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f148a4e0_a1344f87",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-19T09:23:37Z",
       "side": 1,
       "message": "I don\u0027t think this can currently happen (we only on-place convert strings), so it could probably also just be a check that we don\u0027t get here at all.",
+      "revId": "5e9d88c893f71458fa5a9d89fb873d8c12a3c3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0774e94a_db6e1377",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3940,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-05T07:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f148a4e0_a1344f87",
       "revId": "5e9d88c893f71458fa5a9d89fb873d8c12a3c3f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
