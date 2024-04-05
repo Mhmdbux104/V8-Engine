@@ -16,6 +16,40 @@
       "message": "Addressed feedback",
       "revId": "200966f273368f3342be419d21465f1ba1b61307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9aae29b_c3ea1173",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-05T18:33:30Z",
+      "side": 1,
+      "message": "lgtm, thanks.",
+      "revId": "200966f273368f3342be419d21465f1ba1b61307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1565bad7_b5befa6b",
+        "filename": "src/objects/waiter-queue-node.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-05T18:33:30Z",
+      "side": 1,
+      "message": "Now that it\u0027s in a separate file, please clarify that this is for managing waiting threads inside JSSynchronizationPrimitives.",
+      "revId": "200966f273368f3342be419d21465f1ba1b61307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
