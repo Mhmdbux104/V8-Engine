@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba1e2b0_0489a1ab",
+        "filename": "src/compiler/turboshaft/branch-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2024-04-05T16:04:05Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d5eb5a1a_f13ffdb8",
+      "range": {
+        "startLine": 351,
+        "startChar": 19,
+        "endLine": 351,
+        "endChar": 35
+      },
+      "revId": "c9aa53809257bf780b97deb1f2b22f73a5ade52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a1355e3_a8769ba5",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-05T15:59:15Z",
       "side": 1,
       "message": "```suggestion\n      if (node-\u003einput(0).node()-\u003eIs\u003cInlinedAllocation\u003e()) {\n```",
+      "range": {
+        "startLine": 199,
+        "startChar": 33,
+        "endLine": 199,
+        "endChar": 49
+      },
+      "revId": "c9aa53809257bf780b97deb1f2b22f73a5ade52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b95a056_22fb73c4",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2024-04-05T16:04:05Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6a1355e3_a8769ba5",
       "range": {
         "startLine": 199,
         "startChar": 33,
