@@ -68,6 +68,24 @@
       "message": "I\u0027m wondering if there\u0027s any opinion on if this (or some version of it) would be possible to upstream, as the preference of the client is to not need to parse the captured stream.",
       "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a085f2e6_0e9e3985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-05T14:01:44Z",
+      "side": 1,
+      "message": "Looking forward to Michael\u0027s opinion on this, but my proposal to add a new callback for fatal errors still stands.",
+      "parentUuid": "1af7e949_f9af9105",
+      "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
