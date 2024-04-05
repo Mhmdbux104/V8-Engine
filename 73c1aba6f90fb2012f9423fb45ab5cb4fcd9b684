@@ -16,6 +16,115 @@
       "message": "PTAL, and thanks for volunteering 😊",
       "revId": "73c1aba6f90fb2012f9423fb45ab5cb4fcd9b684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67034bd9_a00b5a89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T12:21:32Z",
+      "side": 1,
+      "message": "LGTM with a few nits.",
+      "revId": "73c1aba6f90fb2012f9423fb45ab5cb4fcd9b684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d1814c_99fb6cb8",
+        "filename": "tools/dev/setup-reclient.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T12:21:32Z",
+      "side": 1,
+      "message": "Maybe add a note that the `.gclient` is actually a python file?\nI think this is weird / unfortuante enough to be worth a comment. 😊",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 30
+      },
+      "revId": "73c1aba6f90fb2012f9423fb45ab5cb4fcd9b684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10980758_86be2024",
+        "filename": "tools/dev/setup-reclient.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T12:21:32Z",
+      "side": 1,
+      "message": "Nit: `if not lit.items():` would be more \"pythonic\" but checking the length might just be clearer.",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 133,
+        "endChar": 30
+      },
+      "revId": "73c1aba6f90fb2012f9423fb45ab5cb4fcd9b684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30baf6a7_817dd74d",
+        "filename": "tools/dev/setup-reclient.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T12:21:32Z",
+      "side": 1,
+      "message": "Maybe we should skip all `entry.startswith(\"__\")` instead?",
+      "range": {
+        "startLine": 150,
+        "startChar": 18,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "73c1aba6f90fb2012f9423fb45ab5cb4fcd9b684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07f15ad_b56b992f",
+        "filename": "tools/dev/setup-reclient.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T12:21:32Z",
+      "side": 1,
+      "message": "Nit: We could consider returning whether the script was successful as a return code. That would require the `SetupLinux()` and `SetupMac()` to return that information.",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 9
+      },
+      "revId": "73c1aba6f90fb2012f9423fb45ab5cb4fcd9b684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
