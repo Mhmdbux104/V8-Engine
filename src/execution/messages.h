@@ -80,6 +80,12 @@ class ErrorUtils : public AllStatic {
                                          Handle<Object> new_target,
                                          Handle<Object> message,
                                          Handle<Object> options);
+  static MaybeHandle<JSObject> Construct(Isolate* isolate,
+                                         Handle<JSFunction> target,
+                                         Handle<Object> new_target,
+                                         Handle<Object> message,
+                                         Handle<Object> error,
+                                         Handle<Object> suppressed_error);
   static MaybeHandle<JSObject> Construct(
       Isolate* isolate, Handle<JSFunction> target, Handle<Object> new_target,
       Handle<Object> message, Handle<Object> options, FrameSkipMode mode,
