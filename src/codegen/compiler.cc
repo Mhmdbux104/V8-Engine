@@ -4233,8 +4233,43 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
   if (shared->is_toplevel() || shared->is_wrapped()) {
     // If it's a top-level script, report compilation to the debugger.
     Handle<Script> script(Script::cast(shared->script()), isolate);
+    TRACE_EVENT1(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
+                 "v8_scriptCompiled", "data",
+                 AddScriptCompiledTrace(isolate, shared));
     isolate->debug()->OnAfterCompile(script);
   }
+}
+
+std::unique_ptr<v8::tracing::TracedValue> Compiler::AddScriptCompiledTrace(
+    Isolate* isolate, Handle<SharedFunctionInfo> shared) {
+  Handle<Script> script(Script::cast(shared->script()), isolate);
+  Script::InitLineEnds(isolate, script);
+  Script::PositionInfo endInfo;
+  Script::GetPositionInfo(script, i::String::cast(script->source())->length(),
+                          &endInfo);
+  Script::PositionInfo startInfo;
+  Script::GetPositionInfo(script, shared->StartPosition(), &startInfo);
+  auto value = v8::tracing::TracedValue::Create();
+  value->SetString("isolate",
+                   std::to_string(reinterpret_cast<size_t>(isolate)));
+  value->SetInteger("scriptId", script->id());
+  value->SetInteger("startLine", startInfo.line);
+  value->SetInteger("startColumn", startInfo.column);
+  value->SetInteger("endLine", endInfo.line);
+  value->SetInteger("endColumn", endInfo.column);
+  value->SetBoolean("isModule", script->origin_options().IsModule());
+  value->SetString("url", i::String::cast(script->name())->ToCString().get());
+  if (IsString(script->source())) {
+    std::unique_ptr<char[]> source =
+        i::String::cast(script->source())->ToCString();
+    value->SetString("sourceText", source.get());
+    value->SetString("hash",
+                     i::Script::GetScriptHash(isolate, script,
+                                              /* forceForInspector: */ false)
+                         ->ToCString()
+                         .get());
+  }
+  return value;
 }
 
 // ----------------------------------------------------------------------------
