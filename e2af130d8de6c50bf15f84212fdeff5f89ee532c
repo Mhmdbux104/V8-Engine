@@ -33,6 +33,29 @@
       "message": "Just to confirm: previously we had the TrustedInstanceObject point to an in-sandbox ByteArray that contained sandboxed pointers. Now we instead point to an out-of-sandbox TrustedByteArray that contains raw pointers for the start pointer and size of each memory?",
       "revId": "e2af130d8de6c50bf15f84212fdeff5f89ee532c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d3b41e_fefea816",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3480,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-05T08:10:11Z",
+      "side": 1,
+      "message": "Is it not possible to use `TrustedFixedAddressArray::OffsetOfElementAt(2 * index)` here?",
+      "range": {
+        "startLine": 3479,
+        "startChar": 26,
+        "endLine": 3480,
+        "endChar": 63
+      },
+      "revId": "e2af130d8de6c50bf15f84212fdeff5f89ee532c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
