@@ -16,6 +16,69 @@
       "message": "PTAL! :)",
       "revId": "7574beb81f53c020e354909fd6e1ddedee386d31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7000cb_ff42120d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T15:36:46Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "7574beb81f53c020e354909fd6e1ddedee386d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c78c33_5396c0ca",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T15:36:46Z",
+      "side": 1,
+      "message": "Nit (unrelated to this CL): This is somewhat inconsistent to `[GOTO_]IF()` where the branch hint is encoded via the `[UN]LIKELY` on the condition. Maybe we should do the same for the assembler\u0027s `__ Select`?",
+      "range": {
+        "startLine": 1420,
+        "startChar": 61,
+        "endLine": 1420,
+        "endChar": 78
+      },
+      "revId": "7574beb81f53c020e354909fd6e1ddedee386d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fda6ec3_eaa157de",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T15:36:46Z",
+      "side": 1,
+      "message": "Nit: Spaces do not cost real money, this could be `[{}, 3.41, /*hole*/, 4.55];` 😊",
+      "range": {
+        "startLine": 244,
+        "startChar": 18,
+        "endLine": 244,
+        "endChar": 33
+      },
+      "revId": "7574beb81f53c020e354909fd6e1ddedee386d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
