@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c093dcb_268a8cf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-05T08:39:25Z",
+      "side": 1,
+      "message": "IMO it\u0027s definitely worth trying to fully use the EPT also in the pointer-compression-no-sandbox configuration. I agree that that would significantly simplify things. @mlippautz@chromium.org since you also stumbled across this issue recently, WDYT? Any objections to trying that out?",
+      "parentUuid": "93b6600e_d276efdd",
+      "revId": "5e9d88c893f71458fa5a9d89fb873d8c12a3c3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f148a4e0_a1344f87",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
