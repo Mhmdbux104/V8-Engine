@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b163c8d_9ac98317",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-05T15:42:45Z",
+      "side": 1,
+      "message": "Yea good point. I\u0027ll send a CL doing thing :) (or feel free to do it if you\u0027re motivated :) )",
+      "parentUuid": "84c78c33_5396c0ca",
+      "range": {
+        "startLine": 1420,
+        "startChar": 61,
+        "endLine": 1420,
+        "endChar": 78
+      },
+      "revId": "7574beb81f53c020e354909fd6e1ddedee386d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fda6ec3_eaa157de",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-05T15:36:46Z",
       "side": 1,
       "message": "Nit: Spaces do not cost real money, this could be `[{}, 3.41, /*hole*/, 4.55];` 😊",
+      "range": {
+        "startLine": 244,
+        "startChar": 18,
+        "endLine": 244,
+        "endChar": 33
+      },
+      "revId": "7574beb81f53c020e354909fd6e1ddedee386d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d29a56_c55298f7",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-05T15:42:45Z",
+      "side": 1,
+      "message": "Here ya go, rich guy! ;)",
+      "parentUuid": "0fda6ec3_eaa157de",
       "range": {
         "startLine": 244,
         "startChar": 18,
