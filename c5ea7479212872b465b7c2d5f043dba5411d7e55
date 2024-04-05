@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88257fb5_7d5657cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T07:12:50Z",
+      "side": 1,
+      "message": "PTAL,\n\nI pinpointed sp2/3 and js2 on pixels, windows, and m1. This change is slightly to very positive across the board. The only mixed/neutral result I got was js2 on m1, which is probably the only case where we could make use of even more TF jobs. Otoh, we get a big code editor boost in sp3 and it stands to reason that we probably shouldn\u0027t use that many jobs in any non-benchmark situation...",
+      "revId": "c5ea7479212872b465b7c2d5f043dba5411d7e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
