@@ -33,6 +33,24 @@
       "message": "LGTM.\n\nHere is a repro (slightly simplified from the bug) in mjsunit syntax:\n```\nd8.file.execute(\u0027test/mjsunit/wasm/wasm-module-builder.js\u0027);\n\nconst builder \u003d new WasmModuleBuilder();\nlet $struct0 \u003d builder.addStruct([makeField(kWasmI32, true)]);\nlet $array0 \u003d builder.addArray(wasmRefType($struct0), true);\n\nbuilder.addFunction(\"main\", kSig_i_v).exportFunc()\n  .addLocals(wasmRefType($struct0), 1)\n  .addBody([\n    // Allocate a struct with default field value 0.\n    kGCPrefix, kExprStructNewDefault, $struct0,\n    kExprLocalTee, 0,\n    // Store it in an array (as default value) and reload it from there.\n    // Make the array large enough that we initialize it via builtin call.\n    ...wasmI32Const(50),  // array length\n    kGCPrefix, kExprArrayNew, $array0,  // array\n    kExprI32Const, 0,  // array index\n    kGCPrefix, kExprArrayGet, $array0,  // struct\n    // Overwrite the struct field\u0027s value.\n    kExprI32Const, 42,\n    kGCPrefix, kExprStructSet, $struct0, 0,\n    // Reload the struct field\u0027s value.\n    kExprLocalGet, 0,\n    kGCPrefix, kExprStructGet, $struct0, 0,\n  ]);\n\nlet instance \u003d builder.instantiate();\nassertEquals(42, instance.exports.main());\n```",
       "revId": "06e6cc332b5c276fec152ec18470edc3846dc3b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2d1313_cdc059dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-05T06:25:58Z",
+      "side": 1,
+      "message": "Thanks a lot, I\u0027ve added the test :)",
+      "parentUuid": "a84b6c9a_0055abca",
+      "revId": "06e6cc332b5c276fec152ec18470edc3846dc3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
