@@ -16,6 +16,23 @@
       "message": "Quick second look please?",
       "revId": "bc5f31af277d8c20a1031bac59113f7e4933f6d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f16b6d9_ccc25999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-05T15:18:07Z",
+      "side": 1,
+      "message": "Thanks, looking good! 😊",
+      "revId": "bc5f31af277d8c20a1031bac59113f7e4933f6d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
