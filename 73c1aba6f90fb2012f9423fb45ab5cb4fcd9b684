@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9798c32a_4e72ee4f",
+        "filename": "tools/dev/setup-reclient.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-05T14:11:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6d1814c_99fb6cb8",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 30
+      },
+      "revId": "73c1aba6f90fb2012f9423fb45ab5cb4fcd9b684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "10980758_86be2024",
         "filename": "tools/dev/setup-reclient.py",
         "patchSetId": 7
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-05T12:21:32Z",
       "side": 1,
       "message": "Nit: `if not lit.items():` would be more \"pythonic\" but checking the length might just be clearer.",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 133,
+        "endChar": 30
+      },
+      "revId": "73c1aba6f90fb2012f9423fb45ab5cb4fcd9b684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd11b3c9_480219f8",
+        "filename": "tools/dev/setup-reclient.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-05T14:11:23Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "10980758_86be2024",
       "range": {
         "startLine": 133,
         "startChar": 9,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb7c5b1_775e8127",
+        "filename": "tools/dev/setup-reclient.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-05T14:11:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30baf6a7_817dd74d",
+      "range": {
+        "startLine": 150,
+        "startChar": 18,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "73c1aba6f90fb2012f9423fb45ab5cb4fcd9b684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a07f15ad_b56b992f",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-04-05T12:21:32Z",
       "side": 1,
       "message": "Nit: We could consider returning whether the script was successful as a return code. That would require the `SetupLinux()` and `SetupMac()` to return that information.",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 9
+      },
+      "revId": "73c1aba6f90fb2012f9423fb45ab5cb4fcd9b684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc158c3b_4182384c",
+        "filename": "tools/dev/setup-reclient.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-05T14:11:23Z",
+      "side": 1,
+      "message": "Added a \"success\" printout to the end of the Setup* functions.\n\nThis `print` here is different IMHO, it\u0027s what would be `UNIMPLEMENTED` in C++ if someone attempts to run this on Windows. I wouldn\u0027t want to merge it with unsuccessful runs on platforms that are supposed to be supported.",
+      "parentUuid": "a07f15ad_b56b992f",
       "range": {
         "startLine": 248,
         "startChar": 4,
