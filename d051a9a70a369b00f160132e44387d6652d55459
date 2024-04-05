@@ -103,6 +103,24 @@
       "parentUuid": "7e5ad1d0_1b521a8e",
       "revId": "d051a9a70a369b00f160132e44387d6652d55459",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4ecd9b_73485841",
+        "filename": "test/unittests/heap/pool-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-05T13:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "864df8db_705038a1",
+      "revId": "d051a9a70a369b00f160132e44387d6652d55459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
