@@ -16,6 +16,23 @@
       "message": "LGTM, thanks! :)",
       "revId": "43483db5d17b14f9852bebed613e33e6667351be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56cb7d3_8e2a16ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-05T16:10:38Z",
+      "side": 1,
+      "message": "Whups, sorry for the bad suggested edit; I forgot about the `template` :x",
+      "revId": "43483db5d17b14f9852bebed613e33e6667351be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
