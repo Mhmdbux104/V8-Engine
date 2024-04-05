@@ -140,6 +140,24 @@
       "parentUuid": "ab599109_e2fff9f6",
       "revId": "1044dc830f735bab6d4e869b356ae611215b3cb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab9d0cd_7bed39ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-05T10:05:36Z",
+      "side": 1,
+      "message": "What\u0027s happening is we are currently evaluating the heuristics across multiple device, mobile and desktop. We would prefer to agree on one value that works well everywhere. But the data so far suggests that indeed android is a bit different and if that solidifies we will accept that we need an ifdef. Still, we are also trying to investigate why that is so. I should have an answer next week.",
+      "parentUuid": "110b8e83_ae17e9e0",
+      "revId": "1044dc830f735bab6d4e869b356ae611215b3cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
