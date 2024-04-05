@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cfec8f1_b847cf40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-05T14:55:19Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a50d906ca86790dc55fc1ac7461d3be215881b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34fe4f91_16e03e77",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Yeah, it\u0027s 256K on x64. At startup this should be no memory overhead since it\u0027s just backed by null pages, but as soon as you have a page in every cage, this will start using one OS page each.\nWe could maybe reduce this overhead by mixing the pointers of different cages together, i.e. | regular_metadata0 | code_metadata0 | trusted_metadata0 | regular_metadata1 | code_metadata1 | ...",
       "parentUuid": "34fe4f91_16e03e77",
+      "range": {
+        "startLine": 353,
+        "startChar": 6,
+        "endLine": 353,
+        "endChar": 29
+      },
+      "revId": "a50d906ca86790dc55fc1ac7461d3be215881b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95aa5f8a_556a00d1",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-05T14:55:19Z",
+      "side": 1,
+      "message": "Thanks for confirmin.\n\nI guess if we map the whole cage (at least once) we have more problems than the few hundred KB.",
+      "parentUuid": "37b33fdc_44f2d127",
       "range": {
         "startLine": 353,
         "startChar": 6,
