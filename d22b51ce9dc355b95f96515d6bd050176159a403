@@ -16,6 +16,23 @@
       "message": "ptal, thank you for your patience...",
       "revId": "d22b51ce9dc355b95f96515d6bd050176159a403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83045dbc_2e533d33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-05T09:51:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d22b51ce9dc355b95f96515d6bd050176159a403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
