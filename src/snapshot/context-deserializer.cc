@@ -5,8 +5,10 @@
 #include "src/snapshot/context-deserializer.h"
 
 #include "src/api/api-inl.h"
+#include "src/base/logging.h"
 #include "src/common/assert-scope.h"
 #include "src/logging/counters-scopes.h"
+#include "src/snapshot/serializer-deserializer.h"
 
 namespace v8 {
 namespace internal {
@@ -62,7 +64,8 @@ MaybeHandle<Object> ContextDeserializer::Deserialize(
     DeserializeDeferredObjects();
     DeserializeEmbedderFields(Handle<NativeContext>::cast(result),
                               embedder_fields_deserializer);
-
+    DeserializeApiWrapperFields(
+        embedder_fields_deserializer.api_wrapper_callback);
     LogNewMapEvents();
     WeakenDescriptorArrays();
   }
@@ -75,10 +78,17 @@ MaybeHandle<Object> ContextDeserializer::Deserialize(
 void ContextDeserializer::DeserializeEmbedderFields(
     Handle<NativeContext> context,
     DeserializeEmbedderFieldsCallback embedder_fields_deserializer) {
-  if (!source()->HasMore() || source()->Get() != kEmbedderFieldsData) return;
+  if (!source()->HasMore() || source()->Peek() != kEmbedderFieldsData) {
+    return;
+  }
+  // Consume `kEmbedderFieldsData`.
+  source()->Get();
   DisallowGarbageCollection no_gc;
   DisallowJavascriptExecution no_js(isolate());
   DisallowCompilation no_compile(isolate());
+  // Buffer is reused across various deserializations. We always copy N bytes
+  // into the backing and pass that N bytes to the embedder via StartupData.
+  std::vector<char> data_buffer;
   for (int code = source()->Get(); code != kSynchronize;
        code = source()->Get()) {
     HandleScope scope(isolate());
@@ -86,9 +96,8 @@ void ContextDeserializer::DeserializeEmbedderFields(
         Handle<HeapObject>::cast(GetBackReferencedObject());
     int index = source()->GetUint30();
     int size = source()->GetUint30();
-    // TODO(yangguo,jgruber): Turn this into a reusable shared buffer.
-    uint8_t* data = new uint8_t[size];
-    source()->CopyRaw(data, size);
+    data_buffer.reserve(size);
+    source()->CopyRaw(data_buffer.data(), size);
 
     if (IsJSObject(*heap_object)) {
       Handle<JSObject> obj = Handle<JSObject>::cast(heap_object);
@@ -96,7 +105,7 @@ void ContextDeserializer::DeserializeEmbedderFields(
           embedder_fields_deserializer.js_object_callback;
       DCHECK_NOT_NULL(callback.callback);
       callback.callback(v8::Utils::ToLocal(obj), index,
-                        {reinterpret_cast<char*>(data), size}, callback.data);
+                        {data_buffer.data(), size}, callback.data);
 
     } else {
       DCHECK(IsEmbedderDataArray(*heap_object));
@@ -104,10 +113,40 @@ void ContextDeserializer::DeserializeEmbedderFields(
           embedder_fields_deserializer.context_callback;
       DCHECK_NOT_NULL(callback.callback);
       callback.callback(v8::Utils::ToLocal(context), index,
-                        {reinterpret_cast<char*>(data), size}, callback.data);
+                        {data_buffer.data(), size}, callback.data);
     }
-    delete[] data;
   }
 }
+
+void ContextDeserializer::DeserializeApiWrapperFields(
+    const v8::DeserializeAPIWrapperCallback& api_wrapper_callback) {
+  if (!source()->HasMore() || source()->Peek() != kApiWrapperFieldsData) {
+    return;
+  }
+  // Consume `kApiWrapperFieldsData`.
+  source()->Get();
+  DisallowGarbageCollection no_gc;
+  DisallowJavascriptExecution no_js(isolate());
+  DisallowCompilation no_compile(isolate());
+  // Buffer is reused across various deserializations. We always copy N bytes
+  // into the backing and pass that N bytes to the embedder via StartupData.
+  std::vector<char> data_buffer;
+  // The block for `kApiWrapperFieldsData` consists of consecutive `kNewObject`
+  // blocks that are in the end terminated with a `kSynchronize`.
+  for (int code = source()->Get(); code != kSynchronize;
+       code = source()->Get()) {
+    HandleScope scope(isolate());
+    Handle<JSObject> js_object =
+        Handle<JSObject>::cast(GetBackReferencedObject());
+    const int size = source()->GetUint30();
+    data_buffer.reserve(size);
+    source()->CopyRaw(data_buffer.data(), size);
+    DCHECK_NOT_NULL(api_wrapper_callback.callback);
+    api_wrapper_callback.callback(v8::Utils::ToLocal(js_object),
+                                  {data_buffer.data(), size},
+                                  api_wrapper_callback.data);
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
