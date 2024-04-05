@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "e2af130d8de6c50bf15f84212fdeff5f89ee532c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f6c84e_9defc1df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-05T08:03:57Z",
+      "side": 1,
+      "message": "Just to confirm: previously we had the TrustedInstanceObject point to an in-sandbox ByteArray that contained sandboxed pointers. Now we instead point to an out-of-sandbox TrustedByteArray that contains raw pointers for the start pointer and size of each memory?",
+      "revId": "e2af130d8de6c50bf15f84212fdeff5f89ee532c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
