@@ -16,6 +16,253 @@
       "message": "frame summary changes lgtm, I didn\u0027t look at the byte code pattern matcher though.",
       "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559b27fb_53bbb859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "the bytecode pattern matching is a bit sketchy, and likely to be fragile, but hopefully the unit tests will catch any breakage in the more common patterns.",
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3045fd18_3a694463",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2945,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "you can compare against the root strings (`ReadOnlyRoots(isolate).then_string()` etc)",
+      "range": {
+        "startLine": 2945,
+        "startChar": 10,
+        "endLine": 2945,
+        "endChar": 17
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f6f129_5b2d0804",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2957,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "I\u0027d be happy with this helper moving to the bytecode array iterator, if you want (`GetStarTargetRegister` or similar)",
+      "range": {
+        "startLine": 2957,
+        "startChar": 4,
+        "endLine": 2957,
+        "endChar": 25
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1479b65e_4b768f44",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2977,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "you could check that it writes its result to the accumulator.",
+      "range": {
+        "startLine": 2975,
+        "startChar": 0,
+        "endLine": 2977,
+        "endChar": 49
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb910d8c_d7a7e1a3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2980,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "nit: store accumulator to register",
+      "range": {
+        "startLine": 2980,
+        "startChar": 47,
+        "endLine": 2980,
+        "endChar": 56
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac91415_b4227247",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "could you get an uncaught-exception-like behaviour with\n`const promise \u003d foo(); function_that_awaits(promise); promise.catch()`?",
+      "range": {
+        "startLine": 2988,
+        "startChar": 0,
+        "endLine": 2989,
+        "endChar": 25
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f341b5_b0e58c3d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3012,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "maybe check if `method_register \u003d\u003d promise_register`, just in case it\u0027s a weird clobber?",
+      "range": {
+        "startLine": 3012,
+        "startChar": 8,
+        "endLine": 3012,
+        "endChar": 23
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a368e5e_876325ed",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "you may want to consider restricting this more tightly to just `CreateClosure` calls, since the pattern you\u0027re optimising is anyway `promise.then(()\u003d{...}).catch(()\u003d{...})` -- anything other than `CreateClosure` for the arguments will be \"weird\" here afaiu (unless you want to support `promise.catch(handler_factory())` I guess).",
+      "range": {
+        "startLine": 3014,
+        "startChar": 0,
+        "endLine": 3015,
+        "endChar": 14
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9eafb0_302ffb1e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3027,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "it\u0027s possible you\u0027ll have issues here with the register optimizer picking different registers for the promise, if it\u0027s also available as a local. Not sure if this shows up in practice.",
+      "range": {
+        "startLine": 3027,
+        "startChar": 12,
+        "endLine": 3027,
+        "endChar": 70
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dff4504_b5c9bdc6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3049,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "there are also other bytecodes that can store to registers, to be robust here you\u0027d want to scan over operands and check `IsRegisterOutputOperandType` (cf. `UpdateAssignments` in `bytecode-analysis.cc`). In particular, there\u0027s a `Move` for register shuffling.",
+      "range": {
+        "startLine": 3049,
+        "startChar": 34,
+        "endLine": 3049,
+        "endChar": 43
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4ebcc6_71e060ed",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-05T12:31:41Z",
+      "side": 1,
+      "message": "you\u0027re only allowing interpreted code here, so this heuristic will stop working once the calling function is optimized. You\u0027d need to check the deopt info for optimized functions to reconstruct the interpreted state.",
+      "range": {
+        "startLine": 3073,
+        "startChar": 8,
+        "endLine": 3073,
+        "endChar": 23
+      },
+      "revId": "af2fe7c4b08b5ac042e659f6049b9eab87870e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
