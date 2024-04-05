@@ -23,9 +23,11 @@ class FastApiCallLoweringReducer : public Next {
  public:
   TURBOSHAFT_REDUCER_BOILERPLATE(FastApiCallLowering)
 
-  OpIndex REDUCE(FastApiCall)(OpIndex data_argument,
+  OpIndex REDUCE(FastApiCall)(V<turboshaft::FrameState> frame_state,
+                              OpIndex data_argument,
                               base::Vector<const OpIndex> arguments,
-                              const FastApiCallParameters* parameters) {
+                              const FastApiCallParameters* parameters,
+                              Block* catch_block) {
     const auto& c_functions = parameters->c_functions;
     const auto& c_signature = parameters->c_signature();
     const int c_arg_count = c_signature->ArgumentCount();
@@ -108,10 +110,19 @@ class FastApiCallLoweringReducer : public Next {
 
       // Build the actual call.
       const TSCallDescriptor* call_descriptor = TSCallDescriptor::Create(
-          Linkage::GetSimplifiedCDescriptor(__ graph_zone(), builder.Build()),
+          Linkage::GetSimplifiedCDescriptor(__ graph_zone(), builder.Build(),
+                                            CallDescriptor::kNeedsFrameState),
           CanThrow::kNo, __ graph_zone());
-      OpIndex c_call_result =
-          WrapFastCall(call_descriptor, callee, base::VectorOf(args));
+      OpIndex c_call_result = WrapFastCall(call_descriptor, callee, frame_state,
+                                           base::VectorOf(args));
+
+      Label<> trigger_exception(this);
+      OpIndex threw_exception =
+          __ Load(__ LoadRootRegister(), LoadOp::Kind::RawAligned(),
+                  MemoryRepresentation::UintPtr(),
+                  IsolateData::fast_c_call_threw_exception_offset());
+      GOTO_IF(__ WordPtrEqual(threw_exception, 1), trigger_exception);
+
       V<Object> fast_call_result =
           ConvertReturnValue(c_signature, c_call_result);
 
@@ -123,6 +134,26 @@ class FastApiCallLoweringReducer : public Next {
         GOTO_IF(error, handle_error);
       }
       GOTO(done, FastApiCallOp::kSuccessValue, fast_call_result);
+      BIND(trigger_exception);
+      base::Optional<CatchScope> catch_scope;
+      // Block* success_block;
+      bool use_catch_block = catch_block && catch_block->index().valid();
+      if (use_catch_block) {
+        printf("use catch block\n");
+        // success_block = __ NewBlock();
+        catch_scope.emplace(Asm(), catch_block);
+      } else {
+        printf("Don't use catch block\n");
+      }
+      __ template CallRuntime<
+          typename RuntimeCallDescriptor::PropagateException>(
+          isolate_, frame_state, __ NoContextConstant(), {});
+
+      GOTO(done, FastApiCallOp::kFailureValue, __ TagSmi(0));
+      if (use_catch_block) {
+        catch_scope.reset();
+        //   __ Bind(success_block);
+      }
     }
 
     if (BIND(handle_error)) {
@@ -130,7 +161,6 @@ class FastApiCallLoweringReducer : public Next {
       // visible when calling code reacts to `kFailureValue` properly.
       GOTO(done, FastApiCallOp::kFailureValue, __ TagSmi(0));
     }
-
     BIND(done, state, value);
     return __ Tuple(state, value);
   }
@@ -591,6 +621,7 @@ class FastApiCallLoweringReducer : public Next {
   }
 
   OpIndex WrapFastCall(const TSCallDescriptor* descriptor, OpIndex callee,
+                       V<turboshaft::FrameState> frame_state,
                        base::Vector<const OpIndex> arguments) {
     // CPU profiler support.
     OpIndex target_address = __ ExternalConstant(
@@ -607,6 +638,7 @@ class FastApiCallLoweringReducer : public Next {
           __ LoadOffHeap(js_execution_assert, MemoryRepresentation::Int8());
       IF_NOT(LIKELY(__ Word32Equal(old_value, 1))) {
         // We expect that JS execution is enabled, otherwise assert.
+        __ Comment("JS execution is disabled");
         __ Unreachable();
       }
     }
@@ -614,7 +646,9 @@ class FastApiCallLoweringReducer : public Next {
                     MemoryRepresentation::Int8());
 
     // Create the fast call.
-    OpIndex result = __ Call(callee, OpIndex::Invalid(), arguments, descriptor);
+
+    __ output_graph().Get(frame_state);
+    OpIndex result = __ Call(callee, frame_state, arguments, descriptor);
 
     // Reenable JS exeuction.
     __ StoreOffHeap(js_execution_assert, __ Word32Constant(1),
