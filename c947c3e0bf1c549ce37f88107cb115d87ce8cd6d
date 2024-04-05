@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b441120d_d684e2ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-04-05T14:09:19Z",
+      "side": 1,
+      "message": "Hey Matthias, could you take a look please?\nI missed these functions because the code that says that they can throw lived in runtime-wasm.cc and not in wasm.tq",
+      "revId": "c947c3e0bf1c549ce37f88107cb115d87ce8cd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
