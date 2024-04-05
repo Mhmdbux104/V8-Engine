@@ -226,8 +226,9 @@ await (async function testMacOSCppEntriesProvider() {
   await shell_prov.parseVmSymbols('shell', 0x00001c00, 0x00163256, 0x100,
       (...params) => shell_syms.push(params));
   assertEquals(
-      [['start', 0x00001c00, 0x00001c40],
-       ['dyld_stub_binding_helper', 0x00001c40, 0x0011b810],
+      [["__mh_execute_header", 0x2c00, 0x3700],
+       ['start', 0x3700, 0x3740],
+       ['dyld_stub_binding_helper', 0x3740, 0x0011b810],
        ['v8::internal::RegExpMacroAssembler::CheckPosition', 0x0011b810, 0x00134350],
        ['v8::internal::Runtime_StringReplaceRegExpWithString', 0x00134350, 0x00137320],
        ['v8::internal::Runtime::GetElementOrCharAt', 0x00137320, 0x00137500],
