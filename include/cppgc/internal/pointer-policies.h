@@ -231,7 +231,8 @@ template <typename T, typename WeaknessPolicy,
           typename LocationPolicy = DefaultLocationPolicy,
           typename CheckingPolicy = DefaultPersistentCheckingPolicy>
 class BasicPersistent;
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy,
           typename CheckingPolicy = DefaultMemberCheckingPolicy,
           typename StorageType = DefaultMemberStorage>
 class BasicMember;

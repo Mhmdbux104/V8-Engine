@@ -15,8 +15,9 @@ namespace cppgc {
 class Visitor;
 
 namespace internal {
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
 class BasicMember;
 struct DijkstraWriteBarrierPolicy;
 struct NoWriteBarrierPolicy;
@@ -126,10 +127,11 @@ template <typename BasicMemberCandidate, typename WeaknessTag,
           typename WriteBarrierPolicy>
 struct IsSubclassOfBasicMemberTemplate {
  private:
-  template <typename T, typename CheckingPolicy, typename StorageType>
+  template <typename T, typename NameProvider, typename CheckingPolicy,
+            typename StorageType>
   static std::true_type SubclassCheck(
-      const BasicMember<T, WeaknessTag, WriteBarrierPolicy, CheckingPolicy,
-                        StorageType>*);
+      const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                        CheckingPolicy, StorageType>*);
   static std::false_type SubclassCheck(...);
 
  public:
@@ -183,10 +185,12 @@ constexpr bool IsStrictlyBaseOfV =
 template <typename T>
 constexpr bool IsAnyMemberTypeV = false;
 
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
-constexpr bool IsAnyMemberTypeV<internal::BasicMember<
-    T, WeaknessTag, WriteBarrierPolicy, CheckingPolicy, StorageType>> = true;
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
+constexpr bool IsAnyMemberTypeV<
+    internal::BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                          CheckingPolicy, StorageType>> = true;
 
 }  // namespace internal
 

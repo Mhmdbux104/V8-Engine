@@ -77,11 +77,10 @@ static_assert(IsAnyMemberTypeV<WeakMember<GCed>>,
 static_assert(IsAnyMemberTypeV<UntracedMember<GCed>>,
               "UntracedMember must be a member type.");
 static_assert(!IsAnyMemberTypeV<int>, "int must not be a member type.");
-static_assert(
-    IsAnyMemberTypeV<
-        internal::BasicMember<GCed, class SomeTag, NoWriteBarrierPolicy,
-                              DefaultMemberCheckingPolicy, RawPointer>>,
-    "Any custom member must be a member type.");
+static_assert(IsAnyMemberTypeV<internal::BasicMember<
+                  GCed, NoNameProvider, class SomeTag, NoWriteBarrierPolicy,
+                  DefaultMemberCheckingPolicy, RawPointer>>,
+              "Any custom member must be a member type.");
 
 struct CustomWriteBarrierPolicy {
   static size_t InitializingWriteBarriersTriggered;
@@ -102,7 +101,8 @@ size_t CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered = 0;
 size_t CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered = 0;
 
 using MemberWithCustomBarrier =
-    BasicMember<GCed, StrongMemberTag, CustomWriteBarrierPolicy>;
+    BasicMember<GCed, NoNameProvider, StrongMemberTag,
+                CustomWriteBarrierPolicy>;
 
 struct CustomCheckingPolicy {
   static std::vector<GCed*> Cached;
@@ -116,8 +116,8 @@ std::vector<GCed*> CustomCheckingPolicy::Cached;
 size_t CustomCheckingPolicy::ChecksTriggered = 0;
 
 using MemberWithCustomChecking =
-    BasicMember<GCed, StrongMemberTag, DijkstraWriteBarrierPolicy,
-                CustomCheckingPolicy>;
+    BasicMember<GCed, NoNameProvider, StrongMemberTag,
+                DijkstraWriteBarrierPolicy, CustomCheckingPolicy>;
 
 class MemberTest : public testing::TestSupportingAllocationOnly {};
 

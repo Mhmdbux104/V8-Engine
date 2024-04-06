@@ -61,11 +61,13 @@ class HeapConsistency final {
    *   contents of the `params` are an implementation detail.
    * \returns whether a write barrier is needed and which barrier to invoke.
    */
-  template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-            typename CheckingPolicy, typename StorageType>
+  template <typename T, typename NameProvider, typename WeaknessTag,
+            typename WriteBarrierPolicy, typename CheckingPolicy,
+            typename StorageType>
   static V8_INLINE WriteBarrierType GetWriteBarrierType(
-      const internal::BasicMember<T, WeaknessTag, WriteBarrierPolicy,
-                                  CheckingPolicy, StorageType>& value,
+      const internal::BasicMember<T, NameProvider, WeaknessTag,
+                                  WriteBarrierPolicy, CheckingPolicy,
+                                  StorageType>& value,
       WriteBarrierParams& params) {
     return internal::WriteBarrier::GetWriteBarrierType(
         value.GetRawSlot(), value.GetRawStorage(), params);
