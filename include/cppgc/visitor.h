@@ -70,11 +70,11 @@ class V8_EXPORT Visitor {
    *
    * \param member Member reference retaining an object.
    */
-  template <typename T>
-  void Trace(const Member<T>& member) {
+  template <typename T, typename MemberNameProvider>
+  void Trace(const internal::MaybeNamedMember<T, MemberNameProvider>& member) {
     const T* value = member.GetRawAtomic();
     CPPGC_DCHECK(value != kSentinelPointer);
-    TraceImpl(value);
+    TraceImpl<T, MemberNameProvider>(value);
   }
 
   /**
@@ -108,11 +108,13 @@ class V8_EXPORT Visitor {
    *
    * \param member UncompressedMember reference retaining an object.
    */
-  template <typename T>
-  void Trace(const subtle::UncompressedMember<T>& member) {
+  template <typename T, typename MemberNameProvider>
+  void Trace(
+      const internal::MaybeNamedUncompressedMember<T, MemberNameProvider>&
+          member) {
     const T* value = member.GetRawAtomic();
     CPPGC_DCHECK(value != kSentinelPointer);
-    TraceImpl(value);
+    TraceImpl<T, MemberNameProvider>(value);
   }
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
@@ -276,7 +278,7 @@ class V8_EXPORT Visitor {
   void TraceStrongly(const WeakMember<T>& weak_member) {
     const T* value = weak_member.GetRawAtomic();
     CPPGC_DCHECK(value != kSentinelPointer);
-    TraceImpl(value);
+    TraceImpl<T, internal::NoNameProvider>(value);
   }
 
   /**
@@ -286,7 +288,7 @@ class V8_EXPORT Visitor {
    */
   template <typename T>
   void TraceStrongContainer(const T* object) {
-    TraceImpl(object);
+    TraceImpl<T, internal::NoNameProvider>(object);
   }
 
   /**
@@ -394,6 +396,8 @@ class V8_EXPORT Visitor {
   }
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
+  virtual void BeforeVisit(const char* member_name) {}
+
  private:
   template <typename T, void (T::*method)(const LivenessBroker&)>
   static void WeakCallbackMethodDelegate(const LivenessBroker& info,
@@ -411,13 +415,16 @@ class V8_EXPORT Visitor {
     }
   }
 
-  template <typename T>
+  template <typename T, typename MemberNameProvider>
   void TraceImpl(const T* t) {
     static_assert(sizeof(T), "Pointee type must be fully defined.");
     static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
                   "T must be GarbageCollected or GarbageCollectedMixin type");
     if (!t) {
       return;
+    }
+    if constexpr (MemberNameProvider::GetName() != nullptr) {
+      BeforeVisit(MemberNameProvider::GetName());
     }
     Visit(t, TraceTrait<T>::GetTraceDescriptor(t));
   }

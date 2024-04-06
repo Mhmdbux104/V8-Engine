@@ -26,7 +26,7 @@ class VisitorBase : public cppgc::Visitor {
  public:
   template <typename T>
   static void TraceRawForTesting(cppgc::Visitor* visitor, const T* t) {
-    visitor->TraceImpl(t);
+    visitor->TraceImpl<T, NoNameProvider>(t);
   }
 
   VisitorBase() : cppgc::Visitor(VisitorFactory::CreateKey()) {}

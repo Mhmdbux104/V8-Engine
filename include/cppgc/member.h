@@ -72,8 +72,9 @@ class V8_TRIVIAL_ABI MemberBase {
 };
 
 // The basic class from which all Member classes are 'generated'.
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
 class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
                                          private CheckingPolicy {
   using Base = MemberBase<StorageType>;
@@ -115,20 +116,22 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
   // Heterogeneous copy constructors. When the source pointer have a different
   // type, perform a compress-decompress round, because the source pointer may
   // need to be adjusted.
-  template <typename U, typename OtherBarrierPolicy, typename OtherWeaknessTag,
-            typename OtherCheckingPolicy,
+  template <typename U, typename OtherNameProvider, typename OtherBarrierPolicy,
+            typename OtherWeaknessTag, typename OtherCheckingPolicy,
             std::enable_if_t<internal::IsDecayedSameV<T, U>>* = nullptr>
   V8_INLINE BasicMember(  // NOLINT
-      const BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy,
-                        OtherCheckingPolicy, StorageType>& other)
+      const BasicMember<U, OtherNameProvider, OtherWeaknessTag,
+                        OtherBarrierPolicy, OtherCheckingPolicy, StorageType>&
+          other)
       : BasicMember(other.GetRawStorage()) {}
 
-  template <typename U, typename OtherBarrierPolicy, typename OtherWeaknessTag,
-            typename OtherCheckingPolicy,
+  template <typename U, typename OtherNameProvider, typename OtherBarrierPolicy,
+            typename OtherWeaknessTag, typename OtherCheckingPolicy,
             std::enable_if_t<internal::IsStrictlyBaseOfV<T, U>>* = nullptr>
   V8_INLINE BasicMember(  // NOLINT
-      const BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy,
-                        OtherCheckingPolicy, StorageType>& other)
+      const BasicMember<U, OtherNameProvider, OtherWeaknessTag,
+                        OtherBarrierPolicy, OtherCheckingPolicy, StorageType>&
+          other)
       : BasicMember(other.Get()) {}
 
   // Move ctor.
@@ -140,22 +143,22 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
   // Heterogeneous move constructors. When the source pointer have a different
   // type, perform a compress-decompress round, because the source pointer may
   // need to be adjusted.
-  template <typename U, typename OtherBarrierPolicy, typename OtherWeaknessTag,
-            typename OtherCheckingPolicy,
+  template <typename U, typename OtherNameProvider, typename OtherBarrierPolicy,
+            typename OtherWeaknessTag, typename OtherCheckingPolicy,
             std::enable_if_t<internal::IsDecayedSameV<T, U>>* = nullptr>
   V8_INLINE BasicMember(
-      BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy, OtherCheckingPolicy,
-                  StorageType>&& other) noexcept
+      BasicMember<U, OtherNameProvider, OtherWeaknessTag, OtherBarrierPolicy,
+                  OtherCheckingPolicy, StorageType>&& other) noexcept
       : BasicMember(other.GetRawStorage()) {
     other.Clear();
   }
 
-  template <typename U, typename OtherBarrierPolicy, typename OtherWeaknessTag,
-            typename OtherCheckingPolicy,
+  template <typename U, typename OtherNameProvider, typename OtherBarrierPolicy,
+            typename OtherWeaknessTag, typename OtherCheckingPolicy,
             std::enable_if_t<internal::IsStrictlyBaseOfV<T, U>>* = nullptr>
   V8_INLINE BasicMember(
-      BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy, OtherCheckingPolicy,
-                  StorageType>&& other) noexcept
+      BasicMember<U, OtherNameProvider, OtherWeaknessTag, OtherBarrierPolicy,
+                  OtherCheckingPolicy, StorageType>&& other) noexcept
       : BasicMember(other.Get()) {
     other.Clear();
   }
@@ -178,11 +181,12 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
   // Heterogeneous copy assignment. When the source pointer have a different
   // type, perform a compress-decompress round, because the source pointer may
   // need to be adjusted.
-  template <typename U, typename OtherWeaknessTag, typename OtherBarrierPolicy,
-            typename OtherCheckingPolicy>
+  template <typename U, typename OtherNameProvider, typename OtherWeaknessTag,
+            typename OtherBarrierPolicy, typename OtherCheckingPolicy>
   V8_INLINE BasicMember& operator=(
-      const BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy,
-                        OtherCheckingPolicy, StorageType>& other) {
+      const BasicMember<U, OtherNameProvider, OtherWeaknessTag,
+                        OtherBarrierPolicy, OtherCheckingPolicy, StorageType>&
+          other) {
     if constexpr (internal::IsDecayedSameV<T, U>) {
       return operator=(other.GetRawStorage());
     } else {
@@ -201,11 +205,11 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
   // Heterogeneous move assignment. When the source pointer have a different
   // type, perform a compress-decompress round, because the source pointer may
   // need to be adjusted.
-  template <typename U, typename OtherWeaknessTag, typename OtherBarrierPolicy,
-            typename OtherCheckingPolicy>
+  template <typename U, typename OtherNameProvider, typename OtherWeaknessTag,
+            typename OtherBarrierPolicy, typename OtherCheckingPolicy>
   V8_INLINE BasicMember& operator=(
-      BasicMember<U, OtherWeaknessTag, OtherBarrierPolicy, OtherCheckingPolicy,
-                  StorageType>&& other) noexcept {
+      BasicMember<U, OtherNameProvider, OtherWeaknessTag, OtherBarrierPolicy,
+                  OtherCheckingPolicy, StorageType>&& other) noexcept {
     if constexpr (internal::IsDecayedSameV<T, U>) {
       operator=(other.GetRawStorage());
     } else {
@@ -244,10 +248,11 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
     return *this;
   }
 
-  template <typename OtherWeaknessTag, typename OtherBarrierPolicy,
-            typename OtherCheckingPolicy>
-  V8_INLINE void Swap(BasicMember<T, OtherWeaknessTag, OtherBarrierPolicy,
-                                  OtherCheckingPolicy, StorageType>& other) {
+  template <typename OtherNameProvider, typename OtherWeaknessTag,
+            typename OtherBarrierPolicy, typename OtherCheckingPolicy>
+  V8_INLINE void Swap(
+      BasicMember<T, OtherNameProvider, OtherWeaknessTag, OtherBarrierPolicy,
+                  OtherCheckingPolicy, StorageType>& other) {
     auto tmp = GetRawStorage();
     *this = other;
     other = tmp;
@@ -326,21 +331,23 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
   friend class cppgc::Visitor;
   template <typename U>
   friend struct cppgc::TraceTrait;
-  template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,
-            typename CheckingPolicy1, typename StorageType1>
+  template <typename T1, typename NameProvider1, typename WeaknessTag1,
+            typename WriteBarrierPolicy1, typename CheckingPolicy1,
+            typename StorageType1>
   friend class BasicMember;
 };
 
 // Member equality operators.
-template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,
-          typename CheckingPolicy1, typename T2, typename WeaknessTag2,
+template <typename T1, typename NameProvider1, typename WeaknessTag1,
+          typename WriteBarrierPolicy1, typename CheckingPolicy1, typename T2,
+          typename NameProvider2, typename WeaknessTag2,
           typename WriteBarrierPolicy2, typename CheckingPolicy2,
-          typename StorageType>
+          typename StorageType, typename NameProvider>
 V8_INLINE bool operator==(
-    const BasicMember<T1, WeaknessTag1, WriteBarrierPolicy1, CheckingPolicy1,
-                      StorageType>& member1,
-    const BasicMember<T2, WeaknessTag2, WriteBarrierPolicy2, CheckingPolicy2,
-                      StorageType>& member2) {
+    const BasicMember<T1, NameProvider1, WeaknessTag1, WriteBarrierPolicy1,
+                      CheckingPolicy1, StorageType>& member1,
+    const BasicMember<T2, NameProvider2, WeaknessTag2, WriteBarrierPolicy2,
+                      CheckingPolicy2, StorageType>& member2) {
   if constexpr (internal::IsDecayedSameV<T1, T2>) {
     // Check compressed pointers if types are the same.
     return member1.GetRawStorage() == member2.GetRawStorage();
@@ -352,24 +359,26 @@ V8_INLINE bool operator==(
   }
 }
 
-template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,
-          typename CheckingPolicy1, typename T2, typename WeaknessTag2,
+template <typename T1, typename NameProvider1, typename WeaknessTag1,
+          typename WriteBarrierPolicy1, typename CheckingPolicy1, typename T2,
+          typename NameProvider2, typename WeaknessTag2,
           typename WriteBarrierPolicy2, typename CheckingPolicy2,
           typename StorageType>
 V8_INLINE bool operator!=(
-    const BasicMember<T1, WeaknessTag1, WriteBarrierPolicy1, CheckingPolicy1,
-                      StorageType>& member1,
-    const BasicMember<T2, WeaknessTag2, WriteBarrierPolicy2, CheckingPolicy2,
-                      StorageType>& member2) {
+    const BasicMember<T1, NameProvider1, WeaknessTag1, WriteBarrierPolicy1,
+                      CheckingPolicy1, StorageType>& member1,
+    const BasicMember<T2, NameProvider2, WeaknessTag2, WriteBarrierPolicy2,
+                      CheckingPolicy2, StorageType>& member2) {
   return !(member1 == member2);
 }
 
 // Equality with raw pointers.
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType, typename U>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType, typename U>
 V8_INLINE bool operator==(
-    const BasicMember<T, WeaknessTag, WriteBarrierPolicy, CheckingPolicy,
-                      StorageType>& member,
+    const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                      CheckingPolicy, StorageType>& member,
     U* raw) {
   // Never allow comparison with erased pointers.
   static_assert(!internal::IsDecayedSameV<void, U>);
@@ -386,169 +395,222 @@ V8_INLINE bool operator==(
   }
 }
 
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType, typename U>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType, typename U>
 V8_INLINE bool operator!=(
-    const BasicMember<T, WeaknessTag, WriteBarrierPolicy, CheckingPolicy,
-                      StorageType>& member,
+    const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                      CheckingPolicy, StorageType>& member,
     U* raw) {
   return !(member == raw);
 }
 
-template <typename T, typename U, typename WeaknessTag,
+template <typename T, typename U, typename NameProvider, typename WeaknessTag,
           typename WriteBarrierPolicy, typename CheckingPolicy,
           typename StorageType>
 V8_INLINE bool operator==(
-    T* raw, const BasicMember<U, WeaknessTag, WriteBarrierPolicy,
+    T* raw, const BasicMember<U, NameProvider, WeaknessTag, WriteBarrierPolicy,
                               CheckingPolicy, StorageType>& member) {
   return member == raw;
 }
 
-template <typename T, typename U, typename WeaknessTag,
+template <typename T, typename U, typename NameProvider, typename WeaknessTag,
           typename WriteBarrierPolicy, typename CheckingPolicy,
           typename StorageType>
 V8_INLINE bool operator!=(
-    T* raw, const BasicMember<U, WeaknessTag, WriteBarrierPolicy,
+    T* raw, const BasicMember<U, NameProvider, WeaknessTag, WriteBarrierPolicy,
                               CheckingPolicy, StorageType>& member) {
   return !(raw == member);
 }
 
 // Equality with sentinel.
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
 V8_INLINE bool operator==(
-    const BasicMember<T, WeaknessTag, WriteBarrierPolicy, CheckingPolicy,
-                      StorageType>& member,
+    const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                      CheckingPolicy, StorageType>& member,
     SentinelPointer) {
   return member.GetRawStorage().IsSentinel();
 }
 
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
 V8_INLINE bool operator!=(
-    const BasicMember<T, WeaknessTag, WriteBarrierPolicy, CheckingPolicy,
-                      StorageType>& member,
+    const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                      CheckingPolicy, StorageType>& member,
     SentinelPointer s) {
   return !(member == s);
 }
 
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
 V8_INLINE bool operator==(
-    SentinelPointer s, const BasicMember<T, WeaknessTag, WriteBarrierPolicy,
-                                         CheckingPolicy, StorageType>& member) {
+    SentinelPointer s,
+    const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                      CheckingPolicy, StorageType>& member) {
   return member == s;
 }
 
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
 V8_INLINE bool operator!=(
-    SentinelPointer s, const BasicMember<T, WeaknessTag, WriteBarrierPolicy,
-                                         CheckingPolicy, StorageType>& member) {
+    SentinelPointer s,
+    const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                      CheckingPolicy, StorageType>& member) {
   return !(s == member);
 }
 
 // Equality with nullptr.
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
 V8_INLINE bool operator==(
-    const BasicMember<T, WeaknessTag, WriteBarrierPolicy, CheckingPolicy,
-                      StorageType>& member,
+    const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                      CheckingPolicy, StorageType>& member,
     std::nullptr_t) {
   return !static_cast<bool>(member);
 }
 
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
 V8_INLINE bool operator!=(
-    const BasicMember<T, WeaknessTag, WriteBarrierPolicy, CheckingPolicy,
-                      StorageType>& member,
+    const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                      CheckingPolicy, StorageType>& member,
     std::nullptr_t n) {
   return !(member == n);
 }
 
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
 V8_INLINE bool operator==(
-    std::nullptr_t n, const BasicMember<T, WeaknessTag, WriteBarrierPolicy,
-                                        CheckingPolicy, StorageType>& member) {
+    std::nullptr_t n,
+    const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                      CheckingPolicy, StorageType>& member) {
   return member == n;
 }
 
-template <typename T, typename WeaknessTag, typename WriteBarrierPolicy,
-          typename CheckingPolicy, typename StorageType>
+template <typename T, typename NameProvider, typename WeaknessTag,
+          typename WriteBarrierPolicy, typename CheckingPolicy,
+          typename StorageType>
 V8_INLINE bool operator!=(
-    std::nullptr_t n, const BasicMember<T, WeaknessTag, WriteBarrierPolicy,
-                                        CheckingPolicy, StorageType>& member) {
+    std::nullptr_t n,
+    const BasicMember<T, NameProvider, WeaknessTag, WriteBarrierPolicy,
+                      CheckingPolicy, StorageType>& member) {
   return !(n == member);
 }
 
 // Relational operators.
-template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,
-          typename CheckingPolicy1, typename T2, typename WeaknessTag2,
+template <typename T1, typename NameProvider1, typename WeaknessTag1,
+          typename WriteBarrierPolicy1, typename CheckingPolicy1, typename T2,
+          typename NameProvider2, typename WeaknessTag2,
           typename WriteBarrierPolicy2, typename CheckingPolicy2,
           typename StorageType>
 V8_INLINE bool operator<(
-    const BasicMember<T1, WeaknessTag1, WriteBarrierPolicy1, CheckingPolicy1,
-                      StorageType>& member1,
-    const BasicMember<T2, WeaknessTag2, WriteBarrierPolicy2, CheckingPolicy2,
-                      StorageType>& member2) {
+    const BasicMember<T1, NameProvider1, WeaknessTag1, WriteBarrierPolicy1,
+                      CheckingPolicy1, StorageType>& member1,
+    const BasicMember<T2, NameProvider2, WeaknessTag2, WriteBarrierPolicy2,
+                      CheckingPolicy2, StorageType>& member2) {
   static_assert(
       internal::IsDecayedSameV<T1, T2>,
       "Comparison works only for same pointer type modulo cv-qualifiers");
   return member1.GetRawStorage() < member2.GetRawStorage();
 }
 
-template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,
-          typename CheckingPolicy1, typename T2, typename WeaknessTag2,
+template <typename T1, typename NameProvider1, typename WeaknessTag1,
+          typename WriteBarrierPolicy1, typename CheckingPolicy1, typename T2,
+          typename NameProvider2, typename WeaknessTag2,
           typename WriteBarrierPolicy2, typename CheckingPolicy2,
           typename StorageType>
 V8_INLINE bool operator<=(
-    const BasicMember<T1, WeaknessTag1, WriteBarrierPolicy1, CheckingPolicy1,
-                      StorageType>& member1,
-    const BasicMember<T2, WeaknessTag2, WriteBarrierPolicy2, CheckingPolicy2,
-                      StorageType>& member2) {
+    const BasicMember<T1, NameProvider1, WeaknessTag1, WriteBarrierPolicy1,
+                      CheckingPolicy1, StorageType>& member1,
+    const BasicMember<T2, NameProvider2, WeaknessTag2, WriteBarrierPolicy2,
+                      CheckingPolicy2, StorageType>& member2) {
   static_assert(
       internal::IsDecayedSameV<T1, T2>,
       "Comparison works only for same pointer type modulo cv-qualifiers");
   return member1.GetRawStorage() <= member2.GetRawStorage();
 }
 
-template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,
-          typename CheckingPolicy1, typename T2, typename WeaknessTag2,
+template <typename T1, typename NameProvider1, typename WeaknessTag1,
+          typename WriteBarrierPolicy1, typename CheckingPolicy1, typename T2,
+          typename NameProvider2, typename WeaknessTag2,
           typename WriteBarrierPolicy2, typename CheckingPolicy2,
           typename StorageType>
 V8_INLINE bool operator>(
-    const BasicMember<T1, WeaknessTag1, WriteBarrierPolicy1, CheckingPolicy1,
-                      StorageType>& member1,
-    const BasicMember<T2, WeaknessTag2, WriteBarrierPolicy2, CheckingPolicy2,
-                      StorageType>& member2) {
+    const BasicMember<T1, NameProvider1, WeaknessTag1, WriteBarrierPolicy1,
+                      CheckingPolicy1, StorageType>& member1,
+    const BasicMember<T2, NameProvider2, WeaknessTag2, WriteBarrierPolicy2,
+                      CheckingPolicy2, StorageType>& member2) {
   static_assert(
       internal::IsDecayedSameV<T1, T2>,
       "Comparison works only for same pointer type modulo cv-qualifiers");
   return member1.GetRawStorage() > member2.GetRawStorage();
 }
 
-template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,
-          typename CheckingPolicy1, typename T2, typename WeaknessTag2,
+template <typename T1, typename NameProvider1, typename WeaknessTag1,
+          typename WriteBarrierPolicy1, typename CheckingPolicy1, typename T2,
+          typename NameProvider2, typename WeaknessTag2,
           typename WriteBarrierPolicy2, typename CheckingPolicy2,
           typename StorageType>
 V8_INLINE bool operator>=(
-    const BasicMember<T1, WeaknessTag1, WriteBarrierPolicy1, CheckingPolicy1,
-                      StorageType>& member1,
-    const BasicMember<T2, WeaknessTag2, WriteBarrierPolicy2, CheckingPolicy2,
-                      StorageType>& member2) {
+    const BasicMember<T1, NameProvider1, WeaknessTag1, WriteBarrierPolicy1,
+                      CheckingPolicy1, StorageType>& member1,
+    const BasicMember<T2, NameProvider2, WeaknessTag2, WriteBarrierPolicy2,
+                      CheckingPolicy2, StorageType>& member2) {
   static_assert(
       internal::IsDecayedSameV<T1, T2>,
       "Comparison works only for same pointer type modulo cv-qualifiers");
   return member1.GetRawStorage() >= member2.GetRawStorage();
 }
 
-template <typename T, typename WriteBarrierPolicy, typename CheckingPolicy,
-          typename StorageType>
-struct IsWeak<internal::BasicMember<T, WeakMemberTag, WriteBarrierPolicy,
-                                    CheckingPolicy, StorageType>>
-    : std::true_type {};
+template <typename T, typename NameProvider, typename WriteBarrierPolicy,
+          typename CheckingPolicy, typename StorageType>
+struct IsWeak<
+    internal::BasicMember<T, NameProvider, WeakMemberTag, WriteBarrierPolicy,
+                          CheckingPolicy, StorageType>> : std::true_type {};
+
+struct NoNameProvider {
+  static constexpr const char* GetName() { return nullptr; }
+};
+
+// This struct and the corresponding deduction guide allow for string literals
+// in template parameters, like NamedMember<SomeType, "someName">. The size N
+// includes the null terminator.
+template <size_t N>
+struct MemberName {
+  // Allow implicit conversion. MemberName is only used in template parameters
+  // for NamedMember and NamedUncompressedMember, where a string literal is
+  // expected for ergonomics.
+  // NOLINTNEXTLINE
+  constexpr MemberName(const char* string) {
+    for (size_t i = 0; i < N; ++i) name[i] = string[i];
+  }
+  char name[N];
+};
+template <size_t N>
+MemberName(const char (&)[N]) -> MemberName<N>;
+
+template <MemberName s>
+struct MemberNameProvider {
+  static constexpr const char* GetName() { return s.name; }
+};
+
+template <typename T, typename NameProvider>
+using MaybeNamedMember =
+    BasicMember<T, NameProvider, StrongMemberTag, DijkstraWriteBarrierPolicy,
+                DefaultMemberCheckingPolicy, DefaultMemberStorage>;
+
+template <typename T, typename NameProvider>
+using MaybeNamedUncompressedMember =
+    BasicMember<T, NameProvider, StrongMemberTag, DijkstraWriteBarrierPolicy,
+                DefaultMemberCheckingPolicy, RawPointer>;
 
 }  // namespace internal
 
@@ -558,9 +620,12 @@ struct IsWeak<internal::BasicMember<T, WeakMemberTag, WriteBarrierPolicy,
  * trace method.
  */
 template <typename T>
-using Member = internal::BasicMember<
-    T, internal::StrongMemberTag, internal::DijkstraWriteBarrierPolicy,
-    internal::DefaultMemberCheckingPolicy, internal::DefaultMemberStorage>;
+using Member = internal::MaybeNamedMember<T, internal::NoNameProvider>;
+
+/** Same as Member, but includes a field name for heap snapshots. */
+template <typename T, internal::MemberName kName>
+using NamedMember =
+    internal::MaybeNamedMember<T, internal::MemberNameProvider<kName>>;
 
 /**
  * WeakMember is similar to Member in that it is used to point to other garbage
@@ -571,9 +636,11 @@ using Member = internal::BasicMember<
  * will automatically be set to null.
  */
 template <typename T>
-using WeakMember = internal::BasicMember<
-    T, internal::WeakMemberTag, internal::DijkstraWriteBarrierPolicy,
-    internal::DefaultMemberCheckingPolicy, internal::DefaultMemberStorage>;
+using WeakMember =
+    internal::BasicMember<T, internal::NoNameProvider, internal::WeakMemberTag,
+                          internal::DijkstraWriteBarrierPolicy,
+                          internal::DefaultMemberCheckingPolicy,
+                          internal::DefaultMemberStorage>;
 
 /**
  * UntracedMember is a pointer to an on-heap object that is not traced for some
@@ -583,8 +650,9 @@ using WeakMember = internal::BasicMember<
  */
 template <typename T>
 using UntracedMember = internal::BasicMember<
-    T, internal::UntracedMemberTag, internal::NoWriteBarrierPolicy,
-    internal::DefaultMemberCheckingPolicy, internal::DefaultMemberStorage>;
+    T, internal::NoNameProvider, internal::UntracedMemberTag,
+    internal::NoWriteBarrierPolicy, internal::DefaultMemberCheckingPolicy,
+    internal::DefaultMemberStorage>;
 
 namespace subtle {
 
@@ -593,9 +661,14 @@ namespace subtle {
  * many decompression cycles.
  */
 template <typename T>
-using UncompressedMember = internal::BasicMember<
-    T, internal::StrongMemberTag, internal::DijkstraWriteBarrierPolicy,
-    internal::DefaultMemberCheckingPolicy, internal::RawPointer>;
+using UncompressedMember =
+    internal::MaybeNamedUncompressedMember<T, internal::NoNameProvider>;
+
+/** Same as UncompressedMember, but includes a field name for heap snapshots. */
+template <typename T, internal::MemberName kName>
+using NamedUncompressedMember =
+    internal::MaybeNamedUncompressedMember<T,
+                                           internal::MemberNameProvider<kName>>;
 
 #if defined(CPPGC_POINTER_COMPRESSION)
 /**
@@ -604,8 +677,9 @@ using UncompressedMember = internal::BasicMember<
  */
 template <typename T>
 using CompressedMember = internal::BasicMember<
-    T, internal::StrongMemberTag, internal::DijkstraWriteBarrierPolicy,
-    internal::DefaultMemberCheckingPolicy, internal::CompressedPointer>;
+    T, internal::NoNameProvider, internal::StrongMemberTag,
+    internal::DijkstraWriteBarrierPolicy, internal::DefaultMemberCheckingPolicy,
+    internal::CompressedPointer>;
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
 }  // namespace subtle

@@ -744,6 +744,10 @@ class GraphBuildingVisitor final : public JSVisitor {
     graph_builder_.AddEdge(
         parent_scope_.ParentAsRegularState(),
         HeapObjectHeader::FromObject(desc.base_object_payload), edge_name_);
+    if (unset_edge_name_after_use_) {
+      unset_edge_name_after_use_ = false;
+      edge_name_ = "";
+    }
   }
   void VisitWeakContainer(const void* object,
                           cppgc::TraceDescriptor strong_desc,
@@ -763,6 +767,11 @@ class GraphBuildingVisitor final : public JSVisitor {
                            edge_name_);
   }
 
+  void BeforeVisit(const char* member_name) final {
+    unset_edge_name_after_use_ = true;
+    edge_name_ = member_name;
+  }
+
   void set_edge_name(std::string edge_name) {
     edge_name_ = std::move(edge_name);
   }
@@ -771,6 +780,7 @@ class GraphBuildingVisitor final : public JSVisitor {
   CppGraphBuilderImpl& graph_builder_;
   const ParentScope& parent_scope_;
   std::string edge_name_;
+  bool unset_edge_name_after_use_ = false;
 };
 
 // Base class for transforming recursion into iteration. Items are processed
