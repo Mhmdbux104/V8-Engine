@@ -2786,6 +2786,34 @@ TNode<IntPtrT> CodeStubAssembler::LoadPropertyArrayLength(
       ChangeUint32ToWord(DecodeWord32<PropertyArray::LengthField>(value)));
 }
 
+TNode<IntPtrT> CodeStubAssembler::LoadPropertyArraySize(
+    TNode<PropertyArray> object) {
+  TNode<IntPtrT> length = LoadPropertyArrayLength(object);
+  return IntPtrAdd(IntPtrMul(length, IntPtrConstant(kTaggedSize)),
+                   IntPtrConstant(PropertyArray::kHeaderSize));
+}
+
+TNode<IntPtrT> CodeStubAssembler::LoadInObjectPropertiesPtr(
+    TNode<HeapObject> object) {
+  TNode<Map> map = LoadMap(object);
+  CSA_DCHECK(this, IsJSObjectMap(map));
+  TNode<IntPtrT> properties_offset =
+      ChangeInt32ToIntPtr(LoadObjectField<Uint8T>(
+          map, Map::kInobjectPropertiesStartOrConstructorFunctionIndexOffset));
+  return IntPtrSub(
+      IntPtrAdd(BitcastTaggedToWord(object),
+                IntPtrMul(properties_offset, IntPtrConstant(kTaggedSize))),
+      IntPtrConstant(kHeapObjectTag));
+}
+
+TNode<IntPtrT> CodeStubAssembler::LoadInObjectPropertiesSize(
+    TNode<HeapObject> object) {
+  TNode<Map> map = LoadMap(object);
+  CSA_DCHECK(this, IsJSObjectMap(map));
+
+  return IntPtrMul(MapUsedInObjectProperties(map), IntPtrConstant(kTaggedSize));
+}
+
 TNode<RawPtrT> CodeStubAssembler::LoadJSTypedArrayDataPtr(
     TNode<JSTypedArray> typed_array) {
   // Data pointer = external_pointer + static_cast<Tagged_t>(base_pointer).
