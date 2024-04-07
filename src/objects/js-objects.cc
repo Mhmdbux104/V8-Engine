@@ -3061,6 +3061,22 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
                        Handle<Map> new_map) {
   Handle<Map> old_map(object->map(), isolate);
   // In case of a regular transition.
+  /*PrintF("MigrateFastToFast\n");
+  object->JSObjectPrint(std::cout);
+  PrintF("MigrateFastToFast old_map\n");
+  old_map->MapPrint(std::cout);
+  PrintF("MigrateFastToFast new_map\n");
+  new_map->MapPrint(std::cout);
+  if(old_map->NumberOfOwnDescriptors() == 20 &&
+  new_map->NumberOfOwnDescriptors() == 21 && old_map->instance_size() == 92){
+    PrintF("20 to 21 found!\n");
+  }
+  if(old_map->NumberOfOwnDescriptors() == 21 &&
+  new_map->NumberOfOwnDescriptors() == 22 && old_map->instance_size() == 92){
+    PrintF("21 to 22 found!\n");
+    old_map->instance_descriptors()->DescriptorArrayPrint(std::cout);
+
+  }*/
   if (new_map->GetBackPointer(isolate) == *old_map) {
     // If the map does not add named properties, simply set the map.
     if (old_map->NumberOfOwnDescriptors() ==
@@ -3116,6 +3132,22 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
     // Set the new property value and do the map transition.
     object->SetProperties(*new_storage);
     object->set_map(*new_map, kReleaseStore);
+    /*if(old_map->NumberOfOwnDescriptors() == 20 &&
+    new_map->NumberOfOwnDescriptors() == 21 && old_map->instance_size() == 92){
+      PrintF("After MigrateFastToFast 20 to 21\n");
+      object->JSObjectPrint(std::cout);
+      PrintF("After MigrateFastToFast map\n");
+      object->map()->MapPrint(std::cout);
+      PrintF("After MigrateFastToFast descs\n");
+      object->map()->instance_descriptors()->DescriptorArrayPrint(std::cout);
+    }
+    if(old_map->NumberOfOwnDescriptors() == 21 &&
+    new_map->NumberOfOwnDescriptors() == 22 && old_map->instance_size() == 92){
+      PrintF("After MigrateFastToFast 21 to 22\n");
+      object->JSObjectPrint(std::cout);
+      PrintF("After MigrateFastToFast map\n");
+      object->map()->MapPrint(std::cout);
+    }*/
     return;
   }
 
@@ -3259,6 +3291,15 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
 
   HandleScope scope(isolate);
   Handle<Map> map(object->map(isolate), isolate);
+  // if(object->map()->instance_descriptors(isolate)->number_of_descriptors() ==
+  // 20){
+  /*PrintF("MigrateFastToSlow\n");
+  object->JSObjectPrint(std::cout);
+  map->MapPrint(std::cout);
+  if(map->NumberOfOwnDescriptors() == 20 ||
+  map->instance_descriptors(isolate)->number_of_descriptors() == 20){ PrintF("20
+  found!\n");
+  }*/
 
   // Allocate new content.
   int real_size = map->NumberOfOwnDescriptors();

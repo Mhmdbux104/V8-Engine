@@ -50,6 +50,7 @@ class ObjectBuiltinsAssembler : public CodeStubAssembler {
                                           TNode<BoolT> configurable);
   TNode<HeapObject> GetAccessorOrUndefined(TNode<HeapObject> accessor,
                                            Label* if_bailout);
+  void CheckAccessorProperty(TNode<JSReceiver> object, Label* if_has);
 };
 
 }  // namespace internal
