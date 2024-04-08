@@ -16,6 +16,23 @@
       "message": "PTAL. This is another little ad-hoc adjustment for the tiering budgets which should cause small functions to tier up earlier.",
       "revId": "c49f9a7fe95ca14177a63cc3ade847e195f4297a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2419d2f7_ae273a70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-04-08T09:28:07Z",
+      "side": 1,
+      "message": "LGTM. Are you referring to the PSWeb startup experiments in the commit message? Or was there some other experiment for very small functions specifically?",
+      "revId": "c49f9a7fe95ca14177a63cc3ade847e195f4297a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
