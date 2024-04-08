@@ -16,6 +16,23 @@
       "message": "Hey Dominik,\nCould you review the diff of the latest patchset in https://chromium-review.googlesource.com/c/v8/v8/+/5385872/41..42 since mlippautz@ is OOO today?\nI had to add EXPORT_PRIVATE to one of the functions since I\u0027m using it in a test now and I added kDefer to some labels to fix perf regressions.",
       "revId": "b3701805edc1ad5a23a24721d9fbe69cb130a77e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06c3b1c_7dae9243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-08T09:49:09Z",
+      "side": 1,
+      "message": "PS#42 LGTM",
+      "revId": "b3701805edc1ad5a23a24721d9fbe69cb130a77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
