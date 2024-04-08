@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df99629b_ac0b49cd",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-04-08T15:22:16Z",
+      "side": 1,
+      "message": "Oh cool, now after more than 6 months I understand this todo 😄",
+      "parentUuid": "95500955_641c789e",
+      "revId": "2eb068bedc08c78a1b66155fc0f5f96f2da4fe4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00471507_c14181da",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-04-08T14:40:20Z",
       "side": 1,
       "message": "I think this is slightly confusing, can\u0027t we just `kExprDrop` instead?",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "2eb068bedc08c78a1b66155fc0f5f96f2da4fe4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d0d61c_fa8d0aaa",
+        "filename": "test/mjsunit/regress/wasm/regress-v8-14710.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-04-08T15:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00471507_c14181da",
       "range": {
         "startLine": 16,
         "startChar": 8,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8713d524_d81398e1",
+        "filename": "test/mjsunit/regress/wasm/regress-v8-14710.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-04-08T15:22:16Z",
+      "side": 1,
+      "message": "Indeed, thank you",
+      "parentUuid": "a707a22d_3a45a49e",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 46
+      },
+      "revId": "2eb068bedc08c78a1b66155fc0f5f96f2da4fe4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a95303c_1a1feebe",
@@ -111,6 +177,30 @@
       "writtenOn": "2024-04-08T14:40:20Z",
       "side": 1,
       "message": "Nit: I think this could be `assertTraps(kTrapMemOutOfBounds,`.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "2eb068bedc08c78a1b66155fc0f5f96f2da4fe4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fbf448_ecb8b09b",
+        "filename": "test/mjsunit/regress/wasm/regress-v8-14710.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-04-08T15:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a95303c_1a1feebe",
       "range": {
         "startLine": 43,
         "startChar": 2,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa63d35_89146610",
+        "filename": "test/mjsunit/regress/wasm/regress-v8-14710.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-04-08T15:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ac0ea57_c88883cc",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 52
+      },
+      "revId": "2eb068bedc08c78a1b66155fc0f5f96f2da4fe4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a82f6cc_bbd39df9",
@@ -157,6 +271,30 @@
       "writtenOn": "2024-04-08T14:40:20Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "2eb068bedc08c78a1b66155fc0f5f96f2da4fe4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83d3135_62faa7a3",
+        "filename": "test/mjsunit/regress/wasm/regress-v8-14710.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-04-08T15:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a82f6cc_bbd39df9",
       "range": {
         "startLine": 68,
         "startChar": 0,
