@@ -123,6 +123,24 @@
       "parentUuid": "efec89a7_7fb39f64",
       "revId": "abe5cdafbd75d3d59a5540a79cfc652d18eb7c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1840158c_5f7d0028",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-08T10:56:45Z",
+      "side": 1,
+      "message": "looks like they failed again, with the same error, which makes me suspect it\u0027s related to this patch. There seems to be some expectation mismatch, maybe precisely some change in log/pow is affecting the sampled profile calculation? Please investigate, we can\u0027t land if these bots are broken.",
+      "parentUuid": "6d80e0da_17f0facd",
+      "revId": "abe5cdafbd75d3d59a5540a79cfc652d18eb7c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
