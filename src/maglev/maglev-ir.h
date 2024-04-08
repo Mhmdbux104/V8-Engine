@@ -867,115 +867,6 @@ class BasicBlockRef {
 #endif  // DEBUG
 };
 
-struct FastField;
-
-// Encoding of a fast allocation site object's element fixed array.
-struct FastFixedArray {
-  FastFixedArray() : type(kEmpty) {}
-  explicit FastFixedArray(compiler::ObjectRef cow_value)
-      : type(kCoW), cow_value(cow_value) {}
-  explicit FastFixedArray(int id, int length, Zone* zone)
-      : type(kTagged),
-        id(id),
-        length(length),
-        values(zone->AllocateArray<FastField>(length)) {}
-  explicit FastFixedArray(int id, int length, Zone* zone, double)
-      : type(kDouble),
-        id(id),
-        length(length),
-        double_values(zone->AllocateArray<Float64>(length)) {}
-
-  enum { kEmpty, kCoW, kTagged, kDouble } type;
-
-  int id = -1;  // Only for kTagged and kDouble.
-  union {
-    compiler::ObjectRef cow_value;
-    struct {
-      int length;
-      union {
-        FastField* values;
-        Float64* double_values;
-      };
-    };
-  };
-};
-
-struct FastContext {
-  FastContext(int id, compiler::MapRef map, int length,
-              compiler::ScopeInfoRef scope_info, ValueNode* previous_context,
-              base::Optional<ValueNode*> extension = {})
-      : id(id),
-        map(map),
-        length(length),
-        scope_info(scope_info),
-        previous_context(previous_context),
-        extension(extension) {
-    DCHECK_GE(length, Context::MIN_CONTEXT_SLOTS);
-    DCHECK_IMPLIES(extension.has_value(),
-                   length >= Context::MIN_CONTEXT_EXTENDED_SLOTS);
-  }
-
-  size_t GetInputLocationsArraySize() const;
-
-  int id;
-  compiler::MapRef map;
-  int length;
-  compiler::ScopeInfoRef scope_info;
-  ValueNode* previous_context;
-  base::Optional<ValueNode*> extension;
-};
-
-// Encoding of a fast allocation site boilerplate object.
-struct FastObject {
-  FastObject(int id, compiler::MapRef map, Zone* zone, FastFixedArray elements)
-      : id(id),
-        map(map),
-        inobject_properties(map.GetInObjectProperties()),
-        instance_size(map.instance_size()),
-        fields(zone->AllocateArray<FastField>(inobject_properties)),
-        elements(elements) {
-    DCHECK(!map.is_dictionary_map());
-    DCHECK(!map.IsInobjectSlackTrackingInProgress());
-  }
-  FastObject(int id, compiler::JSFunctionRef constructor, Zone* zone,
-             compiler::JSHeapBroker* broker);
-
-  void ClearFields();
-
-  int id;
-  compiler::MapRef map;
-  int inobject_properties;
-  int instance_size;
-  FastField* fields;
-  FastFixedArray elements;
-  compiler::OptionalObjectRef js_array_length;
-};
-
-// Encoding of a fast allocation site literal value.
-struct FastField {
-  FastField() : type(kUninitialized) {}
-  explicit FastField(FastObject object) : type(kObject), object(object) {}
-  explicit FastField(Float64 mutable_double_value)
-      : type(kMutableDouble), mutable_double_value(mutable_double_value) {}
-  explicit FastField(compiler::ObjectRef constant_value)
-      : type(kConstant), constant_value(constant_value) {}
-
-  enum {
-    kUninitialized,
-    kObject,
-    kMutableDouble,
-    kConstant
-  } type;
-
-  bool IsInitialized();
-
-  union {
-    char uninitialized_marker;
-    FastObject object;
-    Float64 mutable_double_value;
-    compiler::ObjectRef constant_value;
-  };
-};
 
 struct FastRuntimeUnmappedArgumentsElements {
   ArgumentsElements* value;
@@ -1075,9 +966,6 @@ struct FastArgumentsObject {
 };
 
 struct DeoptObject {
-  explicit DeoptObject(FastObject object) : type(kObject), object(object) {}
-  explicit DeoptObject(FastFixedArray fixed_array)
-      : type(kFixedArray), fixed_array(fixed_array) {}
   explicit DeoptObject(Float64 number) : type(kNumber), number(number) {}
   explicit DeoptObject(FastArgumentsObject arguments)
       : type(kArguments), arguments(arguments) {}
@@ -1086,40 +974,220 @@ struct DeoptObject {
   explicit DeoptObject(FastInlinedUnmappedArgumentsElements elements)
       : type(kInlinedUnmappedArgumentsElements),
         inlined_unmapped_elements(elements) {}
-  explicit DeoptObject(FastContext context)
-      : type(kContext), context(context) {}
 
   size_t GetInputLocationsArraySize() const {
     switch (type) {
-      case DeoptObject::kObject:
       case DeoptObject::kNumber:
-      case DeoptObject::kFixedArray:
       case DeoptObject::kArguments:
       case DeoptObject::kMappedArgumentsElements:
       case DeoptObject::kInlinedUnmappedArgumentsElements:
         return 0;
-      case DeoptObject::kContext:
-        return context.GetInputLocationsArraySize();
     }
   }
 
   enum {
-    kObject,
     kNumber,
-    kFixedArray,
     kArguments,
     kMappedArgumentsElements,
     kInlinedUnmappedArgumentsElements,
-    kContext,
   } type;
   union {
-    FastObject object;
-    FastFixedArray fixed_array;
     Float64 number;
     FastArgumentsObject arguments;
     FastMappedArgumentsElements mapped_elements;
     FastInlinedUnmappedArgumentsElements inlined_unmapped_elements;
-    FastContext context;
+  };
+};
+
+struct CapturedValue;
+
+class CapturedObject {
+ public:
+  static CapturedObject CreateJSObject(Zone* zone, compiler::MapRef map);
+  static CapturedObject CreateJSArray(Zone* zone, compiler::MapRef map,
+                                      ValueNode* length);
+  static CapturedObject CreateJSConstructor(
+      Zone* zone, compiler::JSHeapBroker* broker,
+      compiler::JSFunctionRef constructor);
+  static CapturedObject CreateFixedArray(Zone* zone, int length);
+  static CapturedObject CreateContext(
+      Zone* zone, compiler::MapRef map, int length,
+      compiler::ScopeInfoRef scope_info, ValueNode* previous_context,
+      base::Optional<ValueNode*> extension = {});
+  static CapturedObject CreateArgumentsObject(
+      Zone* zone, compiler::MapRef map, CapturedValue length,
+      CapturedValue elements, base::Optional<ValueNode*> callee = {});
+  static CapturedObject CreateMappedArgumentsElements(
+      Zone* zone, int mapped_count, ValueNode* context,
+      CapturedValue unmapped_elements, int param_idx_in_ctxt);
+
+  template <typename T>
+  inline void set(int offset, T value);
+
+  template <>
+  void set(int offset, ValueNode* value);
+
+  size_t InputLocationSizeNeeded() const;
+
+  CapturedValue& get(int offset) const;
+
+  struct Iterator {
+    inline Iterator& operator++();
+    inline CapturedValue& operator*() const;
+    inline bool operator==(const Iterator& that) const {
+      return value == that.value;
+    }
+    CapturedValue* value;
+  };
+
+  inline Iterator begin() const;
+  inline Iterator end() const;
+
+  inline CapturedValue& GetSlot(int i) const;
+
+  int slot_count() const { return slot_count_; }
+
+ private:
+  CapturedObject(Zone* zone, int slot_count)
+      : slot_count_(slot_count),
+        slots_(zone->AllocateArray<CapturedValue>(slot_count)) {}
+
+  void ClearSlots(int last_init_slot);
+
+  void set(int offset, CapturedValue&& value);
+
+  int slot_count_;
+  CapturedValue* slots_;
+};
+
+struct CapturedFixedDoubleArray {
+  CapturedFixedDoubleArray(Zone* zone, compiler::FixedDoubleArrayRef elements,
+                           int length);
+
+  int length;
+  Float64* values;
+};
+
+struct CapturedValue {
+  CapturedValue() : type(kUninitalized) {}
+
+  explicit CapturedValue(CapturedObject captured_object)
+      : type(kCapturedObject), captured_object(captured_object) {}
+  explicit CapturedValue(CapturedFixedDoubleArray fixed_double_array)
+      : type(kFixedDoubleArray), fixed_double_array(fixed_double_array) {}
+  explicit CapturedValue(Float64 number) : type(kNumber), number(number) {}
+
+  explicit CapturedValue(InlinedAllocation* nested_allocation)
+      : type(kNestedAllocation), nested_allocation(nested_allocation) {}
+
+  explicit CapturedValue(ValueNode* runtime_value)
+      : type(kRuntimeValue), runtime_value(runtime_value) {
+    DCHECK(IsValidRuntimeValue());
+  }
+  explicit CapturedValue(compiler::ObjectRef constant)
+      : type(kConstant), constant(constant) {}
+  explicit CapturedValue(RootIndex root_constant)
+      : type(kRootConstant), root_constant(root_constant) {}
+  explicit CapturedValue(int smi) : type(kSmi), smi(smi) {}
+
+  explicit CapturedValue(ArgumentsElements* arguments_elements)
+      : type(kArgumentsElements), arguments_elements(arguments_elements) {}
+  explicit CapturedValue(ArgumentsLength* arguments_length)
+      : type(kArgumentsLength), arguments_length(arguments_length) {}
+  explicit CapturedValue(RestLength* rest_length)
+      : type(kRestLength), rest_length(rest_length) {}
+
+  bool IsValidRuntimeValue() const;
+  size_t InputLocationSizeNeeded() const;
+
+  enum Type {
+    kUninitalized,
+    // These captured values may need extra input locations.
+    kCapturedObject,
+    kFixedDoubleArray,
+    kNestedAllocation,
+    kRuntimeValue,
+    // These captured values do not need input locations in DeoptInfo.
+    kConstant,
+    kRootConstant,
+    kSmi,
+    kNumber,
+    kArgumentsElements,
+    kArgumentsLength,
+    kRestLength,
+  } type;
+
+  union {
+    char uninitialized_marker;
+    CapturedObject captured_object;
+    CapturedFixedDoubleArray fixed_double_array;
+    Float64 number;
+    InlinedAllocation* nested_allocation;
+    ValueNode* runtime_value;
+    compiler::ObjectRef constant;
+    RootIndex root_constant;
+    int smi;
+    ArgumentsElements* arguments_elements;
+    ArgumentsLength* arguments_length;
+    RestLength* rest_length;
+  };
+};
+
+template <typename T>
+inline void CapturedObject::set(int offset, T value) {
+  set(offset, CapturedValue(value));
+}
+
+inline void CapturedObject::set(int offset, CapturedValue&& value) {
+  DCHECK_LT(offset / kTaggedSize, slot_count_);
+  slots_[offset / kTaggedSize] = value;
+}
+
+inline CapturedValue& CapturedObject::get(int offset) const {
+  DCHECK_LT(offset / kTaggedSize, slot_count_);
+  return slots_[offset / kTaggedSize];
+}
+
+inline CapturedValue& CapturedObject::GetSlot(int i) const { return slots_[i]; }
+
+inline CapturedObject::Iterator& CapturedObject::Iterator::operator++() {
+  ++value;
+  return *this;
+}
+
+inline CapturedValue& CapturedObject::Iterator::operator*() const {
+  return *value;
+}
+
+inline CapturedObject::Iterator CapturedObject::begin() const {
+  return Iterator{&slots_[0]};
+}
+
+inline CapturedObject::Iterator CapturedObject::end() const {
+  return Iterator{&slots_[slot_count_ - 1]};
+}
+
+struct CapturedAllocation {
+  CapturedAllocation(int id, CapturedObject& object)
+      : id(id), type(kObject), object(object) {}
+  CapturedAllocation(int id, CapturedFixedDoubleArray& fixed_double_array)
+      : id(id),
+        type(kFixedDoubleArray),
+        fixed_double_array(fixed_double_array) {}
+  explicit CapturedAllocation(Float64 number)
+      : id(-1), type(kHeapNumber), number(number) {}
+
+  size_t InputLocationSizeNeeded() const {
+    if (type == kFixedDoubleArray) return 0;
+    return object.InputLocationSizeNeeded();
+  }
+
+  int id;
+  enum Type { kObject, kFixedDoubleArray, kHeapNumber } type;
+  union {
+    CapturedObject object;
+    CapturedFixedDoubleArray fixed_double_array;
+    Float64 number;
   };
 };
 
@@ -5088,6 +5156,12 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
   explicit InlinedAllocation(uint64_t bitfield, int size, DeoptObject value)
       : Base(bitfield), size_(size), value_(value) {}
 
+  explicit InlinedAllocation(uint64_t bitfield, int size,
+                             CapturedAllocation captured_allocation)
+      : Base(bitfield),
+        size_(size),
+        captured_allocation_(captured_allocation) {}
+
   Input& allocation_block() { return input(0); }
 
   static constexpr OpProperties kProperties = OpProperties::NotIdempotent();
@@ -5103,6 +5177,10 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
   int size() const { return size_; }
   const DeoptObject& value() const { return value_; }
   DeoptObject& value() { return value_; }
+
+  const CapturedAllocation& captured_allocation() const {
+    return captured_allocation_;
+  }
 
   int offset() const {
     DCHECK_NE(offset_, -1);
@@ -5121,7 +5199,10 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
 
  private:
   int size_;
-  DeoptObject value_;
+  union {
+    DeoptObject value_;  // TODO: remove this
+    CapturedAllocation captured_allocation_;
+  };
   int non_escaping_use_count_ = 0;
   bool has_escaped_ = true;  // Escaped by default.
   int offset_ = -1;  // Set by AllocationBlock.

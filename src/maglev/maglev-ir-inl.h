@@ -77,21 +77,19 @@ void DeepForEachInputSingleFrameImpl(
   }
 }
 
-template <typename Function>
-void DeepForFastContext(FastContext context, InputLocation*& input_location,
-                        Function&& f) {
-  f(context.previous_context, input_location);
-  if (context.extension.has_value()) {
-    f(context.extension.value(), input_location);
-  }
-}
+// template <typename Function>
+// void DeepForFastContext(FastContext context, InputLocation*& input_location,
+//                         Function&& f) {
+//   f(context.previous_context, input_location);
+//   if (context.extension.has_value()) {
+//     f(context.extension.value(), input_location);
+//   }
+// }
 
 template <typename Function>
 void DeepForDeoptObject(DeoptObject object, InputLocation*& input_location,
                         Function&& f) {
   switch (object.type) {
-    case DeoptObject::kObject:
-    case DeoptObject::kFixedArray:
     case DeoptObject::kArguments:
     case DeoptObject::kMappedArgumentsElements:
     case DeoptObject::kInlinedUnmappedArgumentsElements:
@@ -99,9 +97,9 @@ void DeepForDeoptObject(DeoptObject object, InputLocation*& input_location,
       // TODO(victorgomes); Either we do not support elision or it doesn't
       // contain any runtime value.
       break;
-    case DeoptObject::kContext:
-      DeepForFastContext(object.context, input_location, f);
-      break;
+      // case DeoptObject::kContext:
+      //   DeepForFastContext(object.context, input_location, f);
+      //   break;
   }
 }
 

@@ -999,6 +999,8 @@ class MaglevGraphBuilder {
                                      ContextSlotMutability slot_mutability);
   void StoreAndCacheContextSlot(ValueNode* context, int offset,
                                 ValueNode* value);
+  ValueNode* TryGetParentContext(ValueNode* node);
+  void MinimizeContextChainDepth(ValueNode** context, size_t* depth);
   void BuildLoadContextSlot(ValueNode* context, size_t depth, int slot_index,
                             ContextSlotMutability slot_mutability);
   void BuildStoreContextSlotHelper(ValueNode* context, size_t depth,
@@ -2024,6 +2026,8 @@ class MaglevGraphBuilder {
 
   InlinedAllocation* ExtendOrReallocateCurrentAllocationBlock(
       int size, AllocationType allocation_type, DeoptObject value);
+  InlinedAllocation* ExtendOrReallocateCurrentAllocationBlock(
+      int size, AllocationType allocation_type, CapturedAllocation value);
   void ClearCurrentAllocationBlock();
 
   inline void AddDeoptUse(ValueNode* node) {
@@ -2034,21 +2038,16 @@ class MaglevGraphBuilder {
     node->add_use();
   }
 
-  void AddDeoptUse(FastContext obj);
+  // void AddDeoptUse(FastContext obj);
   void AddDeoptUse(DeoptObject obj);
   void AddNonEscapingUses(InlinedAllocation* allocation, int use_count);
 
   ReduceResult TryBuildFastCreateObjectOrArrayLiteral(
       const compiler::LiteralFeedback& feedback);
-  base::Optional<FastObject> TryReadBoilerplateForFastLiteral(
+  base::Optional<CapturedObject> TryReadBoilerplateForFastLiteral(
       compiler::JSObjectRef boilerplate, AllocationType allocation,
       int max_depth, int* max_properties);
-  ValueNode* BuildAllocateFastObject(FastObject object,
-                                     AllocationType allocation);
-  ValueNode* BuildAllocateFastObject(FastField value,
-                                     AllocationType allocation);
-  ValueNode* BuildAllocateFastObject(FastFixedArray array,
-                                     AllocationType allocation);
+
   ValueNode* BuildAllocateFastObject(FastArgumentsElements elements,
                                      AllocationType allocation);
   ValueNode* BuildAllocateFastObject(
@@ -2059,8 +2058,14 @@ class MaglevGraphBuilder {
                                      AllocationType allocation);
   ValueNode* BuildAllocateFastObject(FastArgumentsObject arguments,
                                      AllocationType allocation);
-  ValueNode* BuildAllocateFastObject(FastContext object,
-                                     AllocationType allocation);
+
+  ValueNode* GetValueNodeForCapturedValue(CapturedValue& value,
+                                          AllocationType allocation);
+  ValueNode* BuildInlinedAllocation(Float64 number, AllocationType allocation);
+  ValueNode* BuildInlinedAllocation(CapturedFixedDoubleArray array,
+                                    AllocationType allocation);
+  ValueNode* BuildInlinedAllocation(CapturedObject object,
+                                    AllocationType allocation);
 
   ValueNode* GetArgumentsElementsLength(FastUnmappedArgumentsElements elements);
   ValueNode* GetArgumentsElementsLength(FastArgumentsElements elements);
@@ -2071,6 +2076,9 @@ class MaglevGraphBuilder {
 
   template <CreateArgumentsType type>
   FastArgumentsObject BuildFastArgumentsObject();
+
+  template <CreateArgumentsType type>
+  CapturedObject BuildCapturedArgumentsObject();
   template <CreateArgumentsType type>
   ValueNode* BuildAndAllocateArgumentsObject();
 

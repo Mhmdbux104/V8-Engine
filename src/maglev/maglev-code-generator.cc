@@ -1357,125 +1357,125 @@ class MaglevFrameTranslationBuilder {
     translation_array_builder_->StoreLiteral(GetDeoptLiteral(*value));
   }
 
-  void BuildFastObject(const FastObject& object) {
-    if (!TryDeduplicateObject(object.id)) {
-      return;
-    }
-    translation_array_builder_->BeginCapturedObject(object.instance_size /
-                                                    kTaggedSize);
-    translation_array_builder_->StoreLiteral(
-        GetDeoptLiteral(*object.map.object()));
-    translation_array_builder_->StoreLiteral(
-        GetDeoptLiteral(ReadOnlyRoots(local_isolate_).empty_fixed_array()));
-    BuildFastFixedArray(object.elements);
-    if (object.js_array_length.has_value()) {
-      translation_array_builder_->StoreLiteral(
-          GetDeoptLiteral(*object.js_array_length->object()));
-    }
-    for (int i = 0; i < object.inobject_properties; i++) {
-      BuildFieldValue(object.fields[i]);
-    }
-  }
+  // void BuildFastObject(const FastObject& object) {
+  //   if (!TryDeduplicateObject(object.id)) {
+  //     return;
+  //   }
+  //   translation_array_builder_->BeginCapturedObject(object.instance_size /
+  //                                                   kTaggedSize);
+  //   translation_array_builder_->StoreLiteral(
+  //       GetDeoptLiteral(*object.map.object()));
+  //   translation_array_builder_->StoreLiteral(
+  //       GetDeoptLiteral(ReadOnlyRoots(local_isolate_).empty_fixed_array()));
+  //   BuildFastFixedArray(object.elements);
+  //   if (object.js_array_length.has_value()) {
+  //     translation_array_builder_->StoreLiteral(
+  //         GetDeoptLiteral(*object.js_array_length->object()));
+  //   }
+  //   for (int i = 0; i < object.inobject_properties; i++) {
+  //     BuildFieldValue(object.fields[i]);
+  //   }
+  // }
 
-  void BuildFastContext(FastContext context,
-                        const InputLocation*& input_location) {
-    if (!TryDeduplicateObject(context, input_location)) {
-      return;
-    }
-    translation_array_builder_->BeginCapturedObject(context.length + 2);
-    translation_array_builder_->StoreLiteral(
-        GetDeoptLiteral(*context.map.object()));
-    translation_array_builder_->StoreLiteral(
-        GetDeoptLiteral(Smi::FromInt(context.length)));
-    translation_array_builder_->StoreLiteral(
-        GetDeoptLiteral(context.scope_info));
-    BuildDeoptFrameSingleValue(context.previous_context, input_location);
-    if (context.extension.has_value()) {
-      BuildDeoptFrameSingleValue(context.extension.value(), input_location);
-    }
-    int idx = context.extension.has_value()
-                  ? Context::MIN_CONTEXT_EXTENDED_SLOTS
-                  : Context::MIN_CONTEXT_SLOTS;
-    Tagged<Undefined> undefined =
-        ReadOnlyRoots(local_isolate_).undefined_value();
-    for (; idx < context.length; ++idx) {
-      translation_array_builder_->StoreLiteral(GetDeoptLiteral(undefined));
-    }
-  }
+  // void BuildFastContext(FastContext context,
+  //                       const InputLocation*& input_location) {
+  //   if (!TryDeduplicateObject(context, input_location)) {
+  //     return;
+  //   }
+  //   translation_array_builder_->BeginCapturedObject(context.length + 2);
+  //   translation_array_builder_->StoreLiteral(
+  //       GetDeoptLiteral(*context.map.object()));
+  //   translation_array_builder_->StoreLiteral(
+  //       GetDeoptLiteral(Smi::FromInt(context.length)));
+  //   translation_array_builder_->StoreLiteral(
+  //       GetDeoptLiteral(context.scope_info));
+  //   BuildDeoptFrameSingleValue(context.previous_context, input_location);
+  //   if (context.extension.has_value()) {
+  //     BuildDeoptFrameSingleValue(context.extension.value(), input_location);
+  //   }
+  //   int idx = context.extension.has_value()
+  //                 ? Context::MIN_CONTEXT_EXTENDED_SLOTS
+  //                 : Context::MIN_CONTEXT_SLOTS;
+  //   Tagged<Undefined> undefined =
+  //       ReadOnlyRoots(local_isolate_).undefined_value();
+  //   for (; idx < context.length; ++idx) {
+  //     translation_array_builder_->StoreLiteral(GetDeoptLiteral(undefined));
+  //   }
+  // }
 
-  void BuildFieldValue(const FastField value) {
-    switch (value.type) {
-      case FastField::kUninitialized:
-        translation_array_builder_->StoreLiteral(GetDeoptLiteral(
-            ReadOnlyRoots(local_isolate_).one_pointer_filler_map()));
-        break;
-      case FastField::kObject:
-        BuildFastObject(value.object);
-        break;
-      case FastField::kMutableDouble:
-        BuildHeapNumber(value.mutable_double_value);
-        break;
-      case FastField::kConstant:
-        translation_array_builder_->StoreLiteral(
-            GetDeoptLiteral(*value.constant_value.object()));
-        break;
-    }
-  }
+  // void BuildFieldValue(const FastField value) {
+  //   switch (value.type) {
+  //     case FastField::kUninitialized:
+  //       translation_array_builder_->StoreLiteral(GetDeoptLiteral(
+  //           ReadOnlyRoots(local_isolate_).one_pointer_filler_map()));
+  //       break;
+  //     case FastField::kObject:
+  //       BuildFastObject(value.object);
+  //       break;
+  //     case FastField::kMutableDouble:
+  //       BuildHeapNumber(value.mutable_double_value);
+  //       break;
+  //     case FastField::kConstant:
+  //       translation_array_builder_->StoreLiteral(
+  //           GetDeoptLiteral(*value.constant_value.object()));
+  //       break;
+  //   }
+  // }
 
-  void BuildFastFixedArray(const FastFixedArray array) {
-    switch (array.type) {
-      case FastFixedArray::kEmpty:
-        translation_array_builder_->StoreLiteral(
-            GetDeoptLiteral(ReadOnlyRoots(local_isolate_).empty_fixed_array()));
-        break;
-      case FastFixedArray::kCoW:
-        translation_array_builder_->StoreLiteral(
-            GetDeoptLiteral(*array.cow_value.object()));
-        break;
-      case FastFixedArray::kTagged:
-        if (!TryDeduplicateObject(array.id)) {
-          return;
-        }
-        translation_array_builder_->BeginCapturedObject(array.length + 2);
-        translation_array_builder_->StoreLiteral(
-            GetDeoptLiteral(*local_isolate_->factory()->fixed_array_map()));
-        translation_array_builder_->StoreLiteral(
-            GetDeoptLiteral(Smi::FromInt(array.length)));
-        for (int i = 0; i < array.length; i++) {
-          BuildFieldValue(array.values[i]);
-        }
-        break;
-      case FastFixedArray::kDouble:
-        if (!TryDeduplicateObject(array.id)) {
-          return;
-        }
-        translation_array_builder_->BeginCapturedObject(array.length + 2);
-        translation_array_builder_->StoreLiteral(GetDeoptLiteral(
-            *local_isolate_->factory()->fixed_double_array_map()));
-        translation_array_builder_->StoreLiteral(
-            GetDeoptLiteral(Smi::FromInt(array.length)));
-        for (int i = 0; i < array.length; i++) {
-          Float64 value = array.double_values[i];
-          if (value.is_hole_nan()) {
-            translation_array_builder_->StoreLiteral(GetDeoptLiteral(
-                ReadOnlyRoots(local_isolate_).the_hole_value()));
-          } else {
-            BuildHeapNumber(value);
-          }
-        }
-        break;
-    }
-  }
+  // void BuildFastFixedArray(const FastFixedArray array) {
+  //   switch (array.type) {
+  //     case FastFixedArray::kEmpty:
+  //       translation_array_builder_->StoreLiteral(
+  //           GetDeoptLiteral(ReadOnlyRoots(local_isolate_).empty_fixed_array()));
+  //       break;
+  //     case FastFixedArray::kCoW:
+  //       translation_array_builder_->StoreLiteral(
+  //           GetDeoptLiteral(*array.cow_value.object()));
+  //       break;
+  //     case FastFixedArray::kTagged:
+  //       if (!TryDeduplicateObject(array.id)) {
+  //         return;
+  //       }
+  //       translation_array_builder_->BeginCapturedObject(array.length + 2);
+  //       translation_array_builder_->StoreLiteral(
+  //           GetDeoptLiteral(*local_isolate_->factory()->fixed_array_map()));
+  //       translation_array_builder_->StoreLiteral(
+  //           GetDeoptLiteral(Smi::FromInt(array.length)));
+  //       for (int i = 0; i < array.length; i++) {
+  //         BuildFieldValue(array.values[i]);
+  //       }
+  //       break;
+  //     case FastFixedArray::kDouble:
+  //       if (!TryDeduplicateObject(array.id)) {
+  //         return;
+  //       }
+  //       translation_array_builder_->BeginCapturedObject(array.length + 2);
+  //       translation_array_builder_->StoreLiteral(GetDeoptLiteral(
+  //           *local_isolate_->factory()->fixed_double_array_map()));
+  //       translation_array_builder_->StoreLiteral(
+  //           GetDeoptLiteral(Smi::FromInt(array.length)));
+  //       for (int i = 0; i < array.length; i++) {
+  //         Float64 value = array.double_values[i];
+  //         if (value.is_hole_nan()) {
+  //           translation_array_builder_->StoreLiteral(GetDeoptLiteral(
+  //               ReadOnlyRoots(local_isolate_).the_hole_value()));
+  //         } else {
+  //           BuildHeapNumber(value);
+  //         }
+  //       }
+  //       break;
+  //   }
+  // }
 
   void BuildDeoptObject(const DeoptObject value,
                         const InputLocation*& input_location) {
     switch (value.type) {
-      case DeoptObject::kObject:
-        BuildFastObject(value.object);
-        break;
-      case DeoptObject::kFixedArray:
-        BuildFastFixedArray(value.fixed_array);
-        break;
+      // case DeoptObject::kObject:
+      //   BuildFastObject(value.object);
+      //   break;
+      // case DeoptObject::kFixedArray:
+      //   BuildFastFixedArray(value.fixed_array);
+      //   break;
       case DeoptObject::kArguments:
       case DeoptObject::kMappedArgumentsElements:
       case DeoptObject::kInlinedUnmappedArgumentsElements:
@@ -1485,9 +1485,9 @@ class MaglevFrameTranslationBuilder {
       case DeoptObject::kNumber:
         BuildHeapNumber(value.number);
         break;
-      case DeoptObject::kContext:
-        BuildFastContext(value.context, input_location);
-        break;
+        // case DeoptObject::kContext:
+        //   BuildFastContext(value.context, input_location);
+        //   break;
     }
   }
 
