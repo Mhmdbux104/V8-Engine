@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726df38d_5dfc82c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-08T15:09:55Z",
+      "side": 1,
+      "message": "PTAL. This matches equivalent checks in `FirstTimeTierUpToSparkplug`, but it\u0027s just slightly different enough that it\u0027s not worth de-duplicating.",
+      "revId": "4aca46b49b38a2c864129f943049e4382c7f2256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
