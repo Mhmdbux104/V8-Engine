@@ -232,6 +232,7 @@ ExternalPointerHandle ExternalPointerTable::AllocateAndInitializeEntry(
   if (IsManagedExternalPointerType(tag)) {
     ManagedResource* resource =
         reinterpret_cast<ManagedResource*>(initial_value);
+    DCHECK_EQ(resource->ept_entry_, kNullExternalPointerHandle);
     resource->owning_table_ = this;
     resource->ept_entry_ = handle;
   }
@@ -325,6 +326,8 @@ void ExternalPointerTable::Space::NotifyExternalPointerFieldInvalidated(
 
 void ExternalPointerTable::ManagedResource::ZapExternalPointerTableEntry() {
   owning_table_->Zap(ept_entry_);
+  ept_entry_ = kNullExternalPointerHandle;
+  owning_table_ = nullptr;
 }
 
 }  // namespace internal
