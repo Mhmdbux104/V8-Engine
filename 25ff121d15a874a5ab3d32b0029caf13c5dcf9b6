@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a0b5ea_52e3b93d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-08T14:52:30Z",
+      "side": 1,
+      "message": "Providing owners-override to unblock this fix as it is broken on main branch. LGTM\nPlease submit once the GCC bots passed.",
+      "revId": "25ff121d15a874a5ab3d32b0029caf13c5dcf9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
