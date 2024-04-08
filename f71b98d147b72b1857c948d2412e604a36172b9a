@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93db06a3_6907ebee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3370875
+      },
+      "writtenOn": "2024-04-08T20:19:16Z",
+      "side": 1,
+      "message": "Hello. This is my first contribution to V8, as external individual contributor. My Scala-to-Wasm compiler is directly affected by the mentioned issue https://issues.chromium.org/issues/333067164 so I thought I would give a try at solving (part of) it.\n\nAs I am an external contributor, I picked 2 reviewers, according to the rules I read at https://chromium.googlesource.com/chromium/src/+/master/docs/contributing.md#Code-review . Would you mind reviewing this CL?\n\nAlso, since I do not have access to running the CQ, could one of you trigger a CQ run? I have verified that at least `gm x64.debug mjsunit/wasm/*` locally passes.\n\nThank you in advance for considering this contribution.\n\nBest,\nSébastien Doeraene",
+      "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
