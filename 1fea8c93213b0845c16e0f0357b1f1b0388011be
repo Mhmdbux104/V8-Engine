@@ -33,6 +33,24 @@
       "message": "Can you explain to me how the code even compiles without `__`? I mean, forgetting the `__` is so easy, I wonder why it even compiles when you forget the `__`, and why it does something different depending on the `__`.",
       "revId": "1fea8c93213b0845c16e0f0357b1f1b0388011be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c66cadd_59f020e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-08T08:49:31Z",
+      "side": 1,
+      "message": "It didn\u0027t compile. But only on arm64 without the sandbox enabled. We only have such a bot on CI, not in the CQ.",
+      "parentUuid": "0e4d5eb7_3989beeb",
+      "revId": "1fea8c93213b0845c16e0f0357b1f1b0388011be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
