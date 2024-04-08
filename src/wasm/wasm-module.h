@@ -575,6 +575,8 @@ struct FunctionTypeFeedback {
   // {tierup_priority} is updated and used when triggering tier-up.
   // TODO(clemensb): This does not belong here; find a better place.
   int tierup_priority = 0;
+  // The size of the stack frame in liftoff in bytes.
+  uint32_t liftoff_stack_size = 0;
 
   static constexpr uint32_t kNonDirectCall = 0xFFFFFFFF;
 };
