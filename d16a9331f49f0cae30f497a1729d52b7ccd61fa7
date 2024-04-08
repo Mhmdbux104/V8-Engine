@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebcea72_663224a1",
+        "filename": "src/compiler/frame-states.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-08T12:44:25Z",
+      "side": 1,
+      "message": "Ack, thanks for clarifying. Agree to overlaying it if we need more.",
+      "parentUuid": "2cdce19d_d18db5da",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2584820e_182f8acc",
@@ -83,6 +101,24 @@
       "writtenOn": "2024-04-08T12:03:25Z",
       "side": 1,
       "message": "Shouldn\u0027t we also cache the value in `liftoff_stack_size_`?",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f060d6b_a322a66c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5010,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-08T12:44:25Z",
+      "side": 1,
+      "message": "That was the idea... 😐\nThanks for spotting it!\nAlso adding a bit more `CHECK`s here to make sure that the assumption \"we have type feedback and liftoff provided a frame size\" is valid.",
+      "parentUuid": "2584820e_182f8acc",
       "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f225f1ac_aee80e25",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7463,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-08T12:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df1033e_82db32dc",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd21c342_b36d6869",
@@ -117,6 +171,24 @@
       "writtenOn": "2024-04-08T12:03:25Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ee9ea4_04413979",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-08T12:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd21c342_b36d6869",
       "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
