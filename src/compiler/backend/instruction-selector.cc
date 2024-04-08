@@ -2471,7 +2471,9 @@ void InstructionSelectorT<Adapter>::VisitCall(node_t node, block_t handler) {
   }
 
   FrameStateDescriptor* frame_state_descriptor = nullptr;
+  bool needs_frame_state = false;
   if (call_descriptor->NeedsFrameState()) {
+    needs_frame_state = true;
     frame_state_descriptor = GetFrameStateDescriptor(call.frame_state());
   }
 
@@ -2523,7 +2525,8 @@ void InstructionSelectorT<Adapter>::VisitCall(node_t node, block_t handler) {
       }
 #endif
       opcode = kArchCallCFunction | ParamField::encode(gp_param_count) |
-               FPParamField::encode(fp_param_count);
+               FPParamField::encode(fp_param_count) |
+               NeedsFrameStateField::encode(needs_frame_state);
       break;
     }
     case CallDescriptor::kCallCodeObject:
