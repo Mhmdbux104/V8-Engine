@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13e0ad3_567cec18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-08T11:00:44Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: PTAL\n@manoskouk@chromium.org: FYI",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d8ec4d_fffb8893",
+        "filename": "src/compiler/frame-states.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-08T11:00:44Z",
+      "side": 1,
+      "message": "The good news: on 64 bits this doesn\u0027t cost us any extra bytes.\nThe bad news: This is highly specific to wasm and we push it to the super generic `FrameStateFunctionInfo`.\nOne could argue that the `Handle\u003cSharedFunctionInfo\u003e` is also very specific to JS\u0027 isolate-dependent compilation but I think we still try to keep wasm-specific stuff out of generic objects wherever possible.",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
