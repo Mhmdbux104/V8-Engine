@@ -34,6 +34,24 @@
       "parentUuid": "d19623c3_67f8c506",
       "revId": "5c5f223b29ffd9814958a3453cf18814b882d393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c1b76d_b0f5282e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-08T08:40:56Z",
+      "side": 1,
+      "message": "thanks, I think this is as good as we\u0027re going to get without a serious re-think of the simulator. Please do file a bug but I can\u0027t promise we\u0027ll find a better solution.",
+      "parentUuid": "b1910ce4_2a39855d",
+      "revId": "5c5f223b29ffd9814958a3453cf18814b882d393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
