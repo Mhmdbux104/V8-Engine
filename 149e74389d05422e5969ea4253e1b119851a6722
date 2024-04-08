@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0451bfa1_ca03b2db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-04-08T03:57:09Z",
+      "side": 1,
+      "message": "Thank you for the review! \n\nThose instructions are really not easy to understand. I spent a lot of time on looking through the manual. 😊",
+      "parentUuid": "97ed3786_1f115c16",
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa40747_90cba957",
@@ -82,6 +100,30 @@
       "writtenOn": "2024-04-03T14:53:35Z",
       "side": 1,
       "message": "FYI, CpuFeatureScope already checks by default whether the feature is available, so you could omit this DCHECK (as well as the other similar DCHECKs).",
+      "range": {
+        "startLine": 6165,
+        "startChar": 6,
+        "endLine": 6165,
+        "endChar": 45
+      },
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10518057_bad9d3be",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6165,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-04-08T03:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aa40747_90cba957",
       "range": {
         "startLine": 6165,
         "startChar": 6,
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16fa8f2f_aaa0b6a4",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-04-08T03:57:09Z",
+      "side": 1,
+      "message": "We want to avoid general simd256 shuffle, because it will bring significant regression than 2 simd128 shuffles.\n\nI don\u0027t know about other platforms, but at least under x64 this is the case, the mainly cost is from setting up the simd imm in register [1].\n\nI will add a comment below `SLPTree::BuildTreeRec  case Opcode::kSimd128Shuffle:`\n\nhttps://source.chromium.org/chromium/chromium/src/+/refs/tags/125.0.6405.1:v8/src/compiler/backend/x64/code-generator-x64.cc;l\u003d5963",
+      "parentUuid": "49b7c9a3_2fc2a8af",
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abaf7c8a_d41fb2e4",
@@ -132,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "139be47f_f2a622d7",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-04-08T03:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abaf7c8a_d41fb2e4",
+      "range": {
+        "startLine": 680,
+        "startChar": 58,
+        "endLine": 680,
+        "endChar": 65
+      },
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ada0fef7_891ec076",
@@ -145,6 +229,30 @@
       "writtenOn": "2024-04-03T14:53:35Z",
       "side": 1,
       "message": "Could you share more code with the `kS256Load32Transform` case? As far as I can see, only the `TransformKind`, `bytes_per_lane` and `\u003e\u003e 1`/`\u003e\u003e 2` change, so maybe just defining variables for those things and sharing the code would be nice.",
+      "range": {
+        "startLine": 701,
+        "startChar": 10,
+        "endLine": 725,
+        "endChar": 11
+      },
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acac8dd_2dc18b34",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-04-08T03:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada0fef7_891ec076",
       "range": {
         "startLine": 701,
         "startChar": 10,
@@ -191,6 +299,30 @@
       "writtenOn": "2024-04-04T08:36:50Z",
       "side": 1,
       "message": "Could you add a comment what the control byte returns?",
+      "range": {
+        "startLine": 187,
+        "startChar": 58,
+        "endLine": 187,
+        "endChar": 74
+      },
+      "revId": "149e74389d05422e5969ea4253e1b119851a6722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66aa8054_9498113f",
+        "filename": "src/wasm/simd-shuffle.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-04-08T03:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b49f419_716cedc5",
       "range": {
         "startLine": 187,
         "startChar": 58,
