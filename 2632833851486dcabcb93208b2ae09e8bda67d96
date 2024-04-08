@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "491d40c7_360d69a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-08T06:29:22Z",
+      "side": 1,
+      "message": "The msvc CI bot is still red. The trybot is also a 100% experiment and can be checked on CLs when showing \"additional results\". Commented on bug, since there is another issue (not ICU related).",
+      "revId": "2632833851486dcabcb93208b2ae09e8bda67d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
