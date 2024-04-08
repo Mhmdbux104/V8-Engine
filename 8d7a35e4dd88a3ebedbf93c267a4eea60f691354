@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe72f1c_c157d1aa",
+        "filename": "src/compiler/backend/instruction.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-08T11:56:11Z",
+      "side": 1,
+      "message": "We discussed that it should already be the case that deopt is only used if Liftoff code is already available. In that case, we already know the exact frame size.\nIf you still believe that this works, we should not it here.",
+      "revId": "8d7a35e4dd88a3ebedbf93c267a4eea60f691354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
