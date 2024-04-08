@@ -256,11 +256,18 @@ void ArrayBufferSweeper::Finalize() {
   DCHECK(!sweeping_in_progress());
 }
 
+void ArrayBufferSweeper::FinalizeAndDelete(ArrayBufferExtension* extension) {
+#ifdef V8_ENABLE_SANDBOX
+  current->ZapExternalPointerTableEntry();
+#endif  // V8_ENABLE_SANDBOX
+  delete extension;
+}
+
 void ArrayBufferSweeper::ReleaseAll(ArrayBufferList* list) {
   ArrayBufferExtension* current = list->head_;
   while (current) {
     ArrayBufferExtension* next = current->next();
-    delete current;
+    FinalizeAndDelete(current);
     current = next;
   }
   *list = ArrayBufferList();
@@ -357,7 +364,7 @@ ArrayBufferList ArrayBufferSweeper::SweepingJob::SweepListFull(
 
     if (!current->IsMarked()) {
       const size_t bytes = current->accounting_length();
-      delete current;
+      FinalizeAndDelete(current);
       if (bytes) freed_bytes_ += bytes;
     } else {
       current->Unmark();
@@ -383,7 +390,7 @@ void ArrayBufferSweeper::SweepingJob::SweepYoung() {
 
     if (!current->IsYoungMarked()) {
       size_t bytes = current->accounting_length();
-      delete current;
+      FinalizeAndDelete(current);
       if (bytes) freed_bytes_ += bytes;
     } else if ((treat_all_young_as_promoted_ ==
                 TreatAllYoungAsPromoted::kYes) ||

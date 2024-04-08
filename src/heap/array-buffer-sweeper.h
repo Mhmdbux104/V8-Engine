@@ -92,6 +92,8 @@ class ArrayBufferSweeper final {
                uint64_t trace_id);
   void Finalize();
 
+  void FinalizeAndDelete(ArrayBufferExtension* extension);
+
   void ReleaseAll(ArrayBufferList* extension);
 
   void DoSweep(SweepingType type, ThreadKind thread_kind, uint64_t trace_id);
