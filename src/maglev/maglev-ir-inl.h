@@ -111,26 +111,22 @@ void DeepForEachInputAndDeoptObject(
     InputLocation*& input_location, Function&& f,
     std::function<bool(interpreter::Register)> is_result_register =
         [](interpreter::Register) { return false; }) {
-  auto runf_and_next_location = [&f](first_argument<Function> node,
-                                     InputLocation*& input_location) {
-    f(node, input_location);
-    input_location++;
-  };
-  DeepForEachInputSingleFrameImpl(
-      frame, input_location,
-      [&runf_and_next_location](first_argument<Function> node,
-                                InputLocation*& input_location) {
+  std::function<void(first_argument<Function>, InputLocation*&)> update_node =
+      [&f, &update_node](first_argument<Function> node,
+                         InputLocation*& input_location) {
         if (const_if_function_first_arg_not_reference<InlinedAllocation,
                                                       Function>* alloc =
                 node->template TryCast<InlinedAllocation>()) {
           if (!alloc->HasEscaped()) {
             return DeepForDeoptObject(alloc->value(), input_location,
-                                      runf_and_next_location);
+                                      update_node);
           }
         }
-        runf_and_next_location(node, input_location);
-      },
-      is_result_register);
+        f(node, input_location);
+        input_location++;
+      };
+  DeepForEachInputSingleFrameImpl(frame, input_location, update_node,
+                                  is_result_register);
 }
 
 template <typename Function>
