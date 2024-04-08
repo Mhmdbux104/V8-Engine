@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5155a4eb_bbbf252d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-08T12:03:25Z",
+      "side": 1,
+      "message": "The previous \"wasm liftoff\" comment still applies, plus a few naming comments.",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39d8ec4d_fffb8893",
@@ -31,6 +48,75 @@
       "writtenOn": "2024-04-08T11:00:44Z",
       "side": 1,
       "message": "The good news: on 64 bits this doesn\u0027t cost us any extra bytes.\nThe bad news: This is highly specific to wasm and we push it to the super generic `FrameStateFunctionInfo`.\nOne could argue that the `Handle\u003cSharedFunctionInfo\u003e` is also very specific to JS\u0027 isolate-dependent compilation but I think we still try to keep wasm-specific stuff out of generic objects wherever possible.",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cdce19d_d18db5da",
+        "filename": "src/compiler/frame-states.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-08T12:03:25Z",
+      "side": 1,
+      "message": "General advice:\nWe started with that approach when introducing Wasm in V8 in 2016. Over time we changed that approach and now consider Wasm equally important as JS. So there is no need to try to avoid modifying JS-specific classes, instead we should extend or refactor as appropriate to also account for Wasm.\n\nSpecific to this spot: For now this is probably just fine as it is. If we need to add more stuff, then we could try to overlay the JS-specific fields and the Wasm-specific fields to save some memory.",
+      "parentUuid": "39d8ec4d_fffb8893",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2584820e_182f8acc",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5010,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-08T12:03:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also cache the value in `liftoff_stack_size_`?",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df1033e_82db32dc",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7463,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-08T12:03:25Z",
+      "side": 1,
+      "message": "This is a *frame* size, not *stack* size.",
+      "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd21c342_b36d6869",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-08T12:03:25Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "d16a9331f49f0cae30f497a1729d52b7ccd61fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
