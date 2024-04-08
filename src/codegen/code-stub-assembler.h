@@ -1799,6 +1799,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                          TNode<IntPtrT> index);
   TNode<IntPtrT> LoadPropertyArrayLength(TNode<PropertyArray> object);
 
+  TNode<IntPtrT> LoadInObjectPropertiesPtr(TNode<HeapObject> object);
+  TNode<IntPtrT> LoadInObjectPropertiesSize(TNode<HeapObject> object);
+
   // Load an element from an array and untag it and return it as Word32.
   // Array is any array-like type that has a fixed header followed by
   // tagged elements.
