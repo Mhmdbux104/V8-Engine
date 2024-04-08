@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b43a00_9202c593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-04-08T16:04:12Z",
+      "side": 1,
+      "message": "lgtm, but I don\u0027t have a +1 button here :-)",
+      "revId": "ded13baaeec745f049bc434874d644500e300439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
