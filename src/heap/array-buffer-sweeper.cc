@@ -260,6 +260,7 @@ void ArrayBufferSweeper::ReleaseAll(ArrayBufferList* list) {
   ArrayBufferExtension* current = list->head_;
   while (current) {
     ArrayBufferExtension* next = current->next();
+    current->ZapExternalPointerTableEntry();
     delete current;
     current = next;
   }
@@ -357,6 +358,7 @@ ArrayBufferList ArrayBufferSweeper::SweepingJob::SweepListFull(
 
     if (!current->IsMarked()) {
       const size_t bytes = current->accounting_length();
+      current->ZapExternalPointerTableEntry();
       delete current;
       if (bytes) freed_bytes_ += bytes;
     } else {
@@ -383,6 +385,7 @@ void ArrayBufferSweeper::SweepingJob::SweepYoung() {
 
     if (!current->IsYoungMarked()) {
       size_t bytes = current->accounting_length();
+      current->ZapExternalPointerTableEntry();
       delete current;
       if (bytes) freed_bytes_ += bytes;
     } else if ((treat_all_young_as_promoted_ ==
