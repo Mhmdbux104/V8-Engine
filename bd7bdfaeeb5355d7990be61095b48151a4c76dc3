@@ -16,6 +16,23 @@
       "message": "Hi Igor, this CL optimizes Object.assign by directly invoking memcpy.\n\nFor the below micro case:\n```\nvar a \u003d [];\nconst count \u003d 1e7;\nfor(let i \u003d 0; i \u003c count; i++){\n  a.push({});\n}\nvar b \u003d {a: 1, b: 2, c: 3, d: 4};\n\nvar startTime \u003d performance.now();\nfor(let i \u003d 0; i \u003c count; i++){\n  Object.assign(a[i],b);\n}\nvar endTime \u003d performance.now();\n\nconsole.log(`took ${endTime - startTime} milliseconds`);\n```\n\nIt shows a comparison `720ms` vs `270ms` in my local test.\n\nAs for spd3, it shows `3%` gain for `Charts-chartjs` case, and about `0.3%` overall gain.\n\nPTAL, thank you!",
       "revId": "bd7bdfaeeb5355d7990be61095b48151a4c76dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0bab3d_0132288c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-08T11:54:24Z",
+      "side": 1,
+      "message": "Hi Wenqin, I am actually already working on something like this. The problem with your approach is that the object is scanned for non-data properties on every assign. This leaves about half the performance improvement on the table and regresses the case where we can\u0027t use the fast case. Also, there are many more cases to exclude, like non-enumerable properties and such and heap numbers to be copied, etc.",
+      "revId": "bd7bdfaeeb5355d7990be61095b48151a4c76dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
