@@ -5,7 +5,9 @@
 #ifndef V8_COMPILER_TURBOSHAFT_SNAPSHOT_TABLE_OPINDEX_H_
 #define V8_COMPILER_TURBOSHAFT_SNAPSHOT_TABLE_OPINDEX_H_
 
+#include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/index.h"
+#include "src/compiler/turboshaft/sidetable.h"
 #include "src/compiler/turboshaft/snapshot-table.h"
 
 namespace v8::internal::compiler::turboshaft {
@@ -16,7 +18,7 @@ template <class Value, class KeyData = NoKeyData>
 class SparseOpIndexSnapshotTable : public SnapshotTable<Value, KeyData> {
  public:
   using Base = SnapshotTable<Value, KeyData>;
-  using Key = typename SnapshotTable<Value, KeyData>::Key;
+  using Key = typename Base::Key;
 
   explicit SparseOpIndexSnapshotTable(Zone* zone)
       : Base(zone), indices_to_keys_(zone) {}
@@ -67,6 +69,42 @@ class SparseOpIndexSnapshotTable : public SnapshotTable<Value, KeyData> {
     return key;
   }
   ZoneAbslFlatHashMap<OpIndex, Key> indices_to_keys_;
+};
+
+template <class Value, class KeyData = NoKeyData>
+class DenseOpIndexSnapshotTable : public SnapshotTable<Value, KeyData> {
+ public:
+  using Base = SnapshotTable<Value, KeyData>;
+  using Key = typename Base::Key;
+
+  DenseOpIndexSnapshotTable(Zone* zone, const Graph* graph)
+      : Base(zone), indices_to_keys_(zone, graph) {
+    indices_to_keys_.Reserve(graph->EndIndex());
+  }
+
+  using Base::Get;
+  Value Get(OpIndex idx) const {
+    Key key = indices_to_keys_[idx];
+    if (!key.valid()) return Value{};
+    return Base::Get(key);
+  }
+
+  using Base::Set;
+  bool Set(OpIndex idx, Value new_value) {
+    Key key = GetOrCreateKey(idx);
+    return Base::Set(key, new_value);
+  }
+
+ private:
+  Key GetOrCreateKey(OpIndex idx) {
+    Key key = indices_to_keys_[idx];
+    if (key.valid()) return key;
+    key = Base::NewKey();
+    indices_to_keys_[idx] = key;
+    return key;
+  }
+
+  GrowingOpIndexSidetable<Key> indices_to_keys_;
 };
 
 }  // namespace v8::internal::compiler::turboshaft

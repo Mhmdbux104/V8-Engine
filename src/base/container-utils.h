@@ -132,6 +132,12 @@ inline bool all_equal(const C& container, const T& value) {
                      [&](const auto& v) { return v == value; });
 }
 
+// Reverse {container}.
+template <typename C>
+inline void reverse(C& container) {
+  std::reverse(std::begin(container), std::end(container));
+}
+
 // Appends to vector {v} all the elements in the range {std::begin(container)}
 // and {std::end(container)}.
 template <typename V, typename C>

@@ -59,6 +59,17 @@ class GrowingSidetable {
     return table_[i];
   }
 
+  void Reserve(OpIndex reserve_up_to_index) {
+    DCHECK(reserve_up_to_index.valid());
+    size_t i = reserve_up_to_index.id();
+    if (i >= table_.size()) {
+      table_.resize(i + 1);
+      // Make sure we also get access to potential over-allocation by
+      // `resize()`.
+      table_.resize(table_.capacity());
+    }
+  }
+
   // Reset by filling the table with the default value instead of shrinking to
   // keep the memory for later phases.
   void Reset() { std::fill(table_.begin(), table_.end(), T{}); }

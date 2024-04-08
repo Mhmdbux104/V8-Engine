@@ -88,15 +88,17 @@ class SnapshotTableKey {
       : entry_(&entry) {}
 };
 
-template <class Value, class KeyData = NoKeyData>
+template <class ValueType, class KeyData = NoKeyData>
 class SnapshotTable {
  private:
   struct LogEntry;
   struct SnapshotData;
 
  public:
+  using Value = ValueType;
   using TableEntry = SnapshotTableEntry<Value, KeyData>;
   using Key = SnapshotTableKey<Value, KeyData>;
+  using RememberedState = size_t;
 
   // A `Snapshot` captures the state of the `SnapshotTable`.
   // A `Snapshot` is implemented as a pointer to internal data and is therefore
@@ -198,6 +200,17 @@ class SnapshotTable {
     StartNewSnapshot(base::VectorOf(predecessors), merge_fun, change_callback);
   }
 
+  RememberedState RememberState() const { return log_.size(); }
+  bool HasChangedSince(RememberedState remembered_state) const {
+    DCHECK_LE(remembered_state, log_.size());
+    return remembered_state < log_.size();
+  }
+  bool HasChangedSince(const Snapshot& snapshot) const {
+    DCHECK(snapshot.data_->IsSealed());
+    DCHECK_LE(snapshot.data_->log_end, log_.size());
+    return snapshot.data_->log_end < log_.size();
+  }
+
   Snapshot Seal() {
     current_snapshot_->Seal(log_.size());
     // Reseting the entries' `merge_offset` and `last_merged_predecessor`
@@ -265,7 +278,7 @@ class SnapshotTable {
   }
 
   // Returns true if {current_snapshot_} is sealed.
-  bool IsSealed() { return current_snapshot_->IsSealed(); }
+  bool IsSealed() const { return current_snapshot_->IsSealed(); }
 
  private:
   Zone* zone_;
