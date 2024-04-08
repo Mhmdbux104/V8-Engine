@@ -48,6 +48,11 @@ class V8_EXPORT_PRIVATE IsolateForPointerCompression final {
   IsolateForPointerCompression(IsolateT* isolate);  // NOLINT(runtime/explicit)
 
 #ifdef V8_COMPRESS_POINTERS
+  inline ExternalPointerTable& GetExternalPointerTableFor(
+      ExternalPointerTag tag);
+  inline ExternalPointerTable::Space* GetExternalPointerTableSpaceFor(
+      ExternalPointerTag tag, Address owning_slot);
+
   inline ExternalPointerTable& GetCppHeapPointerTable();
   inline ExternalPointerTable::Space* GetCppHeapPointerTableSpace();
 #endif  // V8_COMPRESS_POINTERS

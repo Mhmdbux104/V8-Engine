@@ -145,6 +145,11 @@ class V8_EXPORT_PRIVATE CompactibleExternalEntityTable
     base::Mutex invalidated_fields_mutex_;
   };
 
+  struct CompactionResult {
+    uint32_t start_of_evacuation_area;
+    bool success;
+  };
+  CompactionResult FinishCompaction(Space* space);
   inline void MaybeCreateEvacuationEntry(Space* space, uint32_t index,
                                          Address handle_location);
 };
