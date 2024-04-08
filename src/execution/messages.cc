@@ -17,6 +17,7 @@
 #include "src/objects/call-site-info-inl.h"
 #include "src/objects/foreign-inl.h"
 #include "src/objects/js-array-inl.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/struct-inl.h"
 #include "src/parsing/parse-info.h"
@@ -549,6 +550,46 @@ MaybeHandle<JSObject> ErrorUtils::Construct(Isolate* isolate,
   return ErrorUtils::Construct(isolate, target, new_target, message, options,
                                mode, caller,
                                ErrorUtils::StackTraceCollection::kEnabled);
+}
+
+MaybeHandle<JSObject> ErrorUtils::Construct(Isolate* isolate,
+                                            Handle<JSFunction> target,
+                                            Handle<Object> new_target,
+                                            Handle<Object> message,
+                                            Handle<Object> error,
+                                            Handle<Object> suppressed_error) {
+  FrameSkipMode mode = SKIP_FIRST;
+  Handle<Object> caller;
+
+  // When we're passed a JSFunction as new target, we can skip frames until that
+  // specific function is seen instead of unconditionally skipping the first
+  // frame.
+  if (IsJSFunction(*new_target)) {
+    mode = SKIP_UNTIL_SEEN;
+    caller = new_target;
+  }
+
+  Handle<JSObject> err;
+  MaybeHandle<JSObject> maybe_err =
+      ErrorUtils::Construct(isolate, target, new_target, message,
+                            isolate->factory()->undefined_value(), mode, caller,
+                            ErrorUtils::StackTraceCollection::kEnabled);
+  if (maybe_err.ToHandle(&err)) {
+    RETURN_ON_EXCEPTION(
+        isolate,
+        JSObject::SetOwnPropertyIgnoreAttributes(
+            err, isolate->factory()->Error_string(), error, DONT_ENUM),
+        JSObject);
+
+    RETURN_ON_EXCEPTION(isolate,
+                        JSObject::SetOwnPropertyIgnoreAttributes(
+                            err, isolate->factory()->SuppressedError_string(),
+                            suppressed_error, DONT_ENUM),
+                        JSObject);
+    return err;
+  }
+
+  return maybe_err;
 }
 
 MaybeHandle<JSObject> ErrorUtils::Construct(
