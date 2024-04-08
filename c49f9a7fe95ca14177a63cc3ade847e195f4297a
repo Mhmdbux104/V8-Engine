@@ -33,6 +33,24 @@
       "message": "LGTM. Are you referring to the PSWeb startup experiments in the commit message? Or was there some other experiment for very small functions specifically?",
       "revId": "c49f9a7fe95ca14177a63cc3ade847e195f4297a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aeaf9e7_900e5d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-08T09:45:15Z",
+      "side": 1,
+      "message": "Just the numbers that you shared, where it seemed like some small functions are called very often before tier-up is triggered (or completed).\nI didn\u0027t run any new experiments, so this is really just another ad-hoc adjustment of the tiering budget which \"seems to make sense\".",
+      "parentUuid": "2419d2f7_ae273a70",
+      "revId": "c49f9a7fe95ca14177a63cc3ade847e195f4297a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
