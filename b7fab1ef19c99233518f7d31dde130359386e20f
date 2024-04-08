@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdfe45f_47b00f57",
+        "filename": "src/snapshot/context-deserializer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-08T06:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a33921_b3acd5f5",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 13
+      },
+      "revId": "b7fab1ef19c99233518f7d31dde130359386e20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72b941f6_4804ff0d",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "250f23c6_8292494b",
+        "filename": "src/snapshot/context-deserializer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-08T06:23:17Z",
+      "side": 1,
+      "message": "Done. I left the new callsite in the CL as that\u0027s currently unused until Blink starts using wrappers.",
+      "parentUuid": "72b941f6_4804ff0d",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 13
+      },
+      "revId": "b7fab1ef19c99233518f7d31dde130359386e20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d5d980c_9e775f00",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-04-05T15:36:53Z",
       "side": 1,
       "message": "static assert that this alignment fits.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 35,
+        "endLine": 1131,
+        "endChar": 78
+      },
+      "revId": "b7fab1ef19c99233518f7d31dde130359386e20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "109971e6_e13b2c94",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-08T06:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5d980c_9e775f00",
       "range": {
         "startLine": 1131,
         "startChar": 35,
