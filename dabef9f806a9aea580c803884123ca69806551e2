@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbec6057_3aa15ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-08T06:43:57Z",
+      "side": 1,
+      "message": "Note that this broke our experimental iOS bot:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20iOS%20-%20sim%20-%20builder/13272/overview\n\nDoes this require newer xcode and MacOS-14? We\u0027re planning to do these upgrades, but we\u0027re not there yet.",
+      "revId": "dabef9f806a9aea580c803884123ca69806551e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
