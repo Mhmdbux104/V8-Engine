@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f699202_195b7a33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-08T19:47:36Z",
+      "side": 1,
+      "message": "PTAL. A small improvement on its own, and also a preparational step for a follow-up that will add another caller of the newly introduced helper function.",
+      "revId": "82c1b5290ab2ac0faf7625c88b4bc2aac80c11fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
