@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9408344_983629f0",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-08T12:24:18Z",
+      "side": 0,
+      "message": "Why is this code no longer needed here?",
+      "revId": "9113922d6e9490e4b92fd1f0524d30502bfe45d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
