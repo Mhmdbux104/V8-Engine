@@ -16,6 +16,24 @@
       "message": "Why is this code no longer needed here?",
       "revId": "9113922d6e9490e4b92fd1f0524d30502bfe45d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68810960_b51eb50b",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-08T13:39:22Z",
+      "side": 0,
+      "message": "Before, `AllocateEntry` was provided by the parent class.  Now, `AllocateEntry` from the parent is wrapped in `ExternalPointerTable::AllocateEntry` above, which includes this check.",
+      "parentUuid": "c9408344_983629f0",
+      "revId": "9113922d6e9490e4b92fd1f0524d30502bfe45d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

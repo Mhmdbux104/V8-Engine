@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94aa4576_c8c0e44c",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-08T13:39:22Z",
+      "side": 1,
+      "message": "I just gave a poke at it and wasn\u0027t able to come up with something satisfactory; it\u0027s like, which property are we Validate\u0027ing ? Looking again, I think I should re-inline this function into `Mark`, and then have a different validation in `Evacuate`.  The lazy-initialize / de-initialize logic is to cope with the mutator running concurrently.  But in `Evacuate` the mutator is stopped for scavenging or MinorMS, and the condition should be rather that `handle \u003d\u003d current_handle`.",
+      "parentUuid": "08702f96_9a75306c",
+      "range": {
+        "startLine": 226,
+        "startChar": 38,
+        "endLine": 228,
+        "endChar": 70
+      },
+      "revId": "5cd54240d2b7383c609cfd9f6c91af6f11b02c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "414b20b0_f8aeee41",
         "filename": "src/sandbox/external-pointer-table.cc",
         "patchSetId": 17
