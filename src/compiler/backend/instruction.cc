@@ -1183,6 +1183,14 @@ size_t GetConservativeFrameSizeInBytes(FrameStateType type,
           config);
       return info.frame_size_in_bytes();
     }
+#if V8_ENABLE_WEBASSEMBLY
+    case FrameStateType::kWasmLiftoffFunction:
+      // TODO(mliedtke): This is difficult to answer: What is the maximum frame
+      // size of a liftoff function? This can be more than the current locals +
+      // parameters + wasm value stack as there can be more spilled values than
+      // that (e.g. the cached memory start).
+      return 0;
+#endif  // V8_ENABLE_WEBASSEMBLY
   }
   UNREACHABLE();
 }
@@ -1245,6 +1253,10 @@ size_t FrameStateDescriptor::GetHeight() const {
       //   CreateJavaScriptBuiltinContinuationFrameState), and
       // - does *not* include the context.
       return parameters_count();
+#if V8_ENABLE_WEBASSEMBLY
+    case FrameStateType::kWasmLiftoffFunction:
+      return locals_count() + parameters_count();
+#endif
   }
   UNREACHABLE();
 }
