@@ -16,6 +16,24 @@
       "message": "FYI, looks like this causes failures on this FYI bot: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/31106/overview",
       "revId": "67b9a2503c6eefa1f27462e5c3dfd4b9ee2a9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c77e0f2b_8caa0cdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-08T14:43:56Z",
+      "side": 1,
+      "message": "Ah yeah, snapshot stress mode strikes again... I\u0027ve prepared a workaround fix here, let\u0027s see if it works: https://chromium-review.googlesource.com/c/v8/v8/+/5435074 Thanks!",
+      "parentUuid": "ce048156_af294a43",
+      "revId": "67b9a2503c6eefa1f27462e5c3dfd4b9ee2a9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
