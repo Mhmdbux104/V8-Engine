@@ -176,8 +176,7 @@ class Sweeper {
 
   void RawSweep(PageMetadata* p,
                 FreeSpaceTreatmentMode free_space_treatment_mode,
-                SweepingMode sweeping_mode, bool should_reduce_memory,
-                bool is_promoted_page);
+                SweepingMode sweeping_mode, bool should_reduce_memory);
 
   void AddPageImpl(AllocationSpace space, PageMetadata* page);
 
@@ -233,11 +232,11 @@ class Sweeper {
 
   PageMetadata* GetSweepingPageSafe(AllocationSpace space);
   MutablePageMetadata* GetPromotedPageSafe();
-  std::vector<MutablePageMetadata*> GetAllPromotedPagesForIterationSafe();
   bool TryRemoveSweepingPageSafe(AllocationSpace space, PageMetadata* page);
   bool TryRemovePromotedPageSafe(MutablePageMetadata* chunk);
 
   void PrepareToBeSweptPage(AllocationSpace space, PageMetadata* page);
+  void PrepareToBeIteratedPromotedPage(PageMetadata* page);
 
   static bool IsValidSweepingSpace(AllocationSpace space) {
     return space >= FIRST_SWEEPABLE_SPACE && space <= LAST_SWEEPABLE_SPACE;
@@ -323,7 +322,6 @@ class Sweeper {
   base::Mutex promoted_pages_iteration_notification_mutex_;
   base::ConditionVariable promoted_pages_iteration_notification_variable_;
   std::atomic<bool> promoted_page_iteration_in_progress_{false};
-  bool should_iterate_promoted_pages_ = false;
 };
 
 }  // namespace internal
