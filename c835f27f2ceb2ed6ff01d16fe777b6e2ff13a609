@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce3a8f5_0561e2ec",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6154,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-08T18:16:43Z",
+      "side": 1,
+      "message": "Note that this only uses `WordPtr` instead of `Word64`, so that it also successfully compiles (the C++ code) on 32 bit builds (i.e. the C++ code compiles). Note that independently this code is never used on 32 bit builds.",
+      "revId": "c835f27f2ceb2ed6ff01d16fe777b6e2ff13a609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
