@@ -45,6 +45,29 @@
       },
       "revId": "e7ed0c5dc2f807a026fd69c43d1f0b7cf9a812bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf48d16_d954e714",
+        "filename": "test/mjsunit/wasm/unicode.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T09:48:09Z",
+      "side": 1,
+      "message": "Hm, I guess, the one confusing part (same as for the previous code) could be quotation marks in the import name, so `Import #0 \"\"\" \"Hello World!\"` might look a bit strange. This could be an argument for using a single quotation mark `\u0027` as the magic name.",
+      "range": {
+        "startLine": 70,
+        "startChar": 43,
+        "endLine": 70,
+        "endChar": 48
+      },
+      "revId": "e7ed0c5dc2f807a026fd69c43d1f0b7cf9a812bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
