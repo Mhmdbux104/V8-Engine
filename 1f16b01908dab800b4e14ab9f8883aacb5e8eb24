@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e0a77c_a7f8919e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T12:02:04Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: Please review the delta as the +1 got removed. To make a proper test case pass a change to the liftoff assembler was required as well (see comment).",
+      "revId": "1f16b01908dab800b4e14ab9f8883aacb5e8eb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3911be_e7a613a7",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3710,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T12:02:04Z",
+      "side": 1,
+      "message": "We were using the unshifted index as condition. This resulted in oobs reported for in-bounds reads.",
+      "revId": "1f16b01908dab800b4e14ab9f8883aacb5e8eb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
