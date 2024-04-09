@@ -153,11 +153,12 @@ class MainAllocator {
   // space).
   V8_EXPORT_PRIVATE MainAllocator(
       LocalHeap* heap, SpaceWithLinearArea* space,
-      LinearAllocationArea* allocation_info = nullptr);
+      LinearAllocationArea* allocation_info = nullptr,
+      bool always_black = false);
 
   // Use this constructor for GC LABs/allocations.
   V8_EXPORT_PRIVATE MainAllocator(Heap* heap, SpaceWithLinearArea* space,
-                                  InGCTag);
+                                  InGCTag, bool always_black = false);
 
   // Returns the allocation pointer in this space.
   Address start() const { return allocation_info_->start(); }
@@ -348,6 +349,7 @@ class MainAllocator {
   std::unique_ptr<AllocatorPolicy> allocator_policy_;
 
   const bool supports_extending_lab_;
+  const bool always_black_;
 
   friend class AllocatorPolicy;
   friend class PagedSpaceAllocatorPolicy;

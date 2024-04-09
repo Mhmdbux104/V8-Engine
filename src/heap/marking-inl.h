@@ -149,6 +149,7 @@ inline void MarkingBitmap::ClearRange(MarkBitIndex start_index,
 
 // static
 MarkingBitmap* MarkingBitmap::FromAddress(Address address) {
+  static_assert(MemoryChunkLayout::kMarkingBitmapOffset == 304);
   Address metadata_address =
       MutablePageMetadata::FromAddress(address)->MetadataAddress();
   return Cast(metadata_address + MemoryChunkLayout::kMarkingBitmapOffset);
@@ -160,12 +161,6 @@ MarkBit MarkingBitmap::MarkBitFromAddress(Address address) {
   const auto mask = IndexInCellMask(index);
   MarkBit::CellType* cell = FromAddress(address)->cells() + IndexToCell(index);
   return MarkBit(cell, mask);
-}
-
-// static
-constexpr MarkingBitmap::MarkBitIndex MarkingBitmap::AddressToIndex(
-    Address address) {
-  return MemoryChunk::AddressToOffset(address) >> kTaggedSizeLog2;
 }
 
 // static

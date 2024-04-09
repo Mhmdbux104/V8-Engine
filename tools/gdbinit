@@ -11,6 +11,33 @@ Print a v8 JavaScript object
 Usage: job tagged_ptr
 end
 
+# Print whether the object is marked.
+define jim
+call _v8_internal_Is_Marked((void*)($arg0))
+end
+document job
+Print whether a v8 object is marked
+Usage: jim tagged_ptr
+end
+
+# Print cell address of the marking bitmap.
+define jmbc
+call _v8_internal_MarkBit_Cell((const void*)($arg0))
+end
+document job
+Print cell address of the marking bitmap
+Usage: jmbc tagged_ptr
+end
+
+# Print cell mask of the marking bitmap.
+define jmbm
+call _v8_internal_MarkBit_Mask((const void*)($arg0))
+end
+document job
+Print cell mask of the marking bitmap
+Usage: jmbm tagged_ptr
+end
+
 # Print content of V8 handles.
 python
 import gdb

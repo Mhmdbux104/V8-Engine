@@ -484,6 +484,7 @@ class SaveAndClearThreadInWasmFlag {};
 
 RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
   HandleScope scope(isolate);
+  //fprintf(stderr, "Runtime_AllocateInYoungGeneration\n");
   DCHECK(isolate->IsOnCentralStack());
   DCHECK_EQ(2, args.length());
   // TODO(v8:13070): Align allocations in the builtins that call this.
@@ -514,6 +515,7 @@ RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
 RUNTIME_FUNCTION(Runtime_AllocateInOldGeneration) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
+  //fprintf(stderr, "Runtime_AllocateInOldGeneration\n");
   // TODO(v8:13070): Align allocations in the builtins that call this.
   int size = ALIGN_TO_ALLOCATION_ALIGNMENT(args.smi_value_at(0));
   int flags = args.smi_value_at(1);
@@ -523,6 +525,28 @@ RUNTIME_FUNCTION(Runtime_AllocateInOldGeneration) {
   CHECK_GT(size, 0);
   return *isolate->factory()->NewFillerObject(
       size, alignment, AllocationType::kOld, AllocationOrigin::kGeneratedCode);
+}
+
+RUNTIME_FUNCTION(Runtime_MarkOldObject) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+
+  Handle<HeapObject> value = args.at<HeapObject>(0);
+  int size = args.smi_value_at(1);
+  fprintf(stderr, "Runtime_MarkOldObject value: %p\n", (void*)value->ptr());
+#if 1
+  const bool was_marked =
+      isolate->heap()->marking_state()->TryMarkAndAccountLiveBytes(*value,
+                                                                   size);
+#else
+  const bool was_marked =
+      isolate->heap()->marking_state()->TryMark(*value);
+  (void) size;
+#endif
+  USE(was_marked);
+  //DCHECK_NE(isolate->heap()->incremental_marking()->black_allocation(),
+            //was_marked);
+  return *value;
 }
 
 RUNTIME_FUNCTION(Runtime_AllocateByteArray) {

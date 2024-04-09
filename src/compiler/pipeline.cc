@@ -2185,7 +2185,9 @@ CompilationJob::Status WasmHeapStubCompilationJob::ExecuteJobImpl(
   }
   TraceWrapperCompilation("Turbofan", &info_, &data_);
   pipeline_.RunPrintAndVerify("V8.WasmMachineCode", true);
+#if 1
   pipeline_.Run<MemoryOptimizationPhase>();
+#endif
   pipeline_.ComputeScheduledGraph();
   if (pipeline_.SelectInstructionsAndAssemble(call_descriptor_)) {
     return CompilationJob::SUCCEEDED;
@@ -2751,9 +2753,11 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
     pipeline.Run<CsaEarlyOptimizationPhase>();
     pipeline.RunPrintAndVerify(CsaEarlyOptimizationPhase::phase_name(), true);
 
+#if 1
     // Optimize memory access and allocation operations.
     pipeline.Run<MemoryOptimizationPhase>();
     pipeline.RunPrintAndVerify(MemoryOptimizationPhase::phase_name(), true);
+#endif
 
     pipeline.Run<CsaOptimizationPhase>();
     pipeline.RunPrintAndVerify(CsaOptimizationPhase::phase_name(), true);
@@ -2932,8 +2936,10 @@ wasm::WasmCompilationResult Pipeline::GenerateCodeForWasmNativeStub(
   PipelineImpl pipeline(&data);
   pipeline.RunPrintAndVerify("V8.WasmNativeStubMachineCode", true);
 
+#if 1
   pipeline.Run<MemoryOptimizationPhase>();
   pipeline.RunPrintAndVerify(MemoryOptimizationPhase::phase_name(), true);
+#endif
 
   pipeline.ComputeScheduledGraph();
 
@@ -3204,8 +3210,10 @@ void Pipeline::GenerateCodeForWasmFunction(
     pipeline.RunPrintAndVerify(WasmBaseOptimizationPhase::phase_name(), true);
   }
 
+#if 1
   pipeline.Run<MemoryOptimizationPhase>();
   pipeline.RunPrintAndVerify(MemoryOptimizationPhase::phase_name(), true);
+#endif
 
   if (detected->has_gc() && v8_flags.wasm_opt) {
     // Run value numbering and machine operator reducer to optimize load/store

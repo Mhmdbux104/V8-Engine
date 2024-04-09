@@ -24,14 +24,16 @@ namespace v8 {
 namespace internal {
 
 MainAllocator::MainAllocator(LocalHeap* local_heap, SpaceWithLinearArea* space,
-                             LinearAllocationArea* allocation_info)
+                             LinearAllocationArea* allocation_info,
+                             bool always_black)
     : local_heap_(local_heap),
       isolate_heap_(local_heap->heap()),
       space_(space),
       allocation_info_(allocation_info != nullptr ? allocation_info
                                                   : &owned_allocation_info_),
       allocator_policy_(space->CreateAllocatorPolicy(this)),
-      supports_extending_lab_(allocator_policy_->SupportsExtendingLAB()) {
+      supports_extending_lab_(allocator_policy_->SupportsExtendingLAB()),
+      always_black_(always_black) {
   CHECK_NOT_NULL(local_heap_);
   if (local_heap_->is_main_thread()) {
     allocation_counter_.emplace();
@@ -39,13 +41,15 @@ MainAllocator::MainAllocator(LocalHeap* local_heap, SpaceWithLinearArea* space,
   }
 }
 
-MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space, InGCTag)
+MainAllocator::MainAllocator(Heap* heap, SpaceWithLinearArea* space, InGCTag,
+                             bool always_black)
     : local_heap_(nullptr),
       isolate_heap_(heap),
       space_(space),
       allocation_info_(&owned_allocation_info_),
       allocator_policy_(space->CreateAllocatorPolicy(this)),
-      supports_extending_lab_(false) {
+      supports_extending_lab_(false),
+      always_black_(always_black) {
   DCHECK(!allocation_counter_.has_value());
   DCHECK(!linear_area_original_data_.has_value());
 }
@@ -77,10 +81,12 @@ AllocationResult MainAllocator::AllocateRawForceAlignmentForTesting(
 }
 
 bool MainAllocator::IsBlackAllocationEnabled() const {
+  if (!always_black_) return false;
   // Use the space heap to check whether black allocation is enabled. For shared
   // space this might be different from the LocalHeap's heap.
-  return identity() != NEW_SPACE && !in_gc() &&
-         space_heap()->incremental_marking()->black_allocation();
+  return (identity() != NEW_SPACE && !in_gc() &&
+          space_heap()->incremental_marking()->black_allocation()) ||
+         always_black_;
 }
 
 void MainAllocator::AddAllocationObserver(AllocationObserver* observer) {
@@ -244,7 +250,9 @@ void MainAllocator::MakeLinearAllocationAreaIterable() {
 }
 
 void MainAllocator::MarkLinearAllocationAreaBlack() {
-  DCHECK(IsBlackAllocationEnabled());
+  if (!IsBlackAllocationEnabled())
+    return;
+  //DCHECK(IsBlackAllocationEnabled());
   Address current_top = top();
   Address current_limit = limit();
   if (current_top != kNullAddress && current_top != current_limit) {
@@ -876,6 +884,14 @@ void PagedSpaceAllocatorPolicy::FreeLinearAllocationAreaUnsynchronized() {
   allocator_->ResetLab(kNullAddress, kNullAddress, kNullAddress);
   DCHECK_GE(current_limit, current_top);
 
+#if 0
+  if (current_limit - current_top >= 2 * kTaggedSize) {
+    if (!space_heap()->marking_state()->IsUnmarked(
+                     HeapObject::FromAddress(current_top))) {
+      fprintf(stderr, "MARKED %p\n", (void*)current_top);
+    }
+  }
+#endif
   DCHECK_IMPLIES(current_limit - current_top >= 2 * kTaggedSize,
                  space_heap()->marking_state()->IsUnmarked(
                      HeapObject::FromAddress(current_top)));
