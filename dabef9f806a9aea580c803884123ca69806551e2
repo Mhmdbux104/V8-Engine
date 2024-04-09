@@ -34,6 +34,24 @@
       "parentUuid": "dbec6057_3aa15ff9",
       "revId": "dabef9f806a9aea580c803884123ca69806551e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc487ed_36a64aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2024-04-09T12:54:17Z",
+      "side": 1,
+      "message": "Yes you need the newer XCode. Previously the code was a fairly big hack (we basically extern\u0027d some symbol that was exported in MacOS but not defined for the iOS simulator). \n\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/ios-blink-dbg-fyi is a CI bot that is building all of chromium. The V8 bots need to be updated.",
+      "parentUuid": "8f29ac5a_431b426e",
+      "revId": "dabef9f806a9aea580c803884123ca69806551e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
