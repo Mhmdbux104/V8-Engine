@@ -16,6 +16,24 @@
       "message": "PTAL! This should fix https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/31106/overview \nThe snapshot stress mode is kind of awkward so this is a bit of a hack. But since I expect us to be able to eventually revert it, it\u0027s probably ok? WDYT?",
       "revId": "8cce7690f1ea34ae3e77eec20b4b465f1354ad20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f19e4b2_23b066d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-09T06:37:56Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/5425025 is probably useful for context. Basically, a EPT::ManagedResource is an external object whose lifetime is tied to the lifetime of its entry in the external pointer table. As such, there must always be one owning EPT, and in snapshot stress mode that invariant was previously violated.",
+      "parentUuid": "37ffb601_b60dd3d3",
+      "revId": "8cce7690f1ea34ae3e77eec20b4b465f1354ad20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
