@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae791233_4b197f1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-09T08:04:37Z",
+      "side": 1,
+      "message": "ptal,\n\nwe did extensive tests on this set of heuristics offline. Also, pinpoint confirms that it has less (than the originally proposed increase) js2 line item regressions (https://pinpoint-dot-chromeperf.appspot.com/job/1696e8eabe0000) and a +2% on sp3 (https://pinpoint-dot-chromeperf.appspot.com/job/13652dd63e0000) on the pixel6.",
+      "revId": "f01904379b9da999834ec54cde0a582baf7912ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
