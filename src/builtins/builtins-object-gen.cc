@@ -388,6 +388,111 @@ TF_BUILTIN(ObjectPrototypeHasOwnProperty, ObjectBuiltinsAssembler) {
   Return(CallRuntime(Runtime::kObjectHasOwnProperty, context, object, key));
 }
 
+void ObjectBuiltinsAssembler::CheckFastPathForObjectAssign(
+    TNode<JSReceiver> target, TNode<JSReceiver> source, Label* slow_path) {
+  TVARIABLE(IntPtrT, var_result_index, IntPtrConstant(0));
+  TVARIABLE(IntPtrT, var_descriptor_number, IntPtrConstant(0));
+  TNode<Map> so_map = LoadMap(source);
+  TNode<Map> to_map = LoadMap(target);
+  Label loop(this, {&var_descriptor_number, &var_result_index}),
+      after_loop(this), next_descriptor(this);
+
+  // If the source or target is not JSObjects map, go slow path.
+  GotoIfNot(IsJSObjectMap(so_map), slow_path);
+  GotoIfNot(IsJSObjectMap(to_map), slow_path);
+
+  // If the source or target is dictionary or prototype map, go slow path.
+  TNode<Uint32T> target_field3 = LoadMapBitField3(to_map);
+  GotoIf(IsSetWord32<Map::Bits3::IsDictionaryMapBit>(target_field3), slow_path);
+  GotoIf(IsSetWord32<Map::Bits3::IsPrototypeMapBit>(target_field3), slow_path);
+
+  TNode<Uint32T> source_field3 = LoadMapBitField3(so_map);
+  GotoIf(IsSetWord32<Map::Bits3::IsDictionaryMapBit>(source_field3), slow_path);
+  GotoIf(IsSetWord32<Map::Bits3::IsPrototypeMapBit>(source_field3), slow_path);
+
+  // If the target is JSPrimitiveWrapper, go slow path.
+  GotoIf(IsJSPrimitiveWrapper(target), slow_path);
+
+  // If the properties count not suitable, go slow path.
+  TNode<UintPtrT> source_desc_number =
+      DecodeWordFromWord32<Map::Bits3::NumberOfOwnDescriptorsBits>(
+          source_field3);
+  TNode<UintPtrT> target_desc_number =
+      DecodeWordFromWord32<Map::Bits3::NumberOfOwnDescriptorsBits>(
+          target_field3);
+
+  GotoIf(WordEqual(source_desc_number, UintPtrConstant(0)), slow_path);
+  GotoIf(WordNotEqual(target_desc_number, UintPtrConstant(0)), slow_path);
+
+  // If the in-object properties offset did not match, go slow path.
+  TNode<IntPtrT> so_properties_index =
+      LoadMapInobjectPropertiesStartInWords(so_map);
+  TNode<IntPtrT> to_properties_index =
+      LoadMapInobjectPropertiesStartInWords(to_map);
+  GotoIfNot(IntPtrEqual(so_properties_index, to_properties_index), slow_path);
+
+  // If the instance size did not match, go slow path.
+  TNode<IntPtrT> so_inssize = LoadMapInstanceSizeInWords(so_map);
+  TNode<IntPtrT> to_inssize = LoadMapInstanceSizeInWords(to_map);
+  GotoIfNot(IntPtrEqual(so_inssize, to_inssize), slow_path);
+
+  // If the source object has elements, go slow path.
+  TNode<FixedArrayBase> source_elements = LoadElements(CAST(source));
+  GotoIfNot(TaggedEqual(source_elements, EmptyFixedArrayConstant()), slow_path);
+
+  // If the source and target didn't have a same prototype, go slow path.
+  TNode<HeapObject> so_proto = LoadMapPrototype(so_map);
+  TNode<HeapObject> to_proto = LoadMapPrototype(to_map);
+  GotoIf(TaggedNotEqual(so_proto, to_proto), slow_path);
+
+  TNode<DescriptorArray> descriptors = LoadMapDescriptors(so_map);
+  Goto(&loop);
+
+  // Check loop for source object properties.
+  BIND(&loop);
+  {
+    TNode<IntPtrT> descriptor_entry = var_descriptor_number.value();
+    TNode<Name> next_key =
+        LoadKeyByDescriptorEntry(descriptors, descriptor_entry);
+
+    // If there is a symbol in the source object, go slow path.
+    GotoIf(IsSymbol(next_key), slow_path);
+
+    TNode<Uint32T> details =
+        LoadDetailsByDescriptorEntry(descriptors, descriptor_entry);
+
+    TNode<Uint32T> kind = DecodeWord32<PropertyDetails::KindField>(details);
+
+    // If there is accessor in the source object, go slow path.
+    GotoIf(Word32Equal(
+               kind, Int32Constant(static_cast<int>(PropertyKind::kAccessor))),
+           slow_path);
+
+    // If there is a non-enumable property in the source object, go slow path.
+    TNode<Uint32T> attributes =
+        DecodeWord32<PropertyDetails::AttributesField>(details);
+    GotoIf(IsSetWord32(attributes, PropertyAttributes::DONT_ENUM), slow_path);
+
+    // If there is a heap object in the source object, go slow path.
+    TNode<Uint32T> representation =
+        DecodeWord32<PropertyDetails::RepresentationField>(details);
+    GotoIf(Word32Equal(representation, Int32Constant(Representation::kDouble)),
+           slow_path);
+
+    Increment(&var_result_index);
+    Goto(&next_descriptor);
+
+    BIND(&next_descriptor);
+    {
+      Increment(&var_descriptor_number);
+      Branch(IntPtrEqual(var_result_index.value(), source_desc_number),
+             &after_loop, &loop);
+    }
+  }
+
+  BIND(&after_loop);
+}
+
 // ES #sec-object.assign
 TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   TNode<IntPtrT> argc = ChangeInt32ToIntPtr(
@@ -397,24 +502,98 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   auto context = Parameter<Context>(Descriptor::kContext);
   TNode<Object> target = args.GetOptionalArgumentValue(0);
 
+  TVARIABLE(IntPtrT, slow_path_index, IntPtrConstant(1));
+
   // 1. Let to be ? ToObject(target).
   TNode<JSReceiver> to = ToObject_Inline(context, target);
 
-  Label done(this);
+  Label done(this), try_fast_path(this), slow_path(this);
   // 2. If only one argument was passed, return to.
-  GotoIf(UintPtrLessThanOrEqual(args.GetLengthWithoutReceiver(),
-                                IntPtrConstant(1)),
-         &done);
+  TNode<IntPtrT> args_length = args.GetLengthWithoutReceiver();
+  GotoIf(UintPtrLessThanOrEqual(args_length, IntPtrConstant(1)), &done);
+
+  Goto(&try_fast_path);
+
+  BIND(&try_fast_path);
+  {
+    Label fall_through_slow_path(this);
+
+    TNode<Object> source = args.GetOptionalArgumentValue(1);
+    GotoIf(IsNullOrUndefined(source), &slow_path);
+    TNode<JSReceiver> so = ToObject_Inline(context, source);
+
+    // Check for fast path
+    CheckFastPathForObjectAssign(to, so, &slow_path);
+
+    // Go fast path
+    TNode<ExternalReference> memcpy =
+        ExternalConstant(ExternalReference::libc_memcpy_function());
+    {
+      // Copy in object properties.
+      TNode<IntPtrT> source_properties = LoadInObjectPropertiesPtr(so);
+      TNode<IntPtrT> target_properties = LoadInObjectPropertiesPtr(to);
+
+      TNode<IntPtrT> so_inobj_size = LoadInObjectPropertiesSize(so);
+
+      CallCFunction(memcpy, MachineType::Pointer(),
+                    std::make_pair(MachineType::Pointer(), target_properties),
+                    std::make_pair(MachineType::Pointer(), source_properties),
+                    std::make_pair(MachineType::UintPtr(), so_inobj_size));
+    }
+
+    TNode<Map> source_map = LoadMap(so);
+    StoreMap(to, source_map);
+
+    {
+      // Copy backing store properties.
+      TNode<Object> source_properties =
+          LoadObjectField(so, JSObject::kPropertiesOrHashOffset);
+
+      GotoIf(TaggedIsSmi(source_properties), &fall_through_slow_path);
+      GotoIf(IsEmptyFixedArray(source_properties), &fall_through_slow_path);
+
+      TNode<PropertyArray> source_property_array = CAST(source_properties);
+
+      TNode<IntPtrT> length = LoadPropertyArrayLength(source_property_array);
+
+      TNode<IntPtrT> total_size = GetPropertyArrayAllocationSize(length);
+      TNode<HeapObject> array = Allocate(total_size, AllocationFlag::kNone);
+      StoreObjectField(to, JSObject::kPropertiesOrHashOffset, array);
+
+      TNode<IntPtrT> target_array_ptr =
+          IntPtrSub(BitcastTaggedToWord(array), IntPtrConstant(kHeapObjectTag));
+      TNode<IntPtrT> source_array_ptr =
+          IntPtrSub(BitcastTaggedToWord(source_property_array),
+                    IntPtrConstant(kHeapObjectTag));
+
+      CallCFunction(memcpy, MachineType::Pointer(),
+                    std::make_pair(MachineType::Pointer(), target_array_ptr),
+                    std::make_pair(MachineType::Pointer(), source_array_ptr),
+                    std::make_pair(MachineType::UintPtr(), total_size));
+    }
+
+    Goto(&fall_through_slow_path);
+
+    BIND(&fall_through_slow_path);
+    {
+      slow_path_index = IntPtrConstant(2);
+      Branch(IntPtrGreaterThan(args_length, IntPtrConstant(2)), &slow_path,
+             &done);
+    }
+  }
 
   // 3. Let sources be the List of argument values starting with the
   //    second argument.
   // 4. For each element nextSource of sources, in ascending index order,
-  args.ForEach(
-      [=](TNode<Object> next_source) {
-        CallBuiltin(Builtin::kSetDataProperties, context, to, next_source);
-      },
-      IntPtrConstant(1));
-  Goto(&done);
+  BIND(&slow_path);
+  {
+    args.ForEach(
+        [=](TNode<Object> next_source) {
+          CallBuiltin(Builtin::kSetDataProperties, context, to, next_source);
+        },
+        slow_path_index.value());
+    Goto(&done);
+  }
 
   // 5. Return to.
   BIND(&done);
