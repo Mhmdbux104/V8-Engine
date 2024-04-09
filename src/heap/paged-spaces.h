@@ -291,7 +291,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   // Expands the space by a single page and returns true on success.
   bool TryExpand(LocalHeap* local_heap, AllocationOrigin origin);
 
-  void RefineAllocatedBytesAfterSweeping(PageMetadata* page);
+  virtual void RefineAllocatedBytesAfterSweeping(PageMetadata* page);
 
  protected:
   // PagedSpaces that should be included in snapshots have different, i.e.,
@@ -445,6 +445,24 @@ class V8_EXPORT_PRIVATE OldSpace final : public PagedSpace {
       return heap()->OldArrayBufferBytes();
     return external_backing_store_bytes_[static_cast<int>(type)];
   }
+
+  void RefineAllocatedBytesAfterSweeping(PageMetadata* page) final;
+
+  void SetAllocatedOldSize(size_t old_size) { allocated_old_size_ = old_size; }
+
+  size_t YoungObjectsSize() const {
+    DCHECK_GE(Size(), allocated_old_size_);
+    return Size() - allocated_old_size_;
+  }
+
+  size_t OldObjectsSize() const {
+    DCHECK_GE(Size(), allocated_old_size_);
+    return allocated_old_size_;
+  }
+
+ private:
+  // TODO(bikineev): If updated on pretenuring, should likely be atomic.
+  size_t allocated_old_size_ = 0;
 };
 
 // -----------------------------------------------------------------------------

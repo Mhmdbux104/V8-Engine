@@ -100,6 +100,10 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // enabled, the trusted space is located outside of the sandbox and so its
     // content cannot be corrupted by an attacker.
     IS_TRUSTED = 1u << 19,
+
+    // Used in young generation checks. When major GC in progress, treat all
+    // objects as old.
+    IS_MAJOR_GC_IN_PROGRESS = 1u << 20,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
@@ -113,6 +117,7 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
       EVACUATION_CANDIDATE;
   static constexpr MainThreadFlags kIsInYoungGenerationMask =
       MainThreadFlags(FROM_PAGE) | MainThreadFlags(TO_PAGE);
+  static constexpr MainThreadFlags kIsInReadOnlyHeapMask = READ_ONLY_HEAP;
   static constexpr MainThreadFlags kIsLargePageMask = LARGE_PAGE;
   static constexpr MainThreadFlags kInSharedHeap = IN_WRITABLE_SHARED_SPACE;
   static constexpr MainThreadFlags kIncrementalMarking = INCREMENTAL_MARKING;
@@ -125,6 +130,9 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
       MainThreadFlags(POINTERS_TO_HERE_ARE_INTERESTING) |
       MainThreadFlags(POINTERS_FROM_HERE_ARE_INTERESTING) |
       MainThreadFlags(INCREMENTAL_MARKING);
+
+  static constexpr MainThreadFlags kIsInReadOnlyHeapOrMajorGCInProgressMask =
+      kIsInReadOnlyHeapMask | IS_MAJOR_GC_IN_PROGRESS;
 
   MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata)
       : main_thread_flags_(flags), metadata_(metadata) {}
@@ -172,7 +180,8 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   }
 
   V8_INLINE bool InYoungGeneration() const {
-    if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return false;
+    CHECK(false);
+    //if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return false;
     constexpr uintptr_t kYoungGenerationMask = FROM_PAGE | TO_PAGE;
     return GetFlags() & kYoungGenerationMask;
   }
@@ -216,6 +225,12 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   }
   V8_INLINE void ClearFlagsNonExecutable(MainThreadFlags flags) {
     return ClearFlagsUnlocked(flags);
+  }
+  V8_INLINE void SetMajorGCInProgress() {
+    SetFlagUnlocked(IS_MAJOR_GC_IN_PROGRESS);
+  }
+  V8_INLINE void ResetMajorGCInProgress() {
+    ClearFlagUnlocked(IS_MAJOR_GC_IN_PROGRESS);
   }
 
   Heap* GetHeap();
@@ -265,6 +280,10 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     return InYoungGeneration() && IsLargePage();
   }
   bool IsPinned() const { return IsFlagSet(PINNED); }
+
+  bool IsReadOnlyOrMajorMarkingOn() const {
+    return InReadOnlySpace() || IsFlagSet((IS_MAJOR_GC_IN_PROGRESS));
+  }
 
   V8_INLINE static constexpr bool IsAligned(Address address) {
     return (address & kAlignmentMask) == 0;

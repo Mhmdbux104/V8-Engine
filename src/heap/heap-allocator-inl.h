@@ -8,6 +8,7 @@
 #include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/heap/heap-allocator.h"
+#include "src/heap/incremental-marking.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/local-heap.h"
 #include "src/heap/main-allocator-inl.h"
@@ -111,13 +112,37 @@ V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult HeapAllocator::AllocateRaw(
     } else {
       switch (type) {
         case AllocationType::kYoung:
+#if 0
           allocation = new_space_allocator_->AllocateRaw(size_in_bytes,
                                                          alignment, origin);
+#else
+          // STICKY.
+          allocation = old_space_allocator_->AllocateRaw(size_in_bytes,
+                                                         alignment, origin);
+#endif
           break;
         case AllocationType::kMap:
         case AllocationType::kOld:
           allocation = old_space_allocator_->AllocateRaw(size_in_bytes,
                                                          alignment, origin);
+          if (!allocation.IsFailure()) {
+#if 1
+            // TODO: Check if `size_in_bytes` is correct.
+            const bool was_marked =
+                heap_->marking_state()->TryMarkAndAccountLiveBytes(
+                    allocation.ToObject(), size_in_bytes);
+#else
+            const bool was_marked =
+                heap_->marking_state()->TryMark(allocation.ToObject());
+#endif
+            //static_cast<OldSpace*>(old_space())
+                //->allocated_old_size_.fetch_add(size_in_bytes,
+                                                //std::memory_order_relaxed);
+            //fprintf(stderr, "Mark old object from C++: %p\n", (void*)allocation.ToAddress());
+            USE(was_marked);
+            DCHECK_NE(heap_->incremental_marking()->black_allocation(),
+                      was_marked);
+          }
           break;
         case AllocationType::kCode: {
           DCHECK_EQ(alignment, AllocationAlignment::kTaggedAligned);

@@ -1592,6 +1592,10 @@ class Heap final {
   // over all objects.
   V8_EXPORT_PRIVATE void MakeHeapIterable();
 
+  V8_EXPORT_PRIVATE void Unmark();
+  V8_EXPORT_PRIVATE void ActivateMajorGCFlag();
+  V8_EXPORT_PRIVATE void DeactivateMajorGCFlag();
+
   // Free all LABs in the heap.
   V8_EXPORT_PRIVATE void FreeLinearAllocationAreas();
 

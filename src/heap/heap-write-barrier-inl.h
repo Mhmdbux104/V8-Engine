@@ -10,6 +10,7 @@
 
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/marking-barrier.h"
+#include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/memory-chunk.h"
 #include "src/objects/compressed-slots-inl.h"
 #include "src/objects/maybe-object-inl.h"
@@ -34,6 +35,13 @@ V8_EXPORT_PRIVATE void Heap_GenerationalEphemeronKeyBarrierSlow(
 inline bool IsCodeSpaceObject(Tagged<HeapObject> object);
 inline bool IsTrustedSpaceObject(Tagged<HeapObject> object);
 
+inline bool InYoungGenerationSticky(MemoryChunk* chunk,
+                                    Tagged<HeapObject> object) {
+  return !chunk->IsReadOnlyOrMajorMarkingOn() &&
+         !MarkingBitmap::MarkBitFromAddressImpl(object.address())
+              .template Get<AccessMode::NON_ATOMIC>();
+}
+
 // Do not use these internal details anywhere outside of this file. These
 // internals are only intended to shortcut write barrier checks.
 namespace heap_internals {
@@ -48,10 +56,11 @@ inline void CombinedWriteBarrierInternal(Tagged<HeapObject> host,
 
   MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
 
-  const bool pointers_from_here_are_interesting =
-      !host_chunk->IsYoungOrSharedChunk();
   const bool is_marking = host_chunk->IsMarking();
 
+#if 0
+  const bool pointers_from_here_are_interesting =
+      !host_chunk->IsYoungOrSharedChunk();
   if (pointers_from_here_are_interesting &&
       value_chunk->IsYoungOrSharedChunk()) {
     // Generational or shared heap write barrier (old-to-new or old-to-shared).
@@ -62,6 +71,18 @@ inline void CombinedWriteBarrierInternal(Tagged<HeapObject> host,
   if (V8_UNLIKELY(is_marking)) {
     WriteBarrier::MarkingSlow(host, HeapObjectSlot(slot), value);
   }
+#else
+  // Marking barrier: mark value & record slots when marking is on.
+  if (V8_UNLIKELY(is_marking)) {
+    WriteBarrier::MarkingSlow(host, HeapObjectSlot(slot), value);
+  }
+
+  if (!InYoungGenerationSticky(host_chunk, host) &&
+      InYoungGenerationSticky(value_chunk, value)) {
+    // Generational or shared heap write barrier (old-to-new or old-to-shared).
+    Heap_CombinedGenerationalAndSharedBarrierSlow(host, slot.address(), value);
+  }
+#endif
 }
 
 }  // namespace heap_internals
@@ -207,7 +228,11 @@ inline void GenerationalBarrierForCode(Tagged<InstructionStream> host,
                                        Tagged<HeapObject> object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
   MemoryChunk* object_chunk = MemoryChunk::FromHeapObject(object);
+#if 0
   if (!object_chunk->InYoungGeneration()) return;
+#else
+  if (!InYoungGenerationSticky(object_chunk, object)) return;
+#endif
   Heap_GenerationalBarrierForCodeSlow(host, rinfo, object);
 }
 
@@ -217,7 +242,11 @@ inline WriteBarrierMode GetWriteBarrierModeForObject(
   DCHECK(Heap_PageFlagsAreConsistent(object));
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
   if (chunk->IsMarking()) return UPDATE_WRITE_BARRIER;
+#if 0
   if (chunk->InYoungGeneration()) return SKIP_WRITE_BARRIER;
+#else
+  if (InYoungGenerationSticky(chunk, object)) return SKIP_WRITE_BARRIER;
+#endif
   return UPDATE_WRITE_BARRIER;
 }
 
@@ -226,8 +255,14 @@ inline bool ObjectInYoungGeneration(Tagged<Object> object) {
   // v8_use_third_party_heap.
   if (v8_flags.single_generation) return false;
   if (object.IsSmi()) return false;
+#if 0
   return MemoryChunk::FromHeapObject(HeapObject::cast(object))
       ->InYoungGeneration();
+#else
+  return InYoungGenerationSticky(
+      MemoryChunk::FromHeapObject(HeapObject::cast(object)),
+      HeapObject::cast(object));
+#endif
 }
 
 inline bool IsReadOnlyHeapObject(Tagged<HeapObject> object) {
@@ -378,8 +413,12 @@ void WriteBarrier::GenerationalBarrierFromInternalFields(Tagged<JSObject> host,
                                                          size_t argc,
                                                          void** values) {
   auto* memory_chunk = MemoryChunk::FromHeapObject(host);
+#if 0
   if (V8_LIKELY(memory_chunk->InYoungGeneration())) return;
-  auto* cpp_heap = memory_chunk->GetHeap()->cpp_heap();
+#else
+  if (V8_LIKELY(InYoungGenerationSticky(memory_chunk, host))) return;
+#endif
+  auto* cpp_heap = memory_chunk->Metadata()->heap()->cpp_heap();
   if (!cpp_heap) return;
   for (size_t i = 0; i < argc; ++i) {
     if (!values[i]) continue;
@@ -392,7 +431,13 @@ void WriteBarrier::GenerationalBarrierFromInternalFields(Tagged<JSObject> host,
 // static
 template <typename T>
 bool WriteBarrier::IsRequired(Tagged<HeapObject> host, T value) {
-  if (MemoryChunk::FromHeapObject(host)->InYoungGeneration()) return false;
+#if 0
+  if (MemoryChunk::FromHeapObject(host)->InYoungGeneration())
+    return false;
+#else
+  if (InYoungGenerationSticky(MemoryChunk::FromHeapObject(host), host(host)))
+    return false;
+#endif
   if (IsSmi(value)) return false;
   if (value.IsCleared()) return false;
   Tagged<HeapObject> target = value.GetHeapObject();
@@ -402,8 +447,13 @@ bool WriteBarrier::IsRequired(Tagged<HeapObject> host, T value) {
 // static
 template <typename T>
 bool WriteBarrier::IsRequired(const HeapObjectLayout* host, T value) {
-  if (MemoryChunk::FromAddress(host->address())->InYoungGeneration())
+#if 0
+  if (MemoryChunk::FromHeapObject(host)->InYoungGeneration())
     return false;
+#else
+  if (InYoungGenerationSticky(MemoryChunk::FromHeapObject(host), host(host)))
+    return false;
+#endif
   if (IsSmi(value)) return false;
   if (value.IsCleared()) return false;
   Tagged<HeapObject> target = value.GetHeapObject();

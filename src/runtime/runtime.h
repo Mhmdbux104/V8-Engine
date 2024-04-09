@@ -219,6 +219,7 @@ namespace internal {
   F(AllocateByteArray, 1, 1)                               \
   F(AllocateInYoungGeneration, 2, 1)                       \
   F(AllocateInOldGeneration, 2, 1)                         \
+  F(MarkOldObject, 1, 1)                                   \
   F(AllocateSeqOneByteString, 1, 1)                        \
   F(AllocateSeqTwoByteString, 1, 1)                        \
   F(AllowDynamicFunction, 1, 1)                            \

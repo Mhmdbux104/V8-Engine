@@ -306,8 +306,11 @@ size_t FreeListManyCached::Free(const WritableFreeSpace& free_space,
 #endif
   }
 
+#if 0
+  // TODO(bikineev).
   DCHECK_EQ(page->AvailableInFreeList(),
             page->AvailableInFreeListFromAllocatedBytes());
+#endif
   return 0;
 }
 

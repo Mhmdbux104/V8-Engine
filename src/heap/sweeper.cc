@@ -79,10 +79,19 @@ class Sweeper::ConcurrentMinorSweeper final {
   bool ConcurrentSweepSpace(JobDelegate* delegate) {
     DCHECK(IsValidSweepingSpace(NEW_SPACE));
     while (!delegate->ShouldYield()) {
+#if 0
       PageMetadata* page = sweeper_->GetSweepingPageSafe(NEW_SPACE);
+#else
+      PageMetadata* page = sweeper_->GetSweepingPageSafe(OLD_SPACE);
+#endif
       if (page == nullptr) return true;
+#if 0
       local_sweeper_.ParallelSweepPage(page, NEW_SPACE,
                                        SweepingMode::kLazyOrConcurrent);
+#else
+      local_sweeper_.ParallelSweepPage(page, OLD_SPACE,
+                                       SweepingMode::kLazyOrConcurrent);
+#endif
     }
     TRACE_GC_NOTE("Sweeper::ConcurrentMinorSweeper Preempted");
     return false;
@@ -408,6 +417,7 @@ void Sweeper::LocalSweeper::ParallelSweepPage(PageMetadata* page,
     const FreeSpaceTreatmentMode free_space_treatment_mode =
         heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
                                  : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
+    // TODO: Fix NEW_SPACE here.
     sweeper_->RawSweep(
         page, free_space_treatment_mode, sweeping_mode,
         identity == NEW_SPACE
@@ -660,7 +670,11 @@ void Sweeper::StartMinorSweeping() {
   DCHECK_EQ(GarbageCollector::MINOR_MARK_SWEEPER,
             heap_->tracer()->GetCurrentCollector());
   minor_sweeping_state_.StartSweeping();
+#if 0
   int new_space_index = GetSweepSpaceIndex(NEW_SPACE);
+#else
+  int new_space_index = GetSweepSpaceIndex(OLD_SPACE);
+#endif
   std::sort(sweeping_list_[new_space_index].begin(),
             sweeping_list_[new_space_index].end(),
             ComparePagesForSweepingOrder);
@@ -779,8 +793,13 @@ void Sweeper::EnsureMajorCompleted() {
 void Sweeper::FinishMinorJobs() {
   if (!minor_sweeping_in_progress()) return;
 
+#if 0
   main_thread_local_sweeper_.ParallelSweepSpace(
       NEW_SPACE, SweepingMode::kLazyOrConcurrent);
+#else
+  main_thread_local_sweeper_.ParallelSweepSpace(
+      OLD_SPACE, SweepingMode::kLazyOrConcurrent);
+#endif
   // Array buffer sweeper may have grabbed a page for iteration to contribute.
   // Wait until it has finished iterating.
   main_thread_local_sweeper_.ContributeAndWaitForPromotedPagesIteration();
@@ -790,8 +809,13 @@ void Sweeper::FinishMinorJobs() {
   // All jobs are done but we still remain in sweeping state here.
   DCHECK(minor_sweeping_in_progress());
 
+#if 0
   CHECK(sweeping_list_[GetSweepSpaceIndex(NEW_SPACE)].empty());
   DCHECK(IsSweepingDoneForSpace(NEW_SPACE));
+#else
+  CHECK(sweeping_list_[GetSweepSpaceIndex(OLD_SPACE)].empty());
+  DCHECK(IsSweepingDoneForSpace(OLD_SPACE));
+#endif
 
   DCHECK_EQ(promoted_pages_for_iteration_count_,
             iterated_promoted_pages_count_);
@@ -850,6 +874,12 @@ V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(
   freed_bytes = reinterpret_cast<PagedSpaceBase*>(space)->FreeDuringSweep(
       free_start, size);
   if (should_reduce_memory) page->DiscardUnusedMemory(free_start, size);
+
+  // Clear the bitmap, since some fillers may still be marked from black
+  // allocation.
+  page->marking_bitmap()->ClearRange<AccessMode::NON_ATOMIC>(
+      MarkingBitmap::AddressToIndex(free_start),
+      MarkingBitmap::AddressToIndex(free_end));
 
   return freed_bytes;
 }
@@ -920,7 +950,9 @@ void Sweeper::CleanupTypedSlotsInFreeMemory(
 
 void Sweeper::ClearMarkBitsAndHandleLivenessStatistics(PageMetadata* page,
                                                        size_t live_bytes) {
+#if 0
   page->marking_bitmap()->Clear<AccessMode::NON_ATOMIC>();
+#endif
   // Keep the old live bytes counter of the page until RefillFreeList, where
   // the space size is refined.
   // The allocated_bytes() counter is precisely the total size of objects.
@@ -1160,13 +1192,23 @@ void Sweeper::AddPage(AllocationSpace space, PageMetadata* page) {
 }
 
 void Sweeper::AddNewSpacePage(PageMetadata* page) {
+#if 0
   DCHECK_EQ(NEW_SPACE, page->owner_identity());
   DCHECK_LE(page->AgeInNewSpace(), v8_flags.minor_ms_max_page_age);
+#endif
+#if 0
   size_t live_bytes = page->live_bytes();
   heap_->IncrementNewSpaceSurvivingObjectSize(live_bytes);
   heap_->IncrementYoungSurvivorsCounter(live_bytes);
+#endif
+#if 0
   AddPageImpl(NEW_SPACE, page);
+#else
+  AddPageImpl(OLD_SPACE, page);
+#endif
+#if 0
   page->IncrementAgeInNewSpace();
+#endif
 }
 
 void Sweeper::AddPageImpl(AllocationSpace space, PageMetadata* page) {
@@ -1185,6 +1227,7 @@ void Sweeper::AddPageImpl(AllocationSpace space, PageMetadata* page) {
 }
 
 void Sweeper::AddPromotedPage(MutablePageMetadata* chunk) {
+  // TODO(bikineev): DCHECK: Assert no sticky bits.
   DCHECK(heap_->IsMainThread());
   DCHECK(chunk->owner_identity() == OLD_SPACE ||
          chunk->owner_identity() == LO_SPACE);
@@ -1213,7 +1256,7 @@ void Sweeper::AddPromotedPage(MutablePageMetadata* chunk) {
 
 void Sweeper::PrepareToBeSweptPage(AllocationSpace space, PageMetadata* page) {
 #ifdef DEBUG
-  DCHECK_GE(page->area_size(), static_cast<size_t>(page->live_bytes()));
+  //DCHECK_GE(page->area_size(), static_cast<size_t>(page->live_bytes()));
   DCHECK_EQ(PageMetadata::ConcurrentSweepingState::kDone,
             page->concurrent_sweeping_state());
   page->ForAllFreeListCategories([page](FreeListCategory* category) {
@@ -1225,7 +1268,11 @@ void Sweeper::PrepareToBeSweptPage(AllocationSpace space, PageMetadata* page) {
   PagedSpaceBase* paged_space;
   if (space == NEW_SPACE) {
     DCHECK(v8_flags.minor_ms);
+#if 0
     paged_space = heap_->paged_new_space()->paged_space();
+#else
+    paged_space = heap_->paged_space(OLD_SPACE);
+#endif
   } else {
     paged_space = heap_->paged_space(space);
   }
@@ -1306,7 +1353,9 @@ bool Sweeper::ShouldRefillFreelistForSpace(AllocationSpace space) const {
 
 void Sweeper::SweepEmptyNewSpacePage(PageMetadata* page) {
   DCHECK(v8_flags.minor_ms);
+#if 0
   DCHECK_EQ(NEW_SPACE, page->owner_identity());
+#endif
   DCHECK_EQ(0, page->live_bytes());
   DCHECK(page->marking_bitmap()->IsClean());
   DCHECK(heap_->IsMainThread());
@@ -1314,8 +1363,12 @@ void Sweeper::SweepEmptyNewSpacePage(PageMetadata* page) {
   DCHECK_EQ(PageMetadata::ConcurrentSweepingState::kDone,
             page->concurrent_sweeping_state());
 
+#if 0
   PagedSpaceBase* paged_space =
       PagedNewSpace::From(heap_->new_space())->paged_space();
+#else
+  PagedSpaceBase* paged_space = heap_->old_space();
+#endif
 
   Address start = page->area_start();
   size_t size = page->area_size();

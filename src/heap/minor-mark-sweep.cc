@@ -79,7 +79,11 @@ class YoungGenerationMarkingVerifier : public MarkingVerifierBase {
 
   void Run() override {
     VerifyRoots();
+#if 0
     VerifyMarking(heap_->new_space());
+#else
+    VerifyMarking(heap_->old_space());
+#endif
   }
 
   GarbageCollector collector() const override {
@@ -203,6 +207,21 @@ void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
 }
 
 void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
+    DeleteRememberedSets() {
+  DCHECK(IsAcquired());
+  if (slots_type_ == SlotsType::kRegularSlots) {
+    if (slot_set_) SlotSet::Delete(slot_set_, chunk_->buckets());
+    if (background_slot_set_)
+      SlotSet::Delete(background_slot_set_, chunk_->buckets());
+  } else {
+    DCHECK_EQ(slots_type_, SlotsType::kTypedSlots);
+    DCHECK_NULL(background_slot_set_);
+    if (typed_slot_set_)
+      RememberedSet<OLD_TO_NEW>::DeleteTyped(std::move(*typed_slot_set_));
+  }
+}
+
+void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::
     DeleteSetsOnTearDown() {
   if (slots_type_ == SlotsType::kRegularSlots) {
     if (slot_set_) SlotSet::Delete(slot_set_, chunk_->buckets());
@@ -226,9 +245,15 @@ YoungGenerationRememberedSetsMarkingWorklist::
 
 YoungGenerationRememberedSetsMarkingWorklist::
     ~YoungGenerationRememberedSetsMarkingWorklist() {
+#if 0
   for (MarkingItem item : remembered_sets_marking_items_) {
     item.MergeAndDeleteRememberedSets();
   }
+#else
+  for (MarkingItem item : remembered_sets_marking_items_) {
+    item.DeleteRememberedSets();
+  }
+#endif
 }
 
 void YoungGenerationRememberedSetsMarkingWorklist::TearDown() {
@@ -293,7 +318,7 @@ void MinorMarkSweepCollector::FinishConcurrentMarking() {
 }
 
 void MinorMarkSweepCollector::StartMarking(bool force_use_background_threads) {
-#ifdef VERIFY_HEAP
+#if defined(VERIFY_HEAP) && 0
   if (v8_flags.verify_heap) {
     for (PageMetadata* page : *heap_->new_space()) {
       CHECK(page->marking_bitmap()->IsClean());
@@ -360,22 +385,38 @@ void MinorMarkSweepCollector::Finish() {
     }
     resize_new_space_ = ResizeNewSpaceMode::kNone;
 
+#if 0
     if (!heap_->new_space()->EnsureCurrentCapacity()) {
       heap_->FatalProcessOutOfMemory("NewSpace::EnsureCurrentCapacity");
     }
+#endif
   }
 
+#if 0
   heap_->new_space()->GarbageCollectionEpilogue();
+#else
+  //heap_->old_space()->GarbageCollectionEpilogue();
+#endif
 }
 
 void MinorMarkSweepCollector::CollectGarbage() {
   DCHECK(!heap_->mark_compact_collector()->in_use());
+#if 0
   DCHECK_NOT_NULL(heap_->new_space());
+#endif
   DCHECK(!heap_->array_buffer_sweeper()->sweeping_in_progress());
   DCHECK(!sweeper()->AreMinorSweeperTasksRunning());
+#if 0
   DCHECK(sweeper()->IsSweepingDoneForSpace(NEW_SPACE));
+#else
+  DCHECK(sweeper()->IsSweepingDoneForSpace(OLD_SPACE));
+#endif
 
+#if 0
   heap_->new_lo_space()->ResetPendingObject();
+#else
+  heap_->lo_space()->ResetPendingObject();
+#endif
 
   is_in_atomic_pause_.store(true, std::memory_order_relaxed);
 
@@ -439,9 +480,13 @@ class YoungStringForwardingTableCleaner final
 };
 
 bool IsUnmarkedObjectInYoungGeneration(Heap* heap, FullObjectSlot p) {
+#if 0
   DCHECK_IMPLIES(Heap::InYoungGeneration(*p), Heap::InToPage(*p));
   return Heap::InYoungGeneration(*p) &&
          !heap->non_atomic_marking_state()->IsMarked(HeapObject::cast(*p));
+#else
+  return Heap::InYoungGeneration(*p);
+#endif
 }
 
 }  // namespace
@@ -544,6 +589,12 @@ void MinorMarkSweepCollector::ClearNonLiveReferences() {
       ++it;
     }
   }
+
+  OldGenerationMemoryChunkIterator::ForAll(
+      heap_, [](MutablePageMetadata* chunk) {
+        chunk->ReleaseSlotSet(OLD_TO_NEW);
+        chunk->ReleaseSlotSet(OLD_TO_NEW_BACKGROUND);
+      });
 }
 
 namespace {
@@ -683,9 +734,11 @@ void MinorMarkSweepCollector::MarkLiveObjects() {
       *pretenuring_feedback_);
   pretenuring_feedback_.reset();
 
+#if 0
   if (v8_flags.minor_ms_trace_fragmentation) {
     TraceFragmentation();
   }
+#endif
 }
 
 void MinorMarkSweepCollector::DrainMarkingWorklist() {
@@ -769,6 +822,7 @@ void MinorMarkSweepCollector::TraceFragmentation() {
 
 namespace {
 
+#if 0
 // NewSpacePages with more live bytes than this threshold qualify for fast
 // evacuation.
 intptr_t NewSpacePageEvacuationThreshold() {
@@ -804,22 +858,29 @@ bool ShouldMovePage(PageMetadata* p, intptr_t live_bytes,
   }
   return should_move_page;
 }
+#endif
 
 }  // namespace
 
 bool MinorMarkSweepCollector::StartSweepNewSpace() {
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MINOR_MS_SWEEP_NEW);
+#if 0
   PagedSpaceForNewSpace* paged_space = heap_->paged_new_space()->paged_space();
+#else
+  auto* paged_space = heap_->old_space();
+#endif
   paged_space->ClearAllocatorState();
 
   int will_be_swept = 0;
   bool has_promoted_pages = false;
 
   DCHECK_EQ(Heap::ResizeNewSpaceMode::kNone, resize_new_space_);
+#if 0
   resize_new_space_ = heap_->ShouldResizeNewSpace();
   if (resize_new_space_ == Heap::ResizeNewSpaceMode::kShrink) {
     paged_space->StartShrinking();
   }
+#endif
 
   for (auto it = paged_space->begin(); it != paged_space->end();) {
     PageMetadata* p = *(it++);
@@ -827,24 +888,41 @@ bool MinorMarkSweepCollector::StartSweepNewSpace() {
 
     intptr_t live_bytes_on_page = p->live_bytes();
     if (live_bytes_on_page == 0) {
+#if 0
       if (paged_space->ShouldReleaseEmptyPage()) {
         paged_space->ReleasePage(p);
+#else
+      if (false) {
+#endif
       } else {
         sweeper()->SweepEmptyNewSpacePage(p);
       }
       continue;
     }
 
+#if 0
     if (ShouldMovePage(p, live_bytes_on_page, p->wasted_memory())) {
       heap_->new_space()->PromotePageToOldSpace(p);
       has_promoted_pages = true;
       sweeper()->AddPromotedPage(p);
+#else
+    if (false) {
+#endif
     } else {
       // Page is not promoted. Sweep it instead.
+#if 1
       sweeper()->AddNewSpacePage(p);
+#else
+      // We don't need to increment surviving object size, since everything is promoted.
+      sweeper()->AddPage(OLD_SPACE, p);
+#endif
       will_be_swept++;
     }
   }
+
+#if 1
+  paged_space->SetAllocatedOldSize(paged_space->Size());
+#endif
 
   if (v8_flags.gc_verbose) {
     PrintIsolate(heap_->isolate(),
@@ -857,13 +935,20 @@ bool MinorMarkSweepCollector::StartSweepNewSpace() {
 
 bool MinorMarkSweepCollector::SweepNewLargeSpace() {
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MINOR_MS_SWEEP_NEW_LO);
+#if 0
   NewLargeObjectSpace* new_lo_space = heap_->new_lo_space();
+#else
+  OldLargeObjectSpace* new_lo_space = heap_->lo_space();
+  PtrComprCageBase cage_base(heap_->isolate());
+#endif
   DCHECK_NOT_NULL(new_lo_space);
-  DCHECK_EQ(kNullAddress, heap_->new_lo_space()->pending_object());
+  DCHECK_EQ(kNullAddress, new_lo_space->pending_object());
 
   bool has_promoted_pages = false;
 
+#if 0
   OldLargeObjectSpace* old_lo_space = heap_->lo_space();
+#endif
 
   for (auto it = new_lo_space->begin(); it != new_lo_space->end();) {
     LargePageMetadata* current = *it;
@@ -873,6 +958,9 @@ bool MinorMarkSweepCollector::SweepNewLargeSpace() {
     if (!non_atomic_marking_state_->IsMarked(object)) {
       // Object is dead and page can be released.
       new_lo_space->RemovePage(current);
+#if 1
+      new_lo_space->decrement_object_size(object->Size(cage_base));
+#endif
       heap_->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
                                       current);
       continue;
@@ -880,11 +968,18 @@ bool MinorMarkSweepCollector::SweepNewLargeSpace() {
     chunk->ClearFlagNonExecutable(MemoryChunk::TO_PAGE);
     chunk->SetFlagNonExecutable(MemoryChunk::FROM_PAGE);
     current->ProgressBar().ResetIfEnabled();
+#if 0
     old_lo_space->PromoteNewLargeObject(current);
     has_promoted_pages = true;
     sweeper()->AddPromotedPage(current);
+#endif
   }
+#if 0
   new_lo_space->set_objects_size(0);
+#endif
+#if 1
+  new_lo_space->set_allocated_old_size(new_lo_space->SizeOfObjects());
+#endif
 
   return has_promoted_pages;
 }
@@ -926,10 +1021,16 @@ void MinorMarkSweepCollector::Sweep() {
 #endif
 
   sweeper()->StartMinorSweeperTasks();
+#if 0
   DCHECK_EQ(0, heap_->new_lo_space()->Size());
+#endif
   heap_->array_buffer_sweeper()->RequestSweep(
       ArrayBufferSweeper::SweepingType::kYoung,
+#if 0
       (heap_->new_space()->Size() == 0)
+#else
+      (heap_->old_space()->Size() == 0)
+#endif
           ? ArrayBufferSweeper::TreatAllYoungAsPromoted::kYes
           : ArrayBufferSweeper::TreatAllYoungAsPromoted::kNo);
 }
