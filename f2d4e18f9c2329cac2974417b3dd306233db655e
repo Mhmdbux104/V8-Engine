@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243a00e2_f4847e82",
+        "filename": "third_party/inspector_protocol/crdtp/json_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-04-09T16:58:37Z",
+      "side": 0,
+      "message": "Hi Simon, this change was made in this CL https://crrev.com/c/5331756 to fix a compilation problem. Without it gcc-12 fails with this error:\n```\nerror: loop variable ‘json_in’ of type ‘const std::string\u0026’ {aka ‘const std::__cxx11::basic_string\u003cchar\u003e\u0026’} binds to a temporary constructed from type ‘const char* const’ [-Werror\u003drange-loop-construct]\n```\nI\u0027ll make a CL to change it back.",
+      "revId": "f2d4e18f9c2329cac2974417b3dd306233db655e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
