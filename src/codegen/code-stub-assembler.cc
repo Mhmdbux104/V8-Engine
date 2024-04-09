@@ -14585,44 +14585,59 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
     {
       // Load the map of {lhs}.
       TNode<Map> lhs_map = LoadMap(CAST(lhs));
+      // Load the instance type of {lhs}.
+      TNode<Uint16T> lhs_instance_type = LoadMapInstanceType(lhs_map);
 
-      // Check if {lhs} is a HeapNumber.
-      Label if_lhsisnumber(this), if_lhsisnotnumber(this);
-      Branch(IsHeapNumberMap(lhs_map), &if_lhsisnumber, &if_lhsisnotnumber);
+      // Check if {lhs} is a String.
+      Label if_lhsisstring(this), if_lhsisnotstring(this);
+      Branch(IsStringInstanceType(lhs_instance_type), &if_lhsisstring,
+             &if_lhsisnotstring);
 
-      BIND(&if_lhsisnumber);
+      BIND(&if_lhsisstring);
       {
-        // Check if {rhs} is a Smi or a HeapObject.
-        Label if_rhsissmi(this), if_rhsisnotsmi(this);
-        Branch(TaggedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
+        // Load the instance type of {rhs}.
+        GotoIf(TaggedIsSmi(rhs), &if_not_equivalent_types);
+        TNode<Uint16T> rhs_instance_type = LoadInstanceType(CAST(rhs));
 
-        BIND(&if_rhsissmi);
+        // Check if {rhs} is also a String.
+        Label if_rhsisstring(this), if_rhsisnotstring(this);
+        Branch(IsStringInstanceType(rhs_instance_type), &if_rhsisstring,
+               &if_rhsisnotstring);
+
+        BIND(&if_rhsisstring);
         {
-          // Convert {lhs} and {rhs} to floating point values.
-          TNode<Float64T> lhs_value = LoadHeapNumberValue(CAST(lhs));
-          TNode<Float64T> rhs_value = SmiToFloat64(CAST(rhs));
-
-          CombineFeedback(var_type_feedback, CompareOperationFeedback::kNumber);
-
-          // Perform a floating point comparison of {lhs} and {rhs}.
-          Branch(Float64Equal(lhs_value, rhs_value), &if_equal, &if_notequal);
+          if (var_type_feedback != nullptr) {
+            TNode<Smi> lhs_feedback =
+                CollectFeedbackForString(lhs_instance_type);
+            TNode<Smi> rhs_feedback =
+                CollectFeedbackForString(rhs_instance_type);
+            *var_type_feedback = SmiOr(lhs_feedback, rhs_feedback);
+          }
+          BranchIfStringEqual(CAST(lhs), CAST(rhs), &end, &end, &result);
         }
 
-        BIND(&if_rhsisnotsmi);
+        BIND(&if_rhsisnotstring);
+        Goto(&if_not_equivalent_types);
+      }
+
+      BIND(&if_lhsisnotstring);
+      {
+        // Check if {lhs} is a HeapNumber.
+        Label if_lhsisnumber(this), if_lhsisnotnumber(this);
+
+        Branch(IsHeapNumberMap(lhs_map), &if_lhsisnumber, &if_lhsisnotnumber);
+
+        BIND(&if_lhsisnumber);
         {
-          TNode<HeapObject> rhs_ho = CAST(rhs);
-          // Load the map of {rhs}.
-          TNode<Map> rhs_map = LoadMap(rhs_ho);
+          // Check if {rhs} is a Smi or a HeapObject.
+          Label if_rhsissmi(this), if_rhsisnotsmi(this);
+          Branch(TaggedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
 
-          // Check if {rhs} is also a HeapNumber.
-          Label if_rhsisnumber(this), if_rhsisnotnumber(this);
-          Branch(IsHeapNumberMap(rhs_map), &if_rhsisnumber, &if_rhsisnotnumber);
-
-          BIND(&if_rhsisnumber);
+          BIND(&if_rhsissmi);
           {
             // Convert {lhs} and {rhs} to floating point values.
             TNode<Float64T> lhs_value = LoadHeapNumberValue(CAST(lhs));
-            TNode<Float64T> rhs_value = LoadHeapNumberValue(CAST(rhs));
+            TNode<Float64T> rhs_value = SmiToFloat64(CAST(rhs));
 
             CombineFeedback(var_type_feedback,
                             CompareOperationFeedback::kNumber);
@@ -14631,59 +14646,50 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
             Branch(Float64Equal(lhs_value, rhs_value), &if_equal, &if_notequal);
           }
 
-          BIND(&if_rhsisnotnumber);
-          Goto(&if_not_equivalent_types);
-        }
-      }
-
-      BIND(&if_lhsisnotnumber);
-      {
-        // Check if {rhs} is a Smi or a HeapObject.
-        Label if_rhsissmi(this), if_rhsisnotsmi(this);
-        Branch(TaggedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
-
-        BIND(&if_rhsissmi);
-        Goto(&if_not_equivalent_types);
-
-        BIND(&if_rhsisnotsmi);
-        {
-          // Load the instance type of {lhs}.
-          TNode<Uint16T> lhs_instance_type = LoadMapInstanceType(lhs_map);
-
-          // Check if {lhs} is a String.
-          Label if_lhsisstring(this, Label::kDeferred), if_lhsisnotstring(this);
-          Branch(IsStringInstanceType(lhs_instance_type), &if_lhsisstring,
-                 &if_lhsisnotstring);
-
-          BIND(&if_lhsisstring);
+          BIND(&if_rhsisnotsmi);
           {
-            // Load the instance type of {rhs}.
-            TNode<Uint16T> rhs_instance_type = LoadInstanceType(CAST(rhs));
+            TNode<HeapObject> rhs_ho = CAST(rhs);
+            // Load the map of {rhs}.
+            TNode<Map> rhs_map = LoadMap(rhs_ho);
 
-            // Check if {rhs} is also a String.
-            Label if_rhsisstring(this, Label::kDeferred),
-                if_rhsisnotstring(this);
-            Branch(IsStringInstanceType(rhs_instance_type), &if_rhsisstring,
-                   &if_rhsisnotstring);
+            // Check if {rhs} is also a HeapNumber.
+            Label if_rhsisnumber(this), if_rhsisnotnumber(this);
+            Branch(IsHeapNumberMap(rhs_map), &if_rhsisnumber,
+                   &if_rhsisnotnumber);
 
-            BIND(&if_rhsisstring);
+            BIND(&if_rhsisnumber);
             {
-              if (var_type_feedback != nullptr) {
-                TNode<Smi> lhs_feedback =
-                    CollectFeedbackForString(lhs_instance_type);
-                TNode<Smi> rhs_feedback =
-                    CollectFeedbackForString(rhs_instance_type);
-                *var_type_feedback = SmiOr(lhs_feedback, rhs_feedback);
-              }
-              BranchIfStringEqual(CAST(lhs), CAST(rhs), &end, &end, &result);
+              // Convert {lhs} and {rhs} to floating point values.
+              TNode<Float64T> lhs_value = LoadHeapNumberValue(CAST(lhs));
+              TNode<Float64T> rhs_value = LoadHeapNumberValue(CAST(rhs));
+
+              CombineFeedback(var_type_feedback,
+                              CompareOperationFeedback::kNumber);
+
+              // Perform a floating point comparison of {lhs} and {rhs}.
+              Branch(Float64Equal(lhs_value, rhs_value), &if_equal,
+                     &if_notequal);
             }
 
-            BIND(&if_rhsisnotstring);
+            BIND(&if_rhsisnotnumber);
             Goto(&if_not_equivalent_types);
           }
+        }
 
-          BIND(&if_lhsisnotstring);
+        BIND(&if_lhsisnotnumber);
+        {
+          // Check if {rhs} is a Smi or a HeapObject.
+          Label if_rhsissmi(this), if_rhsisnotsmi(this);
+          Branch(TaggedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
+
+          BIND(&if_rhsissmi);
+          Goto(&if_not_equivalent_types);
+
+          BIND(&if_rhsisnotsmi);
           {
+            // Load the instance type of {lhs}.
+            TNode<Uint16T> lhs_instance_type = LoadMapInstanceType(lhs_map);
+
             // Check if {lhs} is a BigInt.
             Label if_lhsisbigint(this), if_lhsisnotbigint(this);
             Branch(IsBigIntInstanceType(lhs_instance_type), &if_lhsisbigint,
