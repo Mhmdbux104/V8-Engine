@@ -33,6 +33,92 @@
       "message": "Since ManagedPtr landed and I rebased, there is a new failure in the asan builds.  Oddly it doesn\u0027t fail for me in my debug builds.  I did add a case for ManagedPtr in `ExternalPointerTable::Evacuate` to update the back-link to the handle, FWIW.  A bit at a loss as to how to reproduce the error; pointers welcome.  Finalizer errors from this patch-set is really the cherry on top of the cake of complexity ;)",
       "revId": "733893472466be361cdc3c918b43e184c6b9d64a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43dc7a55_8ede91f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-09T10:51:25Z",
+      "side": 1,
+      "message": "Will continue in a bit. Have to inline other stuff.",
+      "revId": "733893472466be361cdc3c918b43e184c6b9d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9f09c0_5f2ff5b0",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-09T10:51:25Z",
+      "side": 1,
+      "message": "Semi related: Most pointers will probably go the the `cpp_heap_pointer_space_` soon.",
+      "range": {
+        "startLine": 797,
+        "startChar": 31,
+        "endLine": 797,
+        "endChar": 53
+      },
+      "revId": "733893472466be361cdc3c918b43e184c6b9d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b3d330_63d0390a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-09T10:51:25Z",
+      "side": 1,
+      "message": "Stale comment.",
+      "range": {
+        "startLine": 319,
+        "startChar": 5,
+        "endLine": 319,
+        "endChar": 12
+      },
+      "revId": "733893472466be361cdc3c918b43e184c6b9d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebad2347_d9b49b97",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-09T10:51:25Z",
+      "side": 1,
+      "message": "(Going through sequentially in the CL): Do we need compaction here? Entries will be promoted after at most 2 GCs here.",
+      "range": {
+        "startLine": 320,
+        "startChar": 41,
+        "endLine": 320,
+        "endChar": 64
+      },
+      "revId": "733893472466be361cdc3c918b43e184c6b9d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
