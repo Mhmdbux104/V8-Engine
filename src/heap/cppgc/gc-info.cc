@@ -16,15 +16,18 @@ HeapObjectName GetHiddenName(const void*, HeapObjectNameForUnnamedObject) {
   return {NameProvider::kHiddenName, true};
 }
 
+void ReportNoMemberNames(MemberNameVisitor*, const void*) {}
+
 }  // namespace
 
 // static
 GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndex(
     std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
-    FinalizationCallback finalization_callback, NameCallback name_callback) {
+    FinalizationCallback finalization_callback, NameCallback name_callback,
+    ReportMemberNamesCallback report_member_names_callback) {
   return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-      registered_index,
-      GCInfo(finalization_callback, trace_callback, name_callback));
+      registered_index, GCInfo(finalization_callback, trace_callback,
+                               name_callback, report_member_names_callback));
 }
 
 // static
@@ -32,23 +35,26 @@ GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndex(
     std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
     FinalizationCallback finalization_callback) {
   return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-      registered_index,
-      GCInfo(finalization_callback, trace_callback, GetHiddenName));
+      registered_index, GCInfo(finalization_callback, trace_callback,
+                               GetHiddenName, ReportNoMemberNames));
 }
 
 // static
 GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndex(
     std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback,
-    NameCallback name_callback) {
+    NameCallback name_callback,
+    ReportMemberNamesCallback report_member_names_callback) {
   return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-      registered_index, GCInfo(nullptr, trace_callback, name_callback));
+      registered_index, GCInfo(nullptr, trace_callback, name_callback,
+                               report_member_names_callback));
 }
 
 // static
 GCInfoIndex EnsureGCInfoIndexTrait::EnsureGCInfoIndex(
     std::atomic<GCInfoIndex>& registered_index, TraceCallback trace_callback) {
   return GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-      registered_index, GCInfo(nullptr, trace_callback, GetHiddenName));
+      registered_index,
+      GCInfo(nullptr, trace_callback, GetHiddenName, ReportNoMemberNames));
 }
 
 }  // namespace cppgc::internal

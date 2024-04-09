@@ -731,7 +731,8 @@ class GraphBuildingRootVisitor final : public cppgc::internal::RootVisitorBase {
   const ParentScope& parent_scope_;
 };
 
-class GraphBuildingVisitor final : public JSVisitor {
+class GraphBuildingVisitor final : public JSVisitor,
+                                   public cppgc::MemberNameVisitor {
  public:
   GraphBuildingVisitor(CppGraphBuilderImpl& graph_builder,
                        const ParentScope& parent_scope)
@@ -741,9 +742,18 @@ class GraphBuildingVisitor final : public JSVisitor {
 
   // C++ handling.
   void Visit(const void*, cppgc::TraceDescriptor desc) final {
+    if (edge_name_ != "" ||
+        named_edges_.find(desc.base_object_payload) == named_edges_.end()) {
+      graph_builder_.AddEdge(
+          parent_scope_.ParentAsRegularState(),
+          HeapObjectHeader::FromObject(desc.base_object_payload), edge_name_);
+    }
+  }
+  void Visit(const void*, cppgc::TraceDescriptor desc, const char* name) final {
+    named_edges_.insert(desc.base_object_payload);
     graph_builder_.AddEdge(
         parent_scope_.ParentAsRegularState(),
-        HeapObjectHeader::FromObject(desc.base_object_payload), edge_name_);
+        HeapObjectHeader::FromObject(desc.base_object_payload), name);
   }
   void VisitWeakContainer(const void* object,
                           cppgc::TraceDescriptor strong_desc,
@@ -771,6 +781,10 @@ class GraphBuildingVisitor final : public JSVisitor {
   CppGraphBuilderImpl& graph_builder_;
   const ParentScope& parent_scope_;
   std::string edge_name_;
+
+  // A set of pointed-to objects found during MemberNameVisitor visitation,
+  // which needn't be repeated as unnamed edges during Trace-based visitation.
+  std::unordered_set<const void*> named_edges_;
 };
 
 // Base class for transforming recursion into iteration. Items are processed
@@ -1000,6 +1014,7 @@ void CppGraphBuilderImpl::Run() {
     GraphBuildingVisitor object_visitor(*this, parent_scope);
     if (!state.header()->IsInConstruction()) {
       // TODO(mlippautz): Handle in-construction objects.
+      state.header()->ReportMemberNames(&object_visitor);
       state.header()->Trace(&object_visitor);
     }
     state.ForAllEphemeronEdges([this, &state](const HeapObjectHeader& value) {

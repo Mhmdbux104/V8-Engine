@@ -9,6 +9,8 @@
 
 namespace cppgc {
 
+class MemberNameVisitor;
+
 /**
  * NameProvider allows for providing a human-readable name for garbage-collected
  * objects.
@@ -58,6 +60,16 @@ class V8_EXPORT NameProvider {
    * @returns a human readable name for the object.
    */
   virtual const char* GetHumanReadableName() const = 0;
+
+  /**
+   * Specifies human-readable names for members. Implementations of this
+   * function look somewhat like Trace(), but it's fine to iterate only a subset
+   * of members in this function. Heap snapshots will include edges with numeric
+   * names for any members which point to objects not pointed to by named
+   * members.
+   */
+  virtual void IterateHumanReadableMemberNames(
+      MemberNameVisitor* visitor) const {}
 };
 
 }  // namespace cppgc

@@ -23,13 +23,17 @@ namespace internal {
 // inherit from GarbageCollected.
 struct GCInfo final {
   constexpr GCInfo(FinalizationCallback finalize, TraceCallback trace,
-                   NameCallback name)
-      : finalize(finalize), trace(trace), name(name) {}
+                   NameCallback name,
+                   ReportMemberNamesCallback report_member_names)
+      : finalize(finalize),
+        trace(trace),
+        name(name),
+        report_member_names(report_member_names) {}
 
   FinalizationCallback finalize;
   TraceCallback trace;
   NameCallback name;
-  size_t padding = 0;
+  ReportMemberNamesCallback report_member_names;
 };
 
 class V8_EXPORT GCInfoTable final {

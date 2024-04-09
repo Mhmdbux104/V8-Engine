@@ -89,6 +89,10 @@ class NameTrait final : public NameTraitBase {
     return GetNameFor(static_cast<const T*>(obj), name_retrieval_mode);
   }
 
+  static void ReportMemberNames(MemberNameVisitor* visitor, const void* obj) {
+    return ReportMemberNamesFor(visitor, static_cast<const T*>(obj));
+  }
+
  private:
   static HeapObjectName GetNameFor(const NameProvider* name_provider,
                                    HeapObjectNameForUnnamedObject) {
@@ -124,10 +128,19 @@ class NameTrait final : public NameTraitBase {
     return {NameProvider::kHiddenName, true};
 #endif  // !CPPGC_SUPPORTS_OBJECT_NAMES
   }
+
+  static void ReportMemberNamesFor(MemberNameVisitor* visitor,
+                                   const NameProvider* name_provider) {
+    name_provider->IterateHumanReadableMemberNames(visitor);
+  }
+
+  static void ReportMemberNamesFor(MemberNameVisitor*, const void*) {}
 };
 
 using NameCallback = HeapObjectName (*)(const void*,
                                         HeapObjectNameForUnnamedObject);
+
+using ReportMemberNamesCallback = void (*)(MemberNameVisitor*, const void*);
 
 }  // namespace internal
 }  // namespace cppgc

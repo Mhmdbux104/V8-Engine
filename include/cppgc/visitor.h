@@ -436,6 +436,45 @@ class V8_EXPORT Visitor {
   friend class internal::VisitorBase;
 };
 
+/**
+ * A visitor to accumulate member names that will appear in heap snapshots, used
+ * by NameProvider::IterateHumanReadableMemberNames.
+ */
+class V8_EXPORT MemberNameVisitor {
+ public:
+  template <typename T>
+  void ReportName(const Member<T>& member, const char* name) {
+    const T* value = member.GetRawAtomic();
+    CPPGC_DCHECK(value != kSentinelPointer);
+    ReportNameImpl(value, name);
+  }
+
+#if defined(CPPGC_POINTER_COMPRESSION)
+  template <typename T>
+  void ReportName(const subtle::UncompressedMember<T>& member,
+                  const char* name) {
+    const T* value = member.GetRawAtomic();
+    CPPGC_DCHECK(value != kSentinelPointer);
+    ReportNameImpl(value, name);
+  }
+#endif  // defined(CPPGC_POINTER_COMPRESSION)
+
+ protected:
+  virtual void Visit(const void* self, TraceDescriptor, const char* name) = 0;
+
+ private:
+  template <typename T>
+  void ReportNameImpl(const T* t, const char* name) {
+    static_assert(sizeof(T), "Pointee type must be fully defined.");
+    static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
+                  "T must be GarbageCollected or GarbageCollectedMixin type");
+    if (!t) {
+      return;
+    }
+    Visit(t, TraceTrait<T>::GetTraceDescriptor(t), name);
+  }
+};
+
 namespace internal {
 
 class V8_EXPORT RootVisitor {

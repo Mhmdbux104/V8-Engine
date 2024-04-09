@@ -34,13 +34,14 @@ struct V8_EXPORT EnsureGCInfoIndexTrait final {
             bool = NameTrait<T>::HasNonHiddenName()>
   struct EnsureGCInfoIndexTraitDispatch;
 
-  static GCInfoIndex V8_PRESERVE_MOST
-  EnsureGCInfoIndex(std::atomic<GCInfoIndex>&, TraceCallback,
-                    FinalizationCallback, NameCallback);
+  static GCInfoIndex V8_PRESERVE_MOST EnsureGCInfoIndex(
+      std::atomic<GCInfoIndex>&, TraceCallback, FinalizationCallback,
+      NameCallback, ReportMemberNamesCallback);
   static GCInfoIndex V8_PRESERVE_MOST EnsureGCInfoIndex(
       std::atomic<GCInfoIndex>&, TraceCallback, FinalizationCallback);
   static GCInfoIndex V8_PRESERVE_MOST
-  EnsureGCInfoIndex(std::atomic<GCInfoIndex>&, TraceCallback, NameCallback);
+  EnsureGCInfoIndex(std::atomic<GCInfoIndex>&, TraceCallback, NameCallback,
+                    ReportMemberNamesCallback);
   static GCInfoIndex V8_PRESERVE_MOST
   EnsureGCInfoIndex(std::atomic<GCInfoIndex>&, TraceCallback);
 };
@@ -58,11 +59,12 @@ struct V8_EXPORT EnsureGCInfoIndexTrait final {
 // ------------------------------------------------------- //
 // DISPATCH(has_finalizer, has_non_hidden_name, function)  //
 // ------------------------------------------------------- //
-DISPATCH(true, true,                                       //
-         EnsureGCInfoIndex(registered_index,               //
-                           TraceTrait<T>::Trace,           //
-                           FinalizerTrait<T>::kCallback,   //
-                           NameTrait<T>::GetName))         //
+DISPATCH(true, true,                                      //
+         EnsureGCInfoIndex(registered_index,              //
+                           TraceTrait<T>::Trace,          //
+                           FinalizerTrait<T>::kCallback,  //
+                           NameTrait<T>::GetName,
+                           NameTrait<T>::ReportMemberNames))  //
 DISPATCH(true, false,                                      //
          EnsureGCInfoIndex(registered_index,               //
                            TraceTrait<T>::Trace,           //
@@ -70,7 +72,8 @@ DISPATCH(true, false,                                      //
 DISPATCH(false, true,                                      //
          EnsureGCInfoIndex(registered_index,               //
                            TraceTrait<T>::Trace,           //
-                           NameTrait<T>::GetName))         //
+                           NameTrait<T>::GetName,
+                           NameTrait<T>::ReportMemberNames))  //
 DISPATCH(false, false,                                     //
          EnsureGCInfoIndex(registered_index,               //
                            TraceTrait<T>::Trace))          //
@@ -99,6 +102,8 @@ struct GCInfoTrait final {
     (void)static_cast<TraceCallback>(TraceTrait<T>::Trace);
     (void)static_cast<FinalizationCallback>(FinalizerTrait<T>::kCallback);
     (void)static_cast<NameCallback>(NameTrait<T>::GetName);
+    (void)static_cast<ReportMemberNamesCallback>(
+        NameTrait<T>::ReportMemberNames);
     return true;
   }
 };
