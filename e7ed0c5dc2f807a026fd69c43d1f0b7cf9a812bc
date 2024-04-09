@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad29a926_8529bad1",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-09T08:46:12Z",
+      "side": 1,
+      "message": "These three lines are what allows the simplifications that make up the rest of the CL.",
+      "range": {
+        "startLine": 807,
+        "startChar": 4,
+        "endLine": 809,
+        "endChar": 62
+      },
+      "revId": "e7ed0c5dc2f807a026fd69c43d1f0b7cf9a812bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747e0cdf_04adf3b7",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-09T08:46:12Z",
+      "side": 1,
+      "message": "Delaying this string allocation as much as possible is a minor optimization for now (when the `continue` in line 1703 is taken), and will become a much more significant optimization when we have thousands of imported string constants.",
+      "range": {
+        "startLine": 1715,
+        "startChar": 8,
+        "endLine": 1716,
+        "endChar": 68
+      },
+      "revId": "e7ed0c5dc2f807a026fd69c43d1f0b7cf9a812bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

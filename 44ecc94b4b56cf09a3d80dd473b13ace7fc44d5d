@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b72f9b_b5c725d0",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-09T08:46:12Z",
+      "side": 0,
+      "message": "Dropping `module\u003d` and `function\u003d` brings the syntax of the error message closer to the syntax of the wat text format.",
+      "range": {
+        "startLine": 816,
+        "startChar": 36,
+        "endLine": 816,
+        "endChar": 43
+      },
+      "revId": "44ecc94b4b56cf09a3d80dd473b13ace7fc44d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71af9f66_f8ddb52f",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-09T08:46:12Z",
+      "side": 0,
+      "message": "This was a lie for 2 out of 3 callers of this function, which was another reason to drop it.",
+      "range": {
+        "startLine": 823,
+        "startChar": 36,
+        "endLine": 823,
+        "endChar": 43
+      },
+      "revId": "44ecc94b4b56cf09a3d80dd473b13ace7fc44d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7a7c77_8c44ecb2",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-09T08:46:12Z",
+      "side": 0,
+      "message": "Drive-by: avoiding a useless cast by changing the type of `index`.",
+      "range": {
+        "startLine": 1727,
+        "startChar": 4,
+        "endLine": 1727,
+        "endChar": 44
+      },
+      "revId": "44ecc94b4b56cf09a3d80dd473b13ace7fc44d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057ad229_3108e5c2",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-09T08:46:12Z",
+      "side": 0,
+      "message": "This was entirely unnecessary: we only record the first error. The logic is literally: \"don\u0027t store any new errors if `thrower_-\u003eerror()` is already true\", which is what we check one line above.",
+      "range": {
+        "startLine": 1733,
+        "startChar": 6,
+        "endLine": 1733,
+        "endChar": 72
+      },
+      "revId": "44ecc94b4b56cf09a3d80dd473b13ace7fc44d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
