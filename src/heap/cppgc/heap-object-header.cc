@@ -44,5 +44,11 @@ HeapObjectName HeapObjectHeader::GetName() const {
       BasePage::FromPayload(this)->heap().name_of_unnamed_object());
 }
 
+void HeapObjectHeader::ReportMemberNames(MemberNameVisitor* visitor) const {
+  const GCInfo& gc_info = GlobalGCInfoTable::GCInfoFromIndex(
+      GetGCInfoIndex<AccessMode::kNonAtomic>());
+  gc_info.report_member_names(visitor, ObjectStart());
+}
+
 }  // namespace internal
 }  // namespace cppgc

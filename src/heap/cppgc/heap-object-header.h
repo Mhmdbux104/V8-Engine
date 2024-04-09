@@ -27,6 +27,7 @@
 namespace cppgc {
 
 class Visitor;
+class MemberNameVisitor;
 
 namespace internal {
 
@@ -116,6 +117,8 @@ class HeapObjectHeader {
 
   template <AccessMode = AccessMode::kNonAtomic>
   void Trace(Visitor*) const;
+
+  void ReportMemberNames(MemberNameVisitor*) const;
 
  private:
   enum class EncodedHalf : uint8_t { kLow, kHigh };

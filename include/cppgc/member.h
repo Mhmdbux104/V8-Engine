@@ -23,6 +23,7 @@ class HeapConsistency;
 }  // namespace subtle
 
 class Visitor;
+class MemberNameVisitor;
 
 namespace internal {
 
@@ -324,6 +325,7 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
 
   friend class cppgc::subtle::HeapConsistency;
   friend class cppgc::Visitor;
+  friend class cppgc::MemberNameVisitor;
   template <typename U>
   friend struct cppgc::TraceTrait;
   template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,

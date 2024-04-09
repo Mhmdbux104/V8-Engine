@@ -19,7 +19,9 @@ namespace internal {
 
 namespace {
 
-constexpr GCInfo GetEmptyGCInfo() { return {nullptr, nullptr, nullptr}; }
+constexpr GCInfo GetEmptyGCInfo() {
+  return {nullptr, nullptr, nullptr, nullptr};
+}
 
 class GCInfoTableTest : public ::testing::Test {
  public:
