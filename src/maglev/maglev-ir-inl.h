@@ -78,30 +78,18 @@ void DeepForEachInputSingleFrameImpl(
 }
 
 template <typename Function>
-void DeepForFastContext(FastContext context, InputLocation*& input_location,
-                        Function&& f) {
-  f(context.previous_context, input_location);
-  if (context.extension.has_value()) {
-    f(context.extension.value(), input_location);
-  }
-}
-
-template <typename Function>
-void DeepForDeoptObject(DeoptObject object, InputLocation*& input_location,
-                        Function&& f) {
-  switch (object.type) {
-    case DeoptObject::kObject:
-    case DeoptObject::kFixedArray:
-    case DeoptObject::kArguments:
-    case DeoptObject::kMappedArgumentsElements:
-    case DeoptObject::kInlinedUnmappedArgumentsElements:
-    case DeoptObject::kNumber:
-      // TODO(victorgomes); Either we do not support elision or it doesn't
-      // contain any runtime value.
-      break;
-    case DeoptObject::kContext:
-      DeepForFastContext(object.context, input_location, f);
-      break;
+void DeepForCapturedAllocation(const CapturedAllocation& alloc,
+                               InputLocation*& input_location, Function&& f) {
+  if (alloc.type != CapturedAllocation::kObject) return;
+  for (const_if_function_first_arg_not_reference<CapturedValue, Function>&
+           value : alloc.object) {
+    DCHECK_NE(value.type, CapturedValue::kCapturedObject);
+    DCHECK_NE(value.type, CapturedValue::kFixedDoubleArray);
+    if (value.type == CapturedValue::kRuntimeValue) {
+      f(value.runtime_value, input_location);
+    } else if (value.type == CapturedValue::kNestedAllocation) {
+      // f(value.nested_allocation, input_location);
+    }
   }
 }
 
@@ -124,8 +112,9 @@ void DeepForEachInputAndDeoptObject(
                                                       Function>* alloc =
                 node->template TryCast<InlinedAllocation>()) {
           if (!alloc->HasEscaped()) {
-            return DeepForDeoptObject(alloc->value(), input_location,
-                                      runf_and_next_location);
+            return DeepForCapturedAllocation(alloc->captured_allocation(),
+                                             input_location,
+                                             runf_and_next_location);
           }
         }
         runf_and_next_location(node, input_location);
