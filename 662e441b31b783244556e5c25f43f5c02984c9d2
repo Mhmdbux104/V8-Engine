@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bd480e_08d710a9",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T14:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a8dc116_1f3f2322",
+      "revId": "662e441b31b783244556e5c25f43f5c02984c9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53b16337_a74ef300",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-04-09T14:27:52Z",
       "side": 1,
       "message": "Is there a special reason to keep the `Wasm` part here?",
+      "revId": "662e441b31b783244556e5c25f43f5c02984c9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8007020_a92b6d8b",
+        "filename": "src/deoptimizer/translated-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T14:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b16337_a74ef300",
       "revId": "662e441b31b783244556e5c25f43f5c02984c9d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
