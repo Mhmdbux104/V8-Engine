@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8929ecfb_1dd6334e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-09T14:12:03Z",
+      "side": 1,
+      "message": "This again sounds like treating Wasm as \"this new niche thing that was added to a JS engine\". That\u0027s not the state of affairs any more, anyone working on V8 knows that Liftoff is for Wasm and Maglev is for JS.\n\nSo while this of course is not the most important decision, I don\u0027t agree that \"Liftoff\" is cryptic and people don\u0027t know about Wasm (and namespaces are a different thing anyway).",
+      "parentUuid": "0a20cc89_59f49006",
+      "revId": "c40412ae9d3ccdfc04cc549d47941671d9240b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5af8bbe3_72de0684",
         "filename": "src/compiler/backend/instruction.cc",
         "patchSetId": 2
