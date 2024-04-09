@@ -88,6 +88,24 @@
       "parentUuid": "79f465f0_1f3a8b66",
       "revId": "72a52bd2d372cd2d5a23aecd15ca4bfd589b25ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf17017_d7d880a0",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-09T13:43:49Z",
+      "side": 1,
+      "message": "Ah got it, yeah that\u0027s indeed broken. I\u0027ll think of a fix, thanks!",
+      "parentUuid": "f7cf325d_dbb7ab2c",
+      "revId": "72a52bd2d372cd2d5a23aecd15ca4bfd589b25ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
