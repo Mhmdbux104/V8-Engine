@@ -77,6 +77,24 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
     }
   }
 
+  void VisitExternalPointer(Tagged<HeapObject> host,
+                            ExternalPointerSlot slot) override {
+#ifdef V8_ENABLE_SANDBOX
+    DCHECK_NE(slot.tag(), kExternalPointerNullTag);
+    // FIXME: Can we get shared EPT entries here?
+    DCHECK(!IsSharedExternalPointerType(slot.tag()));
+    ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
+    Heap* heap = scavenger_->heap();
+    ExternalPointerTable& table = heap->isolate()->external_pointer_table();
+    // If the promoted object is black because there's a concurrent mark in
+    // progress, be sure to mark its promoted EPT slots, if any.
+    auto mode = ExternalPointerTable::EvacuateMarkMode::kSetMark;
+    table.Evacuate(heap->young_external_pointer_space(),
+                   heap->old_external_pointer_space(), handle, slot.address(),
+                   mode);
+#endif  // V8_ENABLE_SANDBOX
+  }
+
   // Special cases: Unreachable visitors for objects that are never found in the
   // young generation and thus cannot be found when iterating promoted objects.
   void VisitInstructionStreamPointer(Tagged<Code>,
@@ -435,6 +453,24 @@ void ScavengerCollector::CollectGarbage() {
         scavenger->Finalize();
       }
       scavengers.clear();
+
+#ifdef V8_ENABLE_SANDBOX
+      // External pointer table entries have marks, which are used both by the
+      // scavenger and by the major mark-compact collector.  (They are also used
+      // by MinorMS, but only the scavenger can run concurrently with major
+      // marking.)  When that is the case, we can't really know if the mark bits
+      // on EPT entries were set by the major marker or by the scavenger.  So if
+      // an incremental or concurrent mark is in progress, postpone clearing of
+      // mark bits until the major GC cycle completes.  This will result in some
+      // slop, but it's the best we can do.
+      DCHECK(heap_->concurrent_marking()->IsStopped());
+      auto mode = heap_->incremental_marking()->IsMajorMarking()
+                      ? ExternalPointerTable::SweepMarkMode::kLeaveMark
+                      : ExternalPointerTable::SweepMarkMode::kClearMark;
+      heap_->isolate()->external_pointer_table().SweepAndCompact(
+          heap_->young_external_pointer_space(), heap_->isolate()->counters(),
+          mode);
+#endif
 
       HandleSurvivingNewLargeObjects();
     }
