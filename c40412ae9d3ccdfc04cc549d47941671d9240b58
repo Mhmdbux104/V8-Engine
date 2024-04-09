@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a20cc89_59f49006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T12:30:01Z",
+      "side": 1,
+      "message": "😄 My first PoC used `kLiftoffFunction`: https://chromium-review.googlesource.com/c/v8/v8/+/5344759/23/src/compiler/frame-states.h\nI deliberately added the `Wasm` part as `Liftoff` is somewhat cryptic for anyone looking into V8 that isn\u0027t very familiar with wasm. So anybody looking into JS can easily rule out that this is relevant for JS, that\u0027s why I added the redundancy.\n\nNot a very strong opinion on my side, though we do have many redundancies like `wasm::WasmModule`.",
+      "parentUuid": "2b102d6d_970fdf38",
+      "revId": "c40412ae9d3ccdfc04cc549d47941671d9240b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5af8bbe3_72de0684",
