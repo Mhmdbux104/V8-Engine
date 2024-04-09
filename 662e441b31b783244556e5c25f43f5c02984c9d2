@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fed14f6_345e956f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-09T14:27:52Z",
+      "side": 1,
+      "message": "Thanks, still LGTM, but two potentially missed locations.",
+      "revId": "662e441b31b783244556e5c25f43f5c02984c9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8dc116_1f3f2322",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-09T14:27:52Z",
+      "side": 1,
+      "message": "nit: `wasm` still redundant here.",
+      "revId": "662e441b31b783244556e5c25f43f5c02984c9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b16337_a74ef300",
+        "filename": "src/deoptimizer/translated-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-09T14:27:52Z",
+      "side": 1,
+      "message": "Is there a special reason to keep the `Wasm` part here?",
+      "revId": "662e441b31b783244556e5c25f43f5c02984c9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
