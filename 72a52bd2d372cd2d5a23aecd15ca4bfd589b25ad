@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a08ac5_f3e34b37",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-09T13:27:14Z",
+      "side": 1,
+      "message": "@saelo@chromium.org this is now causing errors for me when later `TryResolveEvacuationEntryDuringSweeping` sees an evacuation entry below the threshold, tries to relocate the ManagedResource, but the `CHECK` fails because the ManagedResource\u0027s ept_entry_ is already 0.",
+      "revId": "72a52bd2d372cd2d5a23aecd15ca4bfd589b25ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
