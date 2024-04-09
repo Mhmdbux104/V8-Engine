@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5446b0ae_6b80b246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T08:32:08Z",
+      "side": 1,
+      "message": "LGTM with one nit",
+      "revId": "6ce9eee8d0cc2272546d83d28736d8761e93e6b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a512ce_2b30c280",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T08:32:08Z",
+      "side": 1,
+      "message": "How many callers do we have? I think it\u0027d be safer to make this a non-default argument.\n`ConvertCompare\u003cWord32\u003e` looks more like it\u0027s doing some unsigned stuff than assuming signed by default, so it could be easily called wrongly.",
+      "range": {
+        "startLine": 1666,
+        "startChar": 50,
+        "endLine": 1666,
+        "endChar": 71
+      },
+      "revId": "6ce9eee8d0cc2272546d83d28736d8761e93e6b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
