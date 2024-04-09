@@ -16,6 +16,29 @@
       "message": "PTAL\n\nI didn\u0027t know where to put the code, since I wanna share it between Script::GetScriptHash and debug-interface.h.",
       "revId": "6cefee3034c2881970ecbc8032ea3a973bbd1eb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5e7f47_d8256f23",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-09T09:22:03Z",
+      "side": 1,
+      "message": "how about avoiding the allocation by passing in a buffer to write to? Or even passing in a LITE_SHA256_CTX to avoid the memcpy into it.",
+      "range": {
+        "startLine": 894,
+        "startChar": 0,
+        "endLine": 894,
+        "endChar": 20
+      },
+      "revId": "6cefee3034c2881970ecbc8032ea3a973bbd1eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
