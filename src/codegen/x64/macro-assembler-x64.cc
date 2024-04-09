@@ -866,6 +866,8 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
     JumpIfSmi(value, &done);
   }
 
+#if 0
+  // TODO: Bikineev
   CheckPageFlag(value,
                 value,  // Used as scratch.
                 MemoryChunk::kPointersToHereAreInterestingMask, zero, &done,
@@ -875,6 +877,29 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
                 value,  // Used as scratch.
                 MemoryChunk::kPointersFromHereAreInterestingMask, zero, &done,
                 Label::kNear);
+#elif 0
+  Label pop_slot_address;
+  Push(slot_address);
+  Register scratch0 = slot_address;
+  CheckPageFlag(value,
+                scratch0,
+                MemoryChunk::kIsInReadOnlyHeapOrMajorGCInProgressMask, not_zero, &pop_slot_address,
+                Label::kNear);
+  Label pop_object;
+  Push(object);
+  Register scratch1 = object;
+  CheckMarkBit(value, scratch0, scratch1, carry, &pop_object);
+
+  // We don't need value anymore, let it be clobbered.
+  Pop(object);
+
+  CheckPageFlag(object,
+                scratch0,
+                MemoryChunk::kIsInReadOnlyHeapOrMajorGCInProgressMask, not_zero, &done,
+                Label::kNear);
+
+
+#endif
 
   if (slot.contains_direct_pointer()) {
     CallRecordWriteStub(object, slot_address, fp_mode,
@@ -885,6 +910,12 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
                                slot.indirect_pointer_tag());
   }
 
+#if 0
+  bind(&pop_object);
+  Pop(object);
+  bind(&pop_slot_address);
+  Pop(slot_address);
+#endif
   bind(&done);
 
   // Clobber clobbered registers when running with the debug-code flag
@@ -4048,6 +4079,35 @@ void MacroAssembler::CheckPageFlag(Register object, Register scratch, int mask,
   } else {
     testl(Operand(scratch, MemoryChunkLayout::kFlagsOffset), Immediate(mask));
   }
+  j(cc, condition_met, condition_met_distance);
+}
+
+void MacroAssembler::CheckMarkBit(Register object, Register scratch0,
+                                  Register scratch1, Condition cc,
+                                  Label* condition_met,
+                                  Label::Distance condition_met_distance) {
+  ASM_CODE_COMMENT(this);
+  DCHECK(cc == carry || cc == not_carry);
+  DCHECK(!AreAliased(object, scratch0, scratch1));
+
+  // Computing cell.
+  movq(scratch1, object);
+  MemoryChunkHeaderFromObject(object, scratch0);
+  movq(scratch0, Operand(scratch0, MemoryChunkLayout::kMetadataOffset));
+  addq(scratch0, Immediate(MemoryChunkLayout::kMarkingBitmapOffset));
+  andq(scratch1, Immediate(MemoryChunk::GetAlignmentMaskForAssembler()));
+  // It's important not to fold the next two shifts.
+  shrq(scratch1, Immediate(kTaggedSizeLog2 + MarkingBitmap::kBitsPerCellLog2));
+  shlq(scratch1, Immediate(kBitsPerByteLog2));
+  addq(scratch0, scratch1);
+
+  // Computing mask.
+  movq(scratch1, object);
+  andq(scratch1, Immediate(MemoryChunk::GetAlignmentMaskForAssembler()));
+  shrq(scratch1, Immediate(kTaggedSizeLog2));
+  andq(scratch1, Immediate(MarkingBitmap::kBitIndexMask));
+  btq(Operand(scratch0, 0), scratch1);
+
   j(cc, condition_met, condition_met_distance);
 }
 

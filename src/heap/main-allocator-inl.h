@@ -8,7 +8,9 @@
 #include "src/base/sanitizer/msan.h"
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/incremental-marking.h"
 #include "src/heap/main-allocator.h"
+#include "src/heap/marking-state.h"
 
 namespace v8 {
 namespace internal {
@@ -50,6 +52,23 @@ AllocationResult MainAllocator::AllocateFastUnaligned(int size_in_bytes,
 
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
 
+#if 0
+  if (always_black_) {
+#if 1
+    const bool was_marked =
+        space_heap()->marking_state()->TryMarkAndAccountLiveBytes(
+            obj, size_in_bytes);
+#else
+    const bool was_marked = space_heap()->marking_state()->TryMark(obj);
+#endif
+    USE(was_marked);
+    DCHECK_NE(space_heap()->incremental_marking()->black_allocation(),
+              was_marked);
+  }
+#else
+  DCHECK_IMPLIES(always_black_, space_heap()->marking_state()->IsMarked(obj));
+#endif
+
   return AllocationResult::FromObject(obj);
 }
 
@@ -73,6 +92,21 @@ AllocationResult MainAllocator::AllocateFastAligned(
   }
 
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
+
+#if 0
+  if (always_black_) {
+#if 0
+    space_heap()->marking_state()->TryMarkAndAccountLiveBytes(obj, size_in_bytes);
+#else
+    const bool was_marked = space_heap()->marking_state()->TryMark(obj);
+    USE(was_marked);
+    DCHECK_NE(space_heap()->incremental_marking()->black_allocation(),
+              was_marked);
+#endif
+  }
+#else
+  DCHECK_IMPLIES(always_black_, space_heap()->marking_state()->IsMarked(obj));
+#endif
 
   return AllocationResult::FromObject(obj);
 }

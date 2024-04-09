@@ -1592,6 +1592,12 @@ class Heap final {
   // over all objects.
   V8_EXPORT_PRIVATE void MakeHeapIterable();
 
+#if V8_ENABLE_STICKY_MARK_BITS_BOOL
+  V8_EXPORT_PRIVATE void Unmark();
+  V8_EXPORT_PRIVATE void ActivateMajorGCFlag();
+  V8_EXPORT_PRIVATE void DeactivateMajorGCFlag();
+#endif  // V8_ENABLE_STICKY_MARK_BITS_BOOL
+
   // Free all LABs in the heap.
   V8_EXPORT_PRIVATE void FreeLinearAllocationAreas();
 

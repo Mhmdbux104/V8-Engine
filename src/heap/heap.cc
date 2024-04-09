@@ -207,7 +207,12 @@ class ScheduleMinorGCTaskObserver final : public AllocationObserver {
   intptr_t GetNextStepSize() final {
     size_t new_space_threshold =
         MinorGCJob::YoungGenerationTaskTriggerSize(heap_);
+#if 0
     size_t new_space_size = heap_->new_space()->Size();
+#else
+    // TODO.
+    size_t new_space_size = heap_->old_space()->Size();
+#endif
     if (new_space_size < new_space_threshold) {
       return new_space_threshold - new_space_size;
     }
@@ -219,7 +224,11 @@ class ScheduleMinorGCTaskObserver final : public AllocationObserver {
     heap_->ScheduleMinorGCTaskIfNeeded();
     // Remove this observer. It will be re-added after a GC.
     DCHECK(was_added_to_space_);
+#if 1
     heap_->allocator()->new_space_allocator()->RemoveAllocationObserver(this);
+#else
+    heap_->allocator()->old_space_allocator()->RemoveAllocationObserver(this);
+#endif
     was_added_to_space_ = false;
   }
 
@@ -232,15 +241,25 @@ class ScheduleMinorGCTaskObserver final : public AllocationObserver {
 
   void AddToNewSpace() {
     DCHECK(!was_added_to_space_);
+#if 1
     DCHECK_IMPLIES(v8_flags.minor_ms,
                    !heap_->allocator()->new_space_allocator()->IsLabValid());
     heap_->allocator()->new_space_allocator()->AddAllocationObserver(this);
+#else
+    DCHECK_IMPLIES(v8_flags.minor_ms,
+                   !heap_->allocator()->old_space_allocator()->IsLabValid());
+    heap_->allocator()->old_space_allocator()->AddAllocationObserver(this);
+#endif
     was_added_to_space_ = true;
   }
 
   void RemoveFromNewSpace() {
     if (!was_added_to_space_) return;
+#if 1
     heap_->allocator()->new_space_allocator()->RemoveAllocationObserver(this);
+#else
+    heap_->allocator()->old_space_allocator()->RemoveAllocationObserver(this);
+#endif
     was_added_to_space_ = false;
   }
 
@@ -529,7 +548,8 @@ GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
                                               GarbageCollectionReason gc_reason,
                                               const char** reason) const {
   if (gc_reason == GarbageCollectionReason::kFinalizeConcurrentMinorMS) {
-    DCHECK(new_space());
+    DCHECK_NE(static_cast<bool>(new_space()),
+              v8_flags.sticky_mark_bits.value());
     DCHECK(!ShouldReduceMemory());
     *reason = "Concurrent MinorMS needs finalization";
     return GarbageCollector::MINOR_MARK_SWEEPER;
@@ -542,7 +562,8 @@ GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
     return GarbageCollector::MARK_COMPACTOR;
   }
 
-  if (v8_flags.gc_global || ShouldStressCompaction() || !new_space()) {
+  if (v8_flags.gc_global || ShouldStressCompaction() ||
+      (!new_space() && !v8_flags.sticky_mark_bits)) {
     *reason = "GC in old space forced by flags";
     return GarbageCollector::MARK_COMPACTOR;
   }
@@ -1190,7 +1211,7 @@ void Heap::GarbageCollectionPrologue(
   // evacuation of a non-full new space (or if we are on the last page) there
   // may be uninitialized memory behind top. We fill the remainder of the page
   // with a filler.
-  if (new_space()) {
+  if (new_space() || v8_flags.sticky_mark_bits) {
     DCHECK_NOT_NULL(minor_gc_job());
     minor_gc_job()->CancelTaskIfScheduled();
   }
@@ -1496,6 +1517,7 @@ size_t MinorMSConcurrentMarkingTrigger(Heap* heap) {
 }  // namespace
 
 void Heap::StartMinorMSIncrementalMarkingIfNeeded() {
+  // TODO(bikineev).
   if (incremental_marking()->IsMarking()) return;
   if (v8_flags.concurrent_minor_ms_marking && !IsTearingDown() &&
       incremental_marking()->CanBeStarted() && V8_LIKELY(!v8_flags.gc_global) &&
@@ -2317,13 +2339,20 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
                                     GarbageCollectionReason gc_reason,
                                     const char* collector_reason) {
   if (IsYoungGenerationCollector(collector)) {
-    CompleteSweepingYoung();
-    if (v8_flags.verify_heap) {
-      // If heap verification is enabled, we want to ensure that sweeping is
-      // completed here, as it will be triggered from Heap::Verify anyway.
-      // In this way, sweeping finalization is accounted to the corresponding
-      // full GC cycle.
+    if (v8_flags.sticky_mark_bits) {
+      DCHECK_EQ(GarbageCollector::MINOR_MARK_SWEEPER, collector);
+      // TODO(bikineev): It's not necessary to complete full sweeping here. Make
+      // sure that only the OLD_SPACE is swept.
       CompleteSweepingFull();
+    } else {
+      CompleteSweepingYoung();
+      if (v8_flags.verify_heap) {
+        // If heap verification is enabled, we want to ensure that sweeping is
+        // completed here, as it will be triggered from Heap::Verify anyway.
+        // In this way, sweeping finalization is accounted to the corresponding
+        // full GC cycle.
+        CompleteSweepingFull();
+      }
     }
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
@@ -2717,7 +2746,8 @@ void Heap::MarkCompact() {
 void Heap::MinorMarkSweep() {
   DCHECK(v8_flags.minor_ms);
   CHECK_EQ(NOT_IN_GC, gc_state());
-  DCHECK(new_space());
+  DCHECK_NE(static_cast<bool>(new_space()),
+            v8_flags.sticky_mark_bits.value());
   DCHECK(!incremental_marking()->IsMajorMarking());
 
   TRACE_GC(tracer(), GCTracer::Scope::MINOR_MS);
@@ -3303,7 +3333,9 @@ void CreateFillerObjectAtImpl(const WritableFreeSpace& free_space, Heap* heap,
 void VerifyNoNeedToClearSlots(Address start, Address end) {
   MemoryChunk* chunk = MemoryChunk::FromAddress(start);
   if (chunk->InReadOnlySpace()) return;
+#if !V8_ENABLE_STICKY_MARK_BITS_BOOL
   if (chunk->InYoungGeneration()) return;
+#endif
   MutablePageMetadata* mutable_page =
       MutablePageMetadata::cast(chunk->Metadata());
   BaseSpace* space = mutable_page->owner();
@@ -3448,9 +3480,13 @@ namespace {
 bool MayContainRecordedSlots(Tagged<HeapObject> object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return false;
   // New space object do not have recorded slots.
+#if !V8_ENABLE_STICKY_MARK_BITS_BOOL
   if (MemoryChunk::FromHeapObject(object)->InYoungGeneration()) {
     return false;
   }
+#else
+  if (ObjectInYoungGeneration(object)) return false;
+#endif
   // Allowlist objects that definitely do not have pointers.
   if (IsByteArray(object) || IsFixedDoubleArray(object)) return false;
   // Conservatively return true for other objects.
@@ -3685,6 +3721,100 @@ void Heap::UnmarkSharedLinearAllocationAreas() {
   });
 }
 
+#if V8_ENABLE_STICKY_MARK_BITS_BOOL
+void Heap::Unmark() {
+  DCHECK_NULL(new_space());
+  auto unmark_space = [] (auto& space) {
+    for (auto* metadata : space) {
+      MarkingBitmap::FromAddress(metadata->ChunkAddress())
+          ->template Clear<AccessMode::NON_ATOMIC>();
+      metadata->SetLiveBytes(0);
+    }
+  };
+
+  unmark_space(*old_space());
+  unmark_space(*lo_space());
+
+  if (isolate()->is_shared_space_isolate()) {
+    unmark_space(*shared_space());
+    unmark_space(*shared_lo_space());
+  }
+
+  unmark_space(*code_space());
+  unmark_space(*code_lo_space());
+
+  if (isolate()->has_shared_space()) {
+    unmark_space(*shared_allocation_space());
+    unmark_space(*shared_lo_allocation_space());
+  }
+
+  unmark_space(*trusted_space());
+  unmark_space(*trusted_lo_space());
+}
+
+void Heap::ActivateMajorGCFlag() {
+  DCHECK_NULL(new_space());
+  auto activate_space = [] (auto& space) {
+    for (auto* metadata : space) {
+      metadata->Chunk()->SetMajorGCInProgress();
+    }
+  };
+
+  activate_space(*old_space());
+  activate_space(*lo_space());
+
+  {
+    RwxMemoryWriteScope scope("For writing flags.");
+    activate_space(*code_space());
+    activate_space(*code_lo_space());
+  }
+
+  if (isolate()->is_shared_space_isolate()) {
+    activate_space(*shared_space());
+    activate_space(*shared_lo_space());
+  }
+
+  if (isolate()->has_shared_space()) {
+    activate_space(*shared_allocation_space());
+    activate_space(*shared_lo_allocation_space());
+  }
+
+  activate_space(*trusted_space());
+  activate_space(*trusted_lo_space());
+}
+
+void Heap::DeactivateMajorGCFlag() {
+  DCHECK_NULL(new_space());
+  auto deactivate_space = [] (auto& space) {
+    for (auto* metadata : space) {
+      metadata->Chunk()->ResetMajorGCInProgress();
+    }
+  };
+
+  deactivate_space(*old_space());
+  deactivate_space(*lo_space());
+
+  {
+    RwxMemoryWriteScope scope("For writing flags.");
+    deactivate_space(*code_space());
+    deactivate_space(*code_lo_space());
+  }
+
+  if (isolate()->is_shared_space_isolate()) {
+    deactivate_space(*shared_space());
+    deactivate_space(*shared_lo_space());
+  }
+
+  if (isolate()->has_shared_space()) {
+    deactivate_space(*shared_allocation_space());
+    deactivate_space(*shared_lo_allocation_space());
+  }
+
+  deactivate_space(*trusted_space());
+  deactivate_space(*trusted_lo_space());
+}
+#endif  // V8_ENABLE_STICKY_MARK_BITS_BOOL
+
 namespace {
 
 double ComputeMutatorUtilizationImpl(double mutator_speed, double gc_speed) {
@@ -3890,14 +4020,28 @@ void Heap::ReduceNewSpaceSize() {
   new_lo_space_->SetCapacity(new_space()->TotalCapacity());
 }
 
-size_t Heap::NewSpaceSize() { return new_space() ? new_space()->Size() : 0; }
+size_t Heap::NewSpaceSize() {
+#if 0
+  return new_space() ? new_space()->Size() : 0;
+#else
+  return old_space()->SizeOfObjects();
+#endif
+}
 
 size_t Heap::NewSpaceCapacity() const {
+#if 0
   return new_space() ? new_space()->Capacity() : 0;
+#else
+  return old_space()->Capacity();
+#endif
 }
 
 size_t Heap::NewSpaceTargetCapacity() const {
+#if 0
   return new_space() ? new_space()->TotalCapacity() : 0;
+#else
+  return old_space()->Capacity();
+#endif
 }
 
 void Heap::FinalizeIncrementalMarkingAtomically(
@@ -5165,6 +5309,7 @@ void Heap::RecordStats(HeapStats* stats, bool take_snapshot) {
 }
 
 size_t Heap::OldGenerationSizeOfObjects() const {
+#if 0
   PagedSpaceIterator spaces(this);
   size_t total = 0;
   for (PagedSpace* space = spaces.Next(); space != nullptr;
@@ -5176,12 +5321,32 @@ size_t Heap::OldGenerationSizeOfObjects() const {
   }
   return total + lo_space_->SizeOfObjects() + code_lo_space_->SizeOfObjects() +
          trusted_lo_space_->SizeOfObjects();
+#else
+  size_t total = 0;
+  total += old_space()->OldObjectsSize();
+  total += lo_space()->OldObjectsSize();
+  total += code_space()->SizeOfObjects();
+  total += code_lo_space()->SizeOfObjects();
+  if (shared_space()) {
+    total += shared_space()->SizeOfObjects();
+  }
+  if (shared_lo_space()) {
+    total += shared_lo_space()->SizeOfObjects();
+  }
+  total += trusted_space()->SizeOfObjects();
+  total += trusted_lo_space()->SizeOfObjects();
+  return total;
+#endif
 }
 
 size_t Heap::YoungGenerationSizeOfObjects() const {
+#if 0
   if (!new_space()) return 0;
   DCHECK_NOT_NULL(new_lo_space());
   return new_space()->SizeOfObjects() + new_lo_space()->SizeOfObjects();
+#else
+  return old_space()->YoungObjectsSize() + lo_space()->YoungObjectsSize();
+#endif
 }
 
 size_t Heap::EmbedderSizeOfObjects() const {
@@ -5718,7 +5883,7 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
                        LinearAllocationArea& old_allocation_info) {
   // Ensure SetUpFromReadOnlySpace has been ran.
   DCHECK_NOT_NULL(read_only_space_);
-  if (!v8_flags.single_generation) {
+  if (!v8_flags.single_generation && !v8_flags.sticky_mark_bits) {
     if (v8_flags.minor_ms) {
       space_[NEW_SPACE] = std::make_unique<PagedNewSpace>(
           this, initial_semispace_size_, max_semi_space_size_);
@@ -5795,7 +5960,7 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
 
   SetGetExternallyAllocatedMemoryInBytesCallback(ReturnNull);
 
-  if (new_space()) {
+  if (new_space() || v8_flags.sticky_mark_bits) {
     minor_gc_job_.reset(new MinorGCJob(this));
     minor_gc_task_observer_.reset(new ScheduleMinorGCTaskObserver(this));
   }
@@ -6396,13 +6561,16 @@ void Heap::ClearRecordedSlotRange(Address start, Address end) {
 #ifndef V8_DISABLE_WRITE_BARRIERS
   MemoryChunk* chunk = MemoryChunk::FromAddress(start);
   DCHECK(!chunk->IsLargePage());
+#if !V8_ENABLE_STICKY_MARK_BITS_BOOL
   if (!chunk->InYoungGeneration()) {
+#else
+  if (true) {
+#endif
     PageMetadata* page = PageMetadata::cast(chunk->Metadata());
     // This method will be invoked on objects in shared space for
     // internalization and string forwarding during GC.
     DCHECK(page->owner_identity() == OLD_SPACE ||
            page->owner_identity() == SHARED_SPACE);
-
     if (!page->SweepingDone()) {
       RememberedSet<OLD_TO_NEW>::RemoveRange(page, start, end,
                                              SlotSet::KEEP_EMPTY_BUCKETS);
@@ -7104,7 +7272,11 @@ void Heap::CombinedGenerationalAndSharedBarrierSlow(Tagged<HeapObject> object,
                                                     Tagged<HeapObject> value) {
   MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
 
+#if 0
   if (value_chunk->InYoungGeneration()) {
+#else
+  if (InYoungGenerationSticky(value_chunk, value)) {
+#endif
     Heap::GenerationalBarrierSlow(object, slot, value);
 
   } else {
@@ -7118,7 +7290,11 @@ void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
     Tagged<EphemeronHashTable> table, Address slot, Tagged<HeapObject> value) {
   MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
 
+#if 0
   if (value_chunk->InYoungGeneration()) {
+#else
+  if (InYoungGenerationSticky(value_chunk, value)) {
+#endif
     MutablePageMetadata* table_chunk =
         MutablePageMetadata::FromHeapObject(table);
     table_chunk->heap()->RecordEphemeronKeyWrite(table, slot);
@@ -7258,7 +7434,11 @@ void Heap::WriteBarrierForRange(Tagged<HeapObject> object, TSlot start_slot,
   MemoryChunk* source_chunk = MemoryChunk::FromHeapObject(object);
   base::Flags<RangeWriteBarrierMode> mode;
 
+#if 0
   if (!source_chunk->InYoungGeneration() &&
+#else
+  if (!InYoungGenerationSticky(source_chunk, object) &&
+#endif
       !source_chunk->InWritableSharedSpace()) {
     mode |= kDoGenerationalOrShared;
   }
@@ -7327,11 +7507,14 @@ bool Heap::PageFlagsAreConsistent(Tagged<HeapObject> object) {
   CHECK_EQ(chunk->IsFlagSet(MemoryChunk::INCREMENTAL_MARKING),
            chunk->IsMarking());
 
+#if 0
   AllocationSpace identity = metadata->owner()->identity();
 
+  // TODO(bikineev).
   // Generation consistency.
   CHECK_EQ(identity == NEW_SPACE || identity == NEW_LO_SPACE,
            chunk->InYoungGeneration());
+#endif
 
   // Marking consistency.
   if (metadata->IsWritable()) {
@@ -7452,6 +7635,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
   CompleteArrayBufferSweeping(this);
 
   if (sweeper()->sweeping_in_progress()) {
+    //bool was_minor_sweeping_in_progress = minor_sweeping_in_progress();
     bool was_minor_sweeping_in_progress = minor_sweeping_in_progress();
     bool was_major_sweeping_in_progress = major_sweeping_in_progress();
     sweeper()->EnsureMajorCompleted();
@@ -7471,6 +7655,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
       trusted_space()->RefillFreeList();
     }
 
+#if 0
     if (v8_flags.minor_ms && new_space() && was_minor_sweeping_in_progress) {
       TRACE_GC_EPOCH_WITH_FLOW(
           tracer(), GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING,
@@ -7482,6 +7667,18 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
       // Refill OLD_SPACE's freelist again for swept promoted pages.
       old_space()->RefillFreeList();
     }
+#else
+    if (was_minor_sweeping_in_progress) {
+      TRACE_GC_EPOCH_WITH_FLOW(
+          tracer(), GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING,
+          ThreadKind::kMain,
+          sweeper_->GetTraceIdForFlowEvent(
+              GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING),
+          TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
+      //old_space()->RefillFreeList(NEW_SPACE);
+      old_space()->RefillFreeList();
+    }
+#endif
 
     tracer()->NotifyFullSweepingCompleted();
 
@@ -7515,8 +7712,11 @@ void Heap::EnsureYoungSweepingCompleted() {
       TRACE_EVENT_FLAG_FLOW_IN);
 
   sweeper()->EnsureMinorCompleted();
+#if 0
   paged_new_space()->paged_space()->RefillFreeList();
+#else
   old_space()->RefillFreeList();
+#endif
 
   tracer()->NotifyYoungSweepingCompleted();
 }

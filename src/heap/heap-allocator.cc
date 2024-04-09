@@ -25,20 +25,27 @@ void HeapAllocator::Setup(LinearAllocationArea* new_allocation_info,
     spaces_[i] = heap_->space(i);
   }
 
+#if 0
   if (heap_->new_space() && local_heap_->is_main_thread()) {
     new_space_allocator_.emplace(local_heap_, heap_->new_space(),
                                  new_allocation_info);
   }
+#else
+  new_space_allocator_.emplace(local_heap_, heap_->old_space(),
+                               new_allocation_info);
+#endif
 
   old_space_allocator_.emplace(local_heap_, heap_->old_space(),
-                               old_allocation_info);
+                               old_allocation_info, true);
 
-  trusted_space_allocator_.emplace(local_heap_, heap_->trusted_space());
-  code_space_allocator_.emplace(local_heap_, heap_->code_space());
+  trusted_space_allocator_.emplace(local_heap_, heap_->trusted_space(), nullptr,
+                                   true);
+  code_space_allocator_.emplace(local_heap_, heap_->code_space(), nullptr,
+                                true);
 
   if (heap_->isolate()->has_shared_space()) {
-    shared_space_allocator_.emplace(local_heap_,
-                                    heap_->shared_allocation_space());
+    shared_space_allocator_.emplace(
+        local_heap_, heap_->shared_allocation_space(), nullptr, true);
     shared_lo_space_ = heap_->shared_lo_allocation_space();
   }
 }
@@ -53,7 +60,11 @@ AllocationResult HeapAllocator::AllocateRawLargeInternal(
   DCHECK_GT(size_in_bytes, heap_->MaxRegularHeapObjectSize(allocation));
   switch (allocation) {
     case AllocationType::kYoung:
+#if 0
       return new_lo_space()->AllocateRaw(local_heap_, size_in_bytes);
+#else
+      return lo_space()->AllocateRaw(local_heap_, size_in_bytes);
+#endif
     case AllocationType::kOld:
       return lo_space()->AllocateRaw(local_heap_, size_in_bytes);
     case AllocationType::kCode:
