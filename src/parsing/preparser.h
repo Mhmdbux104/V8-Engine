@@ -1624,6 +1624,11 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserStatement::Jump();
   }
 
+  V8_INLINE PreParserExpression NewDecoratorListExpression(
+      const PreParserExpressionList& decorators, int pos) {
+    return PreParserExpression::Default();
+  }
+
   V8_INLINE void AddFormalParameter(PreParserFormalParameters* parameters,
                                     const PreParserExpression& pattern,
                                     const PreParserExpression& initializer,

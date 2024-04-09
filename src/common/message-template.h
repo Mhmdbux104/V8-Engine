@@ -100,6 +100,8 @@ namespace internal {
   T(DebuggerFrame, "Debugger: Invalid frame index.")                           \
   T(DebuggerType, "Debugger: Parameters have wrong types.")                    \
   T(DeclarationMissingInitializer, "Missing initializer in % declaration")     \
+  T(DecoratorNotAFunction, "Decorators expressions is not callable")           \
+  T(DecoratorResultNotCallable, "Class decorator result is not a callable")    \
   T(DefineDisallowed, "Cannot define property %, object is not extensible")    \
   T(DefineDisallowedFixedLayout,                                               \
     "Cannot define property %, object has fixed layout")                       \

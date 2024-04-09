@@ -13,8 +13,10 @@
 #include "src/execution/isolate-inl.h"
 #include "src/logging/log.h"
 #include "src/objects/hash-table-inl.h"
+#include "src/objects/js-array-inl.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/lookup-inl.h"
+#include "src/objects/property-details.h"
 #include "src/objects/smi.h"
 #include "src/runtime/runtime.h"
 
@@ -657,6 +659,105 @@ MaybeHandle<Object> DefineClass(Isolate* isolate,
   return prototype;
 }
 
+enum class DecoratorKind {
+  kMethod,
+  kGetter,
+  kSetter,
+  kAccessor,
+  kField,
+  kClass
+};
+
+MaybeHandle<Object> CreateDecoratorContextObject(Isolate* isolate,
+                                                 DecoratorKind kind,
+                                                 Handle<Name> name,
+                                                 bool is_static = false,
+                                                 bool is_private = false) {
+  Handle<JSObject> context_object =
+      isolate->factory()->NewJSObject(isolate->object_function());
+  Factory* factory = isolate->factory();
+  Handle<Name> kind_string;
+  switch (kind) {
+    case DecoratorKind::kMethod:
+      kind_string = factory->method_string();
+      break;
+    case DecoratorKind::kGetter:
+      kind_string = factory->get_string();
+      break;
+    case DecoratorKind::kSetter:
+      kind_string = factory->set_string();
+      break;
+    case DecoratorKind::kAccessor:
+      kind_string = factory->accessor_string();
+      break;
+    case DecoratorKind::kField:
+      kind_string = factory->field_string();
+      break;
+    case DecoratorKind::kClass:
+      kind_string = factory->class_string();
+      break;
+    default:
+      UNREACHABLE();
+  }
+  RETURN_ON_EXCEPTION(isolate,
+                      Object::SetProperty(isolate, context_object,
+                                          factory->kind_string(), kind_string),
+                      Object);
+  if (kind != DecoratorKind::kClass) {
+    Handle<Object> is_private = factory->false_value();
+    if (name->IsPrivateName()) {
+      is_private = factory->true_value();
+    }
+    RETURN_ON_EXCEPTION(
+        isolate,
+        Object::SetProperty(isolate, context_object, factory->private_string(),
+                            is_private),
+        Object);
+  }
+  RETURN_ON_EXCEPTION(isolate,
+                      Object::SetProperty(isolate, context_object,
+                                          factory->name_string(), name),
+                      Object);
+  return context_object;
+}
+
+MaybeHandle<Object> ApplyDecoratorsToClassDefinition(
+    Isolate* isolate, Handle<JSFunction> constructor,
+    Handle<JSArray> decorators) {
+  double decorators_length = Object::Number(decorators->length());
+  DCHECK_GE(decorators_length, 0);
+  Handle<Object> result = constructor;
+  for (uint32_t i = 0; i < decorators_length; ++i) {
+    Handle<Object> decorator;
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, decorator,
+                               Object::GetElement(isolate, decorators, i),
+                               JSFunction);
+    if (V8_UNLIKELY(!IsJSFunction(*decorator))) {
+      THROW_NEW_ERROR(isolate,
+                      NewTypeError(MessageTemplate::kDecoratorNotAFunction),
+                      Object);
+    }
+    Handle<Object> decorator_context;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, decorator_context,
+        CreateDecoratorContextObject(isolate, DecoratorKind::kClass,
+                                     JSFunction::GetName(isolate, constructor)),
+        Object);
+    Handle<Object> args[] = {result, decorator_context};
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result,
+        Execution::Call(isolate, decorator,
+                        isolate->factory()->undefined_value(), 1, args),
+        Object);
+    if (!(IsJSFunction(*result) || IsJSProxy(*result))) {
+      THROW_NEW_ERROR(
+          isolate, NewTypeError(MessageTemplate::kDecoratorResultNotCallable),
+          Object);
+    }
+  }
+  return result;
+}
+
 }  // namespace
 
 RUNTIME_FUNCTION(Runtime_DefineClass) {
@@ -670,6 +771,14 @@ RUNTIME_FUNCTION(Runtime_DefineClass) {
   RETURN_RESULT_OR_FAILURE(
       isolate,
       DefineClass(isolate, class_boilerplate, super_class, constructor, args));
+}
+
+RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToClassDefinition) {
+  HandleScope scope(isolate);
+  Handle<JSFunction> constructor = args.at<JSFunction>(0);
+  Handle<JSArray> decorators = args.at<JSArray>(1);
+  RETURN_RESULT_OR_FAILURE(isolate, ApplyDecoratorsToClassDefinition(
+                                        isolate, constructor, decorators));
 }
 
 namespace {

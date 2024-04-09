@@ -85,6 +85,7 @@ namespace internal {
   F(ToBigIntConvertNumber, 1, 1)
 
 #define FOR_EACH_INTRINSIC_CLASSES(F, I)    \
+  F(ApplyDecoratorsToClassDefinition, 2, 1) \
   F(DefineClass, -1 /* >= 3 */, 1)          \
   F(LoadFromSuper, 3, 1)                    \
   F(LoadKeyedFromSuper, 3, 1)               \

@@ -3351,7 +3351,7 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
       static_initializer, instance_members_initializer_function, pos, end_pos,
       class_info->has_static_computed_names, class_info->is_anonymous,
       class_info->has_private_methods, class_info->home_object_variable,
-      class_info->static_home_object_variable);
+      class_info->static_home_object_variable, class_info->decorator_list);
 
   AddFunctionForNameInference(class_info->constructor);
   return class_literal;

@@ -108,7 +108,6 @@ void CallPrinter::VisitExpressionStatement(ExpressionStatement* node) {
 
 void CallPrinter::VisitEmptyStatement(EmptyStatement* node) {}
 
-
 void CallPrinter::VisitSloppyBlockFunctionStatement(
     SloppyBlockFunctionStatement* node) {
   Find(node->statement());
@@ -216,6 +215,7 @@ void CallPrinter::VisitTryFinallyStatement(TryFinallyStatement* node) {
 
 void CallPrinter::VisitDebuggerStatement(DebuggerStatement* node) {}
 
+void CallPrinter::VisitDecoratorListExpression(DecoratorListExpression* node) {}
 
 void CallPrinter::VisitFunctionLiteral(FunctionLiteral* node) {
   FunctionKind last_function_kind = function_kind_;
@@ -563,6 +563,8 @@ void CallPrinter::VisitSpread(Spread* node) {
   Find(node->expression(), true);
   Print(")");
 }
+
+void CallPrinter::VisitDecoratorExpression(DecoratorExpression* expr) {}
 
 void CallPrinter::VisitEmptyParentheses(EmptyParentheses* node) {
   UNREACHABLE();
@@ -951,6 +953,7 @@ void AstPrinter::VisitIfStatement(IfStatement* node) {
   }
 }
 
+void AstPrinter::VisitDecoratorListExpression(DecoratorListExpression* node) {}
 
 void AstPrinter::VisitContinueStatement(ContinueStatement* node) {
   IndentedScope indent(this, "CONTINUE", node->position());
@@ -1464,6 +1467,8 @@ void AstPrinter::VisitSpread(Spread* node) {
   IndentedScope indent(this, "SPREAD", node->position());
   Visit(node->expression());
 }
+
+void AstPrinter::VisitDecoratorExpression(DecoratorExpression* expr) {}
 
 void AstPrinter::VisitEmptyParentheses(EmptyParentheses* node) {
   IndentedScope indent(this, "()", node->position());

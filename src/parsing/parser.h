@@ -871,6 +871,11 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
         factory()->NewThrow(exception, pos), pos);
   }
 
+  V8_INLINE Expression* NewDecoratorListExpression(
+      const ScopedPtrList<Expression>& decorators, int pos) {
+    return factory()->NewDecoratorListExpression(decorators, pos);
+  }
+
   V8_INLINE void AddFormalParameter(ParserFormalParameters* parameters,
                                     Expression* pattern,
                                     Expression* initializer,

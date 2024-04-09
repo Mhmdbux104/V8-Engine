@@ -186,7 +186,6 @@ void Processor::VisitIfStatement(IfStatement* node) {
   is_set_ = true;
 }
 
-
 void Processor::VisitIterationStatement(IterationStatement* node) {
   // The statement may have to produce a value, so always assign undefined
   // before.

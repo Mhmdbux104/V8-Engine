@@ -94,6 +94,8 @@ namespace internal {
   V(ConditionalChain)           \
   V(Conditional)                \
   V(CountOperation)             \
+  V(DecoratorExpression)        \
+  V(DecoratorListExpression)    \
   V(EmptyParentheses)           \
   V(FunctionLiteral)            \
   V(GetTemplateObject)          \
@@ -923,6 +925,21 @@ class SloppyBlockFunctionStatement final : public Statement {
   SloppyBlockFunctionStatement* next_;
 };
 
+class DecoratorListExpression final : public Expression {
+ public:
+  ZonePtrList<Expression>* decorators() { return &decorators_; }
+
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  DecoratorListExpression(Zone* zone,
+                          const ScopedPtrList<Expression>& decorators, int pos)
+      : Expression(pos, kDecoratorListExpression),
+        decorators_(decorators.ToConstVector(), zone) {}
+
+  ZonePtrList<Expression> decorators_;
+};
 
 class Literal final : public Expression {
  public:
@@ -2602,6 +2619,7 @@ class ClassLiteral final : public Expression {
   ZonePtrList<Property>* private_members() const { return private_members_; }
   int start_position() const { return position(); }
   int end_position() const { return end_position_; }
+  Expression* decorator_list() const { return decorator_list_; }
   bool has_static_computed_names() const {
     return HasStaticComputedNames::decode(bit_field_);
   }
@@ -2639,7 +2657,8 @@ class ClassLiteral final : public Expression {
                int start_position, int end_position,
                bool has_static_computed_names, bool is_anonymous,
                bool has_private_methods, Variable* home_object,
-               Variable* static_home_object)
+               Variable* static_home_object,
+               Expression* decorator_list = nullptr)
       : Expression(start_position, kClassLiteral),
         end_position_(end_position),
         scope_(scope),
@@ -2651,7 +2670,8 @@ class ClassLiteral final : public Expression {
         instance_members_initializer_function_(
             instance_members_initializer_function),
         home_object_(home_object),
-        static_home_object_(static_home_object) {
+        static_home_object_(static_home_object),
+        decorator_list_(decorator_list) {
     bit_field_ |= HasStaticComputedNames::encode(has_static_computed_names) |
                   IsAnonymousExpression::encode(is_anonymous) |
                   HasPrivateMethods::encode(has_private_methods);
@@ -2670,6 +2690,7 @@ class ClassLiteral final : public Expression {
   using HasPrivateMethods = IsAnonymousExpression::Next<bool, 1>;
   Variable* home_object_;
   Variable* static_home_object_;
+  Expression* decorator_list_;
 };
 
 
@@ -2756,6 +2777,15 @@ class ImportCallExpression final : public Expression {
 
   Expression* specifier_;
   Expression* import_options_;
+};
+
+class DecoratorExpression final : public Expression {
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  DecoratorExpression(Expression* expression, int pos)
+      : Expression(pos, kDecoratorExpression) {}
 };
 
 // This class is produced when parsing the () in arrow functions without any
@@ -3070,6 +3100,11 @@ class AstNodeFactory final {
 
   DebuggerStatement* NewDebuggerStatement(int pos) {
     return zone_->New<DebuggerStatement>(pos);
+  }
+
+  DecoratorListExpression* NewDecoratorListExpression(
+      const ScopedPtrList<Expression>& decorators, int pos) {
+    return zone_->New<DecoratorListExpression>(zone_, decorators, pos);
   }
 
   class EmptyStatement* EmptyStatement() {
@@ -3398,12 +3433,12 @@ class AstNodeFactory final {
       FunctionLiteral* instance_members_initializer_function,
       int start_position, int end_position, bool has_static_computed_names,
       bool is_anonymous, bool has_private_methods, Variable* home_object,
-      Variable* static_home_object) {
+      Variable* static_home_object, Expression* decorator_list) {
     return zone_->New<ClassLiteral>(
         scope, extends, constructor, public_members, private_members,
         static_initializer, instance_members_initializer_function,
         start_position, end_position, has_static_computed_names, is_anonymous,
-        has_private_methods, home_object, static_home_object);
+        has_private_methods, home_object, static_home_object, decorator_list);
   }
 
   NativeFunctionLiteral* NewNativeFunctionLiteral(const AstRawString* name,

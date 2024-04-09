@@ -279,6 +279,10 @@ void AstTraversalVisitor<Subclass>::VisitDebuggerStatement(
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitDecoratorListExpression(
+    DecoratorListExpression* stmt) {}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitFunctionLiteral(
     FunctionLiteral* expr) {
   PROCESS_EXPRESSION(expr);
@@ -545,6 +549,10 @@ void AstTraversalVisitor<Subclass>::VisitSpread(Spread* expr) {
   PROCESS_EXPRESSION(expr);
   RECURSE_EXPRESSION(Visit(expr->expression()));
 }
+
+template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitDecoratorExpression(
+    DecoratorExpression* expr) {}
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitEmptyParentheses(

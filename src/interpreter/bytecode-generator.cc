@@ -1989,6 +1989,13 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
   }
 }
 
+void BytecodeGenerator::VisitDecoratorListExpression(
+    DecoratorListExpression* expr) {
+  // Register decorator_list = register_allocator()->NewRegister();
+  BuildCreateArrayLiteral(expr->decorators(), nullptr);
+  // builder()->StoreAccumulatorInRegister(decorator_list);
+}
+
 void BytecodeGenerator::VisitSloppyBlockFunctionStatement(
     SloppyBlockFunctionStatement* stmt) {
   Visit(stmt->statement());
@@ -2873,7 +2880,8 @@ void BytecodeGenerator::AddToEagerLiteralsIfEager(FunctionLiteral* literal) {
   }
 }
 
-void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
+void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name,
+                                          Register decorator_list) {
   size_t class_boilerplate_entry =
       builder()->AllocateDeferredConstantPoolEntry();
   class_literals_.push_back(std::make_pair(expr, class_boilerplate_entry));
@@ -3072,6 +3080,18 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         .LoadAccumulatorWithRegister(class_constructor);
   }
 
+  if (decorator_list.is_valid()) {
+    RegisterList args = register_allocator()->NewGrowableRegisterList();
+    Register class_constructor_register =
+        register_allocator()->GrowRegisterList(&args);
+    builder()->MoveRegister(class_constructor, class_constructor_register);
+    Register decorators_register =
+        register_allocator()->GrowRegisterList(&args);
+    builder()->MoveRegister(decorator_list, decorators_register);
+    builder()->CallRuntime(Runtime::kApplyDecoratorsToClassDefinition, args);
+    builder()->StoreAccumulatorInRegister(class_constructor);
+  }
+
   if (expr->static_initializer() != nullptr) {
     // TODO(gsathya): This can be optimized away to be a part of the
     // class boilerplate in the future. The name argument can be
@@ -3105,6 +3125,16 @@ void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr) {
 }
 
 void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr, Register name) {
+  // Parenthesized decorators depend on the external scope. So visit it before
+  // entering the class scope.
+  Register decorator_list_register;
+  if (expr->decorator_list()) {
+    decorator_list_register = register_allocator()->NewRegister();
+    DecoratorListExpression* decorator_list_expr =
+        reinterpret_cast<DecoratorListExpression*>(expr->decorator_list());
+    BuildCreateArrayLiteral(decorator_list_expr->decorators(), nullptr);
+    builder()->StoreAccumulatorInRegister(decorator_list_register);
+  }
   CurrentScope current_scope(this, expr->scope());
   DCHECK_NOT_NULL(expr->scope());
   if (expr->scope()->NeedsContext()) {
@@ -3124,9 +3154,9 @@ void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr, Register name) {
     BuildNewLocalBlockContext(expr->scope());
     ContextScope scope(this, expr->scope());
     if (source_info) builder()->PushSourcePosition(*source_info);
-    BuildClassLiteral(expr, name);
+    BuildClassLiteral(expr, name, decorator_list_register);
   } else {
-    BuildClassLiteral(expr, name);
+    BuildClassLiteral(expr, name, decorator_list_register);
   }
 }
 
@@ -7013,6 +7043,8 @@ void BytecodeGenerator::VisitNaryArithmeticExpression(NaryOperation* expr) {
 // Note: the actual spreading is performed by the surrounding expression's
 // visitor.
 void BytecodeGenerator::VisitSpread(Spread* expr) { Visit(expr->expression()); }
+
+void BytecodeGenerator::VisitDecoratorExpression(DecoratorExpression* expr) {}
 
 void BytecodeGenerator::VisitEmptyParentheses(EmptyParentheses* expr) {
   UNREACHABLE();
