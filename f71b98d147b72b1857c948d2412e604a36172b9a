@@ -16,6 +16,23 @@
       "message": "Hello. This is my first contribution to V8, as external individual contributor. My Scala-to-Wasm compiler is directly affected by the mentioned issue https://issues.chromium.org/issues/333067164 so I thought I would give a try at solving (part of) it.\n\nAs I am an external contributor, I picked 2 reviewers, according to the rules I read at https://chromium.googlesource.com/chromium/src/+/master/docs/contributing.md#Code-review . Would you mind reviewing this CL?\n\nAlso, since I do not have access to running the CQ, could one of you trigger a CQ run? I have verified that at least `gm x64.debug mjsunit/wasm/*` locally passes.\n\nThank you in advance for considering this contribution.\n\nBest,\nSébastien Doeraene",
       "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05134287_5f1da92e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-09T08:36:34Z",
+      "side": 1,
+      "message": "Thanks for your contribution!\n\nThibaud is the v8-side owner of the `exnref` proposal, adding him as the main reviewer.\n(see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-feature-flags.h;l\u003d97;drc\u003d73d0c02f8afcc81268be3ab6dfbce82713c1822c).",
+      "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
