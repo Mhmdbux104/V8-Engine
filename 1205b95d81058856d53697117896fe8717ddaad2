@@ -16,6 +16,24 @@
       "message": "Found my ManagedResource problem: we hit this case, and so the segment gets unmapped but without clearing the back-link for the ManagedResource.",
       "revId": "1205b95d81058856d53697117896fe8717ddaad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4223478c_97c7ae72",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-09T12:10:29Z",
+      "side": 0,
+      "message": "Cc @saelo@chromium.org, I think we can probably hit this case in mainline as well",
+      "parentUuid": "e9f52fcd_6eca9326",
+      "revId": "1205b95d81058856d53697117896fe8717ddaad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
