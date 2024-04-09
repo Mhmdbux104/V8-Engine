@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec5ed75_d57beadd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T16:49:33Z",
+      "side": 1,
+      "message": "Submitting this now to resolve the bug. We can fix the unresolved comment after landing this.",
+      "revId": "1f16b01908dab800b4e14ab9f8883aacb5e8eb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05a9104a_c3146b13",
@@ -48,6 +65,24 @@
       "writtenOn": "2024-04-09T16:04:38Z",
       "side": 1,
       "message": "Why does this not work on mac? Is this tracked somewhere?",
+      "revId": "1f16b01908dab800b4e14ab9f8883aacb5e8eb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb12fec_899ff78c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T16:49:33Z",
+      "side": 1,
+      "message": "I don\u0027t know why it doesn\u0027t work but the signal either isn\u0027t caught by our signal handler or it rejects it as not an expected signaling instruction or something else.\nYou can see the failures on patch set 5, e.g.: https://ci.chromium.org/ui/p/v8/builders/try/v8_mac64_rel/b8751145889916356945/test-results?q\u003dExactID%3A%2F%2Fmjsunit%2Fregress%2Fwasm%2Fregress-332939161%2F%2Fturboshaft+VHash%3Abb660db43bfc4851\u0026clean\u003d\u0026sortby\u003d\u0026groupby\u003d\n\nI can add a `TODO` or a bug to track this, but it\u0027s a bit unclear to me who would own this? Would we expect an implementation that works on all operating systems supporting our trap handler when third party contributors add this feature?\nIndependently, I didn\u0027t feel eager to look into these failures as it would take me quite some time and this is unrelated to the DCHECK failure reported in the bug.",
+      "parentUuid": "05a9104a_c3146b13",
       "revId": "1f16b01908dab800b4e14ab9f8883aacb5e8eb24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
