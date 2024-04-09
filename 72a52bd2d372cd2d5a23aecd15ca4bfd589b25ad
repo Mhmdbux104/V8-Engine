@@ -106,6 +106,24 @@
       "parentUuid": "f7cf325d_dbb7ab2c",
       "revId": "72a52bd2d372cd2d5a23aecd15ca4bfd589b25ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e921fa_ded7f86b",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-09T18:59:15Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/5439208 should fix it, hopefully for real this time :) Since we might change how managed resources are, well, managed (specifically, we might want to actually delete them when their entry dies), we want to know precisely when an external resource is no longer referenced via the EPT. So I think removing that short-cut is actually the right thing to do here since it\u0027s anyway no longer really all that useful.",
+      "parentUuid": "faf17017_d7d880a0",
+      "revId": "72a52bd2d372cd2d5a23aecd15ca4bfd589b25ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
