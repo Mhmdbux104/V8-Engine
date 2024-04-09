@@ -52,6 +52,24 @@
       "parentUuid": "4223478c_97c7ae72",
       "revId": "1205b95d81058856d53697117896fe8717ddaad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683a3974_5cdb209b",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-09T12:24:40Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "5c316ff9_50ea6272",
+      "revId": "1205b95d81058856d53697117896fe8717ddaad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
