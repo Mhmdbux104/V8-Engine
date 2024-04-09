@@ -34,6 +34,24 @@
       "parentUuid": "d9a08ac5_f3e34b37",
       "revId": "72a52bd2d372cd2d5a23aecd15ca4bfd589b25ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847bd659_6d40240b",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-09T13:31:05Z",
+      "side": 1,
+      "message": "Hmm odd, why does that happen? We shouldn\u0027t get into `TryResolveEvacuationEntryDuringSweeping` for these entries due to the `continue` below, no?",
+      "parentUuid": "1cbf0a0c_10f88815",
+      "revId": "72a52bd2d372cd2d5a23aecd15ca4bfd589b25ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
