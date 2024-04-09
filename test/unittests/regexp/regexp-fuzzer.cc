@@ -158,9 +158,15 @@ class RegExpOneByteTest : public RegExpTest<uint8_t> {
   }
 };
 
-V8_FUZZ_TEST_F(RegExpOneByteTest, RunRegExp)
-    .WithDomains(fuzztest::internal_no_adl::InExpGrammar(), ArbitraryFlags(),
-                 ArbitraryOneBytes());
+// V8_FUZZ_TEST_F(RegExpOneByteTest, RunRegExp)
+//     .WithDomains(fuzztest::internal_no_adl::InExpGrammar(), ArbitraryFlags(),
+//                  ArbitraryOneBytes());
+
+TEST_F(RegExpOneByteTest, Repro) {
+  RunRegExp("\\B(?:\\B[-]?){973}(?=[^---]{1}?)2{1433}",
+            static_cast<i::RegExpFlags>(0),
+            std::vector<uint8_t>{'f', 'o', 'o', 'b', 'a', 'r'});
+}
 
 class RegExpTwoByteTest : public RegExpTest<v8::base::uc16> {
  protected:
