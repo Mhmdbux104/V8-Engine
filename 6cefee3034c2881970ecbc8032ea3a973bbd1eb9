@@ -63,6 +63,30 @@
       },
       "revId": "6cefee3034c2881970ecbc8032ea3a973bbd1eb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134b7877_3e191ca8",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-09T10:23:27Z",
+      "side": 1,
+      "message": "\u003e If we pass the context the question becomes who\u0027s job is it to call `SHA256_init` and `SHA256_final`.\n\nYeah ok, I see what you mean. Maybe I\u0027ll refactor this at some point into a C++ class with a more obvious interface -- no action needed.\n\n\n\u003e Should we pass the buffer as a `std::vector\u003cuint8_t\u003e\u0026` or a `const uint8_t*` we memcpy to?\n\nas a `uint8_t[kSizeOfSha256Digest]`, a `std::array\u003cuint8_t, kSizeOfSha256Digest\u003e\u0026`, or a `base::Vector` (which is like a `std::span`) whose length you DCHECK.",
+      "parentUuid": "e5727b05_ee5bc895",
+      "range": {
+        "startLine": 894,
+        "startChar": 0,
+        "endLine": 894,
+        "endChar": 20
+      },
+      "revId": "6cefee3034c2881970ecbc8032ea3a973bbd1eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
