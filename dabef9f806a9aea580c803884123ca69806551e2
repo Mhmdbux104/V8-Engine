@@ -70,6 +70,24 @@
       "parentUuid": "cdc487ed_36a64aed",
       "revId": "dabef9f806a9aea580c803884123ca69806551e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe555b8_1f691c2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165055
+      },
+      "writtenOn": "2024-04-09T16:48:42Z",
+      "side": 1,
+      "message": "Yes Xcode15.3 and up has a min MacOS requirement of 14.",
+      "parentUuid": "848b8e10_5c4804cc",
+      "revId": "dabef9f806a9aea580c803884123ca69806551e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
