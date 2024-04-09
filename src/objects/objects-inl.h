@@ -1179,9 +1179,13 @@ void HeapObject::set_map_after_allocation(Tagged<Map> value,
                                           WriteBarrierMode mode) {
   set_map_word(value, kRelaxedStore);
 #ifndef V8_DISABLE_WRITE_BARRIERS
+#if 1
   if (mode != SKIP_WRITE_BARRIER) {
+#else
+  if (true) {
+#endif
     DCHECK(!value.is_null());
-    CombinedWriteBarrier(*this, map_slot(), value, mode);
+    CombinedWriteBarrier(*this, map_slot(), value, UPDATE_WRITE_BARRIER);
   } else {
     SLOW_DCHECK(
         // We allow writes of a null map before root initialisation.

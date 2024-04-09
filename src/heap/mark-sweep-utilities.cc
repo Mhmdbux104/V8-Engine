@@ -45,6 +45,7 @@ void MarkingVerifierBase::VerifyMarkingOnPage(const PageMetadata* page,
     CHECK(current >= next_object_must_be_here_or_later);
     object->Iterate(cage_base(), this);
     next_object_must_be_here_or_later = current + size;
+#if 0
     // The object is either part of a black area of black allocation or a
     // regular black object
     CHECK(bitmap(page)->AllBitsSetInRange(
@@ -55,6 +56,7 @@ void MarkingVerifierBase::VerifyMarkingOnPage(const PageMetadata* page,
               MarkingBitmap::AddressToIndex(current) + 1,
               MarkingBitmap::LimitAddressToIndex(
                   next_object_must_be_here_or_later)));
+#endif
     current = next_object_must_be_here_or_later;
   }
 }

@@ -132,9 +132,20 @@ AllocationResult OldLargeObjectSpace::AllocateRaw(LocalHeap* local_heap,
   if (local_heap->is_main_thread() && identity() != SHARED_LO_SPACE) {
     UpdatePendingObject(object);
   }
+#if 0
   if (heap()->incremental_marking()->black_allocation()) {
     heap()->marking_state()->TryMarkAndAccountLiveBytes(object, object_size);
   }
+#else
+#if 1
+  const bool was_marked =
+      heap()->marking_state()->TryMarkAndAccountLiveBytes(object, object_size);
+#else
+  const bool was_marked = heap()->marking_state()->TryMark(object);
+#endif
+  USE(was_marked);
+  DCHECK(was_marked);
+#endif
   DCHECK_IMPLIES(heap()->incremental_marking()->black_allocation(),
                  heap()->marking_state()->IsMarked(object));
   page->Chunk()->InitializationMemoryFence();

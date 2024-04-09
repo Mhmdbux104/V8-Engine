@@ -1372,7 +1372,14 @@ Handle<Context> Factory::NewCatchContext(DirectHandle<Context> previous,
       isolate()->catch_context_map(), Context::SizeFor(variadic_part_length),
       variadic_part_length, AllocationType::kYoung);
   DisallowGarbageCollection no_gc;
+#if 0
   DCHECK_IMPLIES(!v8_flags.single_generation, Heap::InYoungGeneration(context));
+#else
+  DCHECK_IMPLIES(
+      !v8_flags.single_generation &&
+          !isolate()->heap()->incremental_marking()->IsMajorMarking(),
+      Heap::InYoungGeneration(context));
+#endif
   context->set_scope_info(*scope_info, SKIP_WRITE_BARRIER);
   context->set_previous(*previous, SKIP_WRITE_BARRIER);
   context->set(Context::THROWN_OBJECT_INDEX, *thrown_object,
@@ -1394,7 +1401,14 @@ Handle<Context> Factory::NewDebugEvaluateContext(
                          Context::SizeFor(variadic_part_length),
                          variadic_part_length, AllocationType::kYoung);
   DisallowGarbageCollection no_gc;
+#if 0
   DCHECK_IMPLIES(!v8_flags.single_generation, Heap::InYoungGeneration(context));
+#else
+  DCHECK_IMPLIES(
+      !v8_flags.single_generation &&
+          !isolate()->heap()->incremental_marking()->IsMajorMarking(),
+      Heap::InYoungGeneration(context));
+#endif
   context->set_scope_info(*scope_info, SKIP_WRITE_BARRIER);
   context->set_previous(*previous, SKIP_WRITE_BARRIER);
   context->set_extension(*ext, SKIP_WRITE_BARRIER);
@@ -1414,7 +1428,14 @@ Handle<Context> Factory::NewWithContext(DirectHandle<Context> previous,
       isolate()->with_context_map(), Context::SizeFor(variadic_part_length),
       variadic_part_length, AllocationType::kYoung);
   DisallowGarbageCollection no_gc;
+#if 0
   DCHECK_IMPLIES(!v8_flags.single_generation, Heap::InYoungGeneration(context));
+#else
+  DCHECK_IMPLIES(
+      !v8_flags.single_generation &&
+          !isolate()->heap()->incremental_marking()->IsMajorMarking(),
+      Heap::InYoungGeneration(context));
+#endif
   context->set_scope_info(*scope_info, SKIP_WRITE_BARRIER);
   context->set_previous(*previous, SKIP_WRITE_BARRIER);
   context->set_extension(*extension, SKIP_WRITE_BARRIER);
@@ -1430,7 +1451,14 @@ Handle<Context> Factory::NewBlockContext(DirectHandle<Context> previous,
       isolate()->block_context_map(), Context::SizeFor(variadic_part_length),
       variadic_part_length, AllocationType::kYoung);
   DisallowGarbageCollection no_gc;
+#if 0
   DCHECK_IMPLIES(!v8_flags.single_generation, Heap::InYoungGeneration(context));
+#else
+  DCHECK_IMPLIES(
+      !v8_flags.single_generation &&
+          !isolate()->heap()->incremental_marking()->IsMajorMarking(),
+      Heap::InYoungGeneration(context));
+#endif
   context->set_scope_info(*scope_info, SKIP_WRITE_BARRIER);
   context->set_previous(*previous, SKIP_WRITE_BARRIER);
   return handle(context, isolate());
@@ -1443,7 +1471,14 @@ Handle<Context> Factory::NewBuiltinContext(
       isolate()->function_context_map(), Context::SizeFor(variadic_part_length),
       variadic_part_length, AllocationType::kYoung);
   DisallowGarbageCollection no_gc;
+#if 0
   DCHECK_IMPLIES(!v8_flags.single_generation, Heap::InYoungGeneration(context));
+#else
+  DCHECK_IMPLIES(
+      !v8_flags.single_generation &&
+          !isolate()->heap()->incremental_marking()->IsMajorMarking(),
+      Heap::InYoungGeneration(context));
+#endif
   context->set_scope_info(read_only_roots().empty_scope_info(),
                           SKIP_WRITE_BARRIER);
   context->set_previous(*native_context, SKIP_WRITE_BARRIER);
@@ -2343,7 +2378,14 @@ Handle<JSObject> Factory::CopyJSObjectWithAllocationSite(
       allocator()->AllocateRawWith<HeapAllocator::kRetryOrFail>(
           adjusted_object_size, AllocationType::kYoung);
 
+#if 0
   DCHECK(Heap::InYoungGeneration(raw_clone) || v8_flags.single_generation);
+#else
+  DCHECK_IMPLIES(
+      !v8_flags.single_generation &&
+          !isolate()->heap()->incremental_marking()->IsMajorMarking(),
+      Heap::InYoungGeneration(raw_clone));
+#endif
 
   Heap::CopyBlock(raw_clone.address(), source->address(), object_size);
   Handle<JSObject> clone(JSObject::cast(raw_clone), isolate());

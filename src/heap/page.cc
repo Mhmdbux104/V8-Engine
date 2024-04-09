@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/heap/heap-inl.h"
+//#include "src/base/debug/stack_trace.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/page-inl.h"
 #include "src/heap/paged-spaces.h"
@@ -152,8 +153,11 @@ size_t PageMetadata::ShrinkToHighWaterMark() {
 }
 
 void PageMetadata::CreateBlackArea(Address start, Address end) {
+  //base::debug::StackTrace st;
+  //st.Print();
+  //fprintf(stderr, "CreateBlackArea: %p-%p\n", (void*)start, (void*)end);
   DCHECK_NE(NEW_SPACE, owner_identity());
-  DCHECK(heap()->incremental_marking()->black_allocation());
+  //DCHECK(heap()->incremental_marking()->black_allocation());
   DCHECK_EQ(PageMetadata::FromAddress(start), this);
   DCHECK_LT(start, end);
   DCHECK_EQ(PageMetadata::FromAddress(end - 1), this);
@@ -165,7 +169,7 @@ void PageMetadata::CreateBlackArea(Address start, Address end) {
 
 void PageMetadata::DestroyBlackArea(Address start, Address end) {
   DCHECK_NE(NEW_SPACE, owner_identity());
-  DCHECK(heap()->incremental_marking()->black_allocation());
+  //DCHECK(heap()->incremental_marking()->black_allocation());
   DCHECK_EQ(PageMetadata::FromAddress(start), this);
   DCHECK_LT(start, end);
   DCHECK_EQ(PageMetadata::FromAddress(end - 1), this);

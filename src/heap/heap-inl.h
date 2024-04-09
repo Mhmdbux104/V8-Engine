@@ -189,15 +189,31 @@ PagedSpace* Heap::paged_space(int idx) const {
 Space* Heap::space(int idx) const { return space_[idx].get(); }
 
 Address* Heap::NewSpaceAllocationTopAddress() {
+#if 0
   return new_space_
              ? isolate()->isolate_data()->new_allocation_info_.top_address()
              : nullptr;
+#else
+#if 0
+  return allocator()->old_space_allocator()->allocation_top_address();
+#else
+  return isolate()->isolate_data()->new_allocation_info_.top_address();
+#endif
+#endif
 }
 
 Address* Heap::NewSpaceAllocationLimitAddress() {
+#if 0
   return new_space_
              ? isolate()->isolate_data()->new_allocation_info_.limit_address()
              : nullptr;
+#else
+#if 0
+  return allocator()->old_space_allocator()->allocation_limit_address();
+#else
+  return isolate()->isolate_data()->new_allocation_info_.limit_address();
+#endif
+#endif
 }
 
 Address* Heap::OldSpaceAllocationTopAddress() {
@@ -267,12 +283,28 @@ void Heap::FinalizeExternalString(Tagged<String> string) {
 }
 
 Address Heap::NewSpaceTop() {
+#if 0
   return new_space_ ? allocator()->new_space_allocator()->top() : kNullAddress;
+#else
+#if 0
+  return allocator()->old_space_allocator()->top();
+#else
+  return allocator()->new_space_allocator()->top();
+#endif
+#endif
 }
 
 Address Heap::NewSpaceLimit() {
+#if 0
   return new_space_ ? allocator()->new_space_allocator()->limit()
                     : kNullAddress;
+#else
+#if 0
+  return allocator()->old_space_allocator()->limit();
+#else
+  return allocator()->new_space_allocator()->limit();
+#endif
+#endif
 }
 
 bool Heap::InYoungGeneration(Tagged<Object> object) {
@@ -289,6 +321,7 @@ bool Heap::InYoungGeneration(Tagged<MaybeObject> object) {
 // static
 bool Heap::InYoungGeneration(Tagged<HeapObject> heap_object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return false;
+#if 0
   bool result = MemoryChunk::FromHeapObject(heap_object)->InYoungGeneration();
 #ifdef DEBUG
   // If in the young generation, then check we're either not in the middle of
@@ -301,6 +334,12 @@ bool Heap::InYoungGeneration(Tagged<HeapObject> heap_object) {
   }
 #endif
   return result;
+#else
+  return !MemoryChunk::FromHeapObject(heap_object)
+              ->IsReadOnlyOrMajorMarkingOn() &&
+         !MarkBit::From(heap_object.address())
+              .template Get<AccessMode::NON_ATOMIC>();
+#endif
 }
 
 // static
@@ -342,7 +381,7 @@ bool Heap::InOldSpace(Tagged<Object> object) {
     return object.IsHeapObject() &&
            third_party_heap::Heap::InOldSpace(object.ptr());
   }
-  return old_space_->Contains(object);
+  return old_space_->Contains(object) && !Heap::InYoungGeneration(object);
 }
 
 // static

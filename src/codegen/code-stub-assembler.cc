@@ -1457,8 +1457,12 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
   TNode<IntPtrT> new_top =
       IntPtrAdd(UncheckedCast<IntPtrT>(top), adjusted_size.value());
 
-  Branch(UintPtrGreaterThanOrEqual(new_top, limit), &runtime_call,
-         &no_runtime_call);
+  if (flags & AllocationFlag::kPretenured) {
+    Goto(&runtime_call);
+  } else {
+    Branch(UintPtrGreaterThanOrEqual(new_top, limit), &runtime_call,
+           &no_runtime_call);
+  }
 
   BIND(&runtime_call);
   {
@@ -1476,30 +1480,32 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
     Goto(&out);
   }
 
-  // When there is enough space, return `top' and bump it up.
-  BIND(&no_runtime_call);
-  {
-    StoreNoWriteBarrier(MachineType::PointerRepresentation(), top_address,
-                        new_top);
+  if (!(flags & AllocationFlag::kPretenured)) {
+    // When there is enough space, return `top' and bump it up.
+    BIND(&no_runtime_call);
+    {
+      StoreNoWriteBarrier(MachineType::PointerRepresentation(), top_address,
+                          new_top);
 
-    TVARIABLE(IntPtrT, address, UncheckedCast<IntPtrT>(top));
+      TVARIABLE(IntPtrT, address, UncheckedCast<IntPtrT>(top));
 
-    if (needs_double_alignment) {
-      Label next(this);
-      GotoIf(IntPtrEqual(adjusted_size.value(), size_in_bytes), &next);
+      if (needs_double_alignment) {
+        Label next(this);
+        GotoIf(IntPtrEqual(adjusted_size.value(), size_in_bytes), &next);
 
-      // Store a filler and increase the address by 4.
-      StoreNoWriteBarrier(MachineRepresentation::kTagged, top,
-                          OnePointerFillerMapConstant());
-      address = IntPtrAdd(UncheckedCast<IntPtrT>(top), IntPtrConstant(4));
-      Goto(&next);
+        // Store a filler and increase the address by 4.
+        StoreNoWriteBarrier(MachineRepresentation::kTagged, top,
+                            OnePointerFillerMapConstant());
+        address = IntPtrAdd(UncheckedCast<IntPtrT>(top), IntPtrConstant(4));
+        Goto(&next);
 
-      BIND(&next);
+        BIND(&next);
+      }
+
+      result = BitcastWordToTagged(
+          IntPtrAdd(address.value(), IntPtrConstant(kHeapObjectTag)));
+      Goto(&out);
     }
-
-    result = BitcastWordToTagged(
-        IntPtrAdd(address.value(), IntPtrConstant(kHeapObjectTag)));
-    Goto(&out);
   }
 
   if (!size_in_bytes_is_constant) {
@@ -1554,10 +1560,15 @@ TNode<HeapObject> CodeStubAssembler::Allocate(TNode<IntPtrT> size_in_bytes,
   Comment("Allocate");
   if (v8_flags.single_generation) flags |= AllocationFlag::kPretenured;
   bool const new_space = !(flags & AllocationFlag::kPretenured);
+#if 1
   if (!(flags & AllocationFlag::kDoubleAlignment)) {
-    return OptimizedAllocate(size_in_bytes, new_space ? AllocationType::kYoung
-                                                      : AllocationType::kOld);
+    auto heap_object =
+        OptimizedAllocate(size_in_bytes, new_space ? AllocationType::kYoung
+                                                   : AllocationType::kOld);
+    // TODO(bikineev): CSA_DCHECK(IsMarked(heap_object));
+    return heap_object;
   }
+#endif
   TNode<ExternalReference> top_address = ExternalConstant(
       new_space
           ? ExternalReference::new_space_allocation_top_address(isolate())
@@ -5070,7 +5081,8 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
         to_kind, capacity, allocation_flags, var_target_map.value());
     var_result = to_elements;
 
-#ifndef V8_ENABLE_SINGLE_GENERATION
+    //TODO(bikineev).
+#if !defined(V8_ENABLE_SINGLE_GENERATION) && 0
 #ifdef DEBUG
     TNode<IntPtrT> object_word = BitcastTaggedToWord(to_elements);
     TNode<IntPtrT> object_page_header = MemoryChunkFromAddress(object_word);

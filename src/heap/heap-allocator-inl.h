@@ -8,6 +8,7 @@
 #include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/heap/heap-allocator.h"
+#include "src/heap/incremental-marking.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/local-heap.h"
 #include "src/heap/main-allocator-inl.h"
@@ -118,6 +119,9 @@ V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult HeapAllocator::AllocateRaw(
         case AllocationType::kOld:
           allocation = old_space_allocator_->AllocateRaw(size_in_bytes,
                                                          alignment, origin);
+#if 1
+          DCHECK(heap_->marking_state()->IsMarked(allocation.ToObject()));
+#endif
           break;
         case AllocationType::kCode: {
           DCHECK_EQ(alignment, AllocationAlignment::kTaggedAligned);

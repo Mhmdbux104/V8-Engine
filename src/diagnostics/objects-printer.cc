@@ -12,6 +12,7 @@
 #include "src/execution/isolate-utils-inl.h"
 #include "src/heap/heap-inl.h"                // For InOldSpace.
 #include "src/heap/heap-write-barrier-inl.h"  // For GetIsolateFromWritableObj.
+#include "src/heap/memory-chunk.h"
 #include "src/ic/handler-configuration-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/bytecodes.h"
@@ -3716,6 +3717,30 @@ V8_EXPORT_PRIVATE extern i::Tagged<i::Object> _v8_internal_Get_Object(
 V8_DONT_STRIP_SYMBOL
 V8_EXPORT_PRIVATE extern void _v8_internal_Print_Object(void* object) {
   i::Print(GetObjectFromRaw(object));
+}
+
+V8_DONT_STRIP_SYMBOL
+V8_EXPORT_PRIVATE extern bool _v8_internal_Is_Marked(void* object) {
+  const bool is_marked = v8::internal::MarkBit::From(reinterpret_cast<i::Address>(object)).Get();
+#ifdef OBJECT_PRINT
+  i::StdoutStream os;
+  os << "Object " << object << " is " << (is_marked ? "marked" : "unmarked");
+  os << std::endl;
+#endif
+  return is_marked;
+}
+
+V8_DONT_STRIP_SYMBOL
+V8_EXPORT_PRIVATE extern const void* _v8_internal_MarkBit_Cell(void* object) {
+  return v8::internal::MarkBit::From(reinterpret_cast<i::Address>(object))
+      .CellAddress();
+}
+
+V8_DONT_STRIP_SYMBOL
+V8_EXPORT_PRIVATE extern uintptr_t _v8_internal_MarkBit_Mask(
+    void* object) {
+  return v8::internal::MarkBit::From(reinterpret_cast<i::Address>(object))
+      .Mask();
 }
 
 // Used by lldb_visualizers.py to create a representation of a V8 object.

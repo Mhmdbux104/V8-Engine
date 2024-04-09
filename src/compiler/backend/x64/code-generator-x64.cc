@@ -399,10 +399,22 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
       __ DecompressTagged(value_, value_);
     }
 
+#if 0
     __ CheckPageFlag(value_, scratch0_,
                      MemoryChunk::kPointersToHereAreInterestingMask, zero,
                      exit());
+#endif
+    Label barrier;
+    __ CheckPageFlag(value_, scratch0_, MemoryChunk::kIncrementalMarking,
+                     not_zero, &barrier);
 
+    __ CheckPageFlag(value_, scratch0_,
+                     MemoryChunk::kIsInReadOnlyHeapOrMajorGCInProgressMask,
+                     not_zero, exit());
+    __ CheckMarkBit(value_, scratch0_, scratch1_, carry, exit());
+    //__ DebugBreak();
+
+    __ bind(&barrier);
     __ leaq(scratch1_, operand_);
 
     SaveFPRegsMode const save_fp_mode = frame()->DidAllocateDoubleRegisters()
@@ -1730,9 +1742,17 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       if (mode > RecordWriteMode::kValueIsPointer) {
         __ JumpIfSmi(value, ool->exit());
       }
+#if 0
       __ CheckPageFlag(object, scratch0,
                        MemoryChunk::kPointersFromHereAreInterestingMask,
                        not_zero, ool->entry());
+#else
+      __ CheckPageFlag(object, scratch0,
+                       MemoryChunk::kIsInReadOnlyHeapOrMajorGCInProgressMask,
+                       not_zero, ool->entry());
+      __ CheckMarkBit(object, scratch0, scratch1, carry, ool->entry());
+      //__ DebugBreak();
+#endif
       __ bind(ool->exit());
       break;
     }
@@ -1755,9 +1775,18 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       EmitTSANAwareStore<std::memory_order_relaxed>(
           zone(), this, masm(), operand, value, i, DetermineStubCallMode(),
           MachineRepresentation::kIndirectPointer, instr);
+#if 0
       __ CheckPageFlag(object, scratch0,
                        MemoryChunk::kPointersFromHereAreInterestingMask,
                        not_zero, ool->entry());
+#else
+      __ CheckPageFlag(object, scratch0,
+                       MemoryChunk::kIsInReadOnlyHeapOrMajorGCInProgressMask,
+                       not_zero, ool->entry());
+      __ CheckMarkBit(object, scratch0, scratch1, carry, ool->entry());
+      //__ DebugBreak();
+#endif
+
       __ bind(ool->exit());
       break;
     }
