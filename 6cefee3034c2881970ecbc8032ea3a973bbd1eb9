@@ -39,6 +39,30 @@
       },
       "revId": "6cefee3034c2881970ecbc8032ea3a973bbd1eb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5727b05_ee5bc895",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-04-09T09:54:43Z",
+      "side": 1,
+      "message": "I slightly prefer passing a buffer instead of a `LITE_SHA256_CTX`. If we pass the context the question becomes who\u0027s job is it to call `SHA256_init` and `SHA256_final`.\n\nShould we pass the buffer as a `std::vector\u003cuint8_t\u003e\u0026` or a `const uint8_t*` we memcpy to?",
+      "parentUuid": "aa5e7f47_d8256f23",
+      "range": {
+        "startLine": 894,
+        "startChar": 0,
+        "endLine": 894,
+        "endChar": 20
+      },
+      "revId": "6cefee3034c2881970ecbc8032ea3a973bbd1eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
