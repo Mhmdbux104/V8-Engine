@@ -33,6 +33,24 @@
       "message": "Hi Wenqin, I am actually already working on something like this. The problem with your approach is that the object is scanned for non-data properties on every assign. This leaves about half the performance improvement on the table and regresses the case where we can\u0027t use the fast case. Also, there are many more cases to exclude, like non-enumerable properties and such and heap numbers to be copied, etc.",
       "revId": "bd7bdfaeeb5355d7990be61095b48151a4c76dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f422d624_347e3ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2024-04-09T06:55:54Z",
+      "side": 1,
+      "message": "Hi Olivier, glad to hear that you are working on this issue. If you would like to do it by yourself, please feel free to use my code (if it helps you) and land your CL.\n\nHere are some details I also want to share with you:\n1) I understand `The problem with your approach is that the object is scanned for non-data properties on every assign` means you\u0027re concerning about the loop which iterate each property in the source object to check whether there is an accessor, non-enumerable and etc. will bring regression to the optimization.\n\nIs my understood correct? I also think about this probelm, I tried to remove this loop for the micro case mentioned in another comment (obviously, it hurts correctness, but for the micro case, it works). we could see the performan comparison with the loop is `720ms` vs `270ms`, if we remove the loop it\u0027s `720ms` vs `200ms`, so this loop may take `70ms` cost. \n\nFor fix this regression, I have a draft idea but not implemented yet. Igor told me that there is some redundant bit in the [descriptor array header](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/descriptor-array.h;l\u003d40), we may use it to store whether this descriptor array has an accessor or has non-enumerable property.\n\n2) For coverage of this optimization, I tried to profile the whole spd3, in one iteration, there are `47022` times invokation to `Object.assign`, my apporach could optimize `38769` times, it\u0027s about `82%` coverage, if we want to do more we may have to allocate new `JSObject` or `Map` instance, it may make the code more complex, WDYT?\n\n3) Thank you for your reminder for `HeapNumber`, I missed them, in the new patch set, I check it with `Representation::kDouble`, it seems it works for both `BigInt` and `float point` (After adding this check, the coverage mentioned in (2) was not affected), I\u0027m not sure is there any other kind for `HeapNumber` I still miss? \n\nAs the `non-enumerable properties` you mentioned, I suppose I have filtered them out by `PropertyAttributes::DONT_ENUM`, is it correct?",
+      "parentUuid": "9a0bab3d_0132288c",
+      "revId": "bd7bdfaeeb5355d7990be61095b48151a4c76dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
