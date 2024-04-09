@@ -52,6 +52,24 @@
       "parentUuid": "1cbf0a0c_10f88815",
       "revId": "72a52bd2d372cd2d5a23aecd15ca4bfd589b25ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f465f0_1f3a8b66",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-09T13:35:13Z",
+      "side": 1,
+      "message": "See ExternalPointerTable::Mark, which does:\n\n```\n  // If the table is being compacted and the entry is inside the evacuation\n  // area, then allocate and set up an evacuation entry for it.\n  MaybeCreateEvacuationEntry(space, index, handle_location);\n```\n\nWhich tries to allocate an evacuation entry below the threshold.",
+      "parentUuid": "847bd659_6d40240b",
+      "revId": "72a52bd2d372cd2d5a23aecd15ca4bfd589b25ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
