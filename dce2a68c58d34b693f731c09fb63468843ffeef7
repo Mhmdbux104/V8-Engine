@@ -86,6 +86,24 @@
       "parentUuid": "1af7e949_f9af9105",
       "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b34ab11_7b0d3b0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-09T06:44:04Z",
+      "side": 1,
+      "message": "I\u0027d propose adding a fatal error to give precise control of what we want here. Ideally embedders would just hook into the signal handler.\n\nAlso, since this is used by Blink for logging DCHECK failures on certain builds, I\u0027d rather not just plumb this in here as this will likely require infrastructure updates on our end.",
+      "parentUuid": "a085f2e6_0e9e3985",
+      "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
