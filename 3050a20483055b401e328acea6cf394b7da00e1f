@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b12c5e_aaf38f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-09T10:23:09Z",
+      "side": 1,
+      "message": "PTAL. No rush, might wait a bit for more GitHub discussion before landing.",
+      "revId": "3050a20483055b401e328acea6cf394b7da00e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5c884b_3f8fd9ef",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-09T10:23:09Z",
+      "side": 1,
+      "message": "This is like line 1730, except we don\u0027t internalize all these strings.",
+      "range": {
+        "startLine": 1703,
+        "startChar": 6,
+        "endLine": 1704,
+        "endChar": 67
+      },
+      "revId": "3050a20483055b401e328acea6cf394b7da00e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55cebaf_8b18a459",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-09T10:23:09Z",
+      "side": 1,
+      "message": "Only superficial changes here to turn the early return into a conditional block:\n- inverted the condition\n- increased indentation\n- pulled out old line 557 as new line 538",
+      "range": {
+        "startLine": 545,
+        "startChar": 2,
+        "endLine": 582,
+        "endChar": 3
+      },
+      "revId": "3050a20483055b401e328acea6cf394b7da00e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b00f4d5_b868f5c2",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-09T10:23:09Z",
+      "side": 1,
+      "message": "No further code changes are required here, as this `sizeof` correctly includes the added field. (Due to padding the additional `bool` adds 8 bytes.)",
+      "range": {
+        "startLine": 658,
+        "startChar": 9,
+        "endLine": 658,
+        "endChar": 27
+      },
+      "revId": "3050a20483055b401e328acea6cf394b7da00e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
