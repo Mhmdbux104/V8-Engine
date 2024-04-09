@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "486eabb5_dd61f7b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T12:23:56Z",
+      "side": 1,
+      "message": "LGTM with two nits",
+      "revId": "3050a20483055b401e328acea6cf394b7da00e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1e5c884b_3f8fd9ef",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 2
@@ -82,6 +99,52 @@
         "startChar": 9,
         "endLine": 658,
         "endChar": 27
+      },
+      "revId": "3050a20483055b401e328acea6cf394b7da00e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1a23cb_7c0e30bb",
+        "filename": "test/mjsunit/wasm/imported-strings-constants.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T12:23:56Z",
+      "side": 1,
+      "message": "We probably should also test a UTF8 encoded value. Can we somehow get a UTF8 char into the `WasmModuleBuilder`\u0027s `emitString`? (To then check that we see the correct UTF16 JS string.)",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "3050a20483055b401e328acea6cf394b7da00e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e48f03_df9a6946",
+        "filename": "test/mjsunit/wasm/imported-strings-constants.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-09T12:23:56Z",
+      "side": 1,
+      "message": "Let\u0027s add another instantiation with `importedStringConstants: false` and assert that we get the value provided as a \"regular\" import.",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 55
       },
       "revId": "3050a20483055b401e328acea6cf394b7da00e1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
