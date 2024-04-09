@@ -16,6 +16,23 @@
       "message": "Rebased patch handles ManagedResource, fixes checks",
       "revId": "733893472466be361cdc3c918b43e184c6b9d64a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91b5c94_5e0dbf87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-09T09:40:25Z",
+      "side": 1,
+      "message": "Since ManagedPtr landed and I rebased, there is a new failure in the asan builds.  Oddly it doesn\u0027t fail for me in my debug builds.  I did add a case for ManagedPtr in `ExternalPointerTable::Evacuate` to update the back-link to the handle, FWIW.  A bit at a loss as to how to reproduce the error; pointers welcome.  Finalizer errors from this patch-set is really the cherry on top of the cake of complexity ;)",
+      "revId": "733893472466be361cdc3c918b43e184c6b9d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
