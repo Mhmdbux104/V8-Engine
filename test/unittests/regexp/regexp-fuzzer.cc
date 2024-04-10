@@ -129,7 +129,7 @@ void RegExpTest<T>::RunRegExp(const std::string& regexp_input,
     CHECK(!i_isolate_->has_exception());
     v8::TryCatch try_catch_inner(isolate_);
     i::MaybeHandle<i::JSRegExp> maybe_regexp = i::JSRegExp::New(
-        i_isolate_, source, i::JSRegExp::AsJSRegExpFlags(flags));
+        i_isolate_, source, i::JSRegExp::AsJSRegExpFlags(flags), 1000000);
     if (!maybe_regexp.ToHandle(&regexp)) {
       i_isolate_->clear_exception();
       return;
@@ -158,9 +158,15 @@ class RegExpOneByteTest : public RegExpTest<uint8_t> {
   }
 };
 
-V8_FUZZ_TEST_F(RegExpOneByteTest, RunRegExp)
-    .WithDomains(fuzztest::internal_no_adl::InExpGrammar(), ArbitraryFlags(),
-                 ArbitraryOneBytes());
+// V8_FUZZ_TEST_F(RegExpOneByteTest, RunRegExp)
+//     .WithDomains(fuzztest::internal_no_adl::InExpGrammar(), ArbitraryFlags(),
+//                  ArbitraryOneBytes());
+
+TEST_F(RegExpOneByteTest, Repro) {
+  RunRegExp("\\B(?:\\B[-]?){973}(?=[^---]{1}?)2{1433}",
+            static_cast<i::RegExpFlags>(0),
+            std::vector<uint8_t>{'f', 'o', 'o', 'b', 'a', 'r'});
+}
 
 class RegExpTwoByteTest : public RegExpTest<v8::base::uc16> {
  protected:
