@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5608197f_85120584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-10T05:38:51Z",
+      "side": 1,
+      "message": "Why do you want to merge back to fix to a version where the feature itself was not launched yet, and was still buggy?",
+      "revId": "7d135ffe19fa10ccd04deaf4d02276c6bb5f2360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
