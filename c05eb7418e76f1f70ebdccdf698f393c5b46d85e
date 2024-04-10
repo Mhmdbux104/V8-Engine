@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f9ca1e_e806b806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-10T09:39:17Z",
+      "side": 1,
+      "message": "Looks good, with one suggestion",
+      "revId": "c05eb7418e76f1f70ebdccdf698f393c5b46d85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acc691a7_5bf48077",
@@ -54,6 +71,23 @@
         "endLine": 81,
         "endChar": 27
       },
+      "revId": "c05eb7418e76f1f70ebdccdf698f393c5b46d85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29ba268_5f0ed56f",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-10T09:39:17Z",
+      "side": 1,
+      "message": "Can we leave a TODO here to undo this change once/if we always use the external pointer table in pointer compression mode?",
       "revId": "c05eb7418e76f1f70ebdccdf698f393c5b46d85e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
