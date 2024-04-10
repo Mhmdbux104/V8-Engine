@@ -10,6 +10,7 @@
 #include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 #include "src/base/optional.h"
@@ -21,6 +22,7 @@
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/slot-set.h"
 #include "src/tasks/cancelable-task.h"
+#include "v8-platform.h"
 
 namespace v8 {
 namespace internal {
@@ -77,13 +79,17 @@ class Sweeper {
     bool ParallelSweepSpace(
         AllocationSpace identity, SweepingMode sweeping_mode,
         uint32_t max_pages = std::numeric_limits<uint32_t>::max());
-    void ContributeAndWaitForPromotedPagesIteration();
+    // Intended to be called either with a JobDelegate from a job, or with no
+    // parameter. Returns true if iteration is finished.
+    template <typename... Args>
+    bool ContributeAndWaitForPromotedPagesIteration(Args&&... args);
 
    private:
     void ParallelSweepPage(PageMetadata* page, AllocationSpace identity,
                            SweepingMode sweeping_mode);
 
-    void ParallelIterateAndSweepPromotedPages();
+    bool ParallelIterateAndSweepPromotedPages();
+    bool ParallelIterateAndSweepPromotedPages(JobDelegate* delegate);
     void ParallelIterateAndSweepPromotedPage(MutablePageMetadata* page);
 
     Sweeper* const sweeper_;
@@ -325,6 +331,29 @@ class Sweeper {
   std::atomic<bool> promoted_page_iteration_in_progress_{false};
   bool should_iterate_promoted_pages_ = false;
 };
+
+template <typename... Args>
+bool Sweeper::LocalSweeper::ContributeAndWaitForPromotedPagesIteration(
+    Args&&... args) {
+  static_assert(sizeof...(Args) == 0 || sizeof...(Args) == 1);
+  if (!sweeper_->sweeping_in_progress()) return true;
+  if (!sweeper_->IsIteratingPromotedPages()) return true;
+  if (!ParallelIterateAndSweepPromotedPages(std::forward<Args>(args)...))
+    return false;
+  base::MutexGuard guard(
+      &sweeper_->promoted_pages_iteration_notification_mutex_);
+  // Check again that iteration is not yet finished.
+  if (!sweeper_->IsIteratingPromotedPages()) return true;
+  if constexpr (sizeof...(Args) == 1) {
+    JobDelegate* delegate = [](JobDelegate* delegate, auto&...) constexpr {
+      return delegate;
+    }(std::forward<Args>(args)...);
+    if (delegate->ShouldYield()) return false;
+  }
+  sweeper_->promoted_pages_iteration_notification_variable_.Wait(
+      &sweeper_->promoted_pages_iteration_notification_mutex_);
+  return true;
+}
 
 }  // namespace internal
 }  // namespace v8
