@@ -1966,9 +1966,20 @@ OpIndex GraphBuilder::Process(
 
       Label<Object> done(this);
 
+      base::Optional<decltype(assembler)::CatchScope> catch_scope;
+      if (is_final_control) {
+        Block* catch_block = Map(block->SuccessorAt(1));
+        catch_scope.emplace(assembler, catch_block);
+      }
+
       V<Tuple<Word32, Any>> fast_call_result =
-          __ FastApiCall(data_argument, base::VectorOf(arguments), parameters);
-      V<Word32> result_state = __ template Projection<0>(fast_call_result);
+          __ FastApiCall(dominating_frame_state, data_argument,
+                         base::VectorOf(arguments), parameters);
+
+      catch_scope.reset();
+
+      V<Word32> result_state =
+          __ template Projection<0>(fast_call_result);
 
       IF (LIKELY(__ Word32Equal(result_state, FastApiCallOp::kSuccessValue))) {
         GOTO(done, V<Object>::Cast(__ template Projection<1>(
@@ -1987,8 +1998,14 @@ OpIndex GraphBuilder::Process(
                                              CanThrow::kYes, __ graph_zone())));
         GOTO(done, slow_call_result);
       }
-
       BIND(done, result);
+      if (is_final_control) {
+        // The `__ FastApiCall()` before has already created exceptional control
+        // flow and bound a new block for the success case. So we can just
+        // `Goto` the block that Turbofan designated as the `IfSuccess`
+        // successor.
+        __ Goto(Map(block->SuccessorAt(0)));
+      }
       return result;
     }
 

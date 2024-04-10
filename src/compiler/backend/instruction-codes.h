@@ -313,8 +313,9 @@ using InstructionCode = uint32_t;
 //                              AddressingModeField
 //                              FlagsModeField
 //                              FlagsConditionField
-// DeoptImmedArgsCountField    | ParamField   | MiscField
-// DeoptFrameStateOffsetField  | FPParamField |
+// DeoptImmedArgsCountField    | ParamField      | MiscField
+// DeoptFrameStateOffsetField  | FPParamField    |
+//                             | NeedsFrameState |
 //
 // Notably, AccessModeField can follow any of several sequences of fields.
 
@@ -398,11 +399,15 @@ using DeoptImmedArgsCountField = FlagsConditionField::Next<int, 2>;
 using DeoptFrameStateOffsetField = DeoptImmedArgsCountField::Next<int, 8>;
 
 // ParamField and FPParamField represent the general purpose and floating point
-// parameter counts of a direct call into C and are given 5 bits each, which
+// parameter counts of a direct call into C. ParamField is given 5 bits, which
 // allow storing a number up to the current maximum parameter count, which is 20
 // (see kMaxCParameters defined in macro-assembler.h).
+// There are at most 8 FP register parameters, and FP stack parameters
+// are not supported because they don't get popped properly from the stack.
+// Therefore 3 bits are enough to store the number of FP parameters.
 using ParamField = FlagsConditionField::Next<int, 5>;
-using FPParamField = ParamField::Next<int, 5>;
+using FPParamField = ParamField::Next<int, 3>;
+using NeedsFrameStateField = ParamField::Next<int, 1>;
 
 // {MiscField} is used for a variety of things, depending on the opcode.
 // TODO(turbofan): There should be an abstraction that ensures safe encoding and
