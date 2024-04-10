@@ -127,6 +127,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4209b2cf_b37df3e7",
+        "filename": "test/mjsunit/wasm/imported-strings-constants.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-10T15:51:55Z",
+      "side": 1,
+      "message": "Done. (The `WasmModuleBuilder` already handles that, so it\u0027s super easy.)",
+      "parentUuid": "4f1a23cb_7c0e30bb",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "3050a20483055b401e328acea6cf394b7da00e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5e48f03_df9a6946",
@@ -140,6 +164,30 @@
       "writtenOn": "2024-04-09T12:23:56Z",
       "side": 1,
       "message": "Let\u0027s add another instantiation with `importedStringConstants: false` and assert that we get the value provided as a \"regular\" import.",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "3050a20483055b401e328acea6cf394b7da00e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36c5121_4f05d31f",
+        "filename": "test/mjsunit/wasm/imported-strings-constants.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-10T15:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e48f03_df9a6946",
       "range": {
         "startLine": 50,
         "startChar": 15,
