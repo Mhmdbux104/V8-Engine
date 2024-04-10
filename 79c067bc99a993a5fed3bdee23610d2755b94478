@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba33a2bc_d7c1019f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3370875
+      },
+      "writtenOn": "2024-04-10T17:16:16Z",
+      "side": 1,
+      "message": "Thanks for the review. I addressed the comments. (Note that the styling of `-\u003e` with spaces had been done by a previous `git cl format`, but I removed the spaces anyway, as requested.)\n\nI made a separate commit rather than squashing locally, as I am not sure what\u0027s the policy here. If I understand correctly, Gerrit will take care of squashing anyway?",
+      "revId": "79c067bc99a993a5fed3bdee23610d2755b94478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
