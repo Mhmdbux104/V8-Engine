@@ -52,6 +52,24 @@
       "parentUuid": "3ab75d13_eec97b8e",
       "revId": "f2d4e18f9c2329cac2974417b3dd306233db655e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92c0f54_97e14d18",
+        "filename": "third_party/inspector_protocol/crdtp/json_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-04-10T11:45:21Z",
+      "side": 0,
+      "message": "Not a problem, and thank you for the information. I\u0027ll make a cl to fix it upstream.",
+      "parentUuid": "3f56506f_4e498661",
+      "revId": "f2d4e18f9c2329cac2974417b3dd306233db655e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
