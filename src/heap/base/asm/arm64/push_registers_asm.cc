@@ -59,4 +59,7 @@ asm(
 #endif
     // Drop all callee-saved registers.
     "  add sp, sp, #80                                  \n"
-    "  ret                                              \n");
+    "  ret                                              \n"
+    ".Lfunc_end0:                                       \n"
+    ".size PushAllRegistersAndIterateStack, "
+    ".Lfunc_end0-PushAllRegistersAndIterateStack\n");
