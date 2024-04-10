@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a89e4d8_d2b421c9",
+        "filename": "src/objects/deoptimization-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-10T17:00:59Z",
+      "side": 0,
+      "message": "Just to clarify: Am I right that `Tagged\u003cT\u003e` is inherently \"unsafe\" in terms of GC, so ignoring the fact that we may not trigger GCs in the deoptimizer when the iterator is used, there isn\u0027t any difference in \"safety\"?",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 42
+      },
+      "revId": "39a5e717a468449f467972f85751430891362a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
