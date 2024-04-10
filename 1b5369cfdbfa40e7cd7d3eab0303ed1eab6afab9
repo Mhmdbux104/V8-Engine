@@ -16,6 +16,63 @@
       "message": "PTAL :)",
       "revId": "1b5369cfdbfa40e7cd7d3eab0303ed1eab6afab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "354e8605_020fcad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-10T13:20:23Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "1b5369cfdbfa40e7cd7d3eab0303ed1eab6afab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f04dccc_7be3a323",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-10T13:20:23Z",
+      "side": 1,
+      "message": "Couldn\u0027t this just be:\n```suggestion\n    OpIndex arguments[] \u003d {\n        Map(node-\u003eobject_input()),\n        Map(node-\u003ekey_input()),\n        Map(node-\u003evalue_input()),\n        __ TaggedIndexConstant(node-\u003efeedback().index()),\n        __ HeapConstant(node-\u003efeedback().vector),\n        Map(node-\u003econtext()),\n    };\n```",
+      "range": {
+        "startLine": 500,
+        "startChar": 4,
+        "endLine": 506,
+        "endChar": 46
+      },
+      "revId": "1b5369cfdbfa40e7cd7d3eab0303ed1eab6afab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38423ab_aaaa8217",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-10T13:20:23Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "1b5369cfdbfa40e7cd7d3eab0303ed1eab6afab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
