@@ -4985,9 +4985,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     builder.AddInput(func_ref.type.machine_type(), func_ref.op);
     // Add the wasm trusted instance as a real input.
     builder.AddInput(MachineType::AnyTagged(), trusted_instance_data());
-    constexpr size_t kExtraLocals = 3;  // closure, context, instance
+    // The call_ref (callee) & the wasm instance.
+    constexpr size_t kExtraLocals = 2;
+    size_t wasm_local_count = ssa_env_.size() - param_count;
     size_t local_count = callee_sig->parameter_count() + kExtraLocals +
-                         decoder->stack_size() - callee_sig->return_count();
+                         decoder->stack_size() + wasm_local_count -
+                         callee_sig->return_count();
     Handle<SharedFunctionInfo> shared_info;
     Zone* zone = compiler::turboshaft::PipelineData::Get().shared_zone();
     auto* function_info = zone->New<compiler::FrameStateFunctionInfo>(
