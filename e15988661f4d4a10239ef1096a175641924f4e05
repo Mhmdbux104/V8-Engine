@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e95fdd7_d954b272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-10T12:07:40Z",
+      "side": 1,
+      "message": "LGTM % 2 small comments.",
+      "revId": "e15988661f4d4a10239ef1096a175641924f4e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c0cf2f_89a923ed",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-10T12:07:40Z",
+      "side": 1,
+      "message": "`v_traits\u003c\u003e::rep_type` now provides a typedef for the most specialized representation to be used in `DECL_MULTI_REP_BINOP_V` macros, so that we don\u0027t have to pass `WordRepresentation` and `Word` as arguments. Maybe you can change those here, too. (See `DECL_MULTI_REP_CHECK_BINOP_V` for an example).",
+      "range": {
+        "startLine": 1286,
+        "startChar": 2,
+        "endLine": 1286,
+        "endChar": 24
+      },
+      "revId": "e15988661f4d4a10239ef1096a175641924f4e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16419845_ad7bd2da",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-10T12:07:40Z",
+      "side": 1,
+      "message": "nit: We should be able to remove this.",
+      "range": {
+        "startLine": 1851,
+        "startChar": 28,
+        "endLine": 1851,
+        "endChar": 46
+      },
+      "revId": "e15988661f4d4a10239ef1096a175641924f4e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
