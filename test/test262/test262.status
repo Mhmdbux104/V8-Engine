@@ -831,7 +831,6 @@
   'built-ins/Temporal/ZonedDateTime/prototype/withPlainDate/argument-builtin-calendar-no-array-iteration': [FAIL],
 
   'built-ins/Temporal/Calendar/prototype/yearOfWeek/not-a-constructor': [FAIL],
-  'built-ins/Temporal/Duration/prototype/add/relativeto-zoneddatetime-normalized-time-duration-to-days-range-errors': [FAIL],
   'built-ins/Temporal/Duration/prototype/round/relativeto-zoneddatetime-normalized-time-duration-to-days-range-errors': [FAIL],
 
   'built-ins/Temporal/Calendar/from/calendar-temporal-object': [FAIL],
@@ -2534,7 +2533,6 @@
   'built-ins/Temporal/Duration/out-of-range': [SKIP],
   'built-ins/Temporal/Duration/prototype/add/argument-duration-out-of-range': [SKIP],
   'built-ins/Temporal/Duration/prototype/add/argument-duration-precision-exact-numerical-values': [SKIP],
-  'built-ins/Temporal/Duration/prototype/add/normalized-time-duration-to-days-loop-arbitrarily': [SKIP],
   'built-ins/Temporal/Duration/prototype/add/relativeto-propertybag-out-of-range-backward-offset-shift': [SKIP],
   'built-ins/Temporal/Duration/prototype/add/relativeto-propertybag-out-of-range-forward-offset-shift': [SKIP],
   'built-ins/Temporal/Duration/prototype/add/result-out-of-range-1': [SKIP],
@@ -2547,10 +2545,8 @@
   'built-ins/Temporal/Duration/prototype/round/result-out-of-range': [SKIP],
   'built-ins/Temporal/Duration/prototype/subtract/argument-duration-out-of-range': [SKIP],
   'built-ins/Temporal/Duration/prototype/subtract/argument-duration-precision-exact-numerical-values': [SKIP],
-  'built-ins/Temporal/Duration/prototype/subtract/normalized-time-duration-to-days-loop-arbitrarily': [SKIP],
   'built-ins/Temporal/Duration/prototype/subtract/relativeto-propertybag-out-of-range-backward-offset-shift': [SKIP],
   'built-ins/Temporal/Duration/prototype/subtract/relativeto-propertybag-out-of-range-forward-offset-shift': [SKIP],
-  'built-ins/Temporal/Duration/prototype/subtract/relativeto-zoneddatetime-normalized-time-duration-to-days-range-errors': [SKIP],
   'built-ins/Temporal/Duration/prototype/subtract/result-out-of-range-1': [SKIP],
   'built-ins/Temporal/Duration/prototype/subtract/result-out-of-range-2': [SKIP],
   'built-ins/Temporal/Duration/prototype/toString/throws-when-rounded-duration-is-invalid': [SKIP],
