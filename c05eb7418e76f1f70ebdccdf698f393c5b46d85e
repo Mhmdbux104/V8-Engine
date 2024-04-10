@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb529a3_42d52a88",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-10T11:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acc691a7_5bf48077",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "c05eb7418e76f1f70ebdccdf698f393c5b46d85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b29ba268_5f0ed56f",
@@ -88,6 +112,24 @@
       "writtenOn": "2024-04-10T09:39:17Z",
       "side": 1,
       "message": "Can we leave a TODO here to undo this change once/if we always use the external pointer table in pointer compression mode?",
+      "revId": "c05eb7418e76f1f70ebdccdf698f393c5b46d85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c72cdd_111319ca",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-10T11:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b29ba268_5f0ed56f",
       "revId": "c05eb7418e76f1f70ebdccdf698f393c5b46d85e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
