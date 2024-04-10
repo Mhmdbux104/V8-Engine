@@ -16,6 +16,46 @@
       "message": "Gentle ping on this one :)  It fixes a bug!",
       "revId": "c05eb7418e76f1f70ebdccdf698f393c5b46d85e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3474f13_57a57b76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-10T07:43:08Z",
+      "side": 1,
+      "message": "lgtm, please wait for saelo@",
+      "revId": "c05eb7418e76f1f70ebdccdf698f393c5b46d85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc691a7_5bf48077",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-10T07:43:08Z",
+      "side": 1,
+      "message": "You can reorder the fields here and merge with the block above (`cpp_heap_pointer_table` has the same characteristics as the others now).",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "c05eb7418e76f1f70ebdccdf698f393c5b46d85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
