@@ -125,13 +125,6 @@
 #define ENABLE_SPARKPLUG_BY_DEFAULT false
 #endif
 
-#if V8_ENABLE_MAGLEV && !defined(ANDROID)
-// Enable Maglev by default on desktop-only.
-#define ENABLE_MAGLEV_BY_DEFAULT true
-#else
-#define ENABLE_MAGLEV_BY_DEFAULT false
-#endif
-
 // Supported ARM configurations are:
 //  "armv6":       ARMv6 + VFPv2
 //  "armv7":       ARMv7 + VFPv3-D32 + NEON
@@ -523,9 +516,8 @@ DEFINE_BOOL(force_emit_interrupt_budget_checks, false,
             "force emit tier-up logic from all non-turbofan code, even if it "
             "is the top enabled tier")
 #ifdef V8_ENABLE_MAGLEV
-DEFINE_BOOL(maglev, ENABLE_MAGLEV_BY_DEFAULT,
-            "enable the maglev optimizing compiler")
-#if !ENABLE_MAGLEV_BY_DEFAULT
+DEFINE_BOOL(maglev, true, "enable the maglev optimizing compiler")
+#if !ENABLE_MAGLEV
 // Enable Maglev on Future for platforms in which it's not enabled by default
 // (eg, Android).
 DEFINE_WEAK_IMPLICATION(future, maglev)
@@ -1687,12 +1679,13 @@ DEFINE_EXPERIMENTAL_FEATURE(
 DEFINE_BOOL(trace_wasm_revectorize, false, "trace wasm revectorize")
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
-#if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64
-DEFINE_BOOL(wasm_memory64_trap_handling, false,
-            "Use trap handling for Wasm memory64 bounds checks")
+#if (V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64) && !V8_OS_DARWIN
+DEFINE_EXPERIMENTAL_FEATURE(wasm_memory64_trap_handling,
+                            "Use trap handling for Wasm memory64 bounds checks")
 #else
 DEFINE_BOOL_READONLY(wasm_memory64_trap_handling, false,
-                     "Use trap handling for Wasm memory64 bounds checks")
+                     "Use trap handling for Wasm memory64 bounds checks (not "
+                     "supported for this architecture)")
 #endif  // V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64
 
 #endif  // V8_ENABLE_WEBASSEMBLY
