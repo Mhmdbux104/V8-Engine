@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61665a2d_e2e4c614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-10T17:19:13Z",
+      "side": 1,
+      "message": "src/base LGTM, and the rest as well, but I think Leszek should do the main review here as a deoptimizer owner.",
+      "parentUuid": "46b08862_c5db20e4",
+      "revId": "d400ed36094843a7238a342173fa80591cacca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00f37f23_9019027c",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-04-10T17:00:59Z",
       "side": 1,
       "message": "This is somewhat ugly. Do we have a nicer way? Why does it have to be `Address` and  cannot be a `void*`? (Happy to add that overload if it isn\u0027t controversial.)",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 80
+      },
+      "revId": "d400ed36094843a7238a342173fa80591cacca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9dcd41_d8aabf49",
+        "filename": "src/objects/deoptimization-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-10T17:19:13Z",
+      "side": 1,
+      "message": "I am not entirely sure on the background here, but one potential issue is that any pointer would implicitly convert to `void*`, so people might accidentally cast to a pointer of the type they want to read, which would be undefined behavior because any `T*` needs to be aligned according to `alignof(T)` (and then you don\u0027t need `ReadUnalignedValue` in the first place). The need to reinterpret_cast to `Address` makes each caller aware that they need to take special care here...",
+      "parentUuid": "00f37f23_9019027c",
       "range": {
         "startLine": 163,
         "startChar": 8,
@@ -60,6 +102,23 @@
         "endLine": 177,
         "endChar": 31
       },
+      "revId": "d400ed36094843a7238a342173fa80591cacca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5fb33e_d4cc232d",
+        "filename": "src/objects/deoptimization-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-10T17:19:13Z",
+      "side": 1,
+      "message": "You could enforce the \"not GC-safe\" property by including a `DisallowGarbageCollection` scope in the iterator.",
       "revId": "d400ed36094843a7238a342173fa80591cacca0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
