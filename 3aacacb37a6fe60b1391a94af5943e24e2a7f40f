@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87e1d61_e958f48c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-10T07:23:59Z",
+      "side": 1,
+      "message": "This one was reverted in https://chromium-review.googlesource.com/c/v8/v8/+/5440944 under suspicion of breaking a bot, but I think the fix was actually https://chromium-review.googlesource.com/c/v8/v8/+/5442553.  Will try the bot in any case.",
+      "revId": "3aacacb37a6fe60b1391a94af5943e24e2a7f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
