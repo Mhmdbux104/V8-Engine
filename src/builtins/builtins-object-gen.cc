@@ -4,6 +4,7 @@
 
 #include "src/builtins/builtins-object-gen.h"
 
+#include "src/builtins/builtins-constructor-gen.h"
 #include "src/builtins/builtins-inl.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/common/globals.h"
@@ -406,6 +407,116 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
                                 IntPtrConstant(1)),
          &done);
 
+  Label if_default(this);
+  GotoIf(UintPtrGreaterThan(args.GetLengthWithoutReceiver(), IntPtrConstant(2)),
+         &if_default);
+
+  TNode<NativeContext> native_context = LoadNativeContext(context);
+  TNode<Map> target_map = LoadMap(to);
+  GotoIfNot(
+      TaggedEqual(target_map, LoadObjectFunctionInitialMap(native_context)),
+      &if_default);
+
+  {
+    auto source = args.AtIndex(1);
+
+    TNode<Map> source_map = LoadMap(CAST(source));
+    GotoIfNot(
+        InstanceTypeEqual(LoadMapInstanceType(source_map), JS_OBJECT_TYPE),
+        &if_default);
+
+    TNode<IntPtrT> source_start =
+        LoadMapInobjectPropertiesStartInWords(source_map);
+    GotoIfNot(IntPtrEqual(source_start, IntPtrConstant(JSObject::kHeaderSize)),
+              &if_default);
+
+    TNode<IntPtrT> source_size = LoadMapInstanceSizeInWords(source_map);
+    GotoIfNot(IntPtrEqual(
+                  source_size,
+                  IntPtrConstant(
+                      JSObject::kHeaderSize +
+                      kTaggedSize *
+                          JSObject::kInitialGlobalObjectUnusedPropertiesCount)),
+              &if_default);
+
+    TNode<Uint32T> source_field3 = LoadMapBitField3(source_map);
+    GotoIf(IsSetWord32<Map::Bits3::IsDictionaryMapBit>(source_field3),
+           &if_default);
+
+    auto desc = LoadMapInstanceDescriptors(source_map);
+    auto limit = LoadDescriptorArrayNonTrivialPropertyLimit(desc);
+    Label can_copy(this);
+    GotoIf(Word32Equal(limit, 0), &can_copy);
+
+    TNode<UintPtrT> number_descriptors =
+        DecodeWordFromWord32<Map::Bits3::NumberOfOwnDescriptorsBits>(
+            source_field3);
+    GotoIf(UintPtrGreaterThanOrEqual(number_descriptors,
+                                     ReinterpretCast<IntPtrT>(limit)),
+           &if_default);
+    Goto(&can_copy);
+
+    Bind(&can_copy);
+    TVARIABLE(HeapObject, var_new_properties, EmptyFixedArrayConstant());
+
+    Label done_copy_properties(this);
+    // Copy the PropertyArray backing store. The source PropertyArray
+    // must be either an Smi, or a PropertyArray.
+    TNode<Object> source_properties =
+        LoadObjectField(CAST(source), JSObject::kPropertiesOrHashOffset);
+    {
+      GotoIf(TaggedIsSmi(source_properties), &done_copy_properties);
+      GotoIf(IsEmptyFixedArray(source_properties), &done_copy_properties);
+
+      // This IC requires that the source object has fast properties.
+      TNode<PropertyArray> source_property_array = CAST(source_properties);
+
+      TNode<IntPtrT> length = LoadPropertyArrayLength(source_property_array);
+      GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &done_copy_properties);
+
+      TNode<PropertyArray> property_array = AllocatePropertyArray(length);
+      FillPropertyArrayWithUndefined(property_array, IntPtrConstant(0), length);
+      CopyPropertyArrayValues(source_property_array, property_array, length,
+                              SKIP_WRITE_BARRIER, DestroySource::kNo);
+      var_new_properties = property_array;
+    }
+
+    Goto(&done_copy_properties);
+    BIND(&done_copy_properties);
+
+    TNode<FixedArrayBase> source_elements = LoadElements(CAST(source));
+    auto flag = ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW;
+    TNode<FixedArrayBase> new_elements = CloneFixedArray(source_elements, flag);
+
+    StoreMap(to, source_map);
+    StoreJSReceiverPropertiesOrHash(to, var_new_properties.value());
+    StoreJSObjectElements(CAST(to), new_elements);
+
+    // Just copy the fields as raw data (pretending that there are no
+    // mutable HeapNumbers). This doesn't need write barriers.
+    BuildFastLoop<IntPtrT>(
+        source_start, source_size,
+        [=](TNode<IntPtrT> field_index) {
+          TNode<IntPtrT> field_offset = TimesTaggedSize(field_index);
+          TNode<TaggedT> field =
+              LoadObjectField<TaggedT>(CAST(source), field_offset);
+          StoreObjectFieldNoWriteBarrier(to, field_offset, field);
+        },
+        1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+
+    // We need to go through the {object} again here and properly clone
+    // them. We use a second loop here to ensure that the GC (and heap
+    // verifier) always sees properly initialized objects, i.e. never
+    // hits undefined values in double fields.
+    TNode<IntPtrT> start_offset = TimesTaggedSize(source_start);
+    TNode<IntPtrT> end_offset = TimesTaggedSize(source_size);
+    ConstructorBuiltinsAssembler(state()).CopyMutableHeapNumbersInObject(
+        to, start_offset, end_offset);
+
+    Goto(&done);
+  }
+
+  BIND(&if_default);
   // 3. Let sources be the List of argument values starting with the
   //    second argument.
   // 4. For each element nextSource of sources, in ascending index order,

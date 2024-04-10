@@ -225,6 +225,8 @@ class DescriptorArray
   using EntryDetailsField = TaggedField<Smi, kEntryDetailsOffset>;
   using EntryValueField = TaggedField<MaybeObject, kEntryValueOffset>;
 
+  inline bool maybe_has_non_trivial_property(int nof) const;
+
  private:
   inline void SetKey(InternalIndex descriptor_number, Tagged<Name> key);
   inline void SetValue(InternalIndex descriptor_number,
@@ -240,6 +242,8 @@ class DescriptorArray
 
   // Swap first and second descriptor.
   inline void SwapSortedKeys(int first, int second);
+
+  DECL_PRIMITIVE_ACCESSORS(non_trivial_property_limit, uint8_t)
 
   TQ_OBJECT_CONSTRUCTORS(DescriptorArray)
 };

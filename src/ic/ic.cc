@@ -3273,6 +3273,11 @@ FastCloneObjectMode GetCloneModeForMap(Handle<Map> map, int flags,
     mode = FastCloneObjectMode::kDifferentMap;
   }
 
+  if (!map->instance_descriptors()->maybe_has_non_trivial_property(
+          map->NumberOfOwnDescriptors())) {
+    return mode;
+  }
+
   Tagged<DescriptorArray> descriptors = map->instance_descriptors();
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     PropertyDetails details = descriptors->GetDetails(i);
