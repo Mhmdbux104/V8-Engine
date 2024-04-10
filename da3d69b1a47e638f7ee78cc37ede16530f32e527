@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2388dc3f_051bc0a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2024-04-10T06:18:53Z",
+      "side": 1,
+      "message": "Quick note that the upstream change that introduced the failing regression test was also reverted, so it\u0027s likely that this could stick on a reland. Sorry for the churn!",
+      "revId": "da3d69b1a47e638f7ee78cc37ede16530f32e527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
