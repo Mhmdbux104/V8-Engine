@@ -33,6 +33,138 @@
       "message": "Thanks for your contribution!\n\nThibaud is the v8-side owner of the `exnref` proposal, adding him as the main reviewer.\n(see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-feature-flags.h;l\u003d97;drc\u003d73d0c02f8afcc81268be3ab6dfbce82713c1822c).",
       "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a05dbf6_a2419138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-10T12:12:53Z",
+      "side": 1,
+      "message": "Looks great, thanks! Just a few nits.\nI was just waiting for this to make it into the new proposal to implement this myself, but this seems to be on a good track now so I think we can land your change already.",
+      "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d54e8cd_14284c7f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1623,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-10T12:12:53Z",
+      "side": 1,
+      "message": "nit: no spaces around `-\u003e`.",
+      "range": {
+        "startLine": 1623,
+        "startChar": 35,
+        "endLine": 1623,
+        "endChar": 39
+      },
+      "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf70e46_673c22d9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-10T12:12:53Z",
+      "side": 1,
+      "message": "nit: no spaces around `-\u003e`.",
+      "range": {
+        "startLine": 1674,
+        "startChar": 24,
+        "endLine": 1674,
+        "endChar": 28
+      },
+      "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79c5b07_1ac751b1",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-10T12:12:53Z",
+      "side": 1,
+      "message": "I think this can just be `...GetParam(0) \u003d\u003d kWasmExternRef`, like in the Liftoff code. The JSTag only has one possible signature, and it\u0027s `[externref] -\u003e []`, so we don\u0027t need to check for the non-nullable case.",
+      "range": {
+        "startLine": 1425,
+        "startChar": 8,
+        "endLine": 1426,
+        "endChar": 30
+      },
+      "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacd1658_e7d55979",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-10T12:12:53Z",
+      "side": 1,
+      "message": "And let\u0027s update this comment accordingly.",
+      "range": {
+        "startLine": 1431,
+        "startChar": 54,
+        "endLine": 1431,
+        "endChar": 69
+      },
+      "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc83eb5_63eb8500",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-10T12:12:53Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 3028,
+        "startChar": 8,
+        "endLine": 3029,
+        "endChar": 29
+      },
+      "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
