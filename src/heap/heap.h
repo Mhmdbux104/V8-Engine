@@ -1543,12 +1543,15 @@ class Heap final {
   void FinishSweepingIfOutOfWork();
 
   enum class SweepingForcedFinalizationMode { kUnifiedHeap, kV8Only };
+  enum class ArrayBufferSweepingFinalizationMode { kFinalize, kAbort };
 
   // Ensures that sweeping is finished.
   //
   // Note: Can only be called safely from main thread.
   V8_EXPORT_PRIVATE void EnsureSweepingCompleted(
-      SweepingForcedFinalizationMode mode);
+      SweepingForcedFinalizationMode mode,
+      ArrayBufferSweepingFinalizationMode array_buffer_sweeping_mode =
+          ArrayBufferSweepingFinalizationMode::kFinalize);
   void EnsureYoungSweepingCompleted();
 
   // =============================================================================
