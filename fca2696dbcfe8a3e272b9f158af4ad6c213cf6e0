@@ -33,6 +33,24 @@
       "message": "This line should be removed because ARM64 use x17 for generate \"bti c\" for the control flow integrity implementation. \n\nReference: https://github.com/v8/v8/blob/main/src/codegen/arm64/macro-assembler-arm64.cc#L2453",
       "revId": "fca2696dbcfe8a3e272b9f158af4ad6c213cf6e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b2b3dc_66e97788",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3006,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-04-10T02:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01db8fec_d6167e68",
+      "revId": "fca2696dbcfe8a3e272b9f158af4ad6c213cf6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
