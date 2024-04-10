@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0182ae64_b2e7e95a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-10T08:59:21Z",
+      "side": 1,
+      "message": "Please add a sentence to say that you just skip the test on arm64 simulator now.",
+      "revId": "1685d38f3f9654f3841e38e943b68ba94a56aed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "627c45c1_bb1e840a",
@@ -32,6 +49,40 @@
       "side": 1,
       "message": "It could alos be a simulator only issue: https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8751110154447341985/+/u/Check/regress-332939161\nThe first run just didn\u0027t trap but the second run crashed with\n```\n# Fatal error in ../../src/execution/arm64/simulator-arm64.cc, line 2887\n# ACCESS BELOW STACK POINTER\n```\nAnyways, unrelated to the Turboshaft `DCHECK`.",
       "parentUuid": "627c45c1_bb1e840a",
+      "revId": "1685d38f3f9654f3841e38e943b68ba94a56aed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0225f89_37d9783f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-10T08:59:21Z",
+      "side": 1,
+      "message": "LGTM comments.",
+      "revId": "1685d38f3f9654f3841e38e943b68ba94a56aed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df28573_17d51227",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-10T08:59:21Z",
+      "side": 1,
+      "message": "We really should have a tracking bug for this. I created https://crbug.com/v8/14716 now, please link this here.",
       "revId": "1685d38f3f9654f3841e38e943b68ba94a56aed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
