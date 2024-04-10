@@ -104,6 +104,24 @@
       "parentUuid": "a085f2e6_0e9e3985",
       "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea6b321_c7c49540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-10T20:28:44Z",
+      "side": 1,
+      "message": "Hi, so I\u0027m a bit unclear of what\u0027s being suggested here\n\nIt sounds like you\u0027re suggesting a way to replace what V8_Fatal does entirely, not just invoking an API function from it -- but that this would need infra work (I guess because stack traces would change and affect expectations, maybe?) -- and therefore maybe that\u0027s not ideal for non-google to do?\n\nBut also, \"Ideally embedders would just hook into the signal handler.\", which I guess is what people have to do already in order to intercept fatal errors.\n\nI am happy to go ahead with introducing introducing a sort of wrapper for invoking a registered fatal handler, which defaults to  V8_Fatal. Or, if googlers would prefer to do that instead, that\u0027s okay too.",
+      "parentUuid": "7b34ab11_7b0d3b0c",
+      "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
