@@ -22,6 +22,30 @@
       },
       "revId": "54c55328053f9a4eef54f71501d488855f1f1ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0eb669_d41d15eb",
+        "filename": "test/test262/tools/v8_importer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-04-10T12:15:22Z",
+      "side": 1,
+      "message": "Acknowledged. Will fix in the next CL.",
+      "parentUuid": "691b1094_622e2e62",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "54c55328053f9a4eef54f71501d488855f1f1ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
