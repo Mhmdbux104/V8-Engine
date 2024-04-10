@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "324003a5_f919f348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-10T11:10:11Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7af09d3d99e4ba48d9dd80b1311cff574ba58f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "97ef240b_7dfee55f",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 2
