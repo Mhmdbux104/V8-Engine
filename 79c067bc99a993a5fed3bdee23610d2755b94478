@@ -34,6 +34,24 @@
       "parentUuid": "ba33a2bc_d7c1019f",
       "revId": "79c067bc99a993a5fed3bdee23610d2755b94478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "812815bd_efc3c24f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3370875
+      },
+      "writtenOn": "2024-04-10T17:28:39Z",
+      "side": 1,
+      "message": "All right, no worries. I pushed a commit that reapplies `git cl format`.",
+      "parentUuid": "646b4aa6_d6aa779c",
+      "revId": "79c067bc99a993a5fed3bdee23610d2755b94478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
