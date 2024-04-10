@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a7d657_826f50d8",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-10T15:01:46Z",
+      "side": 1,
+      "message": "When copying over I noticed that this was writing undefined here. We expect the hole as sentinel though. Not sure what exactly was broken here.",
+      "range": {
+        "startLine": 377,
+        "startChar": 58,
+        "endLine": 377,
+        "endChar": 72
+      },
+      "revId": "11998dad209b0c96ad446e84197ab785357278e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
