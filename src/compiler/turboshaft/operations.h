@@ -372,7 +372,9 @@ inline constexpr bool IsBlockTerminator(Opcode opcode) {
 
 // This list repeats the operations that may throw and need to be followed by
 // `DidntThrow`.
-#define TURBOSHAFT_THROWING_OPERATIONS_LIST(V) V(Call)
+#define TURBOSHAFT_THROWING_OPERATIONS_LIST(V) \
+  V(Call)                                      \
+  V(FastApiCall)
 
 // Operations that need to be followed by `DidntThrowOp`.
 inline constexpr bool MayThrow(Opcode opcode) {
@@ -839,6 +841,7 @@ struct alignas(OpIndex) Operation {
   struct IdentityMapper {
     OpIndex Map(OpIndex index) { return index; }
     OptionalOpIndex Map(OptionalOpIndex index) { return index; }
+
     template <size_t N>
     base::SmallVector<OpIndex, N> Map(base::Vector<const OpIndex> indices) {
       return base::SmallVector<OpIndex, N>{indices};
@@ -6008,21 +6011,36 @@ struct FastApiCallParameters : public NON_EXPORTED_BASE(ZoneObject) {
 struct FastApiCallOp : OperationT<FastApiCallOp> {
   static constexpr uint32_t kSuccessValue = 1;
   static constexpr uint32_t kFailureValue = 0;
+  // We define the kOutReps vector here not as a return value of
+  // `outputs_rep()`, but to be passed to `DidntThrowOp` to be used there for
+  // `outputs_rep()`. The only consumer of the values of `FastApiCallOp` are
+  // `CheckExceptionOp` and `DidntThrowOp`, and `outputs_rep()` is not used for
+  // validation there. However, `DidntThrowOp` passes the return values forward,
+  // so the outputs of `DidntThrowOp` have to have correct type information.
+  // FastApiCallOp has two outputs so far:
+  // (1) a `should_fallback` flag, indicating that a slow call should be done;
+  // (2) the actual return value, which is always tagged.
+  // TODO(ahaas) Remove the `should_fallback` flag once fast api functions don't
+  // use it anymore.
+  static constexpr RegisterRepresentation output_reps_storage[]{
+      RegisterRepresentation::Word32(), RegisterRepresentation::Tagged()};
+  static constexpr base::Vector<const RegisterRepresentation> kOutReps =
+      base::VectorOf(output_reps_storage, 2);
+
   const FastApiCallParameters* parameters;
 
   static constexpr OpEffects effects = OpEffects().CanCallAnything();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return RepVector<RegisterRepresentation::Word32(),
-                     RegisterRepresentation::Tagged()>();
-  }
+  // The outputs are produced by the `DidntThrow` operation.
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   base::Vector<const MaybeRegisterRepresentation> inputs_rep(
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
-    DCHECK_EQ(inputs().size(), 1 + parameters->c_signature()->ArgumentCount());
+    DCHECK_EQ(inputs().size(), 2 + parameters->c_signature()->ArgumentCount());
     storage.resize(inputs().size());
-    storage[0] = MaybeRegisterRepresentation::Tagged();
+    storage[0] = MaybeRegisterRepresentation::None();
+    storage[1] = MaybeRegisterRepresentation::Tagged();
     for (unsigned i = 0; i < parameters->c_signature()->ArgumentCount(); ++i) {
-      storage[i + 1] = argument_representation(i);
+      storage[i + 2] = argument_representation(i);
     }
     return base::VectorOf(storage);
   }
@@ -6070,35 +6088,44 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
     }
   }
 
-  OpIndex data_argument() const { return input(0); }
-  base::Vector<const OpIndex> arguments() const {
-    return inputs().SubVector(1, inputs().size());
+  V<turboshaft::FrameState> frame_state() const {
+    return input<turboshaft::FrameState>(0);
   }
 
-  FastApiCallOp(OpIndex data_argument, base::Vector<const OpIndex> arguments,
+  OpIndex data_argument() const { return input(1); }
+  base::Vector<const OpIndex> arguments() const {
+    return inputs().SubVector(2, inputs().size());
+  }
+
+  FastApiCallOp(V<turboshaft::FrameState> frame_state, OpIndex data_argument,
+                base::Vector<const OpIndex> arguments,
                 const FastApiCallParameters* parameters)
-      : Base(1 + arguments.size()), parameters(parameters) {
+      : Base(2 + arguments.size()), parameters(parameters) {
     base::Vector<OpIndex> inputs = this->inputs();
-    inputs[0] = data_argument;
-    inputs.SubVector(1, 1 + arguments.size()).OverwriteWith(arguments);
+    inputs[0] = frame_state;
+    inputs[1] = data_argument;
+    inputs.SubVector(2, 2 + arguments.size()).OverwriteWith(arguments);
   }
 
   template <typename Fn, typename Mapper>
   V8_INLINE auto Explode(Fn fn, Mapper& mapper) const {
+    V<turboshaft::FrameState> mapped_frame_state = mapper.Map(frame_state());
     OpIndex mapped_data_argument = mapper.Map(data_argument());
     auto mapped_arguments = mapper.template Map<8>(arguments());
-    return fn(mapped_data_argument, base::VectorOf(mapped_arguments),
-              parameters);
+    return fn(mapped_frame_state, mapped_data_argument,
+              base::VectorOf(mapped_arguments), parameters);
   }
 
   void Validate(const Graph& graph) const {
   }
 
-  static FastApiCallOp& New(Graph* graph, OpIndex data_argument,
+  static FastApiCallOp& New(Graph* graph, V<turboshaft::FrameState> frame_state,
+                            OpIndex data_argument,
                             base::Vector<const OpIndex> arguments,
                             const FastApiCallParameters* parameters) {
-    return Base::New(graph, 1 /*data_argument*/ + arguments.size(),
-                     data_argument, arguments, parameters);
+    return Base::New(graph,
+                     2 /*frame_state + data_argument*/ + arguments.size(),
+                     frame_state, data_argument, arguments, parameters);
   }
 
   auto options() const { return std::tuple{parameters}; }
@@ -8585,6 +8612,9 @@ Op* CreateOperation(base::SmallVector<OperationStorageSlot, 32>& storage,
   size_t size = Operation::StorageSlotCount(Op::opcode, input_count);
   storage.resize_no_init(size);
   Op* op = new (storage.data()) Op(args...);
+  if (v8_flags.turboshaft_trace_reduction) {
+    std::cout << *op << "\n";
+  }
   // Checking that the {input_count} we computed is at least the actual
   // input_count of the operation. {input_count} could be greater in the case of
   // OptionalOpIndex: they count for 1 input when computing {input_count} here,
