@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b05f9e37_eeb5d5a8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1623,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-10T17:03:53Z",
+      "side": 1,
+      "message": "This is a clang-format bug unfortunately. We thought about working around this here: https://crrev.com/c/5189470\nBut decided against it. We have lots of this weird formatting in this file :/",
+      "parentUuid": "0d54e8cd_14284c7f",
+      "range": {
+        "startLine": 1623,
+        "startChar": 35,
+        "endLine": 1623,
+        "endChar": 39
+      },
+      "revId": "f71b98d147b72b1857c948d2412e604a36172b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebf70e46_673c22d9",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
