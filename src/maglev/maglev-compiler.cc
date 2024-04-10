@@ -205,42 +205,44 @@ class AnyUseMarkingProcessor {
   }
 
   void PostProcessGraph(Graph* graph) {
-    EscapeDependentAllocationsIfNeeded(graph->allocations());
-    DropUseOfValueInStoresToNonEscapingAllocations();
+    CaptureAllocations(graph);
+    DropUseOfValueInStoresToCapturedAllocations();
   }
 
  private:
   std::vector<Node*> stores_to_allocations_;
 
-  void EscapeDependentAllocationsIfNeeded(
-      DisjointZoneSet<InlinedAllocation*>& allocations) {
-    // Create a map from root to strongly connected components.
-    std::unordered_map<InlinedAllocation*, std::vector<InlinedAllocation*>>
-        components;
-    for (auto it : allocations.parent()) {
-      InlinedAllocation* root = allocations.Find(it.first);
-      components[root].push_back(it.first);
-    }
-    // If all nodes are not escaping in a strong connected set, then set all of
-    // them as not escaped.
-    for (auto component : components) {
-      auto& elements = component.second;
-      bool are_not_escaping = std::all_of(
-          elements.begin(), elements.end(),
-          [](InlinedAllocation* alloc) { return !alloc->IsEscaping(); });
-      if (are_not_escaping) {
-        for (auto alloc : elements) {
-          if (v8_flags.trace_maglev_escape_analysis) {
-            std::cout << "* Allocation " << PrintNodeLabel(labeller_, alloc)
-                      << " has not escaped" << std::endl;
-          }
-          alloc->SetHasEscaped(false);
+  void CaptureAllocations(Graph* graph, InlinedAllocation* value,
+                          ZoneVector<InlinedAllocation*>& deps) {
+    // Check if the value is escaping, i.e., we haven't decided it the
+    // allocation should be captured or not. We only check if all its uses are
+    // non escaping.
+    if (value->IsEscaping()) {
+      value->SetHasEscaped(true);
+      for (auto dep : deps) {
+        // If {dep} has escaped, we either haven't visit this allocation yet or
+        // we already did and we escape all its depedencies. In either case, we
+        // don't need to do anything, but forcing all its uses to be escaping.
+        dep->ForceEscaping();
+        if (!dep->HasEscaped()) {
+          CaptureAllocations(graph, dep,
+                             graph->allocations().find(dep)->second);
         }
       }
+    } else {
+      // We try to capture the allocation. This can change if a escaped
+      // allocation has this value as one of its depedencies.
+      value->SetHasEscaped(false);
     }
   }
 
-  void DropUseOfValueInStoresToNonEscapingAllocations() {
+  void CaptureAllocations(Graph* graph) {
+    for (auto it : graph->allocations()) {
+      CaptureAllocations(graph, it.first, it.second);
+    }
+  }
+
+  void DropUseOfValueInStoresToCapturedAllocations() {
     for (Node* node : stores_to_allocations_) {
       InlinedAllocation* alloc =
           node->input(0).node()->Cast<InlinedAllocation>();
