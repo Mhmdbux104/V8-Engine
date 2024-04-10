@@ -33,6 +33,41 @@
       "message": "src/heap LGTM",
       "revId": "3aacacb37a6fe60b1391a94af5943e24e2a7f40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b575aceb_64c24434",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-10T07:27:28Z",
+      "side": 1,
+      "message": "PTAL @ishell@chromium.org and @dinfuehr@chromium.org if you wouldn\u0027t mind, no change from previous patch.",
+      "revId": "3aacacb37a6fe60b1391a94af5943e24e2a7f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c86f533_99e8f03a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-10T07:27:28Z",
+      "side": 1,
+      "message": "Yes, the test that was failing was added by the memory64 patch, so this should be fixed via https://chromium-review.googlesource.com/c/v8/v8/+/5442553; no need for additional bot runs I think",
+      "parentUuid": "a87e1d61_e958f48c",
+      "revId": "3aacacb37a6fe60b1391a94af5943e24e2a7f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
