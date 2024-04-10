@@ -3754,7 +3754,9 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyGetterCall(
             ? ConvertReceiverMode::kNotNullOrUndefined
             : ConvertReceiverMode::kAny;
     CallArguments args(receiver_mode, {receiver});
-    return ReduceCallForConstant(constant.AsJSFunction(), args);
+    return ReduceCallForConstant(constant.AsJSFunction(), args,
+                                 compiler::FeedbackSource(),
+                                 SpeculationMode::kAllowSpeculation);
   } else {
     // Disable optimizations for super ICs using API getters, so that we get
     // the correct receiver checks.
@@ -3775,7 +3777,9 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertySetterCall(
   if (constant.IsJSFunction()) {
     CallArguments args(ConvertReceiverMode::kNotNullOrUndefined,
                        {receiver, value});
-    return ReduceCallForConstant(constant.AsJSFunction(), args);
+    return ReduceCallForConstant(constant.AsJSFunction(), args,
+                                 compiler::FeedbackSource(),
+                                 SpeculationMode::kAllowSpeculation);
   } else {
     // TODO(victorgomes): API calls.
     return ReduceResult::Fail();
@@ -7089,6 +7093,43 @@ ReduceResult MaglevGraphBuilder::TryReduceObjectPrototypeHasOwnProperty(
   return GetRootConstant(RootIndex::kTrueValue);
 }
 
+ReduceResult MaglevGraphBuilder::TryReduceGetProto(ValueNode* object) {
+  NodeInfo* info = known_node_aspects().TryGetInfoFor(object);
+  if (!info || !info->possible_maps_are_known()) {
+    return ReduceResult::Fail();
+  }
+  base::Optional<compiler::HeapObjectRef> proto;
+  for (auto map : info->possible_maps()) {
+    if (!proto) {
+      proto = map.prototype(broker());
+    } else {
+      if (!proto->equals(map.prototype(broker()))) {
+        return ReduceResult::Fail();
+      }
+    }
+  }
+  if (!proto) {
+    return ReduceResult::Fail();
+  }
+  return GetConstant(*proto);
+}
+
+ReduceResult MaglevGraphBuilder::TryReduceObjectPrototypeGetProto(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (args.count() != 0) {
+    return ReduceResult::Fail();
+  }
+  return TryReduceGetProto(args.receiver());
+}
+
+ReduceResult MaglevGraphBuilder::TryReduceObjectGetPrototypeOf(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (args.count() != 1) {
+    return ReduceResult::Fail();
+  }
+  return TryReduceGetProto(args[0]);
+}
+
 ReduceResult MaglevGraphBuilder::TryReduceMathRound(
     compiler::JSFunctionRef target, CallArguments& args) {
   return DoTryReduceMathRound(args, Float64Round::Kind::kNearest);
@@ -7206,8 +7247,7 @@ ReduceResult MaglevGraphBuilder::TryReduceBuiltin(
     // directly if arguments list is an array.
     return ReduceResult::Fail();
   }
-  if (!feedback_source.IsValid() ||
-      speculation_mode == SpeculationMode::kDisallowSpeculation) {
+  if (speculation_mode == SpeculationMode::kDisallowSpeculation) {
     // TODO(leszeks): Some builtins might be inlinable without speculation.
     return ReduceResult::Fail();
   }
