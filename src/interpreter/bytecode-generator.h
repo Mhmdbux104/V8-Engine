@@ -585,6 +585,13 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     current_disposables_stack_ = disposables_stack;
   }
 
+  Register current_disposables_stack_error() const {
+    return current_disposables_stack_error_;
+  }
+  void set_current_disposables_stack_error(Register disposables_stack_error) {
+    current_disposables_stack_error_ = disposables_stack_error;
+  }
+
   LocalIsolate* local_isolate_;
   Zone* zone_;
   BytecodeArrayBuilder builder_;
@@ -618,6 +625,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   Register incoming_new_target_or_generator_;
   Register current_disposables_stack_;
+  Register current_disposables_stack_error_;
 
   BytecodeLabels* optional_chaining_null_labels_;
 

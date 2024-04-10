@@ -5,15 +5,24 @@
 #ifndef V8_OBJECTS_JS_DISPOSABLE_STACK_INL_H_
 #define V8_OBJECTS_JS_DISPOSABLE_STACK_INL_H_
 
+#include <cstdio>
+
+#include "src/ast/ast.h"
 #include "src/base/logging.h"
+#include "src/common/message-template.h"
+#include "src/execution/isolate.h"
 #include "src/handles/handles.h"
+#include "src/heap/factory.h"
 #include "src/objects/fixed-array-inl.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-disposable-stack.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {
@@ -44,12 +53,18 @@ inline void JSDisposableStack::Add(Isolate* isolate,
 }
 
 inline Tagged<Object> JSDisposableStack::DisposeResources(
-    Isolate* isolate, Handle<JSDisposableStack> disposable_stack) {
+    Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
+    Handle<JSObject> suppressed_error) {
   DCHECK(!IsUndefined(disposable_stack->stack()));
   Handle<FixedArray> stack(disposable_stack->stack(), isolate);
 
+  printf("Inside Dispose\n");
+
   int length = disposable_stack->length();
-  Handle<Object> exception_obj;
+
+  MaybeHandle<Object> result;
+  bool valid = false;
+  Handle<Object> message = isolate->factory()->SuppressedError_string();
 
   while (length > 0) {
     Tagged<Object> tagged_method = stack->get(--length);
@@ -58,15 +73,36 @@ inline Tagged<Object> JSDisposableStack::DisposeResources(
     Tagged<Object> tagged_value = stack->get(--length);
     Handle<Object> value(tagged_value, isolate);
 
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, exception_obj,
-        Execution::Call(isolate, method, value, 0, nullptr));
+    result = Execution::Call(isolate, method, value, 0, nullptr);
+
+    if (result.is_null()) {
+      DCHECK(isolate->has_exception());
+      Handle<Object> exception = Handle<Object>(isolate->exception(), isolate);
+      isolate->clear_internal_exception();
+
+      if (*suppressed_error != ReadOnlyRoots(isolate).the_hole_value()) {
+        valid = isolate->factory()
+                    ->NewSuppressedError(isolate,
+                                         isolate->suppressed_error_function(),
+                                         isolate->suppressed_error_function(),
+                                         message, exception, suppressed_error)
+                    .ToHandle(&suppressed_error);
+
+      } else {
+        suppressed_error = handle(JSObject::cast(*exception), isolate);
+        valid = true;
+      }
+    }
   }
 
   disposable_stack->set_length(0);
   disposable_stack->set_state(DisposableStackState::kDisposed);
 
-  return ReadOnlyRoots(isolate).undefined_value();
+  if (valid) {
+    return *suppressed_error;
+  } else {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
 }
 
 }  // namespace internal

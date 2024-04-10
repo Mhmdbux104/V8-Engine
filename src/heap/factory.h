@@ -860,6 +860,13 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
                             MessageTemplate template_index,
                             base::Vector<const Handle<Object>> args);
 
+  MaybeHandle<JSObject> NewSuppressedError(Isolate* isolate,
+                                           Handle<JSFunction> target,
+                                           Handle<Object> new_target,
+                                           Handle<Object> message,
+                                           Handle<Object> error,
+                                           Handle<Object> suppressed_error);
+
   template <typename... Args,
             typename = std::enable_if_t<std::conjunction_v<
                 std::is_convertible<Args, Handle<Object>>...>>>
