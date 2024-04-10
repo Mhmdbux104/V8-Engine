@@ -755,8 +755,10 @@ class Internals {
       kIsolateFastCCallCallerFpOffset + kApiSystemPointerSize;
   static const int kIsolateFastApiCallTargetOffset =
       kIsolateFastCCallCallerPcOffset + kApiSystemPointerSize;
-  static const int kIsolateLongTaskStatsCounterOffset =
+  static const int kIsolateFastCCallThrewExceptionOffset =
       kIsolateFastApiCallTargetOffset + kApiSystemPointerSize;
+  static const int kIsolateLongTaskStatsCounterOffset =
+      kIsolateFastCCallThrewExceptionOffset + kApiSystemPointerSize;
   static const int kIsolateThreadLocalTopOffset =
       kIsolateLongTaskStatsCounterOffset + kApiSizetSize;
   static const int kIsolateHandleScopeDataOffset =
@@ -788,7 +790,7 @@ class Internals {
   static const int kContinuationPreservedEmbedderDataOffset =
       kIsolateApiCallbackThunkArgumentOffset + kApiSystemPointerSize;
 
-  static const int kWasm64OOBOffsetAlignmentPaddingSize = 0;
+  static const int kWasm64OOBOffsetAlignmentPaddingSize = 4;
   static const int kWasm64OOBOffsetOffset =
       kContinuationPreservedEmbedderDataOffset + kApiSystemPointerSize +
       kWasm64OOBOffsetAlignmentPaddingSize;
