@@ -39,6 +39,30 @@
       },
       "revId": "6ce9eee8d0cc2272546d83d28736d8761e93e6b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c40409_f7eb0d7f",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-10T06:19:18Z",
+      "side": 1,
+      "message": "Good point. This argument is now mandatory and I used a enum instead of a bool to make more obvious what it is :)",
+      "parentUuid": "c6a512ce_2b30c280",
+      "range": {
+        "startLine": 1666,
+        "startChar": 50,
+        "endLine": 1666,
+        "endChar": 71
+      },
+      "revId": "6ce9eee8d0cc2272546d83d28736d8761e93e6b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
