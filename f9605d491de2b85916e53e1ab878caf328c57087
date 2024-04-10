@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b8603d_590921ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-04-10T09:42:32Z",
+      "side": 1,
+      "message": "Thanks for the example.\nI added a explanation (if you are curious) and a potential solution to the problem as inline comments.",
+      "revId": "f9605d491de2b85916e53e1ab878caf328c57087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd444f3_5f6168a6",
+        "filename": "test/unittests/regexp/regexp-fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-04-10T09:42:32Z",
+      "side": 1,
+      "message": "This method accepts an additional argument to set a backtrack limit [1].\n`1\u0027000\u0027000` is used by Chromium (for evaluating regular expressions in a form\u0027s pattern element) and Safari afaik. So that should be a reasonable limit.\nWith that limit we won\u0027t run into any timeouts.\n\n[1] https://crsrc.org/c/v8/src/objects/js-regexp.cc;l\u003d157;drc\u003da169ebabcd533a7f5489ac17c1df80f8b89c6fee;bpv\u003d1;bpt\u003d1",
+      "range": {
+        "startLine": 132,
+        "startChar": 63,
+        "endLine": 132,
+        "endChar": 64
+      },
+      "revId": "f9605d491de2b85916e53e1ab878caf328c57087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e241b97_68e39673",
+        "filename": "test/unittests/regexp/regexp-fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-04-10T09:42:32Z",
+      "side": 1,
+      "message": "This is indeed a case of catastrophic backtracking.\nIt happens when the subject string is the pattern string (nice idea to do this btw!), since that could produce a match.\nI will explain what\u0027s happening on a minified version that has the exact same behaviour (but is easier to understand):\n`/(?:[-]?){100}2/.exec(\u0027----------x------2\u0027);`\nBasically we want to match a `-` (optionally) 100 times, followed by `2`.\nThe problem is the *optional* times x part. I think it is easy to understand that the number of ways to match this is exponential, and we have to exhaust all options to find the maximum match.\nThis is a quite typical pattern (nesting quantifiers) that\u0027s an anti-pattern.\nThe expression could be rewritten to `/(?:[-]){0,100}2/.exec(\u0027----------x------2\u0027);` (note the optional part (`?`) is now part of the outer quantifier, setting the minimum matches to `0`). This expression matches the same text but doesn\u0027t have exponential backtracking and therefore terminates \"instantly\".\n\nAgain, there is a discrepancy between engines on how to cope with such expressions.\nV8 simply executes the expression and returns (eventually) a correct result.\nJSC limits the backtracking. When the limit is reached execution is interrupted and silently a (potentially) wrong result is returned.\nFirefox (using the V8 regular expression engine) uses a backtracking limit (we support that on the API, see my other comment) and raises an exception when it is reached.\nI personally think the Firefox way is a good trade-off, but I think jgruber@ has a different opinion. I want to discuss this topic with him when he is back from extended leave.",
+      "range": {
+        "startLine": 166,
+        "startChar": 16,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "f9605d491de2b85916e53e1ab878caf328c57087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
