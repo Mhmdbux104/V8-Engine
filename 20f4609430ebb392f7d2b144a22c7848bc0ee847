@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334d462d_57153680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-11T10:37:39Z",
+      "side": 1,
+      "message": "LGTM.\n\nThis probably regresses compile times, right? Well, if you think that\u0027s worth it, I don\u0027t want to fight it.",
+      "revId": "20f4609430ebb392f7d2b144a22c7848bc0ee847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
