@@ -33,6 +33,24 @@
       "message": "@Leszek, do we still need a map check here for the receiver node?",
       "revId": "9d5d12cae2ce5ff8810964c35d8442bdaf6e2855",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae068f79_e83d42fd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3233,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-11T09:13:12Z",
+      "side": 1,
+      "message": "you do, but prefer using `RelyOnMapsPreferStability`",
+      "parentUuid": "d8987e60_cd7b1fda",
+      "revId": "9d5d12cae2ce5ff8810964c35d8442bdaf6e2855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
