@@ -94,6 +94,30 @@
       },
       "revId": "4f1af0f54323eda577398bbdbfa904319e72e46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2672ef5f_1a8526e3",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1363716
+      },
+      "writtenOn": "2024-04-11T06:53:10Z",
+      "side": 1,
+      "message": "Hi Michael, sorry to disturb. I just update both the CL in v8 and the [CL](https://chromium-review.googlesource.com/c/chromium/src/+/5404231) in Blink. \n\nI\u0027m not sure whether I use this `NotifyContextDisposed()` correctly to make v8 platform post this idle MinorGC task. Currently I just restrict this only on MAC/WIN/LINUX, maybe we need more limitations in `NotifyContextDisposed()` to avoid some negative impact. Please correct me if my implementation is wrong.\n\nI also trigger two pinpoint tests on mac-mini and win10(both Speedometer3) to see the performance impact, the results would be attached into that Blink [CL](https://chromium-review.googlesource.com/c/chromium/src/+/5404231). On my local IA platforms, I\u0027ve reproduced the previous ~1.5%-2% progression, and I\u0027m trying to run more workloads to see whether there is any issue like janky.\n\nThanks!",
+      "parentUuid": "7b51448a_a444266d",
+      "range": {
+        "startLine": 1715,
+        "startChar": 17,
+        "endLine": 1715,
+        "endChar": 25
+      },
+      "revId": "4f1af0f54323eda577398bbdbfa904319e72e46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
