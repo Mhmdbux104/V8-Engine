@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a141d2_3599e180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-11T10:03:25Z",
+      "side": 1,
+      "message": "PTAL. Please tell me which parts of the CL you feel uncomfortable reviewing, so that we can find other reviewers.",
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
