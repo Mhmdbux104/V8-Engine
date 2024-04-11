@@ -20,6 +20,12 @@ struct DescriptorEntry {
 extern class DescriptorArray extends HeapObject {
   const number_of_all_descriptors: uint16;
   number_of_descriptors: uint16;
+  // Starting from this limit, a map with that many descriptors needs to assume
+  // that one of them might be not kData, or not enumerable, or private, or
+  // non-configurable, or read-only. Zero means all are trivial.
+  non_trivial_property_limit: uint8;
+  unused1: uint8;
+  unused2: uint16;
   // Raw GC state that is maintained during marking.
   // See `DescriptorArrayMarkingState`.
   raw_gc_state: uint32;
