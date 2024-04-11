@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16975066_ca6984cd",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-04-11T17:58:43Z",
+      "side": 1,
+      "message": "Hi Simon,\n\nThis is failing a number of inspector tests on big endian platforms. Would you have a suggestion on where we need to reverse bytes to match LE order?",
+      "revId": "289c89e1948d9e3a743c311b28931f70a14dfc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
