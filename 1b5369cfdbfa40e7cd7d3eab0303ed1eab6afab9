@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c320e235_bf1986b9",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T06:16:17Z",
+      "side": 1,
+      "message": "Yea definitely. A previous version needed the SmallVector, but now a simple array is better :)",
+      "parentUuid": "3f04dccc_7be3a323",
+      "range": {
+        "startLine": 500,
+        "startChar": 4,
+        "endLine": 506,
+        "endChar": 46
+      },
+      "revId": "1b5369cfdbfa40e7cd7d3eab0303ed1eab6afab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c38423ab_aaaa8217",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-04-10T13:20:23Z",
       "side": 1,
       "message": "Same as above.",
+      "revId": "1b5369cfdbfa40e7cd7d3eab0303ed1eab6afab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54a2915_94758b8d",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T06:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c38423ab_aaaa8217",
       "revId": "1b5369cfdbfa40e7cd7d3eab0303ed1eab6afab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
