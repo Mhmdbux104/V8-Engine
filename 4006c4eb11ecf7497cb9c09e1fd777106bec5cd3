@@ -16,6 +16,207 @@
       "message": "PTAL. Please tell me which parts of the CL you feel uncomfortable reviewing, so that we can find other reviewers.",
       "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30d5520_6f77e5a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T14:14:51Z",
+      "side": 1,
+      "message": "Very cool and simple result, LGTM :)",
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0c2dd5_a1567cf9",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T14:14:51Z",
+      "side": 1,
+      "message": "fast_c_call_threw_exception_address",
+      "range": {
+        "startLine": 76,
+        "startChar": 18,
+        "endLine": 76,
+        "endChar": 47
+      },
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a56372_0e8504c0",
+        "filename": "src/compiler/turboshaft/fast-api-call-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T14:14:51Z",
+      "side": 1,
+      "message": "```suggestion\n  OpIndex REDUCE(FastApiCall)(V\u003cFrameState\u003e frame_state,\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 32,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afdd1dc_123885ad",
+        "filename": "src/compiler/turboshaft/fast-api-call-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T14:14:51Z",
+      "side": 1,
+      "message": "```suggestion\n      V\u003cWordPtr\u003e threw_exception \u003d\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 13
+      },
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7809f65c_a3d8e94b",
+        "filename": "src/compiler/turboshaft/fast-api-call-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T14:14:51Z",
+      "side": 1,
+      "message": "```suggestion\n                       V\u003cFrameState\u003e frame_state,\n```",
+      "range": {
+        "startLine": 609,
+        "startChar": 25,
+        "endLine": 609,
+        "endChar": 37
+      },
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e86420_7a9fbd43",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T14:14:51Z",
+      "side": 1,
+      "message": "You don\u0027t need to reset the catch scope. The beautiful thing with the CatchScope is that you can have a single CatchScope and any throwing call that is then emitted is automatically wired to the catch block.\n\nSo, you should be able to remove the `reset` here and then a few lines later you don\u0027t need to recreate an identical scope.",
+      "range": {
+        "startLine": 1984,
+        "startChar": 6,
+        "endLine": 1984,
+        "endChar": 26
+      },
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da23ca5_632c66db",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6038,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T14:14:51Z",
+      "side": 1,
+      "message": "Maybe define a named constant for this `2` and use it throughout this class.",
+      "range": {
+        "startLine": 6038,
+        "startChar": 31,
+        "endLine": 6038,
+        "endChar": 32
+      },
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3678c5ce_97ce9779",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6091,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T14:14:51Z",
+      "side": 1,
+      "message": "You probably don\u0027t need `turboshaft::` in front of `FrameState` here (same thing 4 more times in this struct)",
+      "range": {
+        "startLine": 6091,
+        "startChar": 4,
+        "endLine": 6091,
+        "endChar": 16
+      },
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d125bca_03598440",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T14:14:51Z",
+      "side": 1,
+      "message": "This could probably be just a byte so that you don\u0027t load a full 64-bit pointer everytime and then just check a single bit.",
+      "range": {
+        "startLine": 76,
+        "startChar": 30,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
