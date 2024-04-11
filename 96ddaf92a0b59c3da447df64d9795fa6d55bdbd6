@@ -33,6 +33,23 @@
       "message": "Hi Nico, \n\nCould you please give this CL a review? Since branch cut is near, loong64 and mips64 ports can\u0027t build without this CL.\n\nThanks!",
       "revId": "96ddaf92a0b59c3da447df64d9795fa6d55bdbd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af3f4c4_366b3aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-11T13:05:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "96ddaf92a0b59c3da447df64d9795fa6d55bdbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
