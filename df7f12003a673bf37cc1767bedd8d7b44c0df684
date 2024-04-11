@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "df7f12003a673bf37cc1767bedd8d7b44c0df684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c91ee8_5b87c66a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-11T11:00:22Z",
+      "side": 1,
+      "message": "Just for info, will this land today?",
+      "revId": "df7f12003a673bf37cc1767bedd8d7b44c0df684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
