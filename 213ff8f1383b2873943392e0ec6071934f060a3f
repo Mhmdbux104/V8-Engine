@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df876533_cd64d694",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-11T09:18:18Z",
+      "side": 1,
+      "message": "Right, my understanding is that both for method names and for standalone functions (as is the case here), we use snake case if they\u0027re doing something really simple, e.g., `is_identical_to` or `set_context`. This function is a no-op for ToT and a simple cast for CSS.\n\nFor handles we already have `handle(...)`, since forever, and `direct_handle(...)`, introduced by Jake. So I thought this is more consistent.\n\nI don\u0027t mind changing it, if you prefer something else.",
+      "parentUuid": "f46be4a2_6d524221",
+      "range": {
+        "startLine": 347,
+        "startChar": 20,
+        "endLine": 347,
+        "endChar": 42
+      },
+      "revId": "213ff8f1383b2873943392e0ec6071934f060a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "462ad57e_62d81a83",
         "filename": "src/handles/handles.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-11T07:35:24Z",
       "side": 1,
       "message": "Didn\u0027t we already have a `PatchValue` method somewhere?\nI remember Leszek added something like that a while ago.",
+      "range": {
+        "startLine": 506,
+        "startChar": 7,
+        "endLine": 506,
+        "endChar": 17
+      },
+      "revId": "213ff8f1383b2873943392e0ec6071934f060a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67da31fb_85d56001",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-11T09:18:18Z",
+      "side": 1,
+      "message": "We do have it for `Handle\u003cT\u003e`, Leszek was the last to modify it.\nNow I\u0027m adding it for `DirectHandle\u003cT\u003e` as well.",
+      "parentUuid": "462ad57e_62d81a83",
       "range": {
         "startLine": 506,
         "startChar": 7,
