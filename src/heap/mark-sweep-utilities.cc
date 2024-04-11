@@ -47,14 +47,15 @@ void MarkingVerifierBase::VerifyMarkingOnPage(const PageMetadata* page,
     next_object_must_be_here_or_later = current + size;
     // The object is either part of a black area of black allocation or a
     // regular black object
-    CHECK(bitmap(page)->AllBitsSetInRange(
-              MarkingBitmap::AddressToIndex(current),
-              MarkingBitmap::LimitAddressToIndex(
-                  next_object_must_be_here_or_later)) ||
-          bitmap(page)->AllBitsClearInRange(
-              MarkingBitmap::AddressToIndex(current) + 1,
-              MarkingBitmap::LimitAddressToIndex(
-                  next_object_must_be_here_or_later)));
+    CHECK_IMPLIES(!v8_flags.sticky_mark_bits,
+                  bitmap(page)->AllBitsSetInRange(
+                      MarkingBitmap::AddressToIndex(current),
+                      MarkingBitmap::LimitAddressToIndex(
+                          next_object_must_be_here_or_later)) ||
+                      bitmap(page)->AllBitsClearInRange(
+                          MarkingBitmap::AddressToIndex(current) + 1,
+                          MarkingBitmap::LimitAddressToIndex(
+                              next_object_must_be_here_or_later)));
     current = next_object_must_be_here_or_later;
   }
 }

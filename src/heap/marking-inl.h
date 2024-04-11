@@ -163,12 +163,6 @@ MarkBit MarkingBitmap::MarkBitFromAddress(Address address) {
 }
 
 // static
-constexpr MarkingBitmap::MarkBitIndex MarkingBitmap::AddressToIndex(
-    Address address) {
-  return MemoryChunk::AddressToOffset(address) >> kTaggedSizeLog2;
-}
-
-// static
 constexpr MarkingBitmap::MarkBitIndex MarkingBitmap::LimitAddressToIndex(
     Address address) {
   if (MemoryChunk::IsAligned(address)) return kLength;

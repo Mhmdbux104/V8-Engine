@@ -284,7 +284,10 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
   }
   bool another_ephemeron_iteration = false;
   MainAllocator* const new_space_allocator =
-      heap_->new_space() ? heap_->allocator()->new_space_allocator() : nullptr;
+      (heap_->new_space() || v8_flags.sticky_mark_bits)
+          ? heap_->allocator()->new_space_allocator()
+          : nullptr;
+  NewLargeObjectSpace* const new_lo_space = heap_->new_lo_space();
 
   {
     TimedScope scope(&time_ms);
@@ -324,8 +327,8 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
           new_space_limit = new_space_allocator->original_limit_relaxed();
         }
 
-        if (heap_->new_lo_space()) {
-          new_large_object = heap_->new_lo_space()->pending_object();
+        if (new_lo_space) {
+          new_large_object = new_lo_space->pending_object();
         }
 
         Address addr = object.address();
@@ -491,7 +494,8 @@ V8_INLINE size_t ConcurrentMarking::RunMinorImpl(JobDelegate* delegate,
 }
 
 void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
-  DCHECK_NOT_NULL(heap_->new_space());
+  DCHECK_NE(v8_flags.sticky_mark_bits.value(),
+            static_cast<bool>(heap_->new_space()));
   DCHECK_NOT_NULL(heap_->new_lo_space());
   uint8_t task_id = delegate->GetTaskId() + 1;
   DCHECK_LT(task_id, task_state_.size());

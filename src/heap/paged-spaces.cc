@@ -194,6 +194,7 @@ void PagedSpaceBase::RefineAllocatedBytesAfterSweeping(PageMetadata* page) {
     size_t counter_diff = old_counter - new_counter;
     if (identity() == NEW_SPACE) size_at_last_gc_ -= counter_diff;
     DecreaseAllocatedBytes(counter_diff, page);
+    DCHECK_EQ(new_counter, accounting_stats_.AllocatedOnPage(page));
   }
   page->SetLiveBytes(0);
 }
@@ -573,6 +574,7 @@ void PagedSpaceBase::RefillFreeList() {
   }
 }
 
+
 AllocatorPolicy* PagedSpace::CreateAllocatorPolicy(MainAllocator* allocator) {
   return new PagedSpaceAllocatorPolicy(this, allocator);
 }
@@ -640,6 +642,25 @@ void OldSpace::AddPromotedPage(PageMetadata* page) {
 
 void OldSpace::ReleasePage(PageMetadata* page) {
   ReleasePageImpl(page, MemoryAllocator::FreeMode::kPool);
+}
+
+void StickySpace::RefineAllocatedBytesAfterSweeping(PageMetadata* page) {
+  CHECK(page->SweepingDone());
+  // The live_byte on the page was accounted in the space allocated
+  // bytes counter. After sweeping allocated_bytes() contains the
+  // accurate live byte count on the page.
+  size_t old_counter = page->live_bytes();
+  size_t new_counter = page->allocated_bytes();
+  DCHECK_GE(old_counter, new_counter);
+  if (old_counter > new_counter) {
+    size_t counter_diff = old_counter - new_counter;
+    if (identity() == NEW_SPACE) size_at_last_gc_ -= counter_diff;
+    DecreaseAllocatedBytes(counter_diff, page);
+    DCHECK_EQ(new_counter, accounting_stats_.AllocatedOnPage(page));
+
+    DCHECK_GE(allocated_old_size_, counter_diff);
+    allocated_old_size_ -= counter_diff;
+  }
 }
 
 }  // namespace internal
