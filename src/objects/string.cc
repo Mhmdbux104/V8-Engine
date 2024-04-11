@@ -903,8 +903,14 @@ void String::Sha256Hash(base::Vector<uint8_t> hash) const {
   while (stream.HasMore()) {
     uint16_t character = stream.GetNext();
     if (character <= unibrow::Utf8::kMaxOneByteChar) {
+#if V8_TARGET_BIG_ENDIAN
+      character = base::bits::ReverseBytes(character);
+#endif
       SHA256_update(&ctx, &character, 1);
     } else {
+#if V8_TARGET_BIG_ENDIAN
+      character = base::bits::ReverseBytes(character);
+#endif
       int len = unibrow::Utf8::Encode(buffer, character, last);
       SHA256_update(&ctx, buffer, len);
     }
