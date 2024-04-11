@@ -51,6 +51,23 @@
       "parentUuid": "fd4a6b94_1713d248",
       "revId": "85fbd11f6ea51fb1062f1d2096b9e8a8d585f132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e821ae_07cab3cc",
+        "filename": "src/base/vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-11T08:46:08Z",
+      "side": 1,
+      "message": "Why not using `ArrayVector` instead?\n\nOr (much cooler actually), refactor the `VectorOf` above to use `std::data` and `std::size` (which also work on arrays). This would also replace the definition for `std::initializer_list` below :D",
+      "revId": "85fbd11f6ea51fb1062f1d2096b9e8a8d585f132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
