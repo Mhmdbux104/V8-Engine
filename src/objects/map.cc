@@ -591,11 +591,11 @@ Map::FieldCounts Map::GetFieldCounts() const {
 
 void Map::DeprecateTransitionTree(Isolate* isolate) {
   if (is_deprecated()) return;
+  DisallowGarbageCollection no_gc;
   TransitionsAccessor transitions(isolate, *this);
-  int num_transitions = transitions.NumberOfTransitions();
-  for (int i = 0; i < num_transitions; ++i) {
-    transitions.GetTarget(i)->DeprecateTransitionTree(isolate);
-  }
+  transitions.ForEachTransition(&no_gc, [isolate](Tagged<Map> map) {
+    map->DeprecateTransitionTree(isolate);
+  });
   DCHECK(!IsFunctionTemplateInfo(constructor_or_back_pointer()));
   DCHECK(CanBeDeprecated());
   set_is_deprecated(true);
@@ -668,6 +668,8 @@ Tagged<Map> Map::FindFieldOwner(PtrComprCageBase cage_base,
     Tagged<Map> parent;
     if (!result->TryGetBackPointer(cage_base, &parent)) break;
     if (parent->NumberOfOwnDescriptors() <= descriptor.as_int()) break;
+    // Prototype transitions copy descriptors.
+    if (parent->prototype() != prototype()) break;
     result = parent;
   }
   return result;
@@ -896,20 +898,13 @@ Handle<Map> Map::GetObjectCreateMap(Isolate* isolate,
     return map;
   }
 
-  return Map::TransitionRootMapToPrototypeForNewObject(isolate, map, prototype);
+  return Map::TransitionToUpdatePrototype(isolate, map, prototype);
 }
 
 // static
 Handle<Map> Map::GetDerivedMap(Isolate* isolate, Handle<Map> from,
                                Handle<JSReceiver> prototype) {
-  auto CreateDerivedMap = [&]() {
-    Handle<Map> map = Map::CopyInitialMap(isolate, from);
-    map->set_new_target_is_base(false);
-    if (map->prototype() != *prototype) {
-      Map::SetPrototype(isolate, map, prototype);
-    }
-    return map;
-  };
+  DCHECK(IsUndefined(from->GetBackPointer()));
 
   if (IsJSObjectThatCanBeTrackedAsPrototype(*prototype)) {
     Handle<JSObject> js_prototype = Handle<JSObject>::cast(prototype);
@@ -923,7 +918,11 @@ Handle<Map> Map::GetDerivedMap(Isolate* isolate, Handle<Map> from,
     if (info->GetDerivedMap(from).GetHeapObjectIfWeak(&map_obj)) {
       map = handle(Tagged<Map>::cast(map_obj), isolate);
     } else {
-      map = CreateDerivedMap();
+      map = Map::CopyInitialMap(isolate, from);
+      map->set_new_target_is_base(false);
+      if (map->prototype() != *prototype) {
+        Map::SetPrototype(isolate, map, prototype);
+      }
       PrototypeInfo::AddDerivedMap(info, map, isolate);
     }
     return map;
@@ -931,8 +930,7 @@ Handle<Map> Map::GetDerivedMap(Isolate* isolate, Handle<Map> from,
 
   // The TransitionToPrototype map will not have new_target_is_base reset. But
   // we don't need it to for proxies.
-  return Map::TransitionRootMapToPrototypeForNewObject(isolate, from,
-                                                       prototype);
+  return Map::TransitionToUpdatePrototype(isolate, from, prototype);
 }
 
 static bool ContainsMap(MapHandlesSpan maps, Tagged<Map> map) {
@@ -1253,6 +1251,7 @@ Handle<Map> Map::RawCopy(Isolate* isolate, Handle<Map> src_handle,
 
 Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
                            ElementsKind new_elements_kind,
+                           Handle<HeapObject> prototype_override,
                            PropertyNormalizationMode mode, bool use_cache,
                            const char* reason) {
   DCHECK(!fast_map->is_dictionary_map());
@@ -1267,7 +1266,8 @@ Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
 
   Handle<Map> new_map;
   if (use_cache &&
-      cache->Get(fast_map, new_elements_kind, mode).ToHandle(&new_map)) {
+      cache->Get(fast_map, new_elements_kind, prototype_override, mode)
+          .ToHandle(&new_map)) {
 #ifdef VERIFY_HEAP
     if (v8_flags.verify_heap) new_map->DictionaryMapVerify(isolate);
 #endif
@@ -1278,6 +1278,9 @@ Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
       // applied to the shared map, dependent code and weak cell cache.
       Handle<Map> fresh = Map::CopyNormalized(isolate, fast_map, mode);
       fresh->set_elements_kind(new_elements_kind);
+      if (!prototype_override.is_null()) {
+        fresh->set_prototype(*prototype_override);
+      }
 
       static_assert(Map::kPrototypeValidityCellOffset ==
                     Map::kDependentCodeOffset + kTaggedSize);
@@ -1317,6 +1320,9 @@ Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
   } else {
     new_map = Map::CopyNormalized(isolate, fast_map, mode);
     new_map->set_elements_kind(new_elements_kind);
+    if (!prototype_override.is_null()) {
+      new_map->set_prototype(*prototype_override);
+    }
     if (use_cache) {
       cache->Set(fast_map, new_map);
     }
@@ -1539,10 +1545,16 @@ Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
       DCHECK(!maybe_name.is_null());
       ConnectTransition(isolate, map, result, name, transition_kind);
       is_connected = true;
-    } else if (isolate->bootstrapper()->IsActive()) {
+    } else if (transition_kind == PROTOTYPE_TRANSITION ||
+               isolate->bootstrapper()->IsActive()) {
+      // Prototype transitions are always between root maps. UpdatePrototype
+      // uses the MapUpdater and instance migration. Thus, field generalization
+      // is allowed to happen lazily.
+      DCHECK_IMPLIES(transition_kind == PROTOTYPE_TRANSITION,
+                     IsUndefined(map->GetBackPointer()));
       result->InitializeDescriptors(isolate, *descriptors);
     } else {
-      descriptors->GeneralizeAllFields(transition_kind);
+      descriptors->GeneralizeAllFields();
       result->InitializeDescriptors(isolate, *descriptors);
     }
   }
@@ -1729,15 +1741,19 @@ Handle<Map> Map::CopyForElementsTransition(Isolate* isolate, Handle<Map> map) {
   return new_map;
 }
 
-Handle<Map> Map::CopyForPrototypeTransition(Isolate* isolate, Handle<Map> map) {
+Handle<Map> Map::CopyForPrototypeTransition(Isolate* isolate, Handle<Map> map,
+                                            Handle<HeapObject> prototype) {
   Handle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
                                       isolate);
   int number_of_own_descriptors = map->NumberOfOwnDescriptors();
   Handle<DescriptorArray> new_descriptors = DescriptorArray::CopyUpTo(
       isolate, descriptors, number_of_own_descriptors);
-  return CopyReplaceDescriptors(isolate, map, new_descriptors, OMIT_TRANSITION,
-                                MaybeHandle<Name>(), "TransitionToPrototype",
-                                PROTOTYPE_TRANSITION);
+  Handle<Map> new_map = CopyReplaceDescriptors(
+      isolate, map, new_descriptors, OMIT_TRANSITION, MaybeHandle<Name>(),
+      "TransitionToPrototype", PROTOTYPE_TRANSITION);
+
+  Map::SetPrototype(isolate, new_map, prototype);
+  return new_map;
 }
 
 Handle<Map> Map::Copy(Isolate* isolate, Handle<Map> map, const char* reason) {
@@ -2119,7 +2135,7 @@ Handle<Map> Map::CopyAddDescriptor(Isolate* isolate, Handle<Map> map,
   Handle<DescriptorArray> descriptors(map->instance_descriptors(isolate),
                                       isolate);
 
-  // Share descriptors only if map owns descriptors and it not an initial map.
+  // Share descriptors only if map owns descriptors and is not an initial map.
   if (flag == INSERT_TRANSITION && map->owns_descriptors() &&
       !IsUndefined(map->GetBackPointer(), isolate) &&
       TransitionsAccessor::CanHaveMoreTransitions(isolate, map)) {
@@ -2199,9 +2215,9 @@ int Map::Hash() {
 
 namespace {
 
-bool CheckEquivalent(const Tagged<Map> first, const Tagged<Map> second) {
+bool CheckEquivalentModuloProto(const Tagged<Map> first,
+                                const Tagged<Map> second) {
   return first->GetConstructorRaw() == second->GetConstructorRaw() &&
-         first->prototype() == second->prototype() &&
          first->instance_type() == second->instance_type() &&
          first->bit_field() == second->bit_field() &&
          first->is_extensible() == second->is_extensible() &&
@@ -2217,7 +2233,6 @@ bool Map::EquivalentToForTransition(const Tagged<Map> other,
 
   if (bit_field() != other->bit_field()) return false;
   if (new_target_is_base() != other->new_target_is_base()) return false;
-  if (prototype() != other->prototype()) return false;
   if (InstanceTypeChecker::IsJSFunction(instance_type())) {
     // JSFunctions require more checks to ensure that sloppy function is
     // not equivalent to strict function.
@@ -2236,7 +2251,10 @@ bool Map::EquivalentToForTransition(const Tagged<Map> other,
 
 bool Map::EquivalentToForElementsKindTransition(const Tagged<Map> other,
                                                 ConcurrencyMode cmode) const {
-  if (!EquivalentToForTransition(other, cmode)) return false;
+  if (!EquivalentToForTransition(other, cmode) ||
+      prototype() != other->prototype()) {
+    return false;
+  }
 #ifdef DEBUG
   // Ensure that we don't try to generate elements kind transitions from maps
   // with fields that may be generalized in-place. This must already be handled
@@ -2257,6 +2275,7 @@ bool Map::EquivalentToForElementsKindTransition(const Tagged<Map> other,
 
 bool Map::EquivalentToForNormalization(const Tagged<Map> other,
                                        ElementsKind elements_kind,
+                                       Handle<HeapObject> prototype_override,
                                        PropertyNormalizationMode mode) const {
   int properties =
       mode == CLEAR_INOBJECT_PROPERTIES ? 0 : other->GetInObjectProperties();
@@ -2265,7 +2284,9 @@ bool Map::EquivalentToForNormalization(const Tagged<Map> other,
             Map::Bits2::ElementsKindBits::decode(bit_field2()));
   int adjusted_other_bit_field2 =
       Map::Bits2::ElementsKindBits::update(other->bit_field2(), elements_kind);
-  return CheckEquivalent(*this, other) &&
+  return CheckEquivalentModuloProto(*this, other) &&
+         prototype() == (prototype_override.is_null() ? other->prototype()
+                                                      : *prototype_override) &&
          bit_field2() == adjusted_other_bit_field2 &&
          GetInObjectProperties() == properties &&
          JSObject::GetEmbedderFieldCount(*this) ==
@@ -2409,32 +2430,24 @@ void Map::StartInobjectSlackTracking() {
   set_construction_counter(Map::kSlackTrackingCounterStart);
 }
 
-Handle<Map> Map::TransitionRootMapToPrototypeForNewObject(
-    Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype) {
+Handle<Map> Map::TransitionToUpdatePrototype(Isolate* isolate, Handle<Map> map,
+                                             Handle<HeapObject> prototype) {
   DCHECK(IsUndefined(map->GetBackPointer()));
-  Handle<Map> new_map = TransitionToUpdatePrototype(isolate, map, prototype);
+  Handle<Map> new_map;
+  if (auto maybe_map = TransitionsAccessor::GetPrototypeTransition(
+          isolate, *map, *prototype)) {
+    new_map = handle(*maybe_map, isolate);
+  }
+  if (new_map.is_null()) {
+    new_map = CopyForPrototypeTransition(isolate, map, prototype);
+    TransitionsAccessor::PutPrototypeTransition(isolate, map, prototype,
+                                                new_map);
+    new_map->SetBackPointer(*map);
+  }
   DCHECK_IMPLIES(map->IsInobjectSlackTrackingInProgress(),
                  new_map->IsInobjectSlackTrackingInProgress());
   CHECK_IMPLIES(map->IsInobjectSlackTrackingInProgress(),
                 map->construction_counter() <= new_map->construction_counter());
-  if (map->IsInobjectSlackTrackingInProgress()) {
-    // Advance the construction count on the base map to keep it in sync with
-    // the transitioned map.
-    map->InobjectSlackTrackingStep(isolate);
-  }
-  return new_map;
-}
-
-Handle<Map> Map::TransitionToUpdatePrototype(Isolate* isolate, Handle<Map> map,
-                                             Handle<HeapObject> prototype) {
-  Handle<Map> new_map =
-      TransitionsAccessor::GetPrototypeTransition(isolate, map, prototype);
-  if (new_map.is_null()) {
-    new_map = CopyForPrototypeTransition(isolate, map);
-    TransitionsAccessor::PutPrototypeTransition(isolate, map, prototype,
-                                                new_map);
-    Map::SetPrototype(isolate, new_map, prototype);
-  }
   return new_map;
 }
 
@@ -2446,6 +2459,7 @@ Handle<NormalizedMapCache> NormalizedMapCache::New(Isolate* isolate) {
 
 MaybeHandle<Map> NormalizedMapCache::Get(Handle<Map> fast_map,
                                          ElementsKind elements_kind,
+                                         Handle<HeapObject> prototype_override,
                                          PropertyNormalizationMode mode) {
   DisallowGarbageCollection no_gc;
   Tagged<MaybeObject> value = WeakFixedArray::get(GetIndex(fast_map));
@@ -2456,7 +2470,7 @@ MaybeHandle<Map> NormalizedMapCache::Get(Handle<Map> fast_map,
 
   Tagged<Map> normalized_map = Map::cast(heap_object);
   if (!normalized_map->EquivalentToForNormalization(*fast_map, elements_kind,
-                                                    mode)) {
+                                                    prototype_override, mode)) {
     return MaybeHandle<Map>();
   }
   return handle(normalized_map, GetIsolate());
