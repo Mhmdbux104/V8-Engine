@@ -16,6 +16,23 @@
       "message": "Hello Anton, would you please review this change? If you\u0027d like to see a sample of how this could be used in Blink, I\u0027ve uploaded crrev.com/c/5439232 .",
       "revId": "f19188a3901ff5651421a47a4d44032a9e669e4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf100cf6_9a9a2514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-11T13:58:46Z",
+      "side": 1,
+      "message": "this lgtm, thanks. There have been some discussions around reusing the padding bits in `GCInfo` for other goals, but I think it should be fine for now.",
+      "revId": "f19188a3901ff5651421a47a4d44032a9e669e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
