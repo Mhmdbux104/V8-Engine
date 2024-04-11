@@ -10428,7 +10428,7 @@ void CodeStubAssembler::Lookup(TNode<Name> unique_name, TNode<Array> array,
   }
   GotoIf(Word32Equal(number_of_valid_entries, Int32Constant(0)), if_not_found);
   Label linear_search(this), binary_search(this);
-  const int kMaxElementsForLinearSearch = 32;
+  const int kMaxElementsForLinearSearch = 8;
   Branch(Uint32LessThanOrEqual(number_of_valid_entries,
                                Int32Constant(kMaxElementsForLinearSearch)),
          &linear_search, &binary_search);
