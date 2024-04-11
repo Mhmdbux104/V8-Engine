@@ -52,6 +52,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2faf38c3_15662c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-04-11T22:52:31Z",
+      "side": 1,
+      "message": "Thanks for reviewing! It seems that I sent this CL too early, so I\u0027m sorry to have wasted your time. I\u0027d appreciate your thoughts on the design options though: https://docs.google.com/document/d/1PQQHhT0MLlStoiqNmji2-GcX62xtAsXPrihXi403ib4/edit?usp\u003dsharing\n\nAlso, regarding the padding bits, I think we could pretty easily get them back in the future if necessary by combining the functionality of `name` and `report_member_names` into a single function which can optionally take a MemberNameVisitor.",
+      "parentUuid": "bf100cf6_9a9a2514",
+      "revId": "f19188a3901ff5651421a47a4d44032a9e669e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d850115b_f5e6140a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-04-11T22:52:31Z",
+      "side": 1,
+      "message": "This is a great point, thanks. I was thinking that we would want annotations for a pretty small minority of edges, since many edges are either self-explanatory or irrelevant to web developers, but I agree that the API proposed here is unwieldy. I\u0027ve written a design doc and would appreciate any feedback: https://docs.google.com/document/d/1PQQHhT0MLlStoiqNmji2-GcX62xtAsXPrihXi403ib4/edit?usp\u003dsharing",
+      "parentUuid": "c5ab6b4c_c61d6e18",
+      "revId": "f19188a3901ff5651421a47a4d44032a9e669e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91eae3cb_d7a81944",
