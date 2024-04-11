@@ -369,6 +369,12 @@ inline constexpr auto VectorOf(Container&& c)
   return VectorOf(c.data(), c.size());
 }
 
+// Construct a Vector from an array.
+template <typename T, std::size_t N>
+inline constexpr Vector<const T> VectorOf(const T (&arr)[N]) {
+  return VectorOf(arr, N);
+}
+
 // Construct a Vector from an initializer list. The vector can obviously only be
 // used as long as the initializer list is live. Valid uses include direct use
 // in parameter lists: F(VectorOf({1, 2, 3}));
