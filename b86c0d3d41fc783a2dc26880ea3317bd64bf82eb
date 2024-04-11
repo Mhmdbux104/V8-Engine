@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b11f32_57a114ff",
+        "filename": "src/compiler/wasm-graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-11T16:12:50Z",
+      "side": 0,
+      "message": "FYI: Those were unused, so I just removed them.",
+      "revId": "b86c0d3d41fc783a2dc26880ea3317bd64bf82eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

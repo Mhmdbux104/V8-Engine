@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684ac2e1_9e7d1776",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-11T16:12:50Z",
+      "side": 1,
+      "message": "The follow-up is still red, but PTAL already. As discussed, I am not sure if the new enum value is handled correctly in all switches yet.",
+      "revId": "b4b7e6cadab97bbdda3e254c0dd7543f79213314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f0c917_057843bb",
+        "filename": "src/heap/code-range.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-11T16:12:50Z",
+      "side": 1,
+      "message": "FYI: This was needed to compile an optdebug no-sandbox x64 build locally.",
+      "revId": "b4b7e6cadab97bbdda3e254c0dd7543f79213314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
