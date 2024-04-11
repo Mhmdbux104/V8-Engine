@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nThis probably regresses compile times, right? Well, if you think that\u0027s worth it, I don\u0027t want to fight it.",
       "revId": "20f4609430ebb392f7d2b144a22c7848bc0ee847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef117666_48470507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-11T14:16:28Z",
+      "side": 1,
+      "message": "I see your concern and I agree, so I did some benchmarking. There\u0027s much fluctuation in the numbers but I don\u0027t think there\u0027s a visible difference in the total compile time (at least locally --- cloudtop).\n\n1.  With `use_remoteexec \u003d true`, I tried:\n    ```\n    for i in 1 2 3 4 5 6; do\n      autoninja -C out/x64.release -t clean\n      time autoninja -C out/x64.release all\n    done\n    ```\n    and excluded the first run.\n\n    Before: 41.4 sec. average total time\n    ```\n    77,86s user 73,65s system 401% cpu 37,735 total\n    77,70s user 74,56s system 347% cpu 43,834 total\n    77,56s user 74,11s system 367% cpu 41,319 total\n    78,59s user 73,64s system 364% cpu 41,757 total\n    79,72s user 74,29s system 363% cpu 42,341 total\n    ```\n\n    With this CL: 41.1 sec. average total time\n    ```\n    77,53s user 77,81s system 342% cpu 45,287 total\n    78,71s user 75,35s system 350% cpu 44,002 total\n    77,65s user 100,24s system 418% cpu 42,465 total\n    79,39s user 76,12s system 487% cpu 31,928 total\n    78,19s user 74,18s system 364% cpu 41,854 total\n    ```\n\n2.  With `use_remoteexec \u003d false` (one run only), I\u0027m also not getting something visible.\n\n    Before:\n    ```\n    30355,10s user 2731,97s system 8498% cpu 6:29,32 total\n    ```\n\n    With this CL:\n    ```\n    30335,13s user 1842,51s system 8449% cpu 6:20,81 total\n    ```",
+      "parentUuid": "334d462d_57153680",
+      "revId": "20f4609430ebb392f7d2b144a22c7848bc0ee847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
