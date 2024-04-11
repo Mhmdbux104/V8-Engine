@@ -16,6 +16,23 @@
       "message": "lgtm, thanks for fixing",
       "revId": "1d69a1a2f6920c85615b381caf3aad690236c994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb19b04_921d7a52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-11T09:32:41Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "1d69a1a2f6920c85615b381caf3aad690236c994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
