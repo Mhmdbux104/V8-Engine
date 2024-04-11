@@ -122,6 +122,24 @@
       "parentUuid": "7b34ab11_7b0d3b0c",
       "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b28852_86f9db9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-11T11:40:34Z",
+      "side": 1,
+      "message": "If at the place where you currently invoke the `g_dcheck_function`, you check for a custom `g_fatal_error_callback`, and if it was set then you invoke it, that should already be enough. The registered callback can then either terminate the process, or it returns and we continue terminating the process as we currently do.",
+      "parentUuid": "9ea6b321_c7c49540",
+      "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
