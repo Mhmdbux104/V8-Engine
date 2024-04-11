@@ -278,21 +278,14 @@ bool IsJSObjectThatCanBeTrackedAsPrototype(Tagged<HeapObject> obj) {
   return IsJSObject(obj) && !InWritableSharedSpace(*obj);
 }
 
-bool IsWrapperObject(Tagged<Map> map) {
-  const auto instance_type = map->instance_type();
-  return InstanceTypeChecker::IsJSApiObject(instance_type) ||
-         InstanceTypeChecker::IsJSSpecialApiObject(instance_type) ||
-         InstanceTypeChecker::IsJSArrayBuffer(instance_type) ||
-         InstanceTypeChecker::IsJSTypedArray(instance_type) ||
-         InstanceTypeChecker::IsJSDataView(instance_type) ||
-         InstanceTypeChecker::IsJSRabGsabDataView(instance_type) ||
-         InstanceTypeChecker::IsJSGlobalProxy(instance_type) ||
-         InstanceTypeChecker::IsJSGlobalObject(instance_type) ||
-         InstanceTypeChecker::IsJSModuleNamespace(instance_type);
+bool IsJSApiWrapperObject(Tagged<Map> map) {
+  const InstanceType instance_type = map->instance_type();
+  return InstanceTypeChecker::IsJSAPIObjectWithEmbedderSlots(instance_type) ||
+         InstanceTypeChecker::IsJSSpecialObject(instance_type);
 }
 
-bool IsWrapperObject(Tagged<JSObject> js_obj) {
-  return IsWrapperObject(js_obj->map());
+bool IsJSApiWrapperObject(Tagged<JSObject> js_obj) {
+  return IsJSApiWrapperObject(js_obj->map());
 }
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsUniqueName) {
@@ -315,7 +308,7 @@ DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsCallableApiObject) {
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsNonNullForeign) {
   return IsForeign(obj, cage_base) &&
-         Foreign::cast(obj)->foreign_address() != kNullAddress;
+         Foreign::cast(obj)->foreign_address_unchecked() != kNullAddress;
 }
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsConstructor) {
@@ -403,14 +396,14 @@ DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsJSSegmentDataObjectWithIsWordLike) {
 #endif  // V8_INTL_SUPPORT
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsDeoptimizationData) {
-  // Must be a fixed array.
-  if (!IsTrustedFixedArray(obj, cage_base)) return false;
+  // Must be a (protected) fixed array.
+  if (!IsProtectedFixedArray(obj, cage_base)) return false;
 
   // There's no sure way to detect the difference between a fixed array and
   // a deoptimization data array.  Since this is used for asserts we can
   // check that the length is zero or else the fixed size plus a multiple of
   // the entry size.
-  int length = TrustedFixedArray::cast(obj)->length();
+  int length = ProtectedFixedArray::cast(obj)->length();
   if (length == 0) return true;
 
   length -= DeoptimizationData::kFirstDeoptEntryIndex;

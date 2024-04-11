@@ -170,12 +170,13 @@ V<BigInt> WasmGraphBuilderBase::BuildChangeInt64ToBigInt(
   const TSCallDescriptor* ts_call_descriptor = TSCallDescriptor::Create(
       call_descriptor, compiler::CanThrow::kNo, __ graph_zone());
   if constexpr (Is64()) {
-    return __ Call(target, {input}, ts_call_descriptor);
+    return V<BigInt>::Cast(__ Call(target, {input}, ts_call_descriptor));
   }
   V<Word32> low_word = __ TruncateWord64ToWord32(input);
   V<Word32> high_word = __ TruncateWord64ToWord32(__ ShiftRightLogical(
       input, __ Word32Constant(32), WordRepresentation::Word64()));
-  return __ Call(target, {low_word, high_word}, ts_call_descriptor);
+  return V<BigInt>::Cast(
+      __ Call(target, {low_word, high_word}, ts_call_descriptor));
 }
 
 std::pair<V<WordPtr>, V<HeapObject>>
@@ -3287,7 +3288,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         info.in_out_rep == RegisterRepresentation::Word32() ? wasm::kWasmI32
                                                             : wasm::kWasmI64;
     result->op = BuildChangeEndiannessLoad(
-        result->op, info.memoy_rep.ToMachineType(), wasm_type);
+        result->op, info.memory_rep.ToMachineType(), wasm_type);
 
     if (needs_zero_extension_64) {
       result->op = __ ChangeUint32ToUint64(result->op);
