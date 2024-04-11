@@ -16,6 +16,23 @@
       "message": "@Leszek, @Nico friendly ping, do you have any comments on this CL?",
       "revId": "be035c7ad07d8e00213cf8a7cbb472263416607a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417e4f55_57cdcea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-11T07:46:57Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "be035c7ad07d8e00213cf8a7cbb472263416607a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
