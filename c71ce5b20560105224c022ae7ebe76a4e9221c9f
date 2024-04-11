@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b2a57a_4f256d91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2024-04-11T10:54:20Z",
+      "side": 1,
+      "message": "Thanks, Anton!",
+      "revId": "c71ce5b20560105224c022ae7ebe76a4e9221c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c909417e_d75486ae",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-04-11T09:18:56Z",
       "side": 1,
       "message": "Doesn\u0027t `.` (current location) work in inline asm? Otherwise you could have used the common pattern and avoid label creation:\n```\n   \".size PushAllRegistersAndIterateStack,.-PushAllRegistersAndIterateStack\\n\"`\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "c71ce5b20560105224c022ae7ebe76a4e9221c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e9088e_8ace875b",
+        "filename": "src/heap/base/asm/arm/push_registers_asm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2024-04-11T10:54:20Z",
+      "side": 1,
+      "message": "I think it should work with `.`. I wanted to create a label to make the inline assembly look similar to a usual compiler output (with `-S`). I think this way it would be slightly less surprising to unprepared readers in the future. I am not feeling strongly about this, either way looks OK to me.",
+      "parentUuid": "c909417e_d75486ae",
       "range": {
         "startLine": 41,
         "startChar": 0,
