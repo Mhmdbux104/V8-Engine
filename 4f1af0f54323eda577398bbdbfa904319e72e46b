@@ -142,6 +142,30 @@
       },
       "revId": "4f1af0f54323eda577398bbdbfa904319e72e46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef01625_f121ea02",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1363716
+      },
+      "writtenOn": "2024-04-11T08:16:17Z",
+      "side": 1,
+      "message": "\u003e I see you are going through the API here. You should be able to post the task in  `Heap::NotifyContextDisposed()` and achieve the same result.\n\nGot it! I\u0027ll try this method. Just make a typo in patchset5, and update in patchset6 just to see the perf. impact.\n\n\u003e Heads up: I am also looking into this now based on your results. I will add you to the CL.\n\nSure. Thanks for the sharing!\n\nThanks!",
+      "parentUuid": "2fec6e6f_8e8655ac",
+      "range": {
+        "startLine": 1715,
+        "startChar": 17,
+        "endLine": 1715,
+        "endChar": 25
+      },
+      "revId": "4f1af0f54323eda577398bbdbfa904319e72e46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
