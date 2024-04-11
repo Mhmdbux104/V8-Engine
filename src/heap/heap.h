@@ -672,6 +672,9 @@ class Heap final {
   bool HasLowAllocationRate();
   bool HasHighFragmentation();
 
+  // Function to post one idle MinorGC task.
+  void PostMinorGCTask();
+
   void ActivateMemoryReducerIfNeeded();
 
   V8_EXPORT_PRIVATE bool ShouldOptimizeForMemoryUsage();
@@ -2420,6 +2423,7 @@ class Heap final {
   friend class MarkCompactCollector;
   friend class MemoryBalancer;
   friend class MinorGCJob;
+  friend class MinorGCTask;
   friend class MinorGCTaskObserver;
   friend class MinorMarkSweepCollector;
   friend class MinorMSIncrementalMarkingTaskObserver;

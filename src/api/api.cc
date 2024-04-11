@@ -9566,6 +9566,17 @@ void Isolate::RequestGarbageCollectionForTesting(GarbageCollectionType type,
   RequestGarbageCollectionForTesting(type);
 }
 
+void Isolate::ScheduleIdleMinorGCTaskIfNeeded(GarbageCollectionType type) {
+  i::Heap* heap = reinterpret_cast<i::Isolate*>(this)->heap();
+  // TODO:
+  // 1. might need more heuristic to post reasonable idle MinorGC-tasks
+  // 2. heuristic:
+  //    e.g. remaining time in one Vsync/incremental heap size since last GC
+  if (type == kMinorGarbageCollection) {
+    heap->PostMinorGCTask();
+  }
+}
+
 Isolate* Isolate::GetCurrent() {
   i::Isolate* i_isolate = i::Isolate::Current();
   return reinterpret_cast<Isolate*>(i_isolate);
