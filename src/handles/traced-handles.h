@@ -20,6 +20,7 @@ namespace v8::internal {
 class CppHeap;
 class Isolate;
 class TracedHandles;
+class TracedNodeBlock;
 
 class TracedNode final {
  public:
@@ -135,6 +136,49 @@ class TracedNode final {
 };
 
 class TracedNodeBlock final {
+ public:
+  class YoungNodes final {
+   public:
+    class iterator final {
+     public:
+      using value_type = TracedNode*;
+      using pointer = const value_type*;
+      using reference = const value_type&;
+      using iterator_category = std::forward_iterator_tag;
+
+      explicit inline iterator(TracedNodeBlock* block);
+      iterator(TracedNodeBlock* block, uint64_t young_nodes, int current_index)
+          : block_(block),
+            young_nodes_(young_nodes),
+            current_index_(current_index) {}
+
+      inline iterator& operator++();
+      inline iterator operator++(int);
+
+      bool operator==(iterator other) const {
+        return block_ == other.block_ && current_index_ == other.current_index_;
+      }
+      bool operator!=(iterator other) const { return !(*this == other); }
+
+      value_type operator*() { return block_->at(current_index_); }
+
+      inline void Advance();
+
+     private:
+      TracedNodeBlock* block_;
+      uint64_t young_nodes_;
+      int current_index_;
+    };
+
+    explicit YoungNodes(TracedNodeBlock* block) : block_(block) {}
+
+    inline iterator begin();
+    inline iterator end();
+
+   private:
+    TracedNodeBlock* block_;
+  };
+
   class NodeIteratorImpl final
       : public base::iterator<std::forward_iterator_tag, TracedNode> {
    public:
@@ -197,10 +241,18 @@ class TracedNodeBlock final {
     }
   };
 
+  struct YoungListTraits : BaseListTraits<YoungListTraits> {
+    static ListNode& GetListNode(TracedNodeBlock* tnb) {
+      return tnb->young_list_node_;
+    }
+  };
+
   using OverallList =
       v8::base::DoublyThreadedList<TracedNodeBlock*, OverallListTraits>;
   using UsableList =
       v8::base::DoublyThreadedList<TracedNodeBlock*, UsableListTraits>;
+  using YoungList =
+      v8::base::DoublyThreadedList<TracedNodeBlock*, YoungListTraits>;
   using Iterator = NodeIteratorImpl;
 
 #if defined(V8_USE_ADDRESS_SANITIZER)
@@ -208,12 +260,11 @@ class TracedNodeBlock final {
   static constexpr size_t kMaxCapacity = 1;
 #else  // !defined(V8_USE_ADDRESS_SANITIZER)
 #ifdef V8_HOST_ARCH_64_BIT
-  static constexpr size_t kMinCapacity = 256;
+  static constexpr size_t kMinCapacity = 32;
 #else   // !V8_HOST_ARCH_64_BIT
-  static constexpr size_t kMinCapacity = 128;
+  static constexpr size_t kMinCapacity = 32;
 #endif  // !V8_HOST_ARCH_64_BIT
-  static constexpr size_t kMaxCapacity =
-      std::numeric_limits<TracedNode::IndexType>::max() - 1;
+  static constexpr size_t kMaxCapacity = 64;
 #endif  // !defined(V8_USE_ADDRESS_SANITIZER)
 
   static constexpr TracedNode::IndexType kInvalidFreeListNodeIndex = -1;
@@ -252,13 +303,33 @@ class TracedNodeBlock final {
     return sizeof(*this) + capacity_ * sizeof(TracedNode);
   }
 
+  YoungNodes young_nodes() { return YoungNodes(this); }
+
+  bool HasYoungNodes() const { return young_nodes_ != 0; }
+
+  bool IsYoungNode(TracedNode::IndexType idx) {
+    return (young_nodes_ & (uint64_t{1} << idx)) != 0;
+  }
+
+  void AddYoungNode(TracedNode::IndexType idx) {
+    young_nodes_ |= uint64_t{1} << idx;
+  }
+
+  void RemoveYoungNode(TracedNode::IndexType idx) {
+    young_nodes_ &= ~(uint64_t{1} << idx);
+  }
+
+  void ResetYoungNodes() { young_nodes_ = 0; }
+
  private:
   TracedNodeBlock(TracedHandles&, TracedNode::IndexType);
 
   ListNode overall_list_node_;
   ListNode usable_list_node_;
+  ListNode young_list_node_;
   TracedHandles& traced_handles_;
   TracedNode::IndexType used_ = 0;
+  uint64_t young_nodes_ = 0;
   const TracedNode::IndexType capacity_ = 0;
   TracedNode::IndexType first_free_node_ = 0;
 };
@@ -331,7 +402,7 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   bool HasYoung() const;
 
  private:
-  V8_INLINE TracedNode* AllocateNode();
+  V8_INLINE std::pair<TracedNodeBlock*, TracedNode*> AllocateNode();
   V8_NOINLINE V8_PRESERVE_MOST void RefillUsableNodeBlocks();
   void FreeNode(TracedNode*);
 
@@ -350,9 +421,7 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   TracedNodeBlock::OverallList blocks_;
   size_t num_blocks_ = 0;
   TracedNodeBlock::UsableList usable_blocks_;
-  // List of young nodes. May refer to nodes in `blocks_`, `usable_blocks_`, and
-  // `empty_block_candidates_`.
-  std::vector<TracedNode*> young_nodes_;
+  TracedNodeBlock::YoungList young_blocks_;
   // Empty blocks that are still referred to from `young_nodes_`.
   std::vector<TracedNodeBlock*> empty_block_candidates_;
   // Fully empty blocks that are neither referenced from any stale references in
