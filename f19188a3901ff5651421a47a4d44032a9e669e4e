@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ab6b4c_c61d6e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-11T14:21:13Z",
+      "side": 1,
+      "message": "I don\u0027t think this can land as is here without a design doc and a broader discussion. In order for this to be actually useful Blink needs to be annotated very broadly which requires duplicating and manually annotating all Trace methods. Blink has \u003e1000 different types.\n\nWe did have 2 `Trace()` methods at one point for Oilpan and wrapper tracing and I don\u0027t think people want to go back into that world.\n\nI think the problem space is interesting though. How can we get away with a single Trace method?",
+      "revId": "f19188a3901ff5651421a47a4d44032a9e669e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91eae3cb_d7a81944",
