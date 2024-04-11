@@ -133,6 +133,7 @@ class TrustedLargeObjectSpace;
 class TrustedRange;
 class TrustedSpace;
 class WeakObjectRetainer;
+class StickySpace;
 
 enum class ClearRecordedSlots { kYes, kNo };
 
@@ -762,6 +763,7 @@ class Heap final {
   inline PagedNewSpace* paged_new_space() const;
   inline SemiSpaceNewSpace* semi_space_new_space() const;
   OldSpace* old_space() const { return old_space_; }
+  inline StickySpace* sticky_space() const;
   CodeSpace* code_space() const { return code_space_; }
   SharedSpace* shared_space() const { return shared_space_; }
   OldLargeObjectSpace* lo_space() const { return lo_space_; }
@@ -1591,6 +1593,10 @@ class Heap final {
   // Ensure that we have swept all spaces in such a way that we can iterate
   // over all objects.
   V8_EXPORT_PRIVATE void MakeHeapIterable();
+
+  V8_EXPORT_PRIVATE void Unmark();
+  V8_EXPORT_PRIVATE void ActivateMajorGCFlag();
+  V8_EXPORT_PRIVATE void DeactivateMajorGCFlag();
 
   // Free all LABs in the heap.
   V8_EXPORT_PRIVATE void FreeLinearAllocationAreas();

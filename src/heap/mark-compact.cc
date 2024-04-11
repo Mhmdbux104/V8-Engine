@@ -355,6 +355,9 @@ void MarkCompactCollector::StartMarking() {
   // GC cycle. Both CppHeap and regular V8 heap will refer to this flag.
   use_background_threads_in_cycle_ = heap_->ShouldUseBackgroundThreads();
 
+  heap()->Unmark();
+  heap()->ActivateMajorGCFlag();
+
   // CppHeap's marker must be initialized before the V8 marker to allow
   // exchanging of worklists.
   if (heap_->cpp_heap()) {
@@ -393,7 +396,7 @@ void MarkCompactCollector::StartMarking() {
   // cache even longer in case the SFI is re-compiled.
   heap_->isolate()->compilation_cache()->MarkCompactPrologue();
 // Marking bits are cleared by the sweeper.
-#ifdef VERIFY_HEAP
+#if defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     VerifyMarkbitsAreClean();
   }
@@ -1059,7 +1062,7 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
     MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
     MutablePageMetadata* host_page_metadata =
         MutablePageMetadata::cast(host_chunk->Metadata());
-    DCHECK(host_chunk->InYoungGeneration());
+    DCHECK(Heap::InYoungGeneration(host));
     RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::NON_ATOMIC>(
         host_page_metadata, host_chunk->Offset(slot.address()));
     collector_->MarkRootObject(Root::kClientHeap, heap_object);
@@ -1088,6 +1091,7 @@ class InternalizedStringTableCleaner final : public RootVisitor {
       Tagged<Object> o = p.load(isolate);
       if (IsHeapObject(o)) {
         Tagged<HeapObject> heap_object = HeapObject::cast(o);
+        // TODO(bikineev): Everything is in the old generation during major GC.
         DCHECK(!Heap::InYoungGeneration(heap_object));
         if (!InReadOnlySpace(heap_object) &&
             marking_state->IsUnmarked(heap_object)) {
@@ -1314,7 +1318,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     if (value.IsStrongOrWeak()) {
       MemoryChunk* value_chunk = MemoryChunk::FromAddress(value.ptr());
       MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
-      if (value_chunk->InYoungGeneration()) {
+      if (Heap::InYoungGeneration(value)) {
         MutablePageMetadata* host_metadata =
             MutablePageMetadata::cast(host_chunk->Metadata());
         DCHECK_IMPLIES(value_chunk->IsToPage(),
@@ -2914,6 +2918,8 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     clearing_job_handle->Join();
   }
 
+  heap()->DeactivateMajorGCFlag();
+
   DCHECK(weak_objects_.transition_arrays.IsEmpty());
   DCHECK(weak_objects_.weak_references.IsEmpty());
   DCHECK(weak_objects_.weak_objects_in_code.IsEmpty());
@@ -3769,6 +3775,7 @@ static inline void UpdateSlot(PtrComprCageBase cage_base, TSlot slot) {
   }
 }
 
+#if 0
 static inline SlotCallbackResult UpdateOldToSharedSlot(
     PtrComprCageBase cage_base, MaybeObjectSlot slot) {
   Tagged<MaybeObject> obj = slot.Relaxed_Load(cage_base);
@@ -3786,6 +3793,7 @@ static inline SlotCallbackResult UpdateOldToSharedSlot(
     return REMOVE_SLOT;
   }
 }
+#endif
 
 template <typename TSlot>
 static inline void UpdateStrongSlot(PtrComprCageBase cage_base, TSlot slot) {
@@ -3800,6 +3808,7 @@ static inline void UpdateStrongSlot(PtrComprCageBase cage_base, TSlot slot) {
   }
 }
 
+#if 0
 static inline SlotCallbackResult UpdateStrongOldToSharedSlot(
     PtrComprCageBase cage_base, FullMaybeObjectSlot slot) {
   Tagged<MaybeObject> obj = slot.Relaxed_Load(cage_base);
@@ -3815,6 +3824,7 @@ static inline SlotCallbackResult UpdateStrongOldToSharedSlot(
 
   return REMOVE_SLOT;
 }
+#endif
 
 static inline void UpdateStrongCodeSlot(Tagged<HeapObject> host,
                                         PtrComprCageBase cage_base,
@@ -4033,7 +4043,8 @@ class Evacuator final : public Malloced {
     // Note: The order of checks is important in this function.
     if (chunk->IsFlagSet(MemoryChunk::PAGE_NEW_OLD_PROMOTION))
       return kPageNewToOld;
-    if (chunk->InYoungGeneration()) return kObjectsNewToOld;
+    if (!v8_flags.sticky_mark_bits && chunk->InYoungGeneration())
+      return kObjectsNewToOld;
     return kObjectsOldToOld;
   }
 
@@ -4741,10 +4752,12 @@ class RememberedSetUpdatingItem : public UpdatingItem {
     if (!(*slot).GetHeapObject(&heap_object)) return;
     if (!Heap::InYoungGeneration(heap_object)) return;
 
-    DCHECK_IMPLIES(v8_flags.minor_ms && !Heap::IsLargeObject(heap_object),
-                   Heap::InToPage(heap_object));
-    DCHECK_IMPLIES(!v8_flags.minor_ms || Heap::IsLargeObject(heap_object),
-                   Heap::InFromPage(heap_object));
+    if (!v8_flags.sticky_mark_bits) {
+      DCHECK_IMPLIES(v8_flags.minor_ms && !Heap::IsLargeObject(heap_object),
+                     Heap::InToPage(heap_object));
+      DCHECK_IMPLIES(!v8_flags.minor_ms || Heap::IsLargeObject(heap_object),
+                     Heap::InFromPage(heap_object));
+    }
 
     // OLD_TO_NEW slots are recorded in dead memory, so they might point to
     // dead objects.
@@ -5157,14 +5170,18 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
     MutablePageMetadata* page = chunk_iterator.Next();
     MemoryChunk* chunk = page->Chunk();
 
+#if 0
     const auto slot_count = RememberedSet<OLD_TO_SHARED>::Iterate(
         page,
         [cage_base](MaybeObjectSlot slot) {
           return UpdateOldToSharedSlot(cage_base, slot);
         },
         SlotSet::FREE_EMPTY_BUCKETS);
+#endif
 
+#if 0
     if (slot_count == 0 || chunk->InYoungGeneration())
+#endif
       page->ReleaseSlotSet(OLD_TO_SHARED);
 
     if (!chunk->executable()) {
@@ -5172,6 +5189,7 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
       continue;
     }
 
+#if 0
     WritableJitPage jit_page = ThreadIsolation::LookupWritableJitPage(
         page->area_start(), page->area_size());
     const auto typed_slot_count = RememberedSet<OLD_TO_SHARED>::IterateTyped(
@@ -5188,6 +5206,7 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
               });
         });
     if (typed_slot_count == 0 || chunk->InYoungGeneration())
+#endif
       page->ReleaseTypedSlotSet(OLD_TO_SHARED);
   }
 }
@@ -5408,6 +5427,10 @@ void MarkCompactCollector::StartSweepSpace(PagedSpace* space) {
     will_be_swept++;
   }
 
+  if (v8_flags.sticky_mark_bits && space->identity() == OLD_SPACE) {
+    static_cast<StickySpace*>(space)->SetAllocatedOldSize(space->Size());
+  }
+
   if (v8_flags.gc_verbose) {
     PrintIsolate(heap_->isolate(),
                  "sweeping: space=%s initialized_for_sweeping=%d",
@@ -5435,6 +5458,10 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
     surviving_object_size += static_cast<size_t>(object->Size(cage_base));
   }
   space->set_objects_size(surviving_object_size);
+  if (v8_flags.sticky_mark_bits && space->identity() == OLD_SPACE) {
+    static_cast<OldLargeObjectSpace*>(space)->set_allocated_old_size(
+        space->SizeOfObjects());
+  }
 }
 
 void MarkCompactCollector::Sweep() {
