@@ -68,6 +68,24 @@
       "message": "Why not using `ArrayVector` instead?\n\nOr (much cooler actually), refactor the `VectorOf` above to use `std::data` and `std::size` (which also work on arrays). This would also replace the definition for `std::initializer_list` below :D",
       "revId": "85fbd11f6ea51fb1062f1d2096b9e8a8d585f132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c49a922_2a7c2d44",
+        "filename": "src/base/vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-11T09:28:03Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t know about `ArrayVector`!\n\nAnd I thought about `std::size` but didn\u0027t know about `std::data` so I couldn\u0027t make it work 😄 But yea the definitely `std::size`+`std::data`!\n\nEDIT: Actually, the `std::size` + `std::data` version doesn\u0027t work for initializer_list. You\u0027ll understand better than me why it doesn\u0027t work, but it looks like Clang doesn\u0027t realize on the callers\u0027 sides that `{...}` is an initializer_list if the function doesn\u0027t have an overload that accepts an initializer_list.\nSo, I changed this overload to use std::size+std::data, and kept the initializer_list overload.",
+      "parentUuid": "17e821ae_07cab3cc",
+      "revId": "85fbd11f6ea51fb1062f1d2096b9e8a8d585f132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
