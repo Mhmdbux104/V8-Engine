@@ -972,3 +972,34 @@ assertOptimized(simple_loop);
   // This time the hole is converted to undefined without deopting.
   assertOptimized(ret_from_holey_arr);
 }
+
+// Testing OSR.
+{
+  function g(x) {
+    assertEquals(42.42, x);
+  }
+  %NeverOptimizeFunction(g);
+
+  function test_osr(x, y) {
+    let s = 0;
+    let reached_tf = false;
+    for (let i = 0; i < 20; i++) {
+      %OptimizeOsr();
+      s += i;
+      reached_tf ||= %CurrentFrameIsTurbofan();
+    }
+
+    // This multiplication will trigger a deopt (because it has no feedback).
+    s *= x;
+
+    // We should have reached Turbofan.
+    assertEquals(reached_tf, true);
+
+    // Keeping the parameters alive, just to make sure that everything works.
+    g(y);
+
+    return s;
+  }
+
+  assertEquals(570, test_osr(3, 42.42));
+}
