@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d860beab_a6782214",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-11T10:54:57Z",
+      "side": 1,
+      "message": "In the long run, I\u0027d be more happy if this could go away entirely. If we need some (few) casts between IH and DH, this will definitely be renamed. For now, I wanted something that is easily `grep`able during the migration.",
+      "parentUuid": "2aec17d8_dfc04341",
+      "range": {
+        "startLine": 347,
+        "startChar": 20,
+        "endLine": 347,
+        "endChar": 42
+      },
+      "revId": "213ff8f1383b2873943392e0ec6071934f060a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "462ad57e_62d81a83",
