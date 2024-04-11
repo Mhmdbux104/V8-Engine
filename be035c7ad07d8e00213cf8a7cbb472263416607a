@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f43a833_5c437f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2024-04-11T06:04:02Z",
+      "side": 1,
+      "message": "@Leszek, @Nico friendly ping, do you have any comments on this CL?",
+      "revId": "be035c7ad07d8e00213cf8a7cbb472263416607a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
