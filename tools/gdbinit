@@ -11,6 +11,15 @@ Print a v8 JavaScript object
 Usage: job tagged_ptr
 end
 
+# Print whether the object is marked, the markbit cell and index.
+define jomb
+call _v8_internal_Print_Object_MarkBit((void*)($arg0))
+end
+document job
+Print Print whether the object is marked, the markbit cell and index.
+Usage: jomb tagged_ptr
+end
+
 # Print content of V8 handles.
 python
 import gdb

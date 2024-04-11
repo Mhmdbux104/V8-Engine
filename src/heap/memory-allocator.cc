@@ -449,6 +449,7 @@ PageMetadata* MemoryAllocator::AllocatePage(
 
   space->InitializePage(metadata);
   RecordMemoryChunkCreated(chunk);
+  //fprintf(stderr, "AllocatePage: %p\n", chunk);
   return metadata;
 }
 
@@ -510,6 +511,7 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(
 #endif  // DEBUG
 
   RecordMemoryChunkCreated(chunk);
+  //fprintf(stderr, "AllocateLargePage: %p\n", chunk);
   return metadata;
 }
 

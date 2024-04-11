@@ -25,20 +25,29 @@ void HeapAllocator::Setup(LinearAllocationArea* new_allocation_info,
     spaces_[i] = heap_->space(i);
   }
 
-  if (heap_->new_space() && local_heap_->is_main_thread()) {
-    new_space_allocator_.emplace(local_heap_, heap_->new_space(),
-                                 new_allocation_info);
+  if ((heap_->new_space() || v8_flags.sticky_mark_bits) &&
+      local_heap_->is_main_thread()) {
+    new_space_allocator_.emplace(
+        local_heap_, heap_->old_space(),
+        MainAllocator::BlackAllocation::kAlwaysDisabled, new_allocation_info);
   }
 
+  const MainAllocator::BlackAllocation black_allocation =
+      v8_flags.sticky_mark_bits
+          ? MainAllocator::BlackAllocation::kAlwaysEnabled
+          : MainAllocator::BlackAllocation::kEnabledOnMarking;
   old_space_allocator_.emplace(local_heap_, heap_->old_space(),
-                               old_allocation_info);
+                               black_allocation, old_allocation_info);
 
-  trusted_space_allocator_.emplace(local_heap_, heap_->trusted_space());
-  code_space_allocator_.emplace(local_heap_, heap_->code_space());
+  trusted_space_allocator_.emplace(local_heap_, heap_->trusted_space(),
+                                   black_allocation, nullptr);
+  code_space_allocator_.emplace(local_heap_, heap_->code_space(),
+                                black_allocation, nullptr);
 
   if (heap_->isolate()->has_shared_space()) {
     shared_space_allocator_.emplace(local_heap_,
-                                    heap_->shared_allocation_space());
+                                    heap_->shared_allocation_space(),
+                                    black_allocation, nullptr);
     shared_lo_space_ = heap_->shared_lo_allocation_space();
   }
 }
