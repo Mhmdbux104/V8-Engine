@@ -1361,6 +1361,7 @@ SpillRange* RegisterAllocationData::AssignSpillRangeToLiveRange(
 void RegisterAllocationData::MarkFixedUse(MachineRepresentation rep,
                                           int index) {
   switch (rep) {
+    case MachineRepresentation::kFloat16:
     case MachineRepresentation::kFloat32:
     case MachineRepresentation::kSimd128:
     case MachineRepresentation::kSimd256:
@@ -1395,6 +1396,7 @@ void RegisterAllocationData::MarkFixedUse(MachineRepresentation rep,
 
 bool RegisterAllocationData::HasFixedUse(MachineRepresentation rep, int index) {
   switch (rep) {
+    case MachineRepresentation::kFloat16:
     case MachineRepresentation::kFloat32:
     case MachineRepresentation::kSimd128:
     case MachineRepresentation::kSimd256: {
@@ -1430,6 +1432,7 @@ bool RegisterAllocationData::HasFixedUse(MachineRepresentation rep, int index) {
 void RegisterAllocationData::MarkAllocated(MachineRepresentation rep,
                                            int index) {
   switch (rep) {
+    case MachineRepresentation::kFloat16:
     case MachineRepresentation::kFloat32:
     case MachineRepresentation::kSimd128:
     case MachineRepresentation::kSimd256:
@@ -1815,6 +1818,7 @@ int LiveRangeBuilder::FixedFPLiveRangeID(int index, MachineRepresentation rep) {
       result -=
           kNumberOfFixedRangesPerRegister * config()->num_float_registers();
       [[fallthrough]];
+    case MachineRepresentation::kFloat16:
     case MachineRepresentation::kFloat32:
       result -=
           kNumberOfFixedRangesPerRegister * config()->num_double_registers();
@@ -1857,6 +1861,7 @@ TopLevelLiveRange* LiveRangeBuilder::FixedFPLiveRangeFor(
       &data()->fixed_double_live_ranges();
   if (kFPAliasing == AliasingKind::kCombine) {
     switch (rep) {
+      case MachineRepresentation::kFloat16:
       case MachineRepresentation::kFloat32:
         num_regs = config()->num_float_registers();
         live_ranges = &data()->fixed_float_live_ranges();
