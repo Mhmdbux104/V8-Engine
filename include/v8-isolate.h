@@ -1711,6 +1711,15 @@ class V8_EXPORT Isolate {
    */
   void LocaleConfigurationChangeNotification();
 
+  /**
+   * Notifiy the v8 platform to post an idle MinorGC task of garbage
+   * collectionin this Isolate.
+   *
+   * Currently this API is used before Navigation happens when the page is not
+   * redirected.
+   */
+  void ScheduleIdleMinorGCTaskIfNeeded(GarbageCollectionType type);
+
   Isolate() = delete;
   ~Isolate() = delete;
   Isolate(const Isolate&) = delete;

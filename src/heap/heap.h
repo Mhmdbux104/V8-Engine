@@ -672,6 +672,9 @@ class Heap final {
   bool HasLowAllocationRate();
   bool HasHighFragmentation();
 
+  // Function to post one idle MinorGC task.
+  void Heap::PostMinorGCTask();
+
   void ActivateMemoryReducerIfNeeded();
 
   V8_EXPORT_PRIVATE bool ShouldOptimizeForMemoryUsage();
@@ -2414,6 +2417,7 @@ class Heap final {
   friend class LargeObjectSpace;
   friend class LocalHeap;
   friend class MarkingBarrier;
+  friend class MinorGCTask;
   friend class OldLargeObjectSpace;
   template <typename ConcreteVisitor>
   friend class MarkingVisitorBase;

@@ -3850,6 +3850,27 @@ void Heap::ActivateMemoryReducerIfNeededOnMainThread() {
   }
 }
 
+class MinorGCTask : public IdleTask {
+ public:
+  MinorGCTask(Heap* heap) : heap_(heap) {}
+
+  ~MinorGCTask() override = default;
+  MinorGCTask(const MinorGCTask&) = delete;
+  MinorGCTask& operator=(const MinorGCTask&) = delete;
+
+ private:
+  void Run(double deadline_in_seconds) override {
+    heap_->CollectGarbage(i::NEW_SPACE,
+                          i::GarbageCollectionReason::kExternalFinalize);
+  }
+
+  Heap* heap_;
+};
+
+void Heap::PostMinorGCTask() {
+  task_runner_->PostIdleTask(std::make_unique<MinorGCTask>(this));
+}
+
 Heap::ResizeNewSpaceMode Heap::ShouldResizeNewSpace() {
   if (ShouldReduceMemory()) {
     return (v8_flags.predictable) ? ResizeNewSpaceMode::kNone
