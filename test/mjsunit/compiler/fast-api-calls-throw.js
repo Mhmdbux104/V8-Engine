@@ -10,6 +10,10 @@
 // The test relies on optimizing/deoptimizing at predictable moments, so
 // it's not suitable for deoptimization fuzzing.
 // Flags: --deopt-every-n-times=0
+// Flags: --turboshaft-wasm --no-liftoff --wasm-fast-api
+// --wasm-lazy-compilation is needed so that wellknown imports work in the
+// absence of dynamic tiering.
+// Flags: --wasm-lazy-compilation
 
 load('test/mjsunit/wasm/wasm-module-builder.js');
 
@@ -68,4 +72,41 @@ const fast_c_api = new d8.test.FastCAPI();
   assertEquals(1, fast_c_api.fast_call_count());
   assertEquals(0, fast_c_api.slow_call_count());
   assertEquals(2, numThrow);
+})();
+
+(function TestCatchInWebAssembly() {
+  print(arguments.callee.name);
+  const fast_c_api = new d8.test.FastCAPI();
+  // The counter is global, so even for a new object we have to do a reset.
+  fast_c_api.reset_counts();
+
+  let builder = new WasmModuleBuilder();
+  let js_tag = builder.addImportedTag('mod', 'tag', kSig_v_r);
+
+  let kJSThrowRef = builder.addImport('mod', 'throw_ref', kSig_i_r);
+  let kPrintRef = builder.addImport('mod', 'print_ref', kSig_v_r);
+  try_sig_index = builder.addType(kSig_i_v);
+  builder.addFunction('test', kSig_i_r)
+    .addBody([
+      kExprTry, try_sig_index,
+      kExprLocalGet, 0,
+      kExprCallFunction, kJSThrowRef,
+      kExprCatch, js_tag,
+      kExprCallFunction, kPrintRef,
+      kExprI32Const, 27,
+      kExprEnd,
+    ])
+    .exportFunc();
+
+  let instance = builder.instantiate({
+    mod: {
+      throw_ref: Function.prototype.call.bind(fast_c_api.throw_no_fallback),
+      print_ref: e => console.log(e.stack),
+      tag: WebAssembly.JSTag,
+    }
+  });
+  // Catch with implicit wrapping.
+  assertSame(27, instance.exports.test(fast_c_api));
+  assertEquals(1, fast_c_api.fast_call_count());
+  assertEquals(0, fast_c_api.slow_call_count());
 })();
