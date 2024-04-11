@@ -39,6 +39,30 @@
       },
       "revId": "3222487684a8a52dec1cec5112e17bc605f3d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2eb625d_9e47c50b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3681,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-11T15:08:29Z",
+      "side": 1,
+      "message": "Looks like `FinalizeDeserialization` is the best place to put it, so I put it there instead. Some functions are taking the origin options or the script details by value, I *think* doing `const ScriptDetails\u0026` should already be enough so I used that in the parameters.",
+      "parentUuid": "9ebf248f_1be25de2",
+      "range": {
+        "startLine": 3674,
+        "startChar": 0,
+        "endLine": 3681,
+        "endChar": 11
+      },
+      "revId": "3222487684a8a52dec1cec5112e17bc605f3d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
