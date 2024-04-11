@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e4c42c_ee848742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-11T10:40:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "213ff8f1383b2873943392e0ec6071934f060a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f46be4a2_6d524221",
@@ -50,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2aec17d8_dfc04341",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-11T10:40:28Z",
+      "side": 1,
+      "message": "I assume in the long-run/final-state this method would still remain and would be a cast, right? If that\u0027s the case, I would use camel case and name it accordingly.\nRegardless, I don\u0027t feel strongly either way.",
+      "parentUuid": "df876533_cd64d694",
+      "range": {
+        "startLine": 347,
+        "startChar": 20,
+        "endLine": 347,
+        "endChar": 42
+      },
+      "revId": "213ff8f1383b2873943392e0ec6071934f060a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "462ad57e_62d81a83",
         "filename": "src/handles/handles.h",
         "patchSetId": 1
@@ -85,6 +126,30 @@
       "side": 1,
       "message": "We do have it for `Handle\u003cT\u003e`, Leszek was the last to modify it.\nNow I\u0027m adding it for `DirectHandle\u003cT\u003e` as well.",
       "parentUuid": "462ad57e_62d81a83",
+      "range": {
+        "startLine": 506,
+        "startChar": 7,
+        "endLine": 506,
+        "endChar": 17
+      },
+      "revId": "213ff8f1383b2873943392e0ec6071934f060a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abaec458_baf8d493",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-11T10:40:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "67da31fb_85d56001",
       "range": {
         "startLine": 506,
         "startChar": 7,
