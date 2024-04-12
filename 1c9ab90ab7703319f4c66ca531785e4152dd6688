@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c6e1b2_4ec1c2e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-12T10:50:26Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "1c9ab90ab7703319f4c66ca531785e4152dd6688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68bbfb54_3188ea76",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-12T10:50:26Z",
+      "side": 1,
+      "message": "Nit: Here we have two new lines (so an empty line) after the header, for `PrintMaglevGraph` there is only one new line. Is that intentional?\nDo we use `std::endl` here to enforce flushing so that we still get most printing in case of a crash inside the graph building?",
+      "range": {
+        "startLine": 2018,
+        "startChar": 6,
+        "endLine": 2018,
+        "endChar": 19
+      },
+      "revId": "1c9ab90ab7703319f4c66ca531785e4152dd6688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1f0ff38_382480dc",
@@ -31,6 +71,30 @@
       "writtenOn": "2024-04-12T10:12:46Z",
       "side": 1,
       "message": "This used to be inline in MaglevGraphBuildingPhase::Run but I extracted here to not clutter ::Run too much with debug stuff.",
+      "range": {
+        "startLine": 2030,
+        "startChar": 0,
+        "endLine": 2034,
+        "endChar": 77
+      },
+      "revId": "1c9ab90ab7703319f4c66ca531785e4152dd6688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da02b15_4d9c97de",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-12T10:50:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d1f0ff38_382480dc",
       "range": {
         "startLine": 2030,
         "startChar": 0,
