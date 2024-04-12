@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9d92738_16d0b14c",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T10:55:31Z",
+      "side": 1,
+      "message": "Yea it\u0027s intentional to have 2 lines to make the output a little bit nicer. When the function info is the printed right after the header line, the output looks a little bit dense compared to most of Turboshaft. On the other hand, when the Maglev graph is printed, the 1st line is \"Graph\" followed by an empty line, so the output looks already not super dense without needing an additional newline.\n\nRegarding `std::endl`: yes. tbh I just copy-pasted from Maglev, but I think that it\u0027s not a bad thing to flush to have a cleaner printing if there is a crash during printing as you mention.",
+      "parentUuid": "68bbfb54_3188ea76",
+      "range": {
+        "startLine": 2018,
+        "startChar": 6,
+        "endLine": 2018,
+        "endChar": 19
+      },
+      "revId": "1c9ab90ab7703319f4c66ca531785e4152dd6688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1f0ff38_382480dc",
         "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
         "patchSetId": 1
