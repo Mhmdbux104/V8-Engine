@@ -33,6 +33,24 @@
       "message": "Apologies, this dcheck is the wrong way around.  Will fix.",
       "revId": "37f56f3c5aa70b630e234d5fa96929cf278fb530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e8b49f_cd5c5332",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T14:55:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e634031c_25796ead",
+      "revId": "37f56f3c5aa70b630e234d5fa96929cf278fb530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
