@@ -409,6 +409,30 @@
       },
       "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1e0e66_b6569646",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-12T12:30:38Z",
+      "side": 1,
+      "message": "Fine to keep the `size_t` for implicit padding, but please add a comment (near line 334) clarifying that one byte would be enough and it\u0027s only bigger for alignment.",
+      "parentUuid": "009dc06d_9778c21c",
+      "range": {
+        "startLine": 76,
+        "startChar": 30,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "4006c4eb11ecf7497cb9c09e1fd777106bec5cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
