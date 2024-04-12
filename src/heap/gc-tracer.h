@@ -394,6 +394,12 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Returns 0 if no allocation events have been recorded.
   double CurrentAllocationThroughputInBytesPerMillisecond() const;
 
+  // Allocation throughput in young generation in bytes/milliseconds in the last
+  // kThroughputTimeFrameMs seconds.
+  // Returns 0 if no allocation events have been recorded.
+  double CurrentYoungGenerationAllocationThroughputInBytesPerMillisecond()
+      const;
+
   // Allocation throughput in old generation in bytes/milliseconds in the last
   // kThroughputTimeFrameMs seconds.
   // Returns 0 if no allocation events have been recorded.

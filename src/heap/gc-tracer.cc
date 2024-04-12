@@ -1292,7 +1292,17 @@ double GCTracer::AllocationThroughputInBytesPerMillisecond(
 }
 
 double GCTracer::CurrentAllocationThroughputInBytesPerMillisecond() const {
-  return AllocationThroughputInBytesPerMillisecond(kThroughputTimeFrame);
+  return NewSpaceAllocationThroughputInBytesPerMillisecond(
+             kThroughputTimeFrame) +
+         OldGenerationAllocationThroughputInBytesPerMillisecond(
+             kThroughputTimeFrame);
+}
+
+double
+GCTracer::CurrentYoungGenerationAllocationThroughputInBytesPerMillisecond()
+    const {
+  return NewSpaceAllocationThroughputInBytesPerMillisecond(
+      kThroughputTimeFrame);
 }
 
 double GCTracer::CurrentOldGenerationAllocationThroughputInBytesPerMillisecond()

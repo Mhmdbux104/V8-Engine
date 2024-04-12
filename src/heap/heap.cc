@@ -3859,7 +3859,23 @@ Heap::ResizeNewSpaceMode Heap::ShouldResizeNewSpace() {
       (new_space_->TotalCapacity() < new_space_->MaximumCapacity()) &&
       (survived_since_last_expansion_ > new_space_->TotalCapacity());
 
+  printf(
+      "OmerK\t%.2f\t%.2f\t%.2f\t%zu\t%zu\t%.2f\t%s\t%s\n",
+      allocation_throughput,
+      tracer_
+          ->CurrentYoungGenerationAllocationThroughputInBytesPerMillisecond(),
+      100.0 * ComputeMutatorUtilization(
+                  "Young generation",
+                  tracer()->NewSpaceAllocationThroughputInBytesPerMillisecond(),
+                  tracer()->ScavengeSpeedInBytesPerMillisecond(
+                      kForSurvivedObjects)),
+      new_space_->TotalCapacity(),
+      survived_since_last_expansion_ - survived_at_last_gc_,
+      100.0 * (survived_since_last_expansion_ - survived_at_last_gc_) /
+          new_space_->TotalCapacity(),
+      should_grow ? "true" : "false", should_shrink ? "true" : "false");
   if (should_grow) survived_since_last_expansion_ = 0;
+  survived_at_last_gc_ = survived_since_last_expansion_;
 
   if (should_grow == should_shrink) return ResizeNewSpaceMode::kNone;
   return should_grow ? ResizeNewSpaceMode::kGrow : ResizeNewSpaceMode::kShrink;
