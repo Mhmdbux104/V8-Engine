@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ca7bc1_e17fcdfb",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-04-12T16:03:53Z",
+      "side": 1,
+      "message": "Done. Though I\u0027m not sure how to hit this code path.",
+      "parentUuid": "d5847f34_b86cc294",
+      "range": {
+        "startLine": 3004,
+        "startChar": 49,
+        "endLine": 3004,
+        "endChar": 71
+      },
+      "revId": "575f183c1ad8ac70ee9acbef6ffdfaccd3c0fc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "594e0e4d_f2a20f2f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-12T13:20:06Z",
       "side": 1,
       "message": "I guess you could be robust against me optimising this away at some point by making this optional (only advancing the iterator if the current bytecode is `kLdaImmutableCurrentContextSlot`)",
+      "range": {
+        "startLine": 3009,
+        "startChar": 24,
+        "endLine": 3009,
+        "endChar": 55
+      },
+      "revId": "575f183c1ad8ac70ee9acbef6ffdfaccd3c0fc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f932b28_a058dfe0",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-04-12T16:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "594e0e4d_f2a20f2f",
       "range": {
         "startLine": 3009,
         "startChar": 24,
