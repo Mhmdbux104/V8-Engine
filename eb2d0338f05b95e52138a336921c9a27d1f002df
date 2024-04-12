@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49dbe9f_6ba4a4e1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4032,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5fc4fc_b81ab4be",
+      "range": {
+        "startLine": 4032,
+        "startChar": 4,
+        "endLine": 4032,
+        "endChar": 10
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9718855f_0500005b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-12T08:46:19Z",
       "side": 1,
       "message": "nit: Let\u0027s use an early return here (`if(!slots) return;`)",
+      "range": {
+        "startLine": 829,
+        "startChar": 6,
+        "endLine": 829,
+        "endChar": 11
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aba8267_3279365c",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9718855f_0500005b",
       "range": {
         "startLine": 829,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce5fad7_828d5d20",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f25cf0_24647886",
+      "range": {
+        "startLine": 836,
+        "startChar": 11,
+        "endLine": 836,
+        "endChar": 15
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb9eb7d2_e54fffe9",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c53ab2_67cf4623",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9eb7d2_e54fffe9",
+      "range": {
+        "startLine": 846,
+        "startChar": 15,
+        "endLine": 846,
+        "endChar": 39
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d793868_befe565e",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-04-12T08:46:19Z",
       "side": 1,
       "message": "This is missing?",
+      "range": {
+        "startLine": 876,
+        "startChar": 9,
+        "endLine": 876,
+        "endChar": 14
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07bd2e13_5da213be",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Thanks for the close read.  I think this comment turns out to be vestigial; on the two preceding branches, AFAIU ReleasePage will clear all remsets because it clears page metadata, and SweepEmptyNewSpacePage explicitly clears the SURVIVOR_TO_EXTERNAL_POINTER remset.  So we can just remove this comment.",
+      "parentUuid": "1d793868_befe565e",
       "range": {
         "startLine": 876,
         "startChar": 9,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6de137ab_4c5fd219",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Well, I admit I was fishing for a bit of advice here :)  But looking at it again, I think that shared external pointers won\u0027t be visited by the scavenger, because they won\u0027t be referenced by a slot in a young object.  (Currently this is only waiter queues and data for external strings.)  I would certainly keep the DCHECK though, just in case things change.  Does this look right to you?",
+      "parentUuid": "107211a1_8b1e5f7e",
+      "range": {
+        "startLine": 559,
+        "startChar": 5,
+        "endLine": 559,
+        "endChar": 10
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f412f47_c6244b34",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 24
@@ -152,6 +296,30 @@
       "writtenOn": "2024-04-12T08:46:19Z",
       "side": 1,
       "message": "This needs to be resolved. There\u0027s no shared young gen at this point, so I don\u0027t think this can happen.",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66799f71_29a70cd8",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "ACK.  I left one comment unresolved below.",
+      "parentUuid": "7f412f47_c6244b34",
       "range": {
         "startLine": 84,
         "startChar": 7,
@@ -175,6 +343,30 @@
       "writtenOn": "2024-04-12T08:46:19Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 10
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9c2d0b_412503f7",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73caed91_cfdfb7f4",
       "range": {
         "startLine": 151,
         "startChar": 5,
@@ -232,6 +424,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36014bf3_455aa4b4",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24ede032_d6e63b52",
+      "range": {
+        "startLine": 159,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb1298d2_a97c1f9d",
@@ -245,6 +461,24 @@
       "writtenOn": "2024-04-12T08:52:55Z",
       "side": 1,
       "message": "I wonder, could we use the new `ExternalPointerTableEntry::MakeZappedEntry()` here instead? I guess it\u0027s made for pretty much this purpose here",
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e2870f_0e539239",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Good idea.\n\nJust for info, the previous code had a bug in which the `kClobberedEntryMarker` had all bits set, and therefore the payload also had all bits set; adding `kExternalPointerNullTag` had no effect.  Perhaps the two-arg payload constructor should DCHECK that the high bits of the address are 0.",
+      "parentUuid": "bb1298d2_a97c1f9d",
       "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -307,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbbbb33_4df78115",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Good point.  No need for an atomic load either.",
+      "parentUuid": "bff2f720_1573ae84",
+      "range": {
+        "startLine": 311,
+        "startChar": 49,
+        "endLine": 311,
+        "endChar": 74
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c81114df_c20c5378",
@@ -320,6 +578,30 @@
       "writtenOn": "2024-04-12T08:46:19Z",
       "side": 1,
       "message": "This check here is pretty late: Shouldn\u0027t we filter them out earlier?",
+      "range": {
+        "startLine": 319,
+        "startChar": 6,
+        "endLine": 319,
+        "endChar": 12
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f4954a_30eb9b1a",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Do you mean that some of the DCHECKS should happen afterwards?  The order as it stands is correct AFAIU, it\u0027s just a question of how vigorous to be about DCHECK\u0027ing invariants.",
+      "parentUuid": "c81114df_c20c5378",
       "range": {
         "startLine": 319,
         "startChar": 6,
@@ -347,6 +629,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09105951_9225b93c",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2604555b_d95fa43d",
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c64d077_e254483d",
@@ -360,6 +660,24 @@
       "writtenOn": "2024-04-12T08:52:55Z",
       "side": 1,
       "message": "Nit: since it no longer has \"Into\" in the method name, maybe rename `other` to `destination` or something like that?",
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd772008_c2f07e64",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c64d077_e254483d",
       "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -381,6 +699,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da00491_d884186d",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33849afa_14a4721e",
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb222e1c_8eb8d532",
@@ -394,6 +730,30 @@
       "writtenOn": "2024-04-12T08:46:19Z",
       "side": 1,
       "message": "This cannot work for LO objects because there\u0027s no guarantee for slots.",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9aeb477_8d5c5d04",
+        "filename": "src/sandbox/isolate-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T13:56:22Z",
+      "side": 1,
+      "message": "Yep.  So there are no large objects that have EPT entries currently, and this patch assumed there wouldn\u0027t be.  This patch would need some work in that case, because it assumes that we don\u0027t need a `SURVIVOR_TO_EXTERNAL_POINTER` remset for young lospace.",
+      "parentUuid": "eb222e1c_8eb8d532",
       "range": {
         "startLine": 89,
         "startChar": 5,
