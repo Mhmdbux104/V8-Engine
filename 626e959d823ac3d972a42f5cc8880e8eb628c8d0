@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c03f42c_30d69d43",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-12T13:31:57Z",
+      "side": 1,
+      "message": "I thought the same.",
+      "parentUuid": "6a432203_186bbedb",
+      "range": {
+        "startLine": 1942,
+        "startChar": 6,
+        "endLine": 1942,
+        "endChar": 33
+      },
+      "revId": "626e959d823ac3d972a42f5cc8880e8eb628c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96190116_b473f345",
@@ -92,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f85274_8baeec6e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-12T13:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96190116_b473f345",
+      "revId": "626e959d823ac3d972a42f5cc8880e8eb628c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd4439ba_737ee95b",
@@ -105,6 +147,24 @@
       "writtenOn": "2024-04-12T10:54:38Z",
       "side": 1,
       "message": "Printing the error does not add much to the test, should we check some substring of the stack trace?",
+      "revId": "626e959d823ac3d972a42f5cc8880e8eb628c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67079d3b_9b980708",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-12T13:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4439ba_737ee95b",
       "revId": "626e959d823ac3d972a42f5cc8880e8eb628c8d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
