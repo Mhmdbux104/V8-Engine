@@ -6844,6 +6844,11 @@ ReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePush(
     ValueNode* value;
     GET_VALUE_OR_ABORT(value, ConvertForStoring(args[0], kind));
 
+    // TODO(dmercadier): MaybeGrowAndEnsureWritableFastElements is probably too
+    // strong, since after having checked if the array should grow (and
+    // performed the growth if needed), it can't be a COW array anymore: either
+    // it grew, so it's not COW, or it didn't need to grow because it had empty
+    // cells at the end, so it's not COW.
     ValueNode* writable_elements_array =
         AddNewNode<MaybeGrowAndEnsureWritableFastElements>(
             {elements_array, receiver, old_array_length, elements_array_length},

@@ -3068,15 +3068,16 @@ class MachineLoweringReducer : public Next {
     return result;
   }
 
-  V<Object> REDUCE(MaybeGrowFastElements)(V<Object> object, V<Object> elements,
-                                          V<Word32> index,
-                                          V<Word32> elements_length,
-                                          V<FrameState> frame_state,
-                                          GrowFastElementsMode mode,
-                                          const FeedbackSource& feedback) {
+  V<Object> REDUCE(MaybeGrowAndEnsureWritableFastElements)(
+      V<Object> object, V<Object> elements, V<Word32> index,
+      V<Word32> elements_length, V<FrameState> frame_state,
+      GrowFastElementsMode mode, const FeedbackSource& feedback,
+      bool ensure_writable_fast_elements) {
     Label<Object> done(this);
+    Label<> ensure_writable_fast(this);
     // Check if we need to grow the {elements} backing store.
-    GOTO_IF(LIKELY(__ Uint32LessThan(index, elements_length)), done, elements);
+    GOTO_IF(LIKELY(__ Uint32LessThan(index, elements_length)),
+            ensure_writable_fast);
     // We need to grow the {elements} for {object}.
     V<Object> new_elements;
     switch (mode) {
@@ -3094,6 +3095,14 @@ class MachineLoweringReducer : public Next {
     __ DeoptimizeIf(__ ObjectIsSmi(new_elements), frame_state,
                     DeoptimizeReason::kCouldNotGrowElements, feedback);
     GOTO(done, new_elements);
+
+    BIND(ensure_writable_fast);
+    if (ensure_writable_fast_elements &&
+        mode == GrowFastElementsMode::kSmiOrObjectElements) {
+      GOTO(done, __ EnsureWritableFastElements(object, elements));
+    } else {
+      GOTO(done, elements);
+    }
 
     BIND(done, result);
     return result;

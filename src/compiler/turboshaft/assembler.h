@@ -1667,14 +1667,19 @@ class TurboshaftAssemblerOpInterface
 
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedAdd, Word32)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedAdd, Word64)
+  DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedAdd, WordPtr)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedSub, Word32)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedSub, Word64)
+  DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedSub, WordPtr)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedMul, Word32)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedMul, Word64)
+  DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedMul, WordPtr)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedDiv, Word32)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedDiv, Word64)
+  DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedDiv, WordPtr)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedMod, Word32)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedMod, Word64)
+  DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(SignedMod, WordPtr)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(UnsignedDiv, Word32)
   DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW(UnsignedMod, Word32)
 #undef DECL_SINGLE_REP_BINOP_DEOPT_OVERFLOW
@@ -3738,13 +3743,23 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableEnsureWritableFastElements(object, elements);
   }
 
+  V<Object> MaybeGrowAndEnsureWritableFastElements(
+      V<Object> object, V<Object> elements, V<Word32> index,
+      V<Word32> elements_length, V<turboshaft::FrameState> frame_state,
+      GrowFastElementsMode mode, const FeedbackSource& feedback,
+      bool ensure_writable_fast_elements) {
+    return ReduceIfReachableMaybeGrowAndEnsureWritableFastElements(
+        object, elements, index, elements_length, frame_state, mode, feedback,
+        ensure_writable_fast_elements);
+  }
   V<Object> MaybeGrowFastElements(V<Object> object, V<Object> elements,
                                   V<Word32> index, V<Word32> elements_length,
                                   V<turboshaft::FrameState> frame_state,
                                   GrowFastElementsMode mode,
                                   const FeedbackSource& feedback) {
-    return ReduceIfReachableMaybeGrowFastElements(
-        object, elements, index, elements_length, frame_state, mode, feedback);
+    return MaybeGrowAndEnsureWritableFastElements(
+        object, elements, index, elements_length, frame_state, mode, feedback,
+        /* ensure_writable_fast_elements */ false);
   }
 
   void TransitionElementsKind(V<HeapObject> object,
