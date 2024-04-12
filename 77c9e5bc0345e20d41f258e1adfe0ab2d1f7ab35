@@ -33,6 +33,24 @@
       "message": "I created a revert of the original CL, I think here is something else wrong with the impl: https://crrev.com/c/5444616",
       "revId": "77c9e5bc0345e20d41f258e1adfe0ab2d1f7ab35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7485bf82_ddc6ce77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-04-12T12:52:57Z",
+      "side": 1,
+      "message": "Yes you\u0027re right, non-ASCII characters don\u0027t need to be reversed, seems like there are no tests covering it. I will abandon this CL now that your change is reverted, thanks for your help.",
+      "parentUuid": "cd6dab63_f0c2b6d6",
+      "revId": "77c9e5bc0345e20d41f258e1adfe0ab2d1f7ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
