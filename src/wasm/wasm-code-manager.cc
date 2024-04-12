@@ -1315,13 +1315,6 @@ bool NativeModule::should_update_code_table(WasmCode* new_code,
       return false;
     }
   }
-  // In kNoDebugging:
-  // Install if the tier is higher than before or we replace debugging code with
-  // non-debugging code.
-  if (prior_code && !prior_code->for_debugging() &&
-      prior_code->tier() > new_code->tier()) {
-    return false;
-  }
   return true;
 }
 
