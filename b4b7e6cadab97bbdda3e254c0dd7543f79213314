@@ -18,6 +18,155 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a240b5c4_d712e982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T05:46:43Z",
+      "side": 1,
+      "message": "LGTM % small comments :)",
+      "revId": "b4b7e6cadab97bbdda3e254c0dd7543f79213314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e85376_2bfbe756",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T05:46:43Z",
+      "side": 1,
+      "message": "Same thing here, a comment saying that we never store to protected pointer from generated code could be useful.",
+      "range": {
+        "startLine": 1224,
+        "startChar": 32,
+        "endLine": 1224,
+        "endChar": 49
+      },
+      "revId": "b4b7e6cadab97bbdda3e254c0dd7543f79213314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7df6eea_0fbf1291",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T05:46:43Z",
+      "side": 1,
+      "message": "Maybe add a small comment like \"We never store directly to protected pointers from generated code\"?",
+      "revId": "b4b7e6cadab97bbdda3e254c0dd7543f79213314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2bf0e77_8e89de60",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T05:46:43Z",
+      "side": 1,
+      "message": "Not convinced about this going to UNREACHABLE, but I guess that we can lazily fix if we ever hit the UNREACHABLE.",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 298,
+        "endChar": 52
+      },
+      "revId": "b4b7e6cadab97bbdda3e254c0dd7543f79213314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b0f64c_c45bffbf",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T05:46:43Z",
+      "side": 1,
+      "message": "I think that you have to return false here. Looking at the uses of `IsTagged`, it looks like it\u0027s really meant in the sense tagged pointer in the sandbox rather than \"anything that needs decompressing\".",
+      "range": {
+        "startLine": 670,
+        "startChar": 6,
+        "endLine": 670,
+        "endChar": 30
+      },
+      "revId": "b4b7e6cadab97bbdda3e254c0dd7543f79213314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157de1f5_f905e17a",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T05:46:43Z",
+      "side": 1,
+      "message": "Same thing, you probably need to return false instead.",
+      "range": {
+        "startLine": 694,
+        "startChar": 5,
+        "endLine": 694,
+        "endChar": 30
+      },
+      "revId": "b4b7e6cadab97bbdda3e254c0dd7543f79213314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55125676_078f3872",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T05:46:43Z",
+      "side": 1,
+      "message": "I would expect that IndirectPointer and ProtectedPointer should have WordPtr register representation rather.",
+      "range": {
+        "startLine": 734,
+        "startChar": 6,
+        "endLine": 735,
+        "endChar": 30
+      },
+      "revId": "b4b7e6cadab97bbdda3e254c0dd7543f79213314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32f0c917_057843bb",
