@@ -158,6 +158,24 @@
       "parentUuid": "949b439f_c2a7ffbc",
       "revId": "a88fa54496cedf3e991d8b3190b04d55d2c405f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "365e09ab_c4a8b775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-12T06:49:02Z",
+      "side": 1,
+      "message": "Yeah, it is a bit niche, especially with the current restrictions in the implementation. I have some integer heavy Wasm benchmarks that see improvements, including spec2017 and Adobe C++ benchmarks, but we\u0027re talking \u003c 0.5%. I\u0027m also looking into using this for some CFG transforms and the lowering of Wasm br_table.",
+      "parentUuid": "0837fa5d_793a26a9",
+      "revId": "a88fa54496cedf3e991d8b3190b04d55d2c405f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
