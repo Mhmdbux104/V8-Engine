@@ -22,6 +22,30 @@
       },
       "revId": "39a5e717a468449f467972f85751430891362a4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66b6d35_c9d164c3",
+        "filename": "src/objects/deoptimization-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-12T09:41:21Z",
+      "side": 0,
+      "message": "Resolved",
+      "parentUuid": "1a89e4d8_d2b421c9",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 42
+      },
+      "revId": "39a5e717a468449f467972f85751430891362a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

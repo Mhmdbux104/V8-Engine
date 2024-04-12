@@ -22,6 +22,30 @@
       },
       "revId": "3af4dd0d6b0e654dde1c57304c97e4789e4ce0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "907ea874_3eab7c36",
+        "filename": "src/objects/deoptimization-data.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-12T09:41:21Z",
+      "side": 1,
+      "message": "Yeah, but this is `uint8_t*`, so `unsigned char`.\nUnfortunately we aren\u0027t very consistent on how to encode a byte. I could add a new overload but that would be a new overload just to hide one `reinterpret_cast` in a utility function.\nI could change it to `const void*` but Clemens has some valid concerns about that: https://chromium-review.googlesource.com/c/v8/v8/+/5443269/comment/00f37f23_9019027c/\nKeeping it as is for now.",
+      "parentUuid": "1e25e31d_78a33c7f",
+      "range": {
+        "startLine": 163,
+        "startChar": 14,
+        "endLine": 163,
+        "endChar": 32
+      },
+      "revId": "3af4dd0d6b0e654dde1c57304c97e4789e4ce0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

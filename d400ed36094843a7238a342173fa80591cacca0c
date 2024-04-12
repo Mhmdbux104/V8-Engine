@@ -154,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a16652_32551938",
+        "filename": "src/objects/deoptimization-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-12T09:41:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e3c87396_fae36225",
+      "range": {
+        "startLine": 177,
+        "startChar": 25,
+        "endLine": 177,
+        "endChar": 31
+      },
+      "revId": "d400ed36094843a7238a342173fa80591cacca0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed5fb33e_d4cc232d",
