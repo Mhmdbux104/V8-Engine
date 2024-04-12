@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3cc8a5a_d03583f9",
+        "filename": "builders/experiments.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-12T09:27:16Z",
+      "side": 1,
+      "message": "arm64",
+      "range": {
+        "startLine": 191,
+        "startChar": 25,
+        "endLine": 191,
+        "endChar": 30
+      },
+      "revId": "431520d2b06c7da0946568619ff0b0f442734ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33139b47_c259158b",
+        "filename": "builders/try.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-12T09:27:16Z",
+      "side": 1,
+      "message": "Not sure if we want to have that. We currently don\u0027t have bot growth in the CQ, so we should not add new bots unless high-prio bots. I think testing this 1-2 times and then keeping it optional is fine. Maybe add a 10% experiment that we then remove soon?",
+      "range": {
+        "startLine": 349,
+        "startChar": 23,
+        "endLine": 349,
+        "endChar": 38
+      },
+      "revId": "431520d2b06c7da0946568619ff0b0f442734ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a28abf_5606624e",
+        "filename": "builders/try.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-12T09:27:16Z",
+      "side": 1,
+      "message": "Please keep branch optional.",
+      "range": {
+        "startLine": 350,
+        "startChar": 30,
+        "endLine": 350,
+        "endChar": 45
+      },
+      "revId": "431520d2b06c7da0946568619ff0b0f442734ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a716888_5c0b1d91",
+        "filename": "builders/try.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-12T09:27:16Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need these, just use default. Probably copied form msvc below. The msvc bot already bottlenecks on these strong bots. But win-arm64 should have reclient support and not be too slow.",
+      "range": {
+        "startLine": 351,
+        "startChar": 33,
+        "endLine": 351,
+        "endChar": 39
+      },
+      "revId": "431520d2b06c7da0946568619ff0b0f442734ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05dc4737_be6f3a11",
+        "filename": "builders/try.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-12T09:27:16Z",
+      "side": 1,
+      "message": "Both probably not needed. These configs were from the otherwise slow msvc.",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 353,
+        "endChar": 45
+      },
+      "revId": "431520d2b06c7da0946568619ff0b0f442734ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
