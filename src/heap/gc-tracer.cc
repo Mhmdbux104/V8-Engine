@@ -439,6 +439,19 @@ void GCTracer::StopCycle(GarbageCollector collector) {
   if (Heap::IsYoungGenerationCollector(collector)) {
     ReportYoungCycleToRecorder();
 
+    v8::base::TimeDelta duration;
+    duration = current_.end_time - current_.start_time +
+               current_.scopes[Scope::SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL] +
+               current_.scopes[Scope::MINOR_MS_BACKGROUND_MARKING] +
+               current_.scopes[Scope::MINOR_MS_MARK_PARALLEL];
+
+    if (current_.concurrency_estimate == 0) {
+      current_.concurrency_estimate = 1;
+    }
+    duration /= current_.concurrency_estimate;
+    recorded_wall_minor_gcs_survived_.Push(
+        BytesAndDuration(current_.survived_young_object_size, duration));
+
     // If a young generation GC interrupted an unfinished full GC cycle, restore
     // the event corresponding to the full GC cycle.
     if (young_gc_while_full_gc_) {
@@ -620,6 +633,10 @@ void GCTracer::SampleAllocation(base::TimeTicks current,
     heap_->mb_->UpdateAllocationRate(old_generation_allocated_bytes,
                                      allocation_duration);
   }
+}
+
+void GCTracer::SampleConcurrencyEsimate(size_t concurrency) {
+  current_.concurrency_estimate = concurrency;
 }
 
 void GCTracer::NotifyMarkingStart() {
@@ -1217,6 +1234,10 @@ double GCTracer::ScavengeSpeedInBytesPerMillisecond(
   }
 }
 
+double GCTracer::YoungGenerationSpeedInBytesPerMillisecond() const {
+  return BoundedAverageSpeed(recorded_wall_minor_gcs_survived_);
+}
+
 double GCTracer::CompactionSpeedInBytesPerMillisecond() const {
   return BoundedAverageSpeed(recorded_compactions_);
 }
@@ -1725,7 +1746,8 @@ void GCTracer::ReportYoungCycleToRecorder() {
       current_.scopes[Scope::SCAVENGER] +
       current_.scopes[Scope::MINOR_MARK_SWEEPER] +
       current_.scopes[Scope::SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL] +
-      current_.scopes[Scope::MINOR_MS_BACKGROUND_MARKING];
+      current_.scopes[Scope::MINOR_MS_BACKGROUND_MARKING] +
+      current_.scopes[Scope::MINOR_MS_MARK_PARALLEL];
   // TODO(chromium:1154636): Consider adding BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP
   // (both for the case of the scavenger and the minor mark-sweeper).
   event.total_wall_clock_duration_in_us =

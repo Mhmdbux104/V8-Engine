@@ -165,6 +165,12 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
 
   bool IsWorkLeft() const;
 
+  size_t FetchAndResetConcurrencyEstimate() {
+    size_t estimate = estimate_concurrency_;
+    estimate_concurrency_ = 0;
+    return estimate;
+  }
+
  private:
   struct TaskState;
   class JobTaskMinor;
@@ -191,6 +197,7 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   std::atomic<bool> another_ephemeron_iteration_{false};
   base::Optional<uint64_t> current_job_trace_id_;
   std::unique_ptr<MinorMarkingState> minor_marking_state_;
+  std::atomic<size_t> estimate_concurrency_{0};
 
   friend class Heap;
 };
