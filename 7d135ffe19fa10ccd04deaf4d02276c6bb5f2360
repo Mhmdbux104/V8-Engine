@@ -16,6 +16,23 @@
       "message": "Why do you want to merge back to fix to a version where the feature itself was not launched yet, and was still buggy?",
       "revId": "7d135ffe19fa10ccd04deaf4d02276c6bb5f2360",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca3b8d7_99ab9b18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-12T08:21:53Z",
+      "side": 1,
+      "message": "Removing myself to avoid further nudges.",
+      "revId": "7d135ffe19fa10ccd04deaf4d02276c6bb5f2360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
