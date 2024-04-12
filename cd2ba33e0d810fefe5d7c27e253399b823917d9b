@@ -16,6 +16,23 @@
       "message": "Anton, PTAL -- the blink context generator already does this, so I think it makes sense for mksnapshot too.",
       "revId": "cd2ba33e0d810fefe5d7c27e253399b823917d9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36242d4c_30fce3a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-12T13:02:13Z",
+      "side": 1,
+      "message": "Eric, FYI",
+      "revId": "cd2ba33e0d810fefe5d7c27e253399b823917d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
