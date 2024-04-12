@@ -16,6 +16,23 @@
       "message": "Mini-fix, PTAL.",
       "revId": "02ed69f63d0c2df10b1a7067898df62c8d2b119e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be76051_71f0bfc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-12T18:17:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "02ed69f63d0c2df10b1a7067898df62c8d2b119e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
