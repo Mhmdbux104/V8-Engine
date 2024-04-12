@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1f530b_8ea1ee6f",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-12T13:40:26Z",
+      "side": 1,
+      "message": "nit: this should also be renamed.",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "7d4abc9f382f4337b91a8a029cef68e6209f03f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d429a111_94971f89",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-12T13:40:26Z",
+      "side": 1,
+      "message": "nit: here and below you could use `assertMatches` for better error messages.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 18
+      },
+      "revId": "7d4abc9f382f4337b91a8a029cef68e6209f03f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
