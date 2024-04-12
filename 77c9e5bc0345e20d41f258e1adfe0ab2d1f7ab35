@@ -16,6 +16,23 @@
       "message": "I think I get why we need to reverse in the `\u003c kMaxOneByteChar` case. But why reverse the two bytes in the other case? `ToCString` is not doing that before passing the character to `::Encode`.\n\nCould you double check with some non-ASCII characters that this works indeed the same on both little and big endian. E.g. hash `Iñtërnâtiônàlizætiøn☃𝌆`",
       "revId": "77c9e5bc0345e20d41f258e1adfe0ab2d1f7ab35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6dab63_f0c2b6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-04-12T05:58:41Z",
+      "side": 1,
+      "message": "I created a revert of the original CL, I think here is something else wrong with the impl: https://crrev.com/c/5444616",
+      "revId": "77c9e5bc0345e20d41f258e1adfe0ab2d1f7ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
