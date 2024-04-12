@@ -1539,5 +1539,15 @@ TNode<HeapObject> ObjectBuiltinsAssembler::GetAccessorOrUndefined(
   BIND(&return_result);
   return result.value();
 }
+
+TF_BUILTIN(CreateObjectFromNonShallowBoilerplate, CodeStubAssembler) {
+  // auto context = Parameter<Context>(Descriptor::kContext);
+  auto boilerplate =
+      Parameter<JSObject>(Descriptor::kBoilerplate);
+  Print("CloneNonShallowObject");
+  Print(boilerplate);
+  Return(UndefinedConstant());
+}
+
 }  // namespace internal
 }  // namespace v8

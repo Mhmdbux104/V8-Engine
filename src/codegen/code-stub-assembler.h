@@ -2350,7 +2350,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<JSArray> CloneFastJSArray(
       TNode<Context> context, TNode<JSArray> array,
       base::Optional<TNode<AllocationSite>> allocation_site = base::nullopt,
-      HoleConversionMode convert_holes = HoleConversionMode::kDontConvert);
+      HoleConversionMode convert_holes = HoleConversionMode::kDontConvert,
+      bool use_cow = true);
 
   TNode<JSArray> ExtractFastJSArray(TNode<Context> context,
                                     TNode<JSArray> array, TNode<BInt> begin,
