@@ -50,6 +50,24 @@
       "message": "So could we test `ActiveTierIsTurbofan(test_osr);`\nand test that this is invalidated by the deopt below?",
       "revId": "a0ebcb2952b683da5eea61d75a477e526b93f0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0e55c4_0f6f6fbf",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T09:43:48Z",
+      "side": 1,
+      "message": "Testing ActiveTierIsTurbofan here will deopt. But I\u0027ve replaced the `reached_tf ||\u003d %CurrentFrameIsTurbofan()` by a `loop_is_turbofan \u003d %CurrentFrameIsTurbofan();`, which I can check now (or after the deopt, it doesn\u0027t change anything).\n\nAnd I\u0027ve added a check after the deopt that we did indeed deopt.",
+      "parentUuid": "f406ab77_1c2bd218",
+      "revId": "a0ebcb2952b683da5eea61d75a477e526b93f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
