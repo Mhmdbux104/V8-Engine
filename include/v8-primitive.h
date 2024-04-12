@@ -70,7 +70,7 @@ class V8_EXPORT PrimitiveArray : public Data {
   }
 
  private:
-  static void CheckCast(Data* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -95,7 +95,7 @@ class V8_EXPORT Name : public Primitive {
   }
 
  private:
-  static void CheckCast(Data* that);
+  static void CheckCast(v8::Data* that);
 };
 
 /**
@@ -635,7 +635,7 @@ class V8_EXPORT Symbol : public Name {
 
  private:
   Symbol();
-  static void CheckCast(Data* that);
+  static void CheckCast(v8::Data* that);
 };
 
 /**

@@ -336,7 +336,7 @@ class V8_EXPORT ArrayBuffer : public Object {
    */
   void* Data() const;
 
-  V8_INLINE static ArrayBuffer* Cast(Value* value) {
+  V8_INLINE static ArrayBuffer* Cast(v8::Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -348,7 +348,7 @@ class V8_EXPORT ArrayBuffer : public Object {
 
  private:
   ArrayBuffer();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 #ifndef V8_ARRAY_BUFFER_VIEW_INTERNAL_FIELD_COUNT
@@ -392,7 +392,7 @@ class V8_EXPORT ArrayBufferView : public Object {
    */
   bool HasBuffer() const;
 
-  V8_INLINE static ArrayBufferView* Cast(Value* value) {
+  V8_INLINE static ArrayBufferView* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -406,7 +406,7 @@ class V8_EXPORT ArrayBufferView : public Object {
 
  private:
   ArrayBufferView();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -418,7 +418,7 @@ class V8_EXPORT DataView : public ArrayBufferView {
                              size_t byte_offset, size_t length);
   static Local<DataView> New(Local<SharedArrayBuffer> shared_array_buffer,
                              size_t byte_offset, size_t length);
-  V8_INLINE static DataView* Cast(Value* value) {
+  V8_INLINE static DataView* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -427,7 +427,7 @@ class V8_EXPORT DataView : public ArrayBufferView {
 
  private:
   DataView();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -505,7 +505,7 @@ class V8_EXPORT SharedArrayBuffer : public Object {
    */
   void* Data() const;
 
-  V8_INLINE static SharedArrayBuffer* Cast(Value* value) {
+  V8_INLINE static SharedArrayBuffer* Cast(v8::Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -516,7 +516,7 @@ class V8_EXPORT SharedArrayBuffer : public Object {
 
  private:
   SharedArrayBuffer();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 }  // namespace v8

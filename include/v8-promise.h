@@ -52,7 +52,7 @@ class V8_EXPORT Promise : public Object {
     V8_WARN_UNUSED_RESULT Maybe<bool> Reject(Local<Context> context,
                                              Local<Value> value);
 
-    V8_INLINE static Resolver* Cast(Value* value) {
+    V8_INLINE static Resolver* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
       CheckCast(value);
 #endif
@@ -61,7 +61,7 @@ class V8_EXPORT Promise : public Object {
 
    private:
     Resolver();
-    static void CheckCast(Value* obj);
+    static void CheckCast(v8::Data* obj);
   };
 
   /**
@@ -108,7 +108,7 @@ class V8_EXPORT Promise : public Object {
    */
   void MarkAsSilent();
 
-  V8_INLINE static Promise* Cast(Value* value) {
+  V8_INLINE static Promise* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -119,7 +119,7 @@ class V8_EXPORT Promise : public Object {
 
  private:
   Promise();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**

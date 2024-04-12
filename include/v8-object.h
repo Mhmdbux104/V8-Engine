@@ -57,7 +57,7 @@ class V8_EXPORT Private : public Data {
  private:
   Private();
 
-  static void CheckCast(Data* that);
+  static void CheckCast(v8::Data* that);
 };
 
 /**
@@ -763,7 +763,7 @@ class V8_EXPORT Object : public Value {
                            Local<Name>* names, Local<Value>* values,
                            size_t length);
 
-  V8_INLINE static Object* Cast(Value* obj);
+  V8_INLINE static Object* Cast(Data* obj);
 
   /**
    * Support for TC39 "dynamic code brand checks" proposal.
@@ -782,7 +782,7 @@ class V8_EXPORT Object : public Value {
                    CppHeapPointerTag tag, void* wrappable);
 
   Object();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
   Local<Data> SlowGetInternalField(int index);
   void* SlowGetAlignedPointerFromInternalField(int index);
   void* SlowGetAlignedPointerFromInternalField(v8::Isolate* isolate, int index);
@@ -934,7 +934,7 @@ Private* Private::Cast(Data* data) {
   return reinterpret_cast<Private*>(data);
 }
 
-Object* Object::Cast(v8::Value* value) {
+Object* Object::Cast(v8::Data* value) {
 #ifdef V8_ENABLE_CHECKS
   CheckCast(value);
 #endif

@@ -694,7 +694,7 @@ class V8_EXPORT FunctionTemplate : public Template {
  private:
   FunctionTemplate();
 
-  static void CheckCast(Data* that);
+  static void CheckCast(v8::Data* that);
   friend class Context;
   friend class ObjectTemplate;
 };
@@ -1212,7 +1212,7 @@ class V8_EXPORT ObjectTemplate : public Template {
  private:
   ObjectTemplate();
 
-  static void CheckCast(Data* that);
+  static void CheckCast(v8::Data* that);
   friend class FunctionTemplate;
 };
 
@@ -1246,7 +1246,7 @@ class V8_EXPORT DictionaryTemplate final {
   V8_INLINE static DictionaryTemplate* Cast(Data* data);
 
  private:
-  static void CheckCast(Data* that);
+  static void CheckCast(v8::Data* that);
 
   DictionaryTemplate();
 };
@@ -1270,7 +1270,7 @@ class V8_EXPORT Signature : public Data {
  private:
   Signature();
 
-  static void CheckCast(Data* that);
+  static void CheckCast(v8::Data* that);
 };
 
 // --- Implementation ---

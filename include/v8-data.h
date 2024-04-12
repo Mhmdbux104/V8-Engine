@@ -72,7 +72,7 @@ class V8_EXPORT FixedArray : public Data {
   }
 
  private:
-  static void CheckCast(Data* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 }  // namespace v8

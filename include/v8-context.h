@@ -423,7 +423,7 @@ class V8_EXPORT Context : public Data {
   friend class Object;
   friend class Function;
 
-  static void CheckCast(Data* obj);
+  static void CheckCast(v8::Data* obj);
 
   internal::Address* GetDataFromSnapshotOnce(size_t index);
   Local<Value> SlowGetEmbedderData(int index);

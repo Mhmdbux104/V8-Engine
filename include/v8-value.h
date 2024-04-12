@@ -477,7 +477,7 @@ class V8_EXPORT Value : public Data {
   bool FullIsFalse() const;
   bool FullIsString() const;
 
-  static void CheckCast(Data* that);
+  static void CheckCast(v8::Data* that);
 };
 
 /**

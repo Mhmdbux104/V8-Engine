@@ -38,7 +38,7 @@ class V8_EXPORT Array : public Object {
    */
   static Local<Array> New(Isolate* isolate, Local<Value>* elements,
                           size_t length);
-  V8_INLINE static Array* Cast(Value* value) {
+  V8_INLINE static Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -99,7 +99,7 @@ class V8_EXPORT Array : public Object {
 
  private:
   Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -130,7 +130,7 @@ class V8_EXPORT Map : public Object {
    */
   static Local<Map> New(Isolate* isolate);
 
-  V8_INLINE static Map* Cast(Value* value) {
+  V8_INLINE static Map* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -139,7 +139,7 @@ class V8_EXPORT Map : public Object {
 
  private:
   Map();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -166,7 +166,7 @@ class V8_EXPORT Set : public Object {
    */
   static Local<Set> New(Isolate* isolate);
 
-  V8_INLINE static Set* Cast(Value* value) {
+  V8_INLINE static Set* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -175,7 +175,7 @@ class V8_EXPORT Set : public Object {
 
  private:
   Set();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 }  // namespace v8

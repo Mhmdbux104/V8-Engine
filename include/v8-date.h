@@ -32,7 +32,7 @@ class V8_EXPORT Date : public Object {
    */
   v8::Local<v8::String> ToISOString() const;
 
-  V8_INLINE static Date* Cast(Value* value) {
+  V8_INLINE static Date* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -40,7 +40,7 @@ class V8_EXPORT Date : public Object {
   }
 
  private:
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 }  // namespace v8

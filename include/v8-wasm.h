@@ -76,7 +76,7 @@ class V8_EXPORT WasmMemoryObject : public Object {
    */
   Local<ArrayBuffer> Buffer();
 
-  V8_INLINE static WasmMemoryObject* Cast(Value* value) {
+  V8_INLINE static WasmMemoryObject* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -84,7 +84,7 @@ class V8_EXPORT WasmMemoryObject : public Object {
   }
 
  private:
-  static void CheckCast(Value* object);
+  static void CheckCast(v8::Data* object);
 };
 
 // An instance of WebAssembly.Module.
@@ -111,7 +111,7 @@ class V8_EXPORT WasmModuleObject : public Object {
   static MaybeLocal<WasmModuleObject> Compile(
       Isolate* isolate, MemorySpan<const uint8_t> wire_bytes);
 
-  V8_INLINE static WasmModuleObject* Cast(Value* value) {
+  V8_INLINE static WasmModuleObject* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -119,7 +119,7 @@ class V8_EXPORT WasmModuleObject : public Object {
   }
 
  private:
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**

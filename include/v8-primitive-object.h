@@ -22,7 +22,7 @@ class V8_EXPORT NumberObject : public Object {
 
   double ValueOf() const;
 
-  V8_INLINE static NumberObject* Cast(Value* value) {
+  V8_INLINE static NumberObject* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -30,7 +30,7 @@ class V8_EXPORT NumberObject : public Object {
   }
 
  private:
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -42,7 +42,7 @@ class V8_EXPORT BigIntObject : public Object {
 
   Local<BigInt> ValueOf() const;
 
-  V8_INLINE static BigIntObject* Cast(Value* value) {
+  V8_INLINE static BigIntObject* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -50,7 +50,7 @@ class V8_EXPORT BigIntObject : public Object {
   }
 
  private:
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -62,7 +62,7 @@ class V8_EXPORT BooleanObject : public Object {
 
   bool ValueOf() const;
 
-  V8_INLINE static BooleanObject* Cast(Value* value) {
+  V8_INLINE static BooleanObject* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -70,7 +70,7 @@ class V8_EXPORT BooleanObject : public Object {
   }
 
  private:
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -82,7 +82,7 @@ class V8_EXPORT StringObject : public Object {
 
   Local<String> ValueOf() const;
 
-  V8_INLINE static StringObject* Cast(Value* value) {
+  V8_INLINE static StringObject* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -90,7 +90,7 @@ class V8_EXPORT StringObject : public Object {
   }
 
  private:
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -102,7 +102,7 @@ class V8_EXPORT SymbolObject : public Object {
 
   Local<Symbol> ValueOf() const;
 
-  V8_INLINE static SymbolObject* Cast(Value* value) {
+  V8_INLINE static SymbolObject* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -110,7 +110,7 @@ class V8_EXPORT SymbolObject : public Object {
   }
 
  private:
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 }  // namespace v8

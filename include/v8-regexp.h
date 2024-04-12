@@ -90,7 +90,7 @@ class V8_EXPORT RegExp : public Object {
    */
   Flags GetFlags() const;
 
-  V8_INLINE static RegExp* Cast(Value* value) {
+  V8_INLINE static RegExp* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -98,7 +98,7 @@ class V8_EXPORT RegExp : public Object {
   }
 
  private:
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 }  // namespace v8

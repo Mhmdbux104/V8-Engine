@@ -158,7 +158,7 @@ class V8_EXPORT ModuleRequest : public Data {
   V8_INLINE static ModuleRequest* Cast(Data* data);
 
  private:
-  static void CheckCast(Data* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -319,7 +319,7 @@ class V8_EXPORT Module : public Data {
   V8_INLINE static Module* Cast(Data* data);
 
  private:
-  static void CheckCast(Data* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**

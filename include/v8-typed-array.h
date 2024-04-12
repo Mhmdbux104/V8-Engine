@@ -40,7 +40,7 @@ class V8_EXPORT TypedArray : public ArrayBufferView {
    */
   size_t Length();
 
-  V8_INLINE static TypedArray* Cast(Value* value) {
+  V8_INLINE static TypedArray* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -49,7 +49,7 @@ class V8_EXPORT TypedArray : public ArrayBufferView {
 
  private:
   TypedArray();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -68,7 +68,7 @@ class V8_EXPORT Uint8Array : public TypedArray {
                                size_t byte_offset, size_t length);
   static Local<Uint8Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                                size_t byte_offset, size_t length);
-  V8_INLINE static Uint8Array* Cast(Value* value) {
+  V8_INLINE static Uint8Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -77,7 +77,7 @@ class V8_EXPORT Uint8Array : public TypedArray {
 
  private:
   Uint8Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -97,7 +97,7 @@ class V8_EXPORT Uint8ClampedArray : public TypedArray {
   static Local<Uint8ClampedArray> New(
       Local<SharedArrayBuffer> shared_array_buffer, size_t byte_offset,
       size_t length);
-  V8_INLINE static Uint8ClampedArray* Cast(Value* value) {
+  V8_INLINE static Uint8ClampedArray* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -106,7 +106,7 @@ class V8_EXPORT Uint8ClampedArray : public TypedArray {
 
  private:
   Uint8ClampedArray();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -125,7 +125,7 @@ class V8_EXPORT Int8Array : public TypedArray {
                               size_t byte_offset, size_t length);
   static Local<Int8Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                               size_t byte_offset, size_t length);
-  V8_INLINE static Int8Array* Cast(Value* value) {
+  V8_INLINE static Int8Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -134,7 +134,7 @@ class V8_EXPORT Int8Array : public TypedArray {
 
  private:
   Int8Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -153,7 +153,7 @@ class V8_EXPORT Uint16Array : public TypedArray {
                                 size_t byte_offset, size_t length);
   static Local<Uint16Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                                 size_t byte_offset, size_t length);
-  V8_INLINE static Uint16Array* Cast(Value* value) {
+  V8_INLINE static Uint16Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -162,7 +162,7 @@ class V8_EXPORT Uint16Array : public TypedArray {
 
  private:
   Uint16Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -181,7 +181,7 @@ class V8_EXPORT Int16Array : public TypedArray {
                                size_t byte_offset, size_t length);
   static Local<Int16Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                                size_t byte_offset, size_t length);
-  V8_INLINE static Int16Array* Cast(Value* value) {
+  V8_INLINE static Int16Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -190,7 +190,7 @@ class V8_EXPORT Int16Array : public TypedArray {
 
  private:
   Int16Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -209,7 +209,7 @@ class V8_EXPORT Uint32Array : public TypedArray {
                                 size_t byte_offset, size_t length);
   static Local<Uint32Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                                 size_t byte_offset, size_t length);
-  V8_INLINE static Uint32Array* Cast(Value* value) {
+  V8_INLINE static Uint32Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -218,7 +218,7 @@ class V8_EXPORT Uint32Array : public TypedArray {
 
  private:
   Uint32Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -237,7 +237,7 @@ class V8_EXPORT Int32Array : public TypedArray {
                                size_t byte_offset, size_t length);
   static Local<Int32Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                                size_t byte_offset, size_t length);
-  V8_INLINE static Int32Array* Cast(Value* value) {
+  V8_INLINE static Int32Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -246,7 +246,7 @@ class V8_EXPORT Int32Array : public TypedArray {
 
  private:
   Int32Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -261,7 +261,7 @@ class V8_EXPORT Float16Array : public TypedArray {
                                  size_t byte_offset, size_t length);
   static Local<Float16Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                                  size_t byte_offset, size_t length);
-  V8_INLINE static Float16Array* Cast(Value* value) {
+  V8_INLINE static Float16Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -270,7 +270,7 @@ class V8_EXPORT Float16Array : public TypedArray {
 
  private:
   Float16Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -289,7 +289,7 @@ class V8_EXPORT Float32Array : public TypedArray {
                                  size_t byte_offset, size_t length);
   static Local<Float32Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                                  size_t byte_offset, size_t length);
-  V8_INLINE static Float32Array* Cast(Value* value) {
+  V8_INLINE static Float32Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -298,7 +298,7 @@ class V8_EXPORT Float32Array : public TypedArray {
 
  private:
   Float32Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -317,7 +317,7 @@ class V8_EXPORT Float64Array : public TypedArray {
                                  size_t byte_offset, size_t length);
   static Local<Float64Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                                  size_t byte_offset, size_t length);
-  V8_INLINE static Float64Array* Cast(Value* value) {
+  V8_INLINE static Float64Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -326,7 +326,7 @@ class V8_EXPORT Float64Array : public TypedArray {
 
  private:
   Float64Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -345,7 +345,7 @@ class V8_EXPORT BigInt64Array : public TypedArray {
                                   size_t byte_offset, size_t length);
   static Local<BigInt64Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                                   size_t byte_offset, size_t length);
-  V8_INLINE static BigInt64Array* Cast(Value* value) {
+  V8_INLINE static BigInt64Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -354,7 +354,7 @@ class V8_EXPORT BigInt64Array : public TypedArray {
 
  private:
   BigInt64Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 /**
@@ -373,7 +373,7 @@ class V8_EXPORT BigUint64Array : public TypedArray {
                                    size_t byte_offset, size_t length);
   static Local<BigUint64Array> New(Local<SharedArrayBuffer> shared_array_buffer,
                                    size_t byte_offset, size_t length);
-  V8_INLINE static BigUint64Array* Cast(Value* value) {
+  V8_INLINE static BigUint64Array* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -382,7 +382,7 @@ class V8_EXPORT BigUint64Array : public TypedArray {
 
  private:
   BigUint64Array();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 }  // namespace v8

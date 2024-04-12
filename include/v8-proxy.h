@@ -33,7 +33,7 @@ class V8_EXPORT Proxy : public Object {
                                Local<Object> local_target,
                                Local<Object> local_handler);
 
-  V8_INLINE static Proxy* Cast(Value* value) {
+  V8_INLINE static Proxy* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -42,7 +42,7 @@ class V8_EXPORT Proxy : public Object {
 
  private:
   Proxy();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 
 }  // namespace v8

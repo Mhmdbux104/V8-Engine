@@ -119,7 +119,7 @@ class V8_EXPORT Function : public Object {
   V8_WARN_UNUSED_RESULT bool Experimental_IsNopFunction() const;
 
   ScriptOrigin GetScriptOrigin() const;
-  V8_INLINE static Function* Cast(Value* value) {
+  V8_INLINE static Function* Cast(Data* value) {
 #ifdef V8_ENABLE_CHECKS
     CheckCast(value);
 #endif
@@ -130,7 +130,7 @@ class V8_EXPORT Function : public Object {
 
  private:
   Function();
-  static void CheckCast(Value* obj);
+  static void CheckCast(v8::Data* obj);
 };
 }  // namespace v8
 

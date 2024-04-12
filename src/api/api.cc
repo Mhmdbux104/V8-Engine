@@ -3972,22 +3972,24 @@ void i::Internals::CheckInitializedImpl(v8::Isolate* external_isolate) {
                   "Isolate is not initialized or V8 has died");
 }
 
-void v8::Value::CheckCast(Data* that) {
-  Utils::ApiCheck(that->IsValue(), "v8::Value::Cast", "Data is not a Value");
+void v8::Value::CheckCast(v8::Data* that) {
+  Utils::ApiCheck(that->IsValue() && Value::Cast(that)->IsValue(),
+                  "v8::Value::Cast", "Data is not a Value");
 }
 
-void External::CheckCast(v8::Value* that) {
-  Utils::ApiCheck(that->IsExternal(), "v8::External::Cast",
-                  "Value is not an External");
+void External::CheckCast(v8::Data* that) {
+  Utils::ApiCheck(that->IsValue() && Value::Cast(that)->IsValue() &&
+                      Value::Cast(that)->IsExternal(),
+                  "v8::External::Cast", "Value is not an External");
 }
 
-void v8::Object::CheckCast(Value* that) {
+void v8::Object::CheckCast(v8::Data* that) {
   auto obj = Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsJSReceiver(*obj), "v8::Object::Cast",
                   "Value is not an Object");
 }
 
-void v8::Function::CheckCast(Value* that) {
+void v8::Function::CheckCast(v8::Data* that) {
   auto obj = Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsCallable(*obj), "v8::Function::Cast",
                   "Value is not a Function");
@@ -4080,43 +4082,47 @@ void v8::Context::CheckCast(v8::Data* that) {
                   "Value is not a Context");
 }
 
-void v8::Array::CheckCast(Value* that) {
+void v8::Array::CheckCast(v8::Data* that) {
   auto obj = Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsJSArray(*obj), "v8::Array::Cast",
                   "Value is not an Array");
 }
 
-void v8::Map::CheckCast(Value* that) {
+void v8::Map::CheckCast(v8::Data* that) {
   auto obj = Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsJSMap(*obj), "v8::Map::Cast", "Value is not a Map");
 }
 
-void v8::Set::CheckCast(Value* that) {
+void v8::Set::CheckCast(v8::Data* that) {
   auto obj = Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsJSSet(*obj), "v8_Set_Cast", "Value is not a Set");
 }
 
-void v8::Promise::CheckCast(Value* that) {
-  Utils::ApiCheck(that->IsPromise(), "v8::Promise::Cast",
-                  "Value is not a Promise");
+void v8::Promise::CheckCast(v8::Data* that) {
+  Utils::ApiCheck(that->IsValue() && Value::Cast(that)->IsPromise(),
+                  "v8::Promise::Cast", "Value is not a Promise");
 }
 
-void v8::Promise::Resolver::CheckCast(Value* that) {
-  Utils::ApiCheck(that->IsPromise(), "v8::Promise::Resolver::Cast",
+void v8::Promise::Resolver::CheckCast(v8::Data* that) {
+  Utils::ApiCheck(that->IsValue() && Value::Cast(that)->IsPromise(),
+                  "v8::Promise::Resolver::Cast",
                   "Value is not a Promise::Resolver");
 }
 
-void v8::Proxy::CheckCast(Value* that) {
-  Utils::ApiCheck(that->IsProxy(), "v8::Proxy::Cast", "Value is not a Proxy");
+void v8::Proxy::CheckCast(v8::Data* that) {
+  Utils::ApiCheck(that->IsValue() && Value::Cast(that)->IsProxy(),
+                  "v8::Proxy::Cast", "Value is not a Proxy");
 }
 
-void v8::WasmMemoryObject::CheckCast(Value* that) {
-  Utils::ApiCheck(that->IsWasmMemoryObject(), "v8::WasmMemoryObject::Cast",
+void v8::WasmMemoryObject::CheckCast(v8::Data* that) {
+  Utils::ApiCheck(that->IsValue() && Value::Cast(that)->IsWasmMemoryObject(),
+                  "v8::WasmMemoryObject::Cast",
                   "Value is not a WasmMemoryObject");
 }
 
-void v8::WasmModuleObject::CheckCast(Value* that) {
-  Utils::ApiCheck(that->IsWasmModuleObject(), "v8::WasmModuleObject::Cast",
+void v8::WasmModuleObject::CheckCast(v8::Data* that) {
+  Utils::ApiCheck(that->IsValue() && Value::Cast(that)->IsWasmModuleObject(),
+                  "v8::WasmModuleObject::Cast",
                   "Value is not a WasmModuleObject");
 }
 
@@ -4201,27 +4207,27 @@ void* v8::SharedArrayBuffer::Data() const {
   return Utils::OpenDirectHandle(this)->backing_store();
 }
 
-void v8::ArrayBuffer::CheckCast(Value* that) {
+void v8::ArrayBuffer::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(
       IsJSArrayBuffer(obj) && !i::JSArrayBuffer::cast(obj)->is_shared(),
       "v8::ArrayBuffer::Cast()", "Value is not an ArrayBuffer");
 }
 
-void v8::ArrayBufferView::CheckCast(Value* that) {
+void v8::ArrayBufferView::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsJSArrayBufferView(obj), "v8::ArrayBufferView::Cast()",
                   "Value is not an ArrayBufferView");
 }
 
-void v8::TypedArray::CheckCast(Value* that) {
+void v8::TypedArray::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsJSTypedArray(obj), "v8::TypedArray::Cast()",
                   "Value is not a TypedArray");
 }
 
 #define CHECK_TYPED_ARRAY_CAST(Type, typeName, TYPE, ctype)                  \
-  void v8::Type##Array::CheckCast(Value* that) {                             \
+  void v8::Type##Array::CheckCast(v8::Data* that) {                          \
     auto obj = *Utils::OpenDirectHandle(that);                               \
     Utils::ApiCheck(                                                         \
         i::IsJSTypedArray(obj) &&                                            \
@@ -4232,7 +4238,7 @@ void v8::TypedArray::CheckCast(Value* that) {
 TYPED_ARRAYS_BASE(CHECK_TYPED_ARRAY_CAST)
 #undef CHECK_TYPED_ARRAY_CAST
 
-void v8::Float16Array::CheckCast(Value* that) {
+void v8::Float16Array::CheckCast(v8::Data* that) {
   Utils::ApiCheck(i::v8_flags.js_float16array, "v8::Float16Array::Cast",
                   "Float16Array is not supported");
   auto obj = *Utils::OpenHandle(that);
@@ -4242,55 +4248,55 @@ void v8::Float16Array::CheckCast(Value* that) {
       "v8::Float16Array::Cast()", "Value is not a Float16Array");
 }
 
-void v8::DataView::CheckCast(Value* that) {
+void v8::DataView::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsJSDataView(obj) || IsJSRabGsabDataView(obj),
                   "v8::DataView::Cast()", "Value is not a DataView");
 }
 
-void v8::SharedArrayBuffer::CheckCast(Value* that) {
+void v8::SharedArrayBuffer::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(
       IsJSArrayBuffer(obj) && i::JSArrayBuffer::cast(obj)->is_shared(),
       "v8::SharedArrayBuffer::Cast()", "Value is not a SharedArrayBuffer");
 }
 
-void v8::Date::CheckCast(v8::Value* that) {
+void v8::Date::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsJSDate(obj), "v8::Date::Cast()", "Value is not a Date");
 }
 
-void v8::StringObject::CheckCast(v8::Value* that) {
+void v8::StringObject::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsStringWrapper(obj), "v8::StringObject::Cast()",
                   "Value is not a StringObject");
 }
 
-void v8::SymbolObject::CheckCast(v8::Value* that) {
+void v8::SymbolObject::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsSymbolWrapper(obj), "v8::SymbolObject::Cast()",
                   "Value is not a SymbolObject");
 }
 
-void v8::NumberObject::CheckCast(v8::Value* that) {
+void v8::NumberObject::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsNumberWrapper(obj), "v8::NumberObject::Cast()",
                   "Value is not a NumberObject");
 }
 
-void v8::BigIntObject::CheckCast(v8::Value* that) {
+void v8::BigIntObject::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsBigIntWrapper(obj), "v8::BigIntObject::Cast()",
                   "Value is not a BigIntObject");
 }
 
-void v8::BooleanObject::CheckCast(v8::Value* that) {
+void v8::BooleanObject::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsBooleanWrapper(obj), "v8::BooleanObject::Cast()",
                   "Value is not a BooleanObject");
 }
 
-void v8::RegExp::CheckCast(v8::Value* that) {
+void v8::RegExp::CheckCast(v8::Data* that) {
   auto obj = *Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsJSRegExp(obj), "v8::RegExp::Cast()",
                   "Value is not a RegExp");
@@ -7259,26 +7265,26 @@ MaybeLocal<v8::Object> ObjectTemplate::NewInstance(Local<Context> context) {
   RETURN_ESCAPED(result);
 }
 
-void v8::ObjectTemplate::CheckCast(Data* that) {
+void v8::ObjectTemplate::CheckCast(v8::Data* that) {
   auto obj = Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsObjectTemplateInfo(*obj), "v8::ObjectTemplate::Cast",
                   "Value is not an ObjectTemplate");
 }
 
-void v8::DictionaryTemplate::CheckCast(Data* that) {
+void v8::DictionaryTemplate::CheckCast(v8::Data* that) {
   auto obj = Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsDictionaryTemplateInfo(*obj),
                   "v8::DictionaryTemplate::Cast",
                   "Value is not an DictionaryTemplate");
 }
 
-void v8::FunctionTemplate::CheckCast(Data* that) {
+void v8::FunctionTemplate::CheckCast(v8::Data* that) {
   auto obj = Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsFunctionTemplateInfo(*obj), "v8::FunctionTemplate::Cast",
                   "Value is not a FunctionTemplate");
 }
 
-void v8::Signature::CheckCast(Data* that) {
+void v8::Signature::CheckCast(v8::Data* that) {
   auto obj = Utils::OpenDirectHandle(that);
   Utils::ApiCheck(i::IsFunctionTemplateInfo(*obj), "v8::Signature::Cast",
                   "Value is not a Signature");
