@@ -5005,7 +5005,7 @@ namespace {
 class TryCallScope {
  public:
   explicit TryCallScope(Isolate* isolate) : top(isolate->thread_local_top()) {
-    top->IncrementCallDepth<true>(this);
+    isolate->IncrementCallDepth<true>(this);
   }
   ~TryCallScope() { top->DecrementCallDepth(this); }
 

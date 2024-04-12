@@ -180,7 +180,7 @@ class V8_NODISCARD CallDepthScope {
  public:
   CallDepthScope(i::Isolate* isolate, Local<Context> context)
       : isolate_(isolate), saved_context_(isolate->context(), isolate_) {
-    isolate_->thread_local_top()->IncrementCallDepth<do_callback>(this);
+    isolate_->IncrementCallDepth<do_callback>(this);
     i::Tagged<i::NativeContext> env = *Utils::OpenDirectHandle(*context);
     isolate->set_context(env);
 

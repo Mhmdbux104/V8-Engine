@@ -9808,7 +9808,7 @@ Isolate::SuppressMicrotaskExecutionScope::SuppressMicrotaskExecutionScope(
       microtask_queue_(microtask_queue
                            ? static_cast<i::MicrotaskQueue*>(microtask_queue)
                            : i_isolate_->default_microtask_queue()) {
-  i_isolate_->thread_local_top()->IncrementCallDepth<true>(this);
+  i_isolate_->IncrementCallDepth<true>(this);
   microtask_queue_->IncrementMicrotasksSuppressions();
 }
 

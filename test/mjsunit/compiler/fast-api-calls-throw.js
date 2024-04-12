@@ -14,6 +14,7 @@
 // --wasm-lazy-compilation is needed so that wellknown imports work in the
 // absence of dynamic tiering.
 // Flags: --wasm-lazy-compilation
+// Flags: --expose-gc
 
 load('test/mjsunit/wasm/wasm-module-builder.js');
 
@@ -116,4 +117,39 @@ const fast_c_api = new d8.test.FastCAPI();
   assertSame(27, instance.exports.test(fast_c_api));
   assertEquals(1, fast_c_api.fast_call_count());
   assertEquals(0, fast_c_api.slow_call_count());
+})();
+
+(function TestCatchInWebAssemblyFromReentrance() {
+  console.log("\n Call from WebAssembly\n");
+  const fast_c_api = new d8.test.FastCAPI();
+
+  let builder = new WasmModuleBuilder();
+  let js_tag = builder.addImportedTag("", "tag", kSig_v_r);
+
+  let kJSThrowRef = builder.addImport("", "throw_ref", kSig_i_r);
+  let kPrintRef = builder.addImport("", "print_ref", kSig_v_r);
+  try_sig_index = builder.addType(kSig_i_v);
+  builder.addFunction("test", kSig_i_r)
+    .addBody([
+      kExprTry, try_sig_index,
+      kExprLocalGet, 0,
+      kExprCallFunction, kJSThrowRef,
+      kExprCatch, js_tag,
+      kExprCallFunction, kPrintRef,
+      kExprI32Const, 1,
+      kExprEnd,
+    ])
+    .exportFunc();
+
+  let instance = builder.instantiate({
+    "": {
+      throw_ref: Function.prototype.call.bind(fast_c_api.call_to_js),
+      // throw_ref: Function.prototype.call.bind(fast_c_api.throw_no_fallback),
+      print_ref: e => console.log(e),
+      tag: WebAssembly.JSTag,
+    }
+  });
+  // Catch with implicit wrapping.
+  assertSame(1, instance.exports.test(fast_c_api));
+  console.log("Wasm finished successfully");
 })();

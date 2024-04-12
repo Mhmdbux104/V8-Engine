@@ -41,6 +41,10 @@ class EntryFrameConstants : public AllStatic {
   static constexpr int kNextExitFrameFPOffset =
       -3 * kSystemPointerSize + -5 * kSystemPointerSize;
 #endif
+  static constexpr int kNextFastCallFrameFPOffset =
+      kNextExitFrameFPOffset - kSystemPointerSize;
+  static constexpr int kNextFastCallFramePCOffset =
+      kNextFastCallFrameFPOffset - kSystemPointerSize;
 };
 
 class WasmLiftoffSetupFrameConstants : public TypedFrameConstants {
