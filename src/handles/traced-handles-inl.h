@@ -21,7 +21,7 @@ TracedNode* TracedNodeBlock::AllocateNode() {
   return node;
 }
 
-TracedNode* TracedHandles::AllocateNode() {
+std::pair<TracedNodeBlock*, TracedNode*> TracedHandles::AllocateNode() {
   if (V8_UNLIKELY(usable_blocks_.empty())) {
     RefillUsableNodeBlocks();
   }
@@ -31,7 +31,7 @@ TracedNode* TracedHandles::AllocateNode() {
     usable_blocks_.Remove(block);
   }
   used_nodes_++;
-  return node;
+  return std::make_pair(block, node);
 }
 
 bool TracedHandles::NeedsTrackingInYoungNodes(Tagged<Object> object,
@@ -115,7 +115,7 @@ FullObjectSlot TracedHandles::Create(
     TracedReferenceHandling reference_handling) {
   DCHECK_NOT_NULL(slot);
   Tagged<Object> object(value);
-  auto* node = AllocateNode();
+  auto [block, node] = AllocateNode();
   const bool needs_young_bit_update = NeedsTrackingInYoungNodes(object, node);
   const bool has_old_host = NeedsToBeRemembered(object, node, slot, store_mode);
   const bool needs_black_allocation =
@@ -128,7 +128,11 @@ FullObjectSlot TracedHandles::Create(
   // Write barrier and young node tracking may be reordered, so move them below
   // `Publish()`.
   if (needs_young_bit_update) {
-    young_nodes_.push_back(node);
+    if (!block->HasYoungNodes()) {
+      young_blocks_.PushFront(block);
+    }
+    block->AddYoungNode(node->index());
+    DCHECK(block->HasYoungNodes());
   }
   if (needs_black_allocation) {
     WriteBarrier::MarkingFromGlobalHandle(object);
@@ -139,6 +143,50 @@ FullObjectSlot TracedHandles::Create(
   }
 #endif  // VERIFY_HEAP
   return result_slot;
+}
+
+TracedNodeBlock::YoungNodes::iterator::iterator(TracedNodeBlock* block)
+    : block_(block), young_nodes_(block->young_nodes_) {
+  Advance();
+}
+
+void TracedNodeBlock::YoungNodes::iterator::Advance() {
+  int idx = base::bits::CountTrailingZeros(young_nodes_);
+  DCHECK_LE(idx, 64);
+  if (idx < 64) {
+    young_nodes_ &= ~(uint64_t{1} << idx);
+    current_index_ = idx;
+  } else {
+    young_nodes_ = 0;
+    current_index_ = block_->capacity_;
+  }
+}
+
+TracedNodeBlock::YoungNodes::iterator TracedNodeBlock::YoungNodes::begin() {
+  return iterator(block_);
+}
+
+TracedNodeBlock::YoungNodes::iterator TracedNodeBlock::YoungNodes::end() {
+  return iterator(block_, 0, block_->capacity_);
+}
+
+TracedNodeBlock::YoungNodes::iterator&
+TracedNodeBlock::YoungNodes::iterator::operator++() {
+#if DEBUG
+  int idx = current_index_;
+#endif
+  Advance();
+#if DEBUG
+  DCHECK_LT(idx, current_index_);
+#endif
+  return *this;
+}
+
+TracedNodeBlock::YoungNodes::iterator
+TracedNodeBlock::YoungNodes::iterator::operator++(int) {
+  iterator retval = *this;
+  ++(*this);
+  return retval;
 }
 
 }  // namespace v8::internal
