@@ -355,6 +355,9 @@ void MarkCompactCollector::StartMarking() {
   // GC cycle. Both CppHeap and regular V8 heap will refer to this flag.
   use_background_threads_in_cycle_ = heap_->ShouldUseBackgroundThreads();
 
+  heap()->Unmark();
+  heap()->ActivateMajorGCFlag();
+
   // CppHeap's marker must be initialized before the V8 marker to allow
   // exchanging of worklists.
   if (heap_->cpp_heap()) {
@@ -393,7 +396,7 @@ void MarkCompactCollector::StartMarking() {
   // cache even longer in case the SFI is re-compiled.
   heap_->isolate()->compilation_cache()->MarkCompactPrologue();
 // Marking bits are cleared by the sweeper.
-#ifdef VERIFY_HEAP
+#if defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     VerifyMarkbitsAreClean();
   }
@@ -689,7 +692,7 @@ void MarkCompactCollector::Prepare() {
 #endif  // V8_COMPRESS_POINTERS
   }
 
-  if (heap_->new_space()) {
+  if (heap_->new_space() || v8_flags.sticky_mark_bits) {
     DCHECK_EQ(
         heap_->allocator()->new_space_allocator()->top(),
         heap_->allocator()->new_space_allocator()->original_top_acquire());
@@ -1059,7 +1062,7 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
     MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
     MutablePageMetadata* host_page_metadata =
         MutablePageMetadata::cast(host_chunk->Metadata());
-    DCHECK(host_chunk->InYoungGeneration());
+    DCHECK(Heap::InYoungGeneration(host));
     RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::NON_ATOMIC>(
         host_page_metadata, host_chunk->Offset(slot.address()));
     collector_->MarkRootObject(Root::kClientHeap, heap_object);
@@ -1314,7 +1317,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     if (value.IsStrongOrWeak()) {
       MemoryChunk* value_chunk = MemoryChunk::FromAddress(value.ptr());
       MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
-      if (value_chunk->InYoungGeneration()) {
+      if (Heap::InYoungGeneration(value)) {
         MutablePageMetadata* host_metadata =
             MutablePageMetadata::cast(host_chunk->Metadata());
         DCHECK_IMPLIES(value_chunk->IsToPage(),
@@ -2914,6 +2917,8 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     clearing_job_handle->Join();
   }
 
+  heap()->DeactivateMajorGCFlag();
+
   DCHECK(weak_objects_.transition_arrays.IsEmpty());
   DCHECK(weak_objects_.weak_references.IsEmpty());
   DCHECK(weak_objects_.weak_objects_in_code.IsEmpty());
@@ -4033,7 +4038,8 @@ class Evacuator final : public Malloced {
     // Note: The order of checks is important in this function.
     if (chunk->IsFlagSet(MemoryChunk::PAGE_NEW_OLD_PROMOTION))
       return kPageNewToOld;
-    if (chunk->InYoungGeneration()) return kObjectsNewToOld;
+    if (!v8_flags.sticky_mark_bits && chunk->InYoungGeneration())
+      return kObjectsNewToOld;
     return kObjectsOldToOld;
   }
 
@@ -4591,6 +4597,16 @@ void MarkCompactCollector::Evacuate() {
     verifier.Run();
   }
 #endif  // VERIFY_HEAP
+
+#if DEBUG
+  if (v8_flags.sticky_mark_bits) {
+    OldGenerationMemoryChunkIterator::ForAll(
+        heap_, [](MutablePageMetadata* chunk) {
+          DCHECK(!chunk->ContainsSlots<OLD_TO_NEW>());
+          DCHECK(!chunk->ContainsSlots<OLD_TO_NEW_BACKGROUND>());
+        });
+  }
+#endif
 }
 
 class UpdatingItem : public ParallelWorkItem {
@@ -4765,6 +4781,12 @@ class RememberedSetUpdatingItem : public UpdatingItem {
   void UpdateUntypedOldToNewPointers() {
     if (!chunk_->slot_set<old_to_new_type, AccessMode::NON_ATOMIC>()) return;
 
+    if (v8_flags.sticky_mark_bits) {
+      // TODO(bikineev): Handle old->shared promotion.
+      chunk_->ReleaseSlotSet(old_to_new_type);
+      return;
+    }
+
     const PtrComprCageBase cage_base = heap_->isolate();
     // Marking bits are cleared already when the page is already swept. This
     // is fine since in that case the sweeper has already removed dead invalid
@@ -4921,6 +4943,11 @@ class RememberedSetUpdatingItem : public UpdatingItem {
   void UpdateTypedOldToNewPointers(WritableJitPage& jit_page) {
     if (chunk_->typed_slot_set<OLD_TO_NEW, AccessMode::NON_ATOMIC>() == nullptr)
       return;
+    if (v8_flags.sticky_mark_bits) {
+      // TODO(bikineev): Handle old->shared promotion.
+      chunk_->ReleaseTypedSlotSet(OLD_TO_NEW);
+      return;
+    }
     const PtrComprCageBase cage_base = heap_->isolate();
     const auto check_and_update_old_to_new_slot_fn =
         [this, cage_base](FullMaybeObjectSlot slot) {
@@ -5142,6 +5169,10 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
 }
 
 void MarkCompactCollector::UpdatePointersInClientHeaps() {
+  if (v8_flags.sticky_mark_bits) {
+    // TODO(bikineev): Shared heap is currently not supported with sticky mark bits.
+    return;
+  }
   Isolate* const isolate = heap_->isolate();
   if (!isolate->is_shared_space_isolate()) return;
 
@@ -5408,6 +5439,10 @@ void MarkCompactCollector::StartSweepSpace(PagedSpace* space) {
     will_be_swept++;
   }
 
+  if (v8_flags.sticky_mark_bits && space->identity() == OLD_SPACE) {
+    static_cast<StickySpace*>(space)->SetAllocatedOldSize(space->Size());
+  }
+
   if (v8_flags.gc_verbose) {
     PrintIsolate(heap_->isolate(),
                  "sweeping: space=%s initialized_for_sweeping=%d",
@@ -5435,6 +5470,10 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
     surviving_object_size += static_cast<size_t>(object->Size(cage_base));
   }
   space->set_objects_size(surviving_object_size);
+  if (v8_flags.sticky_mark_bits && space->identity() == OLD_SPACE) {
+    static_cast<OldLargeObjectSpace*>(space)->set_allocated_old_size(
+        space->SizeOfObjects());
+  }
 }
 
 void MarkCompactCollector::Sweep() {
