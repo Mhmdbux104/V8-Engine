@@ -52,6 +52,24 @@
       "parentUuid": "68810960_b51eb50b",
       "revId": "9113922d6e9490e4b92fd1f0524d30502bfe45d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466ad726_3fd41ae6",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-12T08:52:55Z",
+      "side": 0,
+      "message": "In that case, I\u0027d suggest directly moving it to `CompactibleExternalEntityTable`, see also my other comment",
+      "parentUuid": "b9844b21_f611b650",
+      "revId": "9113922d6e9490e4b92fd1f0524d30502bfe45d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

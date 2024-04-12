@@ -210,6 +210,87 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24ede032_d6e63b52",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-12T08:52:55Z",
+      "side": 1,
+      "message": "Yeah I think so. There\u0027s nothing that would prevent an EPT entry in an LO object, although I think currently we don\u0027t have any",
+      "parentUuid": "41899b54_611fb7c5",
+      "range": {
+        "startLine": 159,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1298d2_a97c1f9d",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-12T08:52:55Z",
+      "side": 1,
+      "message": "I wonder, could we use the new `ExternalPointerTableEntry::MakeZappedEntry()` here instead? I guess it\u0027s made for pretty much this purpose here",
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3da6d1c_918729d1",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-12T08:52:55Z",
+      "side": 1,
+      "message": "Just a heads-up @wingo@igalia.com @hop2deep@gmail.com this method is moving into compactible-external-entity-table.h here https://chromium-review.googlesource.com/c/v8/v8/+/5401307/3/src/sandbox/compactible-external-entity-table.h which might cause issues during rebase, depending on which CL lands first. I think ultimately it should end up in the `CompactibleExternalEntityTable`",
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff2f720_1573ae84",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-12T08:52:55Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it even be true in this case?",
+      "range": {
+        "startLine": 311,
+        "startChar": 49,
+        "endLine": 311,
+        "endChar": 74
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c81114df_c20c5378",
         "filename": "src/sandbox/external-pointer-table-inl.h",
         "patchSetId": 24
@@ -227,6 +308,57 @@
         "endLine": 319,
         "endChar": 12
       },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2604555b_d95fa43d",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-12T08:52:55Z",
+      "side": 1,
+      "message": "Nit: I think this can be a `DCHECK_EQ` now",
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c64d077_e254483d",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-12T08:52:55Z",
+      "side": 1,
+      "message": "Nit: since it no longer has \"Into\" in the method name, maybe rename `other` to `destination` or something like that?",
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33849afa_14a4721e",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-12T08:52:55Z",
+      "side": 1,
+      "message": "Please rename this to `Base` which seems to be the more common name in V8, and is now also used in `CompactibleExternalEntityTable`",
       "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -139,6 +139,24 @@
       "parentUuid": "414b20b0_f8aeee41",
       "revId": "5cd54240d2b7383c609cfd9f6c91af6f11b02c0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf39bf65_ad714afd",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-12T08:52:55Z",
+      "side": 1,
+      "message": "Sure, sounds good!",
+      "parentUuid": "51ad173e_cab1e301",
+      "revId": "5cd54240d2b7383c609cfd9f6c91af6f11b02c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
