@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f07d93_8ee00fea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T10:12:46Z",
+      "side": 1,
+      "message": "PTAL :)",
+      "revId": "1c9ab90ab7703319f4c66ca531785e4152dd6688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f0ff38_382480dc",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-12T10:12:46Z",
+      "side": 1,
+      "message": "This used to be inline in MaglevGraphBuildingPhase::Run but I extracted here to not clutter ::Run too much with debug stuff.",
+      "range": {
+        "startLine": 2030,
+        "startChar": 0,
+        "endLine": 2034,
+        "endChar": 77
+      },
+      "revId": "1c9ab90ab7703319f4c66ca531785e4152dd6688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
