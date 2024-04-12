@@ -121,6 +121,24 @@
       "message": "This might be a useful class to have in one of the parent classes, maybe even the `ExternalEntityTable`? I guess all other sweep implementations could be written to use this",
       "revId": "5cd54240d2b7383c609cfd9f6c91af6f11b02c0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ad173e_cab1e301",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T06:36:51Z",
+      "side": 1,
+      "message": "Good point.  Would be happy to make a follow-up refactor; I hestitate to do it now given the other patches that are in-flight :)",
+      "parentUuid": "414b20b0_f8aeee41",
+      "revId": "5cd54240d2b7383c609cfd9f6c91af6f11b02c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

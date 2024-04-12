@@ -122,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5407ef3_fd506e12",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T06:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b3d330_63d0390a",
+      "range": {
+        "startLine": 319,
+        "startChar": 5,
+        "endLine": 319,
+        "endChar": 12
+      },
+      "revId": "733893472466be361cdc3c918b43e184c6b9d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebad2347_d9b49b97",
@@ -135,6 +159,30 @@
       "writtenOn": "2024-04-09T10:51:25Z",
       "side": 1,
       "message": "(Going through sequentially in the CL): Do we need compaction here? Entries will be promoted after at most 2 GCs here.",
+      "range": {
+        "startLine": 320,
+        "startChar": 41,
+        "endLine": 320,
+        "endChar": 64
+      },
+      "revId": "733893472466be361cdc3c918b43e184c6b9d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4c0d48_1fad0bc1",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T06:36:51Z",
+      "side": 1,
+      "message": "I think it could be a good idea in some circumstances.  The issue is that when you do EvacuateAndSweepAndCompact for a major GC, you will move segments from young to old.  Consider an oldspace with an EPT that is already compact and a newspace EPT that is sparse, for which the heuristics would kick off compaction.  After the major GC you would like a compact oldspace EPT, and prefer not to wait for the next major GC to handle it.  Allowing the young generation to trigger compaction gives us this property.",
+      "parentUuid": "ebad2347_d9b49b97",
       "range": {
         "startLine": 320,
         "startChar": 41,
