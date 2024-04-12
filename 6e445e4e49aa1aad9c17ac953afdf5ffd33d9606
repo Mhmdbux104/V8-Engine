@@ -16,6 +16,57 @@
       "message": "Hi Clemens,\nCould you take a look at this too please?",
       "revId": "6e445e4e49aa1aad9c17ac953afdf5ffd33d9606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e5b774_52a05110",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3415,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-12T16:03:27Z",
+      "side": 1,
+      "message": "At some point we should probably also have a mode where we generate no memory at all. Most WasmGC module will not have a memory.",
+      "revId": "6e445e4e49aa1aad9c17ac953afdf5ffd33d9606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa82b7a_2d14495b",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-12T16:03:27Z",
+      "side": 1,
+      "message": "Here we still add an extra memory. This should probably be removed?",
+      "revId": "6e445e4e49aa1aad9c17ac953afdf5ffd33d9606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e98b09_c8700192",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4296,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-12T16:03:27Z",
+      "side": 1,
+      "message": "What about init expressions? I guess they can\u0027t access memory at all, right? Should we just not declare any memory then when testing them, to speed things up?\n+Manos for this.",
+      "revId": "6e445e4e49aa1aad9c17ac953afdf5ffd33d9606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
