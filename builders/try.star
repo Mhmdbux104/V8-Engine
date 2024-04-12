@@ -344,6 +344,16 @@ try_builder(
 )
 
 try_builder(
+    name = "v8_win_arm64_compile_dbg",
+    bucket = "try",
+    cq_properties = CQ.EXP_100_PERCENT,
+    cq_branch_properties = CQ.EXP_100_PERCENT,
+    dimensions = {"host_class": "strong", "os": "Windows-10", "cpu": "x86-64"},
+    execution_timeout = 3600,
+    properties = {"default_targets": ["d8"]},
+)
+
+try_builder(
     name = "v8_win_msvc_light_compile_dbg",
     bucket = "try",
     cq_properties = CQ.OPTIONAL,
