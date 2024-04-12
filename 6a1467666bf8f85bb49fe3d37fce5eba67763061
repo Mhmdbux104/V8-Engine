@@ -16,6 +16,24 @@
       "message": "Hello,\n\nThis CL is causing a segmentation fault on the following unittest with `v8_enable_external_code_space \u003d false`:\n\n```\nv8_unittests --gtest_filter\u003dPoolTest.UnmapOnTeardown\n```\nTested on x64, ppc64 and s390x. Should the test be skipped?",
       "revId": "6a1467666bf8f85bb49fe3d37fce5eba67763061",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e5b1a6_75375694",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T07:58:31Z",
+      "side": 1,
+      "message": "Thanks for the report, I will file a followup fix.",
+      "parentUuid": "98df99ae_064789fd",
+      "revId": "6a1467666bf8f85bb49fe3d37fce5eba67763061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
