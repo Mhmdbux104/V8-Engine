@@ -16,6 +16,23 @@
       "message": "Thanks for the round of review.  There is a remaining issue to deal with young EPT references from young lospace objects.",
       "revId": "37f56f3c5aa70b630e234d5fa96929cf278fb530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e634031c_25796ead",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T14:24:57Z",
+      "side": 1,
+      "message": "Apologies, this dcheck is the wrong way around.  Will fix.",
+      "revId": "37f56f3c5aa70b630e234d5fa96929cf278fb530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
