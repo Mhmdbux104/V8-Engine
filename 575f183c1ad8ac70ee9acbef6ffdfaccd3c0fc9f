@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5847f34_b86cc294",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-12T13:20:06Z",
+      "side": 1,
+      "message": "there\u0027s also the possibility that you save to another context\u0027s slot (with StaContextSlot).",
+      "range": {
+        "startLine": 3004,
+        "startChar": 49,
+        "endLine": 3004,
+        "endChar": 71
+      },
+      "revId": "575f183c1ad8ac70ee9acbef6ffdfaccd3c0fc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594e0e4d_f2a20f2f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-12T13:20:06Z",
+      "side": 1,
+      "message": "I guess you could be robust against me optimising this away at some point by making this optional (only advancing the iterator if the current bytecode is `kLdaImmutableCurrentContextSlot`)",
+      "range": {
+        "startLine": 3009,
+        "startChar": 24,
+        "endLine": 3009,
+        "endChar": 55
+      },
+      "revId": "575f183c1ad8ac70ee9acbef6ffdfaccd3c0fc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
