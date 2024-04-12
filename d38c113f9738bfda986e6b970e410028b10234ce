@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "d38c113f9738bfda986e6b970e410028b10234ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd22d64_f42b1595",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6605,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-12T08:29:40Z",
+      "side": 1,
+      "message": "maybe move this check into `TryBuildLoadDataView`?",
+      "range": {
+        "startLine": 6603,
+        "startChar": 0,
+        "endLine": 6605,
+        "endChar": 3
+      },
+      "revId": "d38c113f9738bfda986e6b970e410028b10234ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
