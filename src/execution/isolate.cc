@@ -2998,6 +2998,21 @@ bool CallsCatchMethod(Isolate* isolate, Handle<BytecodeArray> bytecode_array,
     }
 
     iterator.Advance();
+    // While usually the next instruction is a Star, sometimes we store and
+    // reload from context first.
+    if (!iterator.done() &&
+        iterator.current_bytecode() == Bytecode::kStaCurrentContextSlot) {
+      unsigned int slot = iterator.GetIndexOperand(0);
+      iterator.Advance();
+      if (iterator.done() ||
+          iterator.current_bytecode() !=
+              Bytecode::kLdaImmutableCurrentContextSlot ||
+          iterator.GetIndexOperand(0) != slot) {
+        return false;
+      }
+      iterator.Advance();
+    }
+
     // Next instruction should be a Star (store accumulator to register)
     if (iterator.done() || !Bytecodes::IsAnyStar(iterator.current_bytecode())) {
       return false;
