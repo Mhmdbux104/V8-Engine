@@ -16,6 +16,57 @@
       "message": "Thibaud, please take a look as a main reviewer.\nJakob, can you please take a look the changes in frames.cc?",
       "revId": "626e959d823ac3d972a42f5cc8880e8eb628c8d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9774da9e_60eb36b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-12T10:54:38Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "626e959d823ac3d972a42f5cc8880e8eb628c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96190116_b473f345",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-12T10:54:38Z",
+      "side": 1,
+      "message": "Isn\u0027t `result` already set below?",
+      "revId": "626e959d823ac3d972a42f5cc8880e8eb628c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4439ba_737ee95b",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-12T10:54:38Z",
+      "side": 1,
+      "message": "Printing the error does not add much to the test, should we check some substring of the stack trace?",
+      "revId": "626e959d823ac3d972a42f5cc8880e8eb628c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
