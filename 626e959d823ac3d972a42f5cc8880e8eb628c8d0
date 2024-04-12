@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36546220_6a755ae1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-12T13:00:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "626e959d823ac3d972a42f5cc8880e8eb628c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a432203_186bbedb",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-12T13:00:42Z",
+      "side": 1,
+      "message": "I was going to recommend to have optimized code call the runtime function directly (to save overhead), but on second thought, for just the exceptional case it does make sense to optimize for code size rather than performance and go through the builtin.",
+      "range": {
+        "startLine": 1942,
+        "startChar": 6,
+        "endLine": 1942,
+        "endChar": 33
+      },
+      "revId": "626e959d823ac3d972a42f5cc8880e8eb628c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96190116_b473f345",
