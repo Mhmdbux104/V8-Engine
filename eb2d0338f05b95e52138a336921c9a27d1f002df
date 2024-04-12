@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5fc4fc_b81ab4be",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4032,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "This should be a `CHECK()` I think.\n\nthis currently should hold as the only case we come in here is for \"external string\" -\u003e \"thin string\". External strings are never in the young gen, so we should be good.",
+      "range": {
+        "startLine": 4032,
+        "startChar": 4,
+        "endLine": 4032,
+        "endChar": 10
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9718855f_0500005b",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "nit: Let\u0027s use an early return here (`if(!slots) return;`)",
+      "range": {
+        "startLine": 829,
+        "startChar": 6,
+        "endLine": 829,
+        "endChar": 11
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f25cf0_24647886",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "nit: inline parameter below",
+      "range": {
+        "startLine": 836,
+        "startChar": 11,
+        "endLine": 836,
+        "endChar": 15
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9eb7d2_e54fffe9",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "nit: You can drop \"..before a new mark begins.\"",
+      "range": {
+        "startLine": 846,
+        "startChar": 15,
+        "endLine": 846,
+        "endChar": 39
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d793868_befe565e",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "This is missing?",
+      "range": {
+        "startLine": 876,
+        "startChar": 9,
+        "endLine": 876,
+        "endChar": 14
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107211a1_8b1e5f7e",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "Please resoolve",
+      "range": {
+        "startLine": 559,
+        "startChar": 5,
+        "endLine": 559,
+        "endChar": 10
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f412f47_c6244b34",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "This needs to be resolved. There\u0027s no shared young gen at this point, so I don\u0027t think this can happen.",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73caed91_cfdfb7f4",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 10
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41899b54_611fb7c5",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "We should get the remembered set using the `host` object not not the slot.\n\nI guess we allow EPT in LO objects? @saelo@chromium.org?",
+      "range": {
+        "startLine": 159,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81114df_c20c5378",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "This check here is pretty late: Shouldn\u0027t we filter them out earlier?",
+      "range": {
+        "startLine": 319,
+        "startChar": 6,
+        "endLine": 319,
+        "endChar": 12
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb222e1c_8eb8d532",
+        "filename": "src/sandbox/isolate-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 1,
+      "message": "This cannot work for LO objects because there\u0027s no guarantee for slots.",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

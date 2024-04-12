@@ -34,6 +34,24 @@
       "parentUuid": "c9408344_983629f0",
       "revId": "9113922d6e9490e4b92fd1f0524d30502bfe45d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9844b21_f611b650",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-12T08:46:19Z",
+      "side": 0,
+      "message": "Could we factor out such trivial changes into a separate CL before this lands?",
+      "parentUuid": "68810960_b51eb50b",
+      "revId": "9113922d6e9490e4b92fd1f0524d30502bfe45d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
