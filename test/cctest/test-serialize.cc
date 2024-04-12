@@ -142,6 +142,10 @@ class TestSerializer {
 
 namespace {
 
+static constexpr Snapshot::SerializerFlags kDefaultSerializerFlagsForTesting =
+    Snapshot::kDefaultSerializerFlags |
+    Snapshot::kAllowDuplicateExternalReferencesForTesting;
+
 enum CodeCacheType { kLazy, kEager, kAfterExecute };
 
 void DisableAlwaysOpt() {
@@ -161,8 +165,16 @@ base::Vector<const uint8_t> WritePayload(
 // Convenience wrapper around the convenience wrapper.
 v8::StartupData CreateSnapshotDataBlob(const char* embedded_source) {
   v8::StartupData data = CreateSnapshotDataBlobInternal(
-      v8::SnapshotCreator::FunctionCodeHandling::kClear, embedded_source);
+      v8::SnapshotCreator::FunctionCodeHandling::kClear, embedded_source,
+      kDefaultSerializerFlagsForTesting);
   return data;
+}
+
+v8::StartupData CreateBlob(
+    v8::SnapshotCreator* creator,
+    SnapshotCreator::FunctionCodeHandling function_code_handling) {
+  return SnapshotCreatorImpl::FromSnapshotCreator(creator)->CreateBlob(
+      function_code_handling, kDefaultSerializerFlagsForTesting);
 }
 
 StartupBlobs Serialize(v8::Isolate* isolate) {
@@ -208,13 +220,13 @@ StartupBlobs Serialize(v8::Isolate* isolate) {
   }
 
   ReadOnlySerializer read_only_serializer(i_isolate,
-                                          Snapshot::kDefaultSerializerFlags);
+                                          kDefaultSerializerFlagsForTesting);
   read_only_serializer.Serialize();
 
   SharedHeapSerializer shared_space_serializer(
-      i_isolate, Snapshot::kDefaultSerializerFlags);
+      i_isolate, kDefaultSerializerFlagsForTesting);
 
-  StartupSerializer ser(i_isolate, Snapshot::kDefaultSerializerFlags,
+  StartupSerializer ser(i_isolate, kDefaultSerializerFlagsForTesting,
                         &shared_space_serializer);
   ser.SerializeStrongReferences(no_gc);
 
@@ -427,20 +439,20 @@ static void SerializeContext(base::Vector<const uint8_t>* startup_blob_out,
     DisallowGarbageCollection no_gc;
     SnapshotByteSink read_only_sink;
     ReadOnlySerializer read_only_serializer(isolate,
-                                            Snapshot::kDefaultSerializerFlags);
+                                            kDefaultSerializerFlagsForTesting);
     read_only_serializer.Serialize();
 
     SharedHeapSerializer shared_space_serializer(
-        isolate, Snapshot::kDefaultSerializerFlags);
+        isolate, kDefaultSerializerFlagsForTesting);
 
     SnapshotByteSink startup_sink;
     StartupSerializer startup_serializer(
-        isolate, Snapshot::kDefaultSerializerFlags, &shared_space_serializer);
+        isolate, kDefaultSerializerFlagsForTesting, &shared_space_serializer);
     startup_serializer.SerializeStrongReferences(no_gc);
 
     SnapshotByteSink context_sink;
     ContextSerializer context_serializer(
-        isolate, Snapshot::kDefaultSerializerFlags, &startup_serializer,
+        isolate, kDefaultSerializerFlagsForTesting, &startup_serializer,
         SerializeEmbedderFieldsCallback(v8::SerializeInternalFieldsCallback()));
     context_serializer.Serialize(&raw_context, no_gc);
 
@@ -622,21 +634,21 @@ static void SerializeCustomContext(
 
       SnapshotByteSink read_only_sink;
       ReadOnlySerializer read_only_serializer(
-          i_isolate, Snapshot::kDefaultSerializerFlags);
+          i_isolate, kDefaultSerializerFlagsForTesting);
       read_only_serializer.Serialize();
 
       SharedHeapSerializer shared_space_serializer(
-          i_isolate, Snapshot::kDefaultSerializerFlags);
+          i_isolate, kDefaultSerializerFlagsForTesting);
 
       SnapshotByteSink startup_sink;
       StartupSerializer startup_serializer(i_isolate,
-                                           Snapshot::kDefaultSerializerFlags,
+                                           kDefaultSerializerFlagsForTesting,
                                            &shared_space_serializer);
       startup_serializer.SerializeStrongReferences(no_gc);
 
       SnapshotByteSink context_sink;
       ContextSerializer context_serializer(
-          i_isolate, Snapshot::kDefaultSerializerFlags, &startup_serializer,
+          i_isolate, kDefaultSerializerFlagsForTesting, &startup_serializer,
           SerializeEmbedderFieldsCallback(
               v8::SerializeInternalFieldsCallback()));
       context_serializer.Serialize(&raw_context, no_gc);
@@ -887,8 +899,8 @@ void TestCustomSnapshotDataBlobWithIrregexpCode(
       "f(); f(); g(); g(); h(); h(); i(); i();\n";
 
   DisableEmbeddedBlobRefcounting();
-  v8::StartupData data1 =
-      CreateSnapshotDataBlobInternal(function_code_handling, source);
+  v8::StartupData data1 = CreateSnapshotDataBlobInternal(
+      function_code_handling, source, kDefaultSerializerFlagsForTesting);
 
   v8::Isolate::CreateParams params1;
   params1.snapshot_blob = &data1;
@@ -1046,7 +1058,7 @@ void TypedArrayTestHelper(
                        SerializeInternalFields, reinterpret_cast<void*>(2016)));
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -1220,7 +1232,7 @@ UNINITIALIZED_TEST(CustomSnapshotDataBlobDetachedArrayBuffer) {
                        SerializeInternalFields, reinterpret_cast<void*>(2016)));
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -1295,7 +1307,7 @@ UNINITIALIZED_TEST(CustomSnapshotDataBlobOnOrOffHeapTypedArray) {
                        SerializeInternalFields, reinterpret_cast<void*>(2016)));
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -1349,7 +1361,7 @@ UNINITIALIZED_TEST(CustomSnapshotDataBlobTypedArrayNoEmbedderFieldCallback) {
       creator.SetDefaultContext(context, v8::SerializeInternalFieldsCallback());
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -1551,7 +1563,8 @@ UNINITIALIZED_TEST(SnapshotDataBlobWithWarmup) {
 
   DisableEmbeddedBlobRefcounting();
   v8::StartupData cold = CreateSnapshotDataBlob(nullptr);
-  v8::StartupData warm = WarmUpSnapshotDataBlobInternal(cold, warmup);
+  v8::StartupData warm = WarmUpSnapshotDataBlobInternal(
+      cold, warmup, kDefaultSerializerFlagsForTesting);
   delete[] cold.data;
 
   v8::Isolate::CreateParams params;
@@ -1587,7 +1600,8 @@ UNINITIALIZED_TEST(CustomSnapshotDataBlobWithWarmup) {
 
   DisableEmbeddedBlobRefcounting();
   v8::StartupData cold = CreateSnapshotDataBlob(source);
-  v8::StartupData warm = WarmUpSnapshotDataBlobInternal(cold, warmup);
+  v8::StartupData warm = WarmUpSnapshotDataBlobInternal(
+      cold, warmup, kDefaultSerializerFlagsForTesting);
   delete[] cold.data;
 
   v8::Isolate::CreateParams params;
@@ -1635,7 +1649,7 @@ v8::StartupData CreateCustomSnapshotWithKeep() {
       creator.SetDefaultContext(context);
     }
   }
-  return creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kKeep);
+  return CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kKeep);
 }
 }  // namespace
 
@@ -3419,7 +3433,7 @@ UNINITIALIZED_TEST(SnapshotCreatorMultipleContexts) {
       CHECK_EQ(1u, creator.AddContext(context));
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams params;
@@ -3560,7 +3574,7 @@ UNINITIALIZED_TEST(SnapshotCreatorExternalReferences) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   CHECK_EQ(1, serializable_one_byte_resource.dispose_count());
@@ -3641,7 +3655,7 @@ UNINITIALIZED_TEST(SnapshotCreatorShortExternalReferences) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   // Deserialize with an incomplete list of external references.
@@ -3698,7 +3712,8 @@ v8::StartupData CreateSnapshotWithDefaultAndCustom() {
       creator.AddContext(context);
     }
   }
-  return creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+  return CreateBlob(&creator,
+                    v8::SnapshotCreator::FunctionCodeHandling::kClear);
 }
 }  // namespace
 
@@ -3749,7 +3764,8 @@ v8::StartupData CreateCustomSnapshotWithPreparseDataAndNoOuterScope() {
       creator.SetDefaultContext(context);
     }
   }
-  return creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+  return CreateBlob(&creator,
+                    v8::SnapshotCreator::FunctionCodeHandling::kClear);
 }
 
 UNINITIALIZED_TEST(SnapshotCreatorPreparseDataAndNoOuterScope) {
@@ -3792,7 +3808,7 @@ v8::StartupData CreateCustomSnapshotArrayJoinWithKeep() {
       creator.SetDefaultContext(context);
     }
   }
-  return creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kKeep);
+  return CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kKeep);
 }
 
 UNINITIALIZED_TEST(SnapshotCreatorArrayJoinWithKeep) {
@@ -3838,7 +3854,7 @@ v8::StartupData CreateCustomSnapshotWithDuplicateFunctions() {
       creator.SetDefaultContext(context);
     }
   }
-  return creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kKeep);
+  return CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kKeep);
 }
 
 UNINITIALIZED_TEST(SnapshotCreatorDuplicateFunctions) {
@@ -3943,7 +3959,7 @@ UNINITIALIZED_TEST(SnapshotCreatorUnknownExternalReferences) {
     creator.SetDefaultContext(context);
   }
   v8::StartupData blob =
-      creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+      CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
 
   delete[] blob.data;
   FreeCurrentEmbeddedBlob();
@@ -4015,7 +4031,7 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
       CHECK_EQ(1u, creator.AddData(global_template));
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
 
     delete a1;
     delete b1;
@@ -4242,8 +4258,8 @@ UNINITIALIZED_TEST(SerializeContextData) {
                                   serialize_context_data);
       }
 
-      blob =
-          creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+      blob = CreateBlob(&creator,
+                        v8::SnapshotCreator::FunctionCodeHandling::kClear);
     }
 
     {
@@ -4311,8 +4327,8 @@ UNINITIALIZED_TEST(SerializeContextData) {
                                        serialize_context_data));
       }
 
-      blob =
-          creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+      blob = CreateBlob(&creator,
+                        v8::SnapshotCreator::FunctionCodeHandling::kClear);
     }
 
     {
@@ -4443,7 +4459,7 @@ UNINITIALIZED_TEST(SerializeApiWrapperData) {
                                 serialize_api_fields);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
     CHECK_EQ(special_objects_encountered, 1);
   }
   {
@@ -4558,7 +4574,7 @@ UNINITIALIZED_TEST(SnapshotCreatorAddData) {
     }
 
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   {
@@ -4672,7 +4688,7 @@ UNINITIALIZED_TEST(SnapshotCreatorAddData) {
     }
     delete[] blob.data;
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
   {
     v8::Isolate::CreateParams params;
@@ -4728,7 +4744,7 @@ TEST(SnapshotCreatorUnknownHandles) {
     }
 
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
   delete[] blob.data;
 }
@@ -4875,7 +4891,7 @@ UNINITIALIZED_TEST(SnapshotCreatorIncludeGlobalProxy) {
                                                reinterpret_cast<void*>(2016))));
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   {
@@ -5014,7 +5030,7 @@ UNINITIALIZED_TEST(ReinitializeHashSeedJSCollectionRehashable) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
     CHECK(blob.CanBeRehashed());
   }
 
@@ -5083,7 +5099,7 @@ UNINITIALIZED_TEST(ReinitializeHashSeedRehashable) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
     CHECK(blob.CanBeRehashed());
   }
 
@@ -5172,7 +5188,7 @@ UNINITIALIZED_TEST(ClassFields) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -5228,7 +5244,7 @@ UNINITIALIZED_TEST(ClassFieldsReferencePrivateInInitializer) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -5285,7 +5301,7 @@ UNINITIALIZED_TEST(ClassFieldsReferenceClassVariable) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -5348,7 +5364,7 @@ UNINITIALIZED_TEST(ClassFieldsNested) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -5416,7 +5432,7 @@ UNINITIALIZED_TEST(ClassPrivateMethods) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -5515,7 +5531,7 @@ UNINITIALIZED_TEST(ClassFieldsWithInheritance) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -5570,7 +5586,7 @@ UNINITIALIZED_TEST(ClassFieldsRecalcPrivateNames) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -5686,7 +5702,7 @@ UNINITIALIZED_TEST(ClassFieldsWithBindings) {
       creator.SetDefaultContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -5746,7 +5762,7 @@ UNINITIALIZED_TEST(WeakArraySerializationInSnapshot) {
                        SerializeInternalFields, reinterpret_cast<void*>(2016)));
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams create_params;
@@ -5896,7 +5912,7 @@ UNINITIALIZED_TEST(SnapshotCreatorAnonClassWithKeep) {
     }
   }
   v8::StartupData blob =
-      creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kKeep);
+      CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kKeep);
 
   delete[] blob.data;
 }
@@ -5930,7 +5946,7 @@ UNINITIALIZED_TEST(SnapshotCreatorDontDeferByteArrayForTypedArray) {
     }
 
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
     CHECK(blob.raw_size > 0 && blob.data != nullptr);
   }
   {
@@ -5987,7 +6003,7 @@ UNINITIALIZED_TEST(NoStackFrameCacheSerialization) {
     }
   }
   v8::StartupData blob =
-      creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kKeep);
+      CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kKeep);
 
   delete[] blob.data;
 }
@@ -6099,7 +6115,7 @@ UNINITIALIZED_TEST(BreakPointAccessorContextSnapshot) {
       creator.AddContext(context);
     }
     blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+        CreateBlob(&creator, v8::SnapshotCreator::FunctionCodeHandling::kClear);
   }
 
   v8::Isolate::CreateParams params;

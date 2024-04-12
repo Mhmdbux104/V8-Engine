@@ -68,6 +68,25 @@ StartupSerializer::StartupSerializer(
       accessor_infos_(isolate->heap()),
       function_template_infos_(isolate->heap()) {
   InitializeCodeAddressMap();
+  // Make sure that every isolate-independent entry in the external reference
+  // table encodes to its own index (i.e. that there are no duplicate entries).
+  //
+  // We need to make sure that nothing is duplicated in the serializer that
+  // isn't duplicated in the deserializer, to avoid false sharing, and the
+  // easiest way to do that is to make sure there are zero duplicates during
+  // serialization (duplicates during deserialization are fine, since two
+  // serialized indicides will simply refer to two duplicated entries in the
+  // table).
+  //
+  // If this DCHECK fires, you probably need to disable ICF for your snapshot
+  // generation. See also: crbug.com/41321762, crbug.com/327245456
+  if (!(flags & Snapshot::kAllowDuplicateExternalReferencesForTesting)) {
+    ExternalReferenceTable* table = isolate->external_reference_table();
+    for (uint32_t i = 0; i < ExternalReferenceTable::kSizeIsolateIndependent;
+         ++i) {
+      CHECK_EQ(i, EncodeExternalReference(table->address(i)).index());
+    }
+  }
 }
 
 StartupSerializer::~StartupSerializer() {
