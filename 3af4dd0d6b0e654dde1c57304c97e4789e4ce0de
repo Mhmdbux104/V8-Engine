@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e25e31d_78a33c7f",
+        "filename": "src/objects/deoptimization-data.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-12T08:50:22Z",
+      "side": 1,
+      "message": "maybe it\u0027s worth changing the `ReadUnalignedValue(const char p[sizeof(V)])` overload to `ReadUnalignedValue(const char* p)` so that you can use it here...",
+      "range": {
+        "startLine": 163,
+        "startChar": 14,
+        "endLine": 163,
+        "endChar": 32
+      },
+      "revId": "3af4dd0d6b0e654dde1c57304c97e4789e4ce0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
