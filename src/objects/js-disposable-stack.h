@@ -38,8 +38,14 @@ class JSDisposableStack
   static void Add(Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
                   Handle<Object> value, Handle<Object> method);
 
-  static Tagged<Object> DisposeResources(
-      Isolate* isolate, Handle<JSDisposableStack> disposable_stack);
+  static MaybeHandle<JSObject> DisposeResources(
+      Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
+      Handle<JSObject> suppressed_error);
+
+  static Tagged<Object> CallDisposeMethod(Isolate* isolate,
+                                          Handle<Object> exception_obj,
+                                          Handle<Object> method,
+                                          Handle<Object> value);
 
   TQ_OBJECT_CONSTRUCTORS(JSDisposableStack)
 };

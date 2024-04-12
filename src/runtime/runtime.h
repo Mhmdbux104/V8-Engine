@@ -319,7 +319,7 @@ namespace internal {
   F(DefineGetterPropertyUnchecked, 4, 1)                               \
   F(DefineSetterPropertyUnchecked, 4, 1)                               \
   F(DeleteProperty, 3, 1)                                              \
-  F(DisposeDisposableStack, 1, 1)                                      \
+  F(DisposeDisposableStack, 2, 1)                                      \
   F(GetDerivedMap, 2, 1)                                               \
   F(GetFunctionName, 1, 1)                                             \
   F(GetOwnPropertyDescriptor, 2, 1)                                    \
@@ -360,6 +360,7 @@ namespace internal {
   F(SetOwnPropertyIgnoreAttributes, 4, 1)                              \
   F(ShrinkNameDictionary, 1, 1)                                        \
   F(ShrinkSwissNameDictionary, 1, 1)                                   \
+  F(ConstructSuppressedErrorHelper, 1, 1)                              \
   F(ToFastProperties, 1, 1)                                            \
   F(ToLength, 1, 1)                                                    \
   F(ToName, 1, 1)                                                      \
