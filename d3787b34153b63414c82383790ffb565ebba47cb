@@ -16,6 +16,29 @@
       "message": "Node fix in https://github.com/v8/node/pull/176",
       "revId": "d3787b34153b63414c82383790ffb565ebba47cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be822b8d_9d3e7244",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-04-12T16:01:35Z",
+      "side": 1,
+      "message": "Nit: spelling",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "d3787b34153b63414c82383790ffb565ebba47cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
