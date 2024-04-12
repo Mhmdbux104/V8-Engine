@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8119e27b_7b242149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-04-12T15:26:15Z",
+      "side": 1,
+      "message": "Hi Clemens,\nCould you take a look at this too please?",
+      "revId": "6e445e4e49aa1aad9c17ac953afdf5ffd33d9606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
