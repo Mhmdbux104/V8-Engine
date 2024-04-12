@@ -266,6 +266,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e54bd94_ce262656",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-12T10:13:56Z",
+      "side": 1,
+      "message": "Thanks, refactored to https://chromium-review.googlesource.com/c/v8/v8/+/5447247 (as I just mentioned below, but wanted to make sure this point is addressed :)",
+      "parentUuid": "a3da6d1c_918729d1",
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bff2f720_1573ae84",
