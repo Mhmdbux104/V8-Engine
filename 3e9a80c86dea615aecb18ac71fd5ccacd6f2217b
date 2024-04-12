@@ -16,6 +16,24 @@
       "message": "Thanks for the review!",
       "revId": "3e9a80c86dea615aecb18ac71fd5ccacd6f2217b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7715805_647696ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-12T15:44:49Z",
+      "side": 1,
+      "message": "Oh no! I removed the change in src/heap and thus lost your CR+1 :/",
+      "parentUuid": "1f61ed91_1ae0c6d3",
+      "revId": "3e9a80c86dea615aecb18ac71fd5ccacd6f2217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
