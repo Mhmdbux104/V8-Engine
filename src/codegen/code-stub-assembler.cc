@@ -4862,7 +4862,8 @@ TNode<JSArray> CodeStubAssembler::ExtractFastJSArray(TNode<Context> context,
 TNode<JSArray> CodeStubAssembler::CloneFastJSArray(
     TNode<Context> context, TNode<JSArray> array,
     base::Optional<TNode<AllocationSite>> allocation_site,
-    HoleConversionMode convert_holes) {
+    HoleConversionMode convert_holes, bool use_cow) {
+  Print("CSA / CloneFastJSArray\n");
   // TODO(dhai): we should be able to assert IsFastJSArray(array) here, but this
   // function is also used to copy boilerplates even when the no-elements
   // protector is invalid. This function should be renamed to reflect its uses.
@@ -4889,7 +4890,9 @@ TNode<JSArray> CodeStubAssembler::CloneFastJSArray(
       base::Optional<TNode<BInt>>(IntPtrOrSmiConstant<BInt>(0)),
       base::Optional<TNode<BInt>>(TaggedToParameter<BInt>(CAST(length))),
       base::Optional<TNode<BInt>>(base::nullopt),
-      ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW, nullptr,
+      use_cow ? ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW :
+      ExtractFixedArrayFlag::kAllFixedArrays,
+      nullptr,
       var_elements_kind.value());
   var_new_elements = new_elements;
   Goto(&allocate_jsarray);

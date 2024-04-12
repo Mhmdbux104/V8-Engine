@@ -1925,5 +1925,73 @@ GENERATE_ARRAY_CTOR(SingleArgument, HoleyDouble, HOLEY_DOUBLE_ELEMENTS,
 
 #undef GENERATE_ARRAY_CTOR
 
+TF_BUILTIN(CreateArrayFromNonShallowBoilerplate, CodeStubAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto allocation_site = Parameter<AllocationSite>(Descriptor::kAllocationSite);
+  auto boilerplate =
+      Parameter<JSArray>(Descriptor::kBoilerplate);
+  Print("CloneNonShallowArray");
+  Print(boilerplate);
+
+  constexpr bool kUseCow = false;
+  auto array = CloneFastJSArray(context, boilerplate, allocation_site, HoleConversionMode::kDontConvert, kUseCow);
+  // Fixup the array by cloning each element (if it's an object or an array).
+
+  // FIXME: arrays too? or just objects?
+
+  // Idea: set the "shallow copyable" flag only if all elements kinds are well behaving?
+
+  Print(array);
+
+  TNode<FixedArrayBase> elements = LoadElements(array);
+
+  CSA_DCHECK(this, TaggedNotEqual(LoadMap(elements), FixedCOWArrayMapConstant()));
+
+  auto length = LoadFixedArrayBaseLength(elements);
+      TNode<Int32T> elements_kind = LoadElementsKind(array);
+
+  Label done(this), unreachable(this);
+  // Double arrays don't contain references to further arrays or objects.
+    GotoIf(Int32GreaterThan(elements_kind,
+                                Int32Constant(TERMINAL_FAST_ELEMENTS_KIND)),
+           &done);
+
+
+ Print(length);
+  // FIXME: now elements might be FixedDoubleArray???
+
+auto loop_body = [&](TNode<IntPtrT> index) {
+  Print("Iterating");
+        //const TNode<AnyTaggedT> element = Load<AnyTaggedT>(array, offset);
+
+        //Store(array, delta_offset, element);
+
+        auto element = LoadFixedArrayBaseElementAsTagged(elements, index, elements_kind, &unreachable, &unreachable);
+
+
+
+        Print(element);
+      };
+
+      BuildFastLoop<IntPtrT>(
+          IntPtrConstant(0), SmiUntag(length),
+          loop_body, 1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+/*      BuildFastLoop<IntPtrT>(
+          IntPtrConstant(0), IntPtrSub(SmiUntag(length), IntPtrConstant(1)),
+          loop_body, 1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);*/
+  Goto(&done);
+
+  BIND(&unreachable);
+  Unreachable();
+  // FIXME: fixup references to arrays and objects inside the array.
+  // FIXME: for arrays, do we get the nested allocationsite or what?
+
+
+  // FIXME: test that arrays with HeapNumbers work
+  // FIXME: test different elements kinds
+  BIND(&done);
+  Return(array);
+}
+
 }  // namespace internal
 }  // namespace v8
