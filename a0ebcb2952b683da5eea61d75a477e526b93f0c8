@@ -16,6 +16,40 @@
       "message": "PTAL! :)",
       "revId": "a0ebcb2952b683da5eea61d75a477e526b93f0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d27f376_eb1f80b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-12T09:07:20Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "a0ebcb2952b683da5eea61d75a477e526b93f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f406ab77_1c2bd218",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-12T09:07:20Z",
+      "side": 1,
+      "message": "So could we test `ActiveTierIsTurbofan(test_osr);`\nand test that this is invalidated by the deopt below?",
+      "revId": "a0ebcb2952b683da5eea61d75a477e526b93f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
