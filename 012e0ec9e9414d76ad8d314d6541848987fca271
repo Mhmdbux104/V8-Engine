@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6234e95_e6a85495",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-12T11:51:12Z",
+      "side": 1,
+      "message": "requires first branch argument.",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 28
+      },
+      "revId": "012e0ec9e9414d76ad8d314d6541848987fca271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
