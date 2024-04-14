@@ -9,6 +9,7 @@
 
 #include "src/base/atomic-utils.h"
 #include "src/common/globals.h"
+#include "src/heap/memory-chunk.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/map.h"
 #include "src/utils/utils.h"
@@ -36,7 +37,7 @@ class MarkBit final {
   inline bool Set();
 
   template <AccessMode mode = AccessMode::NON_ATOMIC>
-  inline bool Get();
+  inline bool Get() const;
 
   // The function returns true if it succeeded to
   // transition the bit from 1 to 0. Only works in non-atomic contexts.
@@ -47,6 +48,9 @@ class MarkBit final {
     return cell_ == other.cell_ && mask_ == other.mask_;
   }
 #endif
+
+  const CellType* CellAddress() const { return cell_; }
+  CellType Mask() const { return mask_; }
 
  private:
   inline MarkBit(CellType* cell, CellType mask) : cell_(cell), mask_(mask) {}
@@ -71,12 +75,12 @@ inline bool MarkBit::Set<AccessMode::ATOMIC>() {
 }
 
 template <>
-inline bool MarkBit::Get<AccessMode::NON_ATOMIC>() {
+inline bool MarkBit::Get<AccessMode::NON_ATOMIC>() const {
   return (*cell_ & mask_) != 0;
 }
 
 template <>
-inline bool MarkBit::Get<AccessMode::ATOMIC>() {
+inline bool MarkBit::Get<AccessMode::ATOMIC>() const {
   return (base::AsAtomicWord::Acquire_Load(cell_) & mask_) != 0;
 }
 
@@ -110,7 +114,9 @@ class V8_EXPORT_PRIVATE MarkingBitmap final {
   // The size of the bitmap in bytes is CellsCount() * kBytesPerCell.
   static constexpr size_t kSize = kCellsCount * kBytesPerCell;
 
-  V8_INLINE static constexpr MarkBitIndex AddressToIndex(Address address);
+  V8_INLINE static constexpr MarkBitIndex AddressToIndex(Address address) {
+    return MemoryChunk::AddressToOffset(address) >> kTaggedSizeLog2;
+  }
 
   V8_INLINE static constexpr MarkBitIndex LimitAddressToIndex(Address address);
 
@@ -146,6 +152,8 @@ class V8_EXPORT_PRIVATE MarkingBitmap final {
   // Gets the MarkBit for an `address` which may be unaligned (include the tag
   // bit).
   V8_INLINE static MarkBit MarkBitFromAddress(Address address);
+
+  static MarkBit MarkBitFromAddressImpl(Address address);
 
   MarkingBitmap() = default;
   MarkingBitmap(const MarkingBitmap&) = delete;
@@ -199,9 +207,9 @@ class V8_EXPORT_PRIVATE MarkingBitmap final {
   static inline Address FindPreviousValidObject(const PageMetadata* page,
                                                 Address maybe_inner_ptr);
 
- private:
   V8_INLINE static MarkingBitmap* FromAddress(Address address);
 
+ private:
   // Sets bits in the given cell. The mask specifies bits to set: if a
   // bit is set in the mask then the corresponding bit is set in the cell.
   template <AccessMode mode>
