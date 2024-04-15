@@ -16,6 +16,98 @@
       "message": "I\u0027ve changed the escape analysis to use a 3 value type. PTAL again!",
       "revId": "0b0809c25ad202cf2b16180caefd568c08bab765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da52fc2c_22c001a5",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-15T15:37:46Z",
+      "side": 1,
+      "message": "is `HasEscaped` enough?",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 55
+      },
+      "revId": "0b0809c25ad202cf2b16180caefd568c08bab765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd14e2d_8e19ca92",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-15T15:37:46Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 241,
+        "startChar": 11,
+        "endLine": 241,
+        "endChar": 57
+      },
+      "revId": "0b0809c25ad202cf2b16180caefd568c08bab765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0897b35c_db3507eb",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4999,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-15T15:37:46Z",
+      "side": 1,
+      "message": "how about \"Elided\"?",
+      "range": {
+        "startLine": 4999,
+        "startChar": 2,
+        "endLine": 4999,
+        "endChar": 11
+      },
+      "revId": "0b0809c25ad202cf2b16180caefd568c08bab765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8c61f5_a9233c66",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5042,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-15T15:37:46Z",
+      "side": 1,
+      "message": "should these DCHECK for `!HasBeenAnalysed`, to make sure we\u0027re not operating on already processed nodes?",
+      "range": {
+        "startLine": 5042,
+        "startChar": 7,
+        "endLine": 5042,
+        "endChar": 17
+      },
+      "revId": "0b0809c25ad202cf2b16180caefd568c08bab765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
