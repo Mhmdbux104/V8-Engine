@@ -16,6 +16,23 @@
       "message": "This patch is refactored out of https://chromium-review.googlesource.com/c/v8/v8/+/5185345.",
       "revId": "e0761239bc30bcb413c8f07d00908418adec0a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a32086_e5aa9154",
+        "filename": "src/objects/embedder-data-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-15T14:38:44Z",
+      "side": 1,
+      "message": "This change is only tangentially related; see https://chromium-review.googlesource.com/c/v8/v8/+/5185345/comments/6019ba2d_6e816628.",
+      "revId": "e0761239bc30bcb413c8f07d00908418adec0a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
