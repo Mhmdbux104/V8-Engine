@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fed3fd_72c8e097",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-15T10:47:34Z",
+      "side": 1,
+      "message": "Acknowledged. Thanks for clarifying.",
+      "parentUuid": "d71ddcba_097fc3f1",
+      "range": {
+        "startLine": 647,
+        "startChar": 2,
+        "endLine": 647,
+        "endChar": 11
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e714bc5c_b5b7f653",
