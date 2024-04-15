@@ -2632,6 +2632,44 @@ Handle<Object> Factory::NewInvalidStringLengthError() {
   return NewRangeError(MessageTemplate::kInvalidStringLength);
 }
 
+MaybeHandle<JSObject> Factory::NewSuppressedErrorAtDisposal(
+    Isolate* isolate, Handle<JSFunction> target, Handle<Object> new_target,
+    Handle<Object> message, Handle<Object> error,
+    Handle<Object> suppressed_error) {
+  FrameSkipMode mode = SKIP_FIRST;
+  Handle<Object> caller;
+
+  // When we're passed a JSFunction as new target, we can skip frames until that
+  // specific function is seen instead of unconditionally skipping the first
+  // frame.
+  if (IsJSFunction(*new_target)) {
+    mode = SKIP_UNTIL_SEEN;
+    caller = new_target;
+  }
+
+  Handle<JSObject> err;
+  MaybeHandle<JSObject> maybe_err =
+      ErrorUtils::Construct(isolate, target, new_target, message,
+                            isolate->factory()->undefined_value(), mode, caller,
+                            ErrorUtils::StackTraceCollection::kEnabled);
+  if (maybe_err.ToHandle(&err)) {
+    RETURN_ON_EXCEPTION(
+        isolate,
+        JSObject::SetOwnPropertyIgnoreAttributes(
+            err, isolate->factory()->error_string(), error, DONT_ENUM),
+        JSObject);
+
+    RETURN_ON_EXCEPTION(isolate,
+                        JSObject::SetOwnPropertyIgnoreAttributes(
+                            err, isolate->factory()->suppressed_string(),
+                            suppressed_error, DONT_ENUM),
+                        JSObject);
+    return err;
+  }
+
+  return maybe_err;
+}
+
 #define DEFINE_ERROR(NAME, name)                                         \
   Handle<JSObject> Factory::New##NAME(                                   \
       MessageTemplate template_index,                                    \
@@ -2643,6 +2681,7 @@ DEFINE_ERROR(EvalError, eval_error)
 DEFINE_ERROR(RangeError, range_error)
 DEFINE_ERROR(ReferenceError, reference_error)
 DEFINE_ERROR(SyntaxError, syntax_error)
+DEFINE_ERROR(SuppressedError, suppressed_error)
 DEFINE_ERROR(TypeError, type_error)
 DEFINE_ERROR(WasmCompileError, wasm_compile_error)
 DEFINE_ERROR(WasmLinkError, wasm_link_error)

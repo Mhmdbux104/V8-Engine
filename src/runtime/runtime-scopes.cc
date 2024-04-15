@@ -11,15 +11,19 @@
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate-inl.h"
 #include "src/execution/isolate.h"
+#include "src/handles/maybe-handles.h"
 #include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
 #include "src/objects/arguments-inl.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/js-disposable-stack-inl.h"
+#include "src/objects/object-list-macros.h"
 #include "src/objects/objects.h"
 #include "src/objects/oddball.h"
 #include "src/objects/smi.h"
+#include "src/objects/string.h"
 #include "src/objects/tagged.h"
 #include "src/runtime/runtime-utils.h"
+#include "v8-exception.h"
 
 namespace v8 {
 namespace internal {
@@ -256,6 +260,11 @@ RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
       Object::GetProperty(isolate, value,
                           isolate->factory()->dispose_symbol()));
 
+  if (!IsJSFunction(*dispose_method)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kNotCallable,
+                              isolate->factory()->dispose_symbol()));
+  }
   JSDisposableStack::Add(isolate, stack, value, dispose_method);
 
   return *value;
@@ -263,11 +272,14 @@ RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
 
 RUNTIME_FUNCTION(Runtime_DisposeDisposableStack) {
   HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
+  DCHECK_EQ(2, args.length());
 
   Handle<JSDisposableStack> disposable_stack = args.at<JSDisposableStack>(0);
+  Handle<JSObject> disposable_stack_error = args.at<JSObject>(1);
 
-  return JSDisposableStack::DisposeResources(isolate, disposable_stack);
+  RETURN_RESULT_OR_FAILURE(
+      isolate, JSDisposableStack::DisposeResources(isolate, disposable_stack,
+                                                   disposable_stack_error));
 }
 
 namespace {
