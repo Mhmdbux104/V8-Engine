@@ -428,6 +428,23 @@ void GCTracer::StopAtomicPause() {
   current_.state = Event::State::SWEEPING;
 }
 
+namespace {
+
+// Estimate of young generation wall time across all threads up to and including
+// the atomic pause.
+constexpr v8::base::TimeDelta YoungGenerationWallTime(
+    const GCTracer::Event& event) {
+  return
+      // Scavenger events.
+      event.scopes[GCTracer::Scope::SCAVENGER] +
+      event.scopes[GCTracer::Scope::SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL] +
+      // Minor MS events.
+      event.scopes[GCTracer::Scope::MINOR_MS] +
+      event.scopes[GCTracer::Scope::MINOR_MS_BACKGROUND_MARKING];
+}
+
+}  // namespace
+
 void GCTracer::StopCycle(GarbageCollector collector) {
   DCHECK_EQ(Event::State::SWEEPING, current_.state);
   current_.state = Event::State::NOT_RUNNING;
@@ -438,6 +455,11 @@ void GCTracer::StopCycle(GarbageCollector collector) {
 
   if (Heap::IsYoungGenerationCollector(collector)) {
     ReportYoungCycleToRecorder();
+
+    const v8::base::TimeDelta per_thread_wall_time =
+        YoungGenerationWallTime(current_) / current_.concurrency_estimate;
+    recorded_estimate_minor_gc_speed_.Push(BytesAndDuration(
+        current_.survived_young_object_size, per_thread_wall_time));
 
     // If a young generation GC interrupted an unfinished full GC cycle, restore
     // the event corresponding to the full GC cycle.
@@ -620,6 +642,12 @@ void GCTracer::SampleAllocation(base::TimeTicks current,
     heap_->mb_->UpdateAllocationRate(old_generation_allocated_bytes,
                                      allocation_duration);
   }
+}
+
+void GCTracer::SampleConcurrencyEsimate(size_t concurrency) {
+  // For now, we only expect a single sample.
+  DCHECK_EQ(current_.concurrency_estimate, 0);
+  current_.concurrency_estimate = concurrency;
 }
 
 void GCTracer::NotifyMarkingStart() {
@@ -1217,6 +1245,10 @@ double GCTracer::ScavengeSpeedInBytesPerMillisecond(
   }
 }
 
+double GCTracer::YoungGenerationSpeedInBytesPerMillisecond() const {
+  return BoundedAverageSpeed(recorded_estimate_minor_gc_speed_);
+}
+
 double GCTracer::CompactionSpeedInBytesPerMillisecond() const {
   return BoundedAverageSpeed(recorded_compactions_);
 }
@@ -1726,6 +1758,7 @@ void GCTracer::ReportYoungCycleToRecorder() {
       current_.scopes[Scope::MINOR_MARK_SWEEPER] +
       current_.scopes[Scope::SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL] +
       current_.scopes[Scope::MINOR_MS_BACKGROUND_MARKING];
+
   // TODO(chromium:1154636): Consider adding BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP
   // (both for the case of the scavenger and the minor mark-sweeper).
   event.total_wall_clock_duration_in_us =

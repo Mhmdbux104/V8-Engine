@@ -211,8 +211,8 @@ class Scavenger {
   EphemeronRememberedSet::TableList::Local ephemeron_table_list_local_;
   PretenuringHandler* const pretenuring_handler_;
   PretenuringHandler::PretenuringFeedbackMap local_pretenuring_feedback_;
-  size_t copied_size_;
-  size_t promoted_size_;
+  size_t copied_size_{0};
+  size_t promoted_size_{0};
   EvacuationAllocator allocator_;
   std::unique_ptr<MainAllocator> shared_old_allocator_;
   SurvivingNewLargeObjectsMap surviving_new_large_objects_;
@@ -311,6 +311,7 @@ class ScavengerCollector {
   Isolate* const isolate_;
   Heap* const heap_;
   SurvivingNewLargeObjectsMap surviving_new_large_objects_;
+  std::atomic<size_t> estimate_concurrency_;
 
   friend class Scavenger;
 };
