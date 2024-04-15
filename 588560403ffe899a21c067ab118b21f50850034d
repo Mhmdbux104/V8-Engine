@@ -16,6 +16,23 @@
       "message": "This is proving difficult to enforce in Node, since the Node binary can also be used to build snapshots. I may have to look into alternative approaches...",
       "revId": "588560403ffe899a21c067ab118b21f50850034d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e91a7e_81267d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-15T12:10:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "588560403ffe899a21c067ab118b21f50850034d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
