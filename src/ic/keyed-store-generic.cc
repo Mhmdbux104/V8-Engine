@@ -933,22 +933,27 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
     BIND(&lookup_transition);
     {
       Comment("lookup transition");
-      CheckForAssociatedProtector(name, slow);
+      if (use_stub_cache == kUseStubCache) {
+        // Print("lookup_transition try_stub_cache");
+        Goto(&try_stub_cache);
+      } else {
+        CheckForAssociatedProtector(name, slow);
 
-      DCHECK_IMPLIES(use_stub_cache == kUseStubCache, IsSet());
-      Label* if_not_found =
-          use_stub_cache == kUseStubCache ? &try_stub_cache : slow;
+        DCHECK_IMPLIES(use_stub_cache == kUseStubCache, IsSet());
+        Label* if_not_found =
+            use_stub_cache == kUseStubCache ? &try_stub_cache : slow;
 
-      TNode<Map> transition_map = FindCandidateStoreICTransitionMapHandler(
-          receiver_map, name, if_not_found);
+        TNode<Map> transition_map = FindCandidateStoreICTransitionMapHandler(
+            receiver_map, name, if_not_found);
 
-      // Validate the transition handler candidate and apply the transition.
-      StoreTransitionMapFlags flags = kValidateTransitionHandler;
-      if (ShouldCheckPrototypeValidity()) {
-        flags = StoreTransitionMapFlags(flags | kCheckPrototypeValidity);
+        // Validate the transition handler candidate and apply the transition.
+        StoreTransitionMapFlags flags = kValidateTransitionHandler;
+        if (ShouldCheckPrototypeValidity()) {
+          flags = StoreTransitionMapFlags(flags | kCheckPrototypeValidity);
+        }
+        HandleStoreICTransitionMapHandlerCase(p, transition_map, slow, flags);
+        exit_point->Return(p->value());
       }
-      HandleStoreICTransitionMapHandlerCase(p, transition_map, slow, flags);
-      exit_point->Return(p->value());
     }
   }
 
@@ -1123,7 +1128,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
     BIND(&try_stub_cache);
     // Do megamorphic cache lookup only for Api objects where it definitely
     // pays off.
-    GotoIfNot(IsJSApiObjectInstanceType(instance_type), slow);
+    // GotoIfNot(IsJSApiObjectInstanceType(instance_type), slow);
 
     Comment("stub cache probe");
     TVARIABLE(MaybeObject, var_handler);
@@ -1134,12 +1139,14 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 
     BIND(&found_handler);
     {
+      // Print("found_handler");
       Comment("KeyedStoreGeneric found handler");
       HandleStoreICHandlerCase(p, var_handler.value(), &stub_cache_miss,
                                ICMode::kNonGlobalIC);
     }
     BIND(&stub_cache_miss);
     {
+      // Print("stub_cache_miss");
       Comment("KeyedStoreGeneric_miss");
       TailCallRuntime(Runtime::kKeyedStoreIC_Miss, p->context(), p->value(),
                       p->slot(), p->vector(), p->receiver(), name);
