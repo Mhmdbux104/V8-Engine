@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e5c489_2bf6eb7f",
+        "filename": "src/maglev/arm/maglev-ir-arm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-15T08:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4d354d_2856b264",
+      "range": {
+        "startLine": 176,
+        "startChar": 5,
+        "endLine": 176,
+        "endChar": 25
+      },
+      "revId": "10374100915258e5fc1de4238a732003282ae6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867ea183_fb86d664",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-12T11:30:02Z",
       "side": 1,
       "message": "might still be nice to set `PossibleMaps`, just with a different `NodeType`",
+      "range": {
+        "startLine": 3869,
+        "startChar": 2,
+        "endLine": 3869,
+        "endChar": 37
+      },
+      "revId": "10374100915258e5fc1de4238a732003282ae6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f12ea5c_2229c8d8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-15T08:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "867ea183_fb86d664",
       "range": {
         "startLine": 3869,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "347ae2cf_29f12483",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8961,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-15T08:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c218207_d8f54165",
+      "range": {
+        "startLine": 8959,
+        "startChar": 0,
+        "endLine": 8961,
+        "endChar": 39
+      },
+      "revId": "10374100915258e5fc1de4238a732003282ae6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72448dc_e0334118",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b19889_6015f217",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9037,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-15T08:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72448dc_e0334118",
+      "range": {
+        "startLine": 9037,
+        "startChar": 6,
+        "endLine": 9037,
+        "endChar": 29
+      },
+      "revId": "10374100915258e5fc1de4238a732003282ae6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0673bbc9_521191bd",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-04-12T11:30:02Z",
       "side": 1,
       "message": "`broker()-\u003efixed_double_array_map()`",
+      "range": {
+        "startLine": 9271,
+        "startChar": 7,
+        "endLine": 9272,
+        "endChar": 72
+      },
+      "revId": "10374100915258e5fc1de4238a732003282ae6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3634730a_4bca5826",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9272,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-15T08:20:34Z",
+      "side": 1,
+      "message": "I guess this is also true for the heap number map above! Done.",
+      "parentUuid": "0673bbc9_521191bd",
       "range": {
         "startLine": 9271,
         "startChar": 7,
