@@ -16,6 +16,23 @@
       "message": "Thanks, could you please have another look, Clemens?",
       "revId": "9f3deabf3f6d00e44ce8d268fb841dd1d7a011c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c088a56_d697d61b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-15T10:40:30Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9f3deabf3f6d00e44ce8d268fb841dd1d7a011c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69481cf5_e9ce46fc",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3415,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-15T10:40:30Z",
+      "side": 1,
+      "message": "No, I think we should just sometimes not declare any memory at all, but then we also need to avoid any memory instructions. Maybe leave a TODO.",
+      "parentUuid": "54cab889_5d698528",
+      "revId": "6e445e4e49aa1aad9c17ac953afdf5ffd33d9606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "caa82b7a_2d14495b",
         "filename": "src/wasm/fuzzing/random-module-generation.cc",
         "patchSetId": 1
