@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42c2ec3_62855c1e",
+        "filename": "test/mjsunit/regress/regress-333926321.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-15T14:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c9b4817_8f73a01a",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "a135478c1ae1e9a1266034fdd0918e1ca85aee2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e38b371_8b64828e",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89087e5_08c20e26",
+        "filename": "test/mjsunit/regress/regress-333926321.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-15T14:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e38b371_8b64828e",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 9
+      },
+      "revId": "a135478c1ae1e9a1266034fdd0918e1ca85aee2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e95798c_ed1318b3",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-04-15T12:02:09Z",
       "side": 1,
       "message": "This and line 81 are no longer needed.\n\nIn fact, the entire file could be reduced to this:\n\n```\n// Copyright 2024 the V8 project authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n\nd8.test.enableJSPI();\nthis.WebAssembly \u003d this;\nd8.test.installConditionalFeatures();\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "a135478c1ae1e9a1266034fdd0918e1ca85aee2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9c89ec_bca601a1",
+        "filename": "test/mjsunit/regress/regress-333926321.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-15T14:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e95798c_ed1318b3",
       "range": {
         "startLine": 76,
         "startChar": 2,
