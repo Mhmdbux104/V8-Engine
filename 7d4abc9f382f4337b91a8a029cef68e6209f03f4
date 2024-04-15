@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3896deb_6a45dc98",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-15T09:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c1f530b_8ea1ee6f",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "7d4abc9f382f4337b91a8a029cef68e6209f03f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d429a111_94971f89",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-12T13:40:26Z",
       "side": 1,
       "message": "nit: here and below you could use `assertMatches` for better error messages.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 18
+      },
+      "revId": "7d4abc9f382f4337b91a8a029cef68e6209f03f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a032610c_c73b08cc",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-15T09:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d429a111_94971f89",
       "range": {
         "startLine": 105,
         "startChar": 8,
