@@ -4850,7 +4850,13 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
 
   // Push pc and continuation from the last output frame.
   __ PushQuad(Operand(rbx, FrameDescription::pc_offset()));
-  __ PushQuad(Operand(rbx, FrameDescription::continuation_offset()));
+  __ movq(rax, Operand(rbx, FrameDescription::continuation_offset()));
+  // Skip the continuation if it is zero. TODO: Would we need this for wasm?
+  Label push_registers;
+  __ testq(rax, rax);
+  __ j(zero, &push_registers);
+  __ Push(rax);
+  __ bind(&push_registers);
 
   // Push the registers from the last output frame.
   for (int i = 0; i < kNumberOfRegisters; i++) {
@@ -4858,6 +4864,20 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
         (i * kSystemPointerSize) + FrameDescription::registers_offset();
     __ PushQuad(Operand(rbx, offset));
   }
+
+  // For wasm call the continuation builtin now.
+  Label pop_registers;
+  __ testq(rax, rax);
+  __ j(not_zero, &pop_registers);
+  {
+    __ pushq(rax);
+    __ PrepareCallCFunction(1);
+    __ LoadAddress(kCArgRegs[0], ExternalReference::isolate_address(isolate));
+    AllowExternalCallThatCantCauseGC scope(masm);
+    __ CallCFunction(ExternalReference::wasm_delete_deoptimizer(), 1);
+    __ popq(rax);
+  }
+  __ bind(&pop_registers);
 
   // Restore the registers from the stack.
   for (int i = kNumberOfRegisters - 1; i >= 0; i--) {
