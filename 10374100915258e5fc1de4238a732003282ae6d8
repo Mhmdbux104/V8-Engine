@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a10cfd_b7ff13b2",
+        "filename": "src/maglev/arm/maglev-ir-arm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-15T10:56:44Z",
+      "side": 1,
+      "message": "I\u0027ve reverted this trick since it breaks no pointer compression builds. I might revisit this in a follow up CL.",
+      "parentUuid": "38e5c489_2bf6eb7f",
+      "range": {
+        "startLine": 176,
+        "startChar": 5,
+        "endLine": 176,
+        "endChar": 25
+      },
+      "revId": "10374100915258e5fc1de4238a732003282ae6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867ea183_fb86d664",
