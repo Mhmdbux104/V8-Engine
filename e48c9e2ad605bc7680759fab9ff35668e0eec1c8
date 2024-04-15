@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2f42bd_6551b49c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-04-15T14:40:29Z",
+      "side": 1,
+      "message": "Thanks!\n\n(Had some rebasing issues, but the final patchset should be identical to the approved patchset 2.)",
+      "revId": "e48c9e2ad605bc7680759fab9ff35668e0eec1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
