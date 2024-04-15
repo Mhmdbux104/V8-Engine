@@ -32,6 +32,10 @@ class Snapshot : public AllStatic {
     // different isolate or a different process.
     // If unset, all external references must be known to the encoder.
     kAllowUnknownExternalReferencesForTesting = 1 << 0,
+    // If set, the serializer doesn't verify that there are no duplicate
+    // external references in the external reference table. This mode allows
+    // running tests on the serializer without needing to disable ICF.
+    kAllowDuplicateExternalReferencesForTesting = 1 << 1,
     // If set, the serializer enters a more permissive mode which allows
     // serialization of a currently active, running isolate. This has multiple
     // effects; for example, open handles are allowed, microtasks may exist,
@@ -40,7 +44,7 @@ class Snapshot : public AllStatic {
     // resulting snapshot is not guaranteed to result in a runnable context
     // after deserialization.
     // If unset, we assert that these previously mentioned areas are empty.
-    kAllowActiveIsolateForTesting = 1 << 1,
+    kAllowActiveIsolateForTesting = 1 << 2,
     // If set, the ReadOnlySerializer and the SharedHeapSerializer reconstructs
     // their respective object caches from the existing ReadOnlyHeap's read-only
     // object cache or the existing shared heap's object cache so the same
@@ -51,7 +55,7 @@ class Snapshot : public AllStatic {
     // mismatch.  If unset, the read-only object cache is populated as read-only
     // objects are serialized, and the shared heap object cache is populated as
     // shared heap objects are serialized.
-    kReconstructReadOnlyAndSharedObjectCachesForTesting = 1 << 2,
+    kReconstructReadOnlyAndSharedObjectCachesForTesting = 1 << 3,
   };
   using SerializerFlags = base::Flags<SerializerFlag>;
   V8_EXPORT_PRIVATE static constexpr SerializerFlags kDefaultSerializerFlags =
@@ -142,7 +146,9 @@ CreateSnapshotDataBlobInternalForInspectorTest(
 // Convenience wrapper around snapshot data blob warmup used e.g. by tests and
 // mksnapshot.
 V8_EXPORT_PRIVATE v8::StartupData WarmUpSnapshotDataBlobInternal(
-    v8::StartupData cold_snapshot_blob, const char* warmup_source);
+    v8::StartupData cold_snapshot_blob, const char* warmup_source,
+    Snapshot::SerializerFlags serializer_flags =
+        Snapshot::kDefaultSerializerFlags);
 
 #ifdef V8_USE_EXTERNAL_STARTUP_DATA
 void SetSnapshotFromFile(StartupData* snapshot_blob);
@@ -176,12 +182,12 @@ class SnapshotCreatorImpl final {
   size_t AddData(Handle<NativeContext> context, Address object);
   size_t AddData(Address object);
 
-  StartupData CreateBlob(
-      SnapshotCreator::FunctionCodeHandling function_code_handling,
-      Snapshot::SerializerFlags serializer_flags =
-          Snapshot::kDefaultSerializerFlags);
+  StartupData V8_EXPORT_PRIVATE
+  CreateBlob(SnapshotCreator::FunctionCodeHandling function_code_handling,
+             Snapshot::SerializerFlags serializer_flags =
+                 Snapshot::kDefaultSerializerFlags);
 
-  static SnapshotCreatorImpl* FromSnapshotCreator(
+  static V8_EXPORT_PRIVATE SnapshotCreatorImpl* FromSnapshotCreator(
       v8::SnapshotCreator* snapshot_creator);
 
   static constexpr size_t kDefaultContextIndex = 0;

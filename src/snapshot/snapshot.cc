@@ -357,6 +357,7 @@ void Snapshot::SerializeDeserializeAndVerifyForTesting(
 
     Snapshot::SerializerFlags flags(
         Snapshot::kAllowUnknownExternalReferencesForTesting |
+        Snapshot::kAllowDuplicateExternalReferencesForTesting |
         Snapshot::kAllowActiveIsolateForTesting |
         ((isolate->has_shared_space() || ReadOnlyHeap::IsReadOnlySpaceShared())
              ? Snapshot::kReconstructReadOnlyAndSharedObjectCachesForTesting
@@ -818,12 +819,14 @@ v8::StartupData CreateSnapshotDataBlobInternal(
 v8::StartupData CreateSnapshotDataBlobInternalForInspectorTest(
     v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
     const char* embedded_source) {
-  return CreateSnapshotDataBlobInternal(function_code_handling,
-                                        embedded_source);
+  return CreateSnapshotDataBlobInternal(
+      function_code_handling, embedded_source,
+      Snapshot::kAllowDuplicateExternalReferencesForTesting);
 }
 
 v8::StartupData WarmUpSnapshotDataBlobInternal(
-    v8::StartupData cold_snapshot_blob, const char* warmup_source) {
+    v8::StartupData cold_snapshot_blob, const char* warmup_source,
+    Snapshot::SerializerFlags serializer_flags) {
   CHECK(cold_snapshot_blob.raw_size > 0 && cold_snapshot_blob.data != nullptr);
   CHECK_NOT_NULL(warmup_source);
 
@@ -855,8 +858,10 @@ v8::StartupData WarmUpSnapshotDataBlobInternal(
     snapshot_creator.SetDefaultContext(context);
   }
 
-  return snapshot_creator.CreateBlob(
-      v8::SnapshotCreator::FunctionCodeHandling::kKeep);
+  SnapshotCreatorImpl* creator =
+      SnapshotCreatorImpl::FromSnapshotCreator(&snapshot_creator);
+  return creator->CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kKeep,
+                             serializer_flags);
 }
 
 void SnapshotCreatorImpl::InitInternal(const StartupData* blob) {
