@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64cf2baa_ce4b9092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-15T11:46:41Z",
+      "side": 1,
+      "message": "Matthias, PTAL.\nClemens, Jakob: FYI.",
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
