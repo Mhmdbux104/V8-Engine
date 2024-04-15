@@ -169,7 +169,9 @@ void RestLength::GenerateCode(MaglevAssembler* masm,
   Register length = ToRegister(result());
   Label done;
   __ ldr(length, MemOperand(fp, StandardFrameConstants::kArgCOffset));
-  __ sub(length, length, Operand(formal_parameter_count() + 1), SetCC);
+  __ UncheckedSmiTagInt32(length);
+  __ sub(length, length,
+         Operand(Internals::IntToSmi(formal_parameter_count() + 1)), SetCC);
   __ b(kGreaterThanEqual, &done);
   __ Move(length, 0);
   __ bind(&done);
