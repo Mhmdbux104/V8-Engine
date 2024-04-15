@@ -140,6 +140,24 @@
       "parentUuid": "9ea6b321_c7c49540",
       "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a463d8c3_48652774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-15T14:34:14Z",
+      "side": 1,
+      "message": "Ah I see -- yes, I\u0027ll update the patch to do that.\n\nNot exactly related, but I did notice this while making this change (because the name FatalErrorHandler was in conflict with another symbol in v8-callbacks.h): there is already a separate API callback which is used by ApiCheck, and associated with the isolate specifically rather than the entire process/module. Unfortunately it can\u0027t really be reused here since we don\u0027t necessarily have an isolate to read the field from.",
+      "parentUuid": "20b28852_86f9db9e",
+      "revId": "dce2a68c58d34b693f731c09fb63468843ffeef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
