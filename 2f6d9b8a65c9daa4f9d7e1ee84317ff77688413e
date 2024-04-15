@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a07c7c0_321561ce",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-15T09:27:52Z",
+      "side": 1,
+      "message": "Please consider using `new_prototype` name in order to be uniform with `new_elements_kind`.",
+      "range": {
+        "startLine": 1254,
+        "startChar": 46,
+        "endLine": 1254,
+        "endChar": 64
+      },
+      "revId": "2f6d9b8a65c9daa4f9d7e1ee84317ff77688413e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b8feea_8cda2503",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2441,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-15T09:27:52Z",
+      "side": 1,
+      "message": "Looks like this should be just `else`.",
+      "range": {
+        "startLine": 2441,
+        "startChar": 2,
+        "endLine": 2441,
+        "endChar": 24
+      },
+      "revId": "2f6d9b8a65c9daa4f9d7e1ee84317ff77688413e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b8af71_b1c5944b",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2465,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-15T09:27:52Z",
+      "side": 1,
+      "message": "Given that this index depends on `fast_map-\u003eprototype()` I think it makes sense to take the value of `prototype_override` into account for better cache utilization.",
+      "range": {
+        "startLine": 2465,
+        "startChar": 50,
+        "endLine": 2465,
+        "endChar": 68
+      },
+      "revId": "2f6d9b8a65c9daa4f9d7e1ee84317ff77688413e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cd240c_025b20ea",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-15T09:27:52Z",
+      "side": 1,
+      "message": "... and here - `normalized_map-\u003eprototype()`.",
+      "range": {
+        "startLine": 2482,
+        "startChar": 22,
+        "endLine": 2482,
+        "endChar": 40
+      },
+      "revId": "2f6d9b8a65c9daa4f9d7e1ee84317ff77688413e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d0f7f9_51b164bc",
+        "filename": "src/objects/map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-15T09:27:52Z",
+      "side": 1,
+      "message": "Please update comment.",
+      "range": {
+        "startLine": 899,
+        "startChar": 22,
+        "endLine": 899,
+        "endChar": 35
+      },
+      "revId": "2f6d9b8a65c9daa4f9d7e1ee84317ff77688413e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

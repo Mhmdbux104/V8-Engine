@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4d2b22_b820375a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-15T09:27:52Z",
+      "side": 1,
+      "message": "looks good, just nits and suggestions",
+      "revId": "5e50978390bda6787c45f8a4bd45ba52823a2edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ef2e3d_caed70e3",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-15T09:27:52Z",
+      "side": 1,
+      "message": "Please move it to `PutPrototypeTransition` after the `Don\u0027t cache prototype transition if ...` checks.",
+      "range": {
+        "startLine": 2445,
+        "startChar": 4,
+        "endLine": 2445,
+        "endChar": 34
+      },
+      "revId": "5e50978390bda6787c45f8a4bd45ba52823a2edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
