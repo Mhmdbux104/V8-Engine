@@ -16,6 +16,23 @@
       "message": "Could you take a look, please?",
       "revId": "0b83189631df93ef25856a1e0b967eab6b823608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d6a006_412b35b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-04-15T12:16:58Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0b83189631df93ef25856a1e0b967eab6b823608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
