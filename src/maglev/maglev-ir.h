@@ -4994,6 +4994,12 @@ class CreateShallowObjectLiteral
   const int flags_;
 };
 
+enum class EscapeAnalysisResult {
+  kUnknown,
+  kCaptured,
+  kEscaped,
+};
+
 class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
   using Base = FixedInputValueNodeT<1, InlinedAllocation>;
 
@@ -5036,15 +5042,34 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
   bool IsEscaping() const { return use_count_ > non_escaping_use_count_; }
   void ForceEscaping() { non_escaping_use_count_ = 0; }
 
-  void SetHasEscaped(bool value) { has_escaped_ = value; }
-  bool HasEscaped() const { return has_escaped_; }
+  void SetCaptured() {
+    DCHECK_EQ(escape_analysis_result_, EscapeAnalysisResult::kUnknown);
+    escape_analysis_result_ = EscapeAnalysisResult::kCaptured;
+  }
+  void SetEscaped() {
+    // We allow transitions from captured to escaped.
+    DCHECK_NE(escape_analysis_result_, EscapeAnalysisResult::kEscaped);
+    escape_analysis_result_ = EscapeAnalysisResult::kEscaped;
+  }
+  bool HasBeenCaptured() const {
+    DCHECK(HasBeenAnalysed());
+    return escape_analysis_result_ == EscapeAnalysisResult::kCaptured;
+  }
+  bool HasEscaped() const {
+    DCHECK(HasBeenAnalysed());
+    return escape_analysis_result_ == EscapeAnalysisResult::kEscaped;
+  }
+  bool HasBeenAnalysed() const {
+    return escape_analysis_result_ != EscapeAnalysisResult::kUnknown;
+  }
 
  private:
   int size_;
   CapturedAllocation captured_allocation_;
 
   int non_escaping_use_count_ = 0;
-  bool has_escaped_ = true;  // Escaped by default.
+  EscapeAnalysisResult escape_analysis_result_;
+
   int offset_ = -1;  // Set by AllocationBlock.
 
   InlinedAllocation* next_ = nullptr;
