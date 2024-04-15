@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45259528_2c0e03e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-04-15T15:13:54Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nDoes this change run on all pointer compressed builds or only on sandbox enabled builds?",
+      "revId": "a9083da44ed0a330f9020197683d569bde21c438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
