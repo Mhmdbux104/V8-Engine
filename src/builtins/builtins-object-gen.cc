@@ -1539,5 +1539,17 @@ TNode<HeapObject> ObjectBuiltinsAssembler::GetAccessorOrUndefined(
   BIND(&return_result);
   return result.value();
 }
+
+TF_BUILTIN(CreateObjectFromNonShallowBoilerplate, CodeStubAssembler) {
+  // auto context = Parameter<Context>(Descriptor::kContext);
+  auto boilerplate = Parameter<JSObject>(Descriptor::kBoilerplate);
+  Print("CloneNonShallowObject");
+  Print(boilerplate);
+  Return(UndefinedConstant());
+}
+
+// FIXME: how can we know whether the object's properties are simply clonable?
+// what if there's an array in there where we could COW?
+
 }  // namespace internal
 }  // namespace v8

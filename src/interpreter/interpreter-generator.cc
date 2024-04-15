@@ -2431,17 +2431,22 @@ IGNITION_HANDLER(CreateRegExpLiteral, InterpreterAssembler) {
 // CreateArrayLiteral flags <flags> and constant elements in <element_idx>.
 IGNITION_HANDLER(CreateArrayLiteral, InterpreterAssembler) {
   TNode<HeapObject> feedback_vector = LoadFeedbackVector();
+  Print("IGNITION_HANDLER: CreateArrayLiteral");
+  Print(feedback_vector);
+
   TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(1);
   TNode<Context> context = GetContext();
   TNode<Uint32T> bytecode_flags = BytecodeOperandFlag8(2);
 
-  Label fast_shallow_clone(this), call_runtime(this, Label::kDeferred);
-  // No feedback, so handle it as a slow case.
+  Label fast_shallow_clone(this), nonshallow_clone(this, Label::kDeferred),
+      call_runtime(this, Label::kDeferred);
+
+  //  No feedback, so handle it as a slow case.
   GotoIf(IsUndefined(feedback_vector), &call_runtime);
 
   Branch(IsSetWord32<CreateArrayLiteralFlags::FastCloneSupportedBit>(
              bytecode_flags),
-         &fast_shallow_clone, &call_runtime);
+         &fast_shallow_clone, &nonshallow_clone);
 
   BIND(&fast_shallow_clone);
   {
@@ -2452,6 +2457,26 @@ IGNITION_HANDLER(CreateArrayLiteral, InterpreterAssembler) {
     SetAccumulator(result);
     Dispatch();
   }
+
+  BIND(&nonshallow_clone);
+  {
+    TNode<Object> maybe_allocation_site =
+        CAST(LoadFeedbackVectorSlot(CAST(feedback_vector), slot));
+    GotoIfNot(HasBoilerplate(maybe_allocation_site), &call_runtime);
+
+    TNode<AllocationSite> allocation_site = CAST(maybe_allocation_site);
+    TNode<JSArray> boilerplate = CAST(LoadBoilerplate(allocation_site));
+
+    TNode<FixedArray> clone_and_next_allocation_site =
+        CAST(CallBuiltin(Builtin::kCreateArrayFromNonShallowBoilerplate,
+                         context, allocation_site, boilerplate));
+    TNode<JSArray> clone =
+        CAST(LoadFixedArrayElement(clone_and_next_allocation_site, 0));
+    SetAccumulator(clone);
+    Dispatch();
+  }
+  // FIXME: do we need a depth limit to not run out of stack when doing this
+  // recursion? Maybe set a "cloneable" bit if it's shallow enough?
 
   BIND(&call_runtime);
   {
@@ -2519,32 +2544,61 @@ IGNITION_HANDLER(CreateArrayFromIterable, InterpreterAssembler) {
 // Creates an object literal for literal index <literal_idx> with
 // CreateObjectLiteralFlags <flags> and constant elements in <element_idx>.
 IGNITION_HANDLER(CreateObjectLiteral, InterpreterAssembler) {
+  Print("IGNITION_HANDLER: CreateObjectLiteral");
   TNode<HeapObject> feedback_vector = LoadFeedbackVector();
+  Print(feedback_vector);
   TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(1);
   TNode<Uint32T> bytecode_flags = BytecodeOperandFlag8(2);
 
-  Label if_fast_clone(this), if_not_fast_clone(this, Label::kDeferred);
+  // Label if_fast_clone(this), if_not_fast_clone(this, Label::kDeferred),
+  //     call_runtime(this, Label::kDeferred);
+  Label if_fast_clone(this), call_runtime(this, Label::kDeferred);
   // No feedback, so handle it as a slow case.
-  GotoIf(IsUndefined(feedback_vector), &if_not_fast_clone);
+  GotoIf(IsUndefined(feedback_vector), &call_runtime);
 
   // Check if we can do a fast clone or have to call the runtime.
   Branch(IsSetWord32<CreateObjectLiteralFlags::FastCloneSupportedBit>(
              bytecode_flags),
-         &if_fast_clone, &if_not_fast_clone);
+         &if_fast_clone, &call_runtime);
 
+  // FIXME: this part can already clone arrays inside objects, right?
+  // but probably objects-inside-arrays-inside-objects doesn't hit them
   BIND(&if_fast_clone);
   {
+    Print("is fast clone");
     // If we can do a fast clone do the fast-path in CreateShallowObjectLiteral.
     ConstructorBuiltinsAssembler constructor_assembler(state());
     TNode<HeapObject> result = constructor_assembler.CreateShallowObjectLiteral(
-        CAST(feedback_vector), slot, &if_not_fast_clone);
+        CAST(feedback_vector), slot, &call_runtime);
     SetAccumulator(result);
     Dispatch();
   }
 
-  BIND(&if_not_fast_clone);
+  /*BIND(&if_not_fast_clone);
   {
-    // If we can't do a fast clone, call into the runtime.
+    Print("is not fast clone");
+
+    TNode<ObjectBoilerplateDescription> object_boilerplate_description =
+        CAST(LoadConstantPoolEntryAtOperandIndex(0));
+
+  TNode<Object> maybe_allocation_site =
+      CAST(LoadFeedbackVectorSlot(CAST(feedback_vector), slot));
+  GotoIfNot(HasBoilerplate(maybe_allocation_site), &call_runtime);
+  TNode<AllocationSite> allocation_site = CAST(maybe_allocation_site);
+  TNode<JSArray> boilerplate = CAST(LoadBoilerplate(allocation_site));
+  Print("boilerplate is");
+  Print(boilerplate);
+  Print("from parameter:");
+  Print(object_boilerplate_description);
+
+    TNode<Object> result =
+  CallBuiltin(Builtin::kCreateObjectFromNonShallowBoilerplate, boilerplate);
+    SetAccumulator(result);
+    Dispatch();
+  }*/
+
+  BIND(&call_runtime);
+  {
     TNode<ObjectBoilerplateDescription> object_boilerplate_description =
         CAST(LoadConstantPoolEntryAtOperandIndex(0));
     TNode<Context> context = GetContext();

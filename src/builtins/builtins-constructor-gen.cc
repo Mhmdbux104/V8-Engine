@@ -506,8 +506,7 @@ TNode<JSArray> ConstructorBuiltinsAssembler::CreateShallowArrayLiteral(
     TNode<FeedbackVector> feedback_vector, TNode<TaggedIndex> slot,
     TNode<Context> context, AllocationSiteMode allocation_site_mode,
     Label* call_runtime) {
-  Label zero_capacity(this), cow_elements(this), fast_elements(this),
-      return_result(this);
+  Print("CreateShallowArrayLiteral\n");
 
   TNode<Object> maybe_allocation_site =
       CAST(LoadFeedbackVectorSlot(feedback_vector, slot));
@@ -574,11 +573,15 @@ TNode<JSArray> ConstructorBuiltinsAssembler::CreateEmptyArrayLiteral(
 TNode<HeapObject> ConstructorBuiltinsAssembler::CreateShallowObjectLiteral(
     TNode<FeedbackVector> feedback_vector, TNode<TaggedIndex> slot,
     Label* call_runtime) {
+  Print("CreateShallowObjectLiteral");
   TNode<Object> maybe_allocation_site =
       CAST(LoadFeedbackVectorSlot(feedback_vector, slot));
   GotoIfNot(HasBoilerplate(maybe_allocation_site), call_runtime);
+  Print("we have boilerplate");
 
   TNode<AllocationSite> allocation_site = CAST(maybe_allocation_site);
+  Print("allocation site");
+  Print(allocation_site);
   TNode<JSObject> boilerplate = LoadBoilerplate(allocation_site);
   TNode<Map> boilerplate_map = LoadMap(boilerplate);
   CSA_DCHECK(this, IsJSObjectMap(boilerplate_map));
@@ -593,6 +596,7 @@ TNode<HeapObject> ConstructorBuiltinsAssembler::CreateShallowObjectLiteral(
            &if_dictionary, &if_fast);
     BIND(&if_dictionary);
     {
+      Print("boilerplate is a dictionary");
       Comment("Copy dictionary properties");
       if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
         var_properties =
@@ -606,6 +610,7 @@ TNode<HeapObject> ConstructorBuiltinsAssembler::CreateShallowObjectLiteral(
     }
     BIND(&if_fast);
     {
+      Print("boilerplate is a fast object");
       // TODO(cbruni): support copying out-of-object properties.
       TNode<HeapObject> boilerplate_properties =
           LoadFastProperties(boilerplate);
@@ -656,6 +661,7 @@ TNode<HeapObject> ConstructorBuiltinsAssembler::CreateShallowObjectLiteral(
 
   TNode<HeapObject> copy =
       UncheckedCast<HeapObject>(AllocateInNewSpace(allocation_size));
+  Print("now copying");
   {
     Comment("Initialize Literal Copy");
     // Initialize Object fields.

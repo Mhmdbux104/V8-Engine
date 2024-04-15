@@ -1925,5 +1925,106 @@ GENERATE_ARRAY_CTOR(SingleArgument, HoleyDouble, HOLEY_DOUBLE_ELEMENTS,
 
 #undef GENERATE_ARRAY_CTOR
 
+TF_BUILTIN(CreateArrayFromNonShallowBoilerplate, CodeStubAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto allocation_site = Parameter<AllocationSite>(Descriptor::kAllocationSite);
+  auto boilerplate = Parameter<JSArray>(Descriptor::kBoilerplate);
+
+  // First clone the array as if was a simple, shallow array:
+  constexpr bool kUseCow = false;
+  auto array = CloneFastJSArray(context, boilerplate, allocation_site,
+                                HoleConversionMode::kDontConvert, kUseCow);
+
+  // Then fix up each element by cloning it (if it's an object or an array).
+
+  TNode<FixedArrayBase> elements = LoadElements(array);
+  CSA_DCHECK(this,
+             TaggedNotEqual(LoadMap(elements), FixedCOWArrayMapConstant()));
+
+  auto length = LoadFixedArrayBaseLength(elements);
+  TNode<Int32T> elements_kind = LoadElementsKind(array);
+
+  // If the array contains other arrays (either directly or inside objects),
+  // the AllocationSite tree is stored as a list (AllocationSite::nested_site)
+  // in pre-order.
+  TVARIABLE(Object, current_allocation_site);
+  current_allocation_site = LoadNestedAllocationSite(allocation_site);
+
+  Label done(this), unreachable(this);
+  // Double arrays don't contain references to further arrays or objects.
+  GotoIf(Int32GreaterThan(elements_kind,
+                          Int32Constant(TERMINAL_FAST_ELEMENTS_KIND)),
+         &done);
+
+  // FIXME: other elements kinds, smis and stuff.
+
+  auto loop_body = [&](TNode<IntPtrT> index) {
+    TNode<Object> element = LoadFixedArrayBaseElementAsTagged(
+        elements, index, elements_kind, &unreachable, &unreachable);
+
+    TVARIABLE(FixedArray, clone_and_next_allocation_site);
+
+    Label is_object(this, &current_allocation_site),
+        is_array(this, &current_allocation_site),
+        cloned(this, &current_allocation_site),
+        done(this, &current_allocation_site);
+    GotoIf(TaggedIsSmi(element), &done);
+
+    GotoIf(IsJSArray(CAST(element)), &is_array);
+    GotoIf(IsJSObject(CAST(element)), &is_object);
+    Goto(&done);
+
+    BIND(&is_array);
+    {
+      clone_and_next_allocation_site =
+          CAST(CallBuiltin(Builtin::kCreateArrayFromNonShallowBoilerplate,
+                           context, current_allocation_site.value(), element));
+      Goto(&cloned);
+    }
+
+    BIND(&is_object);
+    {
+      clone_and_next_allocation_site =
+          CAST(CallBuiltin(Builtin::kCreateObjectFromNonShallowBoilerplate,
+                           context, current_allocation_site.value(), element));
+      Goto(&cloned);
+    }
+
+    BIND(&cloned);
+    {
+          TNode<Object> clone =
+          LoadFixedArrayElement(clone_and_next_allocation_site.value(), 0);
+      current_allocation_site =
+          LoadFixedArrayElement(clone_and_next_allocation_site.value(), 1);
+
+      StoreFixedArrayElement(CAST(elements), index, clone);
+
+    Goto(&done);
+    }
+
+    BIND(&done);
+  };
+
+  VariableList loop_vars({&current_allocation_site}, zone());
+  BuildFastLoop<IntPtrT>(loop_vars, IntPtrConstant(0), SmiUntag(length),
+                         loop_body, 1, LoopUnrollingMode::kYes,
+                         IndexAdvanceMode::kPost);
+  Goto(&done);
+
+  BIND(&unreachable);
+  Unreachable();
+
+  // FIXME: test that arrays with HeapNumbers work
+  // FIXME: test different elements kinds
+  // FIXME: object literals with null prototype
+  // FIXME: object literals with fast and non-fast elements?
+  BIND(&done);
+
+  TNode<FixedArray> result = AllocateUninitializedFixedArray(2);
+  StoreFixedArrayElement(result, 0, array);
+  StoreFixedArrayElement(result, 1, current_allocation_site.value());
+  Return(result);
+}
+
 }  // namespace internal
 }  // namespace v8
