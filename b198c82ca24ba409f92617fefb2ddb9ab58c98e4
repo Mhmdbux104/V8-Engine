@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73dd109f_5d819e70",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-15T10:10:55Z",
+      "side": 1,
+      "message": "I did not come up with a good way to merge concurrency samples. E.g., it could be average/max/min/just set new value.\n\nWith the DCHECK I am just limiting it to getting a single sample right now.",
+      "parentUuid": "b56fa58f_f3140014",
+      "range": {
+        "startLine": 647,
+        "startChar": 2,
+        "endLine": 647,
+        "endChar": 11
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e714bc5c_b5b7f653",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-15T09:33:28Z",
       "side": 1,
       "message": "I don\u0027t understand this heuristic. Why can\u0027t we run a GC after `kFrameTime`?\nAs long as we\u0027re still idle, wouldn\u0027t it still be good to run a GC?\nI would better understand using this to limit the estimated time of a GC, so the GC doesn\u0027t cause us to miss a frame.",
+      "range": {
+        "startLine": 2010,
+        "startChar": 35,
+        "endLine": 2010,
+        "endChar": 48
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4800a795_18db7698",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-15T10:10:55Z",
+      "side": 1,
+      "message": "Well, we can technically run it at any time when we are idle and fit a GC. Since we promote objects then this screws with object lifetimes. \n\nLimiting it to being close to where the initial even (context disposal) happened avoids any weird side effects.",
+      "parentUuid": "e714bc5c_b5b7f653",
       "range": {
         "startLine": 2010,
         "startChar": 35,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "786710f4_fef58294",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-15T10:10:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba552e8d_329ef355",
+      "range": {
+        "startLine": 2012,
+        "startChar": 11,
+        "endLine": 2012,
+        "endChar": 18
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "578addb3_0ecbc993",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-15T09:33:28Z",
       "side": 1,
       "message": "Should we have some slack here? E.g. `(young_gen_estiamte * 1.1) \u003c idle_time` to have 10% slack on estimated GC time (e.g. to account for unbalanced workloads among threads, waiting for concurrency, etc.).",
+      "range": {
+        "startLine": 2029,
+        "startChar": 8,
+        "endLine": 2029,
+        "endChar": 26
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d78027_27e7bddf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-15T10:10:55Z",
+      "side": 1,
+      "message": "All of this is an estimate and I don\u0027t think adding 10% would change anything here. Since we anyways assume 100% liveness we generally have a huge overapproximation.",
+      "parentUuid": "578addb3_0ecbc993",
       "range": {
         "startLine": 2029,
         "startChar": 8,
