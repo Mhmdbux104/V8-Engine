@@ -103,6 +103,24 @@
       "message": "What about init expressions? I guess they can\u0027t access memory at all, right? Should we just not declare any memory then when testing them, to speed things up?\n+Manos for this.",
       "revId": "6e445e4e49aa1aad9c17ac953afdf5ffd33d9606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a539946_19ef050d",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4296,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-15T07:35:52Z",
+      "side": 1,
+      "message": "Indeed constant expressions do not access memory. We could definitely skip declaring memories for them.",
+      "parentUuid": "14e98b09_c8700192",
+      "revId": "6e445e4e49aa1aad9c17ac953afdf5ffd33d9606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
