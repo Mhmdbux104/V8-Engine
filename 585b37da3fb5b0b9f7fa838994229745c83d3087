@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "585b37da3fb5b0b9f7fa838994229745c83d3087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9281cf8f_09e04475",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-15T09:33:28Z",
+      "side": 1,
+      "message": "Just note that this would be a lower bound on the concurrency, since after concurrent marking is done there should really be very little left for the atomic pause (and a non-concurrent gc may use more threads in the atomic pause than a concurrent one).",
+      "range": {
+        "startLine": 510,
+        "startChar": 28,
+        "endLine": 510,
+        "endChar": 37
+      },
+      "revId": "585b37da3fb5b0b9f7fa838994229745c83d3087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

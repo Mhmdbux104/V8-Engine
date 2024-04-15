@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56fa58f_f3140014",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-15T09:33:28Z",
+      "side": 1,
+      "message": "How would this DCHECK hold after the first time you sample concurrency? Should it not be `DCHECK_LE`.",
+      "range": {
+        "startLine": 647,
+        "startChar": 2,
+        "endLine": 647,
+        "endChar": 11
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e714bc5c_b5b7f653",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-15T09:33:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand this heuristic. Why can\u0027t we run a GC after `kFrameTime`?\nAs long as we\u0027re still idle, wouldn\u0027t it still be good to run a GC?\nI would better understand using this to limit the estimated time of a GC, so the GC doesn\u0027t cause us to miss a frame.",
+      "range": {
+        "startLine": 2010,
+        "startChar": 35,
+        "endLine": 2010,
+        "endChar": 48
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba552e8d_329ef355",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-15T09:33:28Z",
+      "side": 1,
+      "message": "nit: This is only used for the trace prints. Use the field directly?",
+      "range": {
+        "startLine": 2012,
+        "startChar": 11,
+        "endLine": 2012,
+        "endChar": 18
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "578addb3_0ecbc993",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-15T09:33:28Z",
+      "side": 1,
+      "message": "Should we have some slack here? E.g. `(young_gen_estiamte * 1.1) \u003c idle_time` to have 10% slack on estimated GC time (e.g. to account for unbalanced workloads among threads, waiting for concurrency, etc.).",
+      "range": {
+        "startLine": 2029,
+        "startChar": 8,
+        "endLine": 2029,
+        "endChar": 26
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
