@@ -2707,10 +2707,16 @@ void AccessorAssembler::GenericPropertyLoad(
   {
     // Try looking up the property on the lookup_start_object; if unsuccessful,
     // look for a handler in the stub cache.
+    Label if_descriptor_found(this), try_stub_cache(this);
+    if (use_stub_cache == kUseStubCache) {
+      TNode<Uint32T> nof =
+          DecodeWord32<Map::Bits3::NumberOfOwnDescriptorsBits>(bitfield3);
+      GotoIf(Uint32GreaterThan(nof, Uint32Constant(10)), &try_stub_cache);
+    }
+
     TNode<DescriptorArray> descriptors =
         LoadMapDescriptors(lookup_start_object_map);
 
-    Label if_descriptor_found(this), try_stub_cache(this);
     TVARIABLE(IntPtrT, var_name_index);
     Label* notfound = use_stub_cache == kUseStubCache ? &try_stub_cache
                                                       : &lookup_prototype_chain;
@@ -2731,13 +2737,14 @@ void AccessorAssembler::GenericPropertyLoad(
       BIND(&try_stub_cache);
       // When there is no feedback vector don't use stub cache.
       GotoIfNot(IsUndefined(p->vector()), &stub_cache);
+      TVARIABLE(MaybeObject, var_handler);
+      Label found_handler(this, &var_handler), stub_cache_miss(this);
       // Fall back to the slow path for private symbols.
-      Branch(IsPrivateSymbol(name), slow, &lookup_prototype_chain);
+      Branch(IsPrivateSymbol(name), slow, &stub_cache_miss);
 
       BIND(&stub_cache);
       Comment("stub cache probe for fast property load");
-      TVARIABLE(MaybeObject, var_handler);
-      Label found_handler(this, &var_handler), stub_cache_miss(this);
+
       TryProbeStubCache(isolate()->load_stub_cache(), lookup_start_object,
                         lookup_start_object_map, name, &found_handler,
                         &var_handler, &stub_cache_miss);
