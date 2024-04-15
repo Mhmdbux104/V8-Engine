@@ -492,6 +492,7 @@ Handle<JSObject> CreateArrayLiteral(
 
           } else if (IsObjectBoilerplateDescription(value_heap_object,
                                                     isolate)) {
+            printf("Creating object-in-array\n");
             HandleScope sub_scope(isolate);
             Handle<ObjectBoilerplateDescription> boilerplate(
                 ObjectBoilerplateDescription::cast(value_heap_object), isolate);
@@ -503,9 +504,12 @@ Handle<JSObject> CreateArrayLiteral(
       }
     }
   }
-  return isolate->factory()->NewJSArrayWithElements(
+  auto to_return = isolate->factory()->NewJSArrayWithElements(
       copied_elements_values, constant_elements_kind,
       copied_elements_values->length(), allocation);
+  printf("Created array literal:");
+  Print(*to_return);
+  return to_return;
 }
 
 template <typename LiteralHelper>
@@ -523,6 +527,7 @@ MaybeHandle<JSObject> CreateLiteral(Isolate* isolate,
                                     Handle<HeapObject> maybe_vector,
                                     int literals_index,
                                     Handle<HeapObject> description, int flags) {
+  printf("CreateLiteral\n");
   if (!IsFeedbackVector(*maybe_vector)) {
     DCHECK(IsUndefined(*maybe_vector));
     return CreateLiteralWithoutAllocationSite<LiteralHelper>(
@@ -537,14 +542,17 @@ MaybeHandle<JSObject> CreateLiteral(Isolate* isolate,
   Handle<JSObject> boilerplate;
 
   if (HasBoilerplate(literal_site)) {
+    printf("has boilerplate\n");
     site = Handle<AllocationSite>::cast(literal_site);
     boilerplate = Handle<JSObject>(site->boilerplate(), isolate);
   } else {
     // Eagerly create AllocationSites for literals that contain an Array.
     bool needs_initial_allocation_site =
         (flags & AggregateLiteral::kNeedsInitialAllocationSite) != 0;
+    printf("needs initial allocation site %d\n", needs_initial_allocation_site);
     if (!needs_initial_allocation_site &&
         IsUninitializedLiteralSite(*literal_site)) {
+      printf("don't need allocation site and literal site is uninitialized\n");
       PreInitializeLiteralSite(vector, literals_slot);
       return CreateLiteralWithoutAllocationSite<LiteralHelper>(
           isolate, description, flags);

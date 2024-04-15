@@ -1925,5 +1925,119 @@ GENERATE_ARRAY_CTOR(SingleArgument, HoleyDouble, HOLEY_DOUBLE_ELEMENTS,
 
 #undef GENERATE_ARRAY_CTOR
 
+TF_BUILTIN(CreateArrayFromNonShallowBoilerplate, CodeStubAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto allocation_site = Parameter<AllocationSite>(Descriptor::kAllocationSite);
+  auto boilerplate =
+      Parameter<JSArray>(Descriptor::kBoilerplate);
+  Print("CloneNonShallowArray");
+  Print(boilerplate);
+  Print(allocation_site);
+
+  constexpr bool kUseCow = false;
+  auto array = CloneFastJSArray(context, boilerplate, allocation_site, HoleConversionMode::kDontConvert, kUseCow);
+  // Fixup the array by cloning each element (if it's an object or an array).
+
+  // FIXME: arrays too? or just objects?
+
+  // Idea: set the "shallow copyable" flag only if all elements kinds are well behaving?
+
+  Print(array);
+
+  TNode<FixedArrayBase> elements = LoadElements(array);
+
+  CSA_DCHECK(this, TaggedNotEqual(LoadMap(elements), FixedCOWArrayMapConstant()));
+
+  auto length = LoadFixedArrayBaseLength(elements);
+      TNode<Int32T> elements_kind = LoadElementsKind(array);
+
+  Label done(this), unreachable(this);
+  // Double arrays don't contain references to further arrays or objects.
+    GotoIf(Int32GreaterThan(elements_kind,
+                                Int32Constant(TERMINAL_FAST_ELEMENTS_KIND)),
+           &done);
+
+
+ Print(length);
+{
+  TVARIABLE(Object, current_allocation_site);
+  current_allocation_site = allocation_site;
+
+  // FIXME: now elements might be FixedDoubleArray???
+  // FIXME: also if it's smi elements, we don't need to do anything
+
+  // If the array contains other arrays, the AllocationSite tree is stored as
+  // a list (AllocationSite::nested_site) in pre-order.
+
+  // FIXME: what if the array contains an object which contains an array?
+auto loop_body = [&](TNode<IntPtrT> index) {
+  Print("Iterating");
+
+  // FIXME: AllocationSite handling is not yet correct; need to get
+  // it as a return value
+
+        TNode<Object> element = LoadFixedArrayBaseElementAsTagged(elements, index, elements_kind, &unreachable, &unreachable);
+
+        Label is_object(this, &current_allocation_site), is_array(this, &current_allocation_site), done(this, &current_allocation_site);
+        GotoIf(TaggedIsSmi(element), &done);
+
+        GotoIf(IsJSArray(CAST(element)), &is_array);
+
+        GotoIf(IsJSObject(CAST(element)), &is_object);
+        Goto(&done);
+
+        BIND(&is_array);
+        {
+            // FIXME: which allocation site? What if the object contains arrays?
+    TNode<AllocationSite> current_allocation_site_real =  CAST(current_allocation_site.value());
+            TNode<Object> clone =
+    CallBuiltin(Builtin::kCreateArrayFromNonShallowBoilerplate, context, current_allocation_site_real, element);
+
+          StoreFixedArrayElement(CAST(elements), index, clone);
+          // FIXME: this is not quite right, we need to get the allocation site returned...
+           current_allocation_site = LoadNestedAllocationSite(CAST(current_allocation_site.value()));
+            Goto(&done);
+        }
+
+        BIND(&is_object);
+        {
+            // FIXME: which allocation site? What if the object contains arrays?
+            TNode<Object> clone =
+    CallBuiltin(Builtin::kCreateObjectFromNonShallowBoilerplate, context, current_allocation_site.value(), element);
+          StoreFixedArrayElement(CAST(elements), index, clone);
+            Goto(&done);
+        }
+
+        // FIXME: array case. Allocationsites etc.
+        // Yikes, we'd need to get the allocation site back once we know how many
+        // nested allocation sites we consume.
+        // Maybe have a builtin which also returns the allocation site?
+        // Will that help? Can we have a TVARIABLE while iterating?
+
+        BIND(&done);
+      };
+
+VariableList loop_vars({&current_allocation_site}, zone());
+      BuildFastLoop<IntPtrT>(loop_vars,
+          IntPtrConstant(0), SmiUntag(length),
+          loop_body, 1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+/*      BuildFastLoop<IntPtrT>(
+          IntPtrConstant(0), IntPtrSub(SmiUntag(length), IntPtrConstant(1)),
+          loop_body, 1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);*/
+  Goto(&done);
+}
+
+  BIND(&unreachable);
+  Unreachable();
+  // FIXME: fixup references to arrays and objects inside the array.
+  // FIXME: for arrays, do we get the nested allocationsite or what?
+
+
+  // FIXME: test that arrays with HeapNumbers work
+  // FIXME: test different elements kinds
+  BIND(&done);
+  Return(array);
+}
+
 }  // namespace internal
 }  // namespace v8
