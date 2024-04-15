@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d71ddcba_097fc3f1",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-15T10:32:21Z",
+      "side": 1,
+      "message": "Every cycle (\u003d\u003d Event) starts with 1. So, we only allow a single sample per cycle.",
+      "parentUuid": "a1cdac3c_afc8a4ff",
+      "range": {
+        "startLine": 647,
+        "startChar": 2,
+        "endLine": 647,
+        "endChar": 11
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e714bc5c_b5b7f653",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Can you add to the comment that `We limit the time between task scheduling and task execution to limit any weird side effects caused by promotions of newly allocated objects\" (or something to that effect)?",
       "parentUuid": "4800a795_18db7698",
+      "range": {
+        "startLine": 2010,
+        "startChar": 35,
+        "endLine": 2010,
+        "endChar": 48
+      },
+      "revId": "b198c82ca24ba409f92617fefb2ddb9ab58c98e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30904dd4_e2b3ee2f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-15T10:32:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3a354b28_b2d76a31",
       "range": {
         "startLine": 2010,
         "startChar": 35,
