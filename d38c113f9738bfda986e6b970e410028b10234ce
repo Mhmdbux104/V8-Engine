@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "005b2a20_385fbe61",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6605,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-15T11:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd22d64_f42b1595",
+      "range": {
+        "startLine": 6603,
+        "startChar": 0,
+        "endLine": 6605,
+        "endChar": 3
+      },
+      "revId": "d38c113f9738bfda986e6b970e410028b10234ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "166a83ea_13845e3e",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-15T08:00:43Z",
       "side": 1,
       "message": "Suggestion: why don\u0027t we have 2 list of MAGLEV_REDUCED_BUILTIN? One speculative and another non-speculative?\n\nWe would check the speculation_mode immediate here and dispatch 2 different switch cases.\n\nThis removes all checks in the beginning of TryReduces... and immediately identify which builtin is speculative or not.\n\nWe can try the speculative list first and fallback in the non-speculative one.",
+      "range": {
+        "startLine": 7281,
+        "startChar": 4,
+        "endLine": 7281,
+        "endChar": 26
+      },
+      "revId": "d38c113f9738bfda986e6b970e410028b10234ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c075020_caf44718",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7281,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-15T11:58:07Z",
+      "side": 1,
+      "message": "as discussed offline, there are some builtins where it depends on the context if they have a non-speculating version.",
+      "parentUuid": "166a83ea_13845e3e",
       "range": {
         "startLine": 7281,
         "startChar": 4,
