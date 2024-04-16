@@ -68,6 +68,24 @@
       "parentUuid": "7faa1e3e_c6cf96aa",
       "revId": "b2e90d451a64b3b9a4d8c17433baa65422491fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e33e45_b1bf34a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-04-16T11:01:50Z",
+      "side": 1,
+      "message": "If V8 12.3 is still open, it would be great to merge it.\n\nMIPS64 and loong64 ports need this CL to build, I think it may affect downstream projects. Thanks!",
+      "parentUuid": "3b076e04_7aaac75d",
+      "revId": "b2e90d451a64b3b9a4d8c17433baa65422491fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
