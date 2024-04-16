@@ -16,6 +16,46 @@
       "message": "Anton, PTAL again, I changed the CHECK in the startup snapshot to verify that the duplicates in the external ref table (if any) match between binaries.",
       "revId": "41855fa70c6763136a017f2590e2ee3c99eea0f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce7795b_bcf8adba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-16T14:48:48Z",
+      "side": 1,
+      "message": "lgtm + question",
+      "revId": "41855fa70c6763136a017f2590e2ee3c99eea0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc444d34_b6ffecad",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 7172,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-16T14:48:48Z",
+      "side": 1,
+      "message": "I wonder if `--icf\u003dsafe` would actually be enough for clang \u0026\u0026 (lld || gold). It essentially merges only those functions addresses of which were not taken in any TU. Not sure it gives us much though (not sure if we\u0027re generally concerned about the snapshot binary size).",
+      "range": {
+        "startLine": 7172,
+        "startChar": 29,
+        "endLine": 7172,
+        "endChar": 33
+      },
+      "revId": "41855fa70c6763136a017f2590e2ee3c99eea0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
