@@ -56,6 +56,30 @@
       },
       "revId": "41855fa70c6763136a017f2590e2ee3c99eea0f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80a3ed3_196f8885",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 7172,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-16T14:50:32Z",
+      "side": 1,
+      "message": "it would be, I think, but as you say I don\u0027t think we care too much about mksnapshot binary size so the more obvious hammer is perhaps better (in case there was ever an icf\u003dsafe bug).",
+      "parentUuid": "bc444d34_b6ffecad",
+      "range": {
+        "startLine": 7172,
+        "startChar": 29,
+        "endLine": 7172,
+        "endChar": 33
+      },
+      "revId": "41855fa70c6763136a017f2590e2ee3c99eea0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
