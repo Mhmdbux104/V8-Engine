@@ -56,6 +56,30 @@
       },
       "revId": "f08229e9eb04647555960dc811850bd4a3c99120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd2bbcd_b71a38f1",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T11:29:50Z",
+      "side": 1,
+      "message": "Or asked differently: Will this ever overflow on 64 bits given that the smi is at most 32 bits?",
+      "parentUuid": "55e54fe6_7a28ff1b",
+      "range": {
+        "startLine": 1386,
+        "startChar": 13,
+        "endLine": 1386,
+        "endChar": 32
+      },
+      "revId": "f08229e9eb04647555960dc811850bd4a3c99120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
