@@ -16,6 +16,500 @@
       "message": "Matthias, PTAL.\nClemens, Jakob: FYI.",
       "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09f92c3_9f765c43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Mostly clarification questions or nits. 😊",
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65121b81_7ed5daf4",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "We should type this as `V\u003cWasmFuncRef\u003e`. (same for the original descriptor)",
+      "range": {
+        "startLine": 812,
+        "startChar": 60,
+        "endLine": 812,
+        "endChar": 66
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48714b31_7bd06f08",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "So if the shared part references the unshared, why do we pass two pointers here and not always just pass the one we are actually interested in?",
+      "range": {
+        "startLine": 898,
+        "startChar": 19,
+        "endLine": 898,
+        "endChar": 63
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc4654b_356d0edf",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Given that we call this that much, we could consider adding a helper function\n```\nHandle\u003cWasmTrustedInstanceData\u003e data \u003d\n    GetTrustedInstanceForTypeIndex(array_imm.index);\n```",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 79
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551451e8_5e73c370",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Is this always the unshared trusted instance data or can this be the same as `shared_trusted_instance_data` (e.g. for shared contexts)",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 57
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a4268f_bb1c1145",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Do we ever call this function and the implementation needs both the shared as well as the non-shared maps? If not, do we really want to enforce every caller to provide both and not only the one that is actually needed? (i.e. moving the `is_shared` decision to the caller if we don\u0027t end up having to do this in too many places)\n\nSecond nit: I think it\u0027d be great if we could `DCHECK(shared_maps.IsShared());` and `DCHECK(!non_shared_maps.IsShared());`.",
+      "range": {
+        "startLine": 148,
+        "startChar": 22,
+        "endLine": 149,
+        "endChar": 52
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b73012_ca91fc56",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be allocated on the shared heap?",
+      "range": {
+        "startLine": 1108,
+        "startChar": 15,
+        "endLine": 1108,
+        "endChar": 43
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2964028c_bd48877d",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be allocated on the shared heap? Same for all the other shared objects below.",
+      "range": {
+        "startLine": 1199,
+        "startChar": 31,
+        "endLine": 1199,
+        "endChar": 62
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e5822d_8d6d721e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "So both arrays have the same size as the indexes between shared and unshared globals, tables, ... are \"shared\". Where do we initialize the \"holes\" in the array, i.e. what\u0027s the value of `shared_tagged_globals_[0]` if `global 0` is unshared?",
+      "range": {
+        "startLine": 1222,
+        "startChar": 27,
+        "endLine": 1222,
+        "endChar": 53
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da91f31_e68f06d9",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Same as above, what\u0027s the value for the unused slot? Is there some risk to it?",
+      "range": {
+        "startLine": 1303,
+        "startChar": 22,
+        "endLine": 1303,
+        "endChar": 44
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373ed959_cd95e9bb",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Nit: Readability\n```suggestion\n        Handle\u003cWasmTrustedInstanceData\u003e data \u003d shared ?\n          shared_trusted_instance_data : trusted_instance_data\n        value \u003d handle(data-\u003etables()-\u003eget(exp.index), isolate_);\n```",
+      "range": {
+        "startLine": 2712,
+        "startChar": 0,
+        "endLine": 2716,
+        "endChar": 22
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6942b1b_44fe6b16",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2427,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Nit: As we have multiple calls with constants, we could call a wrapper function like `shared_trusted_instance_data()` that would be more self-explanatory.",
+      "range": {
+        "startLine": 2427,
+        "startChar": 40,
+        "endLine": 2427,
+        "endChar": 68
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a00551d7_b5d55d09",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "What does the `maybe` indicate here?",
+      "range": {
+        "startLine": 2542,
+        "startChar": 20,
+        "endLine": 2542,
+        "endChar": 42
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0172fe_1edc67b3",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3528,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "If I call this builtin from a shared environment for a shared table, it\u0027s going to fail, right? So maybe we should rename it `WasmSharedTableSetFuncRefFromUnshared()` or sth. similar?",
+      "range": {
+        "startLine": 3528,
+        "startChar": 35,
+        "endLine": 3528,
+        "endChar": 68
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fa8fd3_c8c1a3e0",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5059,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "What are we going to rething? Whether we want to pass it as an argument everywhere?",
+      "range": {
+        "startLine": 5059,
+        "startChar": 20,
+        "endLine": 5059,
+        "endChar": 65
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb4366d_6a55174c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6437,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Did we already make the canonical type array a shared JS object? Otherwise let\u0027s add a todo for that somewhere.",
+      "range": {
+        "startLine": 6436,
+        "startChar": 6,
+        "endLine": 6437,
+        "endChar": 45
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e7ea16_1d089a1a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7525,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Nit: Is this marked immutable?",
+      "range": {
+        "startLine": 7525,
+        "startChar": 17,
+        "endLine": 7525,
+        "endChar": 46
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df0f44d_c0726bf8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Why does it point to itself? Wouldn\u0027t it be more reasonable to set it to `Null` or sth. similar?",
+      "range": {
+        "startLine": 1193,
+        "startChar": 4,
+        "endLine": 1193,
+        "endChar": 49
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de5504b_9ea9b4e9",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "What\u0027s this comment for? What should it mean?",
+      "range": {
+        "startLine": 356,
+        "startChar": 5,
+        "endLine": 356,
+        "endChar": 38
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd813b2_46b07261",
+        "filename": "test/mjsunit/wasm/shared-everything/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "Let\u0027s add another `assertEquals(10, wasm.g.value);` to test that wasm global and the exported JS global object are \"in sync\".",
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959dab78_309febee",
+        "filename": "test/mjsunit/wasm/shared-everything/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "The table is anyways initialized with nulls, it would be nice to set it to a non-default value.",
+      "range": {
+        "startLine": 276,
+        "startChar": 2,
+        "endLine": 276,
+        "endChar": 22
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe013a1_b0442fc8",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T10:20:51Z",
+      "side": 1,
+      "message": "So `sharedfuncref` is not a thing?",
+      "range": {
+        "startLine": 1833,
+        "startChar": 57,
+        "endLine": 1834,
+        "endChar": 12
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
