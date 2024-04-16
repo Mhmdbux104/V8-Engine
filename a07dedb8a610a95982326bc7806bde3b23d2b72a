@@ -264,6 +264,41 @@
       "parentUuid": "75ce1ba7_97a9dc8f",
       "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "595a6625_b58c04bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-16T14:26:35Z",
+      "side": 1,
+      "message": "I have not managed to get this to reproduce in a test case. I don\u0027t like the idea of landing code without tests, but I just am not sure how t",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb34a00_8c91cf8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-16T14:26:35Z",
+      "side": 1,
+      "message": "Unfortunately I haven\u0027t managed to get the crash to happen in writing these tests, so it\u0027s hard to say for sure that this approach works.\n\nI guess there\u0027s no way to have a simpler reproduction with fewer moving parts, like just spawning a thread that performs some heap allocation with a very small max heap size? Instead of trying to involve the compiler specifically.",
+      "parentUuid": "44dd8048_a3c0f836",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
