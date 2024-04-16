@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e600d5_c014bca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-16T19:12:58Z",
+      "side": 1,
+      "message": "PTAL, this is necessary for Node.js to use cppgc to manage some of the classes that would benefit the most from the migration. See https://github.com/nodejs/node/pull/52295 for what an follow up would look like.\n\nThis currently would break some integration tests in the CI, because v8::Data can not be directly casted into other v8::Value types. For TracedReference alone, this is fine because the API doesn\u0027t directly involve of v8::Data and the change is more for the type check to work. But if we want the edges from the v8::Data nodes to other nodes show up properly in the heap snapshot, it is necessary to update the parameter type of `v8::EmbedderGraph::V8Node()`, so then the embedder callback would need to cast the argument to `v8::Value` first before they cast it to other `v8::Value` subtypes, unless we also do a bigger in all the subtypes to enable direct casting from `v8::Data` (I have a prototype for this in https://chromium-review.googlesource.com/c/v8/v8/+/5447348).\n\nFor the `GetDetachedness()` callback, I am not currently sure if it\u0027s necessary to update its signature, it seems the callback is only called on JS objects anyway? In that case I can revert this bit.",
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
