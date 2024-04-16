@@ -81,7 +81,7 @@ inline constexpr bool CodeKindIsBuiltinOrJSFunction(CodeKind kind) {
 }
 
 inline constexpr bool CodeKindCanDeoptimize(CodeKind kind) {
-  return CodeKindIsOptimizedJSFunction(kind);
+  return CodeKindIsOptimizedJSFunction(kind) || kind == CodeKind::WASM_FUNCTION;
 }
 
 inline constexpr bool CodeKindCanOSR(CodeKind kind) {
