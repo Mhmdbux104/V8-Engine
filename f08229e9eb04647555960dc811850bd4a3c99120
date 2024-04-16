@@ -16,6 +16,46 @@
       "message": "PTAL! :)",
       "revId": "f08229e9eb04647555960dc811850bd4a3c99120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd370ece_6a5de479",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T11:28:32Z",
+      "side": 1,
+      "message": "LGTM with one comment",
+      "revId": "f08229e9eb04647555960dc811850bd4a3c99120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e54fe6_7a28ff1b",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-16T11:28:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand this: Why can\u0027t we use `Word32SignedAddDeoptOnOverflow` for 32 bit smis as well?",
+      "range": {
+        "startLine": 1386,
+        "startChar": 13,
+        "endLine": 1386,
+        "endChar": 32
+      },
+      "revId": "f08229e9eb04647555960dc811850bd4a3c99120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
