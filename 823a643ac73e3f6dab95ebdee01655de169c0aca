@@ -22,6 +22,30 @@
       },
       "revId": "823a643ac73e3f6dab95ebdee01655de169c0aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9856c381_5b7e2799",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-16T13:51:29Z",
+      "side": 0,
+      "message": "I think the modulo is easier to read, and I also suspect the compiler should optimize it. However, I can change it back to a bitwise-and if you prefer.",
+      "parentUuid": "136cd696_4e9d9320",
+      "range": {
+        "startLine": 2216,
+        "startChar": 29,
+        "endLine": 2216,
+        "endChar": 51
+      },
+      "revId": "823a643ac73e3f6dab95ebdee01655de169c0aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
