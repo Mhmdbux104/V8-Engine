@@ -34,6 +34,24 @@
       "parentUuid": "1654d605_cf74d9a0",
       "revId": "9018a05d4e43f0eb6617ef4094a738b1cc9e8187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89fd0e5_2b7c3daf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-16T10:24:29Z",
+      "side": 1,
+      "message": "Ok, happy to defer to your call here.",
+      "parentUuid": "4661fd4a_c2f2762e",
+      "revId": "9018a05d4e43f0eb6617ef4094a738b1cc9e8187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
