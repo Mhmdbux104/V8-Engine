@@ -16,6 +16,24 @@
       "message": "Hi Michael, just notice your implementation on idle running MinorGC in your [CL#5447695](https://chromium-review.googlesource.com/c/v8/v8/+/5447695).\n\nI see you\u0027ve introduced some heuristics to avoid unexpected side effects. Are you still tuning those heuristics for different workloads to find a most balanced solution for not only Speedometer3 but also real word cases?\n\nThe latest Pinpoint result on patchset#10 only shows a 0.8% progression. But I see you\u0027ve triggered Speedometer3 on the pgo bot. The progression drops from 2% to 0.8%. Is the drop mainly caused by the added heuristics or caused by the PGO?\n\nCurrently the pgo bot on Pinpoint just use official pgo files instead of (1)running benchmarks with our patch and then\n(2)re-build with pgo files produced in (1)\nand finally we run the benchmark to get the comparsion, right?\n\nBTW, is there any follow-up plan or is there anything we could help on tuning these \nheuristics on our local platforms?\n\nThanks!",
       "revId": "279db6081ffa0d0b9b84eb5537df599b483bcb54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc13c528_ce95d772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-16T13:39:34Z",
+      "side": 1,
+      "message": "\u003e Hi Michael, just notice your implementation on idle running MinorGC in your [CL#5447695](https://chromium-review.googlesource.com/c/v8/v8/+/5447695).\n\u003e \n\u003e I see you\u0027ve introduced some heuristics to avoid unexpected side effects. Are you still tuning those heuristics for different workloads to find a most balanced solution for not only Speedometer3 but also real word cases?\n\u003e \n\u003e The latest Pinpoint result on patchset#10 only shows a 0.8% progression. But I see you\u0027ve triggered Speedometer3 on the pgo bot. The progression drops from 2% to 0.8%. Is the drop mainly caused by the added heuristics or caused by the PGO?\n\u003e \n\u003e Currently the pgo bot on Pinpoint just use official pgo files instead of (1)running benchmarks with our patch and then\n\u003e (2)re-build with pgo files produced in (1)\n\u003e and finally we run the benchmark to get the comparsion, right?\n\u003e \n\nI think for the context-disposal change the PGO profile doesn\u0027t matter because nothing actually changes in the profile -- there\u0027s only a few slow calls.\n\nUnconditionally triggering young gen GC is 0.8% on PGO bots and it\u0027s the same with my heuristics.\n\nUnconditional full GC is also on the order of only 1% on the PGO bot. It\u0027s sweeping that makes a difference which I am investigating now.\n\n\u003e BTW, is there any follow-up plan or is there anything we could help on tuning these \n\u003e heuristics on our local platforms?\n\u003e \n\nI think the unconditional calls are upper bounds. We will probably land the young gen GC and then go from there. \n\nI am skeptical of doing a full GC in there but we are also investigating sweeping now which may actually yield the biggest bang.\n\n\u003e Thanks!",
+      "parentUuid": "158555bf_f7f96d3a",
+      "revId": "279db6081ffa0d0b9b84eb5537df599b483bcb54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
