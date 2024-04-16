@@ -197,10 +197,18 @@ class TracedNodeBlock final {
     }
   };
 
+  struct YoungListTraits : BaseListTraits<YoungListTraits> {
+    static ListNode& GetListNode(TracedNodeBlock* tnb) {
+      return tnb->young_list_node_;
+    }
+  };
+
   using OverallList =
       v8::base::DoublyThreadedList<TracedNodeBlock*, OverallListTraits>;
   using UsableList =
       v8::base::DoublyThreadedList<TracedNodeBlock*, UsableListTraits>;
+  using YoungList =
+      v8::base::DoublyThreadedList<TracedNodeBlock*, YoungListTraits>;
   using Iterator = NodeIteratorImpl;
 
 #if defined(V8_USE_ADDRESS_SANITIZER)
@@ -252,11 +260,17 @@ class TracedNodeBlock final {
     return sizeof(*this) + capacity_ * sizeof(TracedNode);
   }
 
+  bool InYoungList() const { return in_young_list_; }
+
+  void SetYoungList(bool in_young_list) { in_young_list_ = in_young_list; }
+
  private:
   TracedNodeBlock(TracedHandles&, TracedNode::IndexType);
 
   ListNode overall_list_node_;
   ListNode usable_list_node_;
+  ListNode young_list_node_;
+  bool in_young_list_ = false;
   TracedHandles& traced_handles_;
   TracedNode::IndexType used_ = 0;
   const TracedNode::IndexType capacity_ = 0;
@@ -331,7 +345,7 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   bool HasYoung() const;
 
  private:
-  V8_INLINE TracedNode* AllocateNode();
+  V8_INLINE std::pair<TracedNodeBlock*, TracedNode*> AllocateNode();
   V8_NOINLINE V8_PRESERVE_MOST void RefillUsableNodeBlocks();
   void FreeNode(TracedNode*);
 
@@ -350,11 +364,7 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   TracedNodeBlock::OverallList blocks_;
   size_t num_blocks_ = 0;
   TracedNodeBlock::UsableList usable_blocks_;
-  // List of young nodes. May refer to nodes in `blocks_`, `usable_blocks_`, and
-  // `empty_block_candidates_`.
-  std::vector<TracedNode*> young_nodes_;
-  // Empty blocks that are still referred to from `young_nodes_`.
-  std::vector<TracedNodeBlock*> empty_block_candidates_;
+  TracedNodeBlock::YoungList young_blocks_;
   // Fully empty blocks that are neither referenced from any stale references in
   // destructors nor from young nodes.
   std::vector<TracedNodeBlock*> empty_blocks_;
