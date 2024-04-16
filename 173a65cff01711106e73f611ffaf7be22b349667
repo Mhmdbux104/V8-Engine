@@ -16,6 +16,46 @@
       "message": "Hi Darius, PTAL, thanks!",
       "revId": "173a65cff01711106e73f611ffaf7be22b349667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f662a4_7421dd43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-16T09:13:19Z",
+      "side": 1,
+      "message": "LGTM % comment :)",
+      "revId": "173a65cff01711106e73f611ffaf7be22b349667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e993f4c_42e7ee86",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6377,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-16T09:13:19Z",
+      "side": 1,
+      "message": "Maybe `else { DCHECK_EQ(vec_len, kV256)` instead? (same thing in the 2 cases below)",
+      "range": {
+        "startLine": 6377,
+        "startChar": 8,
+        "endLine": 6377,
+        "endChar": 36
+      },
+      "revId": "173a65cff01711106e73f611ffaf7be22b349667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
