@@ -1092,16 +1092,6 @@ class JSDataObjectBuilder {
                                     current_details.constness(), representation,
                                     value_type);
       }
-    } else if (expected_representation.IsHeapObject() &&
-               !FieldType::NowContains(
-                   map_->instance_descriptors(isolate_)->GetFieldType(
-                       descriptor_index),
-                   value)) {
-      Handle<FieldType> value_type =
-          Object::OptimalType(*value, isolate_, expected_representation);
-      MapUpdater::GeneralizeField(isolate_, map_, descriptor_index,
-                                  current_details.constness(),
-                                  expected_representation, value_type);
     } else if (expected_representation.IsDouble()) {
       RegisterFieldNeedsFreshHeapNumber(value);
     }
