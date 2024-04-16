@@ -63,6 +63,8 @@ class CompressedObjectSlot : public SlotBase<CompressedObjectSlot, Tagged_t> {
   inline Tagged<Object> Acquire_Load() const;
   inline Tagged<Object> Relaxed_Load() const;
   inline Tagged<Object> Relaxed_Load(PtrComprCageBase cage_base) const;
+  inline bool Relaxed_Load_IfNotInReadOnly(PtrComprCageBase cage_base,
+                                           Tagged<Object>*) const;
   inline void Relaxed_Store(Tagged<Object> value) const;
   inline void Release_Store(Tagged<Object> value) const;
   inline Tagged<Object> Release_CompareAndSwap(Tagged<Object> old,
@@ -100,6 +102,8 @@ class CompressedMaybeObjectSlot
 
   inline Tagged<MaybeObject> Relaxed_Load() const;
   inline Tagged<MaybeObject> Relaxed_Load(PtrComprCageBase cage_base) const;
+  inline bool Relaxed_Load_IfNotInReadOnly(PtrComprCageBase cage_base,
+                                           Tagged<MaybeObject>*) const;
   inline void Relaxed_Store(Tagged<MaybeObject> value) const;
   inline void Release_CompareAndSwap(Tagged<MaybeObject> old,
                                      Tagged<MaybeObject> target) const;

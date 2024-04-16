@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_COMPRESSED_SLOTS_INL_H_
 #define V8_OBJECTS_COMPRESSED_SLOTS_INL_H_
 
+#include "src/roots/static-roots.h"
 #ifdef V8_COMPRESS_POINTERS
 
 #include "src/common/ptr-compr-inl.h"
@@ -83,6 +84,18 @@ Tagged<Object> CompressedObjectSlot::Relaxed_Load(
   return Tagged<Object>(TCompressionScheme::DecompressTagged(cage_base, value));
 }
 
+bool CompressedObjectSlot::Relaxed_Load_IfNotInReadOnly(
+    PtrComprCageBase cage_base, Tagged<Object>* tagged) const {
+  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location());
+#ifdef V8_STATIC_ROOTS_BOOL
+  if (static_cast<Tagged_t>(value) < StaticReadOnlyRoot::kWasmNull)
+    return false;
+#endif
+  *tagged =
+      Tagged<Object>(TCompressionScheme::DecompressTagged(cage_base, value));
+  return true;
+}
+
 void CompressedObjectSlot::Relaxed_Store(Tagged<Object> value) const {
   Tagged_t ptr = TCompressionScheme::CompressObject(value.ptr());
   AsAtomicTagged::Relaxed_Store(location(), ptr);
@@ -135,6 +148,18 @@ Tagged<MaybeObject> CompressedMaybeObjectSlot::Relaxed_Load(
   AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location());
   return Tagged<MaybeObject>(
       TCompressionScheme::DecompressTagged(cage_base, value));
+}
+
+bool CompressedMaybeObjectSlot::Relaxed_Load_IfNotInReadOnly(
+    PtrComprCageBase cage_base, Tagged<MaybeObject>* tagged) const {
+  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location());
+#ifdef V8_STATIC_ROOTS_BOOL
+  if (static_cast<Tagged_t>(value) < StaticReadOnlyRoot::kWasmNull)
+    return false;
+#endif
+  *tagged = Tagged<MaybeObject>(
+      TCompressionScheme::DecompressTagged(cage_base, value));
+  return true;
 }
 
 void CompressedMaybeObjectSlot::Relaxed_Store(Tagged<MaybeObject> value) const {
