@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c22bf58_2fc31114",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-16T10:30:27Z",
+      "side": 1,
+      "message": "Yes and no, a non yet analysed node could be selected to run this function. We would crash in the DCHECK otherwise.\n\nBut essentially this is just HasEscaped, and the compiler should optimize that:\nhttps://godbolt.org/z/obbE9Yzj4",
+      "parentUuid": "da52fc2c_22c001a5",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 55
+      },
+      "revId": "0b0809c25ad202cf2b16180caefd568c08bab765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcd14e2d_8e19ca92",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-15T15:37:46Z",
       "side": 1,
       "message": "also here",
+      "range": {
+        "startLine": 241,
+        "startChar": 11,
+        "endLine": 241,
+        "endChar": 57
+      },
+      "revId": "0b0809c25ad202cf2b16180caefd568c08bab765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1604cbc_477ee49e",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-16T10:30:27Z",
+      "side": 1,
+      "message": "Actually this can be just HasBeenAnalysed. 😊\nAlthough in practice alloc can never be Captured here.",
+      "parentUuid": "dcd14e2d_8e19ca92",
       "range": {
         "startLine": 241,
         "startChar": 11,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adca167f_ec163fac",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4999,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-16T10:30:27Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "0897b35c_db3507eb",
+      "range": {
+        "startLine": 4999,
+        "startChar": 2,
+        "endLine": 4999,
+        "endChar": 11
+      },
+      "revId": "0b0809c25ad202cf2b16180caefd568c08bab765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a8c61f5_a9233c66",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-04-15T15:37:46Z",
       "side": 1,
       "message": "should these DCHECK for `!HasBeenAnalysed`, to make sure we\u0027re not operating on already processed nodes?",
+      "range": {
+        "startLine": 5042,
+        "startChar": 7,
+        "endLine": 5042,
+        "endChar": 17
+      },
+      "revId": "0b0809c25ad202cf2b16180caefd568c08bab765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c3f002_49284aff",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5042,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-16T10:30:27Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "0a8c61f5_a9233c66",
       "range": {
         "startLine": 5042,
         "startChar": 7,
