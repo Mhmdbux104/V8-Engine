@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b3eecb_f7eb5d8f",
+        "filename": "include/v8-template.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-16T12:19:38Z",
+      "side": 1,
+      "message": "Hi! this seems to have introduced a breaking API change in the same major version. Change first landed in V8 12.1 while 12.0 still supports AccessControl parameter, is this intended ? Coming from the following discussion thread https://github.com/nodejs/nan/pull/966#discussion_r1565579708 for context.",
+      "revId": "e48c47268c53499814c88c35064d564dbb92e6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
