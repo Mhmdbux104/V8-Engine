@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a933e56_9b712579",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65121b81_7ed5daf4",
+      "range": {
+        "startLine": 812,
+        "startChar": 60,
+        "endLine": 812,
+        "endChar": 66
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48714b31_7bd06f08",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-16T10:20:51Z",
       "side": 1,
       "message": "So if the shared part references the unshared, why do we pass two pointers here and not always just pass the one we are actually interested in?",
+      "range": {
+        "startLine": 898,
+        "startChar": 19,
+        "endLine": 898,
+        "endChar": 63
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee1e25d_5767fa88",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "It seemed to me easier to implement the logic down the line if I passed two pointers.",
+      "parentUuid": "48714b31_7bd06f08",
       "range": {
         "startLine": 898,
         "startChar": 19,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7405306c_c9c2d0b8",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc4654b_356d0edf",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 79
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "551451e8_5e73c370",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-04-16T10:20:51Z",
       "side": 1,
       "message": "Is this always the unshared trusted instance data or can this be the same as `shared_trusted_instance_data` (e.g. for shared contexts)",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 57
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1dff93_bfe132ab",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "No, for shared contexts, this will be an empty handle.",
+      "parentUuid": "551451e8_5e73c370",
       "range": {
         "startLine": 31,
         "startChar": 36,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee879940_44d8ab9b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a4268f_bb1c1145",
+      "range": {
+        "startLine": 148,
+        "startChar": 22,
+        "endLine": 149,
+        "endChar": 52
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5b73012_ca91fc56",
@@ -163,6 +283,30 @@
       "writtenOn": "2024-04-16T10:20:51Z",
       "side": 1,
       "message": "Shouldn\u0027t this be allocated on the shared heap?",
+      "range": {
+        "startLine": 1108,
+        "startChar": 15,
+        "endLine": 1108,
+        "endChar": 43
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea114aa5_fe976ff3",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "We do not allocate anything to the shared heap yet. It will follow up in another CL.",
+      "parentUuid": "d5b73012_ca91fc56",
       "range": {
         "startLine": 1108,
         "startChar": 15,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd142c53_83bc22e1",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "2964028c_bd48877d",
+      "range": {
+        "startLine": 1199,
+        "startChar": 31,
+        "endLine": 1199,
+        "endChar": 62
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e5822d_8d6d721e",
@@ -209,6 +377,30 @@
       "writtenOn": "2024-04-16T10:20:51Z",
       "side": 1,
       "message": "So both arrays have the same size as the indexes between shared and unshared globals, tables, ... are \"shared\". Where do we initialize the \"holes\" in the array, i.e. what\u0027s the value of `shared_tagged_globals_[0]` if `global 0` is unshared?",
+      "range": {
+        "startLine": 1222,
+        "startChar": 27,
+        "endLine": 1222,
+        "endChar": 53
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9b7f38_658032c2",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "It is `undefined`. This is handled by the `NewFixedArray` constructor.",
+      "parentUuid": "59e5822d_8d6d721e",
       "range": {
         "startLine": 1222,
         "startChar": 27,
@@ -242,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e72f700_9e9d102b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "9da91f31_e68f06d9",
+      "range": {
+        "startLine": 1303,
+        "startChar": 22,
+        "endLine": 1303,
+        "endChar": 44
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "373ed959_cd95e9bb",
@@ -255,6 +471,30 @@
       "writtenOn": "2024-04-16T10:20:51Z",
       "side": 1,
       "message": "Nit: Readability\n```suggestion\n        Handle\u003cWasmTrustedInstanceData\u003e data \u003d shared ?\n          shared_trusted_instance_data : trusted_instance_data\n        value \u003d handle(data-\u003etables()-\u003eget(exp.index), isolate_);\n```",
+      "range": {
+        "startLine": 2712,
+        "startChar": 0,
+        "endLine": 2716,
+        "endChar": 22
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a049f9f7_18b753d9",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "373ed959_cd95e9bb",
       "range": {
         "startLine": 2712,
         "startChar": 0,
@@ -288,6 +528,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "258dea0e_fd9486e6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2427,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Most of these calls will be gone, I think it\u0027s not worth it.",
+      "parentUuid": "d6942b1b_44fe6b16",
+      "range": {
+        "startLine": 2427,
+        "startChar": 40,
+        "endLine": 2427,
+        "endChar": 68
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a00551d7_b5d55d09",
@@ -301,6 +565,30 @@
       "writtenOn": "2024-04-16T10:20:51Z",
       "side": 1,
       "message": "What does the `maybe` indicate here?",
+      "range": {
+        "startLine": 2542,
+        "startChar": 20,
+        "endLine": 2542,
+        "endChar": 42
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89bb0f7_05e73400",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "a00551d7_b5d55d09",
       "range": {
         "startLine": 2542,
         "startChar": 20,
@@ -334,6 +622,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9141a4_e8f53528",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3528,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0172fe_1edc67b3",
+      "range": {
+        "startLine": 3528,
+        "startChar": 35,
+        "endLine": 3528,
+        "endChar": 68
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22fa8fd3_c8c1a3e0",
@@ -347,6 +659,30 @@
       "writtenOn": "2024-04-16T10:20:51Z",
       "side": 1,
       "message": "What are we going to rething? Whether we want to pass it as an argument everywhere?",
+      "range": {
+        "startLine": 5059,
+        "startChar": 20,
+        "endLine": 5059,
+        "endChar": 65
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85497fe_919e7dfb",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5059,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "I meant we need to fix the argument of that function, i.e. the sharedness.",
+      "parentUuid": "22fa8fd3_c8c1a3e0",
       "range": {
         "startLine": 5059,
         "startChar": 20,
@@ -380,6 +716,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6b294b_b6c8e96c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6437,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "This is a raw C++ array data that we reference with the canonical type indices.",
+      "parentUuid": "7cb4366d_6a55174c",
+      "range": {
+        "startLine": 6436,
+        "startChar": 6,
+        "endLine": 6437,
+        "endChar": 45
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3e7ea16_1d089a1a",
@@ -393,6 +753,30 @@
       "writtenOn": "2024-04-16T10:20:51Z",
       "side": 1,
       "message": "Nit: Is this marked immutable?",
+      "range": {
+        "startLine": 7525,
+        "startChar": 17,
+        "endLine": 7525,
+        "endChar": 46
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37403e68_5d635601",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7525,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3e7ea16_1d089a1a",
       "range": {
         "startLine": 7525,
         "startChar": 17,
@@ -426,6 +810,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4988b017_a6b26678",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "The issue is we would need a protected object here and I do not want to create a dummy protected object.",
+      "parentUuid": "3df0f44d_c0726bf8",
+      "range": {
+        "startLine": 1193,
+        "startChar": 4,
+        "endLine": 1193,
+        "endChar": 49
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5de5504b_9ea9b4e9",
@@ -439,6 +847,30 @@
       "writtenOn": "2024-04-16T10:20:51Z",
       "side": 1,
       "message": "What\u0027s this comment for? What should it mean?",
+      "range": {
+        "startLine": 356,
+        "startChar": 5,
+        "endLine": 356,
+        "endChar": 38
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591acb09_a1a95b12",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "This should be gone, apologies.",
+      "parentUuid": "5de5504b_9ea9b4e9",
       "range": {
         "startLine": 356,
         "startChar": 5,
@@ -466,6 +898,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05247ee_c1a138df",
+        "filename": "test/mjsunit/wasm/shared-everything/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd813b2_46b07261",
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "959dab78_309febee",
@@ -489,6 +939,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b692e5_c3be25a7",
+        "filename": "test/mjsunit/wasm/shared-everything/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "959dab78_309febee",
+      "range": {
+        "startLine": 276,
+        "startChar": 2,
+        "endLine": 276,
+        "endChar": 22
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfe013a1_b0442fc8",
@@ -502,6 +976,30 @@
       "writtenOn": "2024-04-16T10:20:51Z",
       "side": 1,
       "message": "So `sharedfuncref` is not a thing?",
+      "range": {
+        "startLine": 1833,
+        "startChar": 57,
+        "endLine": 1834,
+        "endChar": 12
+      },
+      "revId": "e7509c3e5cde629f1b3391f1b0f5d1415e700cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1569bc5f_073f1a05",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-16T15:52:02Z",
+      "side": 1,
+      "message": "Not yet at least.",
+      "parentUuid": "bfe013a1_b0442fc8",
       "range": {
         "startLine": 1833,
         "startChar": 57,
