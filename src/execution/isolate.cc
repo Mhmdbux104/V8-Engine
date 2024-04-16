@@ -84,6 +84,7 @@
 #include "src/objects/feedback-vector.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/instance-type-inl.h"
+#include "src/objects/instance-type.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-generator-inl.h"
@@ -5800,6 +5801,11 @@ void Isolate::WasmInitJSPIFeature() {
         ->roots_table()
         .slot(RootIndex::kActiveContinuation)
         .store(*continuation);
+    this->roots_table()
+        .slot(RootIndex::kWasmSuspendingObjectMap)
+        .store(*factory()->NewContextfulMap(native_context(),
+                                            WASM_SUSPENDING_OBJECT_TYPE,
+                                            WasmSuspendingObject::kHeaderSize));
   }
 }
 #endif

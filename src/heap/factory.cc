@@ -1756,6 +1756,20 @@ Handle<WasmResumeData> Factory::NewWasmResumeData(
   return handle(result, isolate());
 }
 
+Handle<WasmSuspendingObject> Factory::NewWasmSuspendingObject(
+    Handle<JSReceiver> callable) {
+  Tagged<Map> map = *wasm_suspending_map();
+  Tagged<HeapObject> raw =
+      AllocateRaw(map->instance_size(), AllocationType::kYoung);
+  DisallowGarbageCollection no_gc;
+  raw->set_map_after_allocation(map);
+  auto result = Tagged<WasmSuspendingObject>::cast(raw);
+  result->set_raw_properties_or_hash(*empty_fixed_array(), kRelaxedStore);
+  result->initialize_elements();
+  result->set_callable(*callable);
+  return handle(result, isolate());
+}
+
 Handle<WasmExportedFunctionData> Factory::NewWasmExportedFunctionData(
     DirectHandle<Code> export_wrapper,
     DirectHandle<WasmInstanceObject> instance,

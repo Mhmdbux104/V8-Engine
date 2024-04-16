@@ -262,6 +262,7 @@ class RootVisitor;
   /* Maps */                                                                   \
   V(Map, external_map, ExternalMap)                                            \
   V(Map, message_object_map, JSMessageObjectMap)                               \
+  IF_WASM(V, Map, wasm_suspending_map, WasmSuspendingObjectMap)                \
   /* Canonical empty values */                                                 \
   V(Script, empty_script, EmptyScript)                                         \
   V(FeedbackCell, many_closures_cell, ManyClosuresCell)                        \

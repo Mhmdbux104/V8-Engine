@@ -2215,17 +2215,26 @@ void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& info) {
     builder.AddReturn(type);
   }
 
-  if (!info[1]->IsFunction()) {
+  if (!info[1]->IsObject()) {
     thrower.TypeError("Argument 1 must be a function");
     return;
   }
   const i::wasm::FunctionSig* sig = builder.Build();
-
-  i::Handle<i::JSReceiver> callable =
-      Utils::OpenHandle(*info[1].As<Function>());
-
   i::wasm::Suspend suspend = i::wasm::kNoSuspend;
   i::wasm::Promise promise = i::wasm::kNoPromise;
+
+  i::Handle<i::JSReceiver> callable =
+      Utils::OpenHandle(*info[1].As<Object>());
+  if (i::IsWasmSuspendingObject(*callable)) {
+    suspend = i::wasm::kSuspend;
+    callable = handle(
+        i::WasmSuspendingObject::cast(*callable)->callable(),
+        i_isolate);
+    DCHECK(i::IsCallable(*callable));
+  } else if (!i::IsCallable(*callable)) {
+    thrower.TypeError("Argument 1 must be a function");
+    return;
+  }
 
   if (i_isolate->IsWasmJSPIEnabled(i_isolate->native_context())) {
     // Optional third argument for JS Promise Integration.
@@ -2327,6 +2336,93 @@ void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& info) {
   i::Handle<i::JSFunction> result =
       i::WasmJSFunction::New(i_isolate, sig, callable, suspend);
   info.GetReturnValue().Set(Utils::ToLocal(result));
+}
+
+// WebAssembly.promising(Function) -> Function
+void WebAssemblyPromising(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(i::ValidateCallbackInfo(info));
+  v8::Isolate* isolate = info.GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i_isolate->CountUsage(v8::Isolate::kWasmJavaScriptPromiseIntegration);
+  HandleScope scope(isolate);
+  ErrorThrower thrower(i_isolate, "WebAssembly.promising()");
+  if (!info[0]->IsFunction()) {
+    thrower.TypeError("Argument 0 must be a function");
+    return;
+  }
+  i::Handle<i::JSReceiver> callable =
+      Utils::OpenHandle(*info[0].As<Function>());
+
+  bool is_wasm_exported_function =
+      i::WasmExportedFunction::IsWasmExportedFunction(*callable);
+
+  if (!is_wasm_exported_function) {
+    thrower.TypeError("Argument 0 must be a WebAssembly exported function");
+  }
+  auto wasm_exported_function = i::WasmExportedFunction::cast(*callable);
+  i::Handle<i::WasmExportedFunctionData> data(
+      wasm_exported_function->shared()->wasm_exported_function_data(),
+      i_isolate);
+  i::Handle<i::WasmTrustedInstanceData> trusted_instance_data(
+      i::WasmTrustedInstanceData::cast(
+          data->func_ref()->internal(i_isolate)->ref()),
+      i_isolate);
+  int func_index = data->function_index();
+  i::Handle<i::Code> wrapper =
+      BUILTIN_CODE(i_isolate, WasmReturnPromiseOnSuspend);
+
+  int sig_index =
+      trusted_instance_data->module()->functions[func_index].sig_index;
+  // TODO(14034): Create funcref RTTs lazily?
+  i::Handle<i::Map> rtt =
+      handle(i::Map::cast(
+                 trusted_instance_data->managed_object_maps()->get(sig_index)),
+             i_isolate);
+
+  int num_imported_functions =
+      trusted_instance_data->module()->num_imported_functions;
+  i::Handle<i::ExposedTrustedObject> ref =
+      func_index >= num_imported_functions
+          ? trusted_instance_data
+          : i::handle(
+                i::ExposedTrustedObject::cast(
+                    trusted_instance_data->dispatch_table_for_imports()->ref(
+                        func_index)),
+                i_isolate);
+
+  i::Handle<i::WasmInternalFunction> internal =
+      i_isolate->factory()->NewWasmInternalFunction(ref, func_index);
+  internal->set_call_target(trusted_instance_data->GetCallTarget(func_index));
+
+  i::Handle<i::WasmFuncRef> func_ref =
+      i_isolate->factory()->NewWasmFuncRef(internal, rtt);
+  i::Handle<i::JSFunction> result = i::WasmExportedFunction::New(
+      i_isolate, trusted_instance_data, func_ref, func_index,
+      static_cast<int>(data->sig()->parameter_count()), wrapper);
+  info.GetReturnValue().Set(
+      Utils::ToLocal(i::Handle<i::JSObject>::cast(result)));
+  return;
+}
+
+// WebAssembly.suspending(Function) -> Suspending
+void WebAssemblySuspending(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(i::ValidateCallbackInfo(info));
+  v8::Isolate* isolate = info.GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i_isolate->CountUsage(v8::Isolate::kWasmJavaScriptPromiseIntegration);
+  HandleScope scope(isolate);
+  ErrorThrower thrower(i_isolate, "WebAssembly.suspending()");
+  if (!info[0]->IsFunction()) {
+    thrower.TypeError("Argument 0 must be a function");
+    return;
+  }
+  i::Handle<i::JSReceiver> callable =
+      Utils::OpenHandle(*info[0].As<Function>());
+
+  i::Handle<i::WasmSuspendingObject> result =
+      i_isolate->factory()->NewWasmSuspendingObject(callable);
+  info.GetReturnValue().Set(
+      Utils::ToLocal(i::Handle<i::JSObject>::cast(result)));
 }
 
 // WebAssembly.Function.prototype.type() -> FunctionType
@@ -3362,6 +3458,8 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   if (enabled_features.has_jspi()) {
     isolate->WasmInitJSPIFeature();
     InstallSuspenderConstructor(isolate, native_context, webassembly);
+    InstallFunc(isolate, webassembly, "suspending", WebAssemblySuspending, 1);
+    InstallFunc(isolate, webassembly, "promising", WebAssemblyPromising, 1);
   }
 }
 
@@ -3401,6 +3499,8 @@ void WasmJs::InstallConditionalFeatures(Isolate* isolate,
     if (!JSObject::HasRealNamedProperty(isolate, webassembly, suspender_string)
              .FromMaybe(true)) {
       InstallSuspenderConstructor(isolate, context, webassembly);
+      InstallFunc(isolate, webassembly, "suspending", WebAssemblySuspending, 1);
+      InstallFunc(isolate, webassembly, "promising", WebAssemblyPromising, 1);
     }
 
     InstallTypeReflection(isolate, context, webassembly);
