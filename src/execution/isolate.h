@@ -1692,6 +1692,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     if (!thread_local_top()->CallDepthIsZero()) return;
     FireCallCompletedCallbackInternal(microtask_queue);
   }
+  template <bool clear_exception, typename Scope>
+  void IncrementCallDepth(Scope* stack_allocated_scope) {
+    if constexpr (clear_exception) {
+      isolate_data()->reset_fast_c_call_threw_exception();
+    }
+    thread_local_top()->IncrementCallDepth<clear_exception>(
+        stack_allocated_scope);
+  }
 
   void AddBeforeCallEnteredCallback(BeforeCallEnteredCallback callback);
   void RemoveBeforeCallEnteredCallback(BeforeCallEnteredCallback callback);
