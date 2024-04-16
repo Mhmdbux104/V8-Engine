@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "493f9eb3_eb719494",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-16T15:31:58Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "564e045d_d145407c",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 12
+      },
+      "revId": "16701afa3ca85384048a929e326c519d7296b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "988d309b_b65ec4d0",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "009d77db_3f06e3c9",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-16T15:31:58Z",
+      "side": 1,
+      "message": "Whups, it seems that I don\u0027t know how to write \"explicitly\" :x",
+      "parentUuid": "988d309b_b65ec4d0",
+      "range": {
+        "startLine": 201,
+        "startChar": 14,
+        "endLine": 201,
+        "endChar": 25
+      },
+      "revId": "16701afa3ca85384048a929e326c519d7296b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f707a8ee_62493867",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-04-16T13:51:23Z",
       "side": 1,
       "message": "Same here, one `ifdef` is enough.",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 12
+      },
+      "revId": "16701afa3ca85384048a929e326c519d7296b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff59017a_a2192e89",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-16T15:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f707a8ee_62493867",
       "range": {
         "startLine": 639,
         "startChar": 0,
