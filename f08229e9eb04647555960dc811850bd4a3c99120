@@ -80,6 +80,30 @@
       },
       "revId": "f08229e9eb04647555960dc811850bd4a3c99120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a4d880_21694702",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-16T11:32:24Z",
+      "side": 1,
+      "message": "When Smis are 32-bits, they are stored in the upper 32-bit of 64-bit values. So, a 32-bit add would just not operate on the Smi at all. Well, we\u0027d have to shift the Smi to the lower 32-bits, perform the 32-bit addition, and then shift back to the top. I can add a comment :)",
+      "parentUuid": "bcd2bbcd_b71a38f1",
+      "range": {
+        "startLine": 1386,
+        "startChar": 13,
+        "endLine": 1386,
+        "endChar": 32
+      },
+      "revId": "f08229e9eb04647555960dc811850bd4a3c99120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
