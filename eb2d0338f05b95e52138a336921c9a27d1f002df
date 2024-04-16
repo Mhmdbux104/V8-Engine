@@ -283,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae2d91e_f4cff39d",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-16T07:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de137ab_4c5fd219",
+      "range": {
+        "startLine": 559,
+        "startChar": 5,
+        "endLine": 559,
+        "endChar": 10
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f412f47_c6244b34",
@@ -778,6 +802,30 @@
       "side": 1,
       "message": "Attempted fix is to pass the host address to ExternalPointerTableSpaceFor, instead of the slot.  https://chromium-review.googlesource.com/c/v8/v8/+/5185345",
       "parentUuid": "d9aeb477_8d5c5d04",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7951122b_48095f28",
+        "filename": "src/sandbox/isolate-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-16T07:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c173d4_1c52e702",
       "range": {
         "startLine": 89,
         "startChar": 5,
