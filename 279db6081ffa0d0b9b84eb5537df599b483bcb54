@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "158555bf_f7f96d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363716
+      },
+      "writtenOn": "2024-04-16T13:29:56Z",
+      "side": 1,
+      "message": "Hi Michael, just notice your implementation on idle running MinorGC in your [CL#5447695](https://chromium-review.googlesource.com/c/v8/v8/+/5447695).\n\nI see you\u0027ve introduced some heuristics to avoid unexpected side effects. Are you still tuning those heuristics for different workloads to find a most balanced solution for not only Speedometer3 but also real word cases?\n\nThe latest Pinpoint result on patchset#10 only shows a 0.8% progression. But I see you\u0027ve triggered Speedometer3 on the pgo bot. The progression drops from 2% to 0.8%. Is the drop mainly caused by the added heuristics or caused by the PGO?\n\nCurrently the pgo bot on Pinpoint just use official pgo files instead of (1)running benchmarks with our patch and then\n(2)re-build with pgo files produced in (1)\nand finally we run the benchmark to get the comparsion, right?\n\nBTW, is there any follow-up plan or is there anything we could help on tuning these \nheuristics on our local platforms?\n\nThanks!",
+      "revId": "279db6081ffa0d0b9b84eb5537df599b483bcb54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
