@@ -39,6 +39,30 @@
       },
       "revId": "ce503b32bdf7aac07363bb8de731a0108c6685f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb530907_3fa4c0d7",
+        "filename": "test/mjsunit/regexp-experimental.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-04-16T21:07:49Z",
+      "side": 1,
+      "message": "There is indeed no fail condition. The goal is to trigger an OOM error, since there is no way that I\u0027m aware of to check the memory usage from within the JS script.\n\nI can reduce the string size, but the minimum size to trigger the error depends on the memory allocated for the tests and the effective asymptotic memory consumption, which is far from ideal. In fact, I think this should rather be handled by a benchmarking test, checking the growth of the memory consumption for different string size, but I don\u0027t know if there is already a workflow for that.\n\nHow would you recommend to approach this ?",
+      "parentUuid": "7e1e3e83_a5876bec",
+      "range": {
+        "startLine": 119,
+        "startChar": 31,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "ce503b32bdf7aac07363bb8de731a0108c6685f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
