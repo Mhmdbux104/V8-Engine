@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136cd696_4e9d9320",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-16T13:47:33Z",
+      "side": 0,
+      "message": "Since there\u0027s a check for pow2 above this should probably have been `(objects_processed \u0026 (kDeadlineCheckInterval-1)) \u003d\u003d 0`. I think clang should optimize this anyway.",
+      "range": {
+        "startLine": 2216,
+        "startChar": 29,
+        "endLine": 2216,
+        "endChar": 51
+      },
+      "revId": "823a643ac73e3f6dab95ebdee01655de169c0aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
