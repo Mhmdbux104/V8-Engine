@@ -16,6 +16,92 @@
       "message": "PTAL! :)",
       "revId": "16701afa3ca85384048a929e326c519d7296b3ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b20615f_cf926dd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-16T13:51:23Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "16701afa3ca85384048a929e326c519d7296b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564e045d_d145407c",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-16T13:51:23Z",
+      "side": 1,
+      "message": "nit: you can drop either this `ifdef` or the one in line 432: if the function\u0027s body is empty in Release mode (and defined in the same compilation unit), the call should get optimized out anyway.\n\nAnd a naming idea: `DcheckWordBinop` to make it immediately obvious what the function does or doesn\u0027t do?",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 12
+      },
+      "revId": "16701afa3ca85384048a929e326c519d7296b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988d309b_b65ec4d0",
+        "filename": "src/compiler/turboshaft/late-load-elimination-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-16T13:51:23Z",
+      "side": 1,
+      "message": "nit: while you\u0027re here, `explicitly`. Same in lines 210 and 234, and three more occurrences in wasm-l-e-r.h.",
+      "range": {
+        "startLine": 201,
+        "startChar": 14,
+        "endLine": 201,
+        "endChar": 25
+      },
+      "revId": "16701afa3ca85384048a929e326c519d7296b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f707a8ee_62493867",
+        "filename": "src/compiler/turboshaft/wasm-load-elimination-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-16T13:51:23Z",
+      "side": 1,
+      "message": "Same here, one `ifdef` is enough.",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 12
+      },
+      "revId": "16701afa3ca85384048a929e326c519d7296b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
