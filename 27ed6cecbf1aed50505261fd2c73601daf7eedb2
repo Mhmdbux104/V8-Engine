@@ -33,6 +33,23 @@
       "message": "Leszek, could you to put the patchset to CQ, cuz I\u0027m not permitted yet? Thank you",
       "revId": "27ed6cecbf1aed50505261fd2c73601daf7eedb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f220f74d_b2242d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-16T13:54:05Z",
+      "side": 1,
+      "message": "ah yes, you need to add yourself to AUTHORS. Please do so and I\u0027ll stamp again.",
+      "revId": "27ed6cecbf1aed50505261fd2c73601daf7eedb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
