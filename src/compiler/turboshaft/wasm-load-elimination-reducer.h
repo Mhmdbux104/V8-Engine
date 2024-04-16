@@ -615,11 +615,6 @@ void WasmLoadEliminationAnalyzer::ProcessBlock(const Block& block,
         // We rely on having no raw "Store" operations operating on Wasm
         // objects at this point in the pipeline.
         // TODO(jkummerow): Is there any way to DCHECK that?
-      case Opcode::kFrameState:
-        // We explicitely break for FrameStates so that we don't call
-        // InvalidateAllNonAliasingInputs on their inputs, since they don't
-        // really create aliases. (and also, FrameStates don't write so it's
-        // fine to break)
       case Opcode::kAssumeMap:
       case Opcode::kCatchBlockBegin:
       case Opcode::kRetain:
@@ -634,6 +629,15 @@ void WasmLoadEliminationAnalyzer::ProcessBlock(const Block& block,
       case Opcode::kParameter:
         // We explicitely break for those operations that have can_write effects
         // but don't actually write, or cannot interfere with load elimination.
+        break;
+      case Opcode::kFrameState:
+      case Opcode::kDeoptimizeIf:
+      case Opcode::kTrapIf:
+        // We explicitely break for this opcodes so that we don't call
+        // InvalidateAllNonAliasingInputs on their inputs, since they don't
+        // really create aliases. (and also, they don't write so it's
+        // fine to break)
+        DCHECK(!op.Effects().can_write());
         break;
       default:
         // Operations that `can_write` should invalidate the state. All such

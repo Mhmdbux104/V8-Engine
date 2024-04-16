@@ -181,10 +181,14 @@ void LateLoadEliminationAnalyzer::ProcessBlock(const Block& block,
         ProcessChange(op_idx, op.Cast<ChangeOp>());
         break;
       case Opcode::kFrameState:
-        // We explicitely break for FrameStates so that we don't call
+      case Opcode::kDeoptimizeIf:
+      case Opcode::kTrapIf:
+        // We explicitely break for this opcodes so that we don't call
         // InvalidateAllNonAliasingInputs on their inputs, since they don't
-        // really create aliases. (and also, FrameStates don't write so it's
+        // really create aliases. (and also, they don't write so it's
         // fine to break)
+        DCHECK(!op.Effects().can_write());
+        break;
       case Opcode::kCatchBlockBegin:
       case Opcode::kRetain:
       case Opcode::kDidntThrow:
