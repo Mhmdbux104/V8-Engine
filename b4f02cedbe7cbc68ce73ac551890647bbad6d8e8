@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb5199e_b03297f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-16T11:17:25Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b4f02cedbe7cbc68ce73ac551890647bbad6d8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36dd0c16_a9a54ab5",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-16T11:17:25Z",
+      "side": 1,
+      "message": "Given that we have `handle()`, how about `indirect_handle()` and dropping `ensure`_?",
+      "range": {
+        "startLine": 533,
+        "startChar": 9,
+        "endLine": 533,
+        "endChar": 31
+      },
+      "revId": "b4f02cedbe7cbc68ce73ac551890647bbad6d8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
