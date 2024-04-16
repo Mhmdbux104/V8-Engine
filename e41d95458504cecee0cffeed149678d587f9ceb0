@@ -22,6 +22,30 @@
       },
       "revId": "e41d95458504cecee0cffeed149678d587f9ceb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ecbac8_c0b8b16b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4032,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-16T10:26:51Z",
+      "side": 0,
+      "message": "My reasoning was that the cost of COW checking should be fairly insignificant compared to the cost of actually growing (and possibly predictable, making it even cheaper). If you think that it\u0027s not the case, I don\u0027t mind keeping the old GrawAndEnsureWritable opcode with the EnsureWritable being optional.",
+      "parentUuid": "e3b3cc84_f91b803f",
+      "range": {
+        "startLine": 4032,
+        "startChar": 6,
+        "endLine": 4032,
+        "endChar": 31
+      },
+      "revId": "e41d95458504cecee0cffeed149678d587f9ceb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
