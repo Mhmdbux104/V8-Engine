@@ -33,6 +33,23 @@
       "message": "Friendly ping for danno@ :)",
       "revId": "98d9b860f7bd5165e598ccacb53e39203782634d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7fa83a_d8f9a5b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-16T07:27:16Z",
+      "side": 1,
+      "message": "My LGTM is enough ;)",
+      "revId": "98d9b860f7bd5165e598ccacb53e39203782634d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
