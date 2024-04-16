@@ -52,6 +52,29 @@
       "parentUuid": "4661fd4a_c2f2762e",
       "revId": "9018a05d4e43f0eb6617ef4094a738b1cc9e8187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c295a8_9360807b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3033,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-16T10:25:23Z",
+      "side": 1,
+      "message": "these are starting to get a bit long -- could you annotate these with comments of the JS code patterns and corresponding bytecode that they are optimizing?",
+      "range": {
+        "startLine": 3033,
+        "startChar": 6,
+        "endLine": 3033,
+        "endChar": 10
+      },
+      "revId": "9018a05d4e43f0eb6617ef4094a738b1cc9e8187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
