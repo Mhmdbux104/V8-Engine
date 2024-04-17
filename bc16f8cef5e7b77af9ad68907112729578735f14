@@ -16,6 +16,92 @@
       "message": "rezvan@, PTAL as main reviewer\n\nleese@, PTAL for rejection prediction change in isolate.cc\n\nmlippautz@ for various OWNER stamps",
       "revId": "bc16f8cef5e7b77af9ad68907112729578735f14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a2b986_fdb4fd71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-17T22:14:14Z",
+      "side": 1,
+      "message": "lgtm with two minor comments.",
+      "revId": "bc16f8cef5e7b77af9ad68907112729578735f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1027fe_78be604f",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-17T22:14:14Z",
+      "side": 1,
+      "message": "This method is also part of the #sec-asyncfromsynciteratorcontinuation (in addition to `TF_BUILTIN(AsyncFromSyncIteratorCloseSyncAndRethrow, AsyncFromSyncBuiltinsAssembler), right?. Adding a comment will make it clear. It took me some time to realize what is the connection with these two.",
+      "range": {
+        "startLine": 81,
+        "startChar": 46,
+        "endLine": 81,
+        "endChar": 73
+      },
+      "revId": "bc16f8cef5e7b77af9ad68907112729578735f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f523e9b_cb9aebb7",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-17T22:14:14Z",
+      "side": 1,
+      "message": "I am not sure if we should call `IteratorCloseOnException` or `IteratorClose` here. (I got why `IteratorCloseOnException` is correct in the second look, so never mind this comment)",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 30
+      },
+      "revId": "bc16f8cef5e7b77af9ad68907112729578735f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a06fd5b_74a1a1f8",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-17T22:14:14Z",
+      "side": 1,
+      "message": "All the steps have number 1 in this method and other methods. I know it is the case in the GitHub PR, but changing the steps to sequential numbers maybe increase readability of the code.",
+      "range": {
+        "startLine": 392,
+        "startChar": 11,
+        "endLine": 392,
+        "endChar": 13
+      },
+      "revId": "bc16f8cef5e7b77af9ad68907112729578735f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
