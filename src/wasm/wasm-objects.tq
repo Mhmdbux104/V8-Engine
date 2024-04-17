@@ -264,3 +264,8 @@ extern class WasmNull extends HeapObject {}
 
 extern macro WasmNullConstant(): WasmNull;
 const kWasmNull: WasmNull = WasmNullConstant();
+
+// The result of WebAssembly.suspending(Function).
+extern class WasmSuspendingObject extends JSObject {
+  callable: JSReceiver;
+}
