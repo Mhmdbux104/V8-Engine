@@ -33,6 +33,121 @@
       "message": "PTAL, this is necessary for Node.js to use cppgc to manage some of the classes that would benefit the most from the migration. See https://github.com/nodejs/node/pull/52295 for what an follow up would look like.\n\nThis currently would break some integration tests in the CI, because v8::Data can not be directly casted into other v8::Value types. For TracedReference alone, this is fine because the API doesn\u0027t directly involve of v8::Data and the change is more for the type check to work. But if we want the edges from the v8::Data nodes to other nodes show up properly in the heap snapshot, it is necessary to update the parameter type of v8::EmbedderGraph::V8Node(), so then the embedder callback would need to cast the argument to v8::Value first before they cast it to other v8::Value subtypes, unless we also do a bigger in all the subtypes to enable direct casting from v8::Data (I have a prototype for this in https://chromium-review.googlesource.com/c/v8/v8/+/5447348).\n\nFor the GetDetachedness() callback, I am not currently sure if it\u0027s necessary to update its signature, it seems the callback is only called on JS objects anyway? In that case I can revert this bit.",
       "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6055014e_e8418a48",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-17T09:34:06Z",
+      "side": 1,
+      "message": "Do we need this? We call this from within v8 at this point and could filter before we call?",
+      "range": {
+        "startLine": 966,
+        "startChar": 48,
+        "endLine": 966,
+        "endChar": 52
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f1ca7c_64adea0f",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-17T09:34:06Z",
+      "side": 1,
+      "message": "Here and all the other `include` changes: Does this compile with Blink? It\u0027s a super type but I am not sure if all the type conversions are set up properly.",
+      "range": {
+        "startLine": 67,
+        "startChar": 18,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d14e86d_6962747c",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-17T09:34:06Z",
+      "side": 1,
+      "message": "I get this is the change that triggers all the other changes?",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96b1648_90aeeea0",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-17T09:34:06Z",
+      "side": 1,
+      "message": "nit: just use `\u0026\u0026` and one if",
+      "range": {
+        "startLine": 385,
+        "startChar": 22,
+        "endLine": 386,
+        "endChar": 22
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08bce526_056c9e25",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-17T09:34:06Z",
+      "side": 1,
+      "message": "Can you use the WrapperHelper classes here?",
+      "range": {
+        "startLine": 772,
+        "startChar": 28,
+        "endLine": 776,
+        "endChar": 0
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
