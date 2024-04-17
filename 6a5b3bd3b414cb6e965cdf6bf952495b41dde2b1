@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0211924_abc000e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-04-17T09:23:45Z",
+      "side": 1,
+      "message": "Hi @leszek, sorry for the late update. I\u0027ve followed your suggestion to add a deopt check in the JIT\u0027d code rather than trigger deopt in Builtin. Currently I still have some questions in the implementation, could you please take a look at the comments in this CL? Thank you!\n\n\nHere is doc for our previous discussion:\nhttps://docs.google.com/document/d/1ioIByc89pi74J_ldzygh1Dnq_NttqgsStsblfPiMmcU/edit#heading\u003dh.poxq80s7k3sd",
+      "revId": "6a5b3bd3b414cb6e965cdf6bf952495b41dde2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e186a1db_e808c234",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-04-17T09:23:45Z",
+      "side": 1,
+      "message": "Here is what I did to add a deopt check in Turbofan. I connected the `Call` node by a `CheckIf` node with effect and control edges. However, the control edge failed some checks in the verifier: \n```\n1308:Call if followed by IfSuccess/IfException, there should be no direct control uses, but direct use #1547:CheckIf was found\n```\n\nCan we skip the check here? If not, what about we don\u0027t reduce `JSSetKeyedProperty` to a `Call` and let Turboshaft to deal with it?",
+      "revId": "6a5b3bd3b414cb6e965cdf6bf952495b41dde2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b919af36_aa37277e",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-04-17T09:23:45Z",
+      "side": 1,
+      "message": "We might need to have different return value for `MegaTransition Stores` in Bytecode/Baseline JIT and Maglev/Turbofan JIT. Does this make sense?",
+      "revId": "6a5b3bd3b414cb6e965cdf6bf952495b41dde2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf4039f_45d04b35",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 4227,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-04-17T09:23:45Z",
+      "side": 1,
+      "message": "It seems that we need to introduce a new op for deoptimize check here. It there any other existing op?",
+      "revId": "6a5b3bd3b414cb6e965cdf6bf952495b41dde2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
