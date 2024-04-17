@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "77ef8c892d2b49af6a2124743f0a7f6575ee4bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ca0938_d1583ee8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-17T11:24:44Z",
+      "side": 1,
+      "message": "Changes in BUILD.gn lgtm.\n\nDo you also have to adjust BUILD.bazel?",
+      "revId": "77ef8c892d2b49af6a2124743f0a7f6575ee4bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
