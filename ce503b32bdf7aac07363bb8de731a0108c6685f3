@@ -63,6 +63,30 @@
       },
       "revId": "ce503b32bdf7aac07363bb8de731a0108c6685f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5816026c_9c226ac9",
+        "filename": "test/mjsunit/regexp-experimental.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-04-17T09:30:06Z",
+      "side": 1,
+      "message": "You are right we don\u0027t have a good way to capture zone memory usage in JS Tests (we do have the possiblity in unit tests), but I don\u0027t think that would help you in this case.\nIIUC there is no real \"leak\" beyond execution (after the execution the whole zone memory should be released), so you would need to measure the zone memory consumption *during* execution (which would require extra threads and will be very brittle).\n\nThe minimum size to trigger a failure also depends on the available system memory (the test works fine on my workstation even without your changes).\n\nGiven all of this, I am actually fine with reducing the subject string length. The presence of the pattern itself would give our fuzzers a good hint to explore different subject strings with this pattern.\n\nMy initial concern is also highlighted by the test failing on our bots due to timeouts.",
+      "parentUuid": "fb530907_3fa4c0d7",
+      "range": {
+        "startLine": 119,
+        "startChar": 31,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "ce503b32bdf7aac07363bb8de731a0108c6685f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
