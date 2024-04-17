@@ -34,12 +34,24 @@ class MinorGCJob::Task : public CancelableTask {
 };
 
 size_t MinorGCJob::YoungGenerationTaskTriggerSize(Heap* heap) {
-  return heap->new_space()->TotalCapacity() * v8_flags.minor_gc_task_trigger /
-         100;
+  if (v8_flags.sticky_mark_bits) {
+    // TODO(bikineev): Adjust params.
+    return (heap->sticky_space()->Capacity() -
+            heap->sticky_space()->OldObjectsSize()) *
+           v8_flags.minor_gc_task_trigger / 100;
+  } else {
+    return heap->new_space()->TotalCapacity() * v8_flags.minor_gc_task_trigger /
+           100;
+  }
 }
 
 bool MinorGCJob::YoungGenerationSizeTaskTriggerReached(Heap* heap) {
-  return heap->new_space()->Size() >= YoungGenerationTaskTriggerSize(heap);
+  if (v8_flags.sticky_mark_bits) {
+    return heap->sticky_space()->YoungObjectsSize() >=
+           YoungGenerationTaskTriggerSize(heap);
+  } else {
+    return heap->new_space()->Size() >= YoungGenerationTaskTriggerSize(heap);
+  }
 }
 
 void MinorGCJob::ScheduleTask() {

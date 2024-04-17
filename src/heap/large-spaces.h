@@ -150,11 +150,32 @@ class OldLargeObjectSpace : public LargeObjectSpace {
 
   void PromoteNewLargeObject(LargePageMetadata* page);
 
+  void decrement_object_size(size_t value) {
+    DCHECK_GE(objects_size_, value);
+    objects_size_ -= value;
+  }
+
+  void set_allocated_old_size(size_t objects_size) {
+    allocated_old_size_ = objects_size;
+  }
+
+  size_t YoungObjectsSize() const {
+    DCHECK_GE(SizeOfObjects(), allocated_old_size_);
+    return SizeOfObjects() - allocated_old_size_;
+  }
+
+  size_t OldObjectsSize() const {
+    DCHECK_GE(SizeOfObjects(), allocated_old_size_);
+    return allocated_old_size_;
+  }
+
  protected:
   explicit OldLargeObjectSpace(Heap* heap, AllocationSpace id);
   V8_WARN_UNUSED_RESULT AllocationResult AllocateRaw(LocalHeap* local_heap,
                                                      int object_size,
                                                      Executability executable);
+
+  size_t allocated_old_size_ = 0;
 };
 
 class SharedLargeObjectSpace : public OldLargeObjectSpace {

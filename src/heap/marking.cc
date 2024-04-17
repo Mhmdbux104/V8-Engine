@@ -146,5 +146,10 @@ MarkBit MarkBit::FromForTesting(Tagged<HeapObject> heap_object) {
   return MarkingBitmap::MarkBitFromAddress(heap_object.ptr());
 }
 
+// static
+MarkBit MarkingBitmap::MarkBitFromAddressImpl(Address address) {
+  return MarkBitFromAddress(address);
+}
+
 }  // namespace internal
 }  // namespace v8
