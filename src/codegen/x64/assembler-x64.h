@@ -2251,6 +2251,12 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void vpd(uint8_t op, YMMRegister dst, YMMRegister src1, Operand src2);
   void vpd(uint8_t op, XMMRegister dst, YMMRegister src1, Operand src2);
 
+  // F16C Instructions.
+  void vcvtph2ps(XMMRegister dst, XMMRegister src);
+  void vcvtph2ps(YMMRegister dst, XMMRegister src);
+  void vcvtps2ph(XMMRegister dst, XMMRegister src, uint8_t imm8);
+  void vcvtps2ph(XMMRegister dst, YMMRegister src, uint8_t imm8);
+
   // AVX2 instructions
 #define AVX2_INSTRUCTION(instr, prefix, escape1, escape2, opcode)           \
   template <typename Reg, typename Op>                                      \

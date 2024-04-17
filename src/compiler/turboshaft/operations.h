@@ -1212,12 +1212,16 @@ struct FixedArityOperationT : OperationT<Derived> {
 };
 
 #define SUPPORTED_OPERATIONS_LIST(V)               \
+  V(float16_round_down, Float32RoundDown)          \
   V(float32_round_down, Float32RoundDown)          \
   V(float64_round_down, Float64RoundDown)          \
+  V(float16_round_up, Float32RoundUp)              \
   V(float32_round_up, Float32RoundUp)              \
   V(float64_round_up, Float64RoundUp)              \
+  V(float16_round_to_zero, Float32RoundTruncate)   \
   V(float32_round_to_zero, Float32RoundTruncate)   \
   V(float64_round_to_zero, Float64RoundTruncate)   \
+  V(float16_round_ties_even, Float32RoundTiesEven) \
   V(float32_round_ties_even, Float32RoundTiesEven) \
   V(float64_round_ties_even, Float64RoundTiesEven) \
   V(float64_round_ties_away, Float64RoundTiesAway) \
@@ -7096,6 +7100,10 @@ struct Simd128ConstantOp : FixedArityOperationT<0, Simd128ConstantOp> {
   V(I32x4GtU)                                   \
   V(I32x4GeS)                                   \
   V(I32x4GeU)                                   \
+  V(F16x8Eq)                                    \
+  V(F16x8Ne)                                    \
+  V(F16x8Lt)                                    \
+  V(F16x8Le)                                    \
   V(F32x4Eq)                                    \
   V(F32x4Ne)                                    \
   V(F32x4Lt)                                    \
@@ -7248,6 +7256,8 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
   V(S128Not)                                          \
   V(F32x4DemoteF64x2Zero)                             \
   V(F64x2PromoteLowF32x4)                             \
+  V(F16x8DemoteF32x4Zero)                             \
+  V(F32x4PromoteLowF16x8)                             \
   V(I8x16Abs)                                         \
   V(I8x16Neg)                                         \
   V(I8x16Popcnt)                                      \
@@ -7261,12 +7271,19 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
   V(I32x4Neg)                                         \
   V(I64x2Abs)                                         \
   V(I64x2Neg)                                         \
+  V(F16x8Abs)                                         \
+  V(F16x8Neg)                                         \
+  V(F16x8Sqrt)                                        \
   V(F32x4Abs)                                         \
   V(F32x4Neg)                                         \
   V(F32x4Sqrt)                                        \
   V(F64x2Abs)                                         \
   V(F64x2Neg)                                         \
   V(F64x2Sqrt)                                        \
+  V(I16x8SConvertF16x8)                               \
+  V(I16x8UConvertF16x8)                               \
+  V(F16x8SConvertI16x8)                               \
+  V(F16x8UConvertI16x8)                               \
   V(I32x4SConvertF32x4)                               \
   V(I32x4UConvertF32x4)                               \
   V(F32x4SConvertI32x4)                               \
@@ -7282,6 +7299,10 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
   FOREACH_SIMD_128_UNARY_SIGN_EXTENSION_OPCODE(V)
 
 #define FOREACH_SIMD_128_UNARY_OPTIONAL_OPCODE(V)                             \
+  V(F16x8Ceil)                                                                \
+  V(F16x8Floor)                                                               \
+  V(F16x8Trunc)                                                               \
+  V(F16x8NearestInt)                                                          \
   V(F32x4Ceil)                                                                \
   V(F32x4Floor)                                                               \
   V(F32x4Trunc)                                                               \
@@ -7477,6 +7498,8 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
   V(I64x2RelaxedLaneSelect)
 
 #define FOREACH_SIMD_128_TERNARY_OTHER_OPCODE(V) \
+  V(F16x8Qfma)                                   \
+  V(F16x8Qfms)                                   \
   V(F32x4Qfma)                                   \
   V(F32x4Qfms)                                   \
   V(F64x2Qfma)                                   \
@@ -7531,6 +7554,7 @@ struct Simd128ExtractLaneOp : FixedArityOperationT<1, Simd128ExtractLaneOp> {
     kI16x8U,
     kI32x4,
     kI64x2,
+    kF16x8,
     kF32x4,
     kF64x2,
   };
@@ -7550,6 +7574,7 @@ struct Simd128ExtractLaneOp : FixedArityOperationT<1, Simd128ExtractLaneOp> {
         return RepVector<RegisterRepresentation::Word32()>();
       case Kind::kI64x2:
         return RepVector<RegisterRepresentation::Word64()>();
+      case Kind::kF16x8:
       case Kind::kF32x4:
         return RepVector<RegisterRepresentation::Float32()>();
       case Kind::kF64x2:
@@ -7577,6 +7602,7 @@ struct Simd128ExtractLaneOp : FixedArityOperationT<1, Simd128ExtractLaneOp> {
         break;
       case Kind::kI16x8S:
       case Kind::kI16x8U:
+      case Kind::kF16x8:
         lane_count = 8;
         break;
       case Kind::kI32x4:
@@ -7602,6 +7628,7 @@ struct Simd128ReplaceLaneOp : FixedArityOperationT<2, Simd128ReplaceLaneOp> {
     kI16x8,
     kI32x4,
     kI64x2,
+    kF16x8,
     kF32x4,
     kF64x2,
   };
@@ -7633,6 +7660,7 @@ struct Simd128ReplaceLaneOp : FixedArityOperationT<2, Simd128ReplaceLaneOp> {
       case Kind::kI8x16:
         lane_count = 16;
         break;
+      case Kind::kF16x8:
       case Kind::kI16x8:
         lane_count = 8;
         break;
@@ -7660,6 +7688,7 @@ struct Simd128ReplaceLaneOp : FixedArityOperationT<2, Simd128ReplaceLaneOp> {
         return RegisterRepresentation::Word32();
       case Kind::kI64x2:
         return RegisterRepresentation::Word64();
+      case Kind::kF16x8:
       case Kind::kF32x4:
         return RegisterRepresentation::Float32();
       case Kind::kF64x2:
