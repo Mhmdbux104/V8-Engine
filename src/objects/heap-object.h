@@ -577,6 +577,10 @@ V8_INLINE bool InReadOnlySpace(Tagged<HeapObject> obj);
 static_assert(!kAllCodeObjectsLiveInTrustedSpace);
 V8_INLINE bool OutsideSandboxOrInReadonlySpace(Tagged<HeapObject> obj);
 
+// Returns true if obj is guaranteed to be a read-only object or a Smi. If the
+// method returns false, we need more checks for RO space objects or Smis.
+V8_INLINE constexpr bool FastInReadOnlySpaceOrSmi(Tagged_t obj);
+
 }  // namespace internal
 }  // namespace v8
 
