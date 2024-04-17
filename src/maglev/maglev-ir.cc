@@ -5523,6 +5523,7 @@ void CallKnownApiFunction::GenerateCallApiCallbackOptimizedInline(
   Register no_thunk_arg = no_reg;
 
   CallApiFunctionAndReturn(masm, with_profiling, api_function_address,
+                           scratch,
                            no_thunk_ref, no_thunk_arg, kStackUnwindSpace,
                            nullptr, return_value_operand);
   __ RecordComment("end of inlined CallApiCallbackOptimized builtin");

@@ -525,6 +525,7 @@ using DebugObjectCache = std::vector<Handle<HeapObject>>;
   V(MicrotaskQueue*, default_microtask_queue, nullptr)                        \
   V(CodeTracer*, code_tracer, nullptr)                                        \
   V(PromiseRejectCallback, promise_reject_callback, nullptr)                  \
+  V(ExceptionPropagationCallback, exception_propagation_callback, nullptr)    \
   V(const v8::StartupData*, snapshot_blob, nullptr)                           \
   V(int, code_and_metadata_size, 0)                                           \
   V(int, bytecode_and_metadata_size, 0)                                       \
@@ -1701,6 +1702,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void SetPromiseRejectCallback(PromiseRejectCallback callback);
   void ReportPromiseReject(Handle<JSPromise> promise, Handle<Object> value,
                            v8::PromiseRejectEvent event);
+
+  void ReportExceptionPropagation(Handle<FunctionTemplateInfo> function);
 
   void SetTerminationOnExternalTryCatch();
 

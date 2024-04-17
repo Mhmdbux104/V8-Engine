@@ -113,7 +113,7 @@ struct RuntimeCallDescriptor {
 
   struct PropagateException : public Descriptor<PropagateException> {
     static constexpr auto kFunction = Runtime::kPropagateException;
-    using arguments_t = std::tuple<>;
+    using arguments_t = std::tuple<V<FunctionTemplateInfo>>;
     using result_t = V<Object>;
 
     static constexpr bool kNeedsFrameState = true;

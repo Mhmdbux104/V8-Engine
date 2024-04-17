@@ -208,9 +208,12 @@ RUNTIME_FUNCTION(Runtime_UnwindAndFindExceptionHandler) {
 }
 
 RUNTIME_FUNCTION(Runtime_PropagateException) {
-  SealHandleScope shs(isolate);
-  DCHECK_EQ(0, args.length());
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
   DCHECK(isolate->has_exception());
+  Handle<FunctionTemplateInfo> function =
+      Handle<FunctionTemplateInfo>::cast(args.at(0));
+  isolate->ReportExceptionPropagation(function);
   return ReadOnlyRoots(isolate).exception();
 }
 

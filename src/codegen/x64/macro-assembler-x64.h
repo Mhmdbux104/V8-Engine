@@ -1172,6 +1172,7 @@ struct MoveCycleState {
 // allocated for the fast call).
 void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
                               Register function_address,
+                              Register function_template_info,
                               ExternalReference thunk_ref, Register thunk_arg,
                               int stack_space, Operand* stack_space_operand,
                               Operand return_value_operand);

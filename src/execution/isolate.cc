@@ -6347,6 +6347,18 @@ void Isolate::ReportPromiseReject(Handle<JSPromise> promise,
       v8::Utils::PromiseToLocal(promise), event, v8::Utils::ToLocal(value)));
 }
 
+void Isolate::ReportExceptionPropagation(
+    Handle<FunctionTemplateInfo> function) {
+  DCHECK(has_exception());
+  fprintf(stderr, "%lu\n", function->address());
+  Handle<String> class_name(String::cast(function->class_name()), this);
+  Handle<Object> exception(ReadOnlyRoots(heap()).exception(), this);
+  if (exception_propagation_callback_ == nullptr) return;
+  exception_propagation_callback_(v8::ExceptionPropagationMessage(
+      v8::Local<v8::Object>::Cast(v8::Utils::ToLocal(exception)),
+      v8::Utils::ToLocal(class_name)));
+}
+
 void Isolate::SetUseCounterCallback(v8::Isolate::UseCounterCallback callback) {
   DCHECK(!use_counter_callback_);
   use_counter_callback_ = callback;

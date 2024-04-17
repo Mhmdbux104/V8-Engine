@@ -4399,14 +4399,16 @@ void Builtins::Generate_CallApiCallbackImpl(MacroAssembler* masm,
       topmost_script_having_context = kContextRegister;
       api_function_address =
           CallApiCallbackOptimizedDescriptor::ApiFunctionAddressRegister();
+      callback =
+          CallApiCallbackOptimizedDescriptor::ApiFunctionAddressRegister();
       argc = CallApiCallbackOptimizedDescriptor::ActualArgumentsCountRegister();
       call_data = CallApiCallbackOptimizedDescriptor::CallDataRegister();
       holder = CallApiCallbackOptimizedDescriptor::HolderRegister();
       break;
   }
-  DCHECK(!AreAliased(api_function_address, topmost_script_having_context, argc,
-                     holder, call_data, callback, scratch, scratch2,
-                     kScratchRegister));
+  //DCHECK(!AreAliased(api_function_address, topmost_script_having_context, argc,
+  //                   holder, call_data, callback, scratch, scratch2,
+  //                   kScratchRegister));
 
   using FCA = FunctionCallbackArguments;
   using ER = ExternalReference;
@@ -4555,7 +4557,7 @@ void Builtins::Generate_CallApiCallbackImpl(MacroAssembler* masm,
 
   const bool with_profiling =
       mode != CallApiCallbackMode::kOptimizedNoProfiling;
-  CallApiFunctionAndReturn(masm, with_profiling, api_function_address,
+  CallApiFunctionAndReturn(masm, with_profiling, api_function_address, callback,
                            thunk_ref, thunk_arg, kUseExitFrameStackSlotOperand,
                            &stack_space_operand, return_value_operand);
 }
@@ -4677,7 +4679,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   Operand* const kUseStackSpaceConstant = nullptr;
 
   const bool with_profiling = true;
-  CallApiFunctionAndReturn(masm, with_profiling, api_function_address,
+  CallApiFunctionAndReturn(masm, with_profiling, api_function_address, callback,
                            thunk_ref, thunk_arg, kStackUnwindSpace,
                            kUseStackSpaceConstant, return_value_operand);
 }

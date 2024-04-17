@@ -4205,6 +4205,7 @@ void MacroAssembler::DebugBreak() { int3(); }
 // allocated for the fast call).
 void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
                               Register function_address,
+                              Register function_template_info,
                               ExternalReference thunk_ref, Register thunk_arg,
                               int stack_space, Operand* stack_space_operand,
                               Operand return_value_operand) {
@@ -4345,6 +4346,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
     __ jmp(&done_api_call);
   }
   __ RecordComment("An exception was thrown. Propagate it.");
+  __ Push(function_template_info);
   __ bind(&propagate_exception);
   __ TailCallRuntime(Runtime::kPropagateException);
   {

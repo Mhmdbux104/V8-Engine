@@ -60,6 +60,22 @@ class V8_EXPORT Exception {
   static Local<StackTrace> GetStackTrace(Local<Value> exception);
 };
 
+class ExceptionPropagationMessage {
+ public:
+  ExceptionPropagationMessage(Local<Object> exception, Local<String> class_name)
+      : exception_(exception), class_name_(class_name) {}
+
+  V8_INLINE Local<Object> GetException() const { return exception_; }
+  V8_INLINE Local<String> GetClassName() const { return class_name_; }
+
+ private:
+  Local<Object> exception_;
+  Local<String> class_name_;
+};
+
+using ExceptionPropagationCallback =
+    void (*)(ExceptionPropagationMessage message);
+
 /**
  * An external exception handler.
  */
