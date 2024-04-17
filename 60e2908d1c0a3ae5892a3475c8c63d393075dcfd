@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0b899c_7e1bc8f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-04-17T21:55:11Z",
+      "side": 1,
+      "message": "@syg@chromium.org PTAL. Small change that doesn\u0027t need to be part of the big async lock CL.",
+      "revId": "60e2908d1c0a3ae5892a3475c8c63d393075dcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
