@@ -33,6 +33,115 @@
       "message": "src/compiler LGTM :)",
       "revId": "d4c8eb31788ee9b19b6d1e53b46a52ce521bb9ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21404514_907cd9b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-17T10:32:12Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "d4c8eb31788ee9b19b6d1e53b46a52ce521bb9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2638a9_06e932f2",
+        "filename": "src/compiler/turboshaft/fast-api-call-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-17T10:32:12Z",
+      "side": 1,
+      "message": "same naming comment as in `turboshaft-graph-interface.cc`.",
+      "range": {
+        "startLine": 119,
+        "startChar": 16,
+        "endLine": 119,
+        "endChar": 31
+      },
+      "revId": "d4c8eb31788ee9b19b6d1e53b46a52ce521bb9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62e8347_c3d94e73",
+        "filename": "src/compiler/turboshaft/fast-api-call-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-17T10:32:12Z",
+      "side": 1,
+      "message": "same comment as in `turboshaft-graph-interface.cc`.",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "d4c8eb31788ee9b19b6d1e53b46a52ce521bb9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10b5899_e07e19af",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-17T10:32:12Z",
+      "side": 1,
+      "message": "nit: `thrown_exception` or `pending_exception` or just `exception` would be better names now, because they don\u0027t sound like a boolean property.",
+      "range": {
+        "startLine": 1935,
+        "startChar": 14,
+        "endLine": 1935,
+        "endChar": 29
+      },
+      "revId": "d4c8eb31788ee9b19b6d1e53b46a52ce521bb9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bb4cc8_2d8247a4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-17T10:32:12Z",
+      "side": 1,
+      "message": "Why `UNLIKELY`? Don\u0027t we want to optimize for the case where no exception was thrown?",
+      "range": {
+        "startLine": 1939,
+        "startChar": 12,
+        "endLine": 1939,
+        "endChar": 20
+      },
+      "revId": "d4c8eb31788ee9b19b6d1e53b46a52ce521bb9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
