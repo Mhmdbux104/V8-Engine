@@ -20,6 +20,216 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5549647b_a2baf36c",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "```suggestion\n  T(SuppressedErrorDuringDisposal, \"An error was suppressed during disposal\")\n```\n\nThe enum name should describe the message, `SuppressedError` sounds like it\u0027s for all `SuppressedErrors` while this one is specifically for suppressions during disposal.",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8d023e_6cd9c006",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "Seems weird for a method named `NewSuppressedErrorAtDisposal` to take in custom `target` and `new_target`. Let\u0027s remove these arguments and hardcode them as `suppressed_error_function` in the call to `ErrorUtiles::Construct` below.\n\nYou shouldn\u0027t take a `message` either, but instead take a `MessageTemplate`, since we\u0027re not taking in custom message objects.",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2c79b1_062f7b40",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "What is this `FrameSkipMode` stuff for?",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da739f1_1522f193",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2654,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "I think what you do here is call `NewSuppressedError(MessageTemplate::kWhatever)` before setting the `.error` and `.suppressed` properties.",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c1aafe_f938d4ba",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2621,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "Please add a comment that the second argument to `DisposeDisposableStack` is the exception thrown by the try block, and if no exception was thrown, TheHole is passed.",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751730f7_c95bb941",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2627,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "Naming nit: `no_exception`\n\n`has_not_exception` reads a little odd.",
+      "range": {
+        "startLine": 2627,
+        "startChar": 22,
+        "endLine": 2627,
+        "endChar": 39
+      },
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdde948_b09e9f92",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "This should be `\"include/v8-maybe.h\"`.",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd11f269_3fc2567a",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "This should be `Object` since arbitrary values can be thrown in JS (including primitives, which aren\u0027t `JSObject`).",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040ef419_fb5426e2",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "I think it\u0027d be better API for this to be a `MaybeHandle\u003cObject\u003e maybe_error` instead of checking for the hole value. We pass the hole from bytecode into the runtime because there\u0027s no good way to express an optional argument. In C++, we have ways to directly express optional arguments, so we should use those instead.",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e57ff5_f31f417e",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "It would be helpful to copy/paste the spec steps from the DisposeResources AO inline here.",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08de9042_cae2d8d6",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "```suggestion\n      Handle\u003cObject\u003e exception(isolate-\u003eexception(), isolate);\n```",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a56b5f1_d5cda339",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "I\u0027m confused why the result of `NewSuppressedErrorAtDisposal` is coerced to a bool here. Shouldn\u0027t `suppressed` itself be a `MaybeHandle\u003cObject\u003e`?\n\nThis can be simplified. I don\u0027t think you need to track the single exception case specially either. Something of the following shape:\n\n```\nMaybeHandle\u003cObject\u003e maybe_error;\nHandle\u003cObject\u003e existing_error;\n\nresult \u003d Call(...);\n\nif (result.is_null()) {\n  Handle\u003cObject\u003e current_error \u003d isolate-\u003eexception();\n  ...\n  if (maybe_error.ToHandle(\u0026existing_error) {  \n    // We\u0027ve had an error before, build a chain of suppressed errors.\n    maybe_error \u003d factory-\u003eNewSuppressedErrorAtDisposal(..., current_error, existing_error);\n  } else {\n    // First error encountered in the loop.\n    maybe_error \u003d current_error;\n  }\n}\n\n...\n\nif (maybe_error.ToHandle(\u0026existing_error)) {\n  isolate-\u003eThrow(existing_error);\n  ...\n}\n\n...\n```",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10b3a780_f4d70c31",
         "filename": "src/objects/js-disposable-stack-inl.h",
         "patchSetId": 13
@@ -37,6 +247,23 @@
         "endLine": 103,
         "endChar": 20
       },
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a186440_0c06aa6b",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/exception-handling.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T23:46:43Z",
+      "side": 1,
+      "message": "You should add tests that test the `.error` and `.suppressed` properties of the `SuppressedError` are what you expect.",
       "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
