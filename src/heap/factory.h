@@ -732,6 +732,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       wasm::Suspend suspend, wasm::Promise promise);
   Handle<WasmResumeData> NewWasmResumeData(
       DirectHandle<WasmSuspenderObject> suspender, wasm::OnResume on_resume);
+  Handle<WasmSuspendingObject> NewWasmSuspendingObject(
+      Handle<JSReceiver> callable);
   Handle<WasmStruct> NewWasmStruct(const wasm::StructType* type,
                                    wasm::WasmValue* args,
                                    DirectHandle<Map> map);
