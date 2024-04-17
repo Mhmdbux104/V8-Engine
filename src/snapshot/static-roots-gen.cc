@@ -96,8 +96,11 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
   const auto size = static_cast<int>(RootIndex::kReadOnlyRootsCount);
   StaticRootsTableGenImpl gen(isolate);
 
+  Tagged_t largest_root = 0;
   for (auto& entry : gen.sorted_roots()) {
     Tagged_t ptr = entry.first;
+    largest_root = std::max(ptr, largest_root);
+    CHECK_LT(ptr, kRegularPageSize);
     const std::list<RootIndex>& roots = entry.second;
 
     for (RootIndex root : roots) {
@@ -111,6 +114,10 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
       out << " 0x" << std::hex << ptr << std::dec << ";\n";
     }
   }
+
+  out << "\n";
+  out << "  static constexpr Tagged_t kLargestRoot = 0x" << std::hex
+      << largest_root << std::dec << ";\n";
   out << "};\n";
 
   // Output in order of roots table
