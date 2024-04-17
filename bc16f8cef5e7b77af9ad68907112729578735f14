@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d90f3a_33cd736a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-17T17:25:25Z",
+      "side": 1,
+      "message": "rezvan@, PTAL as main reviewer\n\nleese@, PTAL for rejection prediction change in isolate.cc\n\nmlippautz@ for various OWNER stamps",
+      "revId": "bc16f8cef5e7b77af9ad68907112729578735f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
