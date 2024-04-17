@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fb2f05_d30b071a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-17T11:33:54Z",
+      "side": 1,
+      "message": "PTAL. I\u0027ve included both bots that failed to the CQ.",
+      "revId": "d5901d3a88c1a143df32d0d845aa00a5aa1dd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
