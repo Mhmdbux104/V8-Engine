@@ -50,6 +50,24 @@
       "message": "This change is only tangentially related; see https://chromium-review.googlesource.com/c/v8/v8/+/5185345/comments/6019ba2d_6e816628.",
       "revId": "e0761239bc30bcb413c8f07d00908418adec0a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80796a2_42add7f6",
+        "filename": "src/objects/embedder-data-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-17T18:54:59Z",
+      "side": 1,
+      "message": "So this change is actually just creating new EPT handles because we may move spaces here?\n\nYou could also dynamically pretenure (and issue write barriers) if `array` is already old. I am not sure if `EmbedderDataArray` is frequently growing (for which new space would be better), or whether we occasionally grow and all of this is long living (in which case pretenuring would be better).",
+      "parentUuid": "f4a32086_e5aa9154",
+      "revId": "e0761239bc30bcb413c8f07d00908418adec0a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
