@@ -22,6 +22,30 @@
       },
       "revId": "9c4f4d552f323d139a465ce433371f5975a6f1fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa9e16e_d5677672",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-17T11:43:22Z",
+      "side": 1,
+      "message": "Honestly, I tried it first, but then I found that it\u0027s hard to draw the line what\u0027s related to allocation and what is not. E.g. if we add the sticky space, we should probably fix `Heap::IsYoungObject()` as well, which by itself requires a lot of other work, like making sure that `MemoryChunk::InYoungGeneration()` is unreachable, etc. I can probably move the write-barrier logic to a separate CL, but not sure it\u0027ll help much. Wdyt?",
+      "parentUuid": "68a71e17_4025f417",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "9c4f4d552f323d139a465ce433371f5975a6f1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
