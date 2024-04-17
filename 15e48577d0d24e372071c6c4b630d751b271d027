@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3122b4ae_6c1ff3e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-17T12:08:50Z",
+      "side": 1,
+      "message": "Leszek, PTAL @ all\nToon, PTAL @ d8",
+      "revId": "15e48577d0d24e372071c6c4b630d751b271d027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
