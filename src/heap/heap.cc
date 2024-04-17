@@ -3973,6 +3973,16 @@ class ExternalPointerSlotInvalidator : public ObjectVisitor {
     num_invalidated_slots++;
   }
 
+  void VisitExternalBuffer(Tagged<HeapObject> host,
+                           ExternalBufferSlot slot) override {
+    DCHECK_EQ(target_, host);
+    ExternalBufferTable::Space* space =
+        IsolateForSandbox(isolate_).GetExternalBufferTableSpaceFor(
+            slot.tag(), slot.address());
+    space->NotifyExternalPointerFieldInvalidated(slot.address());
+    num_invalidated_slots++;
+  }
+
   int Visit(Tagged<HeapObject> target) {
     target_ = target;
     num_invalidated_slots = 0;
