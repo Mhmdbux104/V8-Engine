@@ -73,14 +73,14 @@ vars = {
   'build_with_chromium': False,
 
   # GN CIPD package version.
-  'gn_version': 'git_revision:d823fd85da3fb83146f734377da454473b93a2b2',
+  'gn_version': 'git_revision:155c53952ec2dc324b0438ce5b9bd4a286577d25',
 
   # ninja CIPD package version
   # https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/ninja
   'ninja_version': 'version:2@1.11.1.chromium.6',
 
   # siso CIPD package version
-  'siso_version': 'git_revision:437716714a744e272fabdf1377b8878ccac26b43',
+  'siso_version': 'git_revision:44d2b8f5b840adf521bb4912ccac31848f6d1448',
 
   # luci-go CIPD package version.
   'luci_go': 'git_revision:239be4fd8499df782db6bddb0f55832bf4f01307',
@@ -128,9 +128,9 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '29ac73db520575590c3aceb0a6f1f58dda8934f6',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '5cef78ec8648c78e2045fbc28460c87e2f0dab7f',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '8d9f1b374414041fd356c6258547a97ce1198553',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '5eb927f0a922dfacf10cfa84ee76f39dcf2a7311',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '0ac67b7cef80e421283f633ee9c2ce652f6e42cc',
   'buildtools/linux64': {
     'packages': [
       {
@@ -238,7 +238,7 @@ deps = {
     'condition': "checkout_centipede_deps",
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '12e53bce0326eda9bf9c1e12ef70a027a3a9c339',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '13025491e512e6e7b4c7fca376267fb82acad09b',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -252,7 +252,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '22de5fb71755dc55d735e942b86e97c0c1f91bde',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '332c4eb546eccaa4fa1a524d89c9c82194b8b998',
   'third_party/fp16/src':
     Var('chromium_url') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '581ac1c79dd9d9f6f4e8b2934e7a55c7becf0799',
   'third_party/fuchsia-gn-sdk': {
@@ -342,7 +342,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '7d77fb7fd66d8a5640618ad32c71fdeb7d3e02df',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '7f63c0789c9f9a345936578bd4591ac4c0dd00f2',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '6289793947a36a4342ad2052fa237b0a2085f4eb',
   'tools/luci-go': {
       'packages': [
         {
