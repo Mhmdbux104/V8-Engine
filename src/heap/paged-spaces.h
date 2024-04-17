@@ -291,7 +291,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   // Expands the space by a single page and returns true on success.
   bool TryExpand(LocalHeap* local_heap, AllocationOrigin origin);
 
-  void RefineAllocatedBytesAfterSweeping(PageMetadata* page);
+  virtual void RefineAllocatedBytesAfterSweeping(PageMetadata* page);
 
  protected:
   // PagedSpaces that should be included in snapshots have different, i.e.,
@@ -428,7 +428,7 @@ class CompactionSpaceCollection : public Malloced {
 // -----------------------------------------------------------------------------
 // Old generation regular object space.
 
-class V8_EXPORT_PRIVATE OldSpace final : public PagedSpace {
+class V8_EXPORT_PRIVATE OldSpace : public PagedSpace {
  public:
   // Creates an old space object. The constructor does not allocate pages
   // from OS.
@@ -445,6 +445,45 @@ class V8_EXPORT_PRIVATE OldSpace final : public PagedSpace {
       return heap()->OldArrayBufferBytes();
     return external_backing_store_bytes_[static_cast<int>(type)];
   }
+};
+
+// StickySpace is a paged space that mixes young and old objects. Note that its
+// identity type is OLD_SPACE.
+class V8_EXPORT_PRIVATE StickySpace final : public OldSpace {
+ public:
+  using OldSpace::OldSpace;
+
+  static StickySpace* From(OldSpace* space) {
+    DCHECK(v8_flags.sticky_mark_bits);
+    return static_cast<StickySpace*>(space);
+  }
+
+  void RefineAllocatedBytesAfterSweeping(PageMetadata* page) final;
+  void SetAllocatedOldSize(size_t old_size) { allocated_old_size_ = old_size; }
+
+  size_t YoungObjectsSize() const {
+    DCHECK_GE(Size(), allocated_old_size_);
+    return Size() - allocated_old_size_;
+  }
+
+  size_t OldObjectsSize() const {
+    DCHECK_GE(Size(), allocated_old_size_);
+    return allocated_old_size_;
+  }
+
+  void NotifyBlackAreaCreated(size_t size) override {
+    DCHECK_LE(size, Capacity());
+    allocated_old_size_ += size;
+  }
+
+  void NotifyBlackAreaDestroyed(size_t size) override {
+    DCHECK_LE(size, Capacity());
+    allocated_old_size_ -= size;
+  }
+
+ private:
+  // TODO(bikineev): If updated on pretenuring, should likely be atomic.
+  size_t allocated_old_size_ = 0;
 };
 
 // -----------------------------------------------------------------------------
