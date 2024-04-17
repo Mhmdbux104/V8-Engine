@@ -34,6 +34,24 @@
       "parentUuid": "40042187_d75f0d18",
       "revId": "c61854a433e8c0d20458c1523c2b036e77832555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90504c32_e97cd1e9",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-04-17T21:30:48Z",
+      "side": 1,
+      "message": "I think ToCString is good. It returns utf-8 string. I guess tracing also has no problem with utf-8 string, but I\u0027m not sure. worth testing with source text with unicode.",
+      "parentUuid": "f578f346_406197fe",
+      "revId": "c61854a433e8c0d20458c1523c2b036e77832555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
