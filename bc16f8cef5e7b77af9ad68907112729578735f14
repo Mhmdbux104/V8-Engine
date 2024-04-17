@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "568d6e64_aeb61eff",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-17T22:15:48Z",
+      "side": 1,
+      "message": "So many typos, sorry. -\u003e This method is also part of the #sec-asyncfromsynciteratorcontinuation (in addition to `TF_BUILTIN(AsyncFromSyncIteratorCloseSyncAndRethrow, AsyncFromSyncBuiltinsAssembler)`, right? Adding a comment will make it clear. It took me some time to realize what is the connection between these two.",
+      "parentUuid": "8e1027fe_78be604f",
+      "range": {
+        "startLine": 81,
+        "startChar": 46,
+        "endLine": 81,
+        "endChar": 73
+      },
+      "revId": "bc16f8cef5e7b77af9ad68907112729578735f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f523e9b_cb9aebb7",
         "filename": "src/builtins/builtins-async-iterator-gen.cc",
         "patchSetId": 2
