@@ -1234,13 +1234,18 @@ Maybe<uint32_t> ValueSerializer::WriteJSObjectPropertiesSlow(
 }
 
 Maybe<bool> ValueSerializer::IsHostObject(Handle<JSObject> js_object) {
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   if (!has_custom_host_objects_) {
     return Just<bool>(
-        JSObject::GetEmbedderFieldCount(js_object->map(isolate_)));
+        JSObject::GetEmbedderFieldCount(js_object->map(isolate_)) ||
+        (IsJSApiWrapperObject(*js_object) &&
+         i::JSApiWrapper(*js_object)
+             .GetCppHeapWrappable(
+                 isolate_, static_cast<i::ExternalPointerTag>(
+                               ExternalPointerTag::kExternalObjectValueTag))));
   }
   DCHECK_NOT_NULL(delegate_);
 
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   Maybe<bool> result =
       delegate_->IsHostObject(v8_isolate, Utils::ToLocal(js_object));
   RETURN_VALUE_IF_EXCEPTION(isolate_, Nothing<bool>());
