@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8094cfac_e6c9e278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-17T18:32:47Z",
+      "side": 1,
+      "message": "Shu, the CL is ready for review. Can you please take a look?\nToon, can you please review the re-throwing exception in `js-disposable-stack-inl.h`?\nThanks!",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b3a780_f4d70c31",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-17T18:32:47Z",
+      "side": 1,
+      "message": "Toon, there is `ReThrow(exception)` and `Rethrow(exception,message)` in isolate. Since we want to keep the message of thrown exception, I used the one without the message parameter here. Does that make sense to you?",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 20
+      },
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
