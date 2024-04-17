@@ -16,6 +16,178 @@
       "message": "PTAL,\nDominik, please do a full review,\nNico, please take a look at compiler/*\nVictor, please take a look at execution/* and deoptimizer/*",
       "revId": "258b153a3e45bfede2e74459655d5b45e1796abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefc5001_3e1f6c43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-17T11:11:29Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "258b153a3e45bfede2e74459655d5b45e1796abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bebd5e7_540b823f",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-17T11:11:29Z",
+      "side": 1,
+      "message": "Is this just EnytrFrameConstants::FixedFrameSize?",
+      "range": {
+        "startLine": 496,
+        "startChar": 22,
+        "endLine": 497,
+        "endChar": 70
+      },
+      "revId": "258b153a3e45bfede2e74459655d5b45e1796abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3a80f5_22a45967",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-17T11:11:29Z",
+      "side": 1,
+      "message": "Maybe modify this comment to explain fastC fp/pc as well.",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 411,
+        "endChar": 28
+      },
+      "revId": "258b153a3e45bfede2e74459655d5b45e1796abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515f8612_8cce7065",
+        "filename": "src/execution/arm/frame-constants-arm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-17T11:11:29Z",
+      "side": 1,
+      "message": "Is this still correct?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 50
+      },
+      "revId": "258b153a3e45bfede2e74459655d5b45e1796abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484e592c_2bd8d09c",
+        "filename": "src/execution/arm64/frame-constants-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-17T11:11:29Z",
+      "side": 1,
+      "message": "I guess this should be 6 now? Would it make sense to add FrameSize to other archs as well?",
+      "range": {
+        "startLine": 61,
+        "startChar": 23,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "258b153a3e45bfede2e74459655d5b45e1796abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d7cd16_bc260347",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-17T11:11:29Z",
+      "side": 1,
+      "message": "Maybe add a DCHECK that kNextFastCallFramePCOffset is also null when the fp one is.",
+      "range": {
+        "startLine": 968,
+        "startChar": 1,
+        "endLine": 968,
+        "endChar": 5
+      },
+      "revId": "258b153a3e45bfede2e74459655d5b45e1796abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f19b78_e382d239",
+        "filename": "src/execution/x64/frame-constants-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-17T11:11:29Z",
+      "side": 1,
+      "message": "Nit: Since you\u0027re looking at this now, can you draw a frame example? (like in arm64).\nIt might make easier to understand what\u0027s gooing on later.",
+      "revId": "258b153a3e45bfede2e74459655d5b45e1796abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ee063d_f441aa6d",
+        "filename": "src/execution/x64/frame-constants-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-17T11:11:29Z",
+      "side": 1,
+      "message": "Nit: can you give a brief explanation for what these are used for, like the kNextExitFrameFPOffset.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "258b153a3e45bfede2e74459655d5b45e1796abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
