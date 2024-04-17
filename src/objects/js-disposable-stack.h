@@ -7,7 +7,6 @@
 
 #include "src/base/bit-field.h"
 #include "src/handles/handles.h"
-#include "src/objects/fixed-array.h"
 #include "src/objects/js-objects.h"
 #include "torque-generated/bit-fields.h"
 
@@ -38,8 +37,9 @@ class JSDisposableStack
   static void Add(Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
                   Handle<Object> value, Handle<Object> method);
 
-  static Tagged<Object> DisposeResources(
-      Isolate* isolate, Handle<JSDisposableStack> disposable_stack);
+  static Maybe<bool> DisposeResources(
+      Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
+      Handle<JSObject> error);
 
   TQ_OBJECT_CONSTRUCTORS(JSDisposableStack)
 };
