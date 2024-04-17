@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c76e00c1_97a76477",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7146,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-17T16:41:01Z",
+      "side": 1,
+      "message": "I thought that if we have a map recorded in kna we will always have inserted a dependency already. I am probably missing something here? https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;l\u003d3349;drc\u003d9e110c64fee9c391021dc81944912f906e6ba5d5;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "b052f078_d42466f8",
+      "revId": "fd7d1ca8acf0702e4d7dcb44b9018ac6aa58f968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eb117a2_c1be2a35",
         "filename": "src/maglev/maglev-graph-builder.h",
         "patchSetId": 4
