@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3a4d09_23a35fb9",
+        "filename": "src/compiler/turboshaft/fast-api-call-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-17T11:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a2638a9_06e932f2",
+      "range": {
+        "startLine": 119,
+        "startChar": 16,
+        "endLine": 119,
+        "endChar": 31
+      },
+      "revId": "d4c8eb31788ee9b19b6d1e53b46a52ce521bb9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d62e8347_c3d94e73",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-04-17T10:32:12Z",
       "side": 1,
       "message": "same comment as in `turboshaft-graph-interface.cc`.",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "d4c8eb31788ee9b19b6d1e53b46a52ce521bb9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0be1cfe_a4ff7e62",
+        "filename": "src/compiler/turboshaft/fast-api-call-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-17T11:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d62e8347_c3d94e73",
       "range": {
         "startLine": 123,
         "startChar": 18,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61045bc2_afaa63dc",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-17T11:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d10b5899_e07e19af",
+      "range": {
+        "startLine": 1935,
+        "startChar": 14,
+        "endLine": 1935,
+        "endChar": 29
+      },
+      "revId": "d4c8eb31788ee9b19b6d1e53b46a52ce521bb9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29bb4cc8_2d8247a4",
@@ -134,6 +206,30 @@
       "writtenOn": "2024-04-17T10:32:12Z",
       "side": 1,
       "message": "Why `UNLIKELY`? Don\u0027t we want to optimize for the case where no exception was thrown?",
+      "range": {
+        "startLine": 1939,
+        "startChar": 12,
+        "endLine": 1939,
+        "endChar": 20
+      },
+      "revId": "d4c8eb31788ee9b19b6d1e53b46a52ce521bb9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c48c0a9_8753469b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-17T11:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29bb4cc8_2d8247a4",
       "range": {
         "startLine": 1939,
         "startChar": 12,
