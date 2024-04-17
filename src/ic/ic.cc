@@ -10,6 +10,7 @@
 #include "src/builtins/accessors.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
+#include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
@@ -56,6 +57,7 @@ constexpr InlineCacheState RECOMPUTE_HANDLER =
 constexpr InlineCacheState POLYMORPHIC = InlineCacheState::POLYMORPHIC;
 constexpr InlineCacheState MEGAMORPHIC = InlineCacheState::MEGAMORPHIC;
 constexpr InlineCacheState MEGADOM = InlineCacheState::MEGADOM;
+constexpr InlineCacheState MEGATRANSITION = InlineCacheState::MEGATRANSITION;
 constexpr InlineCacheState GENERIC = InlineCacheState::GENERIC;
 
 char IC::TransitionMarkFromState(IC::State state) {
@@ -74,6 +76,8 @@ char IC::TransitionMarkFromState(IC::State state) {
       return 'N';
     case MEGADOM:
       return 'D';
+    case MEGATRANSITION:
+      return 'T';
     case GENERIC:
       return 'G';
   }
@@ -394,6 +398,15 @@ void IC::ConfigureVectorState(
   OnFeedbackChanged("Polymorphic");
 }
 
+void IC::ConfigureVectorState(IC::State new_state) {
+  DCHECK_EQ(MEGATRANSITION, new_state);
+  nexus()->ConfigureMegaTransition();
+  bool changed = nexus()->ConfigureMegaTransition();
+  if (changed) {
+    OnFeedbackChanged("MegaTransition");
+  }
+}
+
 MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name,
                                  bool update_feedback,
                                  Handle<Object> receiver) {
@@ -628,6 +641,21 @@ bool IC::UpdateMegaDOMIC(const MaybeObjectHandle& handler, Handle<Name> name) {
   return true;
 }
 
+bool IC::UpdateMegaTransitionIC(LookupIterator* lookup) {
+  if (!v8_flags.mega_transition_ic) return false;
+
+  if (!IsKeyedStoreIC()) return false;
+
+  if (lookup->state() != LookupIterator::TRANSITION) return false;
+
+  if (lookup->transition_map()->is_dictionary_map()) return false;
+
+  ConfigureVectorState(MEGATRANSITION);
+  vector_set_ = true;
+
+  return true;
+}
+
 bool IC::UpdatePolymorphicIC(Handle<Name> name,
                              const MaybeObjectHandle& handler) {
   DCHECK(IsHandler(*handler));
@@ -774,6 +802,48 @@ void IC::SetCache(Handle<Name> name, const MaybeObjectHandle& handler) {
       if (!is_keyed() || state() == RECOMPUTE_HANDLER) {
         CopyICToMegamorphicCache(name);
       }
+      V8_FALLTHROUGH;
+    case MEGADOM:
+      ConfigureVectorState(MEGAMORPHIC, name);
+      V8_FALLTHROUGH;
+    case MEGAMORPHIC:
+      UpdateMegamorphicCache(lookup_start_object_map(), name, handler);
+      // Indicate that we've handled this case.
+      vector_set_ = true;
+      break;
+    case GENERIC:
+    case MEGATRANSITION:
+      UNREACHABLE();
+  }
+}
+
+void IC::SetCache(LookupIterator* lookup, const MaybeObjectHandle& handler) {
+  DCHECK(IsHandler(*handler));
+  // Currently only load and store ICs support non-code handlers.
+  DCHECK(IsAnyLoad() || IsAnyStore() || IsAnyHas());
+  Handle<Name> name = lookup->GetName();
+  switch (state()) {
+    case NO_FEEDBACK:
+      UNREACHABLE();
+    case UNINITIALIZED:
+      UpdateMonomorphicIC(handler, name);
+      break;
+    case RECOMPUTE_HANDLER:
+    case MONOMORPHIC:
+      if (IsGlobalIC()) {
+        UpdateMonomorphicIC(handler, name);
+        break;
+      }
+      V8_FALLTHROUGH;
+    case POLYMORPHIC:
+      if (UpdatePolymorphicIC(name, handler)) break;
+      if (UpdateMegaDOMIC(handler, name)) break;
+      if (!is_keyed() || state() == RECOMPUTE_HANDLER) {
+        CopyICToMegamorphicCache(name);
+      }
+      V8_FALLTHROUGH;
+    case MEGATRANSITION:
+      if (UpdateMegaTransitionIC(lookup)) break;
       V8_FALLTHROUGH;
     case MEGADOM:
       ConfigureVectorState(MEGAMORPHIC, name);
@@ -1959,7 +2029,7 @@ void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
   // Can't use {lookup->name()} because the LookupIterator might be in
   // "elements" mode for keys that are strings representing integers above
   // JSArray::kMaxIndex.
-  SetCache(lookup->GetName(), handler);
+  SetCache(lookup, handler);
   TraceIC("StoreIC", lookup->GetName());
 }
 
@@ -2673,6 +2743,59 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
   return result;
 }
 
+MaybeHandle<Object> KeyedStoreIC::StoreTransition(Handle<Object> object,
+                                                  Handle<Object> key,
+                                                  Handle<Object> value) {
+  // TODO(verwaest): Let SetProperty do the migration, since storing a property
+  // might deprecate the current map again, if value does not fit.
+  if (MigrateDeprecated(isolate(), object)) {
+    Handle<Object> result;
+    // TODO(v8:12548): refactor DefineKeyedOwnIC as a subclass of StoreIC
+    // so the logic doesn't get mixed here.
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate(), result,
+        Runtime::SetObjectProperty(isolate(), object, key, value,
+                                   StoreOrigin::kMaybeKeyed),
+        Object);
+    return result;
+  }
+
+  intptr_t maybe_index;
+  Handle<Name> maybe_name;
+  KeyType key_type = TryConvertKey(key, isolate(), &maybe_index, &maybe_name);
+
+  if (key_type == kName) {
+    if (IsNullOrUndefined(*object, isolate())) {
+      // Ensure the IC state progresses.
+      TRACE_HANDLER_STATS(isolate(), StoreIC_NonReceiver);
+      SetCache(maybe_name, StoreHandler::StoreSlow(isolate()));
+      TraceIC("StoreIC", maybe_name);
+      return ReadOnlyRoots(isolate()).mega_transition_failed_symbol_handle();
+    }
+
+    PropertyKey key(isolate(), maybe_name);
+    LookupIterator it(isolate(), object, key, LookupIterator::DEFAULT);
+    LookupIterator::State original_state = it.state();
+    if (original_state == LookupIterator::NOT_FOUND &&
+        StoreIC::LookupForWrite(&it, value, StoreOrigin::kMaybeKeyed)) {
+      LookupIterator::State new_state = it.state();
+      if (new_state == LookupIterator::TRANSITION &&
+          !it.transition_map()->is_dictionary_map()) {
+        MAYBE_RETURN_NULL(
+            Object::SetProperty(&it, value, StoreOrigin::kMaybeKeyed));
+        return value;
+      }
+    }
+  }
+
+  // Not a transitioning store, need to bailout.
+  if (ConfigureVectorState(MEGAMORPHIC, key)) {
+    set_slow_stub_reason("not a transitioning store");
+    TraceIC("StoreIC", key);
+  }
+  return ReadOnlyRoots(isolate()).mega_transition_failed_symbol_handle();
+}
+
 namespace {
 Maybe<bool> StoreOwnElement(Isolate* isolate, Handle<JSArray> array,
                             Handle<Object> index, Handle<Object> value) {
@@ -3095,6 +3218,24 @@ RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Miss) {
     RETURN_RESULT_OR_FAILURE(
         isolate, ic.Store(Handle<JSArray>::cast(receiver), key, value));
   }
+}
+
+RUNTIME_FUNCTION(Runtime_KeyedStoreTransitionIC_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(5, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<Object> value = args.at(0);
+  int slot = args.tagged_index_value_at(1);
+  Handle<HeapObject> maybe_vector = args.at<HeapObject>(2);
+  Handle<Object> receiver = args.at(3);
+  Handle<Object> key = args.at(4);
+
+  Handle<FeedbackVector> vector = Handle<FeedbackVector>::cast(maybe_vector);
+  FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot);
+  FeedbackSlotKind kind = vector->GetKind(vector_slot);
+
+  KeyedStoreIC ic(isolate, vector, vector_slot, kind);
+  RETURN_RESULT_OR_FAILURE(isolate, ic.StoreTransition(receiver, key, value));
 }
 
 RUNTIME_FUNCTION(Runtime_DefineKeyedOwnIC_Miss) {
