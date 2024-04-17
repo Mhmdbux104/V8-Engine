@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40042187_d75f0d18",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2024-04-17T19:53:11Z",
+      "side": 1,
+      "message": "Two questions here (maybe Choongwoo can help answer):\n - Is ToCString() the correct cast here? Will there be any issues with serialization of surrogate pairs or anything like that?\n - If this is called on a WASM script, will this produce an invalid result? (I can imagine a protobuf serialization would be OK, but would that transition to JSON successfully?)",
+      "revId": "c61854a433e8c0d20458c1523c2b036e77832555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
