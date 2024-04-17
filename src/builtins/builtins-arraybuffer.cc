@@ -87,6 +87,7 @@ Tagged<Object> ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
           isolate,
           NewRangeError(MessageTemplate::kInvalidArrayBufferMaxLength));
     }
+    CHECK(false);
 
     size_t page_size, initial_pages, max_pages;
     MAYBE_RETURN(JSArrayBuffer::GetResizableBackingStorePageConfiguration(
