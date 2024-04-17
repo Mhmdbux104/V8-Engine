@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_OBJECTS_VISITING_INL_H_
 #define V8_HEAP_OBJECTS_VISITING_INL_H_
 
+#include <optional>
+
 #include "src/base/logging.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/object-lock-inl.h"
@@ -306,6 +308,18 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitJSObjectSubclass(
   // used fields.
   TBodyDescriptor::IterateBody(map, object, used_size, visitor);
   return size;
+}
+
+template <typename ResultType, typename ConcreteVisitor>
+template <typename TSlot>
+std::optional<Tagged<Object>>
+HeapVisitor<ResultType, ConcreteVisitor>::GetObjectFilterReadOnlyAndSmiFast(
+    TSlot slot) {
+  Tagged_t raw = slot.Relaxed_Load_Raw();
+  if (FastInReadOnlySpaceOrSmi(raw)) {
+    return std::nullopt;
+  }
+  return TSlot::RawToTagged(ObjectVisitorWithCageBases::cage_base(), raw);
 }
 
 template <typename ResultType, typename ConcreteVisitor>
