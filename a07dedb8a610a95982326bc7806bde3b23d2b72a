@@ -299,6 +299,24 @@
       "parentUuid": "44dd8048_a3c0f836",
       "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0c8ead_ebf7ac07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-17T12:23:20Z",
+      "side": 1,
+      "message": "Mhm, there\u0027s also `--stress-concurrent-allocaton` with an Observer that schedules concurrent alloc tasks. I don\u0027t think they use raw allocaton without the compiler.\n\nDo you think that could work?\n\nI don\u0027t want to unnecessarily block a useful feature here. At the same time it would be great to have \"some\" repro case that we can lean on. Would you agree?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;drc\u003d11c6fee8868a670b11ae04cf5649f7805f6cc16a;l\u003d5628?q\u003dStressConcurrentAllocationObserver\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "dfb34a00_8c91cf8e",
+      "revId": "a07dedb8a610a95982326bc7806bde3b23d2b72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
