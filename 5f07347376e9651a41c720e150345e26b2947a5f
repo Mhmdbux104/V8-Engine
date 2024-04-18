@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f48c5b_e4fc1ded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-18T22:08:31Z",
+      "side": 1,
+      "message": "Thanks for your comments Shu. I applied them and left three of them unresolved. Please take a look at them and reply if needed.\nIn the meanwhile, I realized that checks during the addition of the new disposable resource to the stack is incomplete in our implementation https://arai-a.github.io/ecma262-compare/?pr\u003d3000\u0026id\u003dsec-createdisposableresource So I\u0027m working on this part to be added to this CL in the next patch.",
+      "revId": "5f07347376e9651a41c720e150345e26b2947a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a39e043_7c891da1",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-18T22:08:31Z",
+      "side": 1,
+      "message": "The same problem happens here. Cannot distinguish between Hole and actual exception without using `IsHole`",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 71
+      },
+      "revId": "5f07347376e9651a41c720e150345e26b2947a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
