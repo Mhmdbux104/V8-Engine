@@ -37,6 +37,16 @@ RELAXED_INT16_ACCESSORS(DescriptorArray, number_of_descriptors,
                         kNumberOfDescriptorsOffset)
 RELAXED_UINT32_ACCESSORS(DescriptorArray, raw_gc_state, kRawGcStateOffset)
 
+// In line with all other accessors on this class we use relaxed accessos
+// without tagging the methods.
+// TODO(olivf): Tag all methods.
+void DescriptorArray::set_non_trivial_property_limit(uint8_t nof) {
+  RELAXED_WRITE_INT8_FIELD(*this, kNonTrivialPropertyLimitOffset, nof);
+}
+uint8_t DescriptorArray::non_trivial_property_limit() const {
+  return RELAXED_READ_INT8_FIELD(*this, kNonTrivialPropertyLimitOffset);
+}
+
 inline int16_t DescriptorArray::number_of_slack_descriptors() const {
   return number_of_all_descriptors() - number_of_descriptors();
 }
@@ -134,6 +144,15 @@ void DescriptorArray::SetKey(InternalIndex descriptor_number,
                              Tagged<Name> key) {
   DCHECK_LT(descriptor_number.as_int(), number_of_descriptors());
   int entry_offset = OffsetOfDescriptorAt(descriptor_number.as_int());
+  if (key->IsPrivateName()) {
+    uint8_t cur = non_trivial_property_limit();
+    uint8_t upd = descriptor_number.as_int() >= 0xff
+                      ? 0xff
+                      : descriptor_number.as_int() + 1;
+    if (cur == 0 || cur > upd) {
+      set_non_trivial_property_limit(upd);
+    }
+  }
   EntryKeyField::Relaxed_Store(*this, entry_offset, key);
   WRITE_BARRIER(*this, entry_offset + kEntryKeyOffset, key);
 }
@@ -199,6 +218,16 @@ void DescriptorArray::SetDetails(InternalIndex descriptor_number,
                                  PropertyDetails details) {
   DCHECK_LT(descriptor_number.as_int(), number_of_descriptors());
   int entry_offset = OffsetOfDescriptorAt(descriptor_number.as_int());
+  if (details.kind() != PropertyKind::kData || !details.IsEnumerable() ||
+      !details.IsConfigurable() || details.IsReadOnly()) {
+    uint8_t cur = non_trivial_property_limit();
+    uint8_t upd = descriptor_number.as_int() >= 0xff
+                      ? 0xff
+                      : descriptor_number.as_int() + 1;
+    if (cur == 0 || cur > upd) {
+      set_non_trivial_property_limit(upd);
+    }
+  }
   EntryDetailsField::Relaxed_Store(*this, entry_offset, details.AsSmi());
 }
 
@@ -341,6 +370,11 @@ DescriptorArrayMarkingState::AcquireDescriptorRangeToMark(
       return {marked, marked + delta};
     }
   }
+}
+
+bool DescriptorArray::maybe_has_non_trivial_property(int nof) const {
+  uint8_t limit = non_trivial_property_limit();
+  return limit != 0 && nof >= limit;
 }
 
 }  // namespace internal

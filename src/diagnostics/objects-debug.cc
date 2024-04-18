@@ -525,6 +525,13 @@ void JSObject::JSObjectVerify(Isolate* isolate) {
         CHECK_IMPLIES(is_transitionable_fast_elements_kind,
                       Map::IsMostGeneralFieldType(r, field_type));
       }
+
+      if (details.kind() != PropertyKind::kData || !details.IsEnumerable() ||
+          descriptors->GetKey(i)->IsPrivateName() ||
+          !details.IsConfigurable() || details.IsReadOnly()) {
+        CHECK(descriptors->maybe_has_non_trivial_property(
+            map()->NumberOfOwnDescriptors()));
+      }
     }
 
     if (map()->EnumLength() != kInvalidEnumCacheSentinel) {

@@ -3276,6 +3276,11 @@ FastCloneObjectMode GetCloneModeForMap(Handle<Map> map, int flags,
     mode = FastCloneObjectMode::kDifferentMap;
   }
 
+  if (!map->instance_descriptors()->maybe_has_non_trivial_property(
+          map->NumberOfOwnDescriptors())) {
+    return mode;
+  }
+
   Tagged<DescriptorArray> descriptors = map->instance_descriptors();
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     PropertyDetails details = descriptors->GetDetails(i);
@@ -3505,6 +3510,34 @@ RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
   arguments.CallAccessorSetter(info, name, value);
   RETURN_FAILURE_IF_EXCEPTION(isolate);
   return *value;
+}
+
+RUNTIME_FUNCTION(Runtime_ObjectAssignEmpty) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  auto source = Handle<HeapObject>::cast(args.at(0));
+
+  CHECK(!MigrateDeprecated(isolate, source));
+
+  Handle<Map> source_map = handle(source->map(), isolate);
+  CHECK(!source_map->is_dictionary_map());
+
+  Handle<Map> target_map = isolate->object_function_prototype_map();
+  CHECK_LE(source_map->UsedInstanceSize(), target_map->instance_size());
+  CHECK_EQ(source_map->GetInObjectPropertiesStartInWords(),
+           target_map->GetInObjectPropertiesStartInWords());
+
+  FastCloneObjectMode clone_mode =
+      GetCloneModeForMap(source_map, ObjectLiteral::kNoFlags, isolate);
+  switch (clone_mode) {
+    case FastCloneObjectMode::kIdenticalMap:
+      return ReadOnlyRoots(isolate).true_value();
+    case FastCloneObjectMode::kEmptyObject:
+    case FastCloneObjectMode::kDifferentMap:
+    case FastCloneObjectMode::kNotSupported:
+      break;
+  }
+  UNREACHABLE();
 }
 
 /**
