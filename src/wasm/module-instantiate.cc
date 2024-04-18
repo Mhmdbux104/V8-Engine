@@ -15,6 +15,7 @@
 #include "src/objects/descriptor-array-inl.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/torque-defined-classes.h"
+#include "src/roots/roots-inl.h"
 #include "src/tracing/trace-event.h"
 #include "src/utils/utils.h"
 #include "src/wasm/code-space-access.h"

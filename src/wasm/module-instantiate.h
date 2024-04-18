@@ -29,7 +29,7 @@ class Zone;
 
 namespace wasm {
 class ErrorThrower;
-enum Suspend : bool;
+enum Suspend : int;
 struct WasmModule;
 
 // Calls to Wasm imports are handled in several different ways, depending on the
