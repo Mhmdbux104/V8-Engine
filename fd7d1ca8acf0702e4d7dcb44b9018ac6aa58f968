@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a09cafd_3626a045",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7146,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-18T07:31:13Z",
+      "side": 1,
+      "message": "Fair enough, you seem to be right. We should revisit that though.\n\nFor instance, https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003d9e110c64fee9c391021dc81944912f906e6ba5d5;l\u003d3871\njust add a map to kvn, but it doesn\u0027t really depend on its stability.\n\nSo this could make Maglev deopt for no reason...",
+      "parentUuid": "c76e00c1_97a76477",
+      "revId": "fd7d1ca8acf0702e4d7dcb44b9018ac6aa58f968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb117a2_c1be2a35",
