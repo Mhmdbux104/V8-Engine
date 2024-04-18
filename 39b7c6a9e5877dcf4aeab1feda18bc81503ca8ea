@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80df1c6_22b4d49c",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-18T08:53:06Z",
+      "side": 1,
+      "message": "Will keep as is after our offline discussion. Renamed to `FastInReadOnlySpaceOrSmallSmi()`.",
+      "parentUuid": "ed5ffe7f_35297593",
+      "revId": "39b7c6a9e5877dcf4aeab1feda18bc81503ca8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e59d3e44_9503c53d",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a91b10c_46b201ea",
+        "filename": "src/roots/static-roots.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-18T08:53:06Z",
+      "side": 1,
+      "message": "Used `kLastAllocatedRoot` after our discussion (but kept it in the enum since it\u0027s still a `Tagged_t`.",
+      "parentUuid": "e59d3e44_9503c53d",
+      "revId": "39b7c6a9e5877dcf4aeab1feda18bc81503ca8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f953f769_63927984",
@@ -99,6 +135,24 @@
       "writtenOn": "2024-04-18T07:17:17Z",
       "side": 1,
       "message": "There is already a sorted_roots_ from which you can just grab the last entry.",
+      "revId": "39b7c6a9e5877dcf4aeab1feda18bc81503ca8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88eb8c3_78ee1bdc",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-18T08:53:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f953f769_63927984",
       "revId": "39b7c6a9e5877dcf4aeab1feda18bc81503ca8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
