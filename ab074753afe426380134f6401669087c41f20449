@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac01f68_f51e7f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-18T23:04:17Z",
+      "side": 1,
+      "message": "Trying to start a CI and see if Blink breaks. I checked a bit and it seems Node.js is only subclassing v8::EmbedderGraph for creating a small embedder-object-only graph to test its BuildEmbedderGraphCallback. So a possible compatibility workaround can be:\n\n1. Add a non-abstract V8Node(const v8::Local\u003cv8::Data\u003e\u0026 value). Embedders are expected to override this if they subclass the v8::EmbedderGraph and also want to invoke V8Node() with a v8::Data.\n2. The default implementation of V8Node(const v8::Local\u003cv8::Data\u003e\u0026 value) just checks that the argument is actually v8::Value and forward it to the one that takes v8::Value. Currently this is not invoked by anyone, so it\u0027s fine to only implement V8Node(const v8::Local\u003cv8::Value\u003e\u0026 value) . And once someone starts adding TracedReference\u003cv8::Data\u003e they need to actually override it\n\nThere is still a bit of breakage in that, users who invoke V8Node() themselves will need to ensure that the argument passed is either v8::Value or v8::Data or otherwise the call is ambiguous - it seems Blink doesn\u0027t do this and only Node.js does?) In that case, it\u0027s possible to update Node.js to do an explicit cast to v8::Value first and then pull the changes into the integration CI.\n\nAnother possibility is to not overload V8Node(const v8::Local\u003cv8::Value\u003e\u0026 value), and just invent a different name for the non-abstract method in the v8::EmbedderGraph that takes v8::Data. Maybe something like V8NodeForData(const v8::Local\u003cv8::Data\u003e\u0026 value).",
+      "revId": "ab074753afe426380134f6401669087c41f20449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a20c3d_8988f389",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-18T23:04:17Z",
+      "side": 1,
+      "message": "Reverted the signature change.",
+      "parentUuid": "2c650bbc_93e05515",
+      "range": {
+        "startLine": 966,
+        "startChar": 48,
+        "endLine": 966,
+        "endChar": 52
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41f1ca7c_64adea0f",
@@ -199,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c855313_ac64fa5f",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-18T23:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e96b1648_90aeeea0",
+      "range": {
+        "startLine": 385,
+        "startChar": 22,
+        "endLine": 386,
+        "endChar": 22
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08bce526_056c9e25",
@@ -212,6 +260,30 @@
       "writtenOn": "2024-04-17T09:34:06Z",
       "side": 1,
       "message": "Can you use the WrapperHelper classes here?",
+      "range": {
+        "startLine": 772,
+        "startChar": 28,
+        "endLine": 776,
+        "endChar": 0
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "416af5e4_2007dcc5",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-18T23:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08bce526_056c9e25",
       "range": {
         "startLine": 772,
         "startChar": 28,
