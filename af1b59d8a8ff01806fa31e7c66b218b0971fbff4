@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2b4445_9f6a56ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-18T13:23:09Z",
+      "side": 1,
+      "message": "I just saw the merge conflict and since it also had no polished CL description, I was unsure :)",
+      "parentUuid": "4c9e299b_4bf54285",
+      "revId": "af1b59d8a8ff01806fa31e7c66b218b0971fbff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c379e8b2_fc9dfa8a",
