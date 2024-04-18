@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817baa72_a9c6c900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-18T11:42:10Z",
+      "side": 1,
+      "message": "I looked closely at this. The CL should have no impact on ToT.\nThe changes should only be visible with v8_enable_direct_handle\u003dtrue.\n\nIf there\u0027s no better idea as to what the issue in https://g-issues.chromium.org/issues/335397250 could be, we can revert and see what happens.",
+      "revId": "a1502ac72c4883121ec857793fc53b6d743a8fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
