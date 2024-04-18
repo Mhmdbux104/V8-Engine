@@ -12,6 +12,7 @@
 #include "src/logging/counters-scopes.h"
 #include "src/logging/log.h"
 #include "src/objects/code-inl.h"
+#include "src/wasm/baseline/liftoff-assembler.h"
 #include "src/wasm/baseline/liftoff-compiler.h"
 #include "src/wasm/compilation-environment-inl.h"
 #include "src/wasm/turboshaft-graph-interface.h"
@@ -20,6 +21,12 @@
 #include "src/wasm/wasm-engine.h"
 
 namespace v8::internal::wasm {
+
+WasmCompilationResult::WasmCompilationResult() = default;
+WasmCompilationResult::~WasmCompilationResult() = default;
+WasmCompilationResult::WasmCompilationResult(WasmCompilationResult&&) = default;
+WasmCompilationResult& WasmCompilationResult::operator=(
+    WasmCompilationResult&&) = default;
 
 WasmCompilationResult WasmCompilationUnit::ExecuteCompilation(
     CompilationEnv* env, const WireBytesStorage* wire_bytes_storage,
