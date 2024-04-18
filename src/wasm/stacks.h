@@ -85,6 +85,8 @@ class StackMemory {
   StackMemory* prev_ = this;
 };
 
+class StackPool {};
+
 }  // namespace v8::internal::wasm
 
 #endif  // V8_WASM_STACKS_H_
