@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa95c70f_b237076a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-18T14:01:31Z",
+      "side": 1,
+      "message": "Jakob and Dominik, can you please stamp again? Nothing changed in your reviewed files but I lost your +1s.",
+      "revId": "eb6cebaa76f74c2347daddc43ff127c55cf81fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
