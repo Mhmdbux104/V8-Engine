@@ -2632,6 +2632,30 @@ Handle<Object> Factory::NewInvalidStringLengthError() {
   return NewRangeError(MessageTemplate::kInvalidStringLength);
 }
 
+MaybeHandle<JSObject> Factory::NewSuppressedErrorAtDisposal(
+    Isolate* isolate, Handle<Object> error, Handle<Object> suppressed_error) {
+  Handle<JSObject> err;
+  MaybeHandle<JSObject> maybe_err =
+      NewSuppressedError(MessageTemplate::kSuppressedErrorDuringDisposal);
+
+  if (maybe_err.ToHandle(&err)) {
+    RETURN_ON_EXCEPTION(
+        isolate,
+        JSObject::SetOwnPropertyIgnoreAttributes(
+            err, isolate->factory()->error_string(), error, DONT_ENUM),
+        JSObject);
+
+    RETURN_ON_EXCEPTION(isolate,
+                        JSObject::SetOwnPropertyIgnoreAttributes(
+                            err, isolate->factory()->suppressed_string(),
+                            suppressed_error, DONT_ENUM),
+                        JSObject);
+    return err;
+  }
+
+  return maybe_err;
+}
+
 #define DEFINE_ERROR(NAME, name)                                         \
   Handle<JSObject> Factory::New##NAME(                                   \
       MessageTemplate template_index,                                    \
@@ -2643,6 +2667,7 @@ DEFINE_ERROR(EvalError, eval_error)
 DEFINE_ERROR(RangeError, range_error)
 DEFINE_ERROR(ReferenceError, reference_error)
 DEFINE_ERROR(SyntaxError, syntax_error)
+DEFINE_ERROR(SuppressedError, suppressed_error)
 DEFINE_ERROR(TypeError, type_error)
 DEFINE_ERROR(WasmCompileError, wasm_compile_error)
 DEFINE_ERROR(WasmLinkError, wasm_link_error)
