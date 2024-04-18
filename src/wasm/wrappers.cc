@@ -1152,10 +1152,10 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
   }
 
   OpIndex BuildSwitchToTheCentralStack(OpIndex callable_node) {
-    V<WordPtr> stack_limit_slot = __ WordPtrAdd(
-        __ FramePointer(),
-        __ UintPtrConstant(
-            WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset));
+    OpIndex stack_limit =
+        __ Load(__ FramePointer(), LoadOp::Kind::RawAligned(),
+                MemoryRepresentation::UintPtr(),
+                WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset);
 
     MachineType reps[] = {MachineType::Pointer(), MachineType::Pointer(),
                           MachineType::Pointer()};
@@ -1163,7 +1163,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
 
     OpIndex central_stack_sp = CallC(
         &sig, ExternalReference::wasm_switch_to_the_central_stack_for_js(),
-        {__ BitcastHeapObjectToWordPtr(callable_node), stack_limit_slot});
+        {__ BitcastHeapObjectToWordPtr(callable_node), stack_limit});
     OpIndex old_sp = __ LoadStackPointer();
     // Temporarily disallow sp-relative offsets.
     __ SetStackPointer(central_stack_sp, wasm::kEnterFPRelativeOnlyScope);
