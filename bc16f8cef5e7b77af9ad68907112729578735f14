@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44987ea6_10be8936",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-18T16:33:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f523e9b_cb9aebb7",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 30
+      },
+      "revId": "bc16f8cef5e7b77af9ad68907112729578735f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a06fd5b_74a1a1f8",
@@ -142,6 +166,30 @@
       "writtenOn": "2024-04-17T22:14:14Z",
       "side": 1,
       "message": "All the steps have number 1 in this method and other methods. I know it is the case in the GitHub PR, but changing the steps to sequential numbers maybe increase readability of the code.",
+      "range": {
+        "startLine": 392,
+        "startChar": 11,
+        "endLine": 392,
+        "endChar": 13
+      },
+      "revId": "bc16f8cef5e7b77af9ad68907112729578735f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc88d28_9a77a9d6",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-18T16:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a06fd5b_74a1a1f8",
       "range": {
         "startLine": 392,
         "startChar": 11,
