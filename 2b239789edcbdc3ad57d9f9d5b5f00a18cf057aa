@@ -34,6 +34,24 @@
       "parentUuid": "8254f5a2_634b52f6",
       "revId": "2b239789edcbdc3ad57d9f9d5b5f00a18cf057aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7440245_7ffc7c89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-18T13:50:19Z",
+      "side": 1,
+      "message": "I was returning `{}` here to construct a null handle object of the correct type, assuming that the return type would be either `MaybeHandle` or `MaybeDirectHandle` (as of now). It seems, however, that these macros may be used in functions where the return type is something different, in which case we rely on the implicit conversion between a `MaybeHandle\u003cT\u003e` and the actual return type. So I\u0027m reverting these changes, as they turned out not to be necessary anyway, and hope that this was the issue with b/335397250.",
+      "parentUuid": "c8aada19_5d93a819",
+      "revId": "2b239789edcbdc3ad57d9f9d5b5f00a18cf057aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
