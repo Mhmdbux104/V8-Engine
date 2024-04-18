@@ -16,6 +16,92 @@
       "message": "thanks, ptal",
       "revId": "c867a0ba76da4c2fe1559a7f2fb38db885fe445b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ccc9b4_7e9207e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-18T13:12:36Z",
+      "side": 1,
+      "message": "very final nits!",
+      "revId": "c867a0ba76da4c2fe1559a7f2fb38db885fe445b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21abcd2f_d6483234",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-18T13:12:36Z",
+      "side": 1,
+      "message": "While you are here... It looks confusing to see both handlified and raw parameters. Could you please pass map as `Tagged\u003cMap\u003e` and add `DisallowGarbageCollection no_gc;` here.",
+      "range": {
+        "startLine": 1020,
+        "startChar": 33,
+        "endLine": 1020,
+        "endChar": 44
+      },
+      "revId": "c867a0ba76da4c2fe1559a7f2fb38db885fe445b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583e59a6_66bfc774",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2483,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-18T13:12:36Z",
+      "side": 1,
+      "message": "This should be the `normalized_map-\u003eprototype()` which might have an overwritten prototype value.",
+      "range": {
+        "startLine": 2483,
+        "startChar": 41,
+        "endLine": 2483,
+        "endChar": 62
+      },
+      "revId": "c867a0ba76da4c2fe1559a7f2fb38db885fe445b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fed4f0_c47675a6",
+        "filename": "src/objects/map.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-18T13:12:36Z",
+      "side": 1,
+      "message": "Typo!",
+      "range": {
+        "startLine": 901,
+        "startChar": 42,
+        "endLine": 901,
+        "endChar": 51
+      },
+      "revId": "c867a0ba76da4c2fe1559a7f2fb38db885fe445b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
