@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b95dbcb_2df793dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-04-18T17:39:05Z",
+      "side": 1,
+      "message": "Hi Andreas,\n\nThis is CL adds a fix similar to what we did at https://crrev.com/c/5304917\n\nturboshaft-graph-interface is using a root pointer which does not get compressed.\n\nI\u0027m not sure why the fast-api-call-lowering-reducer is needed tho? assuming data at `kExceptionAddress` is also not compressed?",
+      "revId": "f4ddb708593233fc05d0b30c096f406b3d824be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
