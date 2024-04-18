@@ -33,6 +33,24 @@
       "message": "Nit: Since all the callers are in the `.cc` file, does this need to be `inline`?",
       "revId": "8576d6357fbbe1d5e7ff509dde9998f25442288e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3579a8fc_2c95c354",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-04-18T22:14:24Z",
+      "side": 1,
+      "message": "Not really, moved it to the `.cc.`. Could you refresh the vote?",
+      "parentUuid": "3faa7dd4_d26c2889",
+      "revId": "8576d6357fbbe1d5e7ff509dde9998f25442288e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
