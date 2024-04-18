@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e26ff357_81f017dc",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-18T22:38:39Z",
+      "side": 1,
+      "message": "Yeah, should be fine.",
+      "parentUuid": "f75f8594_f36d6a45",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd8d023e_6cd9c006",
         "filename": "src/heap/factory.cc",
         "patchSetId": 13
@@ -345,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0493ad3d_1fbc3d2f",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-18T22:38:39Z",
+      "side": 1,
+      "message": "You can avoid it if you do the hole check in the runtime method. That keeps the API boundary cleaner. I\u0027ll leave inline comments below.",
+      "parentUuid": "c1051547_ecee2787",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57e57ff5_f31f417e",
@@ -504,6 +540,24 @@
       "side": 1,
       "message": "Good point. I added them. When I check `.error` and `.suppressed`, I am getting errors like `Expected SameValue(«Test262Error: Symbol.dispose is throwing!», «Test262Error: Symbol.dispose is throwing!») to be true`. The values look the same to me. To bypass this error, I checked the `.message` of `.error` and `.suppressed` and I guess that should be enough. Let me know if you disagree.",
       "parentUuid": "4a186440_0c06aa6b",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8f678d_92ab6b1b",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/exception-handling.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-18T22:38:39Z",
+      "side": 1,
+      "message": "What would be more robust is to stash the `new Test262Error(...)` values you create in the `[Symbol.dispose]()` methods above somewhere, like\n\n```\nlet firstDisposeError \u003d new Test262Error(...);\nfunction Test() {\n  {\n    using x \u003d { ...\n      [Symbol.dispose]() { throw firstDisposeError; }\n    }\n  }\n}\n```\n\nThen you can use `assert.sameValue` to check if the right object is on `.suppressed` and `.error`.",
+      "parentUuid": "5c00fe6b_2ea48481",
       "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
