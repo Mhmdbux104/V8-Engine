@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "39b7c6a9e5877dcf4aeab1feda18bc81503ca8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34dfaa23_f3e74530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-18T07:17:17Z",
+      "side": 1,
+      "message": "lgtm with comments.",
+      "revId": "39b7c6a9e5877dcf4aeab1feda18bc81503ca8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5ffe7f_35297593",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-18T07:17:17Z",
+      "side": 1,
+      "message": "From the name I would have guessed this filters all SMIs, not just the ones that happen to be smaller than kRegularPageSize.\n\nI guess you could exclude both with `obj \u0026 (kRegularPageSize-2)`? Though unclear if that is faster.\n\nAs a side-note: I remember ishell mentioning that we \"decompress\" SMIs since it is faster than branching. Just wondering what\u0027s the difference here?",
+      "revId": "39b7c6a9e5877dcf4aeab1feda18bc81503ca8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59d3e44_9503c53d",
+        "filename": "src/roots/static-roots.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-18T07:17:17Z",
+      "side": 1,
+      "message": "Largest sounds like this has the largest object size. I would prefer last.",
+      "revId": "39b7c6a9e5877dcf4aeab1feda18bc81503ca8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f953f769_63927984",
+        "filename": "src/snapshot/static-roots-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-18T07:17:17Z",
+      "side": 1,
+      "message": "There is already a sorted_roots_ from which you can just grab the last entry.",
+      "revId": "39b7c6a9e5877dcf4aeab1feda18bc81503ca8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
