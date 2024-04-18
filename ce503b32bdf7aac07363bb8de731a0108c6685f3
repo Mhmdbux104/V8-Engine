@@ -159,6 +159,30 @@
       },
       "revId": "ce503b32bdf7aac07363bb8de731a0108c6685f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55dca717_140c37c4",
+        "filename": "test/mjsunit/regexp-experimental.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-04-18T13:35:46Z",
+      "side": 1,
+      "message": "Yes, thank you!",
+      "parentUuid": "c3b1af3a_ff22be4f",
+      "range": {
+        "startLine": 119,
+        "startChar": 31,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "ce503b32bdf7aac07363bb8de731a0108c6685f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
