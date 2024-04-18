@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c650bbc_93e05515",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-18T13:59:44Z",
+      "side": 1,
+      "message": "IIUC, this could only ever be called on a JS object (otherwise there\u0027s no embedder data nor back reference in there and we won\u0027t bother to check detachedness in that case)? If so then yes this change does seem unnecessary. I will remove it.",
+      "parentUuid": "6055014e_e8418a48",
+      "range": {
+        "startLine": 966,
+        "startChar": 48,
+        "endLine": 966,
+        "endChar": 52
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41f1ca7c_64adea0f",
         "filename": "include/v8-traced-handle.h",
         "patchSetId": 6
@@ -99,6 +123,54 @@
         "startChar": 24,
         "endLine": 67,
         "endChar": 27
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72c497c_b0da74e3",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-18T13:59:44Z",
+      "side": 1,
+      "message": "Yes, although from the API user POV this particular bit is not the source of breakage because TracedReference is a templated class so TracedReference\u003cObject\u003e::Get() for example would still return TracedReference\u003cObject\u003e.",
+      "parentUuid": "8d14e86d_6962747c",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4feee1_e83d9d69",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-18T13:59:44Z",
+      "side": 1,
+      "message": "I think only the DetachednessCallback and the V8Node() changes are breaking. The TracedReference types are all templated, while TracedReferenceBase is not meant to be directly used, so the base class change of this bit shouldn\u0027t matter for the TracedReference subclass users. On V8Node(), it doesn\u0027t appear that chromium is using AddBuildEmbedderGraphCallback? So that might not be breaking for chromium at all. I can run the CI after I removed the DetachednessCallback changes.\n\nOn the other hand it might not be a bad idea to allow casting v8::Data to other v8::Value types directly (with type checks if enabled), I have a POC in https://chromium-review.googlesource.com/c/v8/v8/+/5447348",
+      "parentUuid": "41f1ca7c_64adea0f",
+      "range": {
+        "startLine": 67,
+        "startChar": 18,
+        "endLine": 67,
+        "endChar": 22
       },
       "revId": "e0e68ea1768a91106105ebc5fea3038fe2ca868e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
