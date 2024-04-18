@@ -29,6 +29,7 @@
 
 #include "src/base/hashmap-entry.h"
 #include "src/base/logging.h"
+#include "src/base/memory.h"
 #include "src/common/globals.h"
 #include "src/heap/factory-inl.h"
 #include "src/heap/local-factory-inl.h"
@@ -115,13 +116,16 @@ uint16_t AstRawString::FirstCharacter() const {
 bool AstRawString::Equal(const AstRawString* lhs, const AstRawString* rhs) {
   DCHECK_EQ(lhs->Hash(), rhs->Hash());
 
-  if (lhs->length() != rhs->length()) return false;
-  if (lhs->length() == 0) return true;
+  int length = lhs->length();
+  if (length != rhs->length()) return false;
+  if (length == 0) return true;
   const unsigned char* l = lhs->raw_data();
   const unsigned char* r = rhs->raw_data();
-  size_t length = rhs->length();
   if (lhs->is_one_byte()) {
     if (rhs->is_one_byte()) {
+      if (length <= 4) {
+        return lhs->first_four_bytes_ == rhs->first_four_bytes_;
+      }
       return CompareCharsEqualUnsigned(reinterpret_cast<const uint8_t*>(l),
                                        reinterpret_cast<const uint8_t*>(r),
                                        length);
@@ -296,19 +300,26 @@ AstStringConstants::AstStringConstants(Isolate* isolate, uint64_t hash_seed)
       string_table_(),
       hash_seed_(hash_seed) {
   DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
-#define F(name, str)                                                         \
-  {                                                                          \
-    const char* data = str;                                                  \
-    base::Vector<const uint8_t> literal(                                     \
-        reinterpret_cast<const uint8_t*>(data),                              \
-        static_cast<int>(strlen(data)));                                     \
-    uint32_t raw_hash_field = StringHasher::HashSequentialString<uint8_t>(   \
-        literal.begin(), literal.length(), hash_seed_);                      \
-    name##_string_ = zone_.New<AstRawString>(true, literal, raw_hash_field); \
-    /* The Handle returned by the factory is located on the roots */         \
-    /* array, not on the temporary HandleScope, so this is safe.  */         \
-    name##_string_->set_string(isolate->factory()->name##_string());         \
-    string_table_.InsertNew(name##_string_, name##_string_->Hash());         \
+#define F(name, str)                                                           \
+  {                                                                            \
+    const char* data = str;                                                    \
+    int length = static_cast<int>(strlen(data));                               \
+    base::Vector<const uint8_t> literal(                                       \
+        reinterpret_cast<const uint8_t*>(data), length);                       \
+    uint32_t raw_hash_field = StringHasher::HashSequentialString<uint8_t>(     \
+        literal.begin(), length, hash_seed_);                                  \
+    if (length <= 4) {                                                         \
+      uint32_t four_bytes = 0;                                                 \
+      memcpy(&four_bytes, literal.begin(), length);                            \
+      name##_string_ =                                                         \
+          zone_.New<AstRawString>(four_bytes, length, raw_hash_field);         \
+    } else {                                                                   \
+      name##_string_ = zone_.New<AstRawString>(true, literal, raw_hash_field); \
+    }                                                                          \
+    /* The Handle returned by the factory is located on the roots */           \
+    /* array, not on the temporary HandleScope, so this is safe.  */           \
+    name##_string_->set_string(isolate->factory()->name##_string());           \
+    string_table_.InsertNew(name##_string_, name##_string_->Hash());           \
   }
   AST_STRING_CONSTANTS(F)
 #undef F
@@ -392,18 +403,30 @@ const AstRawString* AstValueFactory::GetString(
   // because we use vector_compare (which checks the contents) to compare
   // against the AstRawStrings which are in the string_table_. We should not
   // return this AstRawString.
-  AstRawString key(is_one_byte, literal_bytes, raw_hash_field);
+  int length = literal_bytes.length();
+  uint32_t four_bytes = 0;
+  memcpy(&four_bytes, literal_bytes.begin(),
+         std::min(4, literal_bytes.length()));
+  AstRawString key(is_one_byte, literal_bytes, four_bytes, raw_hash_field);
   AstRawStringMap::Entry* entry = string_table_.LookupOrInsert(
       &key, key.Hash(),
       [&]() {
         // Copy literal contents for later comparison.
-        int length = literal_bytes.length();
-        uint8_t* new_literal_bytes =
-            ast_raw_string_zone()->AllocateArray<uint8_t>(length);
-        memcpy(new_literal_bytes, literal_bytes.begin(), length);
-        AstRawString* new_string = ast_raw_string_zone()->New<AstRawString>(
-            is_one_byte, base::Vector<const uint8_t>(new_literal_bytes, length),
-            raw_hash_field);
+        AstRawString* new_string;
+        if (is_one_byte && length <= 4) {
+          uint32_t four_bytes = 0;
+          memcpy(&four_bytes, literal_bytes.begin(), length);
+          new_string = ast_raw_string_zone()->New<AstRawString>(
+              four_bytes, length, raw_hash_field);
+        } else {
+          uint8_t* new_literal_bytes =
+              ast_raw_string_zone()->AllocateArray<uint8_t>(length);
+          memcpy(new_literal_bytes, literal_bytes.begin(), length);
+          new_string = ast_raw_string_zone()->New<AstRawString>(
+              is_one_byte,
+              base::Vector<const uint8_t>(new_literal_bytes, length),
+              raw_hash_field);
+        }
         CHECK_NOT_NULL(new_string);
         AddString(new_string);
         return new_string;

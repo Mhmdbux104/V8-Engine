@@ -28,10 +28,12 @@
 #ifndef V8_AST_AST_VALUE_FACTORY_H_
 #define V8_AST_AST_VALUE_FACTORY_H_
 
+#include <cstdint>
 #include <forward_list>
 
 #include "src/base/hashmap.h"
 #include "src/base/logging.h"
+#include "src/base/memory.h"
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/numbers/conversions.h"
@@ -106,8 +108,31 @@ class AstRawString final : public ZoneObject {
                uint32_t raw_hash_field)
       : next_(nullptr),
         literal_bytes_(literal_bytes),
+        first_four_bytes_(0),
         raw_hash_field_(raw_hash_field),
-        is_one_byte_(is_one_byte) {}
+        is_one_byte_(is_one_byte) {
+    // Use the `first_four_bytes` constructor for short one-byte strings.
+    DCHECK(!is_one_byte_ || literal_bytes.length() > 4);
+  }
+  AstRawString(bool is_one_byte, base::Vector<const uint8_t> literal_bytes,
+               uint32_t first_four_bytes, uint32_t raw_hash_field)
+      : next_(nullptr),
+        literal_bytes_(literal_bytes),
+        first_four_bytes_(first_four_bytes),
+        raw_hash_field_(raw_hash_field),
+        is_one_byte_(is_one_byte) {
+    DCHECK_EQ(memcmp(literal_bytes_.begin(), &first_four_bytes_,
+                     std::min(literal_bytes_.length(), 4)),
+              0);
+  }
+  AstRawString(uint32_t first_four_bytes, int length, uint32_t raw_hash_field)
+      : next_(nullptr),
+        literal_bytes_(base::Vector<const uint8_t>(
+            reinterpret_cast<uint8_t*>(&first_four_bytes_), length)),
+        first_four_bytes_(first_four_bytes),
+        raw_hash_field_(raw_hash_field),
+        is_one_byte_(true) {}
+
   AstRawString* next() {
     DCHECK(!has_string_);
     return next_;
@@ -132,6 +157,7 @@ class AstRawString final : public ZoneObject {
   };
 
   base::Vector<const uint8_t> literal_bytes_;  // Memory owned by Zone.
+  uint32_t first_four_bytes_;
   uint32_t raw_hash_field_;
   bool is_one_byte_;
 #ifdef DEBUG
