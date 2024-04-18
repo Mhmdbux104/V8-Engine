@@ -16,6 +16,24 @@
       "message": "Jakob and Dominik, can you please stamp again? Nothing changed in your reviewed files but I lost your +1s.",
       "revId": "eb6cebaa76f74c2347daddc43ff127c55cf81fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2b45fc_d0fea485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-18T14:05:00Z",
+      "side": 1,
+      "message": "Ah, actually the UI seems confused, your names don\u0027t show +1 but the files are still approved, so I\u0027m not sure if the votes were actually revoked.",
+      "parentUuid": "fa95c70f_b237076a",
+      "revId": "eb6cebaa76f74c2347daddc43ff127c55cf81fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
