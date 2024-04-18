@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04047564_3d295e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T11:35:50Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "7fa3865fd75dee96b52386676946aa81b4fcff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3d1648_4757052d",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T11:35:50Z",
+      "side": 1,
+      "message": "I forgot this intervals between ShouldYield checks in the previous patchset.",
+      "range": {
+        "startLine": 452,
+        "startChar": 26,
+        "endLine": 452,
+        "endChar": 45
+      },
+      "revId": "7fa3865fd75dee96b52386676946aa81b4fcff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

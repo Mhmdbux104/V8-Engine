@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9e299b_4bf54285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T11:35:50Z",
+      "side": 1,
+      "message": "Is there a reason not too? I think this is a logical step following the migration to jobs api.\nTo clarify, the issues I observed were only if we don\u0027t finalize sweeping before the next GC. Specifically, if there are left-over array buffer in the young list that should have actually been promoted to the old list.\nThis CL merely let\u0027s the job yield and continue later. Sweeping is still always finalized before the next GC.",
+      "parentUuid": "9224f851_3fa1632b",
+      "revId": "af1b59d8a8ff01806fa31e7c66b218b0971fbff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c379e8b2_fc9dfa8a",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-04-18T10:45:43Z",
       "side": 1,
       "message": "Broken include.",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "af1b59d8a8ff01806fa31e7c66b218b0971fbff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb44181_73e21c5e",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T11:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c379e8b2_fc9dfa8a",
       "range": {
         "startLine": 20,
         "startChar": 12,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01605c04_ceaa4889",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T11:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01258642_33f9fe68",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 17
+      },
+      "revId": "af1b59d8a8ff01806fa31e7c66b218b0971fbff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36496b3c_9842c839",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-04-18T10:45:43Z",
       "side": 1,
       "message": "nit: Let\u0027s fix order here in how it\u0027s passed in the ctor.",
+      "range": {
+        "startLine": 154,
+        "startChar": 13,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "af1b59d8a8ff01806fa31e7c66b218b0971fbff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c86c33e_f843e091",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T11:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36496b3c_9842c839",
       "range": {
         "startLine": 154,
         "startChar": 13,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "043920b6_0ad1ccdc",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T11:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63b4fddc_54a8e0c8",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 8
+      },
+      "revId": "af1b59d8a8ff01806fa31e7c66b218b0971fbff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3217bd1d_fb24b29f",
@@ -144,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51b3087_d1876ba4",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T11:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3217bd1d_fb24b29f",
+      "revId": "af1b59d8a8ff01806fa31e7c66b218b0971fbff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41d8e952_92cf96b2",
@@ -157,6 +289,30 @@
       "writtenOn": "2024-04-18T10:45:43Z",
       "side": 1,
       "message": "Fancy :) \n\nHowever... hard to read (for me at least)\n\nWdyt about the following:\n```\ntemplate \u003ctypename ShouldYieldCallback\u003e\nbool ContributeAndWaitForPromotedPagesIterationImpl(ShouldYieldCallback should_yield_cb) {\n  //\n}\n\nbool ContributeAndWaitForPromotedPagesIteration(JobDelegate* delegate) {\n  return ContributeAndWaitForPromotedPagesIterationImpl([delegate](){return delegate-\u003eShouldYield();});\n}\nbool ContributeAndWaitForPromotedPagesIteration() {\n  return ContributeAndWaitForPromotedPagesIterationImpl([](){return false;});\n}\n```",
+      "range": {
+        "startLine": 348,
+        "startChar": 17,
+        "endLine": 348,
+        "endChar": 25
+      },
+      "revId": "af1b59d8a8ff01806fa31e7c66b218b0971fbff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6fdfed9_cbdd6a81",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T11:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d8e952_92cf96b2",
       "range": {
         "startLine": 348,
         "startChar": 17,
